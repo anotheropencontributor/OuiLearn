@@ -258,7 +258,7 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
                 val open = { actions.openStep(step.item.step) }
                 if (step == first && !large) {
                     Row(row.padding(start = Spacing.l, end = Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                        StepText(step, titles, Modifier.weight(1f).semantics(mergeDescendants = true) {})
+                        StepText(step, titles, Modifier.weight(1f).padding(vertical = Spacing.xs).semantics(mergeDescendants = true) {})
                         CardButton(stringResource(if (step.done > 0) Res.string.action_continue else Res.string.trainer_start), open)
                     }
                 } else {

@@ -34,6 +34,7 @@ import app.ouilearn.data.Maturity
 import app.ouilearn.data.Overview
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.data.Settings
+import app.ouilearn.data.firstWeeks
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.res.Res
@@ -185,6 +186,9 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
         val before = data.routines.use(plan, plan.items.filter { it.again }.mapTo(HashSet()) { it.step }) ?: return null
         return { data.routines.undo(before) }
     }
+
+    /** The plan for the first two weeks from [today] on, called [name], with what each week is [about]. */
+    suspend fun firstWeeks(today: Long, name: String, about: List<String>): Course = withContext(Dispatchers.Default) { data.firstWeeks(today, name, about) }
 
     /** Keeps [course] with the [texts] it came with, in place of the one [onto], and uses the week [number] of it. */
     fun useSent(course: Course, texts: Map<String, OwnText>, onto: String?, number: Int, notes: OpenNotes?) {

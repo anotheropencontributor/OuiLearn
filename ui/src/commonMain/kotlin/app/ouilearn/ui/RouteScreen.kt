@@ -84,6 +84,7 @@ import app.ouilearn.ui.routine.AddStepScreen
 import app.ouilearn.ui.routine.CourseLinks
 import app.ouilearn.ui.routine.CourseScreen
 import app.ouilearn.ui.routine.CourseWeekScreen
+import app.ouilearn.ui.routine.FirstWeeksScreen
 import app.ouilearn.ui.routine.RoutineGetScreen
 import app.ouilearn.ui.routine.RoutineLinks
 import app.ouilearn.ui.routine.RoutinePart
@@ -202,7 +203,7 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
     is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
-    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, LookedUpRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute -> if (wide) null else ReadableWidth
+    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, LookedUpRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute, FirstWeeksRoute -> if (wide) null else ReadableWidth
     // These have more columns the wider the window.
     PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, is RoutineAddRoute, AboutRoute -> LargePageWidth
     // The forms for a card, a text, and a list have two columns.
@@ -648,6 +649,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onOpenWords = { nav.open(it) },
             onEditRoutine = { nav.open(RoutineRoute) },
             onAddStep = { nav.open(RoutineAddRoute()) },
+            onFirstWeeks = { nav.open(FirstWeeksRoute) },
             onOpenStep = { openStep(it) },
             onOpenPart = { nav.open(ProgressPartRoute(it.name)) },
             onPractise = { nav.open(StudyRoute(words = it.joinToString(","))) },
@@ -719,8 +721,9 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             )
         }
         RoutinesRoute -> swipe(true) {
-            RoutinesScreen(onBack = { nav.close() }, onOpen = { nav.open(RoutineGetRoute(it, listed = true)) }, onCourse = { nav.open(CourseRoute(it)) }, onPaste = { nav.open(RoutineGetRoute()) })
+            RoutinesScreen(onBack = { nav.close() }, onOpen = { nav.open(RoutineGetRoute(it, listed = true)) }, onCourse = { nav.open(CourseRoute(it)) }, onPaste = { nav.open(RoutineGetRoute()) }, onFirstWeeks = { nav.open(FirstWeeksRoute) })
         }
+        FirstWeeksRoute -> swipe(true) { FirstWeeksScreen(onClose = { nav.close() }) }
         is StudyRoute -> {
             val mode = StudyMode.entries.firstOrNull { it.name == route.mode } ?: StudyMode.All
             StudyScreen(

@@ -150,6 +150,13 @@ data class Overview(
 ) {
     /** Every word the learner knows, whatever its level. */
     val wordsKnown: Int get() = levels.sumOf { it.known }
+
+    /** Whether the learner is still finding their way, by the study days in [calendar]. */
+    val isNew: Boolean get() = calendar.count { it.second > 0 } < NEW_DAYS
+
+    private companion object {
+        const val NEW_DAYS = 30
+    }
 }
 
 /** A word that became known by study on the study day [day]. */
@@ -265,6 +272,12 @@ class StatsRepository(
         val today = StudyDay(s.dayStartHour).date(now)
         flow { emit(studiedDays().count { it < today }) }
     }.distinctUntilChanged()
+
+    /** Whether the learner has no answer that is [days] old, which is quick to say however many there are. */
+    suspend fun isNew(days: Int): Boolean {
+        val day = StudyDay(settings.current().dayStartHour)
+        return db.reviews().firstAfter(0)?.let { day.dayNumber(nowMillis()) - day.dayNumber(it) < days } != false
+    }
 
     fun overview(): Flow<Overview> = withDay { s, now ->
         val day = StudyDay(s.dayStartHour)

@@ -81,7 +81,8 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<PractiseRoute>() -> Res.string.practice_situations
         destination.hasRoute<RoutineRoute>() || destination.hasRoute<RoutineStepRoute>() || destination.hasRoute<RoutineAddRoute>() ||
             destination.hasRoute<CourseRoute>() || destination.hasRoute<CourseWeekRoute>() || destination.hasRoute<ShareCourseRoute>() ||
-            destination.hasRoute<RoutinePartRoute>() || destination.hasRoute<RoutineShareRoute>() || destination.hasRoute<RoutineGetRoute>() || destination.hasRoute<RoutinesRoute>() -> Res.string.routine_screen_title
+            destination.hasRoute<RoutinePartRoute>() || destination.hasRoute<RoutineShareRoute>() || destination.hasRoute<RoutineGetRoute>() || destination.hasRoute<RoutinesRoute>() ||
+            destination.hasRoute<FirstWeeksRoute>() -> Res.string.routine_screen_title
         destination.hasRoute<ProgressPartRoute>() -> Res.string.nav_progress
         destination.hasRoute<CardSettingsRoute>() -> Res.string.settings_cards
         destination.hasRoute<ShareProgressRoute>() -> Res.string.share_title

@@ -104,6 +104,8 @@ import app.ouilearn.ui.res.reading_show_english
 import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_edit
+import app.ouilearn.ui.res.routine_first_weeks
+import app.ouilearn.ui.res.routine_first_weeks_start
 import app.ouilearn.ui.res.routine_how_much
 import app.ouilearn.ui.res.routine_one_lesson
 import app.ouilearn.ui.res.routine_one_topic
@@ -402,6 +404,12 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             waitFor(Res.string.routine_ready_verbs)
             capture("routines")
             scrollCapture("routines", 1)
+            click(Res.string.routine_first_weeks)
+            waitFor(Res.string.routine_first_weeks_start)
+            capture("routine-weeks")
+            scrollCapture("routine-weeks", 1)
+            back()
+            waitFor(Res.string.routine_ready_verbs)
             click(Res.string.routine_ready_verbs)
             waitFor(Res.string.routine_use)
             capture("routine-preview")

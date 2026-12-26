@@ -87,6 +87,9 @@ import kotlinx.serialization.Serializable
  */
 @Serializable data class RoutineGetRoute(val code: String? = null, val listed: Boolean = false, val received: Boolean = false)
 @Serializable object RoutinesRoute
+
+/** The plan for a learner's first two weeks, before it is used. */
+@Serializable object FirstWeeksRoute
 @Serializable object PhrasebookRoute
 
 /** What would you say?, which asks [situation] first when it is given. */

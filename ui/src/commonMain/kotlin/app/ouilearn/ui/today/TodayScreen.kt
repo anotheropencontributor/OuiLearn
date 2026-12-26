@@ -67,6 +67,7 @@ import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.EntryRoute
+import app.ouilearn.ui.FirstWeeksRoute
 import app.ouilearn.ui.PickWordsRoute
 import app.ouilearn.ui.RoutineAddRoute
 import app.ouilearn.ui.RoutineRoute
@@ -114,6 +115,7 @@ import app.ouilearn.ui.res.today_practice_notes
 import app.ouilearn.ui.res.today_spread_stopped
 import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.res.today_your_words
+import app.ouilearn.ui.routine.FirstWeeksQuestion
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.Spacing
@@ -162,6 +164,8 @@ internal fun TodayScreen(
     val inWeeks = routine?.routine?.course != null
     val courses by remember(inWeeks) { if (inWeeks) container.courses.observe() else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     LaunchedEffect(Unit) { vm.refresh() }
+    val offersPlan by vm.offersPlan.collectAsStateWithLifecycle()
+    study?.let { FirstWeeksQuestion(it.settings, offersPlan, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan) }
 
     val board = remember { TileBoardState() }
     BackHandler(enabled = board.moving) { board.moving = false }

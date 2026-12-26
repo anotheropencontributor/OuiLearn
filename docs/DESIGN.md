@@ -6,7 +6,7 @@ This page says what OuiLearn is for, how each part of it behaves, and why. [FEAT
 | --- | --- |
 | Studying | [Scheduling](#scheduling), [daily limits](#daily-limits-and-extra-cards), [after a break](#after-a-break), [marks](#cards-marked-i-know-it-or-not-sure), [directions](#card-directions), [levels](#levels), [answer checking](#answer-checking) |
 | Cards | [Where the content comes from](#where-the-content-comes-from), [homograph genders](#homograph-genders), [regional forms](#regional-forms), [explicit meanings](#explicit-meanings), [making a card](#making-a-card), [cards from a list](#cards-from-a-list), [personal notes](#personal-notes) |
-| Pages | [Today](#today), [topics](#topic-focus), [the trainers](#a-trainers-first-page), [lessons](#lessons), [reading](#reading), [tapping a word](#tapping-a-word-and-the-underline), [finding something](#finding-something), [progress](#progress-and-the-picture-to-share), [routines](#sharing-a-routine), [setup](#setup-and-the-tour) |
+| Pages | [Today](#today), [topics](#topic-focus), [the trainers](#a-trainers-first-page), [lessons](#lessons), [reading](#reading), [tapping a word](#tapping-a-word-and-the-underline), [finding something](#finding-something), [progress](#progress-and-the-picture-to-share), [routines](#sharing-a-routine), [the first two weeks](#a-plan-for-the-first-two-weeks), [setup](#setup-and-the-tour) |
 | Look and movement | [Appearance](#appearance), [tabs and motion](#tabs-and-motion), [wide screens and keyboards](#wide-screens-and-keyboards), [moving between screens](#moving-between-screens-vibration-and-sound) |
 | Underneath | [No server](#no-server), [backups](#backups), [updates and progress](#updates-and-progress), [every platform](#one-program-on-every-platform), [reproducible builds](#reproducible-builds) |
 
@@ -435,6 +435,19 @@ A course book or a class moves on every week, so a routine can have several week
 These routines are written in plain lines and not in a code, because people write them outside the app and correct them there. A slip in one line would otherwise lose the whole plan. The app names each line it can't use and keeps the rest. It offers names that come close and never picks one, since a wrong lesson would look right to whoever reads the plan.
 
 The pages say routine and week, never course or class. Someone who learns alone can plan a month with them.
+
+### A plan for the first two weeks
+
+Today starts with the flashcards, and it is easy to stop there. So the app has a plan for two weeks that adds one thing on most days, taken from the lessons, texts, and exercises of the learner's level. It is a routine like any other, with the same pages, and it can be changed or left at any time. It starts on the day it is chosen, since a new learner shouldn't have to wait for a Monday.
+
+The app asks about it once, in a dialog over Today:
+
+- Not on the first two study days. There is enough to find out then. By the third, cards have come back, and the learner has come back too, so there is a habit to add something to.
+- When the day's cards are done, on Today. Nothing is interrupted, and there is time for the question. Someone who doesn't get through the cards needs no more to do.
+- Not after nine days of study or ten lessons and texts. By then the learner has a way of their own.
+- Never when they have a routine of their own, or have had the plan open.
+
+No is final. The plan stays on Progress for as long as someone is new, and always in **My routines**, so nothing is lost by saying it.
 
 ### No server
 

@@ -496,7 +496,7 @@ Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 - `routineState` (`ui/today/RoutinePanel.kt`) decides what the card on Today says. Reviews and new words are no steps there, as the study panel covers them. It lists up to three of today's steps, those still to do first. With them all done it says how many and the routine's streak. On a day without steps it names the next one (`nextStep`), and once every named lesson and text is done it offers to change the routine.
 - While steps are left, **Next for you** gives them its place, unless it holds an offer or a question. The card then takes one line, or lists the steps under it where the page has two columns.
 - The routine page (`RoutineScreen`) lists the steps, the goals, and the reminder. A step has a page of its own (`RoutineStepScreen`) with what it is about, how much of it, its days, and what counts. On a wide page the step opens beside the routine instead, in the place of the message to share. **Add a step** (`AddStepScreen`) adds it with the usual amount and then opens that page. It leaves out what is in the routine already.
-- **My routines** (`RoutinesScreen`) has the routine in use, up to 20 saved ones, and three ready-made ones for the learner's level (`ReadyMade`), named by what they hold. A tap shows a routine before anything changes. A saved one can be renamed or deleted, and a deleted one put back. With 20 saved, another can't be used or saved until one is deleted, so none is ever dropped.
+- **My routines** (`RoutinesScreen`) has the routine in use, up to 20 saved ones, and those that come with the app for the learner's level: [the plan for the first two weeks](#the-first-two-weeks) until it is kept, and three named by what they hold (`ReadyMade`). A tap shows a routine before anything changes. A saved one can be renamed or deleted, and a deleted one put back. With 20 saved, another can't be used or saved until one is deleted, so none is ever dropped.
 - `Routines` changes from one routine to another in one save. Only the name, steps, and days change. The goals, the reminder, the daily goal, new cards a day, and the days already done stay. The routine that was in use goes to `Settings.savedRoutines`, in the place of the one that is used if that was there, and the change can be undone from the message that follows it.
 
 #### Counting and the routine's streak
@@ -520,7 +520,7 @@ Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 
 Code: `core/routine/Course.kt`, `core/routine/CourseForm.kt`, `data/Courses.kt`, `ui/routine/CourseScreen.kt`, `ui/routine/CourseGet.kt`.
 
-A `Course` has a name and up to 40 weeks. Each `CourseWeek` has a number, up to 12 steps, and maybe the Monday it starts on and what it is about. A week without steps is a week off. The code says course, and the app always says routine.
+A `Course` has a name and up to 40 weeks. Each `CourseWeek` has a number, up to 12 steps, and maybe the day it starts on, which is a Monday in every message, and what it is about. A week without steps is a week off. The code says course, and the app always says routine.
 
 Using a week:
 
@@ -540,6 +540,25 @@ Reading a message:
 - `from Thu | my text | Une fin de semaine à Québec` names a text of the learner's own by its title. The app looks for the title in the message first, then in Reading, where the newest text with that title counts. **Share this routine** puts those texts under the routine. If two of them have the same title, the second gets a number.
 - `RoutineGetScreen` shows `PastedErrors` first when a line can't be used, and then the weeks without those lines. A wide window has the message itself beside them, with its lines numbered, to correct and check again.
 - Nothing is saved until the learner uses a week, saves the routine for later, or opens a week to change it. If they have one with the same name, the weeks in the message replace those with the same numbers, and the others stay. They can keep both instead.
+
+#### The first two weeks
+
+Code: `core/routine/FirstWeeks.kt`, `data/FirstWeeksOffer.kt`, `ui/routine/FirstWeeksScreen.kt`.
+
+`FirstWeeks` makes a `Course` of two weeks for the learner on the day it is shown. The cards are on every day, and one day of the first week has nothing else. The others add one thing each, and two days in a row never add the same:
+
+| Level | First week | Second week | Practice |
+| --- | --- | --- | --- |
+| A1 | 3 lessons, 1 text, 2 days of practice | 3 lessons, 2 texts, 2 days of practice | Le or la, then the present in Conjugation |
+| A2 | the same | the same | Conjugation, then Le or la |
+| B1 | the same | the same | Conjugation, then Expressions |
+| B2 | 2 lessons, 2 texts, 2 days of practice | 2 lessons, 3 texts, 2 days of practice | Expressions, then Linking words |
+| C1 and C2 | as at B2 | as at B2 | Constructions, then Linking words |
+
+- The lessons are those that **Next for you** would suggest one after the other (`NextStep.lesson`), and the texts are short ones that suit the learner's region. What is done already is left out. With fewer left than there are days for them, those days have only the cards.
+- A week runs from the day of the week that the plan starts on (`CourseWeek.toUse`). A lesson or text is asked for from its day until it is done. A message can only name Mondays, so a plan that starts on another day is shared without its dates.
+- `FirstWeeksScreen` shows both weeks with every step. **Start today** keeps the plan in **My routines** and uses its first week. Today announces the second when it starts, like any week with a date.
+- `FirstWeeksQuestion` asks about it over Today, once. `FirstWeeksOffer` says when: from the third study day to the tenth, in the first 21 days, with the day's cards done and fewer than ten lessons and texts, and only while the routine is the one everyone starts with, with none saved. The tour, the page about what has moved, the offer of backups, and anything shared with the app come first. Any answer is kept as `first-weeks` in `Settings.declinedOffers`, and so is opening the page.
 
 ### Streak
 
@@ -561,7 +580,7 @@ The page leads with the words known. Everything that isn't about the next step i
 
 - The first panel (`KnownPanel`) has the words known, the change in seven days, and the words being learned, with a bar for each level the learner has begun. The paler part after the known words is `LevelProgress.learning` and `unsure`. The number and the levels open the word list on those words (`WordsRoute`). Levels known to the end fold into one line, and the words marked **I know it** are counted apart. **What counts as known?** opens the rule in four lines.
 - **Still slipping** has the words answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words and those of a region the learner doesn't study. **Practise these** opens free practice with them (`StudyRoute.words`, `StudyRepository.practiceWords`), so no review is saved and the schedule stays as it is.
-- **Your routine**, or the name the routine has, comes second, at the top of the second column on a wide window. It has the days of this week, the streak, up to four of today's steps with how far each one is, and the long-term goals. When there are more than four steps, those still to do come first, and a link to the routine page says how many are left out.
+- **Your routine**, or the name the routine has, comes second, at the top of the second column on a wide window. While it is only flashcards, it has a link to add a step, and for someone with fewer than 30 study days in the calendar (`Overview.isNew`) one to [the plan for the first two weeks](#the-first-two-weeks). It has the days of this week, the streak, up to four of today's steps with how far each one is, and the long-term goals. When there are more than four steps, those still to do come first, and a link to the routine page says how many are left out.
 - The week (`WeekRow`) has no dates, since a number in a circle reads as a count of the day's reviews. A tick is a day that is done, a tint one with something done, a dash one that went by, a dot a day of rest, and a pale ring a day to come or one before the first review. Today has a strong ring and its name in bold.
 - While the routine is flashcards every day (`RoutineToday.followsGoal`), its week and streak are those of the daily goal, so Progress never shows two streaks that mean the same. With any other step, with rest days, or while a streak from a time with rest days is the longer one, the card shows the routine's own streak, and the row **Calendar and reviews** says how many days in a row the goal was met.
 - **Show my routine** on the routine page (`Routine.enabled`) takes the card away, here and on Today. **This week** then has its place on Progress, with the days the goal was met and the goal's streak, and a row at the end offers to set up a routine.

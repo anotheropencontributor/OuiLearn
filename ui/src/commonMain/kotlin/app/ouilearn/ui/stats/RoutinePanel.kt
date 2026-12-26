@@ -65,6 +65,7 @@ import app.ouilearn.ui.res.routine_day_planned
 import app.ouilearn.ui.res.routine_day_rest
 import app.ouilearn.ui.res.routine_day_today
 import app.ouilearn.ui.res.routine_edit
+import app.ouilearn.ui.res.routine_first_weeks_see
 import app.ouilearn.ui.res.routine_goal_reached
 import app.ouilearn.ui.res.routine_more_steps
 import app.ouilearn.ui.res.routine_rest_day
@@ -94,7 +95,8 @@ internal fun shownSteps(steps: List<ItemStatus>): List<ItemStatus> {
 /**
  * The routine: this week, its streak, the day's steps with how far each one is, and the long-term
  * goals. While it is flashcards every day, its week and its streak are those of the daily goal, so
- * no second number stands on Progress ([RoutineToday.followsGoal]).
+ * no second number stands on Progress ([RoutineToday.followsGoal]). A new learner can then open the plan
+ * for the first two weeks here, with [onFirstWeeks].
  */
 @Composable
 internal fun RoutinePanel(
@@ -103,6 +105,7 @@ internal fun RoutinePanel(
     goals: List<GoalProgress>,
     onOpenStep: (RoutineStep) -> Unit,
     onAddStep: () -> Unit,
+    onFirstWeeks: (() -> Unit)?,
     onEdit: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -156,6 +159,7 @@ internal fun RoutinePanel(
             if (t.status.items.isEmpty() || routine.onlyFlashcards) {
                 LinkRow(stringResource(Res.string.routine_add_step), onAddStep, plus = true)
             }
+            if (routine.onlyFlashcards && onFirstWeeks != null) LinkRow(stringResource(Res.string.routine_first_weeks_see), onFirstWeeks)
             if (goals.isNotEmpty()) {
                 HorizontalDivider(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s), color = MaterialTheme.colorScheme.outlineVariant)
                 Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.m)) { goals.forEach { GoalRow(it) } }

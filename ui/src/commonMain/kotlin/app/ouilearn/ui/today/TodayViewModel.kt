@@ -24,12 +24,14 @@ import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.ActivityTotals
 import app.ouilearn.data.CardPace
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.FirstWeeksOffer
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Offer
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyDay
 import app.ouilearn.data.TodayProgress
+import app.ouilearn.data.offersFirstWeeks
 import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.browse.slippingWords
 import app.ouilearn.ui.components.Offers
@@ -122,6 +124,13 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     private val lessons = LessonLibrary(data.content, data.deck, data.deckReady, data.lessonProgress, data.settings, viewModelScope)
 
     val offers = Offers(data.deckReady, data.settings, data.study, viewModelScope)
+
+    /** Whether to ask now about a plan for the first weeks. */
+    val offersPlan: StateFlow<Boolean> = data.offersFirstWeeks().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun answerPlan() {
+        data.scope.launch { data.settings.update(FirstWeeksOffer::answered) }
+    }
 
     /** Words studied since the last visit change which lesson fits best, and what the app has to offer. */
     fun refresh() {

@@ -124,6 +124,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 ### Backups and your data
 
+- A card, a text of your own, a word list, or a pasted routine that you haven't saved is kept as a draft when you leave the page or the app closes. The page has it when you open it again, and **Today** offers it if the app closed over it. **Discard** throws it away, and can be undone. Drafts stay on your device and aren't in your backups.
 - Several devices can save their automatic backups into one folder, such as a synced one. Each keeps its own seven. They used to replace each other's.
 - If the file with your progress is damaged, OuiLearn says so, keeps the file, and leads you to your backup. On Android it used to start again empty without a word, and on a computer it didn't open. Backups made before the damage stay.
 - If only the settings are lost, the first page says that your cards and progress are still there. If a restore is interrupted, OuiLearn also brings back the backup's settings the next time it opens.
@@ -173,7 +174,6 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - A frame shows which button, row, or field the keyboard is on. When you go back to a page, the keyboard is where you left it. Where a page opens beside its list, the arrow keys go through the list, Enter goes into the page, and Esc comes back. F6 goes from one side to the other.
 - Shortcuts work on more keyboards: the number keys on a French keyboard on Linux, ⌘ and + on a French Mac keyboard, and the list of shortcuts on a Canadian French one.
 - Holding Enter a little too long after a typed answer no longer skips the page that says whether it was right.
-- OuiLearn asks before it closes when a card, a text, or a list you were writing isn't saved.
 - If OuiLearn can't use its folder, the drive can't lock files, or a newer version has already opened your progress, a window says why. It used to close without a word.
 - With a mouse, you can select French to copy without the page sliding away. A right-click on a paragraph also has **Copy the French**. On a Windows touchscreen, a finger scrolls the pages.
 - On Windows, OuiLearn reads with the Québec voices of Windows. On a Mac, a French voice you downloaded in a better quality is used first. On Linux, OuiLearn reads with eSpeak NG when Speech Dispatcher doesn't start. A voice you add while OuiLearn is open works at once.

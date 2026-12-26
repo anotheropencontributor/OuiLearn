@@ -79,6 +79,9 @@ class StartProblemTest {
     private fun ComposeUiTest.waitFor(text: String) =
         waitUntil(timeoutMillis = 60_000) { onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
 
+    /** Until the list of what can be read is there. In a wide window it moves the buttons down as it comes. */
+    private fun ComposeUiTest.waitForList() = waitFor("This can still be read:")
+
     /** A learner with a note and a backup of it, whose database is then damaged. */
     private fun damagedLearner(): File = learner().also { RandomAccessFile(database, "rw").use { it.write(ByteArray(4096) { 7 }) } }
 
@@ -121,6 +124,7 @@ class StartProblemTest {
             }
         }
         waitFor("Nothing has been deleted.")
+        waitForList()
         onNodeWithText("Try again").performClick()
         waitFor("The file still can’t be read.")
         assertContentEquals(damaged, database.readBytes())
@@ -146,7 +150,7 @@ class StartProblemTest {
         assertNull(start.open())
         var app by mutableStateOf<DesktopApp?>(null)
         setContent { if (app == null) StartProblemPage(start) { app = it } }
-        waitFor("Start without a backup")
+        waitForList()
         onNodeWithText("Start without a backup").performClick()
         onNodeWithText("Cancel").performClick()
         waitForIdle()

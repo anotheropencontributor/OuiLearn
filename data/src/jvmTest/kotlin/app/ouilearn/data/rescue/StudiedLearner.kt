@@ -70,7 +70,8 @@ internal class StudiedLearner(private val db: OuiDatabase, private val days: Int
             val now = start + d * day + 9 * 3_600_000L
             val changed = LinkedHashSet<Pair<String, Direction>>()
             val fresh = List(perDay / 6) { ids[(next++) % ids.size] }.flatMap { listOf(it to Direction.Recognition, it to Direction.Production) }
-            val due = cards.values.filter { it.due < now + day / 2 }.sortedBy { it.due }.take(perDay).map { it.entryId to it.direction }
+            // By the word too: a map keyed by an enum has another order in every run, and cards due together would swap their answers.
+            val due = cards.values.filter { it.due < now + day / 2 }.sortedWith(compareBy({ it.due }, { it.entryId }, { it.direction })).take(perDay).map { it.entryId to it.direction }
             for ((n, key) in (due + fresh.filter { it !in cards }).withIndex()) {
                 var card = cards[key] ?: CardEntity(key.first, key.second)
                 var at = now + n * 9_000L

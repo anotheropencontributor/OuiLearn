@@ -163,9 +163,12 @@ internal class DamagedDatabase(private val pages: Pages) {
 
         /**
          * The number of a [row] by now, or null if that isn't sure. Where the index doesn't tell, the row's own
-         * is right if no other key has it, and if the row stands where it belongs or no row [was renumbered][isRenumbered].
+         * is right if no other key has it and no row [was renumbered][isRenumbered].
          */
-        fun numberOf(row: Row, isRenumbered: Boolean): Long? = numberOf(of(row)) ?: row.id.takeIf { it !in ids && !whole && !(isRenumbered && isMisplaced(row)) }
+        fun numberOf(row: Row, isRenumbered: Boolean): Long? = numberOf(of(row)) ?: row.id.takeIf { it !in ids && !whole && !isRenumbered }
+
+        /** Whether the index has the key of the [row]. */
+        fun isNamed(row: Row): Boolean = of(row) in numbers
 
         /** Whether the index has another number for the [row], or another row for its number. */
         fun isAnothers(row: Row): Boolean = numbers[of(row)].let { if (it == null) row.id in ids else it != row.id }
@@ -208,29 +211,34 @@ internal class DamagedDatabase(private val pages: Pages) {
     }
 
     /** Every row of [table] that can be read, each once. Those whose number is another row's come last. */
-    fun <T : Any> rows(table: Table<T>): Sequence<T> = found(table, keysOf(table)).mapNotNull { it?.value }
+    fun <T : Any> rows(table: Table<T>): Sequence<T> = found(table, keysOf(table)) { _, _ -> false }.mapNotNull { it?.value }
 
     /** A [row] as [value], with the number it has [now], or null if that isn't sure. One that [is other][isOther] has a new one, or is gone. */
     private class Found<T>(val row: Row, val value: T, val now: Long?, val isOther: Boolean)
 
     /** The same with null for each row that can't be read. */
-    private fun <T : Any> found(table: Table<T>, keys: Keys?): Sequence<Found<T>?> = sequence {
+    private fun <T : Any> found(table: Table<T>, keys: Keys?, isAnother: (T, id: Long) -> Boolean): Sequence<Found<T>?> = sequence {
         val ids = RowIds()
         val there = HashSet<String>()
         fun isFirst(row: Row) = if (keys == null) ids.add(row.id) else there.add(keys.of(row)).also { if (it) ids.add(row.id) }
-        fun numberOf(row: Row, isRenumbered: Boolean = true) = if (keys == null) row.id else keys.numberOf(row, isRenumbered)
+        fun numberOf(row: Row, isRenumbered: Boolean) = if (keys == null) row.id else keys.numberOf(row, isRenumbered)
         val others = ArrayList<Row>()
+        val unnamed = ArrayList<Row>()
         for (row in rowsOf(table, keys)) {
             val value = row?.let(table.read)
             when {
                 value == null -> yield(null)
                 keys?.hasOther(row) ?: isElsewhere(table, row) -> others += row
-                isFirst(row) -> yield(Found(row, value, numberOf(row), isOther = false))
+                !isFirst(row) -> Unit
+                keys?.isNamed(row) == false -> unnamed += row
+                else -> yield(Found(row, value, numberOf(row, isRenumbered = false), isOther = false))
             }
         }
         if (keys == null) dropRepeated(table, others)
-        // SQLite also moves rows to the page beside theirs, and they keep their numbers. Only a restore gives those to others.
-        val isRenumbered = keys != null && others.any { keys.isAnothers(it) || it.id in ids && keys.of(it) !in there }
+        // SQLite also moves rows to the page beside theirs, and they keep their numbers. Only a restore gives those to others,
+        // and then also a row that stands where it belongs can be from before it.
+        val isRenumbered = keys != null && others.any { keys.isAnothers(it) || it.id in ids && keys.of(it) !in there || isAnother(table.read(it)!!, it.id) }
+        for (row in unnamed) table.read(row)?.let { yield(Found(row, it, numberOf(row, isRenumbered), isOther = false)) }
         for (row in others) if (isFirst(row)) table.read(row)?.let { yield(Found(row, it, numberOf(row, isRenumbered), isOther = true)) }
     }
 
@@ -252,12 +260,14 @@ internal class DamagedDatabase(private val pages: Pages) {
     /**
      * Hands every row of [table] that can be read to [visit], each once, with its page and its number, null where
      * that isn't sure, and says how much that was. [isLoss] gets the number and the key of each row that is
-     * missing, from the index of the table's key, and [onCut] each row with a text that is damaged.
+     * missing, from the index of the table's key, and [onCut] each row with a text that is damaged. [isAnother]
+     * says whether another index shows that a row's number has gone to another one.
      */
     fun <T : Any> read(
         table: Table<T>,
         isLoss: (id: Long?, key: List<String>) -> Boolean = { _, _ -> true },
         onCut: (T) -> Unit = {},
+        isAnother: (T, id: Long) -> Boolean = { _, _ -> false },
         visit: (T, id: Long?, page: Int) -> Unit,
     ): Reach {
         val keys = keysOf(table)
@@ -268,7 +278,7 @@ internal class DamagedDatabase(private val pages: Pages) {
         var isMixed = false
         var bad = 0
         var cut = 0
-        for (one in found(table, keys)) {
+        for (one in found(table, keys, isAnother)) {
             if (one == null) {
                 bad++
                 continue

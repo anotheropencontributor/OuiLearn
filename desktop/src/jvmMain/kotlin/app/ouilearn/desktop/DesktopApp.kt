@@ -91,16 +91,17 @@ class DesktopApp(
             }
         }
         SystemQuestion.onPortalChange = ::askAgain
+        container.scope.launch(Dispatchers.IO) { deleteOldLibraries() }
         container.scope.launch(Dispatchers.IO) {
-            deleteOldLibraries()
-            // Animations, light or dark, and the times on screen follow the system's switches, also when they change while
-            // the app runs. Each question starts a program, so it is asked when the learner comes back to the
-            // window, where the answer shows, and otherwise seldom. A Linux desktop with a portal tells at once.
+            // Animations, the times on screen, and light or dark follow the system's switches, also when they
+            // change while the app runs. Each question starts a program, so it is asked when the learner comes
+            // back to the window, where the answer shows, and otherwise seldom. A Linux desktop with a portal
+            // tells at once. The portal comes last: one that hangs takes 20 seconds to give up on.
             while (true) {
-                SystemDarkTheme.on = SystemColors.dark(last = SystemDarkTheme.on)
                 SystemAnimations.on = systemMotion()
-                SystemScreenReader.on = voiceOverRuns(last = SystemScreenReader.on)
                 SystemClock.twentyFourHour = SystemClockFormat.read(last = SystemClock.twentyFourHour)
+                SystemScreenReader.on = voiceOverRuns(last = SystemScreenReader.on)
+                SystemDarkTheme.on = SystemColors.dark(last = SystemDarkTheme.on)
                 val _ = withTimeoutOrNull(SYSTEM_CHECK_MS) { front.receive() }
             }
         }

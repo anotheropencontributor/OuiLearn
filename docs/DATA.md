@@ -135,6 +135,8 @@ The damaged file stays where it is until the learner picks the first or the last
 
 Damage deeper in the file shows only when that part is read, which can be weeks after the start. SQLite's error is then noted in `damage-seen` (`DatabaseFile.suspect`), and the next start has SQLite read the whole file before anything else does (`DatabaseFile.check`). If the file is whole after all, the note goes and the app opens.
 
+A new version of the app that changes the tables has the file checked in the same way first, whether damage showed or not (`DatabaseFile.checkBeforeUpdate`). An update reads and writes much of the file, so on a damaged one it could fail halfway at each start or write over what can still be saved. `OwnDriver` runs the check on the desktop and iOS as it opens the file, and `KeepingDamaged` on Android before Room's `onUpgrade`. It costs a tenth of a second for a year of study, once for each such version.
+
 - The check is `PRAGMA integrity_check`. The quicker `quick_check` doesn't compare the indexes with their tables, so an index that leads to rows that aren't there would pass, and the app would open and fail at the same place each time. A year of study takes about a tenth of a second to check.
 - An index that doesn't fit its table is made again with `REINDEX`, since everything in it is in the table too. That happens only when the check has found every page sound. An index whose own pages are damaged isn't repaired: SQLite would first give those pages back as free ones, and could then write over good data.
 - SQLite lists a page that it couldn't read among the faults. That can be the drive and not the file, so the app opens and the next start checks again. A page that can't be read at two starts in a row counts as damage.
@@ -552,7 +554,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `ProgressJoinTest` (data) | Two histories become one, and adding one twice changes nothing |
 | `FullDiskTest`, `ProgressWriterTest` (data) | On a full disk, answers, marks, notes, own cards, and settings wait and are saved once, in order, a restore that fails loses nothing, and a backup says when it lacks the latest changes |
 | `DeviceFullTest` (data and app), `DeviceFullPageTest` (desktop) | A start with no room says so, loses nothing, and opens the same files once there is some. Reminders, backups, and the widget wait for that too |
-| `DatabaseFileTest` (data), `DamagedDatabaseTest` (app), `StartProblemTest` (desktop) | A damaged database stays until the learner chooses, is set aside whole, and doesn't cost the backups made before. One that is locked, badly connected, or from a newer version isn't taken for damaged, and an index that doesn't fit its table is made again |
+| `DatabaseFileTest` (data), `DamagedDatabaseTest` (app), `StartProblemTest` (desktop) | A damaged database stays until the learner chooses, is set aside whole, and doesn't cost the backups made before. One that is locked, badly connected, or from a newer version isn't taken for damaged, and an index that doesn't fit its table is made again, also before an update |
 | `StudyFlowTest` (ui), `UnsavedNoticeTest` (desktop) | A study session waits for its answer to be saved, and the notice says what happened until it is |
 | `ProgressMoveTest` (app) | Lesson scores, missed genders, and practice counts from the preferences files arrive whole in the database, once |
 | `StoredNamesTest` (core and data) | The stored names above |

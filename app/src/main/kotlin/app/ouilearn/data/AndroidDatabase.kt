@@ -27,24 +27,33 @@ import kotlin.coroutines.cancellation.CancellationException
  */
 fun openDatabase(context: Context, file: DatabaseFile): OuiDatabase {
     PackedDatabase(context).beforeOpening()
-    return open(context, OuiDatabase.NAME, file::suspect)
+    return open(context, OuiDatabase.NAME, file::suspect, file::checkBeforeUpdate)
 }
 
 /** The database as a file. One set aside goes where Android's backups leave it out: it would take the room of the new one. */
 fun databaseFile(context: Context) =
     DatabaseFile(context.getDatabasePath(OuiDatabase.NAME).path, context.noBackupFilesDir.path)
 
-private fun open(context: Context, name: String, onDamage: () -> Unit = {}): OuiDatabase =
+private fun open(
+    context: Context,
+    name: String,
+    onDamage: () -> Unit = {},
+    beforeUpdate: (ask: (sql: String) -> String) -> Unit = {},
+): OuiDatabase =
     OuiDatabase.configure(Room.databaseBuilder(context, OuiDatabase::class.java, name))
-        .openHelperFactory(KeepingDamaged(onDamage))
+        .openHelperFactory(KeepingDamaged(onDamage, beforeUpdate))
         .build()
 
 /**
  * Android's own SQLite, except that it leaves a damaged database where it is. By itself it deletes the
  * file, with everything the learner did, and starts an empty one without a word. Here [onDamage] is
- * told, and the error goes to whoever was reading.
+ * told, and the error goes to whoever was reading. [beforeUpdate] runs before a database of an older
+ * version is changed, with a way to run a statement and read the first value of its result.
  */
-private class KeepingDamaged(private val onDamage: () -> Unit) : SupportSQLiteOpenHelper.Factory {
+private class KeepingDamaged(
+    private val onDamage: () -> Unit,
+    private val beforeUpdate: (ask: (sql: String) -> String) -> Unit,
+) : SupportSQLiteOpenHelper.Factory {
     private val framework = FrameworkSQLiteOpenHelperFactory()
 
     override fun create(configuration: SupportSQLiteOpenHelper.Configuration): SupportSQLiteOpenHelper = framework.create(
@@ -60,7 +69,12 @@ private class KeepingDamaged(private val onDamage: () -> Unit) : SupportSQLiteOp
     private inner class Callback(private val room: SupportSQLiteOpenHelper.Callback) : SupportSQLiteOpenHelper.Callback(room.version) {
         override fun onConfigure(db: SupportSQLiteDatabase) = room.onConfigure(db)
         override fun onCreate(db: SupportSQLiteDatabase) = room.onCreate(db)
-        override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) = room.onUpgrade(db, oldVersion, newVersion)
+
+        override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) {
+            beforeUpdate { sql -> db.query(sql).use { if (it.moveToFirst()) it.getString(0) else "" } }
+            room.onUpgrade(db, oldVersion, newVersion)
+        }
+
         override fun onDowngrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) = room.onDowngrade(db, oldVersion, newVersion)
         override fun onOpen(db: SupportSQLiteDatabase) = room.onOpen(db)
         override fun onCorruption(db: SupportSQLiteDatabase) = onDamage()

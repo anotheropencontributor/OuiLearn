@@ -11,7 +11,6 @@
 
 package app.ouilearn.data
 
-import androidx.room.useReaderConnection
 import androidx.room.useWriterConnection
 import androidx.sqlite.SQLiteException
 import app.ouilearn.data.db.OuiDatabase
@@ -40,13 +39,20 @@ fun isDamaged(e: Throwable): Boolean = e is DamagedDatabaseException || Progress
  */
 internal suspend fun DatabaseFile.check(database: OuiDatabase) {
     if (!suspected) return
+    examine { sql -> database.useWriterConnection { it.usePrepared(sql) { row -> if (row.step() && row.getColumnCount() > 0) row.getText(0) else "" } } }
+}
+
+/**
+ * The same before a new version of the app changes the database's form, whether damage showed or not. An
+ * update reads and writes much of the file, and on a damaged one it can fail halfway at each start, or
+ * write over what could still be saved. [ask] runs a statement and gives the first value of its result.
+ */
+fun DatabaseFile.checkBeforeUpdate(ask: (sql: String) -> String) = examine(ask)
+
+private inline fun DatabaseFile.examine(ask: (sql: String) -> String) {
     val found = try {
-        val first = database.firstFault()
-        if (MISFIT in first) {
-            if (database.makeIndexesAgain()) database.firstFault() else first
-        } else {
-            first
-        }
+        val first = ask(CHECK)
+        if (MISFIT in first && makesIndexesAgain { val _ = ask("REINDEX") }) ask(CHECK) else first
     } catch (e: Exception) {
         // The file is busy or the device full, say, which tells nothing about the database.
         if (isStorageFailure(e)) return
@@ -55,17 +61,19 @@ internal suspend fun DatabaseFile.check(database: OuiDatabase) {
     when {
         found == "ok" -> clear()
         found.isEmpty() || saysUnread(found) && !wasUnread() -> return
-        else -> throw DamagedDatabaseException(found)
+        else -> {
+            suspect()
+            throw DamagedDatabaseException(found)
+        }
     }
 }
 
-/** What SQLite's check finds first: "ok" for a whole database, and nothing where it was cut short. */
-private suspend fun OuiDatabase.firstFault(): String =
-    useReaderConnection { it.usePrepared("PRAGMA integrity_check(1)") { row -> if (row.step()) row.getText(0) else "" } }
+/** Has SQLite look at every page and compare the indexes with their tables, up to the first fault: "ok" for a whole database. */
+private const val CHECK = "PRAGMA integrity_check(1)"
 
 /** False when a table holds a row twice that its index allows only once: SQLite then leaves all as it was. */
-private suspend fun OuiDatabase.makeIndexesAgain(): Boolean = try {
-    useWriterConnection { it.usePrepared("REINDEX") { all -> all.step() } }
+private inline fun makesIndexesAgain(reindex: () -> Unit): Boolean = try {
+    reindex()
     true
 } catch (e: SQLiteException) {
     if (isStorageFailure(e)) throw e

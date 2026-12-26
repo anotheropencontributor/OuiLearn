@@ -49,7 +49,7 @@ class DatabaseFileTest {
     private fun open(driver: SQLiteDriver = BundledSQLiteDriver()): Opening<AppData> = openData(file, { 0 }) {
         AppData(
             database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(path.path))
-                .setDriver(OwnDriver(driver, file::suspect))
+                .setDriver(OwnDriver(driver, file::suspect, file::checkBeforeUpdate))
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .build(),
             settingsStore = settings,
@@ -373,6 +373,44 @@ class DatabaseFileTest {
         assertArrayEquals(before, path.readBytes())
         assertFalse(file.suspected)
         assertEquals(emptyList<Path>(), openFiles())
+    }
+
+    /** An update would write to it, and could fail halfway at each start or spoil what can still be read. */
+    @Test
+    fun aDamagedDatabaseIsNotUpdated() = runBlocking<Unit> {
+        val old = databaseAt(6) {
+            repeat(400) { execSQL("INSERT INTO notes (entryId, text, updatedAt) VALUES ('w$it', '${"note ".repeat(40)}', 1700)") }
+        }
+        old.copyTo(path)
+        val page = onFile { db -> db.prepare("SELECT rootpage FROM sqlite_master WHERE name = 'notes'").use { it.step(); it.getLong(0) } }
+        overwrite((page - 1) * 4096, 4096)
+        val before = path.readBytes()
+        repeat(2) { assertEquals(Opening.Damaged, open()) }
+        assertArrayEquals(before, path.readBytes())
+        assertTrue(file.suspected)
+    }
+
+    /** With sound pages, an index that doesn't fit is made again, and the update goes on. */
+    @Test
+    fun anUpdateMendsAnIndexFirst() = runBlocking<Unit> {
+        databaseAt(6) {
+            repeat(50) { execSQL("INSERT INTO reviews (entryId, direction, reviewedAt, rating, stateBefore, intervalMinutes, durationMs) VALUES ('w$it', 'Recognition', $it, 3, 'New', 1, 1)") }
+        }.copyTo(path)
+        val (sql, root) = onFile { db ->
+            db.prepare("SELECT sql, rootpage FROM sqlite_master WHERE name = 'index_reviews_entryId'").use { it.step(); it.getText(0) to it.getLong(1) }
+                .also { db.execSQL("PRAGMA writable_schema = ON"); db.execSQL("DELETE FROM sqlite_master WHERE name = 'index_reviews_entryId'") }
+        }
+        onFile { it.execSQL("UPDATE reviews SET entryId = 'moved' WHERE id = 7") }
+        onFile {
+            it.execSQL("PRAGMA writable_schema = ON")
+            it.execSQL("INSERT INTO sqlite_master (type, name, tbl_name, rootpage, sql) VALUES ('index', 'index_reviews_entryId', 'reviews', $root, '$sql')")
+        }
+        open().data.close()
+        assertFalse(file.suspected)
+        onFile { db ->
+            db.prepare("PRAGMA integrity_check").use { it.step(); assertEquals("ok", it.getText(0)) }
+            db.prepare("PRAGMA user_version").use { it.step(); assertEquals(OuiDatabase.VERSION, it.getInt(0)) }
+        }
     }
 
     /** A full disk is said to be full, and not to have a file that can't be moved. */

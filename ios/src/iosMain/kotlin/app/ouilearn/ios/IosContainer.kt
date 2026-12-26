@@ -23,6 +23,7 @@ import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.DatabaseFile
 import app.ouilearn.data.FileKeyValueStore
+import app.ouilearn.data.checkBeforeUpdate
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.OwnDriver
 import app.ouilearn.ui.platform.AppServices
@@ -130,7 +131,7 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
 
         private fun openData(settingsStore: DataStore<Preferences>, databaseFile: DatabaseFile) = AppData(
             database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>("$appFolder/${OuiDatabase.NAME}"))
-                .setDriver(OwnDriver(BundledSQLiteDriver(), databaseFile::suspect))
+                .setDriver(OwnDriver(BundledSQLiteDriver(), databaseFile::suspect, databaseFile::checkBeforeUpdate))
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .build(),
             settingsStore = settingsStore,

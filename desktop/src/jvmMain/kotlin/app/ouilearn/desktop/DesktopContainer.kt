@@ -22,6 +22,7 @@ import app.ouilearn.data.AppData
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.DatabaseFile
 import app.ouilearn.data.FileKeyValueStore
+import app.ouilearn.data.checkBeforeUpdate
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.OwnDriver
 import app.ouilearn.ui.platform.AppServices
@@ -88,7 +89,7 @@ class DesktopContainer private constructor(
         fun databaseFile(folder: File) = DatabaseFile(File(folder, OuiDatabase.NAME).absolutePath, folder.absolutePath)
 
         private fun openData(folder: File, versionName: String, settingsStore: DataStore<Preferences>, file: DatabaseFile = databaseFile(folder)): AppData {
-            val driver = OwnDriver(BundledSQLiteDriver(), file::suspect)
+            val driver = OwnDriver(BundledSQLiteDriver(), file::suspect, file::checkBeforeUpdate)
             return try {
                 AppData(
                     database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(File(folder, OuiDatabase.NAME).absolutePath))

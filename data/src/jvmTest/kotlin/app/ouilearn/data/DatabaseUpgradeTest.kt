@@ -12,7 +12,6 @@
 package app.ouilearn.data
 
 import androidx.room.Room
-import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.SQLiteDriver
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
@@ -22,16 +21,10 @@ import app.ouilearn.data.db.LessonRecordEntity
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReadingDoneEntity
-import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -42,9 +35,6 @@ import org.junit.Test
  * version.
  */
 class DatabaseUpgradeTest {
-    private val schemas = listOf(File("schemas"), File("data/schemas"))
-        .map { File(it, "app.ouilearn.data.db.OuiDatabase") }.first { it.isDirectory }
-
     @Test
     fun version4KeepsItsProgress() = runBlocking {
         val file = databaseAt(4) {
@@ -149,24 +139,4 @@ class DatabaseUpgradeTest {
             db.close()
         }
     }
-
-    /** A database as [version] of the schema left it, with what [fill] puts in. */
-    private fun databaseAt(version: Int, fill: SQLiteConnection.() -> Unit): File {
-        val file = File(tempDir(), OuiDatabase.NAME)
-        val schema = Json.parseToJsonElement(File(schemas, "$version.json").readText()).jsonObject.getValue("database").jsonObject
-        BundledSQLiteDriver().open(file.absolutePath).apply {
-            for (entity in schema.getValue("entities").jsonArray.map { it.jsonObject }) {
-                val table = entity.string("tableName")
-                execSQL(entity.string("createSql").replace("\${TABLE_NAME}", table))
-                entity["indices"]?.jsonArray?.forEach { execSQL(it.jsonObject.string("createSql").replace("\${TABLE_NAME}", table)) }
-            }
-            schema.getValue("setupQueries").jsonArray.forEach { execSQL(it.jsonPrimitive.content) }
-            fill()
-            execSQL("PRAGMA user_version = $version")
-            close()
-        }
-        return file
-    }
-
-    private fun JsonObject.string(key: String) = getValue(key).jsonPrimitive.content
 }

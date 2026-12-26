@@ -474,6 +474,7 @@ entry en-realite
 entry en-resume
 entry en-revanche
 entry en-somme
+entry en-tant-que
 entry en-tout-cas
 entry en-un-clin-d-oeil
 entry en-un-tour-de-main

@@ -2074,10 +2074,10 @@ lx-bis-adv	bis	adverbe	C2						again (a second time) | encore | (after a number)
 lx-bis-noun	bis	nom	C2	m					encore			
 lx-biscotte-noun	biscotte	nom	C2	f					rusk, crispbread toast | (informal) yellow card (in football)			
 lx-biscuit-noun	biscuit	nom	A2	m					biscuit (UK), cookie (US)			
-lx-bise-noun	bise	nom	B1	f					kiss (on the cheek) | north wind			
+lx-bise-noun	bise	nom	B1	f					kiss (on the cheek) | north wind	bisou (register: familier)		
 lx-bisexuel-adj	bisexuel	adjectif	C1		bisexuelle				bisexual			
 lx-bison-noun	bison	nom	C1	m					bison, buffalo			
-lx-bisou-noun	bisou	nom	A2	m		familier			kiss (friendly kiss) | lots of love	baiser		
+lx-bisou-noun	bisou	nom	A2	m		familier			kiss (friendly kiss) | lots of love	baiser | bise		
 lx-bisque-noun	bisque	nom	C2	f					bisque (shellfish soup)			
 lx-bistouri-noun	bistouri	nom	C1	m					scalpel, surgical knife	scalpel		
 lx-bistro-noun	bistro	nom	C2	m					bistro, café, bar	café | bistrot		
@@ -7469,7 +7469,7 @@ lx-exciter-verb	exciter	verbe	B1						to excite, to arouse | (s'exciter) to get 
 lx-exclamation-noun	exclamation	nom	C1	f					exclamation			
 lx-exclamer-verb	exclamer	verbe	C2						(s'exclamer) to exclaim			
 lx-exclu-adj	exclu	adjectif	C1		exclue				excluded | out of the question, ruled out		inclus	
-lx-exclu-noun	exclu	nom	C1	f		familier			(informal) exclusive, scoop (en exclu)	exclusivité		
+lx-exclu-noun	exclu	nom	C1	f		familier			(informal) exclusive, scoop (en exclu)	exclusivité | scoop		
 lx-exclure-verb	exclure	verbe	B1						to exclude | to leave out		inclure	
 lx-exclusif-adj	exclusif	adjectif	B2		exclusive				exclusive		inclusif	
 lx-exclusion-noun	exclusion	nom	C1	f					exclusion	expulsion	admission	
@@ -7749,7 +7749,7 @@ lx-farceur-noun	farceur	nom	C1	mf	farceuse				joker, prankster	plaisantin
 lx-farcir-verb	farcir	verbe	C1						to stuff (food) | (se farcir, informal) to get landed with, to have to put up with	se taper (register: familier) | se coltiner (region: fr; register: familier)		
 lx-fard-noun	fard	nom	C2	m					make-up (fard à paupières: eye shadow, fard à joues: blusher, sans fard: plainly) | (France, informal, piquer un fard) to go red	maquillage		
 lx-fardeau-noun	fardeau	nom	B2	m					burden, load			
-lx-farder-verb	farder	verbe	C2						to make up (the face), to put make-up on | to disguise, to dress up (the truth)	maquiller		
+lx-farder-verb	farder	verbe	C2						to make up (the face), to put make-up on | to disguise, to dress up (the truth)	maquiller | grimer		
 lx-farfadet-noun	farfadet	nom	C2	m					sprite, imp, goblin	lutin		
 lx-farfelu-adj	farfelu	adjectif	C1		farfelue	familier			eccentric, scatty | ridiculous, harebrained	loufoque (register: familier) | fantaisiste | extravagant		
 lx-farfouiller-verb	farfouiller	verbe	C2			familier			to rummage around	fouiller | fouiner (register: familier)		
@@ -7862,7 +7862,7 @@ lx-fermement-adv	fermement	adverbe	C1						firmly, strongly, tightly | hard
 lx-fermentation-noun	fermentation	nom	C2	f					fermentation			
 lx-fermente-adj	fermenté	adjectif	C2		fermentée				fermented			
 lx-fermenter-verb	fermenter	verbe	C2						to ferment			
-lx-fermer-verb	fermer	verbe	A1						to shut | to close | to do up (of clothing)		ouvrir	
+lx-fermer-verb	fermer	verbe	A1						to shut | to close | to turn off (a tap) | to do up (of clothing)		ouvrir	« Fermer la lumière » and « fermer la télé » are informal. The usual verb is « éteindre ».
 lx-fermete-noun	fermeté	nom	C2	f					firmness			
 lx-fermeture-noun	fermeture	nom	B1	f					closing, closure | (fermeture éclair) zip		ouverture	
 lx-fermier-adj	fermier	adjectif	B2		fermière				farm, free-range (of produce)			
@@ -9053,7 +9053,7 @@ lx-griller-verb	griller	verbe	B1						to grill | to toast
 lx-grillon-noun	grillon	nom	C1	m					cricket (insect)			
 lx-grimace-noun	grimace	nom	C1	f					grimace			
 lx-grimacer-verb	grimacer	verbe	C2						to grimace			
-lx-grimer-verb	grimer	verbe	C1						to make up (an actor) | (se grimer en) to make oneself up as	maquiller		
+lx-grimer-verb	grimer	verbe	C1						to make up (an actor) | (se grimer en) to make oneself up as	maquiller | farder		
 lx-grimoire-noun	grimoire	nom	C2	m					book of spells, grimoire | illegible scrawl			
 lx-grimpant-adj	grimpant	adjectif	C2		grimpante				climbing (plant)			
 lx-grimper-verb	grimper	verbe	B1						to climb, to climb up			
@@ -13251,7 +13251,7 @@ lx-ouvreur-noun	ouvreur	nom	C2	mf	ouvreuse				usher | opener
 lx-ouvrier-adj	ouvrier	adjectif	B2		ouvrière				workers', working class			
 lx-ouvrier-noun	ouvrier	nom	A2	m					worker, manual worker, labourer, workman	travailleur		
 lx-ouvriere-noun	ouvrière	nom	A2	f					worker (woman), factory worker | worker (bee or ant)			
-lx-ouvrir-verb	ouvrir	verbe	A1						to open | to begin, to initiate		fermer	
+lx-ouvrir-verb	ouvrir	verbe	A1						to open | to turn on (a tap) | to begin, to initiate		fermer	« Ouvrir la lumière » and « ouvrir la télé » are informal. The usual verb is « allumer ».
 lx-ouzo-noun	ouzo	nom	C2	m					ouzo			
 lx-ovaire-noun	ovaire	nom	C1	m					ovary			
 lx-ovale-adj	ovale	adjectif	A2						oval			
@@ -13371,7 +13371,7 @@ lx-panini-noun	panini	nom	C2	m					panini
 lx-panique-noun	panique	nom	B1	f					panic			
 lx-paniquer-verb	paniquer	verbe	A2						to panic			
 lx-panisse-noun	panisse	nom	C2	f					panisse (fried slice of chickpea-flour dough)			
-lx-panne-noun	panne	nom	A2	f					breakdown (of a car or machine) | (en panne) out of order, broken down			
+lx-panne-noun	panne	nom	A2	f					breakdown (of a car or machine) | power cut (UK), power outage (US) | (en panne) out of order, broken down			
 lx-panneau-noun	panneau	nom	B1	m					sign; signpost | panel			
 lx-panoplie-noun	panoplie	nom	C2	f					range, array (of tools, measures) | dressing-up outfit (for a child) | panoply	éventail		
 lx-panorama-noun	panorama	nom	C2	m					panorama	vue		
@@ -17090,7 +17090,7 @@ lx-serpilliere-noun	serpillière	nom	B2	f			fr		mop, floorcloth
 lx-serre-adj	serré	adjectif	B1		serrée				tight | close (game, result) | strong (coffee)		ample | large	
 lx-serre-noun	serre	nom	B2	f					greenhouse | talon, claw (of a bird of prey)			
 lx-serre-tete-noun	serre-tête	nom	C2	m					hairband, headband	bandeau		
-lx-serrer-verb	serrer	verbe	B1						to tighten (a screw, a knot) | to shake (hands) | to squeeze | (Québec, informal) to put away		desserrer	
+lx-serrer-verb	serrer	verbe	B1						to tighten (a screw, a knot) | to shake (hands) | to squeeze, to hug | (Québec, informal) to put away		desserrer	
 lx-serrure-noun	serrure	nom	B1	f					lock			
 lx-serrurier-noun	serrurier	nom	C1	mf	serrurière				locksmith			
 lx-sertir-verb	sertir	verbe	C2						to set (a stone) | to crimp			

@@ -18,6 +18,7 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import app.ouilearn.ui.platform.commandIsMeta
+import javax.swing.SwingUtilities
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -26,40 +27,39 @@ import kotlinx.coroutines.test.setMain
 import kotlin.coroutines.CoroutineContext
 
 /**
- * The main dispatcher of tests that run the whole app: everything runs where it is, as with
- * Dispatchers.Unconfined. That one throws when it is asked to dispatch.
+ * The main dispatcher of tests that run the whole app. A test has two threads that take turns: Swing's, which composes
+ * the pages, and its own, which waits meanwhile. On either of them everything runs where it is, as with
+ * Dispatchers.Unconfined, which throws when it is asked to dispatch. Work that comes from any other thread, such as the
+ * database's, goes to Swing's, as in the app. In the middle of a composition it would change a page that is only being
+ * made, which then never shows the change.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 internal object InPlace : CoroutineDispatcher() {
-    override fun isDispatchNeeded(context: CoroutineContext) = false
-    override fun dispatch(context: CoroutineContext, block: Runnable) = block.run()
+    @Volatile
+    private var test: Thread? = null
+
+    override fun isDispatchNeeded(context: CoroutineContext) = Thread.currentThread() !== test && !SwingUtilities.isEventDispatchThread()
+
+    override fun dispatch(context: CoroutineContext, block: Runnable) = SwingUtilities.invokeLater(block)
 
     private val set by lazy { Dispatchers.setMain(this) }
 
     /**
-     * Makes this the main dispatcher for the rest of the run. A page just left can still end its work after
-     * its test, and setting the main dispatcher while something uses it fails the test that sets it. So no
-     * test gives it back.
+     * Makes this the main dispatcher for the rest of the run, for a test on the thread that calls it. A page
+     * just left can still end its work after its test, and setting the main dispatcher while something uses it
+     * fails the test that sets it. So no test gives it back.
      */
-    fun useAsMain() = set
+    fun useAsMain() {
+        test = Thread.currentThread()
+        set
+    }
 }
 
-/**
- * Opens a saved note with [open] and gives its field, which has [text], and nothing else if [exact]. [InPlace] takes the note in on the
- * database's thread, now and then in the middle of a composition, and the field then stays empty and
- * read-only. The app reads and composes on one thread. Opened again after [leave], it is right.
- */
+/** The field of the note that is open, once it has [text], and nothing else if [exact]. */
 @OptIn(ExperimentalTestApi::class)
-internal fun DesktopComposeUiTest.openNote(text: String, exact: Boolean = false, leave: () -> Unit, open: () -> Unit): SemanticsNodeInteraction {
+internal fun DesktopComposeUiTest.noteWith(text: String, exact: Boolean = false): SemanticsNodeInteraction {
     val field = hasSetTextAction() and hasText(text, substring = !exact)
-    fun there() = onAllNodes(field).fetchSemanticsNodes().isNotEmpty()
-    open()
-    repeat(2) {
-        if (runCatching { waitUntil("the note", timeoutMillis = 10_000) { there() } }.isSuccess) return onNode(field)
-        leave()
-        open()
-    }
-    waitUntil("the note", timeoutMillis = 30_000) { there() }
+    waitUntil("the note", timeoutMillis = 30_000) { onAllNodes(field).fetchSemanticsNodes().isNotEmpty() }
     return onNode(field)
 }
 

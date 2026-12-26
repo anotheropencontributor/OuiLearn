@@ -92,10 +92,8 @@ class WordListPagesTest {
             click("Add 7 cards")
             waitFor("List added")
             assertEquals(mapOf("salle d’embarquement" to Gender.Feminine, "tapis volant" to Gender.Masculine, "zorglub" to Gender.Feminine), app.own.associate { it.term to it.gender })
-            // It opens as the note that keeps it, under a name of its own. The name is read from the data: InPlace now
-            // and then takes the note in while the page is composed, and its field stays empty (see openNote).
-            waitFor { !shows("Cards from a list") }
-            assertEquals("Word list", app.notes.single().title)
+            // It opens as the note that keeps it, under a name of its own.
+            waitFor("Word list")
             assertEquals(LIST.trim(), app.notes.single().text)
             // Two of its words looked up from there: a new card, which goes with the list, and one that stays.
             val zorglub = app.own.single { it.term == "zorglub" }.id

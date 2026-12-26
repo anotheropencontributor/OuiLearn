@@ -258,7 +258,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             // anywhere in a random order.
             val metShort = takesTurns && rows.size >= limit && rows.count { it.direction != Direction.Recognition } < turnsForMet(freshLeft)
             val met = if (metShort) read(sentences = false, directions - Direction.Recognition.name) else emptyList()
-            return (rows + words + unmet + met).filter { it.entryId !in easierIds && it.entryId !in busy }.distinctBy { it.entryId }
+            return (rows + words + unmet + met).filter { it.entryId !in busy }.distinctBy { it.entryId }
         }
         // The most frequent words are nearly all verbs and small words. A beginner's first forty have people,
         // food, and places among them, and then the words go on by frequency.
@@ -310,9 +310,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val sentenceIds = if (topic != null) emptySet() else
             waitingNew.filter { it.priority > 0 }.map { it.entryId }.distinct()
                 .chunked(QUERY_CHUNK).flatMap { db.entries().sentencesAmong(it) }.toSet()
-        val sentences = if (sentenceIds.isEmpty()) emptyList() else {
-            val ofToday = sentenceShare(introduced - easierBefore + freshLeft, today) - db.cards().introducedSentencesSince(dayStart, day.end(now))
-            waitingNew.filter { it.entryId in sentenceIds }.distinctBy { it.entryId }.take(ofToday.coerceIn(0, freshLeft))
+        val queued = waitingNew.filter { it.entryId in sentenceIds }.distinctBy { it.entryId }
+        val sentences = if (queued.isEmpty()) emptyList() else {
+            val ofToday = sentenceShare(introduced - easierBefore + freshLeft, today, directions.size) - db.cards().introducedSentencesSince(dayStart, day.end(now))
+            queued.take(ofToday.coerceIn(0, freshLeft))
         }
         val wordsLeft = freshLeft - sentences.size
         fun inTurns(cards: List<CardEntity>): List<CardEntity> {
@@ -340,17 +341,18 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val easierNow = easier.map { it.entryId }.toSet()
         val first = if (topic != null || wordsLeft - asked.size <= 0) emptyList() else {
             takeTurns(settings.firstTopics.filter { it in settings.topics }.sorted().map { inTurns(freshCards(it)) })
-                .filter { it.entryId !in askedIds }
+                .filter { it.entryId !in askedIds && it.entryId !in easierNow }
                 .distinctBy { it.entryId }
                 .take(wordsLeft - asked.size)
         }
-        val candidates = (asked + first + usual).distinctBy { it.entryId }
+        val candidates = (asked + first + usual).filter { it.entryId !in easierNow }.distinctBy { it.entryId }
         val starting = asked.filter { !takesTurns || it.direction == Direction.Recognition }.map { it.entryId }.toSet()
         val startedToday = if (askedIds.isEmpty()) emptySet() else db.cards().askedForAndStartedSince(dayStart, day.end(now)).toSet()
         val chosen = apart(candidates, met + easierNow, metLinks + links(easierNow), askedIds, starting, startedToday).take(wordsLeft)
         // Those that come back go between the others, so a learner who stops halfway meets new words too.
         val words = if (asked.any { it.direction != Direction.Recognition }) inTurns(chosen) else chosen
-        val fresh = interleave(words, sentences)
+        // With no words left, as with a level finished, the day is filled with the sentences that wait.
+        val fresh = interleave(words, sentences + queued.drop(sentences.size).take(wordsLeft - words.size))
 
         val within = (settings.dailyGoal.coerceAtLeast(1) - learning.size).coerceAtLeast(0).takeIf { due?.fewNew == true && mode == StudyMode.All }
         return Session(learning + AfterBreak.order(reviews, interleave(fresh, easier), within), easierNow, onBreak)
@@ -359,9 +361,14 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /**
      * How many of [cards] new ones on study day [today] are sentences: one in [SENTENCE_SHARE] at most. With
      * fewer cards than that, a sentence comes every few days, so someone who takes one a day gets words as well.
+     * Words not met yet open one day in as many as there are [directions]. With as many directions as the share,
+     * those would always be the days of a sentence, so it moves by a day each round.
      */
-    private fun sentenceShare(cards: Int, today: Long): Int =
-        if (cards >= SENTENCE_SHARE) cards / SENTENCE_SHARE else if (today % SENTENCE_SHARE < cards) 1 else 0
+    private fun sentenceShare(cards: Int, today: Long, directions: Int): Int {
+        if (cards >= SENTENCE_SHARE) return cards / SENTENCE_SHARE
+        val day = if (directions == SENTENCE_SHARE) today + today / SENTENCE_SHARE else today
+        return if (day % SENTENCE_SHARE < cards) 1 else 0
+    }
 
     /**
      * [cards] with two words for one thing on different days: « une fin de semaine » waits when « un

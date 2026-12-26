@@ -221,6 +221,48 @@ class StudyRepositoryTest {
         }
     }
 
+    /** With listening cards there are three directions, and a word not met yet has its turn every third day. So has a sentence. */
+    @Test
+    fun aSentenceNeverTakesEveryTurnOfTheNewWords() = runBlocking {
+        installFrequency(words("f", Level.A2, 100))
+        val sentences = (1..40).map {
+            Entry(id = "ls-$it", type = EntryType.Sentence, level = Level.A2, term = "Phrase $it.", en = listOf("Sentence $it."), tags = listOf("a2-time"), unlisted = true)
+        }
+        DeckInstaller(db).install(Deck(id = "sentences", version = 1, name = "Sentences", license = "CC BY-SA 4.0", entries = sentences))
+        repo.addLessonSentences(listOf("a2-time"))
+        repo.addListeningCards()
+        // Words met before, with their other directions still to come.
+        for (n in 1..40) startYesterday("f$n")
+
+        for (perDay in 1..2) {
+            val three = settings.copy(newPerDay = perDay, listeningCards = true)
+            val started = (1..18).flatMap { n ->
+                val now = noon + (18 * perDay + n) * day
+                val new = repo.buildQueue(three, now = now).filter { it.state == CardState.New }
+                db.cards().upsertAll(new.map { it.copy(state = CardState.Review, introducedAt = now, lastReview = now, due = now + 60 * day, reps = 1, stability = 60.0, difficulty = 5.0) })
+                new
+            }
+            val (asSentence, asWord) = started.partition { it.entryId.startsWith("ls-") }
+            assertEquals("$perDay a day", 6 * perDay, asSentence.size)
+            assertTrue("$perDay a day", asWord.count { it.direction == Direction.Recognition } >= 3)
+        }
+    }
+
+    /** The share is for the words' sake: once there are none, sentences fill the day that Today promises. */
+    @Test
+    fun sentencesFillADayThatHasNoWordsLeft() = runBlocking {
+        val sentences = (1..30).map {
+            Entry(id = "ls-$it", type = EntryType.Sentence, level = Level.A2, term = "Phrase $it.", en = listOf("Sentence $it."), tags = listOf("a2-time"), unlisted = true)
+        }
+        DeckInstaller(db).install(Deck(id = "sentences", version = 1, name = "Sentences", license = "CC BY-SA 4.0", entries = sentences))
+        repo.addLessonSentences(listOf("a2-time"))
+        val b2 = settings.copy(newPerDay = 9, levels = setOf(Level.B2), startLevel = Level.B2, mixEasierWords = false)
+        assertEquals(9, repo.buildQueue(b2, now = noon).size)
+        repo.prioritise("w1")
+        assertEquals(setOf("w1"), repo.buildQueue(b2, now = noon).map { it.entryId }.filter { it.startsWith("w") }.toSet())
+        assertEquals(9, repo.buildQueue(b2, now = noon).size)
+    }
+
     /** A session left halfway and opened again doesn't start the day's share of sentences once more. */
     @Test
     fun theShareOfSentencesIsTheDaysAndNotTheSessions() = runBlocking {

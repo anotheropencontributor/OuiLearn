@@ -355,8 +355,8 @@ Code: `ui/FormKeeper.kt`, `data/FormDrafts.kt`.
 A card, a text of the learner's own, a list of words, and the message of a routine stay as a draft until they are saved or used, on this device only. [DATA.md](DATA.md#drafts) says how they are kept.
 
 - `FormKeeper` is a page's draft. `rememberKeeping` hands it every change, and gives the page what to do as the learner leaves: nothing is asked, the draft stays, and a message says so with **Discard** and then **Undo**. A tab that takes the page's place does the same (`Leaving`).
-- The page opened again has the draft in its fields, and `DraftBar` at its top says so, with **Discard**. A page that the system closed and made again is as it was, without the bar.
-- Something still open when the app closed is on Today (`Step.ToDraft`), with **Continue** and **Discard**. What the learner left by themselves isn't. It waits on its page.
+- The page opened again has the draft in its fields, and `DraftBar` at its top says so, with **Discard**. If its card or text was saved with other changes since, the page shows what is saved and the bar has **Show** as well, after which anything typed there meanwhile stays as a draft of its own. A page that the system closed and made again is as it was, without the bar.
+- Something still open when the app closed is on Today (`Step.ToDraft`), with **Continue** and **Discard**, for two weeks after it was last changed. What the learner left by themselves isn't. It waits on its page.
 - What came from another app and was only looked at makes no draft, since it is still there. A list does, because its page is where the words are answered.
 - The editor of a routine needs none: it saves every change at once.
 

@@ -31,12 +31,16 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import app.ouilearn.core.notes.noteStart
 import app.ouilearn.data.FormDraft
 import app.ouilearn.data.FormDrafts
 import app.ouilearn.data.FormKind
@@ -80,6 +84,11 @@ data class Written(val name: String, val fields: Map<String, String>, val base: 
 class FormKeeper(private val forms: FormDrafts, kind: FormKind, of: String? = null, given: String? = null, id: String? = null) {
     private var page = forms.open(kind, of, given, id)
 
+    /** The draft the page opened with, which it shows or offers. */
+    internal val found: String? = page.found?.id
+    private var base: Map<String, String>? = null
+    private var olderGone: FormDraft? = null
+
     /** The system closed the app over the page, which is now made again. */
     val again = page.found?.let { it.id == id } == true
 
@@ -98,6 +107,7 @@ class FormKeeper(private val forms: FormDrafts, kind: FormKind, of: String? = nu
      * page changes, as it is saved now.
      */
     fun begin(base: Map<String, String>? = null): Map<String, String>? {
+        this.base = base
         val found = page.found ?: return null
         if (base != null && found.base != base) {
             page = page.setAside()
@@ -110,14 +120,16 @@ class FormKeeper(private val forms: FormDrafts, kind: FormKind, of: String? = nu
 
     /** Keeps what is [written], which is null when there is nothing to lose. */
     fun keep(written: Written?) {
-        if (written != null) return page.write(written.name, written.fields, written.base)
+        if (written != null) return page.write(noteStart(written.name, LONGEST_NAME), written.fields, written.base)
         page.drop()
         shown = null
     }
 
-    /** Takes what the [older] draft has for the page. */
+    /** Takes what the [older] draft has for the page. What was written there since stays as a draft of its own. */
     fun useOlder(): Map<String, String>? {
         val draft = older ?: return null
+        if (page.draft != null) page = page.setAside()
+        page.write(draft.name, draft.fields, base)
         forms.remove(draft)
         older = null
         shown = draft
@@ -127,6 +139,7 @@ class FormKeeper(private val forms: FormDrafts, kind: FormKind, of: String? = nu
     fun discardOlder(): FormDraft? = older?.also {
         forms.remove(it)
         older = null
+        olderGone = it
     }
 
     /** Throws the draft away. The page then empties its fields, or puts back what is saved. */
@@ -135,10 +148,15 @@ class FormKeeper(private val forms: FormDrafts, kind: FormKind, of: String? = nu
         shown = null
     }
 
-    /** Brings back a [draft] that was thrown away. Returns what to fill the page with, if it is still open and nothing was written on it since. */
+    /**
+     * Brings back a [draft] that was thrown away. Returns what to fill the page with, if it is still open and nothing
+     * was written on it since. Otherwise the draft waits for the next page, and not on Today: the learner was just here.
+     */
     fun putBack(draft: FormDraft): Map<String, String>? {
         if (!page.isOpen || page.draft != null || draft.id != page.id) {
-            forms.putBack(draft)
+            val waiting = draft.copy(left = true)
+            forms.putBack(waiting)
+            if (page.isOpen && draft === olderGone) older = waiting
             return null
         }
         shown = draft
@@ -147,9 +165,17 @@ class FormKeeper(private val forms: FormDrafts, kind: FormKind, of: String? = nu
 
     fun leave(): FormDraft? = page.leave()
 
+    /** Runs [save], which saves what is on the page. The draft goes with it, also when the page closed meanwhile. */
+    suspend fun <T> saving(save: suspend () -> T): T = page.saving(save)
+
     fun done() = page.done()
 
     fun close() = page.close()
+
+    private companion object {
+        /** Today shows the name in large letters. */
+        const val LONGEST_NAME = 60
+    }
 }
 
 /** Holds a page's [keeper] while the window is turned or resized, for a page whose fields are not in a view model of its own. */
@@ -159,7 +185,7 @@ class HeldKeeper(val keeper: FormKeeper) : ViewModel() {
 
 /** Says that [draft] stays, with **Discard** to throw it away. */
 fun OpenNotes.sayKept(forms: FormDrafts, draft: FormDraft) = say(
-    NoteMessage(Res.string.draft_kept, Res.string.action_discard) {
+    NoteMessage(Res.string.draft_kept, Res.string.action_discard, about = draft.id) {
         forms.remove(draft)
         sayDiscarded { forms.putBack(draft) }
     },
@@ -184,7 +210,7 @@ fun rememberKeeping(keeper: FormKeeper, ready: Boolean = true, written: () -> Wr
     }
     LaunchedEffect(keeper, ready) { if (ready) snapshotFlow { read() }.collect(keeper::keep) }
     // What was said about this draft would now throw away what is on the page.
-    LaunchedEffect(keeper) { open?.message?.value?.let { if (it.text == Res.string.draft_kept) open.said(it) } }
+    LaunchedEffect(keeper) { open?.message?.value?.let { if (it.about != null && it.about == keeper.found) open.said(it) } }
     // The system may close an app in the background without a word.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { scope.launch { forms.saveNow() } }
     val leaving = LocalLeaving.current
@@ -227,7 +253,8 @@ fun DraftBar(keeper: FormKeeper, modifier: Modifier = Modifier, reset: () -> Uni
             },
             modifier = Modifier.padding(start = Spacing.l, end = Spacing.s, top = Spacing.s, bottom = Spacing.s),
         ) {
-            Column {
+            // Said by a screen reader too, which may start in a field further down.
+            Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
                 Text(stringResource(Res.string.draft_title), style = MaterialTheme.typography.titleSmall)
                 Text(
                     stringResource(if (older != null) Res.string.draft_changed_line else Res.string.draft_line, day),

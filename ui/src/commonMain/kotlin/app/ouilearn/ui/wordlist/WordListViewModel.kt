@@ -47,7 +47,6 @@ import app.ouilearn.ui.res.list_file_large
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
@@ -117,7 +116,7 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
     fun fillIn(fields: Map<String, String>) {
         putBack(listOf(fields[LIST].orEmpty(), fields[NAME].orEmpty(), "false", fields[TURNED].orEmpty(), fields[COLUMNS].orEmpty()))
         answers.clear()
-        fields[ANSWERS]?.let { answerAgain(Json.decodeFromString<List<String>>(it)) }
+        fields[ANSWERS]?.let { saved -> runCatching { Json.decodeFromString<List<String>>(saved) }.getOrNull()?.let(::answerAgain) }
     }
 
     init {
@@ -248,9 +247,9 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
         viewModelScope.launch {
             try {
                 // It is saved whole also when the page closes meanwhile.
-                val added = withContext(NonCancellable) { data.deck.lists.add(plainLine(name).ifEmpty { title }, check.text.trim(), cards(check).all) }
-                keeper.done()
-                then(added)
+                val called = plainLine(name).ifEmpty { title }
+                val cards = cards(check).all
+                then(keeper.saving { data.deck.lists.add(called, check.text.trim(), cards) })
             } catch (e: Throwable) {
                 saving = false
                 throw e
@@ -267,8 +266,11 @@ class WordListViewModel(private val data: DataServices, received: String?, draft
     }
 
     internal fun restore(kept: List<String>) {
+        if (kept.size < 5) return
+        // The draft has the list and the answers, and not which of the two pages showed.
+        if (keeper.again) shown = kept[2].toBoolean()
         // The window was only turned, and all of it is still here.
-        if (kept.size < 5 || typed.isNotEmpty()) return
+        if (typed.isNotEmpty()) return
         putBack(kept)
         answerAgain(kept.drop(5))
     }

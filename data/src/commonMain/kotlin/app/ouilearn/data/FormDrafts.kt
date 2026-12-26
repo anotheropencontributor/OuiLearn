@@ -13,6 +13,9 @@ package app.ouilearn.data
 
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -21,6 +24,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -56,8 +61,14 @@ data class FormDraft(
  *
  * They are in no backup and no export: nothing here was saved by the learner, and what was is there.
  */
-class FormDrafts(private val prefs: KeyValueStore, scope: CoroutineScope, private val now: () -> Long = ::nowMillis) {
-    private data class Held(val drafts: List<FormDraft>, val pages: List<FormPage> = emptyList())
+class FormDrafts(
+    private val prefs: KeyValueStore,
+    scope: CoroutineScope,
+    private val retryMillis: Long = RETRY_MILLIS,
+    private val now: () -> Long = ::nowMillis,
+) {
+    /** [saving] has the IDs of the drafts that are being saved, which can take as long as the disk is full. */
+    private data class Held(val drafts: List<FormDraft>, val pages: List<FormPage> = emptyList(), val saving: Set<String> = emptySet())
 
     private val held = MutableStateFlow(Held(read()))
     private var stored = held.value.drafts
@@ -68,12 +79,14 @@ class FormDrafts(private val prefs: KeyValueStore, scope: CoroutineScope, privat
     val waiting: Flow<List<FormDraft>> = held.map { it.waiting }.distinctUntilChanged()
 
     private val Held.waiting: List<FormDraft>
-        get() = drafts.filter { draft -> pages.none { it.id == draft.id } }.sortedByDescending { it.changedAt }
+        get() = drafts.filter { draft -> draft.id !in saving && pages.none { it.id == draft.id } }.sortedByDescending { it.changedAt }
 
     init {
         scope.launch {
-            for (change in changes) {
-                saveNow()
+            while (true) {
+                // On a full disk there may be room later. Until then a kept draft could be lost, and one that went come back.
+                if (prefs.isStored) changes.receive() else withTimeoutOrNull(retryMillis) { changes.receive() }
+                val _ = saveNow()
                 delay(PAUSE_MILLIS)
             }
         }
@@ -83,14 +96,16 @@ class FormDrafts(private val prefs: KeyValueStore, scope: CoroutineScope, privat
      * A page of [kind] that opens, for the card or text [of], or with something [given] to a new one. It
      * goes on with the draft of the same, and an empty page with the newest there is, first of those the
      * app was closed over. A draft that another page shows stays there, unless the learner left that page and
-     * it is only still sliding away. [id] is that of a page the system closed and now makes again.
+     * it is only still sliding away. [id] is that of a page the system closed and now makes again. It has its
+     * own draft or none: another one would come in place of what was on it, or go with what it lacks.
      */
     fun open(kind: FormKind, of: String? = null, given: String? = null, id: String? = null): FormPage {
         val start = given?.takeIf { it.isNotBlank() }?.let(::shortened)
         while (true) {
             val before = held.value
-            val there = before.drafts.filter { draft -> draft.kind == kind && (draft.left || before.pages.none { it.id == draft.id }) }.sortedByDescending { it.changedAt }
-            val draft = there.firstOrNull { it.id == id } ?: when {
+            val there = before.drafts.filter { draft -> draft.kind == kind && draft.id !in before.saving && (draft.left || before.pages.none { it.id == draft.id }) }.sortedByDescending { it.changedAt }
+            val draft = when {
+                id != null -> there.firstOrNull { it.id == id }
                 of != null -> there.filter { it.of == of }.let { same -> same.firstOrNull { !it.left } ?: same.firstOrNull() }
                 start != null -> there.firstOrNull { it.of == null && it.given == start }
                 else -> there.filter { it.of == null }.let { new -> new.firstOrNull { !it.left } ?: new.firstOrNull() }
@@ -98,7 +113,7 @@ class FormDrafts(private val prefs: KeyValueStore, scope: CoroutineScope, privat
             val page = FormPage(this, draft?.id ?: newId(), kind, of ?: draft?.of, start ?: draft?.given, draft)
             // It is being written again, so an app closed from here on closes over it.
             val drafts = if (draft?.left == true) before.drafts.map { if (it.id == draft.id) it.copy(left = false) else it } else before.drafts
-            if (!held.compareAndSet(before, Held(drafts, before.pages.filter { it.id != page.id } + page))) continue
+            if (!held.compareAndSet(before, before.copy(drafts = drafts, pages = before.pages.filter { it.id != page.id } + page))) continue
             if (drafts != before.drafts) changes.trySend(Unit)
             return page
         }
@@ -116,18 +131,38 @@ class FormDrafts(private val prefs: KeyValueStore, scope: CoroutineScope, privat
         val before = all.drafts.firstOrNull { it.id == page.id }
         if (page !in all.pages || before?.fields == fields && before.base == base && before.name == name) return@change all
         val draft = FormDraft(page.id, page.kind, page.of, page.given, name, fields, base, now())
-        // The one that has waited longest makes room, and never one that a page shows.
+        // The one that has waited longest makes room, first of those the learner left, and never one that a page shows.
         val drafts = all.drafts.filter { it.id != page.id } + draft
-        val oldest = all.waiting.lastOrNull().takeIf { drafts.size > MOST }
+        val oldest = (all.waiting.lastOrNull { it.left } ?: all.waiting.lastOrNull()).takeIf { drafts.size > MOST }
         all.copy(drafts = drafts.filter { it.id != oldest?.id })
     }
 
-    internal fun leave(page: FormPage) = change { all -> if (page !in all.pages) all else all.copy(drafts = all.drafts.map { if (it.id == page.id) it.copy(left = true) else it }) }
+    /** One that is being saved isn't left: if that fails for good, as when the app closes meanwhile, Today has it. */
+    internal fun leave(page: FormPage) = change { all -> if (page !in all.pages || page.id in all.saving) all else all.copy(drafts = all.drafts.map { if (it.id == page.id) it.copy(left = true) else it }) }
 
     /** Takes [page] off the pages that are open, with its draft unless it is [kept]. */
     internal fun close(page: FormPage, kept: Boolean) = change { all ->
-        if (page !in all.pages) all else Held(if (kept) all.drafts else all.drafts.filter { it.id != page.id }, all.pages - page)
+        if (page !in all.pages) all else all.copy(drafts = if (kept) all.drafts else all.drafts.filter { it.id != page.id }, pages = all.pages - page)
     }
+
+    /**
+     * Runs [save] for what is on [page]. The draft stays in the file until that is done, and then goes,
+     * also when the page has closed by then. Nothing offers it meanwhile, or it could be saved twice.
+     */
+    internal suspend fun <T> saving(page: FormPage, save: suspend () -> T): T = withContext(NonCancellable + Dispatchers.IO) {
+        change { all -> if (page in all.pages) all.copy(saving = all.saving + page.id) else all }
+        try {
+            save().also {
+                change { all -> if (page.id in all.saving) Held(all.drafts.filter { it.id != page.id }, all.pages - page, all.saving - page.id) else all }
+                val _ = saveNow()
+            }
+        } catch (e: Throwable) {
+            change { all -> all.copy(saving = all.saving - page.id) }
+            throw e
+        }
+    }
+
+    internal fun isSaving(page: FormPage) = page.id in held.value.saving
 
     internal fun drop(page: FormPage) = change { all -> if (page !in all.pages) all else all.copy(drafts = all.drafts.filter { it.id != page.id }) }
 
@@ -155,6 +190,7 @@ class FormDrafts(private val prefs: KeyValueStore, scope: CoroutineScope, privat
             stored = emptyList()
             prefs.edit { clear() }
         }
+        changes.trySend(Unit)
     }
 
     /** Writes what isn't written yet. False if there are drafts that couldn't be, on a full disk say. */
@@ -187,6 +223,9 @@ class FormDrafts(private val prefs: KeyValueStore, scope: CoroutineScope, privat
 
         /** Between two writes, so that quick typing isn't a file for each letter. */
         const val PAUSE_MILLIS = 300L
+
+        /** Between two tries at a file that couldn't be written. */
+        const val RETRY_MILLIS = 15_000L
         private const val LONGEST_GIVEN = 200
         private val json = Json { ignoreUnknownKeys = true }
 
@@ -224,10 +263,13 @@ class FormPage internal constructor(
     /** The learner leaves the page. Returns the draft that stays, if there is one. */
     fun leave(): FormDraft? {
         drafts.leave(this)
-        return draft
+        return draft.takeUnless { drafts.isSaving(this) }
     }
 
-    /** What was written is saved, or handed to another page. Nothing written after this is kept. */
+    /** Runs [save], which saves what is on the page. The draft goes once that is done, and stays if it fails. */
+    suspend fun <T> saving(save: suspend () -> T): T = drafts.saving(this, save)
+
+    /** What was written is used, or handed to another page. Nothing written after this is kept. */
     fun done() = drafts.close(this, kept = false)
 
     /** The page is gone. Its draft stays. */

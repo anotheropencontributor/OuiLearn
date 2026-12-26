@@ -95,7 +95,7 @@ class AppContainer private constructor(
                 assets = AndroidAssets(context),
                 files = AndroidDocumentFiles(context.contentResolver),
                 versionName = versionName(context),
-                store = { name -> AndroidKeyValueStore(context, name) },
+                store = { name -> AndroidKeyValueStore(context, name, waits = name == AppData.FORM_DRAFTS) },
                 log = { message, error -> Log.e("OuiLearn", message, error) },
                 // An update from a version that kept progress in preferences files copies it into the database first.
                 beforeLoad = {

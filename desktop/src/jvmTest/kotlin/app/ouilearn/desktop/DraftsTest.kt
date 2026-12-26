@@ -27,6 +27,8 @@ import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.reading.OwnParagraph
 import app.ouilearn.core.reading.OwnText
+import app.ouilearn.data.FileKeyValueStore
+import app.ouilearn.data.FormKind
 import app.ouilearn.ui.Launch
 import java.io.File
 import java.nio.file.Files
@@ -80,6 +82,8 @@ class DraftsTest {
         }
         folders += newFolder().also { folder.copyRecursively(it, overwrite = true) }
     }
+
+    private val DesktopApp.drafts: List<String> get() = runBlocking { container.forms.waiting.first() }.map { it.name }
 
     private val DesktopApp.cards: List<Entry> get() = runBlocking { container.deck.own.all() }
 
@@ -224,6 +228,71 @@ class DraftsTest {
             click("Continue")
             waitFor("Voici la routine de la semaine")
             waitFor("Not saved yet")
+        }
+    }
+
+    @Test
+    fun whatWasWrittenBesideAnOlderDraftStays() {
+        run { app ->
+            runBlocking { app.container.deck.own.save(Entry(id = "custom-1", type = EntryType.Word, level = Level.A1, term = "zorglub", en = listOf("cat"))) }
+            app.container.forms.open(FormKind.Card, of = "custom-1").run {
+                write("zorglub", mapOf("term" to "zorglub", "english" to "tomcat", "level" to "A1"), base = mapOf("term" to "zorglub"))
+                close()
+            }
+            click("Continue")
+            waitFor("What is saved has changed since.")
+            click("Discard")
+            waitUntil("gone", 30_000) { !shows("What is saved has changed since.") }
+            click("Undo")
+            waitFor("What is saved has changed since.")
+            write("English", "kitten")
+            click("Show")
+            onNode(hasSetTextAction() and hasText("tomcat")).assertExists()
+            click("Save")
+            waitUntil("the card", 30_000) { app.cards.single().en == listOf("tomcat") }
+            waitUntil("the other draft", 30_000) { runBlocking { app.container.forms.waiting.first() }.singleOrNull()?.fields?.get("english") == "kitten" }
+        }
+    }
+
+    @Test
+    fun aLevelAloneMakesNoDraft() {
+        run { app ->
+            click("Add a card")
+            click("More details")
+            click("B2")
+            click("Cancel")
+            waitFor("Next for you")
+            assertFalse(shows("Draft kept"))
+            assertEquals(emptyList(), app.drafts)
+        }
+    }
+
+    /** The page for a list opens in the place of the form, and has nothing to do with its draft. */
+    @Test
+    fun theMessageStaysOverAnotherPage() {
+        run {
+            click("Add a card")
+            write("French", "chat")
+            click("Cancel")
+            waitFor("Draft kept")
+            click("Add a card")
+            waitUntil("nothing more to say", 30_000) { !shows("Draft kept") }
+            click("Make cards from a list")
+            waitFor("Your list")
+            waitFor("Draft kept")
+        }
+    }
+
+    @Test
+    fun todayOffersADraftForTwoWeeks() {
+        fun draft(name: String, daysAgo: Int) = """{"id":"$name","kind":"Card","name":"$name","fields":{"term":"$name"},"changedAt":${System.currentTimeMillis() - daysAgo * 86_400_000L}}"""
+        FileKeyValueStore(File(folders.last(), "form_drafts.json").path).edit { putString("drafts", "[${draft("vieux", 15)}]") }
+        run { app ->
+            waitFor("Study")
+            assertFalse(shows("You were writing this, and it isn’t saved yet."))
+            assertEquals(listOf("vieux"), app.drafts)
+            click("Add a card")
+            onNode(hasSetTextAction() and hasText("vieux")).assertExists()
         }
     }
 }

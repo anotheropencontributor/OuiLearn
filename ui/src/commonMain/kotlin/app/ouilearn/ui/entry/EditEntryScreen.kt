@@ -143,9 +143,7 @@ import app.ouilearn.ui.res.gender_masculine
 import app.ouilearn.ui.res.list_make
 import app.ouilearn.ui.res.list_make_line
 import app.ouilearn.ui.theme.Spacing
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -269,7 +267,11 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
     val valid = term.isNotBlank() && meanings.isNotEmpty()
     // A second tap while the first save is still running would add the same new card twice.
     var saving by remember { mutableStateOf(false) }
-    val leave = rememberKeeping(keeper, loaded) { fields().takeIf { it != saved }?.let { Written(term.trim().ifEmpty { english.trim() }, it, saved.takeIf { original != null }) } }
+    val leave = rememberKeeping(keeper, loaded) {
+        // On a new card, a level or a label alone is nothing to lose.
+        fields().takeIf { now -> if (original != null) now != saved else WRITTEN.any { now[it].orEmpty() != saved[it].orEmpty() } }
+            ?.let { Written(term.trim().ifEmpty { english.trim() }, it, saved.takeIf { original != null }) }
+    }
     SideEffect { draftId = keeper.id }
     val handleClose: () -> Unit = {
         leave()
@@ -312,10 +314,9 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                 }
                 // A new card goes to the front of the learner's next session, also when the
                 // page closes while it is being saved.
-                val savedId = withContext(NonCancellable) {
+                val savedId = keeper.saving {
                     container.deck.own.save(entry).also { if (original == null) container.study.prioritise(it) }
                 }
-                keeper.done()
                 // Still saving as far as the button goes: a tap while the page slides away would add the card again.
                 onDone(savedId)
             } catch (e: Throwable) {
@@ -512,6 +513,9 @@ private const val REGION = "region"
 private const val EXAMPLE = "example"
 private const val EXAMPLE_ENGLISH = "exampleEnglish"
 private const val NOTES = "notes"
+
+/** Those that are written, not picked. */
+private val WRITTEN = listOf(TERM, ENGLISH, EXAMPLE, EXAMPLE_ENGLISH, NOTES)
 
 /** Two parts of a form, side by side in [columns] or one under the other. */
 @Composable

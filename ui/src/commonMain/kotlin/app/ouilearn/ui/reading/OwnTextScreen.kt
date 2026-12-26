@@ -158,9 +158,7 @@ import app.ouilearn.ui.routine.Quiet
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import kotlin.math.roundToInt
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -230,7 +228,10 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
     val changed: Boolean by derivedStateOf { if (id == null) field.isNotBlank() || title.isNotBlank() else ready && text != before }
 
     /** What is written, for a draft; null while there is nothing to lose. */
-    val unsaved: Written? get() = if (!changed) null else Written(plainLine(title).ifEmpty { titleFound }.ifEmpty { noteFirstLine(this.field) }, fields(), before?.let(::fieldsOf))
+    val unsaved: Written? get() = if (!changed) null else Written(plainLine(title).ifEmpty { titleFound }.ifEmpty { noteFirstLine(this.field) }, fields(), base)
+
+    /** The fields of the text as it was before. A long one isn't written out again for each letter. */
+    private val base by derivedStateOf { before?.let(::fieldsOf) }
 
     private fun fields() = mapOf(FIELD to field, TITLE to title, TITLE_ENGLISH to titleEn, FROM to from, LEVEL to level?.name.orEmpty())
 
@@ -308,9 +309,7 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
         viewModelScope.launch {
             try {
                 // It is saved whole also when the page closes meanwhile.
-                val saved = withContext(NonCancellable) { if (old == null) data.texts.add(text) else data.texts.change(old, text, was) }
-                keeper.done()
-                then(saved)
+                then(keeper.saving { if (old == null) data.texts.add(text) else data.texts.change(old, text, was) })
             } catch (e: Throwable) {
                 saving = false
                 throw e
@@ -322,8 +321,14 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
     internal fun kept(): List<String> = if (field.length > SAVED) emptyList() else listOf(field, title, titleEn, from, level?.name.orEmpty(), shown.toString(), leftOut.toString())
 
     internal fun restore(kept: List<String>) {
+        if (kept.size < 7) return
+        // The draft has what was written, and not which of the two pages showed.
+        if (keeper.again) {
+            shown = kept[5].toBoolean()
+            leftOut = kept[6].toBoolean()
+        }
         // The window was only turned, and all of it is still here.
-        if (kept.size < 7 || field.isNotEmpty()) return
+        if (field.isNotEmpty()) return
         field = kept[0]
         title = kept[1]
         titleEn = kept[2]

@@ -118,6 +118,9 @@ private const val FIRST_DAYS = 6
 /** Finished lessons, texts, and rounds of practice after which the page for the first days has done its work. */
 private const val FIRST_DAYS_DONE = 10
 
+/** How long Today offers a draft: two weeks, as it does an unfinished text. It then waits on its page. */
+private const val OFFERED_MILLIS = 14 * 24 * 60 * 60 * 1000L
+
 /** Whether the learner still sees the page for the first days: up to study day six, unless they have found their way already. */
 internal fun inFirstDays(settings: Settings, studiedBefore: Int, practised: Int): Boolean =
     settings.firstDays && studiedBefore < FIRST_DAYS && practised < FIRST_DAYS_DONE
@@ -208,7 +211,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             StepsUi(
                 it, finished, texts, own, totals, positions, unfinished,
                 left?.id, textIsLater = left != null && textDay != null && textDay > left.day,
-                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known, drafts.firstOrNull { draft -> !draft.left },
+                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known, drafts.firstOrNull { draft -> !draft.left && nowMillis() - draft.changedAt < OFFERED_MILLIS },
             )
         }
     }.shared()

@@ -13,10 +13,12 @@ package app.ouilearn.data
 
 import java.io.File
 import java.nio.file.Files
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -32,7 +34,7 @@ class FormDraftsTest {
     private val scope = CoroutineScope(Dispatchers.Default)
     private var time = 1L
 
-    private fun drafts() = FormDrafts(FileKeyValueStore(file.path), scope) { time++ }
+    private fun drafts() = FormDrafts(FileKeyValueStore(file.path), scope, retryMillis = 50) { time++ }
 
     private fun FormDrafts.waitingNow() = runBlocking { waiting.first() }
 
@@ -155,6 +157,72 @@ class FormDraftsTest {
         assertEquals("old", drafts().open(FormKind.Card, id = old.id).found?.name)
     }
 
+    /** Another draft would be thrown away by a page that was empty, or take the place of what was on it. */
+    @Test
+    fun anEmptyPageMadeAgainTakesNoOtherDraft() {
+        val first = drafts()
+        first.open(FormKind.Card).run { write("chat", fields("chat")); leave() }
+        val empty = first.open(FormKind.Card)
+        empty.drop()
+        first.open(FormKind.Card).run { write("chien", fields("chien")); leave(); close() }
+        first.saveNow()
+
+        val again = drafts()
+        val page = again.open(FormKind.Card, id = empty.id)
+        assertNull(page.found)
+        page.drop()
+        page.close()
+        assertEquals(listOf("chien"), again.waitingNow().map { it.name })
+    }
+
+    /** On a full disk a save waits, and the learner can close the page meanwhile. */
+    @Test
+    fun aDraftThatIsBeingSavedIsntOfferedAndGoesOnceItIsSaved() = runBlocking {
+        val drafts = drafts()
+        val page = drafts.open(FormKind.Card)
+        page.write("chat", fields("chat"))
+        assertTrue(drafts.saveNow())
+        val room = CompletableDeferred<Unit>()
+        val begun = CompletableDeferred<Unit>()
+        val saving = scope.launch {
+            page.saving {
+                begun.complete(Unit)
+                room.await()
+            }
+        }
+        begun.await()
+        assertNull(page.leave())
+        page.close()
+        assertEquals(emptyList<FormDraft>(), drafts.waiting.first())
+        assertNull(drafts.open(FormKind.Card).found)
+        // Closed now, the app has the draft again, since nothing was saved.
+        assertTrue(drafts.saveNow())
+        assertFalse(drafts().waiting.first().single().left)
+        room.complete(Unit)
+        saving.join()
+        // Written by then, without the pause between two letters.
+        assertEquals(emptyList<FormDraft>(), drafts().waiting.first())
+    }
+
+    @Test
+    fun aDraftStaysWhenItsSaveFails() = runBlocking {
+        val drafts = drafts()
+        val page = drafts.open(FormKind.Card)
+        page.write("chat", fields("chat"))
+        assertTrue(runCatching { page.saving { error("no") } }.isFailure)
+        assertEquals("chat", page.leave()?.name)
+        page.close()
+        assertEquals("chat", drafts.waiting.first().single().name)
+    }
+
+    @Test
+    fun whatTheLearnerLeftMakesRoomFirst() {
+        val drafts = drafts()
+        drafts.open(FormKind.Card, given = "cut").run { write("cut", fields("cut")); close() }
+        for (i in 1..FormDrafts.MOST) drafts.open(FormKind.Card, given = "$i").run { write("$i", fields("$i")); leave(); close() }
+        assertEquals((FormDrafts.MOST downTo 2).map { "$it" } + "cut", drafts.waitingNow().map { it.name })
+    }
+
     @Test
     fun whatIsPutBackTakesNothingsPlace() {
         val drafts = drafts()
@@ -234,6 +302,22 @@ class FormDraftsTest {
         assertFalse(drafts.saveNow())
         file.deleteRecursively()
         assertTrue(drafts.saveNow())
+        assertEquals("chat", drafts().waitingNow().single().name)
+    }
+
+    /** Nobody types any more by the time there is room, and a draft that is still in the file would come back. */
+    @Test
+    fun triesAgainWhenTheDiskWasFull() {
+        val drafts = drafts()
+        file.mkdirs()
+        File(file, "x").writeText("")
+        drafts.open(FormKind.Card).write("chat", fields("chat"))
+        assertFalse(drafts.saveNow())
+        // The change itself has been seen to by then.
+        Thread.sleep(500)
+        file.deleteRecursively()
+        val until = System.currentTimeMillis() + 10_000
+        while (System.currentTimeMillis() < until && !file.isFile) Thread.sleep(20)
         assertEquals("chat", drafts().waitingNow().single().name)
     }
 }

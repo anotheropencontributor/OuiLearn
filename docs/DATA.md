@@ -56,7 +56,7 @@ The tests that enforce this are listed at the end of the page.
 | The date and time of the last reminder it dealt with (`last`, from 2.1.0) | `reminders.xml` (SharedPreferences) | No | No |
 | Whether Android has asked to allow notifications (`asked`, from 2.1.0) | `notifications.xml` (SharedPreferences) | No | No |
 | The words looked up lately, the last one first (`words`, from 2.1.0: a JSON list, each with its `kind`, `Card`, `Grammar`, or `Glossary`, its `word`, a card's id or the term, a glossary word's `gloss`, and `at`, when it was opened, in milliseconds). How long they stay is the setting `look_ups_kept` (`None`, `Week`, or `UntilCleared`) | `looked_up.xml` (SharedPreferences) | No | No |
-| What is written on a page and not saved yet, from 2.2.0 (`drafts`: a JSON list of up to 20, each with its `id`, its `kind`, `Card`, `Text`, `List`, or `Routine`, `of`, the ID of the card or text it changes, `given`, what the page opened with, its `name`, the page's `fields`, `base`, those of the saved card or text it grew from, `changedAt`, in milliseconds, and `left`, whether the learner left the page) | `form_drafts.xml` (SharedPreferences) | No | No |
+| What is written on a page and not saved yet, from 2.1.0 (`drafts`: a JSON list of up to 20, each with its `id`, its `kind`, `Card`, `Text`, `List`, or `Routine`, `of`, the ID of the card or text it changes, `given`, what the page opened with, its `name`, the page's `fields`, `base`, those of the saved card or text it grew from, `changedAt`, in milliseconds, and `left`, whether the learner left the page) | `form_drafts.xml` (SharedPreferences) | No | No |
 | Interface language | Android's own setting from Android 13, `app_language.xml` before | No | No |
 
 ### Earlier versions of the database
@@ -165,7 +165,7 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 | --- | --- |
 | The database, with the same tables and migrations as on Android | `ouilearn.db` |
 | Settings | `settings.preferences_pb`, the same DataStore file as on Android |
-| Sorting history, the lesson opened last with what was picked on Today instead and how many words of each text a beginner knows (from 2.1.0), the choices in Conjugation, Le or la, and the phrase trainers, places in texts, what was shared before setup, what has been said once, the words looked up, and the drafts (from 2.2.0) | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `phrase_practice.json`, `reading_positions.json`, `waiting_texts.json`, `told.json`, `looked_up.json`, `form_drafts.json`, with the same keys as the Android preferences files |
+| Sorting history, the lesson opened last with what was picked on Today instead and how many words of each text a beginner knows (from 2.1.0), the choices in Conjugation, Le or la, and the phrase trainers, places in texts, what was shared before setup, what has been said once, the words looked up, and the drafts (from 2.1.0) | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `phrase_practice.json`, `reading_positions.json`, `waiting_texts.json`, `told.json`, `looked_up.json`, `form_drafts.json`, with the same keys as the Android preferences files |
 | Interface language (`tag`, empty for the system's), English spelling (`english`) and whether it has been set up (`set_up`) | `app_language.json` |
 | Window size and place (`window_x`, `window_y`, `window_width`, `window_height`, `window_maximized`), the tray icon (`tray`, on when unset), whether closing the window keeps the app in the tray (`close_to_tray`) and whether the tray notice has been shown (`told_about_tray`) | `desktop.json` |
 | Microsoft Store copy only: whether the one-time offer of daily backups was answered (`answered`); a reset removes it | `backup_offer.json` |
@@ -278,10 +278,11 @@ The ID of a kept sentence or verb is made from its page and the French (`keptNot
 A card, a text, a list, or a routine's message is saved with a button, so until then it is a draft (`FormDrafts`). It is in a small file and not in the database, where a half-written card would be among the learner's cards.
 
 - The first change is written at once and the next ones after 0.3 seconds. They are also written when the app goes to the background and when it closes.
-- A page opened again goes on with its draft: the one for the same card or text, for the same word or message it opens with, or else the newest. A draft is on one page at a time.
+- A page opened again goes on with its draft: the one for the same card or text, for the same word or message it opens with, or else the newest. A draft is on one page at a time. A page that the system closed and makes again takes its own draft or none.
 - A draft of a card or text that was saved with other changes since doesn't fill the page. The page shows what is saved, and offers the draft.
-- It goes once it is saved or thrown away, and with a reset. One the learner left goes at the next start if its card or text was deleted. The oldest makes room for a 21st.
-- `FormDrafts.saveNow` says whether they could be written (`KeyValueStore.isStored`), which the desktop asks before it closes.
+- While its card, text, or list is being saved, which on a full disk waits for room, the draft stays in the file and nothing offers it, or the same card could be added twice (`FormDrafts.saving`). It goes once that is done, even if the page has closed by then. If the app closes first, Today offers it at the next start.
+- It also goes when it is thrown away, and with a reset. One the learner left goes at the next start if its card or text was deleted. The oldest makes room for a 21st, first of those the learner left.
+- `FormDrafts.saveNow` says whether they could be written (`KeyValueStore.isStored`), which the desktop asks before it closes. What couldn't be written, on a full disk say, is tried again every 15 seconds. On Android this file is written with `commit`, since `apply` doesn't tell (`AndroidKeyValueStore.waits`).
 
 ### Two texts of one note
 
@@ -533,8 +534,10 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `PausedCardsTest` (data) | Today asks once about started cards that an update paused, never about those the learner paused, and keeping them leaves their schedule as it was |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `NoteMergeTest` (core) | Every row of the table for notes, and three devices that write and restore in any order: none loses a text, and none has one twice |
-| `FormDraftsTest` (data) | A draft is there after the app was killed, each page finds its own, nothing is left of what was saved or thrown away, and a reset takes them all |
+| `FormDraftsTest` (data) | A draft is there after the app was killed, each page finds its own, nothing is left of what was saved or thrown away, one that is being saved isn't offered, and a reset takes them all |
 | `DraftsTest` (desktop) | The app closes over a card, a text, a list, and a routine, and starts again on the same files. A card that was saved otherwise since isn't overwritten |
+| `DraftAgainTest` (Android) | A card, a checked list, and a text from another app are as they were after Android closed the app in the background, and an empty page leaves other drafts alone |
+| `AndroidKeyValueStoreTest` (Android) | The file of the drafts says when it couldn't be written, and is written once it can be |
 | `NoteDraftsTest` (data) | What is typed while a save fails, or just before the note closes, is saved, and two editors of one note agree |
 | `MyNotesTest` (desktop) | A note written beside a lesson, on a word, or just before the app closes is there again, and Undo brings back one that was emptied |
 | `NotesTest` (data) | Free notes and notes on words are saved, deleted, and put back, and the notes of a backup are taken and taken back |

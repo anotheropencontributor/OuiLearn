@@ -340,6 +340,8 @@ class AppData(
                 log("Could not copy the log into the database file", e)
             }
         }
+        // A card or text that waited for room may just have been saved, and its draft is no longer one.
+        val _ = forms.saveNow()
     }
 
     companion object {

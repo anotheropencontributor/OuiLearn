@@ -88,6 +88,10 @@ class FamiliesTest {
             assertTrue(shows("Compare things"))
             click("Constructions: Comparing")
             waitFor("Family: Comparing")
+            // Back goes to the card the family was opened from.
+            click("Back")
+            waitFor("Constructions: Comparing")
+            assertTrue(shows("Compare things"))
         }
     }
 

@@ -653,6 +653,8 @@ internal class Expressions(private val words: WordIndex) {
             "on y va !" -> next == null && (before == null || before in BEFORE_LETS_GO)
             // « Ça suffit ! », « ça suffit comme ça », but « ça suffit pour deux ».
             "ça suffit !" -> next == null || next == "comme" || next == "maintenant"
+            // « On peut voir la carte ? » asks for the menu, but « la carte postale » and « la carte de crédit » are cards of their own.
+            "la carte / le menu" -> last.text != "carte" || next !in OTHER_CARDS
             // « Bonne journée ! », « je vous souhaite une bonne journée », « passez une bonne soirée ! », but « ce fut une bonne journée ».
             // « J'ai bon appétit » says one is hungry.
             in GREETINGS -> before !in AVOIR_AUX && before !in DETERMINERS || (maxOf(0, i - WISH_REACH) until i).any { "souhaiter" in words.verbLemmas(tokens[it].text, includeSelf = true) } ||
@@ -1033,7 +1035,9 @@ internal class Expressions(private val words: WordIndex) {
             "casser les pieds à qqn", "d'ailleurs",
             "où est… ? / où sont… ?", "même si", "ainsi que", "plutôt que (de)", "trop bien", "vu que", "attention à",
             "tout le temps", "on y va !", "ça suffit !", "pleuvoir", "plaire",
+            "la carte / le menu",
         ) + GREETINGS
+        private val OTHER_CARDS = setOf("bancaire", "bleue", "grise", "postale", "soleil", "vitale", "de", "d")
         /** Expressions that are something else after these words: « ce qui se passe d'étrange » is not « to do without ». */
         private val NOT_AFTER = mapOf(
             // « Rien de nouveau », « quoi de nouveau ? »: new.

@@ -1884,6 +1884,22 @@ class WordMarkerTest {
     }
 
     @Test
+    fun theMenuLeavesOtherCardsToTheirOwnPage() {
+        val marker = bundledMarker(topics = true)
+        fun opened(text: String, form: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == form }?.word?.id
+
+        assertEquals("tp-carte-d-identite", opened("La carte d'identité est là.", "carte d'identité"))
+        assertEquals("tp-carte-postale", opened("J'ai reçu la carte postale.", "carte postale"))
+        assertEquals("tp-carte-de-credit", opened("Où est la carte de crédit ?", "carte de crédit"))
+        assertEquals("tp-carte-bancaire", opened("La carte bancaire ne marche pas.", "carte bancaire"))
+        assertEquals("fr-carte-bleue", opened("Je paie avec la carte bleue.", "carte bleue"))
+        assertEquals("tp-carte-vitale", opened("N'oublie pas la carte Vitale.", "carte Vitale"))
+        assertEquals("tp-carte-menu", opened("On peut voir la carte ?", "la carte"))
+        assertEquals("tp-carte-menu", opened("On peut voir la carte du restaurant ?", "la carte"))
+        assertEquals("tp-carte-menu", opened("Je regarde le menu de la semaine.", "le menu"))
+    }
+
+    @Test
     fun everySeveralWordNounOpensFromItsPluralInItsNote() {
         val marker = bundledMarker(topics = true)
         val plural = Regex("Plural: des ([^.,]+)[.,]")

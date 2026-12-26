@@ -195,6 +195,7 @@ class StudyViewModel(
             admit(first)
             if (startWithMore && !cards.hasReady(nowMillis())) admit(nextBatch())
             showNext()
+            if (settings.answerMode == AnswerMode.Type) deck.answers.prepare()
         }
         viewModelScope.launch {
             settingsRepo.settings.collect { s -> _state.update { it.copy(settings = s) } }
@@ -288,7 +289,10 @@ class StudyViewModel(
     fun setTyping(on: Boolean) {
         val mode = if (on) AnswerMode.Type else AnswerMode.Flip
         _state.update { it.copy(settings = it.settings.copy(answerMode = mode), typed = "") }
-        viewModelScope.launch { settingsRepo.update { it.copy(answerMode = mode) } }
+        viewModelScope.launch {
+            settingsRepo.update { it.copy(answerMode = mode) }
+            if (on) deck.answers.prepare()
+        }
     }
 
     /** Folds the overview beside the card down to the day's goal or opens it again, for this session and the next. */
@@ -322,11 +326,14 @@ class StudyViewModel(
                 // Dictation asks for the article only when it was heard.
                 requireArticle = s.settings.genderWhenTyping && (card.direction != Direction.Listening || s.settings.showArticles),
                 formsOf = deck.answers.readingsOf(s.typed),
+                isEnglishWord = if (card.direction == Direction.Recognition) deck.answers.isEnglishWord() else { _ -> false },
+                genderOf = if (card.direction == Direction.Production) deck.answers.gendersIn(s.typed) else { _ -> null },
             )
             val result = when (card.direction) {
-                Direction.Production -> checker.checkFrench(
-                    s.typed, entry, s.settings.region, deck.answers.sameMeaning(entry), deck.answers.mixedUp(entry),
-                )
+                Direction.Production -> {
+                    val same = deck.answers.sameMeaning(entry, s.typed)
+                    checker.checkFrench(s.typed, entry, s.settings.region, same, deck.answers.mixedUp(entry, s.typed, same))
+                }
                 // Typing a listening card is dictation: what was heard, not another word that means the
                 // same. A word that sounds the same was heard right.
                 Direction.Listening -> checker.checkHeard(

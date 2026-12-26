@@ -84,7 +84,7 @@ class ListMatcherTest {
 
     @Test
     fun anotherMeaningIsPointedOut() {
-        assertTrue(assertIs<ListMatch.One>(match("un guichet = ticket window")).differs)
+        assertTrue(assertIs<ListMatch.One>(match("un guichet = peephole")).differs)
         assertTrue(assertIs<ListMatch.One>(match("une valise = potato")).differs)
         assertFalse(assertIs<ListMatch.One>(match("une valise = suitcase, bag")).differs)
     }

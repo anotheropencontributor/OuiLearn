@@ -626,6 +626,8 @@ lx-bifteck-noun	steak
 lx-bifurcation-noun	embranchement	
 lx-bilateral-adj		unilatéral
 lx-binz-noun	bazar	
+lx-bise-noun	bisou	
+lx-bisou-noun	bise	
 lx-bistouri-noun	scalpel	
 lx-bistro-noun	café | bistrot	
 lx-bistrot-noun	bistro	
@@ -2143,7 +2145,7 @@ lx-excitant-adj		ennuyeux
 lx-excite-adj		calme
 lx-exciter-verb		calmer
 lx-exclu-adj		inclus
-lx-exclu-noun	exclusivité	
+lx-exclu-noun	exclusivité | scoop	
 lx-exclusion-noun	expulsion	admission
 lx-exclusivement-adv	uniquement	
 lx-execrable-adj	abominable | épouvantable	excellent
@@ -2234,7 +2236,7 @@ lx-fantasque-adj	capricieux
 lx-fantastique-adj	formidable	
 lx-farceur-noun	plaisantin	
 lx-fard-noun	maquillage	
-lx-farder-verb	maquiller	
+lx-farder-verb	maquiller | grimer	
 lx-farfouiller-verb	fouiller | fouiner	
 lx-fascinant-adj	captivant | passionnant	
 lx-faste-noun	splendeur	simplicité
@@ -2577,7 +2579,7 @@ lx-gresiller-verb	crépiter
 lx-gribouillage-noun	gribouillis	
 lx-gribouillis-noun	gribouillage	
 lx-griffure-noun	égratignure	
-lx-grimer-verb	maquiller	
+lx-grimer-verb	maquiller | farder	
 lx-grincheux-adj	grognon	
 lx-griser-verb	enivrer	dégriser
 lx-grogne-noun	mécontentement	

@@ -8054,6 +8054,9 @@
    ],
    "synonyms": [
     {
+     "term": "je suis désolé(e) pour vous"
+    },
+    {
      "term": "ça me fait de la peine pour toi"
     },
     {
@@ -8594,6 +8597,9 @@
    ],
    "synonyms": [
     {
+     "term": "tu n'as pas tort, mais…"
+    },
+    {
      "term": "c'est vrai, mais…"
     },
     {
@@ -8928,6 +8934,9 @@
    ],
    "synonyms": [
     {
+     "term": "ne vous en faites pas"
+    },
+    {
      "term": "t'inquiète",
      "register": "familier",
      "region": "fr"
@@ -9014,6 +9023,9 @@
    ],
    "synonyms": [
     {
+     "term": "vous devriez + infinitif"
+    },
+    {
      "term": "à ta place, je…"
     },
     {
@@ -9059,6 +9071,9 @@
    ],
    "synonyms": [
     {
+     "term": "à votre place, je + conditionnel"
+    },
+    {
      "term": "si j'étais toi, je…"
     },
     {
@@ -9095,6 +9110,9 @@
    ],
    "synonyms": [
     {
+     "term": "vous auriez pu + infinitif"
+    },
+    {
      "term": "tu aurais dû + infinitif",
      "note": "You should have: only for a reproach."
     }
@@ -9124,6 +9142,9 @@
     }
    ],
    "synonyms": [
+    {
+     "term": "je te tiendrai au courant"
+    },
     {
      "term": "je ne manquerai pas de vous informer",
      "register": "soutenu"
@@ -11493,7 +11514,8 @@
      "fr": "La remise des médailles suit un cérémonial très précis.",
      "en": "The medal presentation follows a very precise ritual."
     }
-   ]
+   ],
+   "notes": "Plural: des cérémonials."
   },
   {
    "id": "qc-bleuet",
@@ -28982,6 +29004,11 @@
      "en": "It's up to you to decide, not me."
     }
    ],
+   "synonyms": [
+    {
+     "term": "c'est à vous de + infinitif"
+    }
+   ],
    "notes": "Any person can follow à: c'est à moi de, c'est à Paul de. C'est à toi alone also says who owns something: it's yours.",
    "tags": [
     "must and should"
@@ -29008,6 +29035,9 @@
     }
    ],
    "synonyms": [
+    {
+     "term": "vous feriez mieux de + infinitif"
+    },
     {
      "term": "tu devrais + infinitif"
     },
@@ -30563,7 +30593,7 @@
      "en": "They had everything they needed to be happy."
     }
    ],
-   "notes": "Often followed by a « but »: il avait tout pour gagner, et il a perdu.",
+   "notes": "Often followed by mais: il avait tout pour gagner, mais il a perdu.",
    "tags": [
     "can and may"
    ]
@@ -31545,7 +31575,7 @@
     },
     {
      "fr": "Elle est en retard, mais de là à s'inquiéter !",
-     "en": "She's late, but there's no need to go as far as worrying!"
+     "en": "She's late, but that's no reason to worry!"
     }
    ],
    "notes": "The sentence is often left unfinished, or ends with il y a un pas: de là à le croire, il y a un pas.",

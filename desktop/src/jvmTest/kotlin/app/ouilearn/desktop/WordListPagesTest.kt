@@ -227,7 +227,7 @@ class WordListPagesTest {
             un billet = ticket
             un quai = platform
             frais
-            un guichet = ticket window
+            un guichet = peephole
             une salle d’embarquement = departure lounge
             zorglub = thing
             un tapis volant

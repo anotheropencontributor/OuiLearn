@@ -12,9 +12,12 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.answer.EnglishMeaning
 import app.ouilearn.core.answer.WordKind
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.Inflection
@@ -35,7 +38,7 @@ data class TypedWord(val term: String, val meanings: List<String>, val differenc
 
 /** What a learner's typed answer can be, besides the card's own word: another word with its meaning, a form, or a word like it. */
 class AnswerWords internal constructor(private val db: OuiDatabase, private val content: ContentRepository, kept: KeptLists) {
-    private val meanings = kept.list<Map<String, List<Meaning>>>()
+    private val meanings = kept.list<Index>()
     private val oppositeOf = kept.list<Map<String, Set<String>>>()
 
     /**
@@ -44,45 +47,105 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
      * word has to be of the same kind: « boire », to drink, is not another way to say « boisson »,
      * a drink. The learner's own cards say too little about their kind, so they match any. An
      * opposite is never one, whichever of the two cards lists it: « ci » and « là » are both "here".
+     *
+     * With the answer [typed], its own cards are read too: a word whose later meaning is this entry's
+     * first, and one whose card lists this entry as a synonym, as « labo » does « laboratoire ».
      */
-    suspend fun sameMeaning(entry: Entry): List<String> {
-        val index = meanings.get(context = Dispatchers.IO) {
-            db.entries().glosses().groupBy({ meaningKey(it.gloss) }) {
-                Meaning(it.term, if (it.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(it.gloss, noun = it.gender != null))
+    suspend fun sameMeaning(entry: Entry, typed: String = ""): List<String> {
+        val index = index()
+        val kind = kindOf(entry)
+        val opposites = namedOpposites()[entry.term].orEmpty() + entry.antonyms.map { it.term }
+        val own = EnglishMeaning.of(entry)
+        val shared = own.flatMap { meaning ->
+            index.byMeaning[meaning.word].orEmpty().filter { sameKind(kind, it.kind) && meaning.matches(it.meaning) }.map { it.term }
+        }
+        val typedToo = cardsOf(typed).filter { it.id != entry.id && sameKind(kind, kindOf(it)) }.filter { other ->
+            val theirs = other.en.filterNot { EnglishMeaning.isOfPhrase(it, other.term) }.flatMap(EnglishMeaning::of)
+            if (other.synonyms.any { it.term == entry.term }) {
+                (own + entry.accept.flatMap(EnglishMeaning::of)).any { meaning -> theirs.any { meaning.matches(it) || meaning.mayMatch(it) } }
+            } else {
+                own.firstOrNull()?.let { theirs.any(it::matches) } == true
             }
-        }
-        val kind = if (entry.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(entry)
-        val named = oppositeOf.get {
-            db.entries().withOpposites().map { DeckParser.decodeEntry(it.json) }
-                .flatMap { card -> card.antonyms.map { it.term to card.term } }.groupBy({ it.first }, { it.second }).mapValues { it.value.toSet() }
-        }
-        val opposites = named[entry.term].orEmpty() + entry.antonyms.map { it.term }
-        return meaningKeys(entry)
-            .flatMap { index[it].orEmpty() }.filter { kind == null || it.kind == null || it.kind == kind }
-            .map { it.term }.plus(content.wordDifferences().eitherFor(entry.id)).distinct().filter { it != entry.term && it !in opposites }
+        }.map { it.term }
+        return (shared + typedToo + content.wordDifferences().eitherFor(entry.id)).distinct().filter { it != entry.term && it !in opposites }
     }
 
-    /** A label with a comma, "(Québec, informal) window", leaves "(Québec", which would match every card with that label. */
-    private fun meaningKeys(entry: Entry): List<String> =
-        entry.en.flatMap { it.split(',', ';') }.map(::meaningKey).filter { it.length >= 3 && !it.startsWith("(") }
+    /** Works out the lists an answer is checked with, so that the first one typed doesn't wait for them on a slow phone. */
+    suspend fun prepare() {
+        index()
+        namedOpposites()
+    }
 
-    private class Meaning(val term: String, val kind: WordKind?)
+    private suspend fun namedOpposites(): Map<String, Set<String>> = oppositeOf.get {
+        db.entries().withOpposites().map { DeckParser.decodeEntry(it.json) }
+            .flatMap { card -> card.antonyms.map { it.term to card.term } }.groupBy({ it.first }, { it.second }).mapValues { it.value.toSet() }
+    }
+
+    private fun mayMean(other: Entry, entry: Entry): Boolean {
+        val gloss = other.en.firstOrNull()?.takeUnless { EnglishMeaning.isOfPhrase(it, other.term) } ?: return false
+        return sameKind(kindOf(entry), kindOf(other)) && EnglishMeaning.of(entry).any { own -> EnglishMeaning.of(gloss).any(own::mayMatch) }
+    }
+
+    private fun sameKind(a: WordKind?, b: WordKind?): Boolean = a == null || b == null || a == b
+
+    private suspend fun index(): Index = meanings.get(context = Dispatchers.IO) {
+        val rows = db.entries().glosses()
+        Index(
+            byMeaning = rows.mapNotNull { row ->
+                val first = EnglishMeaning.of(row.gloss).firstOrNull()?.takeUnless { EnglishMeaning.isOfPhrase(row.gloss, row.term) } ?: return@mapNotNull null
+                Meaning(row.term, if (row.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(row.gloss, noun = row.gender != null), first)
+            }.groupBy { it.meaning.word },
+            idsOf = rows.groupBy({ AnswerChecker.normalize(it.term, accents = false) }, { it.id }),
+        )
+    }
+
+    private fun kindOf(entry: Entry): WordKind? = if (entry.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(entry)
+
+    /** The cards whose headword is the answer [typed] but for its accents, with or without its article. */
+    private suspend fun cardsOf(typed: String): List<Entry> {
+        if (typed.isBlank()) return emptyList()
+        val ids = index().idsOf[AnswerChecker.normalize(AnswerChecker.bareWord(typed), accents = false)].orEmpty()
+        return if (ids.isEmpty()) emptyList() else db.entries().getAll(ids).map { decodeEntry(it.json) }.filterNot { it.unlisted }
+    }
+
+    /**
+     * Whether a word is the first English meaning of a card, so that "house" isn't taken for a typo of
+     * "horse". With "to" before it, only a verb is: "to loose" is a slip for "to lose", though "loose" is a word.
+     */
+    suspend fun isEnglishWord(): (String) -> Boolean {
+        val known = index().byMeaning
+        return { word ->
+            val verb = word.removePrefix("to ")
+            if (verb == word) word in known else known[verb].orEmpty().any { sameKind(it.kind, WordKind.Verb) }
+        }
+    }
+
+    /** The words of every card by the first meaning they have, and the cards by their word without its accents, which the table has no index for. */
+    private class Index(val byMeaning: Map<String, List<Meaning>>, val idsOf: Map<String, List<String>>)
+
+    private class Meaning(val term: String, val kind: WordKind?, val meaning: EnglishMeaning)
 
     /**
      * The words easily mistaken for [entry]'s that would pass for right: they share its English or are
      * listed as its synonyms. As their cards write them, feminine too: « étudiante » for « élève ».
-     * The others, « prêter » for « emprunter », are wrong.
+     * The others, « prêter » for « emprunter », are wrong. With the answer [typed], a word whose card
+     * lists this entry as a synonym, though their meanings differ, is a near miss too. So is one
+     * whose first meaning is this entry's without the brackets that say which sense it has here.
+     * [same] is what [sameMeaning] gave for the same answer.
      */
-    suspend fun mixedUp(entry: Entry): List<String> {
+    suspend fun mixedUp(entry: Entry, typed: String = "", same: List<String>? = null): List<String> {
         val differences = content.wordDifferences()
+        val right = entry.synonyms.map { it.term } + (same ?: sameMeaning(entry, typed))
+        // « Soit… soit » on a card is the word of « soit… soit… ».
+        val listed = (right + entry.variants.map { it.term }).mapTo(HashSet()) { AnswerChecker.normalize(it, accents = true) }
+        val opposites = entry.antonyms.map { it.term }
+        val listing = cardsOf(typed).filter { card ->
+            card.id != entry.id && card.term != entry.term && (card.synonyms.any { it.term == entry.term } || mayMean(card, entry))
+        }.filter { card -> card.antonyms.none { it.term == entry.term } }.map { it.term }.filter { AnswerChecker.normalize(it, accents = true) !in listed && it !in opposites }
         val others = db.entries().getAll(differences.mixedUpWith(entry.id).toList()).map { decodeEntry(it.json) }
-        if (others.isEmpty()) return emptyList()
-        // A comma in a bracket doesn't end a meaning here: "to know (a person, a place)" is "to know".
-        fun meanings(of: Entry) = meaningKeys(of.copy(en = of.en.map { it.replace(BRACKETED, "") })).toSet()
-        val own = meanings(entry)
-        val right = entry.synonyms.map { it.term } + sameMeaning(entry)
-        return others.filter { other -> other.term in right || meanings(other).any { it in own } }
-            .flatMap { listOf(it.term) + it.feminine } - differences.eitherFor(entry.id).toSet()
+        val own = EnglishMeaning.of(entry).mapTo(HashSet()) { it.word }
+        val alike = others.filter { other -> other.term in right || EnglishMeaning.of(other).any { it.word in own } }
+        return (alike.flatMap { listOf(it.term) + it.feminine } + listing).distinct() - differences.eitherFor(entry.id).toSet()
     }
 
     /** The cards of the opposites [entry] lists, whose meanings are wrong for it. A noun's opposite isn't the verb of the same letters. */
@@ -147,6 +210,22 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         return { word -> if (word == answer) readings else forms(word) }
     }
 
+    /**
+     * The gender of the nouns in the answer [typed], where its question repeats one as a pronoun: « les
+     * clés sont-elles là ? ». A word that is an adjective too, or a noun of both genders, has none, and
+     * neither has a pasted page, which would take a search for each of its words.
+     */
+    suspend fun gendersIn(typed: String): (String) -> Gender? {
+        if (typed.length > LONGEST_QUESTION || !REPEATED.containsMatchIn(typed)) return { null }
+        val forms = formsOf()
+        val words = AnswerChecker.normalize(typed, accents = true).split(' ').map { it.removePrefix("l'") }.distinct()
+        val genders = words.associateWith { word ->
+            val cards = db.entries().getAll((forms(word) + db.entries().withTerms(listOf(word)).map { it.id }).distinct()).map { decodeEntry(it.json) }
+            cards.mapNotNull { it.gender }.distinct().singleOrNull().takeIf { cards.none { it.pos == PartOfSpeech.Adjective.french } }
+        }
+        return genders::get
+    }
+
     /** Words that sound like other words (homophones.json), for listening cards. */
     suspend fun homophones(): Homophones = content.homophones()
 
@@ -170,6 +249,8 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
     private companion object {
         /** Meanings shown for a word typed by mistake: enough to know it, short enough to read at a glance. */
         private const val TYPED_MEANINGS = 2
+        private const val LONGEST_QUESTION = 300
+        private val REPEATED = Regex("-(?:il|elle)s?(?!\\p{L})", RegexOption.IGNORE_CASE)
         private val BRACKETED = Regex("\\(.*?\\)")
 
         private fun meaningKey(gloss: String) =

@@ -73,7 +73,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - At the end of a study session, OuiLearn can suggest a text at your level that uses some of the words you've just studied.
 - An answer is wrong when it is a word the card lists as its opposite, even one only a letter or two away, such as « décélérer » for « accélérer ». The English meaning of the opposite is wrong too, such as "normal" for « anormal ». It used to count as almost right.
 - When you mix up two words such as « poivre » and « poivron », the answer says what tells them apart. It now does so for 27 more groups of words.
-- Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
+- Many more right answers count when you type them. About 10,000 English answers are new, most of them for expressions and grammar constructions, along with American words and words written together or apart. In French, a question is right with « est-ce que », with the verb first, or in its spoken order, and so is « s'il te plaît » for « s'il vous plaît ». Times such as 8:30 and numbers such as 1000 are accepted too.
+- Fewer wrong answers pass. « Printemps » no longer counts for « ressort », though both are "spring", "please" alone isn't the bill, and "house" typed for "horse" is a wrong answer instead of a typo.
 - Sentences from lessons no longer take the place of new words. When many of them were waiting, a day could have hardly a word you hadn't met.
 - If you start as a beginner, your first forty words include people, food, and places as well as the most common verbs.
 - When you start at A1, **Today** offers lessons until you've done three, and **Conjugation** starts with the present.

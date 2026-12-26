@@ -99,11 +99,12 @@ Le or la leaves the last of these out, and the ones that only take l'.
 | Notation | What it means |
 | --- | --- |
 | A comma or a semicolon | Two answers, unless it is inside a bracket, or the card is tagged `proverbs`: a proverb's comma is part of the saying (*like father, like son*). A learner may type several answers the same way, or with a slash between them, and each one has to be right |
-| A bracket | Words that may be typed or left out, one item of its list at a time. *to clear (a table, a desk etc.)* is right as "to clear" and as "to clear a table", never as "a table" |
+| A bracket | Words that may be typed or left out, one item of its list at a time. *to clear (a table, a desk etc.)* is right as "to clear" and as "to clear a table", never as "a table". On a word that shares its English with another, the bracket also tells the two apart (*spring (season)*, *spring (coil)*), so write one wherever two such words can't stand for each other |
 | *a / b* | Two words or phrases, where a single word on one side also takes the place of its counterpart on the other (*gas stove / cooker* is also "gas cooker") |
 | *at/in* | A choice of one word, with an unspaced slash |
 | *…* | A gap |
-| *someone*, *something* | What the verb acts on, typed or not |
+| *someone*, *something* | What the verb acts on, typed or not, unless the meaning starts with them (*something new*) |
+| *to*, *that*, *doing*, *of*, *for* at the end of a construction or an expression | Typed or not (*to decide to*), except where the rest means something else (*because of*, *in order to*) |
 | *one's*, *oneself* | My, your, yourself, and so on |
 
 On a word card, *a or b* with one word on each side is two answers (*glutton or wolverine*). In an expression it is part of the phrase (*more or less*). Write two answers with a comma, since a longer *or* is not split. Notes about a phrase (verlan, the France word) go in `notes`, because the meanings are answers in the trainers.
@@ -112,7 +113,7 @@ Each wording of a verb's meaning has its own "to": "to finish, to end", not "to 
 
 `accept` lists English answers a typed card takes without showing them. Each is a fair way to say a meaning that the card words more exactly: *fourgonnette* shows “small van” and also takes *van*. After the answer the card names its own meaning.
 
-- The answers live in `tools/accepted_answers.tsv`, one a row and written as a meaning is written (British spelling, a verb with *to*, a noun without an article). A sentence card takes another translation of its whole sentence.
+- The answers live in `tools/accepted_answers.tsv`, one a row and written as a meaning is written (British spelling, a verb with *to*, a noun without an article). The row of an expression is one answer whole, its commas and its *or* included. American spellings and words, *that's* for *it's* on « c'est », and a compound written another way are taken without a row (`EnglishForms`). A sentence card takes another translation of its whole sentence.
 - Leave out explanations, dated senses, senses used only outside France and Québec, the meaning of a look-alike word (*inclination* for *inclinaison*), and crude slang, which goes in `tools/explicit_meanings.tsv`.
 - `check_repo.py` fails on an ID no deck has, a row that isn't applied, a row that holds two answers, and a slang answer. `BundledDeckTest` fails on an answer the card's meanings already take, so an answer that a reworded meaning now covers has to leave the table.
 
@@ -432,7 +433,7 @@ The key phrases of every lesson and the right examples of Common mistakes, as ca
 
 A lesson phrase's id is `ls-`, the lesson id, and the first words of the phrase. A mistake example's id is `mk-`, the mistake id, and its first words. Editing a phrase's later words keeps its card. Rewording its start makes a new card and leaves the old one in place for learners who started it. Sentences are unlisted, take their source's level, and have the source as their first tag (`mistake:` before a mistake id). The Québec, casual, slang, and older-French lessons set the region or register (`REGION` and `REGISTER` in the script). `PHRASE_REGION` and `PHRASE_REGISTER` give them to single phrases of the other lessons, by card id (« On bosse demain. » is said in France). A mistake example's note gives the mistake's summary and the wrong form.
 
-A card's `synonyms` hold the other sentences a typed answer may give. They come from six places:
+A card's `synonyms` hold the other sentences a typed answer may give. They come from six places. The other ways to ask a question, with « est-ce que » or the verb first, need no row (`QuestionForms`):
 
 - Where a lesson's translate exercise asks for the same phrase or accepts it, the exercise's other answers. So an answer the lesson accepts is accepted on the card too.
 - The phrase's own `accept` in the lesson, the other right orders of its words.

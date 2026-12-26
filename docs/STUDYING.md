@@ -133,8 +133,10 @@ The first two are spread with the card's seed, so a long sorting session doesn't
 
 What a typed answer is checked against:
 
-- For French, the card, its variants and synonyms, and `AnswerWords.sameMeaning`: the other cards with the same first meaning and the same `WordKind`. So *aimable* works for *gentil*, but the noun *boisson* doesn't work for the verb *boire*, even though "to drink" and "drink" are one key. Spellings of the 1990 reform count as right through `ReformSpelling`, as in the conjugation, trainer, and Common mistakes checks.
-- For English, the card's meanings and its `accept` answers, which the card doesn't show. `AnswerChecker.checkEnglish` names the meaning that matched, and the card's first meaning when an `accept` answer did.
+- For French, the card, its variants and synonyms, and `AnswerWords.sameMeaning`: the other cards with the same first meaning, brackets included (`EnglishMeaning`), and the same `WordKind`. The typed word's own cards count too, for a later meaning or a synonym they list. So *aimable* works for *gentil*, but the noun *boisson* doesn't work for the verb *boire*, even though "to drink" and "drink" are one key. Spellings of the 1990 reform count as right through `ReformSpelling`, as in the conjugation, trainer, and Common mistakes checks.
+- For English, the card's meanings and its `accept` answers, which the card doesn't show. `AnswerChecker.checkEnglish` names the meaning that matched, and the card's first meaning when an `accept` answer did. `EnglishForms` has the ways to write an answer that make no difference, and `AnswerWords.isEnglishWord` tells a typo from another card's meaning. A verb keeps the "to" it was typed with there, so "to loose" for "to lose" is still a typo.
+- `QuestionForms` reads a French question in any of its orders, with the word lists of `QuestionWords`. It gives no reading for an order French doesn't have, and `mended` puts one writing slip right. `AnswerWords.gendersIn` tells it whether « les clés sont-elles » has the right pronoun. `checkFrench` asks it only when the answer isn't right as written, and `checkHeard` never does.
+- The lists that `AnswerWords` compares with come from every card. `AnswerWords.prepare` builds them while the learner looks at the first card, and they are kept until the cards change.
 
 [Answer checking](DESIGN.md#answer-checking) has the rules on accents, articles, and typos.
 

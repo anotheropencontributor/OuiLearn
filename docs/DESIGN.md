@@ -369,9 +369,22 @@ Spellings from the 1990 reform (*boite*, *connaitre*, *évènement*, *je cèdera
 
 In the conjugation trainer, the verbs in -eler and -eter that double their consonant may take a grave accent instead (*il étiquète*, *elle ruissèlera*). That covers all of them except *appeler*, *jeter*, and their families. A noun such as *une étiquette* has one spelling. The lists are in `ReformSpelling` and hold only words that are in the decks. They leave out the participles *dissout* and *absout*, which are also the third person of the present.
 
-A wrong article is called out as a gender mistake. A variant or synonym the card lists counts as correct with a note. Another card's word with the same English also counts, but the note says it is another word: « temps » and « fois » are both "time", and a learner told that either works would say « deux temps ». For pairs learners often mix up, a line says what tells them apart. The answer is then a near miss if the two share an English meaning, as « an » and « année » do, and wrong if they don't, as with « prêter » for « emprunter ». Any other French word from the decks is shown with its meaning, so a wrong answer teaches something too.
+A wrong article is called out as a gender mistake. A variant or synonym the card lists counts as correct with a note. Another card's word with the same English also counts, but the note says it is another word: « temps » and « fois » are both "time", and a learner told that either works would say « deux temps ». The brackets of a meaning say which sense a card has, so « printemps », "spring (season)", is wrong for « ressort », "spring (coil)". Where only one of the two cards says which sense it means, the other word is a near miss. Where neither does, the learner can't tell which word is meant, and both are right.
+
+For pairs learners often mix up, a line says what tells them apart. The answer is then a near miss if the two share an English meaning, as « an » and « année » do, and wrong if they don't, as with « prêter » for « emprunter ». Any other French word from the decks is shown with its meaning, so a wrong answer teaches something too.
 
 A one- or two-letter typo is reported as close, unless it is another word in the decks (*poison* for *poisson*) or the card's opposite (*invisiblement* for *visiblement*). The learner always grades the card, so a lenient checker never hides a mistake.
+
+A question is right whichever way French asks it: « Tu as des enfants ? », « Est-ce que tu as des enfants ? », or « As-tu des enfants ? ». The app teaches all three, and the English doesn't say which one is meant.
+
+- An order French doesn't have is wrong, such as « Tu où es ? », « Est-ce que tu es où ? », « Où la gare est ? », or « Qui viens-tu avec ? », since a learner who puts one together needs to know. So is an order that asks something else: « Paul aime qui ? » is no other way to say « Qui aime Paul ? ».
+- The words have to agree in their new order too, as « quelle robe as-tu choisie ? » and « tu as choisi quelle robe ? » do.
+- A hyphen or an apostrophe left out (« est ce que », « as tu », « est-ce que il ») is a near miss, and the answer shows the learner's own question put right.
+- « S'il te plaît » or « svp » for « s'il vous plaît » is another way to say it, for the same reason.
+- In dictation none of this counts: only the words that were heard are right.
+- An answer without « ne » stays wrong. People leave it out when they speak, but the cards teach the full form.
+
+In English, a construction is right without the small word it ends in ("to decide" for "to decide to"), and a compound with or without its space. The other number ("dogs" for "dog"), an -ing form, or the verb for a noun is a near miss. An English word that is another card's meaning is wrong even when it is a letter away, since a learner who types "house" for "horse" didn't mistype. Half a proverb is wrong.
 
 ### Regional forms
 

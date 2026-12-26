@@ -23,7 +23,8 @@ import app.ouilearn.core.text.Punctuation
  */
 object AnkiExporter {
 
-    fun export(entries: List<Entry>, showExplicit: Boolean = false): String = buildString {
+    /** [topics] gives the ids of the topics a card is in, which become tags like « topic::health ». */
+    fun export(entries: List<Entry>, showExplicit: Boolean = false, topics: Map<String, List<String>> = emptyMap()): String = buildString {
         appendLine("#separator:tab")
         appendLine("#html:true")
         appendLine("#columns:French\tEnglish\tDetails\tTags")
@@ -32,7 +33,7 @@ object AnkiExporter {
             append(clean(front(entry))).append('\t')
             append(clean(escape(entry.meanings(showExplicit).joinToString("; ")))).append('\t')
             append(clean(details(entry))).append('\t')
-            appendLine(clean(tags(entry)))
+            appendLine(clean(tags(entry, topics[entry.id].orEmpty())))
         }
     }
 
@@ -51,6 +52,7 @@ object AnkiExporter {
 
     private fun details(entry: Entry): String {
         val parts = mutableListOf<String>()
+        if (entry.register != Register.Neutral) parts += "<small>${label(entry.register)}</small>"
         entry.definition?.let { parts += escape(it) }
         if (entry.examples.isNotEmpty()) {
             parts += entry.examples.joinToString("<br>") { "${escape(it.fr)} <span style=\"color:gray\">${escape(it.en)}</span>" }
@@ -66,12 +68,13 @@ object AnkiExporter {
         return parts.joinToString("<br><br>")
     }
 
-    private fun tags(entry: Entry) = buildList {
+    private fun tags(entry: Entry, topics: List<String>) = buildList {
         add("ouilearn")
         add(entry.type.name.lowercase())
         add(entry.level.name)
         if (entry.region != Region.All) add(entry.region.name.lowercase())
         addAll(entry.tags.map { it.replace(' ', '_') })
+        addAll(topics.map { "topic::$it" })
     }.joinToString(" ")
 
     private fun label(register: Register) = when (register) {

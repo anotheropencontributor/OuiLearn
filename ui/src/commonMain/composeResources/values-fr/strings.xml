@@ -1608,7 +1608,7 @@
     </plurals>
     <string name="search_show_all">Tout afficher (%1$d)</string>
     <string name="search_mistake_line">Erreur fréquente · %1$s</string>
-    <string name="search_hint">Cherchez un mot en français ou en anglais, une leçon, un point de grammaire, une situation, un texte ou une page comme Réglages.</string>
+    <string name="search_hint">Cherchez un mot en français ou en anglais, une leçon, un point de grammaire, un thème, une situation, un texte ou une page comme Réglages.</string>
     <string name="looked_up_title">Mots consultés</string>
     <string name="looked_up_line">Pour y revenir ou les ajouter à vos cartes</string>
     <string name="looked_up_all">Tous les mots consultés</string>

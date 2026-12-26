@@ -39,6 +39,7 @@ class ContentSearchTest {
         mistakes = Mistakes.parse(read("mistakes")).mistakes,
         situations = situations,
         texts = texts,
+        topics = DeckParser.parse(read("topics")).topics,
     )
 
     private fun read(name: String) = File(deckDir, "$name.json").readText()
@@ -58,6 +59,15 @@ class ContentSearchTest {
         val past = lessonsFor("past tense")
         assertContains(past, teaching(VerbTense.PasseCompose))
         assertContains(past, imparfait)
+    }
+
+    @Test
+    fun aTopicIsFoundByItsNameAndItsSummary() {
+        fun topicsFor(query: String) = search.search(query).topics.map { it.id }
+        for (query in listOf("health", "Santé", "sante", "pharmacy", "pharmacie")) assertContains(topicsFor(query), "health", query)
+        assertEquals("food", topicsFor("cooking").first())
+        assertContains(topicsFor("animaux"), "animals")
+        assertEquals(emptyList(), topicsFor("subjunctive"))
     }
 
     @Test

@@ -164,7 +164,9 @@ import app.ouilearn.ui.res.search_pages
 import app.ouilearn.ui.res.search_pick
 import app.ouilearn.ui.res.search_show_all
 import app.ouilearn.ui.res.sidebar_search
+import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.topics.topicIcon
 import app.ouilearn.ui.wordInPane
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -226,7 +228,9 @@ class SearchViewModel(
     private val library = ownTexts.map { own ->
         val points = content.grammarPoints()
         Library(
-            ContentSearch(points, content.lessons().lessons, content.mistakes().mistakes, content.situations(), own + content.reading().texts),
+            ContentSearch(
+                points, content.lessons().lessons, content.mistakes().mistakes, content.situations(), own + content.reading().texts, content.topics(),
+            ),
             points,
         )
     }
@@ -609,6 +613,16 @@ private fun Results(
                         }
                     }
                     rest(hits.practice.size, "practice")
+                }
+                if (hits.topics.isNotEmpty()) {
+                    group(Res.string.topics_title)
+                    items(some(hits.topics, "topics"), key = { "o:${it.id}" }) { topic ->
+                        PlaceRow(
+                            topicIcon(topic.id), fr(topic.title(french)), fr(topic.summary(french)),
+                            { onOpenLink(AppLink(LinkKind.Topic, topic.id, topic.title(french))) },
+                        )
+                    }
+                    rest(hits.topics.size, "topics")
                 }
                 if (hits.situations.isNotEmpty()) {
                     group(Res.string.sayit_tab_situations)

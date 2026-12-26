@@ -1586,7 +1586,7 @@
     </plurals>
     <string name="search_show_all">Show all %1$d</string>
     <string name="search_mistake_line">Common mistake · %1$s</string>
-    <string name="search_hint">Find a word in French or English, a lesson, a point of grammar, a situation, a text, or a page such as Settings.</string>
+    <string name="search_hint">Find a word in French or English, a lesson, a point of grammar, a topic, a situation, a text, or a page such as Settings.</string>
     <string name="looked_up_title">Looked-up words</string>
     <string name="looked_up_line">Go back to them, or add them to your cards</string>
     <string name="looked_up_all">All looked-up words</string>

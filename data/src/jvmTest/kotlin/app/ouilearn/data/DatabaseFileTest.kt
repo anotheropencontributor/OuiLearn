@@ -35,6 +35,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /** A database that can't be read any more: it is never deleted, and the learner can go on without it. */
@@ -229,6 +230,44 @@ class DatabaseFileTest {
         file.replace({ 0 }, ::open).data.close()
         assertEquals(1, keptNames().count { it.endsWith(".db") })
         assertFalse(File(kept, "damage-moving").exists())
+    }
+
+    /** A note on a bad part of the drive, or one that another program holds. Each read of it fails. */
+    private fun unreadableNote() {
+        val memory = File("/proc/self/mem")
+        assumeTrue(memory.isFile && runCatching { memory.readText() }.isFailure)
+        val noted = File(kept, "damage-moving")
+        noted.delete()
+        Files.createSymbolicLink(noted.toPath(), memory.toPath())
+    }
+
+    @Test
+    fun aNoteThatCannotBeReadKeepsNobodyOut() = runBlocking<Unit> {
+        learner()
+        unreadableNote()
+        val data = open().data
+        assertEquals("à revoir", data.database.notes().all().single().text)
+        data.close()
+
+        overwrite(0, 4096)
+        assertEquals(Opening.Damaged, open())
+        file.replace({ 0 }, ::open).data.close()
+        assertEquals(1, keptNames().count { it.endsWith(".db") })
+        assertFalse(File(kept, "damage-moving").exists())
+    }
+
+    /** The log went, and says by its name where the database belongs. */
+    @Test
+    fun aMoveThatWasCutShortIsFinishedWithoutItsNote() {
+        unreadableNote()
+        path.writeText("the database")
+        val older = "ouilearn-damaged-2026-12-25.db"
+        val name = "ouilearn-damaged-2026-12-26.db"
+        for (there in listOf(older, "$older-wal", "$name-wal")) File(kept, there).writeText(there)
+        assertEquals("new", (openData(file, { 0 }) { "new" } as Opening.Opened).data)
+        assertFalse(path.exists())
+        assertEquals("the database", File(kept, name).readText())
+        assertEquals(listOf(older, "$older-wal", name, "$name-wal"), keptNames())
     }
 
     /**

@@ -158,19 +158,26 @@ class DatabaseFile(private val database: String, private val folder: String) {
      * the power went.
      */
     fun finishSettingAside(): Boolean {
-        val target = try {
-            target() ?: return true
-        } catch (_: Exception) {
-            return false
-        }
+        val target = target() ?: return true
         val begun = fileSize("$folder/$target") == null && listOf(LOG, JOURNAL).any { fileSize("$folder/$target$it") != null }
         if (begun) return move(target)
         deleteFile(moving)
         return true
     }
 
-    /** Where the database is being moved to. A power cut can leave the note empty or full of zeros, which is no name. */
-    private fun target(): String? = readTextFile(moving)?.takeIf { it.startsWith(KEPT) }
+    /**
+     * Where the database is being moved to. A power cut can leave the note empty or full of zeros, which is no
+     * name. A note that can't be read mustn't keep the learner out for good, so then a log that went ahead of
+     * its database gives the name. Without one, nothing had gone yet.
+     */
+    private fun target(): String? = try {
+        readTextFile(moving)?.takeIf { it.startsWith(KEPT) }
+    } catch (_: Exception) {
+        val there = filesIn(folder)
+        there.filter { it.startsWith(KEPT) && (it.endsWith(LOG) || it.endsWith(JOURNAL)) }
+            .map { it.removeSuffix(LOG).removeSuffix(JOURNAL) }
+            .firstOrNull { it !in there }
+    }
 
     /** The log goes first, as the database must not go and leave it to the new one. */
     private fun move(target: String): Boolean {

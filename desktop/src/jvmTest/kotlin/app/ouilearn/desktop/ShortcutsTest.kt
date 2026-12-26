@@ -123,6 +123,28 @@ class ShortcutsTest {
         assertEquals(5, steps.size)
     }
 
+    /** A question about unsaved work must never hold up a Mac that shuts down. */
+    @Test
+    fun onlyTheKeyItselfAsksBeforeAMacQuits() {
+        var now = 0L
+        val quit = QuitKey { now }
+        val keys = WindowKeys(linux = false, mac = true, quit) {}
+        val command = InputEvent.META_DOWN_MASK
+        assertFalse(quit.asked())
+        assertFalse(keys.dispatchKeyEvent(press(KeyEvent.VK_Q, 'q', command)))
+        assertTrue(quit.asked())
+        // The Mac shuts down while the question is open.
+        assertFalse(quit.asked())
+        val _ = keys.dispatchKeyEvent(press(KeyEvent.VK_Q, 'q', command))
+        now += 5_000_000_000
+        assertFalse(quit.asked())
+        // With Shift it logs out, and without Cmd it is a letter.
+        for (modifiers in listOf(command or InputEvent.SHIFT_DOWN_MASK, 0)) {
+            val _ = keys.dispatchKeyEvent(press(KeyEvent.VK_Q, 'q', modifiers))
+            assertFalse(quit.asked())
+        }
+    }
+
     /** Ctrl 4 opens a page, and a 4 used to stay in the field left behind. */
     @Test
     fun whatAShortcutWritesIsNoText() {

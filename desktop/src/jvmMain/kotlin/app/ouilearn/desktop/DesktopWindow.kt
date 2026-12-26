@@ -189,6 +189,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
 
     // Whether the learner is asked about what they were writing before the app closes.
     var asksToClose by remember { mutableStateOf(false) }
+    val quitKey = remember { QuitKey() }
 
     fun quit() {
         if (UnsavedPages.any) {
@@ -233,10 +234,17 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         if (desktop.isSupported(Desktop.Action.APP_ABOUT)) desktop.setAboutHandler { open(Launch.About) }
         if (desktop.isSupported(Desktop.Action.APP_PREFERENCES)) desktop.setPreferencesHandler { open(Launch.Page(4)) }
         if (desktop.isSupported(Desktop.Action.APP_QUIT_HANDLER)) {
-            // Not answered: macOS waits for the app to end, and cancelQuit would call off the log-out,
-            // restart or shutdown that asked for it. A question about unsaved work would hold those up
-            // too, as nothing tells them from Cmd Q.
-            desktop.setQuitHandler { _, _ -> exitApplication() }
+            // Only the key is answered with a question. Otherwise macOS waits for the app to end, and
+            // cancelQuit would call off the log-out, restart or shutdown that asked for it. Quit in the
+            // menu and in the Dock can't be told from those.
+            desktop.setQuitHandler { _, response ->
+                if (quitKey.asked() && UnsavedPages.any) {
+                    response.cancelQuit()
+                    quit()
+                } else {
+                    exitApplication()
+                }
+            }
         }
     }
 
@@ -286,7 +294,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 onDispose { Toolkit.getDefaultToolkit().removeAWTEventListener(listener) }
             }
             DisposableEffect(window) {
-                val keys = WindowKeys(linux, mac, ::textSize)
+                val keys = WindowKeys(linux, mac, quitKey, ::textSize)
                 val manager = KeyboardFocusManager.getCurrentKeyboardFocusManager()
                 manager.addKeyEventDispatcher(keys)
                 onDispose { manager.removeKeyEventDispatcher(keys) }

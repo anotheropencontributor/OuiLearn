@@ -27,6 +27,7 @@ import java.awt.event.KeyEvent
 internal class WindowKeys(
     private val linux: Boolean,
     private val mac: Boolean,
+    private val quitKey: QuitKey = QuitKey(),
     private val onTextSize: (Int) -> Unit,
 ) : KeyEventDispatcher {
     /** What a key writes comes after it, and isn't for a text field when the key was used here. */
@@ -37,6 +38,7 @@ internal class WindowKeys(
         val alt = event.isAltDown || event.isAltGraphDown
         // Ctrl 4 opens a page, and Java still says that it writes a 4.
         if (event.id == KeyEvent.KEY_TYPED) return used || (!mac && event.isControlDown && !alt)
+        if (mac) quitKey.see(event)
         val command = if (mac) event.isMetaDown else event.isControlDown
         val steps = if (command && !alt) textSteps(event) else null
         if (event.id == KeyEvent.KEY_PRESSED) {
@@ -75,5 +77,29 @@ internal class WindowKeys(
         private const val FIRST_DIGIT = 10
         private const val LAST_DIGIT = 19
         private val TEXT_SIZE_KEYS = setOf(KeyEvent.VK_MINUS, KeyEvent.VK_EQUALS, KeyEvent.VK_PLUS, KeyEvent.VK_SLASH)
+    }
+}
+
+/**
+ * Tells ⌘Q on a Mac from the Mac logging out or shutting down. The app is asked to quit in the same way
+ * by all of them, and may only hold up the first. Java hands the key to the window just before that.
+ */
+internal class QuitKey(private val now: () -> Long = System::nanoTime) {
+    private var pressed: Long? = null
+
+    fun see(event: KeyEvent) {
+        val others = event.isShiftDown || event.isControlDown || event.isAltDown || event.isAltGraphDown
+        if (event.id == KeyEvent.KEY_PRESSED && event.keyCode == KeyEvent.VK_Q && event.isMetaDown && !others) pressed = now()
+    }
+
+    /** Whether the key was pressed a moment ago. It answers for one press once, so what asks next counts as the Mac. */
+    fun asked(): Boolean {
+        val at = pressed ?: return false
+        pressed = null
+        return now() - at < MOMENT
+    }
+
+    private companion object {
+        const val MOMENT = 1_000_000_000L
     }
 }

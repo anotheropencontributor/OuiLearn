@@ -17,6 +17,14 @@
       lessons, texts to read, and conjugation and gender practice, in France or Québec French.
       It works offline, with no ads or tracking, and keeps everything on your computer.
     </p>
+    <p xml:lang="fr">
+      OuiLearn enseigne le français aux anglophones, du niveau débutant au niveau avancé (niveaux A1 à C2
+      du CECRL). Chaque mot appris devient une carte qui revient juste avant que vous l’oubliiez
+      (répétition espacée, avec l’algorithme FSRS). L’application compte environ 20 000 mots, ainsi que
+      des expressions, des leçons, des textes à lire et des exercices de conjugaison et de genre, en
+      français de France ou du Québec. Elle fonctionne hors ligne, sans publicité ni suivi, et garde
+      tout sur votre ordinateur.
+    </p>
   </description>
   <launchable type="desktop-id">io.github.anotheropencontributor.ouilearn.desktop</launchable>
   <url type="homepage">https://github.com/anotheropencontributor/OuiLearn</url>

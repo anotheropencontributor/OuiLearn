@@ -32,6 +32,7 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.TodayProgress
 import app.ouilearn.data.TypedWord
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
@@ -175,9 +176,7 @@ class StudyViewModel(
             deckReady.first { it }
             repo.settle()
             val today = stats.today().first()
-            goalPending = !today.streak.goalMetToday
-            reviewedBefore = today.reviewedToday
-            bestBefore = today.streak.best
+            countFrom(today)
             val settings = settingsRepo.current()
             practice = words.isNotEmpty() || topic != null && (practiceChoice ?: !settings.topicPracticeCounts)
             _state.update { it.copy(settings = settings, practice = practice) }
@@ -229,6 +228,7 @@ class StudyViewModel(
     private suspend fun nextBatch(): List<CardEntity> {
         if (practice || topic != null) return emptyList()
         val today = stats.today().first()
+        if (today.untouched(mode)) countFrom(today)
         if (_state.value.batch || today.untouched(mode)) {
             val settings = settingsRepo.current()
             val session = repo.buildSession(settings)
@@ -242,6 +242,13 @@ class StudyViewModel(
         val session = repo.buildSession(_state.value.settings, mode = mode, extra = extra)
         easierIds += session.easier
         return session.cards
+    }
+
+    /** Starts the count towards the goal of [today], which can be a later day than the one the session began on. */
+    private fun countFrom(today: TodayProgress) {
+        goalPending = !today.streak.goalMetToday
+        reviewedBefore = today.reviewedToday - _state.value.reviewed
+        bestBefore = today.streak.best
     }
 
     /**

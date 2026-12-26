@@ -37,6 +37,7 @@ import app.ouilearn.data.StudiedDay
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.TodayProgress
+import app.ouilearn.data.appClock
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
@@ -50,6 +51,8 @@ import app.ouilearn.ui.settled
 import java.io.File
 import java.nio.file.Files
 import java.time.LocalTime
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.days
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -223,6 +226,35 @@ class StudyFlowTest {
         assertEquals(NEW_PER_DAY, seen.toSet().size)
         assertTrue(vm.answer().finished)
         assertTrue(db.cards().touched().all { it.state == CardState.Review })
+    }
+
+    /** A session left open into another day counts that day's answers towards its goal, and not those of the day before. */
+    @Test
+    fun aNewDayHasItsOwnGoal() = runBlocking(Dispatchers.Main) {
+        settings.update { it.copy(dailyGoal = NEW_PER_DAY) }
+        val vm = open()
+        vm.learnTheDaysCards()
+        vm.settled { it.celebration != null }
+        vm.dismissCelebration()
+        vm.studyAhead()
+        vm.settled { it.card != null }
+        repeat(NEW_PER_DAY) { vm.answer() }
+
+        try {
+            appClock = object : Clock {
+                override fun now() = Clock.System.now() + 1.days
+            }
+            vm.more()
+            vm.settled { it.card != null }
+            repeat(NEW_PER_DAY - 1) {
+                vm.answer()
+                assertNull(vm.state.value.celebration)
+            }
+            vm.answer()
+            assertEquals(2, vm.settled { it.celebration != null }.celebration?.streak)
+        } finally {
+            appClock = Clock.System
+        }
     }
 
     @Test

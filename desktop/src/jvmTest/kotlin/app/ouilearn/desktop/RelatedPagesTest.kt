@@ -14,10 +14,12 @@ package app.ouilearn.desktop
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.LessonScore
@@ -58,6 +60,29 @@ class RelatedPagesTest : RoundTests() {
         assertTrue(texts().size - before >= count - 4, "$count: ${texts()}")
         press("perdre la tête")
         assertEquals(LinkKind.Word, opened.single().kind)
+    }
+
+    /** The expressions of the first word opened take a moment to work out, and come in above the note. */
+    @Test
+    fun nothingMovesWhileANoteIsWritten() = play({ EntryScreen("lx-tete-noun", onBack = {}, onEdit = {}) }) {
+        val late = "Expressions and idioms"
+        waitFor("Add a note")
+        press("Add a note")
+        waitForIdle()
+        // On a slow machine they can be there first, and nothing is left to move.
+        if (shows(late)) return@play
+        onAllNodes(hasSetTextAction()).onFirst().performTextInput("the head")
+        runBlocking {
+            container.deck.finder.expressionWords()
+            container.deck.finder.sentences.of("lx-tete-noun", Level.A1)
+        }
+        repeat(10) {
+            Thread.sleep(50)
+            waitForIdle()
+        }
+        assertFalse(shows(late))
+        press("Done")
+        waitFor(late)
     }
 
     @Test

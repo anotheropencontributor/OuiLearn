@@ -467,6 +467,10 @@ private fun EntryPage(
                     EntryStanding(state, entry, own = vm.custom, onAdd = { vm.learn() }, onMark = { vm.flag(it) })
                     EntryLeftOut(state, entry, onLearn = { vm.learn() }, onExclude = { vm.exclude() })
                     var writing by rememberSaveable { mutableStateOf(false) }
+                    // It stands above the note, so it waits while one is being written: « Done » would move away from the finger.
+                    var placed by remember { mutableStateOf(places != null) }
+                    if (places != null && !(narrow && writing)) placed = true
+                    val ready = places.takeIf { placed }
                     // One that waits for room on the device shows as written, not as it was before.
                     val shown by vm.shownNote.collectAsStateWithLifecycle()
                     val note = shown ?: state.note.orEmpty()
@@ -488,10 +492,10 @@ private fun EntryPage(
                             onOpenEntry = { id, term -> onOpenLink(AppLink(LinkKind.Word, id, term)) },
                         )
                     }
-                    places?.let {
+                    ready?.let {
                         val bare = vm.custom && entry.examples.isEmpty()
+                        EntryPhrases(it, state.settings, onOpenLink)
                         // With a mouse, the text of the page can be selected and copied.
-                        SelectableText(parts = true) { EntryPhrases(it, state.settings, onOpenLink) }
                         SelectableText(parts = true) {
                             EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(EditRoute(id, sentence = true)) }) else null)
                         }
@@ -503,7 +507,7 @@ private fun EntryPage(
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             RelatedLinks(
                                 stringResource(Res.string.topics_title),
-                                places?.topics.orEmpty().map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
+                                ready?.topics.orEmpty().map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
                                 onOpenLink,
                             )
                             RelatedLinks(

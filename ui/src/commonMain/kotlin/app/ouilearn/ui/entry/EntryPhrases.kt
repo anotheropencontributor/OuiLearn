@@ -49,6 +49,7 @@ import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.RegisterTag
 import app.ouilearn.ui.components.RelatedLinks
+import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.shownTitle
@@ -73,19 +74,21 @@ internal fun EntryPhrases(places: EntryPlaces, settings: Settings, onOpenLink: (
     val shown = places.phrases.filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
     val (constructions, expressions) = shown.partition { it.type == EntryType.Construction }
     if (shown.isEmpty() && places.words.isEmpty() && places.mistakes.isEmpty()) return
-    Column(Modifier.fillMaxWidth().padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        RelatedLinks(
-            stringResource(Res.string.section_word_by_word),
-            places.words.map { AppLink(LinkKind.Word, it.id, it.term) },
-            onOpenLink,
-        )
-        RelatedLinks(
-            stringResource(Res.string.mistakes_title),
-            places.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) },
-            onOpenLink,
-        )
-        Phrases(stringResource(Res.string.phrase_constructions_title), constructions, settings, onOpenLink)
-        Phrases(stringResource(Res.string.phrase_expressions_title), expressions, settings, onOpenLink)
+    SelectableText(parts = true) {
+        Column(Modifier.fillMaxWidth().padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+            RelatedLinks(
+                stringResource(Res.string.section_word_by_word),
+                places.words.map { AppLink(LinkKind.Word, it.id, it.term) },
+                onOpenLink,
+            )
+            RelatedLinks(
+                stringResource(Res.string.mistakes_title),
+                places.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) },
+                onOpenLink,
+            )
+            Phrases(stringResource(Res.string.phrase_constructions_title), constructions, settings, onOpenLink)
+            Phrases(stringResource(Res.string.phrase_expressions_title), expressions, settings, onOpenLink)
+        }
     }
 }
 

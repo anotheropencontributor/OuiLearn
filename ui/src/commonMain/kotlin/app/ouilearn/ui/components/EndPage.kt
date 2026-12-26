@@ -158,7 +158,12 @@ fun EndScore(right: Int, asked: Int, line: String?, earned: (@Composable () -> U
 fun EndTitle(title: String, line: String?, earned: (@Composable () -> Unit)? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp, lineHeight = 34.sp), modifier = Modifier.semantics { heading() })
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp, lineHeight = 34.sp).linesToSize(),
+                modifier = Modifier.semantics { heading() },
+                autoSize = WholeWords(min = 16.sp, max = 28.sp),
+            )
             if (line != null) Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         earned?.invoke()

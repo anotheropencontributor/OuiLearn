@@ -214,7 +214,6 @@ import app.ouilearn.ui.res.theme_system_dark
 import app.ouilearn.ui.res.theme_system_light
 import app.ouilearn.ui.res.voice_follow_region
 import app.ouilearn.ui.theme.LocalAnimationSpeed
-import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import kotlin.time.Instant
 import kotlinx.coroutines.launch
@@ -361,7 +360,6 @@ fun SettingsScreen(
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
-    val animate = LocalAnimations.current
     val speed = LocalAnimationSpeed.current
 
     val searchField: @Composable () -> Unit = searchField@{

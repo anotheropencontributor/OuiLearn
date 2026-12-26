@@ -121,6 +121,7 @@ class AppData(
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
     override val told = Told(store(TOLD))
+    override val forms = FormDrafts(store(FORM_DRAFTS), scope)
 
     init {
         if (restoreFinished) forgetPlaces()
@@ -178,6 +179,7 @@ class AppData(
         if (finishRestore()) settingsCameLate()
         tried("copy progress to the cards that were split") { if (settings.isRestoring()) finishRestoreLater() else splitter.run() }
         tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
+        tried("drop the drafts of deleted cards and texts") { forms.forgetGone { kind, id -> if (kind == FormKind.Text) texts.get(id) != null else deck.get(id) != null } }
         deckReady.value = true
         try {
             deck.own.refreshSearchTexts()
@@ -301,6 +303,7 @@ class AppData(
         phraseSetup.clear()
         genderSetup.clear()
         waitingTexts.clear()
+        forms.clear()
         lookUps.clear()
         databaseFile?.deleteKept()
         val _ = tried("wipe what was deleted") { database.wipeDeleted() }
@@ -325,6 +328,7 @@ class AppData(
      * before closing, and SQLite then crashes.
      */
     suspend fun finish() {
+        val _ = forms.saveNow()
         withTimeoutOrNull(FINISH_WAIT_MILLIS) {
             // First, as it tries again what waited for room. Until that is saved, a note would wait in vain.
             progress.flush()
@@ -349,6 +353,7 @@ class AppData(
         const val WAITING_TEXTS = "waiting_texts"
         const val TOLD = "told"
         const val LOOKED_UP = "looked_up"
+        const val FORM_DRAFTS = "form_drafts"
 
         private const val FINISH_WAIT_MILLIS = 3_000L
     }

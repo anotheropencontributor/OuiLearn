@@ -2214,8 +2214,8 @@
    "category": "grammar",
    "level": "B2",
    "title": "Ce dont j'ai besoin, not « ce que j'ai besoin »",
-   "summary": "With a verb built with de, what is ce dont.",
-   "explanation": "When the verb is built with « de », what is « ce dont », and the which or that after a noun is « dont »: avoir besoin de, parler de, se souvenir de, avoir envie de, avoir peur de. « Ce que » and « que » are only for verbs with a direct object: « ce que je veux ».",
+   "summary": "With a verb built with de, 'what' is ce dont.",
+   "explanation": "Look at the verb. If it's built with « de », 'what' is « ce dont »: « ce dont j'ai besoin » (avoir besoin de). After a noun, 'which' or 'that' is « dont »: « le livre dont je parle » (parler de). The same goes for se souvenir de, avoir envie de, and avoir peur de. « Ce que » and « que » are for verbs with a direct object: « ce que je veux ». English hides the difference, because it leaves its 'of' or 'about' at the end or drops it.",
    "examples": [
     {
      "wrong": "C'est tout ce que j'ai besoin.",
@@ -4165,7 +4165,7 @@
    "level": "B2",
    "title": "Les lettres que j'ai écrites",
    "summary": "With avoir, the participle agrees with a direct object placed before it.",
-   "explanation": "A participle after avoir doesn't change when the object comes after it: « j'ai écrit une lettre ». When the direct object comes first, as a pronoun or through « que », the participle agrees with it: « la lettre que j'ai écrite », « je l'ai écrite ». You can hear it with participles ending in a consonant: écrite, prise, faite, mise.",
+   "explanation": "With avoir, the participle doesn't change when the object comes after it: « j'ai écrit une lettre ». When the direct object comes first, as a pronoun or through « que », the participle agrees with it: « la lettre que j'ai écrite », « je l'ai écrite ». Most of the time you only see it. You hear it when the participle ends in a silent consonant: « écrit » becomes « écrite », « pris » « prise », « fait » « faite », « mis » « mise ».",
    "examples": [
     {
      "wrong": "Les photos que j'ai pris sont belles.",
@@ -4268,7 +4268,7 @@
    "level": "B2",
    "title": "J'espère qu'il viendra, not « qu'il vienne »",
    "summary": "Espérer takes the indicative.",
-   "explanation": "Once learners know that wishes take the subjunctive, they use it after espérer too. But « espérer que » takes the indicative, usually the future: « j'espère qu'il viendra », « j'espère que tu vas bien ». « Souhaiter que », which also means to hope, does take the subjunctive. In the negative, « je n'espère pas que » can take the subjunctive too.",
+   "explanation": "« Espérer que » takes the indicative, usually the future: « j'espère qu'il viendra », « j'espère que tu vas bien ». It feels like a wish, and wishes take the subjunctive, so many learners say « qu'il vienne ». Keep the subjunctive for « souhaiter que », which also means to hope: « je souhaite qu'il vienne ». In the negative, « je n'espère pas que » can take the subjunctive too.",
    "examples": [
     {
      "wrong": "J'espère qu'il fasse beau demain.",
@@ -4284,13 +4284,14 @@
    "drills": [
     {
      "prompt": "J'espère que vous ___ un bon voyage.",
+     "en": "I hope you had a good trip.",
      "choices": [
       "avez fait",
       "ayez fait",
-      "faire"
+      "fassiez"
      ],
      "answer": "avez fait",
-     "why": "« Espérer que » takes the indicative."
+     "why": "« Espérer que » takes the indicative. « Ayez fait » and « fassiez » are subjunctives."
     },
     {
      "prompt": "Je souhaite que tout se ___ bien.",
@@ -4376,7 +4377,7 @@
    "level": "B2",
    "title": "Définitivement = for good",
    "summary": "Definitely is sans aucun doute or absolument.",
-   "explanation": "« Définitivement » means permanently, for good: « il est parti définitivement ». For 'definitely', say « sans aucun doute », « absolument », « vraiment » or « c'est sûr ». Using définitivement for definitely is an anglicism you'll hear, especially in Québec, but it often confuses.",
+   "explanation": "« Définitivement » means permanently, for good: « il est parti définitivement ». For 'definitely', say « sans aucun doute », « absolument », « vraiment » or « c'est sûr ». Using « définitivement » for definitely is an anglicism you'll hear, especially in Québec, but many readers will take it to mean for good.",
    "examples": [
     {
      "wrong": "C'est définitivement le meilleur film de l'année.",
@@ -4590,7 +4591,7 @@
    "level": "B2",
    "title": "Lancer un projet, not « initier un projet »",
    "summary": "Initier means to introduce someone to something.",
-   "explanation": "« Initier quelqu'un à » is to introduce someone to a subject: « il m'a initié au jazz ». To start a project or a process, say « lancer », « entreprendre » or « engager ». « Initier un projet » is a business anglicism that careful French avoids.",
+   "explanation": "« Initier » is something you do to a person, not to a project: « initier quelqu'un à » is to introduce someone to a subject, as in « il m'a initié au jazz ». To start a project or a process, say « lancer », « entreprendre » or « engager ». « Initier un projet » is a business anglicism that careful French avoids.",
    "examples": [
     {
      "wrong": "La ville a initié un nouveau programme.",
@@ -4640,7 +4641,7 @@
    "level": "B2",
    "title": "Achever = to finish",
    "summary": "To achieve is réaliser, atteindre or réussir.",
-   "explanation": "« Achever » is to finish or complete: « il a achevé son roman ». It can also mean to finish off, kill. To achieve a goal is « atteindre », to achieve something difficult « réussir à » or « réaliser ».",
+   "explanation": "« Achever » is to finish or complete: « il a achevé son roman ». It can also mean to finish off, to kill. For achieve, the verb depends on what you achieve: « atteindre un objectif » (a goal), « réaliser un rêve » (a dream), « accomplir de grandes choses » (great things), and « réussir à » + infinitive for managing to do something.",
    "examples": [
     {
      "wrong": "Elle a achevé son objectif.",
@@ -4800,7 +4801,7 @@
    "level": "C1",
    "title": "Elle s'est lavé les mains",
    "summary": "A reflexive verb's participle doesn't agree when the direct object follows.",
-   "explanation": "With a reflexive verb, the participle agrees with « se » only when « se » is the direct object: « elle s'est lavée » (she washed herself). When the direct object comes after the verb, « se » is indirect and there's no agreement: « elle s'est lavé les mains ». Verbs where « se » means to each other with « à » don't agree either: « ils se sont parlé », « elles se sont téléphoné ». Verbs that only exist with « se » agree with the subject: « elle s'est évanouie », « elles se sont souvenues ». S'arroger (to claim for oneself) is an exception: « ils se sont arrogé des droits ».",
+   "explanation": "The participle agrees with « se » only when « se » is the direct object. Ask who or what was washed. In « elle s'est lavée », it's herself, so the participle agrees. In « elle s'est lavé les mains », it's her hands, and they come after the verb, so it doesn't. With a verb built with « à », « se » is indirect and there's no agreement: « ils se sont parlé » (parler à), « elles se sont téléphoné » (téléphoner à). Verbs that only exist with « se » agree with the subject: « elle s'est évanouie », « elles se sont souvenues ». One exception is « s'arroger » (to claim for oneself): « ils se sont arrogé des droits ».",
    "examples": [
     {
      "wrong": "Elle s'est lavée les mains.",
@@ -4853,7 +4854,7 @@
     {
      "wrong": "Il faut pallier au manque de personnel.",
      "right": "Il faut pallier le manque de personnel.",
-     "en": "The staff shortage has to be made up for."
+     "en": "We have to make up for the staff shortage."
     },
     {
      "wrong": "Ces mesures pallient aux retards.",
@@ -5007,7 +5008,7 @@
    "level": "C2",
    "title": "Conjecture or conjoncture?",
    "summary": "A conjecture is a guess; the conjoncture is the situation.",
-   "explanation": "« Une conjecture » is a guess or a hypothesis: « se perdre en conjectures ». « La conjoncture » is the state of affairs at a given moment, especially the economy: « la conjoncture économique ». The two look alike, and swapping them is a slip readers notice.",
+   "explanation": "« Une conjecture » is a guess or a hypothesis: « se perdre en conjectures ». « La conjoncture » is the state of affairs at a given moment, especially the economy: « la conjoncture économique ». To tell them apart, think of « conjonction »: « la conjoncture » is circumstances coming together.",
    "examples": [
     {
      "wrong": "La conjecture économique ne permet pas d'investir.",
@@ -5055,7 +5056,7 @@
    "level": "C2",
    "title": "Éminent or imminent?",
    "summary": "Éminent is distinguished; imminent is about to happen.",
-   "explanation": "« Éminent » describes a person of great merit: « un éminent chercheur ». « Imminent » describes an event that is about to happen: « un danger imminent », « un départ imminent ». A crisis can be imminent, never éminent.",
+   "explanation": "« Éminent » describes a person of great merit: « un éminent chercheur ». « Imminent » describes an event that is about to happen: « un danger imminent », « un départ imminent ». A crisis can be « imminente », never « éminente ».",
    "examples": [
     {
      "wrong": "Les experts annoncent une catastrophe éminente.",
@@ -5153,7 +5154,7 @@
    "level": "C2",
    "title": "Perpétrer or perpétuer?",
    "summary": "You perpétrer a crime; you perpétuer a tradition.",
-   "explanation": "« Perpétrer » means to commit, and only takes crimes and misdeeds: « perpétrer un attentat ». « Perpétuer » means to keep something going: « perpétuer une tradition, un souvenir ». They are close in spelling and nothing else.",
+   "explanation": "« Perpétrer » means to commit, and only takes crimes and misdeeds: « perpétrer un attentat ». « Perpétuer » means to keep something going: « perpétuer une tradition, un souvenir ». To remember which is which, link « perpétuer » to « perpétuel »: it goes on and on.",
    "examples": [
     {
      "wrong": "Ils perpètrent la tradition familiale.",
@@ -5256,7 +5257,7 @@
    "level": "C2",
    "title": "Prodige or prodigue?",
    "summary": "A prodige is a wonder; prodigue means lavish.",
-   "explanation": "« Un prodige » is a marvel or a gifted child: « un enfant prodige », « un prodige du violon ». « Prodigue » means wasteful or lavish: « l'enfant prodigue » of the parable is the son who squandered his share, then came home. The two phrases differ by one letter and mean quite different things.",
+   "explanation": "« Un prodige » is a marvel or a gifted child: « un enfant prodige », « un prodige du violon ». « Prodigue » means wasteful or lavish: « l'enfant prodigue » of the parable is the son who squandered his share, then came home. The two phrases differ by one letter, so check which child you mean.",
    "examples": [
     {
      "wrong": "Elle joue du piano depuis l'âge de trois ans : c'est une enfant prodigue.",
@@ -5356,7 +5357,7 @@
    "level": "C2",
    "title": "Irruption or éruption?",
    "summary": "You faire irruption into a room; a volcano is in éruption.",
-   "explanation": "« Faire irruption » means to burst in: « il a fait irruption dans la réunion ». « Une éruption » is what a volcano does, or a sudden rash: « le volcan est entré en éruption », « une éruption de boutons ». A person never makes « éruption » into a room.",
+   "explanation": "« Faire irruption » means to burst in: « il a fait irruption dans la réunion ». « Une éruption » is what a volcano does, or a sudden rash: « le volcan est entré en éruption », « une éruption de boutons ». The start of the word helps: « ir- » is in, as in bursting in, and « é- » is out, as lava comes out.",
    "examples": [
     {
      "wrong": "Les manifestants ont fait éruption dans la salle.",

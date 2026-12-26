@@ -183,7 +183,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - **What's new** in **Settings**, under **Help and about**, opens these notes in your browser.
 - **Settings** says so when reminders are on but notifications are turned off for OuiLearn.
 - While you type an answer, the letters with accents and **Check** stay in sight above the keyboard, also on a small phone. The keyboard no longer suggests words there, which gave answers away.
-- After a move to a new phone or tablet, OuiLearn asks for what the old one allowed: notifications, if reminders are on, and on Android the folder for automatic backups. Backups used to stop without a word.
+- After a move to a new phone or tablet, OuiLearn asks for what the old one allowed: notifications, if reminders are on, and on Android the folder for automatic backups. Backups used to stop without a word. If you say no to notifications, reminders go off, and the message leads to the system's settings.
 - **Vibration** isn't offered on an iPad or a tablet that can't vibrate.
 - In **Lessons**, the words you build a sentence from stay where they are when you choose one.
 - A message at the foot of a page, such as the one with **Undo** after a note, comes in above **Show answer** and the grades instead of over them.

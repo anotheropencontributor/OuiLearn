@@ -13,11 +13,19 @@ package app.ouilearn
 
 import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Looper
+import android.provider.Settings as AndroidSettings
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.AutoBackup
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
@@ -62,6 +70,12 @@ class NewPhoneTest {
 
     private fun waitFor(text: String) = compose.waitUntil(30_000) { shown(text) }
 
+    /** What a message's button opens is opened on the main thread, which here runs only when told to. */
+    private fun onceMainThreadRan(condition: () -> Boolean) = compose.waitUntil(5_000) {
+        shadowOf(Looper.getMainLooper()).idle()
+        condition()
+    }
+
     private fun open(): ActivityController<OuiLearnActivity> =
         Robolectric.buildActivity(OuiLearnActivity::class.java, Intent(Intent.ACTION_MAIN).setClass(app, OuiLearnActivity::class.java)).setup()
 
@@ -71,7 +85,7 @@ class NewPhoneTest {
         val first = open()
         waitFor(LOST)
         compose.onNode(hasText("Choose a folder")).performClick()
-        compose.waitUntil(5_000) { shadowOf(first.get()).nextStartedActivityForResult?.intent?.action == Intent.ACTION_OPEN_DOCUMENT_TREE }
+        onceMainThreadRan { shadowOf(first.get()).nextStartedActivityForResult?.intent?.action == Intent.ACTION_OPEN_DOCUMENT_TREE }
         first.pause().stop().destroy()
         val second = open()
         waitFor("Browse")
@@ -96,10 +110,53 @@ class NewPhoneTest {
         val activity = open()
         waitFor("Reminders need your permission")
         compose.onNode(hasText("Allow notifications")).performClick()
-        compose.waitUntil(5_000) { shadowOf(activity.get()).lastRequestedPermission != null }
+        onceMainThreadRan { shadowOf(activity.get()).lastRequestedPermission != null }
         assertEquals(listOf(Manifest.permission.POST_NOTIFICATIONS), shadowOf(activity.get()).lastRequestedPermission.requestedPermissions.toList())
         activity.pause().stop().destroy()
     }
+
+    @Test
+    fun aSecondNoticeWaitsForTheFirstAndIsNotLostOnAnotherPage() {
+        settings { it.copy(remindersEnabled = true, autoBackup = true, autoBackupFolder = FOLDER, startLevel = Level.B1) }
+        val activity = open()
+        val allow = "Reminders need your permission"
+        compose.waitUntil(30_000) { shown(LOST) || shown(allow) }
+        val (first, second) = if (shown(LOST)) LOST to allow else allow to LOST
+        assertFalse(shown(second))
+        // Off the page with the tabs while the first still stands there, and back once it is gone.
+        for (name in listOf("Settings", "What you study", "Easier words")) {
+            waitFor(name)
+            compose.onAllNodes((hasText(name) or hasContentDescription(name)) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        }
+        compose.waitUntil(30_000) { !shown("Browse") }
+        compose.waitUntil(60_000) {
+            compose.mainClock.advanceTimeBy(1_000)
+            !shown(first)
+        }
+        assertFalse("$second, on a page without the tabs", shown(second))
+        compose.runOnUiThread { activity.get().onBackPressedDispatcher.onBackPressed() }
+        waitFor(second)
+        activity.pause().stop().destroy()
+    }
+
+    @Test
+    fun remindersAndroidRefusesSayHowToAllowThem() {
+        settings { it.copy(remindersEnabled = true) }
+        val activity = open()
+        waitFor("Reminders need your permission")
+        compose.onNode(hasText("Allow notifications")).performClick()
+        onceMainThreadRan { shadowOf(activity.get()).lastRequestedPermission != null }
+        val asked = shadowOf(activity.get()).lastRequestedPermission
+        compose.runOnUiThread { activity.get().onRequestPermissionsResult(asked.requestCode, asked.requestedPermissions, intArrayOf(PackageManager.PERMISSION_DENIED)) }
+        waitFor("Notifications are turned off for OuiLearn")
+        onceMainThreadRan { !reminds() }
+        compose.onNode(hasText("Open settings")).performClick()
+        onceMainThreadRan { reminds() }
+        onceMainThreadRan { shadowOf(activity.get()).nextStartedActivity?.action == AndroidSettings.ACTION_APP_NOTIFICATION_SETTINGS }
+        activity.pause().stop().destroy()
+    }
+
+    private fun reminds() = runBlocking { SettingsRepository(app.settingsStore).current().remindersEnabled }
 
     private companion object {
         const val FOLDER = "content://com.android.externalstorage.documents/tree/primary%3ADocuments"

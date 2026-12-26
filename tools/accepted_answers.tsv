@@ -6705,6 +6705,8 @@ lx-garder-verb	to hold on to
 lx-garder-verb	to take care of
 lx-garderie-noun	childcare
 lx-garderie-noun	crèche
+lx-garderie-noun	after-school care
+lx-garderie-noun	after-school club
 lx-gardien-noun	goalie
 lx-gardien-noun	janitor
 lx-gardien-noun	keeper
@@ -10020,6 +10022,8 @@ lx-vexer-verb	to hurt someone's feelings
 lx-vicieux-adj	perverted
 lx-victime-noun	casualty
 lx-vide-adj	vacant
+lx-vide-grenier-noun	flea market
+lx-vide-grenier-noun	garage sale
 lx-vider-verb	to clear out
 lx-vieillard-noun	elderly person
 lx-vieillerie-noun	old stuff
@@ -11112,6 +11116,8 @@ qc-il-pleut-a-boire-debout	it's pouring down
 qc-il-pleut-a-boire-debout	it's pouring rain
 qc-il-pleut-a-boire-debout	it's raining heavily
 qc-laveuse	washer
+qc-les-yeux-plus-grands-que-la-panse	to bite off more than one can chew
+qc-les-yeux-plus-grands-que-la-panse	to bite off more than you can chew
 qc-les-yeux-plus-grands-que-la-panse	one's eyes are bigger than one's stomach
 qc-mouche-a-feu	lightning bug
 qc-parler-a-travers-son-chapeau	to talk rubbish
@@ -11152,7 +11158,7 @@ qc-tabagie	smoke shop
 qc-tabagie	tobacco shop
 qc-urgentologue	emergency doctor
 qc-urgentologue	ER doctor
-qc-vente-de-garage	yard sale
+qc-vente-de-garage	car boot sale
 qc-vente-de-garage	jumble sale
 qu-est-ce-qu-il-y-a	what's up
 qu-est-ce-qu-il-y-a	what is it

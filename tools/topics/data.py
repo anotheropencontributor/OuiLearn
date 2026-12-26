@@ -1160,7 +1160,7 @@ TOPICS = [
               notes="Standard in Québec. In France « la mairesse » was once the mayor's wife, so « la maire » is used instead."),
             W("droits-de-l-homme", "droits de l'homme", "B2", ["human rights"], "mpl", "nom",
               [X("Cette association défend les droits de l'homme.", "This organisation defends human rights.")],
-              variants=[A("droits de la personne", region="qc", gender="mpl", note="The official wording in Québec and Canada.", card="qc-droits-de-la-personne")],
+              variants=[A("droits de la personne", region="qc", gender="mpl", note="The official wording in Québec and in the rest of Canada.", card="qc-droits-de-la-personne")],
               synonyms=[A("droits humains", gender="mpl")]),
         ],
     },

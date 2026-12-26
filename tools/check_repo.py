@@ -162,6 +162,8 @@ OTHER_LABELS: dict[tuple[str, str], str] = {
     ("bonjour", "allô"): "a greeting between friends in Québec; everyone says it on the phone",
     ("cuisiniere", "poêle"): "Québec's word for the appliance; the card is the frying pan",
     ("lx-parking-noun", "stationnement"): "the act of parking has no region, the place is Québec's word",
+    ("lx-cabillaud-noun", "morue"): "in France morue is mostly the salted fish, in Québec it is the fresh one too",
+    ("lx-hypotheque-noun", "prêt immobilier"): "France's word for the loan, which Québec calls an hypothèque",
     ("salut", "allô"): "a greeting between friends in Québec; everyone says it on the phone",
     ("stationnement", "parking"): "France's word beside Québec's, though Québec's media use it",
     ("tp-emploi-du-temps", "horaire"): "in France an horaire is for trains and shops, not for school",

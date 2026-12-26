@@ -495,7 +495,7 @@ FAMILIES = {
         ("il-mouille", "expression", "B1", "il mouille", "it's raining",
          "Prends ton parapluie, il mouille.", "Take your umbrella, it's raining.",
          {"register": F, "region": "qc", "variants": [{"term": "il pleut", "register": "courant", "card": "lx-pleuvoir-verb"}],
-          "notes": "In France, mouiller usually means to make wet. Saying it of rain is regional there, though everyone knows the rhyme « Il pleut, il mouille »."}),
+          "notes": "Mouiller mostly means to make wet. Some regions of France say it of rain too, and everyone knows the rhyme « Il pleut, il mouille »."}),
     ],
     "everyday idioms": [
         ("la-goutte-d-eau", "expression", "B2", "la goutte d'eau qui fait déborder le vase", "the straw that broke the camel's back",

@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 45,
+ "version": 46,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -13302,6 +13302,7 @@
      "en": "He's talking nonsense, he hasn't even read the report."
     }
    ],
+   "notes": "From English, and sometimes criticised. Parler à tort et à travers is said everywhere.",
    "tags": [
     "clothes idioms",
     "talking and lies"
@@ -29660,7 +29661,7 @@
      "card": "lx-pleuvoir-verb"
     }
    ],
-   "notes": "In France, mouiller usually means to make wet. Saying it of rain is regional there, though everyone knows the rhyme « Il pleut, il mouille ».",
+   "notes": "Mouiller mostly means to make wet. Some regions of France say it of rain too, and everyone knows the rhyme « Il pleut, il mouille ».",
    "region": "qc",
    "tags": [
     "weather and colour idioms"
@@ -43398,7 +43399,7 @@
    "examples": [
     {
      "fr": "As-tu une efface ? Je me suis trompé.",
-     "en": "Have you got an eraser? I've made a mistake.",
+     "en": "Have you got a rubber? I've made a mistake.",
      "region": "qc"
     }
    ],
@@ -44064,7 +44065,8 @@
      "en": "The wolverine is rare and very hard to spot.",
      "region": "qc"
     }
-   ]
+   ],
+   "notes": "Used mostly of the animal in North America. In Europe, it's le glouton."
   },
   {
    "id": "qc-avant-plan",
@@ -44233,7 +44235,7 @@
    "gender": "f",
    "region": "qc",
    "en": [
-    "garage sale (US), car boot sale (UK)"
+    "garage sale, yard sale"
    ],
    "variants": [
     {
@@ -44257,9 +44259,9 @@
      "region": "qc"
     }
    ],
-   "notes": "Vente-débarras is the recommended term. Plural: des ventes de garage.",
+   "notes": "It's held at someone's home. Un vide-grenier brings many sellers together in a public place. Vente-débarras is the recommended term. Plural: des ventes de garage.",
    "accept": [
-    "yard sale",
+    "car boot sale",
     "jumble sale"
    ]
   },
@@ -44280,6 +44282,12 @@
      "gender": "m",
      "region": "fr",
      "card": "lx-rocking-chair-noun"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "fauteuil à bascule",
+     "gender": "m"
     }
    ],
    "examples": [
@@ -44458,6 +44466,7 @@
      "region": "qc"
     }
    ],
+   "notes": "In France, une tabagie is a room full of smoke.",
    "accept": [
     "smoke shop",
     "tobacco shop"
@@ -44602,7 +44611,8 @@
      "term": "kiné",
      "gender": "mf",
      "register": "familier",
-     "card": "lx-kine-noun"
+     "card": "lx-kine-noun",
+     "region": "fr"
     }
    ],
    "examples": [
@@ -44801,7 +44811,8 @@
    "term": "avoir les yeux plus grands que la panse",
    "region": "qc",
    "en": [
-    "to have eyes bigger than one's stomach"
+    "to have eyes bigger than one's stomach",
+    "to take on more than one can manage"
    ],
    "variants": [
     {
@@ -44817,11 +44828,14 @@
      "region": "qc"
     }
    ],
+   "notes": "People also say plus gros que la panse.",
    "tags": [
     "body idioms",
     "food idioms"
    ],
    "accept": [
+    "to bite off more than one can chew",
+    "to bite off more than you can chew",
     "one's eyes are bigger than one's stomach"
    ]
   },

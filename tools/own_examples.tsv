@@ -2834,6 +2834,7 @@ lx-camion-noun	Un gros camion bloque la rue.	A big lorry is blocking the street.
 lx-camionnette-noun	On a loué une camionnette pour le déménagement.	We hired a van for the move.
 lx-camionneur-noun	Le camionneur s'est arrêté pour dormir un peu.	The lorry driver stopped to sleep for a while.
 lx-camisole-noun	On lui a passé une camisole de force.	They put a straitjacket on him.
+lx-camisole-noun	Il porte une camisole sous sa chemise.	He's wearing a vest under his shirt.	qc
 lx-camomille-noun	Je bois une infusion de camomille avant de dormir.	I drink camomile tea before going to sleep.
 lx-camouflage-noun	Le camouflage de cet insecte est parfait.	This insect's camouflage is perfect.
 lx-camoufler-verb	Les soldats ont camouflé les chars avec des branches.	The soldiers camouflaged the tanks with branches.
@@ -8771,7 +8772,8 @@ lx-garde-robe-noun	Elle a changé toute sa garde-robe.	She has changed her whole
 lx-gardenia-noun	Le parfum du gardénia remplit la véranda.	The scent of the gardenia fills the veranda.
 lx-garder-verb	Tu peux garder le livre.	You can keep the book.
 lx-garder-verb	Elle garde toutes ses vieilles lettres.	She keeps all her old letters.
-lx-garderie-noun	Je vais chercher mon fils à la garderie.	I'm going to pick up my son from nursery.
+lx-garderie-noun	Je vais chercher mon fils à la garderie.	I'm going to pick up my son from nursery.	qc
+lx-garderie-noun	Après l'école, elle reste à la garderie jusqu'à dix-huit heures.	After school, she stays in after-school care until six o'clock.	fr
 lx-gardien-noun	Le gardien ferme le parc à huit heures.	The warden closes the park at eight.
 lx-gardiennage-noun	Une société assure le gardiennage de l'usine.	A company provides security for the factory.
 lx-gardon-noun	Il a pêché trois gardons dans la rivière.	He caught three roach in the river.

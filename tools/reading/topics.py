@@ -17,7 +17,7 @@ it, or arts and culture.
 # text id: topic ids, the main one first
 TOPICS = {
     "texto-de-montreal": ["weather", "texting", "leisure"],
-    "mot-sur-le-frigo": ["daily", "food", "housing"],
+    "mot-sur-le-frigo": ["daily", "food"],
     "petites-annonces": ["shopping", "housing"],
     "grenouille-boeuf-simple": ["animals", "culture"],
     "laitiere-simple": ["money", "animals", "culture"],
@@ -39,9 +39,9 @@ TOPICS = {
     "renard-cigogne-simple": ["animals", "food", "culture"],
     "meunier-ane-simple": ["animals", "people", "culture"],
     "renart-anguilles-simple": ["animals", "food", "culture"],
-    "petits-poissons-simple": ["animals", "emotions", "culture"],
+    "petits-poissons-simple": ["animals", "food", "emotions", "culture"],
     "belle-cheveux-or-simple": ["animals", "emotions", "culture"],
-    "cadichon-simple": ["animals", "shopping", "culture"],
+    "cadichon-simple": ["animals", "food", "shopping", "culture"],
     "prince-desir-simple": ["emotions", "culture"],
     "loup-agneau-simple": ["animals", "law", "culture"],
     "chene-roseau-simple": ["environment", "weather", "culture"],

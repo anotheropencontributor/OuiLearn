@@ -74,6 +74,7 @@ The scrolling keys move the list that has the focus or was clicked last, or else
 
 ### The mouse
 
+- On Linux, Java names the number row of a French keyboard by its accents and signs, so the app goes by the place of the key (`WindowKeys.kt`). Ctrl and + works with the + key of any layout and on the keypad.
 - Icon buttons show their name when the mouse rests on them.
 - Right-clicking a word in Browse, in a topic's word list, or among the words that keep slipping on Progress opens a menu: open the word, add it to your cards, mark it **I know it**, stop showing it, or copy the French.
 - Right-clicking the card while studying shows the marks of the ⋮ menu and the word's page, and once the answer shows, the French to copy. Shift F10 or the menu key opens these menus too.
@@ -91,6 +92,8 @@ Each change, also from the View menu or with Ctrl + and Ctrl − (⌘ on a Mac),
 ### The tray icon and reminders
 
 The tray icon is there on Linux and Windows. It is on by default, and the View menu turns it off. Minimising the window then hides it in the system tray instead of the taskbar, and OuiLearn keeps running so that reminders still come. One left click on the icon brings the window back, and its menu can also start studying, search, or quit. Closing the window quits OuiLearn, unless **Keep running in the tray when closed** is ticked in the View menu.
+
+When a card, a text, or a list isn't saved yet, on any tab, closing the window or quitting asks first (`UnsavedPages`, `CloseQuestion`). Hiding the window in the tray doesn't ask. Nor does quitting on a Mac with ⌘Q, because Java can't tell it from the Mac shutting down.
 
 On Linux the icon is offered over D-Bus as a StatusNotifierItem, which is how KDE Plasma, and GNOME with the AppIndicator extension, read tray icons. That keeps its clear background and lets clicks reach it on Wayland, and it works where Java sees no tray, as on Sway. Where no such tray host runs, Java's own tray icon is used.
 
@@ -116,13 +119,13 @@ Times are written on the computer's own 12- or 24-hour clock. Java knows only th
 - on a Mac, the **24-hour time** switch (`AppleICUForce24HourTime` or `AppleICUForce12HourTime` in the global defaults)
 - on GNOME, the clock format, which the Flatpak reads through the desktop portal
 
-Elsewhere, and when the switch was never changed, the region decides, such as 7:30 PM in the US and Canada and 19:30 in Britain and France. On Linux that is the region set for times (`LC_TIME`), which KDE Plasma can set apart from the language. The app asks again every ten minutes, and keeps the last answer when the system is slow to reply.
+Elsewhere, and when the switch was never changed, the region decides, such as 7:30 PM in the US and Canada and 19:30 in Britain and France. On Linux that is the region set for times (`LC_TIME`), which KDE Plasma can set apart from the language. The app asks again every ten minutes and when its window comes to the front, and keeps the last answer when the system is slow to reply. It asks for the reduced motion setting at the same times.
 
 OuiLearn reads the computer's time zone again each minute, so the study day and the reminders follow a laptop taken to another one. The Flatpak is the exception: Flatpak gives the app the time zone it had when it started, so a new one counts from the next start.
 
 ### Backups and files
 
-Automatic backups go to a folder you pick, once a day while OuiLearn is open. The last seven are kept, as on Android. Backups, restores, and the Anki export use the system's own file dialogs.
+Automatic backups go to a folder you pick, once a day while OuiLearn is open. The last seven of each device are kept, as on Android. Backups, restores, and the Anki export use the system's own file dialogs.
 
 ## Building
 

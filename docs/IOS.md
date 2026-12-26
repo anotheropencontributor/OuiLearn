@@ -41,7 +41,7 @@ The shared screens draw the page, and SwiftUI draws what is around it. So the ta
 
 `Shell` keeps a `NavigationStack` for each of the five tabs, in a `TabView`, which is a tab bar on iPhone and a sidebar on a wide iPad window. Browse is the search tab. A tap on the tab already shown goes back to its first page, and a second tap goes to the top of that page.
 
-Setup is its own stack before the tabs. Study, the drills and trainers, sorting easier words, and writing a card (`isTaskRoute`) open over the tabs as a full-screen cover with a close button. A card that was just written then opens on its page in the tab it came from.
+Setup is its own stack before the tabs. Study, the drills and trainers, sorting easier words, and writing a card, a text of your own, or a list of words (`isTaskRoute`) open over the tabs as a full-screen cover with a close button. A card that was just written then opens on its page in the tab it came from.
 
 ### Bars and going back
 

@@ -69,11 +69,11 @@ Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were k
 - The sorting history, which only lets the learner undo their last 50 sorts on this device. A restore clears it.
 - Places in texts, a bookmark on this device. A restore or a reset clears them.
 - The list of looked-up words, which is about this device and is no progress. A restore leaves it alone, except that a word whose card is gone leaves the list, then and at each start. A restore leaves its setting alone too. Otherwise a backup made before the learner turned the list off would turn it on again. A reset clears both.
-- Settings about the device: the installed deck versions, the automatic backup toggle and its folder, the time of the last automatic backup, and how long looked-up words are kept.
+- Settings about the device: the installed deck versions, the automatic backup toggle, its folder, the tag in its file names, the time of the last automatic backup, and how long looked-up words are kept.
 
 ### Android's device backup
 
-Android's device backup leaves an app out once its files pass 25 MB, and it doesn't tell the learner. The database file holds the decks as well as the progress. It takes about 17 MB after install (about 20 MB with listening cards on), plus about 105 bytes for each review, so it passes the limit at 60,000 to 85,000 reviews. At the default 15 new cards a day, that is about a year and a half of daily study.
+Android's device backup leaves an app out once its files pass 25 MB, and it doesn't tell the learner. The database file holds the decks as well as the progress. It takes about 17.6 MB after install (about 20.3 MB with listening cards on), plus about 105 bytes for each review, so it passes the limit at about 45,000 to 70,000 reviews. At the default 15 new cards a day, that is a little over a year of daily study.
 
 `DeviceBackupAgent` (app) makes the backup in one of two ways:
 
@@ -108,6 +108,8 @@ Opening the database needs some free space: about 32 KB for the file SQLite shar
 `AppData` opens and reads it as it is made. When that fails, it closes the database again and throws, and `openUnlessFull` tells a full device from any other failure. Any other failure still stops the app. SQLite reports a full disk as such only while the first of those files fits. Below that it reports an input or output error, and when an update runs out of room halfway, the failed rollback after it. Both count as a full device when less than 10 MB is free.
 
 `DeviceFullPage` then takes the place of the app. An update that couldn't finish has changed nothing, so the page can say that nothing is lost. It tries again when the learner presses **Try again** and each time they come back to it. The same files then open, and the start goes on as usual, with the word, link, or shortcut the app was opened for. The 20 MB the page asks for (`SPACE_NEEDED_MB`) also leaves room for an update of the decks, which takes up to about 16 MB while it runs.
+
+A first start writes all the decks, which takes about 34 MB. With less than 40 MB free (`FIRST_SPACE_NEEDED_MB`), `openUnlessFull` opens nothing and the page asks for that much. An update of the decks that runs out of room leaves the old ones whole, and each start tries again.
 
 - On Android, `OuiLearnApp.opened` is null until the data is open. Reminders, automatic backups, and the widget call `openAgain`, which tries once more, and leave their turn to the next one when there is still no room. WorkManager keeps a database of its own, and would stop the app when that can't open, so `OuiLearnApp` gives it a configuration that lets a full device pass. It can also delete that database. The reminders and the backup are scheduled again as soon as the data opens.
 - On computers, SQLite's library is unpacked into the temporary folder first. Java never tries that again after a failure, so `DesktopStart` checks that there is room for it. It opens the data once, however often it is asked: a click on **Try again** that also brings the window to the front asks twice. The page warns against uninstalling only in the Microsoft Store copy, where Windows deletes the progress with the app.
@@ -351,7 +353,9 @@ A restore also checks every number (`Settings.sanitized`), so a damaged file can
 
 `Backup.kt` in core defines the file, and `BackupFile` reads and writes the JSON on every platform.
 
-**Export backup** writes `ouilearn-<date>.ouilearn`, and automatic backups write `ouilearn-auto-<date>.ouilearn`. A beta writes `ouilearn-beta-<date>.ouilearn` and `ouilearn-beta-auto-<date>.ouilearn`. Automatic backups delete and replace only files that start the way their own do.
+**Export backup** writes `ouilearn-<date>.ouilearn`, and automatic backups write `ouilearn-<tag>-auto-<date>.ouilearn`. A beta writes `ouilearn-beta-<date>.ouilearn` and `ouilearn-beta-<tag>-auto-<date>.ouilearn`.
+
+The tag is four letters and digits that a device picks when it first saves into a folder (`Settings.autoBackupTag`, key `auto_backup_tag`), so devices that save into the same synced folder keep their own files. Automatic backups delete and replace only files with their own tag, and the newest seven of those stay. Up to 2.0.1 the names were `ouilearn-auto-<date>.ouilearn`. Files with such a name from before the device's first one with a tag count as its own and go one by one as new ones come. Later ones come from a device that still has an older version and are left alone. The tag stands before `auto` because older versions delete every file that starts with `ouilearn-auto-`.
 
 - Without a password, the file is UTF-8 JSON, gzipped (`BackupFile.isGzipped`: the bytes `1F 8B` first). That is about an eighth of the size for a long history. With a password, the JSON is compressed and encrypted, as described below.
 - Readers from 1.1.0 take the JSON both gzipped and plain. Versions before 1.1.0 refuse a gzipped file, either as not a backup or as one made by a newer version.

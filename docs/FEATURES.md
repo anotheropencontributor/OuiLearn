@@ -146,7 +146,7 @@ Code: `ui/phrases`, `core/phrases`.
 
 - The page shows the card's note (`PhraseItem.note`) and, after a wrong pick, what that choice is in the other language (`PhraseQuestion.glosses`). **Other choices** shows the rest. For What it does, it shows the two easiest words that do only each other job.
 - A right answer on the first try, or one counted as right, goes to `ActivityProgress.recordPhraseRight`, for the points and stars (two points each and a star for every 20) and for the trainer's routine item (`PhraseKind.routineKind`).
-- The results list the missed phrases with **Add**, **Add them all**, and **Practise these again**.
+- The results list the missed phrases with **Add**, **Add them all**, and **Practise what you missed**.
 
 #### Levels and families
 
@@ -218,7 +218,7 @@ Code: `ui/reading`, `core/reading`.
 
 - It shows each paragraph as `MarkedText` with a listen button, the English on demand, the note, the glossary, links, and the source line. A text can end with **Did you understand?**: multiple-choice `ReadingQuestion`s, each answered on its own card, which then points to the line that gives the answer (`why`). They count for nothing.
 - A long read (`ReadingText.pages`, from the paragraphs that carry a `page`) is shown a page at a time. `PageBar` floats over the foot of the page with the page before, the page number (which lists the pages to jump to), and the next page. It hides on scroll like the tabs. Each page ends with its own questions and a button naming the next page. The left and right arrows turn pages, and Page Down and Page Up turn them once a page is read to its end or its top.
-- `ReadingPositions` (in `data`) keeps the page and the first paragraph in view for each text started, and the day the text was last left. Once the learner has reached the end of a text, looking back up its last page keeps no place. The same text can be open in Learn and from Today; the one shown again goes to the newer place (`readOnSince`).
+- `ReadingPositions` (in `data`) keeps the page and the first paragraph in view for each text started, and the day the text was last left. Once the learner has reached the end of a text, looking back up its last page keeps no place. Turning to another page or listening again does, also in a text marked as read. The same text can be open in Learn and from Today; the one shown again goes to the newer place (`readOnSince`).
 - A text counts for the day's routine once its end is in view, on the last page for a long read (`ActivityProgress.countReading`). It is marked read (`markReading`, `readingsDone`) when the learner scrolls to the bottom while `Settings.autoMarkReadings` is on. The check mark does it by hand, and also unmarks it. A text unmarked on its page isn't marked again on reaching the bottom until the page is opened again.
 
 #### The glossary
@@ -235,9 +235,9 @@ Code: `ui/reading`, `core/reading`.
 
 - The paragraph being read is highlighted and kept in view, and the page turns by itself. Turning the page takes the voice along. A tap on a paragraph reads from there, so words can't be tapped until the panel is closed.
 - The panel has pause, back, forward, and **Slow** (0.7 times the learner's own speed, never under 0.5, until the text is closed). The L key starts it, pauses it, and goes on, since Tab reaches the button only after every word of the page. A pause goes on from the start of the paragraph. The screen stays on while the voice plays.
-- The paragraph being read is the place kept. A text heard to its end counts like one read to its end, and the panel closes on the questions. Until then, having the end in view marks nothing.
+- The paragraph being read is the place kept. A text heard to its end counts like one read to its end, and the panel closes on the questions. Until then, having the end in view marks nothing. After the voice is stopped with the end in view, the text is marked once the learner scrolls.
 - It pauses when the page closes, the app goes to the background, or another sound starts, and plays on when an Android phone turns (`rememberIsRecreated`). When the device keeps its sound for something else, such as a call, the panel says so (`SpeechEnd.Busy`), and so does **Test the voice** in Settings.
-- « […] », where a passage is left out, isn't read. Without a French voice, the panel says how to add one.
+- « […] », where a passage is left out, isn't read (`Speaker.paragraph`). Without a French voice, the panel says how to add one. A computer's voice is looked for again each time until there is a French one, so one installed while OuiLearn is open works at once.
 
 #### The learner's own texts
 
@@ -247,7 +247,7 @@ Code: `ui/reading/OwnTextScreen.kt`, `ShareTextScreen.kt`, `core/reading/OwnText
 
 - A text of the learner's own is a `ReadingText` with `own` set, so the page, the listening, the places kept, and the marks are those of any text. It has no form, note, glossary, or questions, and the line at its end says that nobody checked its French. There is no report button, since a report would publish the text.
 - It is left out of what the app picks or counts by itself: **Next at your level**, the level's numbers, example sentences on word pages, and the picture of progress. Today only offers to finish one that was begun.
-- `OwnTextScreen` adds and changes a text. Paragraphs are parted by empty lines, or are each a line when there are none, and lines that a PDF broke in the middle of a sentence are joined. A line that starts with `en |` is the English of the paragraph above.
+- `OwnTextScreen` adds and changes a text. Paragraphs are parted by empty lines, or are each a line when there are none, and lines that a PDF broke in the middle of a sentence are joined. A line that starts with `en |` is the English of the paragraph above. Where such lines follow each other without empty lines, the line above each is a paragraph of its own.
 - Without a title, a pasted heading becomes the title: a short first line with an empty line under it, not ended like a sentence. Where there is no heading, the first words are the title and stay in the text too. The English title and the source can be given later, under **Change this text**.
 - A text can have 40,000 characters with its English, a title 100, and a source 200. A longer one can't be added, and the page gives both numbers. Nothing is cut without saying so.
 - **Share this text** shows the whole message before it goes: how to use it, then the lines from `OuiLearn-text:1:` to `:end`. A message with a later number says that the app needs an update.
@@ -343,7 +343,7 @@ Everything the learner wrote is in one list (`NotesScreen`, `NotesRoute`), last 
 - `WriteNoteButton` is in the bar of a lesson, a text, a situation, a mistake, and a word. It opens the note written that study day, or a new one named with the date. The page goes with the note once something is written beside it, and shows the note at its end (`NotesOnPage`).
 - `NoteFrame` decides where the note opens (`notePlace`). On a page of at least 940 dp it stands beside it, on the side away from the tabs, in the overview's place. On a tablet held upright it covers the lower half. Anywhere else, and where large text leaves too little room, it has its own page. `OpenNotes` holds the one that is open, so it stays from page to page.
 - `NoteDraft` saves every letter in the app's scope, through `ProgressWriter`, so a page with a note never asks before it is left. A note open in two places is one draft. While a save fails, the text stays and the line under the title says that it isn't saved yet.
-- A new note is made with the first thing written in it. One left empty goes when it is closed, unless the learner named it, and Undo brings back what it held. A note holds up to 40,000 characters. More than that isn't put in, and the page says so.
+- A new note is made with the first thing written in it. One left empty goes when it is closed, unless the learner named it, and Undo brings back what it held. On a small phone the letters and the line with the word give up room, so that three lines of the note stay in view where they can (`NoteFoot`). A note holds up to 40,000 characters. More than that isn't put in, and the page says so.
 - `NoteWords` (core) finds the French word at the cursor, or the words selected. In a line that is clearly English it finds nothing until something is selected. A word that isn't in the decks as typed is tried without its accents, and shown with a question mark. A word added from there is recorded in `note_words`, and **Practise these** asks those words as free practice.
 - `PinButton` is on the yellow panels: missed sentences, the sentences of a lesson joined at its end, the verb on Conjugation's first page, and the phrases of the day. The note's ID comes from the page and the French (`keptNoteId`), so a second press finds it again and takes it out.
 - Someone whose tiles on Today are their own is offered one for My notes after their first note, once (`Settings.notesTileOffered`, key `notes_tile_offered`).
@@ -453,7 +453,7 @@ The words whose page or sheet was opened lately are listed on a page of their ow
 - Each word can be added to the cards or removed, and the bin clears the list. Removing and clearing both offer **Undo** and ask nothing first.
 - A word that only a text's glossary explains has no page, so it opens its sheet. Once it is a card of the learner's own, both are one line.
 - Explicit meanings never show in the list, whatever the setting for them says. An unlisted word, such as a swear word, is on the list's own page, but the search shows it among the latest five only once it is one of the learner's cards.
-- Deleting a card of the learner's own takes it off the list, and **Undo** puts both back. `AppData` drops words whose card is gone in any other way, at each start and after a restore.
+- Deleting a card of the learner's own takes it off the list, and **Undo** puts both back. Taking back a list of words takes off the cards it had made. `AppData` drops words whose card is gone in any other way, at each start and after a restore.
 - On a large window, a learner without words yet has no way to it among the tiles of Browse, which fill whole rows. The search leads to it.
 
 ### Routine
@@ -690,7 +690,7 @@ They float at the bottom in `TabPill` (`ui/TabPill.kt`): five icons with their n
 - The rail slides out when a screen opens from a tab, and back in on return, keeping the tab it came from marked while it goes.
 - The `Sidebar` has the tab names with their shortcuts, a button that opens the search with the cursor in its field, and today's progress and streak at the foot. Today has both in its study panel, so the foot is empty there.
 - On a screen that isn't one of the five tabs, the sidebar folds to its icons (80 dp, `SIDEBAR_FOLDED`). `screen<T>` pads the screen by that width through `LocalSidebarPadding`, and tab screens are always padded by the open width, so nothing shifts while it moves.
-- The tab a page was opened from goes back to that tab's own page. When that would drop a card with unsaved changes, the page asks first (`AskBeforeLeaving`). Another tab keeps the page for later.
+- The tab a page was opened from goes back to that tab's own page. When that would drop a card with unsaved changes, the page asks first (`AskBeforeLeaving`). On a computer, so does the window before it closes (`UnsavedPages`). Another tab keeps the page for later.
 - While **Resize the tabs with the text** is on (`Settings.tabsFollowTextSize`, key `tabs_follow_text_size`, on by default), the rail and the sidebar follow the App text size (`TabsTextSize`). The open sidebar is then up to 1.4 times as wide (`tabsTextScale`), and the five pages are padded by that width.
 
 #### Page widths
@@ -751,6 +751,7 @@ Every shortcut is listed once, in `AppShortcuts`. The root's keys, the desktop m
 - `ShortcutHint`, `ChoiceKeyHint`, and `NextKeyHint` show a key next to or on its button only while a keyboard is attached (`hasHardwareKeyboard()`, always true on the desktop).
 - Page Up, Page Down, Home, and End go to the root after the screens. Every scroll cue box registers its list with `PageKeys`, and the root moves one of them, as a browser does: the one the keyboard focus went into or the last click or tap landed in, whichever came later, else the largest in view. Lists inside each other go by the innermost, and lists in dialogs and sheets are left out. A list with the focus inside it would take Page Up and Page Down itself and jump a whole screen, so it hands them to the root first (`PageKeys.dispatch`), where Reading can still turn the page.
 - A step is 87.5% of the list's height, so a few lines stay in view, and presses faster than the scroll add up instead of cutting each other short.
+- A key with a sign, such as Ctrl /, goes by what it writes, since the sign has another place on a French or a Canadian French keyboard.
 - Icon-only buttons sit in `Tip` (`ui/components/Tip.kt`), Material's plain tooltip on hover or a long press.
 
 ### Mouse
@@ -776,7 +777,7 @@ Code: `ui/onboarding`, `ui/tutorial`, `ui/today/MovedPage.kt`, `core/placement`.
 
 Code: `ui/settings`.
 
-Rows are grouped into folders (`SettingsFolder`), each with a line that names what people look for in it. **Routine** stands among the folders, under **General**, and opens the routine page. A search field filters every row by title, summary, and folder name through `LocalSettingsFilter`. It also finds **Paste a routine**, which has no row of its own in the list. A row that only matters with another one on, such as the sound volume or the animation speed, appears when that one is on.
+Rows are grouped into folders (`SettingsFolder`), each with a line that names what people look for in it. **Routine** stands among the folders, under **General**, and opens the routine page. A search field filters every row by title, summary, and folder name through `LocalSettingsFilter`. It also finds **Paste a routine**, which has no row of its own in the list. A row that only matters with another one on, such as the sound volume or the animation speed, appears when that one is on. A row that does nothing on a device, such as **Keep the screen on** on a computer, isn't shown there.
 
 **Show explicit meanings** is in **Cards and lessons**. It applies to a word's page, study cards, the sheet a tap opens, the word list, the search, sorting easier words, and the Anki export. Lessons, exercises, trainers, notifications, the widget, and the picture of progress never show an explicit meaning.
 
@@ -788,8 +789,8 @@ A backup has the settings, cards, reviews, the learner's own cards, notes, lesso
 
 - `BackupFile` in core reads and writes the JSON and defines the encrypted layout. `BackupCodec` (one for the JVM, one for iOS) does the compression and the encryption. `data/BackupRecords.kt` converts between database rows and backup records.
 - Restoring replaces progress after a confirmation. Notes stay, the backup's are added, and the message at the end says how many the backup didn't have. `BackupManager.readNotes` reads only the notes of a backup, for `Notes.take`.
-- Automatic backups (`data/AutoBackup.kt`) are a daily WorkManager job. It writes an unencrypted backup into a folder picked with the system folder picker and keeps the newest seven. A file dated after tomorrow was made with the clock set ahead and counts as the oldest. An app with no progress yet writes none into a folder that already has backups.
-- **Reset** (`BackupManager.reset`) erases progress, notes, own cards, and settings after a tick-box confirmation, then restarts setup. The interface language and the English spelling go back to following the device.
+- Automatic backups (`data/AutoBackup.kt`) are a daily WorkManager job. It writes an unencrypted backup into a folder picked with the system folder picker and keeps the newest seven. Its names tell one device's files from another's, for a folder that several share. A file dated after tomorrow was made with the clock set ahead and counts as the oldest. An app with no progress yet writes none into a folder that already has backups.
+- **Reset** (`BackupManager.reset`) erases progress, notes, own cards, texts, routines, and settings after a tick-box confirmation, then restarts setup. It also wipes what was deleted from the database's files (`OuiDatabase.wipeDeleted`). On Android it empties the folder of shared pictures and gives back the access to the backup folder. The interface language and the English spelling go back to following the device.
 
 ### Anki export
 
@@ -804,7 +805,7 @@ Code: `ui/feedback/Feedback.kt`.
 Builds pre-filled GitHub issue URLs. The app itself sends nothing. Issue titles stay in English whatever the interface language, so reports are easy to triage.
 
 - `reportItem` files a content report for anything with an ID. `ReportDialog` lists the problems that fit it (`CardProblem.forCards`, `forGrammarWords`, `forTexts`, `forQuestions`, `forGenderQuestions`, `forTopics`).
-- `ReportButton` (in `ui/entry/ReportDialog.kt`) is the flag that opens it. It is on cards in review, a word's page, a grammar word, a lesson, a text, a situation and its practice, a common mistake and each of its questions, a topic's word list, and the current question in Le or la (word or ending rule) and Conjugation.
+- `ReportButton` (in `ui/entry/ReportDialog.kt`) is the flag that opens it. The learner's own cards have none, since a report would publish them. It is on cards in review, a word's page, a grammar word, a lesson, a text, a situation and its practice, a common mistake and each of its questions, a topic's word list, and the current question in Le or la (word or ending rule) and Conjugation.
 - Every flag hides while **Report buttons** is off (`Settings.reportButtons`, key `report_buttons`).
 
 ## Around the app

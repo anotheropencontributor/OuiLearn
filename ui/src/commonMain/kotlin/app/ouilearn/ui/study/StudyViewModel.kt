@@ -222,12 +222,14 @@ class StudyViewModel(
 
     /**
      * The next cards: after a break as many as the daily goal again, or all that is left once the break is
-     * over. Otherwise those past the day's limits, from the same queue in the same order: reviews the daily
-     * maximum held back, or else a few new cards. Empty when the day has nothing more to give.
+     * over, and the day's cards when a new study day has begun since. Otherwise those past the day's limits,
+     * from the same queue in the same order: reviews the daily maximum held back, or else a few new cards.
+     * Empty when the day has nothing more to give.
      */
     private suspend fun nextBatch(): List<CardEntity> {
         if (practice || topic != null) return emptyList()
-        if (_state.value.batch) {
+        val today = stats.today().first()
+        if (_state.value.batch || today.untouched(mode)) {
             val settings = settingsRepo.current()
             val session = repo.buildSession(settings)
             easierIds += session.easier
@@ -235,7 +237,7 @@ class StudyViewModel(
             val next = cards.newTo(session.cards)
             if (next.isNotEmpty()) return if (session.onBreak) next.take(settings.dailyGoal) else next
         }
-        val extra = stats.today().first().more(mode)
+        val extra = today.more(mode)
         if (extra.none) return emptyList()
         val session = repo.buildSession(_state.value.settings, mode = mode, extra = extra)
         easierIds += session.easier

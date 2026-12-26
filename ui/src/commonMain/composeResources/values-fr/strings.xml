@@ -1333,6 +1333,7 @@
         <item quantity="other">Encore %1$d cartes pour atteindre l’objectif du jour</item>
     </plurals>
     <string name="study_wait_title">Presque fini</string>
+    <string name="study_wait_break">Une petite pause</string>
     <plurals name="study_wait_go">
         <item quantity="one">La revoir maintenant</item>
         <item quantity="many">Les revoir maintenant</item>
@@ -1388,9 +1389,9 @@
     <string name="settings_folder_data">Sauvegarder, restaurer, récupérer des notes, exporter vers Anki ou tout recommencer</string>
     <string name="settings_folder_about">Avis, visite guidée, ce qui a changé de place, licences et crédits</string>
     <plurals name="study_wait_body">
-        <item quantity="one">%1$d carte est encore en apprentissage. Elle revient dans %2$s.</item>
-        <item quantity="many">%1$d cartes sont encore en apprentissage. La prochaine revient dans %2$s.</item>
-        <item quantity="other">%1$d cartes sont encore en apprentissage. La prochaine revient dans %2$s.</item>
+        <item quantity="one">%1$d carte est encore à revoir aujourd’hui. Elle revient dans %2$s.</item>
+        <item quantity="many">%1$d cartes sont encore à revoir aujourd’hui. La prochaine revient dans %2$s.</item>
+        <item quantity="other">%1$d cartes sont encore à revoir aujourd’hui. La prochaine revient dans %2$s.</item>
     </plurals>
     <plurals name="triage_reassure">
         <item quantity="one">Encore %1$d mot plus facile à vérifier. Inutile de tout faire d’un coup : quelques minutes de temps en temps suffisent.</item>

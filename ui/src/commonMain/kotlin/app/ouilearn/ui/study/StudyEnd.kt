@@ -106,6 +106,7 @@ import app.ouilearn.ui.res.study_practise_slipped
 import app.ouilearn.ui.res.study_practise_slipped_note
 import app.ouilearn.ui.res.study_text_words
 import app.ouilearn.ui.res.study_wait_body
+import app.ouilearn.ui.res.study_wait_break
 import app.ouilearn.ui.res.study_wait_go
 import app.ouilearn.ui.res.study_wait_later
 import app.ouilearn.ui.res.study_wait_title
@@ -169,16 +170,20 @@ internal fun CelebrationBanner(c: Celebration, left: Int, onDismiss: () -> Unit,
  */
 internal data class Onward(val next: Pair<StudyMode, Int>? = null, val extra: Extra = Extra(), val extraIn: StudyMode? = null, val batch: Batch? = null)
 
-/** The next [cards] of a learner back from a break, and how many of the day's are [left] in all. */
+/** The next [cards] of a learner back from a break, or of a day that has just begun, and how many of the day's are [left] in all. */
 internal data class Batch(val cards: Int, val left: Int)
+
+/** Whether nothing of the day's own queue has been answered yet: at the end of a session of everything, a new study day has begun. */
+internal fun TodayProgress.untouched(mode: StudyMode): Boolean = mode == StudyMode.All && reviewedToday == 0 && dueReady + newAvailable > 0
 
 /**
  * [inBatches] is for a session that began after a break. It goes on with all that is left once the break
- * is over. New cards studied alone meanwhile lead to such a session, and not to hundreds of reviews.
+ * is over, as does a page left open into another study day. New cards studied alone meanwhile lead to such
+ * a session, and not to hundreds of reviews.
  */
 internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, inBatches: Boolean = false, dailyGoal: Int = 1): Onward {
     val ready = today.dueReady + today.newAvailable
-    if (inBatches && ready > 0 && !noMore) {
+    if ((inBatches || today.untouched(mode)) && ready > 0 && !noMore) {
         val back = today.back != null
         return Onward(batch = Batch(if (back) minOf(ready, dailyGoal.coerceAtLeast(1)) else ready, left = if (back) today.dueNow + today.reviewsHeld + today.newAvailable else ready))
     }
@@ -308,7 +313,7 @@ internal fun Waiting(
     ) {
         Box(Modifier.entrance(rememberEntrance(0))) {
             EndTitle(
-                stringResource(Res.string.study_wait_title),
+                stringResource(if (left > ALMOST_NONE) Res.string.study_wait_break else Res.string.study_wait_title),
                 pluralStringResource(Res.plurals.study_wait_body, left, left, "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"),
             )
         }
@@ -316,6 +321,9 @@ internal fun Waiting(
         words()
     }
 }
+
+/** With more cards than this to come back, the day isn't « Almost done » yet. */
+private const val ALMOST_NONE = 5
 
 /** What the session was about: the words met for the first time, then the ones that slipped. Each opens its page. */
 @Composable

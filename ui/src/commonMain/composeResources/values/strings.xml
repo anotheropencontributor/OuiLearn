@@ -1324,6 +1324,7 @@
         <item quantity="other">%1$d cards left to reach today’s goal</item>
     </plurals>
     <string name="study_wait_title">Almost done</string>
+    <string name="study_wait_break">A short break</string>
     <plurals name="study_wait_go">
         <item quantity="one">Study it now</item>
         <item quantity="other">Study them now</item>
@@ -1376,8 +1377,8 @@
     <string name="settings_folder_data">Back up, restore, take notes from a backup, export to Anki, or start over</string>
     <string name="settings_folder_about">Feedback, the tour, what has moved, licences, and credits</string>
     <plurals name="study_wait_body">
-        <item quantity="one">%1$d card is still in its learning steps. It comes back in %2$s.</item>
-        <item quantity="other">%1$d cards are still in their learning steps. The next one comes back in %2$s.</item>
+        <item quantity="one">%1$d card is due again today. It comes back in %2$s.</item>
+        <item quantity="other">%1$d cards are due again today. The next one comes back in %2$s.</item>
     </plurals>
     <plurals name="triage_reassure">
         <item quantity="one">%1$d easier word left to check. No need to do it all at once: a few minutes now and then is plenty.</item>

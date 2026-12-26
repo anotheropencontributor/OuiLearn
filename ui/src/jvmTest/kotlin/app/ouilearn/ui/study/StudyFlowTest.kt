@@ -516,6 +516,9 @@ class StudyFlowTest {
         )
         assertEquals("on any other day to the reviews", Onward(next = StudyMode.ReviewsOnly to 41), onwardFrom(StudyMode.NewOnly, today(due = 41), noMore = false, dailyGoal = 20))
         assertEquals("Study all", null, onwardFrom(StudyMode.All, today(due = 164, back = back), noMore = false).batch)
+        val tomorrow = today(due = 19, fresh = 15).copy(reviewedToday = 0)
+        assertEquals("left open into another day", Onward(batch = Batch(34, left = 34)), onwardFrom(StudyMode.All, tomorrow, noMore = false))
+        assertEquals(Onward(), onwardFrom(StudyMode.All, tomorrow, noMore = true))
     }
 
     private companion object {

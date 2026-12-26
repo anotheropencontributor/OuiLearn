@@ -183,6 +183,8 @@ people	lx-egoisme-noun	# égoïsme
 people	lx-ressemblance-noun	# ressemblance
 people	lx-temperament-noun	# tempérament
 people	chum	# chum
+people	qc-mononcle	# mononcle
+people	qc-matante	# matante
 daily	lx-dejeuner-verb	# déjeuner
 daily	lx-diner-verb	# dîner
 daily	breakfast	# petit-déjeuner
@@ -236,6 +238,7 @@ daily	lx-dodo-noun	# dodo
 daily	se-coucher-avec-les-poules	# se coucher avec les poules
 daily	lx-recoucher-verb	# se recoucher
 daily	qc-etre-de-bonne-heure	# être de bonne heure
+daily	qc-pate-a-dents	# pâte à dents
 dates	lx-demi-adj	# demi
 dates	lx-dernier-adj	# dernier
 dates	lx-fin-noun	# fin
@@ -485,6 +488,8 @@ shopping	lx-semelle-noun	# semelle
 shopping	lx-veston-noun	# veston
 shopping	lx-moufle-noun	# moufle
 shopping	depanneur	# dépanneur
+shopping	qc-bobettes	# bobettes
+shopping	qc-coton-ouate	# coton ouaté
 weather	il-fait-chaud	# il fait chaud / il fait froid
 weather	lx-mouille-adj	# mouillé
 weather	coup-de-soleil	# un coup de soleil
@@ -525,6 +530,7 @@ weather	lx-cyclone-noun	# cyclone
 weather	lx-glacial-adj	# glacial
 weather	lx-meteorologique-adj	# météorologique
 weather	lx-tropical-adj	# tropical
+weather	qc-il-pleut-a-boire-debout	# il pleut à boire debout
 leisure	lx-bar-noun	# bar
 leisure	lx-jouer-verb	# jouer
 leisure	lx-regarder-verb	# regarder
@@ -668,6 +674,10 @@ leisure	lx-luge-noun	# luge
 leisure	lx-trampoline-noun	# trampoline
 leisure	lx-echauffement-noun	# échauffement
 leisure	lacher-son-fou	# lâcher son fou
+leisure	qc-planche-a-neige	# planche à neige
+leisure	qc-patin-a-roues-alignees	# patin à roues alignées
+leisure	qc-arena	# aréna
+leisure	qc-soccer-de-table	# soccer de table
 work	lx-infirmier-noun	# infirmier
 work	lx-medecin-noun	# médecin
 work	lx-occupe-adj	# occupé
@@ -790,6 +800,7 @@ work	lx-remunerer-verb	# rémunérer
 work	lx-specialise-adj	# spécialisé
 work	lx-titulaire-noun	# titulaire
 work	de-la-broue-dans-le-toupet	# avoir de la broue dans le toupet
+work	qc-etre-dans-le-jus	# être dans le jus
 health	lx-fatigue-adj	# fatigué
 health	lx-mal-noun	# mal
 health	lx-accident-noun	# accident
@@ -923,6 +934,8 @@ health	lx-tibia-noun	# tibia
 health	lx-varicelle-noun	# varicelle
 health	lx-vertebre-noun	# vertèbre
 health	tp-etre-brule	# être brûlé
+health	qc-physiotherapeute	# physiothérapeute
+health	qc-urgentologue	# urgentologue
 travel	lx-arriver-verb	# arriver
 travel	lx-partir-verb	# partir
 travel	lx-pays-noun	# pays
@@ -1012,6 +1025,8 @@ travel	lx-paquebot-noun	# paquebot
 travel	lx-retroviseur-noun	# rétroviseur
 travel	faire-du-pouce	# faire du pouce
 travel	lx-bagnole-noun	# bagnole
+travel	qc-traversier	# traversier
+travel	qc-agent-de-bord	# agent de bord
 food	lx-boire-verb	# boire
 food	lx-bouteille-noun	# bouteille
 food	lx-boite-noun	# boîte
@@ -1162,6 +1177,12 @@ food	lx-portion-noun	# portion
 food	lx-glace-noun	# glace
 food	qc-faire-l-epicerie	# faire l'épicerie
 food	lx-beigne-noun	# beigne
+food	qc-melon-d-eau	# melon d'eau
+food	qc-feve-verte	# fève verte
+food	qc-zucchini	# zucchini
+food	qc-lait-frappe	# lait frappé
+food	qc-rouleau-imperial	# rouleau impérial
+food	qc-croustade	# croustade
 housing	lx-bureau-noun	# bureau
 housing	lx-fermer-verb	# fermer
 housing	lx-laver-verb	# laver
@@ -1335,6 +1356,9 @@ money	lx-prosperite-noun	# prospérité
 money	lx-prelevement-noun	# prélèvement
 money	lx-rente-noun	# rente
 money	lx-tirelire-noun	# tirelire
+money	qc-carte-de-debit	# carte de débit
+money	fr-carte-bleue	# carte bleue
+money	qc-casse-comme-un-clou	# cassé comme un clou
 law	lx-copie-noun	# copie
 law	lx-defendre-verb	# défendre
 law	lx-identite-noun	# identité
@@ -1532,6 +1556,9 @@ tech	lx-programmation-noun	# programmation
 tech	lx-sauvegarde-noun	# sauvegarde
 tech	lx-videosurveillance-noun	# vidéosurveillance
 tech	lx-onglet-noun	# onglet
+tech	qc-televersement	# téléversement
+tech	qc-televerser	# téléverser
+tech	qc-pourriel	# pourriel
 environment	lx-air-noun	# air
 environment	lx-eau-noun	# eau
 environment	lx-mer-noun	# mer
@@ -1705,6 +1732,9 @@ animals	lx-scorpion-noun	# scorpion
 animals	lx-eleveur-noun	# éleveur
 animals	lx-etable-noun	# étable
 animals	lx-criniere-noun	# crinière
+animals	qc-coquerelle	# coquerelle
+animals	qc-mouche-a-feu	# mouche à feu
+animals	qc-carcajou	# carcajou
 politics	lx-pays-noun	# pays
 politics	lx-campagne-noun	# campagne
 politics	lx-conseiller-noun	# conseiller
@@ -1800,6 +1830,7 @@ politics	lx-socialiste-adj	# socialiste
 politics	lx-soulevement-noun	# soulèvement
 politics	lx-urne-noun	# urne
 politics	lx-electoral-adj	# électoral
+politics	qc-droits-de-la-personne	# droits de la personne
 emotions	lx-envie-noun	# envie
 emotions	lx-excuser-verb	# excuser
 emotions	lx-seul-adj	# seul
@@ -2118,6 +2149,9 @@ education	lx-souligner-verb	# souligner
 education	lx-surveillant-noun	# surveillant
 education	lx-enoncer-verb	# énoncer
 education	lx-pedagogique-adj	# pédagogique
+education	qc-efface	# efface
+education	qc-aiguise-crayon	# aiguise-crayon
+education	qc-centre-de-la-petite-enfance	# centre de la petite enfance
 slang	quoi-de-neuf	# quoi de neuf ?
 slang	lx-moche-adj	# moche
 slang	lx-truc-noun	# truc
@@ -2182,6 +2216,9 @@ slang	se-prendre-la-tete	# se prendre la tête
 slang	fr-se-taper-l-affiche	# se taper l'affiche
 slang	etre-sur-le-gros-nerf	# être sur le gros nerf
 slang	lx-daron-noun	# daron
+slang	qc-gossant	# gossant
+slang	qc-pogner-les-nerfs	# pogner les nerfs
+slang	qc-en-arracher	# en arracher
 texting	lx-cine-noun	# ciné
 texting	lx-actu-noun	# actu
 texting	lx-blog-noun	# blog
@@ -2198,6 +2235,8 @@ texting	lx-promo-noun	# promo
 texting	lx-tweet-noun	# tweet
 texting	lx-forum-noun	# forum
 texting	lx-smiley-noun	# smiley
+texting	qc-egoportrait	# égoportrait
+texting	qc-mot-clic	# mot-clic
 news	lx-journal-noun	# journal
 news	lx-accident-noun	# accident
 news	lx-annoncer-verb	# annoncer

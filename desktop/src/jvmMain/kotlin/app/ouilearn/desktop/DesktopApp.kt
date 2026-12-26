@@ -50,9 +50,11 @@ import app.ouilearn.ui.components.rememberTextSizeStep
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.SystemClock
+import app.ouilearn.ui.platform.deviceInDarkTheme
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.OuiLearnTheme
 import app.ouilearn.ui.theme.SystemAnimations
+import app.ouilearn.ui.theme.SystemDarkTheme
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -87,11 +89,13 @@ class DesktopApp(
                 delay(TIME_ZONE_CHECK_MS)
             }
         }
+        SystemQuestion.onPortalChange = ::askAgain
         container.scope.launch(Dispatchers.IO) {
-            // Animations and the times on screen follow the system's switches, also when they change while
+            // Animations, light or dark, and the times on screen follow the system's switches, also when they change while
             // the app runs. Each question starts a program, so it is asked when the learner comes back to the
-            // window, where the answer shows, and otherwise seldom.
+            // window, where the answer shows, and otherwise seldom. A Linux desktop with a portal tells at once.
             while (true) {
+                SystemDarkTheme.on = SystemColors.dark(last = SystemDarkTheme.on)
                 SystemAnimations.on = systemMotion()
                 SystemClock.twentyFourHour = SystemClockFormat.read(last = SystemClock.twentyFourHour)
                 val _ = withTimeoutOrNull(SYSTEM_CHECK_MS) { front.receive() }
@@ -101,9 +105,14 @@ class DesktopApp(
 
     private val front = Channel<Unit>(Channel.CONFLATED)
 
-    /** The learner has come back to the window, perhaps from the computer's settings. */
-    fun cameToFront() {
+    private fun askAgain() {
         val _ = front.trySend(Unit)
+    }
+
+    /** The learner has come back to the window, perhaps from the computer's settings, or by a reminder. */
+    fun cameToFront() {
+        askAgain()
+        notifier.clearReminder()
     }
 
     /** The tray icon, on unless turned off. Minimising the window then hides it there. */
@@ -179,7 +188,7 @@ fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Un
 /** The app's theme for [settings], with right-click menus and scrollbars in its colours, light or dark, instead of Swing's grey. */
 @Composable
 fun AppLook(settings: Settings, content: @Composable () -> Unit) {
-    OuiLearnTheme(settings) {
+    OuiLearnTheme(settings, deviceInDarkTheme()) {
         val colors = MaterialTheme.colorScheme
         val menus = remember(colors) {
             DefaultContextMenuRepresentation(

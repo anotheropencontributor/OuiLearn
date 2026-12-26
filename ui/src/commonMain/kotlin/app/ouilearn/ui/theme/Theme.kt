@@ -135,8 +135,8 @@ expect fun dynamicColorScheme(dark: Boolean): ColorScheme?
 expect fun systemAnimations(): Boolean
 
 @Composable
-fun OuiLearnTheme(settings: Settings, content: @Composable () -> Unit) {
-    val dark = isDark(settings, isSystemInDarkTheme())
+fun OuiLearnTheme(settings: Settings, systemDark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    val dark = isDark(settings, systemDark)
     val scheme = colorScheme(settings, dark, dynamicColorScheme(dark))
 
     val density = LocalDensity.current

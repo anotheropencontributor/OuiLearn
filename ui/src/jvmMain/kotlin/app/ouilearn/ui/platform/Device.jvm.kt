@@ -24,6 +24,7 @@ import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import app.ouilearn.ui.components.interfaceLocale
+import app.ouilearn.ui.theme.SystemDarkTheme
 import java.util.TimeZone
 
 // The desktop has no notification permission and no settings screens to open; these keep the shared
@@ -32,7 +33,8 @@ import java.util.TimeZone
 @Composable
 actual fun appVersion(): String = System.getProperty("ouilearn.version") ?: "dev"
 
-actual fun systemName(): String = "${System.getProperty("os.name")} ${System.getProperty("os.version")}"
+// Java still has the Mac's old name, Mac OS X.
+actual fun systemName(): String = "${System.getProperty("os.name").replace("Mac OS X", "macOS")} ${System.getProperty("os.version")}"
 
 @Composable
 actual fun rememberSystemSettings(): SystemSettings = remember {
@@ -84,7 +86,7 @@ actual fun screenReaderOn(): Boolean = false
 actual fun tooltipIsInTheWay(): Boolean = false
 
 @Composable
-actual fun deviceInDarkTheme(): Boolean = isSystemInDarkTheme()
+actual fun deviceInDarkTheme(): Boolean = SystemDarkTheme.on ?: isSystemInDarkTheme()
 
 actual fun fullWindowDialog(): DialogProperties = DialogProperties(usePlatformDefaultWidth = false)
 

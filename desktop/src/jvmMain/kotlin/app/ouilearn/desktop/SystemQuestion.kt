@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
@@ -35,12 +36,16 @@ object SystemQuestion {
         }
     }
 
+    /** What to do when the desktop says that one of its settings changed. */
+    @Volatile
+    var onPortalChange: () -> Unit = {}
+
     @Volatile
     private var settings: SettingsPortal? = null
 
     /** One connection to the portal for as long as it works, opened at the first question. */
     fun portal(namespace: String, key: String): String? {
-        val open = settings ?: synchronized(this) { settings ?: SettingsPortal.connect().also { settings = it } }
+        val open = settings ?: synchronized(this) { settings ?: SettingsPortal.connect { onPortalChange() }.also { settings = it } }
         return try {
             open.setting(namespace, key)
         } catch (e: Exception) {
@@ -51,3 +56,10 @@ object SystemQuestion {
         }
     }
 }
+
+/**
+ * Where Windows keeps its own program [name]. Asked for by name alone, Windows would first take one of
+ * that name lying beside OuiLearn, as in the downloads folder a portable copy was unzipped in.
+ */
+internal fun windowsProgram(name: String, windows: String? = System.getenv("SystemRoot")): String =
+    if (windows.isNullOrEmpty()) name else File(windows, "System32/$name").path

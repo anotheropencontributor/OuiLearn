@@ -34,7 +34,7 @@ object SystemClockFormat {
         portal: (namespace: String, key: String) -> String? = SystemQuestion::portal,
     ): Boolean? = try {
         when {
-            os.startsWith("Windows") -> windows(run(listOf("reg", "query", "HKCU\\Control Panel\\International", "/v", "sShortTime")))
+            os.startsWith("Windows") -> windows(run(listOf(windowsProgram("reg.exe"), "query", "HKCU\\Control Panel\\International", "/v", "sShortTime")))
             os.startsWith("Mac") -> mac(run(listOf("defaults", "read", "-g", "AppleICUForce24HourTime")), run(listOf("defaults", "read", "-g", "AppleICUForce12HourTime")))
             !desktop.split(':').any { it.equals("GNOME", ignoreCase = true) } -> null
             flatpak -> gnome(portal("org.gnome.desktop.interface", "clock-format"))

@@ -327,7 +327,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                     )
                 }
                 // Over the keyboard of a phone on its side, less room between them keeps the word in sight with the field.
-                val low by with(LocalDensity.current) { remember(this) { derivedStateOf { scroll.viewportSize.toDp() < LOW_CARD } } }
+                val low by with(LocalDensity.current) { remember(this) { derivedStateOf { scroll.viewportSize > 0 && scroll.viewportSize.toDp() < LOW_CARD } } }
                 Spacer(Modifier.height(if (state.asksTyping && low) 4.dp else 24.dp))
 
                 if (state.asksTyping && !state.revealed) {

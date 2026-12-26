@@ -69,7 +69,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 /**
  * The daily reminders. A WorkManager job for each time of day brings them. Android holds jobs back
  * while a phone lies still, so an alarm for the next one comes beside them, and whichever is first
- * shows it ([remind]). From Android 12 the alarm may come some minutes late: an exact one would need a permission.
+ * shows it ([remind]). From Android 12 the alarm can be up to an hour late: an exact one would need a permission.
  */
 object Reminders {
     private const val LEGACY_WORK_NAME = "daily-reminder"
@@ -147,7 +147,7 @@ object Reminders {
     /** The next time the clock reads [minutes] after midnight, in [now]'s time zone. A time the clocks skip comes an hour later. */
     internal fun nextAt(now: ZonedDateTime, minutes: Int): Long {
         val today = at(now.toLocalDate(), minutes, now.zone)
-        return (if (today.isAfter(now)) today else today.toLocalDateTime().plusDays(1).atZone(now.zone)).toInstant().toEpochMilli()
+        return (if (today.isAfter(now)) today else at(now.toLocalDate().plusDays(1), minutes, now.zone)).toInstant().toEpochMilli()
     }
 
     /** The reminder a job or an alarm at [now] is for: the last of the [times] to come round, or one due in a few minutes. */
@@ -176,12 +176,12 @@ object Reminders {
      * is running, or already due and held back by Android to save battery, stays: scheduling it again
      * would move today's reminder to tomorrow. The realign after it runs sets its time right. One
      * left days ahead by a clock that was set ahead and back goes, though its hour is right. So does
-     * any other after the clock itself was set ([clockChanged]): Android waits for as long as it was
-     * told to, whatever the clock says in the meantime.
+     * any other after the clock itself was set ([clockChanged]), and one that is hours overdue by the
+     * new clock: Android waits for as long as it was told to, whatever the clock says in the meantime.
      */
     internal fun keep(state: WorkInfo.State, scheduled: Long, nextAt: Long, now: Long, clockChanged: Boolean = false): Boolean = when {
         state == WorkInfo.State.RUNNING -> true
-        state == WorkInfo.State.ENQUEUED && scheduled <= now -> true
+        state == WorkInfo.State.ENQUEUED && scheduled <= now -> !clockChanged || now - scheduled <= STRAY.toMillis()
         clockChanged || AutoBackupSchedule.isStranded(scheduled, now) -> false
         else -> onTime(scheduled, nextAt, now)
     }

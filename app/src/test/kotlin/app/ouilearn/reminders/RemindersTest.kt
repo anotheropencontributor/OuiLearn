@@ -49,6 +49,8 @@ class RemindersTest {
         // Paris goes to summer time at 2 AM on 29 March 2026: from 7 PM to 7 PM is 23 hours.
         assertEquals(ms("2026-03-29T19:00"), Reminders.nextAt(at("2026-03-28T19:00"), 19 * 60))
         assertEquals(23 * 3_600_000L, ms("2026-03-29T19:00") - ms("2026-03-28T19:00"))
+        // Half past two is skipped that day, and back the day after.
+        assertEquals(ms("2026-03-30T02:30"), Reminders.nextAt(at("2026-03-29T04:00"), 150))
     }
 
     @Test
@@ -85,6 +87,10 @@ class RemindersTest {
         assertFalse(Reminders.keep(WorkInfo.State.ENQUEUED, reminder, reminder, now, clockChanged = true))
         assertTrue(Reminders.keep(WorkInfo.State.ENQUEUED, ms("2026-12-21T18:00"), ms("2026-12-22T18:00"), now, clockChanged = true))
         assertTrue(Reminders.keep(WorkInfo.State.RUNNING, reminder, reminder, now, clockChanged = true))
+        // Set to 10 AM the day after, the job for 7 PM would come at some hour of its own.
+        val morning = ms("2026-12-22T10:00")
+        assertFalse(Reminders.keep(WorkInfo.State.ENQUEUED, reminder, ms("2026-12-22T19:00"), morning, clockChanged = true))
+        assertTrue(Reminders.keep(WorkInfo.State.ENQUEUED, reminder, ms("2026-12-22T19:00"), morning))
     }
 
     @Test

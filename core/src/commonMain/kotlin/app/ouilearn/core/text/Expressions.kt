@@ -498,6 +498,8 @@ internal class Expressions(private val words: WordIndex) {
                 before == null || words.candidates(before).firstOrNull()?.isNoun() != true
             // « Je me passe de café », but « la scène se passe de nuit » and « ça s'est passé de la même façon ».
             "se passer de" -> following.take(4).none { it in HOW_OR_WHEN }
+            // « Elle vient, d'ailleurs », « il vient d'ailleurs de partir », but « ceux qui viennent d'ailleurs » come from elsewhere.
+            "d'ailleurs" -> next in OF || !isFormOf(before, setOf("venir")) || ',' in text.substring(tokens[i - 1].end, tokens[i].start)
             // « Je ne sais pas », « je ne sais pas comment faire », but « je ne sais pas nager » can't.
             "je ne sais pas" -> next == "comment" || !infinitiveSoon(following)
             // « Ne quittez pas, je vous la passe », but « ne quittez pas la salle ».
@@ -1008,7 +1010,7 @@ internal class Expressions(private val words: WordIndex) {
             "se faire à", "se passer de", "changer de + nom", "manquer de + nom", "quelque chose de + adjectif", "en avoir pour…",
             "servir de", "on ne peut plus + adjectif", "ce n'est pas que + subjonctif", "se mettre à", "tenir à + infinitif / nom", "être à + infinitif",
             "il n'est pas question de + infinitif / que + subjonctif", "venir de", "rien à faire", "de nouveau", "de rien", "à plus / A+", "tant que", "lâche pas !", "pour finir", "au fait", "au pire", "être brûlé", "c'est chaud", "en vouloir à qqn",
-            "casser les pieds à qqn",
+            "casser les pieds à qqn", "d'ailleurs",
             "où est… ? / où sont… ?", "même si", "ainsi que", "plutôt que (de)", "trop bien", "vu que", "attention à",
             "tout le temps", "on y va !", "ça suffit !", "pleuvoir", "plaire",
         ) + GREETINGS

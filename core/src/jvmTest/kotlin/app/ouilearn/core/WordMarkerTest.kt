@@ -1658,6 +1658,8 @@ class WordMarkerTest {
             Triple("c-est-beau", "OK, c'est beau.", "Oui, c'est beau, la mer."),
             Triple("etre-dans-le-champ", "Tu es dans le champ.", "Les vaches sont dans le champ."),
             Triple("etre-dans-le-champ", "Là, vous êtes vraiment dans le champ.", "Vous êtes dans le champ de la caméra."),
+            Triple("d-ailleurs", "Elle vient, d'ailleurs.", "Pour qui vient d'ailleurs, c'est difficile."),
+            Triple("d-ailleurs", "Il vient d'ailleurs de partir.", "Ses parents venaient d'ailleurs."),
             Triple("au-secours", "Au secours ! Il ne sait pas nager !", "Le chevalier vola au secours de la reine."),
             Triple("comme-tu-veux", "Fais comme tu veux.", "Comme tu veux partir, partons."),
             Triple("ca-me-va", "Samedi, ça me va.", "Ça me va droit au cœur."),

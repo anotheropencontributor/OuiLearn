@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 36,
+ "version": 37,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1502,14 +1502,17 @@
      "note": "To have a lot of work ahead."
     },
     {
-     "term": "être dans le jus",
-     "register": "familier",
-     "region": "qc"
-    },
-    {
      "term": "être dans le rush",
      "register": "familier",
      "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "être dans le jus",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-etre-dans-le-jus"
     }
    ],
    "tags": [
@@ -2646,7 +2649,15 @@
     }
    ],
    "region": "fr",
-   "notes": "Usually shortened to kiné. In Québec: physiothérapeute, or physio.",
+   "variants": [
+    {
+     "term": "physiothérapeute",
+     "gender": "mf",
+     "region": "qc",
+     "card": "qc-physiotherapeute"
+    }
+   ],
+   "notes": "Usually shortened to kiné.",
    "accept": [
     "physio"
    ]
@@ -3960,11 +3971,12 @@
      "en": "I'm having chicken with green beans."
     }
    ],
-   "synonyms": [
+   "variants": [
     {
      "term": "fève verte",
      "gender": "f",
-     "region": "qc"
+     "region": "qc",
+     "card": "qc-feve-verte"
     }
    ],
    "notes": "Say le haricot vert, and les haricots verts with no z sound between les and haricots. Plural: des haricots verts.",
@@ -4564,15 +4576,19 @@
      "en": "Can I pay by card?"
     }
    ],
-   "synonyms": [
+   "variants": [
     {
      "term": "carte bleue",
+     "gender": "f",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "fr-carte-bleue"
     },
     {
      "term": "carte de débit",
-     "region": "qc"
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-carte-de-debit"
     }
    ]
   },
@@ -6575,13 +6591,16 @@
      "en": "This organisation defends human rights."
     }
    ],
-   "synonyms": [
+   "variants": [
     {
      "term": "droits de la personne",
      "gender": "mpl",
      "region": "qc",
-     "note": "The official wording in Québec and Canada."
-    },
+     "note": "The official wording in Québec and Canada.",
+     "card": "qc-droits-de-la-personne"
+    }
+   ],
+   "synonyms": [
     {
      "term": "droits humains",
      "gender": "mpl"
@@ -7383,11 +7402,14 @@
     {
      "term": "lourd",
      "register": "familier"
-    },
+    }
+   ],
+   "variants": [
     {
      "term": "gossant",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "qc-gossant"
     }
    ],
    "notes": "Verlan of « lourd ». Casual but not rude.",
@@ -8993,6 +9015,15 @@
      "en": "Add the event's hashtag."
     }
    ],
+   "variants": [
+    {
+     "term": "mot-clic",
+     "gender": "m",
+     "region": "qc",
+     "note": "Official term in Québec.",
+     "card": "qc-mot-clic"
+    }
+   ],
    "synonyms": [
     {
      "term": "mot-dièse",
@@ -9000,13 +9031,6 @@
      "register": "courant",
      "region": "fr",
      "note": "Official term in France, rarely used."
-    },
-    {
-     "term": "mot-clic",
-     "gender": "m",
-     "register": "courant",
-     "region": "qc",
-     "note": "Official term in Québec."
     }
    ]
   },
@@ -9079,13 +9103,13 @@
      "en": "Shall we take a selfie in front of the tower?"
     }
    ],
-   "synonyms": [
+   "variants": [
     {
      "term": "égoportrait",
      "gender": "m",
-     "register": "courant",
      "region": "qc",
-     "note": "Official term in Québec."
+     "note": "Official term in Québec.",
+     "card": "qc-egoportrait"
     }
    ]
   },
@@ -10529,7 +10553,9 @@
     "lx-egoisme-noun",
     "lx-ressemblance-noun",
     "lx-temperament-noun",
-    "chum"
+    "chum",
+    "qc-mononcle",
+    "qc-matante"
    ],
    "title_fr": "Se présenter et présenter quelqu’un",
    "summary_fr": "Nom, âge, nationalité, famille, physique et caractère."
@@ -10659,7 +10685,8 @@
     "lx-dodo-noun",
     "se-coucher-avec-les-poules",
     "lx-recoucher-verb",
-    "qc-etre-de-bonne-heure"
+    "qc-etre-de-bonne-heure",
+    "qc-pate-a-dents"
    ],
    "title_fr": "Vie quotidienne",
    "summary_fr": "Moments de la journée, semaine, lever, tâches ménagères et habitudes."
@@ -11264,7 +11291,9 @@
     "lx-semelle-noun",
     "lx-veston-noun",
     "lx-moufle-noun",
-    "depanneur"
+    "depanneur",
+    "qc-bobettes",
+    "qc-coton-ouate"
    ],
    "title_fr": "Achats et services",
    "summary_fr": "Magasins, tailles, paiement et retours, vêtements, la poste et les réparations."
@@ -11368,7 +11397,8 @@
     "lx-cyclone-noun",
     "lx-glacial-adj",
     "lx-meteorologique-adj",
-    "lx-tropical-adj"
+    "lx-tropical-adj",
+    "qc-il-pleut-a-boire-debout"
    ],
    "title_fr": "Météo et saisons",
    "summary_fr": "Prévisions, pluie et soleil, chaleur et froid, et les quatre saisons."
@@ -11655,7 +11685,11 @@
     "lx-luge-noun",
     "lx-trampoline-noun",
     "lx-echauffement-noun",
-    "lacher-son-fou"
+    "lacher-son-fou",
+    "qc-planche-a-neige",
+    "qc-patin-a-roues-alignees",
+    "qc-arena",
+    "qc-soccer-de-table"
    ],
    "title_fr": "Sport et loisirs",
    "summary_fr": "Sports, jeux, passe-temps, sorties et vacances."
@@ -11958,7 +11992,8 @@
     "lx-remunerer-verb",
     "lx-specialise-adj",
     "lx-titulaire-noun",
-    "de-la-broue-dans-le-toupet"
+    "de-la-broue-dans-le-toupet",
+    "qc-etre-dans-le-jus"
    ],
    "title_fr": "Travail et carrière",
    "summary_fr": "Emplois, bureau, réunions, contrats et recherche d’emploi."
@@ -12294,7 +12329,9 @@
     "lx-tibia-noun",
     "lx-varicelle-noun",
     "lx-vertebre-noun",
-    "tp-etre-brule"
+    "tp-etre-brule",
+    "qc-physiotherapeute",
+    "qc-urgentologue"
    ],
    "title_fr": "Santé et médecine",
    "summary_fr": "Le corps, symptômes et maladies, chez le médecin, pharmacie et hôpital."
@@ -12513,7 +12550,9 @@
     "lx-paquebot-noun",
     "lx-retroviseur-noun",
     "faire-du-pouce",
-    "lx-bagnole-noun"
+    "lx-bagnole-noun",
+    "qc-traversier",
+    "qc-agent-de-bord"
    ],
    "title_fr": "Voyages et transports",
    "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements."
@@ -12932,7 +12971,13 @@
     "lx-portion-noun",
     "lx-glace-noun",
     "qc-faire-l-epicerie",
-    "lx-beigne-noun"
+    "lx-beigne-noun",
+    "qc-melon-d-eau",
+    "qc-feve-verte",
+    "qc-zucchini",
+    "qc-lait-frappe",
+    "qc-rouleau-imperial",
+    "qc-croustade"
    ],
    "title_fr": "Cuisine et alimentation",
    "summary_fr": "Repas, courses, recettes et restaurants."
@@ -13326,7 +13371,10 @@
     "lx-prosperite-noun",
     "lx-prelevement-noun",
     "lx-rente-noun",
-    "lx-tirelire-noun"
+    "lx-tirelire-noun",
+    "qc-carte-de-debit",
+    "fr-carte-bleue",
+    "qc-casse-comme-un-clou"
    ],
    "title_fr": "Argent et banque",
    "summary_fr": "Comptes, paiements, prêts, budget et impôts."
@@ -13678,7 +13726,10 @@
     "lx-programmation-noun",
     "lx-sauvegarde-noun",
     "lx-videosurveillance-noun",
-    "lx-onglet-noun"
+    "lx-onglet-noun",
+    "qc-televersement",
+    "qc-televerser",
+    "qc-pourriel"
    ],
    "title_fr": "Technologie et Internet",
    "summary_fr": "Téléphones, ordinateurs, applis, comptes et vie en ligne."
@@ -14052,7 +14103,10 @@
     "lx-scorpion-noun",
     "lx-eleveur-noun",
     "lx-etable-noun",
-    "lx-criniere-noun"
+    "lx-criniere-noun",
+    "qc-coquerelle",
+    "qc-mouche-a-feu",
+    "qc-carcajou"
    ],
    "title_fr": "Animaux",
    "summary_fr": "Animaux de compagnie, de la ferme et sauvages, oiseaux et insectes."
@@ -14214,7 +14268,8 @@
     "lx-socialiste-adj",
     "lx-soulevement-noun",
     "lx-urne-noun",
-    "lx-electoral-adj"
+    "lx-electoral-adj",
+    "qc-droits-de-la-personne"
    ],
    "title_fr": "Politique et institutions",
    "summary_fr": "Élections, parlements et gouvernements en France, au Québec et au Canada, et le vocabulaire du débat politique."
@@ -14728,7 +14783,10 @@
     "lx-souligner-verb",
     "lx-surveillant-noun",
     "lx-enoncer-verb",
-    "lx-pedagogique-adj"
+    "lx-pedagogique-adj",
+    "qc-efface",
+    "qc-aiguise-crayon",
+    "qc-centre-de-la-petite-enfance"
    ],
    "title_fr": "École et études",
    "summary_fr": "École, université, examens et apprentissage."
@@ -14854,7 +14912,10 @@
     "se-prendre-la-tete",
     "fr-se-taper-l-affiche",
     "etre-sur-le-gros-nerf",
-    "lx-daron-noun"
+    "lx-daron-noun",
+    "qc-gossant",
+    "qc-pogner-les-nerfs",
+    "qc-en-arracher"
    ],
    "title_fr": "Argot et expressions actuelles",
    "summary_fr": "Le français familier d’aujourd’hui entre amis, en France et au Québec, avec une note sur le registre de chaque mot."
@@ -14920,7 +14981,9 @@
     "lx-promo-noun",
     "lx-tweet-noun",
     "lx-forum-noun",
-    "lx-smiley-noun"
+    "lx-smiley-noun",
+    "qc-egoportrait",
+    "qc-mot-clic"
    ],
    "title_fr": "Textos, abréviations et vie en ligne",
    "summary_fr": "Abréviations, raccourcis de texto, formes courtes comme resto et RDV, et mots des applis et des réseaux sociaux."

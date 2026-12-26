@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 45,
+ "version": 46,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1941,6 +1941,11 @@
     },
     {
      "term": "par conséquent"
+    },
+    {
+     "term": "fait que",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "notes": "Extremely common in France; overusing it as a filler is often mocked. « Faque » plays a similar role in Québec.",
@@ -27498,6 +27503,11 @@
     {
      "term": "donc",
      "register": "courant"
+    },
+    {
+     "term": "fait que",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "notes": "Short for « ça fait que ». Very common in casual Québec speech; in writing, use « donc » or « alors »."

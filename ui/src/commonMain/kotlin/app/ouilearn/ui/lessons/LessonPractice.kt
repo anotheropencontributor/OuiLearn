@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +41,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.Choices
@@ -58,6 +61,7 @@ import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.RoundOverview
@@ -126,6 +130,9 @@ internal fun PractisePage(
         RoundOverview(stringResource(Res.string.round_question_of, ui.round.index + 1, ui.round.length), progress = ui.round.index.toFloat() / ui.round.length)
     }
 }
+
+/** The Check button, among the positions of the words. */
+private const val CHECK = -1
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -233,6 +240,17 @@ internal fun ExerciseCard(
             }
             ExerciseType.Build -> {
                 val ending = Lessons.ending(exercise.answer)
+                // With the keyboard, a word that goes up into the sentence takes the focus along, and Tab
+                // would start again from the top of the page. It goes on to the word beside it instead.
+                val keys = LocalPageKeys.current
+                val focus = remember(key) { FocusRequester() }
+                var goTo by remember(key) { mutableStateOf<Int?>(null) }
+                fun change(to: List<Int>, next: Int) {
+                    goTo = next.takeIf { keys?.byKeys == true }
+                    chosen = to.joinToString(",")
+                }
+                LaunchedEffect(key, chosen) { if (goTo != null && result == null) { val _ = runCatching { focus.requestFocus() } } }
+                fun Modifier.nextStop(stop: Int) = if (goTo == stop) focusRequester(focus) else this
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                     shape = MaterialTheme.shapes.medium,
@@ -253,8 +271,9 @@ internal fun ExerciseCard(
                             )
                         }
                         chosenIdx.forEachIndexed { pos, i ->
-                            WordTile(fr(tiles[i]), enabled = result == null) {
-                                chosen = chosenIdx.filterIndexed { p, _ -> p != pos }.joinToString(",")
+                            WordTile(fr(tiles[i]), enabled = result == null, Modifier.nextStop(i)) {
+                                val left = chosenIdx.filterIndexed { p, _ -> p != pos }
+                                change(left, left.getOrNull(pos) ?: left.lastOrNull() ?: i)
                             }
                         }
                         if (chosenIdx.isNotEmpty() && ending.isNotEmpty()) {
@@ -265,11 +284,16 @@ internal fun ExerciseCard(
                 if (result == null) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         tiles.forEachIndexed { i, tile ->
-                            if (i !in chosenIdx) WordTile(fr(tile), enabled = true) { chosen = (chosenIdx + i).joinToString(",") }
+                            if (i !in chosenIdx) {
+                                WordTile(fr(tile), enabled = true, Modifier.nextStop(i)) {
+                                    val left = tiles.indices - chosenIdx.toSet() - i
+                                    change(chosenIdx + i, left.firstOrNull { it > i } ?: left.lastOrNull() ?: CHECK)
+                                }
+                            }
                         }
                     }
                     EqualButtons(Modifier.fillMaxWidth(), spacing = 12.dp) {
-                        OutlinedButton(onClick = { chosen = "" }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.heightIn(min = 52.dp)) {
+                        OutlinedButton(onClick = { change(emptyList(), 0) }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.heightIn(min = 52.dp)) {
                             Text(stringResource(Res.string.lesson_build_clear))
                         }
                         Button(
@@ -279,7 +303,7 @@ internal fun ExerciseCard(
                             },
                             shapes = pressShapes(),
                             enabled = chosenIdx.isNotEmpty(),
-                            modifier = Modifier.heightIn(min = 52.dp),
+                            modifier = Modifier.heightIn(min = 52.dp).nextStop(CHECK),
                         ) { Text(stringResource(Res.string.study_check)) }
                     }
                 }
@@ -295,9 +319,10 @@ internal fun ExerciseCard(
 }
 
 @Composable
-private fun WordTile(text: String, enabled: Boolean, onClick: () -> Unit) {
+private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
+        modifier = modifier,
         enabled = enabled,
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
         shapes = pressShapes(MaterialTheme.shapes.small),

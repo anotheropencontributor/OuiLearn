@@ -73,7 +73,8 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - Page Up and Page Down scroll a page by a screen, and Home and End go to its top and its end (also Ctrl Home and Ctrl End, or Cmd ↑ and Cmd ↓ on a Mac or an iPad). They scroll the list that has the focus or was clicked last, or else the page's main list. In a long read, the left and right arrow keys turn pages, and Page Down and Page Up read on through a page and turn it at its end or its top.
 - On every platform, the number keys 1 to 4 pick the choices in Le or la, the trainers, lessons, Reading's questions, Common mistakes, Easier words, and the first card in setup. Enter or Space goes on to the next question. In Conjugation, Space shows the answer, and 1 or 2 says whether you knew it.
 - While a keyboard is attached, each button shows its key in a small box, unless **Show keyboard hints** is off in Settings, Appearance. Screen readers skip the box, since the button already says what it does.
-- After a typed answer the text field lets go of the focus, so Enter goes straight on. Held down, it counts once, so the page with the answer doesn't go by. In a note beside a page, Tab leaves the text for the line under it, and Esc leaves it for the page.
+- After a typed answer the text field lets go of the focus, so Enter goes straight on. Held down, it counts once, so the page with the answer doesn't go by. In a note beside a page, Tab leaves the text for the line under it, and Esc leaves it for the page. In My notes, Esc goes back to the list.
+- When a sentence is built from words, the keyboard goes on to the next word after each one, and to **Check** after the last.
 - Icon-only buttons show their name on hover or a long press.
 
 ### iPhone and iPad

@@ -441,7 +441,7 @@ class AnswerChecker(
         private val NAMED_WITH_MEANING = Regex("[(;,] ?([^():;,]+?) ?: ")
         private val SE = Regex("^(?:se |s')")
         private val LINK = Regex(" (?:de|à)$")
-        private val TRAILING_PUNCT = Regex("[.!?,;:…]+$")
+        private const val TRAILING_PUNCT = ".!?,;:…"
         private val INNER_PUNCT = Regex("[,;:!?«»\"“”]")
         private val BRACKET = Regex("[()]")
         internal val MULTI_SPACE = Regex("\\s+")
@@ -510,12 +510,12 @@ class AnswerChecker(
             // thousands of them pass through here when a search starts.
             if (isNormal(text)) return text
             // Trim first, so a final stop followed by a space ("To fall in love. ") is still ignored.
-            var s = plainCharacters(text).lowercase().trim().replace(TRAILING_PUNCT, "")
+            var s = plainCharacters(text).lowercase().trim().trimEnd { it in TRAILING_PUNCT }
             if (!accents) {
                 s = foldAccents(s)
                 s = s.replace("œ", "oe").replace("æ", "ae")
             }
-            return s.replace(MULTI_SPACE, " ").trim()
+            return (if ("  " in s) s.replace(MULTI_SPACE, " ") else s).trim()
         }
 
         /** Lower-case ASCII letters, digits, hyphens and apostrophes, with single spaces between words: nothing [normalize] would change. */

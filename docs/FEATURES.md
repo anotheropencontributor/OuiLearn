@@ -28,7 +28,7 @@ A pale button beside **Study** starts today's new cards alone (`StudyMode.NewOnl
 `todaySteps` takes the first of these that applies:
 
 1. After a break, the question whether to spread the reviews over several days, then whether new words should wait, or two weeks later whether they should come back ([STUDYING.md](STUDYING.md#after-a-break))
-2. An offer to move up a level
+2. The cards that an update paused, or else an offer to move up a level
 3. What the learner picked that day under **Something else**, until it is done
 4. A lesson or text left unfinished
 5. On the first day back from a break, an unread text of two minutes or less at the learner's level

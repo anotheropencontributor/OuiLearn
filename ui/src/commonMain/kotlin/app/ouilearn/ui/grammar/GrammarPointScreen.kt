@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,7 +55,6 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.shownTitle
@@ -195,7 +194,7 @@ private fun PractisePoint(questions: Int, onPractise: () -> Unit) {
     val enough = questions >= PointPractice.FEWEST
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         if (enough) {
-            FilledTonalButton(onClick = onPractise, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Button(onClick = onPractise, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(Res.string.grammar_practise), textAlign = TextAlign.Center)
             }
         }

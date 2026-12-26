@@ -35,6 +35,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -449,7 +450,7 @@ private fun SituationOverview(s: SituationUi, french: Boolean, onLearnAll: () ->
 /** Asks this situation first in What would you say? */
 @Composable
 private fun PractiseButton(onPractise: () -> Unit) {
-    OutlinedButton(onClick = onPractise, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+    Button(onClick = onPractise, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
         Text(stringResource(Res.string.practice_situations), textAlign = TextAlign.Center)
     }
 }

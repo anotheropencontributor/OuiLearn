@@ -168,7 +168,7 @@ fun TrainerCard(
     val colors = MaterialTheme.colorScheme
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, colors.primaryContainer, colors.onPrimaryContainer, border = panelOutline()) {
         Column(Modifier.padding(horizontal = Spacing.l, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(stringResource(label), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(label), style = MaterialTheme.typography.labelLarge)
             Text(
                 title,
                 style = MaterialTheme.typography.headlineSmall.linesToSize(),

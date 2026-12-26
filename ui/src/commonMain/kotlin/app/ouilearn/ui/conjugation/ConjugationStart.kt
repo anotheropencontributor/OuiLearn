@@ -28,10 +28,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -85,6 +83,7 @@ import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.OptionRow
+import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.SetupPage
 import app.ouilearn.ui.components.SetupTitle
@@ -274,7 +273,7 @@ private fun SingleTenses(level: Level, layout: TrainerLayout, asked: Boolean, on
         columns = if (large) TENSES_ACROSS else if (columns || !wide) 2 else 3,
         minHeight = if (columns) 124.dp else 116.dp,
         last = if (!columns || large) null else { place ->
-            OutlinedCard(onClick = onAll, modifier = place.semantics { role = Role.Button }, shape = MaterialTheme.shapes.large, colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.background)) {
+            Panel(onAll, place.semantics { role = Role.Button }) {
                 Column(Modifier.weight(1f).padding(Spacing.l), verticalArrangement = Arrangement.Center) {
                     Text(more, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                     Text(stringResource(Res.string.conj_all_tenses_line), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

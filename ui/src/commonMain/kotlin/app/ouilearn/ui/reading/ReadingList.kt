@@ -52,6 +52,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -70,6 +71,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -455,7 +457,7 @@ private val TOP_ROW_HEIGHT = 56.dp
 @Composable
 private fun FirstText(text: ReadingText, position: ReadingPosition?, known: KnownWords?, listen: Boolean, modifier: Modifier, onOpen: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Surface(color = colors.secondaryContainer, contentColor = colors.onSecondaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
+    Surface(color = colors.primaryContainer, contentColor = colors.onPrimaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
         Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 stringResource(
@@ -539,14 +541,25 @@ private fun OwnHeader(none: Boolean, onAdd: (() -> Unit)?, modifier: Modifier) {
 @Composable
 private fun LevelHeader(level: Level, texts: List<ReadingText>, read: Set<String>, matches: Int?, modifier: Modifier) {
     val done = texts.count { it.id in read }
-    Row(modifier.fillMaxWidth().padding(top = Spacing.s), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        GroupHeading(levelTitle(level), Modifier.weight(1f))
-        Text(
-            if (matches != null) pluralStringResource(Res.plurals.reading_matches, matches, matches)
-            else pluralStringResource(Res.plurals.reading_level_progress, done, done, texts.size),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    Column(modifier.fillMaxWidth().padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        EndOrUnder(
+            end = {
+                Text(
+                    if (matches != null) pluralStringResource(Res.plurals.reading_matches, matches, matches)
+                    else pluralStringResource(Res.plurals.reading_level_progress, done, done, texts.size),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            },
+        ) { GroupHeading(levelTitle(level)) }
+        if (matches == null) {
+            LinearProgressIndicator(
+                progress = { done.toFloat() / texts.size.coerceAtLeast(1) },
+                // The numbers beside the title say it already.
+                modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
+                drawStopIndicator = {},
+            )
+        }
     }
 }
 

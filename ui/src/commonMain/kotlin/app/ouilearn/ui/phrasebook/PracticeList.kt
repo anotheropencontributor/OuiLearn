@@ -140,7 +140,7 @@ private fun Suggested(lesson: Lesson, onOpenLink: (AppLink) -> Unit) {
     val french = frenchUi()
     val link = practiceLinks(lesson.practice).first()
     val colors = MaterialTheme.colorScheme
-    Surface(color = colors.secondaryContainer, contentColor = colors.onSecondaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline()) {
+    Surface(color = colors.primaryContainer, contentColor = colors.onPrimaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline()) {
         Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(Res.string.practice_suggested), style = MaterialTheme.typography.labelLarge)
             Text(

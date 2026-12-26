@@ -329,7 +329,7 @@ private fun DoneFold(count: Int, open: Boolean, modifier: Modifier, onToggle: ()
 @Composable
 private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, modifier: Modifier, onOpen: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Surface(color = colors.secondaryContainer, contentColor = colors.onSecondaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
+    Surface(color = colors.primaryContainer, contentColor = colors.onPrimaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
         Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(Res.string.lessons_next), style = MaterialTheme.typography.labelLarge)
             Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })

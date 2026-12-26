@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -37,12 +38,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -73,12 +76,17 @@ fun UnsavedNotice(unsaved: Boolean, retry: suspend () -> Boolean, content: @Comp
         shown = unsaved
     }
     val visible = unsaved || shown
-    Column(Modifier.fillMaxSize().then(if (visible) Modifier.background(MaterialTheme.colorScheme.background) else Modifier)) {
-        if (visible) Notice(unsaved, retry)
-        // The notice stands under the status bar, so the page must not leave room for it again.
-        Box(Modifier.weight(1f).then(if (visible) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)) { content() }
+    // How far down the notice reaches as it opens and folds.
+    var foot by remember { mutableIntStateOf(0) }
+    Column(Modifier.fillMaxSize().then(if (visible || foot > 0) Modifier.background(MaterialTheme.colorScheme.background) else Modifier)) {
+        Column(Modifier.onSizeChanged { foot = it.height }) { Unfold(visible) { Notice(unsaved, retry) } }
+        // The notice stands under the status bar, so the page must not leave room for what it has taken of it.
+        Box(Modifier.weight(1f).then(if (foot > 0) Modifier.consumeWindowInsets(WindowInsets.statusBars.atMost(foot)) else Modifier)) { content() }
     }
 }
+
+/** These insets, with no more than [height] at the top. */
+private fun WindowInsets.atMost(height: Int): WindowInsets = exclude(exclude(WindowInsets(top = height)))
 
 @Composable
 private fun Notice(unsaved: Boolean, retry: suspend () -> Boolean) {

@@ -11,9 +11,6 @@
 
 package app.ouilearn.ui.study
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
@@ -93,6 +90,7 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
+import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
@@ -107,6 +105,7 @@ import app.ouilearn.ui.components.OverviewPlace
 import app.ouilearn.ui.components.OverviewProgress
 import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.PassingNote
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.Unfold
@@ -396,14 +395,7 @@ private fun StudyPage(
                         }
                         // The page's name and the count of cards change places as the overview opens and folds.
                         val effects = MaterialTheme.motionScheme
-                        AnimatedContent(
-                            targetState = panel,
-                            transitionSpec = {
-                                if (animate) fadeIn(effects.defaultEffectsSpec()) togetherWith fadeOut(effects.fastEffectsSpec())
-                                else EnterTransition.None togetherWith ExitTransition.None
-                            },
-                            label = "study title",
-                        ) { whole ->
+                        ChangingContent(panel, label = "study title", change = { fadeIn(effects.defaultEffectsSpec()) togetherWith fadeOut(effects.fastEffectsSpec()) }) { whole ->
                             // A smaller style than a screen title: the bar also holds four buttons, and at
                             // large text a title-sized count broke mid-word.
                             val text = titleWith(whole)
@@ -498,24 +490,21 @@ private fun StudyPage(
                     )
                     else -> StudyCardMenu(state, vm, onOpenEntry) { CardView(state, vm, afloat = column.isSpecified, underSwitch = switchShown && !panel && !slim, onOpenEntry = onOpenEntry, onFoot = { footLine = it }) }
                 }
+                // An end screen says the goal is reached in its own panel, and a banner would sit on its heading.
+                val onEnd = goalDay != null && !state.loading && (state.finished || state.waitingUntil != null)
                 state.celebration?.let { c ->
                     val haptics = rememberHaptics(state.settings.haptics)
                     LaunchedEffect(c) { haptics.confirm() }
                     if (state.settings.celebrations) Confetti(trigger = c)
-                    // An end screen says the goal is reached in its own panel, and a banner would sit on its heading.
-                    if (goalDay != null && !state.loading && (state.finished || state.waitingUntil != null)) {
+                    if (onEnd) {
                         LaunchedEffect(c) {
                             delay(4_000)
                             vm.dismissCelebration()
                         }
-                    } else {
-                        CelebrationBanner(
-                            c,
-                            left = if (state.card != null) state.remaining else 0,
-                            onDismiss = vm::dismissCelebration,
-                            modifier = Modifier.align(Alignment.TopCenter),
-                        )
                     }
+                }
+                PassingNote(state.celebration.takeIf { !onEnd }, Modifier.align(Alignment.TopCenter)) { c ->
+                    CelebrationBanner(c, left = if (state.card != null) state.remaining else 0, onDismiss = vm::dismissCelebration)
                 }
             }
             if (showCard) {

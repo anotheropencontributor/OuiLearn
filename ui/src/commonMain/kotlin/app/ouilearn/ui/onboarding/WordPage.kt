@@ -100,7 +100,9 @@ internal fun WordPage(first: FirstWord?, saving: Boolean, keys: Boolean, onSpeak
     var revealed by rememberSaveable(entry.id) { mutableStateOf(false) }
     val shownAt by rememberSaveable(entry.id) { mutableLongStateOf(nowMillis()) }
     val haptics = rememberHaptics(settings.haptics)
+    // The buttons only stop answering while the grade is saved. Greyed out for that instant, they flickered.
     fun answer(rating: Rating) {
+        if (saving) return
         haptics.answer(rating != Rating.Again)
         onAnswer(rating, shownAt)
     }
@@ -153,7 +155,7 @@ internal fun WordPage(first: FirstWord?, saving: Boolean, keys: Boolean, onSpeak
                 if (revealed) {
                     SetupTip(stringResource(Res.string.setup_tip_back_title), stringResource(Res.string.setup_tip_back), pointsDown = false)
                     Spacer(Modifier.height(Spacing.l))
-                    RatingBar(StudyUiState(loading = false, settings = settings, card = card, entry = entry, revealed = true, intervals = intervals, saving = saving), ::answer)
+                    RatingBar(StudyUiState(loading = false, settings = settings, card = card, entry = entry, revealed = true, intervals = intervals), ::answer)
                 } else {
                     SetupTip(stringResource(Res.string.setup_tip_front_title), stringResource(Res.string.setup_tip_front), pointsDown = true)
                     Spacer(Modifier.height(Spacing.xs))

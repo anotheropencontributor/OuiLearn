@@ -182,7 +182,7 @@ private fun ExerciseCard(
     ) {
         val gap = exercise.type == ExerciseType.Gap
         val shown = when (exercise.type) {
-            ExerciseType.Gap -> fr(exercise.fr.orEmpty().replace(Lessons.GAP, if (result != null) exercise.answer else "_____"))
+            ExerciseType.Gap -> fr(if (result != null) exercise.sentence else exercise.fr.orEmpty().replace(Lessons.GAP, "_____"))
             ExerciseType.Reply -> fr(exercise.line.orEmpty())
             ExerciseType.Build, ExerciseType.Translate -> en(exercise.en)
         }

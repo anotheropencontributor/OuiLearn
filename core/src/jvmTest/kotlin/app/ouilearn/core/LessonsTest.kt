@@ -166,6 +166,14 @@ class LessonsTest {
     }
 
     @Test
+    fun noSpaceFollowsAnElidedWordInAFilledGap() {
+        val gap = Exercise(ExerciseType.Gap, en = "", answer = "d'", fr = "Je suis ___ accord.", choices = listOf("d'", "en"))
+        assertEquals("Je suis d'accord.", gap.sentence)
+        assertEquals("J'habite à Lyon.", Lessons.fill("___ habite à Lyon.", "J'"))
+        assertEquals("J'habite au Canada.", Lessons.fill("J'habite ___ Canada.", "au"))
+    }
+
+    @Test
     fun anotherOrderOfTheTilesCanBeRight() {
         val e = Exercise(ExerciseType.Build, en = "", answer = "Vous trouverez ci-joint mon CV.", accept = listOf("Vous trouverez mon CV ci-joint."))
         assertTrue(Lessons.checkTiles(e, listOf("Vous", "trouverez", "ci-joint", "mon", "CV")))

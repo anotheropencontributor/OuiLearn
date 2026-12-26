@@ -65,6 +65,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.notes.PinButton
@@ -395,7 +396,7 @@ fun EndSound(settings: Settings) {
 /** [gap] in [text] filled with [answer], which is bold and in the accent colour; [show] writes French the learner's way. */
 @Composable
 fun filledIn(text: String, gap: String, answer: String, show: @Composable (String) -> String = { fr(it) }): AnnotatedString {
-    val whole = show(text.replace(gap, answer))
+    val whole = show(Lessons.fill(text, answer, gap))
     val bold = show(answer)
     // Spacing can add a character or two before the gap, never take the answer's own away.
     val at = if (gap in text) whole.indexOf(bold, (text.indexOf(gap) - 2).coerceAtLeast(0)) else -1

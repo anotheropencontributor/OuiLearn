@@ -226,13 +226,13 @@ object OwnTextForm {
     /**
      * The title over what was pasted in a field: its first line, where an empty one follows and more
      * after that, and it doesn't end as a sentence does. Its English is the title in English, so where
-     * that couldn't be one, it is a paragraph like the others.
+     * that couldn't be one, it is a paragraph like the others. [paragraphs] are those of the [field], which
+     * takes a while to read when it is long.
      */
-    fun headingOf(field: String): OwnParagraph? {
+    fun headingOf(field: String, paragraphs: List<OwnParagraph> = ofField(field, joined = true)): OwnParagraph? {
         val lines = pastedLines(field).dropWhile { it.isEmpty() }.dropLastWhile { it.isEmpty() }
         val first = lines.firstOrNull() ?: return null
         if (lines.none { it.isEmpty() } || first.length > OwnText.TITLE || first.last() in ".?!…,;:" || '|' in first) return null
-        val paragraphs = ofField(field, joined = true)
         return paragraphs.first().takeIf { paragraphs.size > 1 && it.fr == first && it.en.orEmpty().length <= OwnText.TITLE && '\n' !in it.en.orEmpty() }
     }
 

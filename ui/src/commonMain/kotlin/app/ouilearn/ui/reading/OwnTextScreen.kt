@@ -205,9 +205,11 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
     }
 
     /** The heading of what was pasted, which is the title while the learner gives none, and then isn't in the text too. */
-    private val heading by derivedStateOf { if (id == null && plainLine(title).isEmpty()) OwnTextForm.headingOf(field) else null }
+    private val heading by derivedStateOf { if (id == null && plainLine(title).isEmpty()) OwnTextForm.headingOf(field, paragraphs) else null }
 
-    private val written by derivedStateOf { OwnTextForm.ofField(field, joined = id == null).let { if (heading != null) it.drop(1) else it } }
+    private val paragraphs by derivedStateOf { OwnTextForm.ofField(field, joined = id == null) }
+
+    private val written by derivedStateOf { if (heading != null) paragraphs.drop(1) else paragraphs }
 
     /** What it would take to save the text, when that is more than a text can have. */
     val tooLong: Int? by derivedStateOf { if (message != null) null else text?.let { OwnTextForm.saved(it).length }?.takeIf { it > OwnText.LENGTH } }

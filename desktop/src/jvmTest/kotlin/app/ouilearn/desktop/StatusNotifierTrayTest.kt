@@ -15,6 +15,8 @@ import java.awt.image.BufferedImage
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.concurrent.thread
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -100,6 +102,30 @@ class StatusNotifierTrayTest {
             val title: Any? = item.Get<Any?>("org.kde.StatusNotifierItem", "Title")
             assertEquals("OuiLearn", (title as? Variant<*>)?.value ?: title)
         }
+    }
+
+    /** As a desktop starts: first the service that knows the icons, then the panel that shows them. */
+    @Test
+    fun theIconWaitsForAPanelThatIsStillStarting() {
+        val panel = AtomicBoolean(false)
+        val late = object : StatusNotifierWatcher, Properties {
+            override fun RegisterStatusNotifierItem(service: String) = watcher.RegisterStatusNotifierItem(service)
+
+            @Suppress("UNCHECKED_CAST")
+            override fun <A : Any?> Get(interfaceName: String, propertyName: String): A = panel.get() as A
+
+            override fun <A : Any?> Set(interfaceName: String, propertyName: String, value: A) = Unit
+
+            override fun GetAll(interfaceName: String): Map<String, Variant<*>> = emptyMap()
+
+            override fun getObjectPath() = StatusNotifierTray.WATCHER_PATH
+        }
+        host.unExportObject(StatusNotifierTray.WATCHER_PATH)
+        host.exportObject(StatusNotifierTray.WATCHER_PATH, late)
+        assertFalse(StatusNotifierTray.hostRuns(address))
+        thread { Thread.sleep(500); panel.set(true) }
+        show().first.close()
+        assertTrue(StatusNotifierTray.hostRuns(address))
     }
 
     @Test

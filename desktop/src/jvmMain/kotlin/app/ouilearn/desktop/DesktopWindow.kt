@@ -28,6 +28,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -148,11 +149,8 @@ private val gnome = linux && "GNOME" in System.getenv("XDG_CURRENT_DESKTOP").orE
 /** How long a window takes to leave full screen or to be restored, in milliseconds. A Mac slides it back. */
 private val CHANGING_PLACEMENT = if (mac) 1000L else 300L
 
-/**
- * Tray icons are for Linux and Windows; macOS apps keep to the Dock. On Linux, Java knows only the
- * older kind of tray, so the kind OuiLearn's own icon uses is looked for as well.
- */
-private val trayAvailable = !mac && (isTraySupported || (linux && StatusNotifierTray.hostRuns()))
+/** How long to wait between looks for a Linux desktop's tray, which may still be starting itself. */
+private val TRAY_CHECKS_MS = listOf(0L, 2_000L, 4_000L, 8_000L, 16_000L, 32_000L, 64_000L)
 
 /**
  * OuiLearn's window: the shared screens under the system's own title bar, with a menu bar and the
@@ -164,7 +162,20 @@ private val trayAvailable = !mac && (isTraySupported || (linux && StatusNotifier
 fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     var pending by remember { mutableStateOf<Launch?>(null) }
     var visible by remember { mutableStateOf(true) }
-    var trayOn by remember { mutableStateOf(app.tray && trayAvailable) }
+    // Tray icons are for Linux and Windows; macOS apps keep to the Dock. On Linux, Java knows only the
+    // older kind of tray, so the kind OuiLearn's own icon uses is looked for as well. An app that opens as
+    // the learner logs in can be there before the panel, and without the icon it couldn't stay for its reminders.
+    var trayAvailable by remember { mutableStateOf(!mac && isTraySupported) }
+    var trayWanted by remember { mutableStateOf(app.tray) }
+    val trayOn by remember { derivedStateOf { trayWanted && trayAvailable } }
+    LaunchedEffect(Unit) {
+        if (!linux) return@LaunchedEffect
+        for (wait in TRAY_CHECKS_MS) {
+            delay(wait)
+            if (trayAvailable) break
+            trayAvailable = withContext(Dispatchers.IO) { StatusNotifierTray.hostRuns() }
+        }
+    }
     var closeToTray by remember { mutableStateOf(app.closeToTray) }
     var raise by remember { mutableStateOf(0) }
     var title by remember { mutableStateOf("OuiLearn") }
@@ -354,9 +365,10 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             AppMenu(
                 app = app,
                 state = state,
+                trayAvailable = trayAvailable,
                 trayOn = trayOn,
                 onTray = { on ->
-                    trayOn = on
+                    trayWanted = on
                     app.tray = on
                 },
                 closeToTray = closeToTray,
@@ -439,6 +451,7 @@ private fun FrameWindowScope.AppMenu(
     onQuit: () -> Unit,
 ) {
     val container = app.container
+    trayAvailable: Boolean,
     val settings by container.settingsState.collectAsState()
     val scope = rememberCoroutineScope()
     val keys = Mnemonics()

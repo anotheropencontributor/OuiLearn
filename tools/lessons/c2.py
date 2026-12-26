@@ -750,8 +750,9 @@ LESSONS = [
         "Supprimer l'article et entendre ce qui change quand il est là.",
         "French puts an article before almost every noun, so a noun without one stands out. After « avec » and « sans », a bare "
         "noun says how something is done: « avec patience », « sans bruit ». Add an adjective and the article usually comes back: "
-        "« avec une patience infinie ». A thing keeps its article after « avec »: « un café avec du lait », but « sans lait ». « Par » with no article counts: « trois fois par semaine ». And a noun placed beside a name "
-        "to say who or what it is often has none: « Paris, capitale de la France ».",
+        "« avec une patience infinie ». A thing normally keeps its article after « avec »: « un café avec du lait », but « sans "
+        "lait ». « Par » with no article counts: « trois fois par semaine ». And a noun placed beside a name to say who or what it "
+        "is often has none: « Paris, capitale de la France ».",
         "patience bruit capitale article",
         [
             ("Il a répondu avec patience à toutes nos questions.", "He patiently answered all our questions.", ["Il a répondu à toutes nos questions avec patience."]),

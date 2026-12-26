@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import androidx.room.useReaderConnection
 import androidx.room.useWriterConnection
 import androidx.sqlite.SQLiteException
 import app.ouilearn.data.db.OuiDatabase
@@ -71,6 +72,10 @@ private inline fun DatabaseFile.examine(ask: (sql: String) -> String) {
 /** Has SQLite look at every page and compare the indexes with their tables, up to the first fault: "ok" for a whole database. */
 private const val CHECK = "PRAGMA integrity_check(1)"
 
+/** What SQLite's check finds first: "ok" for a whole database, and nothing where it was cut short. */
+internal suspend fun OuiDatabase.firstFault(): String =
+    useReaderConnection { it.usePrepared(CHECK) { row -> if (row.step()) row.getText(0) else "" } }
+
 /** False when a table holds a row twice that its index allows only once: SQLite then leaves all as it was. */
 private inline fun makesIndexesAgain(reindex: () -> Unit): Boolean = try {
     reindex()
@@ -99,7 +104,7 @@ internal fun saysUnread(found: String): Boolean =
  * is noted in [folder] ([suspect]), and the next start then checks the whole file before anything
  * reads it. Otherwise the app would open and fail at the same place each time, with no way out.
  */
-class DatabaseFile(private val database: String, private val folder: String) {
+class DatabaseFile(internal val path: String, private val folder: String) {
     private val note = "$folder/damage-seen"
 
     /** Holds the name the files are being moved to, from before the first of them goes until the last has. */
@@ -140,7 +145,7 @@ class DatabaseFile(private val database: String, private val folder: String) {
     }
 
     /** Whether the app has no database yet, or none any more. */
-    val isMissing: Boolean get() = fileSize(database) == null
+    val isMissing: Boolean get() = fileSize(path) == null
 
     /**
      * Moves the closed database out of the way, so that a new one can be made. False when the system
@@ -167,11 +172,16 @@ class DatabaseFile(private val database: String, private val folder: String) {
      */
     fun finishSettingAside(): Boolean {
         val target = target() ?: return true
-        val begun = fileSize("$folder/$target") == null && listOf(LOG, JOURNAL).any { fileSize("$folder/$target$it") != null }
-        if (begun) return move(target)
+        if (hasBegun(target)) return move(target)
         deleteFile(moving)
         return true
     }
+
+    private fun hasBegun(target: String) =
+        fileSize("$folder/$target") == null && listOf(LOG, JOURNAL).any { fileSize("$folder/$target$it") != null }
+
+    /** Whether the database is on its way out or gone already, so that one made from it is what the app goes on with. */
+    internal val isLeaving: Boolean get() = isMissing || target()?.let(::hasBegun) == true
 
     /**
      * Where the database is being moved to. A power cut can leave the note empty or full of zeros, which is no
@@ -190,16 +200,46 @@ class DatabaseFile(private val database: String, private val folder: String) {
     /** The log goes first, as the database must not go and leave it to the new one. */
     private fun move(target: String): Boolean {
         for (suffix in listOf(LOG, JOURNAL, "")) {
-            when (fileSize(database + suffix)) {
+            when (fileSize(path + suffix)) {
                 null -> continue
-                0L -> deleteFile(database + suffix)
-                else -> if (!moveFile(database + suffix, "$folder/$target$suffix")) return false
+                0L -> deleteFile(path + suffix)
+                else -> if (!moveFile(path + suffix, "$folder/$target$suffix")) return false
             }
         }
-        deleteFile(database + SHARED)
+        deleteFile(path + SHARED)
         clear()
         deleteFile(moving)
         return true
+    }
+
+    /** Where a database is made from what this one still holds ([Rescue]), until all of it is in. */
+    internal val rescuing = "$folder/ouilearn-rescuing.db"
+
+    /** The same once it is complete and closed. Only then is the damaged one moved. */
+    private val rescued = "$folder/ouilearn-rescued.db"
+
+    /**
+     * Sets the damaged database aside and puts the one at [rescuing], complete and closed, in its place. False when
+     * the system won't let it. [finishRescue] goes on from wherever it stopped.
+     */
+    internal fun putRescued(): Boolean {
+        deleteFile(rescued)
+        return moveFile(rescuing, rescued) && setAside() && finishRescue()
+    }
+
+    /**
+     * Finishes [putRescued] where it stopped with the damaged database gone already, and drops what is left of one
+     * that didn't get so far. False when the rescued database is there and can't be moved: a new and empty one
+     * mustn't take its place.
+     */
+    fun finishRescue(): Boolean {
+        if (isMissing && fileSize(rescued) != null) return moveFile(rescued, path)
+        dropRescue()
+        return true
+    }
+
+    internal fun dropRescue() {
+        for (place in listOf(rescuing, rescued)) if (fileSize(place) != null) deleteDatabase(place)
     }
 
     private fun freeName(day: LocalDate): String {
@@ -223,6 +263,9 @@ class DatabaseFile(private val database: String, private val folder: String) {
     }
 }
 
+/** Deletes the database at [path], and the files SQLite and Room keep beside it. */
+internal fun deleteDatabase(path: String) = listOf("", "-wal", "-shm", "-journal", ".lck").forEach { deleteFile(path + it) }
+
 /**
  * Goes on without the damaged database: sets it aside and opens a new one with [open]. If it can be
  * read after all, it is the one that opens. [Opening.Damaged] means that it couldn't be moved, unless
@@ -232,7 +275,10 @@ fun <T : Any> DatabaseFile.replace(freeSpace: () -> Long, open: () -> Opening<T>
     val again = open()
     if (again != Opening.Damaged) return again
     return when {
-        setAside() -> open()
+        setAside() -> {
+            dropRescue()
+            open()
+        }
         // A place that can't tell its free space says 0.
         freeSpace() in 1 until ALMOST_FULL_BYTES -> Opening.Full
         else -> Opening.Damaged

@@ -42,7 +42,7 @@ sealed interface Opening<out T : Any> {
  * the learner would otherwise begin with those and never hear that the rest is missing.
  */
 fun <T : Any> openData(file: DatabaseFile, freeSpace: () -> Long, open: () -> T): Opening<T> {
-    if (!file.finishSettingAside()) return Opening.Damaged
+    if (!file.finishSettingAside() || !file.finishRescue()) return Opening.Damaged
     // A place that can't tell its free space says 0, and may have plenty.
     if (file.isMissing && freeSpace() in 1 until FIRST_SPACE_NEEDED_MB * 1_000_000L) return Opening.Full
     return try {

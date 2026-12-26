@@ -159,7 +159,7 @@ class AppData(
      * disk say, the learner studies the cards already there.
      */
     fun start(): Job = scope.launch {
-        tried("keep the backups of a lost database") { if (database.cards().count() == 0) settings.keepBackupsSoFar() }
+        tried("keep the backups of a lost database") { if (!database.entries().hasDecks()) settings.keepBackupsSoFar() }
         try {
             ids.update()
         } catch (e: Exception) {

@@ -91,9 +91,9 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     }
 
     /**
-     * With no cards in a database that had its decks before, the learner's progress is gone from it: the
-     * file was damaged, or deleted. The automatic backups made from it are then all that is left, so the
-     * next ones get a new tag and none of those is replaced or deleted.
+     * With no decks in a database that had them before, the learner's progress is gone from it, or a part of
+     * it: the file was damaged, or deleted. The automatic backups made from it may be all that is left of
+     * that, so the next ones get a new tag and none of those is replaced or deleted.
      */
     internal suspend fun keepBackupsSoFar() = record {
         if (it.deckVersions.isEmpty()) it else it.copy(autoBackupTag = AutoBackupSchedule.newTag(alone = true))

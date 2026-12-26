@@ -153,6 +153,10 @@ interface EntryDao {
     @Query("SELECT id FROM entries")
     suspend fun allIds(): List<String>
 
+    /** Whether any deck is there. A new database has none yet, and nor has one made from what a damaged one still held. */
+    @Query("SELECT EXISTS(SELECT 1 FROM entries WHERE custom = 0)")
+    suspend fun hasDecks(): Boolean
+
     @Query("SELECT id FROM entries WHERE deck = :deck")
     suspend fun idsInDeck(deck: String): List<String>
 

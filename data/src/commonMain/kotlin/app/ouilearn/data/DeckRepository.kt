@@ -197,14 +197,17 @@ class DeckRepository(
      */
     suspend fun installBundledDecks(finish: suspend (deck: String, before: Set<String>) -> Unit = { _, _ -> }): List<String> = withContext(Dispatchers.IO) {
         val index = content.bundledDecks()
-        // Settings and the database are stored apart, so a restore or a cleared database can leave
-        // version numbers behind with no cards. An empty database always gets the decks again.
-        val installed = if (db.cards().count() == 0) emptyMap() else settings.current().deckVersions
+        // Settings and the database are stored apart, so a database that was lost, or made from what a damaged
+        // one still held, can leave version numbers behind with no decks. They are forgotten before the
+        // first deck is in, or closing the app after it would leave the others out for good.
+        if (!db.entries().hasDecks() && settings.current().deckVersions.isNotEmpty()) settings.record { it.copy(deckVersions = emptyMap()) }
+        val installed = settings.current().deckVersions
         val updated = ArrayList<String>()
         for (file in index) {
             if ((installed[file.id] ?: 0) >= file.version) continue
+            val known = file.id in installed || db.entries().idsInDeck(file.id).isEmpty()
             installer.install(DeckParser.parse(content.deckJson(file)), regions = settings.current().regionsToStudy.map { it.name }) { before ->
-                finish(file.id, if (file.id in installed) before else emptySet())
+                finish(file.id, if (known) before else emptySet())
             }
             invalidateCaches()
             // Before the version, so that closing the app in between leaves no word without its listening card.

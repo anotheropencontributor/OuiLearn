@@ -1020,7 +1020,7 @@
 
     <string name="about_title">À propos de OuiLearn</string>
     <string name="about_summary">Licences, sources et remerciements</string>
-    <string name="about_body">OuiLearn aide les anglophones à apprendre le français, des premiers mots jusqu’au niveau avancé. Les mots et les expressions que vous apprenez deviennent des cartes qui reviennent juste avant que vous les oubliiez (répétition espacée). Vous y trouverez aussi des leçons, des textes et des exercices à tous les niveaux.</string>
+    <string name="about_body">OuiLearn enseigne le français aux anglophones, de débutant à avancé. Chaque mot ou expression que vous apprenez devient une carte, qui revient au moment où vous risquez de l’oublier (répétition espacée). Vous y trouverez aussi des leçons, des textes et des exercices à tous les niveaux.</string>
     <string name="about_source">Logiciel libre sous licence GNU GPL v3. Code source :</string>
     <string name="about_privacy">OuiLearn n’a pas accès à Internet, n’affiche aucune publicité et ne vous suit pas. Votre progression est enregistrée sur votre appareil. Elle n’en sort que dans une sauvegarde, ou si vous l’exportez ou la partagez.</string>
     <string name="about_teacher">Utiliser OuiLearn en complément d’un cours (page en anglais)</string>

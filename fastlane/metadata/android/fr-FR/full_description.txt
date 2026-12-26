@@ -1,42 +1,47 @@
-<p>OuiLearn est un cours de français pour anglophones, de débutant à avancé (niveaux A1 à C2 du CECRL), à suivre en autonomie ou en complément de cours en classe. Chaque mot appris devient une carte qui revient au moment où vous risqueriez de l’oublier (répétition espacée, avec le même algorithme FSRS qu’Anki). Les cartes sont traduites en anglais. S’y ajoutent des textes, des leçons et des exercices à tous les niveaux.</p>
+<p>OuiLearn enseigne le français aux anglophones, de débutant à avancé (niveaux A1 à C2 du CECRL). Les traductions et les explications sont en anglais. On s’en sert seul ou en complément d’un cours.</p>
 
-<p>La configuration demande votre niveau et vous apprend un premier mot. Avec des bases, un test de vocabulaire situe votre niveau, puis vous triez les mots plus faciles. Chaque jour, OuiLearn affiche vos cartes, le temps qu’elles prennent et une leçon, un texte ou un exercice à faire. Après une pause, vous reprenez avec peu de cartes.</p>
+<p>Chaque mot appris devient une carte. Elle revient au moment où vous risquez de l’oublier, puis de plus en plus rarement si vous vous en souvenez (répétition espacée, avec le même algorithme FSRS qu’Anki). Chaque jour, vous voyez les cartes qui vous attendent, le temps qu’il faut à peu près et une leçon, un texte ou un exercice à faire ensuite. Après une longue pause, vous reprenez avec quelques cartes, pas avec toute la pile.</p>
 
-<p><b>Leçons, lecture et grammaire</b></p>
+<p><b>Mots et expressions</b></p>
 <ul>
-<li>Plus de 100 leçons de A1 à C2 sur ce qu’on veut dire et la grammaire, avec phrases clés, exemples, conversation, exercices et liste de vos erreurs à la fin</li>
-<li>Plus de 130 textes et leurs questions, à lire ou à écouter : textes du quotidien, histoires simples, originaux dès le B2 (Molière, Hugo, Colette…), philosophie et droit. Ajoutez aussi vos propres textes</li>
-<li>Une page par point de grammaire, et une seule recherche pour les mots, les leçons, la grammaire et les textes</li>
-<li>Conjugaison dans les temps choisis, et entraînement aux expressions, constructions et mots de liaison</li>
-<li>Plus de 100 erreurs fréquentes des anglophones (<i>je suis 20 ans</i>, <i>actuellement</i>…), et « Le ou la ? », pour deviner le genre d’un nom à sa terminaison</li>
-<li>Remercier, exprimer un désaccord ou changer de sujet, du soutenu au familier</li>
+<li>Environ 20 000 mots, les plus courants d’abord. Presque tous ont une phrase d’exemple traduite, et beaucoup mènent à leurs synonymes et à leurs contraires</li>
+<li>Plus de 700 expressions, comme <i>tomber dans les pommes</i>, classées par famille (nourriture, animaux, sentiments…)</li>
+<li>Des constructions comme <i>il vaut mieux</i>, et des mots de liaison comme <i>pourtant</i></li>
+<li>Le français de France ou celui du Québec, au choix. Les mots de votre région viennent d’abord, ceux de l’autre sont signalés</li>
+<li>25 thèmes, des achats et de la santé à l’argot et aux textos</li>
 </ul>
 
-<p><b>Cartes et notes</b></p>
+<p><b>Leçons et lecture</b></p>
 <ul>
-<li>Touchez un mot d’une leçon ou d’un texte pour voir son sens, son genre et son registre, et l’ajouter à vos cartes. Cherchez aussi un mot sélectionné ou partagé depuis une autre appli</li>
-<li>Environ 20 000 mots, les plus courants d’abord, avec synonymes et contraires, et des expressions, constructions (<i>avoir beau</i>, <i>quitte à</i>…) et mots de liaison</li>
-<li>25 thèmes, des courses et de la météo aux arts, à l’argot actuel (<i>avoir le seum</i>) et aux textos</li>
-<li>Le français de France et du Québec : les mots de votre région d’abord, ceux de l’autre région signalés</li>
-<li>Français → anglais, anglais → français, ou les deux, et des cartes d’écoute. Retournez la carte ou tapez la réponse, avec vérification du genre et des accents</li>
-<li>Prenez des notes à côté d’une leçon, d’un texte ou d’un mot, et créez des cartes avec leurs mots ou une liste de mots</li>
+<li>Plus de 130 leçons. La plupart partent de ce qu’on veut dire : commander au café, raconter une histoire, exprimer poliment son désaccord. Chacune a des exemples, une conversation et des exercices aux réponses expliquées</li>
+<li>Plus de 140 textes, avec des questions. D’abord des messages du quotidien et des histoires en français simple, puis, dès le B2, des originaux de Hugo, George Sand ou Colette, avec un peu de philosophie et de droit</li>
+<li>Touchez un mot dans une leçon ou un texte pour voir son sens, son genre et son registre, et l’ajouter à vos cartes. Vous pouvez aussi chercher un mot sélectionné dans une autre application</li>
+<li>Une page par point de grammaire, avec ses leçons, ses exercices et les erreurs fréquentes</li>
+<li>Des exercices de conjugaison, sur <i>le</i> ou <i>la</i>, sur les expressions et sur plus de 100 erreurs d’anglophones, comme <i>je suis 20 ans</i></li>
 </ul>
 
-<p><b>Routine et progrès</b></p>
+<p><b>Pour un cours, ou à votre façon</b></p>
 <ul>
-<li>Prévoyez des cartes, un temps verbal, un thème, une leçon ou un texte pour les jours de votre choix</li>
-<li>Gardez plusieurs routines, créez-en une qui change chaque semaine, ou envoyez-en une à quelqu’un par message</li>
-<li>Voyez les mots connus à chaque niveau, et revoyez ceux qui restent fragiles</li>
-<li>Partagez votre semaine, votre mois ou votre année en image</li>
+<li>Collez la liste de vocabulaire du cours et faites-en des cartes. Rien n’est ajouté avant que vous l’ayez vu</li>
+<li>Ajoutez vos propres textes, une chanson ou un message par exemple, pour chercher leurs mots et les écouter</li>
+<li>Prenez des notes à côté d’une leçon, d’un texte ou d’un mot</li>
+<li>Composez une routine : conjugaison le lundi, lecture le jeudi, repos le dimanche. Elle peut changer chaque semaine et s’envoyer par message</li>
+</ul>
+
+<p><b>Au quotidien</b></p>
+<ul>
+<li>Du français vers l’anglais, l’inverse, ou les deux. On retourne la carte ou on tape la réponse. Cartes d’écoute en option</li>
+<li>Voyez combien de mots vous connaissez à chaque niveau, et revoyez ceux qui vous échappent encore</li>
+<li>Rappels, séries, widget, thèmes sombres et affichage large sur tablette</li>
 </ul>
 
 <p><b>Vos données</b></p>
 <ul>
-<li>Aucun accès à Internet, aucune publicité, aucun pistage</li>
-<li>Progression conservée lors des mises à jour. Sauvegarde, chiffrée au besoin (AES-256), ou chaque jour dans un dossier choisi</li>
-<li>Export vers Anki</li>
+<li>Aucun accès à Internet. Hors ligne, sans compte, publicité ni pistage</li>
+<li>Les mises à jour gardent votre progression. Une sauvegarde, protégée ou non par un mot de passe, se restaure sur un autre téléphone ou un ordinateur</li>
+<li>Vos cartes s’exportent vers Anki</li>
 </ul>
 
-<p>Interface en anglais ou en français (France ou Québec). Couleurs, contraste, taille du texte, police, animations et sons réglables. Aussi : rappels, séries, widget et affichage large pour tablettes.</p>
+<p>L’application est en anglais, en français de France ou en français du Québec. Les textes sont lus par la voix française de votre appareil.</p>
 
-<p>Les cartes, leçons, traductions et adaptations en français simple sont sous CC BY-SA 4.0. Les textes originaux sont dans le domaine public, sauf la Constitution (Licence Ouverte 2.0) et la Charte canadienne, reproduite comme le permet la loi. La liste de mots est adaptée de Lexique 4.15 et de Wiktionary (via Kaikki.org). Signalez une erreur avec « Signaler un problème sur cette carte ». OuiLearn est un logiciel libre (GPL v3). Contributions bienvenues sur GitHub.</p>
+<p>OuiLearn est un logiciel libre (GPL v3). Cartes, leçons, traductions et adaptations en français simple : CC BY-SA 4.0. La liste de mots est adaptée de Lexique 4.15 et de Wiktionary (via Kaikki.org). Les textes originaux sont dans le domaine public, sauf la Constitution (Licence Ouverte 2.0) et la Charte canadienne, reproduite comme le permet la loi. Une erreur ? Touchez « Signaler un problème sur cette carte ».</p>

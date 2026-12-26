@@ -1011,7 +1011,7 @@
 
     <string name="about_title">About OuiLearn</string>
     <string name="about_summary">Licences, sources, and credits</string>
-    <string name="about_body">OuiLearn helps English speakers learn French, from their first words to an advanced level. The words and expressions you learn become flashcards that come back just before you’d forget them (spaced repetition). There are lessons, texts, and practice at every level too.</string>
+    <string name="about_body">OuiLearn teaches French to English speakers, from beginner to advanced. Each word or expression you learn becomes a flashcard, which comes back just before you’d forget it (spaced repetition). There are also lessons, texts, and practice at every level.</string>
     <string name="about_source">Free software under the GNU GPL v3. Source code:</string>
     <string name="about_privacy">OuiLearn has no internet permission, no ads, and no tracking. Your progress is saved on your device. It goes elsewhere only in a backup, or when you export or share it.</string>
     <string name="about_teacher">Using OuiLearn with a teacher</string>

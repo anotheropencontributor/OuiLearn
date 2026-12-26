@@ -40,6 +40,7 @@ import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.ui.graphics.vector.ImageVector
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.ui.AboutRoute
@@ -78,6 +79,7 @@ import app.ouilearn.ui.res.browse_notes_line
 import app.ouilearn.ui.res.browse_own_cards
 import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.conj_title
+import app.ouilearn.ui.res.family_proverbs
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.list_make_line
@@ -144,6 +146,10 @@ val SearchPlace.look: PlaceLook
         SearchPlace.Words -> PlaceLook(Icons.Outlined.SortByAlpha, Res.string.browse_all_words, Res.string.browse_all_words_line, WordsRoute())
         SearchPlace.ExpressionList ->
             PlaceLook(Icons.Outlined.FormatQuote, Res.string.search_expressions, Res.string.browse_expressions_line, WordsRoute(part = ListPart.Expressions.name))
+        SearchPlace.Proverbs -> PlaceLook(
+            Icons.Outlined.FormatQuote, Res.string.family_proverbs, null,
+            WordsRoute(part = ListPart.Expressions.name, family = PhraseFamily.Proverbs.name),
+        )
         SearchPlace.MyCards -> PlaceLook(Icons.Outlined.EditNote, Res.string.browse_own_cards, null, WordsRoute(show = WordGroup.Own.name))
         SearchPlace.Notes -> PlaceLook(Icons.AutoMirrored.Outlined.StickyNote2, Res.string.notes_title, Res.string.browse_notes_line, NotesRoute)
         SearchPlace.LookedUp -> PlaceLook(Icons.Outlined.History, Res.string.looked_up_title, Res.string.looked_up_line, LookedUpRoute)

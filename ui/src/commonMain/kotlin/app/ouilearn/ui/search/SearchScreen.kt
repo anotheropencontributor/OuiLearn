@@ -76,6 +76,7 @@ import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.notes.NoteSearch
@@ -203,6 +204,8 @@ data class SearchUi(
     val counts: PartCounts,
     /** An expression is a closer match than any word. */
     val expressionsFirst: Boolean,
+    /** The search is the name of a point of grammar, which comes before the constructions that need it. */
+    val pointsFirst: Boolean,
     val verb: VerbHit?,
     val content: ContentHits,
     val points: GrammarPoints,
@@ -247,7 +250,7 @@ class SearchViewModel(
 
     private suspend fun search(results: BrowseResults, library: Library, settings: Settings): SearchUi {
         val query = results.filter.query
-        if (!results.filter.searching) return SearchUi(query, emptyList(), emptyList(), PartCounts(), false, null, ContentHits(), library.points)
+        if (!results.filter.searching) return SearchUi(query, emptyList(), emptyList(), PartCounts(), expressionsFirst = false, pointsFirst = false, null, ContentHits(), library.points)
         val closest = results.items.filterNot { it.isExpression }.take(WORDS)
         val expressions = results.items.filter { it.isExpression }.take(WORDS)
         val entries = deck.getAll((closest + expressions).filterIsInstance<BrowseItem.Entry>().map { it.browseRow.row.id })
@@ -261,8 +264,11 @@ class SearchViewModel(
                 is BrowseItem.Grammar -> WordHit(null, item.word.term, null, item.word.gloss)
                 is BrowseItem.VerbForm -> WordHit(item.entryId, item.form, null, item.gloss)
             }
-        val expressionsFirst = results.items.firstOrNull()?.isExpression == true
-        return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, expressionsFirst, verb(query, settings), library.search.search(query), library.points)
+        val nearest = results.items.firstOrNull()?.takeIf { it.isExpression }
+        val content = library.search.search(query)
+        // « subjonctif » is part of the name of fifty constructions, « il faut que + subjonctif ».
+        val pointsFirst = nearest != null && !BrowseSearch(query).isExactly(nearest.displayTerm) && content.points.any { it.isNamed(query) }
+        return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, nearest != null, pointsFirst, verb(query, settings), content, library.points)
     }
 
     private suspend fun verb(query: String, settings: Settings): VerbHit? {
@@ -278,6 +284,12 @@ class SearchViewModel(
         const val WORDS = 5
 
         private val INFINITIVE_ENDINGS = listOf("er", "ir", "re")
+
+        /** Whether its name, in either language, starts with all of [query]: « subjonctif » and « subjonctif présent ». */
+        private fun GrammarPoint.isNamed(query: String): Boolean {
+            val typed = BrowseSearch.normalize(query, strictAccents = false).trim()
+            return names.any { "${BrowseSearch.normalize(it, strictAccents = false)} ".startsWith("$typed ") }
+        }
     }
 }
 
@@ -535,21 +547,30 @@ private fun Results(
                         }
                     }
                 }
-                fun words() = part(ListPart.Words, found.words, Res.plurals.search_all_words, first = !found.expressionsFirst)
-                fun expressions() = part(ListPart.Expressions, found.expressions, Res.plurals.search_all_expressions, first = found.expressionsFirst)
-                if (found.expressionsFirst) {
-                    expressions()
-                    words()
-                } else {
-                    words()
-                    expressions()
-                }
+                fun words() = part(ListPart.Words, found.words, Res.plurals.search_all_words, first = !found.expressionsFirst && !found.pointsFirst)
+                fun expressions() = part(ListPart.Expressions, found.expressions, Res.plurals.search_all_expressions, first = found.expressionsFirst && !found.pointsFirst)
                 val hits = found.content
                 fun <T> some(all: List<T>, name: String): List<T> = if (name in whole) all else all.take(SHOWN)
                 fun rest(size: Int, name: String) {
                     if (size > SHOWN && name !in whole) {
                         item(key = "all-$name") { SeeAll(stringResource(Res.string.search_show_all, size)) { whole += name } }
                     }
+                }
+                fun points() {
+                    if (hits.points.isEmpty()) return
+                    group(Res.string.grammar_title, first = found.pointsFirst)
+                    items(some(hits.points, "points"), key = { "p:${it.id}" }) { point ->
+                        PlaceRow(Icons.Outlined.Spellcheck, point.title(french), point.line(french), { onPoint(point.id) }, open = open == "$POINT:${point.id}")
+                    }
+                    rest(hits.points.size, "points")
+                }
+                if (found.pointsFirst) points()
+                if (found.expressionsFirst) {
+                    expressions()
+                    words()
+                } else {
+                    words()
+                    expressions()
                 }
                 if (found.notes.isNotEmpty()) {
                     group(Res.string.notes_title)
@@ -567,13 +588,7 @@ private fun Results(
                     }
                     rest(found.notes.size, "notes")
                 }
-                if (hits.points.isNotEmpty()) {
-                    group(Res.string.grammar_title)
-                    items(some(hits.points, "points"), key = { "p:${it.id}" }) { point ->
-                        PlaceRow(Icons.Outlined.Spellcheck, point.title(french), point.line(french), { onPoint(point.id) }, open = open == "$POINT:${point.id}")
-                    }
-                    rest(hits.points.size, "points")
-                }
+                if (!found.pointsFirst) points()
                 if (hits.lessons.isNotEmpty()) {
                     group(Res.string.sayit_tab_lessons)
                     items(some(hits.lessons, "lessons"), key = { "l:${it.id}" }) { lesson ->

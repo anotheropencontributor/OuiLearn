@@ -207,7 +207,11 @@ def with_header(path: Path, text: str) -> str:
     rel = relative(path)
     if path.suffix not in {".kt", ".kts", ".swift"}:
         shebang, extra, rest = split_python(text)
-        return shebang + python_header(notice_lines(rel, extra)) + "\n" + rest.lstrip("\n")
+        header = python_header(notice_lines(rel, extra))
+        # A table's own comments may follow the notice with no blank line between. They aren't part of it.
+        if text.startswith(shebang + header):
+            rest = text[len(shebang + header):]
+        return shebang + header + "\n" + rest.lstrip("\n")
     extra, rest = split_kotlin(text)
     return kotlin_header(notice_lines(rel, extra)) + "\n" + rest.lstrip("\n")
 
@@ -232,15 +236,20 @@ def undecided() -> list[str]:
     problems = []
     tables = {relative(p) for p in (ROOT / "tools").rglob("*") if p.suffix in {".tsv", ".txt"}}
     for name in sorted(tables - CONTENT.keys() - CHECK_LISTS):
-        problems.append(f"{name}: add it to CONTENT (CC BY-SA 4.0) or CHECK_LISTS (GPL) in tools/license_headers.py")
+        problems.append(f"{name}: no licence stated. Add it to CONTENT (card content, CC BY-SA 4.0) or CHECK_LISTS (only checks read it, GPL)")
     scripts = {relative(p) for folder in CONTENT_DIRS for p in (ROOT / folder).glob("*.py")}
     for name in sorted(scripts - CONTENT.keys() - SCRIPTS_THERE):
-        problems.append(f"{name}: add it to CONTENT (CC BY-SA 4.0) or SCRIPTS_THERE (GPL) in tools/license_headers.py")
+        problems.append(f"{name}: no licence stated. Add it to CONTENT (card content, CC BY-SA 4.0) or SCRIPTS_THERE (code, GPL)")
+    if problems:
+        problems.append(
+            "The lists are in tools/license_headers.py. In CONTENT, choose WRITTEN if all of it was written for OuiLearn, ADAPTED if some "
+            "comes from Lexique or Wiktionary, and ORIGINALS if it has other authors' texts. Then run python3 tools/license_headers.py."
+        )
     for doc in (DECK_DIR / "LICENSE", ROOT / "NOTICE.md", ROOT / "docs/LICENSING.md"):
         text = doc.read_text(encoding="utf-8")
         for path in sorted(DECK_DIR.glob("*.json")):
             if not re.search(rf"(?<![\w.]){re.escape(path.name)}", text):
-                problems.append(f"{relative(doc)} doesn't say where {path.name} comes from")
+                problems.append(f"{relative(doc)}: name {path.name} there, and say where it comes from")
     return problems
 
 

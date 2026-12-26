@@ -16,6 +16,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.export.AnkiExporter
+import app.ouilearn.core.wordlist.ListFile
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -33,6 +34,17 @@ class AnkiExporterTest {
         assertTrue(lines.all { line -> line.split('\t').none { it.startsWith("\"") } }, lines.toString())
         assertEquals(4, lines[0].split('\t').size)
         assertTrue("&quot;Cheers!" in lines[0])
+    }
+
+    @Test
+    fun theFileNamesItsSourcesAndLicenceWithoutAddingACard() {
+        val chat = Entry("lx-chat", EntryType.Word, Level.A1, "chat", listOf("cat"))
+        val text = AnkiExporter.export(listOf(chat))
+        assertTrue(text.startsWith("#separator:tab\n#html:true\n#columns:"), text)
+        val credit = text.lines().single { it.startsWith("# ") }
+        for (name in listOf("OuiLearn", "Lexique", "Wiktionary", "CC BY-SA 4.0")) assertTrue(name in credit, credit)
+        assertEquals(1, notes(text).size)
+        assertEquals(ListFile.Read("chat\tcat"), ListFile.read(text.encodeToByteArray(), "words.txt"))
     }
 
     @Test

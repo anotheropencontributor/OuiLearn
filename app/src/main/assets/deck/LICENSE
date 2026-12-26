@@ -11,8 +11,8 @@ grammar.json, differences.json, sentences.json, index.json, ids.json
   Written for OuiLearn by Adil Amarsi and OuiLearn contributors.
 
 reading.json
-  The simple retellings, the everyday texts and the English translations were written for
-  OuiLearn in the same way (CC BY-SA 4.0). The other original texts are in the public domain. Each
+  The simple retellings, the everyday texts, the English translations, the notes, the glossaries
+  and the questions were written for OuiLearn in the same way (CC BY-SA 4.0). The other original texts are in the public domain. Each
   one is copied from the printed edition named with it, as transcribed on French Wikisource
   (fr.wikisource.org).
   The Constitution of 4 October 1958 is the French official text published on Légifrance, reused

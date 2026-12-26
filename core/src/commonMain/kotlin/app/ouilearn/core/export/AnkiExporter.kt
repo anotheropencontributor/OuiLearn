@@ -22,6 +22,11 @@ import app.ouilearn.core.text.Punctuation
  * (fields: French, English, Details, Tags).
  */
 object AnkiExporter {
+    /** For whoever is handed the file. Anki skips a line that starts with # and isn't one of its headers. */
+    private const val CREDIT =
+        "# Cards from OuiLearn (https://github.com/anotheropencontributor/OuiLearn) by Adil Amarsi and contributors, " +
+            "partly adapted from Lexique 4.15 (http://www.lexique.org) and Wiktionary (https://www.wiktionary.org), " +
+            "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Cards you wrote yourself are yours."
 
     /** [topics] gives the ids of the topics a card is in, which become tags like « topic::health ». */
     fun export(entries: List<Entry>, showExplicit: Boolean = false, topics: Map<String, List<String>> = emptyMap()): String = buildString {
@@ -29,6 +34,8 @@ object AnkiExporter {
         appendLine("#html:true")
         appendLine("#columns:French\tEnglish\tDetails\tTags")
         appendLine("#tags column:4")
+        // After the headers, which Anki and ListFile look for first.
+        appendLine(CREDIT)
         for (entry in entries) {
             append(clean(front(entry))).append('\t')
             append(clean(escape(entry.meanings(showExplicit).joinToString("; ")))).append('\t')

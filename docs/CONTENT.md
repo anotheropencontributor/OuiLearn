@@ -501,5 +501,6 @@ Only freely licensed data can be bundled, and every source is credited in `NOTIC
 | --- | --- | --- |
 | [Lexique 4.15](http://www.lexique.org/) ([openlexicon mirror](https://github.com/chrplr/openlexicon)) | Frequencies, lemmas, gender for ~190,000 word forms | CC BY-SA 4.0 |
 | [Kaikki.org French extract of Wiktionary](https://kaikki.org/dictionary/French/) | English glosses, gender, examples, synonyms, regional labels (incl. Québec) | CC BY-SA 4.0 / GFDL |
+| [Kaikki.org extract of French Wiktionary](https://kaikki.org/frwiktionary/) | Lists that many of the synonyms and opposites in `tools/own_alternatives.tsv` were chosen from | CC BY-SA 4.0 |
 
 Constructions, idioms, and register ladders are written by hand, since open data has few of them.

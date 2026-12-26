@@ -5,8 +5,8 @@
 # NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
 
 # entry_id	French
-# The rows of own_examples.tsv whose sentence English Wiktionary's French entries also have, word for word
-# or nearly. Most were Wiktionary's examples before a slip, the spelling, or the translation was corrected,
+# The rows of own_examples.tsv whose sentence English or French Wiktionary also has, word for word or
+# nearly. Most were Wiktionary's examples before a slip, the spelling, or the translation was corrected,
 # so credit Wiktionary for them too (docs/LICENSING.md). The French is written as in own_examples.tsv, in
 # the same order. check_repo.py fails on a row that isn't there any more.
 lx-abonner-verb	Je me suis abonné à un magazine.
@@ -56,6 +56,7 @@ lx-chronique-adj	Elle souffre d'une maladie chronique.
 lx-chute-noun	la chute des prix
 lx-ciel-noun	Le ciel est bleu.
 lx-cliquer-verb	Cliquez sur le bouton rouge.
+lx-combien-adv	C'est combien ?
 lx-commuer-verb	commuer la peine de quelqu'un
 lx-complot-noun	une théorie du complot
 lx-comprendre-verb	Je ne comprends pas.
@@ -77,6 +78,7 @@ lx-decoller-verb	Cela m'a pris beaucoup de temps de décoller toutes les affiche
 lx-degainer-verb	dégainer l'épée
 lx-degainer-verb	dégainer un pistolet
 lx-deja-adv	As-tu déjà visité la Suisse ?
+lx-demain-adv	On se voit demain.
 lx-demain-adv	Demain, c'est dimanche.
 lx-demande-noun	à la demande de mon père
 lx-demarrer-verb	Démarre la voiture !
@@ -151,6 +153,7 @@ lx-intestin-noun	gros intestin
 lx-intestin-noun	intestin grêle
 lx-involontairement-adv	Il a renversé le vase involontairement.
 lx-ivre-adj	ivre de bonheur
+lx-jambe-noun	J'ai mal à la jambe.
 lx-la-adv	Je t'attendrai là.
 lx-la-adv	Je suis toujours là.
 lx-la-bas-adv	Ma maison est là-bas.
@@ -160,6 +163,7 @@ lx-laitier-adj	bar laitier
 lx-langue-noun	Elle parle trois langues.
 lx-lateral-adj	une porte latérale
 lx-lateral-adj	un vent latéral
+lx-mademoiselle-noun	Bonjour, mademoiselle !
 lx-magique-adj	une baguette magique
 lx-magnetique-adj	un champ magnétique
 lx-malade-adj	Elle est si malade qu’elle ne peut pas venir.
@@ -177,6 +181,7 @@ lx-moteur-noun	moteur de recherche
 lx-musee-noun	Tous les dimanches, nous allons au musée.
 lx-natation-noun	La natation est bonne pour la santé.
 lx-navet-noun	Quel navet, ce film !
+lx-neiger-verb	Il neige.
 lx-numerique-adj	un appareil photo numérique
 lx-offrir-verb	Chaque Noël je lui offre un livre.
 lx-ordre-noun	par ordre alphabétique
@@ -187,6 +192,7 @@ lx-part-noun	une grande part
 lx-parvenir-verb	Je suis parvenu à l'église.
 lx-pas-adv	Je ne sais pas.
 lx-pas-adv	Ma grande sœur n'habite pas avec nous.
+lx-passeport-noun	N'oublie pas ton passeport !
 lx-passionnant-adj	Ce livre est passionnant.
 lx-patience-noun	Il faut de la patience pour apprendre une langue.
 lx-patin-noun	patin à glace
@@ -228,6 +234,7 @@ lx-regaler-verb	On s'est régalés !
 lx-regler-verb	On va régler le problème tout de suite.
 lx-regler-verb	J'ai réglé le réveil sur huit heures.
 lx-remarcher-verb	Mon ordinateur portable remarche.
+lx-renaitre-verb	La nature renaît au printemps.
 lx-renfort-noun	venir en renfort
 lx-repeindre-verb	Je dois repeindre le mur.
 lx-repondre-verb	Tu dois répondre aux questions que je te pose.
@@ -249,9 +256,11 @@ lx-rompre-verb	La branche s'est rompue.
 lx-sacre-adj	Sa sieste, c'est sacré.
 lx-salve-noun	une salve d'applaudissements
 lx-sanguinaire-adj	un tyran sanguinaire
+lx-satisfaire-verb	On ne peut pas satisfaire tout le monde.
 lx-sauvage-adj	un animal sauvage
 lx-sauvegarde-noun	Il s'est placé sous la sauvegarde de la justice.
 lx-scandaliser-verb	Votre vie scandalise tout le monde.
+lx-score-noun	Quel est le score du match ?
 lx-sec-adj	des abricots secs
 lx-selection-noun	la sélection naturelle
 lx-sentir-verb	Ça sent bon.

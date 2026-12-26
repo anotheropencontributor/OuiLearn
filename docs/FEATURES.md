@@ -690,7 +690,7 @@ Settings, cards, reviews, the learner's own cards, notes, lesson scores, missed 
 
 Code: `core/export/AnkiExporter.kt`.
 
-A tab-separated file with Anki's header lines, one note per entry. Its tags are the type, the level, the region, the card's own tags, and its topics (`topic::health`). The details start with the register of a word that isn't neutral.
+A tab-separated file with Anki's header lines, one note per entry. Its tags are the type, the level, the region, the card's own tags, and its topics (`topic::health`). The details start with the register of a word that isn't neutral. A comment line after the headers names the sources and the licence. Anki skips it, so it adds no card and changes nothing when the same file is imported again.
 
 ### Feedback
 

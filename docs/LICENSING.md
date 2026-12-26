@@ -1,6 +1,6 @@
 # Which licence covers what
 
-OuiLearn has two main licences. The program is under the GNU GPL v3, and the cards, lessons, and texts are under CC BY-SA 4.0. Some parts come from other projects and keep their own licences. This page shows which is which, how to look up a single card or text, and how to credit what you reuse.
+OuiLearn has two main licences. The program is under the GNU GPL v3, and the cards, lessons, and texts are under CC BY-SA 4.0. Some parts come from other projects and keep their own licences. This page shows which is which, how to credit what you reuse, and where a single card or text comes from.
 
 The licences themselves are in [LICENSE](../LICENSE) and [the decks' LICENSE](../app/src/main/assets/deck/LICENSE). [NOTICE.md](../NOTICE.md) has the full credits.
 
@@ -33,13 +33,40 @@ OuiLearn
     │   ├── the French Constitution, Licence Ouverte 2.0
     │   └── the Canadian Charter, Reproduction of Federal Law Order
     └── The program
-        ├── FSRS, which the scheduler follows, MIT
+        ├── FSRS, the method the scheduler follows, MIT
         ├── Literata and Inter, the typefaces, SIL OFL 1.1
         ├── Material icons, Apache 2.0
-        └── libraries, and what the desktop packages bring, each under its own licence
+        ├── libraries, and what the desktop packages bring, each under its own licence
+        └── in the repository only: the Gradle wrapper, Apache 2.0, and the
+            Contributor Covenant, which our code of conduct is adapted from, CC BY 4.0
 ```
 
 The GPL covers everything in the repository that this page, NOTICE.md, or the file itself doesn't put under another licence. The code has an [additional permission](../APP-STORE-PERMISSION.md) for Apple's App Store. Cards and notes you write in the app are yours.
+
+## Credit what you reuse
+
+CC BY-SA 4.0 lets you copy, print, change, and sell the content. You have to name the source, link to the licence, say whether you changed anything, and share your version under the same licence. These lines are enough, and you don't need to look up a card's source to use them.
+
+For lessons, expressions, topics, common mistakes, retold or everyday texts, and translations:
+
+> From OuiLearn (https://github.com/anotheropencontributor/OuiLearn) by Adil Amarsi and contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+
+For cards of the word list:
+
+> From OuiLearn (https://github.com/anotheropencontributor/OuiLearn) by Adil Amarsi and contributors, adapted from Lexique 4.15 (http://www.lexique.org) by Boris New, Christophe Pallier, and others, and from Wiktionary (https://www.wiktionary.org) by its contributors, via Kaikki.org. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+
+For `forms.json` or `homophones.json`, leave Wiktionary out. Add "changed" and what you changed if you edited anything.
+
+A file you export to Anki has such a line near its top. Anki leaves it out when it imports the cards, so if you share a deck made from them, put the credit in the deck's description.
+
+The rest has its own rules:
+
+- An original text in the public domain can be used freely. Name its author all the same: in France, an author's right to be named never ends. The texts are in the public domain in France, Canada, and the United States, but a few countries protect works for longer. The English translation beside a text is OuiLearn's, under CC BY-SA 4.0.
+- The French Constitution needs its source, Légifrance, and the date of its version.
+- The Canadian Charter has to be copied accurately and not presented as an official version.
+- Code under the GPL can be used in another program. If you pass that program on, keep the notices and offer its source under the GPL v3 too. [LICENSE](../LICENSE) has the exact terms.
+
+CC BY-SA 4.0 allows adapted content to go into a work under the GPL v3. It doesn't work the other way round: the code can't be put under CC BY-SA.
 
 ## The content, file by file
 
@@ -79,32 +106,9 @@ One card of the word list can mix sources. Look its `id` up in these files:
 | --- | --- |
 | Example | With a row in `tools/own_examples.tsv`, it was written for OuiLearn, unless `tools/wiktionary_examples.tsv` lists the same sentence. That one is Wiktionary's too, as it was or corrected. Without a row, it is OuiLearn's if the sentence is also in `lessons.json`. Treat any other as Wiktionary's |
 | Meanings | A row in `tools/frequency_fixes.tsv`, which goes by word and not by `id`, means they were chosen by hand and may keep Wiktionary's wording. Without one, they are Wiktionary's, shortened. Explicit meanings are in `tools/explicit_meanings.tsv` |
-| Synonyms and opposites | Those in `tools/own_alternatives.tsv` were chosen by hand, some of them from French Wiktionary. The others are English Wiktionary's, with corrections in `SYNONYM_FIXES` in `tools/build_frequency_deck.py` |
+| Synonyms and opposites | Those in `tools/own_alternatives.tsv` were chosen by hand, many of them from French Wiktionary. The others are English Wiktionary's, with corrections in `SYNONYM_FIXES` in `tools/build_frequency_deck.py` |
 | Frequency, gender, and word forms | Lexique's, with corrections. Some genders are Wiktionary's |
 
 The files don't record more than that. When you can't tell, credit OuiLearn, Lexique, and Wiktionary together. The licence is CC BY-SA 4.0 either way.
 
 For a reading text, the app shows the source and the licence under it. In `reading.json`, `kind` is `original`, `retold`, or `written`. An original with a `licence` of its own is one of the two laws above, and every other original is in the public domain.
-
-## Credit what you reuse
-
-CC BY-SA 4.0 lets you copy, print, change, and sell the content. You have to name the source, link to the licence, say whether you changed anything, and share your version under the same licence. That also goes for cards you export to Anki and pass on. These lines are enough:
-
-For lessons, expressions, topics, common mistakes, retold or everyday texts, and translations:
-
-> From OuiLearn (https://github.com/anotheropencontributor/OuiLearn) by Adil Amarsi and contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
-
-For cards of the word list:
-
-> From OuiLearn (https://github.com/anotheropencontributor/OuiLearn) by Adil Amarsi and contributors, adapted from Lexique 4.15 (http://www.lexique.org) by Boris New, Christophe Pallier, and others, and from Wiktionary (https://www.wiktionary.org) by its contributors, via Kaikki.org. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
-
-For `forms.json` or `homophones.json`, leave Wiktionary out. Add "changed" and what you changed if you edited anything.
-
-The rest has its own rules:
-
-- An original text in the public domain needs no credit. Naming the author and the edition helps your readers, and the English translation beside it is OuiLearn's, under CC BY-SA 4.0.
-- The French Constitution needs its source, Légifrance, and the date of its version.
-- The Canadian Charter has to be copied accurately and not presented as an official version.
-- Code under the GPL can be used in another program if you keep the notices and share that program's source under the GPL v3 too. [LICENSE](../LICENSE) has the exact terms.
-
-CC BY-SA 4.0 allows adapted content to go into a work under the GPL v3. It doesn't work the other way round: the code can't be put under CC BY-SA.

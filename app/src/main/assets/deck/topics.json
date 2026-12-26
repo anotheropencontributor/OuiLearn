@@ -6428,12 +6428,10 @@
    "examples": [
     {
      "fr": "Le plan de sobriété énergétique vise à baisser le chauffage.",
-     "en": "The energy-saving plan aims to turn the heating down.",
-     "region": "fr"
+     "en": "The energy-saving plan aims to turn the heating down."
     }
    ],
-   "region": "fr",
-   "notes": "A common phrase in France since 2022."
+   "notes": "Common in the news in France and Québec since 2022."
   },
   {
    "id": "tp-ia-generative",
@@ -6923,8 +6921,7 @@
    ],
    "gender": "f",
    "pos": "nom",
-   "region": "fr",
-   "notes": "Late August to October in France, when most new novels come out, ahead of the big literary prizes of October and November."
+   "notes": "In France, late August to October, when most new novels come out, ahead of the big literary prizes of October and November. Québec's new books come out in the autumn too."
   }
  ],
  "topics": [

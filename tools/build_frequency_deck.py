@@ -294,7 +294,7 @@ FRANCE_ONLY = {("mec", "nom"), ("pote", "nom"), ("frangin", "nom"), ("clope", "n
                ("piaf", "nom"), ("titi", "nom"), ("plumard", "nom"), ("fayot", "nom"), ("beauf", "nom"),
                ("pogne", "nom"), ("flemmard", "nom"), ("nem", "nom"), ("bosseur", "nom"),
                ("pépée", "nom"), ("monospace", "nom"), ("footing", "nom"), ("feignant", "nom"),
-               ("craque", "nom"), ("coquard", "nom"), ("chiqué", "nom"), ("tif", "nom"),
+               ("coquard", "nom"), ("chiqué", "nom"), ("tif", "nom"),
                ("malabar", "nom"), ("nénette", "nom"), ("dérouillée", "nom"), ("fixette", "nom"),
                ("taulier", "nom"), ("charlot", "nom"), ("santiag", "nom"), ("placeur", "nom"),
                ("moutard", "nom"), ("rouste", "nom"), ("troquet", "nom"), ("bidasse", "nom"),

@@ -77462,7 +77462,7 @@
    "level": "B1",
    "term": "graine",
    "en": [
-    "seed (fertilized grain)"
+    "seed"
    ],
    "pos": "nom",
    "rank": 3115,
@@ -300534,7 +300534,7 @@
    "level": "C2",
    "term": "craque",
    "en": [
-    "fib",
+    "(France, informal) fib",
     "(Québec, informal) crack, gap"
    ],
    "pos": "nom",
@@ -300544,7 +300544,6 @@
    "tags": [
     "fréquence"
    ],
-   "region": "fr",
    "explicit": [
     "(Québec, informal) cleavage; crack between the buttocks"
    ],

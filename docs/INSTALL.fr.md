@@ -185,7 +185,7 @@ Si la vérification échoue, téléchargez à nouveau le fichier. La somme de co
 
 ### Vérifier qui a fait le fichier
 
-À partir de la version 2.1.0, GitHub conserve aussi une preuve signée que chaque fichier a été construit par le workflow de OuiLearn à partir du code source public. Pour vérifier un fichier, il faut [l’outil en ligne de commande de GitHub](https://cli.github.com), connecté à un compte GitHub, quel qu’il soit :
+À partir de la version 2.1.0, GitHub conserve aussi une preuve signée que chaque fichier a été construit par le workflow de publication de OuiLearn, à partir du code source public. Pour vérifier un fichier, il faut [l’outil en ligne de commande de GitHub](https://cli.github.com), connecté à un compte GitHub, quel qu’il soit :
 
 `gh attestation verify OuiLearn-Windows-vX.Y.Z.msi --repo anotheropencontributor/OuiLearn`
 

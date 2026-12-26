@@ -220,9 +220,9 @@ Finds the words of a text and opens a sheet for the one tapped.
 
 Code: `ui/entry`, `data/WordSentences.kt`, `core/text/SentencePairs.kt`.
 
-The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them.
+The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its synonyms, opposites, and examples come next, then **Where you'll meet it**, which is looked up in the lessons and texts and can take a moment longer, so nothing above it moves under a finger.
 
-- **Where you'll meet it** shows up to three sentences from lessons and texts at the learner's level or below. The nearest level comes first, and lessons and texts take turns. Each has its English and the way to where it comes from.
+- **Where you'll meet it** shows up to three sentences from lessons and texts at the learner's level or below. The nearest level comes first, and lessons and texts take turns. Each has its English and the way to where it comes from. With no sentence to show, up to three places that use the word stand there themselves, and more are behind **Everywhere you'll meet it**.
 - `SentencePairs` cuts a paragraph and its English into sentences, and gives them only when both sides have the same number. So a sentence never stands over the wrong English.
 - A sentence shows only when the word finder reads the word there as this card and as nothing else.
 - The sentences are for the page. They never become part of a card. A word of the learner's own that is in no lesson or text has a button to write a sentence for it instead.

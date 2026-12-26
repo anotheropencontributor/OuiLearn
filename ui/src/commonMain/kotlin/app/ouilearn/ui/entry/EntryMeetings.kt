@@ -95,10 +95,16 @@ internal fun EntryMeetings(
     val situations = places.situations
     val links = meetings.sources.map { it.link(french) } + situations.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) }
     if (links.isEmpty() && onAddSentence == null) return
+    // With no sentence to show, a few places stand on the page itself instead of behind a link.
+    val few = meetings.sentences.isEmpty() && links.size in 1..3
     var listed by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.padding(top = Spacing.s)) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Text(stringResource(Res.string.links_where_used), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+            if (few) {
+                RelatedLinks(stringResource(Res.string.links_where_used), links, onOpenLink)
+            } else {
+                Text(stringResource(Res.string.links_where_used), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+            }
             meetings.sentences.forEach {
                 Sentence(it, settings) {
                     val paragraph = it.paragraph
@@ -116,7 +122,7 @@ internal fun EntryMeetings(
             }
         }
         // Nothing is left to open when every place gave a sentence that leads there.
-        if (links.size > meetings.sentences.size) {
+        if (!few && links.size > meetings.sentences.size) {
             TextButton(
                 onClick = { listed = true },
                 // A pill's round ends would cut the first letters of a name on two lines.

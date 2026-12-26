@@ -455,6 +455,14 @@ private fun EntryPage(
                             under = { WordNoteRows(notes, onOpenNote) },
                         )
                     }
+                    // What is read from the lessons and texts comes later than the word on a slow phone. Everything it
+                    // brings stands under the synonyms and opposites, so none of them moves away from a finger.
+                    SelectableText(parts = true) {
+                        EntryDetails(
+                            entry, state.settings, { vm.speak(it) }, meanings = emptyList(), forms = false,
+                            onOpenEntry = { id, term -> onOpenLink(AppLink(LinkKind.Word, id, term)) },
+                        )
+                    }
                     places?.let {
                         val bare = vm.custom && entry.examples.isEmpty()
                         // With a mouse, the text of the page can be selected and copied.
@@ -467,16 +475,12 @@ private fun EntryPage(
                     }
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs) { onOpenLink(AppLink(LinkKind.Word, it.id, it.term)) }
-                            EntryDetails(
-                                entry, state.settings, { vm.speak(it) }, meanings = emptyList(), forms = false,
-                                onOpenEntry = { id, term -> onOpenLink(AppLink(LinkKind.Word, id, term)) },
-                            )
                             RelatedLinks(
                                 stringResource(Res.string.topics_title),
                                 places?.topics.orEmpty().map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
                                 onOpenLink,
                             )
+                            if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs) { onOpenLink(AppLink(LinkKind.Word, it.id, it.term)) }
                             participleLink?.let { link -> ParticipleRow(link) { onOpenLink(AppLink(LinkKind.Word, link.linkId, link.term)) } }
                             val headTerm = entry.term
                             val conjugation = remember(headTerm, entry.pos) {

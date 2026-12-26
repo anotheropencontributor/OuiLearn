@@ -163,7 +163,7 @@ class BundledDeckTest {
         assertTrue(unlisted.any { it.term == "putain" } && unlisted.any { it.id == "lx-a-noun" }, "The unlisted marks are missing")
         val ids = unlisted.map { it.id }.toSet()
         decks.flatMap { it.topics }.forEach { t -> t.entries.filter { it in ids }.forEach { fail("Topic ${t.id} lists the unlisted $it") } }
-        val homographs = setOf("a", "baiser", "cochon", "monté")
+        val homographs = setOf("a", "baiser", "cochon")
         val swearing = unlisted.filter { it.type != EntryType.Sentence }.map { it.term.lowercase() }.filter { it !in homographs && ' ' !in it }.toSet()
         val word = Regex("[a-zàâäçéèêëîïôöùûüÿœæ]+")
         for (e in all.filter { !it.unlisted }) {

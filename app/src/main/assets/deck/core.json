@@ -4867,7 +4867,7 @@
    "examples": [
     {
      "fr": "Je vais au dépanneur chercher du lait.",
-     "en": "I'm going to the corner store for milk.",
+     "en": "I'm going to the corner shop for milk.",
      "region": "qc"
     }
    ],
@@ -5417,8 +5417,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "La pieuvre a huit longs tentacules.",
-     "en": "The octopus has eight long tentacles."
+     "fr": "Le calmar attrape sa proie avec ses tentacules.",
+     "en": "The squid catches its prey with its tentacles."
     }
    ],
    "tags": [
@@ -5519,8 +5519,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "À intervalles réguliers.",
-     "en": "At regular intervals."
+     "fr": "Le bus passe à intervalles réguliers.",
+     "en": "The bus comes at regular intervals."
     }
    ],
    "tags": [
@@ -5727,7 +5727,7 @@
    "examples": [
     {
      "fr": "J'ai des cernes énormes ce matin.",
-     "en": "I've got huge bags under my eyes this morning."
+     "en": "I've got huge dark circles under my eyes this morning."
     }
    ],
    "tags": [
@@ -5767,8 +5767,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Un arôme de vanille.",
-     "en": "A vanilla aroma."
+     "fr": "Ce thé a un arôme de vanille.",
+     "en": "This tea has a vanilla aroma."
     }
    ],
    "tags": [
@@ -5901,8 +5901,8 @@
      "en": "It's your turn."
     },
     {
-     "fr": "La tour Eiffel.",
-     "en": "The Eiffel Tower."
+     "fr": "La tour Eiffel est à Paris.",
+     "en": "The Eiffel Tower is in Paris."
     }
    ],
    "tags": [
@@ -5924,12 +5924,12 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Un livre passionnant.",
-     "en": "A gripping book."
+     "fr": "Je lis un livre passionnant.",
+     "en": "I'm reading a gripping book."
     },
     {
-     "fr": "Une livre de beurre.",
-     "en": "A pound of butter."
+     "fr": "Je voudrais une livre de beurre.",
+     "en": "I'd like a pound of butter."
     }
    ],
    "tags": [
@@ -5978,8 +5978,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Le manche du couteau.",
-     "en": "The knife handle."
+     "fr": "Le manche du couteau est en bois.",
+     "en": "The knife handle is made of wood."
     },
     {
      "fr": "Il a gagné la première manche.",
@@ -6005,8 +6005,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Le mode d'emploi.",
-     "en": "The instructions."
+     "fr": "Lisez bien le mode d'emploi.",
+     "en": "Read the instructions carefully."
     },
     {
      "fr": "C'est à la mode.",
@@ -6060,8 +6060,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Un voile de brume.",
-     "en": "A veil of mist."
+     "fr": "La mariée portait un long voile blanc.",
+     "en": "The bride wore a long white veil."
     },
     {
      "fr": "Il fait de la voile.",
@@ -6091,8 +6091,8 @@
      "en": "I'm going to have a quick nap."
     },
     {
-     "fr": "Une grosse somme d'argent.",
-     "en": "A large sum of money."
+     "fr": "Elle a gagné une grosse somme d'argent.",
+     "en": "She won a large sum of money."
     }
    ],
    "tags": [
@@ -6141,12 +6141,12 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Un vase de fleurs.",
-     "en": "A vase of flowers."
+     "fr": "Mets les fleurs dans le vase.",
+     "en": "Put the flowers in the vase."
     },
     {
-     "fr": "Les pieds dans la vase.",
-     "en": "Feet in the mud."
+     "fr": "J'ai perdu une botte dans la vase.",
+     "en": "I lost a boot in the mud."
     }
    ],
    "tags": [
@@ -6169,8 +6169,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Une heure de marche tous les matins.",
-     "en": "An hour's walk every morning."
+     "fr": "Elle fait une heure de marche tous les matins.",
+     "en": "She walks for an hour every morning."
     },
     {
      "fr": "Attention à la marche !",
@@ -6197,8 +6197,8 @@
      "en": "We spent the summer on the coast."
     },
     {
-     "fr": "Une côte de porc.",
-     "en": "A pork chop."
+     "fr": "Je prends une côte de porc avec des frites.",
+     "en": "I'll have a pork chop with chips."
     }
    ],
    "notes": "Not « côté » (side) or « cote » (rating). Côte à côte: side by side."
@@ -6308,12 +6308,12 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Du pâté de campagne avec du pain.",
-     "en": "Country pâté with bread."
+     "fr": "On a mangé du pâté avec du pain.",
+     "en": "We ate pâté with bread."
     },
     {
-     "fr": "Faire le tour du pâté de maisons.",
-     "en": "To walk round the block."
+     "fr": "On fait le tour du pâté de maisons ?",
+     "en": "Shall we walk round the block?"
     }
    ],
    "notes": "Not « la pâte » (dough, pastry) or « les pâtes » (pasta). In Québec, « un pâté » is also a savoury pie: « un pâté à la viande » (a meat pie), « le pâté chinois » (minced beef, corn, and mashed potato)."
@@ -6609,8 +6609,8 @@
    "pos": "numéral",
    "examples": [
     {
-     "fr": "Une boîte de douze œufs.",
-     "en": "A box of twelve eggs."
+     "fr": "Je voudrais une boîte de douze œufs.",
+     "en": "I'd like a box of twelve eggs."
     }
    ],
    "notes": "A dozen is « une douzaine ».",
@@ -6775,8 +6775,8 @@
    "pos": "numéral",
    "examples": [
     {
-     "fr": "J'ai vingt ans.",
-     "en": "I'm twenty."
+     "fr": "Le billet coûte vingt euros.",
+     "en": "The ticket costs twenty euros."
     }
    ],
    "notes": "The t is silent on its own, and said before a vowel and from vingt et un to vingt-neuf. 21, 31, 41, 51, 61, and 71 take « et » (vingt et un, soixante et onze), and the other numbers up to 99 a hyphen (vingt-deux). Since the 1990 spelling reform, hyphens throughout are correct too (vingt-et-un).",
@@ -7046,8 +7046,8 @@
      "en": "The car ended up in the ditch."
     },
     {
-     "fr": "Le fossé entre les générations.",
-     "en": "The generation gap."
+     "fr": "Le fossé entre riches et pauvres se creuse.",
+     "en": "The gap between rich and poor is widening."
     }
    ],
    "notes": "Not « une fosse », a pit or a grave."
@@ -7277,8 +7277,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Un pécheur repenti.",
-     "en": "A repentant sinner."
+     "fr": "Nous sommes tous des pécheurs.",
+     "en": "We are all sinners."
     }
    ],
    "notes": "Acute accent: « un pêcheur » is a fisherman. Feminine: une pécheresse.",
@@ -7304,8 +7304,8 @@
      "en": "The County of Nice became part of France in 1860."
     },
     {
-     "fr": "Un morceau de comté.",
-     "en": "A piece of Comté."
+     "fr": "Je voudrais un morceau de comté.",
+     "en": "I'd like a piece of Comté."
     },
     {
      "fr": "Elle est députée du comté depuis six ans.",
@@ -7370,12 +7370,12 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "La lutte contre la traite des êtres humains.",
-     "en": "The fight against human trafficking."
+     "fr": "Cette association lutte contre la traite des êtres humains.",
+     "en": "This organisation fights human trafficking."
     },
     {
-     "fr": "J'ai lu le livre d'une traite.",
-     "en": "I read the book in one go."
+     "fr": "La traite des vaches commence à six heures.",
+     "en": "Milking starts at six."
     }
    ],
    "notes": "No accent: « un traité » is a treaty. D'une traite: in one go. In Québec, informally, « la traite » is a treat or a round: « C'est ma traite ! » (it's on me)."
@@ -7392,8 +7392,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Le jeûne du ramadan.",
-     "en": "The Ramadan fast."
+     "fr": "Le jeûne du ramadan dure un mois.",
+     "en": "The Ramadan fast lasts a month."
     }
    ],
    "notes": "Circumflex: « jeune » is young. The verb is jeûner; déjeuner first meant breaking the fast."
@@ -7411,8 +7411,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Le tracé de la nouvelle ligne de tramway.",
-     "en": "The route of the new tram line."
+     "fr": "Le tracé de la nouvelle ligne de tramway n'est pas encore décidé.",
+     "en": "The route of the new tram line hasn't been decided yet."
     }
    ],
    "notes": "Not « une trace », a trace or a track."
@@ -7565,8 +7565,8 @@
    ],
    "examples": [
     {
-     "fr": "Une location de voiture.",
-     "en": "A car rental."
+     "fr": "La location du vélo coûte dix euros par jour.",
+     "en": "Renting the bike costs ten euros a day."
     }
    ],
    "tags": [
@@ -11251,7 +11251,7 @@
    "examples": [
     {
      "fr": "Mets un chandail chaud, il fait froid dehors.",
-     "en": "Put on a warm sweater, it's cold outside."
+     "en": "Put on a warm jumper, it's cold outside."
     }
    ]
   },
@@ -11594,7 +11594,7 @@
    "examples": [
     {
      "fr": "Fais attention sur l'autoroute, il y a de la poudrerie.",
-     "en": "Be careful on the highway, there's blowing snow."
+     "en": "Be careful on the motorway, there's blowing snow."
     }
    ]
   },
@@ -27040,7 +27040,7 @@
    "examples": [
     {
      "fr": "Les restaurants du centre-ville sont dispendieux.",
-     "en": "Restaurants downtown are expensive.",
+     "en": "Restaurants in the city centre are expensive.",
      "region": "qc"
     }
    ],
@@ -27434,8 +27434,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Le matin, il mange des tartines de rillettes.",
-     "en": "In the morning, he eats bread with rillettes."
+     "fr": "Au pique-nique, on a mangé des tartines de rillettes.",
+     "en": "At the picnic, we ate bread with rillettes."
     }
    ],
    "variants": [
@@ -27682,7 +27682,7 @@
    "examples": [
     {
      "fr": "Mon chandail a rétréci dans la sécheuse.",
-     "en": "My sweater shrank in the dryer."
+     "en": "My jumper shrank in the tumble dryer."
     }
    ],
    "accept": [

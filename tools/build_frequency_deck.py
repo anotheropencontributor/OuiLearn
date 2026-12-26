@@ -139,12 +139,14 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                # Neutral as "to sober up", like « dessoûler ».
                ("dessaouler", "verbe"),
                # One meaning is informal, and says so.
-               ("polar", "nom")}
+               ("polar", "nom"),
+               # Only its sexual meaning is informal, and explicit_meanings.tsv says so.
+               ("monté", "adjectif")}
 # Wiktionary has no label, or a stronger one than the word carries today.
 REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("dépuceler", "verbe"): "familier", ("grognasse", "nom"): "vulgaire",
                   ("crevure", "nom"): "populaire", ("engrosser", "verbe"): "populaire",
-                  ("tapin", "nom"): "populaire", ("monté", "adjectif"): "familier",
+                  ("tapin", "nom"): "populaire",
                   ("mailer", "verbe"): "familier",
                   ("époustouflant", "adjectif"): "familier", ("saloperie", "nom"): "familier",
                   ("bouquin", "nom"): "familier", ("gratis", "adverbe"): "familier",
@@ -3042,8 +3044,8 @@ SWEARING = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|cunt|dick|cock|pussy|arse\w*
                       r"bollocks|wank\w*|tits?|boobs?|twat|crap\w*|damn\w*|goddamn|bloody|penis|horny)\b", re.IGNORECASE)
 UNLISTED_TERMS = {line.split("#", 1)[1].split("(")[0].strip()
                   for line in (Path(__file__).with_name("unlisted.tsv")).read_text(encoding="utf-8").splitlines()
-                  if line.strip() and not line.startswith("#") and "#" in line} - {"a", "baiser", "cochon", "monté"}
-# (Those four have a listed homograph: a, avoir; un baiser, a kiss; un cochon, a pig; monté, climbed.)
+                  if line.strip() and not line.startswith("#") and "#" in line} - {"a", "baiser", "cochon"}
+# (Those three have a listed homograph: a, avoir; un baiser, a kiss; un cochon, a pig.)
 WORD = re.compile(r"[a-zàâäçéèêëîïôöùûüÿœæ]+")
 
 

@@ -33,9 +33,10 @@ fun Launch.Companion.from(intent: Intent?): Launch? {
     }
 }
 
-/** The file in [intent] when it shares one without any text beside it, as a file manager does. */
+/** The file in [intent] when it shares one without any text beside it, as a file manager does, or a table with or without. */
 fun sharedFile(intent: Intent?): Uri? {
-    if (intent?.action != Intent.ACTION_SEND || !text(intent, Intent.EXTRA_TEXT).isNullOrBlank()) return null
+    if (intent?.action != Intent.ACTION_SEND) return null
+    if (intent.type !in TABLE_TYPES && !text(intent, Intent.EXTRA_TEXT).isNullOrBlank()) return null
     val file = try {
         IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
     } catch (_: RuntimeException) {

@@ -107,8 +107,9 @@ class LaunchTest {
         assertEquals(Launch.NotRead(ListFile.OtherKind), shared(byteArrayOf(0x42, 0, 0x17, 0x7F)))
         assertEquals(Launch.NotRead(ListFile.OtherKind), shared("%PDF-1.7\n%âãÏÓ".toByteArray()))
         assertEquals(Launch.NotRead(ListFile.OtherKind), shared(text.toByteArray(Charsets.UTF_16LE)))
-        // The text beside a file comes first, and only another app's file is read.
+        // The text beside a file comes first, unless the file is a table, and only another app's file is read.
         assertEquals(null, sharedFile(Intent(intent).putExtra(Intent.EXTRA_TEXT, "chat")))
+        assertEquals(file, sharedFile(Intent(intent).setType("text/csv").putExtra(Intent.EXTRA_TEXT, "My words")))
         assertEquals(null, sharedFile(Intent(intent).putExtra(Intent.EXTRA_STREAM, Uri.parse("file:///data/data/app.ouilearn/files/x"))))
     }
 

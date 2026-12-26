@@ -109,7 +109,7 @@ class ReminderScheduleTest {
         val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a1-cafe")
         for (items in listOf(listOf(RoutineItem(RoutineKind.LeOuLa, 15)), listOf(lesson))) {
             val routine = Routine(items = items, course = "c", week = 1)
-            val before = today(routine).copy(weeksOff = WeeksOff(mapOf(wednesday + 5 to 2)))
+            val before = today(routine).copy(weeksOff = WeeksOff(mapOf(wednesday + 5..wednesday + 11 to 2)))
             fun later(settings: Settings) = (1L..13L).filter {
                 ReminderSchedule.says(Slot(at("2026-12-16T19:00"), wednesday + it, today = false), settings, before, progress(), 40) is Says.RoutineLeft
             }

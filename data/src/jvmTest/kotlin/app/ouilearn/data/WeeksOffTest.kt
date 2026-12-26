@@ -134,6 +134,17 @@ class WeeksOffTest {
         }
     }
 
+    /** One line for the two weeks of winter holidays: the next week begins on 4 January. */
+    @Test
+    fun aHolidayLastsUntilTheNextWeek() = runBlocking {
+        courses.replace(id, course.copy(weeks = course.weeks.map { if (it.number > 3) it.copy(start = it.start!! + 7) else it }))
+        twoWeeks()
+        assertTrue(open(off.first + 8).isWeekOff())
+        assertEquals(14, open(off.last + 8).streak)
+        assertFalse(shown { true }.isWeekOff())
+        assertEquals(0, open(off.last + 9).streak)
+    }
+
     @Test
     fun aDayOfAWeekOffAddsNothing() = runBlocking {
         twoWeeks()

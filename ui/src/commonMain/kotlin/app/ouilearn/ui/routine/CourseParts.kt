@@ -140,7 +140,7 @@ internal fun weekStart(week: CourseWeek): String? {
 /** The weeks of [course], each with how many steps it has. [leftOut] says how many lines each is without, and [shown] is the one beside the list. */
 @Composable
 internal fun Weeks(course: Course, today: Long, inUse: Int?, modifier: Modifier = Modifier, leftOut: Map<Int, Int> = emptyMap(), shown: Int? = null, onOpen: ((Int) -> Unit)?) {
-    val now = course.weekAt(today)?.number
+    val now = course.weeksOff.at(today) ?: course.weekAt(today)?.number
     val write = rememberShortDayAndMonth()
     Column(modifier.bleed(PLACE_INSET)) {
         course.weeks.forEachIndexed { i, week ->

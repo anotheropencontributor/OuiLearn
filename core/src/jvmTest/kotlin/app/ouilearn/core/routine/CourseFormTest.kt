@@ -618,6 +618,9 @@ class CourseFormTest {
         assertEquals(listOf(false, true, true, true, false), listOf(null, 1, 2, 3, 4).map { off.rests(monday + 21, it) })
         assertFalse(off.rests(monday + 28, 1))
         assertEquals(WeeksOff(), Course("B", weeks.map { it.copy(start = null) }).weeksOff)
+        // It lasts until the next week, or for seven days when that has no date or doesn't come.
+        val holidays = Course("D", listOf(weeks[1], weeks[2], CourseWeek(4, monday + 35, items = step), CourseWeek(5, monday + 42), CourseWeek(6, items = step), CourseWeek(7, monday + 63)))
+        assertEquals((21L..34L) + (42L..48L) + (63L..69L), (0L..90L).filter { monday + it in holidays.weeksOff })
         // A later message can move a week onto the date of one that stays. The first of them is that week's.
         assertEquals(WeeksOff(), Course("C", listOf(weeks[1], weeks[2].copy(start = weeks[1].start))).weeksOff)
     }

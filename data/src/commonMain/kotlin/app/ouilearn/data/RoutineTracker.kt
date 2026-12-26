@@ -358,7 +358,8 @@ class RoutineTracker(
     private suspend fun catchUpDays(today: Long, s: Settings) {
         val holds: suspend (Long) -> Boolean = { restored -> !restoring.value && !settings.waitsFor(restored) }
         val now = InUse(s.routine, weeksOff(s.routine).first())
-        val then = inUse.value ?: now
+        // The same routine goes by its course as it is now, also when a change to that has only just been made.
+        val then = inUse.value?.takeIf { it.routine != s.routine } ?: now
         var held = false
         activity.catchUpRestDays(today, then.routine, then.weeksOff) { restored -> holds(restored).also { held = it } }
         if (!held) return

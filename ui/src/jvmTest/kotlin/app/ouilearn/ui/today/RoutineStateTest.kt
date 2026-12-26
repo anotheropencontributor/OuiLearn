@@ -68,7 +68,7 @@ class RoutineStateTest {
     @Test
     fun aWeekOffHasNoStepsToday() {
         val routine = Routine(items = listOf(cards, verbs, lesson), course = "c", week = 1)
-        fun on(today: Long, weekOff: Long) = WeeksOff(mapOf(weekOff to 2)).let { off ->
+        fun on(today: Long, weekOff: Long) = WeeksOff(mapOf(weekOff..weekOff + 6 to 2)).let { off ->
             val day = Routine.isoDayOf(today)
             routineState(RoutineToday(routine, routine.status(emptyMap(), day, off = off.rests(today, routine.week)), today, day, emptySet(), 0, weeksOff = off))
         }
@@ -77,7 +77,7 @@ class RoutineStateTest {
         assertIs<RoutineState.StepsLeft>(on(today = 11, weekOff = 4))
         // The days before it don't promise a step in it.
         val weekdays = routine.copy(items = listOf(verbs.copy(days = setOf(1, 2, 3, 4, 5))))
-        val sunday = RoutineToday(weekdays, weekdays.status(emptyMap(), 7), today = 3, isoDay = 7, doneDays = emptySet(), streak = 0, weeksOff = WeeksOff(mapOf(4L to 2)))
+        val sunday = RoutineToday(weekdays, weekdays.status(emptyMap(), 7), today = 3, isoDay = 7, doneDays = emptySet(), streak = 0, weeksOff = WeeksOff(mapOf(4L..10L to 2)))
         assertEquals(RoutineState.NoSteps(cards = false, null, null), routineState(sunday))
     }
 

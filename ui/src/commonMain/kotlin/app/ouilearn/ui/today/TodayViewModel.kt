@@ -17,6 +17,7 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.core.today.TodayTiles
@@ -37,6 +38,7 @@ import app.ouilearn.ui.lessons.LessonsUi
 import app.ouilearn.ui.notes.NoteLine
 import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.platform.nowMillis
+import app.ouilearn.ui.reading.countKnownInTexts
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -86,6 +88,8 @@ data class StepsUi(
     val chosen: LastActivity?,
     val offer: Offer?,
     val day: Long,
+    /** How many words of each text at a beginner's level they know, by its ID. */
+    val known: Map<String, KnownWords> = emptyMap(),
 )
 
 /** What the tiles say under their names. */
@@ -123,6 +127,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     fun refresh() {
         lessons.refresh()
         offers.refresh()
+        viewModelScope.launch { data.countKnownInTexts() }
     }
 
     /** The study day's number, and the next one's as soon as it starts. */
@@ -169,9 +174,9 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             ::Pair,
         ),
         combine(data.activityProgress.totals, data.readingPositions.current, ::Pair),
-        combine(data.lastActivity.lesson, data.lastActivity.chosen, ::Pair),
+        combine(data.lastActivity.lesson, data.lastActivity.chosen, data.lastActivity.knownInTexts, ::Triple),
         combine(day, offers.current, ::Pair),
-    ) { (lessons, finished), (texts, own), (totals, positions), (_, chosen), (day, offer) ->
+    ) { (lessons, finished), (texts, own), (totals, positions), (_, chosen, known), (day, offer) ->
         lessons?.let {
             val unfinished = data.readingPositions.unfinished(totals.readingsDone)
             val left = data.lastActivity.leftLesson()
@@ -179,7 +184,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             StepsUi(
                 it, finished, texts, own, totals, positions, unfinished,
                 left?.id, textIsLater = left != null && textDay != null && textDay > left.day,
-                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day,
+                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known,
             )
         }
     }.shared()

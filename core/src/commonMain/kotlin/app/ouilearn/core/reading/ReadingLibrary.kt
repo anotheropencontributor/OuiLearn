@@ -57,6 +57,11 @@ val ReadingText.length: ReadingLength get() = if (paged) ReadingLength.Long else
 /** France when the text has no region of its own: everything not from Québec is filed under France. */
 val ReadingText.from: Region get() = region ?: Region.France
 
+/** How many of the words of a text the learner knows. Only words with a card count, each once: « le » and names don't. */
+data class KnownWords(val known: Int, val words: Int) {
+    val share: Float get() = if (words == 0) 0f else known.toFloat() / words
+}
+
 object ReadingLibrary {
     /** The texts [filter] lets through, in its order. [read] holds the IDs of texts already read. */
     fun apply(texts: List<ReadingText>, filter: ReadingFilter, read: Set<String>): List<ReadingText> {
@@ -96,6 +101,25 @@ object ReadingLibrary {
         val unread = texts.filter { it.level == level && it.id !in read }
         return unread.firstOrNull { suits(it, region) } ?: unread.firstOrNull()
     }
+
+    /**
+     * The unread short texts at a beginner's [level], the one with the largest share of words they know
+     * first, by how much they know of each ([known], by ID). One about the other region waits until the
+     * rest have been read. Empty from B1, and while they know less than [ENOUGH] of every text: someone
+     * who starts at A2 knows many words that no card has asked yet, so a low count says nothing.
+     */
+    fun mostKnown(texts: List<ReadingText>, level: Level, read: Set<String>, region: Region, known: Map<String, KnownWords>): List<ReadingText> {
+        if (!goesByKnownWords(level)) return emptyList()
+        fun share(text: ReadingText) = known[text.id]?.share ?: 0f
+        val unread = texts.filter { it.level == level && !it.paged && it.id !in read }
+            .sortedWith(compareBy<ReadingText> { !suits(it, region) }.thenByDescending(::share))
+        return unread.takeIf { ordered -> ordered.any { share(it) >= ENOUGH } }.orEmpty()
+    }
+
+    /** Whether the words a learner at [level] knows choose the text to read next. Later on, any text of the level has enough of them. */
+    fun goesByKnownWords(level: Level): Boolean = level <= Level.A2
+
+    private const val ENOUGH = 0.2f
 
     /** Whether [text] isn't an everyday text from the other region than the learner's [region]. */
     fun suits(text: ReadingText, region: Region): Boolean = text.kind != ReadingKind.Written || text.region == null || text.region == region

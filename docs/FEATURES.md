@@ -32,7 +32,7 @@ A pale button beside **Study** starts today's new cards alone (`StudyMode.NewOnl
 3. What the learner picked that day under **Something else**, until it is done
 4. A lesson or text left unfinished
 5. On the first day back from a break, an unread text of two minutes or less at the learner's level
-6. A lesson or text that fits. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`), but not before three lessons or texts are done at A1 (`NextStep.beginning`)
+6. A lesson or text that fits. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`), but not before three lessons or texts are done at A1 (`NextStep.beginning`). At A1 and A2 the text is the one the learner knows most words of ([The library](#the-library)), and the panel says how many
 
 On a wide window an unfinished lesson or text stands under **Continue** instead. Nothing is named twice, and nothing already done counts as unfinished. A text that the routine has waiting for a later day isn't suggested before it.
 
@@ -225,7 +225,9 @@ Code: `ui/reading`, `core/reading`.
 #### The library
 
 - `ReadingList` starts with one row: the way into the search, the level, and **Filters** (unread only, kind, form, theme, France or Québec, length, and the order). At desktop widths the filters stay open beside the list instead. The choices survive rotation and the app being closed in the background.
-- Under it is one text to go on with, in a panel: the unfinished text read last, or **Next at your level** (`ReadingLibrary.next`) with none. Up to two more unfinished texts follow, with a button for the rest. A short text is dropped 14 days after it was left, as on Today, and a long read stays. With a filter on, only the list shows.
+- Under it is one text to go on with, in a panel: the unfinished text read last, or **Next at your level** with none. Up to two more unfinished texts follow, with a button for the rest. A short text is dropped 14 days after it was left, as on Today, and a long read stays. With a filter on, only the list shows.
+- At A1 and A2 the next text is the unread short one with the largest share of words the learner knows (`ReadingLibrary.mostKnown`), and a line says how many of its words that is. An everyday text about the other region comes after the others. The count is of words with a card, each once, and known as in Progress (`WordFinder.knownIn`). While they know less than a fifth of every text, and from B1, it is the first unread text in the suggested order (`ReadingLibrary.next`). Today suggests the same text.
+- `countKnownInTexts` counts again each time Today or Reading opens, once the word finder is there, which every study session builds. The last count is kept on the device (`LastActivityStore.knownInTexts`), so the suggestion is there as the app opens and doesn't change a moment later.
 - `ReadingLibrary.apply` does the filtering and sorting. The suggested order is the order `reading.json` ships in, and the sort by author goes by last name (`authorKey`).
 - Each card shows the two titles and one line with the form, a Québec tag, the page count of a long read, the author with the year (after the author, for a retelling), and the reading time. A read text has a tick, and one left halfway has a ring for how far it got.
 

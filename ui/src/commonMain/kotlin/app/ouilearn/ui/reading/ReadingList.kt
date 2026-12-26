@@ -61,6 +61,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -83,6 +84,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingFilter
 import app.ouilearn.core.reading.ReadingForm
 import app.ouilearn.core.reading.ReadingKind
@@ -92,10 +94,8 @@ import app.ouilearn.core.reading.ReadingSort
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.reading.ReadingTheme
 import app.ouilearn.core.reading.from
-import app.ouilearn.data.ContentRepository
-import app.ouilearn.data.OwnTexts
+import app.ouilearn.data.DataServices
 import app.ouilearn.data.ReadingPosition
-import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CHOSEN_OUTLINE
 import app.ouilearn.ui.components.ChoiceChip
@@ -191,6 +191,7 @@ import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.animSpring
+import app.ouilearn.ui.today.knownWhy
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -208,13 +209,11 @@ data class ReadingListUi(
     val region: Region,
     /** The texts the learner added, the last one first. */
     val own: List<ReadingText>,
+    /** How many words of each text at a beginner's level they know, by its ID. */
+    val known: Map<String, KnownWords>,
 )
 
-class ReadingListViewModel(
-    private val content: ContentRepository,
-    private val settingsRepo: SettingsRepository,
-    private val ownTexts: OwnTexts,
-) : ViewModel() {
+class ReadingListViewModel(private val data: DataServices) : ViewModel() {
     private val _state = MutableStateFlow<ReadingListUi?>(null)
 
     /** Null until the texts and the learner's level are read, so that the list never starts at another level. */
@@ -222,11 +221,20 @@ class ReadingListViewModel(
 
     init {
         viewModelScope.launch {
-            val texts = content.reading().texts
-            combine(settingsRepo.settings.map { it.startLevel to it.region }.distinctUntilChanged(), ownTexts.observe()) { (level, region), own ->
-                ReadingListUi(texts, level, region, own)
+            val texts = data.content.reading().texts
+            combine(
+                data.settings.settings.map { it.startLevel to it.region }.distinctUntilChanged(),
+                data.texts.observe(),
+                data.lastActivity.knownInTexts,
+            ) { (level, region), own, known ->
+                ReadingListUi(texts, level, region, own, known)
             }.collect { _state.value = it }
         }
+    }
+
+    /** Words studied since the last visit change which text fits a beginner best. */
+    fun refresh() {
+        viewModelScope.launch { data.countKnownInTexts() }
     }
 }
 
@@ -239,7 +247,8 @@ class ReadingListViewModel(
  */
 @Composable
 fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier, listen: Boolean = false, onAdd: (() -> Unit)? = null) {
-    val vm = appViewModel { ReadingListViewModel(it.content, it.settings, it.texts) }
+    val vm = appViewModel { ReadingListViewModel(it) }
+    LaunchedEffect(Unit) { vm.refresh() }
     val loaded by vm.state.collectAsStateWithLifecycle()
     // Listening opens as a page of its own, which slides in once there is something on it.
     if (listen) ComeInWith(ready = loaded != null)
@@ -260,7 +269,8 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
     val unfinished = remember(ui.texts, ui.own, positions, read) {
         ReadingLibrary.unfinished(ui.own + ui.texts, container.readingPositions.unfinished(read), positions.keys, read)
     }
-    val next = ReadingLibrary.next(ui.texts, ui.level, read, ui.region)?.takeIf { it.level.name == shownLevel }
+    val mostKnown = remember(ui, read) { ReadingLibrary.mostKnown(ui.texts, ui.level, read, ui.region, ui.known).firstOrNull() }
+    val next = (mostKnown ?: ReadingLibrary.next(ui.texts, ui.level, read, ui.region))?.takeIf { it.level.name == shownLevel }
     val first = if (browsing) unfinished.firstOrNull() ?: next else null
     var allUnfinished by rememberSaveable { mutableStateOf(false) }
     val others = if (browsing) unfinished.drop(1).let { if (allUnfinished) it else it.take(UNFINISHED_ROWS) } else emptyList()
@@ -325,7 +335,7 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                     }
                     if (first != null) {
                         item(key = "first-${first.id}", span = FullLine) {
-                            FirstText(first, positions[first.id].takeIf { first in unfinished }, listen, motion()) { onOpen(first.id) }
+                            FirstText(first, positions[first.id].takeIf { first in unfinished }, ui.known[first.id].takeIf { first == mostKnown }, listen, motion()) { onOpen(first.id) }
                         }
                     }
                     if (others.isNotEmpty()) {
@@ -452,7 +462,7 @@ private val TOP_ROW_HEIGHT = 56.dp
 
 /** The text to go on with: one left halfway, at its [position], or the next at the learner's level. */
 @Composable
-private fun FirstText(text: ReadingText, position: ReadingPosition?, listen: Boolean, modifier: Modifier, onOpen: () -> Unit) {
+private fun FirstText(text: ReadingText, position: ReadingPosition?, known: KnownWords?, listen: Boolean, modifier: Modifier, onOpen: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Surface(color = colors.secondaryContainer, contentColor = colors.onSecondaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
         Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -478,6 +488,7 @@ private fun FirstText(text: ReadingText, position: ReadingPosition?, listen: Boo
                 if (position != null) placeIn(text, position) else "${stringResource(text.form.label)} · ${cardMeta(text)}",
                 style = MaterialTheme.typography.bodySmall,
             )
+            if (position == null && known != null) Text(knownWhy(known), style = MaterialTheme.typography.bodyMedium)
             PanelButtons(Modifier.padding(top = Spacing.s)) {
                 Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
                     Text(

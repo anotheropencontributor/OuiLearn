@@ -104,6 +104,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 ### Reading and listening
 
+- At A1 and A2, **Today** and **Reading** suggest the text in which you already know the largest share of the words, and say how many you know.
 - When you close the listening controls before the end, the text is no longer marked as read by itself.
 - The button beside a paragraph reads all of it, with what stands in brackets.
 - A French voice you add while OuiLearn is open on a computer works at once.

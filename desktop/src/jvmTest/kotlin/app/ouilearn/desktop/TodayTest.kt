@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
@@ -805,6 +806,33 @@ class TodayTest {
         waitFor(text)
         onAllNodes(named(text) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
+    }
+
+    /** A beginner's next text is the one they know most of, the same on both pages, and each says how much that is. */
+    @Test
+    fun todayAndReadingSuggestTheTextABeginnerKnowsMostOf() = withDesktopApp({ pastSetup(it).copy(startLevel = Level.A1, firstDays = false) }, day = TEXT_DAY) { app ->
+        val container = app.container
+        val (title, known) = runBlocking {
+            val texts = container.content.reading().texts.filter { it.level == Level.A1 }
+            // One from further down the list, which wouldn't have its turn for weeks.
+            val text = texts.last { it.kind == ReadingKind.Retold }
+            val words = container.deck.finder.textUses().inEach(listOf(text.id)).getValue(text.id)
+            for (word in words.take(words.size / 2)) container.study.mark(word, Flag.Mastered, container.settings.current())
+            texts.filter { it != text }.take(3).forEach { container.activityProgress.markReading(it.id, true) }
+            text.title to container.deck.finder.knownIn(Level.A1).getValue(text.id)
+        }
+        assertTrue(known.known >= 10, "$known")
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            // A phone of this height has no line to spare for it, so it stands beside the panel's name.
+            waitFor("Next for you · You know ${known.known} of ${known.words} words")
+            assertTrue(shows(title))
+            assertEquals(0f, scrollRoom())
+            click("Learn")
+            click("Reading")
+            waitFor("You know ${known.known} of its ${known.words} words, so it comes next.")
+            assertTrue(shows("Next at your level") && shows(title))
+        }
     }
 
     /**

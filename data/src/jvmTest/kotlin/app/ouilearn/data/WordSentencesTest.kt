@@ -15,6 +15,8 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.reading.KnownWords
+import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.runBlocking
 import org.junit.AfterClass
@@ -109,6 +111,21 @@ class WordSentencesTest {
         // One word, or words that most texts have, are no reason to read a text.
         assertEquals(null, deck.finder.textWith(setOf(words.first()), Level.A1, emptySet(), Region.France, day = 0))
         assertEquals(null, deck.finder.textWith(setOf(idOf("être", "verbe"), idOf("avoir", "verbe")), Level.A1, emptySet(), Region.France, day = 0))
+    }
+
+    @Test
+    fun theWordsKnownInATextAreCountedOnce() = runBlocking {
+        val texts = ContentRepository(SourceAssets()).reading().texts.filter { it.level == Level.A1 }
+        val before = deck.finder.knownIn(Level.A1)
+        assertEquals(texts.map { it.id }.toSet(), before.keys)
+        assertTrue(before.values.all { it.known == 0 && it.words > 20 })
+        // « le corbeau » stands in its fable several times.
+        val raven = "corbeau-renard-simple"
+        val study = StudyRepository(db)
+        for (word in listOf("corbeau", "renard", "fromage")) study.mark(idOf(word, "nom"), Flag.Mastered, Settings())
+        val after = deck.finder.knownIn(Level.A1)
+        assertEquals(KnownWords(3, before.getValue(raven).words), after.getValue(raven))
+        assertTrue(after.any { (id, known) -> id != raven && known.known > 0 } && after.values.any { it.known == 0 })
     }
 
     @Test

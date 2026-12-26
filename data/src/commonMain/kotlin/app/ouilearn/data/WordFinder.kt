@@ -17,6 +17,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.notes.NoteWords
 import app.ouilearn.core.reading.GlossaryItem
 import app.ouilearn.core.reading.GlossedWords
+import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.text.ExpressionWords
@@ -108,6 +109,16 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         if (textsAt(level).any { it.id !in read }) levelUses(level)
     }
 
+    /** Whether the [wordMarker] is there already, so that finding words takes no noticeable time. */
+    val ready: Boolean get() = marker.current() != null
+
+    /** How many of its words the learner knows, for each text of [level], by its ID. */
+    suspend fun knownIn(level: Level): Map<String, KnownWords> {
+        val words = levelUses(level).inEach(textsAt(level).map { it.id })
+        val known = words.values.flatMapTo(HashSet()) { it }.chunked(QUERY_CHUNK).flatMapTo(HashSet()) { db.cards().knownAmong(it) }
+        return words.mapValues { (_, ids) -> KnownWords(ids.count { it in known }, ids.size) }
+    }
+
     private suspend fun textsAt(level: Level): List<ReadingText> = content.reading().texts.filter { it.level == level }
 
     /**
@@ -191,4 +202,11 @@ data class SuggestedText(val text: ReadingText, val words: Int)
 /** The ids of the reading texts, or of the lessons, whose French uses each word, by word id, in content order. */
 class WordUses(private val byWord: Map<String, List<String>>) {
     fun of(wordId: String): List<String> = byWord[wordId].orEmpty()
+
+    /** The other way round: the ids of the words in each of [sources]. */
+    fun inEach(sources: Collection<String>): Map<String, List<String>> {
+        val out = sources.associateWith { ArrayList<String>() }
+        for ((word, uses) in byWord) for (id in uses) out[id]?.add(word)
+        return out
+    }
 }

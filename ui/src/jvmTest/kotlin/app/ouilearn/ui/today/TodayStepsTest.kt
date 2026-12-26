@@ -17,6 +17,7 @@ import app.ouilearn.core.lessons.GrammarPointFile
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingParagraph
 import app.ouilearn.core.reading.ReadingText
@@ -73,6 +74,7 @@ class TodayStepsTest {
         own: List<ReadingText> = emptyList(),
         // Texts read a while ago, so that the learner is past their first lessons.
         earlier: Set<String> = setOf("first", "second", "third"),
+        known: Map<String, KnownWords> = emptyMap(),
     ) = StepsUi(
         lessons = LessonsUi(lessons, emptyMap(), Settings(startLevel = Level.A1, routine = routine), GrammarPoints(GrammarPointFile(1, emptyList(), emptyList())), emptyMap(), emptyMap(), done.associateWith { true }),
         finished = done.associateWith { 1L },
@@ -86,7 +88,28 @@ class TodayStepsTest {
         chosen = chosen,
         offer = offer,
         day = day,
+        known = known,
     )
+
+    @Test
+    fun aBeginnersTextIsTheOneTheyKnowMostOf() {
+        val known = mapOf("tale" to KnownWords(20, 60), "note" to KnownWords(30, 50), "letter" to KnownWords(25, 50))
+        // The same one until it is read, on Today as in Reading, with the next best under Something else.
+        for (day in listOf(TEXT_DAY, TEXT_DAY + 3, TEXT_DAY + 6)) {
+            val steps = todaySteps(ui(day = day, known = known), wide = false)
+            val next = assertIs<Step.ToText>(steps.next)
+            assertEquals("note" to known["note"], next.text.id to next.known)
+            assertEquals("letter", steps.others.filterIsInstance<Step.ToText>().single().text.id)
+        }
+        val ui = ui(day = LESSON_DAY, known = known)
+        assertEquals("note", shortText(texts, ui, todaySteps(ui, wide = true).next)?.id)
+        assertEquals("letter", assertIs<Step.ToText>(todaySteps(ui(day = TEXT_DAY, read = setOf("note"), known = known), wide = false).next).text.id)
+        // What was left unfinished doesn't need a reason.
+        assertEquals(null, assertIs<Step.ToText>(todaySteps(ui(unfinished = listOf("note"), known = known), wide = false).next).known)
+        // Hardly any words yet: the texts take turns as before, and no line counts them.
+        val few = known.mapValues { it.value.copy(known = 3) }
+        assertEquals(todaySteps(ui(day = TEXT_DAY), wide = false).next, todaySteps(ui(day = TEXT_DAY, known = few), wide = false).next)
+    }
 
     @Test
     fun anOfferComesFirstThenWhatIsUnfinishedThenALessonOrAText() {

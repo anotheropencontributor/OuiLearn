@@ -13,6 +13,7 @@ package app.ouilearn.core
 
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingFilter
 import app.ouilearn.core.reading.ReadingForm
 import app.ouilearn.core.reading.ReadingKind
@@ -133,6 +134,29 @@ class ReadingLibraryTest {
         assertEquals("fable", ReadingLibrary.next(a1, Level.A1, setOf("texto"), Region.Quebec)?.id)
         // An original is no harder for where it comes from.
         assertEquals("charte", ReadingLibrary.next(texts, Level.B2, setOf("poeme"), Region.France)?.id)
+    }
+
+    @Test
+    fun aBeginnerStartsWithTheTextTheyKnowMostOf() {
+        val a1 = listOf(
+            text("frigo", Level.A1, ReadingKind.Written, region = Region.France),
+            text("texto", Level.A1, ReadingKind.Written, region = Region.Quebec),
+            text("fable", Level.A1, ReadingKind.Retold),
+            text("long", Level.A1, ReadingKind.Retold, pages = 3),
+            text("conte", Level.A2, ReadingKind.Retold),
+        )
+        val known = mapOf("frigo" to KnownWords(30, 90), "texto" to KnownWords(40, 50), "fable" to KnownWords(25, 50), "long" to KnownWords(50, 50), "conte" to KnownWords(50, 50))
+        fun first(level: Level, region: Region, known: Map<String, KnownWords>, vararg read: String) =
+            ReadingLibrary.mostKnown(a1 + texts.drop(1), level, read.toSet(), region, known).map { it.id }
+        // The share counts, not the number. The other region's text waits, and a long read is for another day.
+        assertEquals(listOf("fable", "frigo", "texto"), first(Level.A1, Region.France, known))
+        assertEquals("texto", first(Level.A1, Region.Quebec, known).first())
+        assertEquals("frigo", first(Level.A1, Region.France, known, "fable").first())
+        assertEquals("conte", first(Level.A2, Region.France, known).single())
+        // Too little is known to tell the texts apart, or the learner is past the start.
+        assertEquals(emptyList(), first(Level.A1, Region.France, known.mapValues { it.value.copy(known = 5) }))
+        assertEquals(emptyList(), first(Level.A1, Region.France, emptyMap()))
+        assertEquals(emptyList(), first(Level.B2, Region.France, texts.associate { it.id to KnownWords(9, 10) }))
     }
 
     @Test

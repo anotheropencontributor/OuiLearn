@@ -33,7 +33,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 
-/** The way from a family of expressions to its lessons and its practice, and from a lesson back to the family. */
+/** The way from a family to its lessons and its practice, and from a lesson or a card back to the family. */
 @OptIn(ExperimentalTestApi::class)
 class FamiliesTest {
     @Test
@@ -73,6 +73,21 @@ class FamiliesTest {
             assertTrue(shows("Go further"))
             click("Expressions: With “coup”")
             waitFor("Family: With “coup”")
+        }
+    }
+
+    @Test
+    fun aConstructionLeadsToItsLessonsItsGrammarAndItsFamily() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 2400) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            listFamily("Comparing")
+            waitFor("Family: Comparing")
+            waitFor("Lessons on this")
+            click("aussi… que")
+            waitFor("Grammar")
+            assertTrue(shows("Compare things"))
+            click("Constructions: Comparing")
+            waitFor("Family: Comparing")
         }
     }
 

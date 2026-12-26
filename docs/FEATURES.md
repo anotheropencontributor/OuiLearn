@@ -224,6 +224,7 @@ Code: `ui/entry`, `data/WordSentences.kt`, `core/text/SentencePairs.kt`.
 The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its synonyms, opposites, and examples come next, then **Where you'll meet it**, which is looked up in the lessons and texts and can take a moment longer, so nothing above it moves under a finger.
 
 - **Where you'll meet it** shows up to three sentences from lessons and texts at the learner's level or below. The nearest level comes first, and lessons and texts take turns. Each has its English and the way to where it comes from. With no sentence to show, up to three places that use the word stand there themselves, and more are behind **Everywhere you'll meet it**.
+- An expression, a construction, or a linking word also leads to the lessons that practise it (`Lessons.practising`), their grammar points, and its families in Browse.
 - `SentencePairs` cuts a paragraph and its English into sentences, and gives them only when both sides have the same number. So a sentence never stands over the wrong English.
 - A sentence shows only when the word finder reads the word there as this card and as nothing else.
 - The sentences are for the page. They never become part of a card. A word of the learner's own that is in no lesson or text has a button to write a sentence for it instead.
@@ -283,7 +284,7 @@ The chips that join screens, and the info sheets.
 - A topic's link opens its page, except under a lesson's **Practise it**, where it starts a session with the topic's words (`LinkKind.TopicPractice`).
 - Lessons and common mistakes link to the grammar point they are about (`GrammarPoints.of` and `forMistake`). A word's page links to its topics and, inside a verb's conjugation, to questions on that verb if Conjugation asks about it.
 - In a situation, another way to say an expression opens its card when it has one (`DeckRepository.namedBeside`).
-- Lessons list their situations, mistakes, and families of expressions (`tools/lessons/related.py`), and reading texts list their lessons and topics. The reverse links are worked out when a screen opens.
+- Lessons list their situations, mistakes, and families of expressions and constructions (`tools/lessons/related.py`), and reading texts list their lessons and topics. The reverse links are worked out when a screen opens.
 - A word's page has up to three sentences from lessons and texts under **Where you'll meet it** ([A word's page](#a-words-page)), and a link to every lesson and text that uses the word, from `WordFinder.lessonUses()` and `textUses()`. Every text, or every lesson example, is read with the word finder once, on the first page that needs it. The result is kept with that finder, so it is worked out again only when the finder is.
 - A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). When a lesson is passed, its first trainer is the end page's main button instead (`practiceStep`).
 - A Conjugation link carries its tenses in `ConjugationRoute(tenses)`. It starts one session with them through `ConjugationViewModel.start(tenses)`, without saving them as the learner's choice. A verb found in the search opens `ConjugationRoute(verb)`, which asks only that verb in the same way.

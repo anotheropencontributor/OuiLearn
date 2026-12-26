@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -8401,8 +8401,13 @@
     "superlatif-de",
     "plus-de"
    ],
+   "families": [
+    "comparing"
+   ],
    "practice": {
     "constructions": [
+     "plus-que",
+     "moins-que",
      "aussi-que",
      "autant-de-que",
      "le-plus-le-moins",
@@ -10322,6 +10327,9 @@
    "mistakes": [
     "pas-de"
    ],
+   "families": [
+    "no and only"
+   ],
    "practice": {
     "constructions": [
      "ne-jamais",
@@ -10766,12 +10774,17 @@
    "mistakes": [
     "ne-pas-devoir"
    ],
+   "families": [
+    "must and should"
+   ],
    "practice": {
     "constructions": [
      "avoir-besoin-de",
      "tu-devrais",
      "avoir-a-infinitif",
-     "ce-n-est-pas-la-peine"
+     "ce-n-est-pas-la-peine",
+     "il-faut-infinitif",
+     "etre-oblige-de"
     ]
    }
   },
@@ -11473,7 +11486,8 @@
     "dependre-de"
    ],
    "families": [
-    "reactions"
+    "reactions",
+    "opinion and doubt"
    ],
    "practice": {
     "expressions": [
@@ -11482,6 +11496,11 @@
      "ca-depend",
      "pas-forcement",
      "tout-a-fait"
+    ],
+    "constructions": [
+     "trouver-que",
+     "il-me-semble",
+     "avoir-l-impression"
     ]
    }
   },
@@ -12126,6 +12145,9 @@
    "situations": [
     "advise",
     "encourage"
+   ],
+   "families": [
+    "must and should"
    ],
    "practice": {
     "tenses": [
@@ -12815,12 +12837,17 @@
     "subjonctif",
     "avant-de"
    ],
+   "families": [
+    "must and should"
+   ],
    "practice": {
     "tenses": [
      "Subjonctif"
     ],
     "constructions": [
      "il-faut-que",
+     "vouloir-que",
+     "il-est-important-que",
      "il-vaut-mieux",
      "il-est-temps-de"
     ],
@@ -13042,12 +13069,20 @@
     "sensible",
     "manquer"
    ],
+   "families": [
+    "wanting and feeling"
+   ],
    "after": [
     "b1-subjunctive"
    ],
    "practice": {
     "tenses": [
      "Subjonctif"
+    ],
+    "constructions": [
+     "etre-content-de",
+     "avoir-peur-de",
+     "rendre-adjectif"
     ],
     "topics": [
      "emotions"
@@ -16446,6 +16481,9 @@
     "esperer-indicatif",
     "penser-negatif"
    ],
+   "families": [
+    "opinion and doubt"
+   ],
    "after": [
     "b1-advice",
     "b1-subjunctive"
@@ -16456,6 +16494,7 @@
     ],
     "constructions": [
      "il-se-peut-que",
+     "il-me-semble",
      "sans-que",
      "il-faut-que"
     ],
@@ -17344,6 +17383,9 @@
     "bien-que",
     "quoique-quoi-que"
    ],
+   "families": [
+    "if and although"
+   ],
    "after": [
     "b2-doubt"
    ],
@@ -18017,6 +18059,9 @@
     "hesitate",
     "opinion"
    ],
+   "families": [
+    "opinion and doubt"
+   ],
    "practice": {
     "constructions": [
      "il-me-semble",
@@ -18228,6 +18273,10 @@
    ],
    "mistakes": [
     "moi-qui-ai"
+   ],
+   "families": [
+    "stress and questions",
+    "no and only"
    ],
    "practice": {
     "constructions": [
@@ -21629,6 +21678,9 @@
      "why": "Someone else did it, so « se faire couper ». « Je me suis coupé les cheveux » would mean you cut it yourself."
     }
    ],
+   "families": [
+    "making things happen"
+   ],
    "practice": {
     "constructions": [
      "faire-infinitif",
@@ -23179,6 +23231,9 @@
     "encourage",
     "concede"
    ],
+   "families": [
+    "must and should"
+   ],
    "practice": {
     "constructions": [
      "tu-aurais-pu",
@@ -24093,6 +24148,9 @@
     "bien-que",
     "quoique-quoi-que",
     "quel-que"
+   ],
+   "families": [
+    "if and although"
    ],
    "after": [
     "b2-doubt"
@@ -25247,6 +25305,7 @@
      "si-tant-est-que",
      "quand-bien-meme",
      "toujours-est-il",
+     "a-supposer-que",
      "il-n-empeche"
     ]
    }
@@ -25701,10 +25760,18 @@
    "situations": [
     "condition"
    ],
+   "families": [
+    "must and should"
+   ],
    "after": [
     "c1-official-language"
    ],
    "practice": {
+    "constructions": [
+     "etre-tenu-de",
+     "il-appartient-a",
+     "il-incombe-a"
+    ],
     "topics": [
      "law"
     ]

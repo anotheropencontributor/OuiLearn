@@ -62,6 +62,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.notes.noteFirstLine
@@ -104,6 +105,7 @@ import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.familyLinks
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
@@ -111,6 +113,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteRows
 import app.ouilearn.ui.notes.NoteTooLong
@@ -133,6 +136,9 @@ import app.ouilearn.ui.res.entry_participle_noun
 import app.ouilearn.ui.res.entry_reset
 import app.ouilearn.ui.res.entry_reset_body
 import app.ouilearn.ui.res.entry_reset_title
+import app.ouilearn.ui.res.family_title
+import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.links_lessons
 import app.ouilearn.ui.res.note_from_word
 import app.ouilearn.ui.res.note_hint
 import app.ouilearn.ui.res.notes_on_page
@@ -232,7 +238,14 @@ class EntryViewModel(
             }
             _verbHomographs.value = homographs
             _participleLink.value = participleLink(entry)
-            _places.value = EntryPlaces(deck.finder.sentences.of(id, settingsRepo.current().startLevel), situations, content.topics().filter { id in it.entries })
+            val lessons = Lessons.practising(id, content.lessons().lessons)
+            _places.value = EntryPlaces(
+                deck.finder.sentences.of(id, settingsRepo.current().startLevel),
+                situations,
+                content.topics().filter { id in it.entries },
+                lessons,
+                if (lessons.isEmpty()) emptyList() else content.grammarPoints().let { points -> lessons.mapNotNull { points.of(it.id) }.distinct() },
+            )
             _askable.value = isVerb && deck.trainers.conjugationVerbs(settingsRepo.current(), allLevels = true).any { it.infinitive == entry.term }
         }
     }
@@ -480,6 +493,17 @@ private fun EntryPage(
                                 places?.topics.orEmpty().map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
                                 onOpenLink,
                             )
+                            RelatedLinks(
+                                stringResource(Res.string.links_lessons),
+                                places?.lessons.orEmpty().map { AppLink(LinkKind.Lesson, it.id, it.title(french)) },
+                                onOpenLink,
+                            )
+                            RelatedLinks(
+                                stringResource(Res.string.grammar_title),
+                                places?.points.orEmpty().map { AppLink(LinkKind.Grammar, it.id, it.title(french)) },
+                                onOpenLink,
+                            )
+                            RelatedLinks(stringResource(Res.string.family_title), familyLinks(entry.tags), onOpenLink)
                             if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs) { onOpenLink(AppLink(LinkKind.Word, it.id, it.term)) }
                             participleLink?.let { link -> ParticipleRow(link) { onOpenLink(AppLink(LinkKind.Word, link.linkId, link.term)) } }
                             val headTerm = entry.term

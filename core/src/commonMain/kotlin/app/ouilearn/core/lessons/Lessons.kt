@@ -16,6 +16,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistakes
+import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.text.VerbTense
 import kotlin.random.Random
 import kotlinx.serialization.SerialName
@@ -48,7 +49,7 @@ data class Lesson(
     val situations: List<String> = emptyList(),
     /** Common mistakes that go with this lesson. */
     val mistakes: List<String> = emptyList(),
-    /** Families of expressions (their tags) the lesson teaches some of. */
+    /** Families of expressions or constructions (their tags) the lesson teaches some of. */
     val families: List<String> = emptyList(),
     /** Lessons that teach what this one builds on. Suggestions prefer a lesson once these are done. */
     val after: List<String> = emptyList(),
@@ -158,7 +159,11 @@ data class LessonRecord(
 }
 
 object Lessons {
-    /** The [lessons] that teach expressions of [family], easiest first. */
+    /** The [lessons] that practise the phrase whose card is [cardId], easiest first. */
+    fun practising(cardId: String, lessons: List<Lesson>): List<Lesson> =
+        lessons.filter { lesson -> PhraseKind.entries.any { cardId in lesson.practice.phrases(it) } }.sortedBy { it.level }
+
+    /** The [lessons] that teach phrases of [family], easiest first. */
     fun teaching(family: PhraseFamily, lessons: List<Lesson>): List<Lesson> =
         lessons.filter { family.tag in it.families }.sortedBy { it.level }
 

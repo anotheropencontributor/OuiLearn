@@ -71,6 +71,8 @@ data class TodayProgress(
     val newNoneLeft: Boolean = false,
     /** What the app offers a learner who is back from a break, or null for everyone else. */
     val back: BackFromBreak? = null,
+    /** The lower number of new cards a day to offer now, or null when there is nothing to ask ([FewerNew]). */
+    val fewerNew: Int? = null,
 ) {
     /** What the first button, the widget, and the reminder offer: the day's cards, or after a break the first of them unless they are spread. */
     val offered: Offered get() = back?.offered ?: Offered(dueNow, newAvailable)
@@ -121,8 +123,8 @@ data class BackFromBreak(
     val firstDay: Boolean get() = lastStudied != null && AfterBreak.away(lastStudied.daysAgo.toLong())
 }
 
-/** The review side of [TodayProgress], read together. [lastStudied] is read only after a break. */
-private data class DueToday(val cards: Due, val steps: StepsWaiting, val lastStudied: StudiedDay?, val askNewBack: Boolean)
+/** The review side of [TodayProgress], read together. [lastStudied] is read only after a break or when [FewerNew] needs it. */
+private data class DueToday(val cards: Due, val steps: StepsWaiting, val lastStudied: StudiedDay?, val askNewBack: Boolean, val fewerNew: Boolean)
 
 /**
  * The new side of [TodayProgress]: the words that a session of new cards [alone] could start today, those
@@ -185,7 +187,9 @@ class StatsRepository(
         combine(
             db.reviews().observeCountSince(dayStart, day.end(now)),
             combine(study.observeDue(s, now), study.observeStepsWaiting(s, now)) { cards, steps ->
-                DueToday(cards, steps, if (cards.onBreak) study.lastStudied(s, now) else null, asksForNewWords(s, cards, now))
+                val tooMany = FewerNew.applies(s, cards)
+                val before = if (cards.onBreak || tooMany) study.lastStudied(s, now) else null
+                DueToday(cards, steps, before, asksForNewWords(s, cards, now), fewerNew = tooMany && FewerNew.isRecent(before))
             },
             combine(
                 study.observeFreshCount(s, now, limit = enough, besideReviews = false),
@@ -231,6 +235,8 @@ class StatsRepository(
                     askSpread = if (s.spreadAfter == due.cards.breakFrom) null else Spread.offer(due.cards.waiting - due.cards.learning, s.dailyGoal, s.maxReviewsPerDay),
                     spread = due.cards.spread?.let { Spread(it, Spread.days(due.cards.held, it)) },
                 ),
+                // Someone who opens the app wants to study first, and a question about too many reviews can wait until some are done.
+                fewerNew = if (due.fewerNew && reviewed > 0 && anyLeft) FewerNew.of(s.newPerDay) else null,
             )
         }
     }

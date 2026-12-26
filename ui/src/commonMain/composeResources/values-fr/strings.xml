@@ -334,6 +334,14 @@
     </plurals>
     <string name="today_ask_spread_yes">Oui, les répartir</string>
     <string name="today_ask_spread_no">Non, tout garder</string>
+    <string name="fewer_new_title">Moins de nouveaux mots par jour\u00a0?</string>
+    <plurals name="fewer_new_body">
+        <item quantity="one">Il y a plus de révisions à faire que votre maximum quotidien de %3$s. Les nouveaux mots sont donc en pause. Chaque nouveau mot revient de nombreuses fois. Avec %1$d nouveau mot par jour au lieu de %2$d, les révisions s’accumuleraient moins vite, et les nouveaux mots seraient moins souvent en pause.\n\nLa question ne vous sera posée qu’une fois. Vous pouvez modifier «\u00a0Nouvelles cartes par jour\u00a0» dans les réglages à tout moment.</item>
+        <item quantity="many">Il y a plus de révisions à faire que votre maximum quotidien de %3$s. Les nouveaux mots sont donc en pause. Chaque nouveau mot revient de nombreuses fois. Avec %1$d nouveaux mots par jour au lieu de %2$d, les révisions s’accumuleraient moins vite, et les nouveaux mots seraient moins souvent en pause.\n\nLa question ne vous sera posée qu’une fois. Vous pouvez modifier «\u00a0Nouvelles cartes par jour\u00a0» dans les réglages à tout moment.</item>
+        <item quantity="other">Il y a plus de révisions à faire que votre maximum quotidien de %3$s. Les nouveaux mots sont donc en pause. Chaque nouveau mot revient de nombreuses fois. Avec %1$d nouveaux mots par jour au lieu de %2$d, les révisions s’accumuleraient moins vite, et les nouveaux mots seraient moins souvent en pause.\n\nLa question ne vous sera posée qu’une fois. Vous pouvez modifier «\u00a0Nouvelles cartes par jour\u00a0» dans les réglages à tout moment.</item>
+    </plurals>
+    <string name="fewer_new_yes">Passer à %1$d</string>
+    <string name="fewer_new_no">Garder %1$d</string>
     <plurals name="today_spread_left">
         <item quantity="one">Il en reste %2$d à venir, sur environ %1$d jour.</item>
         <item quantity="many">Il en reste %2$d à venir, sur environ %1$d jours.</item>

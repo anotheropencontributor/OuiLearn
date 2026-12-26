@@ -24,6 +24,7 @@ import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.ActivityTotals
 import app.ouilearn.data.CardPace
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.FewerNew
 import app.ouilearn.data.FirstWeeksOffer
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Offer
@@ -132,6 +133,11 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         data.scope.launch { data.settings.update(FirstWeeksOffer::answered) }
     }
 
+    /** Whether to change to [perDay] new cards a day, or keep the number for null ([FewerNew]). */
+    fun answerFewerNew(perDay: Int?) {
+        data.scope.launch { data.settings.update { FewerNew.choose(it, perDay) } }
+    }
+
     /** Words studied since the last visit change which lesson fits best, and what the app has to offer. */
     fun refresh() {
         lessons.refresh()
@@ -171,6 +177,12 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         // An update of the cards keeps the ones there are, so only a first start has nothing to show.
         StudyUi(settings, today, pace, tomorrow, first, loading = !ready && settings.deckVersions.isEmpty())
     }.shared()
+
+    /** The lower number of new cards a day to offer now, or null. What Today asks under Next for you comes first. */
+    val fewerNew: StateFlow<Int?> = study.map { it?.today?.fewerNew }.distinctUntilChanged().flatMapLatest { fewer ->
+        if (fewer == null) flowOf(null)
+        else settings.map { s -> fewer.takeIf { data.deck.paused.offer() == null && data.study.offer(s) == null } }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val steps: StateFlow<StepsUi?> = combine(
         combine(lessons.state, data.lessonProgress.finishedFlow(), ::Pair),

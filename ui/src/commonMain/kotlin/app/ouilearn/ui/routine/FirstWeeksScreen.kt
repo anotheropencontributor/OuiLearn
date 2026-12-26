@@ -42,10 +42,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
@@ -63,7 +60,6 @@ import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
-import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pressShapes
@@ -86,6 +82,7 @@ import app.ouilearn.ui.res.routine_new
 import app.ouilearn.ui.res.routine_weeks_have
 import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.today.nothingElseAsks
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -172,20 +169,12 @@ private fun WeekPlan(week: CourseWeek, named: Map<RoutineStep, Named>, modifier:
 
 /**
  * The one question about the plan, over Today and nowhere else, when [FirstWeeksOffer] says it's time. [onShow]
- * opens the plan. Either answer, or closing the dialog, ends the offer for good. The tour, the page about what
- * has moved, the offer of backups, and what was shared with the app all come before it.
+ * opens the plan. Either answer, or closing the dialog, ends the offer for good.
  */
 @Composable
 internal fun FirstWeeksQuestion(settings: Settings, isTime: Boolean, onShow: () -> Unit, onAnswer: () -> Unit) {
-    val container = appContainer()
-    val notes = LocalOpenNotes.current
-    val waiting by container.waitingTexts.current.collectAsStateWithLifecycle()
-    val backups = container.backupOffer?.answered?.collectAsStateWithLifecycle()?.value ?: true
-    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     var answered by rememberSaveable { mutableStateOf(false) }
-    val free = settings.tutorialSeen && settings.movedSeen && backups && waiting.isEmpty() && notes?.shared == null && notes?.notRead == null
-    // Resumed is a page that has come in whole and has nothing over it.
-    if (!isTime || answered || !free || !lifecycle.isAtLeast(Lifecycle.State.RESUMED)) return
+    if (!isTime || answered || !nothingElseAsks(settings)) return
     val answer = {
         answered = true
         onAnswer()

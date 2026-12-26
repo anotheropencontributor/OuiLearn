@@ -143,6 +143,9 @@ private enum class TodayLayout {
     Wide,
 }
 
+/** What Today asks on a visit: an offer under Next for you, or one of the two questions over the page. */
+private enum class Asked { Offer, Plan, FewerNew }
+
 /**
  * The first page: today's cards, one thing to do next, and practice. It lays out four panels that
  * each live in a file of their own ([StudyPanel], [NextPanel], [TileBoard]) and says where they lead.
@@ -168,11 +171,21 @@ internal fun TodayScreen(
     val courses by remember(inWeeks) { if (inWeeks) container.courses.observe() else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     LaunchedEffect(Unit) { vm.refresh() }
     val offersPlan by vm.offersPlan.collectAsStateWithLifecycle()
-    // One question a visit: when the page has asked something else, this one waits until the learner is back on it.
-    var asked by remember { mutableStateOf(false) }
+    // One question a visit: when the page has asked one, the others wait until the learner is back on it.
+    var asked by remember { mutableStateOf<Asked?>(null) }
     val offer = steps?.offer
-    LaunchedEffect(offer) { if (offer != null) asked = true }
-    study?.let { FirstWeeksQuestion(it.settings, offersPlan && offer == null && !asked, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan) }
+    val fewerNew by vm.fewerNew.collectAsStateWithLifecycle()
+    val asks = when {
+        offer != null -> Asked.Offer
+        offersPlan -> Asked.Plan
+        fewerNew != null -> Asked.FewerNew
+        else -> null
+    }
+    LaunchedEffect(asks) { if (asked == null) asked = asks }
+    study?.let {
+        FirstWeeksQuestion(it.settings, offersPlan && offer == null && asked == Asked.Plan, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan)
+        FewerNewQuestion(it.settings, fewerNew.takeIf { offer == null && asked == Asked.FewerNew }, onAnswer = vm::answerFewerNew)
+    }
 
     val board = remember { TileBoardState() }
     BackHandler(enabled = board.moving) { board.moving = false }

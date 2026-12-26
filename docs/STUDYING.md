@@ -34,10 +34,26 @@ Two cards that name each other's word (`card` on a variant or synonym, such as *
 ### When there are fewer new cards
 
 - **Pause new cards while reviews are waiting** (`pauseNewWhenBehind`) is on by default. There are then no new cards on a day when more review words are due than the review limit leaves room for (`StudyRepository.observeBehind`), so a backlog shrinks instead of growing. Today's count follows the same rule and says why. A session started from the Topics screen, or with the button for new cards on Today, still gets its new cards. After a break they can wait longer ([After a break](#after-a-break)).
+- The first time that happens, Today asks whether to change to half as many new cards a day ([Fewer new words](#fewer-new-words)).
 - Only a card seen for the first time counts against the allowance. A word sorted as Not sure or I know it was never introduced, so its later reviews don't use up new cards.
 - If **Mix easier words into new cards** is on, up to `easierPerDay` of the day's places go to unsorted easier words, and at most about a third of the day (`Settings.mostEasier`): with eight new cards, three on two days of three and two on the other. A single new card is never an easier word. Someone who used the app before 2.1.0 (`easierFollowsPace` null), or who set the number of easier words themselves (false), gets that number while at least a third of the day is left for other words. Changing the number of new cards turns null into true, or into false when their number of easier words isn't the one the app starts with, since they set it (`withNewPerDay`). They come from the same pool as the sorting screen, in the same order. One answered Again gets a priority, so its card in the other direction follows (Undo takes that back too).
 
 A session started from the Topics screen is limited to that topic's cards. It gets what is left of the daily allowance, and 10 new cards when that is less (`TOPIC_SESSION_NEW`).
+
+### Fewer new words
+
+Code: `FewerNew.kt` in `data`, `FewerNewQuestion.kt` in `ui/today`.
+
+A learner whose reviews go past the daily maximum is asked once, over Today, whether they want fewer new cards a day. **Change to 8** sets `newPerDay` as the slider in Settings does (`withNewPerDay`), and **Keep 15** or closing the question leaves it. Either answer is kept as `fewer-new` in `Settings.declinedOffers`. All of these must be true (`TodayProgress.fewerNew`):
+
+- The daily maximum holds reviews back and new cards are paused for it, so not with **Pause new cards while reviews are waiting** off.
+- The learner studied yesterday or the day before (`FewerNew.RECENT`). After three days away or more, the days away can be the reason for the pile.
+- There is no break. It has [questions of its own](#after-a-break).
+- At least one card has been answered today.
+- There is a lower number to offer, and there are new cards left to start.
+- Nothing else is asked on this visit: no offer under **Next for you**, and not the plan for the first two weeks. The tour, the page about what has moved, the offer of backups, and anything shared with the app come first too.
+
+The offer is half the number, rounded up: 8 for 15, 15 for 30. In simulations of 150 days, a learner with 15 new cards a day who forgets more than the model expects reached the maximum of 200 after nine or ten weeks. From then on new cards were paused on 65 % of the days. With 10 a day it was 52 %, and with 8 it was 38 %. They started nearly as many words with 8 as with 15, since new cards that are paused don't come. A learner who remembers as well as the model expects doesn't reach the maximum with 15 a day.
 
 ### What counts as today
 

@@ -40,6 +40,8 @@ An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks
 
 The paused cards (`PausedCards` in `data`) are words the learner had started when an update before 2.1.0 gave them to the region they don't study. **Show the cards** lists them, and **Keep them** brings them back into the reviews with their progress. Each card is asked about once. A learner who paused it themselves, by turning the other region off or with **Exclude it again**, isn't asked. [DATA.md](DATA.md#idsjson) says where the list of these words is.
 
+Two questions come over the page instead, each once: the one about [the plan for the first two weeks](#the-first-two-weeks), and whether to learn [fewer new words a day](STUDYING.md#fewer-new-words) when more reviews are due than the daily maximum. One visit to Today asks one thing at most, and an offer under **Next for you** comes first.
+
 **Something else** offers a lesson, a text, and a drill, with what is unfinished first. The pick is kept in `LastActivityStore` with its study day, on the device only.
 
 ### The tiles

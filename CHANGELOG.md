@@ -72,6 +72,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### Studying
 
 - After a long break, when many reviews are waiting, OuiLearn asks once whether to spread them over several days. No card's schedule changes, and you can stop at any time.
+- When you have more reviews than your daily maximum, OuiLearn asks once whether you'd like fewer new words a day. Nothing changes unless you say yes.
 - A ready-made routine for your first two weeks adds a lesson, a short text, or some practice to the flashcards on most days, chosen for your level. If you're new, you find it in **Progress**, and it's always in **My routines**.
 - If you start as a beginner, your first forty words include people, food, and places as well as the most common verbs, and **Today** offers lessons until you've done three.
 - When you miss a word that is easily mixed up with another, the end of the session says what tells them apart and leads to the other word. If there is a common mistake about the word instead, it leads to that.

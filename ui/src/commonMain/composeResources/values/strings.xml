@@ -287,6 +287,13 @@
     </plurals>
     <string name="today_ask_spread_yes">Spread them out</string>
     <string name="today_ask_spread_no">Keep them together</string>
+    <string name="fewer_new_title">Fewer new words a day?</string>
+    <plurals name="fewer_new_body">
+        <item quantity="one">More reviews are due than your daily maximum of %3$s, so new words are paused. Every new word comes back many times. With %1$d new word a day instead of %2$d, reviews would pile up more slowly, and new words would be paused less often.\n\nYou’ll only be asked once. You can change “New cards per day” in Settings at any time.</item>
+        <item quantity="other">More reviews are due than your daily maximum of %3$s, so new words are paused. Every new word comes back many times. With %1$d new words a day instead of %2$d, reviews would pile up more slowly, and new words would be paused less often.\n\nYou’ll only be asked once. You can change “New cards per day” in Settings at any time.</item>
+    </plurals>
+    <string name="fewer_new_yes">Change to %1$d</string>
+    <string name="fewer_new_no">Keep %1$d</string>
     <plurals name="today_spread_left">
         <item quantity="one">Still to come: %2$d, over about %1$d day.</item>
         <item quantity="other">Still to come: %2$d, over about %1$d days.</item>

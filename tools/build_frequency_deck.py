@@ -74,7 +74,8 @@ EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste"
                  # Two words of about the same weight on one card: « le physique » and « la physique ».
                  "physique",
                  # Usito gives one form for a man or a woman.
-                 "saltimbanque", "dirlo", "barjot"}
+                 "saltimbanque", "dirlo", "barjot",
+                 "drag"}
 # Wiktionary lists both genders, but one is standard today.
 USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 # The gender Wiktionary or Lexique gives here is not the one the dictionaries give.
@@ -92,7 +93,8 @@ USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 "party": "m", "sévices": "mpl", "das": "m", "abdos": "mpl", "affres": "fpl",
                 "disco": "m",
                 # The person is « un » or « une extra », and the meaning says so.
-                "extra": "m"}
+                "extra": "m",
+                "pickles": "mpl"}
 # Wiktionary labels its first sense, and the card shows other meanings (tools/frequency_fixes.tsv) or
 # the label is wrong for them: « chef » is literary as "head" of a body, not as "boss".
 NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), ("cependant", "adverbe"),
@@ -115,7 +117,8 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                # One meaning is informal, and says so.
                ("refait", "adjectif"),
                # Usito or the TLFi gives the word itself no label; « caca d'oie » is a plain colour name.
-               ("gibet", "nom"), ("caca", "adjectif")}
+               ("gibet", "nom"), ("caca", "adjectif"),
+               ("parfaire", "verbe")}
 # Wiktionary has no label, or a stronger one than the word carries today.
 REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("dépuceler", "verbe"): "familier", ("grognasse", "nom"): "vulgaire",
@@ -277,7 +280,11 @@ REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("casse-cou", "nom"): "familier", ("demi-portion", "nom"): "familier",
                   ("trépasser", "verbe"): "littéraire",
                   ("buller", "verbe"): "familier", ("bidonner", "verbe"): "familier",
-                  ("pékin", "nom"): "familier", ("bastringue", "nom"): "familier"}
+                  ("pékin", "nom"): "familier", ("bastringue", "nom"): "familier",
+                  ("arnaqueur", "nom"): "familier", ("bâcler", "verbe"): "familier",
+                  ("geek", "nom"): "familier", ("latino", "nom"): "familier", ("jacques", "nom"): "familier",
+                  ("recaler", "verbe"): "familier", ("tatie", "nom"): "familier",
+                  ("charcuter", "verbe"): "familier"}
 # Said in France too.
 NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
              # Said in France: « le running », « un drugstore ».
@@ -327,7 +334,11 @@ FRANCE_ONLY = {("grognasse", "nom"), ("mec", "nom"), ("pote", "nom"), ("frangin"
                ("abouler", "verbe"), ("audimat", "nom"), ("bizutage", "nom"), ("catcheur", "nom"),
                ("para", "nom"), ("supérette", "nom"), ("urgentiste", "nom"),
                ("vide-grenier", "nom"), ("garde-meuble", "nom"), ("autoradio", "nom"),
-               ("cabillaud", "nom"), ("petiot", "adjectif")}
+               ("cabillaud", "nom"), ("petiot", "adjectif"),
+               ("catch", "nom"), ("grill", "nom"), ("hand", "nom"), ("ringard", "adjectif"), ("canoë", "nom"),
+               ("cutter", "nom"), ("tourte", "nom"), ("blanchisserie", "nom"), ("porridge", "nom"),
+               ("réa", "nom"), ("sécu", "nom"), ("sensass", "adjectif"), ("shoot", "nom"),
+               ("talkie-walkie", "nom"), ("courser", "verbe"), ("clap", "nom"), ("speaker", "nom")}
 # Said in Québec only, though Wiktionary gives no region.
 QUEBEC_ONLY = {("carter", "verbe"), ("caller", "verbe"),
                # Only the taffy is on the card.
@@ -1814,7 +1825,7 @@ SYNONYM_FIXES = {
     ("détendu", "enervé"): {"term": "énervé"},
     ("régularité", "irréguilarité"): {"term": "irrégularité"},
     ("calepin", "bloc-note"): {"term": "bloc-notes"},
-    ("dancing", "boite de nuit"): {"term": "boîte de nuit"},
+    ("dancing", "boite de nuit"): None,
     ("cloud", "le nuage"): {"term": "nuage"},
     ("labeur", "travail"): {"term": "travail"},
     ("automobile", "auto"): {"term": "auto"},
@@ -1844,7 +1855,7 @@ SYNONYM_FIXES = {
     ("canular", "intox"): None,
     ("gonflé", "culotté"): {"term": "culotté", "register": "familier"},
     ("désintoxication", "désintox"): {"term": "désintox", "register": "familier"},
-    ("réanimation", "réa"): {"term": "réa", "register": "familier"},
+    ("réanimation", "réa"): {"term": "réa", "register": "familier", "region": "fr"},
     ("fixation", "fixette"): {"term": "fixette", "register": "familier", "region": "fr"},
     ("désorienter", "déboussoler"): {"term": "déboussoler", "register": "familier"},
     ("bla-bla", "baratin"): {"term": "baratin", "register": "familier"},
@@ -1959,7 +1970,7 @@ SYNONYM_FIXES = {
     ("lave-auto", "station de lavage"): {"term": "station de lavage", "region": "fr"},
     ("softball", "balle molle"): {"term": "balle molle", "region": "qc"},
     ("softball", "balle de molle"): {"term": "balle de molle", "region": "qc"},
-    ("tourte", "pâté à la viande"): {"term": "pâté à la viande", "region": "qc"},
+    ("tourte", "pâté à la viande"): None,
     ("jacuzzi", "bain tourbillon"): {"term": "bain tourbillon", "region": "qc"},
     ("arrière-plan", "avant-plan"): {"term": "avant-plan", "region": "qc"},
     ("téléchargement", "téléversement"): {"term": "téléversement", "region": "qc"},
@@ -2795,7 +2806,7 @@ SYNONYM_FIXES = {
     ("tuant", "crevant"): {"term": "crevant", "register": "familier"},
     ("prout", "pet"): {"term": "pet", "register": "familier"},
     ("pétant", "tapant"): {"term": "tapant", "register": "familier"},
-    ("tocard", "ringard"): {"term": "ringard", "register": "familier"},
+    ("tocard", "ringard"): {"term": "ringard", "register": "familier", "region": "fr"},
     ("pompette", "éméché"): {"term": "éméché", "register": "familier"},
     ("rouste", "raclée"): {"term": "raclée", "register": "familier"},
     ("prolétaire", "prolétarien"): None,
@@ -2811,7 +2822,7 @@ SYNONYM_FIXES = {
     ("caneton", "canardeau"): None,
     ("dépendance", "assuétude"): None,
     ("subtiliser", "volatiliser"): {"term": "dérober"},
-    ("couver", "bichonner"): {"term": "bichonner", "register": "familier"},
+    ("couver", "bichonner"): None,
     ("frayeur", "effroi"): {"term": "effroi", "register": "littéraire"},
     ("enivrer", "se soûler"): {"term": "soûler"},
     ("pirogue", "barque"): None,
@@ -2827,6 +2838,63 @@ SYNONYM_FIXES = {
     ("niquer", "défoncer"): {"term": "défoncer", "register": "vulgaire"},
     ("masturber", "se pignoler"): None,
     ("engrosser", "encloquer"): {"term": "encloquer", "register": "familier"},
+    # Found while the C1 cards were read for their examples.
+    ("cavale", "jument"): None,
+    ("déloyal", "injuste"): {"term": "malhonnête"},
+    ("dérangé", "détraqué"): {"term": "détraqué", "register": "familier"},
+    ("fuyard", "déserteur"): None,
+    ("hit", "tube"): {"term": "tube", "register": "familier"},
+    ("lamentable", "minable"): {"term": "minable", "register": "familier"},
+    ("lustre", "belle lurette"): None,
+    ("lustre", "plombes"): None,
+    ("lustre", "éternité"): None,
+    ("papoter", "tailler le bout de gras"): {"term": "tailler le bout de gras", "register": "familier"},
+    ("ringard", "branché"): {"term": "branché", "register": "familier"},
+    ("significatif", "important"): None,
+    ("sombrer", "s'écrouler"): None,
+    ("tuile", "imprévu"): None,
+    ("baratiner", "draguer"): {"term": "draguer", "register": "familier"},
+    ("communisme", "collectivisme"): None,
+    ("couver", "cajoler"): None,
+    ("dancing", "boîte de nuit"): None,
+    ("dancing", "discothèque"): None,
+    ("dégommer", "virer"): {"term": "virer", "register": "familier"},
+    ("déserteur", "fuyard"): None,
+    ("déserteur", "transfuge"): None,
+    ("détaché", "lié"): None,
+    ("échappement", "pot d'échappement"): None,
+    ("mire", "but"): None,
+    ("mire", "visée"): None,
+    ("miteux", "minable"): {"term": "minable", "register": "familier"},
+    ("occupant", "envahisseur"): None,
+    ("ouïe", "branchie"): None,
+    ("stone", "défoncé"): {"term": "défoncé", "register": "familier"},
+    ("truffe", "truffe au chocolat"): None,
+    ("truffe", "truffe en chocolat"): None,
+    ("chaudron", "pot"): None,
+    ("inédit", "inusité"): None,
+    ("noircir", "s'enivrer"): None,
+    ("opossum", "rat de bois"): None,
+    ("paillasson", "carpette"): {"term": "tapis-brosse"},
+    ("pavé", "brique"): {"term": "brique", "register": "familier", "region": "qc"},
+    ("pesant", "pondéreux"): None,
+    ("pourparlers", "négociation"): {"term": "négociations"},
+    ("pourparlers", "tractation"): {"term": "tractations"},
+    ("sécuritaire", "sûr"): None,
+    ("skateboard", "planche à roues"): None,
+    ("talkie-walkie", "walkie-talkie"): {"term": "walkie-talkie", "region": "qc"},
+    ("bourdon", "cafard"): None,
+    ("luge", "luge de course"): {"term": "traîneau"},
+    ("lifting", "lifting de visage"): None,
+    ("dressing", "dressing room"): None,
+    ("assortiment", "gamme de produits"): None,
+    ("égratigner", "scratcher"): {"term": "érafler"},
+    ("muer", "changer"): None,
+    ("objecter", "alléguer"): None,
+    ("réactif", "proactif"): None,
+    ("commère", "bavard"): None,
+    ("parachutiste", "parachutiste militaire"): None,
+    ("dépotoir", "centre d’enfouissement"): None,
 }
 # Examples are left out when the English swears or the French uses a word from tools/unlisted.tsv,
 # so cards a child may see stay clean. The swearing words themselves are unlisted cards.

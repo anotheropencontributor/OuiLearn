@@ -1,5 +1,5 @@
 {
- "version": 14,
+ "version": 15,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -407,8 +407,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-bocal-noun",
-   "term": "bocal",
+   "id": "lx-partenariat-noun",
+   "term": "partenariat",
    "level": "C1"
   },
   {
@@ -432,13 +432,13 @@
    "level": "C1"
   },
   {
-   "id": "lx-harceleur-noun",
-   "term": "harceleur",
+   "id": "lx-oeuvrer-verb",
+   "term": "œuvrer",
    "level": "C1"
   },
   {
-   "id": "lx-affichage-noun",
-   "term": "affichage",
+   "id": "lx-eclaire-adj",
+   "term": "éclairé",
    "level": "C1"
   },
   {
@@ -497,8 +497,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-enclume-noun",
-   "term": "enclume",
+   "id": "lx-entremetteur-noun",
+   "term": "entremetteur",
    "level": "C1"
   },
   {

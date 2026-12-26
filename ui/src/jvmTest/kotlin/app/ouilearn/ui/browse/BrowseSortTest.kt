@@ -123,6 +123,12 @@ class BrowseSortTest {
             Entry(id = "x1", type = EntryType.Word, level = Level.B1, term = "vroupter", en = listOf("to crunt"), explicit = listOf("(vulgar) to squibble")),
             Entry(id = "x2", type = EntryType.Word, level = Level.B1, term = "vrouser", en = listOf("to snorl"), explicit = listOf("to squibble hard"), unlisted = true),
             Entry(id = "x3", type = EntryType.Word, level = Level.B1, term = "vroude", en = listOf("squibbler"), unlisted = true),
+            // « monte », goes up, and the crude « monté »; « bâtard », which has no such neighbour; and « troublé »
+            // beside a crude word that means "trouble".
+            Entry(id = "x4", type = EntryType.Word, level = Level.B1, term = "vrimpe", en = listOf("rise")),
+            Entry(id = "x5", type = EntryType.Word, level = Level.B1, term = "vrimpé", en = listOf("snorbled", "vrumble"), unlisted = true),
+            Entry(id = "x7", type = EntryType.Word, level = Level.B1, term = "vrumblé", en = listOf("murky")),
+            Entry(id = "x6", type = EntryType.Word, level = Level.B1, term = "vrômpe", en = listOf("glorbled"), unlisted = true),
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
         deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
@@ -159,6 +165,18 @@ class BrowseSortTest {
             .filterIsInstance<BrowseItem.Entry>()
             .map { it.browseRow.row.term }
             .filter(keep)
+    }
+
+    @Test
+    fun anUnlistedWordIsNotListedForAnOrdinaryOneWithOtherAccents() = browse {
+        for ((typed, terms) in listOf(
+            "vrimpe" to setOf("vrimpe"), "vrimpé" to setOf("vrimpé", "vrimpe"), "snorbled" to setOf("vrimpé"),
+            "vrumble" to setOf("vrimpé", "vrumblé"), "vrumblé" to setOf("vrumblé"),
+            "vrompe" to setOf("vrômpe"), "vrômpe" to setOf("vrômpe"),
+        )) {
+            query(typed)
+            assertEquals(typed, terms, shownTerms { it.startsWith("vr") }.toSet())
+        }
     }
 
     @Test

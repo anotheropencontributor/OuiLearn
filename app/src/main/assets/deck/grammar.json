@@ -392,7 +392,7 @@
   },
   {
    "term": "quoique",
-   "en": "although, followed by the subjonctif (subjunctive)",
+   "en": "although (followed by the subjonctif, the subjunctive)",
    "forms": [
     "quoiqu'"
    ]
@@ -420,21 +420,21 @@
   },
   {
    "term": "bien que",
-   "en": "although, followed by the subjonctif (subjunctive)",
+   "en": "although (followed by the subjonctif, the subjunctive)",
    "forms": [
     "bien qu'"
    ]
   },
   {
    "term": "pour que",
-   "en": "so that, followed by the subjonctif (subjunctive)",
+   "en": "so that (followed by the subjonctif, the subjunctive)",
    "forms": [
     "pour qu'"
    ]
   },
   {
    "term": "afin que",
-   "en": "so that, followed by the subjonctif (subjunctive)",
+   "en": "so that (followed by the subjonctif, the subjunctive)",
    "forms": [
     "afin qu'"
    ]
@@ -455,7 +455,7 @@
   },
   {
    "term": "avant que",
-   "en": "before, followed by the subjonctif (subjunctive)",
+   "en": "before (followed by the subjonctif, the subjunctive)",
    "forms": [
     "avant qu'"
    ]
@@ -470,21 +470,21 @@
   },
   {
    "term": "sans que",
-   "en": "without, followed by the subjonctif (subjunctive)",
+   "en": "without (followed by the subjonctif, the subjunctive)",
    "forms": [
     "sans qu'"
    ]
   },
   {
    "term": "à moins que",
-   "en": "unless, followed by the subjonctif (subjunctive)",
+   "en": "unless (followed by the subjonctif, the subjunctive)",
    "forms": [
     "à moins qu'"
    ]
   },
   {
    "term": "jusqu'à ce que",
-   "en": "until, followed by the subjonctif (subjunctive)",
+   "en": "until (followed by the subjonctif, the subjunctive)",
    "forms": [
     "jusqu'à ce qu'"
    ]

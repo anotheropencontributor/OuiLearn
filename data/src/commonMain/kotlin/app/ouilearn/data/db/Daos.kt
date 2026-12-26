@@ -252,10 +252,11 @@ private const val UNLISTED = """e.json LIKE '%"unlisted":true%'"""
 const val ASKED = 2
 const val LISTED = 1
 
-/** What [CardDao.fresh] returns: every new card, only the core deck's expressions and idioms, or only the other words. */
+/** What [CardDao.fresh] returns: every new card, only the core deck's expressions and idioms, only the others, or only sentences. */
 const val PART_ALL = 0
 const val PART_PHRASES = 1
 const val PART_WORDS = 2
+const val PART_SENTENCES = 3
 
 /** Where [CardDao.fresh] looks for new cards when it isn't given a topic. */
 const val AMONG_LEVELS = 0
@@ -609,10 +610,11 @@ interface CardDao {
      * with that topic not focused, or a Québec word for a learner in France.
      *
      * [part] keeps only the expressions and idioms of the core deck ([PART_PHRASES]), only the
-     * other words ([PART_WORDS]), or both ([PART_ALL]). Within a level, ranked words come by
-     * frequency and the rest in a fixed shuffled order (a hash of the row number), so the core
-     * deck's « à » phrases don't all come first. With [random], each level is shuffled instead. Either
-     * way the words of the other region come after the learner's own [region]'s and the shared ones.
+     * other words ([PART_WORDS]), only the sentences ([PART_SENTENCES]), or everything ([PART_ALL]).
+     * Within a level, ranked words come by frequency and the rest in a fixed shuffled order (a hash of
+     * the row number), so the core deck's « à » phrases don't all come first. With [random], each level
+     * is shuffled instead. Either way the words of the other region come after the learner's own
+     * [region]'s and the shared ones.
      *
      * A [Direction.Listening] card waits until another direction of its word, with no mark, was
      * started on an earlier day: hearing a word is practice for one already met. A word sorted as Not
@@ -660,6 +662,7 @@ interface CardDao {
                 SELECT 1 FROM cards s WHERE s.entryId = e.id AND s.direction != c.direction
                     AND ((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd) OR (s.lastReview >= :dayStart AND s.lastReview < :dayEnd)))
             AND (:part = $PART_ALL OR (:part = $PART_PHRASES) = (e.deck = 'core'))
+            AND (:part != $PART_SENTENCES OR e.type = 'Sentence')
             AND (:sentences OR e.type != 'Sentence')
         ORDER BY c.priority DESC, e.custom DESC, e.level < :startLevel,
             e.level, NOT EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)),

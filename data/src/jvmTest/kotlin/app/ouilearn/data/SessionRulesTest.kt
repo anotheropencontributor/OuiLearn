@@ -438,6 +438,37 @@ class SessionRulesTest {
         assertEquals("sentences that come back", 2, back())
     }
 
+    /** Sixty words asked for come before the sentences at the same level, and before ordinary words. */
+    @Test
+    fun sentencesGetTheirThirdBesideManyWordsAskedFor() = runBlocking {
+        install("frequency", words("f", Level.A2, 60) + words("e", Level.A1, 60))
+        for (n in 1..60) repo.prioritise("f$n")
+        val nine = settings.copy(newPerDay = 9)
+        val without = fresh(nine)
+        passLesson(20)
+        val new = fresh(nine)
+        assertEquals("flflflfff", new.joinToString("") { it.take(1) })
+        assertEquals("the words are the first of those that came before", without.take(6), new.filter { it.startsWith("f") })
+        assertEquals("the setting is off", without, fresh(nine.copy(lessonCards = false)))
+        for (id in new.filter { it.startsWith("ls-") }) start(id, at = noon)
+        assertTrue("their third came earlier today", fresh(nine).none { it.startsWith("ls-") })
+    }
+
+    /** Listening cards are on, and every word of the list was met, so three cards of each kind may stand before a sentence. */
+    @Test
+    fun sentencesGetTheirThirdBesideManyWordsThatComeBack() = runBlocking {
+        install("frequency", words("f", Level.A2, 80))
+        repo.addListeningCards()
+        for (n in 1..60) repo.prioritise("f$n")
+        for (n in 1..60) start("f$n")
+        passLesson(20)
+        for (order in NewCardOrder.entries) {
+            val new = fresh(settings.copy(newPerDay = 9, listeningCards = true, newCardOrder = order))
+            assertEquals("$order", 9, new.size)
+            assertEquals("$order", 3, new.count { it.startsWith("ls-") })
+        }
+    }
+
     /** The first words of the list are reviewed today, so their other direction waits. The last ones were met out of order. */
     @Test
     fun wordsReviewedTodayDoNotStandForThoseThatComeBack() = runBlocking {

@@ -109,7 +109,7 @@ internal class SessionBuilder(
             places = otherPlaces, turns = turns(otherPlaces), spare = easierWords.read, busy = busy, met = met.ids,
         )
         val waiting = if (otherPlaces == 0) emptyList() else reader.read(topic)
-        val sentences = sentences(waiting, otherPlaces, ofDay = introduced - easierWords.before + otherPlaces)
+        val sentences = sentences(reader, waiting, otherPlaces, ofDay = introduced - easierWords.before + otherPlaces)
 
         val wordPlaces = otherPlaces - sentences.now.size
         val turns = turns(wordPlaces)
@@ -179,14 +179,19 @@ internal class SessionBuilder(
      *
      * [ofDay] is the day's number of new cards without the easier words.
      */
-    private suspend fun sentences(waiting: List<CardEntity>, places: Int, ofDay: Int): Sentences {
-        if (topic != null) return Sentences()
-        val ids = waiting.filter { it.priority > 0 }.map { it.entryId }.chunked(QUERY_CHUNK).flatMapTo(HashSet()) { db.entries().sentencesAmong(it) }
-        if (ids.isEmpty()) return Sentences()
-        val queued = waiting.filter { it.entryId in ids }
+    private suspend fun sentences(reader: NewCardReader, waiting: List<CardEntity>, places: Int, ofDay: Int): Sentences {
+        if (topic != null || !scope.sentences) return Sentences()
+        val asked = waiting.filter { it.priority > 0 }
+        val ids = asked.map { it.entryId }.chunked(QUERY_CHUNK).flatMapTo(HashSet()) { db.entries().sentencesAmong(it) }
+        // Words asked for stand before the sentences of their level and of harder ones. With a day's worth of
+        // them, the read may have stopped before the sentences, which are of most use soon after their lesson.
+        val mayHide = asked.size >= places
+        if (ids.isEmpty() && !mayHide) return Sentences()
         val left = sentenceShare(ofDay, today, directions.size) - db.cards().introducedSentencesSince(dayStart, dayEnd)
         val now = left.coerceIn(0, places)
-        return Sentences(queued.take(now), queued.drop(now), ids)
+        val read = asked.filter { it.entryId in ids }
+        val queued = if (mayHide && read.size < now) (reader.sentences() + read).distinctBy { it.entryId } else read
+        return Sentences(queued.take(now), queued.drop(now), queued.ids())
     }
 
     /**

@@ -24,6 +24,7 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.PART_ALL
 import app.ouilearn.data.db.PART_PHRASES
+import app.ouilearn.data.db.PART_SENTENCES
 import app.ouilearn.data.db.PART_WORDS
 
 /**
@@ -48,6 +49,9 @@ internal class NewCardReader(
     private val directions = scope.directions
     private val random = settings.newCardOrder == NewCardOrder.Random
 
+    /** A word can have a new card in every direction studied, and one that is busy in all but one. */
+    private val limit = maxOf(directions.size, 2).let { each -> (places + spare) * each + busy.size * (each - 1) }
+
     /**
      * The new cards of [topic], or of everything the learner studies for null. In random order each level is
      * shuffled as a whole. Otherwise the frequency words and the expressions and idioms are read apart, each
@@ -65,9 +69,6 @@ internal class NewCardReader(
      * it is asked again for the kinds that are missing. Those not yet in come after, in the same order.
      */
     private suspend fun part(part: Int, topic: String?): List<CardEntity> {
-        // A word can have a new card in every direction studied, and one that is busy in all but one.
-        val each = maxOf(directions.size, 2)
-        val limit = (places + spare) * each + busy.size * (each - 1)
         suspend fun fresh(sentences: Boolean, among: List<String> = directions) =
             db.cards().fresh(scope, dayStart, dayEnd, limit, random, part, topic, among, sentences)
         val rows = fresh(scope.sentences)
@@ -93,6 +94,10 @@ internal class NewCardReader(
         val met = if (metShort) fresh(sentences = false, directions - first.toSet()) else emptyList()
         return (rows + words + unmet.orEmpty() + unmetWords + met).filter { it.entryId !in busy }.distinctBy { it.entryId }
     }
+
+    /** The first sentences that wait, whatever stands before them in [read]. */
+    suspend fun sentences(): List<CardEntity> =
+        db.cards().fresh(scope, dayStart, dayEnd, limit, random, PART_SENTENCES).filter { it.entryId !in busy }.distinctBy { it.entryId }
 
     private suspend fun holdSentences(cards: List<CardEntity>): Boolean =
         cards.map { it.entryId }.chunked(QUERY_CHUNK).any { db.entries().sentencesAmong(it).isNotEmpty() }

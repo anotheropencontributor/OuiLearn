@@ -21,6 +21,7 @@ import app.ouilearn.data.db.EasyWord
 import app.ouilearn.data.db.LevelCount
 import app.ouilearn.data.db.LevelProgress
 import app.ouilearn.data.db.PART_PHRASES
+import app.ouilearn.data.db.PART_SENTENCES
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -107,6 +108,8 @@ suspend fun CardDao.fresh(
     // A word's other directions come after its first, and the core deck is small.
     if (scope.staggered && Direction.Recognition.name !in directions) return read(AMONG_MET)
     if (part == PART_PHRASES) return read(AMONG_HAND_WRITTEN)
+    // A sentence only comes once it was asked for, and those cards are looked at whatever the levels.
+    if (part == PART_SENTENCES) return read(AMONG_LEVELS)
     val levels = scope.levelsInTurn
     // Every card of a topic is read at once, whatever its level.
     if (topic == null) for (count in 1..minOf(2, levels.size - 1)) read(AMONG_LEVELS, levels.take(count)).let { if (it.size >= limit) return it }

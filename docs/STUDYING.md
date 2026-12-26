@@ -120,6 +120,8 @@ Sentences take at most a third of the day's new cards (`SessionBuilder.SENTENCE_
 
 Queued sentences sort ahead of ordinary words in `CardDao.fresh`, whose result is limited. When the cards asked for may have filled it, `NewCardReader` reads the words again without sentences and puts the ones not yet in after the first rows. It counts the words not met yet, and those that come back, in that second result too. A query full of one kind is asked once more for the other, and waiting sentences would hide that.
 
+Words asked for come before the sentences of their level and of harder ones, so a long list can fill that query before the first sentence. Sentences help most soon after their lesson, so `SessionBuilder` then reads them on their own (`PART_SENTENCES`). They get their third however long the list is, and the rest of the day's new cards still go to the words asked for before ordinary ones.
+
 `AnswerChecker.checkSentence` checks a typed sentence word for word and ignores punctuation. It reads « 19h30 » and « 19:30 » as « 19 h 30 », and « 1000 » or « 1,000 » as « 1 000 ». The entry's `synonyms`, the lesson's other accepted translations and the other forms from `tools/sentence_*.tsv`, count in full. A typo makes the answer close, but only when its figures are the card's: « 9 h 30 » for « 8 h 30 » is wrong. The answer underlines the typed words that differ (`SentenceDiff`).
 
 ## Listening cards

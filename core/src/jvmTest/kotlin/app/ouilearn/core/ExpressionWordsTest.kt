@@ -87,6 +87,13 @@ class ExpressionWordsTest {
         assertFalse("ça caille" in using("caille", "nom"))
     }
 
+    /** « un coup monté » isn't the crude « monté », and no other expression may lead to a card that no list shows. */
+    @Test
+    fun noExpressionLeadsToAnUnlistedWord() {
+        assertEquals(listOf("coup", "monter"), of("un coup monté"))
+        for (e in listed) assertEquals(emptyList(), words.of(e.id).filter { byId[it.id]?.unlisted == true }.map { it.term }, e.term)
+    }
+
     /** A note in brackets says what follows a construction, not what it is made of. */
     @Test
     fun theNotationOfACardIsNotRead() {

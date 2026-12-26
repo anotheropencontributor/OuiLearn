@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 17,
  "categories": [
   {
    "id": "calques",
@@ -2274,7 +2274,7 @@
    "level": "C1",
    "title": "Après qu'il est parti: après que and the indicative",
    "summary": "Après que takes the indicative; avant que takes the subjunctive.",
-   "explanation": "« Après que » is followed by the indicative, because what it introduces has happened: « après qu'il est parti ». « Avant que » takes the subjunctive: « avant qu'il parte ». Many speakers use the subjunctive after « après que » too, but grammars still count it as a mistake. When both verbs have the same subject, use « après » with a past infinitive instead: « après avoir mangé, il est sorti ». In the same way, use « avant de » + infinitive: « ferme la fenêtre avant de partir ».",
+   "explanation": "« Après que » is followed by the indicative, because what it introduces has happened: « après qu'il est parti ». « Avant que » takes the subjunctive: « avant qu'il parte ». Many speakers use the subjunctive after « après que » too, but most grammars still count it as a mistake. When both verbs have the same subject, use « après » with a past infinitive instead: « après avoir mangé, il est sorti ». In the same way, use « avant de » + infinitive: « ferme la fenêtre avant de partir ».",
    "examples": [
     {
      "wrong": "Après qu'il soit parti, on a rangé.",

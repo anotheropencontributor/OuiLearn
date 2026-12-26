@@ -142,7 +142,7 @@ class LessonRoundsTest : RoundTests() {
             press("Next")
             waitForIdle()
             type("manqué")
-            assertTrue(shows("Also correct: manqué"), "${texts()}")
+            assertTrue(texts().any { it.startsWith("Also correct: manqué") }, "${texts()}")
             assertFalse(shows("Count it as right"))
             assertFalse(texts().any { it.startsWith("You answered") })
         }

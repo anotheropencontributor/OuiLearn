@@ -122,7 +122,7 @@ LESSONS = [
                         ("Il est revenu me voir.", "He came back to see me."),
                         ("Nous sommes retournés à Venise.", "We went back to Venice."),
                     ]),
-            section("Taking something out, up, or in", "Avec un complément : avoir",
+            section("Taking something out, up, or in", "Sortir, monter ou rentrer quelque chose",
                     "« Sortir », « monter », « descendre », and « rentrer » take « avoir » when you do them to something: « je suis sorti », but "
                     "« j'ai sorti le chien ». The participle then doesn't agree with the subject: « elle a monté les valises ».",
                     [
@@ -787,8 +787,8 @@ LESSONS = [
                 "« Ne quittez pas » is the fixed phrase for 'hold on'. « Ne partez pas » is 'don't leave', and « ne restez pas » is 'don't stay'."),
             gap("C'est de la ___ de qui ?", "Who's calling?", ["part", "parole", "place"], "part",
                 "« C'est de la part de qui ? » asks who is calling."),
-            gap("Pouvez-vous lui dire de me ___ ?", "Could you ask him to call me back?", ["rappeler", "réappeler", "appeler encore"], "rappeler",
-                "'To call back' is « rappeler ». « Appeler encore » is only 'to phone again', and « réappeler » isn't used for a phone call."),
+            gap("Pouvez-vous lui dire de me ___ ?", "Could you ask him to call me back?", ["rappeler", "répondre", "retourner"], "rappeler",
+                "'To call back' is « rappeler ». « Répondre » is 'to answer', and « retourner » is 'to go back' or 'to turn over'."),
             reply("Vous voulez laisser un message ?", "Would you like to leave a message?",
                   ["Oui, dites-lui que Marc a appelé.", "Oui, allô.", "Non, je suis Marc."], "Oui, dites-lui que Marc a appelé.",
                   "Yes, tell him Marc called.", "You leave a message by saying what to pass on."),
@@ -993,7 +993,7 @@ LESSONS = [
                     ]),
             section("Your working day", "Sa journée de travail",
                     "« Le télétravail » is working from home. « Être à temps plein » is full-time, « à temps partiel » part-time. « Le boulot » "
-                    "is the casual word for work, and « un job » a small or student job in France. In Québec, « une job » is any job, in casual speech.",
+                    "is the casual word for work, and « un job » is often a small or student job in France. In Québec, « une job » is any job, in casual speech.",
                     [
                         ("Elle travaille à temps partiel.", "She works part-time."),
                         ("Je fais du télétravail deux jours par semaine.", "I work from home two days a week."),

@@ -509,7 +509,7 @@ LESSONS = [
                 "The set phrase is in the present: « si je ne me trompe pas ». « Trompais » is the imparfait, and « trompé » can't stand alone."),
             gap("Le film n'était pas ___ : je me suis ennuyé.", "The film wasn't great: I was bored.", ["terrible", "terriblement", "horrible"], "terrible",
                 "« Pas terrible » is not very good. « Pas horrible » would say it wasn't that bad, and « terriblement » is an adverb.",
-                accept=["génial", "super", "fameux", "top"]),
+                accept=["génial", "super", "fameux", "top", "formidable", "extraordinaire"]),
             reply("Dis-moi gentiment : tu trouves mon idée bonne ?", "Tell me gently: do you think my idea is good?",
                   ["Elle n'est pas mal, mais on pourrait l'améliorer.", "Elle est nulle.", "Franchement, c'est n'importe quoi."], "Elle n'est pas mal, mais on pourrait l'améliorer.",
                   "It's not bad, but we could improve it.", "« Pas mal, mais » praises first and then suggests. « Nulle » (rubbish) and « n'importe quoi » (nonsense) are blunt."),
@@ -640,7 +640,7 @@ LESSONS = [
                 "« T'as » is short for « tu as ». « T'es » is « tu es », and « a » goes with « il » or « elle »."),
             gap("Je dois aller ___ demain matin.", "I have to go to work tomorrow morning.", ["bosser", "boulot", "travail"], "bosser",
                 "After « aller » you need a verb: « bosser », casual for 'to work'. « Boulot » and « travail » are nouns, and would need « au ».",
-                accept=["travailler", "au travail", "au boulot"]),
+                accept=["travailler", "au travail", "au boulot", "au taf"]),
             reply("Tu viens ce soir ?", "Are you coming tonight?",
                   ["Ouais, carrément !", "Ce serait avec grand plaisir, Monsieur.", "Je vous en prie."], "Ouais, carrément !",
                   "Yeah, definitely!", "A friend says « tu », so a casual answer fits. « Avec grand plaisir, Monsieur » is far too formal here, and « je vous en "
@@ -772,7 +772,8 @@ LESSONS = [
                 "The passé simple of « lire » is « lut ». « Lisa » treats it as an -er verb, and « lisait » is the imparfait, 'was reading'."),
             gap("Ils ___ heureux et eurent beaucoup d'enfants.", "They lived happily and had many children.", ["vécurent", "vivèrent", "vivaient"], "vécurent",
                 "The passé simple of « vivre » is irregular: « ils vécurent ». This is how fairy tales end. « Vivèrent » doesn't exist, and "
-                "« vivaient » is the imparfait."),
+                "« vivaient » is the imparfait.",
+                accept=["furent"]),
             gap("Napoléon ___ en 1769.", "Napoleon was born in 1769. (literary)", ["naquit", "naissa", "naquis"], "naquit",
                 "« Naître » is irregular: « il naquit ». « Naquis » goes with « je » or « tu », and « naissa » doesn't exist."),
             reply("« Il vint, il vit, il vainquit. » C'est quel temps ?", "'He came, he saw, he conquered.' Which tense is it?",
@@ -904,7 +905,7 @@ LESSONS = [
         [
             gap("On va boire un verre, ça te ___ ?", "We're going for a drink, are you up for it?", ["dit", "plaît", "fait"], "dit",
                 "« Ça te dit ? » asks if you feel like it. « Ça te plaît ? » asks if you like something you've already seen or tried.",
-                accept=["tente", "dirait"]),
+                accept=["tente", "dirait", "branche"]),
             gap("Ce visage me dit quelque ___.", "That face rings a bell.", ["chose", "fois", "part"], "chose",
                 "« Ça me dit quelque chose » means it seems familiar. « Quelque part » is somewhere."),
             gap("Le rap, ce n'est pas ma tasse de ___.", "Rap isn't my cup of tea.", ["thé", "café", "lait"], "thé",
@@ -1184,7 +1185,7 @@ LESSONS = [
             gap("Vous trouverez ___ mon curriculum vitæ.", "Please find my curriculum vitae attached.", ["ci-joint", "joint ici", "en attaché"], "ci-joint",
                 "« Ci-joint » is the set word for something attached. Here, before the noun, it can stay the same whatever the "
                 "noun. « En attaché » copies the English, and « joint ici » isn't used.",
-                accept=["ci-inclus", "en pièce jointe"]),
+                accept=["ci-inclus", "en pièce jointe", "en annexe"]),
             gap("Je me tiens à votre ___ pour un entretien.", "I would be happy to attend an interview.", ["disposition", "disponibilité", "attente"], "disposition",
                 "« Se tenir à la disposition de quelqu'un » is the set phrase. « Disponibilité » is the time you have free, and « attente » "
                 "is waiting."),

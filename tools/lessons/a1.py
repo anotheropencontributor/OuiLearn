@@ -577,7 +577,8 @@ _LESSONS = [
                     "Être (to be): je suis, tu es, il est, nous sommes, vous êtes, ils sont. "
                     "Avoir (to have): j'ai, tu as, il a, nous avons, vous avez, ils ont. "
                     "Aller (to go): je vais, tu vas, il va, nous allons, vous allez, ils vont. "
-                    "Faire (to do, to make): je fais, tu fais, il fait, nous faisons, vous faites, ils font.",
+                    "Faire (to do, to make): je fais, tu fais, il fait, nous faisons, vous faites, ils font. "
+                    "« Elle » and « on » take the same form as « il »: « on va ».",
                     [
                         ("Vous êtes en vacances ?", "Are you on holiday?"),
                         ("Tu as un stylo ?", "Do you have a pen?"),
@@ -631,7 +632,7 @@ _LESSONS = [
             gap("Je ne vais ___ sortir ce soir.", "I'm not going to go out tonight.", ["pas", "rien", "non"], "pas",
                 "The negative goes around « aller »: je ne vais pas sortir."),
             gap("Il ___ pleuvoir cet après-midi.", "It's going to rain this afternoon.", ["va", "fait", "vient"], "va",
-                "« Aller » + infinitive says what is about to happen. « Il fait » goes with an adjective, and « il vient de pleuvoir », with « de », means it has just rained."),
+                "« Aller » + infinitive says what is going to happen. « Il fait » goes with an adjective, and « il vient de pleuvoir », with « de », means it has just rained."),
             reply("Qu'est-ce que tu vas faire demain ?", "What are you going to do tomorrow?",
                   ["Je vais voir mes parents.", "J'ai vu mes parents.", "Je vois mes parents hier."], "Je vais voir mes parents.",
                   "I'm going to see my parents.", "The question is about tomorrow, so you use the future."),
@@ -1042,8 +1043,8 @@ LESSONS = extend(_LESSONS, {
                   "To take away, please.", "The server asks where you'll have it: « sur place » is 'here', and « à emporter » is 'to take away'."),
             gap("Je peux ___ un verre d'eau ?", "Can I have a glass of water?", ["avoir", "être", "faire"], "avoir",
                 "« Je peux avoir… ? » is 'can I have…?'. « Être » is 'to be', and « faire » is 'to do' or 'to make'."),
-            build("Un autre café, s'il vous plaît.", "Another coffee, please.", extra=["encore"],
-                  why="« Un autre » is 'another'. « Encore » would go first, without « autre »: « encore un café »."),
+            build("Un autre café, s'il vous plaît.", "Another coffee, please.", extra=["une"],
+                  why="« Café » is masculine, so 'another' is « un autre ». « Une autre » goes with a feminine word: « une autre bière »."),
         ],
     ),
     "a1-likes": (

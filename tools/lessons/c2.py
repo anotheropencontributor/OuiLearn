@@ -8,7 +8,7 @@ LESSONS = [
         "These phrases belong to careful writing and formal speech: essays, editorials, speeches. In conversation most of them sound stiff. "
         "« Force est de constater que » says the facts leave no choice, and « il n'en demeure pas moins que » keeps your point "
         "after a concession. Watch the verb that follows the others. « Quand bien même » (even if) takes the conditional, unlike « "
-        "même si ». « Si tant est que » (if indeed) and « pour peu que » (if at all) take the subjunctive.",
+        "même si ». « Si tant est que » (if indeed) and « pour peu que » (if … at all) take the subjunctive.",
         "constater demeurer #force-est-de-constater #n-en-demeure-pas-moins #si-tant-est-que #quand-bien-meme #toujours-est-il #tant-s-en-faut",
         [
             ("Force est de constater que la réforme n'a pas atteint ses objectifs.", "One has to admit that the reform hasn't met its goals."),
@@ -252,7 +252,8 @@ LESSONS = [
             gap("« Il nous a quittés » pour dire « il est mort », c'est ___.", "Which figure of speech says 'he has left us' for 'he died'?",
                 ["un euphémisme", "une hyperbole", "un oxymore"], "un euphémisme", "It softens a hard fact, so it's a euphemism."),
             gap("« Je suis mort de fatigue », c'est ___.", "Which figure of speech is 'I'm dead tired'?", ["une hyperbole", "une litote", "un euphémisme"], "une hyperbole",
-                "It exaggerates: you're very tired, not dead."),
+                "It exaggerates: you're very tired, not dead.",
+                accept=["une exagération"]),
             gap("« Ce n'est pas mauvais » pour dire « c'est très bon », c'est ___.", "Which figure of speech says 'it's not bad' for 'it's very good'?",
                 ["une litote", "une hyperbole", "un oxymore"], "une litote", "Saying less to mean more is litotes."),
             gap("« Un silence ___ » est un oxymore.", "'A deafening silence' is an oxymoron.", ["assourdissant", "pesant", "total"], "assourdissant",
@@ -393,7 +394,8 @@ LESSONS = [
                 "« Perpétrer » is to commit a crime; « perpétuer » is to keep something alive.",
                 accept=["commis"]),
             gap("Il a exprimé son désaccord, ___ sa colère.", "He expressed his disagreement, and even his anger.", ["voire", "voire même", "même voire"], "voire",
-                "« Voire » already means 'and even'. Usage guides advise against adding « même » in careful writing."),
+                "« Voire » already means 'and even'. Usage guides advise against adding « même » in careful writing.",
+                accept=["et même"]),
             reply("Pourquoi tu as barré « à l'avance » dans ma phrase ?", "Why did you cross out 'à l'avance' in my sentence?",
                   ["Parce que « prévoir » veut déjà dire « voir avant ».", "Parce que « prévoir » ne s'écrit pas comme ça.", "Parce qu'il faut dire « en avance »."],
                   "Parce que « prévoir » veut déjà dire « voir avant ».", "Because 'prévoir' already means 'to see ahead'.",

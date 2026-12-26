@@ -236,8 +236,11 @@ internal class DamagedDatabase(private val pages: Pages) {
         }
         if (keys == null) dropRepeated(table, others)
         // SQLite also moves rows to the page beside theirs, and they keep their numbers. Only a restore gives those to others,
-        // and then also a row that stands where it belongs can be from before it. Its number can be what shows that.
-        val isRenumbered = keys != null && (others + unnamed).any { keys.isAnothers(it) || it.id in ids && keys.of(it) !in there || isAnother(table.read(it)!!, it.id) }
+        // and then also a row that stands where it belongs can be from before it. Its number can be what shows that. A card the
+        // learner made shows nothing: once it is deleted, the next one gets its number.
+        val isRenumbered = keys != null && (others + unnamed).any {
+            !Tables.isOwn(keys.of(it)) && (keys.isAnothers(it) || it.id in ids && keys.of(it) !in there || isAnother(table.read(it)!!, it.id))
+        }
         for (row in unnamed) table.read(row)?.let { yield(Found(row, it, numberOf(row, isRenumbered), isOther = isRenumbered)) }
         for (row in others) if (isFirst(row)) table.read(row)?.let { yield(Found(row, it, numberOf(row, isRenumbered), isOther = true)) }
     }

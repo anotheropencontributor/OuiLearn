@@ -17,6 +17,8 @@ import androidx.sqlite.execSQL
 import app.ouilearn.core.notes.LearnerNotes
 import app.ouilearn.core.notes.NoteMerge
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.DeckInstaller
+import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
@@ -466,19 +468,31 @@ class DamagedDatabaseTest {
 
     /** Marks have no answers to show them. Rows that grow move to the page beside theirs, and without a restore they keep their numbers. */
     @Test
-    fun marksAreKeptWithoutTheIndexOfTheKeys() = runBlocking<Unit> {
+    fun marksAreKeptWithoutTheIndexOfTheKeys() = assertMarksKept { listOf(rootOf(KEYS, it)) }
+
+    /** A card the learner makes gets the number of the last one, once that is deleted. No restore was needed for that. */
+    @Test
+    fun marksAreKeptWhereCardsOfTheLearnersOwnWereReplaced() = assertMarksKept(change = { db ->
+        val own = db.entries().allIds().filter(Tables::isOwn)
+        db.cards().deleteFor(own)
+        db.cards().insertIfMissing(own.flatMap { DeckInstaller.newCards("${DeckRepository.CUSTOM_PREFIX}new-$it") })
+    }) { indexPages(KEYS, it).dropLast(1) }
+
+    /** Marks words, makes the [change], and then loses the pages [gone] while all those of the cards are from before. */
+    private fun assertMarksKept(change: suspend (OuiDatabase) -> Unit = {}, gone: (File) -> List<Int>) = runBlocking<Unit> {
         val file = copy()
         val db = fileDatabase(file)
         val at = learner.start + DAYS * 86_400_000L
-        val marked = db.cards().all().filter { it.state == CardState.New && it.flag == Flag.None }.filterIndexed { n, _ -> n % 3 == 0 }.map {
+        val marked = db.cards().all().filter { it.state == CardState.New && it.flag == Flag.None && !Tables.isOwn(it.entryId) }.filterIndexed { n, _ -> n % 3 == 0 }.map {
             it.copy(state = CardState.Review, stability = 180.0, difficulty = 2.0, due = at + 180 * 86_400_000L, lastReview = at, flag = Flag.Mastered)
         }
         marked.chunked(500).forEach { db.cards().upsertAll(it) }
+        change(db)
         db.finishLog()
         db.close()
         val damaged = file.readBytes()
         assertTrue(damaged.takeFrom(whole.readBytes(), Truth(file.path).leaves.getValue("cards")) > 5)
-        damaged.page(rootOf(KEYS)) { 0 }
+        for (page in gone(file)) damaged.page(page) { 0 }
         file.writeBytes(damaged)
         val cards = rescuedCards(file) { assertTrue(it.latestLost) }
         assertEquals(emptyList<CardEntity>(), marked.filter { cards[it.entryId to it.direction]?.state != CardState.Review })

@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Spellcheck
+import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -195,6 +196,7 @@ fun LinkChips(links: List<AppLink>, onOpen: (AppLink) -> Unit) {
                             LinkKind.Topic -> Icons.Outlined.Category
                             LinkKind.Grammar -> Icons.Outlined.Spellcheck
                             LinkKind.Family -> Icons.Outlined.FormatQuote
+                            LinkKind.Word, LinkKind.GrammarWord -> Icons.Outlined.Style
                             else -> Icons.Outlined.Translate
                         },
                         contentDescription = null,

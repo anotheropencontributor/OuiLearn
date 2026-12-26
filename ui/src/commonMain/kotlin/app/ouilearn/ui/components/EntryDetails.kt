@@ -45,6 +45,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -90,10 +91,15 @@ import org.jetbrains.compose.resources.stringResource
 
 /** The word as large as it fits, with what reads it aloud and its tags. Where it [titlesPage], a screen reader can go to it as a heading. */
 @Composable
-fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false, titlesPage: Boolean = false) {
-    val term = entry.headwordFor(settings)
+fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false, titlesPage: Boolean = false) =
+    Headword(entry.headwordFor(settings), settings, onSpeak, modifier, if (entry.type == EntryType.Sentence) SentenceStyle else HeadwordStyle, titlesPage) {
+        EntryTags(entry, settings, centered = true, own = own)
+    }
+
+/** The same for a [term] without a card, with its own [tags]. */
+@Composable
+fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, base: TextStyle = HeadwordStyle, titlesPage: Boolean = false, tags: @Composable () -> Unit) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        val base = if (entry.type == EntryType.Sentence) SentenceStyle else HeadwordStyle
         val full = base.copy(
             fontFamily = LocalCardFont.current,
             fontSize = base.fontSize * settings.cardTextScale,
@@ -141,7 +147,7 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
                 }
             }
         }
-        EntryTags(entry, settings, centered = true, own = own)
+        tags()
     }
 }
 

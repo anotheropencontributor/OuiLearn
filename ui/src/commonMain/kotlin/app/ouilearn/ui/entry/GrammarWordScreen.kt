@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -24,7 +23,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -42,8 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -61,6 +58,7 @@ import app.ouilearn.ui.LeaveLinksButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
@@ -81,7 +79,6 @@ import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
-import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.grammar_word_open_card
 import app.ouilearn.ui.res.grammar_word_tag
@@ -90,7 +87,6 @@ import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.report_title_word
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.res.word_grammar
-import app.ouilearn.ui.theme.LocalCardFont
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -250,24 +246,14 @@ fun GrammarWordScreen(
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        fr(word.term),
-                        style = MaterialTheme.typography.displaySmall.copy(fontFamily = LocalCardFont.current),
-                        modifier = Modifier.weight(1f).semantics { heading() },
-                    )
-                    Tip(stringResource(Res.string.action_listen)) {
-                        IconButton(onClick = { vm.speak(word.term) }) {
-                            Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
-                        }
+                val colors = MaterialTheme.colorScheme
+                Headword(word.term, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), titlesPage = true) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Tag(stringResource(Res.string.grammar_word_tag), colors.secondaryContainer, colors.onSecondaryContainer)
+                        Tag(word.level.name, colors.surfaceContainerHighest, colors.onSurfaceVariant)
                     }
                 }
-                val colors = MaterialTheme.colorScheme
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Tag(word.level.name, colors.primaryContainer, colors.onPrimaryContainer)
-                    Tag(stringResource(Res.string.grammar_word_tag), colors.secondaryContainer, colors.onSecondaryContainer)
-                }
-                if (word.gloss.isNotBlank()) Text(en(word.gloss), style = MaterialTheme.typography.titleMedium)
+                if (word.gloss.isNotBlank()) Text(en(word.gloss), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
                 // A note is English with French in it, so it is spaced as French is.
                 word.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) }
                 val own = state.ownCardId

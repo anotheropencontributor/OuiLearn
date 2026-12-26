@@ -350,4 +350,10 @@ GLOSSARY_CARDS = {
         "le bien": "lx-bien-noun",
         "défiance": "lx-defiance-noun",
     },
+    "ardoise-du-cafe": {
+        "petit déjeuner": "breakfast",
+    },
+    "train-en-retard": {
+        "horaires": "tp-horaires",
+    },
 }

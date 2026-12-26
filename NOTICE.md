@@ -187,7 +187,7 @@ The Flatpak also brings, built from source by `desktop/packaging/flatpak`:
   - *Bisclavret*, after Marie de France, Lais (1170).
   - *L'Oiseau bleu*, after Madame d'Aulnoy, Les Contes des fées (1697).
   - *Ourson*, after Comtesse de Ségur, Nouveaux Contes de fées (1857).
-- Everyday texts written for OuiLearn (CC BY-SA 4.0, with their English translations): *Un mot sur le frigo*, *Petites annonces*, *Un texto de Montréal*, *Une carte postale de Bretagne*, *À la cabane à sucre*, *Un courriel au propriétaire*, *Faut-il interdire les voitures en centre-ville ?*, *Le 1er juillet, jour du déménagement*.
+- Everyday texts written for OuiLearn (CC BY-SA 4.0, with their English translations): *Un mot sur le frigo*, *Petites annonces*, *Un texto de Montréal*, *Une carte postale de Bretagne*, *À la cabane à sucre*, *Un courriel au propriétaire*, *Faut-il interdire les voitures en centre-ville ?*, *Le 1er juillet, jour du déménagement*, *Le menu du Café de la Gare*, *Pour venir chez nous*, *La semaine au centre sportif*, *Hugo est malade*, *Le train de 17 h 52*, *Un appartement à visiter*, *Le chandail trop petit*, *Une lettre de candidature*, *L'affiche du local à poubelles*, *Une semaine sans cellulaire*.
 
 ## Test-only tools
 

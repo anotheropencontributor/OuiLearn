@@ -47,6 +47,8 @@ import androidx.compose.ui.input.pointer.PointerKeyboardModifiers
 import androidx.compose.ui.input.pointer.isCtrlPressed
 import androidx.compose.ui.input.pointer.isMetaPressed
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -61,6 +63,7 @@ import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.isTraySupported
 import androidx.compose.ui.window.rememberWindowState
 import app.ouilearn.data.FileKeyValueStore
+import app.ouilearn.data.KeyValueStore
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.Launch
@@ -73,6 +76,9 @@ import app.ouilearn.ui.components.Shortcut
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.platform.AutoBackupResult
 import app.ouilearn.ui.platform.autoBackupResult
+import app.ouilearn.ui.platform.deviceInDarkTheme
+import app.ouilearn.ui.theme.colorScheme
+import app.ouilearn.ui.theme.isDark
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
 import app.ouilearn.ui.res.action_cancel
@@ -103,7 +109,6 @@ import app.ouilearn.ui.res.desktop_zoom
 import app.ouilearn.ui.res.sidebar_search
 import java.awt.AWTEvent
 import java.awt.Desktop
-import java.awt.Dimension
 import java.awt.Frame
 import java.awt.GraphicsEnvironment
 import java.awt.KeyboardFocusManager
@@ -164,7 +169,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     var raise by remember { mutableStateOf(0) }
     var title by remember { mutableStateOf("OuiLearn") }
     val setTitle = remember { { page: String -> title = page } }
-    val place = remember { WindowPlace.read(app.prefs).fitted(screens()) }
+    val place = remember { openingPlace(app.prefs) }
     val state = rememberPlace(place)
     val scope = rememberCoroutineScope()
 
@@ -252,6 +257,12 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         }
     }
 
+    // Java's menus take their colours as they are made, so these come before the window.
+    val settings by app.container.settingsState.collectAsState()
+    val systemDark = deviceInDarkTheme()
+    val colours = remember(settings, systemDark) { (settings ?: Settings()).let { colorScheme(it, isDark(it, systemDark), dynamic = null) } }
+    if (!mac) remember(colours) { MenuLook.apply(colours, LinuxScale.rest) }
+
     // The menus and the tray's menu change language with the screens.
     InterfaceLanguage(app.languages.shown) {
         if (trayOn) {
@@ -277,7 +288,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             title = title,
         ) {
             WindowIcon()
-            LaunchedEffect(Unit) { window.minimumSize = Dimension(WindowPlace.MIN_WIDTH, WindowPlace.MIN_HEIGHT) }
+            LaunchedEffect(Unit) { window.minimumSize = WindowPlace.smallest(screens(), LinuxScale.rest) }
             LaunchedEffect(visible, raise) {
                 if (!visible) return@LaunchedEffect
                 window.toFront()
@@ -288,6 +299,9 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 if (linux) window.extendedState = window.extendedState and Frame.ICONIFIED.inv()
                 state.placement = was
                 hidden = null
+            }
+            if (!mac) {
+                LaunchedEffect(colours) { window.jMenuBar?.let(SwingUtilities::updateComponentTreeUI) }
             }
             // The mouse's back button goes back, as in a browser.
             DisposableEffect(window) {
@@ -357,14 +371,24 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 onQuit = ::quit,
             )
             CompositionLocalProvider(LocalWindowTitle provides setTitle) {
-                Box(Modifier.fillMaxSize().scrollZoom(::textSize)) {
-                    Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges) {
-                        if (asksToClose) CloseQuestion(onClose = ::exitApplication, onCancel = { asksToClose = false })
+                AtFullScale {
+                    Box(Modifier.fillMaxSize().scrollZoom(::textSize)) {
+                        Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges) {
+                            if (asksToClose) CloseQuestion(onClose = ::exitApplication, onCancel = { asksToClose = false })
+                        }
                     }
                 }
             }
         }
     }
+}
+
+/** Draws [content] as big as the desktop asks for, where Java alone draws it smaller ([LinuxScale]). */
+@Composable
+private fun AtFullScale(content: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    val rest = LinuxScale.rest
+    if (rest == 1f) content() else CompositionLocalProvider(LocalDensity provides Density(density.density * rest, density.fontScale), content = content)
 }
 
 /** Asks before the app closes with something on a page that isn't saved, as the page itself does before it is left. */
@@ -557,15 +581,15 @@ fun ApplicationScope.FullDiskWindow(start: DesktopStart, onOpened: (DesktopApp) 
             delay(500)
         }
     }
-    val state = rememberPlace(remember { WindowPlace.read(prefs).fitted(screens()) })
+    val state = rememberPlace(remember { openingPlace(prefs) })
     Window(onCloseRequest = ::exitApplication, state = state, title = "OuiLearn") {
         WindowIcon()
-        LaunchedEffect(Unit) { window.minimumSize = Dimension(WindowPlace.MIN_WIDTH, WindowPlace.MIN_HEIGHT) }
+        LaunchedEffect(Unit) { window.minimumSize = WindowPlace.smallest(screens(), LinuxScale.rest) }
         LaunchedEffect(raise) {
             state.isMinimized = false
             window.toFront()
         }
-        FullDiskPage(start, onOpened)
+        AtFullScale { FullDiskPage(start, onOpened) }
     }
 }
 
@@ -597,16 +621,18 @@ fun FullDiskPage(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
 fun ApplicationScope.AlreadyOpenWindow() {
     Window(
         onCloseRequest = ::exitApplication,
-        state = rememberWindowState(size = DpSize(460.dp, 200.dp), position = WindowPosition(Alignment.Center)),
+        state = rememberWindowState(size = DpSize(460.dp, 200.dp) * LinuxScale.rest, position = WindowPosition(Alignment.Center)),
         title = "OuiLearn",
         resizable = false,
     ) {
         WindowIcon()
-        MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
-            Surface(Modifier.fillMaxSize()) {
-                Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                    Text(stringResource(if (mac) Res.string.desktop_already_open_mac else Res.string.desktop_already_open), style = MaterialTheme.typography.bodyLarge)
-                    Button(onClick = ::exitApplication) { Text(stringResource(Res.string.action_close)) }
+        AtFullScale {
+            MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+                Surface(Modifier.fillMaxSize()) {
+                    Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                        Text(stringResource(if (mac) Res.string.desktop_already_open_mac else Res.string.desktop_already_open), style = MaterialTheme.typography.bodyLarge)
+                        Button(onClick = ::exitApplication) { Text(stringResource(Res.string.action_close)) }
+                    }
                 }
             }
         }
@@ -734,10 +760,17 @@ private fun savePlace(app: DesktopApp, state: WindowState) {
 
 private fun Dp.dps() = value.roundToInt()
 
-/** The screens there are, the main one first. */
+/** Where the window opens: where it was, on the screens there are now. */
+private fun openingPlace(prefs: KeyValueStore) = WindowPlace.read(prefs, LinuxScale.rest).fitted(screens(), LinuxScale.rest)
+
+/** The screens there are, the main one first, each without its taskbar or its Dock. */
 private fun screens(): List<Rectangle> = try {
     val all = GraphicsEnvironment.getLocalGraphicsEnvironment()
-    all.screenDevices.sortedBy { it != all.defaultScreenDevice }.map { it.defaultConfiguration.bounds }
+    all.screenDevices.sortedBy { it != all.defaultScreenDevice }.map { screen ->
+        val whole = screen.defaultConfiguration.bounds
+        val bars = Toolkit.getDefaultToolkit().getScreenInsets(screen.defaultConfiguration)
+        Rectangle(whole.x + bars.left, whole.y + bars.top, whole.width - bars.left - bars.right, whole.height - bars.top - bars.bottom)
+    }
 } catch (_: Exception) {
     emptyList()
 }

@@ -188,7 +188,11 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
         // A device folded while the note is being written has no room for it here, and it goes on as a page.
         var writing by remember { mutableStateOf(false) }
         val wasWriting = remember(place) { writing }
-        LaunchedEffect(place) { if (place == NotePlace.OwnPage && wasWriting) open.beside?.let { goOnAsPage(it, open, nav, write = true) } }
+        LaunchedEffect(place) {
+            val note = open.beside?.takeIf { wasWriting } ?: return@LaunchedEffect
+            // Beside the page and under it, the note has a field of its own, so the cursor goes along.
+            if (place == NotePlace.OwnPage) goOnAsPage(note, open, nav, write = true) else note.wantsFocus = true
+        }
         var part by remember { mutableFloatStateOf(HALF) }
         // The page and the note share what the keyboard leaves, so that both can still be read.
         val keyboard = if (shown && place == NotePlace.Below) WindowInsets.ime.asPaddingValues().calculateBottomPadding() else 0.dp

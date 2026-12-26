@@ -37,11 +37,17 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.routine.Course
+import app.ouilearn.core.routine.CourseWeek
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.Settings
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -108,6 +114,44 @@ class ResizedWindowTest {
         waitUntil("the note on its page", 30_000) { onAllNodes(hasSetTextAction() and hasText("je m’appelle") and isFocused()).fetchSemanticsNodes().isNotEmpty() }
         onNode(isFocused() and hasSetTextAction()).performTextInput(" Anne")
         waitUntil("the note saved", 30_000) { runBlocking { app.container.deck.notes.observeFree().first() }.singleOrNull()?.text?.length == "je m’appelle Anne".length }
+    }
+
+    /** Beside the page and over its lower half the note has a field of its own, and the cursor goes from one to the other. */
+    @Test
+    fun aNoteBeingWrittenKeepsItsCursorOnATabletThatIsTurned() = window { _, resize ->
+        resize(1280, 800)
+        click("Learn")
+        click("Introduce yourself")
+        click("Note")
+        waitFor("New note")
+        onNode(isFocused() and hasSetTextAction()).performTextInput("je m’appelle")
+        for ((width, height) in listOf(800 to 1280, 1280 to 800)) {
+            resize(width, height)
+            waitUntil("the cursor at $width", 30_000) { onAllNodes(hasSetTextAction() and hasText("je m’appelle") and isFocused()).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
+    @Test
+    fun aNameBeingTypedStaysWhenAPhoneIsTurned() = window({ it.copy(savedRoutines = listOf(Routine(name = "Mornings", items = listOf(RoutineItem(RoutineKind.LeOuLa, 5))))) }) { app, resize ->
+        val week = CourseWeek(1, items = listOf(RoutineItem(RoutineKind.LeOuLa, 5)))
+        runBlocking { app.container.courses.keep(Course(name = "Class", weeks = listOf(week, week.copy(number = 2)))) }
+        fun turnWhileTyping(name: String) {
+            onNode(hasSetTextAction() and isFocused()).performTextReplacement(name)
+            for ((width, height) in listOf(915 to 412, 412 to 915)) {
+                resize(width, height)
+                assertEquals(name, onNode(hasSetTextAction()).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text, "at $width")
+            }
+            click("Save")
+        }
+        resize(412, 915)
+        listOf("Settings", "Routine", "Change", "More for Mornings", "Rename").forEach { click(it) }
+        turnWhileTyping("Evenings")
+        waitFor("Evenings")
+        listOf("More for Class", "Rename").forEach { click(it) }
+        turnWhileTyping("French class")
+        listOf("French class", "More options", "Rename").forEach { click(it) }
+        turnWhileTyping("My class")
+        waitFor("My class")
     }
 
     @Test

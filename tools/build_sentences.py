@@ -72,7 +72,11 @@ PHRASE_REGISTER = {"ls-b1-quebec-on-va-magasiner-samedi": None, "ls-b1-quebec-bo
                    "ls-b2-work-money-idioms-ce-mois-ci-on-doit-se": "familier",
                    "ls-c1-news-idioms-on-l-accuse-d-avoir-retourne": "familier",
                    "ls-c1-number-idioms-on-se-voit-tous-les-trente": "familier",
-                   "ls-c1-news-idioms-le-maire-a-voulu-remettre-les": "familier"}
+                   "ls-c1-news-idioms-le-maire-a-voulu-remettre-les": "familier",
+                   "ls-b1-coup-c-est-dur-mais-je-tiens": "familier",
+                   "ls-b2-sound-native-le-golf-ce-n-est-pas": "familier",
+                   "ls-b2-body-idioms-j-ai-pris-mon-courage-a": "familier",
+                   "ls-c1-number-idioms-je-n-ai-fait-ni-une": "familier"}
 
 
 def slug(text):

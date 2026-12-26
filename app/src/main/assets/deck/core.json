@@ -2295,10 +2295,6 @@
     {
      "term": "craquer pour qqn",
      "register": "familier"
-    },
-    {
-     "term": "avoir le coup de foudre",
-     "note": "Love at first sight."
     }
    ],
    "notes": "Tomber en amour is everyday Québec French; in France it sounds like a calque from English.",
@@ -3072,8 +3068,9 @@
      "term": "en faire toute une histoire"
     },
     {
-     "term": "en faire un fromage",
-     "register": "familier"
+     "term": "en faire tout un fromage",
+     "register": "familier",
+     "card": "en-faire-tout-un-fromage"
     },
     {
      "term": "en faire un drame"
@@ -3083,7 +3080,8 @@
     }
    ],
    "uses": [
-    "reassure"
+    "reassure",
+    "reproach"
    ],
    "tags": [
     "food idioms",
@@ -3871,7 +3869,8 @@
    ],
    "tags": [
     "weather and colour idioms",
-    "talking and lies"
+    "talking and lies",
+    "work and money"
    ]
   },
   {
@@ -4406,6 +4405,7 @@
      "register": "familier"
     }
    ],
+   "notes": "For people or things that come in large numbers, everyone says it: « Les touristes arrivent en masse. »",
    "tags": [
     "adverb phrases"
    ]
@@ -8032,17 +8032,13 @@
      "register": "familier"
     },
     {
-     "term": "toutes mes condoléances",
-     "register": "soutenu",
-     "note": "Only for a death."
-    },
-    {
      "term": "c'est plate",
      "register": "familier",
      "region": "qc",
      "card": "c-est-plate"
     }
    ],
+   "notes": "For a death, the set phrase is « toutes mes condoléances ».",
    "uses": [
     "sympathy"
    ],
@@ -9965,7 +9961,7 @@
      "en": "Would you like a coffee? (polite, or to several people)"
     }
    ],
-   "notes": "Use vous with strangers, older people and at work until someone suggests tu (on peut se tutoyer ?). People in Québec switch to tu much sooner than in France.",
+   "notes": "Use vous with strangers and older people, and at work, until someone suggests tu (on peut se tutoyer ?). People in Québec switch to tu much sooner than in France.",
    "uses": [
     "politeness"
    ],
@@ -11953,7 +11949,7 @@
      "region": "qc"
     }
    ],
-   "notes": "In Québec it can also be a warm \"of course!\": « Ben voyons, ça me fait plaisir ! »",
+   "notes": "In Québec it can also be a warm \"of course!\": « Ben voyons, ça me fait plaisir ! » In France it is usually ironic: \"yeah, right!\"",
    "tags": [
     "reactions"
    ],
@@ -12182,7 +12178,7 @@
    "examples": [
     {
      "fr": "Avec ce coup de froid, j'ai attrapé un rhume.",
-     "en": "I caught a cold with this cold snap."
+     "en": "I caught a cold in this cold snap."
     }
    ],
    "tags": [
@@ -12355,7 +12351,7 @@
    "examples": [
     {
      "fr": "Coup de théâtre : le favori a perdu au premier tour.",
-     "en": "Dramatic turn: the favourite lost in the first round."
+     "en": "In a dramatic turn of events, the favourite lost in the first round."
     }
    ],
    "tags": [
@@ -12492,7 +12488,7 @@
    "examples": [
     {
      "fr": "Le nouveau directeur a donné un grand coup de balai.",
-     "en": "The new director made a big clear-out."
+     "en": "The new director had a big clear-out of staff."
     }
    ],
    "tags": [
@@ -12829,6 +12825,7 @@
    "en": [
     "to hold out, to cope"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "C'est dur, mais elle tient le coup.",
@@ -12951,6 +12948,7 @@
    "en": [
     "to get up to all sorts of mischief"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Enfant, il a fait les quatre cents coups.",
@@ -13408,6 +13406,7 @@
    "en": [
     "blind as a bat"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Sans lunettes, je suis myope comme une taupe.",
@@ -13428,6 +13427,7 @@
    "en": [
     "stubborn as a mule"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Inutile d'insister, il est têtu comme une mule.",
@@ -13688,7 +13688,7 @@
    "examples": [
     {
      "fr": "Dans cette affaire, c'est encore le client qui est le dindon de la farce.",
-     "en": "In this business, it's the customer who gets fooled again."
+     "en": "Once again, it's the customer who gets taken for a fool in all this."
     }
    ],
    "tags": [
@@ -13802,6 +13802,7 @@
    "en": [
     "a raging fever"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Le petit a une fièvre de cheval.",
@@ -13825,7 +13826,7 @@
    "examples": [
     {
      "fr": "Il est arrivé comme un chien dans un jeu de quilles.",
-     "en": "He turned up most unwelcome."
+     "en": "He turned up at the worst possible moment."
     }
    ],
    "tags": [
@@ -13859,6 +13860,9 @@
    "tags": [
     "animal idioms",
     "body idioms",
+    "feelings"
+   ],
+   "uses": [
     "feelings"
    ]
   },
@@ -14018,6 +14022,7 @@
    "en": [
     "it's not my cup of tea"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Le jazz, ce n'est pas vraiment ma tasse de thé.",
@@ -14062,6 +14067,7 @@
    "en": [
     "to make life a bit easier (with extra money)"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Ce petit boulot met du beurre dans les épinards.",
@@ -14112,6 +14118,7 @@
    "en": [
     "to fall in love easily"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Il tombe amoureux tous les mois, il a un cœur d'artichaut.",
@@ -14145,6 +14152,7 @@
     "feelings"
    ],
    "uses": [
+    "reassure",
     "reproach"
    ]
   },
@@ -14257,6 +14265,7 @@
    "en": [
     "to draw a blank, to fail"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "La police a cherché partout, mais a fait chou blanc.",
@@ -15128,7 +15137,7 @@
    "examples": [
     {
      "fr": "Arrête de broyer du noir, sortons un peu.",
-     "en": "Stop being down in the dumps, let's go out."
+     "en": "Stop moping, let's go out for a bit."
     }
    ],
    "tags": [
@@ -15264,7 +15273,7 @@
    "examples": [
     {
      "fr": "Dans cette histoire, personne n'est blanc comme neige.",
-     "en": "In this story, no one is squeaky clean."
+     "en": "No one is squeaky clean in this whole affair."
     }
    ],
    "tags": [
@@ -15345,6 +15354,13 @@
      "en": "For the wedding, he was dressed to the nines."
     }
    ],
+   "synonyms": [
+    {
+     "term": "être sur son trente-six",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
    "tags": [
     "clothes idioms",
     "number idioms",
@@ -15361,8 +15377,8 @@
    ],
    "examples": [
     {
-     "fr": "En allant à la poste, j'ai fait d'une pierre deux coups.",
-     "en": "Going to the post office, I killed two birds with one stone."
+     "fr": "Je suis passé à la pharmacie en allant à la poste : j'ai fait d'une pierre deux coups.",
+     "en": "I stopped at the chemist's on the way to the post office, and killed two birds with one stone."
     }
    ],
    "tags": [
@@ -21822,7 +21838,7 @@
      "en": "The meal was fine, but no more than that."
     }
    ],
-   "notes": "Always after a mild compliment, to say it was no better than that.",
+   "notes": "Often said after a mild compliment, to mean it was no better than that. It can also mean and that is all: « Je vais le saluer, sans plus. »",
    "uses": [
     "opinion"
    ],
@@ -23413,6 +23429,7 @@
    "en": [
     "to pluck up one's courage"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Elle a pris son courage à deux mains et l'a appelé.",
@@ -24017,6 +24034,7 @@
     "to lead (someone) up the garden path",
     "to string (someone) along"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Il nous a menés en bateau pendant des mois.",
@@ -24525,6 +24543,7 @@
     "not to think twice",
     "without a moment's hesitation"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Elle n'a fait ni une ni deux et a sauté dans le premier train.",
@@ -24643,6 +24662,7 @@
     "ages ago",
     "it's been ages"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Il y a belle lurette que je ne l'ai pas vu.",
@@ -25447,6 +25467,9 @@
    "tags": [
     "body idioms",
     "work and money"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -26142,8 +26165,8 @@
    "register": "familier",
    "examples": [
     {
-     "fr": "Lui, ranger sa chambre ? Ce n'est pas demain la veille !",
-     "en": "Him, tidy his room? That's not going to happen any time soon!"
+     "fr": "Une augmentation ? Ce n'est pas demain la veille !",
+     "en": "A pay rise? That's not going to happen any time soon!"
     }
    ],
    "tags": [
@@ -26300,6 +26323,7 @@
     "to be easily fooled",
     "to believe anything"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Il croit tout ce qu'on lui dit : il prend des vessies pour des lanternes.",
@@ -30182,9 +30206,47 @@
     {
      "term": "pas question de + infinitif / que + subjonctif",
      "register": "familier"
+    },
+    {
+     "term": "il est hors de question de + infinitif / que + subjonctif",
+     "card": "hors-de-question"
     }
    ],
-   "notes": "A firm refusal. Hors de question ! says the same on its own.",
+   "notes": "A firm refusal. « Pas question ! » says the same on its own.",
+   "uses": [
+    "disagree"
+   ],
+   "tags": [
+    "no and only"
+   ]
+  },
+  {
+   "id": "hors-de-question",
+   "type": "construction",
+   "level": "B2",
+   "term": "il est hors de question de + infinitif / que + subjonctif",
+   "en": [
+    "it's out of the question to",
+    "there's no way"
+   ],
+   "pos": "loc. impersonnelle",
+   "examples": [
+    {
+     "fr": "Il est hors de question de payer deux fois.",
+     "en": "Paying twice is out of the question."
+    },
+    {
+     "fr": "Il est hors de question que tu conduises dans cet état.",
+     "en": "There's no way you're driving in that state."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "il n'est pas question de + infinitif / que + subjonctif",
+     "card": "pas-question-de"
+    }
+   ],
+   "notes": "A firm refusal, like « il n'est pas question de ». « Hors de question ! » says the same on its own.",
    "uses": [
     "disagree"
    ],
@@ -32297,6 +32359,465 @@
    "notes": "In a story in the past, the future becomes the conditionnel. The verb stays in the third person singular.",
    "tags": [
     "comparing"
+   ]
+  },
+  {
+   "id": "on-y-va",
+   "type": "expression",
+   "level": "A1",
+   "term": "on y va !",
+   "en": [
+    "let's go!"
+   ],
+   "examples": [
+    {
+     "fr": "Tu es prêt ? Allez, on y va !",
+     "en": "Are you ready? Come on, let's go!"
+    }
+   ],
+   "notes": "As a question, « on y va ? » means shall we go?",
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "bonne-nuit",
+   "type": "expression",
+   "level": "A1",
+   "term": "bonne nuit",
+   "en": [
+    "good night (at bedtime)"
+   ],
+   "examples": [
+    {
+     "fr": "Je vais me coucher. Bonne nuit !",
+     "en": "I'm off to bed. Good night!"
+    }
+   ],
+   "notes": "Only said before sleep. When you leave someone in the evening, say « bonsoir » or « bonne soirée ».",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings"
+   ]
+  },
+  {
+   "id": "ca-suffit",
+   "type": "expression",
+   "level": "A2",
+   "term": "ça suffit !",
+   "en": [
+    "that's enough!"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ça suffit, les enfants, on se calme !",
+     "en": "That's enough, kids, calm down!"
+    }
+   ],
+   "uses": [
+    "reproach"
+   ],
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "etre-en-colere",
+   "type": "expression",
+   "level": "A2",
+   "term": "être en colère (contre qqn)",
+   "en": [
+    "to be angry (with someone)"
+   ],
+   "examples": [
+    {
+     "fr": "Ma mère est en colère contre moi : j'ai cassé un verre.",
+     "en": "My mum is angry with me: I broke a glass."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être fâché (contre qqn)"
+    }
+   ],
+   "notes": "« Se mettre en colère » means to get angry.",
+   "uses": [
+    "feelings"
+   ],
+   "tags": [
+    "feelings",
+    "love and quarrels"
+   ]
+  },
+  {
+   "id": "tomber-malade",
+   "type": "expression",
+   "level": "A2",
+   "term": "tomber malade",
+   "en": [
+    "to fall ill"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est tombée malade pendant les vacances.",
+     "en": "She fell ill during the holidays."
+    }
+   ],
+   "tags": [
+    "health and sleep"
+   ]
+  },
+  {
+   "id": "faire-plaisir",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire plaisir (à qqn)",
+   "en": [
+    "to please (someone), to make (someone) happy"
+   ],
+   "examples": [
+    {
+     "fr": "Ton message m'a vraiment fait plaisir.",
+     "en": "Your message made me really happy."
+    }
+   ],
+   "notes": "« Ça me fait plaisir ! » can also answer a « merci ».",
+   "uses": [
+    "thank"
+   ],
+   "tags": [
+    "feelings"
+   ]
+  },
+  {
+   "id": "changer-d-avis",
+   "type": "expression",
+   "level": "B1",
+   "term": "changer d'avis",
+   "en": [
+    "to change one's mind"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai changé d'avis : je viens avec vous.",
+     "en": "I've changed my mind: I'm coming with you."
+    }
+   ],
+   "notes": "No article or possessive before « avis ».",
+   "tags": [
+    "daily life"
+   ]
+  },
+  {
+   "id": "faire-partie-de",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire partie de",
+   "en": [
+    "to be part of, to belong to"
+   ],
+   "examples": [
+    {
+     "fr": "Elle fait partie de notre équipe depuis un an.",
+     "en": "She's been part of our team for a year."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ]
+  },
+  {
+   "id": "faire-confiance",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire confiance (à qqn)",
+   "en": [
+    "to trust (someone)"
+   ],
+   "examples": [
+    {
+     "fr": "Fais-moi confiance, tout ira bien.",
+     "en": "Trust me, everything will be fine."
+    }
+   ],
+   "notes": "The person comes after « à »: « je fais confiance à ma sœur », « je lui fais confiance ».",
+   "uses": [
+    "reassure"
+   ],
+   "tags": [
+    "feelings",
+    "love and quarrels"
+   ]
+  },
+  {
+   "id": "tomber-en-panne",
+   "type": "expression",
+   "level": "B1",
+   "term": "tomber en panne",
+   "en": [
+    "to break down"
+   ],
+   "examples": [
+    {
+     "fr": "La voiture est tombée en panne sur l'autoroute.",
+     "en": "The car broke down on the motorway."
+    }
+   ],
+   "notes": "« Tomber en panne d'essence » means to run out of petrol.",
+   "uses": [
+    "difficulty"
+   ],
+   "tags": [
+    "daily life"
+   ]
+  },
+  {
+   "id": "de-bonne-humeur",
+   "type": "expression",
+   "level": "B1",
+   "term": "être de bonne humeur / être de mauvaise humeur",
+   "en": [
+    "to be in a good mood / to be in a bad mood"
+   ],
+   "examples": [
+    {
+     "fr": "Ne lui parle pas avant son café, il est de mauvaise humeur.",
+     "en": "Don't talk to him before he's had his coffee, he's in a bad mood."
+    }
+   ],
+   "uses": [
+    "feelings"
+   ],
+   "tags": [
+    "feelings"
+   ]
+  },
+  {
+   "id": "meme-longueur-d-onde",
+   "type": "expression",
+   "level": "B2",
+   "term": "être sur la même longueur d'onde",
+   "en": [
+    "to be on the same wavelength"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "On travaille bien ensemble, on est sur la même longueur d'onde.",
+     "en": "We work well together, we're on the same wavelength."
+    }
+   ],
+   "tags": [
+    "talking and lies"
+   ]
+  },
+  {
+   "id": "s-en-mordre-les-doigts",
+   "type": "expression",
+   "level": "B2",
+   "term": "s'en mordre les doigts",
+   "en": [
+    "to regret it bitterly"
+   ],
+   "examples": [
+    {
+     "fr": "Il a vendu sa maison trop vite, et il s'en mord les doigts.",
+     "en": "He sold his house too soon, and now he's kicking himself."
+    }
+   ],
+   "variants": [
+    {
+     "term": "s'en mordre les pouces",
+     "region": "qc"
+    }
+   ],
+   "tags": [
+    "body idioms",
+    "feelings"
+   ]
+  },
+  {
+   "id": "a-cote-de-la-plaque",
+   "type": "expression",
+   "level": "B2",
+   "term": "être à côté de la plaque",
+   "en": [
+    "to be wide of the mark, to have got it all wrong"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Sa réponse est à côté de la plaque.",
+     "en": "His answer is wide of the mark."
+    }
+   ],
+   "uses": [
+    "disagree"
+   ],
+   "tags": [
+    "object idioms"
+   ]
+  },
+  {
+   "id": "se-calmer-le-pompon",
+   "type": "expression",
+   "level": "B2",
+   "term": "se calmer le pompon",
+   "en": [
+    "to calm down, to chill out"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Calme-toi le pompon, il reste une heure.",
+     "en": "Chill out, there's an hour to go.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "se calmer",
+     "register": "courant",
+     "card": "lx-calmer-verb"
+    }
+   ],
+   "region": "qc",
+   "uses": [
+    "reassure"
+   ],
+   "tags": [
+    "clothes idioms",
+    "feelings"
+   ]
+  },
+  {
+   "id": "d-habitude",
+   "type": "expression",
+   "level": "A2",
+   "term": "d'habitude",
+   "en": [
+    "usually"
+   ],
+   "examples": [
+    {
+     "fr": "D'habitude, je me lève à sept heures.",
+     "en": "I usually get up at seven."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "habituellement",
+     "card": "lx-habituellement-adv"
+    }
+   ],
+   "notes": "« Comme d'habitude » means as usual.",
+   "tags": [
+    "time phrases",
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "de-temps-en-temps",
+   "type": "expression",
+   "level": "A2",
+   "term": "de temps en temps",
+   "en": [
+    "from time to time, now and then"
+   ],
+   "examples": [
+    {
+     "fr": "On se voit de temps en temps, pour un café.",
+     "en": "We see each other now and then, for a coffee."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "de temps à autre"
+    }
+   ],
+   "tags": [
+    "time phrases",
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "tout-le-temps",
+   "type": "expression",
+   "level": "A2",
+   "term": "tout le temps",
+   "en": [
+    "all the time"
+   ],
+   "examples": [
+    {
+     "fr": "Mon petit frère pose tout le temps des questions.",
+     "en": "My little brother asks questions all the time."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "sans arrêt",
+     "card": "sans-arret"
+    }
+   ],
+   "tags": [
+    "time phrases",
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "sans-arret",
+   "type": "expression",
+   "level": "A2",
+   "term": "sans arrêt",
+   "en": [
+    "non-stop, constantly"
+   ],
+   "examples": [
+    {
+     "fr": "Il pleut sans arrêt depuis ce matin.",
+     "en": "It's been raining non-stop since this morning."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tout le temps",
+     "card": "tout-le-temps"
+    },
+    {
+     "term": "sans cesse"
+    }
+   ],
+   "tags": [
+    "time phrases",
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "en-general",
+   "type": "expression",
+   "level": "A2",
+   "term": "en général",
+   "en": [
+    "in general, generally"
+   ],
+   "examples": [
+    {
+     "fr": "En général, les magasins ferment à dix-neuf heures.",
+     "en": "Shops generally close at seven."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "généralement",
+     "card": "lx-generalement-adv"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   }
  ]

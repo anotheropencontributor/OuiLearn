@@ -1037,7 +1037,7 @@ lx-consolider-verb	renforcer	affaiblir
 lx-consommateur-noun		producteur
 lx-conspiration-noun	complot	
 lx-conspirer-verb	comploter	
-lx-constamment-adv	continuellement	
+lx-constamment-adv	continuellement | sans arrêt	
 lx-constante-noun		variable
 lx-constat-noun	observation	
 lx-constatation-noun	observation | constat	
@@ -2364,7 +2364,7 @@ lx-gemissant-adj	plaintif
 lx-gene-adj	embarrassé	
 lx-gener-verb	déranger	
 lx-general-adj		particulier
-lx-generalement-adv	habituellement	
+lx-generalement-adv	habituellement | en général	
 lx-generalise-adj		localisé
 lx-generaliste-noun		spécialiste
 lx-generer-verb	engendrer	
@@ -2474,7 +2474,7 @@ lx-habiller-verb		déshabiller
 lx-habit-noun	vêtement	
 lx-habitant-noun	résident	
 lx-habituel-adj		inhabituel
-lx-habituellement-adv	généralement	
+lx-habituellement-adv	généralement | d'habitude	
 lx-hackeur-noun	hacker	
 lx-haillon-noun	loque	
 lx-haine-noun		amour

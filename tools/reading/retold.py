@@ -35,7 +35,7 @@ RETOLD = [
         ],
         note="Retold in simple A1 French after La Fontaine's fable of 1668, one of the first poems French schoolchildren learn by heart. La Fontaine's own text is in the library too, at B2.",
         glossary=[("corbeau", "crow"), ("renard", "fox"), ("bec", "beak")],
-        lessons=["a1-likes", "a1-ir-re-verbs"],
+        lessons=["a1-adjectives", "a1-ir-re-verbs"],
     ),
     dict(
         id="cigale-fourmi-simple",
@@ -61,8 +61,8 @@ RETOLD = [
              "\"I sang!\" \"You sang? Very well. Now dance!\""),
         ],
         note="Retold in simple A1 French after the fable that opens La Fontaine's first book (1668). He doesn't say who is right, and readers have argued about the ant ever since. His own text is in the library too, at B2.",
-        glossary=[("cigale", "cicada"), ("fourmi", "ant")],
-        lessons=["a1-weather", "a1-days"],
+        glossary=[("cigale", "cicada"), ("fourmi", "ant"), ("danse", "dance (danser)")],
+        lessons=["a1-weather"],
     ),
     dict(
         id="chaperon-rouge-simple",
@@ -199,7 +199,7 @@ RETOLD = [
         ],
         note="Retold in simple A1 French after La Fontaine's fable of 1668. He ends it with people who do the same as the frog, such as townsmen who want to build like great lords and little princes who send out ambassadors.",
         glossary=[("grenouille", "frog"), ("bœuf", "ox"), ("gonfler", "to puff up, to swell"), ("éclater", "to burst")],
-        lessons=["a1-family", "a1-likes"],
+        lessons=["a1-adjectives", "a2-compare"],
     ),
     dict(
         id="lion-rat-simple",
@@ -227,7 +227,7 @@ RETOLD = [
         note="Retold in simple A1 French after La Fontaine's fable of 1668. The line quoted at the end became a proverb, and so did the two that end the original: « Patience et longueur de temps / Font plus que force ni que rage » (patience and time do more than strength or rage).",
         glossary=[("terre", "ground, earth"), ("patte", "paw"), ("filet", "net"), ("crier", "to shout, to roar (animals)"),
                   ("ronger", "to gnaw"), ("corde", "rope")],
-        lessons=["a1-greetings", "a1-days"],
+        lessons=["a1-adjectives"],
     ),
     dict(
         id="rat-ville-champs-simple",
@@ -305,7 +305,7 @@ RETOLD = [
              "The wind blew even harder. At last, it tore up the great oak by its roots, while the little reed straightened back up once the storm had passed."),
         ],
         note="Retold in simple B1 French after the fable that closes La Fontaine's first book (1668). « Je plie, et ne romps pas » is his own line, and it is still quoted today.",
-        glossary=[("chêne", "oak"), ("roseau", "reed"), ("moindre", "slightest, least"), ("plier", "to bend"), ("rompre", "to break, to snap (literary)")],
+        glossary=[("chêne", "oak"), ("roseau", "reed"), ("moindre", "slightest, least"), ("plier", "to bend"), ("rompre", "to break, to snap (literary)"), ("avoir de quoi", "to have good reason to"), ("une fois l'orage passé", "once the storm was over")],
         lessons=["b1-story", "b1-opinion"],
     ),
     dict(
@@ -332,8 +332,8 @@ RETOLD = [
              "The prince had every young woman in the kingdom try on the slipper. It fitted only Cinderella. She married the prince and, in Perrault's tale, she even forgave her two sisters."),
         ],
         note="Retold in simple B1 French after Charles Perrault's 1697 fairy tale, the version with the glass slipper (pantoufle de verre). Perrault's own text says « verre ». In 1841 a furrier in a novel by Balzac argued that the slipper must have been made of « vair », an old word for squirrel fur that sounds the same, and people have debated it ever since.",
-        glossary=[("cendre", "ash"), ("marraine", "godmother"), ("citrouille", "pumpkin"), ("pantoufle", "slipper")],
-        lessons=["b1-story", "b1-feelings"],
+        glossary=[("cendre", "ash"), ("marraine", "godmother"), ("citrouille", "pumpkin"), ("pantoufle", "slipper"), ("travaux", "here: work, jobs (les travaux de la maison: the housework)"), ("a valu", "earned (valoir)")],
+        lessons=["b1-story"],
     ),
 dict(
         id="renard-cigogne-simple",
@@ -386,8 +386,8 @@ dict(
              "The father had been wise: before he died, he had shown them that work is a treasure."),
         ],
         note="Retold in simple A2 French after La Fontaine's fable of 1668, from Aesop. Its last line is still a French saying.",
-        glossary=[("laboureur", "farmer, ploughman"), ("moisson", "harvest"), ("creuser", "to dig"), ("récolte", "crop, harvest")],
-        lessons=["a2-went", "a2-plans"],
+        glossary=[("laboureur", "farmer, ploughman"), ("moisson", "harvest"), ("creuser", "to dig"), ("récolte", "crop, harvest"), ("courage", "here: effort, will to work")],
+        lessons=["a2-weekend", "a2-plans"],
     ),
     dict(
         id="loup-chien-simple",
@@ -413,8 +413,8 @@ dict(
              "And the wolf went back to the forest, thin but free. La Fontaine adds that he is still running."),
         ],
         note="Retold in simple B1 French after La Fontaine's fable of 1668. The story is much older. Phaedrus told it in Latin in the first century, and he is said to have been a slave himself.",
-        glossary=[("maigre", "thin"), ("mendiant", "beggar"), ("pelé", "with the fur rubbed off"), ("collier", "collar")],
-        lessons=["b1-story", "b1-if"],
+        glossary=[("maigre", "thin"), ("mendiant", "beggar"), ("pelé", "with the fur rubbed off"), ("collier", "collar"), ("tant que", "so much that")],
+        lessons=["b1-story"],
     ),
     dict(
         id="fees-simple",
@@ -468,7 +468,7 @@ dict(
         ],
         note="Retold in B2 French after Alphonse Daudet's story from Contes du lundi, set in an Alsace village in 1871, when the region became German after the Franco-Prussian War. In the original Monsieur Hamel also blames his own side: he imagines the Prussians asking how people who can neither speak nor write French can claim to be French.",
         glossary=[("gronder", "to scold"), ("redingote", "frock coat"), ("bouleversé", "deeply shaken"), ("s'embrouiller", "to get muddled"), ("esclave", "slave")],
-        lessons=["b2-regrets", "b2-reported"],
+        lessons=["b1-story", "b2-reported"],
     ),
     dict(
         id="parure-simple",
@@ -495,6 +495,6 @@ dict(
         ],
         note="Retold in B2 French after Guy de Maupassant's 1884 short story. Maupassant's own text is in the library too, at C1. The last line is one of the best-known endings in French literature.",
         glossary=[("parure", "set of jewellery"), ("Mme", "Mrs, short for madame"), ("rivière de diamants", "diamond necklace"), ("emprunter", "to borrow"), ("rembourser", "to pay back"), ("dette", "debt")],
-        lessons=["b2-regrets", "b2-anecdote"],
+        lessons=["b1-story", "b2-anecdote"],
     ),
 ]

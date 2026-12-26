@@ -38,7 +38,7 @@ MORE_ORIGINALS = [
                   ("chandelle", "candle"), ("battre le briquet", "to strike a flint to make fire")],
         note="A children's song from the 18th century, still sung as a lullaby; these are its first two verses. Pierrot is the sad clown of Italian comedy, dressed in white. In 1860 the inventor Édouard-Léon Scott de Martinville recorded a voice singing it on paper, one of the oldest recordings of a human voice known today.",
         edition="Chansons populaires de France, Librairie du Petit Journal, 1865",
-        lessons=["a1-imperative", "a2-invite"],
+        lessons=["a1-imperative"],
         questions=[
             ("Qu'est-ce que l'ami demande à Pierrot ?", "What does the friend ask Pierrot for?",
              ["sa plume", "sa chandelle", "son lit"], "sa plume",
@@ -86,7 +86,7 @@ MORE_ORIGINALS = [
                   ("amitiés", "here: affection between two people"), ("etc", "and so on: sing the refrain again")],
         note="An old French song of unknown date, it was sung in New France by the 18th century, notably by the voyageurs of the fur trade. Ernest Gagnon wrote it down in Québec as people sang it, « Lui ya » for il y a included, and said that everyone there knew it: « On n'est pas Canadien sans cela. » Each verse starts with the last two lines of the one before.",
         edition="Chansons populaires du Canada, Ernest Gagnon, 1880",
-        lessons=["b1-quebec", "b1-feelings"],
+        lessons=["b1-feelings"],
         questions=[
             ("Où est-ce que le rossignol chantait ?", "Where was the nightingale singing?",
              ["sur la plus haute branche", "dans la fontaine", "sous les feuilles d'un chêne"], "sur la plus haute branche",
@@ -201,7 +201,7 @@ MORE_ORIGINALS = [
                   ("déraciner", "to uproot")],
         note="A proud oak pities a reed, and then the wind rises. The reed's answer to the oak is still quoted today. The B1 retelling tells the same fable in simpler French.",
         edition="Fables, Bernardin-Béchet, 1874",
-        lessons=["b2-concession", "c1-passe-simple"],
+        lessons=["b1-if", "c1-passe-simple"],
         questions=[
             ("Que ferait le chêne si le roseau poussait près de lui ?", "What would the oak do if the reed grew near him?",
              ["Il le protégerait de l'orage.", "Il lui donnerait ses feuilles.", "Il lui prendrait son eau."], "Il le protégerait de l'orage.",
@@ -334,7 +334,7 @@ MORE_ORIGINALS = [
                   ("Norvège", "Norway"), ("blond", "here: golden, fair"), ("frisson", "shiver"), ("genévrier", "juniper"), ("ennui", "here: deep sadness")],
         note="Émile Nelligan wrote his poems in Montréal as a teenager. In 1899, aged 19, he was committed to an asylum; he spent the rest of his life in psychiatric hospitals and wrote almost nothing new. His friend Louis Dantin collected the poems in a book dated 1903, which came out in 1904, and Québec schoolchildren still learn this one.",
         edition="Émile Nelligan et son œuvre, Beauchemin, 1903",
-        lessons=["b1-quebec", "b1-feelings"],
+        lessons=["b1-feelings"],
         questions=[
             ("À quoi ressemble la vitre du poète ?", "What does the poet's window look like?",
              ["à un jardin de givre", "à un étang", "à une branche de genévrier"], "à un jardin de givre",
@@ -368,7 +368,7 @@ MORE_ORIGINALS = [
         edition="Poésies inédites, Jules Fick, 1860",
         lessons=["a2-went", "b1-story"],
         questions=[
-            ("Pourquoi la poétesse n'a-t-elle pas pu rapporter les roses ?", "Why couldn't the poet bring the roses?",
+            ("Pourquoi la poète n'a-t-elle pas pu rapporter les roses ?", "Why couldn't the poet bring the roses?",
              ["Les nœuds de ses ceintures ont éclaté.", "Elle les a données à la mer.", "Les roses étaient fanées."],
              "Les nœuds de ses ceintures ont éclaté.",
              "« Les nœuds trop serrés n'ont pu les contenir. / Les nœuds ont éclaté. »"),
@@ -420,12 +420,12 @@ MORE_ORIGINALS = [
                   ("s'enfler", "to swell"), ("à vue d'œil", "visibly, before your eyes"), ("s'élance", "leaps up (s'élancer)"),
                   ("tourbillonne", "whirls (tourbillonner)"), ("tonne", "thunders (tonner)"), ("crescendo", "growing louder (music)"),
                   ("chorus", "chorus, everyone together"), ("proscription", "banishment, outlawing"), ("radotage", "drivel, rambling"),
-                  ("rapport", "here: connection")],
+                  ("rapport", "here: connection"), ("piano", "softly (a musical term)"), ("enveloppe", "wraps round (envelopper)")],
         # Dates of the play, not of Rossini's opera: first night 23 February 1775, second performance on the 26th.
         # The opera's first night in Rome (20 February 1816) also went badly, and it succeeded the next evening.
         note="Doctor Bartholo keeps his young ward Rosine shut up at home so he can marry her; Count Almaviva, who loves her, has come to town. Basile, her music teacher, suggests ruining the Count with gossip, and explains how slander does its work. Beaumarchais knew the subject well: in 1773 and 1774 he had fought a bitter lawsuit, the Goëzman affair, partly through pamphlets. The play flopped on its first night in 1775. Beaumarchais cut it from five acts to four, and three days after that first night it was a hit. Rossini made an opera of it in 1816, and Basile's aria, « La calunnia è un venticello » (slander is a little breeze), follows this speech closely.",
         edition="Le Barbier de Séville, Œuvres complètes, éd. Édouard Fournier, Laplace, 1876",
-        lessons=["c1-irony", "c1-nominal"],
+        lessons=["c1-irony"],
         topics=["culture"],
         questions=[
             ("Que propose d'abord Bartholo pour se défaire du comte ?", "What does Bartholo first suggest to get rid of the Count?",
@@ -525,7 +525,7 @@ MORE_ORIGINALS = [
                   ("bourreau", "executioner"), ("pendre", "to hang")],
         note="Harpagon, a rich old miser, has just found that the box of gold he buried in his garden is gone. Molière played the part himself in 1668 and borrowed the idea from the Roman playwright Plautus; the comedy is in prose, which some audiences of the time found odd. When Harpagon talks to the audience as if they were the suspects, the theatre itself becomes part of the joke. His name is now a common noun: un harpagon is a miser.",
         edition="Œuvres complètes de Molière, éd. Charles Louandre, Charpentier, 1910",
-        lessons=["c1-emphasis", "c1-register"],
+        lessons=["c2-figures", "c2-older-french"],
         questions=[
             ("Qui Harpagon attrape-t-il par le bras ?", "Whose arm does Harpagon grab?",
              ["lui-même", "son fils", "un valet"], "lui-même", "« (À lui-même, se prenant par le bras.) Rends-moi mon argent, coquin… Ah ! c'est moi ! »"),
@@ -565,9 +565,9 @@ MORE_ORIGINALS = [
         glossary=[("l'or", "gold"), ("énigmatique", "mysterious, enigmatic"), ("eh", "well! hey!"), ("se servir de", "to use"), ("parole", "here: word"), ("patrie", "homeland, country"),
                   ("ignore", "don't know (ignorer)"), ("latitude", "latitude"), ("déesse", "goddess"), ("immortel", "immortal"),
                   ("hais", "hate (haïr)"), ("haïssez", "hate (haïr)")],
-        note="The first of Baudelaire's prose poems, a form he helped to invent: poetry without rhyme or verse. The questioner says tu, the stranger answers with vous, keeping his distance to the end. Baudelaire had been convicted in 1857 for « outrage à la morale publique et aux bonnes mœurs » over Les Fleurs du mal, and six of its poems stayed banned in France until 1949. The prose poems came out in 1869, two years after his death.",
+        note="The first of Baudelaire's prose poems, a form he helped to invent: poetry without rhyme or verse. The questioner says tu, the stranger answers with vous, keeping his distance to the end. Baudelaire had been convicted in 1857 for « outrage à la morale publique et aux bonnes mœurs » over Les Fleurs du mal, and six of its poems stayed banned in France until 1949. Most of the prose poems came out in newspapers and reviews during his lifetime, this one in 1862; the book followed in 1869, two years after his death.",
         edition="Petits Poèmes en prose, Michel Lévy frères, 1869",
-        lessons=["b2-reported", "b2-react"],
+        lessons=["c1-register", "a1-likes"],
         questions=[
             ("Qu'aime l'étranger ?", "What does the stranger love?", ["les nuages", "l'or", "sa patrie"], "les nuages",
              "« J'aime les nuages… les nuages qui passent… »"),
@@ -599,7 +599,7 @@ MORE_ORIGINALS = [
                   ("gémit", "moans (gémir)"), ("esclave", "slave"), ("martyrisé", "tormented, martyred")],
         note="Drunkenness here isn't only a matter of alcohol: it is any passion strong enough to carry us away. Baudelaire, who also wrote about hashish and opium in Les Paradis artificiels (1860), is often read as praising escape; others read the poem as a call to live intensely. It is one of the most quoted French prose poems.",
         edition="Petits Poèmes en prose, Michel Lévy frères, 1869",
-        lessons=["c1-emphasis", "c1-nominal"],
+        lessons=["a2-obligation", "a1-imperative"],
         questions=[
             ("Pourquoi faut-il s'enivrer, selon le poème ?", "Why must we get drunk, according to the poem?",
              ["pour ne pas sentir le fardeau du Temps", "pour oublier ses amis", "pour mieux dormir"], "pour ne pas sentir le fardeau du Temps",
@@ -638,7 +638,7 @@ MORE_ORIGINALS = [
                   ("sombré", "sunk (sombrer)"), ("abîme", "abyss")],
         note="Nelligan wrote his poems in Montréal as a teenager. In 1899, at 19, he was committed to an asylum; he spent the rest of his life, more than forty years, in psychiatric hospitals and wrote almost nothing new. His friend Louis Dantin collected the poems in a book dated 1903, which came out in 1904. This sonnet is one of the best-known poems in Québec literature. Its last lines say what the ship stands for.",
         edition="Émile Nelligan et son œuvre, Beauchemin, 1903",
-        lessons=["c1-passe-simple", "b1-quebec"],
+        lessons=["c1-passe-simple"],
         questions=[
             ("Qu'arrive-t-il au vaisseau ?", "What happens to the ship?",
              ["Il frappe un écueil et fait naufrage.", "Il arrive dans un port inconnu.", "Il est vendu pour son or."],
@@ -681,10 +681,10 @@ MORE_ORIGINALS = [
                   ("plancher", "floor"), ("aube", "dawn"), ("messe", "mass"), ("close", "shut (clos)"), ("enfouissait", "buried (enfouir)"),
                   ("bûche", "log"), ("cendres", "ashes"), ("âtre", "hearth"), ("rosaire", "rosary"), ("marchandage", "haggling"),
                   ("entêtement", "stubbornness"), ("poli", "shine, polish"), ("casserole", "saucepan"), ("économe", "thrifty"),
-                  ("lenteur", "slowness"), ("recueillait", "gathered (recueillir)"), ("miette", "crumb"), ("livre", "here: pound (about half a kilo)")],
+                  ("lenteur", "slowness"), ("recueillait", "gathered (recueillir)"), ("miette", "crumb"), ("livre", "here: pound (about half a kilo)"), ("tout le long du jour", "all day long")],
         note="The opening of the first of Flaubert's Trois Contes. Félicité, an uneducated servant in Normandy, gives her love to one person after another and finally to a parrot, Loulou, which she has stuffed when it dies. Flaubert wrote the story partly for George Sand, who had urged him to show more warmth to his characters; she died before it was finished. Twenty years earlier he had been tried, and acquitted, for offending public morals with Madame Bovary. Notice how much a list of furniture tells you about Mme Aubain's lost fortune.",
         edition="Trois Contes, Louis Conard, 1910",
-        lessons=["c1-passe-simple", "c1-nominal"],
+        lessons=["c1-passe-simple", "c1-participles", "b1-childhood"],
         questions=[
             ("Combien Félicité gagnait-elle ?", "How much did Félicité earn?", ["cent francs par an", "5 000 francs par an", "douze livres par jour"],
              "cent francs par an", "« Pour cent francs par an, elle faisait la cuisine et le ménage »"),
@@ -725,7 +725,7 @@ MORE_ORIGINALS = [
                   ("tilleul", "lime blossom (tea)")],
         note="Several publishers turned down the first volume of À la recherche du temps perdu, among them the NRF, where André Gide rejected it; Proust paid Grasset to publish it in 1913, and the NRF later apologised and took the rest. The scene of the madeleine dipped in tea opens the way into the seven volumes of the novel. Une madeleine de Proust is now everyday French for anything that brings back the past at once.",
         edition="Du côté de chez Swann, Gallimard, 1946",
-        lessons=["c1-nominal", "c1-subjunctive"],
+        lessons=["c1-passe-simple", "b1-plus-que-parfait"],
         questions=[
             ("Qu'est-ce que la mère du narrateur lui propose ?", "What does the narrator's mother offer him?",
              ["un peu de thé", "une promenade", "un livre"], "un peu de thé", "« ma mère, voyant que j'avais froid, me proposa de me faire prendre […] un peu de thé »"),
@@ -762,7 +762,7 @@ MORE_ORIGINALS = [
                   ("hâtons-nous", "let us hurry (se hâter)"), ("navigateur", "sailor, navigator"), ("rivage", "shore")],
         note="Chateaubriand wrote this in July 1817 at Montboissier, in the Beauce south of Chartres, after the fall of Napoleon. Henri and Gabrielle are King Henri IV and his mistress Gabrielle d'Estrées. He wanted his memoirs to appear only after his death, hence the title, « from beyond the grave »; they came out in 1848-1850. The thrush that brings back his childhood at Combourg is often called the ancestor of Proust's madeleine, and Proust himself quotes it.",
         edition="Mémoires d'outre-tombe, éd. Edmond Biré, Garnier, 1910",
-        lessons=["c1-passe-simple", "c1-nominal"],
+        lessons=["c1-passe-simple"],
         questions=[
             ("Qu'est-ce qui tire l'auteur de ses réflexions ?", "What draws the author out of his thoughts?",
              ["le chant d'une grive", "un vent froid", "le coucher du soleil"], "le chant d'une grive",

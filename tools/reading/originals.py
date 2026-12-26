@@ -40,7 +40,7 @@ ORIGINALS = [
                   ("aise", "glad (j'en suis fort aise: I'm very glad of it)"), ("à tout venant", "to anyone who came by"), ('moindre', "least, slightest (son moindre défaut: here, the fault she has least)"), ("eh", "well, hey")],
         note="The first fable in La Fontaine's first book, after Aesop. La Fontaine adds no moral, so readers still argue over whose side he is on. Rousseau, in Émile, didn't want children to learn it: they would choose to be the ant, he said, and he called that a horrible lesson. In this edition the dialogue has no quotation marks: the dashes at the ends of lines show where the speaker changes.",
         edition="Fables, Bernardin-Béchet, 1874",
-        lessons=["a1-weather", "b1-childhood"],
+        lessons=["c1-passe-simple", "b1-childhood"],
     ),
     dict(
         id="corbeau-renard",
@@ -142,7 +142,7 @@ ORIGINALS = [
                   ("la nue", "the clouds, the sky (literary)"), ("glaïeul", "gladiolus"), ("faire un somme", "to take a nap"),
                   ("bercer", "to rock (a child)"), ("frissonner", "to shiver, quiver"), ("narine", "nostril"), ('chaudement', 'warmly')],
         edition="Poésies complètes, Vanier, 1895",
-        lessons=["c1-register", "b1-story"],
+        lessons=["c2-figures"],
     ),
     dict(
         id="albatros",
@@ -170,7 +170,7 @@ ORIGINALS = [
                   ("Poëte", "poet (old spelling of poète)"), ("nuée", "cloud (literary)"), ("exilé", "exiled"), ("huée", "jeer, boo")],
         note="Baudelaire added this poem to the second edition of Les Fleurs du mal in 1861, after a court had ordered six poems out of the first. The first three stanzas show a seabird caught by sailors; the last says who is like it.",
         edition="Les Fleurs du mal, Poulet-Malassis et de Broise, 1861",
-        lessons=["c1-passe-simple", "c1-nominal"],
+        lessons=["c2-inversion", "c1-emphasis"],
     ),
     dict(
         id="combray",
@@ -189,7 +189,7 @@ ORIGINALS = [
         glossary=[("Charles-Quint", "Charles V (Holy Roman Emperor, 1500-1558)"), ("de bonne heure", "early"), ("à peine", "barely, hardly"), ("bougie", "candle"),
                   ("souffler", "to blow (out)"), ("ouvrage", "work, book"), ("quatuor", "quartet"), ("rivalité", "rivalry")],
         edition="Du côté de chez Swann, Gallimard, 1946",
-        lessons=["b1-childhood", "c1-passe-simple"],
+        lessons=["b1-childhood", "b1-plus-que-parfait"],
     ),
     dict(
         id="vingt-mille-lieues",
@@ -262,7 +262,7 @@ ORIGINALS = [
                   ("déchéance", "downfall, ruin"), ("atrophie", "atrophy, stunting"), ("asphyxie", "asphyxiation, suffocation"),
                   ("étendu", "broad, wide")],
         edition="Les Misérables, Imprimerie nationale / Ollendorff, 1908",
-        lessons=["b2-debate", "c1-nominal"],
+        lessons=["c1-nominal", "b1-future"],
     ),
     dict(
         id="roseau-pensant",
@@ -316,7 +316,7 @@ ORIGINALS = [
                   ("témoigner", "here: to show, bear witness"), ("pétri(e)", "shaped, steeped in (pétrir: to knead)"),
                   ("invincible", "invincible, unbreakable"), ("allégresse", "cheerfulness, joy")],
         edition="Maria Chapdelaine, J.-A. LeFebvre, Montréal, 1916",
-        lessons=["b1-quebec", "c1-passe-simple"],
+        lessons=["c1-passe-simple", "b1-plus-que-parfait"],
     ),
     dict(
         id="germinal-ouverture",
@@ -344,7 +344,7 @@ ORIGINALS = [
                   ("flanc", "side, flank"), ("tantôt", "now… now, first… then (tantôt… tantôt)"), ("gourde", "here: stiff, numb with cold (old adjective gourd)"),
                   ("lanière", "strap, lash"), ("gîte", "shelter, lodging"), ("vif", "here: keen, sharp (of cold)")],
         edition="Germinal, G. Charpentier, 1885",
-        lessons=["c1-passe-simple", "c1-register"],
+        lessons=["c1-participles"],
     ),
     dict(
         id="lingenu-lecture",
@@ -368,7 +368,7 @@ ORIGINALS = [
             ("« Pourquoi toutes les autres nations se sont-elles donné des origines fabuleuses ? […] Je ne vois avant Thucydide que des romans semblables aux Amadis, et beaucoup moins amusants. Ce sont partout des apparitions, des oracles, des prodiges, des sortilèges, des métamorphoses, des songes expliqués, et qui font la destinée des plus grands empires et des plus petits États : ici des bêtes qui parlent, là des bêtes qu'on adore, des dieux transformés en hommes, et des hommes transformés en dieux. Ah ! s'il nous faut des fables, que ces fables soient du moins l'emblème de la vérité ! J'aime les fables des philosophes, je ris de celles des enfants, et je hais celles des imposteurs. »",
              "\"Why have all the other nations given themselves fabulous origins? […] Before Thucydides I see nothing but romances like the Amadis, and far less entertaining. Everywhere there are apparitions, oracles, wonders, spells, metamorphoses, dreams explained, which decide the fate of the greatest empires and the smallest states: here beasts that speak, there beasts that are worshipped, gods turned into men and men turned into gods. Ah! If we must have fables, let those fables at least be the emblem of truth! I love the fables of philosophers, I laugh at those of children, and I hate those of impostors.\""),
         ],
-        note="Voltaire's philosophical tale of 1767 follows a young man raised among the Hurons in Canada who lands in Brittany in 1689 and is soon thrown into the Bastille. There his cellmate Gordon, an old Jansenist, lends him books, and reading and talk turn him into an Enlightenment thinker who questions injustice and dogma. The first paragraph comes from chapter 10 and the rest from the opening of chapter 11; the Ingénu's remarks on the Chinese annals are left out.",
+        note="Voltaire's philosophical tale of 1767 follows a young man raised among the Hurons in Canada who lands in Brittany in 1689 and is soon thrown into the Bastille. There his cellmate Gordon, an old Jansenist, lends him books, and reading and talk turn him into an Enlightenment thinker who questions injustice and dogma. The first paragraph comes from chapter 10 and the rest from the opening of chapter 11; some of the Ingénu's remarks on China and on old chronicles are left out.",
         glossary=[("agrandit", "enlarges, expands (agrandir)"), ("éclairé", "enlightened"), ("captif", "captive, prisoner"),
                   ("jouissait de", "enjoyed, had the benefit of (jouir de)"), ("auparavant", "beforehand, previously"),
                   ("disposer de", "to have at one's disposal"), ("attristèrent", "saddened (attrister, passé simple)"),
@@ -434,7 +434,7 @@ ORIGINALS = [
             ("16 (1). Le français et l'anglais sont les langues officielles du Canada ; ils ont un statut et des droits et privilèges égaux quant à leur usage dans les institutions du Parlement et du gouvernement du Canada.",
              "16 (1). English and French are the official languages of Canada and have equality of status and equal rights and privileges as to their use in all institutions of the Parliament and government of Canada."),
         ],
-        note="Five sections of the Charter that Canada added to its Constitution in 1982. It was written in French and English, and both versions are equally the law, so the English here is the official wording, not a translation made for OuiLearn.",
+        note="Five sections of the Charter that Canada added to its Constitution in 1982. It was written in French and English, and both versions are equally the law, so the English here is the official wording, not a translation made for OuiLearn. Québec's government opposed the 1982 Constitution and has never signed it, though the Charter applies there too.",
         glossary=[("énoncé", "set out, stated (énoncer)"), ("restreint", "restricted, limited (restreindre)"),
                   ("dans le cadre de", "within the framework of"), ("croyance", "belief"), ("y compris", "including"),
                   ("réunion pacifique", "peaceful assembly"), ("porter atteinte à", "to infringe upon, violate"),
@@ -443,7 +443,7 @@ ORIGINALS = [
                   ('ethnique', 'ethnic'), ('déficiences', 'disabilities (déficience)')],
         edition="Loi constitutionnelle de 1982, partie I, on the Justice Laws Website (laws-lois.justice.gc.ca)",
         licence="canada-federal-law",
-        lessons=["b2-debate", "b2-concession"],
+        lessons=["b2-passive", "c2-legal"],
         topics=["news", "culture"],
     ),
 ]

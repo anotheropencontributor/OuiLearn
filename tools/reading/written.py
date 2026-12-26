@@ -29,7 +29,7 @@ WRITTEN = [
             ("Le chat a faim à six heures. Ses croquettes sont dans le placard, à côté du café.",
              "The cat is hungry at six. His biscuits are in the cupboard, next to the coffee."),
             ("Demain, c'est samedi : on fait les courses ensemble ? Il n'y a plus de lait, plus de pain et plus de fromage !",
-             "Tomorrow is Saturday: shall we go shopping together? There's no milk left, no bread, and no cheese!"),
+             "Tomorrow is Saturday: shall we do the shopping together? There's no milk left, no bread, and no cheese!"),
             ("Bisous,\nInès", "Love,\nInès"),
         ],
         note="Written for OuiLearn. A note left by one flatmate for another in France. Notice « Salut » and « Bisous », the usual way to start and end a message to a friend, and « ne… plus » for things that have run out.",
@@ -39,7 +39,7 @@ WRITTEN = [
         questions=[
             ("Où est la pizza ?", "Where is the pizza?", ["dans le frigo", "dans le placard", "au travail"], "dans le frigo",
              "« Il y a une pizza dans le frigo pour toi. »"),
-            ("Qu'est-ce qu'il n'y a plus ?", "What has run out?", ["du lait, du pain et du fromage", "du café", "des croquettes"],
+            ("Qu'est-ce qu'il faut acheter ?", "What do they need to buy?", ["du lait, du pain et du fromage", "du café", "des croquettes"],
              "du lait, du pain et du fromage", "« Il n'y a plus de lait, plus de pain et plus de fromage ! »"),
         ],
     ),
@@ -460,13 +460,13 @@ WRITTEN = [
         paragraphs=[
             ("Gare de Dijon, vendredi soir", "Dijon station, Friday evening"),
             ("« Votre attention, s'il vous plaît. Le train de 17 h 52 à destination de Lyon est annoncé avec un retard de trente minutes environ. Nous vous prions de nous excuser pour la gêne occasionnée. »",
-             "'Your attention, please. The 5.52 p.m. train to Lyon is running approximately thirty minutes late. We apologise for the inconvenience caused.'"),
+             '"Your attention, please. The 5.52 p.m. train to Lyon is running approximately thirty minutes late. We apologise for the inconvenience caused."'),
             ("Yasmine : Mauvaise nouvelle ! Mon train a une demi-heure de retard.\nPaul : Oh non ! Et ta correspondance à Lyon ?\nYasmine : J'avais seulement vingt minutes pour changer. Je vais la rater, c'est sûr.\n"
              "Paul : Attends, je regarde les horaires… Il y a un autre train pour Grenoble une heure plus tard, à 21 h 14.",
              "Yasmine: Bad news! My train is half an hour late.\nPaul: Oh no! What about your connection in Lyon?\nYasmine: I only had twenty minutes to change. I'm going to miss it, that's for sure.\n"
              "Paul: Wait, I'm looking at the timetable… There's another train to Grenoble an hour later, at 9.14 p.m."),
             ("« Le train à destination de Lyon va entrer en gare, voie 3. Éloignez-vous de la bordure du quai, s'il vous plaît. »",
-             "'The train to Lyon is about to arrive at platform 3. Please stand back from the platform edge.'"),
+             '"The train to Lyon is about to arrive at platform 3. Please stand back from the platform edge."'),
             ("Yasmine : Ça y est, je suis dans le train. Il y a beaucoup de monde, mais j'ai trouvé une place à côté de la fenêtre.\nPaul : Et ton billet ?\n"
              "Yasmine : J'ai demandé au contrôleur. Je peux prendre le train de 21 h 14 avec le même billet.\nPaul : Tu as mangé ?\nYasmine : Un paquet de biscuits. Il n'y avait plus de sandwichs à la gare…",
              "Yasmine: That's it, I'm on the train. It's very crowded, but I found a seat by the window.\nPaul: And your ticket?\n"
@@ -559,11 +559,11 @@ WRITTEN = [
             ("Vendeur : Et puis, ça va ?\nNoémie : Il est parfait ! Et ces mitaines, elles coûtent combien ?\nVendeur : Elles sont à moitié prix : 12 dollars, plus les taxes.\nNoémie : Je les prends aussi. Merci beaucoup !\nVendeur : Bienvenue !",
              "Sales assistant: So, how is it?\nNoémie: It's perfect! And these mittens, how much are they?\nSales assistant: They're half price: 12 dollars, plus tax.\nNoémie: I'll take them too. Thank you very much!\nSales assistant: You're welcome!"),
             ("Dans l'autobus, Noémie écrit à son chum : « J'adore mon chandail. Il est bleu, maintenant. »",
-             "On the bus, Noémie writes to her boyfriend: 'I love my sweater. It's blue now.'"),
+             'On the bus, Noémie writes to her boyfriend: "I love my sweater. It\'s blue now."'),
         ],
         note="Written for OuiLearn. A shop in Québec just after Christmas. When nothing is wrong with an item, a shop there doesn't have to take it back, so people read the sign first. Prices are shown without tax, which is added at the till. Notice the Québec words: « chandail » for a sweater, « chum » for a boyfriend, « mitaines » for mittens, and « bienvenue » in answer to « merci », common in speech, though style guides prefer « de rien » or « je vous en prie ».",
         glossary=[("remboursements", "refunds"), ("facture", "receipt, bill"), ("en solde", "in the sale"), ("remboursés", "refunded (rembourser)"), ("caisse", "till, checkout"),
-                  ("chandail", "sweater (Québec)"), ("chum", "boyfriend (Québec, informal)"), ("au-dessus", "above, up"), ("ne me va pas", "doesn't suit me (aller à)"), ("il me reste", "I have (some) left"), ("cabine", "fitting room"), ("mitaines", "mittens (Québec)"),
+                  ("chandail", "sweater (Québec)"), ("chum", "boyfriend (Québec, informal)"), ("au-dessus", "above, up"), ("ne me va pas du tout", "doesn't suit me at all (aller à)"), ("il me reste", "I have (some) left"), ("cabine", "fitting room"), ("mitaines", "mittens (Québec)"),
                   ("à moitié prix", "half price"), ("bienvenue", "you're welcome (Québec)")],
         lessons=["a2-clothes", "a2-object-pronouns", "b1-quebec"],
         questions=[
@@ -650,11 +650,11 @@ WRITTEN = [
              "As for the sofa that appeared outside the entrance on Sunday, its owner is requested to call the town hall to make an appointment.\nMme Perrin, second floor"),
             ("Sous l'affiche, écrit à la main :", "Under the notice, written by hand:"),
             ("« Je suis d'accord avec Mme Perrin, mais le bac jaune est toujours plein le jeudi. À mon avis, il en faudrait un deuxième. » Karim, quatrième étage",
-             "'I agree with Mme Perrin, but the yellow bin is always full on Thursdays. In my opinion, we could do with a second one.' Karim, fourth floor"),
+             '"I agree with Mme Perrin, but the yellow bin is always full on Thursdays. In my opinion, we could do with a second one." Karim, fourth floor'),
             ("« Je trouve que des dessins seraient plus utiles qu'un long texte. Je peux les faire ! » Lou, neuf ans, premier étage",
-             "'I think drawings would be more useful than a long text. I can do them!' Lou, aged nine, first floor"),
+             '"I think drawings would be more useful than a long text. I can do them!" Lou, aged nine, first floor'),
             ("« Le canapé est à moi, désolé ! Il est encore en bon état. Si quelqu'un le veut, je le donne. » Antoine, troisième étage",
-             "'The sofa is mine, sorry! It's still in good condition. If anyone wants it, I'm giving it away.' Antoine, third floor"),
+             '"The sofa is mine, sorry! It\'s still in good condition. If anyone wants it, I\'m giving it away." Antoine, third floor'),
         ],
         note="Written for OuiLearn. A notice in a block of flats in France, and what the neighbours wrote under it. Paper and packaging go together in the yellow bin, and glass goes in containers in the street in many towns. The rules and the colours change a little from one town to another. The notice is polite on the surface: « je me permets de », « vous remercient », and « est prié de » are ways to tell people off without saying so. The answers show three ways to give an opinion: « je suis d'accord, mais… », « à mon avis », and « je trouve que ».",
         glossary=[("local", "room (for a shared use)"), ("éboueurs", "bin collectors"), ("bac", "bin"), ("poêle", "frying pan"), ("restes", "leftovers"),

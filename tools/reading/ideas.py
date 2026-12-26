@@ -58,7 +58,7 @@ IDEAS = [
                   ("nul", "no one (nul ne: nobody)")],
         note="The Assembly adopted it in August 1789, a few weeks after the fall of the Bastille. Its rights were long kept for men, and it did not end slavery, which France abolished in 1794 and again in 1848. Since 1971 the Conseil constitutionnel has applied it as part of the Constitution. The spelling is that of the 1789 printing: Représentans, talens.",
         edition="Déclaration des droits de l'homme, Assemblée nationale, 1789",
-        lessons=["b2-debate", "b2-passive"],
+        lessons=["b2-passive", "c2-legal"],
         topics=["law", "politics"],
         questions=[
             ("Selon l'article 4, en quoi consiste la liberté ?", "According to article 4, what does liberty consist in?",
@@ -102,7 +102,7 @@ IDEAS = [
                   ("Tribune", "rostrum, where speakers address the Assembly"), ("pourvu que", "provided that"), ("nul", "no one (nul ne: nobody)")],
         note="Olympe de Gouges rewrote the 1789 Declaration article by article to include women and addressed it to Queen Marie-Antoinette; the Assembly never discussed it. Two years later she was guillotined for her political writings, which gives article 10 its weight. French women gained the right to vote in 1944.",
         edition="Les Droits de la femme. À la reine, 1791",
-        lessons=["b2-debate", "b1-opinion"],
+        lessons=["b2-passive", "c2-legal"],
         topics=["law", "politics"],
         questions=[
             ("Que dit l'article premier ?", "What does article 1 say?",
@@ -143,7 +143,7 @@ IDEAS = [
                   ("TITRE", "title, a part of a law")],
         note="This law ended the system begun with the Concordat of 1801, under which the State paid Catholic priests, Protestant pastors and, from 1831, rabbis. It was bitterly fought at the time, and Pope Pius X condemned it. It is the basis of laïcité, still debated in France, for example over religious signs in schools. Alsace and Moselle, German in 1905, still live under the older system.",
         edition="Les textes de la politique française en matière ecclésiastique 1905-1908, Nourry, 1909",
-        lessons=["b2-passive", "b2-debate"],
+        lessons=["b2-passive", "c2-legal"],
         topics=["law", "politics"],
         questions=[
             ("Que garantit la République dans l'article premier ?", "What does the Republic guarantee in article 1?",
@@ -187,7 +187,7 @@ IDEAS = [
                   ("référendum", "referendum"), ("s'attribuer", "to claim for oneself"), ("suffrage", "vote, suffrage"),
                   ("majeur", "of age, adult"), ("jouir de", "to enjoy, have the use of")],
         note="The Constitution of the Fifth Republic was drafted under Charles de Gaulle in 1958 and approved by referendum. It has been revised more than twenty times, and these articles are today's wording. The sentence on the language was added in 1992. The first paragraph of article 1 was in article 2 until 1995, and « Son organisation est décentralisée » dates from 2003. Equal access for women and men to elected office came into article 3 in 1999. In 2008 it was widened to working life and moved to article 1. « Gouvernement du peuple, par le peuple et pour le peuple » comes from Abraham Lincoln's Gettysburg Address.",
-        lessons=["b2-passive", "b2-debate"],
+        lessons=["b2-passive", "c2-legal"],
         topics=["law", "politics"],
         questions=[
             ("Quelle est la devise de la République ?", "What is the motto of the Republic?",
@@ -232,7 +232,7 @@ IDEAS = [
                   ("particulier", "here: private individual"), ("principaux", "leading men")],
         note="Montesquieu drew this from what he saw of England's government, and the American founders quoted it as they wrote the United States Constitution; the separation of powers is now written into most democratic constitutions. The book was put on the Catholic Church's Index of banned books in 1751. The edition keeps 18th-century spelling: loix for lois, étoit for était.",
         edition="De l'esprit des lois, Nourse, 1772",
-        lessons=["c1-connectors", "c1-subjunctive"],
+        lessons=["c1-connectors", "c1-subjunctive", "c2-older-french"],
         topics=["law", "politics"],
         questions=[
             ("Selon Montesquieu, que fait tout homme qui a du pouvoir ?", "According to Montesquieu, what does every man with power do?",
@@ -256,7 +256,7 @@ IDEAS = [
         theme="ideas",
         region="fr",
         paragraphs=[
-            ("Je ne suis pas, messieurs, de ceux qui croient qu'on peut supprimer la souffrance en ce monde, la souffrance est une loi divine, mais je suis de ceux qui pensent et qui affirment qu'on peut détruire la misère. (Réclamations. ― Violentes dénégations à droite.)",
+            ("Je ne suis pas, messieurs, de ceux qui croient qu'on peut supprimer la souffrance en ce monde, la souffrance est une loi divine, mais je suis de ceux qui pensent et qui affirment qu'on peut détruire la misère. (Réclamations. — Violentes dénégations à droite.)",
              "I am not one of those, gentlemen, who believe that suffering can be done away with in this world; suffering is a divine law; but I am one of those who think and who state that poverty can be destroyed. (Protests. Violent denials from the right.)"),
             ("Remarquez-le bien, messieurs, je ne dis pas diminuer, amoindrir, limiter, circonscrire, je dis détruire. (Nouveaux murmures à droite.) La misère est une maladie du corps social comme la lèpre était une maladie du corps humain ; la misère peut disparaître comme la lèpre a disparu. (Oui ! oui ! à gauche.)",
              "Mark it well, gentlemen: I do not say reduce, lessen, limit, contain; I say destroy. (Renewed murmurs on the right.) Poverty is a disease of the social body as leprosy was a disease of the human body; poverty can disappear as leprosy has disappeared. (Yes! yes! on the left.)"),
@@ -388,7 +388,7 @@ IDEAS = [
                   ("dérober", "to steal, take away"), ("fondre en bas", "to collapse (old)"), ("rompre", "to break")],
         note="Why do people obey a tyrant? La Boétie was young when he asked this: 16 or 18, according to his friend Montaigne, though some scholars date the text to the early 1550s. Montaigne kept the manuscript. Protestant writers printed it against the French crown, in part in 1574 and whole in 1576. The question has since been taken up by anarchists and by thinkers of non-violent resistance.",
         edition="Discours de la servitude volontaire, éd. Paul Bonnefon, Bossard, 1922",
-        lessons=["c1-persuade", "c1-emphasis"],
+        lessons=["c1-persuade", "c1-emphasis", "c2-literary-ne", "c2-older-french"],
         topics=["politics"],
         questions=[
             ("D'où le tyran tient-il son pouvoir, selon La Boétie ?", "Where does the tyrant get his power, according to La Boétie?",
@@ -423,7 +423,7 @@ IDEAS = [
                   ("avant que de", "before (old form of avant de)"), ("terme", "here: stage, end point"), ("état de nature", "the state of nature")],
         note="Rousseau wrote the Discours for an essay competition of the Dijon Academy, which did not give it the prize. Its attack on property as the root of inequality made enemies, Voltaire among them, and was read closely by the revolutionaries of 1789 and later by socialists.",
         edition="Œuvres complètes de J. J. Rousseau, tome 1, P. Dupont, 1823",
-        lessons=["c1-subjunctive", "c1-passe-simple"],
+        lessons=["c2-literary-subjunctive", "c1-passe-simple"],
         topics=["politics", "money"],
         questions=[
             ("Qui fut le vrai fondateur de la société civile, selon Rousseau ?", "Who was the true founder of civil society, according to Rousseau?",
@@ -466,7 +466,7 @@ IDEAS = [
                   ("avoit", "had (old spelling of avait)"), ("la loi du plus fort", "the law of the strongest")],
         note="Diderot's article appeared in the first volume of the Encyclopédie in 1751. Its claim that authority rests on consent, not on God's will, caused a scandal, and the Encyclopédie was banned by the king's council in 1752 and again in 1759. The spelling is the first edition's: reçû, joüir, enfans.",
         edition="L'Encyclopédie, 1re édition, tome 1, 1751",
-        lessons=["c1-connectors", "c1-nominal"],
+        lessons=["c1-connectors", "c2-older-french"],
         topics=["politics", "law"],
         questions=[
             ("Quelle est la seule autorité que la nature ait établie, selon Diderot ?", "What is the only authority nature has established, according to Diderot?",
@@ -540,7 +540,7 @@ IDEAS = [
                   ("être fondé à", "to be justified in"), ("convention", "agreement, convention"), ("avancer", "here: to put forward, claim")],
         note="Rousseau was a citizen of Geneva, and the book was burned there the year it came out, days after Paris had burned his Émile; he had to flee to Neuchâtel, then ruled by the king of Prussia, and later to England. Its first sentence became one of the best-known lines of the Revolution. Readers still disagree on whether his « volonté générale » protects freedom or threatens it.",
         edition="Du contrat social, éd. Georges Beaulavon, Société nouvelle de librairie et d'édition, 1903",
-        lessons=["c1-connectors", "b2-concession"],
+        lessons=["c1-connectors", "b1-if"],
         topics=["politics"],
         questions=[
             ("Que dit Rousseau de celui qui se croit le maître des autres ?", "What does Rousseau say about the man who thinks himself master of others?",
@@ -760,7 +760,7 @@ IDEAS = [
                   ("présumé", "assumed (présumer)"), ("fût", "was (être, imperfect subjunctive)"), ("le commun", "ordinary people"),
                   ("prompt", "quick"), ("ample", "ample, large"), ("je ne sache point", "I know of no (old subjunctive form)"),
                   ("d'autant qu'", "since, inasmuch as"), ("bêtes", "animals, beasts"), ("un chacun", "each one (old)"),
-                  ("accidents", "here: non-essential qualities (philosophy)"), ("espèce", "species")],
+                  ("accidents", "here: non-essential qualities (philosophy)"), ("espèce", "species"), ("et ainsi que", "and so that (here ainsi and que are two words)")],
         note="Descartes published the Discours in 1637 in Leiden, without his name, and wrote it in French rather than Latin so that anyone with good sense could follow it, not only scholars. Its fourth part holds the most famous sentence in French philosophy, « Je pense, donc je suis ». The opening line is often read as ironic: everyone thinks they have enough good sense, which proves nothing. His view of animals as machines without feeling is much criticised today.",
         edition="Œuvres de Descartes, éd. Victor Cousin, Levrault, 1824",
         lessons=["c1-connectors", "c1-subjunctive"],
@@ -800,10 +800,10 @@ IDEAS = [
                   ("foyers", "homes"), ("fesaient", "old spelling of faisaient"), ("versés", "well versed (versé dans)"), ("vipères", "vipers"),
                   ("déverser", "to pour out"), ("venin", "venom"), ("intempérance", "lack of restraint"), ("savoir-vivre", "good manners, tact"),
                   ("raffermiront", "will steady, make firmer (raffermir)"), ("brouillons", "muddle-headed, troublemaking"), ("pétulants", "impetuous"),
-                  ("écervelés", "hare-brained"), ("inconsidérément", "thoughtlessly"), ("brandons", "firebrands"), ("posés", "steady, level-headed"), ("eh", "well (interjection)"), ("discorde", "discord, strife")],
+                  ("écervelés", "hare-brained"), ("inconsidérément", "thoughtlessly"), ("brandons", "firebrands"), ("posés", "steady, level-headed"), ("eh", "well (interjection)"), ("discorde", "discord, strife"), ("devoirs", "duties"), ("pour avoir eu", "so as to have had")],
         note="Étienne Parent edited Le Canadien, the main French-language paper of Lower Canada, and spent the winter of 1838-1839 in prison for what he published during the Patriote rebellions. He gave this lecture in 1844, after the Act of Union had joined Lower and Upper Canada: French Canadians now had to govern, not only oppose, and he asks what kind of journalists that calls for. His questions about the press and its power still read as current. He speaks of foreign « aventuriers » running papers, a sign of the suspicion of the time.",
         edition="Répertoire national, vol. 2, J. Huston, Lovell et Gibson, Montréal, 1848",
-        lessons=["c1-persuade", "c1-emphasis"],
+        lessons=["c1-persuade", "c1-presentation"],
         questions=[
             ("Comment appelle-t-on la presse sous le système britannique, selon Parent ?", "What is the press called under the British system, according to Parent?",
              ["le quatrième état", "le premier pouvoir", "la place publique"], "le quatrième état",
@@ -842,9 +842,9 @@ IDEAS = [
                   ("pente", "slope"), ("renversera", "will overturn (renverser)"), ("abattre", "to strike down, overthrow"),
                   ("user", "here: to wear out"), ("meurtrir", "to bruise, batter"), ("prétendez", "mean to, intend (prétendre)"), ("prétend", "means to, intends (prétendre de)"),
                   ("quiconque", "anyone who"), ("irrésistiblement", "irresistibly")],
-        note="Louis-Joseph Papineau was speaker of the Assembly of Lower Canada and leader of the Patriotes. In the spring of 1837 the British Parliament passed the Russell Resolutions, which let the governor spend public money without the Assembly's vote. At this meeting Papineau first quotes a British member of Parliament who urged the Canadians to resist, then says whether the time for violence has come. The Patriotes were also calling for a boycott of British goods. Six months later the rebellions began; they were put down, and Papineau went into exile until 1845. The speech is known from the account in L.-O. David's Les deux Papineau.",
+        note="Louis-Joseph Papineau was speaker of the Assembly of Lower Canada and leader of the Patriotes. In the spring of 1837 the British Parliament passed the Russell Resolutions, which let the governor spend public money without the Assembly's vote. At this meeting Papineau first quotes a British member of Parliament who urged the Canadians to resist, then says whether the time for violence has come. The Patriotes were also calling for a boycott of British goods. Six months later the rebellions began; they were put down, and Papineau went into exile until 1845. The speech was printed that same year; the text here is the one in L.-O. David's Les deux Papineau (1896).",
         edition="Les deux Papineau, L.-O. David, Eusèbe Sénécal et Fils, Montréal, 1896",
-        lessons=["c1-persuade", "b2-debate"],
+        lessons=["c1-persuade", "c1-emphasis"],
         questions=[
             ("Papineau appelle-t-il à prendre les armes tout de suite ?", "Does Papineau call for taking up arms at once?",
              ["Non : l'heure n'a pas sonné.", "Non : la violence est toujours injuste.", "Oui, dès le lendemain."], "Non : l'heure n'a pas sonné.",

@@ -34,6 +34,7 @@ GLOSSARY_CARDS = {
         "affamé": "lx-affame-adj",
     },
     "cite-des-dames-simple": {
+        "dire du mal de": "dire-du-mal-de",
         "défauts": "lx-defaut-noun",
     },
     "voitures-centre-ville": {
@@ -43,6 +44,7 @@ GLOSSARY_CARDS = {
         "divans": "lx-divan-noun",
     },
     "loup-chien-simple": {
+        "tant que": "",
         "pelé": "lx-pele-adj",
     },
     "bisclavret-simple": {
@@ -55,12 +57,15 @@ GLOSSARY_CARDS = {
         "élevée": "lx-elever-verb",
     },
     "rose-latulipe-simple": {
+        "le père Latulipe": "",
         "fondait": "lx-fondre-verb",
     },
     "tour-du-monde-simple": {
         "policier": "lx-policier-noun",
     },
     "chasse-galerie-simple": {
+        "courir la chasse-galerie": "",
+        "formule": "lx-formule-noun",
         "blonde": "blonde",
         "gelées": "lx-geler-verb",
     },
@@ -146,6 +151,8 @@ GLOSSARY_CARDS = {
         "précédent": "lx-precedent-noun",
     },
     "chevre-de-monsieur-seguin": {
+        "plus de corde": "",
+        "plus de pieu": "",
         "clos": "",
         "aplomb": "lx-aplomb-noun",
         "sabots": "lx-sabot-noun",
@@ -205,9 +212,11 @@ GLOSSARY_CARDS = {
         "infect": "lx-infect-adj",
     },
     "germinal-ouverture": {
+        "gourde": "",
         "tantôt": "lx-tantot-adv",
     },
     "barbier-calomnie": {
+        "piano": "",
         "écarter": "lx-ecarter-verb",
         "tonne": "lx-tonner-verb",
         "crescendo": "lx-crescendo-adv",
@@ -231,9 +240,11 @@ GLOSSARY_CARDS = {
         "retraite": "lx-retraite-noun",
     },
     "mare-au-diable": {
+        "une faible part": "",
         "domaine": "lx-domaine-noun",
     },
     "un-coeur-simple": {
+        "tout le long du jour": "",
         "servante": "lx-servant-noun",
         "engraisser": "lx-engraisser-verb",
         "pyramidal": "lx-pyramidal-adj",
@@ -263,10 +274,11 @@ GLOSSARY_CARDS = {
     "tirade-du-nez": {
         "en somme": "en-somme",
         "magistral": "lx-magistral-adj",
-        "triton": "lx-triton-noun",
+        "triton": "",
         "articulé": "lx-articuler-verb",
     },
     "union-ouvriere": {
+        "pas de suite dans les idées": "",
         "paria": "lx-paria-noun",
         "rémission": "lx-remission-noun",
         "volontaire": "lx-volontaire-adj",
@@ -277,25 +289,40 @@ GLOSSARY_CARDS = {
         "fade": "lx-fade-adj",
     },
     "angeline-montbrun": {
+        "prendre à part": "",
+        "n'importe": "",
         "déprécier": "lx-deprecier-verb",
         "extravagance": "lx-extravagance-noun",
         "prophétesses": "lx-prophete-noun",
         "confidente": "lx-confident-noun",
     },
     "conversations-emilie": {
+        "une fois": "",
         "se soucier de": "lx-soucier-verb",
         "se glorifier": "lx-glorifier-verb",
     },
     "la-presse-parent": {
+        "devoirs": "lx-devoir-noun",
+        "pour avoir eu": "",
         "savoir-vivre": "lx-savoir-vivre-noun",
         "écervelés": "lx-ecervele-noun",
     },
     "la-parure": {
+        "faits pour": "",
+        "attachés": "",
+        "coupés": "",
+        "cela, une belle": "",
+        "froissé": "",
+        "avoir affaire à": "",
         "finesse": "lx-finesse-noun",
         "préfecture": "tp-prefecture",
         "sou": "lx-sou-noun",
     },
     "belle-aux-cheveux-d-or": {
+        "à cause que": "",
+        "prendre garde": "",
+        "tant qu'il l'éveilla": "",
+        "avoir sujet de": "",
         "laquais": "lx-laquais-noun",
         "malice": "lx-malice-noun",
         "favori": "lx-favori-adj",
@@ -321,11 +348,13 @@ GLOSSARY_CARDS = {
         "déférer": "lx-deferer-verb",
     },
     "sido": {
+        "une fois que": "",
         "coquetteries": "lx-coquetterie-noun",
         "exhumée": "lx-exhumer-verb",
         "rompu": "lx-rompre-verb",
     },
     "discours-methode": {
+        "et ainsi que": "",
         "fort": "lx-fort-adv",
         "présumé": "lx-presumer-verb",
     },
@@ -360,5 +389,24 @@ GLOSSARY_CARDS = {
     },
     "train-en-retard": {
         "horaires": "tp-horaires",
+    },
+    "cendrillon-simple": {
+        "travaux": "",
+    },
+    "laboureur-enfants-simple": {
+        "courage": "",
+    },
+    "chene-roseau-simple": {
+        "avoir de quoi": "avoir-de-quoi",
+        "une fois l'orage passé": "",
+    },
+    "cadichon-simple": {
+        "salades": "",
+    },
+    "prince-desir-simple": {
+        "en route": "",
+    },
+    "louise-michel-proces": {
+        "jamais voulu que": "",
     },
 }

@@ -22,6 +22,8 @@ abbesses	lx-abbesse-noun lx-abbe-noun
 abîmes	lx-abime-noun lx-abimer-verb
 admirent	lx-admirer-verb lx-admettre-verb
 agressions	lx-agression-noun lx-agresser-verb
+alliez	lx-aller-verb lx-allier-verb
+allions	lx-aller-verb lx-allier-verb
 allumée	lx-allume-adj lx-allumer-verb
 allumées	lx-allume-adj lx-allumer-verb
 allumés	lx-allume-adj lx-allumer-verb
@@ -83,8 +85,10 @@ douées	lx-doue-adj lx-douer-verb
 doués	lx-doue-adj lx-douer-verb
 défoncée	lx-defonce-adj lx-defoncer-verb
 défoncés	lx-defonce-adj lx-defoncer-verb
+dégarnies	lx-degarni-adj lx-degarnir-verb
 déhanchées	lx-dehanche-adj lx-dehancher-verb
 délires	lx-delire-noun lx-delirer-verb
+dénaturées	lx-denature-adj lx-denaturer-verb
 déplacées	lx-deplace-adj lx-deplacer-verb
 déprimée	lx-deprime-adj lx-deprimer-verb
 dépêches	lx-depeche-noun lx-depecher-verb
@@ -97,6 +101,8 @@ déterminées	lx-determine-adj lx-determiner-verb
 déterminés	lx-determine-adj lx-determiner-verb
 dîmes	lx-dire-verb lx-dime-noun
 effrayées	lx-effraye-adj lx-effrayer-verb
+endormie	lx-endormi-adj lx-endormir-verb
+endormies	lx-endormi-adj lx-endormir-verb
 enseigne	lx-enseigne-noun lx-enseigner-verb
 enseignes	lx-enseigne-noun lx-enseigner-verb
 escalades	lx-escalade-noun lx-escalader-verb
@@ -109,6 +115,17 @@ fermes	lx-ferme-noun lx-fermer-verb lx-ferme-adj
 fiches	lx-fiche-noun lx-ficher-verb
 foires	lx-foire-noun lx-foirer-verb
 foncé	lx-fonce-adj lx-foncer-verb
+fondaient	lx-fondre-verb lx-fonder-verb
+fondais	lx-fondre-verb lx-fonder-verb
+fondait	lx-fondre-verb lx-fonder-verb
+fondant	lx-fondant-adj lx-fondant-noun lx-fondre-verb lx-fonder-verb
+fonde	lx-fonder-verb lx-fondre-verb
+fondent	lx-fondre-verb lx-fonder-verb
+fondes	lx-fonder-verb lx-fondre-verb
+fondez	lx-fonder-verb lx-fondre-verb
+fondiez	lx-fonder-verb lx-fondre-verb
+fondions	lx-fonder-verb lx-fondre-verb
+fondons	lx-fonder-verb lx-fondre-verb
 fraîche	lx-frais-adj lx-frais-noun
 fraîches	lx-frais-adj lx-frais-noun
 fréquentes	lx-frequent-adj lx-frequenter-verb
@@ -116,6 +133,7 @@ férié	jour-ferie
 fériée	jour-ferie
 fériées	jour-ferie
 fériés	jour-ferie
+galères	lx-galere-noun fr-galerer
 garde	lx-garde-noun lx-garder-verb
 gelés	lx-gele-adj lx-geler-verb
 goutte	lx-goutte-noun * lx-goutter-verb
@@ -126,8 +144,11 @@ grosses	lx-gros-adj lx-grosse-noun lx-gros-noun
 gâtées	lx-gate-adj lx-gater-verb
 habillées	lx-habille-adj lx-habiller-verb
 handicapé	lx-handicape-noun lx-handicaper-verb
+incluse	lx-inclure-verb lx-inclus-adj
+incluses	lx-inclure-verb lx-inclus-adj
 infecte	lx-infect-adj lx-infecter-verb
 innocentes	lx-innocent-adj lx-innocenter-verb
+insurgées	lx-insurge-noun lx-insurger-verb
 interdites	lx-interdit-adj lx-interdire-verb lx-interdit-noun
 interdits	lx-interdit-adj lx-interdire-verb lx-interdit-noun
 intéressées	lx-interesse-adj lx-interesser-verb
@@ -143,6 +164,9 @@ manquées	lx-manque-adj lx-manquer-verb
 manqués	lx-manque-adj lx-manquer-verb
 marchande	lx-marchand-noun lx-marchand-adj lx-marchander-verb
 marchandes	lx-marchand-noun lx-marchand-adj lx-marchander-verb
+maudite	lx-maudit-adj lx-maudire-verb
+maudites	lx-maudit-adj lx-maudire-verb
+maudits	lx-maudit-adj lx-maudire-verb
 menaçant	lx-menacant-adj lx-menacer-verb
 menteuses	lx-menteur-adj lx-menteur-noun
 mentons	lx-menton-noun lx-mentir-verb
@@ -152,7 +176,19 @@ mitrailleuses	lx-mitrailleuse-noun lx-mitrailleur-noun
 montres	lx-montre-noun lx-montrer-verb
 mortes	lx-mort-adj lx-mourir-verb lx-mort-noun
 mouillé	lx-mouille-adj lx-mouiller-verb
+moulaient	lx-mouler-verb lx-moudre-verb
+moulais	lx-mouler-verb lx-moudre-verb
+moulait	lx-mouler-verb lx-moudre-verb
+moule	lx-moule-noun lx-mouler-verb lx-moudre-verb
+moulent	lx-mouler-verb lx-moudre-verb
+moules	lx-moule-noun lx-mouler-verb lx-moudre-verb
+moulez	lx-mouler-verb lx-moudre-verb
+moulons	lx-mouler-verb lx-moudre-verb
+mue	lx-mue-noun lx-muer-verb lx-mouvoir-verb
+mues	lx-mue-noun lx-muer-verb lx-mouvoir-verb
 mélanges	lx-melange-noun lx-melanger-verb
+méprise	lx-mepriser-verb lx-meprise-noun lx-meprendre-verb
+méprises	lx-mepriser-verb lx-meprise-noun lx-meprendre-verb
 navrées	lx-navre-adj lx-navrer-verb
 non	lx-non-adv lx-non-noun *
 nouvelles	lx-nouveau-adj lx-nouvelle-noun lx-nouveau-noun
@@ -162,7 +198,16 @@ ouverte	lx-ouvert-adj lx-ouvrir-verb
 ouvrières	lx-ouvriere-noun lx-ouvrier-noun lx-ouvrier-adj
 particulières	lx-particulier-adj lx-particulier-noun
 patronnes	lx-patron-noun lx-patronner-verb
+peignait	lx-peindre-verb lx-peigner-verb
+peignant	lx-peindre-verb lx-peigner-verb
+peigne	lx-peigne-noun lx-peigner-verb lx-peindre-verb
+peignes	lx-peigne-noun lx-peigner-verb lx-peindre-verb
+peigniez	lx-peindre-verb lx-peigner-verb
+peignions	lx-peindre-verb lx-peigner-verb
+peignons	lx-peindre-verb lx-peigner-verb
 plainte	lx-plainte-noun lx-plaindre-verb
+plu	lx-pleuvoir-verb lx-plaire-verb
+plut	lx-plaire-verb lx-pleuvoir-verb
 poli	lx-poli-adj lx-polir-verb
 polis	lx-poli-adj lx-polir-verb
 porteuses	lx-porteur-adj lx-porteur-noun
@@ -170,27 +215,61 @@ portières	lx-portiere-noun lx-portier-noun
 pouilleuses	lx-pouilleux-adj lx-pouilleux-noun
 presses	lx-presse-noun lx-presser-verb
 pressions	lx-pression-noun lx-presser-verb
+pressée	lx-presse-adj lx-presser-verb
+pressées	lx-presse-adj lx-presser-verb
 pressés	lx-presse-adj lx-presser-verb
 princesses	lx-princesse-noun lx-prince-noun
 principales	lx-principal-adj lx-principal-noun
 présentes	lx-present-adj lx-presenter-verb lx-presente-noun
 puis	* lx-puis-adv lx-pouvoir-verb
+pâtissait	lx-patir-verb lx-patisser-verb
+pâtissant	lx-patir-verb lx-patisser-verb
+pâtisse	lx-patir-verb lx-patisser-verb
+pâtissent	lx-patir-verb lx-patisser-verb
+pâtisses	lx-patir-verb lx-patisser-verb
+pâtissez	lx-patir-verb lx-patisser-verb
+pâtissiez	lx-patir-verb lx-patisser-verb
+pâtissons	lx-patir-verb lx-patisser-verb
 rase	lx-ras-adj lx-raser-verb
 ratés	lx-rate-adj lx-rater-verb
+recouvraient	lx-recouvrir-verb lx-recouvrer-verb
 recouvrais	lx-recouvrir-verb lx-recouvrer-verb
+recouvrait	lx-recouvrir-verb lx-recouvrer-verb
+recouvrant	lx-recouvrir-verb lx-recouvrer-verb
+recouvrent	lx-recouvrir-verb lx-recouvrer-verb
+recouvres	lx-recouvrir-verb lx-recouvrer-verb
+recouvrez	lx-recouvrir-verb lx-recouvrer-verb
+recouvriez	lx-recouvrir-verb lx-recouvrer-verb
+recouvrions	lx-recouvrir-verb lx-recouvrer-verb
+recouvrons	lx-recouvrir-verb lx-recouvrer-verb
 relâche	lx-relache-noun lx-relacher-verb
 relèves	releve-relief lx-relever-verb
 remarque	lx-remarque-noun lx-remarquer-verb
+remplie	lx-remplir-verb lx-rempli-adj
+remplies	lx-remplir-verb lx-rempli-adj
+repeignaient	lx-repeindre-verb lx-repeigner-verb
+repeignais	lx-repeindre-verb lx-repeigner-verb
+repeignait	lx-repeindre-verb lx-repeigner-verb
+repeignant	lx-repeindre-verb lx-repeigner-verb
+repeigne	lx-repeigner-verb lx-repeindre-verb
+repeignent	lx-repeindre-verb lx-repeigner-verb
+repeignes	lx-repeigner-verb lx-repeindre-verb
+repeignez	lx-repeindre-verb lx-repeigner-verb
+repeignons	lx-repeindre-verb lx-repeigner-verb
 reproche	lx-reproche-noun lx-reprocher-verb
 retraité	tp-retraite-personne lx-retraiter-verb
 retraitée	tp-retraite-personne lx-retraiter-verb
+revis	lx-revivre-verb lx-revoir-verb
 revit	lx-revoir-verb lx-revivre-verb
 rognes	lx-rogne-noun lx-rogner-verb
 rousses	lx-roux-adj lx-rousse-noun lx-roux-noun
 ruses	lx-ruse-noun lx-ruser-verb
 rusés	lx-ruse-adj lx-ruser-verb
+râpés	lx-rape-adj lx-raper-verb
 règnes	lx-regne-noun lx-regner-verb
 régentes	lx-regent-noun lx-regenter-verb
+résolue	lx-resoudre-verb lx-resolu-adj
+résolues	lx-resoudre-verb lx-resolu-adj
 rôtis	lx-roti-noun lx-rotir-verb
 salives	lx-salive-noun lx-saliver-verb
 salons	lx-salon-noun lx-saler-verb
@@ -206,20 +285,39 @@ subit	lx-subit-adj lx-subir-verb
 sue	lx-suer-verb lx-savoir-verb
 supervisions	lx-supervision-noun lx-superviser-verb
 sus	lx-savoir-verb * lx-sus-adv
+tapissaient	lx-tapisser-verb lx-tapir-verb
+tapissais	lx-tapisser-verb lx-tapir-verb
+tapissait	lx-tapisser-verb lx-tapir-verb
+tapissant	lx-tapisser-verb lx-tapir-verb
+tapisse	lx-tapisser-verb lx-tapir-verb
+tapisses	lx-tapisser-verb lx-tapir-verb
+tapissez	lx-tapisser-verb lx-tapir-verb
+teinte	lx-teinte-noun lx-teinter-verb lx-teindre-verb
+teintes	lx-teinte-noun lx-teindre-verb lx-teinter-verb
 tente	lx-tente-noun lx-tenter-verb
 tombes	lx-tombe-noun lx-tomber-verb
+traite	lx-traiter-verb traite-trade lx-traire-verb
+traites	lx-traiter-verb traite-trade lx-traire-verb
 traités	lx-traite-noun lx-traiter-verb
 truande	lx-truand-noun lx-truander-verb
 truandes	lx-truand-noun lx-truander-verb
+tue	lx-tuer-verb lx-taire-verb
+tues	lx-tuer-verb lx-taire-verb
 vache	lx-vache-noun lx-vache-adj
 veilles	lx-veille-noun lx-veiller-verb
 veuves	lx-veuve-noun lx-veuf-noun lx-veuf-adj
+virent	lx-voir-verb lx-virer-verb
 visas	lx-visa-noun lx-viser-verb
+visse	lx-visser-verb lx-voir-verb
 vissent	lx-voir-verb lx-visser-verb
+visses	lx-visser-verb lx-voir-verb
 vit	lx-voir-verb lx-vivre-verb
 vive	lx-vif-adj lx-vivre-verb
 vives	lx-vif-adj lx-vivre-verb
 vue	lx-vue-noun lx-voir-verb
+élue	lx-elire-verb lx-elu-noun
+élues	lx-elu-noun lx-elire-verb
+émigrées	lx-emigre-noun lx-emigrer-verb
 émissions	lx-emission-noun lx-emettre-verb
 émues	tp-emu lx-emouvoir-verb
 épouses	lx-epoux-noun lx-epouser-verb

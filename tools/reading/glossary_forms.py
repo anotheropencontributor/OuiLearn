@@ -71,13 +71,13 @@ GLOSSARY_FORMS = {
         "combler de joie": ["comble de joie"],
         "jeter sa langue aux chiens": ["Jetez-vous votre langue aux chiens"],
     },
-    "angeline-montbrun": {"rendre justice": ["rendent justice"]},
+    "angeline-montbrun": {"prendre à part": ["prit à part"], "rendre justice": ["rendent justice"]},
     "conversations-emilie": {
         "prendre garde": ["pris garde"],
         "ne faire aucun cas de": ["ne font aucun cas de"],
         "tenir des propos": ["tenir ces propos"],
     },
-    "belle-aux-cheveux-d-or": {"rien qui vaille": ["rien fait qui vaille"]},
+    "belle-aux-cheveux-d-or": {"avoir sujet de": ["avez sujet de"], "rien qui vaille": ["rien fait qui vaille"]},
     "servitude-volontaire": {"être résolu de": ["Soyez résolus de"]},
     "origine-inegalite": {"enclore": ["enclos"]},
     "egalite-hommes-femmes": {"rendre le change": ["rendent le change"]},
@@ -89,4 +89,7 @@ GLOSSARY_FORMS = {
     "la-grive": {"mettre à profit": ["Mettons à profit"]},
     "train-en-retard": {"venir chercher": ["viens te chercher"]},
     "affiche-poubelles": {"se permettre de": ["me permets donc de"]},
+    "cite-des-dames-simple": {"dire du mal de": ["disait beaucoup de mal des"]},
+    "chene-roseau-simple": {"avoir de quoi": ["as vraiment de quoi"]},
+    "la-parure": {"avoir affaire à": ["eut affaire aux"]},
 }

@@ -130,6 +130,7 @@ class RescueTest {
             study.unprioritise(takenOut)
             StudiedLearner(database, 12, 60).live()
             settings.backedUp(1)
+            settings.update { it.copy(afterBreak = 1700, spreadAfter = 1700, spreadPerDay = 40) }
             tag = settings.autoBackupTag()
             before = tables()
             close()
@@ -152,6 +153,8 @@ class RescueTest {
             // The backups made so far may have what is missing here.
             assertNotEquals(tag, settings.autoBackupTag())
             assertTrue(settings.current().deckVersions.size > 3)
+            // No cards are due until the words are back, which mustn't end a break and what was chosen for it.
+            assertEquals(Triple(1700L, 1700L, 40), settings.current().run { Triple(afterBreak, spreadAfter, spreadPerDay) })
             close()
         }
     }

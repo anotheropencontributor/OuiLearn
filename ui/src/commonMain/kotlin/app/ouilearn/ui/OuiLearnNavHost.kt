@@ -170,7 +170,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             else -> TodayRoute
         }
     }
-    var openedAtStart by remember { mutableStateOf(start is LookUpRoute) }
+    // When Android closed the app, the pages from before come back in place of the start page.
+    var hasPages by rememberSaveable { mutableStateOf(false) }
+    var openedAtStart by remember { mutableStateOf(start is LookUpRoute && !hasPages) }
+    LaunchedEffect(Unit) { hasPages = true }
     var learnTab by rememberSaveable { mutableIntStateOf(0) }
     var settingsResetTick by rememberSaveable { mutableIntStateOf(0) }
     var settingsFolder by rememberSaveable { mutableStateOf<String?>(null) }

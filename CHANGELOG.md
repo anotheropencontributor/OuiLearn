@@ -80,7 +80,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The explanations in the lessons, the common mistakes, and the notes on the reading texts are clearer. More exercises explain their answer, and more right answers are accepted.
 - In lessons and **Common mistakes**, a filled gap no longer leaves a space after an apostrophe, as in « d'accord ».
 - Tapping a word opens the right card in more sentences, such as « dure » in « le film dure deux heures » and « seconde » in « une seconde chance ».
-- A tap also opens a construction in the feminine, in the plural, or before « il », such as « elle est contente de » and « comme s'il ».
+- A tap also opens a construction in the feminine, in the plural, in other persons and tenses, or in a question, such as « elle est contente de », « il lui arrivait de », and « avez-vous l'intention de ». Ordinary words that only look like one keep their own card.
 
 ### Backups
 

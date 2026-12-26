@@ -109,10 +109,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "« leur » is read as a determiner, which makes « fait » the noun « fact ». Here « leur » is a pronoun (them) and « fait arpenter » the verb.",
     ),
     TapException(
-        "leur [servant] de", "lx-servir-verb", "Leur beauté, leur grâce et leur charme leur servant de naissance et de famille.",
-        "The fourth « leur » is read as a determiner, which makes « servant » the noun (a servant). It is a pronoun, and « servant de » the verb: serving them as.",
-    ),
-    TapException(
         "la [nouvelle] Norvège", "lx-nouveau-adj", "Je suis la nouvelle Norvège d'où les blonds ciels s'en sont allés.",
         "After an article and before a name, « nouvelle » is read as the noun (a piece of news). Here it is the adjective: the new Norway.",
     ),

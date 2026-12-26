@@ -63,6 +63,12 @@ internal class WordIndex(
             }
         }
         lemmas.forEach { (key, list) -> list.forEach { put(key, it) } }
+        // After every card's own words, and never over them.
+        for (word in sorted) {
+            if (' ' !in word.term) continue
+            val own = dictionaryForms(word.term).mapNotNull { key(it) }
+            for (form in constructionForms(word.term, own)) if (form !in index) put(form, word)
+        }
         val listed = forms?.ids.orEmpty()
         for (word in sorted) {
             // Lexique already lists the real forms of these, irregular ones included.

@@ -147,7 +147,7 @@ QUESTIONS = {
         ("Que veut dire « La fourmi n'est pas prêteuse » ?", "What does « La fourmi n'est pas prêteuse » mean?",
          ["Elle n'aime pas prêter.", "Elle n'a rien à prêter.", "Elle prête seulement aux amis."],
          "Elle n'aime pas prêter.",
-         "« Prêteuse » describes someone who lends readily. « C'est là son moindre défaut » is ironic: it's the last fault you'd find in the ant."),
+         "« Prêteuse » describes someone who lends readily. « C'est là son moindre défaut » is ironic: lending is the last fault you'd find in her."),
     ],
     "corbeau-renard": [
         ("Comment le renard obtient-il le fromage ?", "How does the fox get the cheese?",
@@ -165,7 +165,7 @@ QUESTIONS = {
         ("Que regarde le poète en marchant ?", "What does the poet look at as he walks?",
          ["rien : il marche les yeux fixés sur ses pensées", "les voiles qui descendent vers Harfleur", "l'or du soir"],
          "rien : il marche les yeux fixés sur ses pensées",
-         "« Sans rien voir au dehors » ; he will look at neither the evening gold nor the sails."),
+         "« Sans rien voir au dehors »: he will look at neither the evening gold nor the sails."),
     ],
     "il-pleure": [
         ("Qu'est-ce qui fait le plus mal au poète ?", "What hurts the poet most?",
@@ -180,7 +180,7 @@ QUESTIONS = {
     "vingt-mille-lieues": [
         ("En quelle année se passe l'événement ?", "In what year does the event take place?",
          ["1866", "1870", "1899"], "1866",
-         "« L'année 1866 fut marquée par un événement bizarre ». 1870 is the year the novel came out."),
+         "« L'année 1866 fut marquée par un événement bizarre ». The novel came out in 1869 and 1870."),
         ("Qu'ont rencontré les navires ?", "What have the ships come across?",
          ["une chose énorme, plus rapide qu'une baleine", "une baleine phosphorescente", "un navire inconnu"],
          "une chose énorme, plus rapide qu'une baleine",
@@ -197,11 +197,11 @@ QUESTIONS = {
          "He grants that Pangloss puts it well, « mais il faut cultiver notre jardin »: less theory, more work."),
     ],
     "les-miserables-preface": [
-        ("Quels sont les trois problèmes du siècle ?", "What are the three problems of the century?",
-         ["la misère de l'homme, de la femme et de l'enfant", "la guerre, la maladie et la faim",
+        ("Quels sont les trois problèmes du siècle ?", "What are the three problems of the age?",
+         ["la dégradation de l'homme, la déchéance de la femme et l'atrophie de l'enfant", "la guerre, la maladie et la faim",
           "les lois, les mœurs et la religion"],
-         "la misère de l'homme, de la femme et de l'enfant",
-         "Man degraded by poverty, woman by hunger, the child by ignorance (« la nuit »)."),
+         "la dégradation de l'homme, la déchéance de la femme et l'atrophie de l'enfant",
+         "Poverty degrades man, hunger ruins woman, and ignorance (« la nuit ») stunts the child."),
         ("Selon Hugo, quand ce livre sera-t-il inutile ?", "According to Hugo, when will this book be useless?",
          ["quand il n'y aura plus d'ignorance ni de misère", "quand les lecteurs l'auront oublié",
           "à la fin du siècle"],
@@ -256,8 +256,8 @@ QUESTIONS = {
     ],
     "maria-chapdelaine": [
         ("À quel moment de l'année la scène se passe-t-elle ?", "At what time of year is the scene set?",
-         ["en avril, avec encore de la neige", "en janvier, en plein hiver", "en juin, avant les moissons"],
-         "en avril, avec encore de la neige",
+         ["en avril, alors qu'il reste de la neige", "en janvier, en plein hiver", "en juin, avant les moissons"],
+         "en avril, alors qu'il reste de la neige",
          "« Le soleil d'avril » shines without warmth, and snow still lies on the road and fields."),
         ("Que montrent les hommes à la sortie de l'église ?", "What do the men show as they leave the church?",
          ["une joie que rien ne peut empêcher", "une grande tristesse", "de la peur devant la forêt"],
@@ -288,7 +288,7 @@ QUESTIONS = {
          "« J'aime les fables des philosophes, je ris de celles des enfants, et je hais celles des imposteurs. »"),
     ],
     "zadig-destinee": [
-        ("Selon l'ange, qu'est-ce que le hasard ?", "According to the angel, what is chance?",
+        ("Selon l'ange, que faut-il penser du hasard ?", "According to the angel, what should we think of chance?",
          ["Il n'existe pas.", "C'est la volonté des hommes.", "C'est une punition."], "Il n'existe pas.",
          "« il n'y a point de hasard ; tout est épreuve, ou punition, ou récompense, ou prévoyance »"),
         ("Que fait Zadig à la fin ?", "What does Zadig do at the end?",

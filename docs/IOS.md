@@ -1,6 +1,6 @@
 # OuiLearn on iPhone and iPad
 
-The iPhone and iPad app is the same app as on Android and the desktop, with the same screens, decks, scheduler, and single review queue. It is built from the shared `core`, `data`, and `ui` modules (see [PORTING.md](PORTING.md)). It needs iOS 18 or later. A Swift app in `ios/App` puts the shared Compose screens in a native SwiftUI frame (tabs, navigation bars, sheets) and gives them what only Swift can reach.
+The iPhone and iPad app is the same app as on Android and the desktop, built from the shared `core`, `data`, and `ui` modules (see [PORTING.md](PORTING.md)). It needs iOS 18 or later. A Swift app in `ios/App` puts the shared Compose screens in a native SwiftUI frame (tabs, navigation bars, sheets) and gives them what only Swift can reach.
 
 ## How it is built
 
@@ -19,7 +19,7 @@ The Xcode project's first build phase runs `./gradlew :ios:embedAndSignAppleFram
 
 The version is the Android app's. `:ios:writeVersionConfig` writes `ios/build/Version.xcconfig` from `app/build.gradle.kts`. The App Store version is `versionName` without its suffix (`1.0.0`), the build number is `versionCode`, and About shows the full name (`1.0.0-rc.18`).
 
-On a Mac with Xcode 26 or later and JDK 17:
+On a Mac with Xcode 26 or later and JDK 17 or newer:
 
 ```sh
 brew install xcodegen
@@ -35,37 +35,91 @@ Running on a device needs a signing team, picked in Xcode under Signing & Capabi
 
 The shared screens draw the page, and SwiftUI draws what is around it. So the tab bar, the navigation bars, the back gesture, and the sheets are the system's own.
 
-- Pages: `RouteScreen` (`ui/RouteScreen.kt`) draws any route for a `Navigator`. The Compose navigation (`OuiLearnNavHost`) and the iOS app both use it, so a screen opens the same pages on every platform. On iOS each page is its own `ComposeUIViewController` with its own view models, made by `Pages` and let go once SwiftUI has taken the page away.
-- Tabs and stacks: `Shell` keeps a `NavigationStack` for each of the five tabs, in a `TabView`. The `TabView` is a tab bar on iPhone and a sidebar on a wide iPad window. Browse is the search tab. A tap on the tab already shown goes back to its first page, and a second tap goes to the top of that page. Setup is its own stack before the tabs. Study, the drills and trainers, sorting easier words, and writing a card (`isTaskRoute`) open over the tabs as a full-screen cover with a close button. A card that was just written then opens on its page in the tab it came from.
-- Bars: a screen's top bar is a `ScreenBar`. On Android and the desktop it draws the Material bar. On iOS it hands the title, the back step, and its `BarButton`s to the page's `NativeBar`, which SwiftUI shows in the navigation bar. Each `BarButton` is an SF Symbol, a word such as Done, or a menu. Titles are inline. A tab's first page shows a back button only when the screen has a step of its own, such as an open Settings folder.
-- Going back: a pushed page goes back with the system's button and swipe. The exception is a screen with a step to take first, such as unsaved changes to a card, or a lesson's practice, which goes back to the lesson's text. Then the shared `BackHandler` tells the bar, the page shows a back button that takes that step, and the swipe does the same. Only the page in front listens, since the pages under it stay alive. For the same reason, a text being read or a study session only keeps the screen awake while its page shows. The screen is let go when the last such page stops showing.
-- Search: the search, Browse, the word list, My notes, and Settings put their search field in the bar with `SearchInBar`. The search opens with the cursor in its field (`NativeBar.focusSearch`, then SwiftUI's `searchFocused`), and its back button stays while you type.
-- Light and dark: the pages draw themselves in the theme chosen in Settings. The bars, sheets, menus, alerts, and the status bar are iOS's own, and they take their look from the window. So the Swift side gives the app's windows that theme (`Look`, told by `Pages.whenThemeChanges`), or no theme while the app follows the device. The theme is known before iOS has made the first window, so each window takes it as it appears. Compose then reports the window's look as the system's. The one place that names the device's own look, the first theme choice in Settings, asks the screen instead (`deviceInDarkTheme`).
-- Sheets and alerts: `AppSheet` and `ConfirmDialog` draw Material's sheet and dialog. Where a page provides `LocalNativeSheets` and `LocalNativeAlerts`, they draw iOS's sheet and alert instead, with the same content. The iOS sheet has a grabber, a close button, half and full heights, and a swipe down to close it. The iOS alert shows an answer that removes something in red. A long press on a word in a list opens its actions as a menu beside the word, and a press that turns into a scroll opens nothing.
-- Above everything: the tour, the confetti for a finished routine, and the list of keyboard shortcuts are in a window of their own above the app (`OverlayWindow`), so they show over a cover too; it takes touches only while the tour or the list shows.
-- Text size: on an iPad, a two-finger pinch on a page changes **App text size**. A card over the page shows the value, with − and + buttons (`textSizePinch` and `TextSizePopup` in the shared code, added to each page in `Pages.kt`). An iPhone has no pinch, and neither does an iPad while VoiceOver is on.
-- Keyboard and menu bar: with a keyboard, ⌘K or ⌘F opens the search over the page that shows, ⌘1 to ⌘5 go to the five pages, ⌘comma goes to Settings, and ⌘/ lists every shortcut. A card with unsaved changes asks about them before a key for one of the five pages closes it (`Pages.cardFirst`). They come from the same table as the desktop app's (`AppShortcuts`). The scene's `commands` put them in a **Go** menu, which is the iPad's menu bar and the list shown while ⌘ is held. Each page also matches the keys itself, for those the menu doesn't list.
-- Other keys: Space, Enter, and the numbers in a study session or an exercise reach a page through the view Compose listens on. That view must be the window's first responder, and it only takes that place while nothing else has it. `Keys` hands it to the page or sheet in front each time one comes or goes. So a session opened over Today hears its own keys, and an open sheet keeps them from the page behind it. Compose doesn't publish that view, so `Keys` finds it by its class name (`OverlayInputView`, to which the runtime adds a number). After a Compose update, the layout check's Space step is what shows that this still works.
-- A bar button that is a switch, such as the reader's translation, is filled and tinted while it is on.
-- The foot of a screen: a page is laid out inside the safe area, and SwiftUI paints the space around it in the screen's background colour. A screen whose last panel has a colour of its own, such as the answer buttons while studying, calls `FootOfPage()` inside it, and the strip under the screen, where the home indicator is, takes the panel's colour.
+### Pages and tabs
+
+`RouteScreen` (`ui/RouteScreen.kt`) draws any route for a `Navigator`. The Compose navigation (`OuiLearnNavHost`) and the iOS app both use it, so a screen opens the same pages on every platform. On iOS each page is its own `ComposeUIViewController` with its own view models, made by `Pages` and let go once SwiftUI has taken the page away.
+
+`Shell` keeps a `NavigationStack` for each of the five tabs, in a `TabView`, which is a tab bar on iPhone and a sidebar on a wide iPad window. Browse is the search tab. A tap on the tab already shown goes back to its first page, and a second tap goes to the top of that page.
+
+Setup is its own stack before the tabs. Study, the drills and trainers, sorting easier words, and writing a card (`isTaskRoute`) open over the tabs as a full-screen cover with a close button. A card that was just written then opens on its page in the tab it came from.
+
+### Bars and going back
+
+A screen's top bar is a `ScreenBar`. On Android and the desktop it draws the Material bar. On iOS it hands the title, the back step, and its `BarButton`s to the page's `NativeBar`, which SwiftUI shows in the navigation bar. Each `BarButton` is an SF Symbol, a word such as Done, or a menu. One that is a switch, such as the reader's translation, is filled and tinted while it is on. Titles are inline.
+
+A pushed page goes back with the system's button and swipe. Some screens have a step to take first, such as unsaved changes to a card, or a lesson's practice, which goes back to the lesson's text. Then the shared `BackHandler` tells the bar, the page shows a back button that takes that step, and the swipe does the same. A tab's first page shows a back button only for such a step, for example out of an open Settings folder.
+
+The pages under the one in front stay alive, so only the front page listens for Back. For the same reason, a text or a study session keeps the screen awake only while its page shows, and the screen is let go when the last such page stops showing.
+
+The search, Browse, the word list, My notes, and Settings put their search field in the bar with `SearchInBar`. The search opens with the cursor in its field (`NativeBar.focusSearch`, then SwiftUI's `searchFocused`), and its back button stays while you type.
+
+### Colours
+
+The pages draw themselves in the theme chosen in Settings. The bars, sheets, menus, alerts, and the status bar are iOS's own, and they take their look from the window. So the Swift side gives the app's windows that theme (`Look`, told by `Pages.whenThemeChanges`), or no theme while the app follows the device. The theme is known before iOS has made the first window, so each window takes it as it appears. Compose then reports the window's look as the system's. The one place that names the device's own look, the first theme choice in Settings, asks the screen instead (`deviceInDarkTheme`).
+
+A page is laid out inside the safe area, and SwiftUI paints the space around it in the screen's background colour. A screen whose last panel has a colour of its own, such as the answer buttons while studying, calls `FootOfPage()` inside it, and the strip where the home indicator is takes that colour.
+
+### Sheets, alerts, and what floats above
+
+`AppSheet` and `ConfirmDialog` draw Material's sheet and dialog. Where a page provides `LocalNativeSheets` and `LocalNativeAlerts`, they draw iOS's instead, with the same content. The iOS sheet has a grabber, a close button, half and full heights, and a swipe down to close it. The iOS alert shows an answer that removes something in red. A long press on a word in a list opens its actions as a menu beside the word, and a press that turns into a scroll opens nothing.
+
+The tour, the confetti for a finished routine, and the list of keyboard shortcuts are in a window of their own above the app (`OverlayWindow`), so they show over a cover too. It takes touches only while the tour or the list shows.
+
+On an iPad, a two-finger pinch on a page changes **App text size**. A card over the page shows the value, with − and + buttons (`textSizePinch` and `TextSizePopup` in the shared code, added to each page in `Pages.kt`). An iPhone has no pinch, and neither does an iPad while VoiceOver is on.
+
+### Keyboards
+
+The keys are the desktop app's, from the same table (`AppShortcuts`, listed in [DESKTOP.md](DESKTOP.md#menus-and-keys)). The scene's `commands` put the search, the five pages, Settings, and the list of shortcuts in a **Go** menu, which is the iPad's menu bar and the list shown while ⌘ is held. Each page also matches the keys itself, for those the menu doesn't list. A card with unsaved changes asks about them before a key for one of the five pages closes it (`Pages.cardFirst`).
+
+Space, Enter, and the numbers in a study session or an exercise reach a page through the view Compose listens on. That view must be the window's first responder, and it only takes that place while nothing else has it. `Keys` hands it to the page or sheet in front each time one comes or goes. So a session opened over Today hears its own keys, and an open sheet keeps them from the page behind it. Compose doesn't publish that view, so `Keys` finds it by its class name (`OverlayInputView`, to which the runtime adds a number). After a Compose update, the layout check's Space step is what shows that this still works.
 
 ## Reminders and ways in
 
-- Reminders: iOS never runs an app at a chosen time, so the app can't look at the day when a reminder is due, as Android's does. Instead, `IosReminders` hands iOS the reminders of the next 14 days as local notifications, each with its text already written. Today's reminders say what is left now, and none is set once the day's study is done. A later day's reminder has that day's whole routine, or the cards due by then, as if nothing had been done yet, with no new words in the routine while they wait after a break (`ReminderSchedule` in `data`, with the rules Android's reminder follows). The reminders are written again when the app starts, comes back to the front, or is left, and when its settings or language change. So what a reminder says is right as of the last time the app was open. A learner who stays away for two weeks stops getting them, and Settings says so under the switch. A reminder due while the app is open isn't shown.
-- Links: `ouilearn://study` opens a study session, `ouilearn://gender` Le or la, `ouilearn://lookup?q=chat` a search for a word, `ouilearn://lookup` with no word the search with the cursor in its field, and `ouilearn://today` Today, for the widget and the reminder (`Links`, then `Pages.follow`). The page opens over whatever shows, after closing a sheet or alert in front. A second study session is never put over the first, and before setup is done a link does nothing.
-- Under the app's icon: a long press on the icon offers **Start studying**, **Look up a word**, and **Practise le or la**, as Android's launcher does. **Look up a word** opens the search with the cursor in its field. The app sets them when it starts and when its language changes.
-- Shortcuts, Spotlight, and Siri: `Intents.swift` has two actions, **Start studying** and **Look up a word**. The Shortcuts app lists them, and Spotlight and Siri offer them by the phrases in `AppShortcuts.strings`.
-- Backup files: the app declares `.ouilearn` as its own file type (`app.ouilearn.backup`), so a backup tapped in Files, Mail, or AirDrop can be opened with OuiLearn. iOS hands the app a copy, Settings opens, and the app asks before restoring it, as for a file picked with **Restore backup**. A card with unsaved changes asks about them first. The file waits until that card is saved or closed, and then Settings opens and asks. Before setup is done, setup starts from the file, as it does with **I have a backup**. Once setup has reached the first word, the file waits, and Settings asks about it when setup is done. The copy is deleted when another file is opened.
-- The picture of progress goes to iOS's share menu (`Pictures.ios.kt`). **Save Image** there needs `NSPhotoLibraryAddUsageDescription` in `Info.plist`, which says why the app adds to Photos.
-- Strings iOS shows: iOS reads the names of the Shortcuts actions, their phrases, the file type's name, and the reason for adding to Photos from the app's bundle, not from a screen. It reads the widget's name in the widget gallery from the widget's bundle. `python3 tools/build_ios_strings.py` writes them into `ios/App/<language>.lproj` and `ios/Widget/<language>.lproj` from the same strings as everything else, and CI fails while they are out of date. Reminders, the actions under the icon, and what the widget says about a day need no copy, because the app writes them while it runs.
+### Reminders
+
+iOS never runs an app at a chosen time, so the app can't look at the day when a reminder is due, as Android's does. Instead, `IosReminders` hands iOS the reminders of the next 14 days as local notifications, each with its text already written. Today's reminders say what is left now, and none is set once the day's study is done. A later day's reminder has that day's whole routine, or the cards due by then, as if nothing had been done yet, with no new words in the routine while they wait after a break (`ReminderSchedule` in `data`, with the rules Android's reminder follows).
+
+The reminders are written again when the app starts, comes back to the front, or is left, and when its settings or language change. So what a reminder says is right as of the last time the app was open. A learner who stays away for two weeks stops getting them, and Settings says so under the switch. A reminder due while the app is open isn't shown.
+
+### Links
+
+| Link | What it opens |
+| --- | --- |
+| `ouilearn://study` | A study session |
+| `ouilearn://gender` | Le or la |
+| `ouilearn://lookup?q=chat` | The search, for that word |
+| `ouilearn://lookup` | The search, with the cursor in its field |
+| `ouilearn://today` | Today, for the widget and the reminder |
+
+`Links` reads them and `Pages.follow` opens the page. It opens over whatever shows, after closing a sheet or alert in front. A second study session is never put over the first, and before setup is done a link does nothing.
+
+### Actions outside the app
+
+A long press on the app's icon offers **Start studying**, **Look up a word**, and **Practise le or la**, as Android's launcher does. The app sets them when it starts and when its language changes. `Intents.swift` has two actions for Shortcuts, Spotlight, and Siri, **Start studying** and **Look up a word**. The Shortcuts app lists them, and Spotlight and Siri offer them by the phrases in `AppShortcuts.strings`.
+
+### Files and pictures
+
+The app declares `.ouilearn` as its own file type (`app.ouilearn.backup`), so a backup tapped in Files, Mail, or AirDrop can be opened with OuiLearn. iOS hands the app a copy, Settings opens, and the app asks before restoring it, as for a file picked with **Restore backup**. A card with unsaved changes asks about them first. The file waits until that card is saved or closed, and then Settings opens and asks. Before setup is done, setup starts from the file, as it does with **I have a backup**. Once setup has reached the first word, the file waits, and Settings asks about it when setup is done. The copy is deleted when another file is opened.
+
+The picture of progress goes to iOS's share menu (`Pictures.ios.kt`). **Save Image** there needs `NSPhotoLibraryAddUsageDescription` in `Info.plist`, which says why the app adds to Photos.
+
+### Strings iOS shows
+
+iOS reads the names of the Shortcuts actions, their phrases, the file type's name, and the reason for adding to Photos from the app's bundle, not from a screen. It reads the widget's name in the widget gallery from the widget's bundle. `python3 tools/build_ios_strings.py` writes them into `ios/App/<language>.lproj` and `ios/Widget/<language>.lproj` from the same strings as everything else, and CI fails while they are out of date. Reminders, the actions under the icon, and what the widget says about a day need no copy, because the app writes them while it runs.
 
 ## The Today widget and the app icon
 
-- What the widget shows: the cards left today and progress to the daily goal. The larger sizes add the goal in words, the streak, the reviews and new cards counted separately, and a **Study** button that opens a session (`ouilearn://study`). It comes in the Home Screen's small, medium, and large sizes, and in the Lock Screen's round, rectangular, and one-line ones. The colours are those of Android's widget, light and dark. On a tinted Home Screen, iOS colours it itself.
-- Where its numbers come from: a widget is a separate program that can't open the learner's data, and iOS doesn't run the app to refresh it. So `IosWidget` writes `widget.json` into the folder the app and the widget share. The file holds today's numbers, and the numbers of the next eight days as they will stand if the app isn't opened before then. `WidgetDays` in `data` works those out: the cards due by that day, a day's new cards, nothing reviewed yet, and a streak that lasts one more day only if today's goal was met. Every line is already in the app's language. The widget's timeline has an entry at the start of each of those study days, so the count turns over at the hour the study day starts, without the app running. The file is written again when the numbers, the settings, or the language change, and when the app is left. The app then asks WidgetKit to read it. After that the widget keeps the last day's numbers. For someone who studied today, the last day is the first that counts as back from a break, so the widget doesn't go on showing the whole pile.
-- Before setup, and before the app has been opened at all, the widget asks to open OuiLearn.
-- In CI: a simulator can't be asked to put a widget on its Home Screen. So the widget's views are in `ios/Shared`, and a debug build of the app can show every shape of the widget on one page (`-widgetPreview`), which the UI test photographs. `ios/Tests` reads the file back the way the widget does.
-- App icon: Settings, Appearance has the same choice as on Android between the green icon and the original red one (`IosLauncherIcons`, an alternate icon in the asset catalogue). iOS shows its own message each time the icon changes. Both icons have the dark and tinted versions iOS 18 uses, drawn by `tools/make_desktop_icons.py`. Android's wallpaper-coloured icon has no counterpart: the tinted Home Screen does that for every app.
+The widget shows the cards left today and progress to the daily goal. The larger sizes add the goal in words, the streak, the reviews and new cards counted separately, and a **Study** button that opens a session (`ouilearn://study`). It comes in the Home Screen's small, medium, and large sizes, and in the Lock Screen's round, rectangular, and one-line ones. The colours are those of Android's widget, light and dark. On a tinted Home Screen, iOS colours it itself.
+
+A widget is a separate program that can't open the learner's data, and iOS doesn't run the app to refresh it. So `IosWidget` writes `widget.json` into the folder the app and the widget share. The file holds today's numbers, and the numbers of the next eight days as they will stand if the app isn't opened before then. `WidgetDays` in `data` works those out: the cards due by that day, a day's new cards, nothing reviewed yet, and a streak that lasts one more day only if today's goal was met. Every line is already in the app's language.
+
+The widget's timeline has an entry at the start of each of those study days, so the count turns over at the hour the study day starts, without the app running. The file is written again when the numbers, the settings, or the language change, and when the app is left. The app then asks WidgetKit to read it. After that the widget keeps the last day's numbers. For someone who studied today, the last day is the first that counts as back from a break, so the widget doesn't go on showing the whole pile.
+
+Before setup, and before the app has been opened at all, the widget asks to open OuiLearn.
+
+A simulator can't be asked to put a widget on its Home Screen. So the widget's views are in `ios/Shared`, and a debug build of the app can show every shape of the widget on one page (`-widgetPreview`), which the UI test photographs. `ios/Tests` reads the file back the way the widget does.
+
+Settings, Appearance has the same choice of app icon as on Android, green or the original red (`IosLauncherIcons`, an alternate icon in the asset catalogue). iOS shows its own message each time the icon changes. Both icons have the dark and tinted versions iOS 18 uses, drawn by `tools/make_desktop_icons.py`. Android's wallpaper-coloured icon has no counterpart: the tinted Home Screen does that for every app.
 
 ## CI and releases
 
@@ -136,8 +190,6 @@ The privacy manifest (`PrivacyInfo.xcprivacy`) declares the system calls that Ap
 - Speech: `AVSpeechSynthesizer`, with the best French voice installed for the accent (France or Canada), so a learner who downloads an enhanced voice in Settings hears it. The robotic voices iOS 16 added, such as Eddy and Flo, come last. Words read on request play even when the ring switch is on silent, and lower other audio while they play. A text read aloud from Reading pauses other audio instead, and stops for a call or when headphones are pulled out.
 - Sounds: the same three sounds, which follow the ring switch and mix with other audio.
 - Haptics: UIKit's feedback generators.
-- **Reminders** are set ahead of time, for two weeks from the last time the app was open (see above); Android's are decided when they are due.
-- The widget shows what the app last wrote for it, with the days ahead worked out at that time. On Android, the app fills it in every half hour while the phone is awake.
-- App icon: two choices, green and original. The Home Screen's own dark and tinted looks apply to both.
+- Reminders and the widget: both are worked out ahead, when the app is open ([above](#reminders)). Android decides a reminder when it is due, and its app fills in the widget every half hour while the phone is awake.
 - Windows: one window on iPad. The app is not offered on Apple silicon Macs; the desktop app is the Mac app.
 - Reduce Motion in the system's accessibility settings turns off the app's animations, as the animation setting does on Android.

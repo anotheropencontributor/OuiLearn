@@ -427,7 +427,7 @@ class SessionRulesTest {
 
     // A beginner's first cards
 
-    private val opening = StudyRepository.OPENING_WORDS
+    private val opening = NewCardReader.OPENING_WORDS
 
     /** The opening words far down by frequency, behind thirty others. */
     private suspend fun installOpening() =

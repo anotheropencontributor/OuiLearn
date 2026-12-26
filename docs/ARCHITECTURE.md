@@ -151,7 +151,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 
 | Part | Code |
 | --- | --- |
-| [Study session](STUDYING.md) | `ui/study`, `data/SessionCards.kt`, `data/StudyRepository.kt`, `core/srs`, `core/answer` |
+| [Study session](STUDYING.md) | `ui/study`, `data/SessionBuilder.kt`, `data/SessionCards.kt`, `data/StudyRepository.kt`, `core/srs`, `core/answer` |
 | [Sorting easier words](STUDYING.md#sorting-easier-words) | `ui/triage`, `data/Triage.kt` |
 | [Today](FEATURES.md#today) | `ui/today`, `ui/components/Offer.kt`, `core/today`, `data/CardPace.kt` |
 | [A word's page](FEATURES.md#a-words-page) | `ui/entry`, `ui/components/EntryDetails.kt`, `data/WordSentences.kt` |

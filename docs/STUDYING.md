@@ -17,11 +17,24 @@ The rules of a study session, sorting easier words, and what the app offers next
 
 ## What goes into a session
 
-`StudyScope` is what the learner studies, by their settings: directions, levels, card types, regions, decks, and topics. The counts on Today and the session both read cards through it, so they follow the same rules. `StudyRepository.buildQueue` assembles a session in three parts:
+`StudyScope` is what the learner studies, by their settings: directions, levels, card types, regions, decks, and topics. The counts on Today and the session both read cards through it, so they follow the same rules. `StudyRepository.buildSession` hands over to `SessionBuilder`, which puts a session together from three parts:
 
 1. Cards in learning or relearning that are due, in due order. The review limit never cuts these.
 2. Review cards due by the end of the study day, shuffled, up to the daily review limit. The study day starts at a set hour, 4 a.m. by default. Only reviews of graduated cards count against the limit, so the steps of new and forgotten cards don't use it up.
 3. New cards, up to what is left of the daily allowance, spread evenly between the reviews.
+
+`SessionBuilder` has one function for each step, in this order:
+
+| Step | What it decides |
+| --- | --- |
+| `learning`, `reviews` | The cards that come back, by the first two points above |
+| `newPlaces` | How many new cards are left today |
+| `easierWords` | How many of those places go to easier words, and which can take them |
+| `sentences` | Which sentences come now, and which wait |
+| `askedFor`, `firstTopics` | The words asked for, then those of the topics put first |
+| `words` | All the words that come, with two words for one thing on different days |
+
+`NewCardReader` reads the new cards in [their order](#the-order-of-new-cards), `Turns` shares the places between the directions of a word, and `WordPairs` keeps two words for one thing apart.
 
 Only one direction of a word is studied per day, so one card doesn't give away the other's answer:
 
@@ -100,12 +113,12 @@ A lesson's key phrases are cards too, and so are the right examples of each Comm
 - An update of the sentences deck adds only the sentences it brings to passed lessons, in the same transaction as the deck itself, so an update cut short leaves neither (`addNewLessonSentences`). One that was there before and isn't among the new cards was taken out with **Exclude it again**, or its lesson passed with the setting off, and stays out.
 - With the setting off, `CardDao.fresh` and `observeFreshCount` start no sentence cards (`sentences = false`). The queued ones keep their priority for when it's back on.
 
-Sentences take at most a third of the day's new cards (`StudyRepository.SENTENCE_SHARE`), counting those started earlier in the day, so a day of lessons doesn't hold back new words for days. When no words are left, as with a level finished, sentences fill the day.
+Sentences take at most a third of the day's new cards (`SessionBuilder.SENTENCE_SHARE`), counting those started earlier in the day, so a day of lessons doesn't hold back new words for days. When no words are left, as with a level finished, sentences fill the day.
 
 - They are taken off the top and spread between the words, and the two directions take turns with what is left. Otherwise the sentences, which are cards not met yet, would use up the turns of the new words.
 - With one or two new cards a day, there is a sentence every few days. Listening cards make three directions, so a new word has its turn every third day too, and the sentence's day moves along so the two don't always meet.
 
-Queued sentences sort ahead of ordinary words in `CardDao.fresh`, whose result is limited. When the cards asked for may have filled it, `buildSession` reads the words again without sentences and puts the ones not yet in after the first rows.
+Queued sentences sort ahead of ordinary words in `CardDao.fresh`, whose result is limited. When the cards asked for may have filled it, `NewCardReader` reads the words again without sentences and puts the ones not yet in after the first rows.
 
 `AnswerChecker.checkSentence` checks a typed sentence word for word and ignores punctuation. It reads « 19h30 » and « 19:30 » as « 19 h 30 », and « 1000 » or « 1,000 » as « 1 000 ». The entry's `synonyms`, the lesson's other accepted translations and the other forms from `tools/sentence_*.tsv`, count in full. A typo makes the answer close, but only when its figures are the card's: « 9 h 30 » for « 8 h 30 » is wrong. The answer underlines the typed words that differ (`SentenceDiff`).
 

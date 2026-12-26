@@ -36785,7 +36785,7 @@
    "title_fr": "L'absence d'article",
    "goal": "Leave the article out, and hear what changes when it's there.",
    "goal_fr": "Supprimer l'article et entendre ce qui change quand il est là.",
-   "tip": "French puts an article before almost every noun, so a noun without one stands out. After « avec » and « sans », a bare noun says how something is done: « avec patience », « sans bruit ». Add an adjective and the article usually comes back: « avec une patience infinie ». A thing keeps its article after « avec »: « un café avec du lait », but « sans lait ». « Par » with no article counts: « trois fois par semaine ». And a noun placed beside a name to say who or what it is often has none: « Paris, capitale de la France ».",
+   "tip": "French puts an article before almost every noun, so a noun without one stands out. After « avec » and « sans », a bare noun says how something is done: « avec patience », « sans bruit ». Add an adjective and the article usually comes back: « avec une patience infinie ». A thing normally keeps its article after « avec »: « un café avec du lait », but « sans lait ». « Par » with no article counts: « trois fois par semaine ». And a noun placed beside a name to say who or what it is often has none: « Paris, capitale de la France ».",
    "words": [
     "lx-patience-noun",
     "lx-bruit-noun",

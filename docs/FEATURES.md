@@ -295,7 +295,7 @@ The work is split behind `WordMarker`: `WordIndex` knows every spelling, `Expres
 - `WordFinder.wordMarker()` builds an index of every entry, the learner's own cards included, once and off the main thread. Screens that open together wait for the same build.
 - The index has each entry by its dictionary form, with and without its article or reflexive pronoun. It adds the regular plural, feminine, and verb forms, and the plurals, singulars, and feminines of nouns of several words (« pommes de terre », « réseau social », « femmes d'affaires »). A real dictionary form beats a generated one, and an easier word beats a harder one.
 - `WordMarker.marks` finds words in a sentence, longest expression first, never across punctuation.
-- `ConstructionForms` adds the other ways a sentence writes a fixed phrase: another person or tense (*il lui arrivait de*, *il fallait que*), a question (*faut-il que*), or the spoken *c'est pas*. The conjugated verbs of the other phrases are read in `Expressions`, whose rules also tell a construction from the same small words side by side by chance. Those rules name a card by its exact term, so change both together.
+- `ConstructionForms.kt` adds the other ways a sentence writes a fixed phrase: another person or tense (*il lui arrivait de*, *il fallait que*), a question (*faut-il que*), or the spoken *c'est pas*. The conjugated verbs of the other phrases are read in `Expressions`, whose rules also tell a construction from the same small words side by side by chance. Those rules name a card by its exact term, so change both together.
 - `Expressions.expressionAround` reads an expression around *pas*, *plus*, *très*, *encore*, and a few words like them (*n'ai pas besoin de*, *a très envie de*, *il ne faut pas que*). The word inside keeps its own card, so the expression is tapped in two or three parts, and a trainer's gap takes it whole (`TextWord.until`).
 - A participle can be a verb or an adjective. `WordSenses.other` gives the reading the marker didn't pick, and the sheet offers it.
 - `WordTools` is the helper that lessons, situations, and reading hold in their view model. The trainers, drills, and word pages get theirs from `TapWords`, which makes one the first time it is needed. It exposes `WordMarks` (the marker, a text's own glossary, the learner's level and known words, and whether **Underline words to learn** is on) and the state of the word sheet.
@@ -371,7 +371,7 @@ Everything the learner wrote is in one list (`NotesScreen`, `NotesRoute`), last 
 - `NoteWords` (core) finds the French word at the cursor, or the words selected. In a line that is clearly English it finds nothing until something is selected. A word that isn't in the decks as typed is tried without its accents, and shown with a question mark. A word added from there is recorded in `note_words`, and **Practise these** asks those words as free practice.
 - `PinButton` is on the yellow panels: missed sentences, the sentences of a lesson joined at its end, the verb on Conjugation's first page, and the phrases of the day. The note's ID comes from the page and the French (`keptNoteId`), so a second press finds it again and takes it out.
 - Someone whose tiles on Today are their own is offered one for My notes after their first note, once (`Settings.notesTileOffered`, key `notes_tile_offered`).
-- **Take notes from a backup** is in the menu of My notes and in Settings (`TakeNotesViewModel`). It says what would come before anything does, and Undo stays until the page closes.
+- **Get notes from a backup** is in the menu of My notes and in Settings (`TakeNotesViewModel`). It says what would come before anything does, and Undo stays until the page closes.
 - The letters with accents, and « and », show while the cursor is in the note. Tab goes on from the text to the line with the word and then to the letters, and Esc leaves the note for the page beside it, or in My notes for the list. That line is silent for a screen reader until the learner goes to it.
 
 ### Links and info
@@ -888,7 +888,6 @@ One periodic WorkManager job for each reminder time, up to five, and one alarm f
 - Android forgets alarms when the phone restarts, so `ClockChangeReceiver` sets it again then.
 - Nothing is shown while the app is on screen.
 - The notification goes at the end of the study day.
-
 - With a routine, a reminder lists what is left of the day's routine, and nothing once that is done. Without one, it notifies only while the daily goal is unmet and cards are waiting. It asks `RoutineTracker.now()`, which counts the day afresh, since the app may last have looked at it before a night asleep.
 - Opening the app takes away the notification that is showing. A word looked up over another app leaves it.
 - Notifications can be turned off in the system's settings while the reminder stays on in OuiLearn. Settings and the routine page then say so under the reminder, with a way to those settings (`RemindersOff`).
@@ -915,7 +914,7 @@ Code: `Launch.kt` in the app and in `ui`, `Shortcuts.kt` in the app.
 
 Code: `widget/TodayWidget.kt` in the app.
 
-A plain `RemoteViews` widget, so no extra library. It shows the cards left today (due plus new, or after a break as many as the daily goal), progress to the daily goal, and a Study button. Once nothing is left it shows a check mark and, where there is room, how many cards come tomorrow. The words are those of Today: all done if something was reviewed, nothing to review otherwise.
+A plain `RemoteViews` widget, so no extra library. It shows the cards left today (due plus new, or after a break as many as the daily goal, unless the reviews are spread), progress to the daily goal, and a Study button. Once nothing is left it shows a check mark and, where there is room, how many cards come tomorrow. The words are those of Today: all done if something was reviewed, nothing to review otherwise.
 
 - The count takes in every card due until the study day ends, so it only changes when the learner studies or a new study day starts. It is refreshed when the learner leaves the app (`OuiLearnActivity.onStop`), when the reminder worker runs, and by an alarm of its own at the start of the next study day (`TodayWidget.scheduleNext`). A refresh that doesn't finish is tried again half an hour later.
 - The alarm doesn't wake the phone. It is delivered when the phone is next awake, so the new day's count is there soon after the screen comes on. Android keeps an app with a widget on the home screen in its active standby bucket, so the alarm isn't held back further when the app itself is seldom opened.

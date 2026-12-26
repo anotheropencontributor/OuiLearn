@@ -21,7 +21,7 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 ### Reading, lessons, and practice
 
 - There are 150+ texts to read. The early ones are everyday notes and messages, and famous stories retold in simple French, from La Fontaine and Perrault to Québec legends and Verne. From B2 most are originals, by authors such as Molière, Baudelaire, Colette, Proust, and Émile Nelligan, with some philosophy, politics, and law. Each has the English on request, a glossary, a background note, and questions, and can be read aloud. You can add texts of your own.
-- Most of the 140+ lessons teach you to say something: order at a café, talk about last weekend, disagree politely. About 40 teach a point of grammar or how French sounds. Each has key phrases with audio, examples, a short conversation, and exercises with every answer explained. All of them are open from the start, and the app suggests one that fits your level.
+- Most of the 140+ lessons teach you to say something: order at a café, talk about last weekend, disagree politely. About 50 teach a point of grammar or how French sounds. Each has key phrases with audio, examples, a short conversation, and exercises with every answer explained. All of them are open from the start, and the app suggests one that fits your level.
 - Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts. One search finds words, lessons, grammar, situations, and texts, in French or English.
 - Conjugation drills the tenses you pick. Other trainers drill expressions, constructions, and linking words. You can practise one family of expressions at a time, such as animals or feelings. **Le or la?** teaches the endings that give away a noun's gender. The 100+ common mistakes English speakers make are each explained and drilled.
 - **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. The 25 topics run from shopping, health, and work to slang and texting. Focus on one to bring its words into your new cards.
@@ -31,7 +31,7 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 
 - Setup asks for your level, or suggests one after a quick check of up to 18 words. Above A1, **Easier words** lets you sort the words below your level, so you only learn the ones you don't know.
 - Today shows your cards, about how long they take, and one lesson, text, or exercise to do next. A daily limit keeps reviews manageable, and after a break you start again with a small number of cards.
-- Plan flashcards, a tense, a topic, a lesson, or a text for the days you choose, with rest days. A routine can last several weeks, and you can send it to someone as a message.
+- Plan flashcards, a tense, a topic, a lesson, or a text for the days you choose, with rest days. If you are new, a ready-made routine adds a little practice to your first two weeks. A routine can last several weeks, and you can send it to someone as a message.
 - See how many words you know at each level, practise the ones you keep forgetting, and set long-term goals. There are streaks, a study calendar, reminders, and a home-screen widget on Android.
 
 ### Your data, and how the app looks

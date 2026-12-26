@@ -209,9 +209,13 @@ Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. Il faut s
 
 La version 2.0.0 a changé certaines choses de place. Si vous utilisiez déjà OuiLearn, une page intitulée **Ce qui a changé de place** s’ouvre une fois et indique où les trouver. Vous pouvez la relire dans **Réglages**, **Aide et à propos**.
 
-Une ancienne version de OuiLearn ne peut pas ouvrir une progression enregistrée par une version plus récente. Si vous pensez revenir en arrière, exportez une sauvegarde avant la mise à jour.
+Une ancienne version de OuiLearn ne peut pas ouvrir une progression enregistrée par une version plus récente. Sur un ordinateur, une page vous le signale alors. Installez la dernière version, et vous retrouverez votre progression. Si vous pensez revenir en arrière, exportez une sauvegarde avant la mise à jour.
 
 Si une page indique qu’il n’y a plus de place sur votre appareil ou que votre disque est plein, il manque à OuiLearn les 20 Mo environ dont il a besoin pour ouvrir votre progression. Rien n’est perdu. Libérez de l’espace et choisissez **Réessayer**, mais ne désinstallez pas l’application et n’effacez pas ses données, car cela peut supprimer votre progression.
+
+Si une page indique qu’il est impossible d’ouvrir votre progression, le fichier qui la contient est endommagé. OuiLearn ne l’a pas supprimé. Choisissez d’abord **Réessayer**. Si cela ne change rien, choisissez **Choisir une sauvegarde** et prenez la plus récente. OuiLearn conserve le fichier endommagé sous le nom `ouilearn-damaged-`, suivi de la date. Sur un ordinateur, il se trouve dans le dossier de votre progression.
+
+Sur un ordinateur, OuiLearn peut aussi indiquer qu’il ne peut pas utiliser son dossier, par exemple parce qu’il a déjà été lancé avec `sudo`. Redonnez à votre compte les droits sur ce dossier, puis choisissez **Réessayer**. Il se peut aussi qu’un autre programme utilise les fichiers à ce moment-là, comme un logiciel de sauvegarde. Attendez qu’il ait terminé.
 
 ## Vérifier le téléchargement (facultatif)
 

@@ -84,9 +84,10 @@ In a list with a page beside it, the up and down arrows go from row to row. Ente
 
 The scrolling keys move the list that has the focus or was clicked last, or else the page's main list. The keys for studying, answering, and searching are those of a keyboard on Android ([Keyboard](FEATURES.md#keyboard)). The menus, the keys, and the shortcut list all come from one table, `AppShortcuts` in `ui/components/ShortcutTable.kt`.
 
+Java names some keys of a French or a Canadian keyboard by its own rules, so `WindowKeys.kt` puts them right. On Linux the number row goes by the place of the key. On a Mac, a sign with ⌘ goes by what the key writes. Ctrl and + works with the + key of any layout and on the keypad.
+
 ### The mouse
 
-- Java names some keys of a French or a Canadian keyboard by its own rules, so `WindowKeys.kt` puts them right. On Linux the number row goes by the place of the key. On a Mac, a sign with ⌘ goes by what the key writes. Ctrl and + works with the + key of any layout and on the keypad.
 - Icon buttons show their name when the mouse rests on them.
 - Right-clicking a word in Browse, in a topic's word list, or among the words that keep slipping on Progress opens a menu: open the word, add it to your cards, mark it **I know it**, stop showing it, or copy the French.
 - Right-clicking the card while studying shows the marks of the ⋮ menu and the word's page, and once the answer shows, the French to copy. Shift F10 or the menu key opens these menus too, and on Today the menu that moves a practice tile.

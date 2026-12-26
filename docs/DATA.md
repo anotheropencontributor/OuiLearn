@@ -309,7 +309,7 @@ The week in use is in the `routine` setting like any routine, with `course` (the
 
 ### The learner's own texts
 
-A text the learner adds to Reading is a free note of the kind `Text`, so it needed no new table and no new version of the backup. Everything above holds for it. `OwnTexts` (data) reads and writes them. My notes, its count, and the search of notes leave them out, as they do routines in weeks, but the message after a restore or **Take notes from a backup** counts them with the notes.
+A text the learner adds to Reading is a free note of the kind `Text`, so it needed no new table and no new version of the backup. Everything above holds for it. `OwnTexts` (data) reads and writes them. My notes, its count, and the search of notes leave them out, as they do routines in weeks, but the message after a restore or **Get notes from a backup** counts them with the notes.
 
 The note's title is the title of the text. Its text has a line for the English title, the level, and the source, where there are any, and then the paragraphs:
 

@@ -1143,19 +1143,20 @@ B1 = [
 B2 = [
     lesson(
         "b2-dont-lequel", "Use dont and lequel", "Les relatifs dont et lequel",
-        "Link ideas with dont, lequel and its forms.",
+        "Link ideas with dont, lequel, and its forms.",
         "Relier des idées avec dont, lequel et ses formes.",
-        "« Dont » stands for « de » and what follows it: « le livre dont je parle » (parler de), « l'homme dont la fille est actrice » "
-        "(whose). After other prepositions, use « lequel, laquelle, lesquels, lesquelles », which agree with the noun: « la table sur "
-        "laquelle ». With « à » and « de » they merge, except « laquelle »: « auquel », « duquel », but « à laquelle ». For people, « qui » after a preposition is more usual: "
-        "« l'ami avec qui je voyage ».",
+        "English can leave a preposition at the end: 'the book I'm talking about'. French can't. « De » and what follows become "
+        "« dont »: « le livre dont je parle » (parler de). « Dont » is also 'whose': « l'homme dont la fille est actrice ». After "
+        "other prepositions, use « lequel, laquelle, lesquels, lesquelles », which agree with the noun: « la table sur laquelle ». "
+        "With « à » and « de » they merge, except « laquelle »: « auquel », « duquel », but « à laquelle ». For people, « qui » is "
+        "more usual after a preposition: « l'ami avec qui je voyage ».",
         "besoin #lx-souvenir-verb raison projet entreprise problème tenir",
         [
             ("C'est le livre dont tout le monde parle.", "It's the book everyone is talking about."),
-            ("Voilà l'outil dont tu as besoin.", "Here's the tool you need.", "Avoir besoin de, so dont."),
+            ("Voilà l'outil dont tu as besoin.", "Here's the tool you need.", "« Avoir besoin de », so « dont »."),
             ("J'ai un ami dont la sœur est pilote.", "I have a friend whose sister is a pilot."),
             ("La raison pour laquelle je suis venu est simple.", "The reason I came is simple."),
-            ("C'est un projet auquel je tiens beaucoup.", "It's a project I really care about.", "Tenir à, so auquel."),
+            ("C'est un projet auquel je tiens beaucoup.", "It's a project I really care about.", "« Tenir à », so « auquel »."),
             ("Les collègues avec qui je travaille sont sympas.", "The colleagues I work with are nice."),
         ],
         [
@@ -1169,35 +1170,40 @@ B2 = [
         ],
         [
             gap("C'est le film ___ je t'ai parlé.", "It's the film I told you about.", ["dont", "que", "auquel"], "dont",
-                "Parler de, so « dont »."),
+                "You say « parler de », so « dont ». « Que » is for a direct object, and « auquel » is for verbs with « à »."),
             gap("La chaise sur ___ tu es assis est cassée.", "The chair you're sitting on is broken.", ["laquelle", "lequel", "dont"], "laquelle",
-                "Sur, and chaise is feminine: « laquelle »."),
+                "After « sur », use « lequel », and « chaise » is feminine: « laquelle ». « Dont » can't follow a preposition."),
             gap("C'est un problème ___ je pense souvent.", "It's a problem I often think about.", ["auquel", "dont", "lequel"], "auquel",
-                "Penser à, so à and lequel make « auquel »."),
+                "You say « penser à », and « à » and « lequel » merge into « auquel ». « Dont » is for verbs with « de »."),
             gap("Mon voisin, ___ la fille est médecin, m'a aidé.", "My neighbour, whose daughter is a doctor, helped me.",
-                ["dont", "qui", "que"], "dont", "Whose is « dont », and the noun after it keeps its article."),
+                ["dont", "qui", "que"], "dont", "'Whose' is « dont », and the noun after it keeps its article: « dont la fille ». « Qui » and « que » can't show whose "
+                                                "daughter she is."),
             reply("Tu as tout ce qu'il te faut ?", "Have you got everything you need?",
                   ["Oui, j'ai tout ce dont j'ai besoin.", "Oui, j'ai tout ce que j'ai besoin.", "Oui, j'ai tout ce qui j'ai besoin."],
                   "Oui, j'ai tout ce dont j'ai besoin.", "Yes, I've got everything I need.",
-                  "Avoir besoin de, so « ce dont ». « Ce que j'ai besoin » is a common mistake."),
-            build("Voici l'entreprise pour laquelle je travaille.", "This is the company I work for.", extra=["dont"]),
-            build("C'est la personne dont je me souviens.", "That's the person I remember.", extra=["que"]),
+                  "You say « avoir besoin de », so « ce dont ». « Ce que j'ai besoin » is a common mistake, even among French speakers."),
+            build("Voici l'entreprise pour laquelle je travaille.", "This is the company I work for.", extra=["dont"],
+                  why="You say « travailler pour », and « entreprise » is feminine: « pour laquelle ». « Dont » would only stand for « de »."),
+            build("C'est la personne dont je me souviens.", "That's the person I remember.", extra=["que"],
+                  why="You say « se souvenir de », so « dont »."),
             translate("The reason I'm calling is simple.", "La raison pour laquelle j'appelle est simple.",
                       accept=["La raison pour laquelle je vous appelle est simple.", "La raison pour laquelle je t'appelle est simple.",
-                              "La raison de mon appel est simple."]),
+                              "La raison de mon appel est simple."],
+                      why="'The reason (that)' is « la raison pour laquelle ». « Raison » is feminine, and « pour » can't be left out."),
         ],
         more=[
             section("Dont in detail", "Dont en détail",
-                    "Use dont with verbs and phrases built with de: parler de, avoir besoin de, se souvenir de, être fier de, avoir "
-                    "peur de. In whose sentences, the noun after dont keeps its article: « dont le frère », never « dont son frère ».",
+                    "Use « dont » with verbs and phrases built with « de »: « parler de », « avoir besoin de », « se souvenir de », « être fier "
+                    "de », « avoir peur de ». When it means 'whose', the noun after it keeps its article: « dont le frère », never « dont son "
+                    "frère ».",
                     [
                         ("C'est un moment dont je me souviendrai.", "It's a moment I'll remember."),
                         ("Le chien dont j'ai peur habite en face.", "The dog I'm scared of lives opposite."),
                         ("Une ville dont les rues sont étroites.", "A town whose streets are narrow."),
                     ]),
             section("Duquel or dont?", "Duquel ou dont ?",
-                    "When « de » is part of a longer preposition, such as près de, à côté de or au milieu de, dont doesn't work: "
-                    "use « duquel, de laquelle, desquels, desquelles ».",
+                    "When « de » is part of a longer preposition, such as « près de », « à côté de », or « au milieu de », « dont » doesn't "
+                    "work: use « duquel, de laquelle, desquels, desquelles ».",
                     [
                         ("Le parc près duquel j'habite est immense.", "The park I live near is huge."),
                         ("La maison à côté de laquelle on s'est garés.", "The house we parked next to."),
@@ -1207,12 +1213,12 @@ B2 = [
     ),
     lesson(
         "c1-possessive-pronouns", "Say mine and yours in a debate", "Les pronoms possessifs",
-        "Compare views and things with le mien, le vôtre and celui de.",
+        "Compare views and things with le mien, le vôtre, and celui de.",
         "Comparer des points de vue et des choses avec le mien, le vôtre et celui de.",
-        "Possessive pronouns agree with the thing, like possessive adjectives: « le mien, la mienne, les miens, les miennes ». « Le "
-        "nôtre » and « le vôtre » have a circumflex, unlike « notre » and « votre », and their o is closed, as in « eau ». With « à » "
-        "and « de », « le » and « les » merge: « au mien », « du vôtre », but « à la mienne ». When the owner is a noun, use « celui de, celle de »: « mon avis et celui "
-        "de Marie ». In a discussion they let you set two positions side by side without repeating the noun.",
+        "A possessive pronoun replaces a noun you've already named: « mon avis et le tien » (my opinion and yours). It agrees with "
+        "the thing, not the owner, and keeps its article: « le mien, la mienne, les miens, les miennes ». « Le nôtre » and « le "
+        "vôtre » have a circumflex, unlike « notre » and « votre », and their o is closed, as in « eau ». When the owner is a noun, "
+        "French has no 's: use « celui de » or « celle de », as in « mon avis et celui de Marie ».",
         "avis point:nom argument position idée opinion faute",
         [
             ("Votre point de vue est intéressant, mais le mien est différent.", "Your point of view is interesting, but mine is different."),
@@ -1232,34 +1238,38 @@ B2 = [
         ],
         [
             gap("Ton vélo est plus rapide que ___, mais il est plus lourd.", "Your bike is faster than mine, but it's heavier.",
-                ["le mien", "la mienne", "mon"], "le mien", "Vélo is masculine: « le mien ». « Mon » always needs a noun."),
+                ["le mien", "la mienne", "mon"], "le mien", "« Vélo » is masculine, whoever owns it: « le mien ». « La mienne » is feminine, and « mon » always needs a noun."),
             gap("Nos résultats et ___ ne sont pas comparables.", "Our results and theirs aren't comparable.",
-                ["les leurs", "leurs", "les leur"], "les leurs", "Several results belonging to them: « les leurs », with an s."),
+                ["les leurs", "leurs", "les leur"], "les leurs", "Several results belong to them: « les leurs », with the article and an s. « Leurs » alone needs a noun."),
             gap("Ma solution ressemble beaucoup à ___ de Paul.", "My solution is very like Paul's.", ["celle", "la sienne", "celui"], "celle",
-                "When the owner is a noun, use celle de; solution is feminine."),
+                "The owner is a noun, Paul, so « celle de »: « solution » is feminine. « La sienne » can't be followed by « de Paul »."),
             gap("Je m'occupe de mes affaires, occupe-toi ___ tiennes.", "I'll mind my business, you mind yours.", ["des", "de", "les"], "des",
-                "S'occuper de and les tiennes merge into « des tiennes »."),
+                "You say « s'occuper de », and « de » and « les tiennes » merge into « des tiennes »."),
             reply("Mes parents viennent dîner dimanche. Et les tiens ?", "My parents are coming to dinner on Sunday. What about yours?",
                   ["Les miens sont en vacances.", "Mes sont en vacances.", "Les mien sont en vacances."], "Les miens sont en vacances.",
-                  "Mine are on holiday.", "Parents is masculine plural: « les miens »."),
-            build("Votre avis compte autant que le mien.", "Your opinion counts as much as mine.", extra=["mon"]),
-            build("Ce n'est pas ma faute, c'est la tienne.", "It's not my fault, it's yours.", extra=["ta"]),
+                  "Mine are on holiday.", "« Parents » is masculine plural: « les miens », with an s on both words. « Mes » needs a noun."),
+            build("Votre avis compte autant que le mien.", "Your opinion counts as much as mine.", extra=["mon"],
+                  why="'Mine', with no noun after it, is « le mien ». « Mon » needs a noun."),
+            build("Ce n'est pas ma faute, c'est la tienne.", "It's not my fault, it's yours.", extra=["ta"],
+                  why="« Faute » is feminine, so 'yours' is « la tienne ». « Ta » needs a noun."),
             translate("Our project is cheaper than theirs.", "Notre projet coûte moins cher que le leur.",
-                      accept=["Notre projet est moins cher que le leur."]),
+                      accept=["Notre projet est moins cher que le leur."],
+                      why="« Projet » is masculine singular, so 'theirs' is « le leur ». « Leur » takes no e."),
         ],
         more=[
             section("Forms and contractions", "Formes et contractions",
-                    "Le mien, le tien, and le sien have four forms; le nôtre, le vôtre, and le leur have three, with one plural for both genders. With « à » and « de », « le » and « les » merge as usual: au mien, aux tiens, du "
-                    "sien, des leurs. A few set phrases use them too.",
+                    "« Le mien », « le tien », and « le sien » have four forms. « Le nôtre », « le vôtre », and « le leur » have three, with one "
+                    "plural for both genders. « À » and « de » merge with « le » and « les » as usual: « au mien », « aux tiens », « du sien », "
+                    "« des leurs », but « à la mienne ».",
                     [
-                        ("Je pense à mes enfants et vous aux vôtres.", "I'm thinking of my children and you of yours."),
-                        ("Ce n'est pas ma faute, c'est la tienne.", "It's not my fault, it's yours."),
+                        ("Je pense à mes enfants et vous aux vôtres.", "I'm thinking of my children, and you of yours."),
+                        ("Ta voiture est en panne ? Prends la mienne.", "Has your car broken down? Take mine."),
                         ("Il a parlé de ses projets, pas des leurs.", "He talked about his plans, not theirs."),
                         ("Chacun doit y mettre du sien.", "Everyone has to do their bit.", "A set phrase: y mettre du sien, to make an effort."),
                     ]),
             section("Celui de, celle de", "Celui de, celle de",
-                    "When the owner is a noun, use celui, celle, ceux or celles and de. Before qui or que, the same words mean the one "
-                    "who, the one that, those who.",
+                    "When the owner is a noun, use « celui », « celle », « ceux », or « celles » with « de ». Before « qui » or « que », the "
+                    "same words mean 'the one who', 'the one that', or 'those who'.",
                     [
                         ("Mon analyse diffère de celle des experts.", "My analysis differs from the experts'."),
                         ("Ce rapport est meilleur que celui de l'an dernier.", "This report is better than last year's."),
@@ -1271,16 +1281,18 @@ B2 = [
         "b2-passive", "Use the passive", "La voix passive",
         "Use the passive, and the everyday ways French avoids it.",
         "Employer le passif, et les tournures qui le remplacent à l'oral.",
-        "The passive is « être » in the right tense and a past participle that agrees with the subject: « la maison a été construite "
-        "en 1900 ». The doer comes after « par », or « de » with verbs of feeling: « il est aimé de tous ». French uses the passive "
-        "less than English. In speech, « on » is usually better (« on m'a volé mon vélo »), and some verbs use « se » (« ça se mange froid »).",
+        "The passive is « être » in the tense you need and a past participle that agrees with the subject: « la maison a été "
+        "construite en 1900 ». The doer comes after « par », or « de » with verbs of feeling: « il est aimé de tous ». French uses "
+        "the passive less than English. In conversation, « on » is usually better (« on m'a volé mon vélo »), and « se » can say how "
+        "something is done (« ça se mange froid »). Only a direct object can become the subject, so 'I was told' is « on m'a dit ».",
         "construire voler annuler publier respecter peindre signer",
         [
             ("Le musée a été construit au dix-neuvième siècle.", "The museum was built in the nineteenth century."),
             ("Ces tableaux ont été peints par Monet.", "These pictures were painted by Monet."),
             ("La réunion est annulée.", "The meeting is cancelled."),
             ("On m'a volé mon portefeuille.", "My wallet was stolen.",
-             "With voler, donner, dire and other verbs with à, English passives like I was told become on: « on m'a dit »."),
+             "The person you tell something to or steal something from can't be the subject of a French passive. Use « on »: « on m'a "
+             "dit » (I was told)."),
             ("Ce vin se boit frais.", "This wine is drunk chilled."),
             ("Elle est respectée de tous ses collègues.", "She is respected by all her colleagues."),
         ],
@@ -1293,33 +1305,40 @@ B2 = [
         ],
         [
             gap("La lettre a été ___ par la directrice.", "The letter was signed by the director.", ["signée", "signé", "signer"], "signée",
-                "In the passive, the participle agrees with the subject: la lettre, so signée."),
+                "The participle agrees with the subject, « la lettre »: « signée ». After « a été » an infinitive isn't possible."),
             gap("Il est aimé ___ tout le monde.", "He is loved by everyone.", ["de", "à", "pour"], "de",
-                "With verbs of feeling such as aimer, respecter and détester, the doer usually takes « de ». « Par » is heard too, but « de » is the classic choice.",
+                "With verbs of feeling such as « aimer », « respecter », and « détester », the doer usually takes « de ». « Par » is heard "
+                "too, but « de » is the classic choice.",
                 accept=["par"]),
             gap("___ m'a dit que le magasin était fermé.", "I was told the shop was closed.", ["On", "Il", "Elle"], "On",
-                "Dire takes à, so the person told can't be the subject of a passive: use « on »."),
+                "You say « dire à quelqu'un », so the person told can't be the subject of a passive: use « on ». « Il » or « elle » would be "
+                "one particular person."),
             gap("Les travaux ___ terminés l'année prochaine.", "The work will be finished next year.", ["seront", "auront", "sont été"], "seront",
-                "Future passive: être in the future, « seront »."),
+                "The passive of the future is « être » in the future and the participle: « seront terminés ». « Auront terminé » is active, "
+                "'will have finished', and « sont été » doesn't exist."),
             reply("Qu'est-ce qui est arrivé à ta voiture ?", "What happened to your car?",
                   ["On me l'a volée.", "Elle m'a été volée par on.", "Je suis volé ma voiture."], "On me l'a volée.",
-                  "It was stolen.", "In speech, « on » with an active verb is the natural way."),
-            build("Le pont a été construit en 1890.", "The bridge was built in 1890.", extra=["par"]),
-            build("Ce plat se mange chaud.", "This dish is eaten hot.", extra=["est"]),
+                  "It was stolen.", "In conversation, « on » and an active verb is the natural way. « On » can't follow « par », and « je suis volé » can't take "
+                                    "an object."),
+            build("Le pont a été construit en 1890.", "The bridge was built in 1890.", extra=["par"],
+                  why="« A été construit » is the passive in the passé composé. « Par » would bring in who built it."),
+            build("Ce plat se mange chaud.", "This dish is eaten hot.", extra=["est"],
+                  why="« Se manger » says how a dish is usually eaten, with no « être »."),
             translate("French is spoken here.", "On parle français ici.",
-                      accept=["Ici, on parle français.", "Le français est parlé ici.", "Le français se parle ici."]),
+                      accept=["Ici, on parle français.", "Le français est parlé ici.", "Le français se parle ici."],
+                      why="With no doer named, « on » is the most natural choice."),
         ],
         more=[
             section("Every tense", "Le passif à tous les temps",
-                    "Only être changes tense; the participle stays the same and agrees with the subject.",
+                    "Only « être » changes tense. The participle stays the same from one tense to the next and agrees with the subject.",
                     [
                         ("Les résultats seront publiés lundi.", "The results will be published on Monday."),
                         ("Le suspect était recherché depuis des mois.", "The suspect had been wanted for months."),
                         ("Il faut que le dossier soit envoyé avant midi.", "The file has to be sent before noon."),
                     ]),
             section("Avoiding the passive", "Éviter le passif",
-                    "Three common ways round it: « on » with an active verb, a « se » verb for how things are done, or « se faire » "
-                    "and an infinitive for something that happens to someone.",
+                    "There are three common ways round it: « on » and an active verb, a verb with « se » for how things are done, or « se "
+                    "faire » and an infinitive for what happens to someone.",
                     [
                         ("On parle français au Québec.", "French is spoken in Québec."),
                         ("Ça ne se fait pas.", "That isn't done."),
@@ -1331,10 +1350,11 @@ B2 = [
         "b2-futur-anterieur", "Say what will have happened", "Le futur antérieur",
         "Say what will be done by a point in the future, and guess about the past.",
         "Dire ce qui sera fait à un moment donné et faire des suppositions sur le passé.",
-        "The futur antérieur is avoir or être in the future and a past participle: « j'aurai fini », « elle sera partie ». It says "
-        "one future action will be complete before another, or before a time: « j'aurai fini avant midi ». After « quand, dès que, "
-        "lorsque, une fois que », French needs it where English uses the present perfect: « appelle-moi quand tu seras arrivé ». It "
-        "can also guess why something has happened: « il aura raté son train ».",
+        "The futur antérieur is « avoir » or « être » in the future and a past participle: « j'aurai fini », « elle sera partie ». "
+        "It says that something will be complete before another action or before a set time: « j'aurai fini avant midi ». After "
+        "« quand », « dès que », « lorsque », and « une fois que », French uses it where English has the present perfect: 'when "
+        "you've arrived' is « quand tu seras arrivé ». It can also guess why something has happened: « il aura raté son train » (he "
+        "must have missed his train).",
         "finir partir arriver terminer oublier déménager emballer",
         [
             ("J'aurai fini ce rapport avant vendredi.", "I'll have finished this report before Friday."),
@@ -1355,25 +1375,31 @@ B2 = [
         ],
         [
             gap("Nous partirons quand vous ___ fini.", "We'll leave when you've finished.", ["aurez", "avez", "aviez"], "aurez",
-                "Both actions are in the future and yours comes first, so the futur antérieur: vous aurez fini."),
+                "Both actions are in the future and yours comes first, so the futur antérieur: « vous aurez fini ». « Avez fini » copies the "
+                "English tense, and « aviez fini » is 'had finished'."),
             gap("À 20 heures, elle ___ partie.", "By 8 p.m., she'll have left.", ["sera", "aura", "est"], "sera",
-                "Partir takes être, so the futur antérieur is « elle sera partie »."),
+                "« Partir » takes « être », so the futur antérieur is « elle sera partie ». « Elle est partie » says 'she has already left'."),
             gap("Une fois que tu ___ la vaisselle, tu pourras sortir.", "Once you've done the washing-up, you can go out.",
-                ["auras fait", "as fait", "feras"], "auras fait", "After une fois que, with a result in the future: tu auras fait."),
+                ["auras fait", "as fait", "feras"], "auras fait", "The washing-up is done first, and both are in the future: « tu auras fait ». « As fait » copies the English, and « feras » "
+                                                                  "doesn't show that it is finished."),
             gap("Il ne répond pas ? Il ___ son téléphone chez lui.", "He's not answering? He must have left his phone at home.",
-                ["aura laissé", "laissera", "avait laissé"], "aura laissé", "A guess about what has happened: « il aura laissé »."),
+                ["aura laissé", "laissera", "avait laissé"], "aura laissé", "A guess about what has happened: « il aura laissé ». « Laissera » is 'will leave', and « avait laissé » is 'had left'."),
             reply("Tu viens dîner ce soir ?", "Are you coming to dinner tonight?",
                   ["Oui, dès que j'aurai fini mon travail.", "Oui, dès que j'aurais fini mon travail.", "Oui, dès que j'avais fini mon travail."],
                   "Oui, dès que j'aurai fini mon travail.", "Yes, as soon as I've finished work.",
-                  "Dès que, with a future action that comes first: j'aurai fini. J'aurais, with an s, is the conditional."),
-            build("Elle sera rentrée avant minuit.", "She'll be back before midnight.", extra=["aura"]),
-            build("Nous aurons fini dans une heure.", "We'll have finished in an hour.", extra=["serons"]),
+                  "« Dès que » and a future action that comes first: « j'aurai fini ». « J'aurais », with an s, is the conditional, and "
+                  "« j'avais fini » is about the past."),
+            build("Elle sera rentrée avant minuit.", "She'll be back before midnight.", extra=["aura"],
+                  why="« Rentrer » takes « être » here: « elle sera rentrée »."),
+            build("Nous aurons fini dans une heure.", "We'll have finished in an hour.", extra=["serons"],
+                  why="« Finir » takes « avoir »: « nous aurons fini »."),
             translate("Call me when you've arrived.", "Appelle-moi quand tu seras arrivé.",
                       accept=["Appelle-moi quand tu seras arrivée.", "Appelez-moi quand vous serez arrivé.", "Appelez-moi quand vous serez arrivée.",
                               "Appelez-moi quand vous serez arrivés.", "Appelez-moi quand vous serez arrivées.",
                               "Appelle-moi dès que tu seras arrivé.", "Appelle-moi dès que tu seras arrivée.",
                               "Appelez-moi dès que vous serez arrivé.", "Appelez-moi dès que vous serez arrivée.",
-                              "Appelez-moi dès que vous serez arrivés.", "Appelez-moi dès que vous serez arrivées."]),
+                              "Appelez-moi dès que vous serez arrivés.", "Appelez-moi dès que vous serez arrivées."],
+                      why="The arrival is still to come, so after « quand » French uses the futur antérieur: « tu seras arrivé »."),
         ],
         more=[
             section("After quand and dès que", "Après quand et dès que",
@@ -1397,15 +1423,16 @@ B2 = [
         "b2-faire-faire", "Have something done", "Faire faire quelque chose",
         "Say you have something done, or make someone do something.",
         "Dire qu'on fait faire quelque chose, ou qu'on fait agir quelqu'un.",
-        "« Faire » and an infinitive means to have something done or to make someone do it: « je fais réparer ma voiture » (I'm having "
-        "my car repaired), « il me fait rire » (he makes me laugh). Pronouns go before « faire », not before the infinitive: « je la "
-        "fais réparer » (after it in a positive command: « fais-la réparer »). « Se faire » and an infinitive is for things done to you or for you: « je me suis fait couper les cheveux ». "
-        "« Laisser » works the same way: « laisse-moi parler ».",
+        "« Faire » and an infinitive is to have something done or to make someone do it: « je fais réparer ma voiture » (I'm having "
+        "my car repaired), « il me fait rire » (he makes me laugh). The two verbs stay side by side, so the car comes after them, "
+        "unlike in English. A pronoun goes before « faire »: « je la fais réparer ». In a positive command it follows: « fais-la "
+        "réparer ». « Se faire » is for things done to you or for you: « je me suis fait couper les cheveux ». Without « fait », you "
+        "cut it yourself. « Laisser » (to let) also takes an infinitive: « laisse-moi parler ».",
         "réparer couper rire laisser laver signer attendre",
         [
             ("Je fais réparer mon vélo.", "I'm having my bike repaired."),
             ("Tu me fais rire !", "You make me laugh!"),
-            ("Elle s'est fait couper les cheveux.", "She had her hair cut.", "Fait doesn't agree when an infinitive follows."),
+            ("Elle s'est fait couper les cheveux.", "She had her hair cut.", "« Fait » doesn't agree when an infinitive follows."),
             ("Ne me fais pas attendre.", "Don't keep me waiting."),
             ("Ils font construire une maison.", "They're having a house built."),
             ("Laisse-moi finir, s'il te plaît.", "Let me finish, please."),
@@ -1419,26 +1446,30 @@ B2 = [
         ],
         [
             gap("Je ___ installer une nouvelle cuisine.", "I'm having a new kitchen put in.", ["fais", "suis", "laisse"], "fais",
-                "To have something done: faire and an infinitive."),
+                "To have something done is « faire » and an infinitive. « Laisser » is to let, and « je suis installer » isn't possible."),
             gap("Ma voiture ? Je ___ fais laver demain.", "My car? I'm having it washed tomorrow.", ["la", "lui", "me"], "la",
-                "The pronoun goes before faire: « je la fais laver »."),
+                "« Voiture » is feminine and a direct object: « la », before « faire ». « Lui » is an indirect object."),
             gap("Elle s'est ___ teindre les cheveux.", "She had her hair dyed.", ["fait", "faite", "faits"], "fait",
-                "Fait never agrees when an infinitive follows."),
+                "« Fait » never agrees when an infinitive follows it."),
             gap("Ce film nous a fait ___ toute la soirée.", "That film made us laugh all evening.", ["rire", "ri", "rions"], "rire",
-                "Faire is followed by an infinitive: rire."),
-            reply("Tu as coupé tes cheveux toi-même ?", "Did you cut your hair yourself?",
+                "« Faire » is followed by an infinitive: « rire ». « Ri » is the participle, and « rions » goes with « nous »."),
+            reply("Tu t'es coupé les cheveux toi-même ?", "Did you cut your hair yourself?",
                   ["Non, je me les suis fait couper.", "Non, je les ai faits coupés.", "Non, je me suis coupé par le coiffeur."],
                   "Non, je me les suis fait couper.", "No, I had it cut.",
-                  "Se faire and an infinitive, with les before the verb and no agreement on fait."),
-            build("Je vais faire réparer la machine à laver.", "I'm going to get the washing machine repaired.", extra=["être"]),
-            build("Ne me fais pas rire.", "Don't make me laugh.", extra=["à"]),
-            translate("I had my hair cut.", "Je me suis fait couper les cheveux."),
+                  "« Se faire » and an infinitive: « je me les suis fait couper », with « les » before the verb and no agreement on « fait ». "
+                  "« Je me suis coupé » means 'I cut myself'."),
+            build("Je vais faire réparer la machine à laver.", "I'm going to get the washing machine repaired.", extra=["être"],
+                  why="« Faire » and the infinitive stay together, and the machine comes after them. No « être » is needed."),
+            build("Ne me fais pas rire.", "Don't make me laugh.", extra=["à"],
+                  why="« Rire » follows « faire » directly, with no « à »."),
+            translate("I had my hair cut.", "Je me suis fait couper les cheveux.",
+                      why="Someone else did it, so « se faire couper ». « Je me suis coupé les cheveux » would mean you cut it yourself."),
         ],
         more=[
             section("Who does it?", "Qui fait l'action ?",
-                    "When the infinitive has no object, the person doing it is a direct object: « je la fais travailler ». When the "
-                    "infinitive has its own object, the person takes « à » or « par »: « je fais lire le texte aux élèves », and as a "
-                    "pronoun, « je leur fais lire le texte ».",
+                    "When the infinitive has no object, the person who acts is a direct object: « je la fais travailler ». When the infinitive "
+                    "has an object of its own, the person takes « à » or « par »: « je fais lire le texte aux élèves ». As a pronoun, that's "
+                    "« leur »: « je leur fais lire le texte ».",
                     [
                         ("Le prof fait travailler ses élèves.", "The teacher makes his pupils work."),
                         ("La prof fait lire un poème aux élèves.", "The teacher has the pupils read a poem."),
@@ -1455,12 +1486,12 @@ B2 = [
     ),
     lesson(
         "b2-subjunctive-past", "The past subjunctive", "Le subjonctif passé",
-        "Use the past subjunctive for something already done, after feelings, doubts and bien que.",
+        "Use the past subjunctive for something already done, after feelings, doubts, and bien que.",
         "Employer le subjonctif passé pour une action déjà accomplie, après un sentiment, un doute ou bien que.",
-        "The past subjunctive is avoir or être in the subjunctive plus the participle: « que j'aie fini », « qu'elle soit partie ». Use it "
-        "after the usual subjunctive triggers when the action came first: « je suis content que tu sois venu » (you came, I'm glad). "
-        "Compare « je suis content que tu viennes » (you're coming, or about to). It also says something must be done by a set time: "
-        "« il faut que tu aies fini avant midi ».",
+        "The past subjunctive is « avoir » or « être » in the subjunctive and a past participle: « que j'aie fini », « qu'elle soit "
+        "partie ». Use it where you would use the subjunctive, when that action came first: « je suis content que tu sois venu » "
+        "(I'm glad you came). « Je suis content que tu viennes » means 'you're coming', now or later. The past subjunctive also says "
+        "that something must be done by a set time: « il faut que tu aies fini avant midi ».",
         "content dommage regretter surprendre étonner #bien-que",
         [
             ("Je suis content que tu sois venu.", "I'm glad you came."),
@@ -1478,17 +1509,21 @@ B2 = [
         ],
         [
             gap("Je suis ravie que vous ___ venus.", "I'm delighted you came.", ["soyez", "êtes", "ayez"], "soyez",
-                "After « je suis ravie que », the subjunctive. « Venir » takes être, so it's « que vous soyez venus »."),
-            gap("C'est dommage qu'il n'___ pas pu venir.", "It's a shame he couldn't come.", ["ait", "a", "est"], "ait",
-                "« C'est dommage que » takes the subjunctive: « qu'il ait pu ». « Pouvoir » takes avoir."),
+                "« Être ravi que » takes the subjunctive, and « venir » takes « être »: « que vous soyez venus ». « Êtes » is the indicative."),
+            gap("C'est dommage qu'ils n'___ pas gagné.", "It's a shame they didn't win.", ["aient", "ont", "soient"], "aient",
+                "« C'est dommage que » takes the subjunctive: « qu'ils aient gagné ». « Ont » is the indicative, and « gagner » doesn't take "
+                "« être »."),
             gap("Bien qu'elle ___ tout préparé, la fête a été annulée.", "Although she had prepared everything, the party was cancelled.", ["ait", "a", "avait"], "ait",
-                "« Bien que » always takes the subjunctive, here the past subjunctive for something done first."),
-            reply("Je suis arrivé en retard, désolé.", "I got here late, sorry.",
-                  ["Ce n'est pas grave, je suis content que tu sois venu.", "Je suis content que tu es venu.", "Je suis content que tu viendras."],
-                  "Ce n'est pas grave, je suis content que tu sois venu.", "Never mind, I'm glad you came.",
-                  "« Je suis content que » takes the subjunctive, and the coming is done, so it's the past subjunctive: « que tu sois venu »."),
-            build("Je suis content que tu sois venu.", "I'm glad you came.", extra=["es"]),
-            build("Je ne crois pas qu'il ait compris.", "I don't think he understood.", extra=["a"]),
+                "« Bien que » always takes the subjunctive, here the past subjunctive for something done first. « A » and « avait » are "
+                "indicative."),
+            reply("J'ai réussi mon examen !", "I passed my exam!",
+                  ["Je suis content que tu aies réussi.", "Je suis content que tu as réussi.", "Je suis content que tu réussiras."],
+                  "Je suis content que tu aies réussi.", "I'm glad you passed.",
+                  "« Je suis content que » takes the subjunctive, and the exam is over: « que tu aies réussi ». The other two are indicative."),
+            build("Je suis content que tu sois venu.", "I'm glad you came.", extra=["es"],
+                  why="« Être content que » takes the subjunctive, and « venir » takes « être »: « que tu sois venu »."),
+            build("Je ne crois pas qu'il ait compris.", "I don't think he understood.", extra=["a"],
+                  why="After « je ne crois pas que », the subjunctive: « qu'il ait compris »."),
             translate("I'm sorry you waited.", "Je suis désolé que tu aies attendu.",
                       accept=["Je suis désolée que tu aies attendu.", "Je suis désolé que vous ayez attendu.", "Je suis désolée que vous ayez attendu.",
                               "Désolé que tu aies attendu.", "Désolée que tu aies attendu."],
@@ -1496,15 +1531,15 @@ B2 = [
         ],
         more=[
             section("Present or past?", "Présent ou passé ?",
-                    "The present subjunctive is for something at the same time or later than the main verb; the past subjunctive for "
-                    "something earlier. The tense of the main verb doesn't decide it.",
+                    "Compare the two actions. If the second happens at the same time or later, use the present subjunctive. If it came earlier, "
+                    "use the past subjunctive. The tense of the main verb doesn't decide it: « j'étais déçu qu'ils ne m'aient pas appelé ».",
                     [
                         ("Je suis heureuse qu'il vienne demain.", "I'm happy he's coming tomorrow."),
                         ("Je suis heureuse qu'il soit venu hier.", "I'm happy he came yesterday."),
                         ("J'étais déçu qu'ils ne m'aient pas appelé.", "I was disappointed they hadn't called me."),
                     ]),
             section("Doubt about the past", "Douter du passé",
-                    "« Je ne pense pas que », « je doute que » and « il est possible que » take the subjunctive, so a doubt about something "
+                    "« Je ne pense pas que », « je doute que », and « il est possible que » take the subjunctive, so a doubt about something "
                     "that already happened takes the past subjunctive.",
                     [
                         ("Je doute qu'elle ait reçu mon message.", "I doubt she got my message."),
@@ -1517,10 +1552,10 @@ B2 = [
         "b2-agreement", "Past participle agreement with avoir", "L'accord du participe passé avec avoir",
         "Make a participle agree when its direct object comes before avoir.",
         "Accorder le participe passé quand le complément d'objet direct est placé avant avoir.",
-        "With avoir, the participle normally doesn't change: « j'ai pris la photo ». It agrees only when the direct object comes before "
-        "it, as a pronoun or after « que »: « je l'ai prise », « les photos que j'ai prises ». You hear the difference with participles "
-        "ending in a consonant, such as prise, faite, écrite, mise and ouverte. It doesn't agree with « en » or with an indirect object "
-        "(« je leur ai parlé »).",
+        "With « avoir », the participle never agrees with the subject, and it usually doesn't change: « elle a pris la photo ». It "
+        "agrees only when the direct object comes before it, as a pronoun or before « que »: « je l'ai prise », « les photos que "
+        "j'ai prises ». You hear the difference in « prise », « faite », « écrite », « mise », and « ouverte ». It doesn't agree "
+        "with « en » or with an indirect object (« je leur ai parlé »).",
         "écrire prendre ouvrir mettre faire",
         [
             ("Les photos que j'ai prises sont floues.", "The photos I took are blurred."),
@@ -1538,18 +1573,19 @@ B2 = [
         ],
         [
             gap("Les fleurs que tu m'as ___ sont magnifiques.", "The flowers you gave me are beautiful.", ["offertes", "offert", "offerts"], "offertes",
-                "The direct object, « les fleurs », comes before the verb through « que », and it's feminine plural: offertes."),
+                "The direct object, « les fleurs », comes before the verb through « que ». It is feminine plural: « offertes »."),
             gap("Ma valise ? Je l'ai ___ dans la voiture.", "My suitcase? I put it in the car.", ["mise", "mis", "mises"], "mise",
                 "« L' » stands for « ma valise », feminine singular, and comes before the verb, so « mise »."),
             gap("J'ai ___ une lettre à ma grand-mère.", "I wrote a letter to my grandmother.", ["écrit", "écrite", "écrites"], "écrit",
-                "The object comes after the verb here, so the participle stays as it is."),
+                "The object, « une lettre », comes after the verb, so the participle stays as it is."),
             gap("Mes sœurs ? Je leur ai ___ hier.", "My sisters? I phoned them yesterday.", ["téléphoné", "téléphonées", "téléphonés"], "téléphoné",
                 "« Leur » is an indirect object (téléphoner à quelqu'un), so there's no agreement."),
             reply("Tu as vu mes lunettes ?", "Have you seen my glasses?",
                   ["Oui, je les ai mises sur la table.", "Oui, je les ai mis sur la table.", "Oui, je les ai mise sur la table."],
                   "Oui, je les ai mises sur la table.", "Yes, I put them on the table.",
                   "« Les » stands for « les lunettes », feminine plural, and comes before the verb: mises."),
-            build("Les photos que j'ai prises sont floues.", "The photos I took are blurred.", extra=["pris"]),
+            build("Les photos que j'ai prises sont floues.", "The photos I took are blurred.", extra=["pris"],
+                  why="« Les photos » comes before the verb through « que » and is feminine plural: « prises »."),
             build("Je l'ai lue hier.", "I read it yesterday (the letter).", extra=["lu"],
                   why="« L' » stands for « la lettre », feminine, and comes before the verb: lue."),
             translate("The decision we made.", "La décision que nous avons prise.", accept=["La décision qu'on a prise.",
@@ -1558,15 +1594,16 @@ B2 = [
         ],
         more=[
             section("Hearing it", "L'entendre",
-                    "Most participles sound the same with or without the agreement (mangé, mangée). Those ending in a consonant change "
-                    "the sound: pris, prise; fait, faite; mis, mise; dit, dite; écrit, écrite; ouvert, ouverte.",
+                    "Most participles sound the same with or without the agreement: « mangé », « mangée ». In those that end in a consonant, the "
+                    "e makes that consonant heard: « pris, prise », « fait, faite », « mis, mise », « dit, dite », « écrit, écrite », « ouvert, "
+                    "ouverte ».",
                     [
                         ("La tarte, c'est moi qui l'ai faite.", "I'm the one who made the tart."),
                         ("Les choses qu'il a dites m'ont blessée.", "The things he said hurt me."),
-                        ("Cette lettre, c'est lui qui l'a écrite.", "That letter, he's the one who wrote it."),
+                        ("Cette lettre, c'est lui qui l'a écrite.", "He's the one who wrote that letter."),
                     ]),
             section("No agreement", "Pas d'accord",
-                    "No agreement with « en », with an indirect object, or when the object comes after the verb. Faire followed by an "
+                    "There is no agreement with « en », with an indirect object, or when the object comes after the verb. « Fait » before an "
                     "infinitive never agrees.",
                     [
                         ("Des fraises ? J'en ai trop mangé.", "Strawberries? I ate too many."),
@@ -1577,11 +1614,12 @@ B2 = [
     ),
     lesson(
         "b2-purpose", "Saying why: purpose", "Exprimer le but",
-        "Say what you do something for, with pour, afin de, de peur de, de façon à and en vue de.",
+        "Say what you do something for, with pour, afin de, de peur de, de façon à, and en vue de.",
         "Dire dans quel but on fait quelque chose, avec pour, afin de, de peur de, de façon à et en vue de.",
-        "With one subject, use a preposition and the infinitive: « je travaille pour payer mes études ». With two subjects, use « que » and "
-        "the subjunctive: « je t'explique pour que tu comprennes ». « Afin de » and « afin que » are the more formal « pour ». « De peur de » "
-        "and « de peur que » give a purpose to avoid: so as not to, for fear that.",
+        "English often shows a purpose with 'to' alone: 'I'm saving to go travelling'. French needs « pour »: « je fais des "
+        "économies pour partir en voyage ». When the second half has another subject, use « pour que » and the subjunctive: « je "
+        "t'explique pour que tu comprennes ». « Afin de » and « afin que » are more formal. « De peur de » and « de peur que » (for "
+        "fear of, for fear that) say what you want to avoid.",
         "#afin-de #de-peur-que #dans-le-but-de #en-vue-de but objectif viser façon",
         [
             ("Je fais des économies pour partir en voyage.", "I'm saving up to go travelling."),
@@ -1595,23 +1633,27 @@ B2 = [
             ("Inès", "Pourquoi tu apprends l'allemand ?", "Why are you learning German?"),
             ("Paul", "Pour travailler à Berlin l'année prochaine.", "To work in Berlin next year."),
             ("Inès", "Ah, et tu prends des cours ?", "Oh, and are you taking classes?"),
-            ("Paul", "Oui, le soir, afin que mon niveau soit correct avant mon départ.", "Yes, in the evenings, so that my level is decent before I go."),
+            ("Paul", "Oui, deux soirs par semaine, pour que mes futurs collègues me comprennent !", "Yes, two evenings a week, so that my future colleagues can understand me!"),
         ],
         [
             gap("Je t'explique ___ tu comprennes.", "I'm explaining so that you understand.", ["pour que", "pour", "parce que"], "pour que",
-                "Two different subjects (je, tu), so « pour que » with the subjunctive. « Parce que » gives a cause, not a purpose.",
+                "There are two subjects (je, tu), so « pour que » and the subjunctive. « Pour » needs an infinitive, and « parce que » gives "
+                "a cause, not a purpose.",
                 accept=["afin que"]),
             gap("Il travaille le samedi ___ gagner un peu plus.", "He works on Saturdays to earn a bit more.", ["pour", "pour que", "afin que"], "pour",
-                "One subject (il works, il earns), so « pour » with the infinitive.",
+                "There is one subject (he works, he earns), so « pour » and the infinitive. « Pour que » and « afin que » need a new subject "
+                "and the subjunctive.",
                 accept=["afin de"]),
             gap("Prends un parapluie, de peur qu'il ___.", "Take an umbrella, in case it rains.", ["pleuve", "pleut", "pleuvra"], "pleuve",
-                "« De peur que » takes the subjunctive. In careful writing it often adds « ne »: de peur qu'il ne pleuve."),
+                "« De peur que » takes the subjunctive: « qu'il pleuve ». Careful writing often adds « ne »: « de peur qu'il ne pleuve »."),
             reply("Pourquoi vous partez si tôt ?", "Why are you leaving so early?",
                   ["Pour éviter les bouchons.", "Parce que pour les bouchons.", "Afin que les bouchons."], "Pour éviter les bouchons.",
                   "To avoid the traffic jams.",
-                  "« Pour » + infinitive gives the purpose. The other two aren't complete sentences."),
-            build("Je vous écris afin de confirmer notre rendez-vous.", "I am writing to confirm our appointment.", extra=["que"]),
-            build("Parle doucement pour que le bébé dorme.", "Speak quietly so the baby can sleep.", extra=["dort"]),
+                  "« Pour » and an infinitive gives the purpose. « Parce que » and « afin que » need a subject and a verb."),
+            build("Je vous écris afin de confirmer notre rendez-vous.", "I am writing to confirm our appointment.", extra=["que"],
+                  why="With one subject, « afin de » and an infinitive. « Afin que » would need a second subject."),
+            build("Parle doucement pour que le bébé dorme.", "Speak quietly so the baby can sleep.", extra=["dort"],
+                  why="« Pour que » takes the subjunctive: « que le bébé dorme », not « dort »."),
             translate("I'm saving money to buy a car.", "J'économise pour acheter une voiture.",
                       accept=["Je fais des économies pour acheter une voiture.", "J'économise pour m'acheter une voiture.",
                               "Je fais des économies pour m'acheter une voiture.", "Je mets de l'argent de côté pour acheter une voiture.",
@@ -1620,15 +1662,16 @@ B2 = [
         ],
         more=[
             section("Formal purpose", "Le but dans un registre soutenu",
-                    "In writing, « afin de », « dans le but de » and « en vue de » are common. « En vue de » is followed by a noun or an "
-                    "infinitive, « dans le but de » by an infinitive.",
+                    "In writing, « afin de », « dans le but de », and « en vue de » are common. « En vue de » takes a noun or an infinitive, and "
+                    "« dans le but de » an infinitive.",
                     [
                         ("Nous avons réorganisé le service afin d'améliorer l'accueil.", "We reorganised the department to improve how visitors are received."),
                         ("Ce projet a été lancé dans le but de réduire les déchets.", "This project was launched with the aim of reducing waste."),
                         ("Des travaux sont prévus en vue de l'ouverture du musée.", "Work is planned ahead of the museum's opening."),
                     ]),
             section("Casual purpose", "Le but dans la langue courante",
-                    "In conversation, « pour » covers almost everything. « Histoire de » + infinitive is a casual just to.",
+                    "In conversation, « pour » covers almost everything. After « aller » or « venir », « pour » can be left out: « je suis venu "
+                    "t'aider » (I came to help you). « Histoire de » and an infinitive means 'just to': « histoire de rire » (just for a laugh).",
                     [
                         ("On est passés, histoire de dire bonjour.", "We dropped by, just to say hello."),
                         ("Je l'ai appelé pour savoir comment il allait.", "I called him to find out how he was."),

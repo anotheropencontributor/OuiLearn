@@ -23,7 +23,7 @@ A1 = [
         "Choose between un, le and du in front of a noun.",
         "Choisir entre un, le et du devant un nom.",
         "Every French noun has a gender, and the article shows it: « un, le » for masculine, « une, la » for feminine, « des, les » "
-        "for plural. « Le, la, les » mean the, and also go with things you like or dislike in general: « j'aime le café ». For an "
+        "for plural. « Le, la, les » mean the (« l' » before a vowel or a silent h: « l'eau »), and also go with things you like or dislike in general: « j'aime le café ». For an "
         "amount of something you don't count, use « du, de la, de l' »: « je bois du café ». Learn each noun with its article.",
         "pain eau fromage viande lait sucre café thé #lx-oeuf-noun confiture",
         [
@@ -46,7 +46,7 @@ A1 = [
             gap("Tu veux ___ pain ?", "Do you want some bread?", ["du", "le", "des"], "du",
                 "You mean an amount of bread, so « du ». « Tu veux le pain ? » would offer the bread you can both see."),
             gap("J'adore ___ chocolat.", "I love chocolate.", ["le", "du", "un"], "le",
-                "After adorer, aimer and détester you talk about the thing in general, so « le »."),
+                "After adorer, aimer and détester you talk about the thing in general, so « le ». « Du chocolat » is 'some chocolate', and « un chocolat » a single one."),
             gap("Je ne mange pas ___ viande.", "I don't eat meat.", ["de", "de la", "la"], "de",
                 "After a negative, « de la » becomes « de »."),
             gap("Il y a ___ pommes dans le panier.", "There are apples in the basket.", ["des", "les", "de la"], "des",
@@ -117,11 +117,11 @@ A1 = [
                   ["Parce que j'habite à Paris.", "Depuis deux ans.", "Avec une application."], "Parce que j'habite à Paris.",
                   "Because I live in Paris.", "« Pourquoi » asks why, and the answer starts with « parce que »."),
             build("Où est-ce que tu travailles ?", "Where do you work?", extra=["quel"],
-                  why="The question word comes first, then « est-ce que », then the sentence in its usual order."),
+                  why="The question word comes first, then « est-ce que », then the sentence in its usual order. « Quel » goes with a noun: « quel bus ? »."),
             build("Qu'est-ce que vous voulez ?", "What do you want?", extra=["quoi"],
                   why="'What' at the start is « qu'est-ce que ». « Quoi » goes at the end: « vous voulez quoi ? »."),
             translate("When does the shop open?", "Quand est-ce que le magasin ouvre ?",
-                      accept=["Le magasin ouvre quand ?", "Quand ouvre le magasin ?", "Quand le magasin ouvre-t-il ?",
+                      accept=["Le magasin ouvre quand ?", "Quand ouvre le magasin ?", "Quand le magasin ouvre-t-il ?", "À quelle heure le magasin ouvre-t-il ?",
                               "À quelle heure ouvre le magasin ?", "À quelle heure est-ce que le magasin ouvre ?",
                               "Le magasin ouvre à quelle heure ?"],
                       why="« Quand » + « est-ce que » + the sentence in its usual order. French has no word for 'does' here."),
@@ -183,11 +183,11 @@ A1 = [
             gap("Ne ___ pas, c'est fragile !", "Don't touch, it's fragile!", ["touche", "touches", "toucher"], "touche",
                 "A negative order uses the same form as a positive one, with ne and pas around it."),
             reply("Je peux entrer ?", "Can I come in?", ["Oui, entrez !", "Oui, entrer !", "Oui, vous entrer !"], "Oui, entrez !",
-                  "Yes, come in!", "The three endings sound alike. To someone you call « vous », an order is « vous entrez » without « vous »: « entrez ». « Entrer » is the infinitive."),
+                  "Yes, come in!", "To someone you call « vous », an order is « vous entrez » without « vous »: « entrez ». « Entrer » is the infinitive, and it sounds the same."),
             build("Ne parlez pas trop vite.", "Don't speak too fast.", extra=["non"],
                   why="« Ne » and « pas » go around the verb. « Non » is 'no', as an answer."),
             build("Donne-moi ton numéro.", "Give me your number.", extra=["me"],
-                  why="After a positive order, « me » becomes « moi », joined by a hyphen."),
+                  why="In a positive order, « me » becomes « moi » and goes after the verb, with a hyphen."),
             translate("Let's go!", "Allons-y !", accept=["On y va !", "C'est parti !"],
                       why="'Let's' is the « nous » form without « nous ». « Allons » needs « y » when you don't say where."),
             translate("Don't forget your keys.", "N'oublie pas tes clés.", accept=["N'oubliez pas vos clés.",
@@ -268,7 +268,8 @@ A1 = [
         more=[
             section("Feminine forms that change more", "Des féminins qui changent davantage",
                     "Some adjectives change more than an -e: blanc, blanche; long, longue; gentil, gentille; heureux, heureuse; "
-                    "sportif, sportive. Three common ones have a form of their own: beau, belle; nouveau, nouvelle; vieux, vieille.",
+                    "sportif, sportive. Three common ones have a form of their own: beau, belle; nouveau, nouvelle; vieux, vieille. In the masculine "
+                    "plural, beau and nouveau take an -x (beaux, nouveaux), and adjectives in -x don't change (vieux, heureux).",
                     [
                         ("Ma grand-mère est très gentille.", "My grandmother is very kind."),
                         ("C'est une longue histoire.", "It's a long story."),
@@ -313,13 +314,13 @@ A1 = [
             gap("Je te présente ___ amie Sarah.", "This is my friend Sarah.", ["mon", "ma", "mes"], "mon",
                 "Amie starts with a vowel, so « mon » even though it is feminine."),
             gap("Marc cherche ___ clés.", "Marc is looking for his keys.", ["ses", "sa", "leurs"], "ses",
-                "Several keys, one owner: « ses »."),
+                "Several keys, one owner: « ses ». « Leurs » is for several owners, and « sa » for one thing."),
             gap("___ hôtel est très calme.", "This hotel is very quiet.", ["Cet", "Ce", "Cette"], "Cet",
                 "Hôtel is masculine and starts with a silent h, so « cet »."),
             gap("Les voisins promènent ___ chien.", "The neighbours are walking their dog.", ["leur", "leurs", "son"], "leur",
                 "Several owners, one dog: « leur », with no s."),
             reply("C'est à qui, ce sac ?", "Whose bag is this?", ["C'est à moi.", "C'est mon.", "C'est le mien sac."], "C'est à moi.",
-                  "It's mine.", "« À moi » says who it belongs to. « Mon » always needs a noun after it."),
+                  "It's mine.", "« À moi » says who it belongs to. « Mon » always needs a noun after it, and « le mien » never has one: « c'est le mien »."),
             build("Ces chaussures sont à ma sœur.", "These shoes are my sister's.", extra=["ses"],
                   why="« Ces » is 'these', and « ses » is 'his' or 'her'. They sound the same. « Être à » says who something belongs to."),
             build("Notre fils habite à Lyon.", "Our son lives in Lyon.", extra=["nos"],
@@ -330,7 +331,7 @@ A1 = [
         more=[
             section("Whose is it?", "C'est à qui ?",
                     "To ask who something belongs to, say « c'est à qui ? ». Answer with « à » and a name or a pronoun: à moi, à toi, "
-                    "à lui, à elle, à nous, à vous, à eux. French has no 's: « le vélo de Marc ».",
+                    "à lui, à elle, à nous, à vous, à eux, à elles. French has no 's: « le vélo de Marc ».",
                     [
                         ("Ce stylo est à toi ?", "Is this pen yours?"),
                         ("Non, il est à elle.", "No, it's hers."),
@@ -366,7 +367,7 @@ A1 = [
             ("Paul", "Au marché, puis à la boulangerie.", "To the market, then to the bakery."),
             ("Inès", "Tu passes à la pharmacie aussi ?", "Are you stopping at the chemist's too?"),
             ("Paul", "Non, après, je vais au bureau.", "No, after that I'm going to the office."),
-            ("Inès", "Bon, alors j'y vais, moi !", "Right, I'll go, then!"),
+            ("Inès", "Alors moi, je vais à la pharmacie !", "Then I'll go to the chemist's!"),
         ],
         [
             gap("Je vais ___ cinéma.", "I'm going to the cinema.", ["au", "à le", "à la"], "au",
@@ -415,8 +416,8 @@ A2 = [
         "a2-object-pronouns", "Use le, la and les", "Les pronoms le, la, les",
         "Avoid repeating a noun with le, la, les, me, te, nous and vous.",
         "Éviter de répéter un nom avec le, la, les, me, te, nous et vous.",
-        "Object pronouns go before the verb, not after it as in English: « je la vois » (I see her). Only a positive command puts them after: « prends-le ». « Le » and « la » become « l' » "
-        "before a vowel. With a verb and an infinitive, the pronoun goes before the infinitive: « je vais le faire ». In the passé "
+        "Object pronouns go before the verb, not after it as in English: « je la vois » (I see her). Only a positive command puts them after: « prends-le ». Before a vowel, « le » and « la » "
+        "become « l' », « me » becomes « m' », and « te » becomes « t' ». With a verb and an infinitive, the pronoun goes before the infinitive: « je vais le faire ». In the passé "
         "composé it goes before avoir, and the participle agrees with a feminine or plural pronoun: « je l'ai vue ».",
         "voir connaître chercher trouver appeler aider entendre",
         [
@@ -455,13 +456,13 @@ A2 = [
                               "Je t'appellerai demain.", "Je vous appellerai demain.", "Je te téléphone demain.",
                               "Je vous téléphone demain.", "Je te téléphonerai demain.", "Je vous téléphonerai demain.",
                               "Je vais te téléphoner demain.", "Je vais vous téléphoner demain."],
-                      why="« Te » goes before the verb and becomes « t' » before a vowel. French often uses the present for something fixed "
-                          "soon."),
+                      why="« Te » goes before the verb and becomes « t' » before a vowel. The present is fine for a plan, since "
+                          "« demain » says when."),
         ],
         more=[
             section("In the past", "Au passé composé",
                     "The pronoun goes before avoir. If it stands for something feminine or plural, the past participle agrees with "
-                    "it, though you often can't hear the difference.",
+                    "it, though you often can't hear the difference. « Lui » and « leur » change nothing: « je leur ai parlé ».",
                     [
                         ("Ta lettre ? Je l'ai lue hier.", "Your letter? I read it yesterday."),
                         ("Les photos, tu les as prises où ?", "The photos, where did you take them?",
@@ -507,7 +508,7 @@ A2 = [
             gap("J'ai une voisine ___ fait du yoga.", "I have a neighbour who does yoga.", ["qui", "que", "où"], "qui",
                 "A verb (fait) comes straight after, so « qui »."),
             gap("C'est le restaurant ___ on a mangé samedi.", "That's the restaurant where we ate on Saturday.", ["où", "que", "qui"], "où",
-                "A place where something happened takes « où »."),
+                "A place where something happened takes « où ». « Que » would be the object of a verb: « le restaurant que j'aime »."),
             gap("Le pull ___ tu portes est joli.", "The jumper you're wearing is nice.", ["que", "qui", "où"], "que",
                 "A subject (tu) comes next, so « que »."),
             gap("Dis-moi ___ tu penses.", "Tell me what you think.", ["ce que", "ce qui", "que"], "ce que",
@@ -516,8 +517,7 @@ A2 = [
                   ["Celui qui est au chocolat.", "Celui que est au chocolat.", "Celui où est au chocolat."], "Celui qui est au chocolat.",
                   "The chocolate one.", "A verb (est) comes next, so « qui »."),
             build("C'est la ville où je suis né.", "It's the town where I was born.", extra=["que"],
-                  why="You were born in the town, so it's « où », 'where'. « Que » would be for a town you do something to: « la ville que "
-                      "j'aime »."),
+                  why="You were born in the town, so it's « où », 'where'. « Que » would be the object of a verb: « la ville que j'aime »."),
             build("Le livre que je lis est long.", "The book I'm reading is long.", extra=["qui"],
                   why="A subject (« je ») comes next, so « que ». English can leave out 'that', but French can't leave out « que »."),
             translate("The film I saw was great.", "Le film que j'ai vu était génial.",
@@ -575,7 +575,7 @@ A2 = [
             gap("Désolé, il n'y a ___ de pain.", "Sorry, there's no bread left.", ["plus", "jamais", "personne"], "plus",
                 "None left is « ne… plus ». After a negative, du becomes de."),
             reply("Tu veux quelque chose ?", "Do you want anything?", ["Non, rien, merci.", "Non, personne, merci.", "Non, jamais, merci."],
-                  "Non, rien, merci.", "No, nothing, thanks.", "« Quelque chose » is 'something', and its opposite is « rien ». « Personne » is the opposite of « quelqu'un », and « jamais » says when."),
+                  "Non, rien, merci.", "No, nothing, thanks.", "« Quelque chose » is 'something', and its opposite is « rien ». « Personne » is the opposite of « quelqu'un », and « jamais » is 'never'."),
             build("Je n'ai jamais pris l'avion.", "I've never flown.", extra=["pas"],
                   why="« Jamais » takes the place of « pas », so you never use both. It goes before the participle."),
             build("Elle ne mange que des légumes.", "She only eats vegetables.", extra=["pas"],
@@ -599,7 +599,7 @@ A2 = [
                     [
                         ("Tu as faim ? Pas du tout.", "Are you hungry? Not at all."),
                         ("Qui a appelé ? Personne.", "Who called? Nobody."),
-                        ("Je n'aime pas le froid. Moi non plus.", "I don't like the cold. Me neither."),
+                        ("Tu n'aimes pas le froid ? Moi non plus.", "You don't like the cold? Me neither."),
                     ]),
         ],
     ),
@@ -609,7 +609,7 @@ A2 = [
         "Choisir entre c'est et il est, elle est, ils sont.",
         "Before a determiner (un, le, mon…) or a name, use « c'est »: « c'est un ami », « c'est Marie ». Before an adjective alone, "
         "describing a person or thing already named, use « il est » or « elle est »: « il est sympa ». Jobs and nationalities "
-        "work like adjectives after « il est » (« il est médecin ») and like nouns after « c'est » (« c'est un médecin »). For a "
+        "work like adjectives after « il est » (« il est médecin ») and like nouns after « c'est » (« c'est un médecin »). As a noun, a nationality takes a capital: « c'est une Italienne ». For a "
         "general comment on something, use « c'est » and a masculine adjective: « Paris, c'est beau ».",
         "professeur facile difficile vrai important intéressant médecin",
         [
@@ -632,7 +632,7 @@ A2 = [
             gap("___ un excellent cuisinier.", "He's an excellent cook.", ["C'est", "Il est", "Elle est"], "C'est",
                 "Before un, use « c'est »."),
             gap("Mon frère ? ___ avocat.", "My brother? He's a lawyer.", ["Il est", "C'est", "Il est un"], "Il est",
-                "A job with no article works like an adjective, so « il est »."),
+                "A job with no article works like an adjective, so « il est ». With « un », it would be « c'est un avocat »."),
             gap("Le ski, ___ fatigant mais génial.", "Skiing is tiring but great.", ["c'est", "il est", "elle est"], "c'est",
                 "A general comment on an activity: « c'est »."),
             gap("Cette robe ? ___ trop chère.", "This dress? It's too expensive.", ["Elle est", "C'est", "Il est"], "Elle est",
@@ -783,11 +783,13 @@ A2 = [
         more=[
             section("Ça fait… que", "Ça fait… que",
                     "« Ça fait » + a length of time + « que » means the same as « depuis », and it's very common in speech: « ça fait deux ans "
-                    "que j'habite ici ». For something still going on, the verb is in the present.",
+                    "que j'habite ici ». For something still going on, the verb is in the present. For something that hasn't happened since, use the passé "
+                    "composé: « je ne l'ai pas vu depuis lundi ».",
                     [
                         ("Ça fait une heure que je t'attends !", "I've been waiting for you for an hour!"),
                         ("Ça fait combien de temps que tu habites ici ?", "How long have you lived here?"),
                         ("Ça fait trois ans qu'elle travaille ici.", "She's been working here for three years."),
+                        ("Je ne l'ai pas vu depuis lundi.", "I haven't seen him since Monday."),
                     ]),
             section("En or dans?", "En ou dans ?",
                     "« En » is the time a task takes: « j'ai lu le livre en deux jours ». « Dans » is when something will happen: « je pars "

@@ -122,7 +122,7 @@ _LESSONS = [
                   why="« Dix » is 10, and « deux » is 2. « Dans » + a length of time counts from now."),
             translate("There are twelve of us.", "On est douze.",
                       accept=["Nous sommes douze.", "On est 12.", "Nous sommes 12."],
-                      why="« On est » + a number says how many people you are. « Il y a » needs a noun: « il y a douze personnes »."),
+                      why="« On est » + a number says how many of you there are. « Il y a » needs a noun: « il y a douze personnes »."),
         ],
     ),
     lesson(
@@ -242,7 +242,7 @@ _LESSONS = [
                   "That's all, thanks.",
                   "« Ce sera tout » means 'that's all'. « Vous aussi » returns a wish such as « bonne journée », and « ça va bien » says how you are."),
             build("Pour moi, un thé au citron.", "For me, a lemon tea.", extra=["de"],
-                  why="A flavour takes « à » + article: « au citron », « au chocolat ». « Thé de citron » would copy the English 'lemon tea'."),
+                  why="A flavour takes « à » + article: « au citron », « au chocolat ». « De » isn't used for a flavour."),
             build("Vous avez des croissants ?", "Do you have croissants?", extra=["les"],
                   why="'Some' or 'any' is « des » in the plural. « Les croissants » would be the croissants you both know about."),
             translate("A coffee, please.", "Un café, s'il vous plaît.", accept=["Un café, s'il te plaît."],
@@ -273,7 +273,7 @@ _LESSONS = [
         ],
         [
             gap("J'aime ___ chocolat.", "I like chocolate.", ["le", "du", "un"], "le",
-                "After « aimer », French uses « le », « la » or « les » to talk about something in general. « Du chocolat » is 'some chocolate', and « un chocolat » is a single one."),
+                "After « aimer », a thing in general takes « le », « la », or « les ». « Du chocolat » is 'some chocolate', and « un chocolat » a single one."),
             gap("Je n'aime ___ le sport.", "I don't like sport.", ["pas", "non", "rien"], "pas",
                 "« Ne » and « pas » go around the verb. « Non » is 'no', as an answer, and « rien » is 'nothing'."),
             reply("Tu aimes les chats ?", "Do you like cats?",
@@ -293,9 +293,9 @@ _LESSONS = [
         "a1-time", "Ask the time", "Demander l'heure",
         "Ask what time it is and say when things happen.",
         "Demander l'heure et dire quand les choses se passent.",
-        "« Quelle heure est-il ? » is the standard question; « Il est quelle heure ? » is more relaxed. Timetables use the 24-hour clock "
-        "(le train part à 17 h 30), while people chatting often use 12 hours with « et quart », « et demie » and « moins le quart ». "
-        "Always say « heures », even where English leaves out o'clock: « il est trois heures ». Midday is « midi » and midnight « minuit ».",
+        "« Quelle heure est-il ? » is the standard question; « Il est quelle heure ? » is more relaxed. "
+        "English can say 'it's three', but French can't leave out « heures »: « il est trois heures ». Half past is « et demie », and a quarter to is « moins le quart ». "
+        "Midday is « midi » and midnight « minuit ».",
         "heure minute midi minuit quart demi commencer #et-quart #et-demie #moins-le-quart #quart-d-heure #etre-a-l-heure",
         [
             ("Quelle heure est-il ?", "What time is it?"),
@@ -321,11 +321,11 @@ _LESSONS = [
                   "It's midday.",
                   "Time is given with « il est ». « C'est lundi » tells the day, not the time."),
             build("Quelle heure est-il ?", "What time is it?", extra=["est-ce"],
-                  why="Word for word, 'which hour is it?'. This question turns the verb round (« est-il »), so it needs no « est-ce »."),
+                  why="Word for word, 'which hour is it?'. The verb goes before « il » here (« est-il »), so there's no « est-ce »."),
             build("On se voit à quelle heure ?", "What time shall we meet?", extra=["dans"],
                   why="A clock time takes « à », in the question and in the answer: « à huit heures ». « Dans » counts from now."),
             translate("It's three o'clock.", "Il est trois heures.", accept=["Il est 3 heures.", "Il est 3 h.", "Il est quinze heures.", "Il est 15 heures.", "Il est 15 h."],
-                      why="French always says « heures »: « il est trois heures », never just « il est trois »."),
+                      why="English can say 'it's three', but French needs « heures »: « il est trois heures »."),
         ],
     ),
     lesson(
@@ -351,7 +351,7 @@ _LESSONS = [
         ],
         [
             gap("Je fais du sport ___ dimanche.", "I do sport on Sundays.", ["le", "en", "au"], "le",
-                "« Le dimanche » means every Sunday. « En » goes with months, and « au » doesn't go with days."),
+                "« Le dimanche » means every Sunday. « En » goes with months, and « au » isn't used here."),
             gap("Aujourd'hui, c'est le ___ janvier.", "Today is the first of January.",
                 ["1er", "un", "premier jour"], "1er",
                 "The first of the month is « le 1er » (le premier); other dates use the plain number."),
@@ -445,8 +445,8 @@ _LESSONS = [
                   why="« Salle » is feminine, so the adjective is « petite », and you hear the t."),
             build("Nous avons un petit jardin.", "We have a small garden.", extra=["sommes"],
                   why="'We have' is « nous avons », from « avoir ». « Nous sommes » is 'we are'. « Petit » goes before the noun."),
-            translate("I live in a flat.", "J'habite dans un appartement.", accept=["J'habite un appartement.", "Je vis dans un appartement."],
-                      why="« Dans » says you live inside it. « Appartement » is masculine: « un »."),
+            translate("I live in a flat.", "J'habite dans un appartement.", accept=["J'habite un appartement.", "J'habite en appartement.", "Je vis en appartement.", "Je vis dans un appartement."],
+                      why="« Dans » says you live inside it. « Appartement » is masculine: « un ». « En appartement », with no article, is right too."),
         ],
     ),
     lesson(
@@ -455,7 +455,7 @@ _LESSONS = [
         "Dire le temps qu'il fait et réagir.",
         "Weather is mostly « il fait » + adjective: il fait beau, il fait froid. English says 'it is', but « il est froid » "
         "is about a thing, not the weather. Rain and snow have their own verbs: « il pleut », "
-        "« il neige ». « Le temps » is the weather; « la météo » is the forecast.",
+        "« il neige ». « Le temps » is the weather; « la météo » is the forecast, and in everyday French often the weather too.",
         "pleuvoir neiger soleil froid chaud neige",
         [
             ("Il fait beau aujourd'hui.", "The weather's nice today."),
@@ -467,7 +467,7 @@ _LESSONS = [
         ],
         [
             ("Anne", "Quel temps fait-il à Montréal ?", "What's the weather like in Montréal?"),
-            ("Tom", "Il neige ! Et chez toi, à Nice ?", "It's snowing! And where you are, in Nice?"),
+            ("Tom", "Il neige ! Et chez toi, à Nice ?", "It's snowing! What about you, in Nice?"),
             ("Anne", "Il fait beau. On mange dehors.", "It's lovely. We're eating outside."),
             ("Tom", "Tu as de la chance ! Ici, il fait moins dix.", "Lucky you! It's minus ten here."),
         ],
@@ -526,7 +526,7 @@ _LESSONS = [
             translate("I'll take that.", "Je prends ça.",
                 accept=["Je prends celui-là.", "Je prends celle-là.", "Je le prends.", "Je la prends.", "Je vais prendre ça.",
                               "Je vais le prendre.", "Je vais la prendre."],
-                      why="French uses the present here, not a future. « Ça » is 'that', for anything you can point to."),
+                      why="For a choice made on the spot, French mostly uses the present: « je prends ». « Ça » is 'that', for anything you can point to."),
         ],
     ),
     lesson(
@@ -535,9 +535,7 @@ _LESSONS = [
         "Conjuguer être, avoir, aller, faire et les verbes en -er au présent.",
         "Most French verbs end in -er and follow one pattern: drop -er and add -e, -es, -e, -ons, -ez, -ent "
         "(je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent). In speech, the singular forms "
-        "and « ils parlent » all sound identical. Four everyday verbs are irregular and worth learning early: "
-        "être (suis, es, est, sommes, êtes, sont), avoir (ai, as, a, avons, avez, ont), aller (vais, vas, va, "
-        "allons, allez, vont) and faire (fais, fais, fait, faisons, faites, font).",
+        "and « ils parlent » all sound identical. Four everyday verbs are irregular and worth learning early: être, avoir, aller, and faire.",
         "être avoir aller faire parler habiter travailler vouloir pouvoir prêt",
         [
             ("Je suis prêt, et toi ?", "I'm ready, and you?"),
@@ -567,14 +565,25 @@ _LESSONS = [
             reply("Qu'est-ce que vous faites ce soir ?", "What are you doing tonight?",
                   ["Nous allons au cinéma.", "Nous avons vingt ans.", "Je parle anglais."], "Nous allons au cinéma.",
                   "We're going to the cinema.",
-                  "The question is about tonight, so you name something to do. « Nous avons vingt ans » is your age, and « je parle anglais » a language."),
-            build("Ils vont au travail en métro.", "They go to work by metro.", extra=["font"],
+                  "The question is about your plans tonight. « Nous avons vingt ans » gives your age, and « je parle anglais » says what you speak."),
+            build("Ils vont au travail en métro.", "They go to work by metro.", extra=["font"], accept=["Ils vont en métro au travail."],
                   why="« Ils vont » is from « aller », 'to go'. « Ils font » is from « faire », 'to do' or 'to make'."),
             translate("We live near the station.", "Nous habitons près de la gare.",
                       accept=["On habite près de la gare.", "Nous vivons près de la gare.", "On vit près de la gare."],
                       why="Regular -er verbs take -ons with « nous » (nous habitons) and -e with « on » (on habite)."),
         ],
         more=[
+            section("Être, avoir, aller, faire", "Être, avoir, aller, faire",
+                    "Être (to be): je suis, tu es, il est, nous sommes, vous êtes, ils sont. "
+                    "Avoir (to have): j'ai, tu as, il a, nous avons, vous avez, ils ont. "
+                    "Aller (to go): je vais, tu vas, il va, nous allons, vous allez, ils vont. "
+                    "Faire (to do, to make): je fais, tu fais, il fait, nous faisons, vous faites, ils font.",
+                    [
+                        ("Vous êtes en vacances ?", "Are you on holiday?"),
+                        ("Tu as un stylo ?", "Do you have a pen?"),
+                        ("On va à la plage.", "We're going to the beach."),
+                        ("Ils font la cuisine ensemble.", "They cook together."),
+                    ]),
             section("Modal verbs + infinitive", "Pouvoir, vouloir, devoir + infinitif",
                     "« Pouvoir » (can), « vouloir » (want) and « devoir » (must) are followed straight by a second verb "
                     "in its dictionary form (the infinitive), with no 'to' in between: « je peux venir », « tu veux manger ». "
@@ -586,7 +595,7 @@ _LESSONS = [
                         ("Ils ne peuvent pas venir ce soir.", "They can't come tonight."),
                     ]),
             section("Checking any verb's forms", "Vérifier une conjugaison",
-                    "Tap a verb in any sentence, or find it in Browse, and open its page to see its forms in every tense. "
+                    "Tap a verb in any sentence, or find it in Browse, and open its full entry to see its forms in every tense. "
                     "Try it with these three sentences. They use tenses you'll meet later.",
                     [
                         ("J'ai eu de la chance.", "I was lucky."),
@@ -622,7 +631,7 @@ _LESSONS = [
             gap("Je ne vais ___ sortir ce soir.", "I'm not going to go out tonight.", ["pas", "rien", "non"], "pas",
                 "The negative goes around « aller »: je ne vais pas sortir."),
             gap("Il ___ pleuvoir cet après-midi.", "It's going to rain this afternoon.", ["va", "fait", "vient"], "va",
-                "« Aller » + infinitive says what is about to happen. « Il fait » goes with an adjective, and « il vient de pleuvoir », with « de », would mean it has just rained."),
+                "« Aller » + infinitive says what is about to happen. « Il fait » goes with an adjective, and « il vient de pleuvoir », with « de », means it has just rained."),
             reply("Qu'est-ce que tu vas faire demain ?", "What are you going to do tomorrow?",
                   ["Je vais voir mes parents.", "J'ai vu mes parents.", "Je vois mes parents hier."], "Je vais voir mes parents.",
                   "I'm going to see my parents.", "The question is about tomorrow, so you use the future."),
@@ -688,7 +697,7 @@ _LESSONS = [
             reply("Vous parlez français ?", "Do you speak French?",
                   ["Un peu. Je suis débutant.", "Ça s'écrit comment ?", "Au revoir."], "Un peu. Je suis débutant.",
                   "A little. I'm a beginner.",
-                  "The question is whether you speak French, so you say how much. The second asks for a spelling, and the third says goodbye."),
+                  "The question is whether you speak French, so you say how much. « Ça s'écrit comment ? » asks for a spelling, and « au revoir » says goodbye."),
             build("Je ne comprends pas.", "I don't understand.", extra=["comprend"],
                   why="With « je », « comprendre » ends in -s: « je comprends ». « Il comprend » sounds the same."),
             build("Vous pouvez parler plus lentement ?", "Can you speak more slowly?", extra=["vite"],
@@ -762,7 +771,7 @@ _LESSONS = [
                   why="'What' at the start of a question is « qu'est-ce que ». « Quoi » goes at the end: « tu aimes faire quoi ? »."),
             translate("I often read at the weekend.", "Je lis souvent le week-end.",
                       accept=["Le week-end, je lis souvent.", "Je lis souvent la fin de semaine.", "La fin de semaine, je lis souvent.",
-                              "Je lis souvent en fin de semaine."],
+                              "Je lis souvent en fin de semaine.", "Je lis souvent pendant le week-end.", "Je lis souvent pendant la fin de semaine."],
                       why="« Souvent » goes right after the verb."),
         ],
         more=[
@@ -782,7 +791,7 @@ _LESSONS = [
                     [
                         ("Qu'est-ce que tu aimes faire ?", "What do you like doing?"),
                         ("Quels sont vos loisirs ?", "What are your hobbies?"),
-                        ("Je n'aime pas courir. Moi non plus.", "I don't like running. Me neither."),
+                        ("Tu n'aimes pas courir ? Moi non plus.", "You don't like running? Me neither."),
                     ]),
         ],
     ),
@@ -911,7 +920,7 @@ LESSONS = extend(_LESSONS, {
                 "After « être », a job takes no article: « je suis médecin »."),
             reply("Qu'est-ce que vous faites dans la vie ?", "What do you do for a living?",
                   ["Je suis architecte.", "Je fais la cuisine.", "J'habite à Lyon."], "Je suis architecte.",
-                  "I'm an architect.", "The question is about your job."),
+                  "I'm an architect.", "The question is about your job. « Je fais la cuisine » says you do the cooking, and « j'habite à Lyon » says where you live."),
         ],
     ),
     "a1-family": (
@@ -957,7 +966,7 @@ LESSONS = extend(_LESSONS, {
                         ("quarante-sept", "forty-seven"),
                         ("cinquante-neuf", "fifty-nine"),
                     ]),
-            section("Endings that come and go", "Des fins qui changent",
+            section("Endings that come and go", "Des consonnes finales qui changent",
                     "On their own, « six » and « dix » end with an s sound. It drops before a consonant and turns into a z before a vowel. "
                     "« Huit » loses its t before a consonant. The t of « vingt » is silent, except before a vowel and from 21 to 29.",
                     [
@@ -1030,11 +1039,11 @@ LESSONS = extend(_LESSONS, {
         [
             reply("Sur place ou à emporter ?", "Eat in or take away?",
                   ["À emporter, s'il vous plaît.", "Avec du lait.", "Au revoir."], "À emporter, s'il vous plaît.",
-                  "To take away, please.", "The server asks where you'll have it."),
+                  "To take away, please.", "The server asks where you'll have it: « sur place » is 'here', and « à emporter » is 'to take away'."),
             gap("Je peux ___ un verre d'eau ?", "Can I have a glass of water?", ["avoir", "être", "faire"], "avoir",
                 "« Je peux avoir… ? » is 'can I have…?'. « Être » is 'to be', and « faire » is 'to do' or 'to make'."),
             build("Un autre café, s'il vous plaît.", "Another coffee, please.", extra=["encore"],
-                  why="« Un autre » is 'another'. « Encore » would need its own order: « encore un café »."),
+                  why="« Un autre » is 'another'. « Encore » would go first, without « autre »: « encore un café »."),
         ],
     ),
     "a1-likes": (
@@ -1291,7 +1300,7 @@ LESSONS = extend(_LESSONS, {
                         ("Une douzaine d'œufs.", "A dozen eggs."),
                     ]),
             section("Choosing", "Choisir",
-                    "« Celui-ci » and « celle-ci » (this one), « celui-là » and « celle-là » (that one) let you point without naming the thing again.",
+                    "« Celui-ci » and « celle-ci » (this one), « celui-là » and « celle-là » (that one) let you point without naming the thing again. « Celui » stands for a masculine noun and « celle » for a feminine one.",
                     [
                         ("Je peux goûter ?", "Can I taste it?"),
                         ("Je préfère celle-là.", "I prefer that one."),
@@ -1308,7 +1317,7 @@ LESSONS = extend(_LESSONS, {
                       accept=["Est-ce que je peux goûter ?", "Je peux y goûter ?", "Puis-je goûter ?", "Puis-je y goûter ?",
                               "Je peux le goûter ?", "Je peux la goûter ?", "Est-ce que je peux le goûter ?",
                               "Est-ce que je peux la goûter ?", "Je peux en goûter ?"],
-                      why="After « je peux », the next verb stays in the infinitive. French has no need of a word for 'it' here."),
+                      why="After « je peux », the next verb stays in the infinitive. French can leave out 'it' here."),
         ],
     ),
 })

@@ -14,6 +14,7 @@ package app.ouilearn.data
 import app.ouilearn.core.backup.Backup
 import app.ouilearn.core.backup.BackupActivity
 import app.ouilearn.core.backup.BackupCodec
+import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.LISTED
@@ -38,12 +39,25 @@ class EarlierAsksTest {
             app.start().join()
             assertTrue(app.progress.activity.asksRaised())
             val (asked, listed) = "lx-fromage-noun" to "lx-renard-noun"
+            val met = "lx-corbeau-noun"
 
             // From before 2.1.0: one priority, and no word about it.
             val old = Backup(createdAt = 1L, appVersion = "2.0.1", cards = listOf(card(asked).copy(priority = LISTED).toBackup()), reviews = emptyList(), activity = BackupActivity(genderRight = 4))
             File(file("old.ouilearn")).writeBytes(BackupCodec().encode(old))
             app.restore(file("old.ouilearn"), null)
             assertEquals(ASKED, card(asked).priority)
+
+            // Moving up a level gave the same priority to the other direction of each word started, which nobody asked for.
+            val moved = Backup(
+                createdAt = 1L, appVersion = "2.0.1", reviews = emptyList(), activity = BackupActivity(genderRight = 4),
+                cards = app.database.cards().forEntry(met).map {
+                    if (it.direction == Direction.Recognition) it.copy(state = CardState.Review, reps = 3).toBackup() else it.copy(priority = LISTED).toBackup()
+                } + app.database.cards().forEntry(asked).map { it.copy(priority = LISTED).toBackup() },
+            )
+            File(file("moved.ouilearn")).writeBytes(BackupCodec().encode(moved))
+            app.restore(file("moved.ouilearn"), null)
+            assertEquals(LISTED, app.database.cards().forEntry(met).single { it.direction == Direction.Production }.priority)
+            assertTrue(app.database.cards().forEntry(asked).all { it.priority == ASKED })
 
             // A list's word keeps its own place after another start, and in a backup made now.
             app.database.cards().upsertAll(listOf(card(listed).copy(priority = LISTED)))

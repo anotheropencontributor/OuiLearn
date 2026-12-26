@@ -1362,7 +1362,7 @@
     <string name="triage_ignore">Ne plus afficher</string>
     <string name="triage_ignore_help">Le retirer des révisions</string>
     <string name="settings_mix_easier">Mêler des mots plus faciles aux nouvelles cartes</string>
-    <string name="settings_mix_easier_help">Chaque jour, quelques mots plus faciles pas encore triés remplacent des nouvelles cartes.</string>
+    <string name="settings_mix_easier_help">Chaque jour, quelques mots plus faciles que vous n’avez pas encore triés prennent la place de nouvelles cartes.</string>
     <string name="study_type_answers">Taper les réponses</string>
     <string name="study_new_word">Nouveau mot</string>
     <string name="study_new_other">Nouveau</string>
@@ -1639,7 +1639,7 @@
     <string name="looked_up_keep_none">Ne pas les garder</string>
     <string name="looked_up_keep_week">Pendant une semaine</string>
     <string name="looked_up_keep_always">Jusqu’à ce que je vide la liste</string>
-    <string name="looked_up_keep_help">Parcourir et la recherche montrent les mots que vous ouvrez. La liste reste sur cet appareil et n’est jamais dans une sauvegarde. Si vous choisissez de ne pas les garder, elle est supprimée. Avec une semaine, les mots plus anciens sont supprimés.</string>
+    <string name="looked_up_keep_help">Les mots que vous ouvrez figurent dans Parcourir et dans la recherche. La liste reste sur cet appareil et n’est jamais dans une sauvegarde. Si vous choisissez de ne pas les garder, elle est supprimée. Si vous choisissez une semaine, les mots plus anciens sont supprimés.</string>
     <string name="search_pick">Choisissez un résultat pour le voir ici.</string>
     <string name="search_none">Aucun résultat pour « %1$s »</string>
     <string name="search_none_help">Vérifiez l’orthographe, ou essayez le mot en anglais ou en français.</string>
@@ -1916,7 +1916,7 @@
     <string name="reading_byline_retold">Adapté en français simple, d’après %1$s (%2$d)</string>
     <string name="reading_byline_original">Texte original : %1$s, %2$s (%3$d)</string>
     <string name="reading_tap_hint">Touchez un mot pour voir son sens, et le haut-parleur pour écouter un paragraphe.</string>
-    <string name="reading_dash_hint">Une ligne pointillée signale ceux que vous n’avez pas encore appris.</string>
+    <string name="reading_dash_hint">Une ligne pointillée signale les mots que vous n’avez pas encore appris.</string>
     <string name="reading_glossary">Mots à connaître</string>
     <string name="reading_questions">Avez-vous compris ?</string>
     <string name="reading_questions_help">Quelques questions sur le texte, pour vérifier que vous l’avez suivi. Elles ne changent rien à vos cartes.</string>

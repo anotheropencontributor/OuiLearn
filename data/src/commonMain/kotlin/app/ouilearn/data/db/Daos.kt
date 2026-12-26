@@ -352,8 +352,16 @@ interface CardDao {
     @Query("UPDATE cards SET priority = MAX(priority, :priority), flag = CASE WHEN flag = 'Ignored' THEN 'None' ELSE flag END WHERE entryId = :entryId")
     suspend fun prioritise(entryId: String, priority: Int = ASKED)
 
-    /** Puts every word asked for before those of a list; see [app.ouilearn.data.EarlierAsks]. */
-    @Query("UPDATE cards SET priority = $ASKED WHERE priority = $LISTED")
+    /**
+     * Puts every word asked for before those of a list; see [app.ouilearn.data.EarlierAsks]. The cards that
+     * [keepOtherDirections] put first weren't asked for, and only their Production card has the priority.
+     */
+    @Query(
+        """
+        UPDATE cards SET priority = $ASKED WHERE priority = $LISTED
+            AND entryId NOT IN (SELECT entryId FROM cards WHERE direction = 'Recognition' AND priority = 0)
+        """
+    )
     suspend fun raiseListed()
 
     /**
@@ -361,7 +369,7 @@ interface CardDao {
      */
     @Query(
         """
-        UPDATE cards SET priority = $LISTED WHERE priority = 0 AND entryId IN (:ids)
+        UPDATE cards SET priority = $LISTED WHERE priority = 0
             AND entryId IN (SELECT entryId FROM cards WHERE entryId IN (:ids) GROUP BY entryId HAVING MAX(state != 'New') = 1 AND MAX(flag = 'Ignored') = 0)
         """
     )

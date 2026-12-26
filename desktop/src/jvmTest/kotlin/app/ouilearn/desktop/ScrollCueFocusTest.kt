@@ -30,12 +30,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.LazyScrollCueBox
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /** The focus in a list with fades at its edges: the Tab key brings a line clear of them, and a press moves nothing. */
@@ -77,5 +79,31 @@ class ScrollCueFocusTest {
         waitForIdle()
         val line = onNodeWithText("Line 9").fetchSemanticsNode().boundsInRoot
         assertTrue(line.bottom <= 460f, "$line")
+    }
+
+    /** The keys come first, so the list was last told to bring what gets the focus clear of the fade. */
+    @Test
+    fun aLineTouchedAtTheEdgeAfterTheTabKeyGetsItsClick() = runDesktopComposeUiTest(width = 400, height = 500) {
+        showLines()
+        onRoot().performKeyInput { pressKey(Key.Tab) }
+        waitForIdle()
+        onRoot().performTouchInput { click(Offset(100f, 495f)) }
+        waitForIdle()
+        assertEquals(listOf(9), pressed)
+        assertEquals(0, list.firstVisibleItemIndex + list.firstVisibleItemScrollOffset)
+    }
+
+    /** There is no room left under the last line to bring it clear of the edge, and it still gets the focus. */
+    @Test
+    fun theTabKeyReachesTheLastLine() = runDesktopComposeUiTest(width = 400, height = 500) {
+        showLines()
+        repeat(40) {
+            onRoot().performKeyInput { pressKey(Key.Tab) }
+            waitForIdle()
+        }
+        onRoot().performKeyInput { pressKey(Key.Enter) }
+        waitForIdle()
+        assertEquals(listOf(39), pressed)
+        assertFalse(list.canScrollForward)
     }
 }

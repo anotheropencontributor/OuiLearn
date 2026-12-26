@@ -1616,7 +1616,7 @@
     <string name="looked_up_keep_none">Don’t keep them</string>
     <string name="looked_up_keep_week">For one week</string>
     <string name="looked_up_keep_always">Until I clear them</string>
-    <string name="looked_up_keep_help">Browse and the search list the words you open. The list stays on this device and is never in a backup. If you choose not to keep them, it is deleted. With one week, older words are deleted.</string>
+    <string name="looked_up_keep_help">The words you open are listed in Browse and in the search. The list stays on this device and is never in a backup. If you choose not to keep them, it is deleted. If you choose one week, older words are deleted.</string>
     <string name="search_pick">Pick a result to see it here.</string>
     <string name="search_none">Nothing found for “%1$s”</string>
     <string name="search_none_help">Check the spelling, or try the word in English or French.</string>
@@ -1871,7 +1871,7 @@
     <string name="reading_byline_retold">Retold in simple French, after %1$s (%2$d)</string>
     <string name="reading_byline_original">Original text: %1$s, %2$s (%3$d)</string>
     <string name="reading_tap_hint">Tap a word for its meaning. Tap the speaker to hear a paragraph.</string>
-    <string name="reading_dash_hint">A dashed line marks the ones you haven’t learned yet.</string>
+    <string name="reading_dash_hint">A dashed line marks words you haven’t learned yet.</string>
     <string name="reading_glossary">Words to know</string>
     <string name="reading_questions">Did you understand?</string>
     <string name="reading_questions_help">A few questions on the text, to check you followed it. They don’t change your cards.</string>

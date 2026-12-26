@@ -20,7 +20,8 @@ import kotlinx.coroutines.withContext
 /**
  * Before 2.1.0 no word came from a list, and every one the learner asked for had the priority that a
  * list's words have now ([app.ouilearn.data.db.LISTED]). They get the higher one, so that a list
- * pasted after the update doesn't come in among them.
+ * pasted after the update doesn't come in among them. The other directions of words already started, which
+ * moving up a level puts first, keep the lower one: there can be hundreds, and nobody asked for them.
  *
  * It runs once. That it is done is saved with the cards, in one transaction, and in backups, so the
  * words of a list are never raised with them. A backup from before 2.1.0 brings the old priority back,

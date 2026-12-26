@@ -1,8 +1,21 @@
 # Card content
 
+How the decks are written and built, and the rules a card has to follow. After an edit, `python3 tools/build_decks.py` builds every file again ([Shipping a content update](#shipping-a-content-update)). [LICENSING.md](LICENSING.md) says which licence covers which file.
+
+| To change | Edit | Section |
+| --- | --- | --- |
+| A hand-written card | `core.json` | [Format](#format), [core.json](#corejson) |
+| An idiom, a proverb, or a family of expressions | `tools/idioms/` | [core.json](#corejson) |
+| A meaning, label, synonym, or example of the word list | The tables in `tools/` and the builder's lists | [frequency.json](#frequencyjson) |
+| A topic | `tools/topics/` | [topics.json](#topicsjson) |
+| A lesson or a grammar point | `tools/lessons/` | [lessons.json](#lessonsjson), [points.json](#pointsjson) |
+| A reading text | `tools/reading/` | [reading.json](#readingjson) |
+| A common mistake, a gender ending, a small word, or a line on two words often mixed up | The deck file | [mistakes.json](#mistakesjson), [gender.json](#genderjson), [grammar.json](#grammarjson), [differences.json](#differencesjson) |
+| What a tap on a word opens | `tools/forms_kept.tsv`, `tools/build_forms.py`, `TapExceptions.kt` | [forms.json](#formsjson) |
+
 ## Format
 
-`app/src/main/assets/deck/core.json` holds the hand-written deck, and the other decks use the same entry format. Bump `version` whenever you change a deck. The app re-imports the deck when the version goes up and keeps all progress, because progress is stored against each entry's `id`. An `id` that has shipped is permanent (see [the one rule](#shipping-a-content-update) below).
+`app/src/main/assets/deck/core.json` holds the hand-written deck, and the other decks use the same entry format. Progress is stored against each entry's `id`, so an `id` that has shipped is permanent (see [the one rule](#shipping-a-content-update)).
 
 ```json
 {
@@ -25,95 +38,152 @@
 }
 ```
 
-- `type` is one of `word`, `expression`, `construction`, and `connector` (and `idiom`, see below). `sentence` is only used in `sentences.json`.
-  - `expression`: a fixed phrase, said the same way every time apart from its verb's tense (*tout à fait*, *poser un lapin*). Idioms are expressions too: the line between a phrase that means what its words say and one that doesn't isn't a useful one to learn by. The app reads `idiom` as `expression`, so an older deck or a learner's own card still works.
-  - `construction`: a grammar pattern with a slot to fill, written with the slot (*avoir beau + infinitif*, *quel que soit + nom*, *tellement… que*).
-  - `connector`: a word or phrase that says how two ideas relate (*pourtant*, *à condition de*, *en attendant*), including conjunctions that ask for a mood (*bien que + subjonctif*). Every connector has one or more `uses`, which the Linking words trainer asks about: `add`, `contrast`, `concede`, `cause`, `consequence`, `condition`, `purpose`, `sequence`, `conclude`, `rephrase`, `topic`, and `alternative` (*ou bien*, *soit… soit*). `PhraseDrillTest` fails if a connector has none. Give a connector every job it really does (*alors que* contrasts and says when), since the trainer never offers a word with a job in common as a wrong choice.
-  - A multi-word phrase is never a `word`.
-- A `term` can carry notation, and a typed answer is checked against it part by part (`FrenchNotation`):
-  - *(de)* for words that may be typed or left out
-  - *qqn* and *qqch* for someone and something
-  - *…* for a gap, typed as three stops, a space, or nothing
-  - *a / b* for two ways to say it. It is always spaced in the deck. The screen drops the spaces between single words, « tu/vous », as French typography does, and a typed answer may use either spacing or give both ways.
-  - *+ infinitif* for what follows
+The parser skips a key it doesn't know, so `BundledDeckTest` fails on one. Otherwise a note written under `note` instead of `notes` would never be shown.
 
-  After the first *+*, a part after a slash is grammar (*faute de + nom / infinitif*). If it has a *+* of its own, it is a second phrase instead (*afin de + infinitif / afin que + subjonctif*), or the link word that changes (*il est temps de + infinitif / que + subjonctif*). A bracket with a comma or guillemets names the sense and need not be typed (*planter (ordinateur, appli)*). A term typed exactly as the card writes it, notation and all, is right. So is what the voice reads for it (`Punctuation.spoken`: *quelqu'un* for *qqn*, a comma for the slash), since a dictation is typed from that. A noun phrase that starts with its article (*un coup de soleil*) has that article's gender. In a linking word or a construction, the first article is part of the phrase (*une fois que*, *le plus*). `AnswerCheckerTest` has each case, and `BundledDeckTest.aWordCardTypedAsItIsShownOrReadIsRight` types every word card each of these ways.
-- The English meanings (`en`) have a notation too, read by `EnglishAnswers`:
-  - a comma or a semicolon between two answers, unless it is inside a bracket, or the card is tagged `proverbs`: a proverb's comma is part of the saying (*like father, like son*). A learner may type several answers the same way, or with a slash between them, and each one has to be right.
-  - a bracket around words that may be typed or left out, one item of its list at a time. *to clear (a table, a desk etc.)* is right as "to clear" and as "to clear a table", never as "a table".
-  - *a / b* for two words or phrases, where a single word on one side also takes the place of its counterpart on the other (*gas stove / cooker* is also "gas cooker")
-  - an unspaced slash for a choice of one word (*to point to/at*)
-  - *…* for a gap
-  - *someone* and *something* for what the verb acts on, typed or not
-  - *one's* and *oneself* for my, your, yourself, and so on
+`./gradlew :core:jvmTest` validates the decks. It checks for unique IDs, no blank fields, no word in two decks, nouns without articles, and a gender on every noun among the variants. It also checks that every Québec-only hand-written entry has an equivalent elsewhere, that every situation is used, and that every topic points at real entries.
 
-  On a word card, *a or b* with one word on each side is two answers (*glutton or wolverine*). In an expression it is part of the phrase (*more or less*). Write two answers with a comma, since a longer *or* is not split.
-- A card teaches one word or expression, the same one in both regions. When France and Québec use different words for one thing (*week-end* and *fin de semaine*, *être sous l'eau* and *avoir de la broue dans le toupet*), each has a card of its own, marked with its region. Another spelling, form, or gender of the same word stays on one card.
-- `variants` are other ways to say the same thing, and what is said in the other region. A variant of a noun needs its own `gender` (*essence* is feminine, Québec *gaz* is masculine). Another word that both regions say can go under either, with its card and no `region`. A Québec card names the word everyone else uses. Mark a variant `fr` or `qc` only when the other region doesn't use it, or uses it rarely, as its own card is marked.
-- `card`, on a variant, a synonym, or an antonym, is the ID of the card that teaches that word. The word's page then opens it with a tap. A synonym or an antonym without one opens the card that `AlternativeCards` finds for it, so it needs `card` only where the rules find none or another word's. A typed answer that is a variant with a card counts as another way to say it, and one without is taken as the card's own word, so only another form of the word goes there without a card (*à plus* on *à plus tard*). Any other word that has no card goes under `synonyms`, where a typed answer counts as another way to say it. Link the two cards of a regional pair to each other. The page of the named card shows the regional word even without a link back, with the variant's `note` and, when the variant is more than that card's word, its wording (*être en pétard* on the page of *pétard*), so write a note that reads well on both pages. When a card names another in the negative (*ne pas avoir le goût de* on *avoir la flemme*), the other card has it under `antonyms`, or its page would list the two as the same. `BundledDeckTest` fails when a link names no card, names a card of the other region or of another word, or is missing from a regional word that has a card.
-- `AlternativeCards` picks the listed card with the same spelling and part of speech. A card of another part of speech, or one that writes the phrase another way (*se rendre compte* and *se rendre compte de / que*), has to share an English meaning too. Where that leaves several cards or none, the word can't be tapped. The link is worked out when the page opens and isn't written to the entry, so it changes neither how an answer is marked nor which cards start on the same day. A word whose card teaches only another sense (*pompe*, slang for a shoe, whose card is a pump) goes in `AlternativeCards.OTHER_SENSES`. `BundledDeckTest` fails on one there that is no longer needed.
+### Types
+
+| `type` | What it is | Examples |
+| --- | --- | --- |
+| `word` | A single word, never a phrase | *courriel* |
+| `expression` | A fixed phrase, said the same way every time apart from its verb's tense. Idioms are expressions too: the line between a phrase that means what its words say and one that doesn't isn't a useful one to learn by. The app reads `idiom` as `expression`, so an older deck or a learner's own card still works | *tout à fait*, *poser un lapin* |
+| `construction` | A grammar pattern with a slot to fill, written with the slot | *avoir beau + infinitif*, *tellement… que* |
+| `connector` | A word or phrase that says how two ideas relate, including conjunctions that ask for a mood | *pourtant*, *bien que + subjonctif* |
+| `sentence` | Only in [sentences.json](#sentencesjson) | |
+
+Every connector has one or more `uses`, which the Linking words trainer asks about: `add`, `contrast`, `concede`, `cause`, `consequence`, `condition`, `purpose`, `sequence`, `conclude`, `rephrase`, `topic`, and `alternative` (*ou bien*, *soit… soit*). Give a connector every job it really does (*alors que* contrasts and says when), since the trainer never offers a word with a job in common as a wrong choice. `PhraseDrillTest` fails if a connector has none.
+
+On other cards, `uses` links the entry to situations in `situations.json` for **Browse** → **Situations**. Each situation there has a `group`, one of the folders listed under `groups`. `tools/situation_cards.tsv` adds a card to more situations than its own row names (situation, ID, term), which `apply_situations.py` writes into `uses`.
+
+### The French term
+
+A term can carry notation, and a typed answer is checked against it part by part (`FrenchNotation`):
+
+| Notation | What it means |
+| --- | --- |
+| *(de)* | Words that may be typed or left out |
+| *(ordinateur, appli)*, *(« … »)* | A bracket with a comma or guillemets names the sense and need not be typed |
+| *qqn*, *qqch* | Someone, something |
+| *…* | A gap, typed as three stops, a space, or nothing |
+| *a / b* | Two ways to say it. It is always spaced in the deck. The screen drops the spaces between single words, « tu/vous », and a typed answer may use either spacing or give both ways |
+| *+ infinitif* | What follows |
+
+After the first *+*, a part after a slash is grammar (*faute de + nom / infinitif*). If it has a *+* of its own, it is a second phrase instead (*afin de + infinitif / afin que + subjonctif*), or the link word that changes (*il est temps de + infinitif / que + subjonctif*).
+
+A term typed exactly as the card writes it, notation and all, is right. So is what the voice reads for it (`Punctuation.spoken`: *quelqu'un* for *qqn*, a comma for the slash), since a dictation is typed from that. `AnswerCheckerTest` has each case, and `BundledDeckTest.aWordCardTypedAsItIsShownOrReadIsRight` types every word card each of these ways.
+
+Nouns are written without their article (*courriel*, not *un courriel*), and the gender tag shows it. A noun phrase that starts with its article (*un coup de soleil*) has that article's gender. In a linking word or a construction, the first article is part of the phrase (*une fois que*, *le plus*). The app adds un or une, with these exceptions, listed in `Articles` and in `BundledDeckTest`, so a new one is a deliberate choice:
+
+- A name takes le, la, or l' (*le Sénat*, *l'Assemblée nationale*, *le 49.3*). `Articles.isName` tells one by a capital at the start (but not initials such as *CV*), or by a number alone.
+- So do common nouns that French only uses that way (*le président de la République*, *les urgences*, *le nord*), and languages (*l'anglais*, since *un anglais* is an Englishman).
+- The months, *minuit*, and *vrac* (*en vrac*) are shown alone.
+
+Le or la leaves the last of these out, and the ones that only take l'.
+
+### The English meanings
+
+`en` has a notation too, read by `EnglishAnswers`:
+
+| Notation | What it means |
+| --- | --- |
+| A comma or a semicolon | Two answers, unless it is inside a bracket, or the card is tagged `proverbs`: a proverb's comma is part of the saying (*like father, like son*). A learner may type several answers the same way, or with a slash between them, and each one has to be right |
+| A bracket | Words that may be typed or left out, one item of its list at a time. *to clear (a table, a desk etc.)* is right as "to clear" and as "to clear a table", never as "a table" |
+| *a / b* | Two words or phrases, where a single word on one side also takes the place of its counterpart on the other (*gas stove / cooker* is also "gas cooker") |
+| *at/in* | A choice of one word, with an unspaced slash |
+| *…* | A gap |
+| *someone*, *something* | What the verb acts on, typed or not |
+| *one's*, *oneself* | My, your, yourself, and so on |
+
+On a word card, *a or b* with one word on each side is two answers (*glutton or wolverine*). In an expression it is part of the phrase (*more or less*). Write two answers with a comma, since a longer *or* is not split. Notes about a phrase (verlan, the France word) go in `notes`, because the meanings are answers in the trainers.
+
+`accept` lists English answers a typed card takes without showing them. Each is a fair way to say a meaning that the card words more exactly: *fourgonnette* shows “small van” and also takes *van*. After the answer the card names its own meaning.
+
+- The answers live in `tools/accepted_answers.tsv`, one a row and written as a meaning is written (British spelling, a verb with *to*, a noun without an article). A sentence card takes another translation of its whole sentence.
+- Leave out explanations, dated senses, senses used only outside France and Québec, the meaning of a look-alike word (*inclination* for *inclinaison*), and crude slang, which goes in `tools/explicit_meanings.tsv`.
+- `check_repo.py` fails on an ID no deck has, a row that isn't applied, a row that holds two answers, and a slang answer. `BundledDeckTest` fails on an answer the card's meanings already take, so an answer that a reworded meaning now covers has to leave the table.
+
+### One word, two regions
+
+A card teaches one word or expression, the same one in both regions. When France and Québec use different words for one thing (*week-end* and *fin de semaine*, *être sous l'eau* and *avoir de la broue dans le toupet*), each has a card of its own, marked with its region, and the two are linked. Another spelling, form, or gender of the same word stays on one card.
+
+- `variants` are other ways to say the same thing, and what is said in the other region. A variant of a noun needs its own `gender` (*essence* is feminine, Québec *gaz* is masculine). A Québec card names the word everyone else uses.
+- Mark a variant `fr` or `qc` only when the other region doesn't use it, or uses it rarely, as its own card is marked. Another word that both regions say can go under either, with its card and no `region`.
 - An example can have a `region`, and has to use the card's own word: *je suis sous l'eau* is an example of *être sous l'eau* only. `BundledDeckTest` fails on an example that uses one of the card's variants or synonyms instead.
-- The parser skips a key it doesn't know, so `BundledDeckTest` fails on one. Otherwise a note written under `note` instead of `notes` would never be shown.
-- Nouns are written without their article (*courriel*, not *un courriel*), and the gender tag shows it. The app adds un or une, except to a name, which takes le, la, or l' (*le Sénat*, *l'Assemblée nationale*, *le Premier ministre*, *le 49.3*). `Articles.isName` tells a name by a capital at the start (but not initials such as *CV*), or by a number alone. Common nouns that French only uses with le, la, or les (*le président de la République*, *les urgences*, *le nord*), and languages (*l'anglais*, since *un anglais* is an Englishman), are listed by ID in `Articles`. So are those it uses with no article, such as the months, *minuit*, and *vrac* (*en vrac*), which the app shows alone. Le or la leaves these out, and the ones that only take l'. `BundledDeckTest` lists all of these, so a new one is a deliberate choice.
-- `unlisted: true` keeps an entry out of everything the app picks words from: new cards, level progress, topics, and Le or la. Browse lists it only for someone searching for it, and it reaches a learner's reviews only if they add it. Profanity, slurs, and sexual slang are unlisted so the app is safe for children. So is anything that isn't a word to learn, such as the letter *a*. The list lives in `tools/unlisted.tsv`, and the build marks the decks from it.
-- A listed card never shows a vulgar word, not in its glosses, examples, or alternatives (`check_repo.py` and `BundledDeckTest` check this). An ordinary word can have a sexual or vulgar meaning beside its everyday ones (*brouter*, to graze, also has a sexual one). It goes in `explicit`, described below. `tools/profanity_terms.txt` lists the swear words and slurs themselves. `check_repo.py` fails if an entry with one of those terms isn't unlisted, so a rebuild can't bring one back as a listed card. Leave out a word whose everyday sense is fine (*baiser* is also a kiss). A learner who had already started an unlisted card has its reviews paused, with progress kept, until they choose to keep it on the card's page.
-- `explicit` holds the sexual and vulgar meanings of an ordinary word, apart from its everyday ones in `en`. The app shows them only while **Show explicit meanings** is on. Typed as an answer, such a meaning is right either way, unless it belongs to a phrase.
-  - They live in `tools/explicit_meanings.tsv`, one a row, and `apply_explicit_meanings.py` puts them on the cards. A meaning there never stays in `en`.
-  - Write one like any meaning, with its labels first and then the French it is used in: *(Québec, vulgar, la poche)*.
-  - *warn* on a card's first row puts a notice on it while the switch is off (`explicitWarning`). Keep it for a word that learners could embarrass themselves with (*queue*, *sauter*). When all of the card's explicit meanings start with *(Québec* or *(France*, the notice names that region.
-  - Word it as a dictionary would, without English swear words, so that the app keeps its age rating. Slurs stay out.
-  - *phrase* in the same column is for a meaning that only a set phrase has (*prendre son pied*). The card shows it, but it isn't an answer for the word. A reflexive verb, a plural, or an object (*s'astiquer*, *les bonbons*, *sauter quelqu'un*) is still the word itself.
-  - The last column has the English slang that counts when typed. The build writes it with the meanings that aren't a phrase's as `explicitAnswers`. These count only as they are written, never as a near miss, or a wrong *duck* would be close to one of them.
-  - Medical and neutral meanings (*les règles*, *le sexe*) aren't explicit. They go in `en`.
-  - A synonym that belongs only to the explicit meaning (*proxénète* under *maquereau*) would give it away, so `SYNONYM_FIXES` drops it.
-  - A word that is vulgar in its main meaning has no `explicit`. It keeps its meanings in `en`, and goes in `tools/unlisted.tsv`.
-  - `check_repo.py` fails on a row that isn't on its card, and on a listed card that has such slang among its other meanings.
-- `accept` lists English answers a typed card takes without showing them. Each is a fair way to say a meaning that the card words more exactly: *fourgonnette* shows “small van” and also takes *van*. After the answer the card names its own meaning. The answers live in `tools/accepted_answers.tsv`, one a row and written as a meaning is written (British spelling, a verb with *to*, a noun without an article). A sentence card takes another translation of its whole sentence. Leave out explanations, dated senses, senses used only outside France and Québec, the meaning of a look-alike word (*inclination* for *inclinaison*), and crude slang, which goes in `tools/explicit_meanings.tsv`. `check_repo.py` fails on an id no deck has, a row that isn't applied, a row that holds two answers, and a slang answer. `BundledDeckTest` fails on an answer the card's meanings already take when typed, so an answer that a reworded meaning now covers has to leave the table.
-- `uses` links an entry to situations in `situations.json` for **Browse** → **Situations**. Each situation there has a `group`, one of the folders listed under `groups`. `tools/situation_cards.tsv` adds a card to more situations than its own row names (situation, id, term), which `apply_situations.py` writes into `uses`.
-- The trainers ask only about the expressions of the learner's region and those both regions use. Keep notes about a phrase (verlan, the France word) in `notes`, not in `en`, because the meanings are answers in the trainers.
-- Phrases that can answer each other's questions without sharing a word, a synonym, or a gloss (*coup sur coup* and *de suite*, *tant pis* and *ce n'est pas grave*) are listed in `core/phrases/Interchangeable.kt`, so the trainers never offer one as a wrong choice against the other. The trainers show a card's `notes` after every answer, so a note on how a phrase differs from its neighbour (*au fait* and *d'ailleurs*) is worth writing. `PhraseDrillTest` fails if a phrase there is no longer asked by any trainer.
 
-`./gradlew :core:jvmTest` validates the decks. It checks for unique ids, no blank fields, no word in two decks, nouns without articles, and a gender on every noun among the variants. It also checks that every Québec-only hand-written entry has an equivalent elsewhere, that every situation is used, and that every topic points at real entries.
+### Links between cards
+
+`card`, on a variant, a synonym, or an antonym, is the ID of the card that teaches that word. The word's page then opens it with a tap.
+
+- A synonym or an antonym without one opens the card that `AlternativeCards` finds: the listed card with the same spelling and part of speech. A card of another part of speech, or one that writes the phrase another way (*se rendre compte* and *se rendre compte de / que*), has to share an English meaning too. Where that leaves several cards or none, the word can't be tapped. So it needs `card` only where the rules find none or another word's. A word whose card teaches only another sense (*pompe*, slang for a shoe, whose card is a pump) goes in `AlternativeCards.OTHER_SENSES`.
+- The link is worked out when the page opens and isn't written to the entry, so it changes neither how an answer is marked nor which cards start on the same day.
+- A typed answer that is a variant with a card counts as another way to say it. One without is taken as the card's own word, so only another form of the word goes there without a card (*à plus* on *à plus tard*). Any other word that has no card goes under `synonyms`, where a typed answer counts as another way to say it.
+- The page of the named card shows the regional word even without a link back, with the variant's `note` and, when the variant is more than that card's word, its wording (*être en pétard* on the page of *pétard*). So write a note that reads well on both pages.
+- When a card names another in the negative (*ne pas avoir le goût de* on *avoir la flemme*), the other card has it under `antonyms`, or its page would list the two as the same.
+- `BundledDeckTest` fails when a link names no card, names a card of the other region or of another word, or is missing from a regional word that has a card. It also fails on a word in `OTHER_SENSES` that is no longer needed there.
+
+The trainers ask only about the expressions of the learner's region and those both regions use, and show a card's `notes` after every answer. So a note on how a phrase differs from its neighbour (*au fait* and *d'ailleurs*) is worth writing. Phrases that can answer each other's questions without sharing a word, a synonym, or a gloss (*coup sur coup* and *de suite*) are listed in `core/phrases/Interchangeable.kt`, so the trainers never offer one as a wrong choice against the other. `PhraseDrillTest` fails if a phrase there is no longer asked by any trainer.
+
+### Unlisted words
+
+`unlisted: true` keeps an entry out of everything the app picks words from: new cards, level progress, topics, and Le or la. Browse lists it only for someone searching for it, and it reaches a learner's reviews only if they add it. Profanity, slurs, and sexual slang are unlisted so the app is safe for children. So is anything that isn't a word to learn, such as the letter *a*. The list lives in `tools/unlisted.tsv`, and the build marks the decks from it.
+
+`tools/profanity_terms.txt` lists the swear words and slurs themselves. `check_repo.py` fails if an entry with one of those terms isn't unlisted, so a rebuild can't bring one back as a listed card. Leave out a word whose everyday sense is fine (*baiser* is also a kiss). A learner who had already started an unlisted card has its reviews paused, with progress kept, until they choose to keep it on the card's page.
+
+### Explicit meanings
+
+A listed card never shows a vulgar word, not in its glosses, examples, or alternatives (`check_repo.py` and `BundledDeckTest` check this). When an ordinary word has a sexual or vulgar meaning beside its everyday ones (*brouter*, to graze, also has one), that meaning goes in `explicit`. The app shows it only while **Show explicit meanings** is on. Typed as an answer, it is right either way, unless it belongs to a phrase.
+
+The meanings live in `tools/explicit_meanings.tsv`, one a row, and `apply_explicit_meanings.py` puts them on the cards. A meaning there never stays in `en`. `check_repo.py` fails on a row that isn't on its card, and on a listed card that has such slang among its other meanings.
+
+- Write one like any meaning, with its labels first and then the French it is used in: *(Québec, vulgar, la poche)*. Word it as a dictionary would, without English swear words, so that the app keeps its age rating. Slurs stay out.
+- *warn* on a card's first row puts a notice on it while the switch is off (`explicitWarning`). Keep it for a word that learners could embarrass themselves with (*queue*, *sauter*). When all of the card's explicit meanings start with *(Québec* or *(France*, the notice names that region.
+- *phrase* in the same column is for a meaning that only a set phrase has (*prendre son pied*). The card shows it, but it isn't an answer for the word. A reflexive verb, a plural, or an object (*s'astiquer*, *les bonbons*, *sauter quelqu'un*) is still the word itself.
+- The last column has the English slang that counts when typed. The build writes it with the meanings that aren't a phrase's as `explicitAnswers`. These count only as they are written, never as a near miss, or a wrong *duck* would be close to one of them.
+- Medical and neutral meanings (*les règles*, *le sexe*) aren't explicit, and go in `en`. A word that is vulgar in its main meaning has no `explicit` either: it keeps its meanings in `en`, and goes in `tools/unlisted.tsv`.
+- A synonym that belongs only to the explicit meaning (*proxénète* under *maquereau*) would give it away, so `SYNONYM_FIXES` drops it.
 
 ## Shipping a content update
 
-Card content and learner progress are kept apart. Decks are plain JSON in the APK, and progress lives in the app's database and points at cards by `id`. So a content update is a data change and a release, with no code involved:
+Decks are plain JSON in the app, and progress lives in its database and points at cards by `id`. So a content update is a data change and a release, with no code involved:
 
 1. Edit the source: a file in `tools/`, or one of the decks written by hand (`core.json` apart from the cards of `tools/idioms/data.py`, `grammar.json`, `situations.json`, `mistakes.json`, `gender.json`, and `differences.json`).
-2. Run `python3 tools/build_decks.py` before you commit. It builds the other files again in the right order, about three seconds in all. Each file that differs from the last commit, a hand-written one included, gets a higher version, in `index.json` too. `check_repo.py` fails while one is out of date. It can't tell for `forms.json`, `homophones.json`, and what `frequency.json` takes from Wiktionary, which need the downloads: there, `tools/deck_lock/` holds the reviewed values.
-3. Read what it lists. It records new ids in `tools/known_ids.txt` and names any id that left the content without an entry in `ids.json` (see below). It also names the reviewed values that changed, which `python3 tools/lock_deck.py --update` accepts.
-4. Run `./gradlew :core:jvmTest`. It fails on duplicate ids, blank fields, topics pointing at missing cards, a version mismatch, or ids that left without being renamed or retired.
+2. Run `python3 tools/build_decks.py` before you commit. It builds the other files again in the right order. Each file that differs from the last commit, a hand-written one included, gets a higher `version`, in `index.json` too, and the app installs a deck again only when its version goes up. `check_repo.py` fails while a file is out of date. It can't tell for `forms.json`, `homophones.json`, and what `frequency.json` takes from Wiktionary, which need the downloads: there, `tools/deck_lock/` holds the reviewed values.
+3. Read what it lists. It records new IDs in `tools/known_ids.txt` and names any ID that left the content without an entry in `ids.json` (see below). It also names the reviewed values that changed, which `python3 tools/lock_deck.py --update` accepts.
+4. Run `./gradlew :core:jvmTest`. It fails on duplicate IDs, blank fields, topics pointing at missing cards, a version mismatch, or IDs that left without being renamed or retired.
 5. Run `python3 tools/build_course_routines.py`, which lists the content for people who write routines (see [COURSE-ROUTINES.md](#course-routinesmd)).
 6. Release as usual (see [MAINTAINING.md](../MAINTAINING.md)).
 
 On the learner's phone, the next start installs the new deck version. Changed cards get the new text and keep their history, and new cards appear as new. Cards removed from the deck only disappear if they were never studied, flagged, prioritised, or given a note. `DeckInstallerTest` checks this.
 
-The one rule: **an `id` that has shipped keeps its meaning for good, and is never reused**. Fixing a typo in `term`, a meaning, or a level is fine, and keeps the id. When an id has to go, add it to `app/src/main/assets/deck/ids.json`:
+The one rule: an `id` that has shipped keeps its meaning for good, and is never reused. Fixing a typo in `term`, a meaning, or a level is fine, and keeps the id. When an id has to go, add it to `app/src/main/assets/deck/ids.json`:
 
 - under `renamed`, mapped to the id that replaces it, when the card lives on under another id (two duplicates merged, or a card rebuilt under a new id). The app then moves the learner's history there.
 - under `retired`, when nothing replaces it. Learners who studied it keep it, and the id is never used again.
 
-For a split, rename to the closer of the two cards and give the other a new id. Lesson and topic ids follow the same rule. [DATA.md](DATA.md#ids) has the details and how progress is merged.
+For a split, rename to the closer of the two cards and give the other a new ID. Lesson and topic IDs follow the same rule. [DATA.md](DATA.md#ids) has the details and how progress is merged.
 
 A new deck file needs one line in `index.json`. If it should be optional, it also needs a toggle in Settings (see the *Card sets* chips in `ContentFolder`, `ui/settings/SettingsStudyFolders.kt`). A new topic only needs an entry in `tools/topics/data.py`, since the Topics screen lists whatever `topics.json` contains. New common mistakes only need an entry in `mistakes.json`, and new gender endings or exceptions an entry in `gender.json`.
 
-## Corrections
-
-Use **Report a problem with this card** in the app, or the *Card correction* issue template. A dictionary or usage reference helps.
-
 ## Decks
 
-`index.json` lists the bundled decks and their versions. The app installs a deck again only when its version goes up, and the version in the deck file must match `index.json` (the tests check this).
+`index.json` lists the bundled decks and their versions. The version in the deck file must match it (the tests check this).
 
 ### core.json
 
-Hand-written: expressions, constructions, idioms, regional pairs, beginner essentials, and the entries behind **Situations**. Edit it directly, except for the idioms below.
+Hand-written: expressions, constructions, idioms, regional pairs, beginner essentials, and the entries behind **Situations**. Edit it directly, except for the idioms below, which the build replaces.
+
+#### Numbers
 
 The numbers are word cards here too: *un* to *vingt*, the tens up to *quatre-vingt-dix*, *cent*, and *mille* (*million* and *milliard* are nouns). Their part of speech is `numéral`, so they have no gender and no article, and Le or la never asks them. Each takes its digits as an English answer (*2* for *deux*, in `tools/accepted_answers.tsv`), but never as the French one. The card *un* shows *un/une*; a tap reads *un* and *une* as the article, except after a number and *et* (*vingt et un*, *mille et une nuits*). Other compounds (*vingt-deux*, *deux cents*) have no card: a tap opens each part, and the notes on *vingt*, *quatre-vingts*, and *cent* say how they are made. Typed English takes no near miss for a number (*100* for *mille*, *eighty* for *huit*).
 
+#### The first cards
+
 The first 58 A1 cards have a `rank`, which here is a place in line and not a frequency: the numbers in counting order, taking turns with the phrases a beginner needs first (*bonjour*, *un*, *merci*, *deux*). A ranked core card comes before the unranked ones of its level among new cards, so a rank on the numbers alone would hold every phrase back until the last number has been started.
 
-Many idioms, proverbs, adverb phrases such as *peu à peu*, and formal phrases are written in `tools/idioms/data.py`, one row per card. The build merges them into `core.json`. It replaces rows by id, so a correction made only in `core.json` is lost. The groups in the file only keep it in order.
+#### Idioms and families
+
+Many idioms, proverbs, adverb phrases such as *peu à peu*, and formal phrases are written in `tools/idioms/data.py`, one row per card. The build merges them into `core.json`. It replaces rows by ID, so a correction made only in `core.json` is lost. The groups in the file only keep it in order.
 
 Every expression and construction of `core.json`, `topics.json`, and `frequency.json` has one family or more. Expressions are listed in `tools/idioms/families.tsv` and constructions in `tools/idioms/construction_groups.tsv` (card id, term, and families). `tools/apply_families.py` writes them on the cards as tags, and stops at a card of these types without a row. Add a row with each new one:
 
@@ -129,40 +199,76 @@ Write each term the way it can be found in a sentence. Words that depend on the 
 
 Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.org extract of English Wiktionary (glosses, examples, synonyms, and labels). [MAINTAINING.md](../MAINTAINING.md#adding-words-or-rebuilding-the-deck) has the downloads and the command. Words already in `core.json` are skipped. `--limit` is the number of words in the deck (20,000 by default). Lexique lists a few set phrases as one lemma (*à l'improviste*, *d'ores et déjà*). They are typed `expression`, and every other entry is typed `word`.
 
-Meanings and labels:
-
-- A sense that Wiktionary lists first but learners rarely need is moved back by a row in `tools/frequency_fixes.tsv`, as for *cependant* (however, before meanwhile).
-- The register and region labels still come from Wiktionary's first senses, so a card can carry a label its meanings don't deserve (*chef* was literary, *gérant* a Québec word). Such cards are listed in `NO_REGISTER` and `NO_REGION` at the top of the script. Wiktionary gives no region to words said only in France (*mec*, *serpillière*), so `FRANCE_ONLY` marks the ones Usito or the OQLF gives as French and European usage in every meaning on the card. A word that Québec also says stays unlabelled, because a labelled card isn't offered to someone who studies only Québec's words. In the same way, `QUEBEC_ONLY` marks the few said only in Québec that it leaves unlabelled (*carter*).
-- A word with no label, or with a weaker one than it deserves today, gets its label from `REGISTER_FIXES` (*meuf*, *clope*).
-- `apply_frequency_fixes.py` writes these meanings and labels into `frequency.json` without the downloads, together with the genders in `EITHER_GENDER` below.
-- The same script prunes synonyms. On A1 to B2 cards, a one-word synonym stays only if it is a listed card of its own, and slang synonyms go from cards without a label. Wiktionary gathers synonyms from every sense of a word, and typed answers accept them.
-- A synonym or an opposite without a label takes the register and region of its own card (*toubib* on *docteur* is informal and French). Where the word is meant in another sense than its card shows first (*pompe*, an informal word for a shoe, or *char*, a tank), it is written out in `SYNONYM_FIXES`, and that entry is used as it stands.
-- A synonym from a sense the card doesn't teach (*falloir* under *prendre*) is dropped by an entry in `SYNONYM_FIXES`. An entry can also give the word to put in its place.
-- `tools/own_alternatives.tsv` adds synonyms and opposites that Wiktionary doesn't list, one row per card. A synonym goes there only if it can stand for the word in its first meanings, because a typed answer that uses it counts as right. Two words whose difference `differences.json` explains don't belong there. Each word needs a listed card, and takes its label from it.
-
-Feminines: `apply_feminines.py` writes each card's `feminine`.
-
-- A person or animal noun gets it from `tools/feminine.tsv`, which is checked by hand: Lexique files *amie* under *ami*, and the deck has one card for both. Such a noun has the gender `mf`. Its term takes *le* and its feminine *la*.
-- An adjective gets the singular forms that `forms.json` files under it (*vieille*, *belle*), or the one `feminine.tsv` gives where it has none.
-- A feminine that has a card of its own (*princesse*, *serveuse*, *chatte*) is not listed.
-
-The card shows « ami/amie », Browse searches the feminine, and a typed answer may give either or both. `check_repo.py` fails if a card lacks what the list and `forms.json` give it.
-
-To add words without changing the ones learners already study, build with `--extend`. It leaves every shipped entry exactly as it is and appends new words, in frequency order, until the deck has `--limit` entries.
-
-- A new word never takes an id that is shipped, retired, or renamed in `ids.json`, and never repeats a word in `core.json` or `topics.json`. New words keep the rank and level of this build.
-- Crude new words are left out, not unlisted. A word labelled vulgar or listed in `tools/profanity_terms.txt` is skipped, and so is a meaning whose English gloss is crude (*astiquer* keeps *to polish* only).
-- The deck's ids leave accents out, so of two words that differ only by an accent, the rarer one is skipped (*marche* beside *marché*, *côte* beside *côté*). Those worth having are written by hand in `core.json` under ids of their own (`marche-walk`, `cote-coast`).
-- A rebuild without `--extend` leaves out every word whose spelling is a term in `core.json`, whatever its part of speech, apart from the numbers (*neuf* is also new, *mille* a mile), and every word that has a topic card. The noun *bête* (`lx-bete-noun`) would go because of the hand-written adjective. `IdRegistryTest` fails when a shipped id disappears, and `--extend` never removes a word.
-
-What the builder takes from Wiktionary:
+#### What the builder takes from Wiktionary
 
 - Senses tagged obsolete, archaic, or rare are dropped, and so are synonyms tagged obsolete or archaic. Entries whose main sense is offensive are left out.
 - Senses used only where the app doesn't teach (Louisiana, Belgium, Switzerland, Africa, a French city's dialect) are dropped with their examples and synonyms. The sense's own label decides, because Wiktionary's region tags also spread from the headword line to every sense.
 - Examples are Wiktionary's own usage examples, with those for the meanings on the card first. Quotations from books and songs are left out, since they aren't Wiktionary's to license and a card can't show their source. So are examples with Wiktionary's bracketed notes. An English dialogue dash becomes quotation marks.
 - Long bracketed definitions are trimmed so a gloss fits on a card, and usage notes ("used as…", "synonym of…") are not used as glosses. Person nouns are m./f., and verbs that Wiktionary only lists reflexively get their *se*.
+- Synonyms tagged vulgar or listed in `tools/unlisted.tsv` are dropped, and so are examples that swear in either language.
 
-A full rebuild today does not give back the shipped file exactly. The sources have moved on since the deck was first built, so ranks and some meanings change. A few fixes also exist only in the shipped file, such as the examples and alternatives carried over to merged cards. `tools/deck_lock/` keeps the reviewed values of every card: its term, part of speech, level, gender, feminine, labels, meanings, synonyms, antonyms, notes, and whether it is unlisted. It also keeps the feminine of the core and topic cards, and the cards a tap opens for each word of the lessons and texts. `check_repo.py` fails on any difference from the decks. It also fails on a fix in the tables below or in `tools/frequency_fixes.tsv` that no card takes any more. After a change made on purpose, `python3 tools/lock_deck.py --update` writes the lock again; MAINTAINING.md has the steps.
+#### Correcting a card
+
+`frequency.json` is never edited by hand. Its corrections live in tables in `tools/` and in lists at the top of `tools/build_frequency_deck.py`, and `apply_frequency_fixes.py` writes most of them without the downloads. `check_repo.py` fails while a card differs from them, and on a fix that no card takes any more.
+
+| To correct | Where | Example |
+| --- | --- | --- |
+| Meanings, and their order | `tools/frequency_fixes.tsv`, up to four a word | *addition* is "the bill" in a restaurant; *cependant* is however before meanwhile |
+| A register or region label the meanings don't deserve | `NO_REGISTER`, `NO_REGION` | *chef* was literary, *gérant* a Québec word |
+| A missing register, or one weaker than today's | `REGISTER_FIXES` | *meuf*, *clope* |
+| A missing region | `FRANCE_ONLY`, `QUEBEC_ONLY` | *mec*, *serpillière*; *carter* |
+| Synonyms and opposites to drop, replace, or label | `SYNONYM_FIXES` | *falloir* under *prendre* |
+| Synonyms and opposites to add | `tools/own_alternatives.tsv`, one row per card | |
+| Synonyms or examples that don't fit at all | `NO_SYNONYMS`, `NO_EXAMPLES` | *pas*, *avec* |
+| An example with a mistake | `EXAMPLE_FIXES` | |
+| The gender, or a noun only used in the plural | `USUAL_GENDER` | *fiançailles*, *pourparlers* show *des* |
+| A noun for a person of either sex, given as masculine | `EITHER_GENDER` | *pilote*, *notaire*, *une coach* |
+| Two words of one spelling, where Wiktionary lists the rarer gender first, or whose note is too obscure | `MAIN_GENDER`, `NO_NOTE` | |
+| A verb only used with *se*, or with an aspirated *h* | `PRONOMINAL`, `H_ASPIRE` | *se souvenir* |
+| A capital, or the spelling before 1990 | `CAPITALISED`, `RESPELLED` | *Noël*; *traîne*, *boîtier* |
+| A meaning that should keep its capital | `PLAIN_FIRST_WORDS` | "Monday", but "a mental representation" |
+| The level | `tools/cefr_overrides.tsv` | |
+| The feminine | `tools/feminine.tsv` | *amie* on *ami* |
+
+Some of these need a closer look:
+
+- `FRANCE_ONLY` marks the words that Usito or the OQLF gives as French and European usage in every meaning on the card. A word that Québec also says stays unlabelled, because a labelled card isn't offered to someone who studies only Québec's words.
+- A synonym or an opposite without a label takes the register and region of its own card (*toubib* on *docteur* is informal and French). Where the word is meant in another sense than its card shows first (*pompe* for a shoe, or *char*, a tank), it is written out in `SYNONYM_FIXES`, and that entry is used as it stands.
+- On A1 to B2 cards, a one-word synonym stays only if it is a listed card of its own, and slang synonyms go from cards without a label. Wiktionary gathers synonyms from every sense of a word, and typed answers accept them.
+- A synonym goes in `tools/own_alternatives.tsv` only if it can stand for the word in its first meanings, because a typed answer that uses it counts as right. Two words whose difference `differences.json` explains don't belong there. Each word needs a listed card, and takes its label from it.
+- Nouns in `EITHER_GENDER` are marked *m/f* like *journaliste*. Where the card also has a sense that is a thing (*guide*, *mime*), its meaning in `tools/frequency_fixes.tsv` marks that sense *(le)*, or *(la)* (*garde*). Nouns that keep one gender whoever they name (*victime*, *témoin*, *membre*) are not listed.
+- The IDs and the keys of the other tables keep the lower-case lemma for a word in `CAPITALISED`. A noun with a capital is shown as a name, with *le* or *la*; `Articles.kt` lists the ones that keep *un* or *une*.
+- A bracket that only rewords a meaning is better as a meaning of its own (*haleter*: "to pant; to breathe heavily"), since a typed answer is checked against meanings and not against brackets.
+
+#### Merged cards
+
+Where a word's noun and adjective say the same thing (*ennemi*, *hypocrite*, *riche*, *français* and the language), the deck has one card instead of two. The more frequent of the two stays as it is, with its ID, part of speech, gender, and level. The other's ID is under `renamed` in `ids.json`, so the builder doesn't make that card again and a learner's history moves to the card that stays. `build_forms.py` reads `renamed` too, so *ennemie*, the adjective's feminine, opens the noun card.
+
+What the card that left added is on the one that stays as a meaning (*riche*: "rich person"), written as a row in `tools/frequency_fixes.tsv`. Its examples and alternatives were carried over by hand, and a full rebuild doesn't bring them back (the lock reports the missing alternatives).
+
+Pairs that mean different things stay two cards (*orange*, *patient*, *capital*, *logique*). So do pairs where one card would stop showing what the other shows: a feminine noun under an adjective, which has no gender (*annexe*), or an adjective with an irregular feminine under a noun, whose card lists plurals only (*amateur*, *amatrice*; *secret*, *secrète*). *Calme* keeps the adjective, which the emotions topic lists.
+
+#### Feminines
+
+`apply_feminines.py` writes each card's `feminine`. The card shows « ami/amie », Browse searches the feminine, and a typed answer may give either or both. `check_repo.py` fails if a card lacks what the list and `forms.json` give it.
+
+- A person or animal noun gets it from `tools/feminine.tsv`, which is checked by hand: Lexique files *amie* under *ami*, and the deck has one card for both. Such a noun has the gender `mf`. Its term takes *le* and its feminine *la*.
+- An adjective gets the singular forms that `forms.json` files under it (*vieille*, *belle*), or the one `feminine.tsv` gives where it has none.
+- A feminine that has a card of its own (*princesse*, *serveuse*, *chatte*) is not listed.
+
+#### Examples
+
+Wiktionary files examples by sense, and a card shows only its first meanings, so an example can belong to a meaning the card doesn't show (*la mise en bière* under beer). `fit_examples.py` keeps an example only if its English uses one of the card's first two meanings, and its French has the card's word as that word: the adjective *désolée* is no example of the verb *désoler*, nor *ma commande* of *commander*. It reads each word with `forms.json` and the words around it, much as a tap does. `KEEP` and `DROP` in the script hold the few the reading gets wrong. A1 to B1 cards that are left without an example get a sentence from the lessons, read the same way.
+
+`tools/own_examples.tsv` holds examples written for cards whose own examples showed another word, had a slip, or didn't suit the card's level, and for the many that had none. Those that Wiktionary has too, word for word or nearly, are also listed in `tools/wiktionary_examples.tsv`, so they stay credited to it. A row that shows a meaning marked *(France)* or *(Québec)* names that region in its fourth column, so that it is hidden with the rest of the other region's French.
+
+`check_repo.py` fails when an example of a core or topic card has the card's word only as another word. Every example is spaced the French way before ? ! ; and :.
+
+#### Notes on small words and numbers
+
+A card spelled like a word of `grammar.json` or a number of `core.json` says so in a note when its meanings don't include that word's, so a learner who looks up *mille* doesn't meet only "mile". A noun or adjective card's note reads "Also the grammar word « personne »: nobody, anybody." or "Also the number « mille »: a thousand." An adverb card is the use with nothing after it (*il est parti avec*, *je l'avais fait avant*), and its note says that with a noun or a pronoun after it the word is the grammar word. The builder and `apply_frequency_fixes.py` both write these notes, and the second takes one out when its grammar word has left `grammar.json`.
+
+#### Levels
 
 Levels start from the frequency rank. The 800 most frequent words are A1, then come A2 up to rank 2,000, B1 to 3,500, B2 to 5,500, C1 to 12,000, and C2 above that. The levels are OuiLearn's own estimate, not an official CEFR list, because no free list of French words by CEFR level can be used here (FLELex, the best known, is CC BY-NC-SA).
 
@@ -174,30 +280,31 @@ Lexique's ranks come from film subtitles. Subtitles make crime and fantasy words
 - Words that belong together sit at the same level or next to each other: a pair of opposites (*régulier*, *irrégulier*), a set (nationalities, ordinals, sports, instruments), and the words of one family (*manifester*, *manifestation*, *manifestant*). An exception needs a reason, such as a member few people use.
 - A card for a rarer part of speech of a common word (*nouveau* as a newcomer) sits where its own meaning belongs. So does a card whose rank comes from another word (*are*, the unit of area, is counted with the English word in subtitles).
 
-When a lesson, a text, or a topic for the first levels uses a word, check the word's level against it. Each change is a line in `tools/cefr_overrides.tsv` (`entry_id`, level, and the term with its old level). A level change keeps the learner's progress, since cards are stored by id.
+When a lesson, a text, or a topic for the first levels uses a word, check the word's level against it. Each change is a line in `tools/cefr_overrides.tsv` (`entry_id`, level, and the term with its old level). A level change keeps the learner's progress, since cards are stored by ID.
 
-Wiktionary files examples by sense, and a card shows only its first meanings, so an example can belong to a meaning the card doesn't show (*la mise en bière* under beer). `fit_examples.py` keeps an example only if its English uses one of the card's first two meanings. It also leaves out an example whose French has the card's word only as another word of the same spelling: the adjective *désolée* on the verb *désoler*, *ma commande* on *commander*. It reads each word with `forms.json` and the words around it, much as a tap does: after a determiner a word is no verb, after a pronoun it is no noun, and a participle that has an adjective card of its own is the verb only in a compound tense or a passive with *été* or *par*. It gives A1 to B1 cards that are left without an example a sentence from the lessons, read the same way. `tools/own_examples.tsv` holds examples written for cards whose own examples showed another word, had a slip, or didn't suit the card's level, and for the many that had none. Those that Wiktionary has too, word for word or nearly, are also listed in `tools/wiktionary_examples.tsv`, so they stay credited to it. A row that shows a meaning marked *(France)* or *(Québec)* names that region in its fourth column, so that it is hidden with the rest of the other region's French. `KEEP` and `DROP` in the script hold the few the reading gets wrong. The frequency builder applies the meaning check. `check_repo.py` fails when an example of a core or topic card has the card's word only as another word.
+#### Adding words
 
-A card spelled like a word of `grammar.json` or a number of `core.json` says so in a note when its meanings don't include that word's, so a learner who looks up *mille* doesn't meet only "mile". A noun or adjective card's note reads "Also the grammar word « personne »: nobody, anybody." or "Also the number « mille »: a thousand." An adverb card is the use with nothing after it (*il est parti avec*, *je l'avais fait avant*), and its note says that with a noun or a pronoun after it the word is the grammar word. The builder writes these notes, and `apply_frequency_fixes.py` writes them without a rebuild. It also takes out a note whose grammar word has left `grammar.json`.
+To add words without changing the ones learners already study, build with `--extend`. It leaves every shipped entry exactly as it is and appends new words, in frequency order, until the deck has `--limit` entries.
 
-Hand-kept tables to check when the sources change, in the script's folder and in the script itself:
+- A new word never takes an ID that is shipped, retired, or renamed in `ids.json`, and never repeats a word in `core.json` or `topics.json`. New words keep the rank and level of this build.
+- Crude new words are left out, not unlisted. A word labelled vulgar or listed in `tools/profanity_terms.txt` is skipped, and so is a meaning whose English gloss is crude (*astiquer* keeps *to polish* only).
+- The deck's IDs leave accents out, so of two words that differ only by an accent, the rarer one is skipped (*marche* beside *marché*, *côte* beside *côté*). Those worth having are written by hand in `core.json` under IDs of their own (`marche-walk`, `cote-coast`).
+- A rebuild without `--extend` leaves out every word whose spelling is a term in `core.json`, whatever its part of speech, apart from the numbers (*neuf* is also new, *mille* a mile), and every word that has a topic card. The noun *bête* (`lx-bete-noun`) would go because of the hand-written adjective. `IdRegistryTest` fails when a shipped ID disappears, and `--extend` never removes a word.
 
-- `EXAMPLE_FIXES` in the script corrects or leaves out Wiktionary examples with a mistake in the French, and every example is spaced the French way before ? ! ; and :.
-- `USUAL_GENDER` sets the gender where Wiktionary's disagrees with the dictionaries. It also marks nouns only used in the plural (*fiançailles*, *ténèbres*, *pourparlers*) as plural, so the card shows *des* and not *un* or *une*. `apply_frequency_fixes.py` writes these genders without a rebuild.
-- `tools/frequency_fixes.tsv`: hand-checked glosses that replace Wiktionary's. They are used for the most common words, wherever the first sense is not the useful one (*addition* is "the bill" in a restaurant), and where Wiktionary gives a sexual or swearing sense that a listed card shouldn't show. Up to four per word. The script also drops Wiktionary synonyms tagged vulgar or listed in `tools/unlisted.tsv`, and examples that swear in either language.
-- `PRONOMINAL` and `H_ASPIRE` in the script: verbs that are only used pronominally (*se souvenir*) even though Wiktionary lists a rare other sense, and verbs whose aspirated *h* keeps *se* unelided.
-- `MAIN_GENDER` and `NO_NOTE` in the script: homographs where the most common gender is not the one Wiktionary lists first, and homograph notes that are too obscure to show.
-- `EITHER_GENDER` in the script: nouns for a person who can be a man or a woman with the same spelling (*pilote*, *notaire*, *gendarme*, *fidèle*) that the sources give as masculine only. This includes words that older dictionaries list as masculine, but that name a woman as *une coach* or *une stratège* today. They are marked *m/f* like *journaliste*, and `apply_frequency_fixes.py` writes that gender without a rebuild. Where the card also has a sense that is a thing (*guide*, *mime*), its meaning in `tools/frequency_fixes.tsv` marks that sense *(le)*, or *(la)* (*garde*). Nouns that Wiktionary gives as *m/f* are marked the same way (*avocat*, *facteur*). Nouns that keep one gender whoever they name (*victime*, *témoin*, *membre*) are not listed.
-- Merged cards. Where a word's noun and adjective say the same thing (*ennemi*, *hypocrite*, *riche*, *français* and the language), the deck has one card instead of two. The more frequent of the two stays as it is, with its id, part of speech, gender, and level. The other's id is under `renamed` in `ids.json`, so the builder doesn't make that card again and a learner's history moves to the card that stays. What the card that left added is on the one that stays as a meaning (*riche*: "rich person"; *hypocrite*: "hypocritical"), written as a row in `tools/frequency_fixes.tsv`. Its examples and alternatives were carried over by hand, and a full rebuild doesn't bring them back (the lock reports the missing alternatives). `build_forms.py` reads `renamed` too, so *ennemie*, the adjective's feminine, opens the noun card. Pairs that mean different things stay two cards (*orange*, *patient*, *capital*, *logique*). So do pairs where one card would stop showing what the other shows: a feminine noun under an adjective, which has no gender (*annexe*), or an adjective with an irregular feminine under a noun, whose card lists plurals only (*amateur*, *amatrice*; *secret*, *secrète*). *Calme* keeps the adjective, which the emotions topic lists.
-- `CAPITALISED` in the script: Lexique writes every lemma in lower case, so a card that needs its capital (*Noël*) is listed here. The id and the keys of the other tables keep the lower-case lemma, and `apply_frequency_fixes.py` writes the spelling without a rebuild. A noun with a capital is shown as a name, with *le* or *la*; `Articles.kt` lists the ones that keep *un* or *une*.
-- `RESPELLED` in the script works the same way for words Lexique writes only in the 1990 spelling: *traine* is shown as *traîne* and *boitier* as *boîtier*, like the rest of the deck.
-- `PLAIN_FIRST_WORDS` in the script: a meaning starts in lower case unless its first word is a name. Wiktionary's « A mental representation » and « to pant (To breathe heavily) » lose their capitals, while « Monday » and « French » keep theirs. A bracket that only rewords the meaning is better as a meaning of its own, since a typed answer is checked against meanings and not against brackets. Write the card's meanings in `tools/frequency_fixes.tsv` (*haleter*: « to pant; to breathe heavily »).
-- `NO_SYNONYMS` and `NO_EXAMPLES` in the script: words whose Wiktionary synonyms or examples don't fit the card (*pas*, *avec*).
-- `SYNONYM_FIXES` in the script: synonyms that belong to a sense the card doesn't show (*bécosses* is a *lieu* only as an outhouse), that aren't French, that come from a region the app doesn't cover, or that need their usual spelling. An entry can also give a synonym the region label it lacks (*sécheuse*), and the card then names the region. It drops opposites the same way: ones that are no word in use (*inimportance*), that go with a technical sense (*vivace* for *annuel*), or that are no opposite (*prêter* for *louer*).
+#### The lock
+
+A full rebuild today does not give back the shipped file exactly. The sources have moved on since the deck was first built, so ranks and some meanings change, and the examples and alternatives carried over to merged cards exist only in the shipped file. So `tools/deck_lock/` keeps the reviewed values of every card: its term, part of speech, level, gender, feminine, labels, meanings, synonyms, antonyms, notes, and whether it is unlisted. It also keeps the feminine of the core and topic cards, and the cards a tap opens for each word of the lessons and texts. `check_repo.py` fails on any difference from the decks. After a change made on purpose, `python3 tools/lock_deck.py --update` writes the lock again ([MAINTAINING.md](../MAINTAINING.md#adding-words-or-rebuilding-the-deck) has the steps).
 
 ### topics.json
 
-Built from `tools/topics/data.py`. Each topic has a `words` list and an `entries` list. `words` names entries that already exist in `core.json` or `frequency.json`, by term (add `:nom`, `:verbe`, `:adjectif` to pick a part of speech) or by id with a `#` prefix. A `#tp-…` id can point at an entry that another topic defines, so a card shared by two topics is written once. `tools/topics/words.tsv` lists more cards of the other decks for a topic, one to a line (topic, id, term). They come after the topic's own, and `build_topics.py` refuses a line whose id has no card, is unlisted, or is in the topic already. A word belongs in a topic when someone learning that theme would expect it there. Rare words stay out, so few of them are C1 and almost none C2. `entries` are new cards that exist only in the topics deck. The script refuses to add a card whose term already exists elsewhere. It also refuses one that repeats a hand-written expression from `core.json` written slightly differently (« en avoir marre » next to « en avoir marre (de) », « bon appétit » next to « bon appétit ! »), so nothing is learned twice. List the core entry by its id instead.
+Built from `tools/topics/data.py`. Each topic has two lists:
+
+- `words` names entries that already exist in `core.json` or `frequency.json`, by term (add `:nom`, `:verbe`, `:adjectif` to pick a part of speech) or by ID with a `#` prefix. A `#tp-…` ID can point at an entry that another topic defines, so a card shared by two topics is written once.
+- `entries` are new cards that exist only in the topics deck.
+
+`tools/topics/words.tsv` lists more cards of the other decks for a topic, one to a line (topic, ID, term). They come after the topic's own, and `build_topics.py` refuses a line whose ID has no card, is unlisted, or is in the topic already. A word belongs in a topic when someone learning that theme would expect it there. Rare words stay out, so few of them are C1 and almost none C2.
+
+The script refuses to add a card whose term already exists elsewhere, and one that repeats a hand-written expression from `core.json` written slightly differently (« en avoir marre » next to « en avoir marre (de) », « bon appétit » next to « bon appétit ! »), so nothing is learned twice. List the core entry by its id instead.
 
 Cards from the topics deck are only studied when their topic is focused, or in a session started from that topic.
 
@@ -219,12 +326,12 @@ Common mistakes for English speakers, written by hand. Each mistake has:
 - some `examples`, each with `wrong`, `right`, and `en`. An example the summary doesn't fit also has a `note`, which its sentence card shows instead.
 - at least two `drills`. A drill with `choices` is multiple choice. Without them it is typed, and `accept` lists other correct answers. `why` is required. It is shown after every answer and should say why the answer is right and, for multiple choice, why the other choices are wrong.
 - an optional `practice` (`tenses`, as `VerbTense` names, and `gender`), which adds a **Practise it** row that opens Conjugation in those tenses or Le or la, as for lessons below
-- `words`, the ids of the cards it is about, and `grammarWords`, the grammar words it is about by their terms. The pages of those words lead to the mistake.
+- `words`, the IDs of the cards it is about, and `grammarWords`, the grammar words it is about by their terms. The pages of those words lead to the mistake.
 - `"verbatim": true` if its examples must not be re-spaced for the learner's region (the punctuation lesson)
 
 Write French in France style, with a space before ? ! : and ;. In French and in English, use the apostrophe and quotation marks the keyboard types (' and "). The app adapts the spacing for Québec and shows ’, ‘ ’, and “ ” on screen. Typed answers ignore case, punctuation, and hyphens, and accept missing accents with a warning.
 
-Mistakes have no scheduling state of their own, but their ids are part of the ids of their sentence cards (`mk-…`, see [sentences.json](#sentencesjson)), so keep them stable.
+Mistakes have no scheduling state of their own, but their IDs are part of the IDs of their sentence cards (`mk-…`, see [sentences.json](#sentencesjson)), so keep them stable.
 
 ### gender.json
 
@@ -275,7 +382,7 @@ A construction says in its note what follows it (infinitive, subjunctive, indica
 
 Idioms are taught in lessons by family, such as *b1-coup*, *b2-body-idioms*, and *c1-number-idioms*, with the cards named by `#id` in `words`. Such a lesson teaches one idea the idioms share: which small word never changes, who is listening, or what a colour or a number stands for. An idiom said in one region only goes in a section, with its region in the translation, and not among the `phrases`, which become cards. `FAMILIES` in `tools/lessons/related.py` names the families a lesson teaches. The lesson then leads to them in Browse, and they lead to the lesson. The build stops if a lesson teaches fewer than two cards of a family it names.
 
-Write like a person talking: short sentences, real situations, and the French people actually say at that level (*on* rather than *nous* in speech, dropped *ne* in casual lines, and Québec forms where a lesson is about them). Lesson ids are stored with the learner's scores, so don't rename them. A lesson that moves to another level keeps its id, so `b1-childhood` is an A2 lesson. To move one, cut its block from one level's file and paste it into the other's, then check `order.py`, the levels of its key words, and the cards it names in `practice.py`.
+Write like a person talking: short sentences, real situations, and the French people actually say at that level (*on* rather than *nous* in speech, dropped *ne* in casual lines, and Québec forms where a lesson is about them). Lesson IDs are stored with the learner's scores, so don't rename them. A lesson that moves to another level keeps its id, so `b1-childhood` is an A2 lesson. To move one, cut its block from one level's file and paste it into the other's, then check `order.py`, the levels of its key words, and the cards it names in `practice.py`.
 
 ### points.json
 
@@ -371,7 +478,9 @@ The `glossary` covers words the decks don't have, or have with another meaning: 
 - a past participle (« embaumé »)
 - a noun or adjective in the singular
 
-With a dictionary form, the reader shows the entry on every form of that word in the text. A term copied from the text only matches that spelling. An expression around a verb (*tailler sa plume*) isn't conjugated by the app, and neither is the feminine of an adjective worked out, so `tools/reading/glossary_forms.py` gives the words the text has (*taille encore ma plume*). The build adds them to the glossary item as `forms` and refuses a form the text doesn't have. The sheet that opens is headed by the term, or by its card where it has one. `WordMarksTest` fails on an expression that nothing in its text opens. `WordMarkerTest` checks that every word of every text, apart from names, has a meaning from the decks or the glossary. It also checks that no glossary entry goes unused.
+With a dictionary form, the reader shows the entry on every form of that word in the text. A term copied from the text only matches that spelling. An expression around a verb (*tailler sa plume*) isn't conjugated by the app, and neither is the feminine of an adjective worked out, so `tools/reading/glossary_forms.py` gives the words the text has (*taille encore ma plume*). The build adds them to the glossary item as `forms` and refuses a form the text doesn't have.
+
+The sheet that opens is headed by the term, or by its card where it has one. `WordMarksTest` fails on an expression that nothing in its text opens. `WordMarkerTest` checks that every word of every text, apart from names, has a meaning from the decks or the glossary. It also checks that no glossary entry goes unused.
 
 A glossary word that is a card of the decks opens that card, with the glossary's meaning under it as **In this text**. The app takes the card it reads for the word in its sentence (*sèche* in *il sèche la terre* is *sécher*, not *sec*). It opens that card in two cases:
 
@@ -380,9 +489,13 @@ A glossary word that is a card of the decks opens that card, with the glossary's
 
 Small words such as "the", "here", or "not" don't count, so *point* glossed "not" stays the text's own. The rules are in `GlossaryCards` (`core/src/commonMain/kotlin/app/ouilearn/core/reading/GlossaryCards.kt`).
 
-Where the meanings don't show it, `tools/reading/glossary_cards.py` names the card by text and term (*fade*, "dull, flat", is the card for tasteless; *tonne*, "thunders (tonner)", is *tonner* and not the noun). A card named under its dictionary form covers every form of it in that text, also one the decks read as another word there (*mousser* in *Le Dormeur du val*, whose *qui mousse de rayons* the decks read as the noun). A card named with its article is that noun only: *le bien*, wealth, in *La Princesse de Clèves* leaves *il voyait bien* to the adverb. It can also give an empty card to keep the text's meaning when the decks only have another word with that spelling (*brève*, short-lived, beside the noun *une brève*). The build adds it to the glossary item as `card`. It refuses a term the text's glossary doesn't have, or a card no deck has. `GlossaryCardsTest` checks that the cards exist, and `WordMarksTest` checks that no glossary word keeps the text's meaning where its card means the same.
+Where the meanings don't show it, `tools/reading/glossary_cards.py` names the card by text and term (*fade*, "dull, flat", is the card for tasteless; *tonne*, "thunders (tonner)", is *tonner* and not the noun). A card named under its dictionary form covers every form of it in that text, also one the decks read as another word there (*mousser* in *Le Dormeur du val*, whose *qui mousse de rayons* the decks read as the noun).
 
-Comprehension questions sit with each text under `questions` (for the first texts, in `tools/reading/questions.py`, by id). Each has `question` in French and `question_en`, three `choices`, the `answer`, and a `why` that quotes or points to the line that answers it. A short text has two or three. A long read has up to two a page, each with the `page` (counted from 0) it is asked after. From A1 to B1 the questions use *est-ce que* and the text's own words. The build checks the choices and the pages.
+A card named with its article is that noun only: *le bien*, wealth, in *La Princesse de Clèves* leaves *il voyait bien* to the adverb. It can also give an empty card to keep the text's meaning when the decks only have another word with that spelling (*brève*, short-lived, beside the noun *une brève*).
+
+The build adds it to the glossary item as `card`. It refuses a term the text's glossary doesn't have, or a card no deck has. `GlossaryCardsTest` checks that the cards exist, and `WordMarksTest` checks that no glossary word keeps the text's meaning where its card means the same.
+
+Comprehension questions sit with each text under `questions` (for the first texts, in `tools/reading/questions.py`, by ID). Each has `question` in French and `question_en`, three `choices`, the `answer`, and a `why` that quotes or points to the line that answers it. A short text has two or three. A long read has up to two a page, each with the `page` (counted from 0) it is asked after. From A1 to B1 the questions use *est-ce que* and the text's own words. The build checks the choices and the pages.
 
 The texts of a level ship as a path through it, and the library's suggested order follows it. Texts written or retold for learners come first, then the originals, each group shortest first, and long reads last.
 
@@ -414,7 +527,11 @@ Every inflected form of the words in the decks, so a tap on *yeux* finds *œil*,
 
 Lexique 4.15 counts film subtitles only, so it lacks most of the literary verb forms the reading texts use (*confiât*, *égarèrent*, *aboutîmes*). They are not in `forms.json`. Instead, when the app builds its index of words, `WordMarker` asks `FrenchConjugator.wordForms` for every one-word form of each verb in the decks, including the imparfait du subjonctif and the agreements of the past participle. It reads a form that no list gives as that verb. Such a reading comes after the ones `forms.json` lists, so it never changes which card a listed word opens first. A word nothing reads is also tried as the regular plural of a listed noun or adjective, or as a feminine with a telling ending (*bals*, *archères*, *côtelée*).
 
-`NOT_CONJUGATED` in `TermForms.kt` lists words the decks don't have that are spelled like a verb form (*des tapas* is not *tu tapas*). `WordMarkerTest` fails when an entry of that list stops being a verb form. A capitalised word inside a sentence never takes a worked-out reading (*Laure*, *Douai*). `FrenchConjugatorTest` checks the other way round: every form that `forms.json` files under a verb is one the conjugator makes, apart from a short list of spellings that Lexique has and French doesn't, or that the conjugator leaves out on purpose (*sis*, the legal participle of *seoir*). The conjugator knows the irregular and defective verbs of the decks (*croître*, *luire*, *maudire*, *faillir*, *clore*). A tense or a person a defective verb doesn't use is left out of its page and its practice, as the Language Portal of Canada's conjugation tables (Conjugart) and Wiktionary give them. The few verbs it doesn't know (*gésir*, *ouïr*, *quérir*, *braire*, *saillir*, *bruire*, *poindre*) have only the forms Lexique lists.
+`NOT_CONJUGATED` in `TermForms.kt` lists words the decks don't have that are spelled like a verb form (*des tapas* is not *tu tapas*). `WordMarkerTest` fails when an entry of that list stops being a verb form.
+
+A capitalised word inside a sentence never takes a worked-out reading (*Laure*, *Douai*). `FrenchConjugatorTest` checks the other way round: every form that `forms.json` files under a verb is one the conjugator makes, apart from a short list of spellings that Lexique has and French doesn't, or that the conjugator leaves out on purpose (*sis*, the legal participle of *seoir*).
+
+The conjugator knows the irregular and defective verbs of the decks (*croître*, *luire*, *maudire*, *faillir*, *clore*). A tense or a person a defective verb doesn't use is left out of its page and its practice, as the Language Portal of Canada's conjugation tables (Conjugart) and Wiktionary give them. The few verbs it doesn't know (*gésir*, *ouïr*, *quérir*, *braire*, *saillir*, *bruire*, *poindre*) have only the forms Lexique lists.
 
 The forms are those of three groups of words:
 
@@ -433,32 +550,38 @@ Each form points to the entries it can belong to, with the most frequent reading
 - `OWN_LEMMA_FORMS` gives a card the forms Lexique files under a lemma of their own: *bel*, *nouvel*, and *vieil*, and the numbers *cents*, *vingts*, and *quatre-vingt* (before another number).
 - `NOT_FORMS` takes out the readings Lexique files under a word they are no form of (the infinitive *passer* under *prendre*, *porte-bonheurs* under the verb *porter*, *belle-sœur* under *beau-frère*). `check_repo.py` fails if an infinitive is listed as a form of another verb.
 
-The app then reads each word in its sentence, with these rules:
+#### How a tap picks a meaning
 
-- A noun spelled like a common verb or grammar word only counts after a determiner, also across an adjective such as *bon* or *meilleur* (*le son*, *un pas*, *le meilleur livre*).
-- After a determiner, a word that is both verb and noun is the noun (*la poste*, *le pouvoir*), unless the determiner is an object pronoun before an infinitive (*pour le manger*, *sans l'avoir mérité*).
-- After a subject or object pronoun, it is the verb (*elle aide*, *il ferme*).
-- After *être*, it is an adjective rather than a noun (*il est calme*), and a participle's own adjective card where it has one (*je suis fatigué*, *je ne suis pas surprise*). The same holds after *rester*, *demeurer*, *sembler*, *paraître*, and *devenir* (*il resta étonné*). The exceptions are the compound tenses of verbs that take *être* (*elle est partie*), reflexive verbs (*il s'est blessé*), and passives with *par*. A form in *-ant* there is the adjective too (*je suis partant*), and so is a verb form that is no participle, since no verb form but a participle follows *être* (*elle était vénère*, *mon ordi est foutu*). A few participles mean the verb after *être*, where their adjective card has another sense (*le problème est résolu*: solved, not resolute), unless *à* or *de* after them shows the adjective's sense (*soyez résolus de ne servir plus*, *il n'est pas éloigné d'ici*).
-- After a verb such as *vouloir* or *venir*, it is the infinitive (*il vient souper*).
-- Right after a noun, it is the adjective (*l'esprit public*).
-- *bonne* and *nouvelle* are adjectives when a noun follows (*une bonne idée*, *une nouvelle voiture*).
+The app reads each word in its sentence. `WordSenses` holds the rules, and `WordMarkerTest` checks the readings of the trickiest words. The main ones:
+
+| Where the word stands | It is read as | Examples |
+| --- | --- | --- |
+| After a determiner, also across an adjective | The noun, unless the determiner is an object pronoun before an infinitive | *la poste*, *le meilleur livre*, but *pour le manger* |
+| After *de* or a number | The noun, where it is also a conjugated verb | *une église de bois*, *trois livres* |
+| After a subject or object pronoun, or *qui* | The verb | *elle aide*, *quelque chose qui cloche* |
+| Before a pronoun joined by a hyphen | The verb | *aide-moi*, *visite-t-on* |
+| After a verb such as *vouloir* or *venir*, or right after *sans*, *pour*, or *à* | The infinitive | *il vient souper*, *invité à dîner* |
+| First in a sentence, before an article | The verb | *Coupe les tomates* |
+| Right after a noun | The adjective, or the verb when a determiner follows it | *l'esprit public*, *le journal critique le gouvernement* |
+| After *être*, *rester*, *demeurer*, *sembler*, *paraître*, *devenir* | The adjective | *il est calme*, *il resta étonné* |
+
+Participles and words in *-ant* that have an adjective or a noun card of their own:
+
+- After *être*, a participle is its adjective (*je suis fatigué*), except in the compound tenses of verbs that take *être* (*elle est partie*), reflexive verbs (*il s'est blessé*), and passives with *par*. A few mean the verb there, where their adjective card has another sense (*le problème est résolu*: solved, not resolute), unless *à* or *de* after them shows the adjective's sense.
+- It is the verb after *avoir*, before *par* (*animée par les passions*), and when a preposition or an article follows it (*le temps passé sur ton téléphone*).
+- It is the adjective right after its noun (*un homme battu*), on its own between commas (*le corbeau, ravi, vint*), and when *et* or *ou* joins it to an adjective.
+- A word in *-ant* is the verb after *en* (*en courant*) and when its object follows (*étouffant ses soupirs*), and the adjective after *être* (*c'est barbant*).
+
+Other cases:
+
+- An everyday noun spelled like a common verb or grammar word only counts after a determiner (*le son*, *un pas*).
 - *Paris*, *Martin*, and a few other names spelled like deck words are left as names when capitalised.
 - A word used in only one region never wins over a general one.
-- Expressions only match where they mean what the card says. *de plus* starts a clause (*De plus, …*, not *rien de plus*), *se demander si* needs its reflexive pronoun, and a card that ends in *+ infinitif* needs an infinitive after it, with or without an object pronoun before it (*quitte à le vexer*). *de même* inside a sentence needs *que* after it (*triste de même qu'aujourd'hui*). A card written with a comma matches across it (*l'addition, s'il vous plaît*), and an older spelling with hyphens finds its expression (*tout-à-fait*).
-- After *de* or a number, and after a determiner and its adjective, a word that is both a conjugated verb and a noun is the noun (*une église de bois*, *trois livres*, *une belle passe*). *mal* after *avoir* is the noun unless a participle follows (*j'ai mal dormi*).
-- Right after a noun, such a word is the verb when a determiner follows it (*le journal critique le gouvernement*), unless that determiner starts a time (*une rue calme la nuit*). After *l'un* or *l'une*, which are pronouns, it is the verb too.
-- A word in *-ant* that is also an adjective or a noun is the verb after *en* (*en courant*, *en imposant le vin*) and when its object follows (*étouffant ses soupirs*). It stays the adjective after *être* (*c'est barbant, la chimie*).
-- After *qui*, a word that is both a noun and a verb is the verb (*quelque chose qui cloche*).
-- *vit* before a place or *seul* is *vivre*, not *voir* (*elle vit à Lyon*), unless an object stands before it, or what was seen comes after the place (*il le vit en rêve*, *il vit là une occasion*).
-- A participle before *par* is the verb, also where its adjective or its noun has a card (*animée par les passions*, *des livres écrits par des femmes*). So is a participle right after a noun, where only its noun has a card (*les mots contenus dans ce texte*). Where it has an adjective card, a participle right after its noun is that adjective (*un homme battu*, *l'enfant disparu*, *un roseau pensant*). It stays the verb when a preposition or an article follows it (*le temps passé sur ton téléphone*, *une fourchette allant de 96 à 77 %*), when an auxiliary stands just before it (*personne n'a sans doute oublié*), and when it is also the present (*le loup fait des signes*, *le repas cuit*, but not *à visage découvert*).
-- A participle with an adjective card is that adjective when it stands on its own between commas, before a colon, or before *que* (*Désolée, je suis en retard*, *le corbeau, ravi, vint*, *ravi qu'on ait humilié le cardinal*). So it is when *et* or *ou* joins it to an adjective (*douce et polie*), and after *sentir* or *fort* (*elle se sentit perdue*, *fort étonnée*). It is the verb after *avoir* or a reflexive *être* (*Agnella l'a élevée*, *elles ne se sont instruites*), and after *être* when an article follows (*il est surnommé le Quai d'Orsay*).
-- *être*, *avoir*, *étant*, and *ayant* count as auxiliaries too (*après être arrivée*, *tout en étant fatiguée*), and so do the imperfect subjunctives (*eût*, *fût*). *tous*, *toute*, *peut-être*, and *du tout* can stand between the auxiliary and the participle (*s'en sont toutes allées*, *pas du tout fâché*). In a question with a joined pronoun, the verb is the part before the pronoun (*à peine étions-nous sorties*).
-- *même* right after its noun or a stressed pronoun is the adjective, not *even* (*le soir même*, *la vertu même*, *toi-même*). *peu* is the noun (*a little*) only after a determiner or *petit* (*un tout petit peu*). Elsewhere it is the adverb (*très peu*, *peu après*).
-- Before a pronoun joined by a hyphen, a word is the verb (*aide-moi*, *visite-t-on*). *mi-* and *lèse-* are prefixes and open nothing.
-- A word that is both a noun and a verb is the verb first in a sentence before an article (*Coupe les tomates*), and when *et* joins it to a verb (*éclate et tonne*). An infinitive right after *sans*, *pour*, or *à* is the verb (*sans souper*, *invité à dîner*). *entre* before *dans*, *au*, *en*, or *chez* is *entrer*, *cesse* is the verb except after *sans*, and *droit* after *avoir* is the noun (*ils ont droit de vote*).
-- A word in *-ant* is the verb after *en* and an object pronoun (*en la prenant*), and the adjective before *comme* (*ignorant comme un âne*).
+- Expressions only match where they mean what the card says. *de plus* starts a clause (*De plus, …*, not *rien de plus*), *se demander si* needs its reflexive pronoun, and a card that ends in *+ infinitif* needs an infinitive after it, with or without an object pronoun before it (*quitte à le vexer*). A card written with a comma matches across it (*l'addition, s'il vous plaît*), and an older spelling with hyphens finds its expression (*tout-à-fait*).
 
-Where a general rule would break other sentences, the phrase goes in the exceptions table instead, `TAP_EXCEPTIONS` in `core/src/commonMain/kotlin/app/ouilearn/core/text/TapExceptions.kt`. Each entry gives the phrase with the tapped word in brackets (*de [même] nature*), the card it opens, a sentence from the app where it happens, and which rule goes wrong and why, so a reviewer can check each one. An entry wins over every rule, but not over an expression that covers the word. `WordMarkerTest` fails if an entry's card doesn't exist, if its example doesn't open that card, or if the rules alone already would. So the table stays as short as it can be. `WordMarkerTest` also checks the readings of the trickiest words, and that at least 97.5% of the words in the lessons and stories have a meaning. The rest are mostly names. `IdRegistryTest` checks that every form points to an entry that exists.
+Where a general rule would break other sentences, the phrase goes in the exceptions table instead, `TAP_EXCEPTIONS` in `core/src/commonMain/kotlin/app/ouilearn/core/text/TapExceptions.kt`. Each entry gives the phrase with the tapped word in brackets (*de [même] nature*), the card it opens, a sentence from the app where it happens, and which rule goes wrong and why, so a reviewer can check each one. An entry wins over every rule, but not over an expression that covers the word. `WordMarkerTest` fails if an entry's card doesn't exist, if its example doesn't open that card, or if the rules alone already would, so the table stays as short as it can be.
+
+`WordMarkerTest` also checks that at least 97.5% of the words in the lessons and stories have a meaning. The rest are mostly names. `IdRegistryTest` checks that every form points to an entry that exists.
 
 ### homophones.json
 
@@ -483,7 +606,7 @@ The listening card shows that another word sounds the same and its part of speec
 
 ### differences.json
 
-What tells words with the same English apart, in one or two sentences, for a learner who types one for the other. Edit it by hand. Each line has the ids of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this).
+What tells words with the same English apart, in one or two sentences, for a learner who types one for the other. Edit it by hand. Each line has the IDs of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this).
 
 Typing one of its words for another is a near miss when the two cards share an English meaning, or one lists the other as a synonym (*temps* and *fois*, *matin* and *matinée*). Otherwise the answer is wrong (*prêter* for *emprunter*). `either` gives the exceptions, for each card the others that say the same in most sentences (*endroit* and *lieu*), spelled as they are typed: those count as right. The line shows every time. Words that need no line, such as *débuter* and *commencer*, don't belong here. Check the difference in a dictionary or on the OQLF's site first.
 
@@ -495,7 +618,7 @@ Typing one of its words for another is a near miss when the two cards share an E
 
 ## Data sources
 
-Only freely licensed data can be bundled, and every source is credited in `NOTICE.md`. The frequency deck is built from two:
+Only freely licensed data can be bundled, and every source is credited in `NOTICE.md`. The frequency deck is built from the first two of these, and the third helped choose what was added by hand:
 
 | Source | What it gives | Licence |
 | --- | --- | --- |

@@ -2,6 +2,19 @@
 
 This page describes what OuiLearn stores about a learner, where it lives, what form it takes in backups, and the rules that keep updates from losing any of it. Android, the desktop, and the iPhone and iPad app all read and write the same data (see [PORTING.md](PORTING.md)).
 
+## Contents
+
+- [What an update must keep](#what-an-update-must-keep)
+- [Where it is stored](#where-it-is-stored)
+- [Desktop](#desktop)
+- [iPhone and iPad](#iphone-and-ipad)
+- [IDs](#ids)
+- [Notes](#notes)
+- [Stored names](#stored-names)
+- [The backup file](#the-backup-file)
+- [Changing the database](#changing-the-database)
+- [Tests](#tests)
+
 ## What an update must keep
 
 No update may lose anything a learner has done. For every release:
@@ -41,17 +54,24 @@ The tests that enforce this are listed at the end of the page.
 | The words looked up lately, the last one first (`words`, from 2.1.0: a JSON list, each with its `kind`, `Card`, `Grammar`, or `Glossary`, its `word`, a card's id or the term, a glossary word's `gloss`, and `at`, when it was opened, in milliseconds). How long they stay is the setting `look_ups_kept` (`None`, `Week`, or `UntilCleared`) | `looked_up.xml` (SharedPreferences) | No | No |
 | Interface language | Android's own setting from Android 13, `app_language.xml` before | No | No |
 
+### Earlier versions of the database
+
 Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were kept in `lessons.xml`, `gender.xml`, and `activity_progress.xml` (SharedPreferences). From 1.0.0-rc.12 (database version 4), `ProgressMove` copies them into the database on the first start, in one transaction. It sets `moved_to_database` in each file, so it never copies them again. The files are kept as they were, with their Android backup rules.
 
 1.0.1 (database version 5) adds `goal_days`, empty at first. On the first study day, it is filled from the review history with the daily goal set then. 1.1.0 (database version 6) drops an index on the entries' search text that nothing used. No table changes.
 
 2.0.0 (database version 7) adds `rest_days` and the five tables for notes, all empty, `doneAt` in `lesson_records` and `readings_done`, and `markedAt` in `lesson_marks`. These dates stay empty for what was finished or marked before, since nothing says when that was.
 
-The bundled entries and topic links are not learner data and are never backed up as such. They are rebuilt from the decks in the APK. The sorting history only lets the learner undo their last 50 sorts on this phone, so a restore clears it. Places in texts are only a bookmark on this device, so a restore or a reset clears them too. Device-only settings stay out of backup files: the installed deck versions, the automatic backup toggle, the automatic backup folder, the time of the last automatic backup, and how long looked-up words are kept.
+### What stays out of backup files
 
-The list of looked-up words is about this device and is no progress, so a restore leaves it alone. Only a word whose card is gone leaves the list, after a restore and at each start. A restore leaves its setting alone too: a backup from before the learner chose to keep no list would otherwise start one again. A reset clears both.
+- The bundled entries and topic links, which aren't learner data and are rebuilt from the decks in the app.
+- Cards that are new, unflagged, and without a priority, since that is how every card starts.
+- The sorting history, which only lets the learner undo their last 50 sorts on this device. A restore clears it.
+- Places in texts, a bookmark on this device. A restore or a reset clears them.
+- The list of looked-up words, which is about this device and is no progress. A restore leaves it alone, except that a word whose card is gone leaves the list, then and at each start. A restore leaves its setting alone too, or a backup from before the learner chose to keep no list would start one again. A reset clears both.
+- Settings about the device: the installed deck versions, the automatic backup toggle and its folder, the time of the last automatic backup, and how long looked-up words are kept.
 
-Cards that are new, unflagged, and without a priority are left out of backups, since that is how every card starts.
+### Android's device backup
 
 Android's device backup leaves an app out once its files pass 25 MB, and it doesn't tell the learner. The database file holds the decks as well as the progress. It takes about 17 MB after install (about 20 MB with listening cards on), plus about 105 bytes for each review, so it passes the limit at 60,000 to 85,000 reviews. At the default 15 new cards a day, that is about a year and a half of daily study.
 
@@ -60,7 +80,12 @@ Android's device backup leaves an app out once its files pass 25 MB, and it does
 - While the files fit the limit Android gives it, they go as they are, by the rules in `backup_rules.xml` and `data_extraction_rules.xml`. A transfer to a new phone has no limit, so it always goes this way.
 - Once they don't, `PackedDatabase` puts a compressed copy of the database without its indexes in `files/cloud_backup/ouilearn.zip`, and that goes in the database's place. About 800,000 reviews fit. The restore unpacks the copy, builds the indexes again, and puts the database where it belongs. If that fails, on a full disk for example, the app tries again when it next starts, before it opens the database. What was studied meanwhile is then set aside in `before_restore.db`, added to the restored history (`addProgressFrom`), and only then deleted. A card studied in both keeps the restored schedule, and all its reviews.
 
-`PackedDatabase` works on a copy of the file and never opens the learner's own database, because Android deletes one it finds damaged. A copy whose checksum is wrong is deleted, and the database that is there stays. Backups made by earlier versions still restore, since the rules still include the database itself. Android doesn't restore a backup made by a newer version of the app than the one installed. Because the app has an agent, Android neither clears its data nor closes it before a restore, so the agent writes the restored database beside the old one, as `incoming.db`, and puts it in place once all of it is there. The rules name each file and not its folder. A restore takes files from a folder only once the folder exists, and a packed backup sends files alone.
+A few things to know before changing it:
+
+- `PackedDatabase` works on a copy of the file and never opens the learner's own database, because Android deletes one it finds damaged. A copy whose checksum is wrong is deleted, and the database that is there stays.
+- Backups made by earlier versions still restore, since the rules still include the database itself. Android doesn't restore a backup made by a newer version of the app than the one installed.
+- Because the app has an agent, Android neither clears its data nor closes it before a restore. So the agent writes the restored database beside the old one, as `incoming.db`, and puts it in place once all of it is there.
+- The rules name each file and not its folder. A restore takes files from a folder only once the folder exists, and a packed backup sends files alone.
 
 The app's own backup files have no such limit, because they hold progress only.
 
@@ -78,7 +103,9 @@ A failure of any other kind is a fault in the app. It isn't kept, and it shows a
 
 ### When there is no room to open the database
 
-Opening the database needs some free space: about 32 KB for the file SQLite shares its log through, and about 200 KB when an update has to change the tables. The update from a version before 1.1.0 needs about 20 MB, because it copies the table of the words. `AppData` opens and reads it as it is made. When that fails, it closes the database again and throws, and `openUnlessFull` tells a full device from any other failure. Any other failure still stops the app. SQLite reports a full disk as such only while the first of those files fits. Below that it reports an input or output error, and when an update runs out of room halfway, the failed rollback after it. Both count as a full device when less than 10 MB is free.
+Opening the database needs some free space: about 32 KB for the file SQLite shares its log through, and about 200 KB when an update has to change the tables. The update from a version before 1.1.0 needs about 20 MB, because it copies the table of the words.
+
+`AppData` opens and reads it as it is made. When that fails, it closes the database again and throws, and `openUnlessFull` tells a full device from any other failure. Any other failure still stops the app. SQLite reports a full disk as such only while the first of those files fits. Below that it reports an input or output error, and when an update runs out of room halfway, the failed rollback after it. Both count as a full device when less than 10 MB is free.
 
 `DeviceFullPage` then takes the place of the app. An update that couldn't finish has changed nothing, so the page can say that nothing is lost. It tries again when the learner presses **Try again** and each time they come back to it. The same files then open, and the start goes on as usual, with the word, link, or shortcut the app was opened for. The 20 MB the page asks for (`SPACE_NEEDED_MB`) also leaves room for an update of the decks, which takes up to about 16 MB while it runs.
 
@@ -265,7 +292,9 @@ The ID of the note (`note-…`) is also what marks the text as read, keeps the p
 
 ### Restoring, and taking only the notes
 
-The settings are in another file than the cards, so a restore puts the backup's settings beside the learner's first (`restoring`), then replaces the cards in one transaction that also stores the time the restore began (`restored`), and then takes the settings. If the app is closed in between, the next start compares the two times before any page reads the settings (`SettingsRepository.finishRestore`). When they are the same, the cards are in and the settings are taken. Otherwise the cards never changed, and the settings stay too. If there is no room for the settings then, the app tries again until there is, and what the learner changes meanwhile is saved after them. A device with no room for the restore keeps everything as it was, and the message says so (`RestoreNotSavedException`).
+The settings are in another file than the cards, so a restore puts the backup's settings beside the learner's first (`restoring`), then replaces the cards in one transaction that also stores the time the restore began (`restored`), and then takes the settings.
+
+If the app is closed in between, the next start compares the two times before any page reads the settings (`SettingsRepository.finishRestore`). When they are the same, the cards are in and the settings are taken. Otherwise the cards never changed, and the settings stay too. If there is no room for the settings then, the app tries again until there is, and what the learner changes meanwhile is saved after them. A device with no room for the restore keeps everything as it was, and the message says so (`RestoreNotSavedException`).
 
 A restore replaces all progress except notes. Notes that the backup doesn't have stay, and the message after it says how many. Notes deleted since the backup come back. The learner's own cards that the backup doesn't have go, as before, and a note on one of them becomes a free note under the card's word. If a later restore brings the card back with that note, the free one goes again, unless something was added to it.
 
@@ -302,9 +331,25 @@ To rename one anyway, keep reading the old name, and convert stored rows with a 
 
 The card type `Idiom` is still read. From 1.0.0-rc.17, idioms are filed with expressions, and a `types` setting with either `Expression` or `Idiom` gets both. So a learner who had either one on keeps getting idioms.
 
-Settings go into backups under their DataStore keys (`new_per_day`, `region`, `levels`), as text: `true` or `false`, numbers in decimal, choices by name, and sets separated by commas (`levels` is `A1,A2,B1`). A new setting adds a key, and a key is never renamed or reused. A setting that is taken out keeps its key in `SettingsRepository.RETIRED`, which removes it from the store and so from new backups. An old backup that still has it is read without it. So far that is `advanced_settings`, the switch that hid rarely needed settings until 0.4.0. `restoring` (from 2.1.0) is in the same store but isn't a setting: it holds a backup's settings while a restore runs, and never goes into backups. `BackupManagerTest.settingNamesInBackupsNeverChange` pins both lists. The routine (`routine`, from 1.0.0-rc.12) is one key whose text is JSON: its days, items, goals, and switches. Unknown fields are ignored. From 1.0.0-rc.17, so are items and goals of a kind the version doesn't know, and the rest of the routine is kept. 1.0.0-rc.15 and earlier give the default routine instead, so restoring a 1.0.0-rc.17 backup there resets a routine that has a trainer in it. A damaged value falls back to the default routine. The routines saved in **My routines** (`saved_routines`, from 2.0.0) are a JSON list of up to 20, each with only its name, days, and items. How each trainer's last round went (`trainer_results`, from 2.0.0) is one key too: `Conjugation=8/10@20444` is 8 out of 10 on that study day (days since 1970), and `;` separates the trainers. What can't be read is left out. A restore also checks every number (`Settings.sanitized`), so a damaged file can't set a value the app can't use, such as a day that starts at hour 30.
+### Settings
+
+Settings go into backups under their DataStore keys (`new_per_day`, `region`, `levels`), as text: `true` or `false`, numbers in decimal, choices by name, and sets separated by commas (`levels` is `A1,A2,B1`).
+
+A new setting adds a key, and a key is never renamed or reused. `BackupManagerTest.settingNamesInBackupsNeverChange` pins the keys. A setting that is taken out keeps its key in `SettingsRepository.RETIRED`, which removes it from the store and so from new backups. An old backup that still has it is read without it. So far that is `advanced_settings`, the switch that hid rarely needed settings until 0.4.0. `restoring` (from 2.1.0) is in the same store but isn't a setting: it holds a backup's settings while a restore runs, and never goes into backups.
+
+Three keys hold more than one value:
+
+| Key | Since | Holds |
+| --- | --- | --- |
+| `routine` | 1.0.0-rc.12 | The routine as JSON: its days, items, goals, and switches. Unknown fields are ignored, and so, from 1.0.0-rc.17, are items and goals of a kind the version doesn't know. 1.0.0-rc.15 and earlier give the default routine instead, so restoring a 1.0.0-rc.17 backup there resets a routine that has a trainer in it. A damaged value falls back to the default routine |
+| `saved_routines` | 2.0.0 | The routines of **My routines**, a JSON list of up to 20, each with only its name, days, and items |
+| `trainer_results` | 2.0.0 | How each trainer's last round went. `Conjugation=8/10@20444` is 8 out of 10 on that study day (days since 1970), and `;` separates the trainers. What can't be read is left out |
+
+A restore also checks every number (`Settings.sanitized`), so a damaged file can't set a value the app can't use, such as a day that starts at hour 30.
 
 ## The backup file
+
+`Backup.kt` in core defines the file, and `BackupFile` reads and writes the JSON on every platform.
 
 **Export backup** writes `ouilearn-<date>.ouilearn`, and automatic backups write `ouilearn-auto-<date>.ouilearn`. A beta writes `ouilearn-beta-<date>.ouilearn` and `ouilearn-beta-auto-<date>.ouilearn`. Automatic backups delete and replace only files that start the way their own do.
 
@@ -318,7 +363,13 @@ Settings go into backups under their DataStore keys (`new_per_day`, `region`, `l
 - An export that has been asked for is finished even when the screen that asked closes, so the chosen file is never left empty.
 - On the desktop, every backup and export is written beside its place under another name and moved there once it is whole (`PathFiles`). So saving over an older backup on a full disk leaves the older one as it was.
 
-An automatic backup is written under a temporary name first, and the day's earlier one is only deleted once the new one is complete. The app may hold no progress, as after a reset or a new install: no card studied or marked, no note of either kind, no card of the learner's own, no lesson score, and no practice count (`BackupManager.hasProgress`). It then writes no automatic backup into a folder that already has one. An empty backup there would replace the day's earlier file and push the oldest of the seven out. A folder with no automatic backup still gets a first one. `Backup.kt` in core defines it, and `BackupFile` reads and writes the JSON on every platform.
+### Automatic backups
+
+An automatic backup is written under a temporary name first, and the day's earlier one is only deleted once the new one is complete.
+
+The app may hold no progress, as after a reset or a new install: no card studied or marked, no note of either kind, no card of the learner's own, no lesson score, and no practice count (`BackupManager.hasProgress`). It then writes no automatic backup into a folder that already has one. An empty backup there would replace the day's earlier file and push the oldest of the seven out. A folder with no automatic backup still gets a first one.
+
+### What the file holds
 
 | Field | Type | Since | Holds |
 | --- | --- | --- | --- |

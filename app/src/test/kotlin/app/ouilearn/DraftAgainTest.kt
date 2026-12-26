@@ -97,6 +97,8 @@ class DraftAgainTest {
         write(name, mapOf(field to name, "level" to "A1"))
         leave()
         close()
+        // Two drafts of the same millisecond have no newest one.
+        Thread.sleep(5)
     }
 
     private fun drafts() = runBlocking { app.container.data.forms.waiting.first() }.map { it.name }

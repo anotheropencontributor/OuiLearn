@@ -358,6 +358,8 @@ class CoursePagesTest {
             val settings = app.container.settings.current()
             app.container.study.let { it.grade(it.buildQueue(settings).first(), Rating.Good, settings, 1_000) }
             val progress = app.container.activityProgress
+            // As a restore does: the app itself would judge the week by the routine from before, and end the streak.
+            app.container.routine.beforeRestore()
             progress.replace(progress.export().copy(routineDays = (monday - 7 until monday).toList(), restDays = emptyList(), restDaysThrough = monday - 2))
             progress.load()
             app.container.routines.use(week.toUse(course.name, app.container.courses.keep(course).id))

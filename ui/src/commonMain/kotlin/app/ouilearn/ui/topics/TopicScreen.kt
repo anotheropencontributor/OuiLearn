@@ -72,6 +72,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
@@ -84,13 +86,18 @@ import app.ouilearn.ui.browse.Status
 import app.ouilearn.ui.browse.isWord
 import app.ouilearn.ui.browse.status
 import app.ouilearn.ui.browse.statusLabel
+import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.FoldRow
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.LinkChips
+import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PanelButtons
+import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.StartedBar
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.appViewModel
@@ -125,6 +132,7 @@ import app.ouilearn.ui.res.topics_how
 import app.ouilearn.ui.res.topics_in_focus_first
 import app.ouilearn.ui.res.topics_in_focus_mixed
 import app.ouilearn.ui.res.topics_known
+import app.ouilearn.ui.res.topics_lessons
 import app.ouilearn.ui.res.topics_mixed
 import app.ouilearn.ui.res.topics_mixed_help
 import app.ouilearn.ui.res.topics_practice_counts
@@ -132,9 +140,11 @@ import app.ouilearn.ui.res.topics_practice_counts_on
 import app.ouilearn.ui.res.topics_put_in_focus
 import app.ouilearn.ui.res.topics_stop
 import app.ouilearn.ui.res.topics_study
+import app.ouilearn.ui.res.topics_texts
 import app.ouilearn.ui.res.topics_word_excluded
 import app.ouilearn.ui.res.topics_word_ignored
 import app.ouilearn.ui.res.topics_word_known
+import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
@@ -146,7 +156,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
@@ -165,7 +174,14 @@ data class TopicWord(val row: EntryRow, val queued: Boolean, val excluded: Boole
     val canAdd: Boolean get() = !queued && !excluded && status != Status.Ignored
 }
 
-data class TopicUi(val topic: Topic, val count: TopicCount?, val words: List<TopicWord>, val settings: Settings) {
+data class TopicUi(
+    val topic: Topic,
+    val count: TopicCount?,
+    val words: List<TopicWord>,
+    val settings: Settings,
+    val lessons: List<Lesson> = emptyList(),
+    val texts: List<ReadingText> = emptyList(),
+) {
     val known: Int = words.count { it.row.known && !it.excluded }
 }
 
@@ -191,12 +207,18 @@ class TopicViewModel(
         rows.map { TopicWord(it.copy(term = terms[it.id] ?: it.term), it.id in inQueue, settings.excludes(it.region, it.priority)) }
     }
 
+    /** The topic, and what teaches and uses its words, read together so that nothing on the page moves when it comes. */
+    private val topic = flow {
+        val topic = content.topics().firstOrNull { it.id == id } ?: return@flow
+        emit(TopicUi(topic, null, emptyList(), settingsRepo.current(), content.lessons().lessons.filter { id in it.practice.topics }, content.reading().texts.filter { id in it.topics }))
+    }
+
     val state: StateFlow<TopicUi?> = combine(
-        flow { emit(content.topics().firstOrNull { it.id == id }) }.filterNotNull(),
+        topic,
         settingsRepo.settings.distinctUntilChangedBy { it.regionsToStudy }.flatMapLatest { deck.observeTopicCounts(it) },
         words,
         settingsRepo.settings,
-    ) { topic, counts, words, settings -> TopicUi(topic, counts[id], words, settings) }
+    ) { topic, counts, words, settings -> topic.copy(count = counts[id], words = words, settings = settings) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** Focuses the topic, with its words either before every other new card or mixed in with them. */
@@ -222,7 +244,7 @@ class TopicViewModel(
  * [onBack] is null where the page stands beside the list of topics.
  */
 @Composable
-fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpenEntry: (String) -> Unit) {
+fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpenEntry: (String) -> Unit, onOpenLink: (AppLink) -> Unit) {
     val vm = appViewModel(key = "topic-$id") { TopicViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.study, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
     var choosing by rememberSaveable { mutableStateOf(false) }
@@ -252,6 +274,7 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
                     item(key = "head") {
                         TopicHead(shown, titled = onBack == null, onPractise, onFocus = { choosing = true }, onCounts = { vm.setPracticeCounts(it) })
                     }
+                    if (shown.lessons.isNotEmpty() || shown.texts.isNotEmpty()) item(key = "beyond") { TopicBeyond(shown, french, onOpenLink) }
                     val (words, expressions) = parts
                     listOf(Res.string.search_words to words, Res.string.search_expressions to expressions).forEach { (title, part) ->
                         if (part.isEmpty()) return@forEach
@@ -362,6 +385,26 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
                     )
                 }
                 Switch(checked = ui.settings.topicPracticeCounts, onCheckedChange = null)
+            }
+        }
+    }
+}
+
+/** The lessons and the texts of the topic, folded so that its words stay close to the top. */
+@Composable
+private fun TopicBeyond(ui: TopicUi, french: Boolean, onOpenLink: (AppLink) -> Unit) {
+    var lessons by rememberSaveable { mutableStateOf(false) }
+    var texts by rememberSaveable { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
+        if (ui.lessons.isNotEmpty()) {
+            FoldRow(requireNotNull(LinkKind.Lesson.routine?.activity?.icon), pluralStringResource(Res.plurals.topics_lessons, ui.lessons.size, ui.lessons.size), lessons, { lessons = !lessons }) {
+                LinkChips(ui.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, onOpenLink)
+            }
+        }
+        if (ui.texts.isNotEmpty()) {
+            if (ui.lessons.isNotEmpty()) RowDivider()
+            FoldRow(requireNotNull(LinkKind.Reading.routine?.activity?.icon), pluralStringResource(Res.plurals.topics_texts, ui.texts.size, ui.texts.size), texts, { texts = !texts }) {
+                LinkChips(ui.texts.map { AppLink(LinkKind.Reading, it.id, "${it.title} · ${it.level.name}") }, onOpenLink)
             }
         }
     }

@@ -142,6 +142,9 @@ data class EntryJson(val id: String, val json: String)
 /** A deck entry as the word finder needs it: the full json carries the part of speech. */
 data class MarkRow(val id: String, val term: String, val gloss: String, val level: String, val region: String, val json: String)
 
+/** An expression, a construction, or a linking word, for the words it is made of. */
+data class PhraseRow(val id: String, val term: String, val type: String)
+
 data class TopicCount(val topic: String, val total: Int, val started: Int)
 
 /** How long an answer to a card took, and the state the card was in before it. */

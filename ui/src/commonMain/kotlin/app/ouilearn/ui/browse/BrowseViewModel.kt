@@ -16,8 +16,11 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.text.LookupMatches
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordMarker
@@ -29,6 +32,7 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.components.FamilyChoice
 import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.platform.Speaker
 import kotlinx.coroutines.Dispatchers
@@ -86,6 +90,8 @@ data class BrowseFilter(
     val part: ListPart = ListPart.All,
     /** Among the [ListPart.Expressions], the only kind listed: one of [expressionKinds]. */
     val kind: EntryType? = null,
+    /** Among the [kind] listed, the only family. */
+    val family: FamilyChoice? = null,
     // Each group can have several choices (A2 and B1); none chosen means all.
     val statuses: Set<Status> = emptySet(),
     val levels: Set<Level> = emptySet(),
@@ -122,13 +128,17 @@ data class BrowseFilter(
     val hidesGrammarWords: Boolean
         get() = statuses.isNotEmpty() || customOnly || regions.isNotEmpty()
 
-    /** How many choices the sheet of filters has on; the part and the kind have a place of their own on the page. */
+    /** How many choices the sheet of filters has on; the part, the kind, and the family have a place of their own on the page. */
     val activeCount: Int
         get() = statuses.size + levels.size + regions.size + listOf(customOnly, includeVerbForms).count { it }
 
     /** Whether a choice other than the part leaves cards out. */
     val narrowed: Boolean
-        get() = activeCount > 0 || kind != null
+        get() = activeCount > 0 || kind != null || family != null
+
+    /** The families the cards listed can be told apart by. */
+    val families: List<PhraseFamily>
+        get() = if (part == ListPart.Expressions) PhraseFamily.listed(kind) else emptyList()
 
     val canReset: Boolean
         get() = narrowed || sort != null
@@ -216,6 +226,8 @@ data class BrowseResults(
     val filter: BrowseFilter,
     /** Whether the list was made with **Strict accents in search** on. */
     val strictAccents: Boolean = false,
+    /** How many cards each family would list with the same search and filters. Empty where the list has no families. */
+    val families: Map<FamilyChoice, Int> = emptyMap(),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -315,12 +327,17 @@ class BrowseViewModel(
     val settings: StateFlow<Settings?> = settingsRepo.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    /** What the lists add to the rows: [terms] with their feminine, as on their cards, and the [explicit] meanings while they are shown. */
-    private class Extras(val terms: Map<String, String>, val explicit: Map<String, ExplicitMeanings>)
+    /** The lessons that teach the family listed. */
+    val lessons: StateFlow<List<Lesson>> = filter.map { it.family?.family }.distinctUntilChanged()
+        .mapLatest { family -> if (family == null) emptyList() else Lessons.teaching(family, deck.content.lessons().lessons) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** What the lists add to the rows: [terms] with their feminine, as on their cards, the [explicit] meanings while they are shown, and the [families]. */
+    private class Extras(val terms: Map<String, String>, val explicit: Map<String, ExplicitMeanings>, val families: Map<String, Set<PhraseFamily>>)
 
     private val extras = settingsRepo.settings.map { it.showExplicit }.distinctUntilChanged().mapLatest { explicit ->
         deckReady.first { it }
-        Extras(deck.shownTerms(), if (explicit) deck.search.explicit() else emptyMap())
+        Extras(deck.shownTerms(), if (explicit) deck.search.explicit() else emptyMap(), deck.families())
     }
 
     private val wordMarker = flow {
@@ -498,6 +515,17 @@ class BrowseViewModel(
                 (f.levels.isEmpty() || f.levels.any { it.name == row.level }) &&
                 (f.regions.isEmpty() || f.regions.any { it.name == row.region })
 
+        // A learner's own expressions have no family.
+        fun inFamily(row: EntryRow, choice: FamilyChoice): Boolean = input.extras.families[row.id].let { families ->
+            if (choice.family == null) row.custom && families == null else families != null && choice.family in families
+        }
+
+        // « à pied » is one of the "body idioms", and goes after every card that says "body" itself.
+        fun onlyByFamily(row: EntryRow, text: String): Boolean {
+            val tags = input.extras.families[row.id]?.filter { it.searched }?.map { it.tag }
+            return !tags.isNullOrEmpty() && !search.matches(text.split(" | ").filter { it !in tags }.joinToString(" | "))
+        }
+
         fun inPart(row: EntryRow): Boolean = when (f.part) {
             ListPart.All -> true
             ListPart.Words -> row.isWord
@@ -538,6 +566,8 @@ class BrowseViewModel(
         val found = ArrayList<Hit>()
         var words = 0
         var expressions = 0
+        val families = HashMap<FamilyChoice, Int>()
+        val choices = FamilyChoice.among(f.families)
         rows.forEachIndexed { i, row ->
             if (i % 1024 == 0) context.ensureActive()
             val text = textOf(row)
@@ -547,13 +577,21 @@ class BrowseViewModel(
             if ((textMatch || form != null || byName != null) && matchesFilters(row) && listed(row)) {
                 if (row.isWord) words++ else expressions++
                 if (!inPart(row)) return@forEachIndexed
+                if (choices.isNotEmpty()) {
+                    choices.forEach { if (inFamily(row, it)) families[it] = (families[it] ?: 0) + 1 }
+                    if (f.family != null && !inFamily(row, f.family)) return@forEachIndexed
+                }
                 val term = terms[row.id]
                 val shown = if (term != null) row.copy(term = term) else row
                 val key = if (term != null) BrowseSearch.sortKey(term) else idx.sortKeys[row.id] ?: BrowseSearch.sortKey(row.term)
                 found += if (order != BrowseSort.BestMatch) {
                     Hit(shown, key, 0, 0)
                 } else {
-                    val byText = if (textMatch) bestMatchPlace(text, search, row.gloss) else Int.MAX_VALUE
+                    val byText = when {
+                        !textMatch -> Int.MAX_VALUE
+                        onlyByFamily(row, text) -> PLACE_FAMILY
+                        else -> bestMatchPlace(text, search, row.gloss)
+                    }
                     val byForm = when {
                         form == null -> Int.MAX_VALUE
                         row.id in lookup.partial -> PLACE_FORM_START
@@ -682,7 +720,7 @@ class BrowseViewModel(
             )
         }
 
-        return BrowseResults(combined, PartCounts(words, expressions), f, strict)
+        return BrowseResults(combined, PartCounts(words, expressions), f, strict, families)
     }
 
     /** The sheet a grammar word opens when tapped, the same as in a lesson or a story. */
@@ -703,6 +741,7 @@ class BrowseViewModel(
         const val PLACE_WORD_START = 6
         const val PLACE_FORM_START = 7
         const val PLACE_GRAMMAR_IN_PHRASE = 10
+        const val PLACE_FAMILY = 11
 
         /**
          * Where a row goes in Best match from its search [text] ([BrowseSearch.rank]), first to last: the word itself;
@@ -710,7 +749,7 @@ class BrowseViewModel(
          * then the same once "to" or "a" is left out ("to cough", « tousser »); another meaning, a
          * variant or a tag; a word of a phrase typed (« aller » in « elle est allée »); the start of
          * the word; the start of a form (« firent » for "fire"); the start of another field; the
-         * start of a word inside one; anywhere else. The form places come from the word finder.
+         * start of a word inside one; anywhere else; only the name of its family. The form places come from the word finder.
          */
         fun bestMatchPlace(text: String, search: BrowseSearch, gloss: String): Int = when (val rank = search.rank(text)) {
             1 -> when (search.meaningMatch(gloss)) {
@@ -742,8 +781,9 @@ class BrowseViewModel(
     fun status(s: Status) = filter.update { it.copy(statuses = it.statuses.toggle(s)) }
     fun level(l: Level) = filter.update { it.copy(levels = it.levels.toggle(l)) }
     fun onlyLevel(l: Level) = filter.update { it.copy(levels = setOf(l)) }
-    fun part(p: ListPart) = filter.update { if (it.part == p) it else it.copy(part = p, kind = null) }
-    fun kind(k: EntryType?) = filter.update { it.copy(kind = k) }
+    fun part(p: ListPart) = filter.update { if (it.part == p) it else it.copy(part = p, kind = null, family = null) }
+    fun kind(k: EntryType?) = filter.update { it.copy(kind = k).let { now -> if (now.family in FamilyChoice.among(now.families)) now else now.copy(family = null) } }
+    fun family(f: FamilyChoice?) = filter.update { it.copy(family = f) }
     fun region(r: Region) = filter.update { it.copy(regions = it.regions.toggle(r)) }
     private fun <T> Set<T>.toggle(item: T): Set<T> = if (item in this) this - item else this + item
     fun toggleCustom() = filter.update { it.copy(customOnly = !it.customOnly) }
@@ -759,6 +799,7 @@ class BrowseViewModel(
             statuses = emptySet(),
             levels = emptySet(),
             kind = null,
+            family = null,
             regions = emptySet(),
             customOnly = false,
             includeVerbForms = false,

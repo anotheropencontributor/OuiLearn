@@ -85,6 +85,17 @@ AFTER = {
     "c2-older-french": ["c1-passe-simple"],
     "c2-literary-subjunctive": ["c1-passe-simple"],
     "c2-literary-ne": ["c1-register"],
+    "b1-proverbs": ["b1-advice"],
+    "b2-mood-idioms": ["b1-feelings"],
+    "b2-work-money-idioms": ["b1-interview"],
+    "b2-love-quarrels": ["b1-y-en"],
+    "b2-character-idioms": ["a2-describe-people"],
+    "b2-food-idioms": ["b1-y-en"],
+    "b2-body-idioms": ["a2-object-pronouns"],
+    "b2-weather-colour-idioms": ["b1-coup"],
+    "c1-number-idioms": ["b1-numbers"],
+    "c1-news-idioms": ["b2-news"],
+    "c2-one-phrase-words": ["c1-register"],
 }
 
 # grammar lesson id: the lesson of its level it goes before

@@ -253,7 +253,7 @@ fun EntryDetails(
             }
         }
 
-        if (differences) DifferencesSection(entry)
+        if (differences) DifferencesSection(entry, onOpenEntry)
     }
 }
 
@@ -382,15 +382,18 @@ private fun namedCards(entry: Entry): Map<String, String> {
     return cards
 }
 
-/** What tells the word apart from the ones learners mix up with it: « savoir » and « connaître ». */
+/** What tells the word apart from the ones learners mix up with it: « savoir » and « connaître ». On the word's own page the others open. */
 @Composable
-private fun DifferencesSection(entry: Entry) {
+private fun DifferencesSection(entry: Entry, onOpenEntry: ((id: String, term: String) -> Unit)?) {
     val deck = appContainer().deck
-    val lines by produceState(emptyList<String>(), entry.id) { value = deck.answers.differences(entry) }
-    if (lines.isEmpty()) return
+    val differences by produceState(emptyList<Pair<String, List<Entry>>>(), entry.id) { value = deck.answers.differences(entry) }
+    if (differences.isEmpty()) return
     Section(stringResource(Res.string.section_mixed_up)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            lines.forEach { Text(fr(it), style = MaterialTheme.typography.bodyMedium) }
+            differences.forEach { (text, others) ->
+                Text(fr(text), style = MaterialTheme.typography.bodyMedium)
+                if (onOpenEntry != null) LinkChips(others.map { AppLink(LinkKind.Word, it.id, it.term) }) { onOpenEntry(it.id, it.label) }
+            }
         }
     }
 }

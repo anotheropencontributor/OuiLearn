@@ -12,6 +12,7 @@
 package app.ouilearn.core.search
 
 import app.ouilearn.core.deck.Situation
+import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lesson
@@ -43,6 +44,7 @@ enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     ExpressionList(false, "Expressions", "Expressions", "locutions", "idioms", "proverbs", "proverbes", "sayings"),
     MyCards(false, "Mes cartes", "My own cards", "my cards"),
     Notes(false, "Mes notes", "My notes", "notebook", "carnet", "cahier"),
+    LookedUp(false, "Mots consultés", "Looked-up words", "recent words", "mots récents", "history", "historique"),
     AddCard(false, "Ajouter une carte", "Add a card", "new card", "nouvelle carte"),
     WordList(false, "Cartes à partir d’une liste", "Cards from a list", "vocabulary list", "import", "importer", "Anki"),
     EasierWords(false, "Mots plus faciles", "Easier words", "sort words", "trier les mots"),
@@ -68,15 +70,18 @@ data class ContentHits(
     val practice: List<PracticeHit> = emptyList(),
     val situations: List<Situation> = emptyList(),
     val texts: List<ReadingText> = emptyList(),
+    val topics: List<Topic> = emptyList(),
     val places: List<SearchPlace> = emptyList(),
 ) {
     val isEmpty: Boolean
-        get() = points.isEmpty() && lessons.isEmpty() && practice.isEmpty() && situations.isEmpty() && texts.isEmpty() && places.isEmpty()
+        get() = points.isEmpty() && lessons.isEmpty() && practice.isEmpty() && situations.isEmpty() && texts.isEmpty() &&
+            topics.isEmpty() && places.isEmpty()
 }
 
 /**
  * Searches the content that ships with the app: by its name in French or English, with or without
- * accents, a text by its author too, and a lesson or a mistake by the grammar it is about.
+ * accents, a text by its author too, a lesson or a mistake by the grammar it is about, and a topic by
+ * what its summary says is in it.
  */
 class ContentSearch(
     private val points: GrammarPoints,
@@ -84,6 +89,7 @@ class ContentSearch(
     mistakes: List<Mistake>,
     situations: List<Situation>,
     texts: List<ReadingText>,
+    topics: List<Topic>,
 ) {
     private val lessonNames = NameSearch(lessons) { l -> listOfNotNull(l.title, l.titleFr) + points.of(l.id)?.names.orEmpty() }
     private val mistakeNames = NameSearch(mistakes) { m ->
@@ -91,6 +97,8 @@ class ContentSearch(
     }
     private val situationNames = NameSearch(situations) { listOfNotNull(it.title, it.titleFr) }
     private val textNames = NameSearch(texts) { listOf(it.title, it.titleEn, it.author).filter(String::isNotEmpty) }
+    private val topicNames = NameSearch(topics) { listOfNotNull(it.title, it.titleFr) }
+    private val topicSummaries = NameSearch(topics) { listOfNotNull(it.title, it.titleFr, it.summary, it.summaryFr) }
     private val tenseNames = NameSearch(VerbTense.entries.toList()) { TENSE_NAMES.getValue(it) }
     private val trainerNames = NameSearch(SearchPlace.entries.filter { it.trainer }) { it.names.toList() }
     private val placeNames = NameSearch(SearchPlace.entries.filter { !it.trainer }) { it.names.toList() }
@@ -106,12 +114,23 @@ class ContentSearch(
                 mistakeNames.find().map(PracticeHit::Slip),
             situations = situationNames.find(),
             texts = textNames.find(),
+            topics = if (NOT_A_LETTER.split(query.lowercase()).all { it.isEmpty() || it in SMALL_WORDS }) emptyList() else (topicNames.find() + topicSummaries.find()).distinct(),
             places = placeNames.find(),
         )
     }
 
     companion object {
         private const val SHORTEST_NAME = 3
+
+        private val NOT_A_LETTER = Regex("[^\\p{L}]+")
+
+        /** Words that most summaries hold, which someone types to find the word itself: « avec », "with". */
+        private val SMALL_WORDS = setOf(
+            "à", "and", "are", "aux", "avec", "can", "ce", "ces", "chez", "comme", "dans", "de", "des", "du", "each", "elle", "en",
+            "entre", "est", "et", "for", "from", "how", "in", "into", "is", "it", "la", "le", "les", "leur", "like", "of", "on",
+            "one", "or", "others", "ou", "où", "out", "par", "pas", "pour", "put", "que", "qui", "sa", "sans", "se", "ses", "son",
+            "sur", "that", "the", "their", "them", "to", "un", "une", "up", "vos", "votre", "vous", "what", "with", "you", "your",
+        )
 
         /** What each tense goes by, first its name in French. */
         internal val TENSE_NAMES: Map<VerbTense, List<String>> = mapOf(

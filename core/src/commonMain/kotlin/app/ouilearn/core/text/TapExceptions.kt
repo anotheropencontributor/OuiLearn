@@ -109,10 +109,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "« leur » is read as a determiner, which makes « fait » the noun « fact ». Here « leur » is a pronoun (them) and « fait arpenter » the verb.",
     ),
     TapException(
-        "leur [servant] de", "lx-servir-verb", "Leur beauté, leur grâce et leur charme leur servant de naissance et de famille.",
-        "The fourth « leur » is read as a determiner, which makes « servant » the noun (a servant). It is a pronoun, and « servant de » the verb: serving them as.",
-    ),
-    TapException(
         "la [nouvelle] Norvège", "lx-nouveau-adj", "Je suis la nouvelle Norvège d'où les blonds ciels s'en sont allés.",
         "After an article and before a name, « nouvelle » is read as the noun (a piece of news). Here it is the adjective: the new Norway.",
     ),
@@ -163,10 +159,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
     TapException(
         "c'est-tu le [fun]", "tp-c-est-le-fun", "Pis, ton nouveau travail, c'est-tu le fun ?",
         "The Québec question particle « -tu » splits « c'est le fun », so the expression isn't found. « Fun » here is that expression: is it fun?",
-    ),
-    TapException(
-        "suis [tannée]", "etre-tanne", "C'est pas pire. Mais là, je suis tannée du trafic.",
-        "« tannée » is read as a form of « tanner » (to tan leather). « Je suis tanné(e) de » is the Québec « être tanné »: fed up with.",
     ),
     TapException(
         "le [fait] plier", "lx-faire-verb", "Le moindre vent le fait plier.",

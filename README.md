@@ -16,10 +16,10 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 - 100+ lessons, from A1 to C2. Most teach you to say something: order at a café, talk about last weekend, disagree politely. Nearly 30 teach a grammar point. Each has key phrases with audio, examples, a short conversation, and four kinds of exercise, with every answer explained. A lesson you pass leads on to practice on the same point, such as Conjugation in its tenses or a trainer starting with its expressions. Lessons are suggested by your level and the words you already know, and all of them are open from the start.
 - Grammar and search. Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts. One search finds words, expressions, lessons, grammar, situations, and texts, in French or English.
 - One-tap look-up. Tap a word in a lesson, text, or situation to see its meaning, gender, and formality, and add it to your cards. On Android you can also select or share a French word in another app, such as a browser or an e-book, to look it up. If a word isn't in the decks, you can make a card of your own for it.
-- Word pages. A synonym or an opposite that has a card of its own opens it, and one button takes you back to where you started. Some ordinary words also have a vulgar or sexual meaning, which shows only once you turn on **Show explicit meanings** in Settings.
+- Word pages. A synonym or an opposite that has a card of its own opens it, and one button takes you back to where you started. The page also leads to the expressions, common mistakes, lessons, and texts that go with the word. The words you looked up lately stay in a list for a week. Some ordinary words also have a vulgar or sexual meaning, which shows only once you turn on **Show explicit meanings** in Settings.
 - My notes. Write a note beside a lesson, a text, or a word, such as a rule from class or a sentence you heard. The French words in it can be looked up and added to your cards.
 - Word lists. Paste the vocabulary for a class, or open it as a file, and turn it into cards. A word OuiLearn has a card for gets that card, and you see what each line gives before it is added.
-- More practice. Conjugation drills the tenses you pick, and trainers drill expressions, constructions, and linking words. **Le or la?** teaches the endings that give away a noun's gender. Each of the 100+ common mistakes English speakers make is explained and drilled. **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. A lesson or a round ends with what you missed and the right answers.
+- More practice. Conjugation drills the tenses you pick, and trainers drill expressions, constructions, and linking words. Expressions are sorted into families, such as animals, feelings, or work and money, and you can practise one family at a time. **Le or la?** teaches the endings that give away a noun's gender. Each of the 100+ common mistakes English speakers make is explained and drilled. **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. A lesson or a round ends with what you missed and the right answers.
 - 25 topics, from shopping, health, and work to arts and culture, slang, and texting. Focus on a topic to bring its words into your new cards, or practise it on its own.
 - A plan for each day. Today shows your cards, about how long they take, and one lesson, text, or exercise to do next. A daily limit keeps reviews manageable, and you can always add a few more words when you're done. If you come back after a break, it starts you with a small number of cards.
 - Routines. Plan flashcards, a tense, a topic, a lesson, or a text for the days you choose, with rest days. Keep several routines and change between them, or make one with several weeks. You can also send one to someone as a message. They can look at it before they use it.
@@ -92,6 +92,7 @@ To move to another phone or to a computer, use **Settings → Backups and data �
 - [docs/FEATURES.md](docs/FEATURES.md): how each screen and feature works in the code
 - [docs/CONTENT.md](docs/CONTENT.md): card format, how the decks are generated, shipping content updates, and sending corrections
 - [docs/DATA.md](docs/DATA.md): what the app stores about you, the backup format, and the rules that keep updates from losing progress
+- [docs/LICENSING.md](docs/LICENSING.md): which licence covers what, where the content comes from, and how to credit it
 - [docs/INSTALL.md](docs/INSTALL.md) ([en français](docs/INSTALL.fr.md)): installing, updating, and removing OuiLearn on Android, Windows, macOS, and Linux, and the warnings for unsigned apps
 - [docs/DESKTOP.md](docs/DESKTOP.md): the desktop app on Linux, Windows, and macOS, where it keeps your progress, and how it differs from the phone
 - [docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md): the Windows package for the Microsoft Store, what Partner Center asks for, and how each release reaches the Store
@@ -110,9 +111,11 @@ To move to another phone or to a computer, use **Settings → Backups and data �
 OuiLearn is written and maintained by **Adil Amarsi**. Copyright © 2026 Adil Amarsi.
 
 - App code: [GNU GPL v3](LICENSE), with an [additional permission](APP-STORE-PERMISSION.md) for Apple's App Store and TestFlight. Each of our source files starts with a copyright and licence notice. The notice reserves text and data mining in the EU, except as the GPL allows.
-- Card content: [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE), including material adapted from Lexique 4.15 and Wiktionary.
+- Card content: [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE). The lessons, expressions, common mistakes, and many of the example sentences were written for OuiLearn. The word list is adapted from Lexique 4.15 and Wiktionary.
 - Reading texts: the original texts are in the public domain, with two exceptions. The French Constitution is reused under the Licence Ouverte 2.0. The Canadian Charter of Rights and Freedoms is reproduced in both official languages under Canada's Reproduction of Federal Law Order.
 - Third-party credits: [NOTICE.md](NOTICE.md)
+
+[docs/LICENSING.md](docs/LICENSING.md) shows it all in one place: what was made for OuiLearn under each licence, what comes from others, and how to credit what you reuse.
 
 ## AI disclosure
 

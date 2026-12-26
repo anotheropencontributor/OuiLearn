@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 34,
+ "version": 35,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -73,9 +73,16 @@
     {
      "fr": "J'ai vingt-cinq ans.",
      "en": "I'm twenty-five."
+    },
+    {
+     "fr": "Elle va avoir dix ans en mai.",
+     "en": "She's turning ten in May."
     }
    ],
-   "notes": "French uses avoir, not être, for age: not « je suis vingt-cinq »."
+   "notes": "French uses avoir, not être, for age: not « je suis vingt-cinq ».",
+   "tags": [
+    "everyday basics"
+   ]
   },
   {
    "id": "tp-demi-heure",
@@ -200,6 +207,13 @@
      "fr": "Bonjour, ça fait combien pour les deux ?",
      "en": "Hello, how much is it for both?"
     }
+   ],
+   "tags": [
+    "work and money",
+    "daily life"
+   ],
+   "uses": [
+    "order"
    ]
   },
   {
@@ -216,7 +230,11 @@
      "en": "'What size are you?' 'A 38.'"
     }
    ],
-   "notes": "For shoes, ask about la pointure: vous faites quelle pointure ?"
+   "notes": "For shoes, ask about la pointure: vous faites quelle pointure ?",
+   "tags": [
+    "clothes idioms",
+    "daily life"
+   ]
   },
   {
    "id": "tp-grele",
@@ -376,9 +394,16 @@
     {
      "fr": "Il fait beau aujourd'hui, on mange dehors ?",
      "en": "The weather's nice today, shall we eat outside?"
+    },
+    {
+     "fr": "Il a fait beau toute la semaine.",
+     "en": "The weather was nice all week."
     }
    ],
-   "notes": "Weather uses il fait: il fait chaud, froid, mauvais, il fait 20 degrés. But il pleut, il neige, il y a du vent."
+   "notes": "Weather uses il fait: il fait chaud, froid, mauvais, il fait 20 degrés. But il pleut, il neige, il y a du vent.",
+   "tags": [
+    "everyday basics"
+   ]
   },
   {
    "id": "tp-echecs",
@@ -481,9 +506,16 @@
     {
      "fr": "Je fais du sport tous les matins.",
      "en": "I exercise every morning."
+    },
+    {
+     "fr": "Tu fais du sport ?",
+     "en": "Do you do any sport?"
     }
    ],
-   "notes": "Faire de + a sport (faire du vélo, de la natation); jouer à + a game (jouer au foot, aux cartes); jouer de + an instrument (jouer du piano)."
+   "notes": "Faire de + a sport (faire du vélo, de la natation); jouer à + a game (jouer au foot, aux cartes); jouer de + an instrument (jouer du piano).",
+   "tags": [
+    "everyday basics"
+   ]
   },
   {
    "id": "tp-supporter",
@@ -666,6 +698,9 @@
      "term": "faire des heures supplémentaires",
      "register": "courant"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -687,6 +722,9 @@
     {
      "term": "prendre un congé"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -718,6 +756,12 @@
      "register": "familier",
      "region": "qc"
     }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -734,6 +778,9 @@
      "fr": "On se voit demain pour faire le point sur le projet.",
      "en": "Let's meet tomorrow to go over where the project stands."
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -772,6 +819,10 @@
    "notes": "Standard opening for a polite follow-up email.",
    "uses": [
     "promise"
+   ],
+   "tags": [
+    "work and money",
+    "formal phrases"
    ]
   },
   {
@@ -789,7 +840,14 @@
      "en": "Looking forward to your reply. Kind regards, Julie Martin."
     }
    ],
-   "notes": "The everyday sign-off for work emails. « Bien à vous » is a little warmer; « Veuillez agréer… » is for formal letters."
+   "notes": "The everyday sign-off for work emails. « Bien à vous » is a little warmer; « Veuillez agréer… » is for formal letters.",
+   "tags": [
+    "greetings",
+    "work and money"
+   ],
+   "uses": [
+    "politeness"
+   ]
   },
   {
    "id": "tp-poser-sa-candidature",
@@ -806,7 +864,10 @@
      "en": "I applied for the accountant job."
     }
    ],
-   "notes": "Postuler à un poste means the same. Not « appliquer », which is to apply a rule, a method or a cream."
+   "notes": "Postuler à un poste means the same. Not « appliquer », which is to apply a rule, a method or a cream.",
+   "tags": [
+    "work and money"
+   ]
   },
   {
    "id": "tp-entretien-d-embauche",
@@ -1102,6 +1163,9 @@
      "fr": "Je voudrais prendre rendez-vous avec le docteur Leroy.",
      "en": "I'd like to make an appointment with Dr Leroy."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1123,7 +1187,10 @@
      "en": "Her back hurts."
     }
    ],
-   "notes": "à + le = au, à + les = aux: j'ai mal au ventre, aux dents."
+   "notes": "à + le = au, à + les = aux: j'ai mal au ventre, aux dents.",
+   "tags": [
+    "everyday basics"
+   ]
   },
   {
    "id": "tp-se-sentir-mal",
@@ -1156,6 +1223,9 @@
      "register": "familier",
      "region": "qc"
     }
+   ],
+   "tags": [
+    "health and sleep"
    ]
   },
   {
@@ -1333,6 +1403,9 @@
     {
      "term": "prendre froid"
     }
+   ],
+   "tags": [
+    "health and sleep"
    ]
   },
   {
@@ -1348,6 +1421,9 @@
      "fr": "Je me suis fait vacciner contre la grippe.",
      "en": "I got my flu jab."
     }
+   ],
+   "tags": [
+    "health and sleep"
    ]
   },
   {
@@ -1387,6 +1463,10 @@
      "term": "se fracturer",
      "register": "soutenu"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "health and sleep"
    ]
   },
   {
@@ -1572,7 +1652,10 @@
      "term": "valider son billet"
     }
    ],
-   "notes": "Paper train tickets used to be stamped in yellow machines on the platform. SNCF stopped asking for it on most trains in 2022 and 2023 and began taking the machines away, and e-tickets never needed it. Bus and tram tickets are still « compostés » in many towns."
+   "notes": "Paper train tickets used to be stamped in yellow machines on the platform. SNCF stopped asking for it on most trains in 2022 and 2023 and began taking the machines away, and e-tickets never needed it. Bus and tram tickets are still « compostés » in many towns.",
+   "tags": [
+    "daily life"
+   ]
   },
   {
    "id": "tp-rater-le-train",
@@ -1598,6 +1681,9 @@
      "register": "familier",
      "region": "fr"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1614,6 +1700,9 @@
      "fr": "On fait escale à Montréal avant Paris.",
      "en": "We have a layover in Montréal before Paris."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1629,6 +1718,9 @@
      "fr": "Il faut enregistrer les bagages une heure avant le vol.",
      "en": "Luggage must be checked in an hour before the flight."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1659,6 +1751,9 @@
      "region": "qc",
      "card": "faire-du-pouce"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1684,6 +1779,9 @@
    ],
    "uses": [
     "help"
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1701,7 +1799,11 @@
      "en": "Keep going straight, then turn left."
     }
    ],
-   "pos": "adverbe"
+   "pos": "adverbe",
+   "tags": [
+    "daily life",
+    "adverb phrases"
+   ]
   },
   {
    "id": "tp-heure-de-pointe",
@@ -1863,6 +1965,9 @@
    "notes": "From least to most cooked: bleu, saignant, à point, bien cuit.",
    "uses": [
     "order"
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -1886,6 +1991,9 @@
      "region": "qc",
      "card": "qc-faire-l-epicerie"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1907,6 +2015,9 @@
     {
      "term": "avoir une petite faim"
     }
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -1928,6 +2039,9 @@
     {
      "term": "faire dorer"
     }
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -1960,6 +2074,9 @@
    ],
    "uses": [
     "order"
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -1992,6 +2109,9 @@
    ],
    "uses": [
     "order"
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -2011,6 +2131,9 @@
    ],
    "uses": [
     "thank"
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -2034,6 +2157,9 @@
    "notes": "In France, la carte is the full list of dishes and le menu a fixed-price set of courses. In Québec, le menu usually means the list, and the set meal is la table d'hôte.",
    "uses": [
     "order"
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -2353,6 +2479,9 @@
      "fr": "On fait le ménage tous les samedis.",
      "en": "We clean the house every Saturday."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -2372,6 +2501,10 @@
    "notes": "« Fais comme chez toi » is what you say to a guest.",
    "uses": [
     "welcome"
+   ],
+   "tags": [
+    "feelings",
+    "daily life"
    ]
   },
   {
@@ -2503,6 +2636,12 @@
     {
      "term": "tirer le diable par la queue"
     }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -2523,6 +2662,9 @@
     {
      "term": "mettre de l'argent de côté"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -2569,6 +2711,9 @@
     {
      "term": "être dans le rouge"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -2671,6 +2816,9 @@
      "fr": "Elle a porté plainte pour vol.",
      "en": "She reported the theft to the police."
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -2723,6 +2871,9 @@
      "fr": "Remplissez ce formulaire en lettres majuscules.",
      "en": "Fill in this form in capital letters."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -2766,6 +2917,10 @@
     {
      "fr": "On n'a pas le droit de fumer ici.",
      "en": "You're not allowed to smoke here."
+    },
+    {
+     "fr": "J'ai le droit d'amener mon chien ?",
+     "en": "Am I allowed to bring my dog?"
     }
    ],
    "synonyms": [
@@ -2773,6 +2928,10 @@
      "term": "être autorisé à",
      "register": "soutenu"
     }
+   ],
+   "notes": "For permission. Pouvoir says it too, but can also mean « to be able to ». Avoir droit à + nom is to be entitled to something.",
+   "tags": [
+    "can and may"
    ]
   },
   {
@@ -2790,7 +2949,11 @@
      "en": "The new law comes into force on 1 January."
     }
    ],
-   "register": "soutenu"
+   "register": "soutenu",
+   "tags": [
+    "news and society",
+    "formal phrases"
+   ]
   },
   {
    "id": "tp-delai-de-retractation",
@@ -2966,6 +3129,9 @@
     {
      "term": "hors ligne"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -3026,6 +3192,9 @@
      "fr": "Cliquez sur le lien pour confirmer.",
      "en": "Click the link to confirm."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -3192,6 +3361,9 @@
     {
      "term": "faire le tri"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -3435,6 +3607,9 @@
      "fr": "Elle fait campagne pour un meilleur accès aux soins.",
      "en": "She is campaigning for better access to healthcare."
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -3451,6 +3626,9 @@
      "fr": "Il se présente aux municipales.",
      "en": "He is running in the local elections."
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -3469,6 +3647,9 @@
    ],
    "uses": [
     "opinion"
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -3484,6 +3665,9 @@
      "fr": "Des milliers de personnes sont descendues dans la rue.",
      "en": "Thousands of people took to the streets."
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -3501,7 +3685,12 @@
      "en": "Enough waffle, answer the question!"
     }
    ],
-   "gender": "f"
+   "gender": "f",
+   "tags": [
+    "body idioms",
+    "talking and lies",
+    "news and society"
+   ]
   },
   {
    "id": "tp-faire-la-une",
@@ -3516,6 +3705,9 @@
      "fr": "Le scandale a fait la une de tous les journaux.",
      "en": "The scandal was on the front page of every paper."
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -3719,6 +3911,9 @@
     {
      "term": "rejeter une loi"
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -4014,6 +4209,9 @@
      "term": "ne pas pouvoir se voir",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "love and quarrels"
    ]
   },
   {
@@ -4041,6 +4239,9 @@
    ],
    "uses": [
     "reassure"
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -4062,6 +4263,9 @@
     {
      "term": "faire la paix"
     }
+   ],
+   "tags": [
+    "love and quarrels"
    ]
   },
   {
@@ -4100,7 +4304,10 @@
      "card": "lx-meuf-noun"
     }
    ],
-   "notes": "In Québec « un chum » can also mean a male friend; context makes it clear."
+   "notes": "In Québec « un chum » can also mean a male friend; context makes it clear.",
+   "tags": [
+    "love and quarrels"
+   ]
   },
   {
    "id": "tp-copain-copine",
@@ -4124,7 +4331,10 @@
      "card": "tp-chum-blonde"
     }
    ],
-   "notes": "« Un copain » or « une copine », without mon or ma, is usually just a friend."
+   "notes": "« Un copain » or « une copine », without mon or ma, is usually just a friend.",
+   "tags": [
+    "love and quarrels"
+   ]
   },
   {
    "id": "tp-petit-ami",
@@ -4232,7 +4442,10 @@
      "en": "I'm taking my driving test tomorrow."
     }
    ],
-   "notes": "False friend: passer un examen means taking it. To pass is « réussir un examen » or « être reçu », and to fail is « rater un examen » or « échouer à un examen »."
+   "notes": "False friend: passer un examen means taking it. To pass is « réussir un examen » or « être reçu », and to fail is « rater un examen » or « échouer à un examen ».",
+   "tags": [
+    "work and money"
+   ]
   },
   {
    "id": "tp-secher-un-cours",
@@ -4257,6 +4470,9 @@
      "region": "qc",
      "card": "tp-foxer-un-cours"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -4283,6 +4499,9 @@
      "register": "familier",
      "card": "tp-secher-un-cours"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -4298,6 +4517,9 @@
      "fr": "Je prends toujours des notes à la main.",
      "en": "I always take notes by hand."
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -4338,7 +4560,10 @@
     }
    ],
    "region": "fr",
-   "notes": "French marks are out of 20; the pass mark is 10."
+   "notes": "French marks are out of 20; the pass mark is 10.",
+   "tags": [
+    "work and money"
+   ]
   },
   {
    "id": "tp-maths",
@@ -4708,7 +4933,13 @@
      "region": "fr"
     }
    ],
-   "notes": "From Arabic for 'poison'. It started in suburban youth speech and is now heard from most people under forty in France, but it still sounds like slang."
+   "notes": "From Arabic for 'poison'. It started in suburban youth speech and is now heard from most people under forty in France, but it still sounds like slang.",
+   "tags": [
+    "feelings"
+   ],
+   "uses": [
+    "annoyance"
+   ]
   },
   {
    "id": "tp-c-est-chaud",
@@ -4737,7 +4968,11 @@
      "register": "familier"
     }
    ],
-   "notes": "« Je suis chaud » means 'I'm up for it'. In Québec, « être chaud » usually means being tipsy."
+   "notes": "« Je suis chaud » means 'I'm up for it'. In Québec, « être chaud » usually means being tipsy.",
+   "tags": [
+    "reactions",
+    "effort and trouble"
+   ]
   },
   {
    "id": "tp-c-est-mort",
@@ -4762,6 +4997,9 @@
      "term": "c'est fichu",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -4780,7 +5018,13 @@
     }
    ],
    "register": "familier",
-   "notes": "In careful French « trop » means 'too (much)'. In casual speech, in both regions, it often just means 'really'."
+   "notes": "In careful French « trop » means 'too (much)'. In casual speech, in both regions, it often just means 'really'.",
+   "tags": [
+    "reactions"
+   ],
+   "uses": [
+    "good-news"
+   ]
   },
   {
    "id": "tp-grave",
@@ -4832,7 +5076,10 @@
     }
    ],
    "register": "familier",
-   "notes": "Used much like English 'like', in both France and Québec. Overusing it sounds very young."
+   "notes": "Used much like English 'like', in both France and Québec. Overusing it sounds very young.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "tp-en-mode",
@@ -4847,10 +5094,17 @@
     {
      "fr": "Ce week-end, je suis en mode sieste.",
      "en": "This weekend I'm in nap mode."
+    },
+    {
+     "fr": "Elle est en mode panique avant l'examen.",
+     "en": "She's in panic mode before the exam."
     }
    ],
    "register": "familier",
-   "notes": "« En mode vacances », « en mode pro ». Common since the 2010s."
+   "notes": "« En mode vacances », « en mode pro ». Common since the 2010s.",
+   "tags": [
+    "everyday basics"
+   ]
   },
   {
    "id": "tp-j-avoue",
@@ -4879,7 +5133,13 @@
      "register": "familier"
     }
    ],
-   "notes": "On its own, a casual way to agree. In full sentences it keeps its ordinary meaning, 'I admit'."
+   "notes": "On its own, a casual way to agree. In full sentences it keeps its ordinary meaning, 'I admit'.",
+   "tags": [
+    "reactions"
+   ],
+   "uses": [
+    "agree"
+   ]
   },
   {
    "id": "tp-ca-passe-creme",
@@ -4904,6 +5164,11 @@
      "term": "ça passe",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "food idioms",
+    "reactions",
+    "effort and trouble"
    ]
   },
   {
@@ -4923,7 +5188,11 @@
    ],
    "register": "familier",
    "region": "fr",
-   "notes": "PLS is « position latérale de sécurité », the first-aid recovery position. A joke that became common slang."
+   "notes": "PLS is « position latérale de sécurité », the first-aid recovery position. A joke that became common slang.",
+   "tags": [
+    "feelings",
+    "health and sleep"
+   ]
   },
   {
    "id": "tp-wesh",
@@ -4949,7 +5218,10 @@
      "register": "familier"
     }
    ],
-   "notes": "From Algerian Arabic. Associated with young urban speech; from a learner it can sound forced, but you will hear it. In Québec, some teenagers pick it up from French videos."
+   "notes": "From Algerian Arabic. Associated with young urban speech; from a learner it can sound forced, but you will hear it. In Québec, some teenagers pick it up from French videos.",
+   "tags": [
+    "greetings"
+   ]
   },
   {
    "id": "tp-c-est-malade",
@@ -4980,7 +5252,13 @@
      "card": "tp-ouf"
     }
    ],
-   "notes": "Typical of Québec. In France, « t'es malade ! » usually means 'are you crazy?'."
+   "notes": "Typical of Québec. In France, « t'es malade ! » usually means 'are you crazy?'.",
+   "tags": [
+    "reactions"
+   ],
+   "uses": [
+    "good-news"
+   ]
   },
   {
    "id": "tp-full",
@@ -5055,7 +5333,13 @@
      "card": "lx-amusant-adj"
     }
    ],
-   "notes": "In Québec « le fun » is masculine and very everyday. « Pas le fun » means 'not nice, a drag'."
+   "notes": "In Québec « le fun » is masculine and very everyday. « Pas le fun » means 'not nice, a drag'.",
+   "tags": [
+    "reactions"
+   ],
+   "uses": [
+    "good-news"
+   ]
   },
   {
    "id": "tp-avoir-de-la-misere",
@@ -5079,6 +5363,12 @@
      "term": "avoir du mal à",
      "card": "avoir-du-mal-a"
     }
+   ],
+   "tags": [
+    "effort and trouble"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -5108,6 +5398,10 @@
      "register": "familier",
      "card": "lx-creve-adj"
     }
+   ],
+   "tags": [
+    "feelings",
+    "health and sleep"
    ]
   },
   {
@@ -5592,7 +5886,13 @@
      "register": "familier"
     }
    ],
-   "notes": "Also written « dac » in texts."
+   "notes": "Also written « dac » in texts.",
+   "tags": [
+    "reactions"
+   ],
+   "uses": [
+    "agree"
+   ]
   },
   {
    "id": "tp-a-plus",
@@ -5616,7 +5916,14 @@
      "card": "a-plus-tard"
     }
    ],
-   "notes": "Often written « A+ » or « @+ » in messages."
+   "notes": "Often written « A+ » or « @+ » in messages.",
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "uses": [
+    "goodbye"
+   ]
   },
   {
    "id": "tp-appli",
@@ -6559,7 +6866,11 @@
     }
    ],
    "gender": "f",
-   "pos": "nom"
+   "pos": "nom",
+   "tags": [
+    "object idioms",
+    "news and society"
+   ]
   },
   {
    "id": "tp-bras-de-fer",
@@ -6577,7 +6888,11 @@
     }
    ],
    "gender": "m",
-   "pos": "nom"
+   "pos": "nom",
+   "tags": [
+    "body idioms",
+    "news and society"
+   ]
   },
   {
    "id": "tp-monter-au-creneau",
@@ -6592,6 +6907,10 @@
      "fr": "La ministre est montée au créneau pour défendre la réforme.",
      "en": "The minister stepped up to defend the reform."
     }
+   ],
+   "tags": [
+    "object idioms",
+    "news and society"
    ]
   },
   {
@@ -6608,7 +6927,10 @@
      "en": "According to our sources, the minister is expected to resign."
     }
    ],
-   "notes": "A standard phrase in reports before a story is officially confirmed."
+   "notes": "A standard phrase in reports before a story is officially confirmed.",
+   "tags": [
+    "news and society"
+   ]
   },
   {
    "id": "tp-a-l-heure-ou",
@@ -6855,6 +7177,10 @@
      "fr": "Il était une fois une princesse qui ne voulait pas se marier.",
      "en": "Once upon a time there was a princess who didn't want to get married."
     }
+   ],
+   "tags": [
+    "time phrases",
+    "news and society"
    ]
   },
   {
@@ -6872,7 +7198,10 @@
     }
    ],
    "gender": "m",
-   "pos": "nom"
+   "pos": "nom",
+   "tags": [
+    "news and society"
+   ]
   },
   {
    "id": "tp-a-l-affiche",
@@ -6887,6 +7216,9 @@
      "fr": "Qu'est-ce qu'il y a à l'affiche cette semaine ?",
      "en": "What's on this week?"
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -6903,7 +7235,10 @@
      "en": "His new song is a huge hit."
     }
    ],
-   "register": "familier"
+   "register": "familier",
+   "tags": [
+    "news and society"
+   ]
   },
   {
    "id": "tp-rentree-litteraire",
@@ -6921,14 +7256,17 @@
    ],
    "gender": "f",
    "pos": "nom",
-   "notes": "In France, late August to October, when most new novels come out, ahead of the big literary prizes of October and November. Québec's new books come out in the autumn too."
+   "notes": "In France, late August to October, when most new novels come out, ahead of the big literary prizes of October and November. Québec's new books come out in the autumn too.",
+   "tags": [
+    "news and society"
+   ]
   }
  ],
  "topics": [
   {
    "id": "people",
    "title": "Introducing yourself and others",
-   "summary": "Names, age, family, looks and personality.",
+   "summary": "Names, age, nationality, family, looks, and personality.",
    "entries": [
     "lx-nom-noun",
     "lx-prenom-noun",
@@ -7026,10 +7364,186 @@
     "tp-marraine",
     "tp-ne",
     "tp-divorce-adj",
-    "tp-avoir-ans"
+    "tp-avoir-ans",
+    "lx-allemand-adj",
+    "lx-americain-adj",
+    "lx-canadien-adj",
+    "lx-connaitre-verb",
+    "lx-fort-adj",
+    "lx-francais-adj",
+    "lx-italien-adj",
+    "lx-madame-noun",
+    "lx-monsieur-noun",
+    "lx-rencontrer-verb",
+    "lx-vivre-verb",
+    "enchante",
+    "je-m-appelle",
+    "tu-ou-vous",
+    "lx-africain-adj",
+    "lx-aimable-adj",
+    "lx-algerien-adj",
+    "lx-amusant-adj",
+    "lx-australien-adj",
+    "lx-beaute-noun",
+    "lx-belge-adj",
+    "lx-blond-noun",
+    "lx-britannique-adj",
+    "lx-bresilien-adj",
+    "lx-charmant-adj",
+    "lx-chinois-adj",
+    "lx-coreen-adj",
+    "lx-courage-noun",
+    "lx-curieux-adj",
+    "lx-dame-noun",
+    "lx-enfance-noun",
+    "lx-europeen-adj",
+    "lx-ex-noun",
+    "lx-fillette-noun",
+    "lx-frise-adj",
+    "lx-gourmand-adj",
+    "lx-grandir-verb",
+    "lx-grec-adj",
+    "lx-hollandais-adj",
+    "lx-identite-noun",
+    "lx-indien-adj",
+    "lx-irlandais-adj",
+    "lx-japonais-adj",
+    "lx-mademoiselle-noun",
+    "lx-malin-adj",
+    "lx-marocain-adj",
+    "lx-menteur-noun",
+    "lx-mexicain-adj",
+    "lx-mignon-adj",
+    "lx-moche-adj",
+    "lx-mourir-verb",
+    "lx-mechant-adj",
+    "lx-origine-noun",
+    "lx-patient-adj",
+    "lx-polonais-adj",
+    "lx-poussette-noun",
+    "lx-prudent-adj",
+    "lx-pepe-noun",
+    "lx-qualite-noun",
+    "lx-rigolo-adj",
+    "lx-russe-adj",
+    "lx-sage-adj",
+    "lx-souriant-adj",
+    "lx-suisse-adj",
+    "lx-suedois-adj",
+    "lx-tunisien-adj",
+    "lx-turc-adj",
+    "lx-ecossais-adj",
+    "lx-egyptien-adj",
+    "lx-adolescence-noun",
+    "lx-adopter-verb",
+    "lx-agressif-adj",
+    "lx-ancetre-noun",
+    "lx-apparence-noun",
+    "lx-asiatique-adj",
+    "lx-baby-sitter-noun",
+    "lx-barbu-adj",
+    "lx-beau-fils-noun",
+    "lx-belle-fille-noun",
+    "lx-biberon-noun",
+    "lx-blagueur-noun",
+    "blonde",
+    "lx-boucle-adj",
+    "lx-brave-adj",
+    "lx-charme-noun",
+    "lx-chatain-adj",
+    "lx-cil-noun",
+    "lx-coiffure-noun",
+    "lx-compagnon-noun",
+    "lx-coordonnee-noun",
+    "lx-cubain-adj",
+    "lx-curiosite-noun",
+    "lx-celebrite-noun",
+    "lx-deuil-noun",
+    "lx-discret-adj",
+    "lx-doue-adj",
+    "lx-deceder-verb",
+    "lx-defaut-noun",
+    "lx-enterrement-noun",
+    "lx-ex-femme-noun",
+    "lx-ex-mari-noun",
+    "lx-fidele-adj",
+    "lx-fiston-noun",
+    "lx-franc-adj",
+    "lx-frange-noun",
+    "lx-frangin-noun",
+    "lx-gamin-noun",
+    "lx-gars-noun",
+    "lx-gentillesse-noun",
+    "lx-grand-papa-noun",
+    "lx-grossir-verb",
+    "lx-generation-noun",
+    "lx-haitien-adj",
+    "lx-impatient-adj",
+    "lx-individu-noun",
+    "lx-jeunesse-noun",
+    "lx-loyal-adj",
+    "lx-maigrir-verb",
+    "lx-maladroit-adj",
+    "lx-menteur-adj",
+    "lx-moustachu-adj",
+    "lx-muscle-adj",
+    "lx-naif-adj",
+    "lx-nounou-noun",
+    "lx-nouveau-ne-noun",
+    "lx-optimiste-adj",
+    "lx-parrain-noun",
+    "lx-patience-noun",
+    "lx-petit-enfant-noun",
+    "lx-politesse-noun",
+    "lx-proche-noun",
+    "lx-quebecois-adj",
+    "lx-raleur-noun",
+    "lx-reserve-adj",
+    "sensible",
+    "lx-signature-noun",
+    "lx-sincere-adj",
+    "lx-seduisant-adj",
+    "lx-tatouage-noun",
+    "lx-tresse-noun",
+    "lx-tetu-adj",
+    "lx-vantard-noun",
+    "lx-veuf-adj",
+    "lx-veuve-noun",
+    "lx-vieillir-verb",
+    "lx-eduquer-verb",
+    "lx-egoiste-adj",
+    "lx-elever-verb",
+    "lx-elegant-adj",
+    "tel-pere-tel-fils",
+    "lx-adoption-noun",
+    "lx-ambitieux-adj",
+    "lx-arrogant-adj",
+    "lx-attirant-adj",
+    "lx-conjoint-noun",
+    "lx-costaud-adj",
+    "lx-creatif-adj",
+    "lx-descendant-noun",
+    "lx-franchise-noun",
+    "lx-generosite-noun",
+    "lx-honnetete-noun",
+    "lx-humble-adj",
+    "lx-impolitesse-noun",
+    "lx-mincir-verb",
+    "lx-modeste-adj",
+    "lx-mechancete-noun",
+    "lx-orphelin-noun",
+    "lx-paresse-noun",
+    "lx-surnommer-verb",
+    "lx-talentueux-adj",
+    "lx-timidite-noun",
+    "lx-vieillesse-noun",
+    "lx-egoisme-noun",
+    "lx-ressemblance-noun",
+    "lx-temperament-noun",
+    "chum"
    ],
    "title_fr": "Se présenter et présenter quelqu’un",
-   "summary_fr": "Nom, âge, famille, physique et caractère."
+   "summary_fr": "Nom, âge, nationalité, famille, physique et caractère."
   },
   {
    "id": "daily",
@@ -7101,7 +7615,60 @@
     "et-demie",
     "moins-le-quart",
     "etre-a-l-heure",
-    "tp-demi-heure"
+    "tp-demi-heure",
+    "lx-dejeuner-verb",
+    "lx-diner-verb",
+    "breakfast",
+    "lx-rendez-vous-noun",
+    "bonne-journee",
+    "tous-les-jours",
+    "a-quelle-heure",
+    "etre-en-retard",
+    "lx-cauchemar-noun",
+    "lx-coiffer-verb",
+    "lx-depecher-verb",
+    "lx-detendre-verb",
+    "lx-habituer-verb",
+    "lx-mouchoir-noun",
+    "lx-peigne-noun",
+    "lx-promener-verb",
+    "lx-reposer-verb",
+    "lx-reve-noun",
+    "lx-rever-verb",
+    "lx-shampooing-noun",
+    "lx-secher-verb",
+    "avoir-l-habitude-de",
+    "avoir-sommeil",
+    "faire-une-promenade",
+    "qc-prendre-une-marche",
+    "se-depecher-de",
+    "etre-en-avance",
+    "lx-aube-noun",
+    "qc-debarbouillette",
+    "lx-deodorant-noun",
+    "lx-deshabiller-verb",
+    "lx-essuyer-verb",
+    "gant-de-toilette",
+    "lx-maquillage-noun",
+    "lx-maquiller-verb",
+    "lx-mascara-noun",
+    "lx-parfum-noun",
+    "lx-raser-verb",
+    "lx-rasoir-noun",
+    "lx-ronfler-verb",
+    "lx-souper-verb",
+    "lx-seche-cheveux-noun",
+    "dormir-comme-un-loir",
+    "grasse-matinee",
+    "ne-pas-fermer-l-oeil",
+    "nuit-blanche",
+    "se-lever-du-pied-gauche",
+    "lx-aprem-noun",
+    "lx-corvee-noun",
+    "lx-dodo-noun",
+    "se-coucher-avec-les-poules",
+    "lx-recoucher-verb",
+    "qc-etre-de-bonne-heure"
    ],
    "title_fr": "Vie quotidienne",
    "summary_fr": "Moments de la journée, semaine, lever, tâches ménagères et habitudes."
@@ -7213,7 +7780,70 @@
     "lx-mille-noun",
     "jour-ferie",
     "heure-avancee",
-    "heure-d-ete"
+    "heure-d-ete",
+    "lx-demi-adj",
+    "lx-dernier-adj",
+    "lx-fin-noun",
+    "lx-fois-noun",
+    "lx-moment-noun",
+    "lx-prochain-adj",
+    "lx-troisieme-adj",
+    "joyeux-anniversaire",
+    "lx-additionner-verb",
+    "lx-cinquieme-adj",
+    "lx-douzieme-adj",
+    "lx-durer-verb",
+    "lx-debut-noun",
+    "lx-futur-noun",
+    "lx-huitieme-adj",
+    "lx-neuvieme-adj",
+    "lx-noel-noun",
+    "lx-onzieme-adj",
+    "lx-passe-noun",
+    "lx-present-noun",
+    "lx-periode-noun",
+    "lx-quatrieme-adj",
+    "lx-second-adj",
+    "lx-seizieme-adj",
+    "lx-septieme-adj",
+    "lx-sixieme-adj",
+    "lx-suivant-adj",
+    "lx-surface-noun",
+    "lx-taille-noun",
+    "lx-treizieme-adj",
+    "lx-vingtieme-adj",
+    "a-peu-pres",
+    "lx-annuel-adj",
+    "lx-calculer-verb",
+    "lx-centieme-adj",
+    "lx-dimension-noun",
+    "lx-diviser-verb",
+    "lx-division-noun",
+    "lx-duree-noun",
+    "lx-maximum-noun",
+    "lx-millieme-adj",
+    "lx-moyenne-noun",
+    "lx-multiplier-verb",
+    "lx-quantite-noun",
+    "lx-semestre-noun",
+    "lx-soixantaine-noun",
+    "lx-soustraire-verb",
+    "lx-trimestre-noun",
+    "lx-epaisseur-noun",
+    "lx-epoque-noun",
+    "lx-altitude-noun",
+    "lx-chronologique-adj",
+    "lx-decennie-noun",
+    "lx-minimum-noun",
+    "lx-moins-noun",
+    "lx-plus-noun",
+    "le-la-somme",
+    "lx-volume-noun",
+    "lx-equation-noun",
+    "lx-demi-douzaine-noun",
+    "lx-hectare-noun",
+    "lx-milligramme-noun",
+    "bonne-fete"
    ],
    "title_fr": "Dates, nombres et mesures",
    "summary_fr": "Mois, années, nombres, quantités, poids et tailles."
@@ -7257,7 +7887,44 @@
     "lx-epais-adj",
     "lx-mince-adj",
     "lx-pointu-adj",
-    "lx-plat-adj"
+    "lx-plat-adj",
+    "lx-court-adj",
+    "lx-bas-adj",
+    "lx-brillant-adj",
+    "lx-clair-adj",
+    "lx-colorier-verb",
+    "lx-droit-adj",
+    "lx-fin-adj",
+    "lx-haut-adj",
+    "lx-ovale-adj",
+    "lx-profond-adj",
+    "lx-sombre-adj",
+    "lx-enorme-adj",
+    "a-carreaux",
+    "lx-bordeaux-adj",
+    "lx-carre-adj",
+    "lx-croix-noun",
+    "lx-geant-adj",
+    "lx-immense-adj",
+    "lx-mauve-adj",
+    "lx-rond-noun",
+    "lx-transparent-adj",
+    "lx-turquoise-noun",
+    "lx-etroit-adj",
+    "lx-blanchir-verb",
+    "lx-creux-adj",
+    "lx-cube-noun",
+    "lx-gigantesque-adj",
+    "lx-horizontal-adj",
+    "lx-losange-noun",
+    "lx-minuscule-adj",
+    "lx-raye-adj",
+    "lx-rectangulaire-adj",
+    "lx-triangulaire-adj",
+    "lx-vertical-adj",
+    "lx-courbe-noun",
+    "lx-nuance-noun",
+    "lx-teinte-noun"
    ],
    "title_fr": "Couleurs et formes",
    "summary_fr": "Couleurs, teintes claires et foncées, formes et tailles."
@@ -7320,7 +7987,73 @@
     "lx-passant-noun",
     "lx-arrondissement-noun",
     "lx-allee-noun",
-    "tp-clocher"
+    "tp-clocher",
+    "lx-arriver-verb",
+    "lx-chercher-verb",
+    "lx-cinema-noun",
+    "lx-est-noun",
+    "lx-nord-noun",
+    "lx-ouest-noun",
+    "lx-passer-verb",
+    "lx-perdre-verb",
+    "lx-sud-noun",
+    "lx-trouver-verb",
+    "lx-village-noun",
+    "tp-c-est-par-ou",
+    "ou-est",
+    "tp-tout-droit",
+    "a-pied",
+    "lx-chateau-noun",
+    "lx-croiser-verb",
+    "lx-endroit-noun",
+    "lx-entree-noun",
+    "lx-habitant-noun",
+    "lx-indiquer-verb",
+    "lx-lieu-noun",
+    "lx-nord-est-noun",
+    "lx-nord-ouest-noun",
+    "lx-passage-noun",
+    "tp-pieton",
+    "lx-proche-adj",
+    "tp-rond-point",
+    "lx-sortie-noun",
+    "lx-sud-est-noun",
+    "lx-sud-ouest-noun",
+    "lx-theatre-noun",
+    "lx-visiteur-noun",
+    "au-bout-de",
+    "lx-accessible-adj",
+    "lx-ambassade-noun",
+    "lx-banlieue-noun",
+    "lx-bistrot-noun",
+    "lx-casino-noun",
+    "lx-cimetiere-noun",
+    "lx-cite-noun",
+    "lx-commissariat-noun",
+    "lx-cour-noun",
+    "lx-demi-tour-noun",
+    "lx-discotheque-noun",
+    "lx-gendarmerie-noun",
+    "lx-lampadaire-noun",
+    "lx-mosquee-noun",
+    "lx-palais-noun",
+    "lx-panneau-noun",
+    "lx-temple-noun",
+    "lx-tunnel-noun",
+    "lx-caserne-noun",
+    "lx-chapelle-noun",
+    "lx-detour-noun",
+    "lx-gratte-ciel-noun",
+    "lx-impasse-noun",
+    "lx-pancarte-noun",
+    "lx-parcmetre-noun",
+    "lx-ruelle-noun",
+    "lx-square-noun",
+    "lx-synagogue-noun",
+    "lx-urbain-adj",
+    "lx-egarer-verb",
+    "lx-intersection-noun",
+    "lx-peripherie-noun"
    ],
    "title_fr": "En ville",
    "summary_fr": "Lieux de la ville, demander son chemin et suivre un itinéraire."
@@ -7450,7 +8183,90 @@
     "tp-sandale",
     "tp-cordonnier",
     "tp-ca-fait-combien",
-    "tp-quelle-taille"
+    "tp-quelle-taille",
+    "lx-boite-noun",
+    "lx-cadeau-noun",
+    "lx-choisir-verb",
+    "lx-envoyer-verb",
+    "lx-ouvert-adj",
+    "lx-porter-verb",
+    "combien-ca-coute",
+    "je-voudrais",
+    "lx-boucher-noun",
+    "lx-bouchere-noun",
+    "lx-bouton-noun",
+    "lx-carton-noun",
+    "lx-choix-noun",
+    "lx-courrier-noun",
+    "lx-emballer-verb",
+    "lx-marque-noun",
+    "lx-paire-noun",
+    "lx-portefeuille-noun",
+    "lx-poster-verb",
+    "lx-shopping-noun",
+    "lx-echange-noun",
+    "qc-faire-l-epicerie",
+    "faire-la-file",
+    "faire-la-queue",
+    "lx-acheteur-noun",
+    "lx-anneau-noun",
+    "lx-bijoutier-noun",
+    "lx-boucle-noun",
+    "lx-calecon-noun",
+    "lx-catalogue-noun",
+    "lx-chausson-noun",
+    "lx-collant-noun",
+    "lx-consommateur-noun",
+    "lx-coudre-verb",
+    "lx-couture-noun",
+    "lx-couteux-adj",
+    "lx-destinataire-noun",
+    "qc-dispendieux",
+    "lx-deguisement-noun",
+    "lx-enfiler-verb",
+    "lx-expediteur-noun",
+    "lx-fermeture-noun",
+    "lx-file-noun",
+    "lx-habille-adj",
+    "lx-imper-noun",
+    "lx-livreur-noun",
+    "lx-look-noun",
+    "lx-marchandise-noun",
+    "lx-ouverture-noun",
+    "lx-perle-noun",
+    "lx-plastique-noun",
+    "lx-porte-monnaie-noun",
+    "lx-remise-noun",
+    "lx-reclamation-noun",
+    "lx-sacoche-noun",
+    "lx-styliste-noun",
+    "lx-tablier-noun",
+    "lx-vitrine-noun",
+    "lx-bon-noun",
+    "lx-boutonner-verb",
+    "lx-clientele-noun",
+    "lx-col-noun",
+    "lx-comptoir-noun",
+    "lx-doudoune-noun",
+    "lx-envelopper-verb",
+    "lx-fourrure-noun",
+    "lx-garantie-noun",
+    "le-la-mode",
+    "lx-promo-noun",
+    "lx-rabais-noun",
+    "lx-soie-noun",
+    "lx-soulier-noun",
+    "lx-stock-noun",
+    "lx-succursale-noun",
+    "lx-superette-noun",
+    "lx-tailleur-noun",
+    "lx-bretelle-noun",
+    "lx-lingerie-noun",
+    "lx-peignoir-noun",
+    "lx-semelle-noun",
+    "lx-veston-noun",
+    "lx-moufle-noun",
+    "depanneur"
    ],
    "title_fr": "Achats et services",
    "summary_fr": "Magasins, tailles, paiement et retours, vêtements, la poste et les réparations."
@@ -7512,7 +8328,47 @@
     "tp-pluvieux",
     "tp-averse",
     "tp-orageux",
-    "tp-il-fait-beau"
+    "tp-il-fait-beau",
+    "il-fait-chaud",
+    "lx-mouille-adj",
+    "coup-de-soleil",
+    "lx-arc-en-ciel-noun",
+    "lx-briller-verb",
+    "lx-enneige-adj",
+    "lx-flocon-noun",
+    "lx-fondre-verb",
+    "lx-foudre-noun",
+    "lx-froid-noun",
+    "lx-gele-adj",
+    "lx-glace-adj",
+    "lx-hivernal-adj",
+    "lx-inondation-noun",
+    "lx-prevision-noun",
+    "lx-refroidir-verb",
+    "lx-rechauffer-verb",
+    "lx-souffler-verb",
+    "lx-venteux-adj",
+    "il-mouille",
+    "il-pleut-a-verse",
+    "coup-de-vent",
+    "froid-de-canard",
+    "temps-de-chien",
+    "lx-brise-noun",
+    "lx-brumeux-adj",
+    "lx-estival-adj",
+    "lx-gadoue-noun",
+    "lx-gelee-noun",
+    "lx-humidite-noun",
+    "lx-ouragan-noun",
+    "qc-poudrerie",
+    "tp-secheresse",
+    "lx-tornade-noun",
+    "lx-avalanche-noun",
+    "lx-brume-noun",
+    "lx-cyclone-noun",
+    "lx-glacial-adj",
+    "lx-meteorologique-adj",
+    "lx-tropical-adj"
    ],
    "title_fr": "Météo et saisons",
    "summary_fr": "Prévisions, pluie et soleil, chaleur et froid, et les quatre saisons."
@@ -7650,7 +8506,150 @@
     "tp-tricot",
     "tp-faire-du-sport",
     "tp-supporter",
-    "tp-flipper"
+    "tp-flipper",
+    "lx-bar-noun",
+    "lx-jouer-verb",
+    "lx-regarder-verb",
+    "lx-sortir-verb",
+    "lx-tele-noun",
+    "lx-television-noun",
+    "lx-ecouter-verb",
+    "lx-amuser-verb",
+    "lx-basket-ball-noun",
+    "lx-battre-verb",
+    "lx-bronzer-verb",
+    "lx-champion-noun",
+    "lx-cine-noun",
+    "lx-clown-noun",
+    "lx-club-noun",
+    "lx-coach-noun",
+    "lx-collection-noun",
+    "lx-concours-noun",
+    "lx-coupe-noun",
+    "lx-danse-noun",
+    "lx-danseur-noun",
+    "lx-entrainer-verb",
+    "lx-filmer-verb",
+    "lx-feter-verb",
+    "lx-lancer-verb",
+    "lx-magie-noun",
+    "lx-participer-verb",
+    "lx-partie-noun",
+    "lx-photographier-verb",
+    "lx-plonger-verb",
+    "lx-pecher-verb",
+    "lx-radio-noun",
+    "lx-roman-noun",
+    "lx-sauter-verb",
+    "lx-sportif-adj",
+    "lx-theatre-noun",
+    "lx-victoire-noun",
+    "lx-volley-noun",
+    "lx-volley-ball-noun",
+    "lx-adversaire-noun",
+    "lx-ambiance-noun",
+    "lx-arbitre-noun",
+    "lx-athlete-noun",
+    "lx-badminton-noun",
+    "lx-bal-noun",
+    "lx-balade-noun",
+    "lx-balader-verb",
+    "lx-bouquin-noun",
+    "lx-bronzage-noun",
+    "lx-camper-verb",
+    "lx-cavalier-noun",
+    "lx-championnat-noun",
+    "lx-chorale-noun",
+    "lx-chronometre-noun",
+    "lx-collectionner-verb",
+    "lx-competition-noun",
+    "lx-coureur-noun",
+    "lx-discotheque-noun",
+    "lx-defaite-noun",
+    "lx-deguisement-noun",
+    "lx-deguiser-verb",
+    "lx-escalade-noun",
+    "lx-escrime-noun",
+    "lx-filet-noun",
+    "lx-finale-noun",
+    "lx-flute-noun",
+    "lx-gagnant-noun",
+    "lx-grimper-verb",
+    "lx-jardiner-verb",
+    "lx-judo-noun",
+    "lx-karate-noun",
+    "lx-loterie-noun",
+    "lx-magicien-noun",
+    "lx-manga-noun",
+    "lx-mi-temps-noun",
+    "lx-participant-noun",
+    "lx-party-noun",
+    "lx-patinage-noun",
+    "lx-peluche-noun",
+    "lx-perdant-noun",
+    "lx-pique-niquer-verb",
+    "lx-piste-noun",
+    "lx-pecheur-noun",
+    "lx-rando-noun",
+    "lx-randonneur-noun",
+    "lx-rap-noun",
+    "lx-remporter-verb",
+    "lx-salsa-noun",
+    "lx-saut-noun",
+    "lx-science-fiction-noun",
+    "lx-soccer-noun",
+    "lx-spectateur-noun",
+    "lx-surfer-verb",
+    "lx-tambour-noun",
+    "lx-terrain-noun",
+    "fr-teuf",
+    "lx-tricoter-verb",
+    "lx-trompette-noun",
+    "lx-trophee-noun",
+    "lx-vainqueur-noun",
+    "lx-voilier-noun",
+    "lx-equitation-noun",
+    "lx-alpiniste-noun",
+    "lx-aviron-noun",
+    "lx-baignade-noun",
+    "lx-batteur-noun",
+    "lx-billard-noun",
+    "lx-blues-noun",
+    "lx-boum-noun",
+    "lx-boxeur-noun",
+    "lx-campeur-noun",
+    "lx-collectionneur-noun",
+    "lx-concurrent-noun",
+    "lx-coequipier-noun",
+    "lx-distraction-noun",
+    "lx-divertissement-noun",
+    "lx-detente-noun",
+    "lx-exploit-noun",
+    "lx-harpe-noun",
+    "lx-lancer-noun",
+    "lx-ligue-noun",
+    "lx-loto-noun",
+    "lx-manege-noun",
+    "lx-marionnette-noun",
+    "lx-olympique-adj",
+    "lx-patineur-noun",
+    "lx-pion-noun",
+    "lx-plongeur-noun",
+    "lx-pop-noun",
+    "lx-ring-noun",
+    "lx-sifflet-noun",
+    "lx-toboggan-noun",
+    "lx-trombone-noun",
+    "lx-vacancier-noun",
+    "le-la-voile",
+    "lx-equipier-noun",
+    "s-eclater",
+    "lx-gymnaste-noun",
+    "lx-instructeur-noun",
+    "lx-luge-noun",
+    "lx-trampoline-noun",
+    "lx-echauffement-noun",
+    "lacher-son-fou"
    ],
    "title_fr": "Sport et loisirs",
    "summary_fr": "Sports, jeux, passe-temps, sorties et vacances."
@@ -7827,7 +8826,129 @@
     "tp-retraite-personne",
     "tp-cotisation",
     "tp-classeur",
-    "tp-photocopieuse"
+    "tp-photocopieuse",
+    "lx-infirmier-noun",
+    "lx-medecin-noun",
+    "lx-occupe-adj",
+    "lx-serveur-noun",
+    "lx-travailler-verb",
+    "lx-vendeur-noun",
+    "lx-agent-noun",
+    "lx-avocat-noun",
+    "lx-boss-noun",
+    "lx-chef-noun",
+    "lx-coiffeur-noun",
+    "lx-conseiller-noun",
+    "lx-cuisinier-noun",
+    "lx-expert-noun",
+    "lx-fabriquer-verb",
+    "lx-gardien-noun",
+    "lx-imprimer-verb",
+    "lx-machine-noun",
+    "lx-ouvrier-noun",
+    "lx-ouvriere-noun",
+    "lx-partenaire-noun",
+    "lx-personnel-noun",
+    "lx-pilote-noun",
+    "lx-plombier-noun",
+    "lx-policier-noun",
+    "lx-professionnel-adj",
+    "lx-remplacer-verb",
+    "lx-responsabilite-noun",
+    "lx-responsable-adj",
+    "lx-service-noun",
+    "tp-electricien",
+    "lx-ambition-noun",
+    "lx-associe-noun",
+    "lx-banquier-noun",
+    "lx-benevolat-noun",
+    "lx-benevole-adj",
+    "lx-capacite-noun",
+    "lx-chantier-noun",
+    "lx-charpentier-noun",
+    "lx-chercheur-noun",
+    "lx-comite-noun",
+    "lx-comptable-noun",
+    "lx-concierge-noun",
+    "lx-congres-noun",
+    "lx-construction-noun",
+    "lx-cooperer-verb",
+    "lx-dessinateur-noun",
+    "lx-employer-verb",
+    "lx-engager-verb",
+    "lx-entrepot-noun",
+    "lx-fiche-noun",
+    "lx-graphiste-noun",
+    "lx-industrie-noun",
+    "lx-interprete-noun",
+    "une-job",
+    "lx-leader-noun",
+    "lx-livreur-noun",
+    "lx-manager-noun",
+    "lx-macon-noun",
+    "lx-motivation-noun",
+    "lx-motiver-verb",
+    "lx-organisation-noun",
+    "lx-outil-noun",
+    "lx-photocopie-noun",
+    "lx-photocopier-verb",
+    "lx-priorite-noun",
+    "lx-pro-noun",
+    "lx-production-noun",
+    "lx-produire-verb",
+    "lx-remplacement-noun",
+    "lx-reussite-noun",
+    "lx-scientifique-noun",
+    "lx-strategie-noun",
+    "lx-styliste-noun",
+    "fr-taf",
+    "lx-temporaire-adj",
+    "lx-virer-verb",
+    "lx-equipement-noun",
+    "lx-equiper-verb",
+    "faire-le-pont",
+    "le-temps-c-est-de-l-argent",
+    "lx-adjoint-noun",
+    "lx-camionneur-noun",
+    "lx-chimiste-noun",
+    "lx-clientele-noun",
+    "lx-concurrence-noun",
+    "lx-cooperation-noun",
+    "lx-dirigeant-noun",
+    "lx-deplacement-noun",
+    "lx-fabrication-noun",
+    "lx-gestion-noun",
+    "lx-historien-noun",
+    "lx-industriel-adj",
+    "lx-initiative-noun",
+    "lx-journalisme-noun",
+    "lx-marketing-noun",
+    "lx-photocopieur-noun",
+    "lx-physicien-noun",
+    "lx-planning-noun",
+    "lx-remplacant-noun",
+    "lx-redacteur-noun",
+    "lx-secretariat-noun",
+    "lx-seminaire-noun",
+    "lx-technicien-noun",
+    "pain-sur-la-planche",
+    "un-travail-de-fourmi",
+    "etre-sous-l-eau",
+    "lx-budgetaire-adj",
+    "lx-collaborateur-noun",
+    "lx-collaboration-noun",
+    "lx-congedier-verb",
+    "lx-consultant-noun",
+    "lx-fabricant-noun",
+    "lx-gestionnaire-noun",
+    "lx-main-d-oeuvre-noun",
+    "lx-maintenance-noun",
+    "lx-nomination-noun",
+    "lx-partenariat-noun",
+    "lx-remunerer-verb",
+    "lx-specialise-adj",
+    "lx-titulaire-noun",
+    "de-la-broue-dans-le-toupet"
    ],
    "title_fr": "Travail et carrière",
    "summary_fr": "Emplois, bureau, réunions, contrats et recherche d’emploi."
@@ -8025,7 +9146,140 @@
     "tp-radiographie",
     "tp-kinesitherapeute",
     "tp-ophtalmologue",
-    "tp-tension-arterielle"
+    "tp-tension-arterielle",
+    "lx-fatigue-adj",
+    "lx-mal-noun",
+    "lx-accident-noun",
+    "lx-alcool-noun",
+    "lx-allergique-adj",
+    "lx-aveugle-adj",
+    "lx-blesser-verb",
+    "lx-fatiguer-verb",
+    "lx-fumer-verb",
+    "lx-fumeur-noun",
+    "lx-larme-noun",
+    "lx-malade-noun",
+    "lx-mort-noun",
+    "lx-mourir-verb",
+    "lx-medecine-noun",
+    "lx-medical-adj",
+    "lx-physique-adj",
+    "lx-sain-adj",
+    "lx-soin-noun",
+    "lx-eternuer-verb",
+    "coup-de-soleil",
+    "a-tes-souhaits",
+    "lx-accoucher-verb",
+    "lx-bien-etre-noun",
+    "lx-cardiaque-adj",
+    "lx-cil-noun",
+    "lx-dentaire-adj",
+    "lx-digerer-verb",
+    "lx-dose-noun",
+    "lx-douloureux-adj",
+    "lx-drogue-noun",
+    "lx-deces-noun",
+    "lx-enrhumer-verb",
+    "lx-grossir-verb",
+    "lx-generaliste-noun",
+    "lx-genetique-adj",
+    "lx-infecter-verb",
+    "lx-maigrir-verb",
+    "lx-mental-adj",
+    "lx-organe-noun",
+    "lx-poison-noun",
+    "lx-evanouir-verb",
+    "lx-souffrance-noun",
+    "lx-soulager-verb",
+    "lx-sourd-adj",
+    "lx-tabac-noun",
+    "lx-transpirer-verb",
+    "lx-vaccination-noun",
+    "lx-vacciner-verb",
+    "lx-epuise-adj",
+    "lx-etouffer-verb",
+    "chat-dans-la-gorge",
+    "malade-comme-un-chien",
+    "lx-alcoolique-noun",
+    "lx-antibiotique-noun",
+    "antidote",
+    "lx-avortement-noun",
+    "lx-boiter-verb",
+    "lx-bosse-noun",
+    "cerne",
+    "lx-contagieux-adj",
+    "lx-contaminer-verb",
+    "cure-treatment",
+    "lx-diagnostiquer-verb",
+    "lx-greffe-noun",
+    "lx-gelule-noun",
+    "lx-hormone-noun",
+    "lx-hemorragie-noun",
+    "lx-infirmerie-noun",
+    "lx-interne-noun",
+    "lx-lesion-noun",
+    "lx-moelle-noun",
+    "lx-morsure-noun",
+    "lx-muet-adj",
+    "lx-myope-adj",
+    "lx-machoire-noun",
+    "lx-medoc-noun",
+    "lx-nuque-noun",
+    "lx-paupiere-noun",
+    "lx-proteine-noun",
+    "lx-psychiatrique-adj",
+    "lx-psychologique-adj",
+    "lx-respiratoire-adj",
+    "lx-saignement-noun",
+    "lx-salive-noun",
+    "lx-seringue-noun",
+    "lx-somnifere-noun",
+    "lx-squelette-noun",
+    "lx-sueur-noun",
+    "lx-syndrome-noun",
+    "lx-sedatif-noun",
+    "lx-therapeute-noun",
+    "lx-torse-noun",
+    "lx-toubib-noun",
+    "lx-transpiration-noun",
+    "lx-traumatisme-noun",
+    "lx-tumeur-noun",
+    "lx-uterus-noun",
+    "lx-vaccine-adj",
+    "lx-egratignure-noun",
+    "lx-epidemie-noun",
+    "lx-eternuement-noun",
+    "fourmis-dans-les-jambes",
+    "tomber-dans-les-pommes",
+    "fievre-de-cheval",
+    "lx-antidepresseur-noun",
+    "lx-brancard-noun",
+    "lx-cardiologue-noun",
+    "lx-chimiotherapie-noun",
+    "lx-clavicule-noun",
+    "lx-convalescence-noun",
+    "lx-diarrhee-noun",
+    "lx-depistage-noun",
+    "lx-gencive-noun",
+    "lx-gynecologue-noun",
+    "lx-hepatite-noun",
+    "lx-immunitaire-adj",
+    "lx-indigestion-noun",
+    "lx-intoxication-noun",
+    "lx-medicinal-adj",
+    "lx-menopause-noun",
+    "lx-obesite-noun",
+    "lx-pathologie-noun",
+    "lx-perfusion-noun",
+    "lx-pneumonie-noun",
+    "lx-prothese-noun",
+    "lx-prevention-noun",
+    "lx-rougeole-noun",
+    "lx-thorax-noun",
+    "lx-tibia-noun",
+    "lx-varicelle-noun",
+    "lx-vertebre-noun",
+    "tp-etre-brule"
    ],
    "title_fr": "Santé et médecine",
    "summary_fr": "Le corps, symptômes et maladies, chez le médecin, pharmacie et hôpital."
@@ -8143,7 +9397,96 @@
     "tp-tramway",
     "tp-peage",
     "tp-pieton",
-    "tp-rond-point"
+    "tp-rond-point",
+    "lx-arriver-verb",
+    "lx-partir-verb",
+    "lx-pays-noun",
+    "lx-revenir-verb",
+    "lx-visiter-verb",
+    "bon-voyage",
+    "lx-accompagner-verb",
+    "lx-aventure-noun",
+    "lx-camion-noun",
+    "lx-casque-noun",
+    "lx-conduire-verb",
+    "lx-decouvrir-verb",
+    "lx-demarrer-verb",
+    "lx-depasser-verb",
+    "lx-garer-verb",
+    "lx-moteur-noun",
+    "lx-ralentir-verb",
+    "lx-repartir-verb",
+    "lx-retourner-verb",
+    "lx-roue-noun",
+    "lx-rouler-verb",
+    "lx-souvenir-noun",
+    "lx-stop-noun",
+    "lx-tram-noun",
+    "lx-transport-noun",
+    "lx-transporter-verb",
+    "lx-visiteur-noun",
+    "lx-voie-noun",
+    "lx-voler-verb",
+    "lx-vehicule-noun",
+    "lx-accelerer-verb",
+    "lx-ambassade-noun",
+    "lx-atterrissage-noun",
+    "lx-auto-noun",
+    "lx-autocar-noun",
+    "lx-aerien-adj",
+    "lx-brochure-noun",
+    "lx-camionnette-noun",
+    "lx-capitaine-noun",
+    "lx-car-noun",
+    "lx-caravane-noun",
+    "lx-chalet-noun",
+    "lx-circulation-noun",
+    "lx-controleur-noun",
+    "lx-covoiturage-noun",
+    "lx-demi-tour-noun",
+    "lx-debarquer-verb",
+    "lx-decollage-noun",
+    "lx-embarquer-verb",
+    "lx-escalator-noun",
+    "lx-explorer-verb",
+    "lx-frein-noun",
+    "lx-freiner-verb",
+    "lx-helicoptere-noun",
+    "lx-loger-verb",
+    "lx-marin-noun",
+    "lx-motel-noun",
+    "lx-naviguer-verb",
+    "lx-paysage-noun",
+    "lx-piloter-verb",
+    "lx-piste-noun",
+    "lx-retarder-verb",
+    "lx-touristique-adj",
+    "lx-tunnel-noun",
+    "lx-volant-noun",
+    "lx-equipage-noun",
+    "lx-canot-noun",
+    "lx-carburant-noun",
+    "lx-crevaison-noun",
+    "lx-detour-noun",
+    "lx-essuie-glace-noun",
+    "lx-immatriculation-noun",
+    "lx-klaxon-noun",
+    "lx-motard-noun",
+    "lx-navette-noun",
+    "lx-parcours-noun",
+    "lx-pare-brise-noun",
+    "lx-portiere-noun",
+    "lx-rail-noun",
+    "lx-routier-adj",
+    "lx-traversee-noun",
+    "lx-vacancier-noun",
+    "lx-virage-noun",
+    "lx-yacht-noun",
+    "lx-camping-car-noun",
+    "lx-paquebot-noun",
+    "lx-retroviseur-noun",
+    "faire-du-pouce",
+    "lx-bagnole-noun"
    ],
    "title_fr": "Voyages et transports",
    "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements."
@@ -8406,7 +9749,156 @@
     "tp-cuillere",
     "tp-petits-pois",
     "tp-peche-fruit",
-    "tp-vegan"
+    "tp-vegan",
+    "lx-boire-verb",
+    "lx-bouteille-noun",
+    "lx-boite-noun",
+    "lx-dejeuner-verb",
+    "lx-diner-verb",
+    "lx-eau-noun",
+    "lx-faim-noun",
+    "lx-manger-verb",
+    "lx-soif-noun",
+    "j-ai-faim",
+    "lx-alcool-noun",
+    "lx-appetit-noun",
+    "lx-boucher-noun",
+    "lx-boulanger-noun",
+    "lx-cafeteria-noun",
+    "lx-cheeseburger-noun",
+    "lx-chewing-gum-noun",
+    "lx-coca-noun",
+    "lx-cocktail-noun",
+    "lx-couper-verb",
+    "lx-cuit-adj",
+    "lx-decafeine-noun",
+    "lx-fast-food-noun",
+    "gomme",
+    "lx-gourmand-adj",
+    "lx-gouter-verb",
+    "lx-gras-adj",
+    "lx-hot-dog-noun",
+    "lx-pizzeria-noun",
+    "lx-popcorn-noun",
+    "lx-pot-noun",
+    "pate-charcuterie",
+    "lx-snack-noun",
+    "lx-epicier-noun",
+    "lx-aliment-noun",
+    "lx-alimentaire-adj",
+    "lx-alimentation-noun",
+    "lx-bacon-noun",
+    "lx-beignet-noun",
+    "lx-beurrer-verb",
+    "lx-bistrot-noun",
+    "lx-ble-noun",
+    "qc-ble-d-inde",
+    "lx-bouchon-noun",
+    "lx-brasserie-noun",
+    "lx-brochette-noun",
+    "lx-brocoli-noun",
+    "qc-cabane-a-sucre",
+    "lx-cacahuete-noun",
+    "lx-canette-noun",
+    "lx-chauffer-verb",
+    "lx-chou-fleur-noun",
+    "lx-cola-noun",
+    "lx-congeler-verb",
+    "lx-conserve-noun",
+    "lx-courgette-noun",
+    "lx-crabe-noun",
+    "lx-croustille-noun",
+    "lx-cru-adj",
+    "lx-celeri-noun",
+    "lx-datte-noun",
+    "lx-decongeler-verb",
+    "lx-decouper-verb",
+    "lx-deguster-verb",
+    "lx-figue-noun",
+    "lx-frigidaire-noun",
+    "lx-glacon-noun",
+    "lx-huitre-noun",
+    "lx-infusion-noun",
+    "lx-kiwi-noun",
+    "lx-lentille-noun",
+    "lx-mandarine-noun",
+    "lx-marron-noun",
+    "lx-moule-noun",
+    "lx-macher-verb",
+    "lx-mur-adj",
+    "lx-navet-noun",
+    "lx-ouvre-boite-noun",
+    "lx-paella-noun",
+    "lx-persil-noun",
+    "lx-poireau-noun",
+    "lx-pois-noun",
+    "lx-potage-noun",
+    "lx-patissier-noun",
+    "lx-petillant-adj",
+    "lx-radis-noun",
+    "lx-rechauffer-verb",
+    "lx-saignant-adj",
+    "lx-saler-verb",
+    "lx-scotch-noun",
+    "lx-souper-verb",
+    "lx-surgele-adj",
+    "lx-tablier-noun",
+    "lx-tire-bouchon-noun",
+    "lx-tiede-adj",
+    "qc-tourtiere",
+    "lx-yogourt-noun",
+    "fr-avoir-la-dalle",
+    "faim-de-loup",
+    "sur-le-pouce",
+    "lx-accompagnement-noun",
+    "lx-andouille-noun",
+    "arome",
+    "lx-bouchee-noun",
+    "lx-boulette-noun",
+    "lx-casse-croute-noun",
+    "lx-cassis-noun",
+    "lx-coco-noun",
+    "lx-cognac-noun",
+    "lx-collation-noun",
+    "lx-craquelin-noun",
+    "qc-cretons",
+    "lx-croquette-noun",
+    "lx-crudite-noun",
+    "lx-en-cas-noun",
+    "lx-farce-noun",
+    "lx-fume-adj",
+    "lx-feve-noun",
+    "lx-gastronomie-noun",
+    "lx-gin-noun",
+    "lx-gorgee-noun",
+    "lx-grille-adj",
+    "lx-homard-noun",
+    "lx-hors-d-oeuvre-noun",
+    "lx-lard-noun",
+    "lx-mets-noun",
+    "lx-miette-noun",
+    "lx-mijoter-verb",
+    "lx-mug-noun",
+    "lx-paille-noun",
+    "lx-poivrer-verb",
+    "lx-potable-adj",
+    "lx-provision-noun",
+    "lx-prechauffer-verb",
+    "lx-rhum-noun",
+    "lx-raper-verb",
+    "lx-regaler-verb",
+    "lx-saveur-noun",
+    "lx-savourer-verb",
+    "lx-spatule-noun",
+    "lx-sucrer-verb",
+    "lx-tequila-noun",
+    "lx-tire-noun",
+    "lx-trinquer-verb",
+    "lx-vegetalien-adj",
+    "lx-nutritif-adj",
+    "lx-portion-noun",
+    "lx-glace-noun",
+    "qc-faire-l-epicerie"
    ],
    "title_fr": "Cuisine et alimentation",
    "summary_fr": "Repas, courses, recettes et restaurants."
@@ -8549,7 +10041,112 @@
     "tp-faire-le-menage",
     "tp-se-sentir-chez-soi",
     "tp-etagere",
-    "tp-electricien"
+    "tp-electricien",
+    "lx-bureau-noun",
+    "lx-fermer-verb",
+    "lx-laver-verb",
+    "lx-ouvrir-verb",
+    "lx-affiche-noun",
+    "lx-alarme-noun",
+    "lx-allumer-verb",
+    "lx-bois-noun",
+    "lx-confortable-adj",
+    "lx-construire-verb",
+    "lx-entree-noun",
+    "lx-louer-verb",
+    "lx-piece-noun",
+    "lx-sale-adj",
+    "tache-stain",
+    "lx-vaisselle-noun",
+    "lx-vider-verb",
+    "lx-eteindre-verb",
+    "lx-agrandir-verb",
+    "lx-balayer-verb",
+    "qc-balayeuse",
+    "lx-brancher-verb",
+    "tp-bricolage",
+    "lx-bricoleur-noun",
+    "lx-brique-noun",
+    "lx-batir-verb",
+    "lx-cabane-noun",
+    "lx-cendrier-noun",
+    "lx-chalet-noun",
+    "lx-clou-noun",
+    "lx-coffre-noun",
+    "lx-colle-noun",
+    "lx-colocataire-noun",
+    "lx-commode-noun",
+    "lx-concierge-noun",
+    "lx-confort-noun",
+    "lx-construction-noun",
+    "lx-cour-noun",
+    "lx-domicile-noun",
+    "lx-debrancher-verb",
+    "lx-decoration-noun",
+    "lx-decorer-verb",
+    "lx-essuyer-verb",
+    "lx-fil-noun",
+    "lx-foyer-noun",
+    "lx-frigidaire-noun",
+    "lx-frotter-verb",
+    "lx-garde-robe-noun",
+    "lx-hall-noun",
+    "lx-immobilier-adj",
+    "lx-loger-verb",
+    "lx-nettoyage-noun",
+    "lx-outil-noun",
+    "lx-planche-noun",
+    "lx-poignee-noun",
+    "lx-portail-noun",
+    "lx-prise-noun",
+    "lx-rincer-verb",
+    "lx-renover-verb",
+    "lx-residence-noun",
+    "lx-salete-noun",
+    "lx-salir-verb",
+    "lx-tondeuse-noun",
+    "lx-tondre-verb",
+    "lx-tuyau-noun",
+    "le-la-vase",
+    "lx-ventilo-noun",
+    "lx-verrouiller-verb",
+    "lx-vitre-noun",
+    "lx-voisinage-noun",
+    "lx-eponge-noun",
+    "qc-barrer-la-porte",
+    "fermer-la-porte-a-cle",
+    "lx-berceau-noun",
+    "lx-beton-noun",
+    "lx-carrelage-noun",
+    "lx-chandelle-noun",
+    "lx-chiffon-noun",
+    "lx-clouer-verb",
+    "lx-cloture-noun",
+    "lx-compteur-noun",
+    "lx-condo-noun",
+    "lx-divan-noun",
+    "lx-devisser-verb",
+    "lx-grille-noun",
+    "lx-heberger-verb",
+    "lx-isolation-noun",
+    "lx-manoir-noun",
+    "lx-mobilier-noun",
+    "lx-pelle-noun",
+    "lx-plancher-noun",
+    "lx-proprio-noun",
+    "lx-preavis-noun",
+    "lx-rampe-noun",
+    "lx-scie-noun",
+    "lx-verrou-noun",
+    "lx-villa-noun",
+    "lx-vis-noun",
+    "lx-visser-verb",
+    "lx-eclairage-noun",
+    "coup-de-balai",
+    "lx-cloison-noun",
+    "lx-demenageur-noun",
+    "lx-plomberie-noun",
+    "lx-serrurier-noun"
    ],
    "title_fr": "Logement et maison",
    "summary_fr": "Location, déménagement, pièces et petits travaux."
@@ -8619,7 +10216,75 @@
     "tp-pret-immobilier",
     "tp-decouvert",
     "tp-rib",
-    "tp-trente-sous"
+    "tp-trente-sous",
+    "lx-gagner-verb",
+    "lx-assurance-noun",
+    "lx-cent-noun",
+    "lx-loyer-noun",
+    "lx-perte-noun",
+    "lx-pourboire-noun",
+    "lx-salaire-noun",
+    "lx-abonnement-noun",
+    "lx-bancaire-adj",
+    "lx-benefice-noun",
+    "lx-comptable-noun",
+    "lx-cout-noun",
+    "lx-couteux-adj",
+    "qc-dispendieux",
+    "lx-depense-noun",
+    "lx-encaisser-verb",
+    "lx-financer-verb",
+    "lx-financier-adj",
+    "lx-fortune-noun",
+    "lx-heritage-noun",
+    "lx-heriter-verb",
+    "lx-liquide-noun",
+    "lx-misere-noun",
+    "lx-paiement-noun",
+    "lx-pauvrete-noun",
+    "lx-payant-adj",
+    "lx-piastre-noun",
+    "lx-profit-noun",
+    "lx-richesse-noun",
+    "lx-sou-noun",
+    "lx-valeur-noun",
+    "lx-epargner-verb",
+    "fauche-comme-les-bles",
+    "l-argent-ne-fait-pas-le-bonheur",
+    "lx-capital-noun",
+    "lx-coffre-fort-noun",
+    "lx-comptabilite-noun",
+    "lx-contribuable-noun",
+    "lx-faillite-noun",
+    "lx-finance-noun",
+    "lx-fiscal-adj",
+    "lx-franc-noun",
+    "lx-gain-noun",
+    "lx-investisseur-noun",
+    "lx-montant-noun",
+    "rentable",
+    "le-la-somme",
+    "lx-transaction-noun",
+    "lx-yen-noun",
+    "l-argent-par-les-fenetres",
+    "joindre-les-deux-bouts",
+    "pour-une-bouchee-de-pain",
+    "se-serrer-la-ceinture",
+    "etre-dans-le-rouge",
+    "lx-acompte-noun",
+    "lx-actionnaire-noun",
+    "lx-budgetaire-adj",
+    "lx-chequier-noun",
+    "lx-creancier-noun",
+    "lx-decouvert-noun",
+    "lx-endetter-verb",
+    "lx-hypotheque-noun",
+    "lx-lucratif-adj",
+    "lx-monetaire-adj",
+    "lx-prosperite-noun",
+    "lx-prelevement-noun",
+    "lx-rente-noun",
+    "lx-tirelire-noun"
    ],
    "title_fr": "Argent et banque",
    "summary_fr": "Comptes, paiements, prêts, budget et impôts."
@@ -8627,7 +10292,7 @@
   {
    "id": "law",
    "title": "Law and paperwork",
-   "summary": "Paperwork, rights, the courts and official procedures.",
+   "summary": "Paperwork, rights, crime, the courts, and official procedures.",
    "entries": [
     "lx-loi-noun",
     "lx-droit-noun",
@@ -8699,10 +10364,131 @@
     "tp-delai-de-retractation",
     "tp-nationalite",
     "tp-attestation",
-    "tp-carte-d-identite"
+    "tp-carte-d-identite",
+    "lx-copie-noun",
+    "lx-defendre-verb",
+    "lx-identite-noun",
+    "lx-illegal-adj",
+    "lx-interdire-verb",
+    "lx-legal-adj",
+    "lx-officiel-adj",
+    "lx-remplir-verb",
+    "lx-tuer-verb",
+    "lx-voler-verb",
+    "lx-accuser-verb",
+    "lx-agresser-verb",
+    "lx-agression-noun",
+    "lx-arme-noun",
+    "lx-audience-noun",
+    "lx-autorisation-noun",
+    "lx-autoriser-verb",
+    "lx-avertissement-noun",
+    "lx-cellule-noun",
+    "lx-commissaire-noun",
+    "lx-criminel-adj",
+    "lx-drogue-noun",
+    "lx-defense-noun",
+    "lx-empreinte-noun",
+    "lx-enqueter-verb",
+    "lx-gendarmerie-noun",
+    "lx-heritage-noun",
+    "lx-indice-noun",
+    "lx-injuste-adj",
+    "lx-injustice-noun",
+    "lx-interdiction-noun",
+    "lx-interdit-adj",
+    "lx-interroger-verb",
+    "lx-judiciaire-adj",
+    "lx-liberer-verb",
+    "lx-legitime-adj",
+    "lx-menace-noun",
+    "lx-menacer-verb",
+    "lx-mineur-noun",
+    "lx-obligation-noun",
+    "lx-obligatoire-adj",
+    "lx-plaider-verb",
+    "lx-procedure-noun",
+    "lx-punir-verb",
+    "lx-punition-noun",
+    "lx-reglement-noun",
+    "lx-soupcon-noun",
+    "lx-soupconner-verb",
+    "lx-trafic-noun",
+    "lx-temoigner-verb",
+    "lx-violence-noun",
+    "lx-evasion-noun",
+    "lx-administratif-adj",
+    "lx-alibi-noun",
+    "lx-arnaque-noun",
+    "lx-arnaquer-verb",
+    "lx-assassin-noun",
+    "lx-assassinat-noun",
+    "lx-assassiner-verb",
+    "lx-braquage-noun",
+    "lx-cambrioler-verb",
+    "lx-cambrioleur-noun",
+    "lx-condamnation-noun",
+    "lx-confession-noun",
+    "lx-corruption-noun",
+    "lx-delinquant-noun",
+    "lx-detention-noun",
+    "lx-detenu-noun",
+    "lx-emprisonner-verb",
+    "lx-enlevement-noun",
+    "lx-enqueteur-noun",
+    "lx-exemplaire-noun",
+    "lx-formalite-noun",
+    "lx-fraude-noun",
+    "lx-gang-noun",
+    "lx-homicide-noun",
+    "lx-heritier-noun",
+    "lx-inculper-verb",
+    "lx-infraction-noun",
+    "lx-interrogatoire-noun",
+    "lx-juridique-adj",
+    "lx-jury-noun",
+    "lx-jure-noun",
+    "lx-kidnapper-verb",
+    "lx-mafia-noun",
+    "lx-menotte-noun",
+    "lx-menotter-verb",
+    "lx-meurtrier-noun",
+    "lx-otage-noun",
+    "lx-patrouille-noun",
+    "lx-pistolet-noun",
+    "lx-poignarder-verb",
+    "lx-procureur-noun",
+    "lx-rancon-noun",
+    "lx-renouveler-verb",
+    "lx-testament-noun",
+    "lx-trafiquant-noun",
+    "lx-valable-adj",
+    "lx-verdict-noun",
+    "lx-acquitter-verb",
+    "lx-amnistie-noun",
+    "lx-clause-noun",
+    "lx-criminalite-noun",
+    "lx-dedommagement-noun",
+    "lx-escroquerie-noun",
+    "lx-extrader-verb",
+    "lx-greffier-noun",
+    "lx-incarceration-noun",
+    "lx-inculpation-noun",
+    "lx-juriste-noun",
+    "lx-litige-noun",
+    "lx-legislation-noun",
+    "lx-magistrat-noun",
+    "lx-passible-adj",
+    "lx-perquisition-noun",
+    "lx-plaidoirie-noun",
+    "lx-plaignant-noun",
+    "lx-pot-de-vin-noun",
+    "lx-procuration-noun",
+    "lx-penal-adj",
+    "lx-sursis-noun"
    ],
    "title_fr": "Droit et démarches",
-   "summary_fr": "Paperasse, droits, tribunaux et démarches officielles."
+   "summary_fr": "Paperasse, droits, criminalité, tribunaux et démarches officielles."
   },
   {
    "id": "tech",
@@ -8772,7 +10558,83 @@
     "tp-identifiant",
     "tp-informaticien",
     "tp-cle-usb",
-    "tp-mettre-a-jour"
+    "tp-mettre-a-jour",
+    "lx-appeler-verb",
+    "lx-telephoner-verb",
+    "lx-television-noun",
+    "lx-utiliser-verb",
+    "lx-bloquer-verb",
+    "lx-cliquer-verb",
+    "lx-contacter-verb",
+    "lx-copier-verb",
+    "lx-enceinte-noun",
+    "lx-enregistrement-noun",
+    "lx-enregistrer-verb",
+    "lx-fonctionner-verb",
+    "lx-imprimer-verb",
+    "lx-informatique-adj",
+    "lx-machine-noun",
+    "lx-mobile-adj",
+    "lx-programmeur-noun",
+    "lx-raccrocher-verb",
+    "lx-rappeler-verb",
+    "lx-technologie-noun",
+    "lx-tester-verb",
+    "lx-version-noun",
+    "lx-electronique-adj",
+    "coup-de-fil",
+    "lx-acces-noun",
+    "lx-acceder-verb",
+    "lx-activer-verb",
+    "lx-antenne-noun",
+    "lx-automatique-adj",
+    "lx-blog-noun",
+    "lx-blogue-noun",
+    "lx-charger-verb",
+    "lx-deconnecter-verb",
+    "lx-decrocher-verb",
+    "lx-laser-noun",
+    "lx-mot-cle-noun",
+    "lx-naviguer-verb",
+    "lx-notification-noun",
+    "lx-programmer-verb",
+    "lx-redemarrer-verb",
+    "lx-reinitialiser-verb",
+    "lx-repondeur-noun",
+    "lx-satellite-noun",
+    "lx-sonnerie-noun",
+    "lx-streaming-noun",
+    "lx-supprimer-verb",
+    "lx-tablette-noun",
+    "lx-technique-noun",
+    "lx-touche-noun",
+    "lx-transferer-verb",
+    "lx-actualiser-verb",
+    "lx-bug-noun",
+    "lx-capteur-noun",
+    "lx-clic-noun",
+    "lx-cloud-noun",
+    "lx-digital-adj",
+    "lx-drone-noun",
+    "lx-desactiver-verb",
+    "lx-hacker-noun",
+    "lx-haut-parleur-noun",
+    "lx-innovant-adj",
+    "lx-scanner-verb",
+    "lx-technologique-adj",
+    "lx-virtuel-adj",
+    "lx-algorithme-noun",
+    "lx-configuration-noun",
+    "lx-console-noun",
+    "lx-cryptage-noun",
+    "lx-forum-noun",
+    "lx-interface-noun",
+    "lx-piratage-noun",
+    "lx-plateforme-noun",
+    "lx-programmation-noun",
+    "lx-sauvegarde-noun",
+    "lx-videosurveillance-noun",
+    "lx-onglet-noun"
    ],
    "title_fr": "Technologie et Internet",
    "summary_fr": "Téléphones, ordinateurs, applis, comptes et vie en ligne."
@@ -8861,7 +10723,108 @@
     "tp-pecher",
     "tp-recyclage",
     "tp-ecologie",
-    "tp-ecologique"
+    "tp-ecologique",
+    "lx-air-noun",
+    "lx-eau-noun",
+    "lx-mer-noun",
+    "lx-monde-noun",
+    "lx-montagne-noun",
+    "lx-plage-noun",
+    "lx-arroser-verb",
+    "lx-bois-noun",
+    "lx-campagne-noun",
+    "lx-feu-noun",
+    "lx-feuille-noun",
+    "lx-incendie-noun",
+    "lx-naturel-adj",
+    "lx-planter-verb",
+    "lx-temperature-noun",
+    "lx-vague-noun",
+    "lx-agriculteur-noun",
+    "lx-agriculture-noun",
+    "lx-barrage-noun",
+    "lx-biologique-adj",
+    "lx-ble-noun",
+    "lx-caillou-noun",
+    "lx-cascade-noun",
+    "lx-catastrophe-noun",
+    "lx-climatique-adj",
+    "lx-cueillir-verb",
+    "lx-cultiver-verb",
+    "lx-destruction-noun",
+    "lx-detruire-verb",
+    "lx-falaise-noun",
+    "lx-grain-noun",
+    "lx-nucleaire-adj",
+    "lx-ordure-noun",
+    "lx-oxygene-noun",
+    "lx-paysage-noun",
+    "lx-plastique-noun",
+    "lx-preserver-verb",
+    "lx-petrole-noun",
+    "lx-recolter-verb",
+    "lx-sauvage-adj",
+    "lx-semer-verb",
+    "lx-solaire-adj",
+    "lx-sommet-noun",
+    "lx-trier-verb",
+    "lx-volcan-noun",
+    "lx-ecolo-noun",
+    "lx-ecologiste-noun",
+    "lx-agricole-adj",
+    "lx-arbuste-noun",
+    "lx-baie-noun",
+    "lx-buisson-noun",
+    "lx-charbon-noun",
+    "lx-cueillette-noun",
+    "lx-decharge-noun",
+    "lx-environnemental-adj",
+    "lx-gaspillage-noun",
+    "lx-haie-noun",
+    "lx-horizon-noun",
+    "hemisphere",
+    "lx-marais-noun",
+    "lx-marguerite-noun",
+    "lx-maree-noun",
+    "lx-mont-noun",
+    "oasis",
+    "lx-ouragan-noun",
+    "lx-pente-noun",
+    "lx-potable-adj",
+    "lx-pousse-noun",
+    "lx-pre-noun",
+    "petale",
+    "lx-radiation-noun",
+    "lx-renouvelable-adj",
+    "lx-roche-noun",
+    "lx-ruisseau-noun",
+    "lx-recolte-noun",
+    "lx-sentier-noun",
+    "lx-seisme-noun",
+    "lx-tornade-noun",
+    "lx-tournesol-noun",
+    "lx-eolien-adj",
+    "lx-eolienne-noun",
+    "lx-erable-noun",
+    "lx-etang-noun",
+    "lx-avalanche-noun",
+    "lx-crepuscule-noun",
+    "lx-cyclone-noun",
+    "lx-engrais-noun",
+    "lx-golfe-noun",
+    "lx-hydrogene-noun",
+    "lx-irrigation-noun",
+    "lx-marecage-noun",
+    "lx-minerai-noun",
+    "lx-methane-noun",
+    "lx-ozone-noun",
+    "lx-pesticide-noun",
+    "lx-pollen-noun",
+    "lx-peninsule-noun",
+    "lx-torrent-noun",
+    "lx-tsunami-noun",
+    "lx-vegetation-noun",
+    "lx-ecosysteme-noun"
    ],
    "title_fr": "Nature et environnement",
    "summary_fr": "Climat, pollution, recyclage et monde naturel."
@@ -8969,7 +10932,79 @@
     "lx-domestique-adj",
     "lx-aboyer-verb",
     "lx-miauler-verb",
-    "lx-nourrir-verb"
+    "lx-nourrir-verb",
+    "lx-aquarium-noun",
+    "lx-bete-noun",
+    "lx-chasseur-noun",
+    "lx-dinosaure-noun",
+    "lx-ferme-noun",
+    "lx-fermier-noun",
+    "lx-mordre-verb",
+    "lx-promener-verb",
+    "lx-veterinaire-noun",
+    "lx-canari-noun",
+    "lx-chasser-verb",
+    "lx-chauve-souris-noun",
+    "lx-corbeau-noun",
+    "lx-crabe-noun",
+    "lx-guepe-noun",
+    "lx-kangourou-noun",
+    "lx-lezard-noun",
+    "qc-maringouin",
+    "lx-race-noun",
+    "lx-bec-noun",
+    "lx-berger-noun",
+    "lx-betail-noun",
+    "lx-cafard-noun",
+    "lx-caresser-verb",
+    "lx-coquillage-noun",
+    "lx-coquille-noun",
+    "lx-corne-noun",
+    "lx-crotte-noun",
+    "espece",
+    "lx-faucon-noun",
+    "lx-femelle-noun",
+    "lx-griffe-noun",
+    "lx-hirondelle-noun",
+    "lx-homard-noun",
+    "lx-meute-noun",
+    "lx-minou-noun",
+    "lx-morsure-noun",
+    "lx-male-noun",
+    "lx-orignal-noun",
+    "lx-parasite-noun",
+    "lx-pondre-verb",
+    "lx-predateur-noun",
+    "lx-punaise-noun",
+    "lx-ramper-verb",
+    "lx-rouge-gorge-noun",
+    "lx-toutou-noun",
+    "lx-troupeau-noun",
+    "lx-ecurie-noun",
+    "lx-elevage-noun",
+    "lx-apprivoiser-verb",
+    "lx-autruche-noun",
+    "lx-cameleon-noun",
+    "lx-caniche-noun",
+    "lx-chenille-noun",
+    "lx-cigogne-noun",
+    "lx-crapaud-noun",
+    "lx-gazelle-noun",
+    "lx-guepard-noun",
+    "lx-hippopotame-noun",
+    "lx-mammifere-noun",
+    "lx-marmotte-noun",
+    "lx-merle-noun",
+    "lx-meduse-noun",
+    "lx-niche-noun",
+    "lx-paon-noun",
+    "lx-pieuvre-noun",
+    "lx-reptile-noun",
+    "lx-sanglier-noun",
+    "lx-scorpion-noun",
+    "lx-eleveur-noun",
+    "lx-etable-noun",
+    "lx-criniere-noun"
    ],
    "title_fr": "Animaux",
    "summary_fr": "Animaux de compagnie, de la ferme et sauvages, oiseaux et insectes."
@@ -9036,7 +11071,102 @@
     "tp-fonction-publique",
     "tp-referendum",
     "tp-souverainiste",
-    "tp-mairesse"
+    "tp-mairesse",
+    "lx-pays-noun",
+    "lx-campagne-noun",
+    "lx-conseiller-noun",
+    "lx-drapeau-noun",
+    "lx-guerre-noun",
+    "lx-liberte-noun",
+    "lx-maire-noun",
+    "lx-mouvement-noun",
+    "lx-nation-noun",
+    "lx-national-adj",
+    "lx-paix-noun",
+    "lx-politique-adj",
+    "lx-politique-noun",
+    "lx-promesse-noun",
+    "lx-reine-noun",
+    "lx-roi-noun",
+    "lx-ambassade-noun",
+    "lx-ambassadeur-noun",
+    "lx-armee-noun",
+    "lx-discours-noun",
+    "lx-debattre-verb",
+    "lx-democratie-noun",
+    "lx-immigration-noun",
+    "lx-immigre-noun",
+    "lx-independance-noun",
+    "lx-international-adj",
+    "lx-manifestant-noun",
+    "lx-manifester-verb",
+    "lx-mondial-adj",
+    "lx-peuple-noun",
+    "lx-politicien-noun",
+    "lx-population-noun",
+    "lx-protester-verb",
+    "lx-province-noun",
+    "lx-racisme-noun",
+    "lx-raciste-adj",
+    "lx-republique-noun",
+    "lx-revolution-noun",
+    "lx-solidarite-noun",
+    "lx-territoire-noun",
+    "lx-union-noun",
+    "lx-vice-president-noun",
+    "lx-egalite-noun",
+    "lx-elire-verb",
+    "lx-etat-noun",
+    "lx-alliance-noun",
+    "lx-assemblee-noun",
+    "lx-citoyennete-noun",
+    "lx-communiste-adj",
+    "lx-dictature-noun",
+    "lx-diplomatique-adj",
+    "lx-dirigeant-noun",
+    "lx-democrate-noun",
+    "lx-democratique-adj",
+    "lx-feminisme-noun",
+    "lx-feministe-adj",
+    "lx-gouverner-verb",
+    "lx-gouverneur-noun",
+    "lx-minorite-noun",
+    "lx-monarchie-noun",
+    "lx-mondialisation-noun",
+    "lx-protestation-noun",
+    "lx-prefet-noun",
+    "lx-presidence-noun",
+    "lx-royaume-noun",
+    "lx-sexisme-noun",
+    "lx-slogan-noun",
+    "lx-senateur-noun",
+    "lx-traite-noun",
+    "coup-d-etat",
+    "lx-capitalisme-noun",
+    "lx-civique-adj",
+    "lx-coalition-noun",
+    "lx-communisme-noun",
+    "lx-conservateur-adj",
+    "lx-constitutionnel-adj",
+    "lx-dictateur-noun",
+    "lx-diplomate-noun",
+    "lx-diplomatie-noun",
+    "lx-discrimination-noun",
+    "lx-decret-noun",
+    "lx-fascisme-noun",
+    "lx-gouvernemental-adj",
+    "lx-ideologie-noun",
+    "lx-legislation-noun",
+    "lx-municipalite-noun",
+    "lx-porte-parole-noun",
+    "lx-presidentiel-adj",
+    "lx-petition-noun",
+    "lx-revendication-noun",
+    "lx-republicain-adj",
+    "lx-socialiste-adj",
+    "lx-soulevement-noun",
+    "lx-urne-noun",
+    "lx-electoral-adj"
    ],
    "title_fr": "Politique et institutions",
    "summary_fr": "Élections, parlements et gouvernements en France, au Québec et au Canada, et le vocabulaire du débat politique."
@@ -9116,7 +11246,200 @@
     "tp-copain-copine",
     "tp-petit-ami",
     "tp-belle-soeur",
-    "tp-grand-maman"
+    "tp-grand-maman",
+    "lx-envie-noun",
+    "lx-excuser-verb",
+    "lx-seul-adj",
+    "lx-amoureux-adj",
+    "lx-bisou-noun",
+    "lx-bonheur-noun",
+    "lx-calmer-verb",
+    "lx-camarade-noun",
+    "lx-cheri-noun",
+    "lx-calin-noun",
+    "lx-divorcer-verb",
+    "lx-effrayant-adj",
+    "lx-ennuyer-verb",
+    "lx-ennuyeux-adj",
+    "lx-espoir-noun",
+    "lx-esperer-verb",
+    "lx-furieux-adj",
+    "lx-facher-verb",
+    "lx-humeur-noun",
+    "lx-inquieter-verb",
+    "lx-joie-noun",
+    "lx-joyeux-adj",
+    "lx-larme-noun",
+    "lx-malheur-noun",
+    "lx-malheureux-adj",
+    "lx-marier-verb",
+    "lx-marie-noun",
+    "lx-mensonge-noun",
+    "lx-mentir-verb",
+    "lx-paniquer-verb",
+    "lx-pardon-noun",
+    "lx-passion-noun",
+    "lx-peureux-adj",
+    "lx-plaire-verb",
+    "lx-plaisir-noun",
+    "lx-ravi-adj",
+    "lx-reconnaissant-adj",
+    "lx-regretter-verb",
+    "lx-rire-noun",
+    "lx-romantique-adj",
+    "lx-moquer-verb",
+    "lx-sentiment-noun",
+    "lx-souci-noun",
+    "lx-sourire-noun",
+    "lx-stress-noun",
+    "lx-surprendre-verb",
+    "lx-surprise-noun",
+    "lx-separer-verb",
+    "lx-emotion-noun",
+    "lx-enerver-verb",
+    "lx-epouser-verb",
+    "lx-etonner-verb",
+    "avoir-hate-de",
+    "avoir-peur-de",
+    "ca-me-gonfle",
+    "lx-affection-noun",
+    "lx-bise-noun",
+    "lx-bouleverser-verb",
+    "lx-chagrin-noun",
+    "lx-choque-adj",
+    "lx-compagnon-noun",
+    "lx-compassion-noun",
+    "lx-confier-verb",
+    "lx-contrarier-verb",
+    "lx-craindre-verb",
+    "lx-culpabilite-noun",
+    "lx-deception-noun",
+    "lx-decevant-adj",
+    "decevoir",
+    "lx-deprimer-verb",
+    "lx-desespere-adj",
+    "lx-desir-noun",
+    "lx-effrayer-verb",
+    "lx-effraye-adj",
+    "lx-embarrassant-adj",
+    "lx-embetant-adj",
+    "lx-ennui-noun",
+    "lx-ennuyant-adj",
+    "lx-envier-verb",
+    "lx-excite-adj",
+    "lx-fiancailles-noun",
+    "lx-frustration-noun",
+    "lx-frustre-adj",
+    "gene-embarrassment",
+    "lx-gener-verb",
+    "lx-haine-noun",
+    "lx-honteux-adj",
+    "lx-impatient-adj",
+    "lx-inquietude-noun",
+    "lx-insulte-noun",
+    "lx-insulter-verb",
+    "lx-jalousie-noun",
+    "lx-mecontent-adj",
+    "lx-navre-adj",
+    "lx-noce-noun",
+    "lx-nostalgie-noun",
+    "lx-panique-noun",
+    "lx-pitie-noun",
+    "lx-rage-noun",
+    "lx-rassurer-verb",
+    "lx-regret-noun",
+    "lx-ressentir-verb",
+    "lx-rigoler-verb",
+    "lx-rompre-verb",
+    "lx-rougir-verb",
+    "lx-satisfaction-noun",
+    "lx-satisfait-adj",
+    "lx-fiancer-verb",
+    "lx-mefier-verb",
+    "lx-solitude-noun",
+    "lx-soulager-verb",
+    "lx-stressant-adj",
+    "lx-stresser-verb",
+    "lx-surprenant-adj",
+    "lx-separation-noun",
+    "lx-tendre-adj",
+    "lx-terrifier-verb",
+    "lx-trahir-verb",
+    "lx-tristesse-noun",
+    "lx-tromper-verb",
+    "lx-vexer-verb",
+    "lx-enervant-adj",
+    "lx-eprouver-verb",
+    "lx-etonne-adj",
+    "papillons-dans-l-estomac",
+    "papillons-dans-le-ventre",
+    "avoir-le-moral",
+    "en-pleurs",
+    "fou-de-joie",
+    "etre-bien-dans-sa-peau",
+    "lx-agacer-verb",
+    "lx-angoisse-noun",
+    "lx-anxieux-adj",
+    "lx-baiser-noun",
+    "lx-bien-aime-noun",
+    "lx-confiant-adj",
+    "lx-consoler-verb",
+    "lx-crainte-noun",
+    "lx-deprimant-adj",
+    "lx-desespoir-noun",
+    "lx-enthousiasme-noun",
+    "lx-enthousiaste-adj",
+    "lx-frustrant-adj",
+    "lx-frustrer-verb",
+    "lx-gratitude-noun",
+    "lx-impatience-noun",
+    "lx-larguer-verb",
+    "lx-mepris-noun",
+    "lx-mepriser-verb",
+    "lx-orgueil-noun",
+    "lx-pleur-noun",
+    "lx-rancune-noun",
+    "lx-remords-noun",
+    "lx-reconcilier-verb",
+    "lx-reconfort-noun",
+    "lx-reconforter-verb",
+    "lx-soulagement-noun",
+    "lx-sympathie-noun",
+    "lx-tendu-adj",
+    "lx-terreur-noun",
+    "lx-touchant-adj",
+    "lx-trahison-noun",
+    "lx-emouvoir-verb",
+    "avoir-la-banane",
+    "la-gorge-serree",
+    "avoir-le-coeur-gros",
+    "broyer-du-noir",
+    "en-avoir-plein-le-casque",
+    "coup-de-blues",
+    "etre-aux-anges",
+    "etre-aux-oiseaux",
+    "lx-angoisser-verb",
+    "lx-attachement-noun",
+    "lx-bienveillance-noun",
+    "lx-empathie-noun",
+    "lx-euphorie-noun",
+    "lx-exasperer-verb",
+    "lx-fureur-noun",
+    "lx-hostilite-noun",
+    "lx-mefiance-noun",
+    "lx-melancolie-noun",
+    "lx-ressentiment-noun",
+    "lx-reconciliation-noun",
+    "lx-sangloter-verb",
+    "lx-serenite-noun",
+    "lx-tendresse-noun",
+    "lx-enervement-noun",
+    "coup-de-foudre",
+    "etre-tanne",
+    "etre-en-beau-fusil",
+    "qc-chicaner",
+    "avoir-le-motton",
+    "capoter"
    ],
    "title_fr": "Sentiments et relations",
    "summary_fr": "Humeurs, émotions, amitié, amour et conflits."
@@ -9228,7 +11551,132 @@
     "tp-maths",
     "tp-geographie",
     "tp-recreation",
-    "tp-cartable"
+    "tp-cartable",
+    "lx-anglais-noun",
+    "lx-comprendre-verb",
+    "lx-debutant-noun",
+    "lx-espagnol-noun",
+    "lx-exemple-noun",
+    "lx-expliquer-verb",
+    "lx-lire-verb",
+    "le-la-livre",
+    "lx-mot-noun",
+    "lx-page-noun",
+    "lx-question-noun",
+    "lx-repondre-verb",
+    "lx-reponse-noun",
+    "lx-repeter-verb",
+    "lx-savoir-verb",
+    "lx-ecouter-verb",
+    "lx-ecrire-verb",
+    "lx-epeler-verb",
+    "comment-dit-on",
+    "je-ne-comprends-pas",
+    "pouvez-vous-repeter",
+    "lx-accent-noun",
+    "lx-cantine-noun",
+    "lx-carnet-noun",
+    "tp-classeur",
+    "lx-comparer-verb",
+    "lx-connaissance-noun",
+    "lx-copier-verb",
+    "lx-corriger-verb",
+    "lx-erreur-noun",
+    "lx-explication-noun",
+    "lx-faute-noun",
+    "lx-mathematique-adj",
+    "lx-niveau-noun",
+    "lx-portugais-noun",
+    "lx-recherche-noun",
+    "lx-recopier-verb",
+    "lx-reflechir-verb",
+    "lx-resultat-noun",
+    "lx-synonyme-adj",
+    "lx-technologie-noun",
+    "lx-test-noun",
+    "lx-texte-noun",
+    "lx-traduire-verb",
+    "lx-etude-noun",
+    "par-coeur",
+    "lx-alphabetique-adj",
+    "lx-bilingue-adj",
+    "lx-calculer-verb",
+    "lx-campus-noun",
+    "lx-ciseau-noun",
+    "lx-colle-noun",
+    "lx-compas-noun",
+    "lx-concentrer-verb",
+    "lx-conclusion-noun",
+    "lx-conjugaison-noun",
+    "lx-conjuguer-verb",
+    "lx-consonne-noun",
+    "lx-correction-noun",
+    "lx-creche-noun",
+    "qc-cegep",
+    "diapo-slide",
+    "lx-diapositive-noun",
+    "lx-dico-noun",
+    "lx-dictee-noun",
+    "lx-diplome-adj",
+    "lx-definir-verb",
+    "lx-expose-noun",
+    "lx-expression-noun",
+    "lx-feutre-noun",
+    "lx-garderie-noun",
+    "lx-imparfait-noun",
+    "lx-introduction-noun",
+    "lx-latin-noun",
+    "lx-manuel-noun",
+    "lx-marqueur-noun",
+    "lx-moyenne-noun",
+    "lx-memoriser-verb",
+    "lx-philosophie-noun",
+    "lx-pinceau-noun",
+    "lx-primaire-adj",
+    "lx-prononcer-verb",
+    "lx-proverbe-noun",
+    "lx-relire-verb",
+    "lx-reciter-verb",
+    "lx-redaction-noun",
+    "lx-rediger-verb",
+    "lx-resumer-verb",
+    "lx-scolaire-adj",
+    "lx-secondaire-adj",
+    "lx-semestre-noun",
+    "lx-signification-noun",
+    "lx-surligner-verb",
+    "lx-taille-crayon-noun",
+    "lx-theorie-noun",
+    "lx-universitaire-adj",
+    "lx-education-noun",
+    "lx-eduquer-verb",
+    "lx-epreuve-noun",
+    "sur-le-bout-de-la-langue",
+    "avoir-un-trou-de-memoire",
+    "se-creuser-la-tete",
+    "lx-apprenant-noun",
+    "lx-bloc-notes-noun",
+    "lx-dortoir-noun",
+    "lx-encyclopedie-noun",
+    "lx-enseignement-noun",
+    "lx-homonyme-noun",
+    "le-la-memoire",
+    "lx-orthographier-verb",
+    "lx-psychologie-noun",
+    "lx-seminaire-noun",
+    "lx-these-noun",
+    "poser-une-colle",
+    "lx-algebre-noun",
+    "lx-anatomie-noun",
+    "lx-archeologie-noun",
+    "lx-astronomie-noun",
+    "lx-geometrie-noun",
+    "lx-internat-noun",
+    "lx-proviseur-noun",
+    "lx-souligner-verb",
+    "lx-surveillant-noun",
+    "lx-enoncer-verb",
+    "lx-pedagogique-adj"
    ],
    "title_fr": "École et études",
    "summary_fr": "École, université, examens et apprentissage."
@@ -9290,7 +11738,71 @@
     "tp-etre-brule",
     "tp-checker",
     "tp-pogner",
-    "tp-tiguidou"
+    "tp-tiguidou",
+    "quoi-de-neuf",
+    "lx-moche-adj",
+    "lx-truc-noun",
+    "ca-marche",
+    "lx-bouffe-noun",
+    "lx-boulot-noun",
+    "lx-bouquin-noun",
+    "chum",
+    "lx-engueuler-verb",
+    "flic",
+    "lx-flipper-verb",
+    "lx-frangin-noun",
+    "lx-fringue-noun",
+    "fr-galerer",
+    "lx-gars-noun",
+    "lx-gosse-noun",
+    "jaser",
+    "lx-louper-verb",
+    "lx-machin-noun",
+    "lx-marrer-verb",
+    "lx-meuf-noun",
+    "lx-mome-noun",
+    "lx-nana-noun",
+    "lx-rencard-noun",
+    "fr-reuf",
+    "lx-rigoler-verb",
+    "fr-taf",
+    "qc-tannant",
+    "fr-teuf",
+    "qc-toune",
+    "achaler",
+    "fr-blase",
+    "qc-bebelle",
+    "fr-chanme",
+    "chialer",
+    "lx-choper-verb",
+    "lx-clope-noun",
+    "lx-culot-noun",
+    "fr-darons",
+    "lx-degueu-adj",
+    "lx-flemme-noun",
+    "lx-frerot-noun",
+    "fr-keuf",
+    "lx-matos-noun",
+    "lx-niaiseux-adj",
+    "lx-pagaille-noun",
+    "lx-piger-verb",
+    "qc-placoter",
+    "fr-reum",
+    "fr-reup",
+    "lx-tronche-noun",
+    "fr-zarbi",
+    "qc-ecoeurant",
+    "avoir-la-banane",
+    "fr-c-est-carre",
+    "fr-laisser-beton",
+    "lacher-son-fou",
+    "peter-les-plombs",
+    "peter-une-coche",
+    "s-eclater",
+    "se-prendre-la-tete",
+    "fr-se-taper-l-affiche",
+    "etre-sur-le-gros-nerf",
+    "lx-daron-noun"
    ],
    "title_fr": "Argot et expressions actuelles",
    "summary_fr": "Le français familier d’aujourd’hui entre amis, en France et au Québec, avec une note sur le registre de chaque mot."
@@ -9340,7 +11852,23 @@
     "tp-podcast",
     "tp-balado",
     "tp-selfie",
-    "tp-spoiler"
+    "tp-spoiler",
+    "lx-cine-noun",
+    "lx-actu-noun",
+    "lx-blog-noun",
+    "lx-blogue-noun",
+    "lx-dico-noun",
+    "lx-expo-noun",
+    "lx-notification-noun",
+    "lx-post-noun",
+    "lx-streaming-noun",
+    "lx-ecolo-noun",
+    "lx-aprem-noun",
+    "lx-avatar-noun",
+    "lx-promo-noun",
+    "lx-tweet-noun",
+    "lx-forum-noun",
+    "lx-smiley-noun"
    ],
    "title_fr": "Textos, abréviations et vie en ligne",
    "summary_fr": "Abréviations, raccourcis de texto, formes courtes comme resto et RDV, et mots des applis et des réseaux sociaux."
@@ -9405,7 +11933,89 @@
     "tp-bras-de-fer",
     "tp-monter-au-creneau",
     "tp-selon-nos-informations",
-    "tp-a-l-heure-ou"
+    "tp-a-l-heure-ou",
+    "lx-journal-noun",
+    "lx-accident-noun",
+    "lx-annoncer-verb",
+    "lx-guerre-noun",
+    "lx-incendie-noun",
+    "lx-informer-verb",
+    "lx-journaliste-noun",
+    "lx-pub-noun",
+    "lx-evenement-noun",
+    "lx-actu-noun",
+    "lx-actualite-noun",
+    "lx-attaque-noun",
+    "lx-baisse-noun",
+    "lx-bombe-noun",
+    "tp-canicule",
+    "lx-catastrophe-noun",
+    "lx-commentaire-noun",
+    "lx-conflit-noun",
+    "lx-diffuser-verb",
+    "lx-denoncer-verb",
+    "lx-desastre-noun",
+    "lx-ennemi-noun",
+    "lx-enquete-noun",
+    "lx-explosion-noun",
+    "lx-inondation-noun",
+    "interview",
+    "lx-interviewer-verb",
+    "lx-manifestant-noun",
+    "lx-manifestation-noun",
+    "lx-media-noun",
+    "lx-pauvrete-noun",
+    "lx-presse-noun",
+    "lx-publicite-noun",
+    "lx-reportage-noun",
+    "lx-scandale-noun",
+    "lx-soldat-noun",
+    "lx-victime-noun",
+    "lx-violence-noun",
+    "lx-economique-adj",
+    "lx-evacuer-verb",
+    "lx-aggraver-verb",
+    "lx-attentat-noun",
+    "lx-corruption-noun",
+    "lx-diffusion-noun",
+    "lx-finance-noun",
+    "lx-genocide-noun",
+    "lx-journalisme-noun",
+    "lx-licenciement-noun",
+    "lx-mondialisation-noun",
+    "lx-otage-noun",
+    "lx-ouragan-noun",
+    "lx-protestation-noun",
+    "lx-publicitaire-adj",
+    "lx-reporter-noun",
+    "lx-sondage-noun",
+    "lx-seisme-noun",
+    "lx-terrorisme-noun",
+    "lx-terroriste-noun",
+    "lx-treve-noun",
+    "lx-emeute-noun",
+    "lx-epidemie-noun",
+    "lx-evacuation-noun",
+    "coup-d-etat",
+    "lx-affrontement-noun",
+    "lx-bombardement-noun",
+    "lx-cessez-le-feu-noun",
+    "lx-communique-noun",
+    "lx-controverse-noun",
+    "lx-criminalite-noun",
+    "lx-cyclone-noun",
+    "lx-hausse-noun",
+    "lx-mediatique-adj",
+    "lx-naufrage-noun",
+    "lx-negociateur-noun",
+    "lx-porte-parole-noun",
+    "lx-pourparlers-noun",
+    "lx-penurie-noun",
+    "lx-petition-noun",
+    "lx-revendication-noun",
+    "lx-tuerie-noun",
+    "lx-exode-noun",
+    "lx-exportation-noun"
    ],
    "title_fr": "Dans l’actualité",
    "summary_fr": "Les mots qui reviennent sans cesse dans l’actualité : économie, travail, santé, migrations, climat et technologie."
@@ -9490,7 +12100,125 @@
     "tp-conte-de-fees",
     "tp-a-l-affiche",
     "tp-faire-un-tabac",
-    "tp-rentree-litteraire"
+    "tp-rentree-litteraire",
+    "lx-chanter-verb",
+    "lx-danser-verb",
+    "lx-lire-verb",
+    "le-la-livre",
+    "lx-salon-noun",
+    "lx-tourner-verb",
+    "lx-television-noun",
+    "lx-ecrire-verb",
+    "lx-chateau-noun",
+    "lx-cine-noun",
+    "lx-classique-adj",
+    "lx-collection-noun",
+    "lx-creer-verb",
+    "lx-culture-noun",
+    "lx-disque-noun",
+    "lx-filmer-verb",
+    "lx-humour-noun",
+    "lx-heros-noun",
+    "lx-masque-noun",
+    "lx-moderne-adj",
+    "lx-public-noun",
+    "lx-rythme-noun",
+    "lx-realiser-verb",
+    "lx-role-noun",
+    "lx-star-noun",
+    "lx-talent-noun",
+    "lx-titre-noun",
+    "lx-tradition-noun",
+    "lx-episode-noun",
+    "lx-ballerine-noun",
+    "lx-ballet-noun",
+    "lx-biographie-noun",
+    "lx-bouquin-noun",
+    "lx-chant-noun",
+    "lx-chorale-noun",
+    "lx-comique-noun",
+    "lx-composer-verb",
+    "lx-comedie-noun",
+    "lx-creation-noun",
+    "lx-creativite-noun",
+    "lx-culturel-adj",
+    "lx-dessinateur-noun",
+    "lx-drame-noun",
+    "lx-expo-noun",
+    "lx-fee-noun",
+    "lx-imagination-noun",
+    "lx-inspiration-noun",
+    "lx-lecteur-noun",
+    "lx-manga-noun",
+    "lx-pinceau-noun",
+    "lx-ruine-noun",
+    "lx-repetition-noun",
+    "lx-science-fiction-noun",
+    "lx-scenario-noun",
+    "lx-sous-titre-noun",
+    "lx-spectateur-noun",
+    "lx-statue-noun",
+    "lx-toile-noun",
+    "lx-tournage-noun",
+    "lx-traditionnel-adj",
+    "lx-tragedie-noun",
+    "lx-tube-noun",
+    "lx-vedette-noun",
+    "lx-violoniste-noun",
+    "lx-ecriture-noun",
+    "lx-applaudissement-noun",
+    "lx-artisanat-noun",
+    "lx-artistique-adj",
+    "lx-caricature-noun",
+    "lx-choeur-noun",
+    "lx-citation-noun",
+    "lx-compositeur-noun",
+    "lx-coulisse-noun",
+    "lx-coutume-noun",
+    "le-la-critique",
+    "lx-createur-noun",
+    "lx-duo-noun",
+    "lx-decor-noun",
+    "lx-entracte-noun",
+    "lx-fiction-noun",
+    "lx-humoriste-noun",
+    "lx-illustrer-verb",
+    "lx-litteraire-adj",
+    "lx-manuscrit-noun",
+    "lx-marionnette-noun",
+    "lx-mythe-noun",
+    "lx-metaphore-noun",
+    "lx-poterie-noun",
+    "lx-representation-noun",
+    "lx-sculpter-verb",
+    "lx-scenariste-noun",
+    "lx-solo-noun",
+    "lx-sous-titrer-verb",
+    "lx-edition-noun",
+    "lx-autobiographie-noun",
+    "lx-choregraphie-noun",
+    "lx-cineaste-noun",
+    "lx-cinematographique-adj",
+    "lx-concerto-noun",
+    "lx-croquis-noun",
+    "lx-denouement-noun",
+    "lx-esquisse-noun",
+    "lx-folklore-noun",
+    "lx-fresque-noun",
+    "lx-gravure-noun",
+    "lx-mythologie-noun",
+    "lx-melodie-noun",
+    "lx-narrateur-noun",
+    "lx-partition-noun",
+    "lx-refrain-noun",
+    "lx-recital-noun",
+    "lx-soprano-noun",
+    "lx-symphonie-noun",
+    "lx-tapisserie-noun",
+    "lx-theatral-adj",
+    "lx-vestige-noun",
+    "lx-allegorie-noun",
+    "lx-prose-noun"
    ],
    "title_fr": "Arts et culture",
    "summary_fr": "Livres, théâtre, cinéma, musique, musées, et les mots pour parler d’un récit ou d’un poème."

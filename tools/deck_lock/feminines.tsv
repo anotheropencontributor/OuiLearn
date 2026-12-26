@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # The feminine shown on core and topic cards, which apply_feminines.py takes from forms.json. Written by tools/lock_deck.py --update; don't edit by hand.
 # key	term	feminine
 meilleur-better	meilleur	meilleure

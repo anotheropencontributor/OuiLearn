@@ -173,7 +173,7 @@ For each difference after a rebuild, decide which value is right. If the old val
 
 A synonym or an antonym that Wiktionary doesn't have is a row of `tools/own_alternatives.tsv`.
 
-Examples aren't in the lock. A card's own ones are rows of `tools/own_examples.tsv`, applied by `fit_examples.py`.
+Examples aren't in the lock. A card's own ones are rows of `tools/own_examples.tsv`, applied by `fit_examples.py`. One taken from Wiktionary, corrected or not, is also a row of `tools/wiktionary_examples.tsv`.
 
 Then build again. If the new value is right, leave it. Once every remaining difference is wanted, run `python3 tools/lock_deck.py --update` and commit the lock with the decks. The lock's diff in the pull request is the list of reviewed values that changed.
 
@@ -185,7 +185,8 @@ Card reports arrive as GitHub issues with the **content** label. For each:
 
 1. Check the claim against a dictionary (Le Robert, Larousse, Usito for Québec, Wiktionnaire).
 2. Fix it where the card comes from:
-   - `core.json`, or `tools/idioms/data.py` for a card of an idiom family
+   - `core.json`, or `tools/idioms/data.py` for a card written there
+   - `tools/idioms/families.tsv` for the families an expression is listed under, and `construction_groups.tsv` beside it for a construction
    - `tools/topics/data.py`
    - `mistakes.json`
    - `tools/frequency_fixes.tsv`
@@ -249,7 +250,9 @@ The interface uses Google's Material icons. Those in `material-icons-core` come 
 
 ## Source file notices
 
-Every Kotlin and Python file of ours starts with a notice. It has the copyright, the SPDX licence identifier (`GPL-3.0-only`, matching "GNU GPL v3" everywhere else), and a paragraph that reserves text and data mining in the EU. `python3 tools/license_headers.py` writes it into new files and rewrites it everywhere when its text changes, so change the wording there, never by hand. Files that hold card content or public-domain texts are listed in `NOT_CODE`, and code that implements someone else's published work in `CREDITS`. Generated Kotlin gets the notice from its generator (`tools/make_palettes.py` does this).
+Every Kotlin and Python file of ours starts with a notice. It has the copyright, the SPDX licence identifier (`GPL-3.0-only`, matching "GNU GPL v3" everywhere else), and a paragraph that reserves text and data mining in the EU. `python3 tools/license_headers.py` writes it into new files and rewrites it everywhere when its text changes, so change the wording there, never by hand. Files that hold card content or public-domain texts are listed in `CONTENT` and get a CC BY-SA 4.0 notice, which says whether the text was written for OuiLearn, is partly adapted from Lexique and Wiktionary, or stands beside original texts. Code that implements someone else's published work is listed in `CREDITS`. Generated Kotlin gets the notice from its generator (`tools/make_palettes.py` does this).
+
+The same check fails when nothing says which licence a new file is under. A table in `tools/` goes in `CONTENT` or `CHECK_LISTS`, and a Python file beside the lessons, topics, idioms, or texts in `CONTENT` or `SCRIPTS_THERE`. A new deck file has to be named in the decks' `LICENSE`, in `NOTICE.md`, and in [docs/LICENSING.md](docs/LICENSING.md).
 
 The reservation relies on Article 4(3) of Directive (EU) 2019/790. Under it, the EU exception for text and data mining doesn't apply to a work whose rightholder has expressly reserved that use. OuiLearn's code may still be mined on the GPL's terms, just not under that exception. The reservation adds no term to the GPL.
 
@@ -275,6 +278,7 @@ When a change alters how something works, update the doc that describes it in th
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for code structure, and [docs/STUDYING.md](docs/STUDYING.md) and [docs/FEATURES.md](docs/FEATURES.md) for how each part works
 - [docs/CONTENT.md](docs/CONTENT.md) for card data and how it is built
 - [docs/DATA.md](docs/DATA.md) for learner data, IDs, and the backup format
+- [docs/LICENSING.md](docs/LICENSING.md) for which licence covers what, and where the content comes from
 - [docs/PORTING.md](docs/PORTING.md) for how the code is shared between platforms
 - [docs/DESKTOP.md](docs/DESKTOP.md) and [docs/IOS.md](docs/IOS.md) for what differs on the desktop and on iPhone and iPad
 - [docs/INSTALL.md](docs/INSTALL.md) and [docs/INSTALL.fr.md](docs/INSTALL.fr.md), together, for installing, updating, and where progress is kept

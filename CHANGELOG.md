@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.1.0 (versionCode 30)
 
-Nearly every word, from beginner to advanced (CEFR levels A1–C2), now has an example sentence, and many more show synonyms and opposites, which open with a tap. A list of words from your class can become cards. Browse has a place for expressions, and the search finds small words, plurals, and whole phrases. The words, expressions, lessons, and reading texts were checked again. Your progress stays as it is.
+Nearly every word, from beginner to advanced (CEFR levels A1–C2), now has an example sentence, and many more show synonyms and opposites, which open with a tap. Twelve new lessons teach expressions, ten new everyday texts are ready to read, and about 160 constructions and linking phrases are new. In Browse, expressions have a place of their own and are sorted into families. A word's page leads to the expressions, common mistakes, lessons, and texts that go with it. A list of words from your class can become cards. The words, expressions, lessons, and reading texts were checked again. Your progress stays as it is.
 
 If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://github.com/anotheropencontributor/OuiLearn/releases/tag/v2.0.0) first. Those versions can't open your progress once a newer one has.
 
@@ -12,6 +12,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - About 17,500 more words have an example sentence with its translation.
 - More than 3,000 words that had no synonyms now show some, and nearly 2,500 that had no opposites do too. A synonym you type counts as another way to say it.
+- 159 new constructions and linking phrases, from beginner to advanced (CEFR levels A1–C2), such as « il reste », « avoir l'impression de », « tu ferais mieux de », « il est question de », « en être à », and « à en croire ».
+- More than 50 constructions that had little on their card now have a second example, synonyms, or a note on what follows them and what they are easily confused with.
 - Meanings that were unclear, incomplete, or in an unhelpful order are corrected at every level.
 - Synonyms and opposites that didn't fit are gone, so a typed answer that is only loosely related no longer counts as right.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
@@ -26,16 +28,28 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - What the other region says is now under **Synonyms**, with its label. It also says which wording it stands for: on the page of « pétard », « être en (beau) fusil » stands for « être en pétard ».
 - With **Show region-specific equivalents** off, **Opposites** also leaves out the other region's words.
 - A word's page leads to its topics, and a verb's to practice on that verb.
+- A word's page shows the constructions and expressions that use it, such as « avoir besoin de » on the page of « besoin ». With many of them, the first few show and a button brings the rest. An expression's page leads to its main words.
+- Under **Easily mixed up**, the other words open their own page.
+- When there is a common mistake about a word, the word's page leads to it, and the mistake's page leads to its words. A grammar word's page leads to its grammar points and common mistakes too, and they lead back to it.
 
 ### Browse and search
 
 - Expressions have a place of their own in Browse and in the search, with set phrases, constructions, and linking words to choose from.
+- Every expression belongs to one or more families, such as animals, the body, feelings, or work and money. In Browse, choose **Expressions** and then a family to see only its expressions, with the lessons that teach them.
+- Constructions have families too, by what they do, such as must and should, comparing, or if and although.
+- **Expressions and idioms** and **Constructions** can practise one family. Open it with **Practise** from the family in Browse, or pick a family under **Change**. If few are at your level, phrases from the nearest levels join in.
+- Once you've finished a lesson on expressions or constructions, it leads to their families in Browse.
+- The page of an expression, a construction, or a linking word leads to the lessons that practise it, their grammar, and its families.
 - The search finds small words by their meaning. "But", "with", and "because" show « mais », « avec », and « parce que » first or nearly so. They used to come after every card that held the English word.
 - You can search for a phrase as you say it, such as « casser les pieds à quelqu'un » or « ne jamais ». An expression you type in full comes before the words in it, even without its article, « se », or « à quelqu'un ».
 - The search also finds words by an English plural, such as "wolves", and by another spelling: "check", "practice", and "meter" find « chèque », « pratiquer », and « mètre ».
+- The search finds topics too, by their name or by what is in them, such as "pharmacy".
 - « En » and other small words that the search left out are listed again, and « ne… guère » is listed once.
+- The words you looked up lately are listed in Browse and in the search, so you can go back to them or add them to your cards. They stay for one week. You can keep them until you clear them, or not at all, and remove one word or all of them. The list stays on your device.
 - In **Progress**, the number of words you know and each level open the words they count.
 - Lessons and common mistakes lead to their grammar, and in a situation, other ways to say something open their card.
+- A topic's page also has the lessons and the reading texts on it. Many more texts now have their topics.
+- The end of a reading text also leads to the grammar points it shows.
 - A topic under a reading text opens the topic's page. It used to start a study session.
 - The word list keeps room for its words on a phone held sideways and with very large text.
 
@@ -60,22 +74,34 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### Studying and lessons
 
 - Ten more everyday texts to read, from beginner to intermediate (CEFR levels A1–B1), set in France and in Québec: a café menu, the way to a friend's home, a week at a sports centre, a note about a sick child, a late train, a flat to visit, a sweater to exchange, a job application, a notice about sorting rubbish, and a week without a phone.
+- Twelve new lessons are about expressions, one at B1, seven at B2, three at C1, and one at C2: proverbs, moods, work and money, love and quarrels, character, food, the body, weather and colours, saying how something was done, numbers, the news, and old words that live in one phrase. Each has a conversation and exercises, and leads to practice on its expressions.
+- A grammar point's page has **Practise this point**, a round of questions from its lessons and common mistakes. Your lesson scores stay as they are.
+- At the end of a study session, OuiLearn suggests a reading text at your level that uses some of the words you've just studied, when it has one you haven't read.
 - A typed answer is wrong when it is a word the card lists as its opposite, even one only a letter or two away, such as « décélérer » for « accélérer ».
 - Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
 - British spelling covers many more words, such as "synchronise".
 - **Today** no longer promises more new cards than a session holds near the end of a level.
+- Topics hold about twice as many words and expressions, all from the word list. Your progress on them counts already, so a topic you had finished may have new words to offer. If it is set to come first, its new words come before the others again.
+- **Le or la?** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
+- **Conjugation** also asks about verbs used only with « se », such as « se réfugier » and « se bagarrer ».
+- **Linking words** has six more, such as « car », « concernant », and « auparavant ». Situations have about 70 more things to say.
+- Listening cards and dictation know about 40 more words that sound like another, such as « né » and « nez ».
+- When you mix up two words such as « poivre » and « poivron » or « rendre » and « retourner », the answer says what tells them apart, for 27 more groups of words.
 - A lesson's sentence that you took out of your new cards stays out when an update brings new sentences.
 - A clock that had been set ahead no longer holds words back.
+- **About OuiLearn** says which part of the content was written for OuiLearn, and links to [a page](docs/LICENSING.md) that shows which licence covers what and how to credit what you reuse. A file exported to Anki names its sources and licence too.
 - Some inaccuracies in the lessons, the grammar points, the common mistakes, and the reading texts are fixed. The phrase trainers no longer offer a wrong choice that would also fit.
 - The explanations in the lessons, the common mistakes, and the notes on the reading texts are clearer. More exercises explain their answer, and more right answers are accepted.
 - In lessons and **Common mistakes**, a filled gap no longer leaves a space after an apostrophe, as in « d'accord ».
 - Tapping a word opens the right card in more sentences, such as « dure » in « le film dure deux heures » and « seconde » in « une seconde chance ».
+- A tap also opens a construction in the feminine, in the plural, in other persons and tenses, or in a question, such as « elle est contente de », « il lui arrivait de », and « avez-vous l'intention de ». Ordinary words that only look like one keep their own card.
 
 ### Backups
 
 - If a restore is interrupted, the settings of the backup are taken over too the next time OuiLearn opens.
 - Backups and restores say what went wrong on a device that is out of space.
 - A backup with a password is harder to break into: guessing each password takes about twice as long. Older backups open as before, and older versions open the new ones.
+- In the Anki export, a card says how casual or formal it is and has its topics as tags.
 
 ### On phones and tablets
 

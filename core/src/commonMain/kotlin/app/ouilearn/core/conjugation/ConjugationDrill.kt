@@ -18,6 +18,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
+import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.EnglishVerbGloss
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.VerbAuxiliary
@@ -37,6 +38,26 @@ data class ConjugationVerb(val id: String, val infinitive: String, val gloss: St
         /** The first of [senses] that is what [infinitive] itself means, see [VerbSenses.gloss]. */
         fun glossFor(senses: List<String>, infinitive: String = "", region: Region = Region.All): String? =
             VerbSenses.gloss(senses, infinitive, region)
+
+        /**
+         * The verb a card with these [senses] is asked as, or null when it has none to ask. A card whose
+         * verb only means something with « se », such as réfugier, is asked as « se réfugier ».
+         */
+        fun of(id: String, senses: List<String>, infinitive: String, level: Level, region: Region = Region.All): ConjugationVerb? {
+            glossFor(senses, infinitive, region)?.let { return ConjugationVerb(id, infinitive, it, level) }
+            // « il s'ensuit que » is all there is of s'ensuivre.
+            if (FrenchConjugator.thirdPersonOnly(infinitive)) return null
+            val reflexive = VerbSenses.reflexiveOnly(senses, infinitive) ?: return null
+            return glossFor(senses, reflexive, region)?.let { ConjugationVerb(id, reflexive, it, level) }
+        }
+
+        /** The one of [verbs] typed whole, with or without accents. « réfugier » finds « se réfugier », unless a verb is asked without « se ». */
+        fun typed(verbs: List<ConjugationVerb>, query: String): ConjugationVerb? {
+            val wanted = BrowseSearch.normalize(query, strictAccents = false).trim()
+            val names = verbs.map { BrowseSearch.normalize(it.infinitive, strictAccents = false) }
+            val at = names.indexOf(wanted).takeIf { it >= 0 } ?: names.indexOfFirst { it == "se $wanted" || it == "s'$wanted" }
+            return verbs.getOrNull(at)
+        }
     }
 }
 

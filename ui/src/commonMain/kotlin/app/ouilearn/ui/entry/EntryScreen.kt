@@ -62,6 +62,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.notes.noteFirstLine
@@ -69,6 +70,8 @@ import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.ParticipleWords
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.LookUps
+import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.NoteChange
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
@@ -104,6 +107,7 @@ import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.familyLinks
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
@@ -111,6 +115,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteRows
 import app.ouilearn.ui.notes.NoteTooLong
@@ -133,6 +138,9 @@ import app.ouilearn.ui.res.entry_participle_noun
 import app.ouilearn.ui.res.entry_reset
 import app.ouilearn.ui.res.entry_reset_body
 import app.ouilearn.ui.res.entry_reset_title
+import app.ouilearn.ui.res.family_title
+import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.links_lessons
 import app.ouilearn.ui.res.note_from_word
 import app.ouilearn.ui.res.note_hint
 import app.ouilearn.ui.res.notes_on_page
@@ -146,6 +154,7 @@ import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -183,6 +192,7 @@ class EntryViewModel(
     private val settingsRepo: SettingsRepository,
     private val speaker: Speaker,
     private val study: StudyRepository,
+    private val lookUps: LookUps,
     private val id: String,
 ) : ViewModel() {
     val state: StateFlow<EntryUi?> = combine(
@@ -207,9 +217,9 @@ class EntryViewModel(
     private val _participleLink = MutableStateFlow<ParticipleLink?>(null)
     val participleLink: StateFlow<ParticipleLink?> = _participleLink.asStateFlow()
 
-    private val _askable = MutableStateFlow(false)
-    /** Whether Conjugation can ask about this verb. */
-    val askable: StateFlow<Boolean> = _askable.asStateFlow()
+    private val _askedAs = MutableStateFlow<String?>(null)
+    /** The infinitive Conjugation asks this verb as, « se réfugier » for réfugier, or null when it doesn't. */
+    val askedAs: StateFlow<String?> = _askedAs.asStateFlow()
 
     private var deleted = false
 
@@ -232,8 +242,28 @@ class EntryViewModel(
             }
             _verbHomographs.value = homographs
             _participleLink.value = participleLink(entry)
-            _places.value = EntryPlaces(deck.finder.sentences.of(id, settingsRepo.current().startLevel), situations, content.topics().filter { id in it.entries })
-            _askable.value = isVerb && deck.trainers.conjugationVerbs(settingsRepo.current(), allLevels = true).any { it.infinitive == entry.term }
+            val level = settingsRepo.current().startLevel
+            _places.value = withContext(Dispatchers.Default) {
+                // Read beside the expressions: the first page after a start waits for both to be worked out.
+                val meetings = async { deck.finder.sentences.of(id, level) }
+                val expressions = deck.finder.expressionWords()
+                val using = expressions.using(id)
+                val phrases = deck.getAll(using)
+                val lessons = Lessons.practising(id, content.lessons().lessons)
+                EntryPlaces(
+                    meetings = meetings.await(),
+                    situations = situations,
+                    topics = content.topics().filter { id in it.entries },
+                    lessons = lessons,
+                    points = if (lessons.isEmpty()) emptyList() else content.grammarPoints().let { points -> lessons.mapNotNull { points.of(it.id) }.distinct() },
+                    phrases = using.mapNotNull { phrases[it] },
+                    words = expressions.of(id),
+                    mistakes = content.mistakes().mistakes.filter { id in it.words },
+                )
+            }
+            _askedAs.value = if (!isVerb) null else {
+                deck.trainers.conjugationVerbs(settingsRepo.current(), allLevels = true).firstOrNull { it.id == entry.id || it.infinitive == entry.term }?.infinitive
+            }
         }
     }
 
@@ -297,11 +327,16 @@ class EntryViewModel(
         }
     }
 
-    /** Deletes the learner's own card, and tells [then] how to bring it back with its note. */
+    /** Deletes the learner's own card, and tells [then] how to bring it back with its note and its line among the words looked up. */
     fun delete(then: (undo: suspend () -> Unit) -> Unit) = viewModelScope.launch {
         deleted = true
         val card = deck.own.delete(id)
-        then { deck.own.undelete(card) }
+        val lookedUp = lookUps.current.value.orEmpty().filter { it.kind == LookedUpKind.Card && it.word == id }
+        lookUps.remove(lookedUp)
+        then {
+            deck.own.undelete(card)
+            lookUps.putBack(lookedUp)
+        }
     }
 
     fun speak(text: String) = viewModelScope.launch {
@@ -351,12 +386,12 @@ private fun EntryPage(
     inPane: Boolean,
     barBack: (() -> Unit)?,
 ) {
-    val vm = appViewModel(key = id) { EntryViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, id) }
+    val vm = appViewModel(key = id) { EntryViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, it.lookUps, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
     val places by vm.places.collectAsStateWithLifecycle()
     val verbHomographs by vm.verbHomographs.collectAsStateWithLifecycle()
     val french = frenchUi()
-    val askable by vm.askable.collectAsStateWithLifecycle()
+    val askedAs by vm.askedAs.collectAsStateWithLifecycle()
     val participleLink by vm.participleLink.collectAsStateWithLifecycle()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
@@ -442,6 +477,10 @@ private fun EntryPage(
                     EntryStanding(state, entry, own = vm.custom, onAdd = { vm.learn() }, onMark = { vm.flag(it) })
                     EntryLeftOut(state, entry, onLearn = { vm.learn() }, onExclude = { vm.exclude() })
                     var writing by rememberSaveable { mutableStateOf(false) }
+                    // It stands above the note, so it waits while one is being written: « Done » would move away from the finger.
+                    var placed by remember { mutableStateOf(places != null) }
+                    if (places != null && !(narrow && writing)) placed = true
+                    val ready = places.takeIf { placed }
                     // One that waits for room on the device shows as written, not as it was before.
                     val shown by vm.shownNote.collectAsStateWithLifecycle()
                     val note = shown ?: state.note.orEmpty()
@@ -463,8 +502,9 @@ private fun EntryPage(
                             onOpenEntry = { id, term -> onOpenLink(AppLink(LinkKind.Word, id, term)) },
                         )
                     }
-                    places?.let {
+                    ready?.let {
                         val bare = vm.custom && entry.examples.isEmpty()
+                        EntryPhrases(it, state.settings, onOpenLink)
                         // With a mouse, the text of the page can be selected and copied.
                         SelectableText(parts = true) {
                             EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(EditRoute(id, sentence = true)) }) else null)
@@ -477,9 +517,20 @@ private fun EntryPage(
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             RelatedLinks(
                                 stringResource(Res.string.topics_title),
-                                places?.topics.orEmpty().map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
+                                ready?.topics.orEmpty().map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
                                 onOpenLink,
                             )
+                            RelatedLinks(
+                                stringResource(Res.string.links_lessons),
+                                places?.lessons.orEmpty().map { AppLink(LinkKind.Lesson, it.id, it.title(french)) },
+                                onOpenLink,
+                            )
+                            RelatedLinks(
+                                stringResource(Res.string.grammar_title),
+                                places?.points.orEmpty().map { AppLink(LinkKind.Grammar, it.id, it.title(french)) },
+                                onOpenLink,
+                            )
+                            RelatedLinks(stringResource(Res.string.family_title), familyLinks(entry.tags), onOpenLink)
                             if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs) { onOpenLink(AppLink(LinkKind.Word, it.id, it.term)) }
                             participleLink?.let { link -> ParticipleRow(link) { onOpenLink(AppLink(LinkKind.Word, link.linkId, link.term)) } }
                             val headTerm = entry.term
@@ -494,7 +545,7 @@ private fun EntryPage(
                                     // A word only the other region uses still gets its English.
                                     englishGloss = ConjugationVerb.glossFor(entry.en, headTerm, state.settings.region)
                                         ?: ConjugationVerb.glossFor(entry.en, headTerm),
-                                    onPractise = if (askable) ({ onOpenLink(AppLink(LinkKind.Verb, headTerm, headTerm)) }) else null,
+                                    onPractise = askedAs?.let { verb -> ({ onOpenLink(AppLink(LinkKind.Verb, verb, verb)) }) },
                                 )
                             }
                         }

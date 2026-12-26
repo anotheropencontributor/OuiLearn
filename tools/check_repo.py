@@ -233,6 +233,12 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
         for example in examples:
             if not fit_examples.fits(lx_ids[entry_id]["en"], example, lx_ids[entry_id]["term"]):
                 errors.append(("Examples", f"own_examples.tsv: « {example['fr']} » doesn't use a meaning of {entry_id}"))
+    # The list of those Wiktionary has too, which docs/LICENSING.md sends people to, names rows that are still there.
+    own_rows = {(entry_id, example["fr"]) for entry_id, examples in fit_examples.OWN_EXAMPLES.items() for example in examples}
+    for line in (ROOT / "tools/wiktionary_examples.tsv").read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#") and tuple(line.split("\t")) not in own_rows:
+            entry_id, _, french = line.partition("\t")
+            errors.append(("Examples", f"tools/wiktionary_examples.tsv lists « {french} » for {entry_id}, but own_examples.tsv no longer has it. Copy the new French there if it is still Wiktionary's sentence, corrected, or delete the row if you wrote a new one"))
     readings = fit_examples.Readings()
     for entry in all_entries.values():
         if entry["id"].startswith("lx-"):

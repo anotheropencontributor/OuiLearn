@@ -26,6 +26,8 @@ import json
 import sys
 from pathlib import Path
 
+from license_headers import content_notice
+
 ROOT = Path(__file__).resolve().parent.parent
 DECKS = ROOT / "app/src/main/assets/deck"
 KNOWN = ROOT / "tools/known_ids.txt"
@@ -70,7 +72,7 @@ def main() -> int:
     added = current - known
     if added or not KNOWN.exists():
         lines = sorted(f"{kind} {id_}" for kind, id_ in known | current)
-        KNOWN.write_text(HEADER + "\n".join(lines) + "\n", encoding="utf-8")
+        KNOWN.write_text(content_notice("tools/known_ids.txt") + HEADER + "\n".join(lines) + "\n", encoding="utf-8")
         print(f"Added {len(added)} new IDs to {KNOWN.relative_to(ROOT)}.")
     changes = load(DECKS / "ids.json")
     undecided = []

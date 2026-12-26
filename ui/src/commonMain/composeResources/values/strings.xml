@@ -402,6 +402,7 @@
     <string name="section_other_ways">Synonyms</string>
     <string name="section_opposites">Opposites</string>
     <string name="section_examples">Examples</string>
+    <string name="section_word_by_word">Word by word</string>
     <string name="section_mixed_up">Easily mixed up</string>
     <string name="section_notes">Usage notes</string>
     <string name="section_conjugations">Conjugations</string>
@@ -1015,7 +1016,8 @@
     <string name="about_privacy">OuiLearn has no internet permission, no ads, and no tracking. Your progress is saved on your device. It goes elsewhere only in a backup, or when you export or share it.</string>
     <string name="about_teacher">Using OuiLearn with a teacher</string>
     <string name="about_content_title">Card content</string>
-    <string name="about_content_body">Cards, lessons, and translations are shared under CC BY-SA 4.0. The expressions, idioms, situations, and lessons, and the simple retellings and everyday texts in Reading, were written for OuiLearn. The original texts in Reading are in the public domain, copied from the printed edition named under each one as transcribed on French Wikisource. There are two exceptions: the French Constitution, from Légifrance, is reused under the Licence Ouverte 2.0, and the Canadian Charter of Rights and Freedoms is reproduced in both its official languages under Canada’s Reproduction of Federal Law Order. The frequency word list combines Lexique 4.15 with glosses and examples from Wiktionary, and the word forms that let you tap any word in a sentence come from Lexique 4.15 too. Corrections are very welcome.</string>
+    <string name="about_content_body">Cards, lessons, and translations are shared under CC BY-SA 4.0. The expressions, idioms, situations, and lessons, and the simple retellings and everyday texts in Reading, were written for OuiLearn. The original texts in Reading are in the public domain, copied from the printed edition named under each one as transcribed on French Wikisource. There are two exceptions: the French Constitution, from Légifrance, is reused under the Licence Ouverte 2.0, and the Canadian Charter of Rights and Freedoms is reproduced in both its official languages under Canada’s Reproduction of Federal Law Order. The frequency word list is adapted from Lexique 4.15 and from the English and French Wiktionary. Many of its example sentences, and some of its meanings, synonyms, and opposites, were written or chosen for OuiLearn. The word forms that let you tap any word in a sentence come from Lexique 4.15 too. Corrections are very welcome.</string>
+    <string name="about_licensing">Which licence covers what</string>
     <string name="about_ai_title">AI disclosure</string>
     <string name="about_ai_body">Parts of OuiLearn’s code and content were written with the help of AI tools. Everything made with them was reviewed and edited by hand. The maintainer, %1$s, develops the app, directs the project, and decides what ships.</string>
     <string name="about_credits">Built with</string>
@@ -1199,6 +1201,7 @@
         <item quantity="other">You can stop here or keep going: %1$d cards left.</item>
     </plurals>
     <string name="mistakes_title">Common mistakes</string>
+    <string name="mistakes_words">The words it’s about</string>
     <string name="mistakes_intro">Each one explains the mistake and the fix, with a few quick drills. Start with the ones you recognise in your own French.</string>
     <plurals name="mistakes_card">
         <item quantity="one">A mix of %1$d question</item>
@@ -1235,6 +1238,14 @@
     <plurals name="topics_words_started">
         <item quantity="one">%1$d of %2$d words started</item>
         <item quantity="other">%1$d of %2$d words started</item>
+    </plurals>
+    <plurals name="topics_lessons">
+        <item quantity="one">%1$d lesson on this</item>
+        <item quantity="other">%1$d lessons on this</item>
+    </plurals>
+    <plurals name="topics_texts">
+        <item quantity="one">%1$d text to read</item>
+        <item quantity="other">%1$d texts to read</item>
     </plurals>
     <plurals name="topics_known">
         <item quantity="one">%1$d known</item>
@@ -1333,6 +1344,10 @@
     <plurals name="study_practise_slipped">
         <item quantity="one">Practise this one</item>
         <item quantity="other">Practise these %1$d</item>
+    </plurals>
+    <plurals name="study_text_words">
+        <item quantity="one">A text to read, with %1$d of the words you’ve just studied</item>
+        <item quantity="other">A text to read, with %1$d of the words you’ve just studied</item>
     </plurals>
     <string name="study_practise_slipped_note">This practice saves no review.</string>
     <string name="study_easier_label">Easier word</string>
@@ -1572,7 +1587,21 @@
     </plurals>
     <string name="search_show_all">Show all %1$d</string>
     <string name="search_mistake_line">Common mistake · %1$s</string>
-    <string name="search_hint">Find a word in French or English, a lesson, a point of grammar, a situation, a text, or a page such as Settings.</string>
+    <string name="search_hint">Find a word in French or English, a lesson, a point of grammar, a topic, a situation, a text, or a page such as Settings.</string>
+    <string name="looked_up_title">Looked-up words</string>
+    <string name="looked_up_line">Go back to them, or add them to your cards</string>
+    <string name="looked_up_all">All looked-up words</string>
+    <string name="looked_up_add">Add %1$s to my cards</string>
+    <string name="looked_up_removed">Removed from the list</string>
+    <string name="looked_up_clear">Clear the list</string>
+    <string name="looked_up_cleared">List cleared</string>
+    <string name="looked_up_empty">Words you open from a search, from Browse, or in a text will be listed here.</string>
+    <string name="looked_up_not_kept">No list is kept of the words you look up.</string>
+    <string name="looked_up_keep">Keep looked-up words</string>
+    <string name="looked_up_keep_none">Don’t keep them</string>
+    <string name="looked_up_keep_week">For one week</string>
+    <string name="looked_up_keep_always">Until I clear them</string>
+    <string name="looked_up_keep_help">Words you open, for example from a search, from Browse, or in a text, are listed in Browse and in the search. The list stays on this device and is never in a backup. If you choose not to keep them, the list is deleted. If you choose one week, words older than that are deleted.</string>
     <string name="search_pick">Pick a result to see it here.</string>
     <string name="search_none">Nothing found for “%1$s”</string>
     <string name="search_none_help">Check the spelling, or try the word in English or French.</string>
@@ -1580,6 +1609,13 @@
     <string name="grammar_title">Grammar</string>
     <string name="grammar_builds_on">Builds on</string>
     <string name="grammar_in_texts">In the texts</string>
+    <string name="grammar_practise">Practise this point</string>
+    <plurals name="grammar_practise_note">
+        <item quantity="one">%1$d question from its lessons and common mistakes. Your lesson scores stay as they are.</item>
+        <item quantity="other">%1$d questions from its lessons and common mistakes. Your lesson scores stay as they are.</item>
+    </plurals>
+    <string name="grammar_practise_few">There are too few questions on this point for a round.</string>
+    <string name="grammar_practise_all">You’ve now had every question on this point.</string>
     <string name="grammar_also">Also in</string>
     <string name="info_practice_body">Questions on one thing at a time: genders, verb endings, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. When you have finished a lesson with something to practise, that comes first.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
     <string name="info_grammar_body">Every point of grammar in the lessons, at all levels. Each has a page with its lessons, the lessons those build on, common mistakes, practice, and sentences from the reading texts. Open a sentence to read on from there.\n\nTenses and moods keep their French names, as in French courses.</string>
@@ -2488,8 +2524,8 @@
     <string name="link_rephrasing">Explains, specifies, or gives an example</string>
     <string name="link_topic">Brings in or changes the topic</string>
     <string name="link_choice">Offers a choice</string>
-    <string name="info_expressions_body">Practice with the set phrases and idioms in your cards, at the levels you pick. A round asks what a phrase means, how to say something in French, or which phrase fills the gap in an example. Expressions include idioms, whose meaning isn’t in their words (poser un lapin, to stand someone up). Phrases you miss come back at the end of the round, and the results list them so you can practise them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
-    <string name="info_constructions_body">Constructions are sentence patterns with a slot to fill, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Gaps you type train the forms they need. Phrases you miss come back at the end of the round, and the results list them so you can practise them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_expressions_body">Practice with the set phrases and idioms in your cards, at the levels you pick. Under Change, you can also pick one family, such as animals or feelings. A round asks what a phrase means, how to say something in French, or which phrase fills the gap in an example. Expressions include idioms, whose meaning isn’t in their words (poser un lapin, to stand someone up). Phrases you miss come back at the end of the round, and the results list them so you can practise them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_constructions_body">Constructions are sentence patterns with a slot to fill, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Under Change, you can also pick one family, such as comparing or making things happen. Gaps you type train the forms they need. Phrases you miss come back at the end of the round, and the results list them so you can practise them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="info_linking_body">Linking words join ideas: donc gives a result, cependant sets up a contrast, d’abord puts events in order. A round asks what a linking word means, which one fits a sentence, or what job it does, and the wrong choices are never ones that could also fit. It covers the linking phrases in your cards, the common linking words from the word list, and the small ones taught in lessons. Phrases you miss come back at the end of the round. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="settings_types_help">Expressions include idioms. Constructions are patterns with a slot to fill (il vaut mieux + infinitive). Linking words join ideas (donc, cependant).</string>
     <string name="phrase_blank" translatable="false">_____</string>
@@ -2671,4 +2707,55 @@
     <string name="list_added">List added</string>
     <string name="list_note">Word list</string>
     <string name="keep_text_cards">Make cards</string>
+    <!-- The families of expressions, in Browse, the phrase trainers, and lessons. -->
+    <string name="family_title">Families</string>
+    <string name="family_all">All families</string>
+    <string name="family_shown">Family: %1$s</string>
+    <string name="family_help_browse">A phrase can be in several families. Each number says how many cards the family has with your search and filters.</string>
+    <string name="family_help_trainer">A phrase can be in several families. Each number counts its phrases in this trainer, at every level.</string>
+    <string name="family_setup_title">Family</string>
+    <string name="family_setup_help">Practise one family alone. Your choice lasts for this visit, and the trainer then goes back to all of them.</string>
+    <string name="family_near_levels">There are few at your levels, so phrases from %1$s join in.</string>
+    <string name="family_group_mentions">What it mentions</string>
+    <string name="family_group_about">What it’s about</string>
+    <string name="family_group_other">Other groups</string>
+    <string name="family_group_does">What it does</string>
+    <string name="family_animals">Animals</string>
+    <string name="family_body">The body</string>
+    <string name="family_food">Food and drink</string>
+    <string name="family_weather">Weather, nature, and colours</string>
+    <string name="family_clothes">Clothes</string>
+    <string name="family_objects">Objects and buildings</string>
+    <string name="family_numbers">Numbers</string>
+    <string name="family_coup">With “coup”</string>
+    <string name="family_greetings">Greetings and politeness</string>
+    <string name="family_reactions">Reactions and opinions</string>
+    <string name="family_feelings">Feelings and moods</string>
+    <string name="family_love">Love, friends, and quarrels</string>
+    <string name="family_character">Looks and character</string>
+    <string name="family_talking">Talking and lies</string>
+    <string name="family_effort">Effort and trouble</string>
+    <string name="family_health">Health and sleep</string>
+    <string name="family_time">Time</string>
+    <string name="family_adverbs">Adverb phrases</string>
+    <string name="family_work">Work, study, and money</string>
+    <string name="family_daily">Daily life</string>
+    <string name="family_news">News, society, and culture</string>
+    <string name="family_proverbs">Proverbs</string>
+    <string name="family_formal">Formal and literary</string>
+    <string name="family_other">Other everyday expressions</string>
+    <string name="family_must">Must and should</string>
+    <string name="family_can">Can and may</string>
+    <string name="family_want">Wanting and feeling</string>
+    <string name="family_try">Trying, managing, and habits</string>
+    <string name="family_make">Making things happen</string>
+    <string name="family_stages">Time and stages</string>
+    <string name="family_if">If and although</string>
+    <string name="family_cause">Cause, purpose, and result</string>
+    <string name="family_compare">Comparing</string>
+    <string name="family_no">No, never, and only</string>
+    <string name="family_doubt">Opinion and doubt</string>
+    <string name="family_stress">Stress and questions</string>
+    <string name="family_basics">Everyday basics</string>
+    <string name="links_family">%1$s: %2$s</string>
 </resources>

@@ -311,6 +311,39 @@ class ConjugationDrillTest {
     }
 
     @Test
+    fun aVerbOnlyUsedWithSeIsAskedWithIt() {
+        fun verb(infinitive: String, vararg senses: String) = ConjugationVerb.of("v", senses.toList(), infinitive, Level.B1)
+        assertEquals("se réfugier", verb("réfugier", "(se réfugier) to take refuge, to shelter")?.infinitive)
+        assertEquals("s'évaporer", verb("évaporer", "(s’évaporer) to evaporate")?.infinitive)
+        assertEquals("se soucier", verb("soucier", "(se soucier de) to worry about, to care about")?.infinitive)
+        // A meaning of its own comes first, and a phrase or a participle is no verb to ask.
+        assertEquals("dépêcher", verb("dépêcher", "to hurry (se dépêcher)", "to dispatch")?.infinitive)
+        assertEquals(null, verb("boumer", "(ça boume ?, informal) how's things?"))
+        assertEquals(null, verb("réputer", "(être réputé) to be reputed"))
+        assertEquals(null, verb("rendre", "(se rendre compte) to realise"))
+
+        val senses = listOf("(se soucier de) to worry about, to care about")
+        val drill = ConjugationDrill(
+            listOf(verb("soucier", *senses.toTypedArray())!!), setOf(VerbTense.Present), ConjugationMode.Translate, TranslationDirection.ToEnglish,
+            meanings = VerbMeanings(VerbSenses.wordings(senses, "soucier", Region.France)),
+        )
+        val question = generateSequence { drill.next(Random(1)) }.first()
+        assertEquals("se soucier", question.infinitive)
+        assertTrue("worr" in question.english, question.english)
+        assertTrue(question.otherGlosses.any { "care about" in it }, question.otherGlosses.toString())
+    }
+
+    @Test
+    fun aReflexiveVerbIsFoundWithOrWithoutSe() {
+        val verbs = listOf("se réfugier", "s'évaporer", "se marier", "marier").map { ConjugationVerb(it, it, "", Level.B1) }
+        for ((typed, found) in listOf(
+            "réfugier" to "se réfugier", "refugier" to "se réfugier", "se réfugier" to "se réfugier",
+            "évaporer" to "s'évaporer", "s’évaporer" to "s'évaporer", "marier" to "marier",
+        )) assertEquals(found, ConjugationVerb.typed(verbs, typed)?.infinitive, typed)
+        assertEquals(null, ConjugationVerb.typed(verbs, "fuir"))
+    }
+
+    @Test
     fun aMeaningThatBelongsToAnotherVerbIsSkipped() {
         assertEquals("to dispatch", ConjugationVerb.glossFor(listOf("to hurry (se dépêcher)", "to dispatch")))
         assertEquals("to untangle", ConjugationVerb.glossFor(listOf("to manage, to get by (s’en sortir)", "to untangle")))
@@ -359,11 +392,12 @@ class ConjugationDrillTest {
             "bourrer", Region.France,
         )
         assertEquals(
-            listOf("bourrer: to stuff", "bourrer: to cram (a bag)", "se bourrer: to get drunk", "bourrer: to blow the whistle for", "bourrer: to wreck"),
+            listOf("bourrer: to stuff", "bourrer: to cram (a bag)", "se bourrer: to get drunk", "bourrer: to blow the whistle for", "bourrer: to wreck",
+                "se bourrer: to stuff oneself with"),
             wordings.map { "${it.infinitive}: ${it.english}" },
         )
         assertEquals(listOf("to stuff"), wordings.filter { it.first }.map { it.english })
-        assertEquals(listOf("to cram (a bag)", "to blow the whistle for"), wordings.filter { it.narrowed }.map { it.english })
+        assertEquals(listOf("to cram (a bag)", "to blow the whistle for", "to stuff oneself with"), wordings.filter { it.narrowed }.map { it.english })
     }
 
     /** The drill's only question about [infinitive] in [tense], with the meanings of [cards]. */
@@ -517,7 +551,7 @@ class ConjugationDrillTest {
         val dir = File("../app/src/main/assets/deck")
         val verbs = listOf("core.json", "frequency.json").flatMap { name ->
             DeckParser.parse(File(dir, name).readText()).entries.filter { it.pos == "verbe" }
-        }.mapNotNull { e -> ConjugationVerb.glossFor(e.en, e.term)?.let { ConjugationVerb(e.id, e.term, it) } }
+        }.mapNotNull { e -> ConjugationVerb.of(e.id, e.en, e.term, e.level) }
         val drill = ConjugationDrill(verbs, VerbTense.entries.toSet(), ConjugationMode.Translate, TranslationDirection.Both)
         val random = Random(4)
         repeat(3000) {

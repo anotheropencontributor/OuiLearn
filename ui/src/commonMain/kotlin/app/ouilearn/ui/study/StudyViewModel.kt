@@ -91,6 +91,8 @@ data class StudyUiState(
     val slippedWords: List<Entry> = emptyList(),
     /** Set with [metWords]: how many cards were answered, where [reviewed] counts each time one was. */
     val cardsDone: Int = 0,
+    /** Set with [metWords]: the ids of every word answered. */
+    val answeredWords: Set<String> = emptySet(),
     /** The learner is back from a break, and the session holds as many cards as the daily goal at a time. */
     val batch: Boolean = false,
     /** An answer or a mark is taking long to save, on a full disk say, so another can't be given yet. */
@@ -374,7 +376,7 @@ class StudyViewModel(
     /** What the session was about, for the page it ends or waits on. */
     private fun StudyUiState.withWords(): StudyUiState {
         val (met, slipped) = cards.words(newWords)
-        return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get), cardsDone = cards.answered)
+        return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get), cardsDone = cards.answered, answeredWords = cards.answeredWords)
     }
 
     private suspend fun checkGoal() {

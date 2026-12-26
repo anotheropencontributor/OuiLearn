@@ -40,7 +40,12 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.lessons.GrammarPoint
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.mistakes.Mistake
+import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.SentenceSource
 import app.ouilearn.data.Settings
 import app.ouilearn.data.WordMeetings
@@ -73,8 +78,22 @@ import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** What **Where you'll meet it** knows about a word: its sentences, and the situations that use it. [topics] are the lists it is in. */
-data class EntryPlaces(val meetings: WordMeetings, val situations: List<EntryLink>, val topics: List<Topic> = emptyList())
+/**
+ * Where else a word leads. [meetings] and [situations] are for **Where you'll meet it**, [topics] are the lists
+ * it is in, [lessons] those that practise a phrase, and [points] the grammar of those. [phrases] are the
+ * constructions and expressions that use it, [words] what an expression is made of, and [mistakes] the common
+ * mistakes about it.
+ */
+data class EntryPlaces(
+    val meetings: WordMeetings,
+    val situations: List<EntryLink>,
+    val topics: List<Topic> = emptyList(),
+    val lessons: List<Lesson> = emptyList(),
+    val points: List<GrammarPoint> = emptyList(),
+    val phrases: List<Entry> = emptyList(),
+    val words: List<MarkWord> = emptyList(),
+    val mistakes: List<Mistake> = emptyList(),
+)
 
 /**
  * Sentences from lessons and texts the learner can already read, each with a way there, and a link to

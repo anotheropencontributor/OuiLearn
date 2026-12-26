@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 """How a glossary entry is written in its text, by text, where the reader can't find it by its term.
 
 The reader finds an entry written as in the text, or a single word in its dictionary form (« se faner »

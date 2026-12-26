@@ -462,6 +462,7 @@
     <string name="section_other_ways">Synonymes</string>
     <string name="section_opposites">Contraires</string>
     <string name="section_examples">Exemples</string>
+    <string name="section_word_by_word">Mot par mot</string>
     <string name="section_mixed_up">À ne pas confondre</string>
     <string name="section_notes">Remarques d’usage</string>
     <string name="section_conjugations">Conjugaison</string>
@@ -1024,7 +1025,8 @@
     <string name="about_privacy">OuiLearn n’a pas accès à Internet, n’affiche aucune publicité et ne vous suit pas. Votre progression est enregistrée sur votre appareil. Elle n’en sort que dans une sauvegarde, ou si vous l’exportez ou la partagez.</string>
     <string name="about_teacher">Utiliser OuiLearn en complément d’un cours (page en anglais)</string>
     <string name="about_content_title">Contenu des cartes</string>
-    <string name="about_content_body">Les cartes, les leçons et les traductions sont partagées sous licence CC BY-SA 4.0. Les expressions, tournures, situations et leçons, ainsi que les adaptations en français simple et les textes du quotidien de Lecture, ont été écrits pour OuiLearn. Les textes originaux de Lecture sont dans le domaine public ; chacun reprend l’édition imprimée indiquée sous le texte, telle que transcrite sur Wikisource. Deux exceptions : la Constitution française, tirée de Légifrance, est réutilisée sous Licence Ouverte 2.0, et la Charte canadienne des droits et libertés est reproduite dans ses deux langues officielles en vertu du Décret sur la reproduction de la législation fédérale du Canada. La liste de fréquence combine Lexique 4.15 avec des traductions et des exemples du Wiktionary anglais, et les formes qui permettent de toucher n’importe quel mot d’une phrase viennent aussi de Lexique 4.15. Les corrections sont les bienvenues.</string>
+    <string name="about_content_body">Les cartes, les leçons et les traductions sont partagées sous licence CC BY-SA 4.0. Les expressions, tournures, situations et leçons, ainsi que les adaptations en français simple et les textes du quotidien de Lecture, ont été écrits pour OuiLearn. Les textes originaux de Lecture sont dans le domaine public ; chacun reprend l’édition imprimée indiquée sous le texte, telle que transcrite sur Wikisource. Deux exceptions : la Constitution française, tirée de Légifrance, est réutilisée sous Licence Ouverte 2.0, et la Charte canadienne des droits et libertés est reproduite dans ses deux langues officielles en vertu du Décret sur la reproduction de la législation fédérale du Canada. La liste de fréquence est adaptée de Lexique 4.15, du Wiktionary anglais et du Wiktionnaire. Beaucoup de ses exemples, ainsi que certains de ses synonymes, contraires et traductions, ont été écrits ou choisis pour OuiLearn. Les formes qui permettent de toucher n’importe quel mot d’une phrase viennent aussi de Lexique 4.15. Les corrections sont les bienvenues.</string>
+    <string name="about_licensing">Quelle licence s’applique à quoi (page en anglais)</string>
     <string name="about_ai_title">Utilisation de l’IA</string>
     <string name="about_ai_body">Une partie du code et du contenu de OuiLearn a été écrite avec l’aide d’outils d’IA. Tout ce qui a été produit avec ces outils a été relu et retravaillé à la main. Son auteur, %1$s, développe l’application, dirige le projet et décide de ce qui est publié.</string>
     <string name="about_credits">Réalisé avec</string>
@@ -1200,6 +1202,7 @@
         <item quantity="other">Vous pouvez vous arrêter ici ou continuer : il reste %1$d cartes.</item>
     </plurals>
     <string name="mistakes_title">Erreurs fréquentes</string>
+    <string name="mistakes_words">Les mots en question</string>
     <string name="mistakes_intro">Chaque fiche explique l’erreur et la bonne tournure, avec quelques exercices rapides. Les explications sont en anglais. Commencez par celles que vous reconnaissez dans votre propre français.</string>
     <plurals name="mistakes_card">
         <item quantity="one">Un mélange de %1$d question</item>
@@ -1239,6 +1242,16 @@
         <item quantity="one">%1$d mot commencé sur %2$d</item>
         <item quantity="many">%1$d mots commencés sur %2$d</item>
         <item quantity="other">%1$d mots commencés sur %2$d</item>
+    </plurals>
+    <plurals name="topics_lessons">
+        <item quantity="one">%1$d leçon sur ce thème</item>
+        <item quantity="many">%1$d leçons sur ce thème</item>
+        <item quantity="other">%1$d leçons sur ce thème</item>
+    </plurals>
+    <plurals name="topics_texts">
+        <item quantity="one">%1$d texte à lire</item>
+        <item quantity="many">%1$d textes à lire</item>
+        <item quantity="other">%1$d textes à lire</item>
     </plurals>
     <plurals name="topics_known">
         <item quantity="one">%1$d connu</item>
@@ -1342,6 +1355,11 @@
         <item quantity="one">S’entraîner sur ce mot</item>
         <item quantity="many">S’entraîner sur ces %1$d mots</item>
         <item quantity="other">S’entraîner sur ces %1$d mots</item>
+    </plurals>
+    <plurals name="study_text_words">
+        <item quantity="one">Un texte à lire, avec %1$d des mots que vous venez d’étudier</item>
+        <item quantity="many">Un texte à lire, avec %1$d des mots que vous venez d’étudier</item>
+        <item quantity="other">Un texte à lire, avec %1$d des mots que vous venez d’étudier</item>
     </plurals>
     <string name="study_practise_slipped_note">Cet entraînement n’enregistre aucune révision.</string>
     <string name="study_easier_label">Mot plus facile</string>
@@ -1591,7 +1609,21 @@
     </plurals>
     <string name="search_show_all">Tout afficher (%1$d)</string>
     <string name="search_mistake_line">Erreur fréquente · %1$s</string>
-    <string name="search_hint">Cherchez un mot en français ou en anglais, une leçon, un point de grammaire, une situation, un texte ou une page comme Réglages.</string>
+    <string name="search_hint">Cherchez un mot en français ou en anglais, une leçon, un point de grammaire, un thème, une situation, un texte ou une page comme Réglages.</string>
+    <string name="looked_up_title">Mots consultés</string>
+    <string name="looked_up_line">Pour y revenir ou les ajouter à vos cartes</string>
+    <string name="looked_up_all">Tous les mots consultés</string>
+    <string name="looked_up_add">Ajouter «\u00a0%1$s\u00a0» à mes cartes</string>
+    <string name="looked_up_removed">Mot retiré de la liste</string>
+    <string name="looked_up_clear">Vider la liste</string>
+    <string name="looked_up_cleared">Liste vidée</string>
+    <string name="looked_up_empty">Les mots que vous ouvrez depuis une recherche, depuis Parcourir ou dans un texte s’afficheront ici.</string>
+    <string name="looked_up_not_kept">Aucune liste des mots que vous consultez n’est gardée.</string>
+    <string name="looked_up_keep">Garder les mots consultés</string>
+    <string name="looked_up_keep_none">Ne pas les garder</string>
+    <string name="looked_up_keep_week">Pendant une semaine</string>
+    <string name="looked_up_keep_always">Jusqu’à ce que je vide la liste</string>
+    <string name="looked_up_keep_help">Les mots que vous ouvrez, par exemple depuis une recherche, depuis Parcourir ou dans un texte, figurent dans une liste, dans Parcourir et dans la recherche. Elle reste sur cet appareil et n’est jamais dans une sauvegarde. Si vous choisissez de ne pas les garder, la liste est supprimée. Si vous choisissez une semaine, les mots plus anciens sont supprimés.</string>
     <string name="search_pick">Choisissez un résultat pour le voir ici.</string>
     <string name="search_none">Aucun résultat pour « %1$s »</string>
     <string name="search_none_help">Vérifiez l’orthographe, ou essayez le mot en anglais ou en français.</string>
@@ -1599,6 +1631,14 @@
     <string name="grammar_title">Grammaire</string>
     <string name="grammar_builds_on">S’appuie sur</string>
     <string name="grammar_in_texts">Dans les textes</string>
+    <string name="grammar_practise">S’entraîner sur ce point</string>
+    <plurals name="grammar_practise_note">
+        <item quantity="one">%1$d question tirée de ses leçons et de ses erreurs fréquentes. Vos résultats aux leçons ne changent pas.</item>
+        <item quantity="many">%1$d questions tirées de ses leçons et de ses erreurs fréquentes. Vos résultats aux leçons ne changent pas.</item>
+        <item quantity="other">%1$d questions tirées de ses leçons et de ses erreurs fréquentes. Vos résultats aux leçons ne changent pas.</item>
+    </plurals>
+    <string name="grammar_practise_few">Il y a trop peu de questions sur ce point pour en faire une série.</string>
+    <string name="grammar_practise_all">Vous avez vu toutes les questions sur ce point.</string>
     <string name="grammar_also">Aussi dans</string>
     <string name="info_practice_body">Des questions sur un seul point à la fois : le genre des noms, les terminaisons des verbes, les erreurs fréquentes, les expressions, les mots de liaison et quoi dire dans une situation. Vous pouvez aussi écouter un texte entier. Quand une leçon terminée propose un entraînement, il vient en premier.\n\nCes exercices sont en plus. Vos révisions et vos nouvelles cartes sont dans Aujourd’hui.</string>
     <string name="info_grammar_body">Tous les points de grammaire des leçons, à tous les niveaux. Chacun a une page avec ses leçons, celles sur lesquelles elles s’appuient, les erreurs fréquentes, de quoi s’entraîner et des phrases tirées des textes. Ouvrez une phrase pour lire la suite.</string>
@@ -2559,8 +2599,8 @@
     <string name="link_rephrasing">Précise, reformule ou donne un exemple</string>
     <string name="link_topic">Introduit un sujet ou en change</string>
     <string name="link_choice">Propose un choix</string>
-    <string name="info_expressions_body">Un entraînement sur les expressions de vos cartes, aux niveaux de votre choix. Une série demande ce que veut dire une expression, comment dire quelque chose en français, ou quelle expression complète un exemple. Les expressions comprennent les expressions idiomatiques, dont le sens n’est pas dans les mots (poser un lapin, ne pas venir au rendez-vous). Les expressions que vous avez ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
-    <string name="info_constructions_body">Les constructions sont des structures de phrase avec une case à remplir, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Taper les mots manquants fait travailler les formes que chaque construction demande. Les questions ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
+    <string name="info_expressions_body">Un entraînement sur les expressions de vos cartes, aux niveaux de votre choix. Avec Modifier, vous pouvez aussi choisir une seule famille, comme les animaux ou les émotions. Une série demande ce que veut dire une expression, comment dire quelque chose en français, ou quelle expression complète un exemple. Les expressions comprennent les expressions idiomatiques, dont le sens n’est pas dans les mots (poser un lapin, ne pas venir au rendez-vous). Les expressions que vous avez ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
+    <string name="info_constructions_body">Les constructions sont des structures de phrase avec une case à remplir, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Avec Modifier, vous pouvez aussi choisir une seule famille, comme la comparaison. Taper les mots manquants fait travailler les formes que chaque construction demande. Les questions ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="info_linking_body">Les mots de liaison relient les idées : donc annonce une conséquence, cependant une opposition, d’abord met les faits dans l’ordre. Une série demande ce que veut dire un mot de liaison, lequel convient à une phrase ou quel est son rôle, et aucun des mauvais choix ne pourrait convenir. Elle reprend les mots de liaison de vos cartes, les plus courants de la liste de mots et les petits mots appris dans les leçons. Les questions ratées reviennent à la fin de la série. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="settings_types_help">Les expressions comprennent les expressions idiomatiques. Les constructions sont des structures avec une case à remplir (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant).</string>
     <plurals name="phrase_count">
@@ -2741,4 +2781,55 @@
     <string name="list_added">Liste ajoutée</string>
     <string name="list_note">Liste de mots</string>
     <string name="keep_text_cards">Créer des cartes</string>
+    <!-- The families of expressions, in Browse, the phrase trainers, and lessons. -->
+    <string name="family_title">Familles</string>
+    <string name="family_all">Toutes les familles</string>
+    <string name="family_shown">Famille : %1$s</string>
+    <string name="family_help_browse">Une expression peut être dans plusieurs familles. Chaque nombre indique combien de cartes la famille compte avec votre recherche et vos filtres.</string>
+    <string name="family_help_trainer">Une expression peut être dans plusieurs familles. Chaque nombre indique combien d’expressions elle compte ici, tous niveaux confondus.</string>
+    <string name="family_setup_title">Famille</string>
+    <string name="family_setup_help">Pour travailler une seule famille. Ce choix vaut pour cette visite, puis toutes les familles reviennent.</string>
+    <string name="family_near_levels">Il y en a peu à vos niveaux, alors des expressions de niveau %1$s s’y ajoutent.</string>
+    <string name="family_group_mentions">Ce qu’elle mentionne</string>
+    <string name="family_group_about">De quoi elle parle</string>
+    <string name="family_group_other">Autres groupes</string>
+    <string name="family_group_does">À quoi elle sert</string>
+    <string name="family_animals">Animaux</string>
+    <string name="family_body">Le corps</string>
+    <string name="family_food">Nourriture et boissons</string>
+    <string name="family_weather">Météo, nature et couleurs</string>
+    <string name="family_clothes">Vêtements</string>
+    <string name="family_objects">Objets et bâtiments</string>
+    <string name="family_numbers">Nombres</string>
+    <string name="family_coup">Avec « coup »</string>
+    <string name="family_greetings">Salutations et politesse</string>
+    <string name="family_reactions">Réactions et avis</string>
+    <string name="family_feelings">Émotions et humeurs</string>
+    <string name="family_love">Amour, amitié et disputes</string>
+    <string name="family_character">Apparence et caractère</string>
+    <string name="family_talking">Paroles et mensonges</string>
+    <string name="family_effort">Efforts et difficultés</string>
+    <string name="family_health">Santé et sommeil</string>
+    <string name="family_time">Moments et durée</string>
+    <string name="family_adverbs">Locutions adverbiales</string>
+    <string name="family_work">Travail, études et argent</string>
+    <string name="family_daily">Vie quotidienne</string>
+    <string name="family_news">Actualité, société et culture</string>
+    <string name="family_proverbs">Proverbes</string>
+    <string name="family_formal">Langue soutenue et littéraire</string>
+    <string name="family_other">Autres expressions courantes</string>
+    <string name="family_must">Obligation et conseil</string>
+    <string name="family_can">Possibilité et permission</string>
+    <string name="family_want">Envies et sentiments</string>
+    <string name="family_try">Efforts et habitudes</string>
+    <string name="family_make">Faire faire et faire en sorte</string>
+    <string name="family_stages">Temps et étapes</string>
+    <string name="family_if">Condition et concession</string>
+    <string name="family_cause">Cause, but et conséquence</string>
+    <string name="family_compare">Comparaison</string>
+    <string name="family_no">Négation et restriction</string>
+    <string name="family_doubt">Opinion et doute</string>
+    <string name="family_stress">Mise en relief et questions</string>
+    <string name="family_basics">Bases de tous les jours</string>
+    <string name="links_family">%1$s : %2$s</string>
 </resources>

@@ -1,8 +1,8 @@
 {
  "id": "frequency",
- "version": 55,
+ "version": 56,
  "name": "Most frequent words",
- "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
+ "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
   {
    "id": "lx-etre-verb",
@@ -8754,6 +8754,7 @@
    "en": [
     "service",
     "favour",
+    "department (of a company)",
     "set (of dishes)"
    ],
    "pos": "nom",
@@ -10444,7 +10445,8 @@
    "level": "B1",
    "term": "état",
    "en": [
-    "state, condition"
+    "state, condition",
+    "(l'État) the State, government"
    ],
    "pos": "nom",
    "rank": 383,
@@ -32344,7 +32346,8 @@
    "en": [
     "to block (physically), to barricade, to obstruct",
     "to jam, to wedge, to fix in place",
-    "to freeze (e.g. prices)"
+    "to freeze (e.g. prices)",
+    "to block (a number, a contact)"
    ],
    "pos": "verbe",
    "rank": 1237,
@@ -47835,7 +47838,8 @@
    "level": "A2",
    "term": "surface",
    "en": [
-    "surface"
+    "surface",
+    "area"
    ],
    "pos": "nom",
    "rank": 1866,
@@ -79030,7 +79034,8 @@
    "term": "secondaire",
    "en": [
     "secondary, minor",
-    "(un rôle secondaire) supporting"
+    "(un rôle secondaire) supporting",
+    "(l'école secondaire) secondary"
    ],
    "pos": "adjectif",
    "rank": 3163,
@@ -81893,7 +81898,8 @@
    "level": "B1",
    "term": "tendre",
    "en": [
-    "tender (soft, delicate)"
+    "tender (soft, delicate)",
+    "loving, affectionate"
    ],
    "pos": "adjectif",
    "rank": 3279,
@@ -136418,7 +136424,7 @@
    ],
    "pos": "nom",
    "rank": 5583,
-   "gender": "f",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -150456,8 +150462,8 @@
    "level": "C1",
    "term": "hymne",
    "en": [
-    "hymn",
-    "anthem"
+    "anthem",
+    "hymn"
    ],
    "pos": "nom",
    "rank": 6162,
@@ -180728,7 +180734,9 @@
    "pos": "adverbe",
    "rank": 7405,
    "tags": [
-    "fréquence"
+    "fréquence",
+    "time phrases",
+    "adverb phrases"
    ],
    "examples": [
     {
@@ -212452,7 +212460,7 @@
    ],
    "pos": "nom",
    "rank": 8719,
-   "gender": "f",
+   "gender": "mf",
    "register": "familier",
    "tags": [
     "fréquence"
@@ -266830,7 +266838,7 @@
    ],
    "pos": "nom",
    "rank": 11043,
-   "gender": "f",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -271151,7 +271159,7 @@
    ],
    "pos": "nom",
    "rank": 11229,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -276073,7 +276081,7 @@
    ],
    "pos": "nom",
    "rank": 11434,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -315857,7 +315865,8 @@
    "pos": "adverbe",
    "rank": 13120,
    "tags": [
-    "fréquence"
+    "fréquence",
+    "adverb phrases"
    ],
    "examples": [
     {
@@ -384696,7 +384705,10 @@
    "pos": "adverbe",
    "rank": 16028,
    "tags": [
-    "fréquence"
+    "fréquence",
+    "body idioms",
+    "talking and lies",
+    "adverb phrases"
    ],
    "examples": [
     {
@@ -469735,7 +469747,9 @@
     }
    ],
    "tags": [
-    "fréquence"
+    "fréquence",
+    "time phrases",
+    "formal phrases"
    ],
    "examples": [
     {

@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 """Stories retold in simple French for OuiLearn, after public-domain originals.
 
 The retellings are new writing (CC BY-SA 4.0, like the cards); the stories they follow are in the

@@ -18,6 +18,8 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.text.ALSO_WRITTEN
+import app.ouilearn.core.text.Expressions
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.GrammarWord
 import app.ouilearn.core.text.GrammarWords
@@ -33,6 +35,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.measureTime
 
 class WordMarkerTest {
     private val small = WordMarker(
@@ -718,6 +722,178 @@ class WordMarkerTest {
         assertTrue(ids("Je te tiens au courant.").none { it.second == "tenir-a" })
         assertTrue(ids("Quel rapport peut-il avoir à ma situation ?").none { it.second == "avoir-a-infinitif" })
         assertTrue(ids("En allant à la poste, j'ai vu Paul.").none { it.second == "s-en-aller" })
+    }
+
+    /** Constructions made of small words, which stand next to each other in plenty of other sentences. */
+    @Test
+    fun constructionsOnlyMatchWhereTheyMeanIt() {
+        val marker = bundledMarker()
+        val used = listOf(
+            "etre-a-infinitif" to "Ce travail peut être à refaire.",
+            "venir-a-infinitif" to "L'argent pourrait venir à manquer.",
+            "penser-a-infinitif" to "Il faut penser à ne pas oublier les clés.",
+            "demander-de" to "Il faut lui demander de le faire.",
+            "ca-fait-que-duree" to "Ça fait trois ans que j'habite ici.",
+            "un-tel-que" to "Il y avait un tel bruit que personne ne dormait.",
+            "que-de" to "Que de monde !",
+            "que-ne" to "Que ne le disiez-vous plus tôt !",
+            "et-si-imparfait" to "Et si on allait au cinéma ?",
+            "des-plus" to "L'accueil a été des plus chaleureux.",
+            "n-etait" to "N'était son accent, on le croirait d'ici.",
+            "pour-avoir-participe" to "Il a été puni pour avoir menti.",
+            "c-est-a-qui" to "C'est à qui criera le plus fort.",
+            "se-passer-de" to "Je peux me passer de voiture.",
+            "se-faire-a" to "Elle s'est faite à cette idée.",
+            "le-meme-que" to "Le même jour que toi.",
+            "que-de" to "Mon Dieu, que de souvenirs !",
+            "que-ne" to "Ah ! que ne peut-on revenir en arrière ?",
+            "des-plus" to "Ce fut une soirée des plus réussies.",
+            "des-plus" to "Ce repas n'est pas des plus légers.",
+            "se-passer-de" to "Ça se passe de commentaires.",
+            "s-en-vouloir-de" to "Tu t'en veux d'avoir crié ?",
+            "s-en-vouloir-de" to "Nous nous en voulons de l'avoir cru.",
+            "se-servir-de" to "Nous nous servons de cet outil.",
+            "se-servir-de" to "Vous vous êtes servis de la voiture ?",
+            "se-servir-de" to "Il est venu nous parler sans se servir de ses notes.",
+            "il-reste" to "Il reste du pain.",
+            "il-reste" to "Il reste encore deux jours.",
+            "il-reste" to "Il reste 3 places.",
+            "il-faut-infinitif" to "Il faut vraiment partir.",
+            "il-appartient-a" to "Il appartient au juge de décider.",
+            "il-incombe-a" to "Il incombe à l'employeur de le prouver.",
+            "le-fait-de" to "Le fait que tu sois là m'aide.",
+            "faire-en-sorte-que" to "Fais en sorte d'arriver à l'heure.",
+            "etre-content-de" to "Elle est contente de te voir.",
+            "etre-content-de" to "Elles sont contentes que tu viennes.",
+            "etre-oblige-de" to "Nous avons été obligés de partir.",
+            "etre-cense" to "Elle est censée travailler.",
+            "fort-de" to "Forts de cette victoire, ils avancent.",
+            "comme-si" to "Il parle comme s'il savait tout.",
+            "se-demander-si" to "Je me demande s'ils viennent.",
+            "il-faut-que" to "Il fallait qu'elle parte.",
+            "il-faut-que" to "Faut-il que je vienne ?",
+            "il-est-temps-de" to "Il était grand temps d'agir.",
+            "il-s-agit-de" to "Il s'agissait d'une erreur.",
+            "il-suffit-de" to "Il suffirait d'un mot.",
+            "ce-n-est-que" to "Ce ne fut qu'un cri.",
+            "il-n-y-a-que" to "Il n'y aura que des légumes.",
+            "ca-fait-que-duree" to "Ça faisait dix ans qu'il vivait là.",
+            "ce-n-est-pas-la-peine" to "C'est pas la peine de crier.",
+            "encore-faut-il" to "Encore fallait-il le savoir.",
+            "c-est-a-qui" to "C'était à qui arriverait le premier.",
+            "c-est-a-toi-de" to "C'est à vous de choisir.",
+            "il-m-arrive-de" to "Il lui arrivait de pleurer.",
+            "il-me-tarde-de" to "Il nous tarde de vous voir.",
+            "il-incombe-a" to "Il vous incombe de répondre.",
+            "il-ne-reste-plus-qu-a" to "Il ne me reste plus qu'à signer.",
+            "a-ta-place" to "À votre place, j'appellerais un médecin.",
+            "tu-devrais" to "Vous devriez dormir.",
+            "tu-ferais-mieux-de" to "Il ferait mieux de se taire.",
+            "passer-son-temps-a" to "On a passé notre temps à attendre.",
+            "quel-que-soit" to "Quelles que soient vos raisons, venez.",
+            "le-premier-a" to "Elle a été la première à me féliciter.",
+            "pour-avoir-participe" to "Il est mort pour avoir trop bu.",
+            "pour-avoir-participe" to "Elle s'excuse pour être arrivée en retard.",
+            "que-ne" to "Que n'ai-je écouté vos conseils !",
+            "vivement" to "Vivement qu'on parte !",
+            "manquer-de" to "Ne manquez pas de visiter le vieux port.",
+            "ne-pas-tarder-a" to "Elle n'a pas tardé à comprendre.",
+            "ne-pas-savoir-quoi" to "Je sais pas quoi dire.",
+            "ne-pas-cesser-de" to "Elle n'a cessé de pleurer.",
+            "ne-pas-pouvoir-s-empecher" to "Je n'ai jamais pu m'empêcher de rire.",
+            "empecher-de" to "Tu ne peux pas m'empêcher de partir.",
+            "en-etre-reduit-a" to "Elle en est réduite à mendier.",
+            "en-venir-a" to "J'en suis venu à le croire.",
+            "en-profiter-pour" to "On en a profité pour voir des amis.",
+            "etre-a-infinitif" to "Ce dossier est à rendre lundi.",
+            "avoir-a-infinitif" to "J'ai à vous parler.",
+            "venir-a-infinitif" to "S'il venait à pleuvoir, on annulerait.",
+            "tenir-a" to "Je tiens à vous remercier.",
+            "tenir-a" to "Elle tient à toi.",
+            "servir-de" to "Cette boîte me sert de table de nuit.",
+            "se-voir-infinitif" to "Il s'est vu refuser l'entrée.",
+            "se-laisser-infinitif" to "Elle se laisse convaincre.",
+            "se-faire-infinitif" to "Je me suis fait couper les cheveux.",
+            "avoir-besoin-de" to "Avez-vous besoin d'aide ?",
+            "avoir-l-intention-de" to "As-tu l'intention de rester ?",
+            "vouloir-que" to "Que voulez-vous que je fasse ?",
+            "se-depecher-de" to "Dépêchons-nous de partir.",
+            "se-servir-de" to "Servez-vous de vos mains.",
+            "des-plus" to "Il s'est montré des plus aimables.",
+            "se-rendre-compte" to "Vous vous rendez compte ?",
+        )
+        val lookalikes = listOf(
+            "etre-a-infinitif" to listOf("Il doit être au bout de la rue.", "Elle veut être à Paris.", "Il doit être à Lyon pour travailler.", "C'est à toi.", "Il est à Alger.", "Je suis à 28 par heure.", "C'est à dire que je viens."),
+            "venir-a-infinitif" to listOf("Il faut venir au point de rendez-vous.", "Tu peux venir à midi.", "Il veut venir à Paris voir sa mère.", "Elle vient à Montréal."),
+            "penser-a-infinitif" to listOf("Elle aime penser à Paul.", "Il faut penser au lendemain.", "Elle doit penser à Paul avant de partir."),
+            "demander-de" to listOf("Je vais demander des nouvelles."),
+            "ca-fait-que-duree" to listOf("Ça fait trois euros.", "Ça fait plaisir de voir que tu vas mieux.", "Ça fait partie des choses que j'aime."),
+            "un-tel-que" to listOf("Je n'ai jamais vu un tel homme.", "Un tel succès, je pense que personne n'y croyait.", "Une telle maison n'est qu'un rêve."),
+            "que-de" to listOf("Il a moins d'amis que de livres.", "Il y a plus de clients que de places !", "Que des mensonges !", "Que de l'eau, merci."),
+            "et-si-imparfait" to listOf("Et si tu viens, on sera cinq.", "Et si tu viens, tu manges avec nous ?"),
+            "des-plus" to listOf("C'est une des plus grandes villes du pays.", "Voici une liste des plus grandes villes."),
+            "n-etait" to listOf("Il n'était pas là.", "Ce livre, je crois, n'était pas cher."),
+            "pour-avoir-participe" to listOf("Il travaille pour avoir du temps libre."),
+            "c-est-a-qui" to listOf("C'est à qui ?", "C'est à qui le tour ?"),
+            "se-passer-de" to listOf("Voilà ce qui se passe d'habitude.", "Nous passons de bonnes vacances.", "L'action se passe de nos jours.", "Passez-vous de bonnes vacances ?", "Tout se passe de travers."),
+            "que-ne" to listOf("Il est plus fort que ne le croyait son père !", "Que n'importe qui puisse entrer, c'est grave."),
+            "s-en-vouloir-de" to listOf("Elle m'en veut d'avoir oublié.", "Je t'en veux de m'avoir menti."),
+            "se-servir-de" to listOf("Cette boîte me sert de table.", "Nous servons des repas chauds.", "Ce canapé nous sert de lit."),
+            "se-demander-si" to listOf("Vous me demandez si c'est vrai."),
+            "il-reste" to listOf("Il reste calme.", "Il reste chez nous.", "Il reste le plus fort."),
+            "il-faut-infinitif" to listOf("Il faut absolument que tu viennes."),
+            "il-appartient-a" to listOf("Ce livre est vieux, il appartient à mon frère."),
+            "le-fait-de" to listOf("C'est le fait du hasard.", "Elle le fait que pour l'argent."),
+            "le-temps-de" to listOf("Le temps de cuisson est de vingt minutes."),
+            "sauf-a" to listOf("C'est ouvert tous les jours, sauf à Noël."),
+            "avoir-tout-pour" to listOf("Il a tout pour lui."),
+            "changer-de" to listOf("Il va changer des pneus.", "Je dois changer de la monnaie."),
+            "manquer-de-nom" to listOf("Il ne faut pas manquer des cours."),
+            "quelque-chose-de" to listOf("Rapportez-moi quelque chose de vos voyages."),
+            "si-seulement" to listOf("Je viendrai si seulement tu m'invites."),
+            "en-avoir-pour" to listOf("J'en ai pour toi aussi.", "Il en a pour les enfants."),
+            "se-faire-a" to listOf("Le paiement, ça se fait à la caisse.", "Il se fait à manger."),
+            "on-ne-peut-plus" to listOf("On ne peut plus entrer.", "On ne peut plus rien faire."),
+            "ce-n-est-pas-que" to listOf("Ce n'est pas que pour toi."),
+            "servir-de" to listOf("Je vais servir des fruits.", "Il sert de la soupe.", "Il sert d'abord les enfants."),
+            "se-mettre-a" to listOf("Elle se met à l'aise."),
+            "avoir-a-infinitif" to listOf("Il a à peine mangé."),
+            "tenir-a" to listOf("Il tient à la main un livre.", "Je le tiens à distance."),
+            "ne-pas-pouvoir-s-empecher" to listOf("Tu ne peux pas m'empêcher de partir."),
+            "se-voir-infinitif" to listOf("Je suis content de te voir.", "Il me voit partir."),
+            "se-faire-infinitif" to listOf("Il se fait tard.", "Ne me fais pas attendre."),
+            "vouloir-que" to listOf("Ne veut-il que du pain ?"),
+            "ne-faire-que" to listOf("Ils ne sont faits que pour ça."),
+            "il-y-a-et" to listOf("Il y avait du monde."),
+            "pas-question-de" to listOf("Ce n'est pas question de goût."),
+            "s-attendre-a" to listOf("Attendez-vous à la gare ?"),
+        )
+        for ((id, text) in used) assertTrue(marker.marks(text).any { it.word.id == id }, "$id isn't found in « $text »")
+        for ((id, texts) in lookalikes) for (text in texts) assertTrue(marker.marks(text).none { it.word.id == id }, "$id is found in « $text »")
+    }
+
+    /** The finder's rules name their card by its term, so a card that is reworded must not leave its rule behind. */
+    @Test
+    fun everyRuleOfTheFinderNamesACard() {
+        val deckDir = deckDir()
+        val terms = listOf("core.json", "frequency.json", "topics.json").flatMap { DeckParser.parse(File(deckDir, it).readText()).entries }.mapTo(HashSet()) { it.term }
+        terms += GrammarWords.parse(File(deckDir, "grammar.json").readText()).map { it.term }
+        for (term in Expressions.RULED_TERMS + ALSO_WRITTEN.keys) assertTrue(term in terms, "no card is called « $term »")
+    }
+
+    /** A long text with no full stop must not be read to its end again at every « et si » or « un tel ». */
+    @Test
+    fun aLongTextWithoutFullStopsIsReadQuickly() {
+        val marker = bundledMarker()
+        val phrases = listOf(
+            "et si que de que ne le même ça fait un tel ", "le même ", "et si\u200b", "il reste 5 ", "avez-vous de ", "je ne peux pas m'empêcher de ",
+        )
+        marker.marks(phrases.joinToString("").repeat(20))
+        for (phrase in phrases) {
+            val text = phrase.repeat(100_000 / phrase.length)
+            val took = measureTime { marker.marks(text) }
+            assertTrue(took < 5.seconds, "« $phrase »: $took")
+        }
     }
 
     @Test

@@ -237,6 +237,7 @@ def main():
                 entry[field] = value
         applied += len(found)
         found = differences(data["entries"])
+    data["license"] = builder.LICENSE
     DECK.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Applied {applied} fixes to {DECK}")
     return 0

@@ -1,3 +1,10 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# The translations, notes, questions, and glossaries here were written for OuiLearn and are
+# licensed CC BY-SA 4.0 (docs/LICENSING.md). That licence doesn't cover the original texts: they
+# are in the public domain, or under the terms their entry names.
+
 """Public-domain French texts, as first published or in their standard edition.
 
 Every author here died more than 70 years ago and none was declared « mort pour la France », so the

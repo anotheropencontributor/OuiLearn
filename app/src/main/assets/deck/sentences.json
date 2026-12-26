@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 20,
+ "version": 21,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -6527,6 +6527,99 @@
    "unlisted": true
   },
   {
+   "id": "ls-b1-proverbs-tu-as-fini-mieux-vaut-tard",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Tu as fini ? Mieux vaut tard que jamais !",
+   "en": [
+    "You've finished? Better late than never!"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous avez fini ? Mieux vaut tard que jamais !"
+    }
+   ],
+   "tags": [
+    "b1-proverbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-proverbs-prends-un-parapluie-mieux-vaut-prevenir",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Prends un parapluie : mieux vaut prévenir que guérir.",
+   "en": [
+    "Take an umbrella: better safe than sorry."
+   ],
+   "synonyms": [
+    {
+     "term": "Prenez un parapluie : mieux vaut prévenir que guérir."
+    }
+   ],
+   "tags": [
+    "b1-proverbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-proverbs-essaie-quand-meme-qui-ne-risque",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Essaie quand même : qui ne risque rien n'a rien.",
+   "en": [
+    "Try anyway: nothing ventured, nothing gained."
+   ],
+   "synonyms": [
+    {
+     "term": "Essayez quand même : qui ne risque rien n'a rien."
+    }
+   ],
+   "tags": [
+    "b1-proverbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-proverbs-il-n-a-pas-appele-pas",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Il n'a pas appelé. Pas de nouvelles, bonnes nouvelles.",
+   "en": [
+    "He hasn't called. No news is good news."
+   ],
+   "tags": [
+    "b1-proverbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-proverbs-deux-pannes-cette-semaine-jamais-deux",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Deux pannes cette semaine ? Jamais deux sans trois !",
+   "en": [
+    "Two breakdowns this week? Things come in threes!"
+   ],
+   "tags": [
+    "b1-proverbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-proverbs-il-adore-le-foot-comme-son",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Il adore le foot, comme son père. Tel père, tel fils !",
+   "en": [
+    "He loves football, just like his dad. Like father, like son!"
+   ],
+   "tags": [
+    "b1-proverbs"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-b1-pronoun-order-tu-me-pretes-ton-velo-oui",
    "type": "sentence",
    "level": "B1",
@@ -7188,6 +7281,87 @@
    "unlisted": true
   },
   {
+   "id": "ls-b2-mood-idioms-j-ai-toujours-le-trac-avant",
+   "type": "sentence",
+   "level": "B2",
+   "term": "J'ai toujours le trac avant un examen.",
+   "en": [
+    "I always get the jitters before an exam."
+   ],
+   "register": "familier",
+   "tags": [
+    "b2-mood-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-mood-idioms-elle-est-aux-anges-depuis-la",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Elle est aux anges depuis la naissance de sa fille.",
+   "en": [
+    "She's been over the moon since her daughter was born."
+   ],
+   "tags": [
+    "b2-mood-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-mood-idioms-j-en-ai-par-dessus-la",
+   "type": "sentence",
+   "level": "B2",
+   "term": "J'en ai par-dessus la tête de ces travaux.",
+   "en": [
+    "I'm fed up to the back teeth with this building work."
+   ],
+   "register": "familier",
+   "tags": [
+    "b2-mood-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-mood-idioms-il-a-pete-les-plombs-en",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Il a pété les plombs en pleine réunion.",
+   "en": [
+    "He lost it in the middle of a meeting."
+   ],
+   "register": "familier",
+   "tags": [
+    "b2-mood-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-mood-idioms-elle-n-a-pas-le-moral",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Elle n'a pas le moral en ce moment.",
+   "en": [
+    "She's not in good spirits at the moment."
+   ],
+   "tags": [
+    "b2-mood-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-mood-idioms-j-avais-la-gorge-serree-en",
+   "type": "sentence",
+   "level": "B2",
+   "term": "J'avais la gorge serrée en lui disant au revoir.",
+   "en": [
+    "I had a lump in my throat when I said goodbye to her."
+   ],
+   "tags": [
+    "b2-mood-idioms"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-b2-reported-il-dit-qu-il-est-fatigue",
    "type": "sentence",
    "level": "B2",
@@ -7448,6 +7622,91 @@
    "unlisted": true
   },
   {
+   "id": "ls-b2-work-money-idioms-avec-un-seul-salaire-on-a",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Avec un seul salaire, on a du mal à joindre les deux bouts.",
+   "en": [
+    "With only one salary, we struggle to make ends meet."
+   ],
+   "tags": [
+    "b2-work-money-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-work-money-idioms-il-va-falloir-retrousser-nos-manches",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Il va falloir retrousser nos manches.",
+   "en": [
+    "We're going to have to roll up our sleeves."
+   ],
+   "tags": [
+    "b2-work-money-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-work-money-idioms-pendant-que-je-travaille-il-se",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Pendant que je travaille, il se tourne les pouces.",
+   "en": [
+    "While I work, he twiddles his thumbs."
+   ],
+   "register": "familier",
+   "tags": [
+    "b2-work-money-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-work-money-idioms-ce-mois-ci-on-doit-se",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Ce mois-ci, on doit se serrer la ceinture.",
+   "en": [
+    "This month, we have to tighten our belts."
+   ],
+   "register": "familier",
+   "tags": [
+    "b2-work-money-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-work-money-idioms-arrete-de-jeter-l-argent-par",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Arrête de jeter l'argent par les fenêtres !",
+   "en": [
+    "Stop throwing money down the drain!"
+   ],
+   "synonyms": [
+    {
+     "term": "Arrêtez de jeter l'argent par les fenêtres !"
+    }
+   ],
+   "tags": [
+    "b2-work-money-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-work-money-idioms-elle-connait-son-metier-sur-le",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Elle connaît son métier sur le bout des doigts.",
+   "en": [
+    "She knows her job inside out."
+   ],
+   "tags": [
+    "b2-work-money-idioms"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-b2-meetings-commencons-par-faire-le-point-sur",
    "type": "sentence",
    "level": "B2",
@@ -7646,6 +7905,94 @@
    ],
    "tags": [
     "b2-hedge"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-love-quarrels-ils-ont-eu-le-coup-de",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Ils ont eu le coup de foudre.",
+   "en": [
+    "They fell in love at first sight."
+   ],
+   "tags": [
+    "b2-love-quarrels"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-love-quarrels-elle-est-tombee-amoureuse-de-son",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Elle est tombée amoureuse de son voisin.",
+   "en": [
+    "She fell in love with her neighbour."
+   ],
+   "tags": [
+    "b2-love-quarrels"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-love-quarrels-je-ne-t-en-veux-pas",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Je ne t'en veux pas.",
+   "en": [
+    "I don't hold it against you."
+   ],
+   "synonyms": [
+    {
+     "term": "Je ne vous en veux pas."
+    }
+   ],
+   "tags": [
+    "b2-love-quarrels"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-love-quarrels-on-s-entend-bien-avec-nos",
+   "type": "sentence",
+   "level": "B2",
+   "term": "On s'entend bien avec nos voisins.",
+   "en": [
+    "We get on well with our neighbours."
+   ],
+   "tags": [
+    "b2-love-quarrels"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-love-quarrels-mes-fils-s-entendent-comme-chien",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Mes fils s'entendent comme chien et chat.",
+   "en": [
+    "My sons fight like cat and dog."
+   ],
+   "tags": [
+    "b2-love-quarrels"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-love-quarrels-ne-t-en-prends-pas-a",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Ne t'en prends pas à elle, ce n'est pas sa faute.",
+   "en": [
+    "Don't take it out on her, it's not her fault."
+   ],
+   "synonyms": [
+    {
+     "term": "Ne vous en prenez pas à elle, ce n'est pas sa faute."
+    }
+   ],
+   "tags": [
+    "b2-love-quarrels"
    ],
    "unlisted": true
   },
@@ -8103,6 +8450,86 @@
    "unlisted": true
   },
   {
+   "id": "ls-b2-character-idioms-ma-grand-mere-a-le-cur",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Ma grand-mère a le cœur sur la main.",
+   "en": [
+    "My grandmother is very generous."
+   ],
+   "tags": [
+    "b2-character-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-character-idioms-mon-frere-a-toujours-la-tete",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Mon frère a toujours la tête dans les nuages.",
+   "en": [
+    "My brother always has his head in the clouds."
+   ],
+   "tags": [
+    "b2-character-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-character-idioms-elle-a-les-pieds-sur-terre",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Elle a les pieds sur terre.",
+   "en": [
+    "She's down-to-earth."
+   ],
+   "tags": [
+    "b2-character-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-character-idioms-leur-fils-a-la-langue-bien",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Leur fils a la langue bien pendue.",
+   "en": [
+    "Their son has the gift of the gab."
+   ],
+   "register": "familier",
+   "tags": [
+    "b2-character-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-character-idioms-notre-voisin-c-est-une-bonne",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Notre voisin, c'est une bonne pâte.",
+   "en": [
+    "Our neighbour is a good sort."
+   ],
+   "register": "familier",
+   "tags": [
+    "b2-character-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-character-idioms-au-mariage-tout-le-monde-etait",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Au mariage, tout le monde était sur son trente-et-un.",
+   "en": [
+    "Everyone was dressed to the nines at the wedding."
+   ],
+   "tags": [
+    "b2-character-idioms"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-b2-sound-native-on-va-au-cine-ce-soir",
    "type": "sentence",
    "level": "B2",
@@ -8187,6 +8614,147 @@
    ],
    "tags": [
     "b2-sound-native"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-food-idioms-on-a-du-pain-sur-la",
+   "type": "sentence",
+   "level": "B2",
+   "term": "On a du pain sur la planche cette semaine.",
+   "en": [
+    "We've got a lot on our plate this week."
+   ],
+   "tags": [
+    "b2-food-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-food-idioms-monter-ce-meuble-ce-n-est",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Monter ce meuble, ce n'est pas de la tarte.",
+   "en": [
+    "Putting this piece of furniture together is no picnic."
+   ],
+   "register": "familier",
+   "tags": [
+    "b2-food-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-food-idioms-n-en-fais-pas-tout-un",
+   "type": "sentence",
+   "level": "B2",
+   "term": "N'en fais pas tout un plat !",
+   "en": [
+    "Don't make a big fuss about it!"
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "N'en faites pas tout un plat !"
+    },
+    {
+     "term": "N'en fais pas tout un fromage !"
+    },
+    {
+     "term": "N'en faites pas tout un fromage !"
+    },
+    {
+     "term": "N'en fais pas un fromage !"
+    },
+    {
+     "term": "N'en faites pas un fromage !"
+    },
+    {
+     "term": "N'en fais pas toute une histoire !"
+    },
+    {
+     "term": "N'en faites pas toute une histoire !"
+    },
+    {
+     "term": "N'en fais pas un drame !"
+    },
+    {
+     "term": "N'en faites pas un drame !"
+    },
+    {
+     "term": "N'en fais pas un plat !"
+    },
+    {
+     "term": "N'en faites pas un plat !"
+    },
+    {
+     "term": "N'en fais pas une histoire !"
+    },
+    {
+     "term": "N'en faites pas une histoire !"
+    },
+    {
+     "term": "N'en fais pas tout un drame !"
+    },
+    {
+     "term": "N'en faites pas tout un drame !"
+    },
+    {
+     "term": "N'en fais pas une montagne !"
+    },
+    {
+     "term": "N'en faites pas une montagne !"
+    },
+    {
+     "term": "N'en fais pas toute une affaire !"
+    },
+    {
+     "term": "N'en faites pas toute une affaire !"
+    }
+   ],
+   "tags": [
+    "b2-food-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-food-idioms-il-ne-reste-qu-une-minute",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Il ne reste qu'une minute : les carottes sont cuites.",
+   "en": [
+    "There's only a minute left: it's all over."
+   ],
+   "register": "familier",
+   "tags": [
+    "b2-food-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-food-idioms-il-faut-toujours-qu-elle-mette",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Il faut toujours qu'elle mette son grain de sel.",
+   "en": [
+    "She always has to stick her oar in."
+   ],
+   "register": "familier",
+   "tags": [
+    "b2-food-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-food-idioms-j-ai-eu-ce-velo-pour",
+   "type": "sentence",
+   "level": "B2",
+   "term": "J'ai eu ce vélo pour une bouchée de pain.",
+   "en": [
+    "I got this bike for next to nothing."
+   ],
+   "tags": [
+    "b2-food-idioms"
    ],
    "unlisted": true
   },
@@ -8285,6 +8853,95 @@
    ],
    "tags": [
     "c1-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-body-idioms-arrete-tu-me-casses-les-pieds",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Arrête, tu me casses les pieds !",
+   "en": [
+    "Stop it, you're getting on my nerves!"
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "Arrêtez, vous me cassez les pieds !"
+    }
+   ],
+   "tags": [
+    "b2-body-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-body-idioms-ce-projet-me-tient-a-cur",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Ce projet me tient à cœur.",
+   "en": [
+    "This project matters a lot to me."
+   ],
+   "tags": [
+    "b2-body-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-body-idioms-la-difference-saute-aux-yeux",
+   "type": "sentence",
+   "level": "B2",
+   "term": "La différence saute aux yeux.",
+   "en": [
+    "The difference is blindingly obvious."
+   ],
+   "tags": [
+    "b2-body-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-body-idioms-ne-baisse-pas-les-bras-tu",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Ne baisse pas les bras, tu y es presque.",
+   "en": [
+    "Don't give up, you're almost there."
+   ],
+   "synonyms": [
+    {
+     "term": "Ne baissez pas les bras, vous y êtes presque."
+    }
+   ],
+   "tags": [
+    "b2-body-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-body-idioms-il-faut-garder-la-tete-froide",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Il faut garder la tête froide.",
+   "en": [
+    "We need to keep a cool head."
+   ],
+   "tags": [
+    "b2-body-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-body-idioms-j-ai-pris-mon-courage-a",
+   "type": "sentence",
+   "level": "B2",
+   "term": "J'ai pris mon courage à deux mains et je l'ai appelée.",
+   "en": [
+    "I plucked up my courage and called her."
+   ],
+   "tags": [
+    "b2-body-idioms"
    ],
    "unlisted": true
   },
@@ -8450,6 +9107,118 @@
    ],
    "tags": [
     "c1-nominal"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-weather-colour-idioms-elle-a-donne-carte-blanche-a",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Elle a donné carte blanche à l'architecte.",
+   "en": [
+    "She gave the architect a free hand."
+   ],
+   "tags": [
+    "b2-weather-colour-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-weather-colour-idioms-il-a-ri-jaune-en-voyant",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Il a ri jaune en voyant la facture.",
+   "en": [
+    "He gave a forced laugh when he saw the bill."
+   ],
+   "tags": [
+    "b2-weather-colour-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-weather-colour-idioms-notre-projet-est-tombe-a-l",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Notre projet est tombé à l'eau.",
+   "en": [
+    "Our plan fell through."
+   ],
+   "synonyms": [
+    {
+     "term": "Notre plan est tombé à l'eau."
+    },
+    {
+     "term": "Notre projet n'a pas abouti."
+    },
+    {
+     "term": "Notre plan n'a pas abouti."
+    },
+    {
+     "term": "Notre projet a échoué."
+    },
+    {
+     "term": "Notre plan a échoué."
+    },
+    {
+     "term": "Notre projet a capoté."
+    },
+    {
+     "term": "Notre plan a capoté."
+    }
+   ],
+   "tags": [
+    "b2-weather-colour-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-weather-colour-idioms-prends-ton-temps-il-n-y",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Prends ton temps, il n'y a pas le feu.",
+   "en": [
+    "Take your time, there's no rush."
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "Prenez votre temps, il n'y a pas le feu."
+    }
+   ],
+   "tags": [
+    "b2-weather-colour-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-weather-colour-idioms-n-en-parle-pas-tu-vas",
+   "type": "sentence",
+   "level": "B2",
+   "term": "N'en parle pas, tu vas jeter de l'huile sur le feu.",
+   "en": [
+    "Don't mention it, you'll add fuel to the fire."
+   ],
+   "synonyms": [
+    {
+     "term": "N'en parlez pas, vous allez jeter de l'huile sur le feu."
+    }
+   ],
+   "tags": [
+    "b2-weather-colour-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-weather-colour-idioms-ca-c-est-la-goutte-d",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Ça, c'est la goutte d'eau qui fait déborder le vase !",
+   "en": [
+    "That's the last straw!"
+   ],
+   "tags": [
+    "b2-weather-colour-idioms"
    ],
    "unlisted": true
   },
@@ -10013,6 +10782,85 @@
    "unlisted": true
   },
   {
+   "id": "ls-c1-adverb-phrases-il-s-est-excuse-du-bout",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Il s'est excusé du bout des lèvres.",
+   "en": [
+    "He apologised half-heartedly."
+   ],
+   "tags": [
+    "c1-adverb-phrases"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-adverb-phrases-elle-a-remplace-un-collegue-au",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Elle a remplacé un collègue au pied levé.",
+   "en": [
+    "She stood in for a colleague at a moment's notice."
+   ],
+   "tags": [
+    "c1-adverb-phrases"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-adverb-phrases-ils-ont-debarque-chez-nous-a",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Ils ont débarqué chez nous à l'improviste.",
+   "en": [
+    "They turned up at our place unexpectedly."
+   ],
+   "register": "familier",
+   "tags": [
+    "c1-adverb-phrases"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-adverb-phrases-sur-le-coup-je-n-ai",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Sur le coup, je n'ai rien dit.",
+   "en": [
+    "At the time, I said nothing."
+   ],
+   "tags": [
+    "c1-adverb-phrases"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-adverb-phrases-on-a-repare-le-toit-tant",
+   "type": "sentence",
+   "level": "C1",
+   "term": "On a réparé le toit tant bien que mal.",
+   "en": [
+    "We repaired the roof as best we could."
+   ],
+   "tags": [
+    "c1-adverb-phrases"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-adverb-phrases-elle-s-inquiete-et-a-juste",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Elle s'inquiète, et à juste titre.",
+   "en": [
+    "She's worried, and rightly so."
+   ],
+   "tags": [
+    "c1-adverb-phrases"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-c1-slang-c-est-ouf",
    "type": "sentence",
    "level": "C1",
@@ -10134,6 +10982,85 @@
    "notes": "Casual, all ages.",
    "tags": [
     "c1-slang"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-number-idioms-ils-se-sont-mis-en-quatre",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Ils se sont mis en quatre pour nous aider.",
+   "en": [
+    "They bent over backwards to help us."
+   ],
+   "tags": [
+    "c1-number-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-number-idioms-elle-n-y-est-pas-allee",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Elle n'y est pas allée par quatre chemins.",
+   "en": [
+    "She got straight to the point."
+   ],
+   "tags": [
+    "c1-number-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-number-idioms-il-coupe-toujours-les-cheveux-en",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Il coupe toujours les cheveux en quatre.",
+   "en": [
+    "He's always splitting hairs."
+   ],
+   "tags": [
+    "c1-number-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-number-idioms-je-n-ai-fait-ni-une",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Je n'ai fait ni une ni deux : j'ai réservé les billets.",
+   "en": [
+    "I didn't think twice: I booked the tickets."
+   ],
+   "tags": [
+    "c1-number-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-number-idioms-on-se-voit-tous-les-trente",
+   "type": "sentence",
+   "level": "C1",
+   "term": "On se voit tous les trente-six du mois.",
+   "en": [
+    "We see each other once in a blue moon."
+   ],
+   "register": "familier",
+   "tags": [
+    "c1-number-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-number-idioms-il-n-y-a-pas-trente",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Il n'y a pas trente-six solutions.",
+   "en": [
+    "There aren't many options."
+   ],
+   "tags": [
+    "c1-number-idioms"
    ],
    "unlisted": true
   },
@@ -10495,6 +11422,175 @@
    ],
    "tags": [
     "c1-reporting-verbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-news-idioms-la-ministre-est-montee-au-creneau",
+   "type": "sentence",
+   "level": "C1",
+   "term": "La ministre est montée au créneau pour défendre la réforme.",
+   "en": [
+    "The minister stepped up to defend the reform."
+   ],
+   "tags": [
+    "c1-news-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-news-idioms-le-projet-a-provoque-une-levee",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Le projet a provoqué une levée de boucliers.",
+   "en": [
+    "The plan caused an outcry."
+   ],
+   "synonyms": [
+    {
+     "term": "Le projet a suscité une levée de boucliers."
+    },
+    {
+     "term": "Le projet a déclenché une levée de boucliers."
+    },
+    {
+     "term": "Le projet a entraîné une levée de boucliers."
+    },
+    {
+     "term": "Le projet a causé une levée de boucliers."
+    },
+    {
+     "term": "Le plan a provoqué une levée de boucliers."
+    },
+    {
+     "term": "Le plan a suscité une levée de boucliers."
+    },
+    {
+     "term": "Le plan a déclenché une levée de boucliers."
+    },
+    {
+     "term": "Le plan a entraîné une levée de boucliers."
+    },
+    {
+     "term": "Le plan a causé une levée de boucliers."
+    },
+    {
+     "term": "Le projet a provoqué un tollé."
+    },
+    {
+     "term": "Le projet a provoqué un tollé général."
+    },
+    {
+     "term": "Le projet a suscité un tollé."
+    },
+    {
+     "term": "Le projet a suscité un tollé général."
+    },
+    {
+     "term": "Le projet a déclenché un tollé."
+    },
+    {
+     "term": "Le projet a déclenché un tollé général."
+    },
+    {
+     "term": "Le projet a soulevé un tollé."
+    },
+    {
+     "term": "Le projet a soulevé un tollé général."
+    },
+    {
+     "term": "Le projet a causé un tollé."
+    },
+    {
+     "term": "Le projet a causé un tollé général."
+    },
+    {
+     "term": "Le plan a provoqué un tollé."
+    },
+    {
+     "term": "Le plan a provoqué un tollé général."
+    },
+    {
+     "term": "Le plan a suscité un tollé."
+    },
+    {
+     "term": "Le plan a suscité un tollé général."
+    },
+    {
+     "term": "Le plan a déclenché un tollé."
+    },
+    {
+     "term": "Le plan a déclenché un tollé général."
+    },
+    {
+     "term": "Le plan a soulevé un tollé."
+    },
+    {
+     "term": "Le plan a soulevé un tollé général."
+    },
+    {
+     "term": "Le plan a causé un tollé."
+    },
+    {
+     "term": "Le plan a causé un tollé général."
+    }
+   ],
+   "tags": [
+    "c1-news-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-news-idioms-l-opposition-tire-a-boulets-rouges",
+   "type": "sentence",
+   "level": "C1",
+   "term": "L'opposition tire à boulets rouges sur le budget.",
+   "en": [
+    "The opposition is laying into the budget."
+   ],
+   "tags": [
+    "c1-news-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-news-idioms-le-maire-a-voulu-remettre-les",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Le maire a voulu remettre les pendules à l'heure.",
+   "en": [
+    "The mayor wanted to set the record straight."
+   ],
+   "register": "familier",
+   "tags": [
+    "c1-news-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-news-idioms-le-directeur-est-sur-la-sellette",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Le directeur est sur la sellette depuis l'accident.",
+   "en": [
+    "The director has been in the hot seat since the accident."
+   ],
+   "tags": [
+    "c1-news-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-news-idioms-on-l-accuse-d-avoir-retourne",
+   "type": "sentence",
+   "level": "C1",
+   "term": "On l'accuse d'avoir retourné sa veste.",
+   "en": [
+    "He's accused of having changed sides."
+   ],
+   "register": "familier",
+   "tags": [
+    "c1-news-idioms"
    ],
    "unlisted": true
   },
@@ -11142,6 +12238,104 @@
    ],
    "tags": [
     "c2-precise-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-one-phrase-words-il-a-eu-maille-a-partir",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Il a eu maille à partir avec le fisc.",
+   "en": [
+    "He had a run-in with the tax authorities."
+   ],
+   "register": "soutenu",
+   "tags": [
+    "c2-one-phrase-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-one-phrase-words-elle-nous-a-repondu-sans-ambages",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Elle nous a répondu sans ambages.",
+   "en": [
+    "She answered us plainly."
+   ],
+   "register": "soutenu",
+   "tags": [
+    "c2-one-phrase-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-one-phrase-words-les-stagiaires-n-ont-pas-voix",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Les stagiaires n'ont pas voix au chapitre.",
+   "en": [
+    "The interns have no say in the matter."
+   ],
+   "register": "soutenu",
+   "synonyms": [
+    {
+     "term": "Les stagiaires n'ont pas leur mot à dire."
+    },
+    {
+     "term": "Les stagiaires n'ont pas leur mot à dire là-dessus."
+    },
+    {
+     "term": "Les stagiaires n'ont pas leur mot à dire à ce sujet."
+    },
+    {
+     "term": "Les stagiaires n'ont aucune voix au chapitre."
+    }
+   ],
+   "tags": [
+    "c2-one-phrase-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-one-phrase-words-de-guerre-lasse-il-a-fini",
+   "type": "sentence",
+   "level": "C2",
+   "term": "De guerre lasse, il a fini par signer.",
+   "en": [
+    "Worn down at last, he ended up signing."
+   ],
+   "register": "soutenu",
+   "tags": [
+    "c2-one-phrase-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-one-phrase-words-le-journal-a-du-faire-amende",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Le journal a dû faire amende honorable.",
+   "en": [
+    "The newspaper had to apologise publicly."
+   ],
+   "register": "soutenu",
+   "tags": [
+    "c2-one-phrase-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-one-phrase-words-ils-ont-jete-leur-devolu-sur",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Ils ont jeté leur dévolu sur une ferme en ruine.",
+   "en": [
+    "They set their hearts on a ruined farm."
+   ],
+   "register": "soutenu",
+   "tags": [
+    "c2-one-phrase-words"
    ],
    "unlisted": true
   },

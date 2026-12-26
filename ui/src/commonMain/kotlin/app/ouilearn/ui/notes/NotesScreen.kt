@@ -248,7 +248,7 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: WordPane?) 
                 }
                 NoteList(now.lines, now.query, grouped = beside, open = shown.takeIf { beside }) { line ->
                     if (beside) {
-                        wordPane?.restart()
+                        line.entryId?.let { wordPane?.lookUp(wordInPane(it)) }
                         newTitle = null
                         chosen = line.id
                     } else {

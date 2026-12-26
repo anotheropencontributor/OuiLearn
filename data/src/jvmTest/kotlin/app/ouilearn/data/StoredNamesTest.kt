@@ -25,8 +25,8 @@ import org.junit.Test
 class StoredNamesTest {
     @Test
     fun preferenceStores() = assertEquals(
-        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "waiting_texts"),
-        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.WAITING_TEXTS),
+        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "waiting_texts", "looked_up"),
+        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.WAITING_TEXTS, AppData.LOOKED_UP),
     )
 
     @Test
@@ -37,6 +37,17 @@ class StoredNamesTest {
         assertEquals("texts", WaitingTexts.KEY)
         assertEquals(listOf("Message", "Note", "LookUp"), SharedKind.entries.map { it.name })
         assertEquals("""[{"kind":"LookUp","text":"chat"}]""", Json.encodeToString(listOf(WaitingText(SharedKind.LookUp, "chat"))))
+    }
+
+    @Test
+    fun lookUps() {
+        assertEquals("words", LookUps.KEY)
+        assertEquals(listOf("None", "Week", "UntilCleared"), LookUpsKept.entries.map { it.name })
+        assertEquals(listOf("Card", "Grammar", "Glossary"), LookedUpKind.entries.map { it.name })
+        assertEquals(
+            """[{"kind":"Card","word":"chat","at":1},{"kind":"Glossary","word":"point","gloss":"not at all","at":2}]""",
+            Json.encodeToString(listOf(LookedUp(LookedUpKind.Card, "chat", at = 1), LookedUp(LookedUpKind.Glossary, "point", "not at all", 2))),
+        )
     }
 
     @Test

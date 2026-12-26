@@ -88,7 +88,8 @@ internal fun dictionaryForms(term: String): List<String> {
  */
 private fun notationForms(term: String): List<String> {
     val out = LinkedHashSet<String>()
-    for (alt in term.split(AnswerChecker.SLASH)) {
+    val alternatives = term.split(AnswerChecker.SLASH)
+    for ((a, alt) in alternatives.withIndex()) {
         var t = alt.substringBefore(" +").trim()
         if (t.contains("(") && !t.contains(")")) t = t.substringBefore("(")
         val candidates = listOf(
@@ -100,6 +101,11 @@ private fun notationForms(term: String): List<String> {
             val words = tokens(c).map { it.text }
             if (words.size >= 2) out += words.joinToString(" ")
         }
+        // « le fait de + infinitif / que + subjonctif » is « le fait que » too, and « faire en sorte que / de » both.
+        val link = alt.substringBefore(" +").trim()
+        val previous = alternatives.getOrNull(a - 1)?.substringBefore(" +")?.trim() ?: continue
+        val other = when (link) { "que" -> " de"; "de" -> " que"; else -> continue }
+        if (previous.endsWith(other)) key(previous.removeSuffix(other))?.let { out += "$it $link" }
     }
     return out.toList()
 }

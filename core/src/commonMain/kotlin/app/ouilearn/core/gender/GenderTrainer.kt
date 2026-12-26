@@ -148,8 +148,9 @@ object GenderTrainer {
      * Whether Le or la asks [entry] as one of the everyday nouns, for a learner in [region]. Left
      * out: the other region's words, slang and vulgar words, nouns whose note accepts the other gender too (interview), and
      * nouns that change with the person they describe (un ouvrier, une ouvrière), which have no
-     * single answer. Those are the masculine nouns spelled like an adjective with its own feminine,
-     * listed in [variableAdjectives], apart from the ones that name a thing (le plan, le feu). A
+     * single answer. Those are the nouns in [PERSON_NOUNS], and the masculine nouns spelled like an
+     * adjective with its own feminine, listed in [variableAdjectives], apart from the ones that name a
+     * thing (le plan, le feu). A
      * feminine noun spelled like an adjective names a thing (la rose, la fin), and so does a noun
      * spelled like a verb or an adverb (le dîner, le bien), unless it is in [SKIPPED_NOUNS] (le
      * peu, la reum). A noun French uses with no article (août, minuit) has no le or la to
@@ -160,7 +161,7 @@ object GenderTrainer {
         if (entry.region != Region.All && entry.region != region) return false
         if (entry.register in setOf(Register.Slang, Register.Vulgar)) return false
         if (entry.notes?.contains("also accepted", ignoreCase = true) == true) return false
-        if (entry.term in SKIPPED_NOUNS || Articles.takesNone(entry) || Articles.hidesGender(entry)) return false
+        if (entry.term in SKIPPED_NOUNS || entry.term in PERSON_NOUNS || Articles.takesNone(entry) || Articles.hidesGender(entry)) return false
         return when (entry.gender) {
             Gender.Masculine -> entry.term !in variableAdjectives || entry.term in THING_NOUNS
             Gender.Feminine -> true
@@ -170,15 +171,27 @@ object GenderTrainer {
 
     /** Masculine nouns spelled like an adjective with a feminine that name a thing, never a person. */
     private val THING_NOUNS = setOf(
-        "aimant", "baladeur", "bas", "blanc", "bleu", "bon", "brouillon", "capital", "carré", "chaud",
-        "clair", "clignotant", "collant", "complet", "consommé", "courant", "court", "couvert", "cuirassé",
-        "découvert", "désert", "digestif", "direct", "droit", "écrit", "explosif", "exposé", "fait", "feu",
-        "final", "fondant", "fort", "franc", "froid", "gras", "haut", "immobilier", "imparfait", "imprévu",
-        "infini", "instant", "interdit", "latin", "local", "long", "mal", "manuel", "matériel", "mobilier",
-        "moisi", "moral", "moteur", "moyen", "négatif", "objectif", "parfait", "parmesan", "parti", "passé",
-        "personnel", "plan", "plat", "plein", "positif", "précédent", "présent", "prêt", "public",
-        "quotidien", "reçu", "réel", "rond", "secret", "silencieux", "sous-marin", "stupéfiant", "sujet",
-        "surgelé", "terminal", "volant", "vrai",
+        "abrégé", "actif", "aimant", "ascendant", "baladeur", "barbelé", "bas", "blanc", "bleu", "bon",
+        "brouillon", "calculateur", "capital", "carré", "chaud", "clair", "clignotant", "collant", "complet",
+        "consommé", "cordial", "courant", "court", "couvert", "croquant", "cuirassé", "décolleté", "découvert",
+        "désert", "déshabillé", "différentiel", "digestif", "diminutif", "direct", "droit", "écrit",
+        "élévateur", "enregistreur", "explosif", "exposé", "fait", "feu", "final", "fondant", "fort", "franc",
+        "froid", "gras", "haut", "immobilier", "impair", "imparfait", "imprévu", "indicateur", "indicatif",
+        "infini", "instant", "interdit", "latin", "laxatif", "local", "long", "mal", "manuel", "matériel",
+        "mobilier", "moisi", "moral", "mordant", "moteur", "moyen", "négatif", "négligé", "objectif", "parfait",
+        "parmesan", "parti", "passé", "personnel", "plan", "plat", "plein", "positif", "postérieur",
+        "précédent", "présent", "prêt", "public", "purificateur", "quotidien", "reçu", "réel", "remontant",
+        "révélateur", "rond", "salin", "secret", "silencieux", "sous-entendu", "sous-marin", "stabilisateur",
+        "stupéfiant", "sujet", "surgelé", "terminal", "vécu", "volant", "vrai",
+    )
+
+    /**
+     * Masculine nouns for a person that no adjective gives away. A woman is « une serveuse », « une
+     * vétérane », or the same word: « une témoin ».
+     */
+    private val PERSON_NOUNS = setOf(
+        "boucher", "chef", "clown", "courtisan", "faucheur", "foreur", "hôte", "jumeau", "maître", "sauveur",
+        "serveur", "skipper", "témoin", "tondeur", "vainqueur", "veilleur", "vétéran",
     )
 
     /**
@@ -274,8 +287,10 @@ object GenderTrainer {
 
         add(exceptions.filter { it.id in missed }.shuffled(random), size / 5)
         add(exceptions.shuffled(random), size / 5 - picked.size)
-        add(doubles.filter { it.id in missed }.shuffled(random), if (size >= 10) 2 else 0)
-        add(doubles.shuffled(random), if (size >= 10) 2 - picked.values.count { it.kind == GenderQuestion.Kind.Double } else 0)
+        // « la mort » is an exception and changes meaning with its gender: once in a round is enough.
+        val other = doubles.filter { d -> picked.values.none { it.term == d.term } }
+        add(other.filter { it.id in missed }.shuffled(random), if (size >= 10) 2 else 0)
+        add(other.shuffled(random), if (size >= 10) 2 - picked.values.count { it.kind == GenderQuestion.Kind.Double } else 0)
 
         // Words that change meaning with gender are only asked with their meaning, and an exception
         // already in the round isn't asked twice.

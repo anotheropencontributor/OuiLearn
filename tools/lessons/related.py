@@ -7,10 +7,10 @@
 # Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
 # the GPL allows.
 
-"""Links from each lesson to the Say it situations and the common mistakes that go with it.
+"""Links from each lesson to the Say it situations, the common mistakes, and the families of expressions that go with it.
 
 The app shows these at the end of a lesson, and the reverse links on the situation and mistake
-screens, so a learner can move between the three. Ids are checked by build_lessons.py.
+screens and over a family's expressions in Browse, so a learner can move between them. Ids are checked by build_lessons.py.
 """
 
 # lesson id: (situation ids, mistake ids)
@@ -64,6 +64,7 @@ RELATED = {
     "b1-errands": (["help", "politeness"], []),
     "b1-recommend": (["opinion", "advise"], ["librairie"]),
     "b1-numbers": ([], ["billion"]),
+    "b1-proverbs": (["encourage"], []),
     "b2-doubt": (["hesitate"], ["subjonctif", "esperer-indicatif", "penser-negatif"]),
     "b2-debate": (["opinion", "add", "contrast", "consequence", "conclude"], []),
     "b2-regrets": (["apologise", "reproach"], ["si-imparfait"]),
@@ -81,6 +82,13 @@ RELATED = {
     "b2-news": (["surprise", "opinion"], []),
     "b2-formal-letter": (["politeness", "conclude"], ["en-charge", "adresser"]),
     "b2-quebec-speech": (["agree", "annoyance"], []),
+    "b2-weather-colour-idioms": (["encourage"], []),
+    "b2-body-idioms": (["encourage", "annoyance"], []),
+    "b2-food-idioms": (["annoyance"], []),
+    "b2-character-idioms": (["opinion"], []),
+    "b2-love-quarrels": (["feelings", "reproach", "apologise"], []),
+    "b2-work-money-idioms": (["difficulty"], []),
+    "b2-mood-idioms": (["feelings", "sympathy", "annoyance"], []),
     "c1-register": (["politeness"], []),
     "c1-idioms": ([], []),
     "c1-persuade": (["opinion", "add", "consequence"], []),
@@ -92,6 +100,9 @@ RELATED = {
     "c1-emphasis": ([], ["moi-qui-ai"]),
     "c1-connectors": (["add", "contrast", "concede", "cause", "consequence", "condition", "purpose"], []),
     "c1-slang": (["annoyance"], []),
+    "c1-news-idioms": (["opinion"], []),
+    "c1-number-idioms": (["annoyance"], []),
+    "c1-adverb-phrases": ([], []),
     "c1-subjunctive": (["purpose"], ["subjonctif", "apres-que", "bien-que", "quoique-quoi-que", "quel-que"]),
     "a1-understand": (["help", "rephrase"], []),
     "a1-free-time": (["agree"], ["jouer-a-de", "lundi-le-lundi"]),
@@ -128,6 +139,7 @@ RELATED = {
     "c2-nuance": (["concede", "contrast", "conclude"], []),
     "c2-press": ([], []),
     "c2-legal": (["condition"], []),
+    "c2-one-phrase-words": ([], []),
     "c2-figures": ([], []),
     "c2-famous-lines": ([], []),
     "c2-precise-words": ([], ["conjecture-conjoncture", "eminent-imminent", "acception-acceptation", "perpetrer-perpetuer",
@@ -136,4 +148,44 @@ RELATED = {
     "c2-literary-subjunctive": ([], []),
     "c2-inversion": ([], []),
     "c2-literary-ne": (["purpose"], []),
+}
+
+# lesson id: the families (apply_families.py) it teaches expressions of, at least two of each.
+FAMILIES = {
+    "a1-greetings": ["greetings"],
+    "a1-time": ["time phrases"],
+    "a2-compare": ["comparing"],
+    "a2-celebrations": ["greetings"],
+    "a2-negation": ["no and only"],
+    "a2-obligation": ["must and should"],
+    "b1-opinion": ["reactions", "opinion and doubt"],
+    "b1-agree": ["reactions"],
+    "b1-advice": ["must and should"],
+    "b1-subjunctive": ["must and should"],
+    "b1-feelings": ["wanting and feeling"],
+    "b2-react": ["reactions"],
+    "b1-coup": ["coup de"],
+    "b2-doubt": ["opinion and doubt"],
+    "b2-concession": ["if and although"],
+    "b2-hedge": ["opinion and doubt"],
+    "c1-emphasis": ["stress and questions", "no and only"],
+    "b2-animal-idioms": ["animal idioms"],
+    "b2-sound-native": ["weather and colour idioms", "feelings", "reactions"],
+    "c1-idioms": ["animal idioms", "body idioms", "object idioms", "feelings"],
+    "b1-proverbs": ["proverbs"],
+    "b2-mood-idioms": ["feelings"],
+    "b2-work-money-idioms": ["work and money"],
+    "b2-love-quarrels": ["love and quarrels"],
+    "b2-character-idioms": ["looks and character"],
+    "b2-food-idioms": ["food idioms"],
+    "b2-body-idioms": ["body idioms"],
+    "b2-weather-colour-idioms": ["weather and colour idioms"],
+    "c1-adverb-phrases": ["adverb phrases"],
+    "c1-number-idioms": ["number idioms"],
+    "c1-news-idioms": ["news and society", "object idioms", "clothes idioms"],
+    "c2-one-phrase-words": ["formal phrases"],
+    "b2-faire-faire": ["making things happen"],
+    "c1-feedback": ["must and should"],
+    "c1-subjunctive": ["if and although"],
+    "c2-legal": ["must and should"],
 }

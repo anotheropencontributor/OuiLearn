@@ -77,7 +77,7 @@ Code: `ui/phrases`, `core/phrases`.
 
 - Items: `TrainerWords.phraseItems`, kept like the lists of the other trainers, reads the hand-written cards of the trainer's types (`PhraseKind`). For Linking words it also reads the linking adverbs of the frequency deck (`LinkingWords.words`) and the small linking words of `grammar.json` (`LinkingWords.grammar`). Those have no card in the decks, so **Add to my cards** makes one of the learner's own (`addGrammarWord`), as the word's page in Browse does.
 - `PhraseItems.build` leaves out unlisted cards, slang and vulgar ones, and the other region's.
-- Gaps: it cuts a gap out of each example where `WordMarker` finds the card itself, as it is written in the sentence (*ai beau*, *Il n'y a qu'*). For a phrase the marker misses, `ConstructionGaps` matches its fixed words in order, a verb in any form, with a word or two between (*n'ai pas pu m'empêcher de*, *ne bois jamais*, *ai raté mon train* for *rater son train*, *Bien qu'* for *bien que*). It cuts nothing across a comma.
+- Gaps: it cuts a gap out of each example where `WordMarker` finds the card itself, as it is written in the sentence (*ai beau*, *Il n'y a qu'*). For a phrase the marker misses, `ConstructionGaps` matches its fixed words in order, a verb in any form, with a word or two between (*ne bois jamais*, *ai raté mon train* for *rater son train*, *Bien qu'* for *bien que*). It cuts nothing across a comma.
 - Rounds: `PhraseDrill` builds a round of 10 or 20 questions, each about a different phrase. It takes turns between the kinds of question the learner ticked: what it means, how to say it in French, which phrase fills the gap (picked from four or typed), and, for linking words, what job it does (`LinkFunction`, from the card's `uses`).
 - Wrong choices come from the same trainer. Those of the same shape come first (`PhraseShape`: a verb phrase against verb phrases, a conjunction against conjunctions), then those nearest in level. A wrong choice is never a phrase that could also be right: one with the same words, a listed synonym or variant, a meaning in common, a linking job in common, or a pair in `Interchangeable`.
 - A typed gap also takes, as **Also right**, a synonym or variant from the card that can be typed as it is, and shows the words the sentence used. It leaves out those marked for the other region (`PhraseItem.elsewhere`) and those that don't fit one sentence (`PhraseDrill.SYNONYM_MISFITS`: *il existe* for *il y a deux jours*).
@@ -89,12 +89,15 @@ Code: `ui/phrases`, `core/phrases`.
 - The results list the missed phrases with **Add**, **Add them all**, and **Practise these again**.
 - Until the learner ticks or unticks a level, the levels follow theirs: their own level and the one below (`PhraseDrill.defaultLevels`). The questions and typed gaps follow the level the same way until the learner changes them (`PhraseChoices.forLevel`). From B2, What it does starts unticked and gaps start typed.
 - The choices are kept per trainer in `PhraseSetup` (`phrase_practice.xml`).
+- **Family**, under **Change**, asks only about one family (`PhraseFamily`), for this visit. It is shown in the trainers whose cards have families. **Practise** in Browse opens the trainer on the family listed there (`PhraseRoute.family`). `PhrasePool` picks the phrases: those of the family at the learner's levels and, when there are fewer than 10, those of the nearest levels. The number of questions on the card is worked out only up to a round (`PhraseDrill.askable`), as trying every phrase would hold up the page. Its wrong choices come from the family first (`PhraseDrill.near`). Such a round isn't kept as the trainer's last result.
 
 ### Common mistakes
 
 Code: `ui/mistakes`, `core/mistakes`.
 
 Reads `mistakes.json`, shows the explanation and examples, and runs drills. A drill is a fixed set for one mistake, or a random mix of 12. `Mistakes.check` checks the answers. A miss comes back once at the end, and the score counts first tries. Every drill has a `why`, shown after answering whether the answer was right or wrong, and `MistakesTest` fails if one is missing.
+
+`Mistake.words` and `Mistake.grammarWords` name the cards and grammar words a mistake is about. The mistake's page links to them, and their pages link back.
 
 After a wrong answer, `RuleLink` in the `AnswerPanel` opens the mistake's page. The round is saved with the drill's screen, so Back shows the same question with its answer. Conjugation has the same link to the lesson on the tense (`Lessons.teaching`), for the tenses that have one.
 
@@ -134,7 +137,8 @@ Code: `ui/grammar`, `core/lessons/GrammarPoints.kt`.
 - `GrammarPoints.of` gives the point of a lesson, or null for the lessons that have none.
 - `forMistake` and `forTense` go from a common mistake or a tense to its points, and `byGroup` gives them all in the order to list them.
 - `search` finds a point by its names in either language, with `BrowseSearch`. It leaves out the plural "s", so « pronom COD » finds « pronoms COD », and a match inside a word doesn't count. When no name holds the words as typed, it finds the points that have each of them, in any order: « plus que parfait » finds « plus-que-parfait ».
-- The page lists the point's lessons, the lessons those build on, common mistakes, practice, and sentences from the texts. `GrammarQuote.shown` marks with « … » where a sentence was cut short. A sentence opens its text at that paragraph (`ReadingRoute.paragraph`). The learner's own place in the text stays until they turn a page. With no place kept, reading on from the text's start counts too. The visit doesn't change what Today offers to go on with.
+- The page lists the point's lessons, the lessons those build on, common mistakes, practice, the small words those lessons teach (`Lesson.teaches`), and sentences from the texts. `GrammarQuote.shown` marks with « … » where a sentence was cut short. A sentence opens its text at that paragraph (`ReadingRoute.paragraph`). The learner's own place in the text stays until they turn a page. With no place kept, reading on from the text's start counts too. The visit doesn't change what Today offers to go on with.
+- **Practise this point** opens `PointPracticeScreen`, a round of up to 12 questions (`PointPractice`) made of the exercises of the point's lessons and the drills of its mistakes. No question comes twice until all have been asked, and the last page says when that is so. A few questions left over go into the round before them. A point with fewer than five questions says so in place of the button. The round is saved with its screen only: it changes no lesson score, no card, and no count.
 - `GrammarPointRoute` holds the point's id, looked up through `idChanges().points`, so a link to a renamed point still opens.
 - The name is in the interface language, with the other one under it. A tense or a mood has only its French name, with a short English hint.
 
@@ -192,7 +196,7 @@ Code: `ui/topics`.
 The topics with their progress from `entry_topics`, and a page for each.
 
 - `TopicsScreen` shows them as tiles with how many of their words are started, or as rows beside the open topic on a wide window. Topics in focus come first, in the order set as the page opens, so a tile doesn't move away when its focus changes.
-- `TopicScreen` has the topic's words, then its expressions, each with where the learner is or **Add**, one **Practise** button for a study session, and the one place to put the topic in focus.
+- `TopicScreen` has the topic's words, then its expressions, each with where the learner is or **Add**, one **Practise** button for a study session, and the one place to put the topic in focus. Two rows above the words unfold its lessons (those with the topic in `Practice.topics`) and its reading texts (`ReadingText.topics`).
 - The bar and its numbers count words started. Known and Learning beside a word follow the same rule as Progress.
 - `Settings.topicPracticeCounts` (key `topic_practice_counts`, the **Count as reviews** switch on a topic's page) is on by default. While it is off, a topic's session is free practice. `StudyRepository.practiceSession` reads up to 20 of the topic's words in any state, and `SessionCards` grades them in memory without writing cards or reviews, so the goal and the streak are untouched. A routine step for that topic still counts the words. Again puts the card back three cards later, and undo works on that queue.
 - Marks from the ⋮ menu (`StudyViewModel.flag`) and notes (`saveNote`) still save, as they do anywhere else, since the learner asks for them.
@@ -207,6 +211,7 @@ Finds the words of a text and opens a sheet for the one tapped.
 
 - `WordFinder.wordMarker()` builds an index of every entry, the learner's own cards included. It builds it once and off the main thread. Screens that open together wait for the same build, and the verb forms file is read once.
 - The index has each entry by its dictionary form, with and without its article or reflexive pronoun. It adds the regular plural, feminine, and -er/-ir verb forms. A real dictionary form beats a generated one, and an easier word beats a harder one.
+- `ConstructionForms` adds the other ways a sentence writes a fixed phrase: another person or tense (*il lui arrivait de*, *il fallait que*), a question (*faut-il que*), or the spoken *c'est pas*. The conjugated verbs of the other phrases are read in `Expressions`, whose rules also tell a construction from the same small words side by side by chance. Those rules name a card by its exact term, so change both together.
 - `WordMarker.marks` finds words in a sentence, longest expression first, never across punctuation.
 - `WordMarker` is the way in, and the work is split behind it: `WordIndex` knows every spelling, `Expressions` finds the ones of several words, `WordSenses` picks a word's meaning from the words around it, and `WordLookup` answers searches.
 - A participle can be a verb or an adjective. `WordSenses.other` gives the reading the marker didn't pick, and the sheet offers it.
@@ -220,9 +225,14 @@ Finds the words of a text and opens a sheet for the one tapped.
 
 Code: `ui/entry`, `data/WordSentences.kt`, `core/text/SentencePairs.kt`.
 
-The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its synonyms, opposites, and examples come next, then **Where you'll meet it**, which is looked up in the lessons and texts and can take a moment longer, so nothing above it moves under a finger.
+The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its synonyms, opposites, and examples come next. Then come the common mistakes about it, the constructions and expressions that use it, and **Where you'll meet it**. These are looked up in the decks, lessons, and texts and can take a moment longer, so nothing above them moves under a finger.
 
+- `ExpressionWords` (`core/text`) works out which words an expression is made of, with the word finder, so there is no list to keep. `WordFinder.expressionWords()` keeps the result with that finder. Constructions stand under a heading of their own before the expressions, the easiest first. Three show at first, and the rest when asked for.
+- Words such as « être », « faire », and « pas » (`LIGHT`) count only in an expression that has no other word, since they are in hundreds. Grammar words never count. What a construction has in brackets doesn't either.
+- `MISREAD` in the same file holds the expressions whose words the finder takes for others, such as « tomber des nues ». Look at it when expressions are added.
+- An expression's page has **Word by word**, with a link to each of those words.
 - **Where you'll meet it** shows up to three sentences from lessons and texts at the learner's level or below. The nearest level comes first, and lessons and texts take turns. Each has its English and the way to where it comes from. With no sentence to show, up to three places that use the word stand there themselves, and more are behind **Everywhere you'll meet it**.
+- An expression, a construction, or a linking word also leads to the lessons that practise it (`Lessons.practising`), their grammar points, and its families in Browse.
 - `SentencePairs` cuts a paragraph and its English into sentences, and gives them only when both sides have the same number. So a sentence never stands over the wrong English.
 - A sentence shows only when the word finder reads the word there as this card and as nothing else.
 - The sentences are for the page. They never become part of a card. A word of the learner's own that is in no lesson or text has a button to write a sentence for it instead.
@@ -280,9 +290,9 @@ The chips that join screens, and the info sheets.
 
 - `AppLink` and `RelatedLinks` are the chips that join lessons, situations, mistakes, reading, and topics. The nav host turns a link into a route in one place (`openLink`).
 - A topic's link opens its page, except under a lesson's **Practise it**, where it starts a session with the topic's words (`LinkKind.TopicPractice`).
-- Lessons and common mistakes link to the grammar point they are about (`GrammarPoints.of` and `forMistake`). A word's page links to its topics and, inside a verb's conjugation, to questions on that verb if Conjugation asks about it.
+- Lessons and common mistakes link to the grammar point they are about (`GrammarPoints.of` and `forMistake`). A word's page links to its topics and, inside a verb's conjugation, to questions on that verb if Conjugation asks about it. A verb whose card only has a meaning with *se* is asked that way (`ConjugationVerb.of`): the page of *réfugier* leads to *se réfugier*.
 - In a situation, another way to say an expression opens its card when it has one (`DeckRepository.namedBeside`).
-- Lessons list their situations and mistakes (`tools/lessons/related.py`), and reading texts list their lessons and topics. The reverse links are worked out when a screen opens.
+- Lessons list their situations, mistakes, and families of expressions and constructions (`tools/lessons/related.py`), and reading texts list their lessons and topics. A text also ends with up to three of the grammar points that quote it. The reverse links are worked out when a screen opens.
 - A word's page has up to three sentences from lessons and texts under **Where you'll meet it** ([A word's page](#a-words-page)), and a link to every lesson and text that uses the word, from `WordFinder.lessonUses()` and `textUses()`. Every text, or every lesson example, is read with the word finder once, on the first page that needs it. The result is kept with that finder, so it is worked out again only when the finder is.
 - A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). When a lesson is passed, its first trainer is the end page's main button instead (`practiceStep`).
 - A Conjugation link carries its tenses in `ConjugationRoute(tenses)`. It starts one session with them through `ConjugationViewModel.start(tenses)`, without saving them as the learner's choice. A verb found in the search opens `ConjugationRoute(verb)`, which asks only that verb in the same way.
@@ -296,7 +306,7 @@ The chips that join screens, and the info sheets.
 
 Code: `ui/browse`, `core/text/BrowseSearch.kt`.
 
-The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, My notes, the words that keep slipping, and the ways to look something up: topics, expressions, grammar, situations, level, and all words and expressions. On a large window, a learner without words yet has those ways and My notes as tiles, in one row or two full ones (`FindByTiles`).
+The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, My notes, the [looked-up words](#looked-up-words) once there are any, the words that keep slipping, and the ways to look something up: topics, expressions, grammar, situations, level, and all words and expressions. On a large window, a learner without words yet has those ways and My notes as tiles, in one row or two full ones (`FindByTiles`).
 
 - The counts come from `StatsRepository.wordCounts`, one query. Each opens the word list on the filter in `WordGroup`, and `BrowseSortTest` checks that the list holds as many words as the count.
 - **Still slipping** shows the first of Progress's hardest words: six as buttons on a phone, or eight with their meanings on a wide page.
@@ -304,7 +314,7 @@ The tab's first page (`BrowseScreen`) has the way into the search, four counts o
 
 The word list (`WordListScreen`, `WordsRoute`) has the filters and the order. `wordsStart` gives what it opens on.
 
-- Under the search field the list is split in three: all, words, and expressions (`ListPart`), each with how many it holds for the search and filters now set (`PartCounts`). Every card that isn't of the type Word is an expression. Among the expressions, one kind can be listed alone (`BrowseFilter.kind`), and **Practise** opens the trainer for the kind shown. Clear all leaves the part as it is. In a low window, or with very large text, the parts and filters scroll away with the words, which would otherwise have no room.
+- Under the search field the list is split in three: all, words, and expressions (`ListPart`), each with how many it holds for the search and filters now set (`PartCounts`). Every card that isn't of the type Word is an expression. Among the expressions, one kind can be listed alone (`BrowseFilter.kind`), and **Practise** opens the trainer for the kind shown. A second choice lists one family of them (`BrowseFilter.family`, `FamilyChip`). Its sheet names every family of the kind shown, under the headings of `FamilyGroup`, with how many cards each has for the search and filters now set. The learner's own expressions have no family and are listed there as **My cards**. The lessons that teach the family picked come before its cards. Clear all leaves the part as it is. In a low window, or with very large text, the parts and filters scroll away with the words, which would otherwise have no room.
 - On a wide window a word opens beside the list in a `WordPane`. The words, grammar words, and grammar points opened from it take its place there, with the same rules as a row of linked pages, and every other link opens over the list. The arrow keys go through grammar words too. The search and My notes use the same pane. It keeps the place of each page in the row, and drops them all when another word is picked.
 - A to Z sorts on `BrowseSearch.sortKey`, which ignores case, accents, brackets, and dots, so *(ne…) pas pour autant* sorts under N.
 - With nothing picked (`BrowseFilter.sort` is null), the list is A to Z, or Best match while something is typed. Best match goes from closer matches to looser ones (`BrowseSearch.rank`, `BrowseViewModel.bestMatchPlace`). Equal matches go by level and frequency. A grammar word counts as A1, after the A1 cards: *donc* comes before *tellement* for "so", and *bien* before *bah* for "well". Only its first meaning, before a semicolon, counts as one. A search that is itself a grammar word puts that one first.
@@ -313,7 +323,7 @@ The word list (`WordListScreen`, `WordsRoute`) has the filters and the order. `w
   3. Words whose first meaning is the search, then those where it is the first meaning once "to", "a", or "the" is left out (*cough*: *toux*, then *tousser*). A meaning that lists several, such as "(les pâtes) pasta, noodles", counts each one, with brackets left out.
   4. Words with the search as another meaning, a variant, a synonym, or a tag. An English plural counts here for the meaning it is the plural of (*wolves*: *loup*), with `EnglishPlurals`. Here "a" stays on: without accents a French synonym such as *à sec* reads "a sec", and is no meaning "sec".
   5. A word found in a phrase typed (*aller* in *elle est allée*), then words that start with the search, then words with a form that starts with it (*fire*, the start of *firent*, finds *faire*). The grammar words of a phrase typed come after the cards that hold it, since the *on* of "come on" is also a French word.
-  6. Words with another field that starts with the search, then with a word inside that starts with it, then the rest.
+  6. Words with another field that starts with the search, then with a word inside that starts with it, then the rest. Expressions found only by the name of their family (*body idioms* for "body") come last.
 - An order the learner picks (Most common, A to Z, Level, or Progress) holds while they search. Picking the order the list already has keeps no choice, and Clear all goes back to none. Level and Progress sort A to Z within a level or a status. Progress puts grammar words last, as they have no progress.
 - A phrase is found as it is said: *casser les pieds à quelqu'un* finds *casser les pieds à qqn*, and *ne jamais* finds *ne… jamais*. An expression typed whole comes before the words in it, also without its article, its reflexive pronoun, or its *à qqn* (`BrowseSearch.names`): *poser un lapin*, *casser la tête* for *se casser la tête*, *mener qqn en bateau* for *mener (qqn) en bateau*. So does a meaning with a bracket in it, "to give a hand" for "to give (someone) a hand" (`BrowseSearch.phraseMeanings`). The French words in the parts of an unknown hyphenated word come after it too: "far-fetched" lists *tiré par les cheveux* before *far*. An American word that British English spells another way in one sense finds both, so "check" finds *chèque* and "practice" *pratiquer* (`EnglishSpelling.otherReading`).
 - A grammar word is left out when a hand-written card teaches the same word (`RowsIndex.deckTerms`), as *puisque* and *ne… guère* do.
@@ -332,11 +342,27 @@ Code: `ui/search`, `core/search`.
 One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the sidebar, and Ctrl K.
 
 - Words come from the word list's own search (`BrowseViewModel`), so both find the same ones in the same order. Words and expressions are two groups of up to five, the one with the best match first, each with a link to the rest in the word list.
-- `ContentSearch` finds what ships with the app: grammar points, lessons, practice, situations, texts, and pages such as Settings. It goes by names in both languages (`NameSearch`), a text by its author too, and a lesson or a common mistake by the names of its grammar point. One or two letters find only words and grammar.
+- `ContentSearch` finds what ships with the app: grammar points, lessons, practice, topics, situations, texts, and pages such as Settings. It goes by names in both languages (`NameSearch`), a text by its author too, a topic by its summary (*pharmacy* finds Health and medicine), and a lesson or a common mistake by the names of its grammar point. One or two letters find only words and grammar.
 - `SearchPlace` lists the pages and trainers it can find, with their other names. `PlaceLook` gives each an icon, a title, and what it opens, and `PlaceLookTest` checks that every one has a page.
 - The learner's own texts are found by their titles, with the other texts.
 - The learner's notes are found by any word in their title or text, with or without accents (`NoteSearch`).
 - A group with no result isn't shown. When nothing is found at all, the page offers to make the text the learner's own card.
+
+### Looked-up words
+
+Code: `ui/lookedup`, `LookUps` in `data`.
+
+The words whose page or sheet was opened lately are listed on a page of their own (`LookedUpRoute`), by day, the last one first and each once. The latest five also show in the search before anything is typed. The page is reached from there, from Browse, and by its name in the search.
+
+- A look-up is a word opened from a list, a search, a text, or a link. `RouteScreen` records the word pages its `Navigator` opens, `WordPane` those opened beside a list, and `WordSheetHost` the sheets. Nothing else does: a card seen in a session, going back to a page, a new card just saved, a word passed with the arrow keys, and a word opened again from this list all leave it as it is. A tapped name or a word OuiLearn doesn't have leads nowhere, so it isn't kept.
+- **Keep looked-up words** is in Settings under General and at the top of the page (`Settings.lookUpsKept`): for one week (the default), until cleared, or not at all. Keeping none deletes the list, and a week drops what is older.
+- `LookUps` takes out old words at every start, change, and choice, and each minute the app is open. A word dated in the future, or before the app existed, gets the current time, so its week starts then. While the clock itself has lost the date, nothing goes.
+- Each word can be added to the cards or removed, and the bin clears the list. Removing and clearing both offer **Undo** and ask nothing first.
+- A word that only a text's glossary explains has no page, so it opens its sheet. Once it is a card of the learner's own, both are one line.
+- Explicit meanings never show in the list, whatever the setting for them says. An unlisted word, such as a swear word, is on the list's own page, but the search shows it among the latest five only once it is one of the learner's cards.
+- Deleting a card of the learner's own takes it off the list, and **Undo** puts both back. `AppData` drops words whose card is gone in any other way, at each start and after a restore.
+- On a large window, a learner without words yet has no way to it among the tiles of Browse, which fill whole rows. The search leads to it.
+- `LookUpsTest` covers the times and the clock, and `LookedUpWordsTest` the pages.
 
 ### Routine
 
@@ -664,7 +690,7 @@ Settings, cards, reviews, the learner's own cards, notes, lesson scores, missed 
 
 Code: `core/export/AnkiExporter.kt`.
 
-A tab-separated file with Anki's header lines, one note per entry.
+A tab-separated file with Anki's header lines, one note per entry. Its tags are the type, the level, the region, the card's own tags, and its topics (`topic::health`). The details start with the register of a word that isn't neutral. A comment line after the headers names the sources and the licence. Anki skips it, so it adds no card and changes nothing when the same file is imported again.
 
 ### Feedback
 

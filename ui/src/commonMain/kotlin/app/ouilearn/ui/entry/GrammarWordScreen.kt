@@ -48,9 +48,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import app.ouilearn.core.deck.Entry
-import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.GrammarPoint
+import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
@@ -67,39 +67,45 @@ import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.addOwnWord
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.grammar_word_open_card
 import app.ouilearn.ui.res.grammar_word_tag
 import app.ouilearn.ui.res.links_taught_in
 import app.ouilearn.ui.res.links_where_used
+import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.report_title_word
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.res.word_grammar
 import app.ouilearn.ui.theme.LocalCardFont
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 
 data class GrammarWordUi(
     val word: MarkWord,
     /** Lessons about this word. */
     val taught: List<EntryLink> = emptyList(),
+    /** The points of grammar those lessons teach. */
+    val points: List<GrammarPoint> = emptyList(),
+    val mistakes: List<Mistake> = emptyList(),
     /** Other lessons, and texts, that use it. */
     val links: List<EntryLink> = emptyList(),
     /** The learner's own card for this word, once they added one. */
@@ -107,21 +113,9 @@ data class GrammarWordUi(
 )
 
 /** Makes a grammar word one of the learner's own cards, first among the new ones, and returns the card's id. */
-internal suspend fun addGrammarWord(word: MarkWord, deck: DeckRepository, study: StudyRepository): String {
-    val entry = Entry(
-        id = "",
-        type = if (' ' in word.term.trim()) EntryType.Expression else EntryType.Word,
-        term = word.term,
-        en = listOf(word.gloss),
-        // A grammar word is one of the first words anyone learns, whatever their level.
-        level = Level.A1,
-        notes = word.note,
-    )
-    // The card and its place in the new cards are saved together, even if the page closes meanwhile.
-    return withContext(NonCancellable) {
-        deck.own.save(entry).also { study.prioritise(it) }
-    }
-}
+internal suspend fun addGrammarWord(word: MarkWord, deck: DeckRepository, study: StudyRepository): String =
+    // A grammar word is one of the first words anyone learns, whatever their level.
+    addOwnWord(word.term, word.gloss, word.note, Level.A1, deck, study)
 
 /**
  * A grammar word (de, à, pendant) on a page of its own, as Browse opens any other word: what it
@@ -155,7 +149,12 @@ class GrammarWordViewModel(
             val inTexts = reading.filter { it.id in usedInTexts }
             val links = inLessons.take(6).map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) } +
                 inTexts.take(6).map { EntryLink(LinkKind.Reading, it.id, it.title, it.title) }
-            _state.update { ui -> ui?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, links = links) }
+            val grammar = content.grammarPoints()
+            val points = taught.mapNotNull { grammar.of(it.id) }.distinct()
+            val mistakes = content.mistakes().mistakes.filter { term in it.grammarWords }
+            _state.update { ui ->
+                ui?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, points = points, mistakes = mistakes, links = links)
+            }
         }
     }
 
@@ -287,10 +286,16 @@ fun GrammarWordScreen(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) { Text(stringResource(Res.string.grammar_word_open_card)) }
                 }
-                if (state.taught.isNotEmpty() || state.links.isNotEmpty()) HorizontalDivider()
+                if (state.taught.isNotEmpty() || state.mistakes.isNotEmpty() || state.links.isNotEmpty()) HorizontalDivider()
                 RelatedLinks(
                     stringResource(Res.string.links_taught_in),
                     state.taught.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) },
+                    onOpenLink,
+                )
+                RelatedLinks(stringResource(Res.string.grammar_title), state.points.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) }, onOpenLink)
+                RelatedLinks(
+                    stringResource(Res.string.mistakes_title),
+                    state.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) },
                     onOpenLink,
                 )
                 if (state.links.isNotEmpty()) {

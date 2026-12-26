@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.AlternativeCards
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.english.EnglishSpelling
@@ -40,6 +41,7 @@ class DeckRepository(
     private val installer = DeckInstaller(db)
     private val kept = KeptLists()
     private val shownTerms = kept.list<Map<String, String>>()
+    private val families = kept.list<Map<String, Set<PhraseFamily>>>()
     private val taughtBeside = kept.list<Map<String, List<WordBeside>>>()
     private val spellings = kept.list<Map<String, List<String>>>()
 
@@ -74,6 +76,13 @@ class DeckRepository(
         db.entries().withFeminine().associate { row ->
             row.id to DeckParser.decodeEntry(row.json).shownTerm() // Only the French is used.
         }
+    }
+
+    /** The families of every expression that has some, by id. */
+    suspend fun families(): Map<String, Set<PhraseFamily>> = families.get {
+        db.entries().taggedPhrases().mapNotNull { row ->
+            PhraseFamily.among(DeckParser.decodeEntry(row.json).tags).ifEmpty { null }?.let { row.id to it }
+        }.toMap()
     }
 
     /**

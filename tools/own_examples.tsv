@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # entry_id	French	English	region (qc, fr, or left out)
 # The examples of a frequency card, in place of the ones Wiktionary or the lessons give it: up to two
 # rows a card, shown in this order. A card needs its own when it has none, or when the others show another
@@ -5,7 +11,7 @@
 # beginner's card, or have a slip. Applied by fit_examples.py. The English uses a word from
 # one of the card's first two meanings.
 # A crude card's English stays mild where its meaning is a strong swear word ("poo" for « chier »).
-# Sorted by entry_id.
+# Sorted by entry_id. A sentence that Wiktionary has too is also listed in wiktionary_examples.tsv.
 lx-a-cote-noun	Le salaire est bas, mais il y a des à-côtés.	The pay is low, but there are perks.
 lx-a-coup-noun	La voiture avance par à-coups.	The car is moving in jerks.
 lx-a-l-aveuglette-adv	J'ai cherché l'interrupteur à l'aveuglette.	I felt around blindly for the light switch.

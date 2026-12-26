@@ -1,3 +1,10 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# The translations, notes, questions, and glossaries here were written for OuiLearn and are
+# licensed CC BY-SA 4.0 (docs/LICENSING.md). That licence doesn't cover the original texts: they
+# are in the public domain, or under the terms their entry names.
+
 """Philosophy, ethics and law: originals from France and Québec, added in rc.18.
 
 Each text is copied word for word from the Wikisource edition named in `edition`, spelling and

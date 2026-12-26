@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # Every card of frequency.json as it was last reviewed. Written by tools/lock_deck.py --update; don't edit by hand.
 # key	term	pos	level	gender	feminine	register	region	unlisted	en	synonyms	antonyms	notes
 lx-a-cote-noun	à-côté	nom	C2	m					side issue | extra, perk (often plural)			
@@ -1795,7 +1801,7 @@ lx-bassiner-verb	bassiner	verbe	C2						(France, informal) to bore, to go on at 
 lx-bassiste-noun	bassiste	nom	C1	mf					bassist			
 lx-bastille-noun	bastille	nom	C2	f					fortress (la Bastille: the Bastille, the Paris fortress stormed in 1789)			
 lx-bastion-noun	bastion	nom	C1	m					bastion | stronghold			
-lx-baston-noun	baston	nom	C1	f		familier			scrap, fight	bagarre		
+lx-baston-noun	baston	nom	C1	mf		familier			scrap, fight	bagarre		
 lx-bastonner-verb	bastonner	verbe	C2			familier			(informal) to beat up | (se bastonner) to fight			
 lx-bastos-noun	bastos	nom	C2	f		populaire			(slang) bullet	balle		
 lx-bastringue-noun	bastringue	nom	C2	m		familier			(informal) racket, din | paraphernalia | (dated) dance hall	boucan (register: familier)		
@@ -2149,7 +2155,7 @@ lx-blond-noun	blond	nom	A2	m					blond, fair-haired man | blond (colour)
 lx-blondinet-noun	blondinet	nom	C2	m					blond boy; fair-haired boy			
 lx-blondir-verb	blondir	verbe	C1						to turn blond, to go golden | to lighten (hair) | to cook until golden (onions)			
 lx-bloque-adj	bloqué	adjectif	C1		bloquée				blocked | stuck			
-lx-bloquer-verb	bloquer	verbe	A2						to block (physically), to barricade, to obstruct | to jam, to wedge, to fix in place | to freeze (e.g. prices)			
+lx-bloquer-verb	bloquer	verbe	A2						to block (physically), to barricade, to obstruct | to jam, to wedge, to fix in place | to freeze (e.g. prices) | to block (a number, a contact)			
 lx-bloqueur-noun	bloqueur	nom	C2	mf	bloqueuse				blocker			
 lx-blottir-verb	blottir	verbe	C1						(se blottir) to snuggle up, to huddle, to curl up			
 lx-blouse-noun	blouse	nom	B2	f					overall, lab coat | blouse			
@@ -7291,7 +7297,7 @@ lx-etancher-verb	étancher	verbe	C2						to quench (thirst) | to stem, to staunc
 lx-etang-noun	étang	nom	B2	m					pond | lagoon			
 lx-etape-noun	étape	nom	A2	f					stage, step | stop (on a journey) | leg (of a race)			
 lx-etat-major-noun	état-major	nom	C1	m					general staff, staff headquarters | senior management (of a company, a party)			
-lx-etat-noun	état	nom	B1	m					state, condition			
+lx-etat-noun	état	nom	B1	m					state, condition | (l'État) the State, government			
 lx-etau-noun	étau	nom	C1	m					vice (UK), vise (US) | (l'étau se resserre) the noose is tightening			
 lx-etayer-verb	étayer	verbe	C1						to prop up, to shore up | to support, to back up (an argument)	soutenir | appuyer		
 lx-ete-noun	été	nom	A1	m					summer			
@@ -9562,7 +9568,7 @@ lx-hygiene-noun	hygiène	nom	B1	f					hygiene
 lx-hygienique-adj	hygiénique	adjectif	C1						hygienic, sanitary (papier hygiénique: toilet paper)			
 lx-hygieniste-noun	hygiéniste	nom	C2	mf					hygienist, public health specialist | (hygiéniste dentaire) dental hygienist			
 lx-hymen-noun	hymen	nom	C2	m					hymen | marriage			
-lx-hymne-noun	hymne	nom	C1	m					hymn | anthem			
+lx-hymne-noun	hymne	nom	C1	m					anthem | hymn			
 lx-hyoide-adj	hyoïde	adjectif	C2						hyoid			
 lx-hyper-adv	hyper	adverbe	B2			familier			(informal) really, super, very			
 lx-hyperactif-adj	hyperactif	adjectif	C2		hyperactive				hyperactive			
@@ -12015,7 +12021,7 @@ lx-metastase-noun	métastase	nom	C2	f					metastasis
 lx-metayer-noun	métayer	nom	C2	mf	métayère				sharecropper, metayer			
 lx-meteo-noun	météo	nom	A2	f					weather forecast, weather			
 lx-meteore-noun	météore	nom	C1	m					meteor			
-lx-meteorite-noun	météorite	nom	C1	f					meteorite			
+lx-meteorite-noun	météorite	nom	C1	mf					meteorite			
 lx-meteorologie-noun	météorologie	nom	C2	f					meteorology (science)			
 lx-meteorologique-adj	météorologique	adjectif	C1						weather (un bulletin météorologique: a weather report), meteorological			
 lx-meteorologue-noun	météorologue	nom	C2	mf					meteorologist			
@@ -14034,7 +14040,7 @@ lx-piccolo-noun	piccolo	nom	C2	m					piccolo
 lx-pichenette-noun	pichenette	nom	C2	f			fr		flick			
 lx-pichet-noun	pichet	nom	C1	m					jug, pitcher	cruche | broc | carafe | pot à eau		
 lx-pickles-noun	pickles	nom	C1	mpl					(France) pickles, pickled vegetables | (Québec) gherkins			
-lx-pickpocket-noun	pickpocket	nom	C1	m					pickpocket	voleur à la tire		
+lx-pickpocket-noun	pickpocket	nom	C1	mf					pickpocket	voleur à la tire		
 lx-picoler-verb	picoler	verbe	B2			familier			to drink, to tipple			
 lx-picorer-verb	picorer	verbe	C2						to peck (at) | to nibble, to pick at	becqueter		
 lx-picotement-noun	picotement	nom	C1	m					tingling, prickling, stinging			
@@ -16932,7 +16938,7 @@ lx-secher-verb	sécher	verbe	A2						to dry | (informal) to skip (a class), to p
 lx-sechoir-noun	séchoir	nom	B1	m					drying rack, clothes horse | (séchoir à cheveux) hairdryer	sèche-cheveux		
 lx-second-adj	second	adjectif	A2		seconde				second	deuxième		
 lx-second-noun	second	nom	B1	m					second in command, assistant | first mate	adjoint | aide | assistant		
-lx-secondaire-adj	secondaire	adjectif	B1						secondary, minor | (un rôle secondaire) supporting		principal | primaire	
+lx-secondaire-adj	secondaire	adjectif	B1						secondary, minor | (un rôle secondaire) supporting | (l'école secondaire) secondary		principal | primaire	
 lx-seconde-noun	seconde	nom	A1	f					second (of time) | second class (on a train)			
 lx-seconder-verb	seconder	verbe	C1						to assist	assister		
 lx-secouer-verb	secouer	verbe	B1						to shake | to shake off | to shake up	agiter		
@@ -17093,7 +17099,7 @@ lx-servant-noun	servant	nom	B2	mf	servante				(servante) servant, maid | (servan
 lx-serveur-noun	serveur	nom	A1	m					waiter (in restaurant) | server	garçon de café		
 lx-serveuse-noun	serveuse	nom	A1	f					waitress | barmaid			
 lx-serviable-adj	serviable	adjectif	B1						helpful, obliging			
-lx-service-noun	service	nom	A2	m					service | favour | set (of dishes)			
+lx-service-noun	service	nom	A2	m					service | favour | department (of a company) | set (of dishes)			
 lx-serviette-noun	serviette	nom	A1	f					towel (cloth used for wiping) | napkin | briefcase	serviette de bain | drap de bain | serviette de table		
 lx-servile-adj	servile	adjectif	C2						servile, slavish, subservient			
 lx-servir-verb	servir	verbe	A2						to serve | to be useful, to be used for | (se servir de) to use			
@@ -17237,7 +17243,7 @@ lx-sirop-noun	sirop	nom	A2	m					syrup | cough mixture
 lx-siroter-verb	siroter	verbe	C1			familier			to sip			
 lx-sismique-adj	sismique	adjectif	C2						seismic			
 lx-sit-in-noun	sit-in	nom	C2	m					sit-in			
-lx-sitcom-noun	sitcom	nom	C1	f					sitcom			
+lx-sitcom-noun	sitcom	nom	C1	mf					sitcom			
 lx-site-noun	site	nom	A2	m					site | website			
 lx-sitot-adv	sitôt	adverbe	C1						as soon as, no sooner (sitôt dit, sitôt fait: no sooner said than done) | soon after | (pas de sitôt) not any time soon			
 lx-situation-noun	situation	nom	A2	f					situation			
@@ -17921,7 +17927,7 @@ lx-surete-noun	sûreté	nom	B2	f					safety, security	sécurité
 lx-surevaluer-verb	surévaluer	verbe	C2						to overvalue, to overestimate	surestimer	sous-évaluer | sous-estimer	
 lx-surexciter-verb	surexciter	verbe	C1						to overexcite		calmer	
 lx-surf-noun	surf	nom	A2	m					surfing			
-lx-surface-noun	surface	nom	A2	f					surface	superficie		
+lx-surface-noun	surface	nom	A2	f					surface | area	superficie		
 lx-surfaire-verb	surfaire	verbe	C2						to overrate	surestimer		
 lx-surfait-adj	surfait	adjectif	C1		surfaite				overrated	surcoté | surestimé | surévalué		
 lx-surfer-verb	surfer	verbe	B1						to surf			
@@ -18309,7 +18315,7 @@ lx-tendance-noun	tendance	nom	B1	f					tendency, propensity
 lx-tendancieux-adj	tendancieux	adjectif	C2		tendancieuse				biased, slanted, tendentious	partial	objectif	
 lx-tendinite-noun	tendinite	nom	C2	f					tendinitis			
 lx-tendon-noun	tendon	nom	C1	m					tendon			
-lx-tendre-adj	tendre	adjectif	B1						tender (soft, delicate)		dur	
+lx-tendre-adj	tendre	adjectif	B1						tender (soft, delicate) | loving, affectionate		dur	
 lx-tendre-verb	tendre	verbe	B1						to hold out, to stretch out			
 lx-tendrement-adv	tendrement	adverbe	C1						tenderly; lovingly	affectueusement		
 lx-tendresse-noun	tendresse	nom	C1	f					tenderness, affection	affection		
@@ -18662,7 +18668,7 @@ lx-tract-noun	tract	nom	C1	m					leaflet, flyer (political, union)
 lx-tracter-verb	tracter	verbe	C2						to tow, to pull | to hand out leaflets	remorquer		
 lx-tracteur-noun	tracteur	nom	B1	m					tractor			
 lx-traction-noun	traction	nom	C1	f					traction, pulling | pull-up, press-up | (traction avant) front-wheel drive			
-lx-trader-noun	trader	nom	C1	m					trader			
+lx-trader-noun	trader	nom	C1	mf					trader			
 lx-tradition-noun	tradition	nom	A2	f					tradition	coutume		
 lx-traditionnel-adj	traditionnel	adjectif	B1		traditionnelle				traditional		moderne	
 lx-traditionnellement-adv	traditionnellement	adverbe	B2						traditionally			

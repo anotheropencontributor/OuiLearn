@@ -1,0 +1,262 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+# The groups each construction is listed under in Browse and practised by: card id, term, and groups.
+# tools/apply_families.py writes them on the cards. Its FAMILIES has every name.
+avoir-beau	avoir beau + infinitif	if and although
+faillir	faillir + infinitif	time and stages
+manquer-de	ne pas manquer de + infinitif	must and should, trying and habits
+n-avoir-qu-a	n'avoir qu'à + infinitif	must and should, no and only
+ce-n-est-que	ce n'est que	no and only
+il-n-y-a-que	il n'y a que	no and only
+il-n-y-a-qu-a	il n'y a qu'à + infinitif	must and should, no and only
+ne-faire-que	ne faire que + infinitif	no and only
+il-s-en-faut-de-peu	il s'en est fallu de peu (que + subjonctif)	time and stages
+a-peine-que	à peine… que	time and stages
+quitte-a	quitte à + infinitif	if and although
+ne-pas-etre-sans-savoir	vous n'êtes pas sans savoir que…	opinion and doubt
+si-adj-que	si + adjectif + que + subjonctif	if and although
+avoir-de-quoi	avoir de quoi + infinitif	cause and result, everyday basics
+etre-cense	être censé + infinitif	must and should, opinion and doubt
+sans-que	sans que + subjonctif	no and only, everyday basics
+pour-autant	(ne…) pas pour autant	no and only, opinion and doubt
+ne-guere	ne… guère	no and only
+que-ce-soit	que ce soit… ou…	if and although
+il-s-agit-de	il s'agit de	everyday basics
+avoir-du-mal-a	avoir du mal à + infinitif	trying and habits
+tenir-a	tenir à + infinitif / nom	wanting and feeling, trying and habits
+ne-pas-pouvoir-s-empecher	ne pas pouvoir s'empêcher de + infinitif	trying and habits
+se-rendre-compte	se rendre compte de / que	opinion and doubt, everyday basics
+avoir-le-gout-de	avoir le goût de + infinitif	wanting and feeling
+il-me-semble	il me semble que	opinion and doubt
+tu-devrais	tu devrais + infinitif	must and should
+a-ta-place	à ta place, je + conditionnel	must and should, if and although
+tu-aurais-pu	tu aurais pu + infinitif	must and should, can and may, opinion and doubt
+il-y-a	il y a	time and stages, everyday basics
+est-ce-que	est-ce que… ?	stress and questions, everyday basics
+se-mettre-a	se mettre à	time and stages
+aller-infinitif	aller + infinitif	time and stages
+il-faut-que	il faut que + subjonctif	must and should
+il-vaut-mieux	il vaut mieux + infinitif / que + subjonctif	must and should
+il-suffit-de	il suffit de + infinitif	must and should
+il-est-temps-de	il est temps de + infinitif / que + subjonctif	must and should, time and stages
+il-est-adj-de	il est important de + infinitif	must and should
+il-se-peut-que	il se peut que + subjonctif	opinion and doubt
+il-parait-que	il paraît que	opinion and doubt
+ce-n-est-pas-la-peine	ce n'est pas la peine de + infinitif	must and should, no and only
+si-imparfait-conditionnel	si + imparfait, conditionnel	if and although
+apres-avoir-participe	après avoir / être + participe passé	time and stages
+avant-de-infinitif	avant de + infinitif	time and stages
+en-participe-present	en + participe présent (gérondif)	time and stages, cause and result
+faire-infinitif	faire + infinitif	making things happen
+se-faire-infinitif	se faire + infinitif	making things happen
+laisser-infinitif	laisser + infinitif	making things happen
+finir-par	finir par + infinitif	time and stages
+commencer-par	commencer par + infinitif	time and stages
+avoir-besoin-de	avoir besoin de	must and should, everyday basics
+avoir-envie-de	avoir envie de	wanting and feeling
+avoir-peur-de	avoir peur (de)	wanting and feeling, everyday basics
+avoir-l-habitude-de	avoir l'habitude de + infinitif	trying and habits
+avoir-l-air	avoir l'air + adjectif / de + infinitif	opinion and doubt, everyday basics
+avoir-interet-a	avoir intérêt à + infinitif	must and should
+avoir-a-infinitif	avoir à + infinitif	must and should
+etre-en-mesure-de	être en mesure de + infinitif	can and may
+s-attendre-a	s'attendre à	trying and habits, opinion and doubt
+se-demander-si	se demander si	opinion and doubt, stress and questions
+faire-expres-de	faire exprès (de + infinitif)	trying and habits
+tenir-compte-de	tenir compte de	everyday basics
+plus-plus	plus… plus…	comparing
+aussi-que	aussi… que	comparing
+autant-de-que	autant de… que	comparing
+le-plus-le-moins	le plus / le moins + adjectif	comparing
+tellement-que	tellement… que	cause and result
+trop-pour	trop… pour + infinitif	cause and result
+assez-pour	assez… pour + infinitif	cause and result
+le-meme-que	le même… que	comparing
+c-est-qui-c-est-que	c'est moi qui… / c'est ici que…	stress and questions
+ce-qui-ce-que	ce qui / ce que	stress and questions
+ne-jamais	ne… jamais	no and only
+ne-rien	ne… rien	no and only
+ne-personne	ne… personne	no and only
+ne-pas-encore	ne… pas encore	time and stages, no and only
+ne-aucun	ne… aucun / aucune	no and only
+ne-ni-ni	ne… ni… ni…	no and only
+quoi-que-subjonctif	quoi que + subjonctif	if and although
+rien-ne-sert-de	rien ne sert de + infinitif	must and should, no and only
+mieux-vaut	mieux vaut	must and should
+s-habituer-a	s'habituer à	trying and habits
+servir-de	servir de	everyday basics
+reussir-a	réussir à + infinitif	trying and habits
+essayer-de	essayer de + infinitif	trying and habits
+arreter-de	arrêter de + infinitif	time and stages
+eviter-de	éviter de + infinitif	trying and habits
+hesiter-a	hésiter à + infinitif	trying and habits
+se-depecher-de	se dépêcher de + infinitif	trying and habits
+avoir-tendance-a	avoir tendance à + infinitif	trying and habits
+prendre-le-temps-de	prendre le temps de + infinitif	trying and habits, time and stages
+quel-que-soit	quel que soit + nom	if and although
+ou-que	où que + subjonctif	if and although
+aimer-infinitif	aimer + infinitif	wanting and feeling
+beaucoup-de	beaucoup de + nom	everyday basics
+il-faut-infinitif	il faut + infinitif / nom	must and should
+plus-que	plus… que	comparing
+moins-que	moins… que	comparing
+commencer-a	commencer à + infinitif	time and stages
+continuer-a	continuer à / de + infinitif	time and stages
+finir-de	finir de + infinitif	time and stages
+oublier-de	oublier de + infinitif	trying and habits
+penser-a-infinitif	penser à + infinitif	trying and habits
+decider-de	décider de + infinitif	wanting and feeling
+apprendre-a	apprendre à + infinitif	trying and habits
+aider-a	aider (qqn) à + infinitif	making things happen
+demander-de	demander (à qqn) de + infinitif	making things happen
+quelque-chose-de	quelque chose de + adjectif	everyday basics
+ca-fait-que-duree	ça fait… que	time and stages
+changer-de	changer de + nom	everyday basics
+pour-infinitif	pour + infinitif	cause and result
+sans-infinitif	sans + infinitif	no and only
+il-reste	il reste + nom	everyday basics
+risquer-de	risquer de + infinitif	opinion and doubt
+empecher-de	empêcher (qqn) de + infinitif	making things happen
+permettre-de	permettre (à qqn) de + infinitif	can and may
+avoir-l-intention-de	avoir l'intention de + infinitif	wanting and feeling
+avoir-l-impression	avoir l'impression de + infinitif / que + indicatif	opinion and doubt
+avoir-honte-de	avoir honte de	wanting and feeling
+etre-content-de	être content de + infinitif / que + subjonctif	wanting and feeling
+etre-capable-de	être capable de	can and may
+etre-oblige-de	être obligé de + infinitif	must and should
+etre-pret-a	être prêt à + infinitif	wanting and feeling
+avoir-raison-de	avoir raison de + infinitif	opinion and doubt
+vouloir-que	vouloir que + subjonctif	wanting and feeling
+vouloir-bien	vouloir bien + infinitif	wanting and feeling
+passer-son-temps-a	passer son temps à + infinitif	time and stages
+mettre-du-temps-a	mettre du temps à + infinitif	time and stages
+en-avoir-pour	en avoir pour…	time and stages
+si-seulement	si seulement + imparfait	if and although
+et-si-imparfait	et si + imparfait	if and although
+c-est-a-toi-de	c'est à toi de + infinitif	must and should
+tu-ferais-mieux-de	tu ferais mieux de + infinitif	must and should
+il-m-arrive-de	il m'arrive de + infinitif	trying and habits
+rendre-adjectif	rendre + adjectif	making things happen
+servir-a	servir à + infinitif	cause and result
+se-servir-de	se servir de	everyday basics
+en-profiter-pour	en profiter pour + infinitif	trying and habits
+il-est-important-que	il est important que + subjonctif	must and should
+pourquoi-ne-pas	pourquoi ne pas + infinitif	stress and questions
+ne-pas-savoir-quoi	ne pas savoir quoi + infinitif	opinion and doubt
+le-premier-a	être le premier à + infinitif	comparing
+trouver-que	trouver que + indicatif	opinion and doubt
+esperer-que	espérer que + indicatif	wanting and feeling
+aimer-mieux	aimer mieux + infinitif	wanting and feeling
+manquer-de-nom	manquer de + nom	everyday basics
+manquer-a	manquer (à qqn)	wanting and feeling
+etre-fait-pour	être fait pour	cause and result
+promettre-de	promettre (à qqn) de + infinitif	wanting and feeling
+comme-si	comme si + imparfait	comparing
+autant-infinitif	autant + infinitif	must and should
+etre-amene-a	être amené à + infinitif	must and should
+s-efforcer-de	s'efforcer de + infinitif	trying and habits
+s-appreter-a	s'apprêter à + infinitif	time and stages
+se-contenter-de	se contenter de	no and only
+s-obstiner-a	s'obstiner à + infinitif	trying and habits
+ne-pas-tarder-a	ne pas tarder à + infinitif	time and stages
+se-faire-a	se faire à	trying and habits
+s-en-vouloir-de	s'en vouloir de + infinitif	wanting and feeling
+avoir-vite-fait-de	avoir vite fait de + infinitif	time and stages
+etre-loin-de	être loin de + infinitif	no and only
+se-passer-de	se passer de	no and only
+faire-en-sorte-que	faire en sorte que + subjonctif / de + infinitif	making things happen
+veiller-a	veiller à + infinitif / veiller à ce que + subjonctif	making things happen
+tenir-a-ce-que	tenir à ce que + subjonctif	wanting and feeling
+se-laisser-infinitif	se laisser + infinitif	making things happen
+le-fait-de	le fait de + infinitif / que + subjonctif	stress and questions
+a-quoi-bon	à quoi bon + infinitif	stress and questions
+comment-se-fait-il-que	comment se fait-il que + subjonctif	stress and questions
+vivement	vivement + nom / que + subjonctif	wanting and feeling
+c-est-a-se-demander-si	c'est à se demander si	opinion and doubt
+il-n-y-a-pas-de-raison	il n'y a pas de raison de + infinitif / que + subjonctif	cause and result
+il-y-a-des-chances-que	il y a des chances que + subjonctif	opinion and doubt
+etre-a-infinitif	être à + infinitif	must and should
+pour-avoir-participe	pour avoir / être + participe passé	cause and result
+le-temps-de	le temps de + infinitif / que + subjonctif	time and stages
+il-ne-reste-plus-qu-a	il ne reste plus qu'à + infinitif	no and only
+un-tel-que	un tel… que / une telle… que	cause and result
+quoi-que-ce-soit	quoi que ce soit	if and although
+il-est-question-de	il est question de	opinion and doubt
+pas-question-de	il n'est pas question de + infinitif / que + subjonctif	no and only
+ce-n-est-pas-que	ce n'est pas que + subjonctif	cause and result
+il-fait-bon	il fait bon + infinitif	wanting and feeling
+ne-pas-cesser-de	ne (pas) cesser de + infinitif	time and stages
+tant-qu-a	tant qu'à + infinitif	if and although
+avoir-tout-pour	avoir tout pour + infinitif	can and may
+avoir-le-don-de	avoir le don de + infinitif	can and may
+il-y-a-moyen-de	il y a moyen de + infinitif	can and may
+que-ou-non	que + subjonctif + ou non	if and although
+etre-a-deux-doigts-de	être à deux doigts de + infinitif	time and stages
+etre-en-droit-de	être en droit de + infinitif	can and may
+en-etre-a	en être à + infinitif / nom	time and stages
+en-etre-reduit-a	en être réduit à + infinitif	must and should
+en-venir-a	en venir à + infinitif	time and stages
+venir-a-infinitif	venir à + infinitif	if and although
+etre-a-meme-de	être à même de + infinitif	can and may
+etre-tenu-de	être tenu de + infinitif	must and should
+il-convient-de	il convient de + infinitif	must and should
+il-importe-de	il importe de + infinitif / que + subjonctif	must and should
+il-appartient-a	il appartient à… de + infinitif	must and should
+il-y-a-lieu-de	il y a lieu de + infinitif	cause and result
+se-garder-de	se garder de + infinitif	no and only
+s-abstenir-de	s'abstenir de	no and only
+il-me-tarde-de	il me tarde de + infinitif / que + subjonctif	wanting and feeling
+il-ne-tient-qu-a	il ne tient qu'à… de + infinitif	must and should
+a-en-juger-par	à en juger par	opinion and doubt
+a-en-croire	à en croire + nom	opinion and doubt
+se-voir-infinitif	se voir + infinitif	making things happen
+encore-faut-il	encore faut-il + infinitif / que + subjonctif	if and although
+que-de	que de + nom	stress and questions
+plus-d-un	plus d'un + nom	comparing
+on-ne-peut-plus	on ne peut plus + adjectif	comparing
+des-plus	des plus + adjectif	comparing
+autant-autant	autant… autant…	comparing
+il-y-a-et	il y a… et…	comparing
+de-la-a	de là à + infinitif	if and although
+rien-que-de	rien que de + infinitif	stress and questions
+avoir-peine-a	avoir peine à + infinitif	trying and habits
+n-avoir-que-faire-de	n'avoir que faire de	no and only
+etre-en-passe-de	être en passe de + infinitif	time and stages
+etre-voue-a	être voué à + nom / infinitif	opinion and doubt
+mettre-un-point-d-honneur-a	mettre un point d'honneur à + infinitif	trying and habits
+se-targuer-de	se targuer de	opinion and doubt
+faire-figure-de	faire figure de + nom	opinion and doubt
+avoir-beau-jeu-de	avoir beau jeu de + infinitif	can and may
+il-n-est-pas-exclu-que	il n'est pas exclu que + subjonctif	opinion and doubt
+nul-doute-que	nul doute que	opinion and doubt
+fort-de	fort de + nom	cause and result
+savoir-gre	savoir gré (à qqn) de	wanting and feeling
+se-faire-fort-de	se faire fort de + infinitif	can and may
+tout-adj-que	tout + adjectif + que + indicatif	if and although
+pour-adj-que	pour + adjectif + que + subjonctif	if and although
+quelque-que	quelque + adjectif / nom + que + subjonctif	if and although
+se-piquer-de	se piquer de	opinion and doubt
+il-incombe-a	il incombe à… de + infinitif	must and should
+n-avoir-de-cesse	n'avoir de cesse que + (ne) subjonctif	trying and habits
+c-en-est-fait-de	c'en est fait de + nom	time and stages
+il-n-est-pas-jusqu-a	il n'est pas jusqu'à… qui ne + subjonctif	stress and questions
+peu-s-en-faut-que	peu s'en faut que + subjonctif	time and stages
+n-etait	n'était / n'eût été + nom	if and although
+fut-ce	fût-ce + nom	if and although
+ne-pas-laisser-de	ne pas laisser de + infinitif	if and although
+tant-il-est-vrai-que	tant il est vrai que	cause and result
+que-ne	que ne + verbe	stress and questions
+puisse	puisse + sujet + infinitif	wanting and feeling
+sauf-a	sauf à + infinitif	if and although
+n-avoir-garde-de	n'avoir garde de + infinitif	no and only
+il-n-est-que-de	il n'est que de + infinitif	no and only
+c-est-a-qui	c'est à qui + futur	comparing
+tp-avoir-ans	avoir … ans	everyday basics
+tp-il-fait-beau	il fait beau	everyday basics
+tp-faire-du-sport	faire du sport	everyday basics
+tp-avoir-mal-a	avoir mal à…	everyday basics
+tp-avoir-le-droit-de	avoir le droit de + infinitif	can and may
+tp-en-mode	en mode…	everyday basics

@@ -1,0 +1,345 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
+# entry_id	French
+# The rows of own_examples.tsv whose sentence English or French Wiktionary also has, word for word or
+# nearly. Most were Wiktionary's examples before a slip, the spelling, or the translation was corrected,
+# so credit Wiktionary for them too (docs/LICENSING.md). The French is written as in own_examples.tsv, in
+# the same order. check_repo.py fails on a row that isn't there any more.
+lx-abonner-verb	Je me suis abonné à un magazine.
+lx-accent-noun	Elle parle anglais avec un fort accent français.
+lx-accouchement-noun	salle d'accouchement
+lx-accoucher-verb	Elle a accouché d'un petit garçon.
+lx-achat-noun	C'était un bon achat.
+lx-action-noun	une bonne action
+lx-aider-verb	J'aide mon frère à porter ses cartons.
+lx-ailleurs-adv	nulle part ailleurs
+lx-aimer-verb	Je t'aime.
+lx-algebre-noun	J'aime beaucoup les mathématiques, en particulier l'algèbre.
+lx-allemand-adj	J’ai acheté une voiture allemande.
+lx-aller-verb	Je vais au magasin.
+lx-aller-verb	On y va.
+lx-anciennement-adv	Les régions anciennement indépendantes abritent encore des militants rebelles.
+lx-apercevoir-verb	Je me suis aperçu de mon erreur.
+lx-aprem-noun	Bon aprèm !
+lx-assister-verb	Nous assistons au match.
+lx-aussi-adv	Moi aussi.
+lx-aussi-adv	Il est aussi grand que moi.
+lx-avant-noun	l'avant de la voiture
+lx-baisse-noun	une baisse des prix
+lx-battement-noun	des battements de cœur
+lx-battue-noun	La police a organisé des battues pour retrouver l'enfant disparu.
+lx-bien-adv	Il joue vraiment bien au football.
+lx-bientot-adv	À bientôt !
+lx-bienvenu-noun	Vous êtes le bienvenu.
+lx-billet-noun	un billet de train
+lx-bla-bla-noun	Son discours, c'est un bla-bla prétentieux pour présenter des banalités.
+lx-blanchir-verb	La neige a blanchi les toits.
+lx-bol-noun	un bol de lait
+lx-borgne-adj	changer son cheval borgne pour un cheval aveugle
+lx-borgne-adj	Au royaume des aveugles, les borgnes sont rois.
+lx-bouffer-verb	J'ai la dalle, j'ai pas encore bouffé.
+lx-braquage-noun	un braquage de banque
+lx-brique-noun	une brique de lait
+lx-cajou-noun	Le fruit de l'anacardier est la noix de cajou.
+lx-capituler-verb	Les nazis ont été contraints de capituler.
+lx-caractere-noun	caractère chinois
+lx-carambolage-noun	Les carambolages sont des accidents typiques d'une vitesse excessive et d'un trafic dense. On en voit surtout sur les autoroutes.
+lx-casse-pipe-noun	Ils vont au casse-pipe.
+lx-cauchemar-noun	C'était un rêve ou un cauchemar ?
+lx-chaine-noun	Pouvez-vous changer de chaîne, s'il vous plaît ?
+lx-chaleur-noun	Il craint la chaleur.
+lx-change-noun	un bureau de change
+lx-chaud-adj	Attention, la poêle est chaude !
+lx-chercher-verb	Je cherche du boulot.
+lx-choper-verb	Il s'est fait choper par les flics en sortant de chez lui.
+lx-chronique-adj	Elle souffre d'une maladie chronique.
+lx-chute-noun	la chute des prix
+lx-ciel-noun	Le ciel est bleu.
+lx-cliquer-verb	Cliquez sur le bouton rouge.
+lx-combien-adv	C'est combien ?
+lx-commuer-verb	commuer la peine de quelqu'un
+lx-complot-noun	une théorie du complot
+lx-comprendre-verb	Je ne comprends pas.
+lx-consommer-verb	à consommer avec modération
+lx-contagieux-adj	une maladie contagieuse
+lx-contenir-verb	Cette salle peut contenir deux cents personnes.
+lx-contrevenir-verb	contrevenir à un règlement
+lx-convention-noun	la convention sur l’avenir de l’Europe
+lx-convertir-verb	Elle s'est convertie à l'islam.
+lx-cop-noun	Tu travailles avec les cops de Gatineau ?
+lx-coquette-noun	C'est une vraie coquette.
+lx-couper-verb	J'ai besoin de me faire couper les cheveux.
+lx-crache-adj	C'est son père tout craché !
+lx-creve-adj	un pneu crevé
+lx-critere-noun	Il n'existe aucun critère précis pour le choix des membres.
+lx-croire-verb	Je crois que c'est vrai.
+lx-croisiere-noun	faire une croisière
+lx-cuisine-noun	Papa est dans la cuisine.
+lx-decider-verb	J'ai décidé d'aller à Paris pour l'été.
+lx-decoller-verb	Cela m'a pris beaucoup de temps de décoller toutes les affiches.
+lx-degainer-verb	dégainer l'épée
+lx-degainer-verb	dégainer un pistolet
+lx-deja-adv	As-tu déjà visité la Suisse ?
+lx-demain-adv	On se voit demain.
+lx-demain-adv	Demain, c'est dimanche.
+lx-demande-noun	à la demande de mon père
+lx-demarrer-verb	Démarre la voiture !
+lx-demarrer-verb	Fais démarrer la voiture !
+lx-dernier-adj	Il est parti le mois dernier.
+lx-deroger-verb	Il a dérogé à son habitude de se retirer à huit heures.
+lx-dessaisir-verb	Le tribunal a été dessaisi de l'affaire.
+lx-desservir-verb	Ce train dessert les grandes villes de la région.
+lx-desservir-verb	Les résidents s'unissent contre la fermeture du seul bureau de poste qui dessert leur quartier.
+lx-detourner-verb	À cause de la météo, notre vol a été détourné sur Marseille.
+lx-devant-adv	Mets-toi devant !
+lx-dire-verb	Il lui a dit de partir.
+lx-directeur-adj	idée directrice
+lx-dommage-noun	C'est dommage !
+lx-dommage-noun	Le vent a causé des dommages.
+lx-donneur-noun	un donneur de sang
+lx-douter-verb	J'en doute.
+lx-douter-verb	Je doute qu'il vienne.
+lx-durer-verb	Un match de football dure 90 minutes.
+lx-emaner-verb	Les phéromones émanent de glandes exocrines.
+lx-emmerde-noun	Il va avoir des emmerdes.
+lx-emprunter-verb	J'ai emprunté un livre à la bibliothèque.
+lx-encadrer-verb	encadrer votre portrait
+lx-encadrer-verb	Le gouvernement a adopté une nouvelle loi pour encadrer la pratique de la psychothérapie.
+lx-encourir-verb	encourir le risque d'être rattrapé
+lx-energie-noun	l'énergie solaire
+lx-enfantin-adj	un jeu enfantin
+lx-espace-noun	Je manque d'espace.
+lx-etayer-verb	étayer la théorie
+lx-exagerer-verb	Je n'ai rien dit quand c'était seulement un peu de jalousie, mais là, tu exagères vraiment.
+lx-examen-noun	un examen médical
+lx-expres-adv	Je ne l'ai pas fait exprès.
+lx-faillir-verb	Tu as failli à ta mission.
+lx-faim-noun	J'ai faim !
+lx-faire-verb	Qu'est-ce que tu fais ?
+lx-faire-verb	Je fais la vaisselle.
+lx-fastoche-adj	L'exo était super fastoche.
+lx-fatigue-noun	Je tombe de fatigue.
+lx-faute-noun	une faute d'orthographe
+lx-faute-noun	C'est ma faute.
+lx-fecal-adj	des matières fécales
+lx-feu-adj	Elle était la sœur de feu Jean Dupont.
+lx-fidele-adj	Le chien était toujours fidèle à son maître.
+lx-fleur-noun	Il m'a offert des fleurs.
+lx-fleuve-noun	L'Amazone est un fleuve d'Amérique du Sud.
+lx-flot-noun	J'ai reçu un flot de lettres.
+lx-fluide-noun	un fluide corporel
+lx-fois-noun	Je lui ai parlé pour la première fois il y a des années.
+lx-fourmi-noun	Une fourmi m'a piqué.
+lx-fourmi-noun	J'ai des fourmis dans les jambes.
+lx-foutu-adj	T'es foutu, mec !
+lx-foutu-adj	Mon ordi est foutu, je dois en acheter un nouveau.
+lx-francais-adj	Il parle très bien le français.
+lx-franchir-verb	Des milliers de camions franchissent la frontière chaque jour.
+lx-frere-noun	Mon frère n'a rien fait.
+lx-gachis-noun	Quel gâchis !
+lx-gauche-noun	à votre gauche
+lx-glouton-noun	Le glouton est un animal solitaire.
+lx-gout-noun	Ils ont le même goût musical.
+lx-gouter-verb	Cette tarte goûte la cannelle.
+lx-grandir-verb	Vous avez grandi où ?
+lx-gravite-noun	la gravité de la situation
+lx-guignol-noun	Quel guignol !
+lx-guignol-noun	Vas-tu arrêter de faire le guignol ?
+lx-guise-noun	Fais à ta guise.
+lx-hacher-verb	hacher la viande
+lx-hacher-verb	bœuf haché
+lx-hosto-noun	Il a été transporté d'urgence à l'hosto.
+lx-humour-noun	Il n'a aucun sens de l'humour.
+lx-imperissable-adj	un souvenir impérissable
+lx-important-adj	Il est important de se brosser les dents.
+lx-impossible-adj	Cet enfant est impossible !
+lx-imprimerie-noun	L'invention de l'imprimerie est une des plus importantes de tous les temps.
+lx-indifferent-adj	Je lui suis indifférent.
+lx-infonde-adj	La rumeur qu'il était mort se révéla infondée.
+lx-intelligence-noun	l'intelligence artificielle
+lx-intestin-noun	gros intestin
+lx-intestin-noun	intestin grêle
+lx-involontairement-adv	Il a renversé le vase involontairement.
+lx-ivre-adj	ivre de bonheur
+lx-jambe-noun	J'ai mal à la jambe.
+lx-la-adv	Je t'attendrai là.
+lx-la-adv	Je suis toujours là.
+lx-la-bas-adv	Ma maison est là-bas.
+lx-la-bas-adv	N'allez pas là-bas, c'est dangereux.
+lx-laitier-adj	produit laitier
+lx-laitier-adj	bar laitier
+lx-langue-noun	Elle parle trois langues.
+lx-lateral-adj	une porte latérale
+lx-lateral-adj	un vent latéral
+lx-mademoiselle-noun	Bonjour, mademoiselle !
+lx-magique-adj	une baguette magique
+lx-magnetique-adj	un champ magnétique
+lx-malade-adj	Elle est si malade qu’elle ne peut pas venir.
+lx-maman-noun	Au revoir, maman, je t'appelle demain.
+lx-maman-noun	Ne pleure pas, mon chéri, maman est là.
+lx-manger-noun	Le manger est bon dans cette boulangerie.
+lx-manger-verb	J'ai mangé de la viande à midi.
+lx-marcher-verb	Il marche au milieu de la rue.
+lx-maudit-adj	Mario est un maudit bon joueur.
+lx-medieval-adj	le latin médiéval
+lx-mener-verb	Louis va mener ce cours.
+lx-miraculeux-adj	Ce fut une guérison miraculeuse.
+lx-monde-noun	C'est la plus belle fille du monde.
+lx-monnaie-noun	Gardez la monnaie.
+lx-moteur-noun	moteur de recherche
+lx-musee-noun	Tous les dimanches, nous allons au musée.
+lx-natation-noun	La natation est bonne pour la santé.
+lx-navet-noun	Quel navet, ce film !
+lx-neiger-verb	Il neige.
+lx-numerique-adj	un appareil photo numérique
+lx-offrir-verb	Chaque Noël je lui offre un livre.
+lx-ordre-noun	par ordre alphabétique
+lx-os-noun	Le chien a enterré un os.
+lx-oublier-verb	Ne m'oublie pas.
+lx-parente-noun	J'ai de la parenté en Beauce.
+lx-part-noun	une grande part
+lx-parvenir-verb	Je suis parvenu à l'église.
+lx-pas-adv	Je ne sais pas.
+lx-pas-adv	Ma grande sœur n'habite pas avec nous.
+lx-passeport-noun	N'oublie pas ton passeport !
+lx-passionnant-adj	Ce livre est passionnant.
+lx-patience-noun	Il faut de la patience pour apprendre une langue.
+lx-patin-noun	patin à glace
+lx-peche-noun	péché capital
+lx-peser-verb	Je pèse 80 kilos.
+lx-petri-adj	Ce type est pétri d'orgueil.
+lx-physique-noun	Certaines personnes jugent les gens seulement sur leur physique.
+lx-piston-noun	Pour trouver un boulot par ici, il faut avoir du piston.
+lx-plan-noun	un plan du métro
+lx-pleuvoir-verb	Il pleut.
+lx-pointe-adj	une noire pointée
+lx-pointe-adj	une blanche pointée
+lx-politique-adj	un parti politique
+lx-politique-noun	politique extérieure, politique étrangère
+lx-pomme-noun	Je mange une pomme.
+lx-pomme-noun	une tarte aux pommes
+lx-poulain-noun	La poulinière a mis bas un beau poulain.
+lx-pourquoi-adv	Pourquoi as-tu fait ça ?
+lx-precoce-adj	des pêches précoces
+lx-precoce-adj	Mozart était un enfant précoce.
+lx-preferer-verb	Je préfère le thé.
+lx-prendre-verb	Prends ma main.
+lx-pres-adv	J'habite tout près.
+lx-pres-adv	J'habite près de l'épicerie.
+lx-present-noun	Il faut vivre dans le présent.
+lx-pret-adj	Je ne suis pas prêt.
+lx-proche-adj	L'épicerie est proche.
+lx-proche-adj	L'épicerie est proche de la boulangerie.
+lx-propre-adj	C'est ma propre maison.
+lx-puceau-adj	Il est toujours puceau.
+lx-puceau-adj	Elle est toujours pucelle.
+lx-pulser-verb	pulser de l'air chaud
+lx-qualifier-verb	Notre équipe s'est qualifiée pour la finale.
+lx-rab-noun	Je peux avoir du rab ?
+lx-rab-noun	Il a faim, file-lui un peu de rab.
+lx-rapporter-verb	Rapportez-moi quelque chose de vos voyages.
+lx-reaction-noun	réaction en chaîne
+lx-reapprendre-verb	Après l'accident, il a dû réapprendre à marcher.
+lx-regaler-verb	On s'est régalés !
+lx-regler-verb	On va régler le problème tout de suite.
+lx-regler-verb	J'ai réglé le réveil sur huit heures.
+lx-remarcher-verb	Mon ordinateur portable remarche.
+lx-renaitre-verb	La nature renaît au printemps.
+lx-renfort-noun	venir en renfort
+lx-repeindre-verb	Je dois repeindre le mur.
+lx-repondre-verb	Tu dois répondre aux questions que je te pose.
+lx-reprendre-verb	Après la pause, on va reprendre le travail.
+lx-rescousse-noun	Il vint à la rescousse de la princesse.
+lx-rescousse-noun	appeler quelqu'un à la rescousse
+lx-ressortir-verb	Elle est ressortie de la maison en jupe.
+lx-reste-noun	le reste du monde
+lx-rester-verb	Il reste un peu de riz dans le frigo, si tu veux.
+lx-resumer-verb	Le problème se résume donc à ceci.
+lx-retirer-verb	J'ai retiré 50 euros pour ce soir, j'espère que ça suffira.
+lx-reveil-noun	au réveil
+lx-reveiller-verb	Je me réveille à sept heures.
+lx-revenir-verb	Je reviens de vacances.
+lx-rhume-noun	Mon fils a un gros rhume car il a attrapé froid.
+lx-riche-adj	Ce pain est riche en fibres.
+lx-risque-noun	Je n'aime pas trop prendre des risques.
+lx-rompre-verb	La branche s'est rompue.
+lx-sacre-adj	Sa sieste, c'est sacré.
+lx-salve-noun	une salve d'applaudissements
+lx-sanguinaire-adj	un tyran sanguinaire
+lx-satisfaire-verb	On ne peut pas satisfaire tout le monde.
+lx-sauvage-adj	un animal sauvage
+lx-sauvegarde-noun	Il s'est placé sous la sauvegarde de la justice.
+lx-scandaliser-verb	Votre vie scandalise tout le monde.
+lx-score-noun	Quel est le score du match ?
+lx-sec-adj	des abricots secs
+lx-selection-noun	la sélection naturelle
+lx-sentir-verb	Ça sent bon.
+lx-serviette-noun	Essuie ta bouche avec ta serviette !
+lx-sevrage-noun	Le sevrage s'étend en moyenne sur une quinzaine de jours.
+lx-sevrage-noun	Le sevrage du chiot est important car il a des conséquences sur la vie et l'état de santé du chien adulte.
+lx-si-adv	Cela n'aurait pas été une si bonne idée.
+lx-siffler-verb	L'arbitre a sifflé la mi-temps.
+lx-sirop-noun	sirop d'érable
+lx-skateboard-noun	Le skateboard est l'une de ses activités favorites.
+lx-skateboard-noun	Ce magasin a vendu énormément de skateboards l'année passée.
+lx-sombrer-verb	Il a sombré dans l'alcoolisme.
+lx-sonner-verb	On a sonné à la porte.
+lx-sou-noun	Tu peux me prêter des sous ?
+lx-sou-noun	Ça va être six piastres et vingt-cinq sous, s'il te plaît.
+lx-soucier-verb	Il ne se soucie de rien.
+lx-souffler-verb	Souffle tes bougies !
+lx-souper-noun	Veuillez m'excuser, je serai en retard pour le souper.
+lx-souper-verb	J'ai hâte d'aller souper !
+lx-souvenir-verb	Je me souviens de toi.
+lx-spatial-adj	une navette spatiale
+lx-speculer-verb	spéculer sur le coton
+lx-speculer-verb	spéculer sur l'avenir
+lx-subtiliser-verb	subtiliser la montre à l'homme
+lx-suffire-verb	Ça suffit !
+lx-supplice-noun	le supplice de la goutte d'eau
+lx-susceptible-adj	Évite de le critiquer, il est très susceptible.
+lx-sympa-adj	C'est sympa d'avoir pensé à moi.
+lx-taekwondo-noun	Je pratique le taekwondo.
+lx-taire-verb	Tais-toi !
+lx-taire-verb	Faites taire vos enfants !
+lx-tampon-noun	un coup de tampon
+lx-tantot-adv	On le voit tantôt.
+lx-tantot-adv	Il était tantôt adulé, tantôt critiqué.
+lx-terrien-adj	propriété terrienne
+lx-terrien-adj	C'est un propriétaire terrien.
+lx-territorial-adj	Le rouge-gorge est un oiseau territorial.
+lx-tete-noun	J'ai mal à la tête.
+lx-tiede-adj	de l'eau tiède
+lx-tiede-adj	un vent tiède
+lx-toc-noun	Ce collier est en toc.
+lx-ton-noun	Je n'aime pas le ton sur lequel tu me parles !
+lx-toujours-adv	Il est toujours en retard.
+lx-tourmenter-verb	Ne te tourmente pas comme ça.
+lx-tourner-verb	Tournez à gauche.
+lx-tracasser-verb	Qu'est-ce qui te tracasse ?
+lx-trainer-verb	traîner une chaise
+lx-transparent-adj	Le verre est transparent.
+lx-travail-noun	On se met au travail.
+lx-travailler-verb	Il ne fait que travailler.
+lx-travailliste-adj	chef du parti travailliste
+lx-tricher-verb	Je l'ai vu tricher pendant le devoir surveillé.
+lx-trouble-noun	des troubles du sommeil
+lx-user-verb	Ne m'obligez pas à user de la force.
+lx-vecu-adj	Il y avait un film qui passait à la télévision : une histoire vécue.
+lx-veille-noun	la veille de Noël
+lx-velo-noun	Je vais au travail à vélo.
+lx-velo-noun	J'adore le vélo.
+lx-vilain-adj	Quelle vilaine couleur !
+lx-vingtaine-noun	une femme dans la vingtaine
+lx-viser-verb	une loi qui vise à améliorer la situation
+lx-vite-adv	Tu parles trop vite.
+lx-vitrage-noun	une fenêtre à double vitrage
+lx-vitre-noun	Remonte ta vitre, il y a trop de vent.
+lx-voir-verb	Je vois ma mère là-bas.
+lx-voire-adv	C'est difficile, voire impossible.
+lx-vouloir-verb	Je veux voir le soleil.
+lx-vrai-adj	C'est vrai ?

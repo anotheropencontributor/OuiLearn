@@ -193,6 +193,8 @@ data class Settings(
     val autoBackup: Boolean = false,
     val autoBackupFolder: String = "",
     val lastAutoBackup: Long = 0L,
+    /** How long the words looked up stay in their list on this device (see [LookUps]). */
+    val lookUpsKept: LookUpsKept = LookUpsKept.Week,
     /** Backups without a password are gzipped, which versions before 1.1.0 can't restore. */
     val compressBackups: Boolean = true,
     val reminderMinutes: Int = 19 * 60,

@@ -92,6 +92,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.data.Settings
@@ -99,21 +100,25 @@ import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.components.AddCardButton
+import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.EndOrUnder
+import app.ouilearn.ui.components.FamilyChip
 import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LIST_PANE_WIDTH
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LevelFilter
+import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.NothingOpen
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RegionTag
+import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
 import app.ouilearn.ui.components.SearchInBar
@@ -137,6 +142,7 @@ import app.ouilearn.ui.components.rowColors
 import app.ouilearn.ui.components.saysInstead
 import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.tabPageBottom
+import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.grammarInPane
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
@@ -179,6 +185,8 @@ import app.ouilearn.ui.res.browse_strict_accents_chip
 import app.ouilearn.ui.res.browse_strict_accents_off
 import app.ouilearn.ui.res.browse_verb_form
 import app.ouilearn.ui.res.browse_verb_form_of
+import app.ouilearn.ui.res.family_help_browse
+import app.ouilearn.ui.res.links_lessons
 import app.ouilearn.ui.res.lookup_title
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
@@ -220,7 +228,8 @@ fun WordListScreen(
     onOpen: (String) -> Unit,
     onAdd: (String?) -> Unit,
     onOpenGrammar: ((String) -> Unit)? = null,
-    onPractise: (PhraseKind) -> Unit,
+    onPractise: (PhraseKind, PhraseFamily?) -> Unit,
+    onOpenLink: (AppLink) -> Unit,
     start: BrowseFilter = BrowseFilter(),
     byLevel: Boolean = false,
     lookUp: String? = null,
@@ -244,6 +253,7 @@ fun WordListScreen(
         }
     }
     val filter by vm.filter.collectAsStateWithLifecycle()
+    val lessons by vm.lessons.collectAsStateWithLifecycle()
     val hasCustom by vm.hasCustom.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val wordSheet by vm.words.sheet.collectAsStateWithLifecycle()
@@ -265,7 +275,7 @@ fun WordListScreen(
         val twoPane = wordPane != null && maxWidth >= TWO_PANE_WIDTH
         val short = maxHeight / LocalDensity.current.fontScale < SHORT_LIST
         val pick: (BrowseItem, String) -> Unit = { item, name ->
-            wordPane?.restart()
+            wordPane?.lookUp(name)
             selected = name
             selectedRow = item.key
         }
@@ -291,7 +301,10 @@ fun WordListScreen(
             val at = rows.indexOfFirst { it.value.first.key == selectedRow }
             val next = if (at < 0) 0 else (at + by).coerceIn(0, rows.lastIndex)
             val (row, picked) = rows[next]
-            pick(picked.first, picked.second)
+            // Passing a word on the way isn't looking it up.
+            wordPane?.restart()
+            selected = picked.second
+            selectedRow = picked.first.key
             // What stands above the words in their list has places of its own.
             val index = row + (listState.layoutInfo.totalItemsCount - rows.size).coerceAtLeast(0)
             val visible = listState.layoutInfo.visibleItemsInfo
@@ -394,6 +407,11 @@ fun WordListScreen(
                                                     help = { kind -> kindHelp(kind) },
                                                 )
                                             }
+                                        }
+                                    }
+                                    if (filter.families.isNotEmpty()) {
+                                        item(key = "family") {
+                                            FamilyChip(filter.family, filter.families, results?.takeIf { it.filter.part == filter.part && it.filter.kind == filter.kind }?.families, stringResource(Res.string.family_help_browse), vm::family)
                                         }
                                     }
                                     item {
@@ -583,12 +601,27 @@ fun WordListScreen(
                                                 modifier = Modifier.weight(1f),
                                             )
                                             TextButton(
-                                                onClick = { onPractise(PhraseKind.entries.firstOrNull { filter.kind in it.types } ?: PhraseKind.Expressions) },
+                                                onClick = {
+                                                    val family = filter.family?.family
+                                                    val type = filter.kind ?: family?.group?.type
+                                                    onPractise(PhraseKind.entries.firstOrNull { type in it.types } ?: PhraseKind.Expressions, family)
+                                                },
                                                 modifier = Modifier.heightIn(min = 48.dp),
                                             ) {
                                                 Text(stringResource(Res.string.today_practise))
                                             }
                                         }
+                                    }
+                                }
+                                if (lessons.isNotEmpty()) {
+                                    item(key = "list:lessons") {
+                                        val french = frenchUi()
+                                        RelatedLinks(
+                                            stringResource(Res.string.links_lessons),
+                                            lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) },
+                                            onOpenLink,
+                                            Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+                                        )
                                     }
                                 }
                                 if (items != null && items.isEmpty()) {

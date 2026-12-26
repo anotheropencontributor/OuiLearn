@@ -14,7 +14,9 @@ package app.ouilearn.core
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Register
 import app.ouilearn.core.export.AnkiExporter
+import app.ouilearn.core.wordlist.ListFile
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -35,9 +37,31 @@ class AnkiExporterTest {
     }
 
     @Test
+    fun theFileNamesItsSourcesAndLicenceWithoutAddingACard() {
+        val chat = Entry("lx-chat", EntryType.Word, Level.A1, "chat", listOf("cat"))
+        val text = AnkiExporter.export(listOf(chat))
+        assertTrue(text.startsWith("#separator:tab\n#html:true\n#columns:"), text)
+        val credit = text.lines().single { it.startsWith("# ") }
+        for (name in listOf("OuiLearn", "Lexique", "Wiktionary", "CC BY-SA 4.0")) assertTrue(name in credit, credit)
+        assertEquals(1, notes(text).size)
+        assertEquals(ListFile.Read("chat\tcat"), ListFile.read(text.encodeToByteArray(), "words.txt"))
+    }
+
+    @Test
     fun explicitMeaningsGoOutOnlyWhenTheyAreShown() {
         val word = Entry("lx-mot", EntryType.Word, Level.B1, "mot", listOf("thing"), explicit = listOf("(vulgar) other thing"))
         assertEquals("thing", notes(AnkiExporter.export(listOf(word))).single().split('\t')[1])
         assertEquals("thing; (vulgar) other thing", notes(AnkiExporter.export(listOf(word), showExplicit = true)).single().split('\t')[1])
+    }
+
+    @Test
+    fun aNoteSaysHowCasualTheWordIsAndWhichTopicsItIsIn() {
+        val word = Entry("lx-fric", EntryType.Word, Level.B1, "fric", listOf("money"), register = Register.Informal, tags = listOf("argent"))
+        val plain = Entry("lx-chat", EntryType.Word, Level.A1, "chat", listOf("cat"))
+        val (first, second) = notes(AnkiExporter.export(listOf(word, plain), topics = mapOf("lx-fric" to listOf("money", "slang")))).map { it.split('\t') }
+        assertTrue("familier" in first[2])
+        assertEquals("ouilearn word B1 argent topic::money topic::slang", first[3])
+        assertEquals("", second[2])
+        assertEquals("ouilearn word A1", second[3])
     }
 }

@@ -1,6 +1,6 @@
 # Third-party notices
 
-OuiLearn is copyright © 2026 Adil Amarsi and licensed under the GNU General Public License v3.0, with an additional permission for Apple's App Store in [APP-STORE-PERMISSION.md](APP-STORE-PERMISSION.md); each of our source files says so in its notice. It uses or is based on the following work.
+OuiLearn is copyright © 2026 Adil Amarsi and licensed under the GNU General Public License v3.0, with an additional permission for Apple's App Store in [APP-STORE-PERMISSION.md](APP-STORE-PERMISSION.md); each of our source files says so in its notice. The cards, lessons, and texts are licensed CC BY-SA 4.0 instead. [docs/LICENSING.md](https://github.com/anotheropencontributor/OuiLearn/blob/main/docs/LICENSING.md) shows which part is under which licence. OuiLearn uses or is based on the following work.
 
 ## Algorithms
 
@@ -59,7 +59,7 @@ The Flatpak also brings, built from source by `desktop/packaging/flatpak`:
 
 `reading.json` (built by `tools/build_reading.py` from `tools/reading/`) holds originals, retellings, and texts written for OuiLearn. Each text names its author, work, year, and licence, and the app shows them under it.
 
-- Originals, reproduced word for word from the printed edition named after each one, as transcribed on French Wikisource (fr.wikisource.org), keeping that edition's spelling and punctuation. A cut is marked « […] »; where a declaration or a law is given as a choice of its numbered articles, its entry below names them. All of them are in the public domain: every author died more than 70 years ago, none was declared « mort pour la France » (which extends French copyright), and all were published before 1931, so they are also in the public domain in the United States. Traditional songs have no known author; the songbook they were taken from is named. The English translations beside them were written for OuiLearn and are licensed CC BY-SA 4.0.
+- Originals, reproduced word for word from the printed edition named after each one, as transcribed on French Wikisource (fr.wikisource.org), keeping that edition's spelling and punctuation. A cut is marked « […] »; where a declaration or a law is given as a choice of its numbered articles, its entry below names them. All of them are in the public domain: every author died more than 70 years ago, none was declared « mort pour la France » (which extends French copyright), and all were published before 1931, so they are also in the public domain in the United States. Traditional songs have no known author; the songbook they were taken from is named. The English translations beside them, and the notes, glossaries, and questions of every text, were written for OuiLearn and are licensed CC BY-SA 4.0.
   - Louise Labé, *Je vis, je meurs*, Euvres, sonnet VIII (1555). Text: Œuvres de Louise Labé, éd. Charles Boy, Lemerre, 1887. Public domain.
   - Étienne de La Boétie, *Discours de la servitude volontaire*, Discours de la servitude volontaire (1576). Text: Discours de la servitude volontaire, éd. Paul Bonnefon, Bossard, 1922. Public domain.
   - Marie de Gournay, *Égalité des hommes et des femmes*, Égalité des hommes et des femmes (1622). Text: La Fille d'alliance de Montaigne, Marie de Gournay, éd. Mario Schiff, Champion, 1910. Public domain.
@@ -189,19 +189,24 @@ The Flatpak also brings, built from source by `desktop/packaging/flatpak`:
   - *Ourson*, after Comtesse de Ségur, Nouveaux Contes de fées (1857).
 - Everyday texts written for OuiLearn (CC BY-SA 4.0, with their English translations): *Un mot sur le frigo*, *Petites annonces*, *Un texto de Montréal*, *Une carte postale de Bretagne*, *À la cabane à sucre*, *Un courriel au propriétaire*, *Faut-il interdire les voitures en centre-ville ?*, *Le 1er juillet, jour du déménagement*, *Le menu du Café de la Gare*, *Pour venir chez nous*, *La semaine au centre sportif*, *Hugo est malade*, *Le train de 17 h 52*, *Un appartement à visiter*, *Le chandail trop petit*, *Une lettre de candidature*, *L'affiche du local à poubelles*, *Une semaine sans cellulaire*.
 
-## Test-only tools
+## In the repository only
 
-Robolectric (MIT) and JUnit 4 (EPL 1.0) are used to run tests. They are not part of the app.
+These are not part of the app.
+
+- Robolectric (MIT) and JUnit 4 (EPL 1.0) are used to run tests.
+- The Gradle wrapper (`gradlew`, `gradlew.bat`, and `gradle/wrapper`), by the Gradle authors, is under the Apache License 2.0.
+- [CODE_OF_CONDUCT.md](https://github.com/anotheropencontributor/OuiLearn/blob/main/CODE_OF_CONDUCT.md) is adapted from the [Contributor Covenant](https://www.contributor-covenant.org) 2.1, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Card content
 
 Everything in `app/src/main/assets/deck/` is licensed under CC BY-SA 4.0 (see the `LICENSE` file in that folder), except the original texts in `reading.json`, which are in the public domain, the French Constitution there, reused under the Licence Ouverte 2.0, and the Canadian Charter text, reproduced under the Reproduction of Federal Law Order (see *Reading texts* above).
 
-- `core.json`, `situations.json`, `mistakes.json`, `gender.json`, `lessons.json`, `points.json`, `grammar.json`, `differences.json` and the topic-only cards in `topics.json` were written for OuiLearn.
+- `core.json`, `situations.json`, `mistakes.json`, `gender.json`, `lessons.json`, `points.json`, `grammar.json`, `differences.json`, and the topic-only cards in `topics.json` were written for OuiLearn. So was `sentences.json`, which `tools/build_sentences.py` makes from the lessons and the common mistakes. The files that keep track of the content, `index.json` and `ids.json`, are OuiLearn's too.
 - `frequency.json` is generated by `tools/build_frequency_deck.py` from:
   - Lexique 4.15: word frequencies, lemmas, and genders. Boris New, Christophe Pallier, Gauvain Schalchli, Jessica Bourgin, Manuel Gimenes, and contributors. <http://www.lexique.org>. Licensed CC BY-SA 4.0. New, B., Pallier, C., Schalchli, G., Bourgin, J. & Gimenes, M. (2026). *Lexique 4: a major upgrade of the « Lexique » French Lexical Database.* Behavior Research Methods.
   - English Wiktionary: glosses, example sentences, synonyms, and antonyms, by Wiktionary contributors, licensed CC BY-SA 4.0 and GFDL (used here under CC BY-SA 4.0). Extracted by **Kaikki.org** using wiktextract: Tatu Ylonen (2022), *Wiktextract: Wiktionary as Machine-Readable Structured Data*, Proceedings of LREC 2022. <https://kaikki.org/dictionary/French/>
-  - French Wiktionary (Wiktionnaire): some of the synonyms and antonyms in `tools/own_alternatives.tsv`, chosen by hand from its lists, by Wiktionnaire contributors, licensed CC BY-SA 4.0. Extracted by Kaikki.org as above. <https://kaikki.org/frwiktionary/>
+  - French Wiktionary (Wiktionnaire): many of the synonyms and antonyms in `tools/own_alternatives.tsv`, chosen by hand from its lists, by Wiktionnaire contributors, licensed CC BY-SA 4.0. Extracted by Kaikki.org as above. <https://kaikki.org/frwiktionary/>
+  - OuiLearn: many of the example sentences (`tools/own_examples.tsv`, and some from the lessons), and some of the meanings, synonyms, opposites, and labels. Where Wiktionary has the same sentence as `tools/own_examples.tsv`, or nearly the same, `tools/wiktionary_examples.tsv` lists it, and it is credited to Wiktionary as well.
 
   Changes made: entries were selected and ranked by Lexique frequency, senses tagged obsolete, archaic, rare, or offensive were dropped, glosses were shortened to at most three per word, or replaced by hand with up to four where the first senses were not the useful ones (listed in `tools/frequency_fixes.tsv`), noun genders were taken from Wiktionary headword lines where Lexique does not tell homographs apart, and register and region labels were mapped to OuiLearn's labels.
 - `forms.json` is generated by `tools/build_forms.py` from **Lexique 4.15** (above): inflected word forms, their lemmas, parts of speech, and frequencies.
@@ -209,5 +214,6 @@ Everything in `app/src/main/assets/deck/` is licensed under CC BY-SA 4.0 (see th
   Changes made: only forms of words in the decks were kept, each pointing to the deck entries it can belong to, ordered by Lexique's frequency for each reading, with the order of some forms set by hand (`tools/forms_kept.tsv` and the tables in the script); readings Lexique files under a word they are no form of were taken out; readings as articles, pronouns, prepositions, conjunctions, and other small grammar words point to `grammar.json` instead.
 - `homophones.json` is generated by `tools/build_homophones.py` from **Lexique 4.15** (above): the pronunciations of its word forms. Changes made: for each single word of `frequency.json`, the other words and forms Lexique gives the same pronunciation were kept, leaving out forms of the same word and rare spellings (under 0.05 occurrences per million words for a form of a deck word, under one per million for any other spelling) and spellings that are mostly said another way; a few pronunciations were corrected by hand (`SAID` in the script).
 - `vocabulary_check.json` is generated by `tools/build_vocabulary_check.py`: a selection of words from `frequency.json` (above).
+- The sources of these files in `tools/` are not shipped in the app. The files with lessons, topics, reading texts, and corrections to the word list are under the same licence, CC BY-SA 4.0, except the original texts, and each says so at its top.
 - `tools/forms_kept.tsv` is not shipped in the app: it lists the reviewed order of the readings of some forms in `forms.json` (above). It is under the same licence, CC BY-SA 4.0.
 - `tools/deck_lock/` is not shipped in the app: it is a copy of the reviewed values of `frequency.json` and `forms.json` (above) and of the feminines in `core.json` and `topics.json`, which `tools/lock_deck.py` writes so that `tools/check_repo.py` can check every rebuild against it. It is under the same licence, CC BY-SA 4.0.

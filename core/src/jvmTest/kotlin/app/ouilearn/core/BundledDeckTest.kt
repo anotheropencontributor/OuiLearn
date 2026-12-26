@@ -25,6 +25,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PartOfSpeech
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.lessons.ExerciseType
@@ -195,6 +196,24 @@ class BundledDeckTest {
         val proverbs = written.filter { AnswerChecker.PROVERBS in it.tags }
         assertTrue(proverbs.size > 20, "only ${proverbs.size} cards are tagged ${AnswerChecker.PROVERBS}")
         assertTrue(proverbs.all { it.type == EntryType.Expression })
+    }
+
+    /** Browse and the trainers list phrases by family, so one without would be out of reach there. */
+    @Test
+    fun everyExpressionAndConstructionHasAFamily() {
+        val listed = PhraseFamily.entries.map { it.group.type }.toSet()
+        assertEquals(setOf(EntryType.Expression, EntryType.Construction), listed)
+        val phrases = decks.flatMap { it.entries }.filter { it.type != EntryType.Word && it.type != EntryType.Sentence }
+        for (type in listed) {
+            assertEquals(emptyList(), phrases.filter { it.type == type && PhraseFamily.among(it.tags).none { f -> f.group.type == type } }.map { it.id })
+            val counts = PhraseFamily.listed(type).associateWith { f -> phrases.count { f.tag in it.tags } }
+            assertEquals(emptyMap(), counts.filterValues { it < 5 })
+        }
+        // What the script writes is what the app reads, in one order.
+        val script = generateSequence(File("").canonicalFile) { it.parentFile }.map { File(it, "tools/apply_families.py") }.first { it.isFile }.readText()
+        val names = Regex("(?s)\nFAMILIES = \\{(.*?)\n\\)}").find(script)!!.groupValues[1].lines().filterNot { it.trim().startsWith("#") }.joinToString("\n")
+        assertEquals(PhraseFamily.entries.map { it.tag }, Regex("\"([^\"]+)\"").findAll(names.replace(Regex("\"\\w+\": \\("), "")).map { it.groupValues[1] }.toList())
+        assertEquals(AnswerChecker.PROVERBS, PhraseFamily.Proverbs.tag)
     }
 
     @Test

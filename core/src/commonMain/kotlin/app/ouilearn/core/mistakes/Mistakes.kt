@@ -40,6 +40,10 @@ data class Mistake(
     val verbatim: Boolean = false,
     /** Trainers that practise the right form too. */
     val practice: Practice = Practice(),
+    /** The ids of the cards it is about, which lead to it from their own pages. */
+    val words: List<String> = emptyList(),
+    /** The same for grammar words, by their terms, since they have no card. */
+    val grammarWords: List<String> = emptyList(),
 )
 
 @Serializable

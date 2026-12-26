@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 # Topic lists for tools/build_topics.py.
 # "words" name entries that already exist in the core or frequency decks (term, or term:pos).
 # "entries" are new cards that only live in the topics deck.
@@ -48,9 +53,9 @@ TOPICS = [
     {
         "id": "people",
         "title": "Introducing yourself and others",
-        "summary": "Names, age, family, looks and personality.",
+        "summary": "Names, age, nationality, family, looks, and personality.",
         "title_fr": "Se présenter et présenter quelqu’un",
-        "summary_fr": "Nom, âge, famille, physique et caractère.",
+        "summary_fr": "Nom, âge, nationalité, famille, physique et caractère.",
         "words": """nom prénom âge:nom adresse anniversaire naissance célibataire:adjectif marié:adjectif veuf naître
             homme femme garçon fille bébé enfant adolescent ado adulte personne:nom gens voisin
             grand:adjectif petit:adjectif mince gros:adjectif maigre beau:adjectif joli laid jeune:adjectif vieux:adjectif âgé blond:adjectif brun roux:adjectif chauve:adjectif barbe moustache cheveu œil
@@ -69,7 +74,8 @@ TOPICS = [
             W("divorce-adj", "divorcé", "A1", ["divorced"], None, "adjectif",
               [X("Ses parents sont divorcés depuis longtemps.", "Her parents have been divorced for a long time.")]),
             E("avoir-ans", "avoir … ans", "A1", ["to be … years old"],
-              [X("J'ai vingt-cinq ans.", "I'm twenty-five.")], type="construction",
+              [X("J'ai vingt-cinq ans.", "I'm twenty-five."),
+               X("Elle va avoir dix ans en mai.", "She's turning ten in May.")], type="construction",
               notes="French uses avoir, not être, for age: not « je suis vingt-cinq »."),
 
         ],
@@ -197,7 +203,8 @@ TOPICS = [
             W("orageux", "orageux", "B1", ["stormy, thundery"], None, "adjectif",
               [X("Le temps est lourd et orageux.", "The weather is close and thundery.")]),
             E("il-fait-beau", "il fait beau", "A1", ["the weather is nice"],
-              [X("Il fait beau aujourd'hui, on mange dehors ?", "The weather's nice today, shall we eat outside?")], type="construction",
+              [X("Il fait beau aujourd'hui, on mange dehors ?", "The weather's nice today, shall we eat outside?"),
+               X("Il a fait beau toute la semaine.", "The weather was nice all week.")], type="construction",
               notes="Weather uses il fait: il fait chaud, froid, mauvais, il fait 20 degrés. But il pleut, il neige, il y a du vent."),
 
         ],
@@ -229,7 +236,8 @@ TOPICS = [
             W("tricot", "tricot", "B1", ["knitting", "knitted top"], "m", "nom",
               [X("Ma sœur s'est mise au tricot.", "My sister has taken up knitting.")]),
             E("faire-du-sport", "faire du sport", "A1", ["to do sport, to exercise"],
-              [X("Je fais du sport tous les matins.", "I exercise every morning.")], type="construction",
+              [X("Je fais du sport tous les matins.", "I exercise every morning."),
+               X("Tu fais du sport ?", "Do you do any sport?")], type="construction",
               notes="Faire de + a sport (faire du vélo, de la natation); jouer à + a game (jouer au foot, aux cartes); jouer de + an instrument (jouer du piano)."),
             W("supporter", "supporter", "B1", ["supporter, fan (of a team)"], "m", "nom",
               [X("Les supporters ont chanté pendant tout le match.", "The fans sang all through the match.")]),
@@ -659,9 +667,9 @@ TOPICS = [
     {
         "id": "law",
         "title": "Law and paperwork",
-        "summary": "Paperwork, rights, the courts and official procedures.",
+        "summary": "Paperwork, rights, crime, the courts, and official procedures.",
         "title_fr": "Droit et démarches",
-        "summary_fr": "Paperasse, droits, tribunaux et démarches officielles.",
+        "summary_fr": "Paperasse, droits, criminalité, tribunaux et démarches officielles.",
         "words": """loi droit:nom avocat juge tribunal procès plainte témoin coupable:adjectif innocent:adjectif amende contravention
             formulaire démarche mairie permis signer
             justice police policier gendarme crime délit vol voleur victime accusé prison peine condamner arrêter enquête preuve contrat
@@ -691,8 +699,10 @@ TOPICS = [
               type="word", gender="f", pos="nom", register="familier",
               synonyms=[A("les papiers", "courant"), A("les formulaires", "courant")]),
             E("avoir-le-droit-de", "avoir le droit de + infinitif", "A2", ["to be allowed to"],
-              [X("On n'a pas le droit de fumer ici.", "You're not allowed to smoke here.")],
-              type="construction", synonyms=[A("être autorisé à", "soutenu")]),
+              [X("On n'a pas le droit de fumer ici.", "You're not allowed to smoke here."),
+               X("J'ai le droit d'amener mon chien ?", "Am I allowed to bring my dog?")],
+              type="construction", synonyms=[A("être autorisé à", "soutenu")],
+              notes="For permission. Pouvoir says it too, but can also mean « to be able to ». Avoir droit à + nom is to be entitled to something."),
             E("en-vigueur", "en vigueur", "B2", ["in force", "in effect"],
               [X("La nouvelle loi entre en vigueur le 1er janvier.", "The new law comes into force on 1 January.")],
               register="soutenu"),
@@ -1094,7 +1104,8 @@ TOPICS = [
               register="familier",
               notes="Used much like English 'like', in both France and Québec. Overusing it sounds very young."),
             E("en-mode", "en mode…", "B2", ["in … mode", "like, kind of"],
-              [X("Ce week-end, je suis en mode sieste.", "This weekend I'm in nap mode.")],
+              [X("Ce week-end, je suis en mode sieste.", "This weekend I'm in nap mode."),
+               X("Elle est en mode panique avant l'examen.", "She's in panic mode before the exam.")],
               type="construction", register="familier",
               notes="« En mode vacances », « en mode pro ». Common since the 2010s."),
             E("j-avoue", "j'avoue", "B1", ["true, fair point", "I have to admit"],

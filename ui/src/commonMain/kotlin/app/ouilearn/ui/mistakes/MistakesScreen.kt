@@ -116,6 +116,7 @@ import app.ouilearn.ui.res.mistakes_intro
 import app.ouilearn.ui.res.mistakes_practise_this
 import app.ouilearn.ui.res.mistakes_right
 import app.ouilearn.ui.res.mistakes_title
+import app.ouilearn.ui.res.mistakes_words
 import app.ouilearn.ui.res.mistakes_wrong
 import app.ouilearn.ui.res.report_title_mistake
 import app.ouilearn.ui.theme.ExampleStyle
@@ -271,6 +272,12 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
     val container = appContainer()
     val lessons by produceState(emptyList<Lesson>(), id) { value = container.content.lessons().lessons.filter { id in it.mistakes } }
     val points by produceState(emptyList<GrammarPoint>(), id) { value = container.content.grammarPoints().forMistake(id) }
+    val words by produceState(emptyList<AppLink>(), m) {
+        val cards = m?.words.orEmpty()
+        val entries = container.deck.getAll(cards)
+        value = cards.mapNotNull { entries[it] }.map { AppLink(LinkKind.Word, it.id, it.shownTerm()) }.distinctBy { it.label } +
+            m?.grammarWords.orEmpty().map { AppLink(LinkKind.GrammarWord, it, it) }
+    }
     val french = frenchUi()
     ComeInWith(ready = file != null)
     PageScaffold(
@@ -310,14 +317,14 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
                     }
                     if (!overviewShown(beside)) {
                         Spacer(Modifier.height(4.dp))
-                        MistakeNext(m, points, lessons, french, onPractise, onOpenLesson, onOpenLink, Modifier.padding(top = 8.dp))
+                        MistakeNext(m, points, lessons, words, french, onPractise, onOpenLesson, onOpenLink, Modifier.padding(top = 8.dp))
                     }
                     NotesOnPage(NotePage(NoteLinkKind.Mistake, id), onOpenNote, Modifier.padding(top = 8.dp))
                     Spacer(Modifier.height(24.dp))
                 }
             }
             // Beside the mistake on a wide page: its drill and where it is taught and practised.
-            Overview(beside, readFirst = false) { MistakeNext(m, points, lessons, french, onPractise, onOpenLesson, onOpenLink) }
+            Overview(beside, readFirst = false) { MistakeNext(m, points, lessons, words, french, onPractise, onOpenLesson, onOpenLink) }
         }
     }
 }
@@ -328,6 +335,7 @@ private fun MistakeNext(
     m: Mistake,
     points: List<GrammarPoint>,
     lessons: List<Lesson>,
+    words: List<AppLink>,
     french: Boolean,
     onPractise: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
@@ -342,6 +350,7 @@ private fun MistakeNext(
     if (m.practice != Practice()) {
         RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(m.practice, emptyList(), french), onOpenLink, links)
     }
+    RelatedLinks(stringResource(Res.string.mistakes_words), words, onOpenLink, links)
 }
 
 @Composable

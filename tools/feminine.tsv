@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # The feminine of a card's word where it has no card of its own: person and animal nouns (ami, amie),
 # and adjectives that forms.json doesn't give one for. Applied by apply_feminines.py, which also gives
 # every other listed adjective the feminine forms.json files under it. A noun listed here has the

@@ -11,9 +11,11 @@
 
 package app.ouilearn.core
 
+import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistakes
+import app.ouilearn.core.text.GrammarWords
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -26,6 +28,8 @@ class MistakesTest {
         .map { File(it, "app/src/main/assets/deck/mistakes.json") }
         .first { it.isFile }
     private val data = Mistakes.parse(file.readText())
+
+    private fun bundled(name: String): String = File(file.parentFile, name).readText()
 
     @Test
     fun bundledMistakesAreWellFormed() {
@@ -45,6 +49,20 @@ class MistakesTest {
             }
         }
         categories.forEach { c -> assertTrue(data.mistakes.any { it.category == c }, "category $c is empty") }
+    }
+
+    /** A word's page leads to the mistakes about it, so an id with no card would hide one without a sign. */
+    @Test
+    fun theWordsOfAMistakeExist() {
+        val cards = listOf("core.json", "frequency.json", "topics.json")
+            .flatMap { DeckParser.parse(bundled(it)).entries }.filterNot { it.unlisted }.mapTo(HashSet()) { it.id }
+        val grammar = GrammarWords.parse(bundled("grammar.json")).mapTo(HashSet()) { it.term }
+        for (m in data.mistakes) {
+            assertEquals(emptyList(), m.words.filterNot { it in cards }, m.id)
+            assertEquals(emptyList(), m.grammarWords.filterNot { it in grammar }, m.id)
+            assertEquals(m.words.size, m.words.toSet().size, "${m.id}: repeated word")
+        }
+        assertTrue(data.mistakes.count { it.words.isNotEmpty() || it.grammarWords.isNotEmpty() } >= 100)
     }
 
     @Test

@@ -14,6 +14,7 @@ package app.ouilearn.core
 import app.ouilearn.core.answer.Choices
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.lessons.Exercise
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lesson
@@ -54,6 +55,21 @@ class LessonsTest {
         val e = asked.first().second
         assertEquals(Choices.order(e.choices, "1-0"), Choices.order(e.choices, "1-0"))
         assertTrue((0 until 20).map { Choices.order(e.choices, "1-$it") }.toSet().size > 1)
+    }
+
+    /** A family leads to the lessons that teach it, and the lesson back, so each must have some of it. */
+    @Test
+    fun aLessonTeachesTheFamiliesItNames() {
+        val cards = listOf("core", "topics", "frequency").flatMap { DeckParser.parse(File(deckDir, "$it.json").readText()).entries }.associateBy { it.id }
+        val named = data.lessons.filter { it.families.isNotEmpty() }
+        assertTrue(named.size >= 8)
+        for (lesson in named) for (tag in lesson.families) {
+            val family = PhraseFamily.of(tag) ?: error("${lesson.id}: no family $tag")
+            val ids = (lesson.words + PhraseKind.entries.flatMap { lesson.practice.phrases(it) }).toSet()
+            assertTrue(ids.count { family.tag in cards[it]?.tags.orEmpty() } >= 2, "${lesson.id}: $tag")
+            assertTrue(lesson in Lessons.teaching(family, data.lessons))
+        }
+        assertEquals(listOf("b2-animal-idioms", "c1-idioms"), Lessons.teaching(PhraseFamily.Animals, data.lessons).map { it.id })
     }
 
     @Test

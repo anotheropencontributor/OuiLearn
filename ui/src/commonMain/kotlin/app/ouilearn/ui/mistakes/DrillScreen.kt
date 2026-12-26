@@ -197,7 +197,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
 }
 
 @Composable
-private fun DrillCard(
+internal fun DrillCard(
     mistake: Mistake,
     drill: Drill,
     key: String,
@@ -327,7 +327,7 @@ private fun wholeAnswer(drill: Drill, show: @Composable (String) -> String): Ann
 
 /** A missed drill for the end page. One that asks what a French sentence means shows that sentence, not the English that was right. */
 @Composable
-private fun missedSentence(mistake: Mistake, drill: Drill, given: String?, putRight: Boolean): MissedSentence {
+internal fun missedSentence(mistake: Mistake, drill: Drill, given: String?, putRight: Boolean): MissedSentence {
     val show: @Composable (String) -> String = { if (mistake.verbatim) it else fr(it) }
     val why = show(drill.why ?: mistake.summary)
     val asked = if (drill.answerInEnglish) QUOTED.find(drill.prompt)?.groupValues?.get(1) else null
@@ -349,7 +349,7 @@ private fun missedSentence(mistake: Mistake, drill: Drill, given: String?, putRi
 private val QUOTED = Regex("«\\s*(.+?)\\s*»")
 
 /** Keeps the answers given with the round, one line each: "3=ai" for an answer and "3" for one asked for. */
-private val GIVEN = listSaver<Map<Int, String?>, String>(
+internal val GIVEN = listSaver<Map<Int, String?>, String>(
     save = { map -> map.entries.map { (at, text) -> if (text == null) "$at" else "$at=$text" } },
     restore = { lines -> lines.associate { line -> line.substringBefore('=').toInt() to if ('=' in line) line.substringAfter('=') else null } },
 )

@@ -14,6 +14,7 @@ package app.ouilearn.data
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.data.DeckRepository.Companion.CUSTOM_PREFIX
 import app.ouilearn.data.db.OuiDatabase
@@ -89,7 +90,7 @@ class SearchTexts internal constructor(private val db: OuiDatabase, kept: KeptLi
             entry.variants.forEach { add(it.term) }
             if (!entry.unlisted || entry.type == EntryType.Sentence) {
                 entry.synonyms.forEach { add(it.term) }
-                addAll(entry.tags)
+                addAll(PhraseFamily.searched(entry.tags))
             }
         }.joinToString(" | ") { BrowseSearch.normalize(it, strictAccents = accents) }
 
@@ -107,7 +108,7 @@ class SearchTexts internal constructor(private val db: OuiDatabase, kept: KeptLi
                 e.variants.forEach { add(it.term) }
                 if (!e.unlisted || e.type == EntryType.Sentence) {
                     e.synonyms.forEach { add(it.term) }
-                    addAll(e.tags)
+                    addAll(PhraseFamily.searched(e.tags))
                 }
             }
         }

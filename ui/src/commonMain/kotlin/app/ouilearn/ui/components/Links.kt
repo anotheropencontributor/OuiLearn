@@ -23,6 +23,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Spellcheck
 import androidx.compose.material.icons.outlined.Translate
@@ -52,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
@@ -97,6 +99,8 @@ import app.ouilearn.ui.res.info_topics_title
 import app.ouilearn.ui.res.lesson_practise_step
 import app.ouilearn.ui.res.lesson_practise_tense
 import app.ouilearn.ui.res.links_conjugation_tenses
+import app.ouilearn.ui.res.links_family
+import app.ouilearn.ui.res.search_expressions
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
@@ -156,37 +160,48 @@ enum class LinkKind(val routine: RoutineKind? = null) {
     Constructions(RoutineKind.Constructions),
     LinkingWords(RoutineKind.LinkingWords),
     Word,
+    /** The cards of a [PhraseFamily], in the word list. */
+    Family,
+    /** A small word such as « dont », by its term. */
+    GrammarWord,
 }
 
 /** [asWritten] keeps the label as the deck has it, for the one title that shows both regions' punctuation. */
 data class AppLink(val kind: LinkKind, val id: String, val label: String, val asWritten: Boolean = false)
 
 /** A row of links to related lessons, situations, mistakes, texts and topics, with a heading. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RelatedLinks(title: String, links: List<AppLink>, onOpen: (AppLink) -> Unit, modifier: Modifier = Modifier) {
     if (links.isEmpty()) return
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            links.forEach { link ->
-                AssistChip(
-                    onClick = { onOpen(link) },
-                    // A chip is as tall as one line; the padding keeps a title that wraps clear of its edges.
-                    label = { Text(if (link.asWritten) link.label else fr(link.label), modifier = Modifier.padding(vertical = 6.dp)) },
-                    leadingIcon = {
-                        Icon(
-                            link.kind.routine?.activity?.icon ?: when (link.kind) {
-                                LinkKind.Topic, LinkKind.TopicPractice -> Icons.Outlined.Category
-                                LinkKind.Grammar -> Icons.Outlined.Spellcheck
-                                else -> Icons.Outlined.Translate
-                            },
-                            contentDescription = null,
-                            modifier = Modifier.size(AssistChipDefaults.IconSize),
-                        )
-                    },
-                )
-            }
+        LinkChips(links, onOpen)
+    }
+}
+
+/** The chips of [RelatedLinks], for a place that has its heading already. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LinkChips(links: List<AppLink>, onOpen: (AppLink) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        links.forEach { link ->
+            AssistChip(
+                onClick = { onOpen(link) },
+                // A chip is as tall as one line; the padding keeps a title that wraps clear of its edges.
+                label = { Text(if (link.asWritten) link.label else fr(link.label), modifier = Modifier.padding(vertical = 6.dp)) },
+                leadingIcon = {
+                    Icon(
+                        link.kind.routine?.activity?.icon ?: when (link.kind) {
+                            LinkKind.Topic, LinkKind.TopicPractice -> Icons.Outlined.Category
+                            LinkKind.Grammar -> Icons.Outlined.Spellcheck
+                            LinkKind.Family -> Icons.Outlined.FormatQuote
+                            else -> Icons.Outlined.Translate
+                        },
+                        contentDescription = null,
+                        modifier = Modifier.size(AssistChipDefaults.IconSize),
+                    )
+                },
+            )
         }
     }
 }
@@ -214,6 +229,15 @@ fun practiceLinks(practice: Practice, topics: List<Topic>, french: Boolean): Lis
     }
     topics.forEach { links += AppLink(LinkKind.TopicPractice, it.id, it.title(french)) }
     return links
+}
+
+/** The families of expressions and constructions a lesson teaches some of, by their tags. */
+@Composable
+fun familyLinks(tags: List<String>): List<AppLink> = PhraseFamily.among(tags).map { family ->
+    val kind = PhraseKind.entries.first { family.group.type in it.types }
+    // Shorter than the trainer's own name, which takes in the idioms.
+    val cards = if (kind == PhraseKind.Expressions) Res.string.search_expressions else kind.title
+    AppLink(LinkKind.Family, family.name, stringResource(Res.string.links_family, stringResource(cards), familyLabel(family)), asWritten = true)
 }
 
 /**

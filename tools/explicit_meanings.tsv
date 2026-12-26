@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # id	meaning	marks	slang
 # The vulgar and sexual meanings of ordinary words. The build keeps them apart from a card's everyday
 # meanings, and the app shows them only with **Show explicit meanings** on. A meaning is written as in any

@@ -212,6 +212,45 @@ class AppDataTest {
     }
 
     @Test
+    fun theWordsLookedUpAreInNoBackupAndARestoreLeavesThem() = runBlocking {
+        data.start().join()
+        data.lookUps.record(LookedUp(LookedUpKind.Card, "lx-maison-noun")).join()
+        val backup = File(folder, "backup.ouilearn")
+        data.settings.update { it.copy(compressBackups = false) }
+        data.backups.export(backup.path, null)
+        assertFalse("look_ups_kept" in backup.readText())
+        assertFalse("lx-maison-noun" in backup.readText())
+
+        data.restore(backup.path, null)
+        assertEquals(listOf("lx-maison-noun"), data.lookUps.current.value?.map { it.word })
+
+        // Someone who keeps no list here gets none from a backup made before they chose so.
+        data.settings.update { it.copy(lookUpsKept = LookUpsKept.None) }
+        data.restore(backup.path, null)
+        assertEquals(LookUpsKept.None, data.settings.current().lookUpsKept)
+    }
+
+    @Test
+    fun aLookedUpWordWhoseCardIsGoneLeavesTheList() = runBlocking {
+        fun words() = data.lookUps.current.value?.map { it.word }
+        data.lookUps.record(LookedUp(LookedUpKind.Card, "custom-gone")).join()
+        data.lookUps.record(LookedUp(LookedUpKind.Grammar, "de")).join()
+        data.lookUps.record(LookedUp(LookedUpKind.Card, "lx-maison-noun")).join()
+        data.start().join()
+        assertEquals(listOf("lx-maison-noun", "de"), words())
+
+        // A card of the learner's own that the backup doesn't have.
+        val backup = File(folder, "backup.ouilearn").path
+        data.backups.export(backup, null)
+        val own = data.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "truc", en = listOf("thing")))
+        data.lookUps.record(LookedUp(LookedUpKind.Card, own)).join()
+        assertEquals(listOf(own, "lx-maison-noun", "de"), words())
+        data.restore(backup, null)
+        assertEquals(listOf("lx-maison-noun", "de"), words())
+        assertEquals(emptyList<String>(), errors)
+    }
+
+    @Test
     fun resetClearsEveryStore() = runBlocking {
         data.start().join()
         data.settings.update { it.copy(onboarded = true) }
@@ -221,6 +260,8 @@ class AppDataTest {
         data.readingPositions.save("la-parure", ReadingPosition(2, 5))
         data.conjugationSetup.update { it.copy(tensesPicked = true) }
         data.phraseSetup.update(PhraseKind.Expressions) { it.copy(levelsPicked = true) }
+        data.settings.update { it.copy(lookUpsKept = LookUpsKept.UntilCleared) }
+        data.lookUps.record(LookedUp(LookedUpKind.Card, "lx-maison-nom")).join()
 
         data.resetEverything()
 
@@ -231,6 +272,8 @@ class AppDataTest {
         assertEquals(emptyMap<String, ReadingPosition>(), data.readingPositions.current.value)
         assertFalse(data.conjugationSetup.choices.value.tensesPicked)
         assertFalse(data.phraseSetup.choices(PhraseKind.Expressions).levelsPicked)
+        assertEquals(emptyList<LookedUp>(), data.lookUps.current.value)
+        assertEquals(LookUpsKept.Week, data.settings.current().lookUpsKept)
         // The stores start empty when the app opens again, too.
         assertNull(LastActivityStore(FileKeyValueStore(File(folder, "${AppData.LAST_ACTIVITY}.json").path)).current.value)
     }

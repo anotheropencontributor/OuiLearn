@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 # The same sentence with the other "you", for sentence cards whose English doesn't say whether
 # tu or vous is meant: build_sentences.py adds it to the card's other right answers. Where the
 # sentence agrees with vous, it also gets vous meaning several people (« Vous êtes libres jeudi ? »),
@@ -131,6 +136,17 @@ ls-c2-figures-je-te-l-ai-dit-mille	Je vous l'ai dit mille fois.
 ls-c2-literary-subjunctive-restez-ne-fut-ce-qu-une	Reste, ne fût-ce qu'une heure.
 ls-c2-literary-ne-je-ne-saurais-vous-dire	Je ne saurais te dire.
 ls-c2-literary-ne-partez-avant-qu-il-ne-soit	Pars avant qu'il ne soit trop tard.
+ls-b1-proverbs-tu-as-fini-mieux-vaut-tard	Vous avez fini ? Mieux vaut tard que jamais !
+ls-b1-proverbs-prends-un-parapluie-mieux-vaut-prevenir	Prenez un parapluie : mieux vaut prévenir que guérir.
+ls-b1-proverbs-essaie-quand-meme-qui-ne-risque	Essayez quand même : qui ne risque rien n'a rien.
+ls-b2-body-idioms-arrete-tu-me-casses-les-pieds	Arrêtez, vous me cassez les pieds !
+ls-b2-body-idioms-ne-baisse-pas-les-bras-tu	Ne baissez pas les bras, vous y êtes presque.
+ls-b2-food-idioms-n-en-fais-pas-tout-un	N'en faites pas tout un plat !
+ls-b2-weather-colour-idioms-prends-ton-temps-il-n-y	Prenez votre temps, il n'y a pas le feu.
+ls-b2-weather-colour-idioms-n-en-parle-pas-tu-vas	N'en parlez pas, vous allez jeter de l'huile sur le feu.
+ls-b2-work-money-idioms-arrete-de-jeter-l-argent-par	Arrêtez de jeter l'argent par les fenêtres !
+ls-b2-love-quarrels-je-ne-t-en-veux-pas	Je ne vous en veux pas.
+ls-b2-love-quarrels-ne-t-en-prends-pas-a	Ne vous en prenez pas à elle, ce n'est pas sa faute.
 mk-chaud-froid-j-ai-froid-tu-peux-fermer	J'ai froid, vous pouvez fermer la fenêtre ?
 mk-excite-j-ai-hate-de-te-voir	J'ai hâte de vous voir.
 mk-sens-ton-explication-a-du-sens	Votre explication a du sens.

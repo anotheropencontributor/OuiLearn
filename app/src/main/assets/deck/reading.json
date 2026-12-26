@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -71,7 +71,9 @@
     "b1-quebec"
    ],
    "topics": [
-    "culture"
+    "weather",
+    "texting",
+    "leisure"
    ],
    "questions": [
     {
@@ -161,7 +163,8 @@
     "a1-home"
    ],
    "topics": [
-    "culture"
+    "daily",
+    "food"
    ],
    "questions": [
     {
@@ -250,7 +253,8 @@
     "a1-days"
    ],
    "topics": [
-    "culture"
+    "shopping",
+    "housing"
    ],
    "questions": [
     {
@@ -339,6 +343,7 @@
     "a1-likes"
    ],
    "topics": [
+    "animals",
     "culture"
    ],
    "questions": [
@@ -430,6 +435,8 @@
     "a1-market"
    ],
    "topics": [
+    "money",
+    "animals",
     "culture"
    ],
    "questions": [
@@ -513,6 +520,8 @@
     "a1-likes"
    ],
    "topics": [
+    "animals",
+    "food",
     "culture"
    ],
    "questions": [
@@ -608,6 +617,8 @@
     "a1-imperative"
    ],
    "topics": [
+    "animals",
+    "health",
     "culture"
    ],
    "questions": [
@@ -691,6 +702,8 @@
     "a1-verbs"
    ],
    "topics": [
+    "animals",
+    "food",
     "culture"
    ],
    "questions": [
@@ -771,6 +784,8 @@
     "a1-days"
    ],
    "topics": [
+    "animals",
+    "weather",
     "culture"
    ],
    "questions": [
@@ -855,6 +870,7 @@
     "a1-family"
    ],
    "topics": [
+    "weather",
     "culture"
    ],
    "questions": [
@@ -939,6 +955,7 @@
     "a1-days"
    ],
    "topics": [
+    "animals",
     "culture"
    ],
    "questions": [
@@ -1030,6 +1047,8 @@
     "a1-verbs"
    ],
    "topics": [
+    "animals",
+    "money",
     "culture"
    ],
    "questions": [
@@ -1133,6 +1152,7 @@
     "a1-weather"
    ],
    "topics": [
+    "animals",
     "culture"
    ],
    "questions": [
@@ -1338,6 +1358,7 @@
     "a1-weather"
    ],
    "topics": [
+    "weather",
     "culture"
    ],
    "questions": [
@@ -1661,7 +1682,7 @@
     "b1-complain"
    ],
    "topics": [
-    "culture"
+    "housing"
    ],
    "questions": [
     {
@@ -1763,7 +1784,9 @@
     "a2-plans"
    ],
    "topics": [
-    "culture"
+    "travel",
+    "weather",
+    "leisure"
    ],
    "questions": [
     {
@@ -1847,6 +1870,7 @@
     "a2-went"
    ],
    "topics": [
+    "animals",
     "culture"
    ],
    "questions": [
@@ -1932,6 +1956,9 @@
     "a2-restaurant"
    ],
    "topics": [
+    "animals",
+    "food",
+    "town",
     "culture"
    ],
    "questions": [
@@ -2037,7 +2064,9 @@
     "b1-quebec"
    ],
    "topics": [
-    "culture"
+    "food",
+    "leisure",
+    "weather"
    ],
    "questions": [
     {
@@ -2125,6 +2154,8 @@
     "a2-plans"
    ],
    "topics": [
+    "work",
+    "money",
     "culture"
    ],
    "questions": [
@@ -2217,6 +2248,8 @@
     "a2-restaurant"
    ],
    "topics": [
+    "animals",
+    "food",
     "culture"
    ],
    "questions": [
@@ -2313,6 +2346,8 @@
     "a2-object-pronouns"
    ],
    "topics": [
+    "animals",
+    "people",
     "culture"
    ],
    "questions": [
@@ -2411,6 +2446,8 @@
     "a2-object-pronouns"
    ],
    "topics": [
+    "animals",
+    "food",
     "culture"
    ],
    "questions": [
@@ -2507,6 +2544,9 @@
     "a2-object-pronouns"
    ],
    "topics": [
+    "animals",
+    "food",
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -2711,6 +2751,9 @@
     "b1-childhood"
    ],
    "topics": [
+    "animals",
+    "food",
+    "shopping",
     "culture"
    ],
    "questions": [
@@ -3186,6 +3229,8 @@
     "a2-object-pronouns"
    ],
    "topics": [
+    "animals",
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -3671,6 +3716,7 @@
     "a2-compare"
    ],
    "topics": [
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -3764,6 +3810,8 @@
     "b2-debate"
    ],
    "topics": [
+    "animals",
+    "law",
     "culture"
    ],
    "questions": [
@@ -3852,6 +3900,8 @@
     "b1-opinion"
    ],
    "topics": [
+    "environment",
+    "weather",
     "culture"
    ],
    "questions": [
@@ -4091,7 +4141,8 @@
     "b1-if"
    ],
    "topics": [
-    "culture"
+    "town",
+    "environment"
    ],
    "questions": [
     {
@@ -4180,6 +4231,7 @@
     "b1-if"
    ],
    "topics": [
+    "animals",
     "culture"
    ],
    "questions": [
@@ -4268,6 +4320,7 @@
     "b1-childhood"
    ],
    "topics": [
+    "animals",
     "culture"
    ],
    "questions": [
@@ -4397,7 +4450,8 @@
     "b1-opinion"
    ],
    "topics": [
-    "culture"
+    "housing",
+    "town"
    ],
    "questions": [
     {
@@ -4506,6 +4560,8 @@
     "b1-feelings"
    ],
    "topics": [
+    "emotions",
+    "animals",
     "culture"
    ],
    "questions": [
@@ -4594,6 +4650,7 @@
     "b1-indirect-questions"
    ],
    "topics": [
+    "animals",
     "culture"
    ],
    "questions": [
@@ -4714,6 +4771,7 @@
     "b1-pronoun-order"
    ],
    "topics": [
+    "law",
     "culture"
    ],
    "questions": [
@@ -5346,6 +5404,8 @@
     "b1-feelings"
    ],
    "topics": [
+    "housing",
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -5463,6 +5523,8 @@
     "b1-if"
    ],
    "topics": [
+    "animals",
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -5587,6 +5649,7 @@
     "b1-if"
    ],
    "topics": [
+    "travel",
     "culture"
    ],
    "questions": [
@@ -5825,6 +5888,7 @@
     "b1-story"
    ],
    "topics": [
+    "travel",
     "culture"
    ],
    "questions": [
@@ -5933,6 +5997,7 @@
     "b1-feelings"
    ],
    "topics": [
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -6736,6 +6801,8 @@
     "b2-anecdote"
    ],
    "topics": [
+    "travel",
+    "law",
     "culture"
    ],
    "questions": [
@@ -6832,6 +6899,8 @@
     "b2-anecdote"
    ],
    "topics": [
+    "money",
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -7058,6 +7127,7 @@
     "b2-reported"
    ],
    "topics": [
+    "education",
     "culture"
    ],
    "questions": [
@@ -7162,6 +7232,8 @@
     "b1-feelings"
    ],
    "topics": [
+    "weather",
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -7368,6 +7440,8 @@
     "a1-weather"
    ],
    "topics": [
+    "weather",
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -7627,6 +7701,8 @@
     "b1-childhood"
    ],
    "topics": [
+    "animals",
+    "weather",
     "culture"
    ],
    "questions": [
@@ -7720,6 +7796,8 @@
     "b1-feelings"
    ],
    "topics": [
+    "travel",
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -7825,6 +7903,8 @@
     "c1-passe-simple"
    ],
    "topics": [
+    "travel",
+    "animals",
     "culture"
    ],
    "questions": [
@@ -7932,6 +8012,8 @@
     "b1-feelings"
    ],
    "topics": [
+    "weather",
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -8045,6 +8127,8 @@
     "c1-passe-simple"
    ],
    "topics": [
+    "animals",
+    "food",
     "culture"
    ],
    "questions": [
@@ -8178,6 +8262,7 @@
     "c1-passe-simple"
    ],
    "topics": [
+    "animals",
     "culture"
    ],
    "questions": [
@@ -8957,6 +9042,7 @@
     "b2-regrets"
    ],
    "topics": [
+    "work",
     "culture"
    ],
    "questions": [
@@ -9088,8 +9174,9 @@
     "b1-future"
    ],
    "topics": [
-    "culture",
-    "people"
+    "animals",
+    "people",
+    "culture"
    ],
    "questions": [
     {
@@ -9226,6 +9313,8 @@
     "c1-irony"
    ],
    "topics": [
+    "animals",
+    "law",
     "culture"
    ],
    "questions": [
@@ -9382,8 +9471,8 @@
     "b2-concession"
    ],
    "topics": [
-    "news",
-    "culture"
+    "law",
+    "politics"
    ],
    "questions": [
     {
@@ -9537,6 +9626,8 @@
     "c1-passe-simple"
    ],
    "topics": [
+    "environment",
+    "weather",
     "culture"
    ],
    "questions": [
@@ -9701,6 +9792,7 @@
     "c1-passe-simple"
    ],
    "topics": [
+    "animals",
     "culture"
    ],
    "questions": [
@@ -11193,6 +11285,7 @@
     "b2-anecdote"
    ],
    "topics": [
+    "animals",
     "culture"
    ],
    "questions": [
@@ -12160,6 +12253,8 @@
     "c1-nominal"
    ],
    "topics": [
+    "animals",
+    "travel",
     "culture"
    ],
    "questions": [
@@ -12808,6 +12903,8 @@
     "c1-passe-simple"
    ],
    "topics": [
+    "people",
+    "weather",
     "culture"
    ],
    "questions": [
@@ -13257,6 +13354,8 @@
     "c1-register"
    ],
    "topics": [
+    "work",
+    "weather",
     "culture"
    ],
    "questions": [
@@ -15567,6 +15666,8 @@
     "c1-register"
    ],
    "topics": [
+    "money",
+    "law",
     "culture"
    ],
    "questions": [
@@ -17129,7 +17230,8 @@
     "c1-emphasis"
    ],
    "topics": [
-    "culture"
+    "news",
+    "politics"
    ],
    "questions": [
     {
@@ -17885,6 +17987,8 @@
     "c1-nominal"
    ],
    "topics": [
+    "money",
+    "emotions",
     "culture"
    ],
    "questions": [
@@ -19162,6 +19266,7 @@
     "c1-passe-simple"
    ],
    "topics": [
+    "daily",
     "culture"
    ],
    "questions": [
@@ -20484,6 +20589,8 @@
     "c1-nominal"
    ],
    "topics": [
+    "animals",
+    "environment",
     "culture"
    ],
    "questions": [
@@ -20670,6 +20777,7 @@
     "c1-subjunctive"
    ],
    "topics": [
+    "food",
     "culture"
    ],
    "questions": [
@@ -21048,7 +21156,7 @@
     "b2-debate"
    ],
    "topics": [
-    "culture"
+    "politics"
    ],
    "questions": [
     {

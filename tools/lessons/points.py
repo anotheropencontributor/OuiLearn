@@ -543,5 +543,7 @@ NO_POINT = {
     "c1-official-language",
     # Vocabulary, idioms, style, and what a text takes for granted.
     "b1-quebec", "b1-coup", "b2-casual", "b2-animal-idioms", "b2-sound-native", "c1-idioms", "c1-register", "c1-irony", "c1-slang",
+    "b1-proverbs", "b2-mood-idioms", "b2-work-money-idioms", "b2-love-quarrels", "b2-character-idioms", "b2-food-idioms", "b2-body-idioms",
+    "b2-weather-colour-idioms", "c1-adverb-phrases", "c1-number-idioms", "c1-news-idioms", "c2-one-phrase-words",
     "c2-press", "c2-legal", "c2-figures", "c2-famous-lines", "c2-precise-words", "c2-older-french",
 }

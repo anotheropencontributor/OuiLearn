@@ -38,7 +38,7 @@ There is no dependency injection framework. `AppData` in `data` builds the repos
 | `core.json` | Hand-written expressions (idioms among them), constructions, linking words, and beginner essentials | by hand |
 | `frequency.json` | The word list: about 19,700 cards for the most frequent lemmas of Lexique | `tools/build_frequency_deck.py` |
 | `sentences.json` | Lesson key phrases and corrected Common mistakes examples, as cards | `tools/build_sentences.py` |
-| `topics.json` | Topic lists and topic-only cards | `tools/build_topics.py` |
+| `topics.json` | Topic lists and topic-only cards | `tools/build_topics.py` from `tools/topics/` |
 | `situations.json` | Situations for **Browse** → **Situations** | by hand |
 | `lessons.json` | Lessons for **Learn** → **Lessons** | `tools/build_lessons.py` from `tools/lessons/` |
 | `points.json` | Grammar points for **Browse** → **Grammar**, each with its names, lessons, common mistakes, tenses, and sentences from the texts | `tools/build_points.py` from `tools/lessons/points.py` |
@@ -162,6 +162,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Cards from a list](FEATURES.md#cards-from-a-list) | `ui/wordlist`, `core/wordlist`, `data/WordLists.kt` |
 | [My notes](FEATURES.md#my-notes) | `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt` |
 | [Browse](FEATURES.md#browse) | `ui/browse`, `core/text/BrowseSearch.kt` |
+| [Looked-up words](FEATURES.md#looked-up-words) | `ui/lookedup`, `data/LookUps.kt` |
 | [Search](FEATURES.md#search) | `ui/search`, `core/search` |
 | [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `data/Routines`, `data/Courses`, `ui/routine` |
 | [Streak](FEATURES.md#streak) | `StatsRepository`, `RoutineTracker`, `ActivityProgress` |
@@ -212,7 +213,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
    - the generated Québec, Android, and iOS strings are current (`build_quebec_strings.py --check`, `build_android_strings.py --check`, `build_ios_strings.py --check`)
    - the list of names for routines in weeks is current (`build_course_routines.py --check`)
    - every sound has a licence entry (`check_assets.py`)
-   - every source file has its notice (`license_headers.py --check`)
+   - every source file has its notice, and every content file and deck a stated licence (`license_headers.py --check`)
    - the repository rules hold (`check_repo.py`)
    - the store text in `fastlane/` fits the stores' length limits, and the French text has its no-break spaces (`check_store_text.py`)
 2. The `core`, `data`, `ui`, and `desktop` tests on the JVM.

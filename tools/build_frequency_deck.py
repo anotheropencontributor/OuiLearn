@@ -37,6 +37,12 @@ import fit_examples  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
+# apply_frequency_fixes.py writes this line too, so a change to it needs no downloads.
+LICENSE = (
+    "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and "
+    "French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), "
+    "with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md."
+)
 
 POS = {"NOM": ("noun", "nom"), "VER": ("verb", "verbe"), "ADJ": ("adj", "adjectif"), "ADV": ("adv", "adverbe")}
 # Ranks up to 8,000 were the whole deck until rc.12; the words added past it are C1 up to 12,000
@@ -59,7 +65,7 @@ EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste"
                  "guide", "mime", "médium",
                  # Usito and Wiktionnaire give both: « un jockey », « une jockey ».
                  "jockey", "coroner", "toubib", "proprio", "major", "souillon", "soprano",
-                 "designer", "souffre-douleur", "précurseur", "véto",
+                 "designer", "souffre-douleur", "précurseur", "véto", "trader", "pickpocket",
                  "dignitaire", "monarque",
                  # Usito: usually feminine in Québec, masculine in France.
                  "doudou",
@@ -69,6 +75,8 @@ EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste"
                  "fourbe",
                  # Said of a person of either sex: « un rabat-joie », « une rabat-joie ».
                  "rabat-joie", "casse-cou", "grippe-sou",
+                 # Wiktionnaire gives both: « un sitcom », « une sitcom ».
+                 "sitcom", "météorite", "baston",
                  # Usito gives both: « la semaine de relâche », and « le » or « la palabre ».
                  "relâche", "palabre",
                  # Two words of about the same weight on one card: « le physique » and « la physique ».
@@ -88,7 +96,7 @@ USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 "prémices": "fpl", "vêpres": "fpl", "annales": "fpl", "arrhes": "fpl",
                 "dépens": "mpl", "pourparlers": "mpl", "beaux-parents": "mpl", "confins": "mpl", "gravats": "mpl",
                 # One gender in use, though Lexique or Wiktionary gives both or the other.
-                "graphique": "m", "pseudonyme": "m", "brownie": "m", "sitcom": "f", "récup": "f", "caniche": "m",
+                "graphique": "m", "pseudonyme": "m", "brownie": "m", "récup": "f", "caniche": "m",
                 "doberman": "m", "hybride": "m", "quinoa": "m", "synopsis": "m", "miso": "m", "typhoïde": "f",
                 "party": "m", "sévices": "mpl", "das": "m", "abdos": "mpl", "affres": "fpl",
                 "disco": "m",
@@ -3510,8 +3518,7 @@ def main():
         "id": "frequency",
         "version": args.version,
         "name": "Most frequent words",
-        "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); "
-        "glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
+        "license": LICENSE,
         "entries": entries,
     }
     if args.extend:

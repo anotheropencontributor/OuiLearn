@@ -50,6 +50,8 @@ def steps(versions, lexique=None, kaikki=None, words=()):
     yield "apply_unlisted.py",
     # The topics point at core and frequency cards, and only add the words those don't have.
     yield "build_topics.py", versions["topics.json"]
+    yield "apply_families.py",
+    yield "apply_situations.py",
     if lexique:
         yield "build_forms.py", lexique
     yield "apply_feminines.py",

@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 # The same sentence with its numbers, times, or dates said another way, for sentence cards written
 # with figures or with a time that has another common form: build_sentences.py adds it to the card's
 # other right answers, after tools/sentence_address.tsv and tools/sentence_gender.tsv. Figures are

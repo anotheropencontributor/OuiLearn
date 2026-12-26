@@ -27,11 +27,12 @@ object AlsoListedAs {
         "depuis que", "avant que", "après que", "sans que", "à moins que", "jusqu'à ce que",
         "même si", "ainsi que", "c'est-à-dire", "quant à", "en fait", "par contre", "quand même",
         "tout de même", "au moins", "grâce à", "à cause de", "au lieu de", "afin de", "malgré",
-        "lors de", "tout à coup",
+        "lors de", "tout à coup", "concernant",
         // Frequency-list adverbs used to link sentences.
         "si", "cependant", "alors", "ensuite", "enfin", "ainsi", "toutefois", "puis", "aussi",
         "finalement", "également", "notamment", "effectivement", "d'abord", "premièrement",
-        "deuxièmement", "désormais", "dorénavant", "voire",
+        "deuxièmement", "troisièmement", "désormais", "dorénavant", "voire", "auparavant", "aussitôt",
+        "entre-temps",
         // Expressions in the core deck that work as linking words.
         "en effet",
     )

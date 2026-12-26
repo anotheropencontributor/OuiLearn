@@ -14,12 +14,12 @@
 
 <p><b>Cartes et notes</b></p>
 <ul>
-<li>Touchez un mot d’une leçon ou d’un texte pour voir son sens, son genre et son registre, et l’ajouter à vos cartes. Cherchez aussi un mot d’une autre appli en le sélectionnant ou en le partageant</li>
-<li>Environ 20 000 mots, les plus courants d’abord, et des expressions, constructions (<i>avoir beau</i>, <i>quitte à</i>…) et mots de liaison écrits pour OuiLearn</li>
+<li>Touchez un mot d’une leçon ou d’un texte pour voir son sens, son genre et son registre, et l’ajouter à vos cartes. Cherchez aussi un mot sélectionné ou partagé depuis une autre appli</li>
+<li>Environ 20 000 mots, les plus courants d’abord, avec synonymes et contraires, et des expressions, constructions (<i>avoir beau</i>, <i>quitte à</i>…) et mots de liaison</li>
 <li>25 thèmes, des courses et de la météo aux arts, à l’argot actuel (<i>avoir le seum</i>) et aux textos</li>
 <li>Le français de France et du Québec : les mots de votre région d’abord, ceux de l’autre région signalés</li>
 <li>Français → anglais, anglais → français, ou les deux, et des cartes d’écoute. Retournez la carte ou tapez la réponse, avec vérification du genre et des accents</li>
-<li>Prenez des notes à côté d’une leçon, d’un texte ou d’un mot, et créez des cartes avec leurs mots ou avec une liste</li>
+<li>Prenez des notes à côté d’une leçon, d’un texte ou d’un mot, et créez des cartes avec leurs mots ou une liste de mots</li>
 </ul>
 
 <p><b>Routine et progrès</b></p>
@@ -39,4 +39,4 @@
 
 <p>Interface en anglais ou en français (France ou Québec). Couleurs, contraste, taille du texte, police, animations et sons réglables. Aussi : rappels, séries, widget et affichage large pour tablettes.</p>
 
-<p>Les cartes, leçons, traductions et adaptations en français simple sont sous CC BY-SA 4.0. Les textes originaux sont dans le domaine public, sauf la Constitution (Licence Ouverte 2.0) et la Charte canadienne, reproduite comme le permet la loi. La liste de mots est adaptée de Lexique 4.15 et du Wiktionary anglais (via Kaikki.org). Signalez une erreur avec « Signaler un problème sur cette carte ». OuiLearn est un logiciel libre (GPL v3). Contributions bienvenues sur GitHub.</p>
+<p>Les cartes, leçons, traductions et adaptations en français simple sont sous CC BY-SA 4.0. Les textes originaux sont dans le domaine public, sauf la Constitution (Licence Ouverte 2.0) et la Charte canadienne, reproduite comme le permet la loi. La liste de mots est adaptée de Lexique 4.15 et de Wiktionary (via Kaikki.org). Signalez une erreur avec « Signaler un problème sur cette carte ». OuiLearn est un logiciel libre (GPL v3). Contributions bienvenues sur GitHub.</p>

@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # id	answer
 # An English answer that a typed card takes besides the meanings it shows: a fair, current way to say
 # one of them, which the card words more exactly ("van" for fourgonnette, "small van"). The card never

@@ -12,6 +12,8 @@ Your study progress, your review history, your notes, the texts you added to Rea
 
 A word, a text, or a routine that you share to OuiLearn before setup is finished is kept on your device until it opens after setup. It isn't in the backups OuiLearn makes.
 
+The words you open to read about them, for example from a search, from Browse, or in a text, are kept in a list on your device for one week, so you can go back to them. Under **Settings → General → Keep looked-up words** you can keep them until you clear them, or not at all, which deletes the list. You can also remove one word or clear the list on its own page, and a reset deletes it. The list isn't in the backups OuiLearn makes, in what you share, or in the device backups of Android and iOS.
+
 - Backups: when you export a backup or turn on automatic backups under **Settings → Backups and data**, OuiLearn writes the file only to the place you choose, encrypted with AES-256-GCM if you set a password. A backup holds your notes too, with any text you pasted into one, and the texts you added to Reading. Automatic backups, and exports without a password, are not encrypted, so anyone who can open the file can read them.
 - Android device backup: Android can include OuiLearn's progress, notes, and settings in the device backup it keeps in your Google account, and restore them on a new phone. Android does this, not OuiLearn, and you can turn it off in your device settings.
 - iPhone and iPad backup: iOS includes the app's folder, with your progress, notes, and settings, in the device's iCloud or computer backup, if you use one. An automatic backup folder you pick in iCloud Drive is synced by iOS. The Today widget reads the day's numbers from a file the app writes for it on the device.

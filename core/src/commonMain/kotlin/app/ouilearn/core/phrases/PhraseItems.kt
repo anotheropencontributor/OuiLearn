@@ -13,6 +13,7 @@ package app.ouilearn.core.phrases
 
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
@@ -111,6 +112,7 @@ object PhraseItems {
             shape = PhraseShape.of(term, entry.pos, kind),
             note = entry.notes,
             elsewhere = elsewhere.map { it.trim() }.toSet(),
+            families = PhraseFamily.among(entry.tags),
         )
     }
 

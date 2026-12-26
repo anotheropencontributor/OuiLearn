@@ -152,11 +152,11 @@ object FrenchConjugator {
 
     /**
      * Reflexive verbs whose se is an indirect object (plaire à soi), so the participle never agrees:
-     * « elles se sont plu », « ils se sont succédé ».
+     * « elles se sont plu », « ils se sont succédé », « elle s'est approprié la chambre ».
      */
     private val INVARIABLE_REFLEXIVE = setOf(
         "plaire", "complaire", "déplaire", "rire", "sourire", "nuire", "succéder", "ressembler",
-        "suffire", "mentir", "parler", "téléphoner",
+        "suffire", "mentir", "parler", "téléphoner", "approprier", "remémorer",
     )
 
     /**

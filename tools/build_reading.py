@@ -52,6 +52,7 @@ from questions import QUESTIONS  # noqa: E402
 from authors import CONTROVERSY  # noqa: E402
 from glossary_cards import GLOSSARY_CARDS  # noqa: E402
 from glossary_forms import GLOSSARY_FORMS  # noqa: E402
+from topics import TOPICS  # noqa: E402
 from written import WRITTEN  # noqa: E402
 
 DECK_DIR = ROOT / "app/src/main/assets/deck"
@@ -188,14 +189,15 @@ def main(version):
                 "paragraphs": paragraphs,
                 "glossary": glossary,
                 "lessons": t.get("lessons", []),
-                # Every text is literature, so it links to the arts and culture words; a text can add more.
-                "topics": t.get("topics", ["culture"]),
+                # Most texts are literature, so one with nothing else said of it links to arts and culture.
+                "topics": TOPICS.get(t["id"], t.get("topics", ["culture"])),
                 "questions": [
                     {"question": q, "question_en": q_en, "choices": choices, "answer": answer, "why": why,
                      **({"page": at[0]} if at else {})}
                     for q, q_en, choices, answer, why, *at in questions
                 ],
             })
+    problems += [f"tools/reading/topics.py: unknown text {tid}" for tid in TOPICS if tid not in seen]
     problems += [f"tools/reading/questions.py: unknown text {tid}" for tid in QUESTIONS if tid not in seen]
     problems += [f"tools/reading/glossary_cards.py: unknown text {tid}" for tid in GLOSSARY_CARDS if tid not in seen]
     problems += [f"tools/reading/glossary_forms.py: unknown text {tid}" for tid in GLOSSARY_FORMS if tid not in seen]

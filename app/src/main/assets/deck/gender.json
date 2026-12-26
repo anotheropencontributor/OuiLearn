@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "license": "CC BY-SA 4.0",
  "endings": [
   {
@@ -1677,13 +1677,6 @@
      "fr": "somme exigée pour libérer quelqu’un"
     },
     {
-     "term": "baston",
-     "gender": "f",
-     "en": "scrap, fight (informal)",
-     "fr": "bagarre, en langage familier",
-     "level": "C1"
-    },
-    {
      "term": "cloison",
      "gender": "f",
      "en": "partition (wall)",
@@ -2886,8 +2879,8 @@
     "fr": "sport où l’on lance un ballon dans un panier"
    },
    "feminine": {
-    "en": "trainer, sneaker",
-    "fr": "chaussure de sport à semelle souple"
+    "en": "trainer, sneaker (France)",
+    "fr": "chaussure de sport à semelle souple (France)"
    }
   },
   {
@@ -2910,6 +2903,160 @@
    "feminine": {
     "en": "fauna, wildlife",
     "fr": "ensemble des animaux d’un lieu"
+   }
+  },
+  {
+   "term": "rose",
+   "masculine": {
+    "en": "pink",
+    "fr": "couleur entre rouge et blanc"
+   },
+   "feminine": {
+    "en": "rose (the flower)",
+    "fr": "fleur qui a des épines"
+   }
+  },
+  {
+   "term": "chèvre",
+   "masculine": {
+    "en": "goat’s cheese",
+    "fr": "fromage"
+   },
+   "feminine": {
+    "en": "goat",
+    "fr": "animal de la ferme qui a des cornes"
+   }
+  },
+  {
+   "term": "poêle",
+   "masculine": {
+    "en": "stove (for heating)",
+    "fr": "appareil de chauffage"
+   },
+   "feminine": {
+    "en": "frying pan",
+    "fr": "ustensile pour faire frire"
+   }
+  },
+  {
+   "term": "pub",
+   "masculine": {
+    "en": "pub",
+    "fr": "bar à la mode anglaise"
+   },
+   "feminine": {
+    "en": "ad, advert",
+    "fr": "annonce pour vendre un produit"
+   }
+  },
+  {
+   "term": "mort",
+   "masculine": {
+    "en": "dead man",
+    "fr": "homme qui a perdu la vie"
+   },
+   "feminine": {
+    "en": "death",
+    "fr": "fin de la vie"
+   }
+  },
+  {
+   "term": "garde",
+   "masculine": {
+    "en": "guard (a person)",
+    "fr": "homme chargé de surveiller"
+   },
+   "feminine": {
+    "en": "custody, care",
+    "fr": "action de surveiller ou de protéger"
+   }
+  },
+  {
+   "term": "crème",
+   "masculine": {
+    "en": "white coffee (France)",
+    "fr": "café avec du lait (France)"
+   },
+   "feminine": {
+    "en": "cream",
+    "fr": "matière grasse du lait"
+   }
+  },
+  {
+   "term": "vague",
+   "masculine": {
+    "en": "vagueness",
+    "fr": "ce qui manque de précision"
+   },
+   "feminine": {
+    "en": "wave",
+    "fr": "masse d’eau soulevée par le vent"
+   }
+  },
+  {
+   "term": "mousse",
+   "masculine": {
+    "en": "ship’s boy",
+    "fr": "jeune apprenti marin"
+   },
+   "feminine": {
+    "en": "foam, froth; moss",
+    "fr": "bulles serrées, ou plante des sous-bois"
+   }
+  },
+  {
+   "term": "parallèle",
+   "masculine": {
+    "en": "comparison, parallel",
+    "fr": "comparaison entre deux choses"
+   },
+   "feminine": {
+    "en": "parallel line",
+    "fr": "ligne qui n’en croise jamais une autre"
+   }
+  },
+  {
+   "term": "manœuvre",
+   "masculine": {
+    "en": "labourer",
+    "fr": "ouvrier sans qualification"
+   },
+   "feminine": {
+    "en": "manoeuvre, operation",
+    "fr": "opération pour conduire un véhicule"
+   }
+  },
+  {
+   "term": "greffe",
+   "masculine": {
+    "en": "court registry",
+    "fr": "bureau d’un tribunal"
+   },
+   "feminine": {
+    "en": "transplant, graft",
+    "fr": "opération qui remplace un organe"
+   }
+  },
+  {
+   "term": "platine",
+   "masculine": {
+    "en": "platinum",
+    "fr": "métal précieux"
+   },
+   "feminine": {
+    "en": "turntable, deck",
+    "fr": "appareil pour écouter des disques"
+   }
+  },
+  {
+   "term": "finale",
+   "masculine": {
+    "en": "finale (in music)",
+    "fr": "dernière partie d’un opéra ou d’une symphonie"
+   },
+   "feminine": {
+    "en": "final (in sport)",
+    "fr": "dernier match d’un tournoi"
    }
   }
  ]

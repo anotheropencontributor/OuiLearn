@@ -59,6 +59,10 @@ interface EntryDao {
     @Query("SELECT id, term, gloss, level, region, json FROM entries WHERE NOT (custom = 1 AND term LIKE '-%') AND type != 'Sentence'")
     suspend fun markWords(): List<MarkRow>
 
+    /** Expressions, constructions, and linking words, the easiest first, without the crude ones no list shows. */
+    @Query("SELECT id, term, type FROM entries e WHERE type NOT IN ('Word', 'Sentence') AND NOT ($UNLISTED) ORDER BY level, rowid")
+    suspend fun phrases(): List<PhraseRow>
+
     /** Entries with a feminine: the only ones shown with more than their term. */
     @Query("SELECT * FROM entries WHERE json LIKE '%\"feminine\"%'")
     suspend fun withFeminine(): List<EntryEntity>
@@ -66,6 +70,10 @@ interface EntryDao {
     /** Entries with a vulgar or sexual meaning beside their everyday ones: see Entry.explicit. */
     @Query("SELECT id, json FROM entries WHERE json LIKE '%\"explicit\":%'")
     suspend fun withExplicit(): List<EntryJson>
+
+    /** Entries with tags that are neither words nor sentences: the expressions with their families. */
+    @Query("SELECT id, json FROM entries WHERE type NOT IN ('Word', 'Sentence') AND json LIKE '%\"tags\":[%'")
+    suspend fun taggedPhrases(): List<EntryJson>
 
     /** Entries that name another entry as the card of one of their alternatives. */
     @Query("SELECT * FROM entries WHERE json LIKE '%\"card\":\"%'")

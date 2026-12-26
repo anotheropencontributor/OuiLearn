@@ -7,13 +7,14 @@
 # Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
 # the GPL allows.
 
-"""Idioms and set phrases for core.json, grouped in families (tools/build_idioms.py adds them).
+"""Idioms and set phrases for core.json, grouped by what they are about (tools/build_idioms.py adds them).
 
 Each row is (id, type, level, term, meanings, French example, English example, extras). Meanings are
 separated by « ; ». Write the term so it can be found in a sentence: anything that depends on the
 sentence goes in brackets (« donner un coup de main (à qqn) »), because « qqn » outside brackets
 keeps a card from being matched at all. Extras are added to the entry as they are: register,
-notes, region, synonyms, variants. A card with a region gives it to its example. The family name becomes a tag, so searching Browse for it lists the family.
+notes, region, synonyms, variants. A card with a region gives it to its example.
+The groups only keep the file in order: a card's families are in families.tsv, where every new card needs a row.
 """
 
 F = "familier"
@@ -127,11 +128,11 @@ FAMILIES = {
         ("appeler-un-chat-un-chat", "expression", "B2", "appeler un chat un chat", "to call a spade a spade",
          "Elle n'a pas peur d'appeler un chat un chat.", "She isn't afraid to call a spade a spade.", {}),
         ("chat-echaude", "expression", "C1", "chat échaudé craint l'eau froide", "once bitten, twice shy",
-         "Il ne prête plus d'argent : chat échaudé craint l'eau froide.", "He doesn't lend money any more: once bitten, twice shy.", {"tags": ["animal idioms", "proverbs"]}),
+         "Il ne prête plus d'argent : chat échaudé craint l'eau froide.", "He doesn't lend money any more: once bitten, twice shy.", {}),
         ("quand-le-chat-n-est-pas-la", "expression", "B2", "quand le chat n'est pas là, les souris dansent", "when the cat's away, the mice will play",
-         "Le prof est sorti et la classe s'est mise à crier : quand le chat n'est pas là, les souris dansent.", "The teacher went out and the class started shouting: when the cat's away, the mice will play.", {"tags": ["animal idioms", "proverbs"]}),
+         "Le prof est sorti et la classe s'est mise à crier : quand le chat n'est pas là, les souris dansent.", "The teacher went out and the class started shouting: when the cat's away, the mice will play.", {}),
         ("la-nuit-tous-les-chats-sont-gris", "expression", "C1", "la nuit, tous les chats sont gris", "in the dark, everything looks the same",
-         "On ne voyait pas les couleurs : la nuit, tous les chats sont gris.", "We couldn't see the colours: in the dark, everything looks the same.", {"tags": ["animal idioms", "proverbs"]}),
+         "On ne voyait pas les couleurs : la nuit, tous les chats sont gris.", "We couldn't see the colours: in the dark, everything looks the same.", {}),
         ("faim-de-loup", "expression", "B1", "avoir une faim de loup", "to be starving, to be ravenous",
          "Après la randonnée, j'avais une faim de loup.", "After the hike, I was starving.", {}),
         ("entre-chien-et-loup", "expression", "C1", "entre chien et loup", "at dusk",
@@ -441,7 +442,7 @@ FAMILIES = {
         ("il-pleut-a-verse", "expression", "B1", "il pleut à verse", "it's pouring",
          "Prends un parapluie, il pleut à verse.", "Take an umbrella, it's pouring.", {}),
         ("apres-la-pluie-le-beau-temps", "expression", "B2", "après la pluie, le beau temps", "every cloud has a silver lining",
-         "Courage, après la pluie, le beau temps.", "Chin up, every cloud has a silver lining.", {"tags": ["weather and colour idioms", "proverbs"]}),
+         "Courage, après la pluie, le beau temps.", "Chin up, every cloud has a silver lining.", {}),
         ("parler-de-la-pluie-et-du-beau-temps", "expression", "B1", "parler de la pluie et du beau temps", "to make small talk",
          "On a parlé de la pluie et du beau temps.", "We made small talk.", {}),
         ("voir-la-vie-en-rose", "expression", "B1", "voir la vie en rose", "to see the world through rose-tinted glasses",
@@ -603,7 +604,7 @@ FAMILIES = {
          "Il a trop fêté hier et ce matin, il a mal aux cheveux.", "He partied too much yesterday and this morning he has a hangover.",
          {"register": F, "synonyms": [{"term": "être en lendemain de veille", "register": F, "region": "qc"}]}),
         ("retourner-sa-veste", "expression", "C1", "retourner sa veste", "to change sides; to do a U-turn",
-         "Le député a retourné sa veste juste avant les élections.", "The MP changed sides just before the elections.", {}),
+         "Le député a retourné sa veste juste avant les élections.", "The MP changed sides just before the elections.", {"register": F}),
         ("porter-le-chapeau", "expression", "C1", "porter le chapeau", "to take the blame; to carry the can",
          "C'est toujours le stagiaire qui porte le chapeau.", "It's always the intern who takes the blame.", {"register": F}),
         ("tire-a-quatre-epingles", "expression", "C1", "tiré à quatre épingles", "immaculately dressed; dressed to the nines",

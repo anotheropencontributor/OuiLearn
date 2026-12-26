@@ -47,7 +47,7 @@ actual fun rememberOpenDocument(onResult: (file: String?) -> Unit): Launcher<Lis
 }
 
 @Composable
-actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder: String) -> Unit, onFailed: () -> Unit): Launcher<Unit> {
+actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder: String, lost: Boolean) -> Unit, onFailed: () -> Unit): Launcher<Unit> {
     val start by rememberUpdatedState(previous)
     val picked by rememberUpdatedState(onPicked)
     val failed by rememberUpdatedState(onFailed)
@@ -57,7 +57,7 @@ actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder:
             val folder = pickFolder(title, start().takeIf { it.isNotEmpty() }?.let(::File))
             when {
                 folder == null -> Unit
-                folder.isDirectory && folder.canWrite() -> picked(folder.absolutePath)
+                folder.isDirectory && folder.canWrite() -> picked(folder.absolutePath, false)
                 else -> failed()
             }
             true

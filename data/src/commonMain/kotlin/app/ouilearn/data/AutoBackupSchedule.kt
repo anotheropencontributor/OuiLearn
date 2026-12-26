@@ -55,8 +55,10 @@ object AutoBackupSchedule {
      * rest: seven of them would otherwise push out each new backup as soon as it was written. One
      * dated tomorrow can come from a time zone further east.
      *
-     * The files without a tag from before this device's first one count as its own, so they go one by
-     * one as new ones come. Later ones are left alone: a device that still has 2.0.1 makes those.
+     * The files without a tag from before this device's first one count as its own until it has [KEEP]
+     * with its tag, so they go one by one as new ones come, the last two together. Later ones are left
+     * alone: a device that still has 2.0.1 makes those. Once the first ones with a tag are gone, nothing
+     * tells what came before them.
      */
     fun <T> outdated(files: List<T>, today: LocalDate, beta: Boolean = false, tag: String = "", name: (T) -> String): List<T> {
         val tomorrow = today.plus(1, DateTimeUnit.DAY).toString()
@@ -65,8 +67,9 @@ object AutoBackupSchedule {
 
         val own = starting(prefix(beta, tag))
         val first = own.filterNot { it.ahead }.minOfOrNull { it.day }
-        val older = if (tag.isEmpty()) emptyList() else starting(prefix(beta)).filter { it.ahead || (first != null && it.day < first) }
-        return (own + older).sortedWith(compareBy<Dated> { !it.ahead }.thenBy { it.day }).dropLast(KEEP).map { it.file }
+        val older = if (tag.isEmpty() || own.size >= KEEP) emptyList() else starting(prefix(beta)).filter { it.ahead || (first != null && it.day < first) }
+        val keep = if (own.size == KEEP - 1) KEEP - 1 else KEEP
+        return (own + older).sortedWith(compareBy<Dated> { !it.ahead }.thenBy { it.day }).dropLast(keep).map { it.file }
     }
 
     /**

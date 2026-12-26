@@ -120,7 +120,7 @@ actual fun rememberOpenDocument(onResult: (file: String?) -> Unit): Launcher<Lis
 }
 
 @Composable
-actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder: String) -> Unit, onFailed: () -> Unit): Launcher<Unit> {
+actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder: String, lost: Boolean) -> Unit, onFailed: () -> Unit): Launcher<Unit> {
     val picked by rememberUpdatedState(onPicked)
     val failed by rememberUpdatedState(onFailed)
     return remember {
@@ -131,7 +131,7 @@ actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder:
             PickerDelegate.attach(picker) { urls ->
                 val url = urls.firstOrNull() as? NSURL ?: return@attach
                 val bookmark = BackupFolders.bookmark(url)
-                if (bookmark != null) picked(bookmark) else failed()
+                if (bookmark != null) picked(bookmark, false) else failed()
             }
             presenter.presentViewController(picker, animated = true, completion = null)
             true

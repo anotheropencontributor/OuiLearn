@@ -147,7 +147,19 @@ class SchedulesTest {
         assertEquals(old(1..1), outdated(old(1..7) + new(8..8), 8))
         assertEquals(old(1..4), outdated(old(1..7) + new(8..11), 11))
         // The day of the update can have one of each, and 2.0.1 on another device makes the later ones.
-        assertEquals(old(5..5) + new(8..8), outdated(old(5..5) + old(8..15) + new(8..15), 15))
+        assertEquals(old(5..5), outdated(old(5..5) + old(8..13) + new(8..13), 13))
+        // They stay once this device has seven and its own first ones are gone, also when the other has stopped.
+        assertEquals(emptyList(), outdated(old(8..12) + new(14..20), 20))
+        assertEquals(new(14..14), outdated(old(8..12) + new(14..21), 21))
+    }
+
+    /** A new phone has the settings of the old one, tag and all, and may choose the same folder. */
+    @Test
+    fun aPhoneSetUpFromAnotherGetsATagOfItsOwn() {
+        val before = Settings(autoBackupFolder = "synced", autoBackupTag = "k7qm")
+        assertEquals("k7qm", before.withAutoBackupIn("synced").autoBackupTag)
+        assertEquals("", before.withAutoBackupIn("synced", lost = true).autoBackupTag)
+        assertEquals("", before.withAutoBackupIn("other").autoBackupTag)
     }
 
     @Test

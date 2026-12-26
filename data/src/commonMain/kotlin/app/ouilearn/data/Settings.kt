@@ -240,11 +240,12 @@ data class Settings(
     }
 
     /**
-     * Turns automatic backups on, into [folder]. Another folder gets a new tag, since a phone set up from
-     * another one's data has that one's tag, and always has to choose its folder again.
+     * Turns automatic backups on, into [folder]. Another folder gets a new tag. So does the same one when
+     * the app had [lost] the right to write there: Android copies the settings to a new phone but not that
+     * right, and the old phone may go on saving into the folder under the tag they share.
      */
-    fun withAutoBackupIn(folder: String): Settings =
-        copy(autoBackup = true, autoBackupFolder = folder, autoBackupTag = if (folder == autoBackupFolder) autoBackupTag else "")
+    fun withAutoBackupIn(folder: String, lost: Boolean = false): Settings =
+        copy(autoBackup = true, autoBackupFolder = folder, autoBackupTag = if (folder == autoBackupFolder && !lost) autoBackupTag else "")
 
     /**
      * The same settings with focused topics, chosen decks, and what the routine names under their

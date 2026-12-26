@@ -239,11 +239,15 @@ class OuiLearnActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         // Today says what is left. Looking up a word over another app doesn't show it, and leaves the reminder.
-        if (isTaskRoot) Reminders.clear(this)
+        if (isTaskRoot) {
+            Reminders.clear(this)
+            (application as OuiLearnApp).shown = this
+        }
     }
 
     override fun onStop() {
         super.onStop()
+        (application as OuiLearnApp).run { if (shown === this@OuiLearnActivity) shown = null }
         // Leaving the app is when the home screen shows again: bring the widget up to date.
         TodayWidget.refresh(this)
     }

@@ -55,10 +55,13 @@ class RemindersTest {
     fun aDailyJobOffByTheClockChangeIsScheduledAgain() {
         val reminder = ms("2026-03-29T19:00")
         // 24 hours after the reminder of 28 March comes at 8 PM by the new clock.
-        assertFalse(Reminders.onTime(ms("2026-03-28T19:00") + 24 * 3_600_000L, reminder))
-        // A run a few minutes late, on another day, is left alone.
-        assertTrue(Reminders.onTime(reminder + 5 * 60_000L + 3 * 86_400_000L, reminder))
-        assertTrue(Reminders.onTime(reminder - 10 * 60_000L, reminder))
+        val now = ms("2026-03-28T19:05")
+        assertFalse(Reminders.onTime(ms("2026-03-28T19:00") + 24 * 3_600_000L, reminder, now))
+        // Five minutes late tomorrow would be five minutes late every day.
+        assertFalse(Reminders.onTime(reminder + 5 * 60_000L, reminder, now))
+        assertTrue(Reminders.onTime(reminder + 30_000L, reminder, now))
+        // One about to run stays: another would wait until the day after.
+        assertTrue(Reminders.onTime(reminder + 5 * 60_000L, reminder + 86_400_000L, now = reminder + 2 * 60_000L))
     }
 
     @Test
@@ -70,7 +73,33 @@ class RemindersTest {
         assertTrue(Reminders.keep(WorkInfo.State.RUNNING, ms("2026-12-21T19:00"), reminder, now))
         // Still to come, but at the wrong hour.
         assertFalse(Reminders.keep(WorkInfo.State.ENQUEUED, ms("2026-12-22T20:00"), reminder, now))
-        assertTrue(Reminders.keep(WorkInfo.State.ENQUEUED, ms("2026-12-22T19:05"), reminder, now))
+        assertTrue(Reminders.keep(WorkInfo.State.ENQUEUED, reminder, reminder, now))
+    }
+
+    /** Android waits for the time it was told, so a clock put ahead makes a job late whose time looks right. */
+    @Test
+    fun aClockThatWasSetHasEveryReminderScheduledAgainThatIsNotDue() {
+        val now = ms("2026-12-21T18:57")
+        val reminder = ms("2026-12-21T19:00")
+        assertTrue(Reminders.keep(WorkInfo.State.ENQUEUED, reminder, reminder, now))
+        assertFalse(Reminders.keep(WorkInfo.State.ENQUEUED, reminder, reminder, now, clockChanged = true))
+        assertTrue(Reminders.keep(WorkInfo.State.ENQUEUED, ms("2026-12-21T18:00"), ms("2026-12-22T18:00"), now, clockChanged = true))
+        assertTrue(Reminders.keep(WorkInfo.State.RUNNING, reminder, reminder, now, clockChanged = true))
+    }
+
+    @Test
+    fun aRunBelongsToTheLastReminderTime() {
+        val times = listOf(8 * 60, 19 * 60)
+        assertEquals(at("2026-12-21T19:00"), Reminders.due(at("2026-12-21T19:00"), times))
+        assertEquals(at("2026-12-21T19:00"), Reminders.due(at("2026-12-21T23:40"), times))
+        assertEquals(at("2026-12-21T19:00"), Reminders.due(at("2026-12-22T07:00"), times))
+        assertEquals(at("2026-12-22T08:00"), Reminders.due(at("2026-12-22T08:01"), times))
+        // A job can come a moment before its time by the clock.
+        assertEquals(at("2026-12-22T08:00"), Reminders.due(at("2026-12-22T07:59"), times))
+        assertEquals(at("2026-12-22T00:01"), Reminders.due(at("2026-12-21T23:58"), listOf(1)))
+        // Half past two is skipped on 29 March, and comes twice on 25 October.
+        assertEquals(at("2026-03-29T03:30"), Reminders.due(at("2026-03-29T03:31"), listOf(150)))
+        assertEquals(Reminders.due(at("2026-10-25T02:40"), listOf(150)), Reminders.due(at("2026-10-25T02:40").plusHours(1), listOf(150)))
     }
 
     @Test
@@ -143,6 +172,8 @@ class RemindersTest {
         // The test WorkManager runs it at once; here it has no app to read the settings from.
         val queued = work.getWorkInfosForUniqueWork(Reminders.REALIGN_WORK_NAME).get().single()
         assertTrue(queued.tags.contains(RealignWorker::class.java.name))
+        ClockChangeReceiver().onReceive(app, Intent(Intent.ACTION_TIME_CHANGED))
+        assertEquals(1, work.getWorkInfosForUniqueWork(Reminders.CLOCK_WORK_NAME).get().size)
         // The system sends these; no other app needs to reach the receiver.
         val receiver = app.packageManager.getPackageInfo(app.packageName, android.content.pm.PackageManager.GET_RECEIVERS)
             .receivers.orEmpty().single { it.name == ClockChangeReceiver::class.java.name }

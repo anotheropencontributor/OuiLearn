@@ -20,7 +20,6 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
-import app.ouilearn.data.ReminderSchedule.Says
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.settingsStore
 import app.ouilearn.reminders.Reminders
@@ -104,7 +103,10 @@ class ComeBackTest {
         shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         val shown = shadowOf(app.getSystemService(NotificationManager::class.java))
         val activity = open().pause().stop()
-        runBlocking { Reminders.show(app, Says.Due(5), app.opened.value!!) }
+        runBlocking {
+            app.container.settings.update { it.copy(remindersEnabled = true) }
+            Reminders.remind(app, app.container, app.container.settings.current())
+        }
         assertEquals(1, shown.size())
         activity.restart().start().resume()
         assertEquals(0, shown.size())

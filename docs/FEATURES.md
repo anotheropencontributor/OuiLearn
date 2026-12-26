@@ -879,13 +879,20 @@ The screens use the `Speaker` interface. The app's `AndroidSpeaker` is Android t
 
 Code: `data/ReminderSchedule.kt`, `reminders/Reminders.kt` in the app.
 
-One periodic WorkManager job for each reminder time, up to five.
+One periodic WorkManager job for each reminder time, up to five, and one alarm for whichever comes next.
+
+- Android holds jobs back while a phone lies still, which is when an evening reminder is needed. The alarm (`ReminderAlarmReceiver`) wakes the phone for it. On Android 8 to 11 it is exact. From Android 12 that takes a permission, so there it is an inexact one, which may come some minutes late.
+- The alarm and the job both go through `Reminders.remind`, which notes the date and time of the last reminder it dealt with. So the second to come shows nothing, also when the first found the day's study done. The note stays on the device.
+- The job also covers an alarm that is lost, or one that ran out of time because the word list was still being rebuilt.
+- Android forgets alarms when the phone restarts, so `ClockChangeReceiver` sets it again then.
+- Nothing is shown while the app is on screen.
+- The notification goes at the end of the study day.
 
 - With a routine, a reminder lists what is left of the day's routine, and nothing once that is done. Without one, it notifies only while the daily goal is unmet and cards are waiting. It asks `RoutineTracker.now()`, which counts the day afresh, since the app may last have looked at it before a night asleep.
 - Opening the app takes away the notification that is showing. A word looked up over another app leaves it.
 - Notifications can be turned off in the system's settings while the reminder stays on in OuiLearn. Settings and the routine page then say so under the reminder, with a way to those settings (`RemindersOff`).
-- The app applies the setting on every start. It only schedules a job again when its time changed or it has drifted from it, so a reminder that Android runs a little late isn't dropped.
-- A daily job repeats 24 hours after its last run, so a change of the clocks, or a run Android held back, would move it until the app next started. So each reminder, once it has run, has the jobs checked against the clock a minute later (`RealignWorker`). A change of the time or the time zone does the same at once (`ClockChangeReceiver`).
+- The app applies the setting on every start. It only schedules a job again when its time changed or it is off by more than a minute, so that being late once doesn't make every day late. One that is due, or due within a quarter of an hour, stays, or today's reminder would be dropped.
+- A daily job repeats 24 hours after its last run, so a change of the clocks, or a run Android held back, would move it until the app next started. So each reminder, once it has run, has the jobs checked against the clock a minute later (`RealignWorker`). A change of the time zone does the same at once (`ClockChangeReceiver`). Android counts a job's wait in time passed, so after a change of the clock itself every job that isn't due is scheduled again, though its time looks right.
 - `ReminderSchedule` in `data` holds the same rules for iOS, which sets its reminders ahead of time ([IOS.md](IOS.md#reminders)).
 
 ### Ways in from outside the app

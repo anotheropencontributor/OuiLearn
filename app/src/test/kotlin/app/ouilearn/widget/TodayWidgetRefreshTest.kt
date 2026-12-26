@@ -92,7 +92,8 @@ class TodayWidgetRefreshTest {
         TodayWidget.scheduleNext(app, 4, now = System.currentTimeMillis() + 30 * DAY_MS)
 
         assertEquals(ListenableWorker.Result.success(), TestListenableWorkerBuilder<RealignWorker>(app).build().doWork())
-        val next = shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.single().triggerAtMs
+        // The app of an earlier test can still be setting its reminder, whose alarm may wake the phone.
+        val next = shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.single { it.type == AlarmManager.RTC }.triggerAtMs
         assertTrue(next <= System.currentTimeMillis() + DAY_MS)
     }
 

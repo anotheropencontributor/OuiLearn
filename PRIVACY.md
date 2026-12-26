@@ -42,7 +42,7 @@ These buttons open a pre-filled issue on GitHub in your browser. Its address car
 
 ## Permissions
 
-- Notifications (`POST_NOTIFICATIONS`), on Android 13 and later, are only requested when you turn on reminders. Android's WorkManager schedules reminders on the device, with no push server. You can turn them off, or take the permission back, in your device settings.
+- Notifications (`POST_NOTIFICATIONS`), on Android 13 and later, are only requested when you turn on reminders. Android's WorkManager and an alarm on the device bring the reminders, with no push server. You can turn them off, or take the permission back, in your device settings.
 - Background work: WorkManager, the Android library that runs reminders and daily backups, brings four permissions of its own. Android grants them without asking. `RECEIVE_BOOT_COMPLETED` keeps reminders and backups scheduled after the phone restarts, and `WAKE_LOCK` lets one finish before the phone goes back to sleep. `FOREGROUND_SERVICE` and `ACCESS_NETWORK_STATE` are for long jobs and for jobs that wait for a connection, and OuiLearn has neither. `ACCESS_NETWORK_STATE` only tells an app whether the phone is online. Without the `INTERNET` permission, nothing can be sent or received.
 - `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is a permission the app defines for itself, added by AndroidX so that other apps can't send it its own internal messages.
 

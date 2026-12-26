@@ -11,6 +11,7 @@
 
 package app.ouilearn
 
+import android.app.Activity
 import android.app.Application
 import android.content.Context
 import androidx.work.Configuration as WorkConfiguration
@@ -56,6 +57,10 @@ open class OuiLearnApp : Application(), WorkConfiguration.Provider {
     val openedBackup = OpenedBackup()
 
     val container: AppContainer get() = checkNotNull(opened.value) { "The learner's data isn't open" }
+
+    /** The app's page while it is on screen. A reminder then has nothing to say. */
+    @Volatile
+    var shown: Activity? = null
 
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 

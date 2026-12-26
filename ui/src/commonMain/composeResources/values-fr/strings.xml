@@ -1408,7 +1408,7 @@
     <string name="compress_backups_help">Les sauvegardes sans mot de passe prennent bien moins de place, environ huit fois moins avec un long historique. Les versions antérieures à la 1.1.0 ne peuvent pas les restaurer : désactivez l’option pour obtenir un fichier texte que toutes les versions peuvent ouvrir.</string>
     <string name="auto_backup_folder">Dossier des sauvegardes</string>
     <string name="auto_backup_last">Dernière sauvegarde : %1$s</string>
-    <string name="auto_backup_names">Plusieurs appareils peuvent utiliser le même dossier. Les sauvegardes de celui-ci ont « %1$s » dans leur nom.</string>
+    <string name="auto_backup_names">Plusieurs appareils peuvent utiliser le même dossier. Les sauvegardes de cet appareil ont « %1$s » dans leur nom.</string>
     <string name="auto_backup_never">Aucune sauvegarde automatique pour l’instant</string>
     <string name="auto_backup_now">Sauvegarder maintenant</string>
     <plurals name="auto_backup_late">
@@ -2530,7 +2530,7 @@
     <string name="phrase_ex_in_french">En français</string>
     <string name="phrase_ex_in_french_help">Voyez le sens et choisissez le français</string>
     <string name="phrase_ex_gap">Phrase à trous</string>
-    <string name="phrase_ex_gap_help">Un exemple avec des mots en moins</string>
+    <string name="phrase_ex_gap_help">Un exemple où il manque des mots</string>
     <string name="phrase_ex_function">Le rôle</string>
     <string name="phrase_ex_function_help">Choisissez son rôle dans la phrase : ajouter une idée, donner une cause, opposer… Décoché au départ à partir du B2.</string>
     <string name="phrase_gaps_title">Trous</string>
@@ -2563,7 +2563,7 @@
     <string name="phrase_see_results">Voir le résultat</string>
     <string name="phrase_results_all_right">Tout juste du premier coup.</string>
     <string name="phrase_study_all">Tout ajouter</string>
-    <string name="phrase_practise_missed">Revoir ce que vous avez manqué</string>
+    <string name="phrase_practise_missed">Revoir ce que vous avez raté</string>
     <plurals name="phrase_card_expressions">
         <item quantity="one">%1$d expression</item>
         <item quantity="many">%1$d expressions</item>
@@ -2619,7 +2619,7 @@
     <string name="desktop_study_now">Étudier maintenant</string>
     <string name="desktop_close_window">Fermer la fenêtre</string>
     <string name="desktop_quit">Quitter OuiLearn</string>
-    <string name="desktop_unsaved">Une carte, un texte ou une liste que vous écriviez n’a pas été enregistré. Vous perdrez ce travail si OuiLearn se ferme maintenant.</string>
+    <string name="desktop_unsaved">Vous n’avez pas enregistré la carte, le texte ou la liste que vous étiez en train d’écrire. Ce travail sera perdu si OuiLearn se ferme maintenant.</string>
     <string name="desktop_text_bigger">Agrandir le texte</string>
     <string name="desktop_text_smaller">Réduire le texte</string>
     <string name="desktop_text_default">Taille du texte par défaut</string>

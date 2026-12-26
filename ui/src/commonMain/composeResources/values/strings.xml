@@ -2544,7 +2544,7 @@
     <string name="desktop_study_now">Study now</string>
     <string name="desktop_close_window">Close window</string>
     <string name="desktop_quit">Quit OuiLearn</string>
-    <string name="desktop_unsaved">A card, a text, or a list you were writing has not been saved. It is lost if OuiLearn closes now.</string>
+    <string name="desktop_unsaved">A card, a text, or a list you were writing has not been saved. It will be lost if OuiLearn closes now.</string>
     <string name="desktop_text_bigger">Bigger text</string>
     <string name="desktop_text_smaller">Smaller text</string>
     <string name="desktop_text_default">Default text size</string>

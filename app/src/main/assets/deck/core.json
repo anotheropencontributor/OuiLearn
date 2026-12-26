@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 44,
+ "version": 45,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -69,7 +69,7 @@
      "note": "J'ai presque raté mon train."
     }
    ],
-   "notes": "Almost always used in the passé composé. Describes something that nearly happened but didn't.",
+   "notes": "Almost always used in the passé composé (past, a finished action). Describes something that nearly happened but didn't.",
    "tags": [
     "time and stages"
    ]
@@ -204,7 +204,7 @@
      "register": "familier"
     }
    ],
-   "notes": "Que goes right before what it limits. When a clause follows, its verb is often in the subjunctive: il n'y a que lui qui puisse m'aider.",
+   "notes": "Que goes right before what it limits. When a clause follows, its verb is often in the subjonctif (subjunctive): il n'y a que lui qui puisse m'aider.",
    "tags": [
     "no and only"
    ]
@@ -463,7 +463,7 @@
      "register": "familier"
     }
    ],
-   "notes": "Classic trap: it means « you know », not « you don't know ». A common slip is « vous n'êtes pas sans ignorer », which literally says the opposite.",
+   "notes": "Classic trap: it means 'you know', not 'you don't know'. A common slip is « vous n'êtes pas sans ignorer », which literally says the opposite.",
    "tags": [
     "opinion and doubt"
    ]
@@ -574,7 +574,7 @@
    "uses": [
     "concede"
    ],
-   "notes": "Si goes before an adjective or an adverb. The subjunctive follows. Also without que: si intelligent soit-il. In everyday French: il a beau être intelligent.",
+   "notes": "Si goes before an adjective or an adverb. The subjonctif (subjunctive) follows. Also without que: si intelligent soit-il. In everyday French: il a beau être intelligent.",
    "tags": [
     "if and although"
    ]
@@ -746,7 +746,7 @@
      "term": "être fâché contre qqn"
     }
    ],
-   "notes": "S'en vouloir = to blame oneself. Imperative: Ne m'en veux pas / ne m'en voulez pas.",
+   "notes": "S'en vouloir = to blame oneself. Impératif (orders and advice): ne m'en veux pas / ne m'en voulez pas.",
    "uses": [
     "annoyance",
     "apologise"
@@ -1015,7 +1015,7 @@
    "uses": [
     "alternative"
    ],
-   "notes": "Soit is the subjunctive of être, and que ce soit doesn't change before a plural in everyday French. With another verb: que tu viennes ou non.",
+   "notes": "Soit is the subjonctif (subjunctive) of être, and que ce soit doesn't change before a plural in everyday French. With another verb: que tu viennes ou non.",
    "tags": [
     "if and although"
    ]
@@ -1143,7 +1143,7 @@
    "uses": [
     "thank"
    ],
-   "notes": "With an infinitive, it's something you really want to do. With a person or a thing, it's something you care about, and y or à + pronoun stands for it: j'y tiens, je tiens à toi. For someone else's action: tenir à ce que + subjonctif.",
+   "notes": "With an infinitive, it's something you really want to do. With a person or a thing, it's something you care about, and y or à + pronoun stands for it: j'y tiens, je tiens à toi. For someone else's action: tenir à ce que + subjonctif (subjunctive).",
    "tags": [
     "wanting and feeling",
     "trying and habits"
@@ -1330,7 +1330,7 @@
     },
     {
      "term": "réaliser",
-     "note": "Réaliser in the sense of « to realise » is common but considered an anglicism by some."
+     "note": "Réaliser in the sense of 'to realise' is common but considered an anglicism by some."
     }
    ],
    "notes": "The past participle rendu does not agree: elle s'est rendu compte.",
@@ -5226,7 +5226,7 @@
      "region": "fr"
     }
    ],
-   "notes": "Québec, Belgium and Switzerland: déjeuner (morning), dîner (noon), souper (evening). France: petit-déjeuner, déjeuner, dîner."
+   "notes": "Québec, Belgium, and Switzerland: déjeuner (morning), dîner (noon), souper (evening). France: petit-déjeuner, déjeuner, dîner."
   },
   {
    "id": "breakfast",
@@ -6226,7 +6226,7 @@
      "en": "She's my best friend."
     }
    ],
-   "notes": "The comparative of « bon »: « meilleur », not « plus bon » (« ce n'est plus bon » means it's no longer good). With « le », « la » or « les » before it, it means the best. To say how something is done, use the adverb « mieux »: « elle chante mieux »."
+   "notes": "The comparative of « bon »: « meilleur », not « plus bon » (« ce n'est plus bon » means it's no longer good). With « le », « la », or « les » before it, it means the best. To say how something is done, use the adverb « mieux »: « elle chante mieux »."
   },
   {
    "id": "info-news",
@@ -6316,7 +6316,7 @@
      "en": "To walk round the block."
     }
    ],
-   "notes": "Not « la pâte » (dough, pastry) or « les pâtes » (pasta). In Québec, « un pâté » is also a savoury pie: « un pâté à la viande » (a meat pie), « le pâté chinois » (minced beef, corn and mashed potato)."
+   "notes": "Not « la pâte » (dough, pastry) or « les pâtes » (pasta). In Québec, « un pâté » is also a savoury pie: « un pâté à la viande » (a meat pie), « le pâté chinois » (minced beef, corn, and mashed potato)."
   },
   {
    "id": "bete-stupid",
@@ -7435,7 +7435,7 @@
    "tags": [
     "faux ami"
    ],
-   "notes": "Faux ami: it doesn't mean 'actually' (en fait, en réalité).",
+   "notes": "False friend: it doesn't mean 'actually' (en fait, en réalité).",
    "pos": "adverbe",
    "synonyms": [
     {
@@ -7467,7 +7467,7 @@
    "tags": [
     "faux ami"
    ],
-   "notes": "Faux ami: it doesn't mean 'eventually' (finalement, à terme).",
+   "notes": "False friend: it doesn't mean 'eventually' (finalement, à terme).",
    "pos": "adverbe",
    "synonyms": [
     {
@@ -7496,7 +7496,7 @@
    "tags": [
     "faux ami"
    ],
-   "notes": "Faux ami: 'sensible' in English is raisonnable or sensé.",
+   "notes": "False friend: 'sensible' in English is raisonnable or sensé.",
    "pos": "adjectif",
    "antonyms": [
     {
@@ -7522,7 +7522,7 @@
    "tags": [
     "faux ami"
    ],
-   "notes": "Faux ami: 'to assist' is aider.",
+   "notes": "False friend: 'to assist' is aider.",
    "pos": "verbe"
   },
   {
@@ -7543,7 +7543,7 @@
    "tags": [
     "faux ami"
    ],
-   "notes": "Faux ami: 'to pretend' is faire semblant.",
+   "notes": "False friend: 'to pretend' is faire semblant.",
    "pos": "verbe",
    "synonyms": [
     {
@@ -7572,7 +7572,7 @@
    "tags": [
     "faux ami"
    ],
-   "notes": "Faux ami: 'location' is un emplacement or un lieu.",
+   "notes": "False friend: 'location' is un emplacement or un lieu.",
    "pos": "nom",
    "gender": "f"
   },
@@ -7593,7 +7593,7 @@
    "tags": [
     "faux ami"
    ],
-   "notes": "Faux ami: 'to deceive' is tromper.",
+   "notes": "False friend: 'to deceive' is tromper.",
    "pos": "verbe"
   },
   {
@@ -7613,7 +7613,7 @@
    "tags": [
     "faux ami"
    ],
-   "notes": "Faux ami: 'library' is une bibliothèque.",
+   "notes": "False friend: 'library' is une bibliothèque.",
    "pos": "nom",
    "gender": "f"
   },
@@ -7635,7 +7635,7 @@
    "tags": [
     "faux ami"
    ],
-   "notes": "Faux ami: it has nothing to do with renting.",
+   "notes": "False friend: it has nothing to do with renting.",
    "pos": "adjectif"
   },
   {
@@ -7656,7 +7656,7 @@
    "tags": [
     "faux ami"
    ],
-   "notes": "Faux ami: in modern French it is positive, not 'intimidating'.",
+   "notes": "False friend: in modern French it is positive, not 'intimidating'.",
    "pos": "adjectif",
    "synonyms": [
     {
@@ -7698,7 +7698,7 @@
    "tags": [
     "faux ami"
    ],
-   "notes": "Faux ami: 'to support' a team is soutenir or encourager (but un supporter is a fan).",
+   "notes": "False friend: 'to support' a person or a cause is soutenir. With a team, supporter is accepted, and un supporter is a fan.",
    "pos": "verbe",
    "synonyms": [
     {
@@ -8380,7 +8380,7 @@
      "term": "je crois que"
     }
    ],
-   "notes": "Followed by the indicative when affirmative; « il ne me semble pas que » takes the subjunctive.",
+   "notes": "Followed by the indicatif (the usual form) when affirmative; « il ne me semble pas que » takes the subjonctif (subjunctive).",
    "uses": [
     "hesitate",
     "opinion"
@@ -9002,7 +9002,7 @@
    "uses": [
     "advise"
    ],
-   "notes": "The conditionnel of devoir makes it advice; tu dois is an order. For the past: tu aurais dû, you should have.",
+   "notes": "The conditionnel (would do) of devoir makes it advice; tu dois is an order. For the past: tu aurais dû, you should have.",
    "tags": [
     "must and should"
    ]
@@ -9037,7 +9037,7 @@
    "uses": [
     "advise"
    ],
-   "notes": "The conditionnel follows, since it's something you'd do in their shoes. To name the person: à la place de Paul, je…",
+   "notes": "The conditionnel (would do) follows, since it's something you'd do in their shoes. To name the person: à la place de Paul, je…",
    "tags": [
     "must and should",
     "if and although"
@@ -11956,7 +11956,7 @@
      "region": "qc"
     }
    ],
-   "notes": "In Québec it can also be a warm \"of course!\": « Ben voyons, ça me fait plaisir ! » In France it is usually ironic: \"yeah, right!\"",
+   "notes": "In Québec it can also be a warm 'of course!': « Ben voyons, ça me fait plaisir ! » In France it is usually ironic: 'yeah, right!'",
    "tags": [
     "reactions"
    ],
@@ -14363,7 +14363,7 @@
      "en": "We waited two hours for nothing."
     }
    ],
-   "notes": "Familiar. En vain says the same in neutral or formal French.",
+   "notes": "Casual. En vain says the same in neutral or formal French.",
    "tags": [
     "food idioms",
     "adverb phrases"
@@ -14448,7 +14448,7 @@
      "en": "It was a joke, and he fell for it."
     }
    ],
-   "notes": "Falling for a trick or a trap. Se faire avoir is broader: being cheated, fooled or caught out.",
+   "notes": "Falling for a trick or a trap. Se faire avoir is broader: being cheated, fooled, or caught out.",
    "tags": [
     "object idioms",
     "talking and lies"
@@ -15539,7 +15539,7 @@
    "examples": [
     {
      "fr": "Elle chante, danse et écrit : elle a plus d'une corde à son arc.",
-     "en": "She sings, dances and writes: she has more than one string to her bow."
+     "en": "She sings, dances, and writes: she has more than one string to her bow."
     }
    ],
    "tags": [
@@ -16100,7 +16100,7 @@
      "register": "soutenu"
     }
    ],
-   "notes": "Everyday speech. En plus de + noun means « in addition to »: en plus de son travail.",
+   "notes": "Everyday speech. En plus de + noun means 'in addition to': en plus de son travail.",
    "uses": [
     "add"
    ]
@@ -16380,7 +16380,7 @@
      "term": "si jamais"
     }
    ],
-   "notes": "Followed by the conditional, not the indicative. Alone, « au cas où » means « just in case ».",
+   "notes": "Followed by the conditionnel (would do), not the indicatif (the usual form). Alone, « au cas où » means 'just in case'.",
    "uses": [
     "condition"
    ]
@@ -16458,7 +16458,7 @@
      "en": "He spoke slowly, so everyone understood."
     }
    ],
-   "notes": "With the indicative it gives a result; with the subjunctive it gives an aim: parle fort de sorte qu'on t'entende.",
+   "notes": "With the indicatif (the usual form) it gives a result; with the subjonctif (subjunctive) it gives an aim: parle fort de sorte qu'on t'entende.",
    "uses": [
     "consequence",
     "purpose"
@@ -17401,7 +17401,7 @@
      "en": "It's going to rain."
     }
    ],
-   "notes": "The near future (futur proche): aller in the present, then the infinitive.",
+   "notes": "The futur proche (near future): aller in the présent (present tense), then the infinitive.",
    "uses": [
     "promise"
    ],
@@ -17434,7 +17434,7 @@
      "term": "devoir + infinitif"
     }
    ],
-   "notes": "Il faut + infinitif is general (il faut manger); il faut que names who must. The negative, il ne faut pas que, is « mustn't ».",
+   "notes": "Il faut + infinitif is general (il faut manger); il faut que names who must. The negative, il ne faut pas que, is 'mustn't'.",
    "uses": [
     "advise"
    ],
@@ -17500,7 +17500,7 @@
      "term": "il n'y a qu'à + infinitif"
     }
    ],
-   "notes": "De also takes a noun. Il suffit que + subjonctif names the person: il suffit que tu signes ici.",
+   "notes": "De also takes a noun. Il suffit que + subjonctif (subjunctive) names the person: il suffit que tu signes ici.",
    "uses": [
     "advise"
    ],
@@ -17531,7 +17531,7 @@
    "uses": [
     "advise"
    ],
-   "notes": "De + infinitif when it's clear who; que + subjonctif to name someone. Il est grand temps is stronger: it's high time.",
+   "notes": "De + infinitif when it's clear who; que + subjonctif (subjunctive) to name someone. Il est grand temps is stronger: it's high time.",
    "tags": [
     "must and should",
     "time and stages"
@@ -17602,7 +17602,7 @@
    "uses": [
     "hesitate"
    ],
-   "notes": "The subjunctive follows, while peut-être que takes the indicative. It is a little more careful than peut-être. Il se peut bien que makes it more likely.",
+   "notes": "The subjonctif (subjunctive) follows, while peut-être que takes the indicatif (the usual form). It is a little more careful than peut-être. Il se peut bien que makes it more likely.",
    "tags": [
     "opinion and doubt"
    ]
@@ -17639,7 +17639,7 @@
    "uses": [
     "topic"
    ],
-   "notes": "You heard it; you don't say it's true. The indicative follows. Il semble que is how things look, and il me semble que is what you think.",
+   "notes": "You heard it; you don't say it's true. The indicatif (the usual form) follows. Il semble que is how things look, and il me semble que is what you think.",
    "tags": [
     "opinion and doubt"
    ]
@@ -17676,7 +17676,7 @@
    "uses": [
     "reassure"
    ],
-   "notes": "To name someone else: ce n'est pas la peine que + subjonctif. Alone, ce n'est pas la peine politely turns down an offer.",
+   "notes": "To name someone else: ce n'est pas la peine que + subjonctif (subjunctive). Alone, ce n'est pas la peine politely turns down an offer.",
    "tags": [
     "must and should",
     "no and only"
@@ -17701,7 +17701,7 @@
      "en": "If you came, we'd be happy."
     }
    ],
-   "notes": "Never the conditional right after the si of a condition. For the past: si + plus-que-parfait, conditionnel passé (si j'avais su, je serais venu).",
+   "notes": "Never the conditionnel (would do) right after the si of a condition. For the past: si + plus-que-parfait (had done), then the conditionnel passé (would have done): si j'avais su, je serais venu.",
    "uses": [
     "condition"
    ],
@@ -17760,7 +17760,7 @@
      "en": "Think before you answer."
     }
    ],
-   "notes": "With two different subjects, use avant que + subjonctif: avant que tu partes.",
+   "notes": "With two different subjects, use avant que + subjonctif (subjunctive): avant que tu partes.",
    "uses": [
     "sequence"
    ],
@@ -17920,7 +17920,7 @@
      "en": "We started by visiting the museum."
     }
    ],
-   "notes": "Commencer à + infinitif means « to start to do »: il commence à pleuvoir.",
+   "notes": "Commencer à + infinitif means 'to start to do': il commence à pleuvoir.",
    "uses": [
     "sequence"
    ],
@@ -18026,7 +18026,7 @@
    "uses": [
     "feelings"
    ],
-   "notes": "Avoir peur que + (ne) subjonctif for another person: j'ai peur qu'il (ne) soit en retard.",
+   "notes": "Avoir peur que + (ne) subjonctif (subjunctive) for another person: j'ai peur qu'il (ne) soit en retard.",
    "tags": [
     "wanting and feeling",
     "everyday basics"
@@ -18057,7 +18057,7 @@
      "term": "être habitué à"
     }
    ],
-   "notes": "In the past, j'avais l'habitude de is « I used to ». The imparfait alone often says the same: je me levais tôt.",
+   "notes": "In the past, j'avais l'habitude de is 'I used to'. The imparfait (past, a scene or a habit) alone often says the same: je me levais tôt.",
    "tags": [
     "trying and habits"
    ]
@@ -18152,7 +18152,7 @@
      "term": "devoir + infinitif"
     }
    ],
-   "notes": "Ne pas avoir à + infinitif is « not to have to »: tu n'as pas à t'excuser. N'avoir qu'à is « all you have to do is ».",
+   "notes": "Ne pas avoir à + infinitif is 'not to have to': tu n'as pas à t'excuser. N'avoir qu'à is 'all you have to do is'.",
    "tags": [
     "must and should"
    ]
@@ -18204,7 +18204,7 @@
      "en": "You'll pass, as long as you work."
     }
    ],
-   "notes": "Same subject in both parts; otherwise à condition que + subjonctif.",
+   "notes": "Same subject in both parts; otherwise à condition que + subjonctif (subjunctive).",
    "uses": [
     "condition"
    ]
@@ -18253,7 +18253,7 @@
      "en": "Rain is expected."
     }
    ],
-   "notes": "Before a clause: s'attendre à ce que + subjonctif.",
+   "notes": "Before a clause: s'attendre à ce que + subjonctif (subjunctive).",
    "uses": [
     "surprise"
    ],
@@ -18285,7 +18285,7 @@
    "uses": [
     "hesitate"
    ],
-   "notes": "Si can be followed by a future or a conditionnel here, unlike the si of a condition. Other question words work too: je me demande pourquoi.",
+   "notes": "Si can be followed by a futur simple (will do) or a conditionnel (would do) here, unlike the si of a condition. Other question words work too: je me demande pourquoi.",
    "tags": [
     "opinion and doubt",
     "stress and questions"
@@ -18368,7 +18368,7 @@
      "en": "The less you eat, the hungrier you get."
     }
    ],
-   "notes": "Mix plus and moins freely; no article, unlike English « the ».",
+   "notes": "Mix plus and moins freely; no article, unlike English 'the'.",
    "uses": [
     "consequence"
    ],
@@ -18482,7 +18482,7 @@
    "uses": [
     "consequence"
    ],
-   "notes": "Tellement goes before an adjective or an adverb, and tellement de before a noun. The result is in the indicative. Without que, it's just « so »: c'est tellement beau !",
+   "notes": "Tellement goes before an adjective or an adverb, and tellement de before a noun. The result is in the indicatif (the usual form). Without que, it's just « so »: c'est tellement beau !",
    "tags": [
     "cause and result"
    ]
@@ -18509,7 +18509,7 @@
    "uses": [
     "consequence"
    ],
-   "notes": "With another person or thing: trop… pour que + subjonctif. Before a noun, trop de: trop de travail pour sortir.",
+   "notes": "With another person or thing: trop… pour que + subjonctif (subjunctive). Before a noun, trop de: trop de travail pour sortir.",
    "tags": [
     "cause and result"
    ]
@@ -18897,7 +18897,7 @@
      "en": "I take the bus every day."
     }
    ],
-   "notes": "Tous les matins, tous les soirs and toutes les semaines work the same way.",
+   "notes": "Tous les matins, tous les soirs, and toutes les semaines work the same way.",
    "tags": [
     "time phrases"
    ]
@@ -18994,7 +18994,7 @@
      "en": "Let's walk, it's ten minutes away."
     }
    ],
-   "notes": "French says à pied and à vélo, but en voiture, en bus and en train.",
+   "notes": "French says à pied and à vélo, but en voiture, en bus, and en train.",
    "tags": [
     "body idioms",
     "daily life",
@@ -19038,7 +19038,7 @@
      "en": "Don't give your address to just anyone."
     }
    ],
-   "notes": "N'importe quoi, n'importe où and n'importe quand work the same way. C'est n'importe quoi ! means that's nonsense!",
+   "notes": "N'importe quoi, n'importe où, and n'importe quand work the same way. C'est n'importe quoi ! means that's nonsense!",
    "tags": [
     "everyday idioms"
    ]
@@ -20305,7 +20305,7 @@
      "en": "Hi! Long time no see!"
     }
    ],
-   "notes": "With que and the present: ça fait longtemps que j'habite ici (I've lived here for a long time).",
+   "notes": "With que and the présent (present tense): ça fait longtemps que j'habite ici (I've lived here for a long time).",
    "tags": [
     "greetings",
     "time phrases"
@@ -20962,7 +20962,7 @@
      "en": "The match will be cancelled if it rains."
     }
    ],
-   "notes": "The noun has no article. For a whole clause, use au cas où + conditionnel.",
+   "notes": "The noun has no article. For a whole clause, use au cas où + conditionnel (would do).",
    "uses": [
     "condition"
    ]
@@ -20992,7 +20992,7 @@
      "term": "au cas où + conditionnel"
     }
    ],
-   "notes": "The verb after it is in the conditional, unlike after si.",
+   "notes": "The verb after it is in the conditionnel (would do), unlike after si.",
    "uses": [
     "condition"
    ]
@@ -21227,7 +21227,7 @@
      "en": "I read a magazine while waiting for the train."
     }
    ],
-   "notes": "En attendant que + subjonctif means until: en attendant qu'il arrive.",
+   "notes": "En attendant que + subjonctif (subjunctive) means until: en attendant qu'il arrive.",
    "uses": [
     "sequence"
    ]
@@ -21442,7 +21442,7 @@
      "en": "Try not to talk about politics with him."
     }
    ],
-   "notes": "To avoid doing: de and an infinitive. Before a noun, no de: éviter les embouteillages. For someone else: éviter que + subjonctif.",
+   "notes": "To avoid doing: de and an infinitive. Before a noun, no de: éviter les embouteillages. For someone else: éviter que + subjonctif (subjunctive).",
    "tags": [
     "trying and habits"
    ]
@@ -21497,7 +21497,7 @@
      "term": "se presser de + infinitif"
     }
    ],
-   "notes": "French uses de and an infinitive where English says « hurry and ». The past takes être: je me suis dépêché.",
+   "notes": "French uses de and an infinitive where English says 'hurry and'. The past takes être: je me suis dépêché.",
    "tags": [
     "trying and habits"
    ]
@@ -21601,7 +21601,7 @@
      "en": "Wherever you look, there are roadworks."
     }
    ],
-   "notes": "Like quoi que and qui que, it takes the subjunctive.",
+   "notes": "Like quoi que and qui que, it takes the subjonctif (subjunctive).",
    "tags": [
     "if and although"
    ]
@@ -21709,7 +21709,7 @@
      "en": "It's a pity it's raining today."
     }
    ],
-   "notes": "With que, the subjunctive follows: c'est dommage que tu partes.",
+   "notes": "With que, the subjonctif (subjunctive) follows: c'est dommage que tu partes.",
    "uses": [
     "sympathy"
    ],
@@ -22145,7 +22145,7 @@
      "register": "soutenu"
     }
    ],
-   "notes": "Both « coûte » are subjunctives, in an old construction with no « que » in front of the verb: let it cost what it may.",
+   "notes": "Both « coûte » are in the subjonctif (subjunctive), in an old construction with no « que » in front of the verb: let it cost what it may.",
    "tags": [
     "effort and trouble",
     "adverb phrases"
@@ -22176,7 +22176,7 @@
      "register": "familier"
     }
    ],
-   "notes": "« Vaille » is the subjunctive of « valoir », in an old construction with no « que » in front of the verb: let it be worth what it may.",
+   "notes": "« Vaille » is the subjonctif (subjunctive) of « valoir », in an old construction with no « que » in front of the verb: let it be worth what it may.",
    "tags": [
     "effort and trouble",
     "adverb phrases",
@@ -22387,7 +22387,7 @@
      "en": "She had golden hair."
     }
    ],
-   "notes": "Spelled like « or » (now, yet), the linking word that starts a clause. « En or » is made of gold; « d'or » is golden."
+   "notes": "Spelt like « or » (now, yet), the linking word that starts a clause. « En or » is made of gold; « d'or » is golden."
   },
   {
    "id": "faque",
@@ -24827,7 +24827,7 @@
      "card": "c-est-dommage"
     }
    ],
-   "notes": "With que, the subjunctive follows: c'est de valeur qu'il pleuve.",
+   "notes": "With que, the subjonctif (subjunctive) follows: c'est de valeur qu'il pleuve.",
    "region": "qc",
    "uses": [
     "sympathy"
@@ -27858,7 +27858,7 @@
      "term": "on doit + infinitif"
     }
    ],
-   "notes": "Il never changes: it stands for no one. Il ne faut pas means « mustn't », not « don't have to », which is on n'est pas obligé de. To say who has to, use il faut que + subjonctif: il faut que tu réserves.",
+   "notes": "Il never changes: it stands for no one. Il ne faut pas means 'mustn't', not 'don't have to', which is on n'est pas obligé de. To say who has to, use il faut que + subjonctif (subjunctive): il faut que tu réserves.",
    "uses": [
     "advise"
    ],
@@ -28044,7 +28044,7 @@
      "term": "penser à + infinitif"
     }
    ],
-   "notes": "Oublier de is about something you didn't do. Oublier que + indicatif is about a fact: j'ai oublié que tu venais, I forgot you were coming.",
+   "notes": "Oublier de is about something you didn't do. Oublier que + indicatif (the usual form) is about a fact: j'ai oublié que tu venais, I forgot you were coming.",
    "tags": [
     "trying and habits"
    ]
@@ -28242,7 +28242,7 @@
      "register": "soutenu"
     }
    ],
-   "notes": "The verb stays in the present for something that is still going on: que j'habite, not « que j'ai habité ». For something that hasn't happened, the passé composé with ne… pas is fine: que je ne l'ai pas vu. It says the same as depuis: j'habite ici depuis deux ans.",
+   "notes": "The verb stays in the présent (present tense) for something that is still going on: que j'habite, not « que j'ai habité ». For something that hasn't happened, the passé composé (past) with ne… pas is fine: que je ne l'ai pas vu. It says the same as depuis: j'habite ici depuis deux ans.",
    "tags": [
     "time and stages"
    ]
@@ -28298,7 +28298,7 @@
      "register": "soutenu"
     }
    ],
-   "notes": "English often says only « to »; French needs pour to give a purpose. After aller and venir, leave it out: je vais acheter du pain. In the negative: pour ne pas être en retard. With two different people, use pour que + subjonctif.",
+   "notes": "English often says only 'to'; French needs pour to give a purpose. After aller and venir, leave it out: je vais acheter du pain. In the negative: pour ne pas être en retard. With two different people, use pour que + subjonctif (subjunctive).",
    "uses": [
     "purpose"
    ],
@@ -28325,7 +28325,7 @@
      "en": "You can go without booking."
     }
    ],
-   "notes": "The infinitive stands where English has -ing. With two different people, use sans que + subjonctif.",
+   "notes": "The infinitive stands where English has -ing. With two different people, use sans que + subjonctif (subjunctive).",
    "tags": [
     "no and only"
    ]
@@ -28376,7 +28376,7 @@
      "en": "It might rain tonight."
     }
    ],
-   "notes": "Usually for something unwelcome. For good news, say il y a des chances que + subjonctif or il va peut-être…",
+   "notes": "Usually for something unwelcome. For good news, say il y a des chances que + subjonctif (subjunctive) or il va peut-être…",
    "tags": [
     "opinion and doubt"
    ]
@@ -28406,7 +28406,7 @@
      "term": "permettre (à qqn) de + infinitif"
     }
    ],
-   "notes": "The person is a direct object: ça l'empêche de travailler. Empêcher que takes the subjunctive.",
+   "notes": "The person is a direct object: ça l'empêche de travailler. Empêcher que takes the subjonctif (subjunctive).",
    "tags": [
     "making things happen"
    ]
@@ -28494,7 +28494,7 @@
      "en": "I get the feeling he's avoiding us."
     }
    ],
-   "notes": "De + infinitif when the same person does both. After que, the indicative when it is affirmative: j'ai l'impression qu'il est malade.",
+   "notes": "De + infinitif when the same person does both. After que, the indicatif (the usual form) when it is affirmative: j'ai l'impression qu'il est malade.",
    "uses": [
     "opinion",
     "hesitate"
@@ -28561,7 +28561,7 @@
      "term": "être heureux de + infinitif / que + subjonctif"
     }
    ],
-   "notes": "De + infinitif for the same person, que + subjonctif for another. Many feelings work the same way: être triste, surpris, déçu, désolé, fier.",
+   "notes": "De + infinitif for the same person, que + subjonctif (subjunctive) for another. Many feelings work the same way: être triste, surpris, déçu, désolé, fier.",
    "uses": [
     "feelings"
    ],
@@ -28624,7 +28624,7 @@
      "term": "devoir + infinitif"
     }
    ],
-   "notes": "In the negative it means « don't have to »: tu n'es pas obligé de venir, you can come if you like. Il ne faut pas means « mustn't ».",
+   "notes": "In the negative it means 'don't have to': tu n'es pas obligé de venir, you can come if you like. Il ne faut pas means 'mustn't'.",
    "tags": [
     "must and should"
    ]
@@ -28705,7 +28705,7 @@
      "en": "Do you want me to come with you?"
     }
    ],
-   "notes": "Two different people. For the same person, use the infinitive: je veux partir. Never « je veux toi à venir ». Aimer que, préférer que, and souhaiter que also take the subjunctive.",
+   "notes": "Two different people. For the same person, use the infinitive: je veux partir. Never « je veux toi à venir ». Aimer que, préférer que, and souhaiter que also take the subjonctif (subjunctive).",
    "tags": [
     "wanting and feeling"
    ]
@@ -28842,7 +28842,7 @@
      "en": "If only you were here!"
     }
    ],
-   "notes": "The imparfait for the present, the plus-que-parfait for the past: si seulement j'avais su !, if only I'd known!",
+   "notes": "The imparfait (past, as in 'if I had') for the present, the plus-que-parfait (had done) for the past: si seulement j'avais su !, if only I'd known!",
    "uses": [
     "feelings"
    ],
@@ -28870,7 +28870,7 @@
      "en": "What if we ate outside?"
     }
    ],
-   "notes": "A suggestion, in the imparfait, usually with on. With the present it is a worry: et s'il ne vient pas ?, what if he doesn't come?",
+   "notes": "A suggestion, in the imparfait (past, as in 'if I had'), usually with on. With the présent (present tense) it is a worry: et s'il ne vient pas ?, what if he doesn't come?",
    "tags": [
     "if and although"
    ],
@@ -28964,7 +28964,7 @@
      "register": "familier"
     }
    ],
-   "notes": "The pronoun says who: il t'arrive de, il lui arrive de. Il arrive que + subjonctif is for other people and things: il arrive que le train soit en retard.",
+   "notes": "The pronoun says who: il t'arrive de, il lui arrive de. Il arrive que + subjonctif (subjunctive) is for other people and things: il arrive que le train soit en retard.",
    "tags": [
     "trying and habits"
    ]
@@ -28988,7 +28988,7 @@
      "en": "The heat makes him ill."
     }
    ],
-   "notes": "Before an adjective, « to make » is rendre, not faire. Before a verb it is faire: ça me fait rire.",
+   "notes": "Before an adjective, 'to make' is rendre, not faire. Before a verb it is faire: ça me fait rire.",
    "uses": [
     "feelings"
    ],
@@ -29107,7 +29107,7 @@
    "uses": [
     "opinion"
    ],
-   "notes": "Il est normal que, dommage que, and possible que also take the subjunctive. Il est clair que, sûr que, and vrai que state a fact and take the indicative.",
+   "notes": "Il est normal que, dommage que, and possible que also take the subjonctif (subjunctive). Il est clair que, sûr que, and vrai que state a fact and take the indicatif (the usual form).",
    "tags": [
     "must and should"
    ]
@@ -29227,7 +29227,7 @@
      "term": "penser que"
     }
    ],
-   "notes": "For an opinion from your own experience. With an adjective, leave out que: je trouve ce film trop long. Je ne trouve pas que usually takes the subjunctive.",
+   "notes": "For an opinion from your own experience. With an adjective, leave out que: je trouve ce film trop long. Je ne trouve pas que usually takes the subjonctif (subjunctive).",
    "uses": [
     "opinion"
    ],
@@ -29254,7 +29254,7 @@
      "en": "We hope the weather will be nice tomorrow."
     }
    ],
-   "notes": "The indicative, often a future, unlike souhaiter que + subjonctif. For the same person, espérer + infinitif: j'espère réussir.",
+   "notes": "The indicatif (the usual form), often a future, unlike souhaiter que + subjonctif (subjunctive). For the same person, espérer + infinitif: j'espère réussir.",
    "uses": [
     "feelings"
    ],
@@ -29287,7 +29287,7 @@
      "term": "préférer + infinitif"
     }
    ],
-   "notes": "Common in speech in the conditionnel: j'aimerais mieux y aller demain. Aimer mieux que takes the subjunctive.",
+   "notes": "Common in speech in the conditionnel (would do): j'aimerais mieux y aller demain. Aimer mieux que takes the subjonctif (subjunctive).",
    "tags": [
     "wanting and feeling"
    ]
@@ -29401,7 +29401,7 @@
    "uses": [
     "promise"
    ],
-   "notes": "For something someone else will do, promettre que + indicatif: je te promets qu'il viendra.",
+   "notes": "For something someone else will do, promettre que + indicatif (the usual form): je te promets qu'il viendra.",
    "tags": [
     "wanting and feeling"
    ]
@@ -29426,7 +29426,7 @@
      "en": "Pretend I'm not here."
     }
    ],
-   "notes": "The imparfait, even for the present, and the plus-que-parfait for something earlier: comme si rien ne s'était passé. Never the conditional.",
+   "notes": "The imparfait (past, as in 'if I had'), even for the present, and the plus-que-parfait (had done) for something earlier: comme si rien ne s'était passé. Never the conditionnel (would do).",
    "tags": [
     "comparing"
    ]
@@ -29720,7 +29720,7 @@
      "register": "soutenu"
     }
    ],
-   "notes": "Vite fait alone, in speech, is « quickly »: un café vite fait.",
+   "notes": "Vite fait alone, in speech, is 'quickly': un café vite fait.",
    "tags": [
     "time and stages"
    ]
@@ -29745,7 +29745,7 @@
      "en": "We're nowhere near finished."
     }
    ],
-   "notes": "Loin de is also literal: la gare est loin d'ici. Loin de là ! answers « far from it! ».",
+   "notes": "Loin de is also literal: la gare est loin d'ici. Loin de là ! answers 'far from it!'.",
    "tags": [
     "no and only"
    ]
@@ -29803,7 +29803,7 @@
    "uses": [
     "purpose"
    ],
-   "notes": "Que + subjonctif for another person or thing, de + infinitif for the same person.",
+   "notes": "Que + subjonctif (subjunctive) for another person or thing, de + infinitif for the same person.",
    "tags": [
     "making things happen"
    ]
@@ -29917,7 +29917,7 @@
      "en": "The fact that he's young changes nothing."
     }
    ],
-   "notes": "It turns a clause into a subject. After le fait que, the subjunctive is usual, and the indicative is also right when the fact is certain. Du fait que, because, takes the indicative.",
+   "notes": "It turns a clause into a subject. After le fait que, the subjonctif (subjunctive) is usual, and the indicatif (the usual form) is also right when the fact is certain. Du fait que, because, takes the indicatif.",
    "tags": [
     "stress and questions"
    ]
@@ -29973,7 +29973,7 @@
      "register": "familier"
     }
    ],
-   "notes": "More surprised than pourquoi. In speech, comment ça se fait que is often followed by the indicative.",
+   "notes": "More surprised than pourquoi. In speech, comment ça se fait que is often followed by the indicatif (the usual form).",
    "uses": [
     "surprise"
    ],
@@ -30165,7 +30165,7 @@
      "en": "By the time I got there, it was all over."
     }
    ],
-   "notes": "De + infinitif for the same person, que + subjonctif for another. Avoir le temps de is to have time to.",
+   "notes": "De + infinitif for the same person, que + subjonctif (subjunctive) for another. Avoir le temps de is to have time to.",
    "uses": [
     "sequence"
    ],
@@ -30369,7 +30369,7 @@
      "en": "It's not that he's unkind, he's shy."
     }
    ],
-   "notes": "It turns down a reason before giving the real one, which takes the indicative: c'est que je n'ai pas le temps.",
+   "notes": "It turns down a reason before giving the real one, which takes the indicatif (the usual form): c'est que je n'ai pas le temps.",
    "uses": [
     "contrast"
    ],
@@ -30532,7 +30532,7 @@
      "en": "There's no way to shut him up."
     }
    ],
-   "notes": "Pas moyen ! on its own is « no way! ». Trouver le moyen de is to manage to, often said with irony.",
+   "notes": "Pas moyen ! on its own is 'no way!'. Trouver le moyen de is to manage to, often said with irony.",
    "tags": [
     "can and may"
    ]
@@ -30824,7 +30824,7 @@
    "uses": [
     "advise"
    ],
-   "notes": "The formal way to give advice or an instruction without saying who gives it. Il convient que takes the subjunctive.",
+   "notes": "The formal way to give advice or an instruction without saying who gives it. Il convient que takes the subjonctif (subjunctive).",
    "tags": [
     "must and should"
    ]
@@ -31386,7 +31386,7 @@
      "term": "on ne peut plus + adjectif"
     }
    ],
-   "notes": "The adjective is usually written in the plural, since it means « among the most ». It agrees in gender with the noun: une réponse des plus claires. After ce or cela, it stays masculine singular: c'est des plus simple.",
+   "notes": "The adjective is usually written in the plural, since it means 'among the most'. It agrees in gender with the noun: une réponse des plus claires. After ce or cela, it stays masculine singular: c'est des plus simple.",
    "tags": [
     "comparing"
    ]
@@ -31410,7 +31410,7 @@
      "en": "The book is as funny as the film is dull."
     }
    ],
-   "notes": "It sets two things of equal strength against each other. Both halves take the indicative.",
+   "notes": "It sets two things of equal strength against each other. Both halves take the indicatif (the usual form).",
    "uses": [
     "contrast"
    ],
@@ -31551,7 +31551,7 @@
      "en": "He didn't care about money."
     }
    ],
-   "notes": "No pas. Que here is the old « what »: there is nothing one would do with it. In speech: je me moque de.",
+   "notes": "No pas. Que here is the old 'what': there is nothing one would do with it. In speech: je me moque de.",
    "uses": [
     "indifference"
    ],
@@ -31800,7 +31800,7 @@
      "register": "courant"
     }
    ],
-   "notes": "The indicative is usual, since the speaker is sure. The subjunctive, with ne, is also found in literary French.",
+   "notes": "The indicatif (the usual form) is usual, since the speaker is sure. The subjonctif (subjunctive), with ne, is also found in literary French.",
    "uses": [
     "opinion"
    ],
@@ -31919,7 +31919,7 @@
      "en": "Clever as he is, he got it wrong."
     }
    ],
-   "notes": "The fact is real, hence the indicative. The subjunctive is also found, after the model of si… que. Before a feminine adjective that starts with a consonant or an aspirated h, tout becomes toute: toute riche qu'elle est.",
+   "notes": "The fact is real, hence the indicatif (the usual form). The subjonctif (subjunctive) is also found, after the model of si… que. Before a feminine adjective that starts with a consonant or an aspirated h, tout becomes toute: toute riche qu'elle est.",
    "uses": [
     "concede"
    ],
@@ -31955,7 +31955,7 @@
      "term": "aussi + adjectif + que + subjonctif"
     }
    ],
-   "notes": "Very formal. Pour peu que + subjonctif is another phrase: it means « as long as » or « if at all ».",
+   "notes": "Very formal. Pour peu que + subjonctif (subjunctive) is another phrase: it means 'as long as' or 'if at all'.",
    "uses": [
     "concede"
    ],
@@ -32214,7 +32214,7 @@
      "register": "courant"
     }
    ],
-   "notes": "The imparfait du subjonctif of être, turned round with ce. Ne fût-ce que is « if only », like ne serait-ce que.",
+   "notes": "The subjonctif imparfait (imperfect subjunctive) of être, turned round with ce. Ne fût-ce que is 'if only', like ne serait-ce que.",
    "uses": [
     "concede"
    ],
@@ -32269,7 +32269,7 @@
      "en": "He was soon forgotten, so true is it that fame fades."
     }
    ],
-   "notes": "It ends a sentence with a general truth, in the indicative. Tant + clause also gives a reason: il tremblait, tant il avait froid.",
+   "notes": "It ends a sentence with a general truth, in the indicatif (the usual form). Tant + clause also gives a reason: il tremblait, tant il avait froid.",
    "uses": [
     "cause"
    ],
@@ -32298,7 +32298,7 @@
      "en": "If only I had listened to your advice!"
     }
    ],
-   "notes": "A regret or a reproach. Que here is « why », with ne alone and the subject after the verb.",
+   "notes": "A regret or a reproach. Que here is 'why', with ne alone and the subject after the verb.",
    "uses": [
     "reproach"
    ],
@@ -32326,7 +32326,7 @@
      "en": "May you be right!"
     }
    ],
-   "notes": "A wish, in the subjunctive, with the subject after the verb. Puisse agrees with it: puissent-ils, puissions-nous.",
+   "notes": "A wish, in the subjonctif (subjunctive), with the subject after the verb. Puisse agrees with it: puissent-ils, puissions-nous.",
    "uses": [
     "feelings"
    ],
@@ -32361,7 +32361,7 @@
      "register": "courant"
     }
    ],
-   "notes": "The older sense is « even if it means », like quitte à. In law and in the press, it often says « unless ».",
+   "notes": "The older sense is 'even if it means', like quitte à. In law and in the press, it often says 'unless'.",
    "uses": [
     "condition"
    ],
@@ -32452,7 +32452,7 @@
      "en": "Each was trying to arrive first."
     }
    ],
-   "notes": "In a story in the past, the future becomes the conditionnel. The verb stays in the third person singular.",
+   "notes": "In a story in the past, the futur simple (will do) becomes the conditionnel (would do). The verb stays in the third person singular.",
    "tags": [
     "comparing"
    ]

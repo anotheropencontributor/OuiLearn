@@ -8,13 +8,14 @@ from model import lesson, section, gap, reply, build, translate
 LESSONS = [
     lesson(
         "a2-weekend", "Tell what you did", "Raconter ce qu'on a fait",
-        "Talk about your weekend with the passé composé.",
+        "Talk about your weekend with the passé composé (past, a finished action).",
         "Parler de son week-end au passé composé.",
-        "The passé composé is the everyday past tense: « avoir » in the present + a past participle. -er verbs end in -é (j'ai mangé), "
-        "many -ir verbs in -i (j'ai fini), and common irregular ones are worth learning by heart: fait, vu, pris, bu, lu, eu, été.",
+        "The passé composé is the everyday past tense: « avoir » in the présent (present tense) + a past participle. -er verbs end in -é (j'ai mangé), many -ir "
+        "verbs in -i (j'ai fini), and verbs like attendre in -u (j'ai attendu). Common irregular ones are worth learning by heart: fait, vu, pris, "
+        "bu, lu, eu, été.",
         "#week-end #fin-de-semaine faire voir manger regarder lire samedi ami finir ménage",
         [
-            ("Qu'est-ce que tu as fait ce week-end ?", "What did you do this weekend?"),
+            ("Qu'est-ce que tu as fait ce week-end ?", "What did you do this weekend?", "In Québec: la fin de semaine."),
             ("J'ai vu un film au cinéma.", "I saw a film at the cinema."),
             ("On a mangé chez des amis.", "We ate at some friends' place."),
             ("J'ai fini mon livre.", "I finished my book."),
@@ -30,14 +31,14 @@ LESSONS = [
         ],
         [
             gap("Hier, ___ une pizza.", "Yesterday I ate a pizza.", ["j'ai mangé", "je suis mangé", "je mange"], "j'ai mangé",
-                "« Manger » takes « avoir » in the passé composé, as most verbs do. « Je mange » is the present."),
+                "« Manger » takes « avoir » in the passé composé, as most verbs do. « Je mange » is the présent."),
             gap("Tu as ___ ce film ?", "Have you seen this film?", ["vu", "voir", "vois"], "vu",
-                "After « tu as », you need the past participle, « vu ». « Voir » is the infinitive, and « vois » the present."),
+                "After « tu as », you need the past participle, « vu ». « Voir » is the infinitive, and « vois » the présent."),
             gap("Nous avons ___ du sport.", "We did some sport.", ["fait", "faire", "faisé"], "fait",
                 "« Faire » is irregular: its participle is « fait »."),
             reply("Tu as passé un bon week-end ?", "Did you have a good weekend?",
                   ["Oui, très bon, merci !", "Oui, je passe.", "Oui, samedi prochain."], "Oui, très bon, merci !",
-                  "Yes, a very good one, thanks!", "« Tu as passé » is in the past, so you say how it went. « Je passe » is the present, and « samedi prochain » is still to come."),
+                  "Yes, a very good one, thanks!", "« Tu as passé » is in the past, so you say how it went. « Je passe » is the présent, and « samedi prochain » is still to come."),
             build("J'ai vu un film au cinéma.", "I saw a film at the cinema.", extra=["suis"],
                   why="« Voir » takes « avoir » in the passé composé: « j'ai vu »."),
             build("Je n'ai rien fait de spécial.", "I didn't do anything special.", extra=["pas"],
@@ -71,7 +72,7 @@ LESSONS = [
     ),
     lesson(
         "a2-went", "Say where you went", "Dire où on est allé",
-        "Use être in the past with verbs of movement.",
+        "Use être in the passé composé (past, a finished action) with verbs of movement.",
         "Employer être au passé avec les verbes de mouvement.",
         "About fifteen verbs take « être » in the passé composé, mostly verbs of coming and going: aller, venir, arriver, partir, entrer, sortir, "
         "monter, descendre, naître, mourir, rester, tomber, retourner, rentrer, revenir, devenir. With « être », the participle agrees like an adjective: "
@@ -118,7 +119,7 @@ LESSONS = [
         ],
         more=[
             section("Agreement", "L'accord",
-                    "With « être », add -e for a woman, -s for several people, -es for several women. With « on » meaning « nous », "
+                    "With « être », add -e for a feminine subject, -s for a plural one, and -es for a feminine plural. With « on » meaning « nous », "
                     "people often make the agreement too: « on est partis ». You can't hear most of these endings, but you see them in "
                     "writing.",
                     [
@@ -148,16 +149,16 @@ LESSONS = [
         "a2-routine", "Describe your day", "Décrire sa journée",
         "Talk about your daily routine with reflexive verbs.",
         "Parler de sa routine avec les verbes pronominaux.",
-        "Many routine verbs are reflexive: you wake yourself up (se réveiller), get yourself up (se lever), wash yourself (se laver). "
-        "The small pronoun changes with the person: je me, tu te, il se, nous nous, vous vous, ils se. Before a vowel, « me », « te » "
-        "and « se » lose their « e »: je m'habille. In the negative, « ne » goes before the small pronoun: « je ne me lève pas tôt ».",
+        "Many routine verbs are reflexive: you wake yourself up (se réveiller), get yourself up (se lever), wash yourself (se laver). The small "
+        "pronoun changes with the person: je me, tu te, il se, nous nous, vous vous, ils se. Before a vowel or a silent h, « me », « te », and « se "
+        "» lose their « e »: je m'habille. In the negative, « ne » goes before the small pronoun: « je ne me lève pas tôt ».",
         "réveiller lever laver habiller coucher matin soir douche dent",
         [
             ("Je me réveille à six heures et demie.", "I wake up at half past six."),
             ("Je me lève tout de suite.", "I get up straight away."),
             ("Je me douche et je m'habille.", "I shower and get dressed."),
             ("On se couche vers onze heures.", "We go to bed around eleven."),
-            ("Tu te lèves tôt le week-end ?", "Do you get up early at weekends?"),
+            ("Tu te lèves tôt le week-end ?", "Do you get up early at weekends?", "In Québec: la fin de semaine."),
             ("Il se brosse les dents.", "He brushes his teeth."),
         ],
         [
@@ -172,12 +173,12 @@ LESSONS = [
             gap("Nous ___ couchons tard.", "We go to bed late.", ["nous", "se", "vous"], "nous",
                 "With « nous », the pronoun is « nous » too: nous nous couchons."),
             gap("Elle s'est ___ à six heures.", "She woke up at six.", ["réveillée", "réveillé", "réveiller"], "réveillée",
-                "Reflexive verbs take « être » in the past, and here the participle agrees with « elle »: réveillée."),
+                "Reflexive verbs take « être » in the passé composé, and here the participle agrees with « elle »: réveillée."),
             reply("Tu te couches à quelle heure ?", "What time do you go to bed?",
                   ["Vers minuit.", "Pendant huit heures.", "Je me lève tôt."], "Vers minuit.",
                   "Around midnight.", "« À quelle heure ? » asks for a time. « Pendant huit heures » says how long, and « je me lève tôt » is about getting up."),
             build("Je me douche et je m'habille.", "I shower and get dressed.", extra=["se"],
-                  why="With « je », the pronoun is « me », or « m' » before a vowel. « Se » goes with « il », « elle », and « on »."),
+                  why="With « je », the pronoun is « me », or « m' » before a vowel or a silent h. « Se » goes with « il », « elle », and « on »."),
             build("Il se brosse les dents.", "He brushes his teeth.", extra=["ses"],
                   why="With a reflexive verb, parts of the body take « le », « la », or « les », not « son », « sa », or « ses »."),
             translate("I get up early.", "Je me lève tôt.", accept=["Je me lève de bonne heure."],
@@ -185,7 +186,7 @@ LESSONS = [
         ],
         more=[
             section("In the past", "Au passé",
-                    "Reflexive verbs always take « être » in the passé composé, with the pronoun in front: « je me suis levé », "
+                    "Reflexive verbs always take « être » in the passé composé (past, a finished action), with the pronoun in front: « je me suis levé », "
                     "« elle s'est habillée », « nous nous sommes dépêchés ». When a part of the body follows, the participle doesn't agree: "
                     "« elle s'est brossé les dents ».",
                     [
@@ -195,7 +196,7 @@ LESSONS = [
                         ("Tu t'es reposé ?", "Did you rest?"),
                     ]),
             section("Sequencing your day", "Enchaîner les étapes",
-                    "« D'abord » (first), « ensuite » or « puis » (then), « après » (after that) and « enfin » (finally) put events in order.",
+                    "« D'abord » (first), « ensuite » or « puis » (then), « après » (after that), and « enfin » (finally) put events in order.",
                     [
                         ("D'abord, je prends un café.", "First, I have a coffee."),
                         ("Ensuite, je pars au travail.", "Then I leave for work."),
@@ -206,9 +207,9 @@ LESSONS = [
     ),
     lesson(
         "a2-restaurant", "Eat at a restaurant", "Manger au restaurant",
-        "Book a table, order a meal and ask for what you need.",
+        "Book a table, order a meal, and ask for what you need.",
         "Réserver une table, commander un repas et demander ce qu'il faut.",
-        "A French meal has « une entrée » (starter), « un plat » (main course) and « un dessert ». Careful: in American English an entrée "
+        "A French meal has « une entrée » (starter), « un plat » (main course), and « un dessert ». Careful: in American English an entrée "
         "is the main course, but in French it is always the starter. « Le menu » is a set meal at a fixed price; the full list of dishes is « la carte ». In Québec the set meal is « la table d'hôte » and « le menu » usually means the list.",
         "réserver table dessert choisir menu entrée soupe conseiller",
         [
@@ -235,7 +236,7 @@ LESSONS = [
             gap("Je vais ___ le poisson.", "I'll have the fish.", ["prendre", "avoir", "boire"], "prendre",
                 "To order, French says « je vais prendre » or « je prends ». « Je vais avoir » copies the English 'I'll have', and « boire » is 'to drink'."),
             reply("Et pour la cuisson ?", "And how would you like it cooked?",
-                  ["Saignant, s'il vous plaît.", "Avec des frites.", "C'est délicieux."], "Saignant, s'il vous plaît.",
+                  ["Saignant, s'il vous plaît.", "Avec des frites, s'il vous plaît.", "C'est délicieux, merci."], "Saignant, s'il vous plaît.",
                   "Rare, please.", "« La cuisson » is how the meat is cooked. « Avec des frites » says what comes with it, and « c'est délicieux » is for when you've tasted it."),
             build("Je voudrais réserver une table pour quatre.", "I'd like to book a table for four.", extra=["de"],
                   why="« Réserver » follows « je voudrais » directly, with no « de » in between."),
@@ -260,7 +261,7 @@ LESSONS = [
                         ("Vous avez un plat végétarien ?", "Do you have a vegetarian dish?"),
                     ]),
             section("When something is wrong", "Quand quelque chose ne va pas",
-                    "Keep it polite: start with « excusez-moi », soften with « je crois que… », and ask with the conditional: « vous pourriez vérifier ? ».",
+                    "Keep it polite: start with « excusez-moi », soften with « je crois que… », and ask with the conditionnel (would do): « vous pourriez vérifier ? ».",
                     [
                         ("Excusez-moi, ce n'est pas ce que j'ai commandé.", "Excuse me, this isn't what I ordered."),
                         ("Mon plat est froid.", "My dish is cold."),
@@ -297,12 +298,13 @@ LESSONS = [
             gap("J'ai mal ___ dents.", "I have toothache.", ["aux", "au", "à les"], "aux",
                 "« À + les » always becomes « aux »."),
             gap("Il est malade ___ lundi.", "He's been ill since Monday.", ["depuis", "pendant", "il y a"], "depuis",
-                "For something that started in the past and is still going on, French uses « depuis » with the present. « Pendant » says how long, and « il y a » means 'ago'."),
+                "For something that started in the past and is still going on, French uses « depuis » with the présent (present tense). « Pendant » "
+                "says how long, and « il y a » means 'ago'."),
             reply("Qu'est-ce qui ne va pas ?", "What's wrong?",
                   ["J'ai mal à l'oreille.", "Ça va très bien.", "Je vais à la pharmacie."], "J'ai mal à l'oreille.",
                   "I have earache.", "The doctor asks what the problem is, so you say where it hurts. « Je vais à la pharmacie » says where you're going."),
             build("J'ai mal au ventre depuis hier.", "I've had a stomach ache since yesterday.", extra=["à le"],
-                  why="« À » + « le » becomes « au ». The pain is still there, so it's the present with « depuis »."),
+                  why="« À » + « le » becomes « au ». The pain is still there, so it's the présent with « depuis »."),
             build("Je voudrais prendre rendez-vous.", "I'd like to make an appointment.", extra=["faire"],
                   why="In French you 'take' an appointment: « prendre rendez-vous », usually with no article."),
             translate("I have a temperature.", "J'ai de la fièvre.", accept=["J'ai de la température.", "Je fais de la fièvre.",
@@ -324,7 +326,7 @@ LESSONS = [
                     "« Au secours ! » means help!",
                     [
                         ("Appelez une ambulance !", "Call an ambulance!"),
-                        ("Il faut aller aux urgences.", "We need to go to A&E."),
+                        ("Il faut aller aux urgences.", "We need to go to A&E.", "In Québec: aller à l'urgence."),
                         ("Je me suis coupé le doigt.", "I've cut my finger."),
                     ]),
         ],
@@ -373,9 +375,15 @@ LESSONS = [
         ],
         more=[
             section("Announcements", "Les annonces",
-                    "Station announcements follow a pattern you can learn to catch: the train number, the destination, the track and any delay.",
+                    "Station announcements follow a pattern you can learn to catch: the train number, the destination, the track, and any delay.",
                     [
-                        ("Le train à destination de Bordeaux partira voie B.", "The train to Bordeaux will leave from platform B.", "« Partira » is « partir » in the future, which announcements use a lot."),
+                        ("Le train à destination de Bordeaux partira voie B.", "The train to Bordeaux will leave from platform B.", "« Partira » is "
+                                                                                                                                    "« partir » in "
+                                                                                                                                    "the futur "
+                                                                                                                                    "simple (will "
+                                                                                                                                    "do), which "
+                                                                                                                                    "announcements "
+                                                                                                                                    "use a lot."),
                         ("Attention à la fermeture des portes.", "Mind the closing doors."),
                         ("Votre train est annulé.", "Your train is cancelled."),
                         ("Nous arrivons en gare de Tours.", "We are arriving at Tours station."),
@@ -417,15 +425,16 @@ LESSONS = [
         [
             gap("Le magasin est ouvert ___ 9 h à 19 h.", "The shop is open from 9 a.m. to 7 p.m.", ["de", "depuis", "entre"], "de",
                 "Opening hours go « de… à… ». « Depuis » means since, and « entre » goes with « et »."),
-            gap("Le train part à 16 h 52, à seize heures ___.", "The train leaves at 4.52 p.m., at sixteen fifty-two.",
+            gap("Le train part à 16 h 52, à seize heures ___.", "The train leaves at 4.52 p.m.",
                 ["cinquante-deux", "moins huit", "et demie"], "cinquante-deux",
                 "With the 24-hour clock, the minutes are said as a number. « Seize heures moins huit » would be 15 h 52."),
             gap("En France, 03/04 veut dire le 3 ___.", "In France, 03/04 means 3 April.", ["avril", "mars", "juin"], "avril",
                 "France puts the day first, then the month: 03/04 is the third day of the fourth month."),
             reply("Vous êtes ouverts le dimanche ?", "Are you open on Sundays?",
-                  ["Non, du lundi au samedi.", "Non, à 9 h.", "Oui, le 3 mai."], "Non, du lundi au samedi.",
+                  ["Non, du lundi au samedi.", "Non, à neuf heures du matin.", "Oui, c'est le 3 mai."], "Non, du lundi au samedi.",
                   "No, Monday to Saturday.",
-                  "The question is about days, so the answer names days. « Du lundi au samedi » is from Monday to Saturday."),
+                  "The question is about days of the week, so the answer names days. « Du lundi au samedi » is from Monday to Saturday. The other "
+                  "two give a time and a date."),
             reply("Le prochain bus, c'est quand ?", "When's the next bus?",
                   ["Dans un quart d'heure.", "Il y a un quart d'heure.", "Pendant un quart d'heure."], "Dans un quart d'heure.",
                   "In a quarter of an hour.",
@@ -480,16 +489,15 @@ LESSONS = [
     ),
     lesson(
         "a2-hotel", "Check in at a hotel", "Arriver à l'hôtel",
-        "Book a room, check in and ask about what's included.",
+        "Book a room, check in, and ask about what's included.",
         "Réserver une chambre, se présenter à la réception et demander ce qui est compris.",
-        "« Une chambre double » has one big bed; « une chambre à deux lits » or « avec lits jumeaux » has two. "
-        "« Compris » means included: « le petit-déjeuner est compris ? ». In Québec, breakfast is « le déjeuner », lunch « le dîner » "
-        "and dinner « le souper ».",
+        "« Une chambre double » has one big bed; « une chambre à deux lits » or « avec lits jumeaux » has two. « Compris » means included: « le "
+        "petit-déjeuner est compris ? ». In Québec, breakfast is « le déjeuner », lunch « le dîner », and dinner « le souper ».",
         "chambre hôtel nuit clé petit-déjeuner réservation bagage",
         [
             ("J'ai une réservation au nom de Martin.", "I have a booking under the name Martin."),
             ("Vous avez une chambre pour deux nuits ?", "Do you have a room for two nights?"),
-            ("Le petit-déjeuner est compris ?", "Is breakfast included?"),
+            ("Le petit-déjeuner est compris ?", "Is breakfast included?", "In Québec: le déjeuner."),
             ("À quelle heure faut-il libérer la chambre ?", "What time do we have to check out?"),
             ("Le wifi ne marche pas dans ma chambre.", "The wifi doesn't work in my room."),
             ("Je peux laisser mes bagages ici ?", "Can I leave my luggage here?"),
@@ -511,9 +519,9 @@ LESSONS = [
             reply("Vous avez une pièce d'identité ?", "Do you have ID?",
                   ["Oui, voici mon passeport.", "Oui, une chambre double.", "Non, merci."], "Oui, voici mon passeport.",
                   "Yes, here's my passport.", "A « pièce d'identité » is an identity document."),
-            build("Je peux laisser mes bagages ici ?", "Can I leave my luggage here?", extra=["mettre"],
+            build("Je peux laisser mes bagages ici ?", "Can I leave my luggage here?", extra=["quitter"],
                 accept=["Je peux laisser ici mes bagages ?"],
-                  why="« Laisser » is 'to leave' something somewhere. « Mettre » is 'to put'."),
+                  why="« Laisser » is to leave something somewhere. « Quitter » is to leave a place or a person."),
             build("Le wifi ne marche pas dans ma chambre.", "The wifi doesn't work in my room.", extra=["non"],
                   why="« Marcher » is 'to walk' and, for a machine, 'to work'. « Ne » and « pas » go around it."),
             translate("Do you have a room for two nights?", "Vous avez une chambre pour deux nuits ?",
@@ -549,7 +557,8 @@ LESSONS = [
         [
             ("Ça te dit d'aller au cinéma ce soir ?", "Do you fancy going to the cinema tonight?",
              ["Ça te dit d'aller ce soir au cinéma ?", "Ça te dit ce soir d'aller au cinéma ?"]),
-            ("Tu veux venir dîner samedi ?", "Do you want to come for dinner on Saturday?"),
+            ("Tu veux venir dîner samedi ?", "Do you want to come for dinner on Saturday?",
+             "In Québec, « le dîner » is lunch: for the evening, say « venir souper »."),
             ("Avec plaisir !", "With pleasure!"),
             ("Bonne idée, je suis partant.", "Good idea, I'm in."),
             ("Désolé, je ne peux pas, je travaille.", "Sorry, I can't, I'm working."),
@@ -578,8 +587,10 @@ LESSONS = [
                   why="« Vouloir », then « venir », then « dîner »: the verbs follow each other with nothing in between."),
             build("Une autre fois, peut-être ?", "Another time, maybe?", extra=["temps"],
                   why="« Fois » is for times you can count: « une fois », « deux fois ». « Temps » is time that passes."),
-            translate("With pleasure!", "Avec plaisir !", accept=["Avec grand plaisir !", "Volontiers !"],
-                      why="« Avec plaisir » says yes warmly to an invitation. « Merci » alone can sound like 'no, thanks'."),
+            translate("That's kind, but I can't.", "C'est gentil, mais je ne peux pas.",
+                      accept=["C'est gentil de ta part, mais je ne peux pas.", "C'est gentil de votre part, mais je ne peux pas.",
+                              "C'est gentil, mais je ne pourrai pas."],
+                      why="Thank first, then say no: « c'est gentil, mais… »."),
         ],
         more=[
             section("Fixing the details", "Fixer les détails",
@@ -601,7 +612,7 @@ LESSONS = [
     ),
     lesson(
         "a2-clothes", "Buy clothes", "Acheter des vêtements",
-        "Ask for a size, try things on and say what fits.",
+        "Ask for a size, try things on, and say what fits.",
         "Demander une taille, essayer et dire ce qui va.",
         "« Ça me va » means it fits or suits me; « ça ne me va pas » means it doesn't. Sizes are « la taille » for clothes and « la pointure » "
         "for shoes. « Essayer » is to try on, and you do it in « la cabine d'essayage ».",
@@ -632,10 +643,11 @@ LESSONS = [
             gap("Cette robe ne me ___ pas.", "This dress doesn't suit me.", ["va", "fait", "plaît"], "va",
                 "« Aller » means to fit or suit: ça me va. « Elle ne me plaît pas » means you don't like it."),
             reply("Ça vous va ?", "Does it fit?",
-                  ["Non, c'est un peu grand.", "Oui, je vais bien.", "Non, je ne vais pas."], "Non, c'est un peu grand.",
-                  "No, it's a bit big.", "« Ça vous va ? » asks about the fit. « Je vais bien » says how you are, and « je ne vais pas » needs a place."),
-            build("Vous l'avez dans une autre couleur ?", "Do you have it in another colour?", extra=["en"],
-                  why="« Dans » goes before « une autre couleur ». « En » goes straight before the colour: « en bleu »."),
+                  ["Non, c'est un peu grand.", "Oui, je vais très bien, merci.", "Non, je n'y vais pas."], "Non, c'est un peu grand.",
+                  "No, it's a bit big.", "« Ça vous va ? » asks about the fit. « Je vais très bien » says how you are, and « je n'y vais pas » "
+                                         "means you're not going."),
+            build("Vous l'avez dans une autre couleur ?", "Do you have it in another colour?", extra=["à"],
+                  why="« Dans » goes before « une autre couleur ». Before the name of a colour alone, it's « en »: « en bleu »."),
             build("Je peux essayer cette veste ?", "Can I try on this jacket?", extra=["porter"],
                   why="« Essayer » is 'to try on'. « Porter » is 'to wear'."),
             translate("It's too small.", "C'est trop petit.", accept=["Il est trop petit.", "Elle est trop petite."],
@@ -652,21 +664,21 @@ LESSONS = [
                         ("Tu préfères le vert ou le bleu ?", "Do you prefer the green or the blue?"),
                     ]),
             section("Paying and returns", "Payer et rendre",
-                    "« Les soldes » are the sales. « Rembourser » is to refund, « échanger » to exchange. Keep « le ticket de caisse » (receipt).",
+                    "« Les soldes » are the sales. « Rembourser » is to refund, « échanger » to exchange. Keep « le ticket de caisse » (receipt; in Québec, usually « le reçu »).",
                     [
                         ("C'est en solde ?", "Is it in the sale?"),
-                        ("Je voudrais échanger ce pull.", "I'd like to exchange this jumper."),
+                        ("Je voudrais échanger ce pull.", "I'd like to exchange this jumper.", "In Québec: ce chandail."),
                         ("Vous pouvez me rembourser ?", "Can you give me a refund?"),
                     ]),
         ],
     ),
     lesson(
         "b1-future", "Talk about the future", "Parler de l'avenir",
-        "Use the futur simple for predictions and promises.",
+        "Use the futur simple (will do) for predictions and promises.",
         "Employer le futur simple pour les prévisions et les promesses.",
         "The futur simple is the infinitive + -ai, -as, -a, -ons, -ez, -ont: je parlerai, tu finiras. -re verbs drop their « e »: je prendrai. "
         "Irregular stems are worth knowing: être → ser-, avoir → aur-, aller → ir-, faire → fer-, venir → viendr-, pouvoir → pourr-, voir → verr-. "
-        "After « quand » about the future, French uses the future too: « quand je serai grand ».",
+        "After « quand » about the future, French uses the futur simple too: « quand je serai grand ».",
         "futur avenir demain bientôt promettre",
         [
             ("Demain, il fera beau.", "Tomorrow it'll be sunny."),
@@ -685,7 +697,7 @@ LESSONS = [
         ],
         [
             gap("Quand je ___ grand, je serai pompier.", "When I grow up, I'll be a firefighter.", ["serai", "suis", "serais"], "serai",
-                "After « quand » about the future, French uses the future: quand je serai. « Je suis » copies the English present, and "
+                "After « quand » about the future, French uses the futur simple: quand je serai. « Je suis » copies the English present, and "
                 "« je serais » is 'I would be'."),
             gap("Nous ___ en Italie l'été prochain.", "We'll go to Italy next summer.", ["irons", "allerons", "iront"], "irons",
                 "The future stem of « aller » is ir-, and « nous » takes -ons: nous irons. « Iront » goes with ils."),
@@ -693,10 +705,10 @@ LESSONS = [
                 "The future stem of « avoir » is aur-, and « tu » takes -as: tu auras. « Aura » sounds the same but goes with il."),
             reply("Tu viendras à la fête ?", "Will you come to the party?",
                   ["Oui, je viendrai avec Léa.", "Oui, je venais avec Léa.", "Oui, je suis venu avec Léa."], "Oui, je viendrai avec Léa.",
-                  "Yes, I'll come with Léa.", "The question is in the future, and so is the answer. « Je venais » and « je suis venu » "
+                  "Yes, I'll come with Léa.", "The question is in the futur simple, and so is the answer. « Je venais » and « je suis venu » "
                                               "both talk about the past."),
             build("Quand je serai à Paris, je t'écrirai.", "When I'm in Paris, I'll write to you.", extra=["suis"],
-                  why="You'll be in Paris later, so French uses the future after « quand », where English uses the present."),
+                  why="You'll be in Paris later, so French uses the futur simple after « quand », where English uses the present."),
             build("Je te promets que je viendrai.", "I promise you I'll come.", extra=["viens"],
                   why="A promise is about the future: « je viendrai ». English can drop 'that', but French keeps « que »."),
             translate("We'll see.", "On verra.", accept=["Nous verrons.", "On va voir.", "Nous allons voir.", "On verra bien."],
@@ -704,7 +716,7 @@ LESSONS = [
         ],
         more=[
             section("Predictions and hypotheses", "Prévisions et hypothèses",
-                    "« Si » + present is followed by the future for something likely: « s'il pleut, on restera à la maison ».",
+                    "« Si » + présent (present tense) is followed by the futur simple for something likely: « s'il pleut, on restera à la maison ».",
                     [
                         ("S'il pleut, on restera à la maison.", "If it rains, we'll stay at home."),
                         ("Si tu travailles, tu réussiras.", "If you work, you'll succeed."),
@@ -732,10 +744,10 @@ LESSONS = [
     ),
     lesson(
         "a2-compare", "Compare things", "Comparer",
-        "Say what is bigger, better or the best.",
+        "Say what is bigger, better, or the best.",
         "Dire ce qui est plus grand, meilleur ou le meilleur.",
-        "Comparisons use « plus… que », « moins… que » and « aussi… que ». « Bon » has its own form: « meilleur » (better), and « bien » "
-        "becomes « mieux ». The superlative adds « le », « la » or « les »: « le plus grand », « la meilleure ».",
+        "Comparisons use « plus… que », « moins… que », and « aussi… que ». « Bon » has its own form: « meilleur » (better), and « bien » "
+        "becomes « mieux ». The superlative adds « le », « la », or « les »: « le plus grand », « la meilleure ».",
         "plus moins aussi meilleur mieux grand chanter",
         [
             ("Paris est plus grand que Lyon.", "Paris is bigger than Lyon."),
@@ -770,9 +782,9 @@ LESSONS = [
         ],
         more=[
             section("More and less of something", "Plus ou moins de quelque chose",
-                    "With nouns, use « plus de », « moins de » and « autant de »: « j'ai plus de temps que toi ». With verbs, "
-                    "« plus », « moins » and « autant » go after: « il travaille plus que moi ». At the end of a sentence you hear the "
-                    "s: « il travaille plus ». In « il ne travaille plus » (he no longer works) it is silent.",
+                    "With nouns, use « plus de », « moins de », and « autant de »: « j'ai plus de temps que toi ». With verbs, « plus », « moins », "
+                    "and « autant » go after: « il travaille plus que moi ». At the end of a sentence you hear the s: « il travaille plus ». In « il "
+                    "ne travaille plus » (he no longer works) it is silent.",
                     [
                         ("J'ai moins de temps qu'avant.", "I have less time than before."),
                         ("Il y a autant de filles que de garçons.", "There are as many girls as boys."),
@@ -791,7 +803,7 @@ LESSONS = [
     ),
     lesson(
         "a2-phone", "Make a phone call", "Passer un coup de fil",
-        "Call someone, ask for a person and leave a message.",
+        "Call someone, ask for a person, and leave a message.",
         "Appeler, demander quelqu'un et laisser un message.",
         "French phone calls start with « Allô ? ». At work, say who you are: « Bonjour, ici Marc Dubois » or « C'est Marc Dubois de la société X ». "
         "« Ne quittez pas » means hold on (literally 'don't leave'). « Un coup de fil » is a casual word for a phone call.",
@@ -820,21 +832,21 @@ LESSONS = [
             gap("Pouvez-vous lui dire de me ___ ?", "Could you ask him to call me back?", ["rappeler", "répondre", "retourner"], "rappeler",
                 "'To call back' is « rappeler ». « Répondre » is 'to answer', and « retourner » is 'to go back' or 'to turn over'."),
             reply("Vous voulez laisser un message ?", "Would you like to leave a message?",
-                  ["Oui, dites-lui que Marc a appelé.", "Oui, allô.", "Non, je suis Marc."], "Oui, dites-lui que Marc a appelé.",
-                  "Yes, tell him Marc called.", "You leave a message by saying what to pass on."),
+                  ["Oui, dites-lui que Marc a appelé.", "Oui, ne quittez pas, je vous le passe.", "Non, c'est de la part de Marc."], "Oui, dites-lui que Marc a appelé.",
+                  "Yes, tell him Marc called.", "You leave a message by saying what to pass on. « Ne quittez pas » is for the person who picks up, "
+                                                "and « c'est de la part de Marc » says who's calling."),
             build("Je voudrais parler à madame Leroy.", "I'd like to speak to Mrs Leroy.", extra=["au"],
                   why="« Parler à » is 'to speak to'. There is no article before « madame » and a name, so « au » doesn't fit."),
             build("Je vous entends mal.", "I can barely hear you.", extra=["écoute"],
                   why="« Entendre » is 'to hear', and « écouter » is 'to listen'. The pronoun « vous » goes before the verb."),
-            translate("Who's calling?", "C'est de la part de qui ?", accept=["Qui est à l'appareil ?", "C'est qui ?", "Qui appelle ?",
-                                                                             "Qui parle ?", "De la part de qui ?",
-                                                                             "C'est qui à l'appareil ?"],
-                      why="Word for word, 'it's on whose behalf?'. It's the polite question on the phone. « C'est qui ? » is casual."),
+            translate("I'll call him back tomorrow.", "Je le rappelle demain.",
+                      accept=["Je le rappellerai demain.", "Je vais le rappeler demain."],
+                      why="« Rappeler quelqu'un » takes a direct object, so 'him' is « le »."),
         ],
         more=[
             section("Pronouns: lui and leur", "Les pronoms lui et leur",
-                    "« Parler à quelqu'un », « dire à quelqu'un » and « téléphoner à quelqu'un » take « à », so the pronoun is « lui » "
-                    "(him or her) or « leur » (them), before the verb.",
+                    "« Parler à quelqu'un », « dire à quelqu'un », and « téléphoner à quelqu'un » take « à », so the pronoun is « lui » (him or her) "
+                    "or « leur » (them), before the verb.",
                     [
                         ("Je lui téléphone ce soir.", "I'm phoning him tonight."),
                         ("Tu leur as dit ?", "Did you tell them?"),
@@ -855,9 +867,9 @@ LESSONS = [
         "a2-describe-people", "Describe someone", "Décrire quelqu'un",
         "Say what someone looks like and what they're like.",
         "Dire à quoi ressemble quelqu'un et quel est son caractère.",
-        "Eyes and hair take « avoir » and « les »: « il a les yeux bleus », « elle a les cheveux courts ». Height, build and character take "
-        "« être »: « il est grand », « elle est drôle ». « Avoir l'air » (to look, to seem) gives an impression: « tu as l'air fatigué ». "
-        "To ask, say « Il est comment ? » (What's he like?) or « Elle ressemble à quoi ? » (What does she look like?).",
+        "Eyes and hair take « avoir » and « les »: « il a les yeux bleus », « elle a les cheveux courts ». Height, build, and character take « être "
+        "»: « il est grand », « elle est drôle ». « Avoir l'air » (to look, to seem) gives an impression: « tu as l'air fatigué ». To ask, say « Il "
+        "est comment ? » (What's he like?) or « Elle ressemble à quoi ? » (What does she look like?).",
         "œil cheveu taille mince timide drôle sympathique air barbe ressembler porter",
         [
             ("Il a les yeux bleus et les cheveux courts.", "He has blue eyes and short hair."),
@@ -869,7 +881,7 @@ LESSONS = [
         ],
         [
             ("Camille", "Ton nouveau collègue, il est comment ?", "What's your new colleague like?"),
-            ("Hugo", "Il est grand, il a les cheveux gris et une petite barbe.", "He's tall, he has grey hair and a little beard."),
+            ("Hugo", "Il est grand, il a les cheveux gris et une petite barbe.", "He's tall, with grey hair and a little beard."),
             ("Camille", "Et il est sympa ?", "And is he nice?"),
             ("Hugo", "Oui, très. Il est un peu timide, mais il est drôle.", "Yes, very. He's a bit shy, but he's funny."),
         ],
@@ -881,7 +893,7 @@ LESSONS = [
             gap("Tu as l'___ triste. Ça va ?", "You look sad. Are you OK?", ["air", "œil", "aspect"], "air",
                 "« Avoir l'air » means to look or seem. « Œil » is an eye, and « aspect » doesn't work in this phrase."),
             reply("Il est comment, ton frère ?", "What's your brother like?",
-                  ["Il est grand et très drôle.", "Il est à la maison.", "Il habite à Lyon."],
+                  ["Il est grand et très drôle.", "Il est à la maison avec sa copine.", "Il habite à Lyon."],
                   "Il est grand et très drôle.", "He's tall and very funny.",
                   "« Il est comment ? » asks for a description. The other two say where he is and where he lives."),
             build("Il porte des lunettes.", "He wears glasses.", extra=["est"],
@@ -913,15 +925,15 @@ LESSONS = [
     ),
     lesson(
         "b1-childhood", "Describe your childhood", "Raconter son enfance",
-        "Use the imparfait to describe how things used to be.",
+        "Use the imparfait (past, a scene or a habit) to describe how things used to be.",
         "Employer l'imparfait pour décrire comment c'était avant.",
-        "The imparfait describes the background: habits, descriptions and situations in the past. Take the « nous » form of the present, "
-        "drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. "
-        "« Quand j'étais petit… » is the classic way to start.",
+        "The imparfait describes the background: habits, descriptions, and situations in the past. Take the « nous » form of the présent (present "
+        "tense), drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. « "
+        "Quand j'étais petit… » is the classic way to start.",
         "enfance enfant souvent jouer habiter petit école crêpe",
         [
             ("Quand j'étais petit, j'habitais à la campagne.", "When I was little, I lived in the country."),
-            ("Je jouais au foot tous les jours.", "I used to play football every day.", ["Je jouais tous les jours au foot."]),
+            ("Je jouais au foot tous les jours.", "I used to play football every day.", "In Québec: jouer au soccer.", ["Je jouais tous les jours au foot."]),
             ("Ma grand-mère faisait des crêpes le dimanche.", "My grandmother used to make crêpes on Sundays."),
             ("On allait à l'école à pied.", "We used to walk to school.", ["On allait à pied à l'école."]),
             ("J'avais peur du noir.", "I was afraid of the dark."),
@@ -939,14 +951,15 @@ LESSONS = [
             gap("Nous ___ à la plage tous les étés.", "We used to go to the beach every summer.", ["allions", "sommes allés", "allons"], "allions",
                 "A repeated habit in the past takes the imparfait. « Nous sommes allés » would tell of one trip, and « nous allons » is now."),
             gap("Avant, il y ___ un cinéma ici.", "There used to be a cinema here.", ["avait", "a eu", "a"], "avait",
-                "« Il y a » becomes « il y avait » in the imparfait."),
+                "« Il y a » becomes « il y avait » in the imparfait, for how things used to be. « Il y a eu » is for an event, such as « il y a eu "
+                "un accident »."),
             gap("Mes parents ___ beaucoup.", "My parents used to work a lot.", ["travaillaient", "travaillait", "ont travaillés"], "travaillaient",
                 "« Mes parents » is « ils », so the ending is -aient. « Travaillait » sounds the same but goes with « il » or « elle ». After « avoir », « travaillé » would take no -s."),
             reply("Tu faisais du sport, enfant ?", "Did you do any sport as a child?",
                   ["Oui, je faisais de la natation.", "Oui, je fais de la natation.", "Oui, je ferai de la natation."], "Oui, je faisais de la natation.",
-                  "Yes, I used to swim.", "A childhood habit takes the imparfait. « Je fais » is now, and « je ferai » is the future."),
+                  "Yes, I used to swim.", "A childhood habit takes the imparfait. « Je fais » is now, and « je ferai » is the futur simple (will do)."),
             build("Quand j'étais petit, j'habitais à la campagne.", "When I was little, I lived in the country.", extra=["ai"],
-                  why="The imparfait says how things were back then: « j'étais », « j'habitais ». « J'ai » would start a passé composé."),
+                  why="The imparfait says how things were back then: « j'étais », « j'habitais ». « J'ai » would start a passé composé (past, a finished action)."),
             build("J'avais peur du noir.", "I was afraid of the dark.", extra=["étais"],
                   why="French says 'to have fear': « avoir peur de ». So it's « j'avais », not « j'étais »."),
             translate("There was no internet.", "Il n'y avait pas d'internet.", accept=["Il n'y avait pas internet.", "Internet n'existait pas."],
@@ -954,8 +967,8 @@ LESSONS = [
         ],
         more=[
             section("Then and now", "Avant et maintenant",
-                    "« Avant » (before), « autrefois » (in the old days) and « à l'époque » (back then) set the scene; « maintenant » or "
-                    "« aujourd'hui » bring it back to now.",
+                    "« Avant » (before), « autrefois » (in the old days), and « à l'époque » (back then) set the scene; « maintenant » or « "
+                    "aujourd'hui » bring it back to now.",
                     [
                         ("Avant, je fumais. Maintenant, je fais du sport.", "I used to smoke. Now I do sport."),
                         ("À l'époque, tout le monde écrivait des lettres.", "Back then, everybody wrote letters."),
@@ -963,7 +976,7 @@ LESSONS = [
                         ("Ce n'est plus comme avant.", "It's not like it used to be."),
                     ]),
             section("Describing people and places", "Décrire des gens et des lieux",
-                    "The imparfait is the tense for what people looked like, what places were like and how you felt.",
+                    "The imparfait is the tense for what people looked like, what places were like, and how you felt.",
                     [
                         ("Mon grand-père était grand et il portait toujours un chapeau.", "My grandfather was tall and always wore a hat."),
                         ("La maison sentait le pain chaud.", "The house smelled of warm bread."),
@@ -998,11 +1011,12 @@ LESSONS = [
             gap("Je suis ___.", "I'm a teacher.", ["professeur", "un professeur", "le professeur"], "professeur",
                 "After « je suis », a job takes no article. « C'est un professeur » is how you'd say it with « c'est »."),
             gap("Elle travaille ___ une grande entreprise.", "She works for a big company.", ["dans", "sur", "à"], "dans",
-                "You work « dans une entreprise », in a company. « Chez » goes with a company's name or a person: chez Renault, chez un notaire."),
+                "You work « dans une entreprise », in a company. « Chez » goes with a company's name or a person: « chez Renault », « chez un "
+                "notaire ». « À » is for a place, such as « à la poste »."),
             gap("Tu fais quoi dans la ___ ?", "What do you do for a living?", ["vie", "travail", "journée"], "vie",
                 "« Qu'est-ce que tu fais dans la vie ? » is the everyday way to ask about someone's job."),
             reply("Vous travaillez le samedi ?", "Do you work on Saturdays?",
-                  ["Non, seulement du lundi au vendredi.", "Oui, je suis en deuxième année.", "Je travaille dans une banque."],
+                  ["Non, seulement du lundi au vendredi.", "Oui, je suis en deuxième année.", "Je travaille dans une banque du centre-ville."],
                   "Non, seulement du lundi au vendredi.", "No, only Monday to Friday.",
                   "The question is about days, so you answer with days. The other two say what you study and where you work."),
             build("Je fais des études de droit.", "I'm studying law.", extra=["les"],
@@ -1014,9 +1028,9 @@ LESSONS = [
         ],
         more=[
             section("School in France and Québec", "L'école en France et au Québec",
-                    "France: « l'école primaire », then « le collège » (11 to 15), « le lycée » (15 to 18) and « le bac », the exam at the "
-                    "end. Québec: « l'école primaire », « l'école secondaire » (12 to 17), then « le cégep » (two years before university or "
-                    "three for a technical career). In Québec, « le bac » is a bachelor's degree. In France, « la fac » is the casual word for university.",
+                    "France: « l'école primaire », then « le collège » (11 to 15), « le lycée » (15 to 18), and « le bac », the exam at the end. "
+                    "Québec: « l'école primaire », « l'école secondaire » (12 to 17), then « le cégep » (two years before university or three for a "
+                    "technical career). In Québec, « le bac » is a bachelor's degree. In France, « la fac » is the casual word for university.",
                     [
                         ("Mon fils entre au collège en septembre.", "My son starts secondary school in September.", "France: le collège is for ages 11 to 15.",
                          ["Mon fils entre en septembre au collège."]),
@@ -1037,7 +1051,7 @@ LESSONS = [
     ),
     lesson(
         "a2-housing", "Rent a flat", "Louer un appartement",
-        "Ask about a flat to rent, the rent and what it includes.",
+        "Ask about a flat to rent, the rent, and what it includes.",
         "Se renseigner sur un appartement à louer et parler du loyer et des charges.",
         "In France a flat is counted in rooms, not bedrooms: « un deux-pièces » has a living room and one bedroom, plus the kitchen and "
         "bathroom. Québec counts every room and adds a half for the bathroom: « un 3 ½ » (said « trois et demie ») has one bedroom, "
@@ -1067,16 +1081,15 @@ LESSONS = [
             gap("Nous ___ le 1er juillet.", "We're moving on 1 July.", ["déménageons", "bougeons", "louons"], "déménageons",
                 "« Déménager » is to move house. « Bouger » is to move about, and « louer » is to rent."),
             reply("Vous voulez visiter l'appartement ?", "Do you want to see the flat?",
-                  ["Oui, je suis libre samedi matin.", "Oui, le loyer est cher.", "Non, j'habite au troisième."],
+                  ["Oui, je suis libre samedi matin.", "Oui, le loyer est cher.", "Non, j'habite au troisième étage, à gauche."],
                   "Oui, je suis libre samedi matin.", "Yes, I'm free on Saturday morning.",
                   "The question offers a visit, so you say when you can come. The others don't answer it."),
             build("Les charges sont comprises ?", "Are the service charges included?", extra=["inclus"],
                   why="« Charges » is feminine and plural, so the participle is « comprises ». « Inclus » would need the same ending: "
                       "« incluses »."),
-            build("Je cherche un appartement à louer.", "I'm looking for a flat to rent.", extra=["pour"],
-                  accept=["Je cherche à louer un appartement."],
-                  why="« À » + infinitive says what something is for: « à louer », « à vendre ». « Chercher » is 'to look for', with no "
-                      "« pour »."),
+            build("Il y a une maison à vendre dans le village.", "There's a house for sale in the village.",
+                  extra=["pour"], accept=["Il y a dans le village une maison à vendre."],
+                  why="« À » + infinitive says what something is for: « à vendre », « à louer »."),
             translate("How much is the rent?", "Le loyer est de combien ?",
                       accept=["C'est combien, le loyer ?", "Combien coûte le loyer ?", "Le loyer, c'est combien ?",
                               "Quel est le montant du loyer ?", "Quel est le loyer ?", "À combien est le loyer ?",
@@ -1133,10 +1146,10 @@ LESSONS = [
                 "« Meilleurs vœux » is the set phrase for the New Year."),
             gap("___ pour votre mariage !", "Congratulations on your wedding!", ["Félicitations", "Bonne chance", "Santé"], "Félicitations",
                 "« Félicitations » is for good news. « Bonne chance » is for something still to come, and « santé » is a toast."),
-            reply("C'est mon anniversaire aujourd'hui !", "It's my birthday today!",
-                  ["Joyeux anniversaire !", "Bonne année !", "Bon appétit !"], "Joyeux anniversaire !",
-                  "Happy birthday!",
-                  "Someone's birthday gets « joyeux anniversaire » (or « bonne fête » in Québec). The other two are for New Year and meals."),
+            reply("On se marie en juin !", "We're getting married in June!",
+                  ["Toutes mes félicitations !", "Bonne année et bonne santé !", "Bon courage !"], "Toutes mes félicitations !", "Congratulations!",
+                  "Good news gets « félicitations ». « Bonne année » is for the New Year, and « bon courage » wishes someone strength for something "
+                  "hard."),
             build("Joyeux Noël et bonnes fêtes !", "Merry Christmas and happy holidays!", extra=["bon"],
                   why="« Fêtes » is feminine and plural, so it's « bonnes ». « Bon » would go with a masculine word: « bon anniversaire »."),
             build("Félicitations pour ton nouveau travail !", "Congratulations on your new job!", extra=["de"],

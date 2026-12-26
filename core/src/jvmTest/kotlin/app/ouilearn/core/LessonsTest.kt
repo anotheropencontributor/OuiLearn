@@ -59,6 +59,14 @@ class LessonsTest {
         assertTrue((0 until 20).map { Choices.order(e.choices, "1-$it") }.toSet().size > 1)
     }
 
+    /** With three choices, the right one is the longest a third of the time by chance. Much more, and it can be picked without reading. */
+    @Test
+    fun theRightReplyIsNotUsuallyTheLongest() {
+        val replies = data.lessons.flatMap { l -> l.exercises.filter { it.type == ExerciseType.Reply } }
+        val share = replies.count { e -> (e.choices - e.answer).all { it.length < e.answer.length } }.toDouble() / replies.size
+        assertTrue(share < 0.4, "the right reply is the longest in ${(share * 100).toInt()} % of exercises")
+    }
+
     /** Conjugation starts with the tenses of the learner's level, so a lesson at that level or below has to teach each. */
     @Test
     fun theTensesOfALevelAreTaughtByThen() {

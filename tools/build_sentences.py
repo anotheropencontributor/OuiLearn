@@ -20,8 +20,9 @@ lesson id, or "mistake:" and the mistake id.
 A key phrase that is also the answer of one of its lesson's translate exercises takes that
 exercise's accepted answers as synonyms, so a typed card counts them too, and so do the other orders
 of its words that the lesson accepts, and the forms in
-tools/sentence_address.tsv (the other "you"), tools/sentence_gender.tsv (said by or to a woman), and
-tools/sentence_numbers.tsv (figures and times said another way). A row of tools/accepted_answers.tsv
+tools/sentence_address.tsv (the other "you"), tools/sentence_gender.tsv (said by or to a woman),
+tools/sentence_numbers.tsv (figures and times said another way), and tools/sentence_wordings.tsv (the
+same thing in other words, where no exercise asks for the phrase). A row of tools/accepted_answers.tsv
 gives a card another English translation it takes without showing it.
 A mistake's card has the wrong version in its note, after the example's own note, if it has one,
 or else the mistake's summary.
@@ -44,9 +45,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 OUT = DECK_DIR / "sentences.json"
 # The same sentence with the other "you" (tu or vous), where the English doesn't say which is meant,
-# said by or to a woman, where it doesn't say who speaks or is spoken to, and with its figures or
-# time said another way.
-OTHER_FORMS = (ROOT / "tools/sentence_address.tsv", ROOT / "tools/sentence_gender.tsv", ROOT / "tools/sentence_numbers.tsv")
+# said by or to a woman, where it doesn't say who speaks or is spoken to, with its figures or time
+# said another way, and in other words.
+OTHER_FORMS = (ROOT / "tools/sentence_address.tsv", ROOT / "tools/sentence_gender.tsv", ROOT / "tools/sentence_numbers.tsv",
+               ROOT / "tools/sentence_wordings.tsv")
 SLUG_WORDS = 6
 # The lessons whose phrases belong to one region or register, so the card says so.
 REGION = {"b1-quebec": "qc", "b2-quebec-speech": "qc", "c1-slang": "fr"}
@@ -94,7 +96,7 @@ def unique(base, seen):
 
 
 def other_forms():
-    """Card id to the card's other forms: the other "you", the other gender, then figures said another way (OTHER_FORMS)."""
+    """Card id to the card's other forms: the other "you", the other gender, figures said another way, then other wordings (OTHER_FORMS)."""
     out = {}
     for path in OTHER_FORMS:
         for line in path.read_text(encoding="utf-8").splitlines():

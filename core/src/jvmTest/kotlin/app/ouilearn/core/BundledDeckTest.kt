@@ -64,11 +64,11 @@ class BundledDeckTest {
 
     /**
      * Sentence cards' other forms: with the other "you" (tools/sentence_address.tsv), said by or
-     * to a woman (tools/sentence_gender.tsv), and with figures or times said another way
-     * (tools/sentence_numbers.tsv).
+     * to a woman (tools/sentence_gender.tsv), with figures or times said another way
+     * (tools/sentence_numbers.tsv), and in other words (tools/sentence_wordings.tsv).
      */
     private val otherForms: Map<String, List<String>> =
-        listOf("tools/sentence_address.tsv", "tools/sentence_gender.tsv", "tools/sentence_numbers.tsv")
+        listOf("tools/sentence_address.tsv", "tools/sentence_gender.tsv", "tools/sentence_numbers.tsv", "tools/sentence_wordings.tsv")
             .flatMap { File(dir.parentFile.parentFile.parentFile.parentFile.parentFile, it).readLines() }
             .filter { it.isNotBlank() && !it.startsWith("#") }
             .map { it.split('\t') }
@@ -729,7 +729,7 @@ class BundledDeckTest {
         val cafe = all.first { it.id == "ls-a1-cafe-vous-avez-des-croissants" }
         assertEquals(Verdict.Wrong, checker.checkFrench("Tu as des croissants ?", cafe, Region.France).verdict)
         val cards = all.map { it.id }.toSet()
-        assertTrue(otherForms.keys.all { it in cards }, "tools/sentence_address.tsv, sentence_gender.tsv, or sentence_numbers.tsv names cards that don't exist")
+        assertTrue(otherForms.keys.all { it in cards }, "A file of other forms (tools/sentence_*.tsv) names cards that don't exist")
     }
 
     @Test

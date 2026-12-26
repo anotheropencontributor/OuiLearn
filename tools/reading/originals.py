@@ -280,7 +280,7 @@ ORIGINALS = [
             ("Toute notre dignité consiste donc en la pensée. C'est de là qu'il faut nous relever, non de l'espace et de la durée, que nous ne saurions remplir. Travaillons donc à bien penser : voilà le principe de la morale.",
              "All our dignity therefore consists in thought. It is by thought that we must raise ourselves up, not by space and time, which we could never fill. Let us work then to think well: that is the principle of morality."),
         ],
-        note="From Pascal's Pensées, published in 1670 after his death and still studied in French schools. Notice « quand » with the conditional (« quand l'univers l'écraserait »: even if the universe were to crush him) and « ne saurions » (could not, formal).",
+        note="From Pascal's Pensées, published in 1670 after his death and still studied in French schools. Notice the conditionnel (would do) after « quand »: « quand l'univers l'écraserait » is even if the universe were to crush him. « Ne saurions » is a formal could not.",
         glossary=[("roseau", "reed"), ("s'armer", "to arm oneself"), ("vapeur", "vapour, mist"),
                   ("dignité", "dignity"), ("consister en", "to consist in"), ("se relever", "to rise, lift oneself up"),
                   ("ne saurions", "could not (formal literary use of savoir)")],

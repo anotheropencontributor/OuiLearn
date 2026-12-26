@@ -81,6 +81,13 @@ class ReadingTest {
     }
 
     @Test
+    fun theRightAnswerIsNotUsuallyTheLongest() {
+        val questions = texts.flatMap { it.questions }
+        val share = questions.count { q -> (q.choices - q.answer).all { it.length < q.answer.length } }.toDouble() / questions.size
+        assertTrue(share < 0.4, "the right answer is the longest in ${(share * 100).toInt()} % of questions")
+    }
+
+    @Test
     fun linkedLessonsExist() {
         val lessons = Lessons.parse(File(deckDir, "lessons.json").readText()).lessons.map { it.id }.toSet()
         texts.forEach { t -> t.lessons.forEach { assertTrue(it in lessons, "${t.id}: unknown lesson $it") } }

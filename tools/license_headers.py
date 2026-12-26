@@ -80,6 +80,7 @@ CONTENT = {
     "tools/sentence_address.tsv": WRITTEN,
     "tools/sentence_gender.tsv": WRITTEN,
     "tools/sentence_numbers.tsv": WRITTEN,
+    "tools/sentence_wordings.tsv": WRITTEN,
     "tools/situation_cards.tsv": WRITTEN,
     "tools/accepted_answers.tsv": ADAPTED,
     "tools/cefr_overrides.tsv": ADAPTED,

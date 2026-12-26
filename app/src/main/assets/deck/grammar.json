@@ -40,7 +40,7 @@
    "forms": [
     "d'"
    ],
-   "note": "De + le makes du, de + les makes des."
+   "note": "De + le makes du, de + les makes des. De la and de l' can also mean some: de la viande, some meat."
   },
   {
    "term": "à",
@@ -392,7 +392,7 @@
   },
   {
    "term": "quoique",
-   "en": "although (followed by the subjunctive)",
+   "en": "although, followed by the subjonctif (subjunctive)",
    "forms": [
     "quoiqu'"
    ]
@@ -420,21 +420,21 @@
   },
   {
    "term": "bien que",
-   "en": "although (followed by the subjunctive)",
+   "en": "although, followed by the subjonctif (subjunctive)",
    "forms": [
     "bien qu'"
    ]
   },
   {
    "term": "pour que",
-   "en": "so that (followed by the subjunctive)",
+   "en": "so that, followed by the subjonctif (subjunctive)",
    "forms": [
     "pour qu'"
    ]
   },
   {
    "term": "afin que",
-   "en": "so that (followed by the subjunctive)",
+   "en": "so that, followed by the subjonctif (subjunctive)",
    "forms": [
     "afin qu'"
    ]
@@ -455,7 +455,7 @@
   },
   {
    "term": "avant que",
-   "en": "before (followed by the subjunctive)",
+   "en": "before, followed by the subjonctif (subjunctive)",
    "forms": [
     "avant qu'"
    ]
@@ -466,25 +466,25 @@
    "forms": [
     "après qu'"
    ],
-   "note": "Careful French uses the indicative after it (après qu'il est parti), though the subjunctive is often heard."
+   "note": "Careful French uses the indicatif (the usual form) after it: après qu'il est parti. The subjonctif (subjunctive) is often heard too."
   },
   {
    "term": "sans que",
-   "en": "without (followed by the subjunctive)",
+   "en": "without, followed by the subjonctif (subjunctive)",
    "forms": [
     "sans qu'"
    ]
   },
   {
    "term": "à moins que",
-   "en": "unless (followed by the subjunctive)",
+   "en": "unless, followed by the subjonctif (subjunctive)",
    "forms": [
     "à moins qu'"
    ]
   },
   {
    "term": "jusqu'à ce que",
-   "en": "until (followed by the subjunctive)",
+   "en": "until, followed by the subjonctif (subjunctive)",
    "forms": [
     "jusqu'à ce qu'"
    ]
@@ -543,11 +543,11 @@
   },
   {
    "term": "ne",
-   "en": "not: goes with pas, plus, jamais, rien or personne (ne... pas, not; ne... plus, no longer)",
+   "en": "not: goes with pas, plus, jamais, rien, or personne (ne... pas, not; ne... plus, no longer)",
    "forms": [
     "n'"
    ],
-   "note": "In everyday speech ne is often dropped: je sais pas."
+   "note": "In everyday speech ne is often dropped: je sais pas. In careful French, a ne without pas can add no meaning: avant qu'il ne parte, before he leaves."
   },
   {
    "term": "ne... que",

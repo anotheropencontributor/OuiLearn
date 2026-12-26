@@ -64,7 +64,7 @@ class LearnAndBrowseTest {
             click(hint)
             search("object pronouns")
             click("Direct object pronouns")
-            click("Use le, la and les")
+            click("Use le, la, and les")
             click("Back")
             waitFor("In the texts")
             click("Back")

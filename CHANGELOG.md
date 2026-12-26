@@ -171,6 +171,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### On phones and tablets
 
 - With TalkBack, French is read with a French voice on every page, also when your phone is in English. In many places it was read as if it were English.
+- On a small phone, checking a typed answer in **Conjugation** could close the app. So could other pages with little height, such as a phone held sideways with the keyboard open.
 - On a small phone with very large text, long words stay whole, **Sort** and **Filters** stay in reach in Browse, and the field for a list or a text of your own keeps its room above the keyboard.
 - **What's new** in **Settings**, under **Help and about**, opens these notes in your browser.
 - **Settings** says so when reminders are on but notifications are turned off for OuiLearn.

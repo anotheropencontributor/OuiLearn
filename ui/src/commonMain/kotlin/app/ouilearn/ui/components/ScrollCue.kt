@@ -162,7 +162,7 @@ fun ScrollCueBox(
                 val pad = 4.dp.toPx()
                 val trackHeight = (size.height - pad * 2).coerceAtLeast(1f)
                 val visibleFraction = size.height / (size.height + maxScroll)
-                val thumbHeight = (trackHeight * visibleFraction).coerceIn(24.dp.toPx(), trackHeight)
+                val thumbHeight = (trackHeight * visibleFraction).coerceIn(minOf(24.dp.toPx(), trackHeight), trackHeight)
                 val scrollFraction = state.value.toFloat() / maxScroll
                 val thumbTop = pad + (trackHeight - thumbHeight) * scrollFraction
                 drawRoundRect(

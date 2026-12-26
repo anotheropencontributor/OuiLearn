@@ -148,6 +148,8 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     StoredSetting(longPreferencesKey("after_break"), String::toLongOrNull, { afterBreak }) { copy(afterBreak = it) },
     StoredSetting(longPreferencesKey("new_words_back"), String::toLongOrNull, { newWordsBack }) { copy(newWordsBack = it) },
     StoredSetting(longPreferencesKey("new_words_later"), String::toLongOrNull, { newWordsLater }) { copy(newWordsLater = it) },
+    StoredSetting(longPreferencesKey("spread_after"), String::toLongOrNull, { spreadAfter }) { copy(spreadAfter = it) },
+    StoredSetting(intPreferencesKey("spread_per_day"), String::toIntOrNull, { spreadPerDay }) { copy(spreadPerDay = it) },
     flag("notes_tile_offered", { notesTileOffered }) { copy(notesTileOffered = it) },
 )
 

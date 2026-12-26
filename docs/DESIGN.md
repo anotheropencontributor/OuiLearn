@@ -45,6 +45,8 @@ Someone who comes back after two weeks finds a pile of reviews, and a pile is a 
 
 New words wait until the pile is down to the daily goal, since each one would add to it. That changes what some learners are used to, so anyone who had the app before is asked first, on the day it would matter.
 
+When the pile is several times the daily goal, the app asks once whether to spread it over the coming days, and says how many a day that makes and for about how long. It asks because both answers are good ones. Some want to know that everything is there, and others want a day that ends. The share is larger than the daily goal, since reviews that are done come back too: at the goal alone, a pile of a few hundred takes months. Spreading only holds cards back from the day, as the daily maximum does. Rescheduling them would put dates in their history that no answer gave them. The learner can stop at any time, and nothing has to be put right then.
+
 A large pile can take months to clear, and someone who only reviews old words for that long stops learning. So after two weeks the app asks whether a few new words a day should come back. It asks instead of deciding, and **Not yet** is as good an answer. On any day, waiting or not, new words are one tap away beside **Study**.
 
 A session never ends on a bare countdown. When the only cards left are in a learning step of a few minutes, the screen says so. It offers to go through them now, to take a few more cards while they wait, or to stop. Today counts only the cards that can be answered at once.

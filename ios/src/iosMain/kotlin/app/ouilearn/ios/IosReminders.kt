@@ -102,7 +102,7 @@ class IosReminders(private val container: IosContainer) {
         return ReminderSchedule.slots(now, ReminderSchedule.times(settings), settings.dayStartHour).mapNotNull { slot ->
             val says = if (slot.today) ReminderSchedule.saysNow(settings, today, progress) else {
                 val due = dueByDay.getOrPut(slot.day) { container.study.observeDue(settings, slot.at).first() }
-                val fresh = AfterBreak.newPerDay(settings, due.onBreak, due.away)
+                val fresh = AfterBreak.newPerDay(settings, due.onBreak, due.away, spread = due.spread != null)
                 ReminderSchedule.says(slot, settings, today, progress, ReminderSchedule.cardsLater(settings, progress, due), fresh)
             }
             if (says == null) return@mapNotNull null

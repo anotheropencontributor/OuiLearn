@@ -111,6 +111,7 @@ import app.ouilearn.ui.res.today_expressions
 import app.ouilearn.ui.res.today_minute
 import app.ouilearn.ui.res.today_practice
 import app.ouilearn.ui.res.today_practice_notes
+import app.ouilearn.ui.res.today_spread_stopped
 import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.settings.SettingsFolder
@@ -177,6 +178,14 @@ internal fun TodayScreen(
         openWord = { onOpen(EntryRoute(it)) },
         changeLimits = { onSettings(SettingsFolder.Study) },
         chooseWords = { onSettings(SettingsFolder.Content) },
+        stopSpread = { back ->
+            vm.offers.answerSpread(back.from, perDay = null)
+            scope.launch {
+                snackbar.currentSnackbarData?.dismiss()
+                val undone = snackbar.showSnackbar(getString(Res.string.today_spread_stopped), getString(Res.string.action_undo), duration = undoFor)
+                if (undone == SnackbarResult.ActionPerformed) vm.offers.answerSpread(back.from, back.spread?.perDay)
+            }
+        },
     )
     val state = study?.let { studyState(it) }
     val enter = state?.let { actions.onEnter(it) }

@@ -123,6 +123,10 @@ import app.ouilearn.ui.res.today_ask_new_line
 import app.ouilearn.ui.res.today_ask_new_no
 import app.ouilearn.ui.res.today_ask_new_title
 import app.ouilearn.ui.res.today_ask_new_yes
+import app.ouilearn.ui.res.today_ask_spread_line
+import app.ouilearn.ui.res.today_ask_spread_no
+import app.ouilearn.ui.res.today_ask_spread_title
+import app.ouilearn.ui.res.today_ask_spread_yes
 import app.ouilearn.ui.res.today_back_text
 import app.ouilearn.ui.res.today_else
 import app.ouilearn.ui.res.today_keep_lesson
@@ -158,6 +162,9 @@ sealed interface Step {
 
     /** Whether new words should come back after waiting two weeks, a [few] a day while [left] cards are still to review. */
     data class NewBack(val left: Int, val few: Int) : Step
+
+    /** Whether to spread the [waiting] reviews after a long break as [plan] has it. The answer is kept with [from], the last answer before the break. */
+    data class Spread(val plan: app.ouilearn.data.Spread, val waiting: Int, val from: Long) : Step
 
     data class ToLesson(val lesson: Lesson, val unfinished: Boolean = false) : Step
 
@@ -204,7 +211,7 @@ data class Drill(val kind: RoutineKind, val tenses: Set<VerbTense> = emptySet(),
 data class TodaySteps(val next: Step?, val resume: Step?, val others: List<Step>)
 
 /**
- * Picks the steps: the questions about new words after a break, then an offer, then what the learner
+ * Picks the steps: the questions about the reviews and the new words after a break, then an offer, then what the learner
  * chose today, then something unfinished, then on the first day [back] a very short text, then the
  * lesson or the text that fits. On a [wide] window what is unfinished stands under Continue, so it
  * is not the next step as well. Nothing done or read is ever unfinished, and nothing is named twice.
@@ -257,6 +264,7 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySt
     }
 
     val asked = when {
+        back?.askSpread != null -> Step.Spread(back.askSpread!!, back.left, back.from)
         back?.askNewWait == true -> Step.NewWait
         back?.askNewBack == true -> Step.NewBack(back.left, lessons.settings.let { AfterBreak.few(it.newPerDay, it.dailyGoal) })
         else -> null
@@ -289,6 +297,7 @@ private val Step.key: Any
     get() = when (this) {
         is Step.Offered -> offer.key
         Step.NewWait, is Step.NewBack -> "new words"
+        is Step.Spread -> "spread"
         is Step.ToLesson -> "lesson ${lesson.id}"
         is Step.ToText -> "text ${text.id}"
         is Step.ToDrill -> "drill ${drill.kind}"
@@ -297,7 +306,7 @@ private val Step.key: Any
 /** How the choice of this step is kept for the day, or null for an offer. */
 internal val Step.activity: LastActivity?
     get() = when (this) {
-        is Step.Offered, Step.NewWait, is Step.NewBack -> null
+        is Step.Offered, Step.NewWait, is Step.NewBack, is Step.Spread -> null
         is Step.ToLesson -> LastActivity(ActivityKind.Lesson, lesson.id)
         is Step.ToText -> LastActivity(ActivityKind.Reading, text.id)
         is Step.ToDrill -> drill.activity
@@ -305,7 +314,7 @@ internal val Step.activity: LastActivity?
 
 internal val Step.route: Any?
     get() = when (this) {
-        is Step.Offered, Step.NewWait, is Step.NewBack -> null
+        is Step.Offered, Step.NewWait, is Step.NewBack, is Step.Spread -> null
         is Step.ToLesson -> LessonRoute(lesson.id)
         is Step.ToText -> ReadingRoute(text.id)
         is Step.ToDrill -> drill.route
@@ -335,6 +344,12 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
             val goal = ui.lessons.settings.dailyGoal
             StepText(Icons.Outlined.School, "", stringResource(Res.string.today_ask_new_title), pluralStringResource(Res.plurals.today_ask_new_line, goal, grouped(goal)))
         }
+        is Step.Spread -> StepText(
+            Icons.Outlined.School,
+            "",
+            stringResource(Res.string.today_ask_spread_title),
+            pluralStringResource(Res.plurals.today_ask_spread_line, step.plan.days, step.plan.days, grouped(step.waiting), grouped(step.plan.perDay)),
+        )
         is Step.NewBack -> StepText(
             Icons.Outlined.School,
             stringResource(Res.string.routine_kind_new_words),
@@ -493,7 +508,7 @@ internal fun NextPanel(
             } else if (headed) Spacer(Modifier.weight(1f))
             if (short) Gap(Spacing.s, Spacing.s, Spacing.l) else Spacer(Modifier.height(Spacing.m))
             val offer = (step as? Step.Offered)?.offer
-            val asks = offer != null || step == Step.NewWait || step is Step.NewBack
+            val asks = offer != null || step == Step.NewWait || step is Step.NewBack || step is Step.Spread
             val labels = when (step) {
                 is Step.Offered -> when (val made = step.offer) {
                     is Offer.HigherLevel -> listOf(stringResource(Res.string.offer_level_move, made.next.to.name))
@@ -501,6 +516,7 @@ internal fun NextPanel(
                 }
                 Step.NewWait -> listOf(stringResource(Res.string.today_ask_new_yes))
                 is Step.NewBack -> listOf(stringResource(Res.string.today_ask_back_yes))
+                is Step.Spread -> listOf(stringResource(Res.string.today_ask_spread_yes))
                 is Step.ToLesson ->
                     if (step.unfinished) listOf(stringResource(Res.string.today_keep_lesson), stringResource(Res.string.action_continue))
                     else listOf(stringResource(Res.string.today_start_lesson), stringResource(Res.string.trainer_start))
@@ -512,6 +528,7 @@ internal fun NextPanel(
             val second = when {
                 offer is Offer.KnownWords -> stringResource(Res.string.offer_known_keep)
                 step == Step.NewWait -> stringResource(Res.string.today_ask_new_no)
+                step is Step.Spread -> stringResource(Res.string.today_ask_spread_no)
                 asks -> stringResource(Res.string.today_not_yet)
                 others.isNotEmpty() -> stringResource(Res.string.today_else)
                 else -> null
@@ -525,6 +542,7 @@ internal fun NextPanel(
                         null -> when (step) {
                             Step.NewWait -> offers.answerNewWait(true)
                             is Step.NewBack -> offers.answerNewBack(true)
+                            is Step.Spread -> offers.answerSpread(step.from, step.plan.perDay)
                             else -> step.route?.let(onOpen)
                         }
                     }
@@ -535,6 +553,7 @@ internal fun NextPanel(
                             when {
                                 offer != null -> offers.decline(offer)
                                 step == Step.NewWait -> offers.answerNewWait(false)
+                                step is Step.Spread -> offers.answerSpread(step.from, perDay = null)
                                 else -> offers.answerNewBack(false)
                             }
                         },

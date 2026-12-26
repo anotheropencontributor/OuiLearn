@@ -326,6 +326,22 @@
         <item quantity="other">Il vous reste %1$d cartes à revoir. Les nouveaux mots reviendraient à raison de %2$d par jour.</item>
     </plurals>
     <string name="today_ask_back_yes">Oui, les reprendre</string>
+    <string name="today_ask_spread_title">Répartir les révisions ?</string>
+    <plurals name="today_ask_spread_line">
+        <item quantity="one">%2$d révisions vous attendent. Réparties, elles arrivent par %3$d au plus chaque jour pendant environ %1$d jour, et les nouveaux mots attendent la fin. Sinon, elles sont toutes prêtes chaque jour. Dans les deux cas, vous gardez votre progression, et vous pouvez arrêter la répartition à tout moment.</item>
+        <item quantity="many">%2$d révisions vous attendent. Réparties, elles arrivent par %3$d au plus chaque jour pendant environ %1$d jours, et les nouveaux mots attendent la fin. Sinon, elles sont toutes prêtes chaque jour. Dans les deux cas, vous gardez votre progression, et vous pouvez arrêter la répartition à tout moment.</item>
+        <item quantity="other">%2$d révisions vous attendent. Réparties, elles arrivent par %3$d au plus chaque jour pendant environ %1$d jours, et les nouveaux mots attendent la fin. Sinon, elles sont toutes prêtes chaque jour. Dans les deux cas, vous gardez votre progression, et vous pouvez arrêter la répartition à tout moment.</item>
+    </plurals>
+    <string name="today_ask_spread_yes">Oui, les répartir</string>
+    <string name="today_ask_spread_no">Non, tout garder</string>
+    <plurals name="today_spread_left">
+        <item quantity="one">%2$d autres attendent leur tour, pendant environ %1$d jour. Les nouveaux mots reviendront ensuite.</item>
+        <item quantity="many">%2$d autres attendent leur tour, pendant environ %1$d jours. Les nouveaux mots reviendront ensuite.</item>
+        <item quantity="other">%2$d autres attendent leur tour, pendant environ %1$d jours. Les nouveaux mots reviendront ensuite.</item>
+    </plurals>
+    <string name="today_spread_done">C’est tout pour aujourd’hui.</string>
+    <string name="today_spread_stop">Ne plus les répartir</string>
+    <string name="today_spread_stopped">Toutes les révisions sont de nouveau prêtes</string>
     <string name="today_back_text">Un texte court pour vous remettre au français.</string>
 
     <plurals name="cards_left">
@@ -374,6 +390,7 @@
     </plurals>
     <string name="study_more_new_note">Ces nouveaux mots dépassent votre limite quotidienne, pour aujourd’hui seulement. Chacun ajoute des révisions dans les jours qui viennent.</string>
     <string name="study_more_reviews_note">Ces révisions sont à faire, mais dépassent votre maximum quotidien. En faire maintenant en laisse moins pour demain.</string>
+    <string name="study_more_spread_note">Ces révisions étaient prévues pour un autre jour. En faire quelques-unes maintenant en laissera moins pour la suite.</string>
     <plurals name="study_next_new">
         <item quantity="one">Apprendre %1$d nouveau mot</item>
         <item quantity="many">Apprendre %1$d nouveaux mots</item>

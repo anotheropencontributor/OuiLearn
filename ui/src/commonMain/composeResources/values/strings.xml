@@ -280,6 +280,20 @@
         <item quantity="other">You still have %1$d cards to review. New words would come back at %2$d a day.</item>
     </plurals>
     <string name="today_ask_back_yes">Yes, bring them back</string>
+    <string name="today_ask_spread_title">Spread out the reviews?</string>
+    <plurals name="today_ask_spread_line">
+        <item quantity="one">%2$d are waiting. Spread out, they come up to %3$d a day for about %1$d day, and new words wait until then. Kept together, they are all ready every day. You keep your progress either way, and you can stop spreading at any time.</item>
+        <item quantity="other">%2$d are waiting. Spread out, they come up to %3$d a day for about %1$d days, and new words wait until then. Kept together, they are all ready every day. You keep your progress either way, and you can stop spreading at any time.</item>
+    </plurals>
+    <string name="today_ask_spread_yes">Spread them out</string>
+    <string name="today_ask_spread_no">Keep them together</string>
+    <plurals name="today_spread_left">
+        <item quantity="one">%2$d more wait their turn, for about %1$d day. New words come back after that.</item>
+        <item quantity="other">%2$d more wait their turn, for about %1$d days. New words come back after that.</item>
+    </plurals>
+    <string name="today_spread_done">That’s all for today.</string>
+    <string name="today_spread_stop">Stop spreading them out</string>
+    <string name="today_spread_stopped">All the reviews are ready again</string>
     <string name="today_back_text">A short one to get back into French.</string>
 
     <plurals name="cards_left">
@@ -324,6 +338,7 @@
     </plurals>
     <string name="study_more_new_note">Extra new words go past your daily limit, for today only. Each one adds reviews over the coming days.</string>
     <string name="study_more_reviews_note">These reviews are due, but over your daily maximum. Doing some now leaves fewer for tomorrow.</string>
+    <string name="study_more_spread_note">These reviews were left for another day. Doing some now leaves fewer for later.</string>
     <plurals name="study_next_new">
         <item quantity="one">Learn %1$d new word</item>
         <item quantity="other">Learn %1$d new words</item>

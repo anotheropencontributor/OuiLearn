@@ -100,6 +100,10 @@ data class Settings(
     val newWordsBack: Long? = null,
     /** When the learner last let new words wait during a break, by a "not yet" or by choosing the wait. */
     val newWordsLater: Long? = null,
+    /** The break after which the learner has said whether to spread the reviews that waited ([Spread]), as [afterBreak] has it. */
+    val spreadAfter: Long? = null,
+    /** The reviews of a day while they are spread after the break of [spreadAfter], or null when the learner said no. */
+    val spreadPerDay: Int? = null,
     /** Practising a topic grades its cards as usual. Turned off, topic practice is a free run that changes no progress. */
     val topicPracticeCounts: Boolean = true,
     /**
@@ -303,6 +307,7 @@ data class Settings(
             newPerDay = newPerDay.coerceIn(0, 1_000),
             maxReviewsPerDay = maxReviewsPerDay.coerceIn(0, 10_000),
             dailyGoal = dailyGoal.coerceIn(1, 10_000),
+            spreadPerDay = spreadPerDay?.coerceIn(1, 10_000),
             routine = routine.sanitized(),
             savedRoutines = savedRoutines.map { it.sanitized().plan() }.filter { it.items.isNotEmpty() }.take(Routine.MAX_SAVED),
             desiredRetention = desiredRetention.clamp(0.7f, 0.99f, d.desiredRetention),

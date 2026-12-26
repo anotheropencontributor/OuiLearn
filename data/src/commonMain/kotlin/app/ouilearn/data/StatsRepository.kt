@@ -72,7 +72,7 @@ data class TodayProgress(
     /** What the app offers a learner who is back from a break, or null for everyone else. */
     val back: BackFromBreak? = null,
 ) {
-    /** What the first button, the widget, and the reminder offer: the day's cards, or after a break the first of them. */
+    /** What the first button, the widget, and the reminder offer: the day's cards, or after a break the first of them unless they are spread. */
     val offered: Offered get() = back?.offered ?: Offered(dueNow, newAvailable)
 
     /** The cards to review that a session would show at once. */
@@ -108,8 +108,14 @@ data class BackFromBreak(
     val askNewWait: Boolean,
     /** Whether new words should come back is to be asked: they have waited for [AfterBreak.ASK_DAYS]. */
     val askNewBack: Boolean = false,
-    /** The reviews still to do, those the daily maximum holds back included. */
+    /** The reviews still to do, those held back included. */
     val left: Int = 0,
+    /** The last answer before the break, which the answer to [askSpread] is kept with. */
+    val from: Long = 0,
+    /** Whether to spread the reviews is still to be asked, and how they would be. */
+    val askSpread: Spread? = null,
+    /** The reviews are spread: the most a day has, and about how many more days the ones held back take. */
+    val spread: Spread? = null,
 ) {
     /** The first study day after the break. */
     val firstDay: Boolean get() = lastStudied != null && AfterBreak.away(lastStudied.daysAgo.toLong())
@@ -214,6 +220,9 @@ class StatsRepository(
                     askNewWait = s.pauseNewWhenBehind && s.newWaitAfterBreak == null && available > 0 && !behind && !AfterBreak.newWordsBack(s, due.cards.away),
                     askNewBack = due.askNewBack && all > 0,
                     left = due.cards.count + due.cards.held,
+                    from = due.cards.breakFrom ?: 0,
+                    askSpread = if (s.spreadAfter == due.cards.breakFrom) null else Spread.offer(due.cards.waiting - due.cards.learning, s.dailyGoal, s.maxReviewsPerDay),
+                    spread = due.cards.spread?.let { Spread(it, Spread.days(due.cards.held, it)) },
                 ),
             )
         }

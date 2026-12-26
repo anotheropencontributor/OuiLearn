@@ -188,7 +188,7 @@ class StudyViewModel(
             } else {
                 val session = repo.buildSession(settings, topic, mode)
                 easierIds += session.easier
-                val batch = session.onBreak && !whole && topic == null && mode == StudyMode.All
+                val batch = session.inBatches && !whole && topic == null && mode == StudyMode.All
                 _state.update { it.copy(batch = batch) }
                 if (batch) session.cards.take(settings.dailyGoal) else session.cards
             }
@@ -234,9 +234,9 @@ class StudyViewModel(
             val settings = settingsRepo.current()
             val session = repo.buildSession(settings)
             easierIds += session.easier
-            _state.update { it.copy(batch = session.onBreak) }
+            _state.update { it.copy(batch = session.inBatches) }
             val next = cards.newTo(session.cards)
-            if (next.isNotEmpty()) return if (session.onBreak) next.take(settings.dailyGoal) else next
+            if (next.isNotEmpty()) return if (session.inBatches) next.take(settings.dailyGoal) else next
         }
         val extra = today.more(mode)
         if (extra.none) return emptyList()

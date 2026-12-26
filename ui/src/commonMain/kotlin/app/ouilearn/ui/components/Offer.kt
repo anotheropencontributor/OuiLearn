@@ -36,6 +36,7 @@ import app.ouilearn.data.AfterBreak
 import app.ouilearn.data.NextLevel
 import app.ouilearn.data.Offer
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.Spread
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.percent
@@ -98,6 +99,11 @@ class Offers(
     /** Whether new words come back, a few a day, for a learner whose break they have waited out ([AfterBreak]). */
     fun answerNewBack(back: Boolean) = change {
         settingsRepo.update { if (back) it.copy(newWordsBack = it.afterBreak) else it.copy(newWordsLater = nowMillis()) }
+    }
+
+    /** Whether the reviews that waited after the break [from] are spread, [perDay] of them a day, or all ready at once for null ([Spread]). */
+    fun answerSpread(from: Long, perDay: Int?) = change {
+        settingsRepo.update { Spread.choose(it, from, perDay, nowMillis()) }
     }
 
     private fun change(block: suspend () -> Unit) {

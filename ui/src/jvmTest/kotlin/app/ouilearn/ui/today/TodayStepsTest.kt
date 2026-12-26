@@ -36,6 +36,7 @@ import app.ouilearn.data.Offer
 import app.ouilearn.data.Offered
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
+import app.ouilearn.data.Spread
 import app.ouilearn.data.Streak
 import app.ouilearn.data.StudiedDay
 import app.ouilearn.data.StudyDay
@@ -313,6 +314,27 @@ class TodayStepsTest {
             assertNull(steps.next?.route)
             assertNull(steps.next?.activity)
         }
+    }
+
+    /** Before the question about new words, which wait anyway while the reviews are spread. */
+    @Test
+    fun theQuestionWhetherToSpreadTheReviewsComesFirst() {
+        val plan = Spread(perDay = 40, days = 21)
+        val asks = back(ask = true).copy(askSpread = plan, left = 328, from = 5)
+        for (wide in listOf(false, true)) {
+            val steps = todaySteps(ui(unfinished = listOf("tale")), wide, asks)
+            assertEquals(Step.Spread(plan, waiting = 328, from = 5), steps.next)
+            assertNull(steps.next?.route)
+            assertNull(steps.next?.activity)
+        }
+    }
+
+    @Test
+    fun spreadReviewsHaveTheirOwnState() {
+        val spread = back(away = false).copy(spread = Spread(perDay = 40, days = 14))
+        assertEquals(StudyState.Spread, studyState(study(due = 40, held = 200, met = true, paused = true, back = spread)))
+        assertEquals(StudyState.MaxReached, studyState(study(held = 200, met = true, back = spread)))
+        assertEquals(NewCards(15, more = false), newCards(StudyState.Spread, study(due = 40, held = 200, back = spread).today.copy(newWaiting = 15)))
     }
 
     /** On the first day back a very short text, unless the learner chose or left something. */

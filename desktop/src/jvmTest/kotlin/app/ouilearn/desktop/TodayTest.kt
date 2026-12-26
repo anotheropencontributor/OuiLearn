@@ -284,6 +284,8 @@ class TodayTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             waitFor("Good to see you again")
             assertTrue(shows("Study all 16") && shows("10 of the 16 cards are new."))
+            click("Keep them together")
+            waitFor("Should new words wait?")
             click("Yes, wait")
             waitUntil(timeoutMillis = 30_000) { !shows("Should new words wait?") }
             assertEquals(true, runBlocking { app.container.settings.current().newWaitAfterBreak })
@@ -302,6 +304,41 @@ class TodayTest {
             click("Done")
             waitFor("4 cards are left")
             assertTrue(shows("You’ve done 2 today."))
+        }
+    }
+
+    /** The day's part and what is left for later, and back to all of them, which can be taken back. */
+    @Test
+    fun aLongBreakCanBeSpreadOverSeveralDays() = withApp({ it.copy(firstDays = false, dailyGoal = 2, newPerDay = 10) }) { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            val longAgo = nowMillis() - 60 * 86_400_000L
+            app.container.study.buildQueue(settings, now = longAgo).take(8).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Spread out the reviews?")
+            assertTrue(shows("8 are waiting. Spread out, they come up to 5 a day for about 4 days", substring = true))
+            click("Spread them out")
+            waitFor("5 cards are ready")
+            assertTrue(shows("3 more wait their turn, for about 2 days. New words come back after that."))
+            assertFalse(shows("Spread out the reviews?"))
+            click("Stop spreading them out")
+            waitFor("Good to see you again")
+            assertTrue(shows("Study all 8") && !shows("Spread out the reviews?"))
+            click("Undo")
+            waitFor("5 cards are ready")
+            onNode(named("Study") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+            repeat(5) {
+                click("Show answer")
+                waitFor("Easy", substring = true)
+                onAllNodes(named("Easy", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+                waitForIdle()
+            }
+            waitFor("These reviews were left for another day. Doing some now leaves fewer for later.")
+            click("Done")
+            waitFor("5 reviews done")
+            assertTrue(shows("That’s all for today. 3 more wait their turn, for about 2 days. New words come back after that."))
         }
     }
 
@@ -725,7 +762,7 @@ class TodayTest {
         runBlocking {
             val settings = app.container.settings.current()
             val longAgo = nowMillis() - 60 * 86_400_000L
-            app.container.study.buildQueue(settings, now = longAgo).take(6).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
+            app.container.study.buildQueue(settings, now = longAgo).take(5).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
         }
         runDesktopComposeUiTest(width = 1280, height = 800) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }

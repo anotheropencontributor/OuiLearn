@@ -165,6 +165,8 @@ class SettingsRepositoryTest {
             afterBreak = 1_766_000_000_000,
             newWordsBack = 1_766_000_000_000,
             newWordsLater = 1_767_000_000_000,
+            spreadAfter = 1_766_000_000_000,
+            spreadPerDay = 40,
             notesTileOffered = true,
             keyHints = false,
             tabsFollowTextSize = false,

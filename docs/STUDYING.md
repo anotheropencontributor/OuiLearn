@@ -168,6 +168,19 @@ During a break:
 - The widget, the reminder, and the days the iPhone widget has prepared show that smaller number (`TodayProgress.offered`).
 - New words wait. This takes **Pause new cards while reviews are waiting** and **New words wait after a break** (`newWaitAfterBreak`, key `new_wait_after_break`) both on. The routine asks for no new words meanwhile. A session of new cards alone (`StudyMode.NewOnly`) still has them, and doesn't end the wait.
 
+### Spreading the reviews
+
+With at least three times the daily goal waiting (`Spread.WORTH_IT`), **Next for you** first asks whether to spread the reviews over several days. It asks once for each break. The answer is kept with the break it belongs to, as the time of the last answer before it (`spreadAfter`, key `spread_after`) and the reviews a day, or none for a no (`spreadPerDay`, key `spread_per_day`). Both go when the break ends.
+
+- A day has a ninth of what waits, rounded up to the next five, and never less than the daily goal (`Spread.offer`). Nothing is asked when that is as many as the daily maximum, which already spreads them.
+- `StudyRepository.observeDue` holds the rest back, as it does for the daily maximum. No card's due date, state, or history changes. The number stays as it was chosen, so a day that is missed or cut short makes the spread longer and never the next day larger.
+- Words in their learning steps come on top, as always, and count towards the day's share once they are learned.
+- New words wait until the spread is over, whatever **New words wait after a break** says. A session of new cards alone still has them. The question whether they should come back waits its 14 days from the answer.
+- After the day's share, the end of the session offers more of the reviews held back, and Today says how many wait and about how long they will take. **Stop spreading them out** brings them all back at once, and the message that follows can undo it.
+- The spread is over once no more reviews wait than a day's share.
+
+The days that Today names come from simulations, in which reviews that were done came due again meanwhile: it takes about two and a half reviews to be rid of one that waits (`Spread.EACH`). A pile of 645 at 75 a day was gone after 21 study days, and one of 230 at 30 a day after 23. With 25 a day, the pile of 645 still had 490 after four weeks. Someone who does half of each day's share needs two to three times as long.
+
 ### Bringing new words back
 
 After 14 study days of waiting (`AfterBreak.ASK_DAYS`), **Next for you** asks whether new words should come back. **Not yet** asks again 14 days later (`newWordsLater`, key `new_words_later`), and so does choosing the wait during a break.

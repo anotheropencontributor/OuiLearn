@@ -17,7 +17,7 @@ Code: `ui/today`, `core/today/TodayTiles.kt`, `core/lessons/NextStep.kt`, `data/
 
 ### The study panel
 
-`studyState` picks what the panel says (`StudyState`): the first words, cards ready, goal reached, back from a break ([STUDYING.md](STUDYING.md#after-a-break)), new cards paused, daily maximum reached, cards still in their steps, nothing left to start, or done. While there are cards to study, Enter starts them.
+`studyState` picks what the panel says (`StudyState`): the first words, cards ready, goal reached, back from a break ([STUDYING.md](STUDYING.md#after-a-break)), the day's share of reviews spread after one, new cards paused, daily maximum reached, cards still in their steps, nothing left to start, or done. While there are cards to study, Enter starts them.
 
 A pale button beside **Study** starts today's new cards alone (`StudyMode.NewOnly`), those that wait included (`TodayProgress.newAlone`). Once they are done it has up to five more (`newMore`). It isn't there on the first day, or when there are no reviews and **Study** has the same cards.
 
@@ -27,7 +27,7 @@ A pale button beside **Study** starts today's new cards alone (`StudyMode.NewOnl
 
 `todaySteps` takes the first of these that applies:
 
-1. The question whether new words should wait after a break, or two weeks later whether they should come back
+1. After a break, the question whether to spread the reviews over several days, then whether new words should wait, or two weeks later whether they should come back ([STUDYING.md](STUDYING.md#after-a-break))
 2. An offer to move up a level
 3. What the learner picked that day under **Something else**, until it is done
 4. A lesson or text left unfinished

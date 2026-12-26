@@ -66,7 +66,8 @@ data class Extra(val reviews: Int = 0, val fresh: Int = 0) {
  * [onBreak] is true for a learner who is back from a break, until what waits is down to their daily goal
  * ([AfterBreak]); [away] until their first answer since. [fewNew] says that new cards would wait, and that
  * [a few][AfterBreak.few] a day come at the learner's word. [learning] is how many of [count] are in
- * their learning steps.
+ * their learning steps. [breakFrom] is the last answer before the break, and [spread] the reviews of a day
+ * while the learner has them spread ([Spread]).
  */
 data class Due(
     val count: Int,
@@ -76,17 +77,19 @@ data class Due(
     val away: Boolean = false,
     val learning: Int = 0,
     val fewNew: Boolean = false,
+    val breakFrom: Long? = null,
+    val spread: Int? = null,
 ) {
     /** Every card that waits, whatever the daily maximum lets through. */
     val waiting: Int get() = count + held
 
     /**
      * What the app offers at once, with [fresh] new cards to be had: all of it, or after a break as many
-     * cards as the daily [goal]. Today, the widget, and the reminder all show this number.
+     * cards as the daily [goal], unless its reviews are [spread]. Today, the widget, and the reminder all show this number.
      */
     fun offered(goal: Int, fresh: Int): Offered {
         val new = if (behind) 0 else if (fewNew) AfterBreak.few(fresh, goal) else fresh
-        return if (onBreak) AfterBreak.batch(learning, count - learning, new, goal, fewNew) else Offered(count, new)
+        return if (onBreak && spread == null) AfterBreak.batch(learning, count - learning, new, goal, fewNew) else Offered(count, new)
     }
 }
 
@@ -145,9 +148,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     /**
      * Today's cards in order, and which of them are easier words mixed in from below the learner's level.
-     * [onBreak] says that they are in the order for a learner back from a break ([Due.onBreak]).
+     * [inBatches] says that they are more than the app offers at once, for a learner back from a break ([Due.offered]).
      */
-    data class Session(val cards: List<CardEntity>, val easier: Set<String>, val onBreak: Boolean = false)
+    data class Session(val cards: List<CardEntity>, val easier: Set<String>, val inBatches: Boolean = false)
 
     suspend fun buildSession(
         settings: Settings,
@@ -164,10 +167,13 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val includeReviews = mode != StudyMode.NewOnly
         val includeNew = mode != StudyMode.ReviewsOnly
 
+        val due = if (topic == null) observeDue(settings, now).first() else null
+        val onBreak = due?.onBreak == true
+        val inBatches = onBreak && due?.spread == null
         // Only reviews of graduated cards count against the limit, so the steps of today's new cards
         // and of forgotten cards never crowd out the reviews that are due.
         val reviewsLeft = if (!includeReviews) 0 else
-            (settings.maxReviewsPerDay - db.reviews().countGraduatedSince(dayStart, day.end(now))).coerceAtLeast(0) + extra.reviews.coerceAtLeast(0)
+            (mostReviews(settings, due?.spread) - db.reviews().countGraduatedSince(dayStart, day.end(now))).coerceAtLeast(0) + extra.reviews.coerceAtLeast(0)
         val learning = if (!includeReviews) emptyList() else db.cards().learning(scope, until = day.end(now), topic)
         val learningIds = learning.map { it.entryId }.toSet()
         // One direction of a word per day: « chat » just before "cat" would give the answer away.
@@ -175,8 +181,6 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         // keeps one of the directions that are due together. The other ones come up on a later day.
         // So the query reads up to one card per direction studied for each review left. After a break
         // it reads them all, since the likeliest to be remembered are picked from everything that waits.
-        val due = if (topic == null) observeDue(settings, now).first() else null
-        val onBreak = due?.onBreak == true
         val waiting = if (reviewsLeft == 0) emptyList() else db.cards().due(
             scope,
             until = day.end(now),
@@ -191,7 +195,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         }
         val busy = learningIds + reviews.map { it.entryId }
 
-        if (!includeNew) return Session(learning + reviews, emptySet(), onBreak)
+        if (!includeNew) return Session(learning + reviews, emptySet(), inBatches)
 
         val introduced = db.cards().introducedSince(dayStart, day.end(now))
         // A topic session is something the learner asked for, so it gets a few new cards even
@@ -353,7 +357,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val fresh = interleave(words, sentences + queued.drop(sentences.size).take(wordsLeft - words.size))
 
         val within = (settings.dailyGoal.coerceAtLeast(1) - learning.size).coerceAtLeast(0).takeIf { due?.fewNew == true && mode == StudyMode.All }
-        return Session(learning + AfterBreak.order(reviews, interleave(fresh, easier), within), easierNow, onBreak)
+        return Session(learning + AfterBreak.order(reviews, interleave(fresh, easier), within), easierNow, inBatches)
     }
 
     /**
@@ -441,22 +445,35 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         observeReviewLoad(settings, now),
         observeReturn(settings, now),
     ) { learning, reviews, back ->
-        val onBreak = AfterBreak.holds(learning + reviews.shown + reviews.held, settings.dailyGoal, back.noted, back.away)
-        val wait = settings.pauseNewWhenBehind && reviews.held > 0 || onBreak && AfterBreak.newWait(settings, back.away)
+        // The words due and those done add up to the same all day. Once they fit in one day the spread is over, and the break with it.
+        val chosen = Spread.chosen(settings, back.from)
+        val spread = chosen?.takeIf { reviews.words + reviews.graduated > it }
+        val onBreak = if (chosen != null) spread != null else AfterBreak.holds(learning + reviews.words, settings.dailyGoal, back.noted, back.away)
+        val shown = minOf(reviews.words, (mostReviews(settings, spread) - reviews.graduated).coerceAtLeast(0))
+        val held = reviews.words - shown
+        val wait = spread != null || settings.pauseNewWhenBehind && held > 0 || onBreak && AfterBreak.newWait(settings, back.away)
         val asked = onBreak && AfterBreak.newWordsBack(settings, back.away)
         Due(
-            count = learning + reviews.shown,
-            held = reviews.held,
+            count = learning + shown,
+            held = held,
             behind = wait && !asked,
             fewNew = wait && asked,
             onBreak = onBreak,
             away = back.away,
             learning = learning,
+            breakFrom = back.from.takeIf { onBreak },
+            spread = spread,
         )
     }
 
-    /** Whether a learner is still [away], with no answer since a break, and whether a break that was [noted] is one. */
-    private data class Return(val away: Boolean, val noted: Boolean)
+    /** The most reviews of a day: the daily maximum, or the day's part of those that are [spread]. */
+    private fun mostReviews(settings: Settings, spread: Int?): Int = minOf(settings.maxReviewsPerDay, spread ?: Int.MAX_VALUE)
+
+    /**
+     * Whether a learner is still [away], with no answer since a break, and whether a break that was [noted]
+     * is one. [from] is the last answer before the break they are back from.
+     */
+    private data class Return(val away: Boolean, val noted: Boolean, val from: Long?)
 
     /**
      * Where the learner stands on the study day of [now]. A noted break counts once an answer has followed
@@ -467,7 +484,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val noted = settings.afterBreak
         return db.reviews().observeLast(before = day.end(now)).map { last ->
             val away = last != null && AfterBreak.away(day.dayNumber(now) - day.dayNumber(last))
-            Return(away, noted = noted != null && last != null && (away || last > noted))
+            val holds = noted != null && last != null && (away || last > noted)
+            Return(away, holds, from = if (away) last else noted.takeIf { holds })
         }.distinctUntilChanged()
     }
 
@@ -479,10 +497,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     @OptIn(ExperimentalCoroutinesApi::class)
     internal fun observeBreak(settings: Settings, now: Long): Flow<OnBreak?> =
         observeReturn(settings, now)
-            .flatMapLatest { if (it.away || it.noted) observeDue(settings, now).map { due -> if (due.onBreak) OnBreak(due.away) else null } else flowOf(null) }
+            .flatMapLatest { if (it.away || it.noted) observeDue(settings, now).map { due -> if (due.onBreak) OnBreak(due.away, due.spread != null) else null } else flowOf(null) }
             .distinctUntilChanged()
 
-    internal data class OnBreak(val away: Boolean)
+    internal data class OnBreak(val away: Boolean, val spread: Boolean)
 
     /** The study days since the first answer after the break that [settings] have noted, or null before it. */
     suspend fun daysBack(settings: Settings, now: Long = nowMillis()): Long? {
@@ -500,8 +518,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     /** The new cards of the study day of [now] ([AfterBreak.newPerDay]). */
     fun observeNewPerDay(settings: Settings, now: Long = nowMillis()): Flow<Int> =
-        if (!AfterBreak.newWait(settings, away = false)) flowOf(settings.newPerDay.coerceAtLeast(0))
-        else observeBreak(settings, now).map { AfterBreak.newPerDay(settings, onBreak = it != null, away = it?.away == true) }
+        if (settings.spreadPerDay == null && !AfterBreak.newWait(settings, away = false)) flowOf(settings.newPerDay.coerceAtLeast(0))
+        else observeBreak(settings, now).map { AfterBreak.newPerDay(settings, onBreak = it != null, away = it?.away == true, spread = it?.spread == true) }
 
     /**
      * How many words a session could start on the study day of [now], by the same rules as [buildSession],
@@ -530,10 +548,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      * has done the day's reviews can ask for them with [Extra.reviews].
      */
     fun observeReviewsHeld(settings: Settings, now: Long = nowMillis()): Flow<Int> =
-        observeReviewLoad(settings, now).map { it.held }
+        observeDue(settings, now).map { it.held }
 
-    /** The review words due today: those a session shows, and those past the daily maximum. */
-    private class ReviewLoad(val shown: Int, val held: Int)
+    /** The review [words] due today, and how many reviews of [graduated] cards the day has had. */
+    private class ReviewLoad(val words: Int, val graduated: Int)
 
     private fun observeReviewLoad(settings: Settings, now: Long): Flow<ReviewLoad> {
         val day = StudyDay(settings.dayStartHour)
@@ -541,10 +559,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         return combine(
             db.cards().observeDueWordCount(StudyScope(settings), until = day.end(now), dayStart = dayStart),
             db.reviews().observeGraduatedSince(dayStart, day.end(now)),
-        ) { words, graduated ->
-            val shown = minOf(words, (settings.maxReviewsPerDay - graduated).coerceAtLeast(0))
-            ReviewLoad(shown, held = words - shown)
-        }
+            ::ReviewLoad,
+        )
     }
 
     /**
@@ -598,10 +614,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /**
      * True when new cards are paused: [Settings.pauseNewWhenBehind] is on, and more review words are
      * due today than the daily review limit leaves room for, or the learner is back from a break and
-     * wants new words to wait ([Settings.newWaitAfterBreak]).
+     * wants new words to wait ([Settings.newWaitAfterBreak]). They wait too while reviews are spread ([Spread]).
      */
     fun observeBehind(settings: Settings, now: Long = nowMillis()): Flow<Boolean> =
-        if (!settings.pauseNewWhenBehind) flowOf(false) else observeDue(settings, now).map { it.behind }
+        if (!settings.pauseNewWhenBehind && settings.spreadPerDay == null) flowOf(false) else observeDue(settings, now).map { it.behind }
 
     /**
      * Waits until the answers given so far are saved. A session made before that would hold the same

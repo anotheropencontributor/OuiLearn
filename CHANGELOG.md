@@ -82,6 +82,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - In **Conjugation**, beginners choose each new form from three before they type it. The other two are real forms of the same verb. You can go over to typing at any time, or turn this on or off under **Change**.
 - Marking a word **Not sure** no longer brings its listening card before you have studied the word.
 - When more than a few cards are still to come back, a session offers a short break. It used to say that you were almost done.
+- After a long break, when many reviews are waiting, OuiLearn asks once whether to spread them over several days. No card's schedule changes, and you can stop at any time.
 - A session left open until the next day offers the new day's cards.
 - A study session starts faster, most of all when you've chosen topics to come first.
 - Topics hold about twice as many words and expressions, all from the word list. What you already know of them counts, but a topic you had finished may have new words to offer. If that topic is set to come first, its new words come before the others again.

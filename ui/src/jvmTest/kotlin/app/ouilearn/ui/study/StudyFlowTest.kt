@@ -27,10 +27,12 @@ import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckInstaller
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Extra
 import app.ouilearn.data.Offered
 import app.ouilearn.data.Saver
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.Spread
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.Streak
 import app.ouilearn.data.StudiedDay
@@ -551,6 +553,27 @@ class StudyFlowTest {
         val tomorrow = today(due = 19, fresh = 15).copy(reviewedToday = 0)
         assertEquals("left open into another day", Onward(batch = Batch(34, left = 34)), onwardFrom(StudyMode.All, tomorrow, noMore = false))
         assertEquals(Onward(), onwardFrom(StudyMode.All, tomorrow, noMore = true))
+    }
+
+    /** Reviews that are spread have no batches: the end of the day's part offers a few of the rest, and says what they are. */
+    @Test
+    fun theEndOfASpreadDayOffersAFewMore() {
+        val back = BackFromBreak(offered = Offered(0, 0), away = false, lastStudied = StudiedDay(0, 20), askNewWait = false, spread = Spread(perDay = 40, days = 14))
+        val today = TodayProgress(reviewedToday = 40, dueNow = 0, newAvailable = 0, newToday = 0, streak = Streak(1, 1, true), reviewsHeld = 200, back = back)
+        assertEquals(Onward(extra = Extra(reviews = 20), spread = true), onwardFrom(StudyMode.All, today, noMore = false, dailyGoal = 20))
+        assertEquals("cut short", Onward(next = StudyMode.ReviewsOnly to 15), onwardFrom(StudyMode.NewOnly, today.copy(dueNow = 15), noMore = false, dailyGoal = 20))
+    }
+
+    /** A session has the whole of the day's part. */
+    @Test
+    fun aSpreadSessionIsNotCutToTheGoal() = runBlocking(Dispatchers.Main) {
+        settings.update { it.copy(dailyGoal = 3) }
+        backFromABreak(9)
+        val from = db.reviews().last(before = Long.MAX_VALUE)!!
+        settings.update { Spread.choose(it, from, perDay = 6, now = from) }
+        val session = open().state.value
+        assertFalse(session.batch)
+        assertEquals(6, session.remaining)
     }
 
     private companion object {

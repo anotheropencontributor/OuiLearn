@@ -56,6 +56,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.NextStep
+import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.Extra
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.SuggestedText
@@ -102,6 +103,7 @@ import app.ouilearn.ui.res.study_more_new
 import app.ouilearn.ui.res.study_more_new_note
 import app.ouilearn.ui.res.study_more_reviews
 import app.ouilearn.ui.res.study_more_reviews_note
+import app.ouilearn.ui.res.study_more_spread_note
 import app.ouilearn.ui.res.study_next_new
 import app.ouilearn.ui.res.study_next_reviews
 import app.ouilearn.ui.res.study_nothing_due
@@ -171,12 +173,16 @@ internal fun CelebrationBanner(c: Celebration, left: Int, onDismiss: () -> Unit,
 /**
  * What an end screen offers besides stopping: the rest of the day's cards when the session took
  * only a part ([next]), or cards past the day's limits ([extra]). Those join this session, unless
- * they belong in another one ([extraIn]). After a break it is the next [batch] instead.
+ * they belong in another one ([extraIn]). [spread] says that the reviews among them were left for another
+ * day by the learner's word. After a break it is the next [batch] instead.
  */
-internal data class Onward(val next: Pair<StudyMode, Int>? = null, val extra: Extra = Extra(), val extraIn: StudyMode? = null, val batch: Batch? = null)
+internal data class Onward(val next: Pair<StudyMode, Int>? = null, val extra: Extra = Extra(), val extraIn: StudyMode? = null, val batch: Batch? = null, val spread: Boolean = false)
 
 /** The next [cards] of a learner back from a break, or of a day that has just begun, and how many of the day's are [left] in all. */
 internal data class Batch(val cards: Int, val left: Int)
+
+/** Whether the app offers as many cards as the daily goal at a time, as after a break whose reviews aren't spread. */
+private val BackFromBreak?.inBatches: Boolean get() = this != null && spread == null
 
 /** Whether nothing of the day's own queue has been answered yet: at the end of a session of everything, a new study day has begun. */
 internal fun TodayProgress.untouched(mode: StudyMode): Boolean = mode == StudyMode.All && reviewedToday == 0 && dueReady + newAvailable > 0
@@ -189,10 +195,10 @@ internal fun TodayProgress.untouched(mode: StudyMode): Boolean = mode == StudyMo
 internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, inBatches: Boolean = false, dailyGoal: Int = 1): Onward {
     val ready = today.dueReady + today.newAvailable
     if ((inBatches || today.untouched(mode)) && ready > 0 && !noMore) {
-        val back = today.back != null
+        val back = today.back.inBatches
         return Onward(batch = Batch(if (back) minOf(ready, dailyGoal.coerceAtLeast(1)) else ready, left = if (back) today.dueNow + today.reviewsHeld + today.newAvailable else ready))
     }
-    if (mode == StudyMode.NewOnly && today.back != null && today.dueReady > 0 && !noMore) {
+    if (mode == StudyMode.NewOnly && today.back.inBatches && today.dueReady > 0 && !noMore) {
         return Onward(batch = Batch(minOf(ready, dailyGoal.coerceAtLeast(1)), today.dueNow + today.reviewsHeld + today.newAvailable), extraIn = StudyMode.All)
     }
     val next = when (mode) {
@@ -203,10 +209,11 @@ internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, 
     }
     if (next != null || noMore) return Onward(next)
     val here = today.more(mode)
-    if (!here.none) return Onward(extra = here)
+    val spread = today.back?.spread != null
+    if (!here.none) return Onward(extra = here, spread = spread)
     if (mode == StudyMode.ReviewsOnly) {
         val all = today.more(StudyMode.All)
-        if (!all.none) return Onward(extra = all, extraIn = StudyMode.All)
+        if (!all.none) return Onward(extra = all, extraIn = StudyMode.All, spread = spread)
     }
     return Onward()
 }
@@ -272,7 +279,15 @@ private fun onwardLinks(onward: Onward, onNext: (StudyMode) -> Unit, onMore: () 
 @Composable
 private fun OnwardNote(onward: Onward) {
     if (onward.extra.none) return
-    EndNote(stringResource(if (onward.extra.reviews > 0) Res.string.study_more_reviews_note else Res.string.study_more_new_note))
+    EndNote(
+        stringResource(
+            when {
+                onward.extra.reviews == 0 -> Res.string.study_more_new_note
+                onward.spread -> Res.string.study_more_spread_note
+                else -> Res.string.study_more_reviews_note
+            },
+        ),
+    )
 }
 
 @Composable

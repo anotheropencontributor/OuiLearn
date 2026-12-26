@@ -5,6 +5,7 @@
     <string name="today_tile_say">Que diriez-vous?</string>
     <string name="today_ask_new_title">Faire attendre les nouveaux mots?</string>
     <string name="today_ask_back_title">Reprendre les nouveaux mots?</string>
+    <string name="today_ask_spread_title">Répartir les révisions?</string>
     <string name="study_in_french">Comment le dit-on en français?</string>
     <string name="study_listening_show_word">Pas de son? Afficher le mot</string>
     <string name="study_done_reviews">Toutes les révisions sont terminées!</string>

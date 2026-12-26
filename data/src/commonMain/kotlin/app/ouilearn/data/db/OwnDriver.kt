@@ -17,6 +17,9 @@ import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.execSQL
 import app.ouilearn.data.isDamaged
 
+/** The database was last opened by a version of the app newer than this one, which gave it the [version] number. */
+class NewerDatabaseException(version: Int) : Exception("The database has version $version, and this app knows ${OuiDatabase.VERSION}")
+
 /**
  * The bundled SQLite's [driver] as the desktop and iOS use it. [onDamage] runs whenever SQLite answers
  * that the database is damaged, whoever asked.
@@ -36,6 +39,8 @@ class OwnDriver(private val driver: SQLiteDriver, private val onDamage: () -> Un
             // The first look into the file. Room doesn't close a connection that fails at it, and Windows
             // won't move a file that is open.
             connection.execSQL("SELECT count(*) FROM sqlite_master")
+            val version = connection.prepare("PRAGMA user_version").use { if (it.step()) it.getInt(0) else 0 }
+            if (version > OuiDatabase.VERSION) throw NewerDatabaseException(version)
         } catch (e: Exception) {
             connection.close()
             throw e

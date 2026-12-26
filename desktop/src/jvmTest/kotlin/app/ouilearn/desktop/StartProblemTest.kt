@@ -175,6 +175,27 @@ class StartProblemTest {
         start.release()
     }
 
+    /** The app of a store and one from an archive can share the folder, and only one of them be up to date. */
+    @Test
+    fun aDatabaseOfANewerVersionIsLeftAlone() = runComposeUiTest {
+        learner()
+        // The number is at this place in each SQLite file.
+        RandomAccessFile(database, "rw").use {
+            it.seek(60)
+            it.writeInt(OuiDatabase.VERSION + 1)
+        }
+        val before = database.readBytes()
+        val start = DesktopStart(data, "test", storeCopy = false)
+        assertNull(start.open())
+        assertEquals(StartProblem.Newer, start.problem)
+        setContent { StartProblemPage(start) { error("opened") } }
+        waitFor("This progress is from a newer OuiLearn")
+        onNodeWithText(data.path, substring = true).assertExists()
+        onNodeWithText("Try again").assertDoesNotExist()
+        assertContentEquals(before, database.readBytes())
+        start.release()
+    }
+
     /** Setup starts again, but it must not look as if everything were gone, nor put a backup over it without asking. */
     @Test
     fun lostSettingsDoNotLookLikeLostProgress() = runComposeUiTest {

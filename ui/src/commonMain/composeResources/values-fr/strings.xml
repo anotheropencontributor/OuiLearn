@@ -2851,6 +2851,9 @@
     <string name="start_locks_title">Votre progression n’est pas en sécurité dans ce dossier</string>
     <string name="start_locks_body">Votre progression est conservée dans %1$s, sur un disque qui ne permet pas de verrouiller les fichiers. C’est le cas de certains disques réseau. Si OuiLearn était ouvert deux fois, les deux copies pourraient endommager votre progression.</string>
     <string name="start_locks_advice">Demandez à la personne qui gère ce disque d’activer le verrouillage des fichiers, ou déplacez votre dossier personnel sur un disque de cet ordinateur.</string>
+    <string name="start_newer_title">Cette progression vient d’une version plus récente</string>
+    <string name="start_newer_body">Votre progression, dans %1$s, a été ouverte par une version plus récente de OuiLearn. La version installée ici ne peut plus la lire. Rien n’a été supprimé.</string>
+    <string name="start_newer_advice">Installez la dernière version de OuiLearn, puis ouvrez-la de nouveau.</string>
     <string name="start_library_title">OuiLearn ne peut pas ouvrir sa base de données</string>
     <string name="start_library_body">Une partie de l’application doit s’exécuter depuis %1$s, et cet ordinateur n’y autorise pas les programmes. Rien n’a été supprimé.</string>
     <string name="start_library_advice">Autorisez les programmes dans ce dossier, puis réessayez.</string>

@@ -17,6 +17,7 @@ import androidx.sqlite.SQLiteDriver
 import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
+import app.ouilearn.data.db.NewerDatabaseException
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.OwnDriver
@@ -283,6 +284,17 @@ class DatabaseFileTest {
         assertEquals("à revoir", data.database.notes().all().single().text)
         other.join()
         data.close()
+    }
+
+    @Test
+    fun aDatabaseOfANewerVersionIsNotADamagedOne() = runBlocking<Unit> {
+        learner()
+        onFile { it.execSQL("PRAGMA user_version = ${OuiDatabase.VERSION + 1}") }
+        val before = path.readBytes()
+        assertTrue(runCatching { open() }.exceptionOrNull() is NewerDatabaseException)
+        assertArrayEquals(before, path.readBytes())
+        assertFalse(file.suspected)
+        assertEquals(emptyList<Path>(), openFiles())
     }
 
     /** A full disk is said to be full, and not to have a file that can't be moved. */

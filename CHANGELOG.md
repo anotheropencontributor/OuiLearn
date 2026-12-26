@@ -183,7 +183,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### On a computer
 
 - On Linux with a French keyboard, the number keys grade a card, pick an answer, and open a page with Ctrl. Ctrl and / opens the list of shortcuts on a Canadian French keyboard too, and Ctrl and + makes the text bigger on every keyboard.
-- If OuiLearn can't use its folder, or the drive can't lock files, a window says why. It used to close without a word.
+- If OuiLearn can't use its folder, the drive can't lock files, or a newer version has already opened your progress, a window says why. It used to close without a word.
 - OuiLearn asks before it closes when a card, a text, or a list you were writing isn't saved.
 - On Linux, the window to pick a file opens over OuiLearn.
 - In a large window, **Today** shows expressions at your level on your first day, and more of your first words on the days after. Before you have any words, Browse shows **My notes** beside the other ways to look something up.

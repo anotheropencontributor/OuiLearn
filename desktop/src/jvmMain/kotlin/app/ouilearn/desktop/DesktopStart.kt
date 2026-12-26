@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.ouilearn.data.Opening
+import app.ouilearn.data.db.NewerDatabaseException
 import app.ouilearn.data.isStorageFailure
 import app.ouilearn.data.openData
 import app.ouilearn.data.replace
@@ -27,6 +28,9 @@ sealed interface StartProblem {
     data object DiskFull : StartProblem
 
     data object Damaged : StartProblem
+
+    /** A newer version of the app has changed the database, and only one as new can read it. */
+    data object Newer : StartProblem
 
     /** The data folder can't be made, read, or written to. */
     data object Folder : StartProblem
@@ -123,6 +127,8 @@ class DesktopStart(
             Opening.Full -> fail(StartProblem.DiskFull)
             Opening.Damaged -> fail(StartProblem.Damaged)
         }
+    } catch (_: NewerDatabaseException) {
+        fail(StartProblem.Newer)
     } catch (e: Exception) {
         if (!isStorageFailure(e)) throw e
         // The folder itself can be written to by now, so a file in it can't: one made with sudo, say.

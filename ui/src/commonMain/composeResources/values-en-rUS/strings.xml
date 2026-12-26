@@ -61,6 +61,7 @@
     <string name="desktop_minimize">Minimize</string>
     <string name="tour_settings_body_click">Change your level, pace, colors, sounds, and reminders, back up your progress, or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
     <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The next one is chosen for your level and the words you know, but every lesson is open. Click a word in an example to see what it means and add it to your cards. After the questions, “Practice it” leads to exercises on the same point.</string>
+    <string name="start_newer_body">A newer version of OuiLearn has opened your progress in %1$s, and this version can’t read it anymore. Nothing has been deleted.</string>
     <string name="family_setup_help">Practice one family alone. Your choice lasts for this visit, and the trainer then goes back to all of them.</string>
     <string name="family_weather">Weather, nature, and colors</string>
 </resources>

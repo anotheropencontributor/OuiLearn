@@ -138,6 +138,8 @@ Damage deeper in the file shows only when that part is read, which can be weeks 
 - On the desktop and iOS, `OwnDriver` looks at a file as it opens it, and closes it again when it is damaged, since Windows doesn't move a file that is open.
 - Automatic backups from before the damage stay. A database with no cards beside settings that know the decks is a new one after a loss, so the device takes a new tag at that start (`SettingsRepository.keepBackupsSoFar`), and its new backups delete none of the old ones.
 
+A database that a newer version has changed isn't damaged either. `OwnDriver` compares its `user_version` with the one the app knows and throws `NewerDatabaseException`. On a computer, a page then asks the learner to install the newest version. Phones don't install an older version over a newer one.
+
 A settings file that can't be read starts with the defaults, so the app opens on setup. When the database has any progress, the first page says that the cards and progress are still there, and restoring a backup from it asks first.
 
 ## Desktop
@@ -530,7 +532,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `ProgressJoinTest` (data) | Two histories become one, and adding one twice changes nothing |
 | `FullDiskTest`, `ProgressWriterTest` (data) | On a full disk, answers, marks, notes, own cards, and settings wait and are saved once, in order, a restore that fails loses nothing, and a backup says when it lacks the latest changes |
 | `DeviceFullTest` (data and app), `DeviceFullPageTest` (desktop) | A start with no room says so, loses nothing, and opens the same files once there is some. Reminders, backups, and the widget wait for that too |
-| `DatabaseFileTest` (data), `DamagedDatabaseTest` (app), `StartProblemTest` (desktop) | A damaged database stays until the learner chooses, is set aside whole, and doesn't cost the backups made before. One that is locked or badly connected isn't taken for damaged, and an index that doesn't fit its table is made again |
+| `DatabaseFileTest` (data), `DamagedDatabaseTest` (app), `StartProblemTest` (desktop) | A damaged database stays until the learner chooses, is set aside whole, and doesn't cost the backups made before. One that is locked, badly connected, or from a newer version isn't taken for damaged, and an index that doesn't fit its table is made again |
 | `StudyFlowTest` (ui), `UnsavedNoticeTest` (desktop) | A study session waits for its answer to be saved, and the notice says what happened until it is |
 | `ProgressMoveTest` (app) | Lesson scores, missed genders, and practice counts from the preferences files arrive whole in the database, once |
 | `StoredNamesTest` (core and data) | The stored names above |

@@ -23,12 +23,13 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The [ProblemPage] for a folder that the app needs and can't use. [lines] name it and say what to do, and
- * [retry] looks again and says whether the app could open.
+ * [retry] looks again and says whether the app could open. It is null where that can't help.
  */
 @Composable
-fun FolderProblemPage(settings: Settings, title: String, lines: List<String>, retry: suspend () -> Boolean) {
+fun FolderProblemPage(settings: Settings, title: String, lines: List<String>, retry: (suspend () -> Boolean)?) {
     val attempts = rememberAttempts()
     ProblemPage(settings, Icons.Outlined.FolderOpen, title, lines) {
+        if (retry == null) return@ProblemPage
         val still = stringResource(Res.string.start_folder_still)
         AttemptLine(attempts, stringResource(Res.string.start_folder_trying))
         AttemptButton(stringResource(Res.string.unsaved_retry), attempts.running) { attempts.make(still, retry) }

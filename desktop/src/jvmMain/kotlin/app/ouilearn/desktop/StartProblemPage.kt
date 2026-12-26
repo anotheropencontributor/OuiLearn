@@ -31,6 +31,9 @@ import app.ouilearn.ui.res.start_library_title
 import app.ouilearn.ui.res.start_locks_advice
 import app.ouilearn.ui.res.start_locks_body
 import app.ouilearn.ui.res.start_locks_title
+import app.ouilearn.ui.res.start_newer_advice
+import app.ouilearn.ui.res.start_newer_body
+import app.ouilearn.ui.res.start_newer_title
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -59,6 +62,7 @@ fun StartProblemPage(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
                         open { start.openWithoutDamaged(backup) } || start.problem != StartProblem.Damaged
                     },
                 )
+                StartProblem.Newer -> FolderPage(s, start.folder, Res.string.start_newer_title, Res.string.start_newer_body, Res.string.start_newer_advice)
                 StartProblem.Folder -> FolderPage(s, start.folder, Res.string.start_folder_title, Res.string.start_folder_body, Res.string.start_folder_advice) { open(start::open) }
                 StartProblem.NoLocks -> FolderPage(s, start.folder, Res.string.start_locks_title, Res.string.start_locks_body, Res.string.start_locks_advice) { open(start::open) }
                 is StartProblem.Library -> FolderPage(s, problem.temporary, Res.string.start_library_title, Res.string.start_library_body, Res.string.start_library_advice) { open(start::open) }
@@ -75,7 +79,7 @@ fun StartProblemPage(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
     }
 }
 
-/** What is wrong with a [folder] the app needs, named in [body], and a button that looks again. */
+/** What is wrong with a [folder] the app needs, named in [body], and a button that looks again where [retry] can help. */
 @Composable
-private fun FolderPage(settings: Settings, folder: File, title: StringResource, body: StringResource, advice: StringResource, retry: suspend () -> Boolean) =
+private fun FolderPage(settings: Settings, folder: File, title: StringResource, body: StringResource, advice: StringResource, retry: (suspend () -> Boolean)? = null) =
     FolderProblemPage(settings, stringResource(title), listOf(stringResource(body, folder.path), stringResource(advice)), retry)

@@ -209,7 +209,7 @@ This works between phones and computers in both directions. The new device needs
 
 Version 2.0.0 moved some things around. If you used OuiLearn before it, a page called **A few things have moved** opens once and says where to find them. You can read it again in **Settings**, **Help and about**.
 
-An older version of OuiLearn can’t open progress that a newer one has saved. If you think you may want to go back, export a backup before you update.
+An older version of OuiLearn can’t open progress that a newer one has saved. On a computer, a page then says so. Install the newest version, and your progress is there again. If you think you may want to go back, export a backup before you update.
 
 If a page says that your device or your disk is full, OuiLearn doesn’t have the 20 MB or so it needs to open your progress. Nothing is lost. Free up some space and choose **Try again**, but don’t uninstall the app or clear its data, since that can delete your progress.
 

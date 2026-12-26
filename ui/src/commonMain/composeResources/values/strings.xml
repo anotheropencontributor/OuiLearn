@@ -2769,6 +2769,9 @@
     <string name="start_locks_title">Your progress isn’t safe in this folder</string>
     <string name="start_locks_body">Your progress is kept in %1$s, on a drive that can’t lock files. Some network drives can’t. If OuiLearn were opened twice, the two copies could damage your progress.</string>
     <string name="start_locks_advice">Ask whoever looks after the drive to turn on file locks, or move your user folder to a drive in this computer.</string>
+    <string name="start_newer_title">This progress is from a newer OuiLearn</string>
+    <string name="start_newer_body">A newer version of OuiLearn has opened your progress in %1$s, and this version can’t read it any more. Nothing has been deleted.</string>
+    <string name="start_newer_advice">Install the newest version of OuiLearn, then open it again.</string>
     <string name="start_library_title">OuiLearn can’t open its database</string>
     <string name="start_library_body">Part of the app has to run from %1$s, and this computer doesn’t allow programs there. Nothing has been deleted.</string>
     <string name="start_library_advice">Allow programs in that folder, then try again.</string>

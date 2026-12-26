@@ -137,8 +137,8 @@ import app.ouilearn.ui.res.today_paused_title
 import app.ouilearn.ui.res.today_ready
 import app.ouilearn.ui.res.today_review_more
 import app.ouilearn.ui.res.today_review_more_short
-import app.ouilearn.ui.res.today_spread_done
 import app.ouilearn.ui.res.today_spread_left
+import app.ouilearn.ui.res.today_spread_new
 import app.ouilearn.ui.res.today_spread_stop
 import app.ouilearn.ui.res.today_steps_later
 import app.ouilearn.ui.res.today_steps_line
@@ -293,12 +293,11 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                     )
                 }
                 StudyState.MaxReached -> {
-                    val part = today.back?.spread
-                    val most = minOf(ui.settings.maxReviewsPerDay, part?.perDay ?: Int.MAX_VALUE)
-                    Heading(
+                    val most = ui.settings.maxReviewsPerDay
+                    if (today.back?.spread != null) Heading(stringResource(Res.string.today_done_title), spreadLine(today))
+                    else Heading(
                         if (most > 0) pluralStringResource(Res.plurals.today_max_title, most, grouped(most)) else stringResource(Res.string.today_done_title),
-                        if (part != null) stringResource(Res.string.today_spread_done) + " " + spreadLine(today)
-                        else stringResource(Res.string.today_max_line) + " " + pluralStringResource(Res.plurals.today_held, held, grouped(held)),
+                        stringResource(Res.string.today_max_line) + " " + pluralStringResource(Res.plurals.today_held, held, grouped(held)),
                     )
                 }
                 StudyState.StepsLeft -> Heading(stepsTitle(today), stringResource(Res.string.today_steps_line).takeIf { !tight })
@@ -342,11 +341,12 @@ private fun PanelLink(label: String, onClick: () -> Unit) = TextButton(
     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primary),
 ) { Text(label) }
 
-/** The reviews that a spread keeps for other days, and about how many days they take. */
+/** The reviews that a spread keeps for other days, about how many days they take, and that new words wait as long, unless a few are back already. */
 @Composable
 private fun spreadLine(today: TodayProgress): String {
     val days = today.back?.spread?.days ?: 0
-    return pluralStringResource(Res.plurals.today_spread_left, days, days, grouped(today.reviewsHeld))
+    val left = pluralStringResource(Res.plurals.today_spread_left, days, days, grouped(today.reviewsHeld))
+    return if (today.newPaused) left + " " + stringResource(Res.string.today_spread_new) else left
 }
 
 /** New cards to study alone: how [many], and whether they are [more] than the day has. */

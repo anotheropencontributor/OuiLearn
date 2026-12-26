@@ -169,7 +169,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
         val due = if (topic == null) observeDue(settings, now).first() else null
         val onBreak = due?.onBreak == true
-        val inBatches = onBreak && due?.spread == null
+        val inBatches = onBreak && due.spread == null
         // Only reviews of graduated cards count against the limit, so the steps of today's new cards
         // and of forgotten cards never crowd out the reviews that are due.
         val reviewsLeft = if (!includeReviews) 0 else

@@ -282,16 +282,16 @@
     <string name="today_ask_back_yes">Yes, bring them back</string>
     <string name="today_ask_spread_title">Spread out the reviews?</string>
     <plurals name="today_ask_spread_line">
-        <item quantity="one">%2$d are waiting. Spread out, they come up to %3$d a day for about %1$d day, and new words wait until then. Kept together, they are all ready every day. You keep your progress either way, and you can stop spreading at any time.</item>
-        <item quantity="other">%2$d are waiting. Spread out, they come up to %3$d a day for about %1$d days, and new words wait until then. Kept together, they are all ready every day. You keep your progress either way, and you can stop spreading at any time.</item>
+        <item quantity="one">%2$d are waiting. If you spread them out, you get up to %3$d a day for about %1$d day, and new words wait until then. If not, you do as many as you like each day. You keep your progress either way, and you can stop spreading at any time.</item>
+        <item quantity="other">%2$d are waiting. If you spread them out, you get up to %3$d a day for about %1$d days, and new words wait until then. If not, you do as many as you like each day. You keep your progress either way, and you can stop spreading at any time.</item>
     </plurals>
     <string name="today_ask_spread_yes">Spread them out</string>
     <string name="today_ask_spread_no">Keep them together</string>
     <plurals name="today_spread_left">
-        <item quantity="one">%2$d more wait their turn, for about %1$d day. New words come back after that.</item>
-        <item quantity="other">%2$d more wait their turn, for about %1$d days. New words come back after that.</item>
+        <item quantity="one">Still to come: %2$d, over about %1$d day.</item>
+        <item quantity="other">Still to come: %2$d, over about %1$d days.</item>
     </plurals>
-    <string name="today_spread_done">That’s all for today.</string>
+    <string name="today_spread_new">New words come back after that.</string>
     <string name="today_spread_stop">Stop spreading them out</string>
     <string name="today_spread_stopped">All the reviews are ready again</string>
     <string name="today_back_text">A short one to get back into French.</string>

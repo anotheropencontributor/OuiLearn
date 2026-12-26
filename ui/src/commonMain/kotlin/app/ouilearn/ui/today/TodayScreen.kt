@@ -187,7 +187,7 @@ internal fun TodayScreen(
             scope.launch {
                 snackbar.currentSnackbarData?.dismiss()
                 val undone = snackbar.showSnackbar(getString(Res.string.today_spread_stopped), getString(Res.string.action_undo), duration = undoFor)
-                if (undone == SnackbarResult.ActionPerformed) vm.offers.answerSpread(back.from, back.spread?.perDay)
+                if (undone == SnackbarResult.ActionPerformed) back.spread?.let { vm.offers.resumeSpread(back.from, it.perDay) }
             }
         },
     )

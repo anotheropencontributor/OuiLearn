@@ -318,16 +318,18 @@ class TodayTest {
         runDesktopComposeUiTest(width = 412, height = 867) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             waitFor("Spread out the reviews?")
-            assertTrue(shows("8 are waiting. Spread out, they come up to 5 a day for about 4 days", substring = true))
+            assertTrue(shows("8 are waiting. If you spread them out, you get up to 5 a day for about 4 days", substring = true))
             click("Spread them out")
             waitFor("5 cards are ready")
-            assertTrue(shows("3 more wait their turn, for about 2 days. New words come back after that."))
+            assertTrue(shows("Still to come: 3, over about 2 days. New words come back after that."))
             assertFalse(shows("Spread out the reviews?"))
+            val spread = runBlocking { app.container.settings.current() }
             click("Stop spreading them out")
             waitFor("Good to see you again")
             assertTrue(shows("Study all 8") && !shows("Spread out the reviews?"))
             click("Undo")
             waitFor("5 cards are ready")
+            assertEquals(spread, runBlocking { app.container.settings.current() })
             onNode(named("Study") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
             repeat(5) {
                 click("Show answer")
@@ -337,8 +339,8 @@ class TodayTest {
             }
             waitFor("These reviews were left for another day. Doing some now leaves fewer for later.")
             click("Done")
-            waitFor("5 reviews done")
-            assertTrue(shows("That’s all for today. 3 more wait their turn, for about 2 days. New words come back after that."))
+            waitFor("Done for today")
+            assertTrue(shows("Still to come: 3, over about 2 days. New words come back after that."))
         }
     }
 

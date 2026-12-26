@@ -106,6 +106,11 @@ class Offers(
         settingsRepo.update { Spread.choose(it, from, perDay, nowMillis()) }
     }
 
+    /** Takes back that the learner stopped a spread of [perDay] reviews, and leaves what they have said of new words since. */
+    fun resumeSpread(from: Long, perDay: Int) = change {
+        settingsRepo.update { it.copy(spreadAfter = from, spreadPerDay = perDay) }
+    }
+
     private fun change(block: suspend () -> Unit) {
         scope.launch {
             withContext(NonCancellable) { block() }

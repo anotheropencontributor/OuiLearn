@@ -99,6 +99,7 @@ import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.registerLabel
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.components.typeLabel
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_discard
@@ -470,7 +471,7 @@ private fun FrenchField(
             singleLine = singleLine,
             keyboardOptions = keyboard,
         )
-        FrenchAccentBar(onInsert = { onChange(insertAccent(value, it)) }, wrap = LocalWideLayout.current)
+        FrenchAccentBar(onInsert = { onChange(insertAccent(value, it)) }, wrap = pointsWithMouse() || LocalWideLayout.current)
     }
 }
 

@@ -34,6 +34,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Region
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_show_answer
 import app.ouilearn.ui.res.study_check
@@ -73,7 +74,7 @@ fun TypedAnswer(key: Any, label: String, open: Boolean, sentence: Boolean = fals
         modifier = Modifier.fillMaxWidth().answerField(key, open),
     )
     if (open) {
-        if (!english) FrenchAccentBar(onInsert = { field = insertAccent(field, it) }, wrap = LocalWideLayout.current)
+        if (!english) FrenchAccentBar(onInsert = { field = insertAccent(field, it) }, wrap = pointsWithMouse())
         Button(onClick = ::check, shapes = pressShapes(), enabled = field.text.isNotBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text(stringResource(Res.string.study_check))
         }

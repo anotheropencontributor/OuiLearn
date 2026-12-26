@@ -1,0 +1,75 @@
+# situation	entry_id	# term
+# Cards that Say it asks about in one more situation than their deck row names in « uses ». A card belongs
+# where a learner would say it as it stands, or with its verb conjugated. Read by tools/apply_situations.py.
+goodbye	a-demain	# à demain
+goodbye	tp-a-plus	# à plus / A+
+politeness	tp-cordialement	# cordialement
+thank	rendre-service	# rendre service (à qqn)
+help	coup-de-main	# donner un coup de main (à qqn)
+help	rendre-service	# rendre service (à qqn)
+help	a-quelle-heure	# à quelle heure ?
+order	tp-quelle-taille	# vous faites quelle taille ?
+order	tp-ca-fait-combien	# ça fait combien ?
+opinion	tasse-de-the	# ce n'est pas ma tasse de thé
+opinion	valoir-la-peine	# valoir la peine
+opinion	ca-depend	# ça dépend
+agree	avoir-raison	# avoir raison
+agree	bien-sur	# bien sûr
+agree	fr-c-est-carre	# c'est carré
+agree	tp-d-acc	# d'acc
+agree	tp-j-avoue	# j'avoue
+agree	pas-de-probleme	# pas de problème
+disagree	qc-ben-voyons	# ben voyons !
+disagree	mais-enfin	# mais enfin !
+disagree	mon-oeil	# mon œil !
+disagree	pas-du-tout	# pas du tout
+disagree	tire-par-les-cheveux	# tiré par les cheveux
+hesitate	a-la-limite	# à la limite
+hesitate	ca-depend	# ça dépend
+surprise	le-monde-a-l-envers	# c'est le monde à l'envers
+good-news	avoir-de-la-chance	# avoir de la chance
+good-news	bonne-fete	# bonne fête !
+good-news	tp-c-est-le-fun	# c'est le fun
+good-news	tp-c-est-malade	# c'est malade
+good-news	tp-trop-bien	# c'est trop bien
+good-news	joyeux-anniversaire	# joyeux anniversaire !
+good-news	fr-trop-bien	# trop bien
+good-news	ca-y-est	# ça y est
+sympathy	c-est-la-vie	# c'est la vie
+annoyance	tp-avoir-le-seum	# avoir le seum
+annoyance	en-avoir-par-dessus-la-tete	# en avoir par-dessus la tête
+annoyance	il-ne-faut-pas-pousser	# il ne faut pas pousser (mémé dans les orties)
+annoyance	la-goutte-d-eau	# la goutte d'eau qui fait déborder le vase
+annoyance	etre-sur-le-gros-nerf	# être sur le gros nerf
+annoyance	etre-a-bout	# être à bout
+feelings	avoir-hate-de	# avoir hâte (de)
+feelings	avoir-la-banane	# avoir la banane
+feelings	avoir-la-peche	# avoir la pêche
+feelings	avoir-le-moral	# avoir le moral
+feelings	broyer-du-noir	# broyer du noir
+feelings	fou-de-joie	# fou de joie / folle de joie
+feelings	coup-de-blues	# un coup de blues
+difficulty	tp-avoir-de-la-misere	# avoir de la misère à
+difficulty	tp-fin-du-mois	# avoir du mal à boucler les fins de mois
+difficulty	pain-sur-la-planche	# avoir du pain sur la planche
+difficulty	une-autre-paire-de-manches	# c'est une autre paire de manches
+difficulty	pas-de-la-tarte	# ce n'est pas de la tarte
+difficulty	ne-pas-etre-sorti-de-l-auberge	# ne pas être sorti de l'auberge
+difficulty	ne-pas-etre-sorti-du-bois	# ne pas être sorti du bois
+difficulty	dans-de-beaux-draps	# être dans de beaux draps
+difficulty	tp-etre-debordee	# être débordé(e)
+difficulty	etre-sous-l-eau	# être sous l'eau
+encourage	c-est-parti	# c'est parti !
+encourage	tenir-bon	# tenir bon
+encourage	tenir-le-coup	# tenir le coup
+encourage	valoir-la-peine	# valoir la peine
+reassure	pas-de-probleme	# pas de problème
+advise	garder-la-tete-froide	# garder la tête froide
+advise	mieux-vaut	# mieux vaut
+advise	prendre-du-recul	# prendre du recul
+reproach	en-faire-tout-un-fromage	# en faire tout un fromage
+reproach	faire-la-sourde-oreille	# faire la sourde oreille
+reproach	mettre-son-grain-de-sel	# mettre son grain de sel
+reproach	occupe-toi-de-tes-oignons	# occupe-toi de tes oignons
+reproach	tourner-autour-du-pot	# tourner autour du pot
+promise	faire-de-son-mieux	# faire de son mieux

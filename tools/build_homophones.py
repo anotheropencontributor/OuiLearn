@@ -21,9 +21,8 @@ Lexique4.15.txt of its download.
 
     python3 tools/build_homophones.py Lexique4.15.txt
 
-For each single-word entry of the frequency deck, and each number of the core deck (« vingt »),
-"like" holds up to four other deck words that sound the same, most frequent first, and "forms" the
-other spellings with that sound (inflected forms such as « verts » or « sent »), which dictation
+For each single-word entry of the frequency, core, and topics decks, "like" holds up to four other
+deck words that sound the same, most frequent first, and "forms" the other spellings with that sound (inflected forms such as « verts » or « sent »), which dictation
 also accepts. A deck word is named in "like" only when its own card is said that way (« sens » the
 noun isn't « sang », though « je sens » is, so it is a spelling), and never when its card is
 unlisted. An entry whose sound-alike deck words can't be named has only "forms" (« vie », for
@@ -130,8 +129,10 @@ def one_sound(rows, said):
 
 def main(path):
     deck = json.loads((DECK_DIR / "frequency.json").read_text(encoding="utf-8"))["entries"]
-    # The numbers of core.json too: « vingt » sounds like « vin », and « cent » like « sang ».
-    deck += [e for e in json.loads((DECK_DIR / "core.json").read_text(encoding="utf-8"))["entries"] if e.get("pos") == "numéral"]
+    # The words of the hand-written decks too: « vingt » sounds like « vin », and « le maire » like « la mère ».
+    for name in ("core.json", "topics.json"):
+        deck += [e for e in json.loads((DECK_DIR / name).read_text(encoding="utf-8"))["entries"]
+                 if e["type"] == "word" and e.get("pos") in DECK_POS]
     own_forms = defaultdict(set)
     # The spellings of SAID were read by hand, so the older « gaîté » counts like a deck word.
     known = {e["term"] for e in deck} | {k if isinstance(k, str) else k[0] for k in SAID}

@@ -66,11 +66,18 @@ class WordPane internal constructor(
     /** The names of the page picked in the list and of those opened from it. */
     private val row: MutableState<List<String>>,
     private val nav: Navigator,
+    private val onLookUp: (route: Any) -> Unit,
     private val page: @Composable (route: Any, nav: Navigator, back: (() -> Unit)?) -> Unit,
 ) {
     /** For a press in the list: the word it picks shows, even if it was picked already and left through its links. */
     fun restart() {
         row.value = emptyList()
+    }
+
+    /** [restart] for a word that is looked up: the one named [picked]. */
+    fun lookUp(picked: String) {
+        restart()
+        onLookUp(routeInPane(picked))
     }
 
     /** The page named [picked], or the one the learner went to from it. [onClose] is for when the word is deleted. */
@@ -95,7 +102,10 @@ class WordPane internal constructor(
                 when (name) {
                     null -> nav.open(route)
                     names.last() -> Unit
-                    else -> row.value = names.take(MOST_LINKED) + name
+                    else -> {
+                        row.value = names.take(MOST_LINKED) + name
+                        onLookUp(route)
+                    }
                 }
             }
 
@@ -113,7 +123,7 @@ class WordPane internal constructor(
 }
 
 @Composable
-internal fun rememberWordPane(nav: Navigator, page: @Composable (route: Any, nav: Navigator, back: (() -> Unit)?) -> Unit): WordPane {
+internal fun rememberWordPane(nav: Navigator, onLookUp: (route: Any) -> Unit, page: @Composable (route: Any, nav: Navigator, back: (() -> Unit)?) -> Unit): WordPane {
     val row = rememberSaveable { mutableStateOf(emptyList<String>()) }
-    return remember(nav, page) { WordPane(row, nav, page) }
+    return remember(nav, onLookUp, page) { WordPane(row, nav, onLookUp, page) }
 }

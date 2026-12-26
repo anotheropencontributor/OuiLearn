@@ -92,7 +92,7 @@ internal fun studyDays(dayStartHour: Int, clock: () -> Long, looks: Flow<Unit> =
         day.dayNumber(now) to day.start(now)
     }.distinctUntilChanged()
 
-private val everyMinute: Flow<Unit> = flow {
+internal val everyMinute: Flow<Unit> = flow {
     while (true) {
         emit(Unit)
         delay(CHECK_MS)

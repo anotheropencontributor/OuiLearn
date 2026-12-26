@@ -126,6 +126,9 @@ import kotlinx.serialization.Serializable
 /** My notes. */
 @Serializable object NotesRoute
 
+/** The words looked up lately. */
+@Serializable object LookedUpRoute
+
 /**
  * The free note [id], or with a [title] a new one of that name. [pageKind] and [pageId] are the page it was
  * opened from, a `NotePage`, and [write] puts the cursor in its text.

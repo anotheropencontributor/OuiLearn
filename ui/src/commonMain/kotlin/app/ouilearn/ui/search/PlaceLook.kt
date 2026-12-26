@@ -25,6 +25,7 @@ import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Link
@@ -48,6 +49,7 @@ import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.GrammarRoute
 import app.ouilearn.ui.ListenRoute
 import app.ouilearn.ui.MistakesRoute
+import app.ouilearn.ui.LookedUpRoute
 import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.PhraseRoute
 import app.ouilearn.ui.PractiseRoute
@@ -82,6 +84,8 @@ import app.ouilearn.ui.res.list_make_line
 import app.ouilearn.ui.res.list_title
 import app.ouilearn.ui.res.listen_to_text
 import app.ouilearn.ui.res.mistakes_title
+import app.ouilearn.ui.res.looked_up_line
+import app.ouilearn.ui.res.looked_up_title
 import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.nav_settings
 import app.ouilearn.ui.res.nav_today
@@ -142,6 +146,7 @@ val SearchPlace.look: PlaceLook
             PlaceLook(Icons.Outlined.FormatQuote, Res.string.search_expressions, Res.string.browse_expressions_line, WordsRoute(part = ListPart.Expressions.name))
         SearchPlace.MyCards -> PlaceLook(Icons.Outlined.EditNote, Res.string.browse_own_cards, null, WordsRoute(show = WordGroup.Own.name))
         SearchPlace.Notes -> PlaceLook(Icons.AutoMirrored.Outlined.StickyNote2, Res.string.notes_title, Res.string.browse_notes_line, NotesRoute)
+        SearchPlace.LookedUp -> PlaceLook(Icons.Outlined.History, Res.string.looked_up_title, Res.string.looked_up_line, LookedUpRoute)
         SearchPlace.AddCard -> PlaceLook(Icons.Outlined.Add, Res.string.action_add_card, null, EditRoute())
         SearchPlace.WordList -> PlaceLook(Icons.Outlined.Checklist, Res.string.list_title, Res.string.list_make_line, WordListRoute())
         SearchPlace.EasierWords -> PlaceLook(Icons.Outlined.FilterList, Res.string.triage_title, null, TriageRoute)

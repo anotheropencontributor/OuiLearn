@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -121,6 +122,8 @@ class AppData(
     override val deckReady = MutableStateFlow(false)
     private val looks = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
+    override val lookUps = LookUps(store(LOOKED_UP), settings.settings.map { it.lookUpsKept }, scope, looks)
+
     override fun lookAtClock() {
         looks.tryEmit(Unit)
     }
@@ -132,7 +135,7 @@ class AppData(
     override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
 
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */
-    val ids = IdUpdater(database, settings, progress, triageHistory, lastActivity, readingPositions, content::idChanges)
+    val ids = IdUpdater(database, settings, progress, triageHistory, lastActivity, readingPositions, lookUps, content::idChanges)
 
     /** Copies progress to words that have had a card of their own since 2.0.0; see [CardSplitter]. */
     private val splitter = CardSplitter(database, settings, progress, content::idChanges)
@@ -276,6 +279,7 @@ class AppData(
         phraseSetup.clear()
         genderSetup.clear()
         waitingTexts.clear()
+        lookUps.clear()
     }
 
     override suspend fun retryUnsaved(): Boolean = writer.retry()
@@ -319,6 +323,7 @@ class AppData(
         const val LAST_ACTIVITY = "last_activity"
         const val READING_POSITIONS = "reading_positions"
         const val WAITING_TEXTS = "waiting_texts"
+        const val LOOKED_UP = "looked_up"
 
         private const val FINISH_WAIT_MILLIS = 3_000L
     }

@@ -503,6 +503,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 composable<SituationsRoute> { back -> TabBox(tabFrame, 0) { page(SituationsRoute, back) } }
                 composable<TopicsRoute> { back -> TabBox(tabFrame, 0) { page(TopicsRoute, back) } }
                 composable<NotesRoute> { back -> TabBox(tabFrame, 0) { page(NotesRoute, back) } }
+                composable<LookedUpRoute> { back -> TabBox(tabFrame, 0) { page(LookedUpRoute, back) } }
                 screen<NoteRoute> { back -> page(back.toRoute<NoteRoute>(), back) }
                 screen<TopicRoute>(width = LargePageWidth) { back -> page(back.toRoute<TopicRoute>(), back) }
                 screen<GrammarPointRoute> { back -> page(back.toRoute<GrammarPointRoute>(), back) }

@@ -306,7 +306,7 @@ The chips that join screens, and the info sheets.
 
 Code: `ui/browse`, `core/text/BrowseSearch.kt`.
 
-The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, My notes, the words that keep slipping, and the ways to look something up: topics, expressions, grammar, situations, level, and all words and expressions. On a large window, a learner without words yet has those ways and My notes as tiles, in one row or two full ones (`FindByTiles`).
+The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, My notes, the [looked-up words](#looked-up-words) once there are any, the words that keep slipping, and the ways to look something up: topics, expressions, grammar, situations, level, and all words and expressions. On a large window, a learner without words yet has those ways and My notes as tiles, in one row or two full ones (`FindByTiles`).
 
 - The counts come from `StatsRepository.wordCounts`, one query. Each opens the word list on the filter in `WordGroup`, and `BrowseSortTest` checks that the list holds as many words as the count.
 - **Still slipping** shows the first of Progress's hardest words: six as buttons on a phone, or eight with their meanings on a wide page.
@@ -347,6 +347,21 @@ One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the 
 - The learner's own texts are found by their titles, with the other texts.
 - The learner's notes are found by any word in their title or text, with or without accents (`NoteSearch`).
 - A group with no result isn't shown. When nothing is found at all, the page offers to make the text the learner's own card.
+
+### Looked-up words
+
+Code: `ui/lookedup`, `LookUps` in `data`.
+
+The words whose page or sheet was opened lately are listed on a page of their own (`LookedUpRoute`), by day, the last one first and each once. The latest five also show in the search before anything is typed. The page is reached from there, from Browse, and by its name in the search.
+
+- A look-up is a word opened from a list, a search, a text, or a link. `RouteScreen` records the word pages its `Navigator` opens, `WordPane` those opened beside a list, and `WordSheetHost` the sheets. Nothing else does: a card seen in a session, going back to a page, a new card just saved, a word passed with the arrow keys, and a word opened again from this list all leave it as it is. A tapped name or a word OuiLearn doesn't have leads nowhere, so it isn't kept.
+- **Keep looked-up words** is in Settings under General and at the top of the page (`Settings.lookUpsKept`): for one week (the default), until cleared, or not at all. Keeping none deletes the list, and a week drops what is older.
+- `LookUps` takes out old words at every start, change, and choice, and each minute the app is open. A word dated in the future, or before the app existed, gets the current time, so its week starts then. While the clock itself has lost the date, nothing goes.
+- Each word can be added to the cards or removed, and the bin clears the list. Removing and clearing both offer **Undo** and ask nothing first.
+- A word that only a text's glossary explains has no page, so it opens its sheet. Once it is a card of the learner's own, both are one line.
+- Explicit meanings never show in the list, whatever the setting for them says.
+- On a large window, a learner without words yet has no way to it among the tiles of Browse, which fill whole rows. The search leads to it.
+- `LookUpsTest` covers the times and the clock, and `LookedUpWordsTest` the pages.
 
 ### Routine
 

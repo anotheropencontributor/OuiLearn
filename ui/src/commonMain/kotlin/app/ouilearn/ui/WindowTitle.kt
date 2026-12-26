@@ -31,6 +31,7 @@ import app.ouilearn.ui.res.info_reading_title
 import app.ouilearn.ui.res.info_situations_title
 import app.ouilearn.ui.res.list_title
 import app.ouilearn.ui.res.listen_to_text
+import app.ouilearn.ui.res.looked_up_title
 import app.ouilearn.ui.res.lookup_title
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_progress
@@ -91,6 +92,7 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<WordsRoute>() -> Res.string.browse_all_words
         destination.hasRoute<NotesRoute>() || destination.hasRoute<NoteRoute>() -> Res.string.notes_title
         destination.hasRoute<GrammarRoute>() || destination.hasRoute<GrammarPointRoute>() || destination.hasRoute<PointPracticeRoute>() -> Res.string.grammar_title
+        destination.hasRoute<LookedUpRoute>() -> Res.string.looked_up_title
         else -> null
     }
     return if (page == null) "OuiLearn" else stringResource(Res.string.window_title, stringResource(page))

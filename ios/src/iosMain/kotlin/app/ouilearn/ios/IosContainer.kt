@@ -27,6 +27,7 @@ import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.IosDocumentFiles
 import app.ouilearn.ui.platform.LauncherIcons
 import app.ouilearn.ui.platform.appFolder
+import app.ouilearn.ui.platform.deviceFolder
 import app.ouilearn.ui.platform.appVersionName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -121,7 +122,7 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
             assets = BundleAssets,
             files = IosDocumentFiles,
             versionName = appVersionName(),
-            store = { name -> FileKeyValueStore("$appFolder/$name.json") },
+            store = { name -> FileKeyValueStore("${if (name == AppData.LOOKED_UP) deviceFolder else appFolder}/$name.json") },
             log = { message, error -> println("OuiLearn: $message: $error") },
         )
     }

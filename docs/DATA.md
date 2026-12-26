@@ -38,6 +38,7 @@ The tests that enforce this are listed at the end of the page.
 | Sorting history, for Undo | `triage.xml` (SharedPreferences) | No | No |
 | Where the learner stopped in each text they started, only the long reads before 2.0.0 (`positions`: « id page:paragraph », both from 0); a text read to its end is dropped, and positions follow renamed text IDs from `ids.json`. From 2.0.0, also the day each was last left (`days`: « id epoch-day »), which earlier versions ignore | `reading_positions.xml` (SharedPreferences) | No | No, from 1.0.0-rc.18 |
 | What was shared from other apps before setup was done (`texts`, from 2.0.0: a JSON list of up to five, each with its `kind`, `Message`, `Note`, or `LookUp`, and its `text`); each is dropped once it opens | `waiting_texts.xml` (SharedPreferences) | No | No |
+| The words looked up lately, the last one first (`words`, from 2.1.0: a JSON list, each with its `kind`, `Card`, `Grammar`, or `Glossary`, its `word`, a card's id or the term, a glossary word's `gloss`, and `at`, when it was opened, in milliseconds). How long they stay is the setting `look_ups_kept` (`None`, `Week`, or `UntilCleared`) | `looked_up.xml` (SharedPreferences) | No | No |
 | Interface language | Android's own setting from Android 13, `app_language.xml` before | No | No |
 
 Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were kept in `lessons.xml`, `gender.xml`, and `activity_progress.xml` (SharedPreferences). From 1.0.0-rc.12 (database version 4), `ProgressMove` copies them into the database on the first start, in one transaction. It sets `moved_to_database` in each file, so it never copies them again. The files are kept as they were, with their Android backup rules.
@@ -46,7 +47,9 @@ Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were k
 
 2.0.0 (database version 7) adds `rest_days` and the five tables for notes, all empty, `doneAt` in `lesson_records` and `readings_done`, and `markedAt` in `lesson_marks`. These dates stay empty for what was finished or marked before, since nothing says when that was.
 
-The bundled entries and topic links are not learner data and are never backed up as such. They are rebuilt from the decks in the APK. The sorting history only lets the learner undo their last 50 sorts on this phone, so a restore clears it. Places in texts are only a bookmark on this device, so a restore or a reset clears them too. Device-only settings stay out of backup files: the installed deck versions, the automatic backup toggle, the automatic backup folder, and the time of the last automatic backup.
+The bundled entries and topic links are not learner data and are never backed up as such. They are rebuilt from the decks in the APK. The sorting history only lets the learner undo their last 50 sorts on this phone, so a restore clears it. Places in texts are only a bookmark on this device, so a restore or a reset clears them too. Device-only settings stay out of backup files: the installed deck versions, the automatic backup toggle, the automatic backup folder, the time of the last automatic backup, and how long looked-up words are kept.
+
+The list of looked-up words is about this device and is no progress, so a restore leaves it alone. So does its setting: a backup from before the learner chose to keep no list would otherwise start one again. A reset clears both.
 
 Cards that are new, unflagged, and without a priority are left out of backups, since that is how every card starts.
 
@@ -101,7 +104,7 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 | --- | --- |
 | The database, with the same tables and migrations as on Android | `ouilearn.db` |
 | Settings | `settings.preferences_pb`, the same DataStore file as on Android |
-| Sorting history, the lesson opened last with what was picked on Today instead, the choices in Conjugation, Le or la, and the phrase trainers, places in texts, and what was shared before setup | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `phrase_practice.json`, `reading_positions.json`, `waiting_texts.json`, with the same keys as the Android preferences files |
+| Sorting history, the lesson opened last with what was picked on Today instead, the choices in Conjugation, Le or la, and the phrase trainers, places in texts, what was shared before setup, and the words looked up | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `phrase_practice.json`, `reading_positions.json`, `waiting_texts.json`, `looked_up.json`, with the same keys as the Android preferences files |
 | Interface language (`tag`, empty for the system's), English spelling (`english`) and whether it has been set up (`set_up`) | `app_language.json` |
 | Window size and place (`window_x`, `window_y`, `window_width`, `window_height`, `window_maximized`), the tray icon (`tray`, on when unset), whether closing the window keeps the app in the tray (`close_to_tray`) and whether the tray notice has been shown (`told_about_tray`) | `desktop.json` |
 | Microsoft Store copy only: whether the one-time offer of daily backups was answered (`answered`); a reset removes it | `backup_offer.json` |
@@ -113,7 +116,7 @@ Backups are the same files on both, so a backup from a phone restores on a compu
 
 ## iPhone and iPad
 
-The iPhone and iPad app (see [IOS.md](IOS.md)) keeps the same data in `Library/Application Support/OuiLearn` inside the app, a folder that is included in the device's iCloud and computer backups. It holds `ouilearn.db`, `settings.preferences_pb`, and the small `.json` files, with the names and keys the desktop uses. Backups are the same files as everywhere else.
+The iPhone and iPad app (see [IOS.md](IOS.md)) keeps the same data in `Library/Application Support/OuiLearn` inside the app, a folder that is included in the device's iCloud and computer backups. It holds `ouilearn.db`, `settings.preferences_pb`, and the small `.json` files, with the names and keys the desktop uses. `looked_up.json` is in a folder of its own there, `device`, which is marked to be left out of the device's backups (`deviceFolder`). Backups are the same files as everywhere else.
 
 | What | Where |
 | --- | --- |

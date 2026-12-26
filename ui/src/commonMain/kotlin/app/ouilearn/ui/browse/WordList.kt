@@ -275,7 +275,7 @@ fun WordListScreen(
         val twoPane = wordPane != null && maxWidth >= TWO_PANE_WIDTH
         val short = maxHeight / LocalDensity.current.fontScale < SHORT_LIST
         val pick: (BrowseItem, String) -> Unit = { item, name ->
-            wordPane?.restart()
+            wordPane?.lookUp(name)
             selected = name
             selectedRow = item.key
         }
@@ -301,7 +301,10 @@ fun WordListScreen(
             val at = rows.indexOfFirst { it.value.first.key == selectedRow }
             val next = if (at < 0) 0 else (at + by).coerceIn(0, rows.lastIndex)
             val (row, picked) = rows[next]
-            pick(picked.first, picked.second)
+            // Passing a word on the way isn't looking it up.
+            wordPane?.restart()
+            selected = picked.second
+            selectedRow = picked.first.key
             // What stands above the words in their list has places of its own.
             val index = row + (listState.layoutInfo.totalItemsCount - rows.size).coerceAtLeast(0)
             val visible = listState.layoutInfo.visibleItemsInfo

@@ -16,7 +16,9 @@ package app.ouilearn.ui.platform
 import platform.Foundation.NSApplicationSupportDirectory
 import platform.Foundation.NSBundle
 import platform.Foundation.NSFileManager
+import platform.Foundation.NSNumber
 import platform.Foundation.NSURL
+import platform.Foundation.NSURLIsExcludedFromBackupKey
 import platform.Foundation.NSUserDomainMask
 
 /**
@@ -28,6 +30,17 @@ val appFolder: String by lazy {
         .first() as NSURL
     val folder = requireNotNull(support.URLByAppendingPathComponent("OuiLearn")) { "No Application Support folder" }
     NSFileManager.defaultManager.createDirectoryAtURL(folder, withIntermediateDirectories = true, attributes = null, error = null)
+    requireNotNull(folder.path)
+}
+
+/**
+ * The same for what stays on this device: a folder inside [appFolder] that iOS leaves out of those
+ * backups. The folder has the mark, since a file loses its own each time it is written again.
+ */
+val deviceFolder: String by lazy {
+    val folder = NSURL.fileURLWithPath("$appFolder/device", isDirectory = true)
+    NSFileManager.defaultManager.createDirectoryAtURL(folder, withIntermediateDirectories = true, attributes = null, error = null)
+    folder.setResourceValue(NSNumber(bool = true), forKey = NSURLIsExcludedFromBackupKey, error = null)
     requireNotNull(folder.path)
 }
 

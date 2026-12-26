@@ -38,6 +38,7 @@ import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.FormatQuote
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.SignalCellularAlt
 import androidx.compose.material.icons.outlined.SortByAlpha
@@ -70,12 +71,14 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.LookUps
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.db.HardWord
 import app.ouilearn.data.db.WordCounts
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.GrammarRoute
+import app.ouilearn.ui.LookedUpRoute
 import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.SituationsRoute
 import app.ouilearn.ui.TopicRoute
@@ -131,6 +134,8 @@ import app.ouilearn.ui.res.browse_slipping
 import app.ouilearn.ui.res.browse_topics_line
 import app.ouilearn.ui.res.browse_your_words
 import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.looked_up_line
+import app.ouilearn.ui.res.looked_up_title
 import app.ouilearn.ui.res.nav_browse
 import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.sayit_tab_situations
@@ -147,6 +152,8 @@ import app.ouilearn.ui.topics.TopicsViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -186,20 +193,22 @@ internal suspend fun slippingWords(hard: List<HardWord>, deck: DeckRepository): 
     return hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.withArticle(it) ?: it.term } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
 }
 
-data class BrowseUi(val counts: WordCounts, val slipping: List<SlippingWord>, val topics: Int)
+data class BrowseUi(val counts: WordCounts, val slipping: List<SlippingWord>, val topics: Int, val lookedUp: Boolean = false)
 
 class BrowseHomeViewModel(
     stats: StatsRepository,
     private val deck: DeckRepository,
     private val content: ContentRepository,
     private val deckReady: StateFlow<Boolean>,
+    lookUps: LookUps,
 ) : ViewModel() {
     val state: StateFlow<BrowseUi?> = combine(
         stats.wordCounts(),
         stats.hardWords(SLIPPING),
-    ) { counts, hard ->
+        lookUps.current.filterNotNull().map { it.isNotEmpty() }.distinctUntilChanged(),
+    ) { counts, hard, lookedUp ->
         deckReady.first { it }
-        BrowseUi(counts, slippingWords(hard, deck), content.topics().size)
+        BrowseUi(counts, slippingWords(hard, deck), content.topics().size, lookedUp)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private companion object {
@@ -221,7 +230,7 @@ fun BrowseScreen(
     onOpenEntry: (String) -> Unit,
     search: @Composable (query: String) -> Unit,
 ) {
-    val vm = appViewModel { BrowseHomeViewModel(it.stats, it.deck, it.content, it.deckReady) }
+    val vm = appViewModel { BrowseHomeViewModel(it.stats, it.deck, it.content, it.deckReady, it.lookUps) }
     val topicsVm = appViewModel { TopicsViewModel(it.content, it.deck, it.settings) }
     val ui by vm.state.collectAsStateWithLifecycle()
     var typed by rememberSaveable { mutableStateOf("") }
@@ -315,19 +324,19 @@ private const val SLIPPING_CHIPS = 6
 /** How many are as tall as the columns on their sides. */
 private const val SLIPPING_BESIDE = 4
 
-/** The learner's words, how many of each kind, and the way to their notes. */
+/** The learner's words, how many of each kind, and the ways to their notes and to the words they looked up. */
 @Composable
 private fun YourWords(ui: BrowseUi, onOpen: (Any) -> Unit) {
     val groups = WordGroup.entries.filter { it.count(ui.counts) > 0 }
     if (groups.isEmpty()) {
-        NotesDoor { onOpen(NotesRoute) }
+        Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) { OwnDoors(ui, onOpen) }
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         GroupHeading(stringResource(Res.string.browse_your_words))
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
             CountTiles(groups.map { it to it.count(ui.counts) }) { onOpen(WordsRoute(show = it.name)) }
-            NotesDoor { onOpen(NotesRoute) }
+            OwnDoors(ui, onOpen)
         }
     }
 }
@@ -366,10 +375,12 @@ private fun Slipping(words: List<SlippingWord>, meanings: Boolean, onOpenEntry: 
     }
 }
 
-/** The way to My notes. */
+/** The ways to My notes and, once there are any, to the words looked up lately. */
 @Composable
-private fun NotesDoor(onClick: () -> Unit) =
-    Door(Icons.AutoMirrored.Outlined.StickyNote2, stringResource(Res.string.notes_title), stringResource(Res.string.browse_notes_line), onClick)
+private fun OwnDoors(ui: BrowseUi, onOpen: (Any) -> Unit) {
+    Door(Icons.AutoMirrored.Outlined.StickyNote2, stringResource(Res.string.notes_title), stringResource(Res.string.browse_notes_line)) { onOpen(NotesRoute) }
+    if (ui.lookedUp) Door(Icons.Outlined.History, stringResource(Res.string.looked_up_title), stringResource(Res.string.looked_up_line)) { onOpen(LookedUpRoute) }
+}
 
 /** The way to the words of [group], with how many there are. */
 @Composable

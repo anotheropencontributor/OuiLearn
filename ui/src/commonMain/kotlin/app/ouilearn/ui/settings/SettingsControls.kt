@@ -200,6 +200,7 @@ fun <T> ChoiceRow(
     options: List<T>,
     label: @Composable (T) -> String,
     help: String? = null,
+    trailing: (@Composable () -> Unit)? = null,
     onChange: (T) -> Unit,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
@@ -210,6 +211,7 @@ fun <T> ChoiceRow(
         content = { Text(title) },
         colors = RowColors,
         supportingContent = { Text(current) },
+        trailingContent = trailing,
         modifier = Modifier.clickable(role = Role.Button) { open = true },
     )
     if (open) {

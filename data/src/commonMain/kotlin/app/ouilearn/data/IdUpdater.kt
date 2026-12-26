@@ -28,7 +28,7 @@ import kotlinx.coroutines.withContext
  * as listed in `deck/ids.json`: cards, reviews and notes in the database, missed genders, the
  * sorting history, lesson scores, finished readings and where long texts were left, the links and
  * words of free notes, the focused
- * topics and chosen decks in settings, and what Today offers to continue. Where both
+ * topics and chosen decks in settings, what Today offers to continue, and the words looked up. Where both
  * IDs hold progress, [ProgressMerge] decides what stays, the same way on every platform.
  *
  * It runs on every start, before the decks are installed, and after a restore, since a backup can
@@ -42,6 +42,7 @@ class IdUpdater(
     private val triage: RenamesIds,
     private val lastActivity: LastActivityStore? = null,
     private val readingPositions: ReadingPositions? = null,
+    private val lookUps: LookUps? = null,
     private val changes: suspend () -> IdChanges,
 ) {
     suspend fun update(): Unit = withContext(Dispatchers.IO) {
@@ -63,6 +64,7 @@ class IdUpdater(
         triage.rename(ids.entries)
         lastActivity?.rename(ids)
         readingPositions?.rename(ids.readings)
+        lookUps?.rename(ids.entries)
         val current = settings.current()
         if (current.withCurrentIds(ids) != current) settings.record { it.withCurrentIds(ids) }
     }

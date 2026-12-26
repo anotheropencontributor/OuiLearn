@@ -45,6 +45,7 @@ import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.englishChoiceLabel
+import app.ouilearn.ui.lookedup.LookUpsKeptRow
 import app.ouilearn.ui.platform.NotificationPermission
 import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.platform.is24HourClock
@@ -220,6 +221,7 @@ internal fun GeneralFolder(
         { v -> vm.update { it.copy(strictAccentsSearch = v) } },
         stringResource(Res.string.settings_strict_accents_search_help),
     )
+    LookUpsKeptRow(s.lookUpsKept) { v -> vm.update { it.copy(lookUpsKept = v) } }
     SwitchRow(
         stringResource(Res.string.settings_swipe),
         s.swipeGestures,

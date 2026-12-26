@@ -29,6 +29,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.StickyNote2
@@ -89,6 +91,7 @@ import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.LookedUpRoute
 import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.browse.BrowseFilter
 import app.ouilearn.ui.browse.BrowseItem
@@ -111,6 +114,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
+import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
 import app.ouilearn.ui.components.SearchInBar
 import app.ouilearn.ui.components.Tip
@@ -131,6 +135,9 @@ import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.grammar.line
 import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.grammarInPane
+import app.ouilearn.ui.lookedup.LatestLookUps
+import app.ouilearn.ui.lookedup.LookedUpSheet
+import app.ouilearn.ui.lookedup.LookedUpViewModel
 import app.ouilearn.ui.notes.NoteLine
 import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.res.Res
@@ -293,6 +300,7 @@ fun SearchScreen(
     pointPane: @Composable (String) -> Unit,
     situationPane: @Composable (String) -> Unit,
     onOpenNote: (NoteLine) -> Unit,
+    onOpenLookedUp: (Any) -> Unit,
 ) {
     var typed by rememberSaveable { mutableStateOf("") }
     val query = start.inBar ?: typed
@@ -300,6 +308,8 @@ fun SearchScreen(
     val vm = appViewModel(key = "search") { SearchViewModel(words.results, it.content, it.deck, it.settings, it.noteLines(), it.texts.observe()) }
     LaunchedEffect(query) { words.query(query) }
     val ui by vm.state.collectAsStateWithLifecycle()
+    val lookedUp = appViewModel(key = "search-looked-up") { LookedUpViewModel(it) }
+    val latest = lookedUp.rows.collectAsStateWithLifecycle().value.orEmpty()
     // What shows beside the results, as the kind and id of a link.
     var open by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -307,7 +317,7 @@ fun SearchScreen(
         fun show(kind: String, id: String, otherwise: (String) -> Unit) = if (beside) open = "$kind:$id" else otherwise(id)
         fun showWord(hit: WordHit) {
             if (beside && wordPane != null) {
-                wordPane.restart()
+                wordPane.lookUp(hit.inPane)
                 open = hit.inPane
             } else {
                 hit.id?.let(onOpenEntry) ?: onOpenGrammarWord(hit.term)
@@ -326,7 +336,25 @@ fun SearchScreen(
             onOpenPlace = onOpenPlace,
             onAllWords = onAllWords,
             onAdd = onAdd,
-        )
+        ) {
+            if (latest.isNotEmpty()) {
+                LatestLookUps(
+                    lookedUp,
+                    latest,
+                    open.takeIf { beside },
+                    onWord = { row ->
+                        val name = row.inPane
+                        if (beside && wordPane != null && name != null) {
+                            wordPane.restart()
+                            open = name
+                        } else {
+                            row.page?.let(onOpenLookedUp) ?: lookedUp.openSheet(row)
+                        }
+                    },
+                    onAll = { onOpenLookedUp(LookedUpRoute) },
+                )
+            }
+        }
     }
     val beside: @Composable (String) -> Unit = { key ->
         val id = key.substringAfter(':')
@@ -336,10 +364,11 @@ fun SearchScreen(
             else -> wordPane?.invoke(key) { open = null }
         }
     }
-    // Nothing stands beside a search that has nothing to pick from.
-    val found = query.isNotBlank() && ui?.isEmpty == false
+    // Nothing stands beside a search that has nothing to pick from. Before one, a word looked up lately can be open.
+    val found = if (query.isBlank()) open != null && latest.any { it.inPane == open } else ui?.isEmpty == false
     val page: @Composable () -> Unit = {
         ListBesidePage(open.takeIf { found }, beside, if (found) stringResource(Res.string.search_pick) else "") { results(it) }
+        LookedUpSheet(lookedUp, onOpenLookedUp, onAdd)
     }
     if (start.inBar != null) {
         page()
@@ -411,6 +440,8 @@ private fun Results(
     onOpenPlace: (SearchPlace) -> Unit,
     onAllWords: (String, ListPart) -> Unit,
     onAdd: (String) -> Unit,
+    /** What shows before anything is typed. */
+    before: @Composable () -> Unit,
 ) {
     val french = frenchUi()
     val list = rememberLazyListState()
@@ -440,12 +471,18 @@ private fun Results(
             LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = Spacing.l).semantics { contentDescription = loading })
         }
         if (typed.isBlank()) {
-            Text(
-                stringResource(Res.string.search_hint),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.l),
-            )
+            val scroll = rememberScrollState()
+            ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize(), bottomInset = LocalTabBarClearance.current) {
+                Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = tabPageBottom(Spacing.xl))) {
+                    Text(
+                        stringResource(Res.string.search_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.l),
+                    )
+                    before()
+                }
+            }
             return@Column
         }
         // What was found for the letters before stays until the new results are in.

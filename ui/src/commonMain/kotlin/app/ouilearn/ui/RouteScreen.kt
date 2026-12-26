@@ -28,6 +28,9 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.LookUps
+import app.ouilearn.data.LookedUp
+import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.about.AboutScreen
 import app.ouilearn.ui.browse.BrowseScreen
@@ -55,6 +58,7 @@ import app.ouilearn.ui.grammar.GrammarPointScreen
 import app.ouilearn.ui.grammar.GrammarScreen
 import app.ouilearn.ui.grammar.PointPracticeScreen
 import app.ouilearn.ui.lessons.LessonScreen
+import app.ouilearn.ui.lookedup.LookedUpScreen
 import app.ouilearn.ui.mistakes.DrillScreen
 import app.ouilearn.ui.mistakes.MistakeScreen
 import app.ouilearn.ui.mistakes.MistakesScreen
@@ -190,7 +194,7 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
     is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
-    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute -> if (wide) null else ReadableWidth
+    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, LookedUpRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute -> if (wide) null else ReadableWidth
     // These have more columns the wider the window.
     PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, is RoutineAddRoute, AboutRoute -> LargePageWidth
     // The forms for a card, a text, and a list have two columns.
@@ -298,20 +302,38 @@ private val BesideList: @Composable (Any, Navigator, (() -> Unit)?) -> Unit = { 
     }
 }
 
+/** Keeps a word whose page opens, for the list of words looked up. */
+private fun LookUps.recordPage(route: Any) {
+    when (route) {
+        is EntryRoute -> record(LookedUp(LookedUpKind.Card, route.id))
+        is GrammarWordRoute -> record(LookedUp(LookedUpKind.Grammar, route.term))
+    }
+}
+
+/** Says which pages it opens. [quiet] opens them without a word. */
+private class LookUpNavigator(val quiet: Navigator, val onLookUp: (route: Any) -> Unit) : Navigator by quiet {
+    override fun open(route: Any) {
+        quiet.open(route)
+        onLookUp(route)
+    }
+}
+
 /** The page for [route], with [nav] for where it leads, under a notice while a change couldn't be saved. */
 @Composable
 fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = noSwipe) {
     val container = appContainer()
+    val lookUp = remember(container) { container.lookUps::recordPage }
+    val recording = remember(nav, lookUp) { LookUpNavigator(nav, lookUp) }
     val unsaved by container.unsaved.collectAsStateWithLifecycle()
     val page = @Composable {
-        CompositionLocalProvider(LocalLeaveLinks provides leaveLinks(nav.linked, nav::leaveLinks)) { RoutePage(route, nav, tabs, swipe) }
+        CompositionLocalProvider(LocalLeaveLinks provides leaveLinks(nav.linked, nav::leaveLinks)) { RoutePage(route, recording, tabs, swipe) }
     }
     UnsavedNotice(unsaved, container::retryUnsaved) {
         NoteMessages {
             when (route) {
-                is LessonRoute, is ReadingRoute, is SituationRoute, is MistakeRoute, is EntryRoute -> NoteFrame(nav, content = page)
+                is LessonRoute, is ReadingRoute, is SituationRoute, is MistakeRoute, is EntryRoute -> NoteFrame(recording, content = page)
                 // A list keeps room for what is open beside it.
-                BrowseRoute, SearchRoute, is WordsRoute, SituationsRoute, is LookUpRoute -> NoteFrame(nav, least = TWO_PANE_WIDTH, content = page)
+                BrowseRoute, SearchRoute, is WordsRoute, LookedUpRoute, SituationsRoute, is LookUpRoute -> NoteFrame(recording, least = TWO_PANE_WIDTH, content = page)
                 else -> page()
             }
         }
@@ -319,7 +341,7 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
 }
 
 @Composable
-private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame) {
+private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: SwipeFrame) {
     val container = appContainer()
     val openNotes = LocalOpenNotes.current
     val openLink = linkOpener(nav)
@@ -371,7 +393,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         else -> nav.open(to)
     }
     // Browse, the search, and Look up keep the whole width: with room, the word opens beside the list.
-    val wordPane = if (LocalWideLayout.current) rememberWordPane(nav, BesideList) else null
+    val wordPane = if (LocalWideLayout.current) rememberWordPane(nav, nav.onLookUp, BesideList) else null
     when (route) {
         OnboardingRoute -> OnboardingScreen(onDone = nav::finishSetup)
         TodayRoute -> TodayScreen(
@@ -491,6 +513,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     pointPane = { pointPage(it, null) },
                     situationPane = { situationPage(it, null) },
                     onOpenNote = { note -> nav.open(note.entryId?.let(::EntryRoute) ?: NoteRoute(note.id)) },
+                    onOpenLookedUp = { nav.quiet.open(it) },
                 )
             }
             if (route == SearchRoute) {
@@ -715,6 +738,10 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             }
         }
         NotesRoute -> swipe(true) { NotesScreen(onBack = { nav.close() }, onOpen = { nav.open(it) }, wordPane = wordPane) }
+        // Going back to a word in the list doesn't move it to the top, so the list stays as it is while it is gone through.
+        LookedUpRoute -> swipe(true) {
+            LookedUpScreen(onBack = { nav.close() }, onOpen = { nav.quiet.open(it) }, onMakeOwn = { nav.open(EditRoute(term = it)) }, wordPane = wordPane)
+        }
         is NoteRoute -> {
             var writing by remember { mutableStateOf(false) }
             swipe(!writing) { NoteScreen(route, onBack = { nav.close() }, onOpen = { nav.open(it) }, onFocus = { writing = it }) }

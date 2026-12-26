@@ -46,6 +46,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - You can search for a phrase as you say it, such as « casser les pieds à quelqu'un » or « ne jamais ». An expression you type in full comes before the words in it, even without its article, « se », or « à quelqu'un ».
 - The search also finds words by an English plural, such as "wolves", and by another spelling: "check", "practice", and "meter" find « chèque », « pratiquer », and « mètre ».
 - « En » and other small words that the search left out are listed again, and « ne… guère » is listed once.
+- The words you looked up lately are listed in Browse and in the search, so you can go back to them or add them to your cards. They stay for one week. You can keep them until you clear them, or not at all, and remove one word or all of them. The list stays on your device.
 - In **Progress**, the number of words you know and each level open the words they count.
 - Lessons and common mistakes lead to their grammar, and in a situation, other ways to say something open their card.
 - A topic's page also has the lessons and the reading texts on it. Many more texts now have their topics.

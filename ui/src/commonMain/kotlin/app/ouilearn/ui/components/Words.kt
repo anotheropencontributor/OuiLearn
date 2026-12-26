@@ -32,10 +32,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -80,6 +82,8 @@ import app.ouilearn.core.text.TextWord
 import app.ouilearn.core.text.WordMark
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.LookedUp
+import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.CardEntity
@@ -529,18 +533,7 @@ class WordTools(
                 try {
                     // A grammar word is one of the first words anyone learns, whatever their level.
                     val level = if (grammar) Level.A1 else settingsRepo.current().startLevel
-                    val entry = app.ouilearn.core.deck.Entry(
-                        id = "",
-                        type = if (' ' in current.term.trim()) app.ouilearn.core.deck.EntryType.Expression else app.ouilearn.core.deck.EntryType.Word,
-                        term = current.term,
-                        en = listOf(current.gloss),
-                        level = level,
-                        notes = current.note,
-                    )
-                    // The card and its place in the new cards are saved together, even if the text closes meanwhile.
-                    val savedId = kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
-                        deck.own.save(entry).also { study.prioritise(it) }
-                    }
+                    val savedId = addOwnWord(current.term, current.gloss, current.note, level, deck, study)
                     _sheet.update {
                         if (it?.id == null && it?.term == current.term) {
                             it.copy(id = savedId, status = WordStatus.Queued, added = true)
@@ -802,9 +795,34 @@ private fun OtherReading(word: MarkWord, onOpen: () -> Unit) {
     }
 }
 
-/** The sheet for [tools], shown while a word is open. */
+/** Puts [word] in the list of words looked up as its sheet opens, and not again when a turned phone draws the sheet anew. */
 @Composable
-fun WordSheetHost(tools: WordTools, sheet: WordSheetUi?, onOpenEntry: ((String) -> Unit)?, onMakeOwn: ((String) -> Unit)?) {
+private fun RecordLookUp(word: LookedUp?) {
+    val lookUps = appContainer().lookUps
+    var recorded by rememberSaveable { mutableStateOf<String?>(null) }
+    val name = word?.let { "${it.kind} ${it.word} ${it.gloss}" }
+    LaunchedEffect(name) {
+        if (word != null && name != recorded) lookUps.record(word)
+        recorded = name
+    }
+}
+
+/** What the list of words looked up keeps of a sheet. A name or a word OuiLearn doesn't have leads nowhere, so it isn't kept. */
+private fun WordSheetUi.lookedUp(): LookedUp? = when {
+    entry != null -> LookedUp(LookedUpKind.Card, entry.id)
+    // The learner has just made a card of it here, and it is in the list already.
+    id != null -> null
+    status == WordStatus.Grammar -> LookedUp(LookedUpKind.Grammar, term)
+    status == WordStatus.NotInDeck && gloss.isNotBlank() -> LookedUp(LookedUpKind.Glossary, term, gloss)
+    else -> null
+}
+
+/**
+ * The sheet for [tools], shown while a word is open. The word joins those looked up, if it is [recorded].
+ */
+@Composable
+fun WordSheetHost(tools: WordTools, sheet: WordSheetUi?, onOpenEntry: ((String) -> Unit)?, onMakeOwn: ((String) -> Unit)?, recorded: Boolean = true) {
+    if (recorded) RecordLookUp(sheet?.lookedUp())
     val open = sheet ?: return
     WordSheet(
         open,

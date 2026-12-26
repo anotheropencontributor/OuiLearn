@@ -48,8 +48,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import app.ouilearn.core.deck.Entry
-import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.mistakes.Mistake
@@ -69,6 +67,7 @@ import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.addOwnWord
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -92,14 +91,12 @@ import app.ouilearn.ui.res.report_title_word
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.res.word_grammar
 import app.ouilearn.ui.theme.LocalCardFont
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 
 data class GrammarWordUi(
@@ -116,21 +113,9 @@ data class GrammarWordUi(
 )
 
 /** Makes a grammar word one of the learner's own cards, first among the new ones, and returns the card's id. */
-internal suspend fun addGrammarWord(word: MarkWord, deck: DeckRepository, study: StudyRepository): String {
-    val entry = Entry(
-        id = "",
-        type = if (' ' in word.term.trim()) EntryType.Expression else EntryType.Word,
-        term = word.term,
-        en = listOf(word.gloss),
-        // A grammar word is one of the first words anyone learns, whatever their level.
-        level = Level.A1,
-        notes = word.note,
-    )
-    // The card and its place in the new cards are saved together, even if the page closes meanwhile.
-    return withContext(NonCancellable) {
-        deck.own.save(entry).also { study.prioritise(it) }
-    }
-}
+internal suspend fun addGrammarWord(word: MarkWord, deck: DeckRepository, study: StudyRepository): String =
+    // A grammar word is one of the first words anyone learns, whatever their level.
+    addOwnWord(word.term, word.gloss, word.note, Level.A1, deck, study)
 
 /**
  * A grammar word (de, à, pendant) on a page of its own, as Browse opens any other word: what it

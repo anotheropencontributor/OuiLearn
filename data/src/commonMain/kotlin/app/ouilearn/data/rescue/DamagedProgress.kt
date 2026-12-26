@@ -121,7 +121,7 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
         dues.isWhole = file.index("index_cards_due") { id, entry -> entry.long(0)?.takeIf(Tables::isTime)?.let { dues.add(id, it) } }
         val introduced = HashMap<Long, Long>()
         file.index("index_cards_introducedAt") { id, entry -> entry.long(0)?.takeIf(Tables::isTime)?.let { introduced[id] = it } }
-        // A word that is reset and started again gets a later time. An earlier one is another word's.
+        // A word that is reset and started again gets a later time. An earlier one is nearly always another word's: only joining two cards gives one.
         val isAnother = { card: CardEntity, id: Long -> card.introducedAt.let { it != null && (introduced[id] ?: it) < it } }
         val pageOf = HashMap<Pair<String, Direction>, Int>()
         // The last time that a card on each page was answered or marked. The page is from then or later.

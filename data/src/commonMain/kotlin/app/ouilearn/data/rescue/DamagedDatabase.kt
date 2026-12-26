@@ -213,7 +213,7 @@ internal class DamagedDatabase(private val pages: Pages) {
     /** Every row of [table] that can be read, each once. Those whose number is another row's come last. */
     fun <T : Any> rows(table: Table<T>): Sequence<T> = found(table, keysOf(table)) { _, _ -> false }.mapNotNull { it?.value }
 
-    /** A [row] as [value], with the number it has [now], or null if that isn't sure. One that [is other][isOther] has a new one, or is gone. */
+    /** A [row] as [value], with the number it has [now], or null if that isn't sure. One that [is other][isOther] has a new one, may have one, or is gone. */
     private class Found<T>(val row: Row, val value: T, val now: Long?, val isOther: Boolean)
 
     /** The same with null for each row that can't be read. */
@@ -236,9 +236,9 @@ internal class DamagedDatabase(private val pages: Pages) {
         }
         if (keys == null) dropRepeated(table, others)
         // SQLite also moves rows to the page beside theirs, and they keep their numbers. Only a restore gives those to others,
-        // and then also a row that stands where it belongs can be from before it.
-        val isRenumbered = keys != null && others.any { keys.isAnothers(it) || it.id in ids && keys.of(it) !in there || isAnother(table.read(it)!!, it.id) }
-        for (row in unnamed) table.read(row)?.let { yield(Found(row, it, numberOf(row, isRenumbered), isOther = false)) }
+        // and then also a row that stands where it belongs can be from before it. Its number can be what shows that.
+        val isRenumbered = keys != null && (others + unnamed).any { keys.isAnothers(it) || it.id in ids && keys.of(it) !in there || isAnother(table.read(it)!!, it.id) }
+        for (row in unnamed) table.read(row)?.let { yield(Found(row, it, numberOf(row, isRenumbered), isOther = isRenumbered)) }
         for (row in others) if (isFirst(row)) table.read(row)?.let { yield(Found(row, it, numberOf(row, isRenumbered), isOther = true)) }
     }
 

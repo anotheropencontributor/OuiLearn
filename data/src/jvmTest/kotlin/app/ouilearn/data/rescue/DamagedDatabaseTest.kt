@@ -382,12 +382,12 @@ class DamagedDatabaseTest {
     }
 
     /** Gives the rows of the cards in [file] new numbers, as restoring a backup does, and returns the cards. */
-    private suspend fun restore(file: File): List<CardEntity> {
+    private suspend fun restore(file: File, order: (List<CardEntity>) -> List<CardEntity> = { it }): List<CardEntity> {
         val db = fileDatabase(file)
         val before = db.cards().all()
         db.writeTransaction {
             db.cards().deleteAll()
-            before.sortedBy { it.entryId }.chunked(500).forEach { db.cards().insertIfMissing(it) }
+            order(before.sortedBy { it.entryId }).chunked(500).forEach { db.cards().insertIfMissing(it) }
         }
         db.finishLog()
         db.close()
@@ -427,25 +427,41 @@ class DamagedDatabaseTest {
         val file = copy()
         val before = restore(file)
         val now = file.readBytes()
-        val old = whole.readBytes()
         val ofCards = Truth(file.path).leaves.getValue("cards")
-        val ofKeys = indexPages(KEYS, file)
-        val root = rootOf(KEYS, file)
-        val answered = before.filter { it.reps > 0 }
-        val untouched = before.filter { it.state == CardState.New && it.flag == Flag.None && it.priority == 0 }
-        for ((what, gone) in mapOf("root" to listOf(root), "half" to ofKeys.filterIndexed { n, _ -> n % 2 == 0 })) for (outdated in listOf(ofCards, ofCards.filterIndexed { n, _ -> n % 2 == 0 })) {
-            file.writeBytes(now.copyOf().also { bytes ->
-                assertTrue(bytes.takeFrom(old, outdated) > 5)
-                for (page in gone) bytes.page(page) { 0 }
-            })
-            val cards = rescuedCards(file) { assertTrue(it.latestLost && it.words.unsure) }
-            for (card in answered) {
-                val again = cards[card.entryId to card.direction]
-                assertEquals("$what: $card", listOf(card.state, card.lastReview, card.reps), again?.let { listOf(it.state, it.lastReview, it.reps) })
-                assertTrue("$what: $card $again", abs(again!!.due - card.due) <= 86_400_000L)
-            }
-            for (card in untouched) assertEquals("$what: $card", null, cards[card.entryId to card.direction]?.takeIf { it.state != CardState.New })
+        for ((what, gone) in mapOf("root" to listOf(rootOf(KEYS, file)), "half" to indexPages(KEYS, file).filterIndexed { n, _ -> n % 2 == 0 })) {
+            for (outdated in listOf(ofCards, ofCards.filterIndexed { n, _ -> n % 2 == 0 })) assertOwnProgress(what, file, now, before, whole, outdated, gone)
         }
+    }
+
+    /** The first page has the lowest numbers before a restore and after it, so all its rows stand where they belong. Only the words that have those numbers now show that they are from before it. */
+    @Test
+    fun theFirstPageFromBeforeARestoreCatchesUpWithoutTheIndexOfTheKeys() = runBlocking<Unit> {
+        val file = copy()
+        val db = fileDatabase(file)
+        db.addWords(5000)
+        db.finishLog()
+        db.close()
+        val before = restore(file) { it.shuffled(Random(9)) }
+        val now = file.readBytes()
+        val ofKeys = indexPages(KEYS, file)
+        val first = Truth(file.path).leaves.getValue("cards").take(1)
+        for (every in listOf(2, 10)) assertOwnProgress("one in $every", file, now, before, older, first, ofKeys.filterIndexed { n, _ -> n % every != 0 })
+    }
+
+    /** Rescues [file] as it is [now], with the [outdated] pages from [old] and without those that are [gone], and compares the cards with those [before] the damage. */
+    private suspend fun assertOwnProgress(what: String, file: File, now: ByteArray, before: List<CardEntity>, old: File, outdated: List<Int>, gone: List<Int>) {
+        val bytes = now.copyOf()
+        assertTrue(what, bytes.takeFrom(old.readBytes(), outdated) >= minOf(outdated.size, 6))
+        for (page in gone) bytes.page(page) { 0 }
+        file.writeBytes(bytes)
+        val cards = rescuedCards(file) { assertTrue(what, it.latestLost && it.words.unsure) }
+        for (card in before.filter { it.reps > 0 }) {
+            val again = cards[card.entryId to card.direction]
+            assertEquals("$what: $card", listOf(card.state, card.lastReview, card.reps), again?.let { listOf(it.state, it.lastReview, it.reps) })
+            assertTrue("$what: $card $again", abs(again!!.due - card.due) <= 86_400_000L)
+        }
+        val untouched = before.filter { it.state == CardState.New && it.flag == Flag.None && it.priority == 0 }
+        for (card in untouched) assertEquals("$what: $card", null, cards[card.entryId to card.direction]?.takeIf { it.state != CardState.New })
     }
 
     /** Marks have no answers to show them. Rows that grow move to the page beside theirs, and without a restore they keep their numbers. */

@@ -104,6 +104,7 @@ import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
@@ -443,7 +444,7 @@ private fun WordRow(word: TopicWord, onAdd: () -> Unit, onOpen: () -> Unit, modi
     val row = word.row
     WordMenu(word = { row.menuState(word.queued) }, onOpen = onOpen) {
         Row(
-            modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen).heightIn(min = 64.dp).padding(vertical = Spacing.s),
+            modifier.fillMaxWidth().bleed(Spacing.s).clickable(role = Role.Button, onClick = onOpen).heightIn(min = 64.dp).padding(Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {

@@ -80,6 +80,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.WordMenuState
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headwordFor
@@ -164,7 +165,7 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
         Column(Modifier.padding(start = 16.dp, end = 16.dp, top = Spacing.m, bottom = Spacing.xs)) {
             Beside(
                 main = {
-                    val opens = if (o.wordsKnown == 0) Modifier else Modifier.clickable(role = Role.Button) { onOpenWords(WordsRoute(show = WordGroup.Known.name)) }
+                    val opens = if (o.wordsKnown == 0) Modifier else Modifier.bleed(Spacing.s).clickable(role = Role.Button) { onOpenWords(WordsRoute(show = WordGroup.Known.name)) }.padding(horizontal = Spacing.s)
                     Column(opens.semantics(mergeDescendants = true) { heading() }) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                             Text(grouped(o.wordsKnown), style = MaterialTheme.typography.displaySmall)
@@ -286,7 +287,7 @@ internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, room:
         if (onOpen == null) {
             Modifier.fillMaxWidth().readAs(spoken)
         } else {
-            Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onOpen).heightIn(min = 48.dp).semantics(mergeDescendants = true) {}.readAs(spoken)
+            Modifier.fillMaxWidth().bleed(Spacing.s).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onOpen).padding(horizontal = Spacing.s).heightIn(min = 48.dp).semantics(mergeDescendants = true) {}.readAs(spoken)
         },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),

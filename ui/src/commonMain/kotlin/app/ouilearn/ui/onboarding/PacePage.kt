@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.spokenInterval
 import app.ouilearn.ui.platform.timeOfDay
 import app.ouilearn.ui.res.Res
@@ -88,7 +89,7 @@ internal fun PacePage(
         SetupGap()
         val at = timeOfDay(Settings().reminderMinutes)
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 56.dp).toggleable(remind, role = Role.Switch, onValueChange = onRemind).padding(vertical = Spacing.s),
+            Modifier.fillMaxWidth().bleed(Spacing.s).heightIn(min = 56.dp).toggleable(remind, role = Role.Switch, onValueChange = onRemind).padding(Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {

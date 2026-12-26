@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -41,7 +42,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -323,7 +323,7 @@ private fun ReviewRow(item: ReviewItem) {
     Row(
         Modifier
             .fillMaxWidth()
-            .then(if (open != null) Modifier.clickable(presses, ripple(), role = Role.Button, onClick = open) else Modifier)
+            .then(if (open != null) Modifier.clickable(presses, LocalIndication.current, role = Role.Button, onClick = open) else Modifier)
             .heightIn(min = 48.dp)
             .padding(horizontal = Spacing.l, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,

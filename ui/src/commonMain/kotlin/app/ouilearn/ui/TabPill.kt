@@ -225,7 +225,7 @@ private fun PillItem(tab: PillTab, selected: Boolean, size: PillSize, width: Dp,
                 .semantics { contentDescription = tab.label },
             contentAlignment = Alignment.Center,
         ) {
-            Box(Modifier.matchParentSize().clip(CircleShape).indication(interaction, ripple()))
+            Box(Modifier.matchParentSize().clip(CircleShape).indication(interaction, ripple(focusRingShape = CircleShape)))
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(
                     if (selected) tab.selectedIcon else tab.icon,

@@ -11,11 +11,15 @@
 
 package app.ouilearn.ui.theme
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalRippleThemeConfiguration
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RippleDefaults
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -156,8 +160,14 @@ fun OuiLearnTheme(settings: Settings, systemDark: Boolean = isSystemInDarkTheme(
             motionScheme = ouiLearnMotionScheme(animations, settings.animationSpeed.factor),
             typography = ouiLearnTypography(),
             shapes = OuiLearnShapes,
-            content = content,
-        )
+        ) {
+            // The keyboard's focus gets a ring, since Material's usual tint is hard to see. Rows have rounded corners.
+            CompositionLocalProvider(
+                LocalRippleThemeConfiguration provides RippleDefaults.InsetFocusRingThemeConfiguration,
+                LocalIndication provides ripple(focusRingShape = OuiLearnShapes.medium),
+                content = content,
+            )
+        }
     }
 }
 

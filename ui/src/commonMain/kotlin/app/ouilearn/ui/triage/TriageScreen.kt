@@ -71,6 +71,7 @@ import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headwordFor
@@ -104,6 +105,7 @@ import app.ouilearn.ui.res.triage_reassure
 import app.ouilearn.ui.res.triage_title
 import app.ouilearn.ui.res.triage_unsure
 import app.ouilearn.ui.res.triage_unsure_help
+import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -361,7 +363,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Row(
-                        Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = ui.settings.mixEasierWords, role = Role.Switch, onValueChange = vm::setMix),
+                        Modifier.fillMaxWidth().bleed(Spacing.s).heightIn(min = 48.dp).toggleable(value = ui.settings.mixEasierWords, role = Role.Switch, onValueChange = vm::setMix).padding(horizontal = Spacing.s),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

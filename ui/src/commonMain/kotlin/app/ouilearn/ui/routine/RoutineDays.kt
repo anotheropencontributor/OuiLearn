@@ -32,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -111,7 +112,7 @@ internal fun DayButtons(days: Set<Int>, modifier: Modifier = Modifier, fill: Boo
                 val on = iso in days
                 val whole = dayName(DayOfWeek(iso), DayNameStyle.Full)
                 Box(
-                    Modifier.size(DAY).clip(CircleShape).toggleable(value = on, role = Role.Checkbox) { onToggle(iso) }.semantics { contentDescription = whole },
+                    Modifier.size(DAY).clip(CircleShape).toggleable(on, null, ripple(focusRingShape = CircleShape), role = Role.Checkbox) { onToggle(iso) }.semantics { contentDescription = whole },
                     contentAlignment = Alignment.Center,
                 ) {
                     Surface(

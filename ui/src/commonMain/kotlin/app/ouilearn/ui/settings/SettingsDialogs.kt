@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.answerField
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -135,8 +136,10 @@ internal fun ResetDialog(onDismiss: () -> Unit, onBackUpFirst: () -> Unit, onCon
                     Row(
                         Modifier
                             .fillMaxWidth()
+                            .bleed(Spacing.s)
                             .heightIn(min = 48.dp)
-                            .toggleable(understood, role = Role.Checkbox) { understood = it },
+                            .toggleable(understood, role = Role.Checkbox) { understood = it }
+                            .padding(horizontal = Spacing.s),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Checkbox(checked = understood, onCheckedChange = null)

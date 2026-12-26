@@ -49,6 +49,7 @@ import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
@@ -58,6 +59,7 @@ import app.ouilearn.ui.res.report_comment
 import app.ouilearn.ui.res.report_github_account
 import app.ouilearn.ui.res.report_send
 import app.ouilearn.ui.res.report_title
+import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -84,9 +86,10 @@ fun ReportDialog(
                             Row(
                                 Modifier
                                     .fillMaxWidth()
+                                    .bleed(Spacing.s)
                                     .heightIn(min = 48.dp)
                                     .selectable(selected = p == problem, role = Role.RadioButton) { problem = p }
-                                    .padding(vertical = 6.dp),
+                                    .padding(horizontal = Spacing.s, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 RadioButton(selected = p == problem, onClick = null)

@@ -108,6 +108,7 @@ import app.ouilearn.ui.res.word_status_new
 import app.ouilearn.ui.res.word_status_queued
 import app.ouilearn.ui.res.word_unknown
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -785,7 +786,7 @@ private fun OtherReading(word: MarkWord, onOpen: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(stringResource(Res.string.word_also_be), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onOpen),
+            Modifier.fillMaxWidth().bleed(Spacing.s).heightIn(min = 48.dp).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onOpen).padding(horizontal = Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(

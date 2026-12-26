@@ -77,6 +77,7 @@ import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.WordAndMeaning
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
@@ -715,7 +716,7 @@ private fun WordRow(word: SlippingWord, onOpen: (String) -> Unit, modifier: Modi
                 modifier = Modifier.padding(vertical = Spacing.xs),
             )
         },
-        modifier = modifier.fillMaxWidth().clickable(role = Role.Button) { onOpen(word.id) }.heightIn(min = 48.dp),
+        modifier = modifier.fillMaxWidth().bleed(Spacing.s).clickable(role = Role.Button) { onOpen(word.id) }.heightIn(min = 48.dp).padding(horizontal = Spacing.s),
     )
 }
 

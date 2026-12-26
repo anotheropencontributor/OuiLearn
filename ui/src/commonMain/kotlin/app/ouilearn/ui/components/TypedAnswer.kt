@@ -51,31 +51,39 @@ fun TypedAnswer(key: Any, label: String, open: Boolean, sentence: Boolean = fals
     val keyboard = LocalSoftwareKeyboardController.current
     val focus = LocalFocusManager.current
     LaunchedEffect(open) { if (!open) focus.clearFocus() }
+    val inView = rememberAnswerInView(key)
 
     fun check() {
         if (!open || field.text.isBlank()) return
         keyboard?.hide()
         onCheck(field.text)
     }
-    OutlinedTextField(
-        value = field,
-        onValueChange = { if (open) field = it },
-        label = { Text(label) },
-        singleLine = true,
-        readOnly = !open,
-        keyboardOptions = KeyboardOptions(
-            capitalization = if (sentence) KeyboardCapitalization.Sentences else KeyboardCapitalization.None,
-            autoCorrectEnabled = false,
-            imeAction = ImeAction.Done,
-            // Asks for a keyboard layout in the answer's language, with its accents, where one is installed.
-            hintLocales = LocaleList(if (english) "en" else if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"),
-        ),
-        keyboardActions = KeyboardActions(onDone = { check() }),
-        modifier = Modifier.fillMaxWidth().answerField(key, open),
-    )
+    WithoutWordsOffered {
+        OutlinedTextField(
+            value = field,
+            onValueChange = { if (open) field = it },
+            label = { Text(label) },
+            singleLine = true,
+            readOnly = !open,
+            keyboardOptions = KeyboardOptions(
+                capitalization = if (sentence) KeyboardCapitalization.Sentences else KeyboardCapitalization.None,
+                autoCorrectEnabled = false,
+                imeAction = ImeAction.Done,
+                // Asks for a keyboard layout in the answer's language, with its accents, where one is installed.
+                hintLocales = LocaleList(if (english) "en" else if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"),
+            ),
+            keyboardActions = KeyboardActions(onDone = { check() }),
+            modifier = Modifier.fillMaxWidth().then(inView.field()).answerField(key, open).keepsScrollArrowOff(),
+        )
+    }
     if (open) {
         if (!english) FrenchAccentBar(onInsert = { field = insertAccent(field, it) }, wrap = pointsWithMouse())
-        Button(onClick = ::check, shapes = pressShapes(), enabled = field.text.isNotBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        Button(
+            onClick = ::check,
+            shapes = pressShapes(),
+            enabled = field.text.isNotBlank(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).then(inView.end()).keepsScrollArrowOff(),
+        ) {
             Text(stringResource(Res.string.study_check))
         }
     }
@@ -84,7 +92,7 @@ fun TypedAnswer(key: Any, label: String, open: Boolean, sentence: Boolean = fals
 /** Under a [TypedAnswer]: not knowing is an answer too. It counts as missed and shows what was asked. */
 @Composable
 fun ShowAnswer(onShow: () -> Unit) {
-    TextButton(onClick = onShow, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+    TextButton(onClick = onShow, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).keepsScrollArrowOff()) {
         Text(stringResource(Res.string.conj_show_answer))
     }
 }

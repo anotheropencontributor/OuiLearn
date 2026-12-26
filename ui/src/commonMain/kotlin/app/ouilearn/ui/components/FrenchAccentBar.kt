@@ -13,12 +13,20 @@ package app.ouilearn.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
@@ -45,9 +53,20 @@ fun FrenchAccentBar(onInsert: (String) -> Unit, modifier: Modifier = Modifier, w
     if (wrap) {
         FlowRow(modifier, gaps) { FRENCH_ACCENTS.forEach { AccentKey(it, onInsert) } }
     } else {
-        LazyRow(modifier = modifier, horizontalArrangement = gaps) { items(FRENCH_ACCENTS) { AccentKey(it, onInsert) } }
+        val row = rememberLazyListState()
+        LazyRow(modifier.fadingEnds(row), row, horizontalArrangement = gaps) { items(FRENCH_ACCENTS) { AccentKey(it, onInsert) } }
     }
 }
+
+/** Fades the row at the ends where more of it is out of sight, since a key cut off exactly at its edge looks like the last one. */
+private fun Modifier.fadingEnds(row: LazyListState): Modifier = graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen).drawWithContent {
+    drawContent()
+    val end = END_FADE.toPx().coerceAtMost(size.width / 2)
+    if (row.canScrollBackward) drawRect(Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), 0f, end), blendMode = BlendMode.DstIn)
+    if (row.canScrollForward) drawRect(Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), size.width - end, size.width), blendMode = BlendMode.DstIn)
+}
+
+private val END_FADE = 24.dp
 
 @Composable
 private fun AccentKey(accent: String, onInsert: (String) -> Unit) = SuggestionChip(onClick = { onInsert(accent) }, label = { Text(accent) })

@@ -63,6 +63,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -122,6 +123,7 @@ import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.rememberAnswerInView
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LocalShowShortcuts
 import app.ouilearn.ui.components.RegionTag
@@ -308,6 +310,8 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                     )
                     Spacer(Modifier.height(8.dp))
                 }
+                val inView = rememberAnswerInView(state.cardToken) { scroll.viewportSize }
+                Spacer(inView.question())
                 when (card.direction) {
                     Direction.Recognition -> Headword(entry, settings, vm::speak)
                     Direction.Production -> ProductionPrompt(entry, settings, state.revealed)
@@ -321,10 +325,12 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                         pos = entry.pos,
                     )
                 }
-                Spacer(Modifier.height(24.dp))
+                // Over the keyboard of a phone on its side, less room between them keeps the word in sight with the field.
+                val low by with(LocalDensity.current) { remember(this) { derivedStateOf { scroll.viewportSize.toDp() < LOW_CARD } } }
+                Spacer(Modifier.height(if (state.asksTyping && low) 4.dp else 24.dp))
 
                 if (state.asksTyping && !state.revealed) {
-                    TypedAnswer(state, vm)
+                    TypedAnswer(state, vm, inView)
                 }
 
                 var answerAt by remember { mutableFloatStateOf(0f) }
@@ -628,6 +634,9 @@ private fun rememberSettled(): () -> Boolean {
     }
     return { settled }
 }
+
+/** A card with less height than this has the keyboard under it on a phone on its side, or a very low window. */
+private val LOW_CARD = 200.dp
 
 /** How many meanings an English to French card asks with. */
 internal const val PROMPT_GLOSSES = 2

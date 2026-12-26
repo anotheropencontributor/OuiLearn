@@ -180,6 +180,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - On a small phone with very large text, long words stay whole, **Sort** and **Filters** stay in reach in Browse, and the field for a list or a text of your own keeps its room above the keyboard.
 - **What's new** in **Settings**, under **Help and about**, opens these notes in your browser.
 - **Settings** says so when reminders are on but notifications are turned off for OuiLearn.
+- While you type an answer, the letters with accents and **Check** stay in sight above the keyboard, also on a small phone. The keyboard no longer suggests words there, which gave answers away.
 - After you restore a backup with reminders on a new iPhone or iPad, **Settings** has a button to allow notifications.
 - **Vibration** isn't offered on an iPad or a tablet that can't vibrate.
 - On Android, listening says why it stopped when a call or another app is using the sound.

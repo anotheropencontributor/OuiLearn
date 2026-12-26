@@ -101,6 +101,7 @@ import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FocusComesBack
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
@@ -146,7 +147,9 @@ import app.ouilearn.ui.components.filledIn
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.infoItem
+import app.ouilearn.ui.components.keepsFocus
 import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.leavesFocus
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
@@ -158,6 +161,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
@@ -274,9 +278,13 @@ private fun LessonPage(
     val sheet by vm.words.sheet.collectAsStateWithLifecycle()
     val lesson = ui.lesson
     val french = frenchUi()
+    val kept = rememberKeptFocus()
+    val leave = leavesFocus(kept)
     val start = { more: Boolean ->
-        onStarted()
-        vm.start(more)
+        leave {
+            onStarted()
+            vm.start(more)
+        }
     }
 
     androidx.lifecycle.compose.LifecycleResumeEffect(vm) {
@@ -354,7 +362,9 @@ private fun LessonPage(
     ) { padding ->
         if (lesson == null) return@PageScaffold
         // The Scaffold's padding already clears the navigation bar, which the questions' keyboard padding then leaves alone.
-        OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding)) {
+        val reading = ui.stage == LessonStage.Learn
+        if (reading) FocusComesBack(kept)
+        OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding).then(if (reading) Modifier.keepsFocus(kept) else Modifier)) {
             when (ui.stage) {
                 LessonStage.Learn -> LearnPage(
                     lesson, ui, french, beside, vm::speak, onStart = start, onLearnWords = vm::learnWords,

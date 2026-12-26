@@ -92,6 +92,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.ouilearn.data.RailSide
 import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.FocusComesBack
 import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ShortcutAction
@@ -770,11 +771,7 @@ private fun GivesFocusBack(keys: PageKeys, wanted: () -> Boolean, content: @Comp
     val kept = rememberKeptFocus()
     val shouldKeep by rememberUpdatedState(wanted)
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { if (keys.byKeys && shouldKeep()) kept.keep() else kept.forget() }
-    LaunchedEffect(kept) {
-        if (!keys.byKeys) return@LaunchedEffect
-        val before = keys.presses
-        kept.giveBack { keys.presses == before }
-    }
+    FocusComesBack(kept, keys)
     Box(Modifier.keepsFocus(kept)) { content() }
 }
 

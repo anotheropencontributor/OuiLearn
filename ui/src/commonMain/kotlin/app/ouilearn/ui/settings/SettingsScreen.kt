@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.Settings
 import app.ouilearn.data.backupPrefix
 import app.ouilearn.ui.components.ChangingContent
+import app.ouilearn.ui.components.FocusComesBack
 import app.ouilearn.ui.components.ListPane
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PagePane
@@ -113,9 +114,12 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.keepsFocus
+import app.ouilearn.ui.components.leavesFocus
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.rememberPanes
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sideStep
@@ -519,6 +523,8 @@ fun SettingsScreen(
             }
             return@PageScaffold
         }
+        val kept = rememberKeptFocus()
+        val leave = leavesFocus(kept)
         // A folder slides in from the side and back out, like the app's other screens.
         ChangingContent(
             openFolder,
@@ -533,12 +539,13 @@ fun SettingsScreen(
             val nav = SettingsNav(trimmedQuery, shown, match)
             val scroll = rememberScrollState()
             app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
+            if (shown == null) FocusComesBack(kept)
             ScrollCueBox(
                 state = scroll,
                 fadeColor = MaterialTheme.colorScheme.background,
                 showScrollbar = false,
                 bottomInset = app.ouilearn.ui.components.LocalTabBarClearance.current,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().then(if (shown == null) Modifier.keepsFocus(kept) else Modifier),
             ) {
                 Column(
                     Modifier
@@ -553,7 +560,7 @@ fun SettingsScreen(
                         Column(Modifier.padding(horizontal = Spacing.l - PLACE_INSET)) {
                             SettingsFolder.entries.forEach { folder ->
                                 if (folder != SettingsFolder.entries.first()) PlaceDivider()
-                                PlaceRow(folder.icon, stringResource(folder.title), stringResource(pointerWording(folder.summary)), { openName = folder.name })
+                                PlaceRow(folder.icon, stringResource(folder.title), stringResource(pointerWording(folder.summary)), { leave { openName = folder.name } })
                                 if (folder == SettingsFolder.General) {
                                     PlaceDivider()
                                     PlaceRow(Icons.Outlined.EventRepeat, stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)

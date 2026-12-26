@@ -12,6 +12,7 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -74,6 +75,30 @@ fun rememberKeptFocus(): KeptFocus {
     val place = rememberSaveable { mutableStateOf<List<Float>?>(null) }
     val focus = LocalFocusManager.current
     return remember(place, focus) { KeptFocus(place) { focus.clearFocus() } }
+}
+
+/**
+ * Gives the focus back to [kept] as the page it is in comes back, for as long as the learner presses
+ * nothing else. Only after a key: after a touch or a click there is no focus worth having.
+ */
+@Composable
+internal fun FocusComesBack(kept: KeptFocus, keys: PageKeys? = LocalPageKeys.current) {
+    LaunchedEffect(kept) {
+        if (keys?.byKeys != true) return@LaunchedEffect
+        val before = keys.presses
+        kept.giveBack { keys.presses == before }
+        kept.forget()
+    }
+}
+
+/** For a button that opens a page in the place of this one: keeps the focus for [FocusComesBack], and goes on to [open]. */
+@Composable
+internal fun leavesFocus(kept: KeptFocus): (open: () -> Unit) -> Unit {
+    val keys = LocalPageKeys.current
+    return { open ->
+        if (keys?.byKeys == true) kept.keep() else kept.forget()
+        open()
+    }
 }
 
 /** Marks what [kept] keeps the focus of. */

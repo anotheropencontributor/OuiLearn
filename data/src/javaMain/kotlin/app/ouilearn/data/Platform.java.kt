@@ -16,14 +16,20 @@ import java.io.IOException
 import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.time.ZoneId
 import java.time.temporal.WeekFields
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toKotlinTimeZone
 
 internal actual fun <T> locked(lock: Any, block: () -> T): T = synchronized(lock, block)
+
+// Through java.time: TimeZoneContext.System fails on the short names Java still takes, such as EST and PST.
+actual fun currentZone(): TimeZone = ZoneId.systemDefault().toKotlinTimeZone()
 
 internal actual fun firstDayOfWeek(): DayOfWeek = DayOfWeek(WeekFields.of(Locale.getDefault()).firstDayOfWeek.value)
 

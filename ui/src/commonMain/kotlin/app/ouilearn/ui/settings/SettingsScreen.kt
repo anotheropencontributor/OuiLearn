@@ -28,6 +28,7 @@ import app.ouilearn.data.FewerNew
 import app.ouilearn.data.RateOffer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.backupPrefix
+import app.ouilearn.data.currentZone
 import app.ouilearn.data.offersRating
 import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.FocusComesBack
@@ -234,7 +235,6 @@ import app.ouilearn.ui.theme.Spacing
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
-import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -885,7 +885,7 @@ internal fun AppearancePreviewCard(settings: app.ouilearn.data.Settings) {
 
 @Composable
 internal fun dateTimeLabel(millis: Long): String {
-    val local = Instant.fromEpochMilliseconds(millis).toLocalDateTime(TimeZone.currentSystemDefault())
+    val local = Instant.fromEpochMilliseconds(millis).toLocalDateTime(currentZone())
     val date = rememberDateFormatter(DateStyle.Medium)(local.date)
     val time = timeOfDay(local.hour * 60 + local.minute)
     return "$date, $time"

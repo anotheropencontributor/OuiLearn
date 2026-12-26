@@ -14,6 +14,7 @@
 package app.ouilearn.ios
 
 import app.ouilearn.data.AutoBackupSchedule
+import app.ouilearn.data.currentZone
 import app.ouilearn.ui.platform.BackupFolders
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.hours
@@ -29,7 +30,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.todayIn
 import platform.Foundation.NSError
@@ -95,7 +95,7 @@ class IosBackups(private val container: IosContainer) {
                 println("OuiLearn: backup folder: $e")
             }
             val tag = container.settings.autoBackupTag()
-            val name = AutoBackupSchedule.fileName(Clock.System.todayIn(TimeZone.currentSystemDefault()), tag = tag)
+            val name = AutoBackupSchedule.fileName(Clock.System.todayIn(currentZone()), tag = tag)
             // Written in the app's own folder first, so a failed run never costs today's earlier backup.
             val partial = NSTemporaryDirectory() + name
             val scoped = folder.startAccessingSecurityScopedResource()
@@ -135,7 +135,7 @@ class IosBackups(private val container: IosContainer) {
 
     private fun madeToday(last: Long): Boolean {
         if (last <= 0) return false
-        val zone = TimeZone.currentSystemDefault()
+        val zone = currentZone()
         return Instant.fromEpochMilliseconds(last).toLocalDateTime(zone).date == Clock.System.todayIn(zone)
     }
 }

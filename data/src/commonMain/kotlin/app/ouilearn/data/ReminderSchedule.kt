@@ -19,6 +19,7 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
@@ -62,9 +63,9 @@ object ReminderSchedule {
 
     /**
      * The reminders after [now] at the learner's [times] (minutes after midnight), soonest first, for
-     * [DAYS] days and at most [MAX]. A time the clocks skip comes at the first moment after it.
+     * [DAYS] days and at most [MAX]. A time the clocks skip comes an hour later.
      */
-    fun slots(now: Long, times: List<Int>, dayStartHour: Int, zone: TimeZone = TimeZone.currentSystemDefault()): List<Slot> {
+    fun slots(now: Long, times: List<Int>, dayStartHour: Int, zone: TimeZone = currentZone()): List<Slot> {
         val minutes = inOrder(times)
         val studyDay = StudyDay(dayStartHour, zone)
         val current = studyDay.dayNumber(now)
@@ -72,7 +73,7 @@ object ReminderSchedule {
         return (0 until DAYS)
             .flatMap { offset ->
                 val date = first.plus(offset, DateTimeUnit.DAY)
-                minutes.map { LocalDateTime(date, LocalTime(it / 60, it % 60)).toInstant(zone).toEpochMilliseconds() }
+                minutes.map { LocalDateTime(date, LocalTime(it / 60, it % 60)).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE).toEpochMilliseconds() }
             }
             .filter { it > now }
             .sorted()

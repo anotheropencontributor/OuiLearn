@@ -19,7 +19,8 @@ import app.ouilearn.core.routine.WeeksOff
 import app.ouilearn.data.ReminderSchedule.Says
 import app.ouilearn.data.ReminderSchedule.Slot
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -27,9 +28,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ReminderScheduleTest {
-    private val zone = TimeZone.of("America/Toronto")
+    private val zone = TimeZoneContext.System.get("America/Toronto")
 
-    private fun at(text: String): Long = LocalDateTime.parse(text).toInstant(zone).toEpochMilliseconds()
+    private fun at(text: String): Long = LocalDateTime.parse(text).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE).toEpochMilliseconds()
 
     private fun progress(reviewed: Int = 0, due: Int = 0, fresh: Int = 0) =
         TodayProgress(reviewedToday = reviewed, dueNow = due, newAvailable = fresh, newToday = 0, streak = Streak(0, 0, false))

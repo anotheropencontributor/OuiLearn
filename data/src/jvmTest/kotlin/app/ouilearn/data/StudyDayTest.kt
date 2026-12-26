@@ -15,7 +15,8 @@ import app.ouilearn.data.db.DayCount
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
@@ -23,10 +24,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class StudyDayTest {
-    private val zone = TimeZone.of("America/Toronto")
+    private val zone = TimeZoneContext.System.get("America/Toronto")
     private val day = StudyDay(dayStartHour = 4, zone = zone)
 
-    private fun at(text: String): Long = LocalDateTime.parse(text).toInstant(zone).toEpochMilliseconds()
+    private fun at(text: String): Long = LocalDateTime.parse(text).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE).toEpochMilliseconds()
 
     @Test
     fun aStudyDayStartsAtTheChosenHour() {
@@ -73,11 +74,11 @@ class StudyDayTest {
     @Test
     fun everyIntervalEndsOnTheStudyDayItNames() {
         for (name in listOf("America/Toronto", "Europe/Paris", "Australia/Lord_Howe")) {
-            val tz = TimeZone.of(name)
+            val tz = TimeZoneContext.System.get(name)
             for (hour in listOf(0, 2, 4)) {
                 val study = StudyDay(hour, tz)
-                var time = LocalDateTime.parse("2026-01-01T00:10").toInstant(tz).toEpochMilliseconds()
-                val end = LocalDateTime.parse("2027-01-01T00:00").toInstant(tz).toEpochMilliseconds()
+                var time = LocalDateTime.parse("2026-01-01T00:10").toInstant(tz, TransitionHandler.USE_OFFSET_BEFORE).toEpochMilliseconds()
+                val end = LocalDateTime.parse("2027-01-01T00:00").toInstant(tz, TransitionHandler.USE_OFFSET_BEFORE).toEpochMilliseconds()
                 while (time < end) {
                     for (days in listOf(1, 2, 30)) {
                         val due = study.after(time, days)
@@ -93,7 +94,7 @@ class StudyDayTest {
     fun everyStudyDayFollowsTheOneBefore() {
         for (name in listOf("America/Toronto", "Europe/Paris", "America/St_Johns", "Australia/Lord_Howe", "America/Santiago")) {
             for (hour in 0..23) {
-                val study = StudyDay(hour, TimeZone.of(name))
+                val study = StudyDay(hour, TimeZoneContext.System.get(name))
                 var date = LocalDate(2026, 1, 1)
                 while (date.year == 2026) {
                     val start = study.startOf(date)

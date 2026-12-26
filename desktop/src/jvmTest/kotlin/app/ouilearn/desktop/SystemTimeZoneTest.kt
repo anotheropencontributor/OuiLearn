@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import app.ouilearn.data.currentZone
 import java.time.ZoneId
 import java.util.TimeZone
 import kotlin.test.AfterTest
@@ -18,7 +19,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlinx.datetime.TimeZone as KotlinTimeZone
 
 class SystemTimeZoneTest {
     private val saved: TimeZone = TimeZone.getDefault()
@@ -48,7 +48,7 @@ class SystemTimeZoneTest {
         assertEquals(system, TimeZone.getDefault().id)
         // What the study day and the reminders read.
         assertEquals(ZoneId.of(system), ZoneId.systemDefault())
-        assertEquals(system, KotlinTimeZone.currentSystemDefault().id)
+        assertEquals(system, currentZone().id)
         assertFalse(SystemTimeZone.refresh())
     }
 

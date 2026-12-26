@@ -26,7 +26,10 @@ var appClock: Clock = Clock.System
 internal fun nowMillis(): Long = appClock.now().toEpochMilliseconds()
 
 /** Today's date on this device's calendar, as a day number (days since 1970-01-01). */
-internal fun todayEpochDay(): Long = appClock.todayIn(TimeZone.currentSystemDefault()).toEpochDays()
+internal fun todayEpochDay(): Long = appClock.todayIn(currentZone()).toEpochDays()
+
+/** The time zone the device is set to now. */
+expect fun currentZone(): TimeZone
 
 /** Runs [block] while holding [lock], so two threads can't change the same store at once. */
 internal expect fun <T> locked(lock: Any, block: () -> T): T

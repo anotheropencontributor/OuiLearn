@@ -19,6 +19,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import platform.Foundation.NSCalendar
 import platform.Foundation.NSData
 import platform.Foundation.NSFileManager
@@ -44,6 +46,8 @@ internal actual fun <T> locked(lock: Any, block: () -> T): T {
         storeLock.unlock()
     }
 }
+
+actual fun currentZone(): TimeZone = TimeZoneContext.System.currentTimeZone()
 
 // NSCalendar counts the days of the week from Sunday (1) to Saturday (7).
 internal actual fun firstDayOfWeek(): DayOfWeek =

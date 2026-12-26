@@ -517,8 +517,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-plaisantin-noun",
-   "term": "plaisantin",
+   "id": "lx-moisi-adj",
+   "term": "moisi",
    "level": "C2"
   },
   {
@@ -527,8 +527,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-emmenagement-noun",
-   "term": "emménagement",
+   "id": "lx-deraciner-verb",
+   "term": "déraciner",
    "level": "C2"
   },
   {
@@ -557,8 +557,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-tonus-noun",
-   "term": "tonus",
+   "id": "lx-recoupement-noun",
+   "term": "recoupement",
    "level": "C2"
   },
   {
@@ -567,18 +567,18 @@
    "level": "C2"
   },
   {
-   "id": "lx-santal-noun",
-   "term": "santal",
+   "id": "lx-reveche-adj",
+   "term": "revêche",
    "level": "C2"
   },
   {
-   "id": "lx-butiner-verb",
-   "term": "butiner",
+   "id": "lx-abasourdi-adj",
+   "term": "abasourdi",
    "level": "C2"
   },
   {
-   "id": "lx-grimpant-adj",
-   "term": "grimpant",
+   "id": "lx-fieffe-adj",
+   "term": "fieffé",
    "level": "C2"
   },
   {
@@ -592,8 +592,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-debouche-noun",
-   "term": "débouché",
+   "id": "lx-debouillir-verb",
+   "term": "débouillir",
    "level": "C2"
   },
   {

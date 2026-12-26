@@ -284,7 +284,17 @@ REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("arnaqueur", "nom"): "familier", ("bâcler", "verbe"): "familier",
                   ("geek", "nom"): "familier", ("latino", "nom"): "familier", ("jacques", "nom"): "familier",
                   ("recaler", "verbe"): "familier", ("tatie", "nom"): "familier",
-                  ("charcuter", "verbe"): "familier"}
+                  ("charcuter", "verbe"): "familier",
+                  ("barda", "nom"): "familier", ("tournis", "nom"): "familier",
+                  ("diablement", "adverbe"): "familier", ("bagarreur", "nom"): "familier",
+                  ("bagarreur", "adjectif"): "familier", ("fauter", "verbe"): "familier",
+                  ("chamaillerie", "nom"): "familier", ("bastonner", "verbe"): "familier",
+                  ("dessaouler", "verbe"): "familier", ("baluchon", "nom"): "familier",
+                  ("barbichette", "nom"): "familier", ("bedon", "nom"): "familier",
+                  ("galopin", "nom"): "familier", ("jouissif", "adjectif"): "familier",
+                  ("pouponner", "verbe"): "familier", ("déstresser", "verbe"): "familier",
+                  ("resquilleur", "nom"): "familier", ("geignard", "adjectif"): "familier",
+                  ("docu", "nom"): "familier"}
 # Said in France too.
 NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
              # Said in France: « le running », « un drugstore ».
@@ -338,7 +348,11 @@ FRANCE_ONLY = {("grognasse", "nom"), ("mec", "nom"), ("pote", "nom"), ("frangin"
                ("catch", "nom"), ("grill", "nom"), ("hand", "nom"), ("ringard", "adjectif"), ("canoë", "nom"),
                ("cutter", "nom"), ("tourte", "nom"), ("blanchisserie", "nom"), ("porridge", "nom"),
                ("réa", "nom"), ("sécu", "nom"), ("sensass", "adjectif"), ("shoot", "nom"),
-               ("talkie-walkie", "nom"), ("courser", "verbe"), ("clap", "nom"), ("speaker", "nom")}
+               ("talkie-walkie", "nom"), ("courser", "verbe"), ("clap", "nom"), ("speaker", "nom"),
+               ("cross", "nom"), ("coltiner", "verbe"), ("aérobic", "nom"), ("instit", "nom"), ("mixer", "nom"),
+               ("acter", "verbe"), ("parpaing", "nom"), ("visionnage", "nom"), ("muser", "verbe"),
+               ("nouba", "nom"), ("dînette", "nom"), ("pichenette", "nom"), ("intox", "nom"),
+               ("maréchaussée", "nom"), ("scanneur", "nom")}
 # Said in Québec only, though Wiktionary gives no region.
 QUEBEC_ONLY = {("carter", "verbe"), ("caller", "verbe"),
                # Only the taffy is on the card.
@@ -2814,7 +2828,7 @@ SYNONYM_FIXES = {
     ("dépayser", "égarer"): None,
     # Pairs seen from the other card, and words too rare to teach.
     ("impitoyable", "intransigeant"): {"term": "implacable"},
-    ("néophyte", "bleu"): {"term": "bleu", "register": "familier"},
+    ("néophyte", "bleu"): {"term": "bleu", "register": "familier", "region": "fr"},
     ("triomphant", "triomphateur"): {"term": "victorieux"},
     ("temporiser", "ajourner"): {"term": "atermoyer"},
     ("temporiser", "différer"): None,
@@ -2895,6 +2909,36 @@ SYNONYM_FIXES = {
     ("commère", "bavard"): None,
     ("parachutiste", "parachutiste militaire"): None,
     ("dépotoir", "centre d’enfouissement"): None,
+    # Found while the C2 cards were read for their examples.
+    ("gazouillis", "tweet"): None,
+    ("binaire", "manichéen"): None,
+    ("binaire", "non-binaire"): None,
+    ("fifille", "chouchoute"): None,
+    ("expressément", "délibérément"): None,
+    ("expressément", "clairement"): None,
+    ("reclus", "ermite"): None,
+    ("émasculer", "amollir"): None,
+    ("cheminer", "faire son chemin"): None,
+    ("bergerie", "jas"): None,
+    ("loubard", "délinquant"): None,
+    ("contraignant", "coercitif"): None,
+    ("teinturerie", "teinturier"): None,
+    ("râtelier", "denture"): None,
+    ("retraire", "retirer"): None,
+    ("cadi", "juge"): None,
+    ("calorique", "calorifique"): None,
+    ("ciboulette", "cive"): None,
+    ("cocasse", "grotesque"): None,
+    ("gaillard", "puissant"): None,
+    ("kif-kif", "pareillement"): None,
+    ("plantureux", "voluptueux"): None,
+    ("revêche", "quinteux"): None,
+    ("tricolore", "trichrome"): None,
+    ("acabit", "style"): None,
+    ("ébahi", "surpris"): {"term": "stupéfait"},
+    ("maid", "soubrette"): None,
+    ("refoulement", "non-refoulement"): None,
+    ("croquant", "gueux"): None,
 }
 # Examples are left out when the English swears or the French uses a word from tools/unlisted.tsv,
 # so cards a child may see stay clean. The swearing words themselves are unlisted cards.

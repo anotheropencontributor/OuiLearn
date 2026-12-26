@@ -72,6 +72,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -90,6 +91,7 @@ import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextRange
@@ -609,11 +611,30 @@ private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean
     }
 }
 
+/**
+ * False for the length of a double tap after this comes onto the page. The ratings take the place of
+ * **Show answer**, where the second tap of a double one would grade a card before its answer is read.
+ */
+@Composable
+private fun rememberSettled(): () -> Boolean {
+    var settled by remember { mutableStateOf(false) }
+    val doubleTap = LocalViewConfiguration.current.doubleTapTimeoutMillis
+    LaunchedEffect(Unit) {
+        // Counted in frames, so a test that waits for the page to come to rest waits for this too.
+        val start = withFrameMillis { it }
+        var now = start
+        while (now - start < doubleTap) now = withFrameMillis { it }
+        settled = true
+    }
+    return { settled }
+}
+
 /** How many meanings an English to French card asks with. */
 internal const val PROMPT_GLOSSES = 2
 
 @Composable
 internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
+    val settled = rememberSettled()
     val suggested = when (state.answer?.verdict) {
         null -> null
         Verdict.Correct, Verdict.SameSound -> Rating.Good
@@ -665,7 +686,7 @@ internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                             ButtonDefaults.filledTonalButtonColors()
                         }
                         Button(
-                            onClick = { onRate(rating) },
+                            onClick = { if (settled()) onRate(rating) },
                             enabled = !state.saving,
                             shapes = pressShapes(),
                             colors = colors,

@@ -98,6 +98,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - **Conjugation** also asks about verbs used only with « se », such as « se réfugier ». At A1 the futur proche and the passé récent come after the present, and the passé composé joins at A2, with its lessons. The tenses you picked yourself stay.
 - **Linking words** has nine more, such as « car » and « auparavant ». Situations have nearly 190 more things to say.
 - Listening cards and dictation know nearly 40 more words that sound like another, such as « né » and « nez ».
+- A second quick tap on **Show answer** no longer grades the card before you have read the answer.
 - The phrase trainers no longer offer a wrong choice that would also fit.
 - The phrase trainers say how many questions a round has, and offer a round of one kind of question only when there are enough of them.
 - **Another round** in a lesson has at least three pieces to put in order, and none that is only punctuation. It takes other good orders of the words, such as « J'ai vécu pendant deux ans à Québec » for « J'ai vécu à Québec pendant deux ans ».

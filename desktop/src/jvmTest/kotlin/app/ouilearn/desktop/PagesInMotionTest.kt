@@ -30,21 +30,27 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getBoundsInRoot
-import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.data.Choosing
 import app.ouilearn.ui.components.ChangingContent
+import app.ouilearn.ui.components.KeyHandlers
+import app.ouilearn.ui.components.LocalKeyHandlers
 import app.ouilearn.ui.components.LocalPairedColumns
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.Overview
@@ -80,7 +86,13 @@ class PagesInMotionTest : RoundTests() {
 
     private fun gradeFast(animations: Boolean, frames: Int) {
         runBlocking { container.settings.update { it.copy(animations = animations) } }
-        play({ StudyScreen(topic = null, onClose = {}, onOpenEntry = {}) }) {
+        val keys = KeyHandlers()
+        val focus = FocusRequester()
+        play({
+            CompositionLocalProvider(LocalKeyHandlers provides keys) {
+                Box(Modifier.onPreviewKeyEvent(keys::handle).focusRequester(focus).focusTarget()) { StudyScreen(topic = null, onClose = {}, onOpenEntry = {}) }
+            }
+        }) {
             waitUntil(timeoutMillis = 60_000) { shows("Show answer") }
             waitForIdle()
             mainClock.autoAdvance = false
@@ -88,7 +100,9 @@ class PagesInMotionTest : RoundTests() {
                 press("Show answer")
                 repeat(frames) { mainClock.advanceTimeByFrame() }
                 assertTrue(shows("Add a note"), "the answer opens")
-                onNode(hasContentDescription("Good", substring = true) and hasClickAction()).performClick()
+                // With its key: a tap this soon is taken for the second one of a double tap.
+                runOnUiThread { focus.requestFocus() }
+                onRoot().performKeyInput { pressKey(Key.Three) }
                 waitUntil(timeoutMillis = 30_000) {
                     mainClock.advanceTimeByFrame()
                     shows("Show answer")

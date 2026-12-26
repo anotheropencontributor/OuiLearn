@@ -218,9 +218,11 @@ class ActivityProgress(
      * at their end. [metSince] gives the days on which the reviews reach the daily goal, from the
      * study day after the one given (all of them for null). It runs with no other save in between,
      * so a restore or reset can't interleave with it; checked days are never worked out again.
+     * Nothing is recorded unless the goal still [holds], as in [catchUpRestDays].
      */
-    suspend fun catchUpGoalDays(today: Long, metSince: suspend (after: Long?) -> Set<Long>) = writer.exclusive {
+    suspend fun catchUpGoalDays(today: Long, holds: suspend (restored: Long) -> Boolean = { true }, metSince: suspend (after: Long?) -> Set<Long>) = writer.exclusive {
         val saved = read()
+        if (!holds(saved.restored)) return@exclusive
         val after = saved.goalChecked.takeIf { it != Long.MIN_VALUE }
         if (after != null && after >= today - 1) {
             // Checked past yesterday: a clock that was ahead, a backup from such a device, or a time
@@ -246,9 +248,13 @@ class ActivityProgress(
      * Today is a rest day if it begins as one, so a routine changed in the evening doesn't make a missed
      * day of it. Changing the routine to one that rests today makes no rest day at once, or trying it
      * and changing back would save a missed day. The next check sees which routine the day ended with.
+     *
+     * This can wait for a restore to end, and then finds the days of the backup. So nothing is recorded
+     * unless the routine still [holds] for them, which is asked with the last restore ([State.restored]).
      */
-    suspend fun catchUpRestDays(today: Long, routine: Routine) = writer.exclusive {
+    suspend fun catchUpRestDays(today: Long, routine: Routine, holds: suspend (restored: Long) -> Boolean = { true }) = writer.exclusive {
         val saved = read()
+        if (!holds(saved.restored)) return@exclusive
         val after = saved.restChecked.takeIf { it != Long.MIN_VALUE }
         // A day back is a trip west. The day that began before it comes again, and is what it was then.
         if (after == today - 1 || after == today) return@exclusive

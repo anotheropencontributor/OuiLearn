@@ -22,6 +22,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -103,8 +104,19 @@ class RoutineTracker(
     /** A study day whose routine has just been finished. */
     val completed: SharedFlow<Long> = _completed.asSharedFlow()
 
-    val today: StateFlow<RoutineToday?> = settings.counted.flatMapLatest { s ->
-        if (!s.onboarded) flowOf(null).also { inUse = null } else studyDays(s.dayStartHour, clock, looks).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
+    /**
+     * Whether a restore is going on. Its cards come in before its settings, and until those are here the
+     * routine and the goal are the ones from before it, which say nothing about its days.
+     */
+    private val restoring = MutableStateFlow(false)
+
+    val today: StateFlow<RoutineToday?> = restoring.flatMapLatest { if (it) flowOf(null) else settings.counted }.flatMapLatest { s ->
+        when {
+            // What was there before the restore stays until the backup's settings are read.
+            s == null -> emptyFlow()
+            !s.onboarded -> flowOf(null).also { inUse = null }
+            else -> studyDays(s.dayStartHour, clock, looks).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
+        }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /**
@@ -270,11 +282,20 @@ class RoutineTracker(
     }
 
     /**
-     * Call this before a restore. Its reviews can come in after its days, and fewer of them than today's
-     * goal was met with here would look like undone ones and take today off again. Nor do its days go
-     * by the routine that was in use here.
+     * Call this before a restore, and [afterRestore] once it has ended or failed. Its reviews can come in
+     * after its days, and fewer of them than today's goal was met with here would look like undone ones and
+     * take today off again. Nor do its days go by the routine that was in use here.
      */
     fun beforeRestore() {
+        restoring.value = true
+        forget()
+    }
+
+    fun afterRestore() {
+        restoring.value = false
+    }
+
+    private fun forget() {
         metAt = null
         inUse = null
     }
@@ -284,17 +305,19 @@ class RoutineTracker(
      * the first day of a streak nobody has begun.
      */
     suspend fun whileErasing(erase: suspend () -> Unit) = recording.withLock {
-        beforeRestore()
+        forget()
         erase()
     }
 
     /**
      * Records the days before today on which the daily goal was met, and the routine's rest days,
      * that the app hasn't recorded yet: the whole history the first time, then the days it wasn't
-     * running at their end. A restore calls it too, for a backup whose days have to be worked out.
+     * running at their end. A restore calls it too, once its settings are in, for a backup whose days have
+     * to be worked out.
      */
     suspend fun catchUpDays() {
-        beforeRestore()
+        forget()
+        afterRestore()
         val s = settings.current()
         if (s.onboarded) catchUpDays(StudyDay(s.dayStartHour).dayNumber(clock()), s)
     }
@@ -310,11 +333,14 @@ class RoutineTracker(
     }
 
     private suspend fun catchUpDays(today: Long, s: Settings) {
-        activity.catchUpRestDays(today, inUse ?: s.routine)
+        val holds: suspend (Long) -> Boolean = { restored -> !restoring.value && !settings.waitsFor(restored) }
+        var held = false
+        activity.catchUpRestDays(today, inUse ?: s.routine) { restored -> holds(restored).also { held = it } }
+        if (!held) return
         inUse = s.routine
         val day = StudyDay(s.dayStartHour)
         val goal = s.dailyGoal.coerceAtLeast(1)
-        activity.catchUpGoalDays(today) { after ->
+        activity.catchUpGoalDays(today, holds) { after ->
             val since = if (after == null) 0L else day.startOf(LocalDate.fromEpochDays(after + 1))
             day.byDay(db.reviews().quarterHoursSince(since)).filterValues { it.count >= goal }.keys
         }

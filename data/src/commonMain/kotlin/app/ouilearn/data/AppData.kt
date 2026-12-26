@@ -210,19 +210,23 @@ class AppData(
      */
     override suspend fun restore(source: String, password: CharArray?): Int = replacingData {
         routine.beforeRestore()
-        backups.import(source, password, replaced = ::forgetPlaces) {
-            // The backup is in by now, so a step that fails is left to the next start.
-            // A backup from an older version can use IDs that have been renamed since.
-            val moved = tried("move progress to renamed IDs") { ids.update() }
-            val raised = tried("put the words asked for first") { earlierAsks.run() }
-            // One from before 2.0.0 has two words on one card.
-            val split = tried("copy progress to the cards that were split") { splitter.run() }
-            val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
-            // A backup made before the days the goal was met were kept has them worked out from its reviews.
-            tried("work out the days the daily goal was met") { routine.catchUpDays() }
-            // The learner's own cards are the backup's now.
-            tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
-            moved && raised && split && added
+        try {
+            backups.import(source, password, replaced = ::forgetPlaces) {
+                // The backup is in by now, so a step that fails is left to the next start.
+                // A backup from an older version can use IDs that have been renamed since.
+                val moved = tried("move progress to renamed IDs") { ids.update() }
+                val raised = tried("put the words asked for first") { earlierAsks.run() }
+                // One from before 2.0.0 has two words on one card.
+                val split = tried("copy progress to the cards that were split") { splitter.run() }
+                val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
+                // A backup made before the days the goal was met were kept has them worked out from its reviews.
+                tried("work out the days the daily goal was met") { routine.catchUpDays() }
+                // The learner's own cards are the backup's now.
+                tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
+                moved && raised && split && added
+            }
+        } finally {
+            routine.afterRestore()
         }
     }
 

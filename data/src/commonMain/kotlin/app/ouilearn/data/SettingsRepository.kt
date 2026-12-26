@@ -123,6 +123,9 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     /** Whether a restore began and its settings aren't taken yet, or it failed. */
     suspend fun isRestoring(): Boolean = RESTORING in store.data.first()
 
+    /** Whether the cards here are those of the restore [restored], and its settings aren't taken yet. */
+    internal suspend fun waitsFor(restored: Long): Boolean = store.data.first()[RESTORING]?.let(::restoring)?.restore == restored
+
     /**
      * Ends a restore that was cut short. Its settings are taken when its cards are here, so when it is
      * [restored], the last restore the database holds. Otherwise the cards never changed, and the

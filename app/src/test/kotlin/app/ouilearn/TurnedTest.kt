@@ -12,6 +12,7 @@
 package app.ouilearn
 
 import android.content.Intent
+import android.content.res.Configuration
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
@@ -19,6 +20,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onFirst
@@ -29,9 +31,12 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.settingsStore
 import java.util.Locale
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertSame
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -75,6 +80,28 @@ class TurnedTest {
             scenario.turn("w915dp-h412dp-land")
             // Without it the backup would be written open, by someone who asked for a password.
             compose.onNode(isToggleable() and hasText("Protect with a password", substring = true)).assertIsOn()
+        }
+    }
+
+    /** A turn alone builds nothing anew: the same activity draws the page at the new size, with the cursor where it was. */
+    @Test
+    fun aTurnIsDrawnInPlace() {
+        val app = RuntimeEnvironment.getApplication()
+        runBlocking { SettingsRepository(app.settingsStore).update { it.copy(onboarded = true, tutorialSeen = true, movedSeen = true, animations = false) } }
+        Robolectric.buildActivity(OuiLearnActivity::class.java, Intent(Intent.ACTION_MAIN).setClass(app, OuiLearnActivity::class.java)).use { controller ->
+            val activity = controller.setup().get()
+            click("Browse")
+            click("Add a card")
+            val french = hasSetTextAction() and hasText("French")
+            compose.onNode(french).performTextInput("une valise")
+            for ((size, width) in listOf("w915dp-h412dp-land" to 915, "w412dp-h915dp-port" to 412)) {
+                RuntimeEnvironment.setQualifiers("+$size")
+                val _ = controller.configurationChange(Configuration(app.resources.configuration))
+                compose.waitForIdle()
+                assertSame(activity, controller.get())
+                assertEquals(width, activity.resources.configuration.screenWidthDp)
+                compose.onNode(french and isFocused()).assertTextContains("une valise")
+            }
         }
     }
 

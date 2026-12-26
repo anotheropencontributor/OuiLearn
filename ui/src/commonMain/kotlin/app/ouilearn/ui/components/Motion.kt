@@ -11,10 +11,16 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.CubicBezierEasing
@@ -23,7 +29,11 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.lazy.LazyItemScope
+import androidx.compose.foundation.lazy.grid.LazyGridItemScope
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,9 +43,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -43,6 +58,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animMs
+import app.ouilearn.ui.theme.animSpring
 import app.ouilearn.ui.theme.screenSpring
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -105,12 +121,45 @@ fun rememberArrival(key: Any? = Unit): State<Float> {
 
 /**
  * Fades a block in and lifts it into place as [progress] goes from 0 to 1. On a spring it rises a
- * hair past its place and settles back.
+ * hair past its place and settles back. What takes the place of something is [inPlace].
  */
-fun Modifier.entrance(progress: State<Float>, rise: Dp = 20.dp): Modifier = graphicsLayer {
+fun Modifier.entrance(progress: State<Float>, rise: Dp = 20.dp, inPlace: Boolean = false): Modifier = graphicsLayer {
     val p = progress.value
-    alpha = p.coerceIn(0f, 1f)
+    alpha = if (inPlace) replacingAlpha(p) else p.coerceIn(0f, 1f)
     translationY = (1f - p) * rise.toPx()
+}
+
+/**
+ * How visible the next card or question is as it comes in ([progress]). The one before it goes at once,
+ * and a page that started from nothing would blink between the two, on every card.
+ */
+internal fun replacingAlpha(progress: Float): Float = REPLACING_FROM + (1f - REPLACING_FROM) * progress.coerceIn(0f, 1f)
+
+private const val REPLACING_FROM = 0.4f
+
+/**
+ * [content] for the [page] that is shown, which gives way to the next one with [change]. With
+ * animations off the next one is there at once. `AnimatedContent` would still draw the old page for
+ * one frame, over the new one.
+ */
+@Composable
+fun <T> ChangingContent(
+    page: T,
+    label: String,
+    change: AnimatedContentTransitionScope<T>.() -> ContentTransform,
+    modifier: Modifier = Modifier,
+    content: @Composable (T) -> Unit,
+) {
+    val animate = LocalAnimations.current
+    AnimatedContent(
+        targetState = page,
+        transitionSpec = { if (animate) change() else ContentTransform(EnterTransition.None, ExitTransition.None, sizeTransform = null) },
+        label = label,
+        modifier = modifier,
+    ) { shown ->
+        val leaves = !animate && shown != page
+        Box(Modifier.drawWithContent { if (!leaves) drawContent() }, propagateMinConstraints = true) { content(shown) }
+    }
 }
 
 /**
@@ -137,9 +186,59 @@ fun springProgress(target: Float): () -> Float {
     return { state.value.coerceIn(0f, 1f) }
 }
 
+/** For a panel whose content changes with something else: its height goes to the new one on the same spring as [Unfold], cut to the panel's shape. */
+@Composable
+fun Modifier.easesHeight(): Modifier =
+    if (!LocalAnimations.current) this
+    else clip(MaterialTheme.shapes.large).animateContentSize(screenSpring(LocalAnimationSpeed.current, IntSize.VisibilityThreshold))
+
+/**
+ * How the rows of a list make room for one another: those that stay slide to their new places, new ones
+ * fade in, and those that go are gone before the new ones can be read, so no two texts lie over each other.
+ */
+class RowMotion internal constructor(internal val comes: FiniteAnimationSpec<Float>, internal val goes: FiniteAnimationSpec<Float>, internal val moves: FiniteAnimationSpec<IntOffset>)
+
+/** The [RowMotion] at the learner's animation speed, or null with animations off. */
+@Composable
+fun rememberRowMotion(): RowMotion? {
+    if (!LocalAnimations.current) return null
+    val goes = animMs(ROW_GOES_MS)
+    val comes = animSpring<Float>(stiffness = Spring.StiffnessMediumLow)
+    val moves = animSpring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = IntOffset.VisibilityThreshold)
+    return remember(goes, comes, moves) { RowMotion(comes, tween(goes), moves) }
+}
+
+fun LazyItemScope.moving(motion: RowMotion?): Modifier =
+    if (motion == null) Modifier else Modifier.animateItem(fadeInSpec = motion.comes, placementSpec = motion.moves, fadeOutSpec = motion.goes)
+
+fun LazyGridItemScope.moving(motion: RowMotion?): Modifier =
+    if (motion == null) Modifier else Modifier.animateItem(fadeInSpec = motion.comes, placementSpec = motion.moves, fadeOutSpec = motion.goes)
+
+private const val ROW_GOES_MS = 90
+
+/**
+ * A note that lies over the page for a moment while there is a [value] for it. It rises into place as a new
+ * question does, and fades away with what it said.
+ */
+@Composable
+fun <T : Any> PassingNote(value: T?, modifier: Modifier = Modifier, content: @Composable (T) -> Unit) {
+    val animate = LocalAnimations.current
+    val motion = MaterialTheme.motionScheme
+    var last by remember { mutableStateOf(value) }
+    if (value != null) last = value
+    val rise = with(LocalDensity.current) { 16.dp.roundToPx() }
+    AnimatedVisibility(
+        visible = value != null,
+        modifier = modifier,
+        enter = if (animate) fadeIn(motion.defaultEffectsSpec()) + slideInVertically(motion.defaultSpatialSpec()) { rise } else EnterTransition.None,
+        exit = if (animate) fadeOut(motion.defaultEffectsSpec()) else ExitTransition.None,
+    ) { last?.let { content(it) } }
+}
+
 /**
  * A section that opens downwards and folds back up: its height on a critically damped spring, so
- * the rows below never bounce, and its content fading in on the theme's effects spring.
+ * the rows below never bounce, and its content fading in on the theme's effects spring. The content
+ * keeps still while the edge under it moves, so its first line can be read at once.
  */
 @Composable
 fun ColumnScope.Unfold(visible: Boolean, content: @Composable () -> Unit) {
@@ -148,7 +247,7 @@ fun ColumnScope.Unfold(visible: Boolean, content: @Composable () -> Unit) {
     val motion = MaterialTheme.motionScheme
     AnimatedVisibility(
         visible = visible,
-        enter = if (animate) fadeIn(motion.defaultEffectsSpec()) + expandVertically(screenSpring(speed, IntSize.VisibilityThreshold)) else EnterTransition.None,
-        exit = if (animate) fadeOut(motion.fastEffectsSpec()) + shrinkVertically(screenSpring(speed, IntSize.VisibilityThreshold)) else ExitTransition.None,
+        enter = if (animate) fadeIn(motion.defaultEffectsSpec()) + expandVertically(screenSpring(speed, IntSize.VisibilityThreshold), expandFrom = Alignment.Top) else EnterTransition.None,
+        exit = if (animate) fadeOut(motion.fastEffectsSpec()) + shrinkVertically(screenSpring(speed, IntSize.VisibilityThreshold), shrinkTowards = Alignment.Top) else ExitTransition.None,
     ) { content() }
 }

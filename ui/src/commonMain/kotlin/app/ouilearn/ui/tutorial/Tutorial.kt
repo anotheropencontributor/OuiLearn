@@ -40,6 +40,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.coerceIn
@@ -261,7 +262,15 @@ fun TutorialDialog(
         // Android the arrows keep moving between its buttons, and TalkBack reads it as before.
         val keys = pointsWithMouse()
         val focus = remember { FocusRequester() }
-        if (keys) androidx.compose.runtime.LaunchedEffect(Unit) { val _ = runCatching { focus.requestFocus() } }
+        // Open from the start, the tour is there before the window has the keyboard, and has to ask again then.
+        val active = LocalWindowInfo.current.isWindowFocused
+        var taken by remember { mutableStateOf(false) }
+        if (keys && !taken) {
+            androidx.compose.runtime.LaunchedEffect(active) {
+                val _ = runCatching { focus.requestFocus() }
+                taken = active
+            }
+        }
         val card: @Composable (Modifier, Dp) -> Unit = { cardModifier, textMax ->
             Surface(
                 shape = MaterialTheme.shapes.extraLarge,

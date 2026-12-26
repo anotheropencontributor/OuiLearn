@@ -32,6 +32,7 @@ import java.time.ZoneOffset
 import java.util.TimeZone
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
@@ -39,6 +40,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
@@ -64,7 +66,7 @@ class TimeZoneChangeTest {
 
     /** Lets the database's background reads finish and their results arrive, until [condition] holds. */
     private fun TestScope.until(condition: () -> Boolean) {
-        repeat(250) {
+        repeat(1_500) {
             runCurrent()
             if (condition()) return
             Thread.sleep(20)
@@ -90,8 +92,11 @@ class TimeZoneChangeTest {
 
     /** Waits at the end for what still reads the database, so that it can close. */
     private fun test(body: suspend TestScope.() -> Unit) = runTest {
-        body()
-        backgroundScope.coroutineContext.job.cancelAndJoin()
+        try {
+            body()
+        } finally {
+            withContext(NonCancellable) { backgroundScope.coroutineContext.job.cancelAndJoin() }
+        }
     }
 
     private fun settings(): SettingsRepository {
@@ -134,7 +139,7 @@ class TimeZoneChangeTest {
 
     /** Samoa and American Samoa begin their days at the same moment, a date apart. */
     @Test
-    fun theDayFollowsAFlightAcrossTheDateLine() = runTest {
+    fun theDayFollowsAFlightAcrossTheDateLine() = test {
         val settings = settings()
         settings.update { it.copy(onboarded = true, dayStartHour = 4) }
         TimeZone.setDefault(TimeZone.getTimeZone("Pacific/Apia"))

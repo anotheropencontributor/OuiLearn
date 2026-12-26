@@ -12,7 +12,6 @@
 package app.ouilearn.ui.browse
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.deck.Alternative
@@ -31,38 +30,36 @@ import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.MainThread
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 /**
  * Searching lists the best matches first, an order the learner picks holds while they search, and
  * the verb forms are those of verbs only.
  */
-@OptIn(ExperimentalCoroutinesApi::class)
 class BrowseSortTest {
+    @get:Rule
+    val main = MainThread()
+
     private lateinit var db: OuiDatabase
     private lateinit var settings: SettingsRepository
     private lateinit var deck: DeckRepository
@@ -86,7 +83,6 @@ class BrowseSortTest {
 
     @Before
     fun setUp() = runBlocking {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
         db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
@@ -133,19 +129,13 @@ class BrowseSortTest {
     }
 
     @After
-    fun tearDown() {
+    fun tearDown() = runBlocking {
+        main.stopModels()
         db.close()
-        Dispatchers.resetMain()
     }
 
-    private fun browse(test: suspend BrowseViewModel.() -> Unit) = runBlocking {
-        val vm = BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, StudyRepository(db))
-        try {
-            vm.test()
-        } finally {
-            // Waits for its last steps, which may still need the main thread that tearDown takes away.
-            vm.viewModelScope.coroutineContext.job.cancelAndJoin()
-        }
+    private fun browse(test: suspend BrowseViewModel.() -> Unit) = runBlocking(Dispatchers.Main) {
+        main.model(BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, StudyRepository(db))).test()
     }
 
     /** The test words in the order of the list made for the filter now set. */
@@ -412,7 +402,7 @@ class BrowseSortTest {
 
     /** Browse's home counts the words of a group with a query of its own; its list must show as many. */
     @Test
-    fun aGroupOnBrowsesHomeOpensTheWordsItCounts() = runBlocking {
+    fun aGroupOnBrowsesHomeOpensTheWordsItCounts() = runBlocking(Dispatchers.Main) {
         val now = 1_750_000_000_000L
         val study = StudyRepository(db)
         val plain = settings.settings.first()
@@ -422,13 +412,9 @@ class BrowseSortTest {
         val counts = StatsRepository(db, settings).wordCounts().first()
         assertEquals(listOf(1, 3, 2, 1), WordGroup.entries.map { it.count(counts) })
         for (group in WordGroup.entries) {
-            val vm = BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, study, wordsStart(WordsRoute(show = group.name), null)!!)
-            try {
-                val items = withTimeout(30_000) { vm.results.filterNotNull().first() }.items
-                assertEquals(group.name, group.count(counts), items.size)
-            } finally {
-                vm.viewModelScope.coroutineContext.job.cancelAndJoin()
-            }
+            val vm = main.model(BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, study, wordsStart(WordsRoute(show = group.name), null)!!))
+            val items = withTimeout(30_000) { vm.results.filterNotNull().first() }.items
+            assertEquals(group.name, group.count(counts), items.size)
         }
     }
 

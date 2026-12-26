@@ -12,7 +12,6 @@
 package app.ouilearn.ui.browse
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.deck.EntryType
@@ -24,14 +23,13 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.MainThread
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -39,19 +37,20 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 /** Every expression of the decks, typed whole in Browse the ways learners type it. */
-@OptIn(ExperimentalCoroutinesApi::class)
 class BrowseExpressionsTest {
+    @get:Rule
+    val main = MainThread()
+
     private lateinit var db: OuiDatabase
     private lateinit var settings: SettingsRepository
     private lateinit var deck: DeckRepository
@@ -70,7 +69,6 @@ class BrowseExpressionsTest {
 
     @Before
     fun setUp() {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
         db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
@@ -81,27 +79,28 @@ class BrowseExpressionsTest {
     }
 
     @After
-    fun tearDown() {
+    fun tearDown() = runBlocking {
+        main.stopModels()
         db.close()
-        Dispatchers.resetMain()
     }
 
     private fun plain(text: String) = BrowseSearch.normalize(text, strictAccents = false)
 
-    /** Goes through [typed] in several lists at once, as each search waits for the typing to stop. */
-    private suspend fun search(typed: Collection<String>, onResult: (String, List<BrowseItem>) -> Unit) = runBlocking(Dispatchers.Default) {
+    /** Goes through [typed] in eight lists at once, as each search waits for the typing to stop. More would fill the memory of the tests. */
+    private suspend fun search(typed: Collection<String>, onResult: (String, List<BrowseItem>) -> Unit) = withContext(Dispatchers.Main) {
         val left = ConcurrentLinkedQueue(typed)
-        List(24) {
+        List(8) {
             launch {
-                val list = BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, StudyRepository(db))
+                val list = main.model(BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, StudyRepository(db)))
                 while (true) {
                     val query = left.poll() ?: break
                     list.query(query)
                     onResult(query, withTimeout(60_000) { list.results.filterNotNull().first { it.filter.query == query } }.items)
                 }
-                list.viewModelScope.cancel()
             }
         }.joinAll()
+        // Each list holds every word of the decks, too much memory to keep until the test ends.
+        main.stopModels()
     }
 
     @Test

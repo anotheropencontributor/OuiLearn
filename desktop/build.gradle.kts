@@ -200,49 +200,71 @@ val licenceFiles = tasks.register<Sync>("licenceFiles") {
 }
 tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles) }
 
+// What jpackage takes in place of its own templates for the .deb and the .rpm, in one folder. The
+// templates are read from the JDK Gradle runs on, which is the one that packages them, and the build
+// stops if they no longer have the lines this changes.
+//
+// The menu entry is the Flatpak's, with its French, its search words, and the name of the window, by
+// which a dock knows that the window belongs to it. jpackage fills in the words for Exec and Icon.
+//
+// Both packages recommend a voice and GTK 3, which shows the desktop's own dialogs for files. They run
+// without either.
+//
 // jpackage's .rpm adds OuiLearn to the applications menu once installed and takes it out before
 // uninstalling. An update runs the new package's install scripts first and the old one's uninstall
 // scripts after, so every update took OuiLearn out of the menu. (A .deb runs them the other way
-// round and keeps it.) This writes the .rpm's spec from jpackage's own template, read from the JDK
-// Gradle runs on, which is the one that packages it, with two changes. The menu entry goes in at
-// the end of the whole transaction, after the old package's scripts, including those of 1.1.0 and
-// earlier. It comes out only when the package is erased, not when it is replaced. The build stops
-// if a JDK's template no longer has the lines this changes.
-val rpmResources = layout.buildDirectory.dir("rpm-resources")
-val rpmSpec = tasks.register("rpmSpec") {
+// round and keeps it.) So the menu entry goes in at the end of the whole transaction, after the old
+// package's scripts, including those of 1.1.0 and earlier. It comes out only when the package is
+// erased, not when it is replaced.
+val linuxResources = layout.buildDirectory.dir("linux-resources")
+val linuxPackageFiles = tasks.register("linuxPackageFiles") {
     group = "compose desktop"
-    description = "Writes the .rpm's spec: jpackage's template with the menu entry kept through updates."
-    // Only a Linux JDK has the template. The plugin keeps the .rpm task on other systems, switched
-    // off, and Gradle still runs what it depends on.
+    description = "Writes the menu entry, the .deb's control file, and the .rpm's spec for jpackage."
+    // Only a Linux JDK has the templates. The plugin keeps these packages' tasks on other systems,
+    // switched off, and Gradle still runs what they depend on.
     enabled = System.getProperty("os.name").startsWith("Linux")
     val javaHome = providers.systemProperty("java.home")
     inputs.property("javaHome", javaHome)
     inputs.property("javaVersion", providers.systemProperty("java.runtime.version"))
-    val spec = rpmResources.map { it.file("ouilearn.spec") }
-    outputs.file(spec)
+    val flatpakEntry = file("packaging/flatpak/io.github.anotheropencontributor.ouilearn.desktop")
+    inputs.file(flatpakEntry)
+    val folder = linuxResources
+    outputs.dir(folder)
     doLast {
-        val template = FileSystems.newFileSystem(URI.create("jrt:/"), mapOf("java.home" to javaHome.get())).use {
-            Files.readString(it.getPath("modules/jdk.jpackage/jdk/jpackage/internal/resources/template.spec"))
-        }
-        var text = template
-        fun change(old: String, new: String) {
-            check(text.split(old).size == 2) {
-                "jpackage's RPM spec template (JDK ${System.getProperty("java.runtime.version")}) doesn't have this once:\n$old"
+        class Changed(val name: String, var text: String) {
+            fun change(old: String, new: String) {
+                check(text.split(old).size == 2) {
+                    "$name (JDK ${System.getProperty("java.runtime.version")}) doesn't have this once:\n$old"
+                }
+                text = text.replace(old, new)
             }
-            text = text.replace(old, new)
         }
-        change("\nDESKTOP_COMMANDS_INSTALL\n", "\n")
-        change("\n%pre\n", "\n%posttrans\npackage_type=rpm\nDESKTOP_COMMANDS_INSTALL\n\n%pre\n")
-        change("\nDESKTOP_COMMANDS_UNINSTALL\n", "\nif [ \"$1\" = 0 ]; then\n  true; DESKTOP_COMMANDS_UNINSTALL\nfi\n")
-        spec.get().asFile.writeText(text)
+        fun template(name: String) = FileSystems.newFileSystem(URI.create("jrt:/"), mapOf("java.home" to javaHome.get())).use {
+            Changed("jpackage's $name", Files.readString(it.getPath("modules/jdk.jpackage/jdk/jpackage/internal/resources/$name")))
+        }
+        val entry = Changed(flatpakEntry.name, flatpakEntry.readText())
+        entry.change("\nExec=ouilearn\n", "\nExec=APPLICATION_LAUNCHER\n")
+        entry.change("\nIcon=io.github.anotheropencontributor.ouilearn\n", "\nIcon=APPLICATION_ICON\n")
+        val control = template("template.control")
+        val depends = "\nDepends: PACKAGE_DEFAULT_DEPENDENCIES PACKAGE_CUSTOM_DEPENDENCIES\n"
+        control.change(depends, "${depends}Recommends: speech-dispatcher | espeak-ng, libgtk-3-0t64 | libgtk-3-0\n")
+        val spec = template("template.spec")
+        spec.change("\nAutoreq: 0\n", "\nAutoreq: 0\nRecommends: (speech-dispatcher or espeak-ng)\nRecommends: gtk3\n")
+        spec.change("\nDESKTOP_COMMANDS_INSTALL\n", "\n")
+        spec.change("\n%pre\n", "\n%posttrans\npackage_type=rpm\nDESKTOP_COMMANDS_INSTALL\n\n%pre\n")
+        spec.change("\nDESKTOP_COMMANDS_UNINSTALL\n", "\nif [ \"$1\" = 0 ]; then\n  true; DESKTOP_COMMANDS_UNINSTALL\nfi\n")
+        // Named after the launcher, and after the package.
+        val to = folder.get().asFile
+        File(to, "OuiLearn.desktop").writeText(entry.text)
+        File(to, "control").writeText(control.text)
+        File(to, "ouilearn.spec").writeText(spec.text)
     }
 }
-// jpackage takes a file named after the package in its resource folder in place of its template.
-// The Compose plugin only passes a resource folder when it makes the app image, not to the
-// installers, so the .rpm tasks get this one.
-tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetFormat.Rpm }.configureEach {
-    inputs.files(rpmSpec)
-    freeArgs.addAll(rpmResources.map { listOf("--resource-dir", it.asFile.path) })
+// The Compose plugin only passes a resource folder when it makes the app image, not to the installers,
+// so the tasks for Linux get this one.
+tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetFormat.Rpm || it.targetFormat == TargetFormat.Deb }.configureEach {
+    inputs.files(linuxPackageFiles)
+    freeArgs.addAll(linuxResources.map { listOf("--resource-dir", it.asFile.path) })
 }
 
 // Windows shows the description as the program's name: in Task Manager, on the taskbar, above a reminder.

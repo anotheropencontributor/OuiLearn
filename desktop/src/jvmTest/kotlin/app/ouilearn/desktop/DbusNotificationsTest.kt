@@ -128,11 +128,14 @@ class DbusNotificationsTest {
             val first = fake.nextId
             it.show("OuiLearn", "Backup saved", "Open OuiLearn")
             assertEquals(0L, fake.replaced)
+            assertEquals(emptyList(), fake.closed)
             it.show("Time for French", "", "Open OuiLearn", reminder = true)
-            assertEquals(first, fake.replaced)
+            // Plasma shows a replacement only in the list of past ones, so it is a new one.
+            assertEquals(0L, fake.replaced)
+            assertEquals(listOf(first), fake.closed)
             it.clearReminder()
             it.clearReminder()
-            assertEquals(listOf(fake.nextId), fake.closed)
+            assertEquals(listOf(first, fake.nextId), fake.closed)
         }
     }
 

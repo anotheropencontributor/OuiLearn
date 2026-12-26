@@ -71,13 +71,17 @@ class DbusNotifications private constructor(
     /**
      * Shows a notification that opens OuiLearn when clicked; [openLabel] names that action where a
      * desktop shows it as a button. False when the service didn't take it.
+     *
+     * A [reminder] closes the one before it and comes as a new one. Handed over as its replacement, it would
+     * only change the old one's text on Plasma, in the list of past notifications, and nothing would pop up.
      */
     @Synchronized
     fun show(title: String, text: String, openLabel: String, reminder: Boolean = false): Boolean = try {
+        if (reminder) clearReminder()
         val (icon, entry) = Notifier.linuxNames()
         val id = server.Notify(
             "OuiLearn",
-            UInt32(if (reminder) lastReminder else 0),
+            UInt32(0),
             icon,
             title,
             if (marksUp) escaped(text) else text,

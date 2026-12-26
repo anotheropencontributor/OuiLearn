@@ -514,7 +514,12 @@ Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 - `ActivityProgress` counts each activity per study day (in `activity_counts`), and each tense on its own as well. Reviews and new words come from the database, and so do the words of a topic answered today. Free practice of a topic saves no review, so it adds its words to a count of their own.
 - `RoutineTracker` combines them in the app's scope. It records each study day on which the whole routine was done (kept in backups) and announces it once, so `RoutineCelebration` shows confetti over whatever screen is open. Changing the routine to one whose steps are done already records the day without the confetti.
 - The streak counts routine days in a row (`routineStreak`), and rest days don't break it. Each rest day is recorded in `rest_days` as it passes, so a routine changed later leaves the streak alone. `RoutineTracker.catchUpDays` does so at the first look at a study day, for that day and for those since the last look, by the routine in use at that look. A day is a rest day if it began or ended as one, so trying another routine for a moment changes nothing. The first time, it goes back to the first day done and uses the current routine for all of it, as the streak did up to 1.2.0. A rest day on which the routine was done after all counts.
-- Reminders list what is left of the day's steps, each by its lesson, text, topic, or tense if it has one (`nameOf`). If the learner asks, they stay quiet on rest days. A routine of only named steps reminds on the routine's days until they are done, and then the reminders go by the cards.
+- The days of a week off are rest days too, when the week has a date and its course is the one in use (`Course.weeksOff`). Until it ends, Today says that it is a week off, and doing the steps of the week in use adds nothing to the streak.
+  - They are recorded like any rest day, so a course that is changed, replaced, or deleted later leaves the streak alone. A week that becomes one off after it has begun is off from that day on.
+  - A day on which the routine was done before 2.2.0 still counts.
+  - Someone who uses a later week before its date has its steps to do. Those days count when they are done and are rest days when they aren't.
+  - The streak of the daily goal goes by the reviews alone, in a week off as on any rest day.
+- Reminders list what is left of the day's steps, each by its lesson, text, topic, or tense if it has one (`nameOf`). If the learner asks, they stay quiet on rest days, and otherwise go by the cards then. A routine of only named steps reminds on the routine's days until they are done, and then the reminders go by the cards.
 
 #### Sharing a routine
 
@@ -534,7 +539,7 @@ A `Course` has a name and up to 40 weeks. Each `CourseWeek` has a number, up to 
 
 Using a week:
 
-- **Use week 3** makes that week the routine in use like any other, with the ID of its course and its number (`Routine.course`, `Routine.week`). Reminders and the streak know nothing of weeks. A week off can't be used, so the routine stays as it was.
+- **Use week 3** makes that week the routine in use like any other, with the ID of its course and its number (`Routine.course`, `Routine.week`). A week off can't be used, so the routine stays as it was, and [its days are rest days](#counting-and-the-routines-streak).
 - The next week takes the place of the one in use, which isn't added to the 20 saved routines, since its course still has it. Only a week the learner changed on the routine page is saved, and only the last such week of each course (`Settings.usingRoutine`). A saved week that gets a name of its own counts as any saved routine from then on.
 - `Course.next` picks the week that the pages offer. With dates it is the week of today, or else the next to come, and a Sunday counts with the week after it. Without dates, or after the last one, it is the week after the one in use.
 - The week never changes by itself. When one with a date has started and an earlier one is in use (`Course.started`), the routine card on Today says so and the routine page offers the new week. Without dates, it offers the next once the lessons and texts of this one are done.

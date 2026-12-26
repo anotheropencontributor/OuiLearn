@@ -454,6 +454,8 @@ A course book or a class moves on every week, so a routine can have several week
 
 These routines are written in plain lines and not in a code, because people write them outside the app and correct them there. A slip in one line would otherwise lose the whole plan. The app names each line it can't use and keeps the rest. It offers names that come close and never picks one, since a wrong lesson would look right to whoever reads the plan.
 
+A week off is a rest the plan asked for, so its days don't end the streak. They don't add to it either, since the streak counts the days that were practised. Whoever goes on to the next week early has chosen to practise, and those days count.
+
 The pages say routine and week, never course or class. Someone who learns alone can plan a month with them.
 
 ### A plan for the first two weeks

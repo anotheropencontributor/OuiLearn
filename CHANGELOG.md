@@ -152,6 +152,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - A backup with a password is harder to break into: guessing each password takes about twice as long. Older backups open as before, and older versions open the new ones.
 - In the Anki export, a card says how casual or formal it is and has its topics as tags. The file names its sources and licence. Anki no longer skips a card of your own that starts with #.
 - **About OuiLearn** says which part of the content was written for OuiLearn. It links to [a page](docs/LICENSING.md) that shows which licence covers what and how to credit what you reuse.
+- On an iPhone or iPad, a backup, an Anki file, or a picture counts as saved only once you have picked a place for it. The folder for automatic backups has the name the Files app shows.
 
 ### Look and animations
 

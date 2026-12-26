@@ -234,6 +234,7 @@ internal fun settingsViewModel(): SettingsViewModel = appViewModel { c ->
         addListeningCards = { c.study.addListeningCards() },
         levelChanged = c.study::levelChanged,
         regionPaused = { c.deck.paused.pausedByLearner() },
+        handOver = c.files::handOver,
     )
 }
 

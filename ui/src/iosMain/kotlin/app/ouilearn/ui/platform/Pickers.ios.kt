@@ -15,11 +15,14 @@ package app.ouilearn.ui.platform
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import app.ouilearn.core.backup.toByteArray
 import app.ouilearn.core.backup.toNSData
 import app.ouilearn.data.DocumentFiles
+import app.ouilearn.data.HandedOver
+import kotlin.coroutines.resume
 import kotlin.io.encoding.Base64
 import kotlinx.cinterop.BooleanVar
 import kotlinx.cinterop.ObjCObjectVar
@@ -27,6 +30,10 @@ import kotlinx.cinterop.alloc
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.ptr
 import kotlinx.cinterop.value
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import platform.Foundation.NSError
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSFileHandle
@@ -91,7 +98,7 @@ actual fun rememberCreateDocument(mimeType: String, onResult: (file: String?) ->
             manager.createDirectoryAtPath(exportFolder, withIntermediateDirectories = true, attributes = null, error = null)
             val path = "$exportFolder/${name.replace('/', '-')}"
             manager.removeItemAtPath(path, null)
-            // The file is written next, through IosDocumentFiles, which then opens the export sheet.
+            // The file is written next, through IosDocumentFiles, whose handOver opens the export sheet.
             result(path)
             true
         }
@@ -139,11 +146,27 @@ actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder:
     }
 }
 
-actual fun folderLabel(folder: String): String = BackupFolders.resolve(folder)?.let { url ->
-    // The last two parts of the path, as Files shows a folder: "OuiLearn" in "iCloud Drive".
-    val parts = url.pathComponents?.filterIsInstance<String>().orEmpty().filter { it != "/" }
-    parts.takeLast(2).joinToString("/")
-} ?: folder
+// Read off the main thread: opening the bookmark of a folder in iCloud Drive can wait on iCloud.
+@Composable
+actual fun folderLabel(folder: String): String {
+    val label by produceState("", folder) {
+        value = withContext(Dispatchers.IO) { BackupFolders.resolve(folder)?.let(::nameInFiles) }.orEmpty()
+    }
+    return label
+}
+
+/** The folder's name as the Files app shows it, with iCloud Drive before it for a folder in there. */
+private fun nameInFiles(folder: NSURL): String {
+    val scoped = folder.startAccessingSecurityScopedResource()
+    try {
+        val name = folder.path?.let(NSFileManager.defaultManager::displayNameAtPath) ?: return ""
+        return if ("/$ICLOUD_DRIVE/" in folder.path.orEmpty()) "iCloud Drive/$name" else name
+    } finally {
+        if (scoped) folder.stopAccessingSecurityScopedResource()
+    }
+}
+
+private const val ICLOUD_DRIVE = "com~apple~CloudDocs"
 
 /**
  * The automatic backup folder, kept as "bookmark:" and a security-scoped bookmark, which keeps the
@@ -205,13 +228,28 @@ object IosDocumentFiles : DocumentFiles<String> {
     override fun write(file: String, bytes: ByteArray) {
         val url = NSURL.fileURLWithPath(file)
         check(bytes.toNSData().writeToURL(url, atomically = true)) { "Can't write $file" }
-        if (file.startsWith(exportFolder)) onMain { export(url) }
     }
 
-    private fun export(url: NSURL) {
-        val presenter = topViewController() ?: return
+    override suspend fun handOver(file: String): HandedOver {
+        if (!file.startsWith(exportFolder)) return HandedOver.Saved
+        return suspendCancellableCoroutine { answer -> onMain { export(NSURL.fileURLWithPath(file)) { answer.resume(it) } } }
+    }
+
+    private fun export(url: NSURL, answer: (HandedOver) -> Unit) {
+        val presenter = topViewController()
+        if (presenter == null) {
+            NSFileManager.defaultManager.removeItemAtURL(url, null)
+            return answer(HandedOver.Failed)
+        }
         val picker = UIDocumentPickerViewController(forExportingURLs = listOf(url), asCopy = true)
-        PickerDelegate.attach(picker, onClosed = { NSFileManager.defaultManager.removeItemAtURL(url, null) }) { }
+        var how = HandedOver.Cancelled
+        PickerDelegate.attach(
+            picker,
+            onClosed = {
+                NSFileManager.defaultManager.removeItemAtURL(url, null)
+                answer(how)
+            },
+        ) { how = HandedOver.Saved }
         presenter.presentViewController(picker, animated = true, completion = null)
     }
 }

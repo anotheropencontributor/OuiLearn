@@ -85,6 +85,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.data.HandedOver
 import app.ouilearn.data.ShareSpan
 import app.ouilearn.data.SharedWord
 import app.ouilearn.ui.EnglishChoice
@@ -384,7 +385,7 @@ private fun ShareButtons(
     ready: Boolean,
     words: String,
     name: String,
-    onSave: suspend (file: String, png: ByteArray) -> Boolean,
+    onSave: suspend (file: String, png: ByteArray) -> HandedOver,
     snackbar: SnackbarHostState,
     spelledOut: Boolean,
     modifier: Modifier = Modifier,
@@ -399,7 +400,13 @@ private fun ShareButtons(
     suspend fun png(from: SharePicture): ByteArray = from.render().let { withContext(Dispatchers.Default) { it.toPng() } }
     val save = rememberCreateDocument("image/png") { file ->
         // Android can close the app behind its file picker. The picture isn't read again yet when it comes back.
-        if (file != null) scope.launch { snackbar.showSnackbar(if (picture != null && onSave(file, png(picture))) saved else saveFailed) }
+        if (file != null) scope.launch {
+            when (if (picture == null) HandedOver.Failed else onSave(file, png(picture))) {
+                HandedOver.Saved -> snackbar.showSnackbar(saved)
+                HandedOver.Cancelled -> Unit
+                HandedOver.Failed -> snackbar.showSnackbar(saveFailed)
+            }
+        }
     }
     SideBySideOrStacked(modifier.fillMaxWidth()) {
         FilledTonalButton(onClick = { val _ = save.launch(name) }, enabled = ready, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 56.dp)) {

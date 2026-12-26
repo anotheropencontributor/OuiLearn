@@ -74,6 +74,7 @@ actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder:
     }
 }
 
+@Composable
 actual fun folderLabel(folder: String): String {
     if (folder.isEmpty()) return ""
     return try {

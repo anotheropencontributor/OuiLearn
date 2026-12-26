@@ -35,4 +35,5 @@ expect fun rememberOpenDocument(onResult: (file: String?) -> Unit): Launcher<Lis
 expect fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder: String, lost: Boolean) -> Unit, onFailed: () -> Unit): Launcher<Unit>
 
 /** A short, readable name for a folder the picker returned, such as "Documents/OuiLearn". */
+@Composable
 expect fun folderLabel(folder: String): String

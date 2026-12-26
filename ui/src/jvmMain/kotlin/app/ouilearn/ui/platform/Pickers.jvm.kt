@@ -65,6 +65,7 @@ actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder:
     }
 }
 
+@Composable
 actual fun folderLabel(folder: String): String {
     val home = System.getProperty("user.home").orEmpty()
     val windows = System.getProperty("os.name").orEmpty().startsWith("Windows")

@@ -2,7 +2,7 @@
  "id": "frequency",
  "version": 55,
  "name": "Most frequent words",
- "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
+ "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
   {
    "id": "lx-etre-verb",

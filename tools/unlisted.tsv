@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # Entries kept out of every list the app picks words from: new cards, levels, topics and Le or la.
 # They stay in Browse for anyone who searches for them. Profanity, slurs and sexual slang, so the
 # app is safe for children, plus entries that aren't words to learn. Applied by apply_unlisted.py.

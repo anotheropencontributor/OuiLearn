@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # Every ID that has been in OuiLearn's content, as "<kind> <id>", sorted. Learners' progress
 # points at these, so none may ever mean something else. Lines are only ever added, by
 # tools/update_ids.py. An ID that leaves the content goes in app/src/main/assets/deck/ids.json,

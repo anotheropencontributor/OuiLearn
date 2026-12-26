@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 """One plain sentence on an author's record, for authors whose record includes something a reader
 would want to know. The build adds it at the end of the note of every text by the author, after
 "Author controversy:".

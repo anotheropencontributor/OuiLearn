@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # After changing a row, apply it and run tools/lock_deck.py --update, which records the change in tools/deck_lock/ (MAINTAINING.md).
 # entry_id	level	term (previous)
 lx-a-noun	A1	# a (C2)

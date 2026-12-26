@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # Every card of frequency.json as it was last reviewed. Written by tools/lock_deck.py --update; don't edit by hand.
 # key	term	pos	level	gender	feminine	register	region	unlisted	en	synonyms	antonyms	notes
 lx-a-cote-noun	à-côté	nom	C2	m					side issue | extra, perk (often plural)			

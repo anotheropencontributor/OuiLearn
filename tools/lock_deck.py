@@ -39,6 +39,8 @@ import re
 import sys
 from pathlib import Path
 
+from license_headers import content_notice
+
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 LOCK_DIR = Path(__file__).resolve().parent / "deck_lock"
@@ -148,7 +150,7 @@ def write_lock(name: str, rows: dict[str, list[str]], columns: list[str]) -> Non
     lines = [f"# {HEADERS[name]} Written by tools/lock_deck.py --update; don't edit by hand.",
              "# " + "\t".join(["key"] + columns)]
     lines += ["\t".join([key] + values) for key, values in sorted(rows.items())]
-    (LOCK_DIR / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (LOCK_DIR / name).write_text(content_notice(f"tools/deck_lock/{name}") + "\n".join(lines) + "\n", encoding="utf-8")
 
 
 def differences() -> list[tuple[str, str]]:

@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # entry_id	synonyms	opposites
 # Synonyms and opposites a frequency card needs and Wiktionary doesn't list, separated by " | ". A typed
 # answer that is a synonym counts as right, so a word goes here only if it can stand for the card's word in

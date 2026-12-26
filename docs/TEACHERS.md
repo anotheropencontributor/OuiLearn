@@ -217,7 +217,7 @@ Screen readers on Linux, such as Orca, don't see the app at all. [ACCESSIBILITY.
 
 ## Using the content in class
 
-The cards, the lessons, and the texts and translations written for OuiLearn are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). You can print or adapt them if you credit OuiLearn and share your version under the same licence. The original texts in Reading are in the public domain, with two exceptions that the [README](../README.md#licences-and-credits) names.
+The cards, the lessons, and the texts and translations written for OuiLearn are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). You can print or adapt them if you credit OuiLearn and share your version under the same licence. The original texts in Reading are in the public domain, with two exceptions that the [README](../README.md#licences-and-credits) names. [LICENSING.md](LICENSING.md#credit-what-you-reuse) has credit lines to copy.
 
 If you find a mistake, use the report button on the card, lesson, or text, or [open an issue](https://github.com/anotheropencontributor/OuiLearn/issues). Both need a free GitHub account.
 

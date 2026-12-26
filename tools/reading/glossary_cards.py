@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 """The card a glossary word opens, by text, where the reader can't tell it from the meanings alone.
 
 A glossary word opens its card when the glossary names the card's word in brackets, « pousse »

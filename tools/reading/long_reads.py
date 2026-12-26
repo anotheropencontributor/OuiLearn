@@ -1,3 +1,10 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# The translations, notes, questions, and glossaries here were written for OuiLearn and are
+# licensed CC BY-SA 4.0 (docs/LICENSING.md). That licence doesn't cover the original texts: they
+# are in the public domain, or under the terms their entry names.
+
 """Long originals read a page at a time: whole short stories and other texts too long for one
 sitting. A paragraph that carries a third element, the page name, starts a new page, and each
 question names the page it follows, so the reader asks about a page once it is read.

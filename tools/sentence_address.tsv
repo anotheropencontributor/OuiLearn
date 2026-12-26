@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 # The same sentence with the other "you", for sentence cards whose English doesn't say whether
 # tu or vous is meant: build_sentences.py adds it to the card's other right answers. Where the
 # sentence agrees with vous, it also gets vous meaning several people (« Vous êtes libres jeudi ? »),

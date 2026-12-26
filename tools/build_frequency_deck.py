@@ -37,6 +37,12 @@ import fit_examples  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
+# apply_frequency_fixes.py writes this line too, so a change to it needs no downloads.
+LICENSE = (
+    "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and "
+    "French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), "
+    "with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md."
+)
 
 POS = {"NOM": ("noun", "nom"), "VER": ("verb", "verbe"), "ADJ": ("adj", "adjectif"), "ADV": ("adv", "adverbe")}
 # Ranks up to 8,000 were the whole deck until rc.12; the words added past it are C1 up to 12,000
@@ -3512,8 +3518,7 @@ def main():
         "id": "frequency",
         "version": args.version,
         "name": "Most frequent words",
-        "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); "
-        "glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
+        "license": LICENSE,
         "entries": entries,
     }
     if args.extend:

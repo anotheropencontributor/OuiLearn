@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 # The same sentence said by a woman or to a woman (or by or to a group of women), for sentence
 # cards whose English doesn't say who speaks or is spoken to: build_sentences.py adds it to the
 # card's other right answers, after the other "you" of tools/sentence_address.tsv. A card with both

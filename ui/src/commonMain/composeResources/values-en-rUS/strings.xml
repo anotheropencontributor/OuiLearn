@@ -13,6 +13,7 @@
         <item quantity="other">Practice these %1$d</item>
     </plurals>
     <string name="about_summary">Licenses, sources, and credits</string>
+    <string name="about_licensing">Which license covers what</string>
     <string name="about_credit_sounds">Sound effects, synthesized for OuiLearn by tools/make_sounds.py</string>
     <string name="setup_look">The theme and the English spelling follow your device. Change them, and the colors, in Settings.</string>
     <string name="tour_progress_body">See how many words you know at each level, practice the ones that keep slipping, and follow your streak.\n\nYour routine is here too. Choose what to practice and on which days, share it, or start with a ready-made one.</string>

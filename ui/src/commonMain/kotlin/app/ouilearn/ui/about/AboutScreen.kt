@@ -69,6 +69,7 @@ import app.ouilearn.ui.res.about_credit_sounds
 import app.ouilearn.ui.res.about_credit_wikisource
 import app.ouilearn.ui.res.about_credit_wiktionary
 import app.ouilearn.ui.res.about_credits
+import app.ouilearn.ui.res.about_licensing
 import app.ouilearn.ui.res.about_privacy
 import app.ouilearn.ui.res.about_source
 import app.ouilearn.ui.res.about_teacher
@@ -87,6 +88,7 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val SOURCE_URL = "https://github.com/anotheropencontributor/OuiLearn"
 private const val TEACHER_URL = "$SOURCE_URL/blob/main/docs/TEACHERS.md"
+private const val LICENSING_URL = "$SOURCE_URL/blob/main/docs/LICENSING.md"
 
 /**
  * [url] with a zero-width space after each slash of its path, so at large text a long address wraps
@@ -132,6 +134,15 @@ private const val AUTHOR = "Adil Amarsi"
 /** The narrowest that columns of text stand side by side here. */
 private val COLUMN_WIDTH = 440.dp
 private val COLUMN_GAP = 40.dp
+
+/** [name] as a link to a page of the repository. */
+@Composable
+private fun PageLink(name: String, url: String, style: TextLinkStyles, open: (String) -> Unit) {
+    Text(
+        buildAnnotatedString { withLink(LinkAnnotation.Url(url, style) { open(url) }) { append(name) } },
+        style = MaterialTheme.typography.bodyMedium,
+    )
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -186,19 +197,12 @@ fun AboutScreen(onBack: () -> Unit) {
                     )
                 }
                 part { Text(stringResource(Res.string.about_privacy), style = MaterialTheme.typography.bodyMedium) }
-                part {
-                    val teacher = stringResource(Res.string.about_teacher)
-                    Text(
-                        buildAnnotatedString {
-                            withLink(LinkAnnotation.Url(TEACHER_URL, linkStyle) { openUrl(TEACHER_URL) }) { append(teacher) }
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
+                part { PageLink(stringResource(Res.string.about_teacher), TEACHER_URL, linkStyle, openUrl) }
 
                 part(keptWithNext = true) { HorizontalDivider() }
                 part(keptWithNext = true) { Text(stringResource(Res.string.about_content_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) }
                 part { Text(stringResource(Res.string.about_content_body), style = MaterialTheme.typography.bodyMedium) }
+                part { PageLink(stringResource(Res.string.about_licensing), LICENSING_URL, linkStyle, openUrl) }
 
                 part(keptWithNext = true) { HorizontalDivider() }
                 part(keptWithNext = true) { Text(stringResource(Res.string.about_ai_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) }

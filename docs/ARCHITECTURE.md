@@ -213,7 +213,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
    - the generated Québec, Android, and iOS strings are current (`build_quebec_strings.py --check`, `build_android_strings.py --check`, `build_ios_strings.py --check`)
    - the list of names for routines in weeks is current (`build_course_routines.py --check`)
    - every sound has a licence entry (`check_assets.py`)
-   - every source file has its notice (`license_headers.py --check`)
+   - every source file has its notice, and every content file and deck a stated licence (`license_headers.py --check`)
    - the repository rules hold (`check_repo.py`)
    - the store text in `fastlane/` fits the stores' length limits, and the French text has its no-break spaces (`check_store_text.py`)
 2. The `core`, `data`, `ui`, and `desktop` tests on the JVM.

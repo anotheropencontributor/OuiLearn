@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 """Everyday texts written for OuiLearn: messages, notices and short accounts of daily life in France
 and Québec, for the levels where no original is easy enough yet.
 

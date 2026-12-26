@@ -7,7 +7,7 @@ Constitution is reused under the Licence Ouverte 2.0, and the Canadian Charter i
 Canada's Reproduction of Federal Law Order.
 
 core.json, topics.json, situations.json, mistakes.json, gender.json, lessons.json, points.json,
-grammar.json
+grammar.json, differences.json, sentences.json, index.json, ids.json
   Written for OuiLearn by Adil Amarsi and OuiLearn contributors.
 
 reading.json
@@ -25,8 +25,15 @@ reading.json
 frequency.json
   Adapted from Lexique 4.15 (B. New, C. Pallier et al., http://www.lexique.org, CC BY-SA 4.0)
   and English Wiktionary (Wiktionary contributors, CC BY-SA 4.0 / GFDL) as extracted by
-  Kaikki.org with wiktextract (T. Ylonen). Entries were selected, shortened and relabelled;
-  see tools/build_frequency_deck.py. Full credits are in NOTICE.md at the project root.
+  Kaikki.org with wiktextract (T. Ylonen). Some synonyms and opposites come from French
+  Wiktionary in the same way. Entries were selected, shortened and relabelled; see
+  tools/build_frequency_deck.py. Many of the example sentences, and some of the meanings,
+  synonyms and opposites, were written or chosen for OuiLearn by Adil Amarsi and OuiLearn
+  contributors. docs/LICENSING.md says how to tell them apart. Full credits are in NOTICE.md at
+  the project root.
+
+vocabulary_check.json
+  A selection of words from frequency.json, with the same credits.
 
 forms.json
   Adapted from Lexique 4.15 (B. New, C. Pallier et al., http://www.lexique.org, CC BY-SA 4.0):

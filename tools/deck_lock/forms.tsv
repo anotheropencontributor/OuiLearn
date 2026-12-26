@@ -1,3 +1,9 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Material for OuiLearn's decks, some of it adapted from Lexique and Wiktionary (credits in
+# NOTICE.md). Licensed CC BY-SA 4.0, like the decks (docs/LICENSING.md).
+
 # The cards a tap opens, most likely first, for each word of the lessons, texts, sentences, situations and mistakes. Written by tools/lock_deck.py --update; don't edit by hand.
 # key	readings
 a	lx-avoir-verb lx-a-noun

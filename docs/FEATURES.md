@@ -102,13 +102,13 @@ No level ticks the passé antérieur, the imparfait du subjonctif, or the plus-q
 
 #### Checking an answer
 
-- The drill checks French answers itself rather than with `AnswerChecker`, because a one-letter slip in an ending is the mistake being trained. It accepts the answer with or without its subject, and elle, on, or iel for il (elles or iels for ils). It also accepts the participles that être allows for that subject, and the other correct forms that `FrenchConjugator.alternatives` lists: *je paye* for *je paie*, *j'assois* for *j'assieds*, and *je puis*.
+- The drill checks French answers itself rather than with `AnswerChecker`, because a one-letter slip in an ending is the mistake being trained. It accepts the answer with or without its subject, and elle, on, or iel for il (elles or iels for ils). It also accepts the participles that être allows for that subject, and the other correct forms that `FrenchConjugator.alternatives` lists: *je paye* for *je paie*, *j'assois* for *j'assieds*, *je puis*, *il cherra* for *il choira*, and *il a dissout*. A verb that dictionaries give with both auxiliaries (*disparaître*, *demeurer*, *déchoir*) takes either.
 - English answers take any subject and choice the translation lists, contractions, and the other ways to say a tense (`EnglishVerbGloss.alsoAccepted`). So *I am eating* is right for the present, and *I was eating* and *I ate* for the imparfait. The feedback then says **Also right** above the form it shows (`ConjugationDrill.isOtherForm`).
-- For a wrong French answer, `ConjugationDrill.diagnose` says what it can tell: the other auxiliary, a form that goes with other subjects, or the right person of another tense. For *monter* and the other verbs of movement, it adds that avoir is right with a direct object.
+- For a wrong French answer, `ConjugationDrill.diagnose` says what it can tell: the other auxiliary, a form that goes with other subjects, or the right person of another tense. For *monter* and the other verbs of movement, it adds that avoir is right with a direct object, and for *repasser*, asked as "to iron", that être is right for movement (`FrenchConjugator.otherAuxiliary`).
 
 #### Verbs with missing forms
 
-Verbs only used in the third person (*advenir*, *résulter*, *incomber*, *urger*, *échoir*, *éclore*, *seoir*, *s'ensuivre*) are asked for il and ils alone, and never in the imperative. *Renaître* isn't asked in the compound tenses (`FrenchConjugator.compoundTensesUnused`). A verb that lacks some forms (*faillir*, *frire*, *clore*, *choir*, *paître*) is asked only what it has, since `conjugate` leaves out a tense French doesn't use and blanks a person it doesn't use.
+Verbs only used in the third person (*advenir*, *résulter*, *incomber*, *urger*, *boumer*, *échoir*, *éclore*, *seoir*, *s'ensuivre*), and *importer* as "to matter", are asked for il and ils alone, and never in the imperative. *Renaître* isn't asked in the compound tenses (`FrenchConjugator.compoundTensesUnused`). A verb that lacks some forms (*faillir*, *frire*, *clore*, *choir*, *paître*, *forfaire*) is asked only what it has, since `conjugate` leaves out a tense French doesn't use and blanks a person it doesn't use.
 
 #### Rounds
 
@@ -120,7 +120,7 @@ Verbs only used in the third person (*advenir*, *résulter*, *incomber*, *urger*
 
 #### A verb's page
 
-It shows every tense of `FrenchConjugator.conjugate`, then the forms that take no subject under **Other forms** (`VerbConjugation.otherForms`), with their English from `EnglishVerbGloss.otherForm`. A blanked person has no row, and a verb with no past participle in use (*seoir*, *paître*) says it has no compound tenses. When the verb's adjective or noun is spelled unlike its present participle (*fatigant*, *fatiguant*; *président*, *présidant*), a row names it and opens its card, and that card links back. The pairs are a hand-checked list in `ParticipleWords`.
+It shows every tense of `FrenchConjugator.conjugate`, then the forms that take no subject under **Other forms** (`VerbConjugation.otherForms`), with their English from `EnglishVerbGloss.otherForm`. A blanked person has no row, and a verb with no past participle in use (*seoir*, *paître*) says it has no compound tenses. A line above the tenses says when the verb takes the other auxiliary. The participle doesn't agree where *se* is an indirect object (*elle s'est coltiné la vaisselle*, `INVARIABLE_REFLEXIVE`). When the verb's adjective or noun is spelled unlike its present participle (*fatigant*, *fatiguant*; *président*, *présidant*), a row names it and opens its card, and that card links back. The pairs are a hand-checked list in `ParticipleWords`.
 
 Tense names stay in French in every interface language. An English interface adds a short hint (`tenseHint`) under the tense chips on a word's page and on the question's tag. Parts of speech work the same way: `PosTag` shows *nom · noun* in English, from the names listed in `PartOfSpeech`. `BundledDeckTest` fails on a part of speech the list lacks.
 
@@ -289,6 +289,8 @@ The work is split behind `WordMarker`: `WordIndex` knows every spelling, `Expres
 Code: `ui/entry`, `data/WordSentences.kt`, `core/text/SentencePairs.kt`.
 
 The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its synonyms, opposites, and examples come next. Then come the common mistakes about it, the constructions, linking words, and expressions that use it, and **Where you'll meet it**. These are looked up in the decks, lessons, and texts and can take a moment longer, so nothing above them moves under a finger.
+
+The line under the translation (`core/text/Inflections.kt`) gives the forms a learner can't guess: *belle*, *yeux*, *il est né*. It leaves regular ones out. A plural in *-s* is there where the ending makes one expect *-x* (*fatals*, *festivals*, *pneus*), or where the *-s* is inside a compound (*arcs-en-ciel*). A few adjectives, such as *marron* and *orange*, and a few compound nouns, such as *tête-à-tête* and *pot-au-feu*, are said never to change (`INVARIABLE`, `INVARIABLE_NOUNS`). A compound with two plurals shows both (*nouveau-nés, nouveaux-nés*).
 
 #### Constructions and expressions
 

@@ -4,32 +4,23 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.1.0 (versionCode 30)
 
-Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). The lessons are in a new order, so that each one builds on those before it. There are sixteen new lessons, twelve of them on expressions, ten new everyday texts, and 160 new constructions and linking phrases. Expressions are sorted into families, such as animals or food, and have a place of their own in Browse. Synonyms and opposites open with a tap, and a word's page leads to the expressions, common mistakes, lessons, and texts that go with it. You can also paste a word list from class and turn it into cards.
+Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). The lessons are in a new order, so that each one builds on those before it. There are 26 new lessons, 22 new texts, and more than 220 new expressions, constructions, and linking phrases. Expressions are sorted into families, such as animals or food, and have a place of their own in Browse. Synonyms and opposites open with a tap, and a word's page leads to the expressions, common mistakes, lessons, and texts that go with it. You can also paste a word list from class and turn it into cards.
 
 Your progress stays as it is.
-Nearly every word, from beginner to advanced (CEFR levels A1–C2), now has an example sentence, and many more show synonyms and opposites, which open with a tap. The lessons are in a new order, from A1 to C2, so that each one builds on those before it. Fourteen new lessons teach French sounds, everyday verbs, and small words, twelve more teach expressions, ten new everyday texts are ready to read, and about 160 constructions and linking phrases are new. In Browse, expressions have a place of their own and are sorted into families. A word's page leads to the expressions, common mistakes, lessons, and texts that go with it. A list of words from your class can become cards. The words, expressions, lessons, and reading texts were checked again. Your progress stays as it is.
-Nearly every word, from beginner to advanced (CEFR levels A1–C2), now has an example sentence, and many more show synonyms and opposites, which open with a tap. The lessons are in a new order, from A1 to C2, so that each one builds on those before it. Fourteen new lessons teach French sounds, everyday verbs, and small words, twelve more teach expressions, 22 new texts are ready to read, and about 160 constructions and linking phrases are new. In Browse, expressions have a place of their own and are sorted into families. A word's page leads to the expressions, common mistakes, lessons, and texts that go with it. A list of words from your class can become cards. The words, expressions, lessons, and reading texts were checked again. Your progress stays as it is.
 
 If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://github.com/anotheropencontributor/OuiLearn/releases/tag/v2.0.0) first. Those versions can't open your progress once a newer one has.
 
 ### Words and expressions
 
 - About 17,500 more words have an example sentence with its translation.
-- More than 3,000 words that had no synonyms now show some, and nearly 2,500 have their first opposites. A synonym you type counts as another way to say it.
-- There are 160 new constructions (sentence patterns) and linking phrases, from « il reste » and « avoir l'impression de » to « il est question de » and « à en croire ». More than 50 older ones now have a second example, synonyms, or a note on what follows them.
-- 20 everyday expressions are new, such as « tomber malade », « changer d'avis », and « tout le temps ».
+- More than 3,000 words that had no synonyms now show some, and more than 2,600 have their first opposites. A synonym you type counts as another way to say it.
+- There are about 160 new constructions (sentence patterns) and linking phrases, from « il reste » and « avoir l'impression de » to « il est question de » and « à en croire ». More than 50 older ones now have a second example, synonyms, or a note on what follows them.
+- More than 60 everyday expressions are new, such as « tomber malade », « changer d'avis », « ça me va », « ne quittez pas », and « bon rétablissement ! ». Browse has three new situations: **On the phone**, **Being ill or hurt**, and **Inviting, accepting, and declining**.
 - 72 nouns and phrases of several words now have a card, such as « pomme de terre », « salle à manger », and « permis de conduire ». Tap one in a text to open it, in the plural too.
 - Every expression and construction belongs to one or more families. Expressions go by what they mention or are about, such as animals, feelings, or work and money. Constructions go by what they do, such as comparing.
 - The words were checked again at every level. Meanings that were unclear, incomplete, or in an unhelpful order are corrected. Synonyms and opposites that didn't fit are gone, so an answer that is only loosely related no longer counts as right.
-- More than 3,000 words that had no synonyms now show some, and nearly 2,500 that had no opposites do too. A synonym you type counts as another way to say it.
-- 159 new constructions and linking phrases, from beginner to advanced (CEFR levels A1–C2), such as « il reste », « avoir l'impression de », « tu ferais mieux de », « il est question de », « en être à », and « à en croire ».
-- 46 more everyday phrases have a card, such as « ça me va », « vas-y », « ne quittez pas », and « bon rétablissement ! ». Browse has three new situations: **On the phone**, **Being ill or hurt**, and **Inviting, accepting, and declining**.
-- 72 everyday nouns and phrases of several words have a card, such as « pomme de terre », « salle à manger », « permis de conduire », and « point de vue ». Tap one in a text to open it, in the plural too.
-- More than 50 constructions that had little on their card now have a second example, synonyms, or a note on what follows them and what they are easily confused with.
-- Meanings that were unclear, incomplete, or in an unhelpful order are corrected at every level.
-- Synonyms and opposites that didn't fit are gone, so a typed answer that is only loosely related no longer counts as right.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
-- Nearly 60 more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, they no longer come up as new cards. Those you've started stay in your reviews, and **Exclude it again** on a card's page stops them.
+- Nearly 70 more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, they no longer come up as new cards. Those you've started stay in your reviews, and **Exclude it again** on a card's page stops them.
 
 ### A word's page
 
@@ -64,10 +55,14 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Seven lessons moved to an easier level. The passive, « dont » and « lequel », reported speech, « le mien », and casual speech are now at B1, and « y » and « en » at A2.
 - OuiLearn suggests the A1 lessons in their order. It used to go by the words you had started, so giving orders could come before the café. If you start above A1, the core lessons of your level come much sooner. After the last lesson of your level, the next level follows, instead of the easier lessons you skipped.
 - Four new lessons for beginners (CEFR level A1) teach « pouvoir », « vouloir », and « devoir »; « finir », « attendre », « prendre », and « venir » in the present; « ce », « cet », « cette », and « ces »; and « moi », « toi », « lui », and « eux ».
+- Three lessons at A1 and one at A2 teach how French sounds: the letters you don't say, the nasal vowels of « un bon vin blanc », plurals such as « gâteaux » and « journaux », and the liaison, as in « les amis ». They say where France and Québec sound different.
+- Six more lessons at A2 and B1 are about « tout » and « tous », « savoir » and « connaître », adverbs, verbs followed by « à » or « de », « plusieurs », « chaque », and « aucun », and « lequel » and « celui-ci ». **Grammar** in Browse has a point for each, and a new group, **Sounds**.
 - Twelve new lessons teach expressions, from B1 to C2. They cover proverbs, moods, work and money, love and quarrels, character, food, the body, weather and colours, numbers, the news, ways to say how something was done, and old words that live on in one phrase. Each has a conversation and exercises, and leads to practice on its expressions and to their families in Browse.
 - Ten new everyday texts, from beginner to intermediate (CEFR levels A1–B1), are set in France and in Québec. Among them are a café menu, a late train, a flat to visit, a job application, and a week without a phone.
+- Twelve more texts were written for OuiLearn. For beginners, there are short stories, such as a cat with four names and a mystery in five parts. From B2, they are in today's French: office emails, a night in a Montréal snowblower, a restaurant review, a quarrel over « tu » and « vous », a podcast, a short story, and an essay on queues. **Filters** in Reading has **Press and radio** for articles and programmes.
 - A grammar point's page has **Practise this point**, a round of questions from its lessons and common mistakes. Your lesson scores stay as they are.
-- The explanations in the lessons, the common mistakes, and the notes on the reading texts are clearer. More exercises explain their answer, and more right answers are accepted.
+- The explanations in the lessons, the common mistakes, and the notes on the reading texts are clearer. More exercises explain their answer, more right answers are accepted, and the right choice no longer stands out because it is the longest.
+- The lessons and common mistakes name every tense and mood in French, as **Conjugation** does, with a short hint in English the first time.
 - Some inaccuracies in the lessons, the grammar points, the common mistakes, and the reading texts are fixed.
 - A tap on a word opens the right card in more sentences, such as « dure » in « le film dure deux heures ». It also opens a construction in another form, such as « elle est contente de » or « avez-vous l'intention de », and around small words, as in « je n'ai pas besoin de ».
 - « Plu », « fondait », and about a hundred other forms that two words share open the right one, or offer both.
@@ -90,7 +85,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Topics hold about twice as many words and expressions, all from the word list. What you already know of them counts, but a topic you had finished may have new words to offer. If that topic is set to come first, its new words come before the others again.
 - **Le or la?** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
 - **Conjugation** also asks about verbs used only with « se », such as « se réfugier ». At A1 the futur proche and the passé récent come after the present, and the passé composé joins at A2, with its lessons. The tenses you picked yourself stay.
-- **Linking words** has nine more, such as « car » and « auparavant ». Situations have about 140 more things to say.
+- **Linking words** has nine more, such as « car » and « auparavant ». Situations have nearly 190 more things to say.
 - Listening cards and dictation know nearly 40 more words that sound like another, such as « né » and « nez ».
 - The phrase trainers no longer offer a wrong choice that would also fit.
 - The phrase trainers say how many questions a round has, and offer a round of one kind of question only when there are enough of them.
@@ -132,42 +127,6 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - More neutral meanings are on their cards and always show, such as « les règles » and « faire l'amour ».
 
 ### Backups and export
-### Studying and lessons
-
-- Ten more everyday texts to read, from beginner to intermediate (CEFR levels A1–B1), set in France and in Québec: a café menu, the way to a friend's home, a week at a sports centre, a note about a sick child, a late train, a flat to visit, a sweater to exchange, a job application, a notice about sorting rubbish, and a week without a phone.
-- Twelve more texts written for OuiLearn, from beginner to advanced (CEFR levels A1–C2). For beginners: a cat with four names, a missing cake, a parrot that repeats everything, and a mystery in five parts. From B2, in today's French: office emails that go to everyone, a night in a Montréal snowblower, a week beside a book box, a restaurant review, a quarrel over « tu » and « vous », a podcast on Québec's motto, a short story, and an essay on queues. **Filters** in Reading offers **Press and radio** for the articles and programmes.
-- Four new lessons for beginners (CEFR level A1): « pouvoir », « vouloir », and « devoir »; « finir », « attendre », « prendre », « venir », and « dire » in the present; « ce », « cet », « cette », and « ces »; and « moi », « toi », « lui », and « eux ».
-- Ten more new lessons run from A1 to B1. The ones at A1 teach the letters you don't say, the nasal vowels of « un bon vin blanc », and plurals such as « gâteaux » and « journaux ». At A2, there are lessons on the liaison, as in « les amis », on « tout » and « tous », on « savoir » and « connaître », on adverbs such as « bien » and « lentement », and on verbs followed by « à » or « de ». The two at B1 are about « plusieurs », « chaque », and « aucun », and about « lequel » and « celui-ci ». They say where France and Québec sound different. In Browse, **Grammar** has a point for each and a new group, **Sounds**.
-- The lessons are in a new order at every level, so a lesson no longer asks for grammar that comes later. At A1, the café, questions, and adjectives come early. Lessons you've done stay done, wherever they are now.
-- Some lessons are at another level. The passive, « dont » and « lequel », reported speech, « le mien », and casual speech are now at B1, and « y » and « en » at A2. Lessons on expressions are spread from B1 to C2.
-- **Conjugation** starts A1 with the present, the futur proche, and the passé récent. The passé composé joins at A2, with its lessons. The tenses you picked yourself stay.
-- OuiLearn suggests the A1 lessons in their order. It used to go by the words you had started, so the imperative could come before the café. If you start above A1, the core lessons of your level come much sooner. They used to come after many lighter ones, because the lessons they build on belong to a level below yours. When you finish the lessons of your level, the next level follows, instead of the easier lessons you skipped.
-- Twelve new lessons are about expressions, from B1 to C2: proverbs, moods, work and money, love and quarrels, character, food, the body, weather and colours, saying how something was done, numbers, the news, and old words that live in one phrase. Each has a conversation and exercises, and leads to practice on its expressions.
-- A grammar point's page has **Practise this point**, a round of questions from its lessons and common mistakes. Your lesson scores stay as they are.
-- At the end of a study session, OuiLearn suggests a reading text at your level that uses some of the words you've just studied, when it has one you haven't read.
-- A typed answer is wrong when it is a word the card lists as its opposite, even one only a letter or two away, such as « décélérer » for « accélérer ».
-- Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
-- British spelling covers many more words, such as "synchronise".
-- **Today** no longer promises more new cards than a session holds near the end of a level.
-- Topics hold about twice as many words and expressions, all from the word list. Your progress on them counts already, so a topic you had finished may have new words to offer. If it is set to come first, its new words come before the others again.
-- **Le or la?** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
-- **Conjugation** also asks about verbs used only with « se », such as « se réfugier » and « se bagarrer ».
-- **Linking words** has six more, such as « car », « concernant », and « auparavant ». Situations have about 70 more things to say.
-- Listening cards and dictation know about 40 more words that sound like another, such as « né » and « nez ».
-- When you mix up two words such as « poivre » and « poivron » or « rendre » and « retourner », the answer says what tells them apart, for 27 more groups of words.
-- A lesson's sentence that you took out of your new cards stays out when an update brings new sentences.
-- A clock that had been set ahead no longer holds words back.
-- **About OuiLearn** says which part of the content was written for OuiLearn, and links to [a page](docs/LICENSING.md) that shows which licence covers what and how to credit what you reuse. A file exported to Anki names its sources and licence too.
-- Some inaccuracies in the lessons, the grammar points, the common mistakes, and the reading texts are fixed. The phrase trainers no longer offer a wrong choice that would also fit.
-- The explanations in the lessons, the common mistakes, and the notes on the reading texts are clearer. More exercises explain their answer, and more right answers are accepted.
-- In a lesson's conversations and the questions on a reading text, the right answer no longer stands out because it is the longest.
-- The lessons and common mistakes name every tense and mood in French, as **Conjugation** does, with a short hint in English the first time.
-- In a lesson, **Practise again with new sentences** takes other good orders of the words, such as « J'ai vécu pendant deux ans à Québec » for « J'ai vécu à Québec pendant deux ans ».
-- In lessons and **Common mistakes**, a filled gap no longer leaves a space after an apostrophe, as in « d'accord ».
-- Tapping a word opens the right card in more sentences, such as « dure » in « le film dure deux heures » and « seconde » in « une seconde chance ».
-- A tap also opens a construction in the feminine, in the plural, in other persons and tenses, or in a question, such as « elle est contente de », « il lui arrivait de », and « avez-vous l'intention de ». It opens around « pas », « plus », « très », or « encore » too, as in « je n'ai pas besoin de » and « j'ai encore faim ». Ordinary words that only look like one keep their own card.
-
-### Backups
 
 - Several devices can save their automatic backups into one folder, such as a synced one. Each keeps its own seven. They used to replace each other's.
 - **Reset OuiLearn** says that it deletes your texts and routines too, and leaves nothing you wrote in the app's files.

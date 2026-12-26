@@ -108,6 +108,8 @@ Le or la leaves the last of these out, and the ones that only take l'.
 
 On a word card, *a or b* with one word on each side is two answers (*glutton or wolverine*). In an expression it is part of the phrase (*more or less*). Write two answers with a comma, since a longer *or* is not split. Notes about a phrase (verlan, the France word) go in `notes`, because the meanings are answers in the trainers.
 
+Each wording of a verb's meaning has its own "to": "to finish, to end", not "to finish, end". Conjugation practice reads the parts between commas and semicolons one by one, and takes a part without "to" for something else. `check_repo.py` fails on one.
+
 `accept` lists English answers a typed card takes without showing them. Each is a fair way to say a meaning that the card words more exactly: *fourgonnette* shows “small van” and also takes *van*. After the answer the card names its own meaning.
 
 - The answers live in `tools/accepted_answers.tsv`, one a row and written as a meaning is written (British spelling, a verb with *to*, a noun without an article). A sentence card takes another translation of its whole sentence.
@@ -246,6 +248,7 @@ Some of these need a closer look:
 
 - `FRANCE_ONLY` marks the words that Usito or the OQLF gives as French and European usage in every meaning on the card. A word that Québec also says stays unlabelled, because a labelled card isn't offered to someone who studies only Québec's words.
 - A synonym or an opposite without a label takes the register and region of its own card (*toubib* on *docteur* is informal and French). Where the word is meant in another sense than its card shows first (*pompe* for a shoe, or *char*, a tank), it is written out in `SYNONYM_FIXES`, and that entry is used as it stands.
+- `check_repo.py` fails when a synonym, an opposite, or a variant has another register or region than its own card. A card without a label can carry it on one of its meanings: *stop* is *(France, informal) hitchhiking*, so *auto-stop* can name it as informal and French. The check skips the words whose card teaches another sense only (`OTHER_SENSES` in `AlternativeCards.kt`) and the few pairs in its own `OTHER_LABELS`, each with a reason. Correct the card or the entry before adding a pair there.
 - On A1 to B2 cards, a one-word synonym stays only if it is a listed card of its own, and slang synonyms go from cards without a label. Wiktionary gathers synonyms from every sense of a word, and typed answers accept them.
 - `SYNONYM_FIXES` also drops a synonym that isn't French or that comes from a region the app doesn't cover, and an opposite that isn't one (*prêter* for *louer*) or that goes with a technical sense (*vivace* for *annuel*). It can give a synonym the region label it lacks (*sécheuse*).
 - A synonym goes in `tools/own_alternatives.tsv` only if it can stand for the word in its first meanings, because a typed answer that uses it counts as right. Two words whose difference `differences.json` explains don't belong there. Each word needs a listed card, and takes its label from it.
@@ -323,7 +326,7 @@ Cards from the topics deck are only studied when their topic is focused, or in a
 
 #### Slang and texting
 
-The *Slang and modern expressions* and *Texting, short forms, and online life* topics go out of date fastest, so they follow stricter rules:
+The *Slang and modern expressions* and *Texting and online life* topics go out of date fastest, so they follow stricter rules:
 
 - Every slang card has a register (`familier` for casual, `populaire` for slang that sounds rough or very young) and a note on who says it, how edgy it is, or whether it is going out of fashion.
 - A word is tagged `fr` or `qc` only when it is typical of that region, and the note says how it is heard in the other one. Québec-only cards name the word everyone else uses, as a variant with a link to its card, or as a synonym where it has none, as everywhere in the app.
@@ -513,7 +516,7 @@ A card named with its article is that noun only: *le bien*, wealth, in *La Princ
 
 The build adds it to the glossary item as `card`. It refuses a term the text's glossary doesn't have, or a card no deck has. `GlossaryCardsTest` checks that the cards exist, and `WordMarksTest` checks that no glossary word keeps the text's meaning where its card means the same.
 
-Comprehension questions sit with each text under `questions` (for the first texts, in `tools/reading/questions.py`, by ID). Each has `question` in French and `question_en`, three `choices`, the `answer`, and a `why` that quotes or points to the line that answers it. A short text has two or three. A long read has up to two a page, each with the `page` (counted from 0) it is asked after. From A1 to B1 the questions use *est-ce que* and the text's own words. The build checks the choices and the pages.
+Comprehension questions sit with each text under `questions` (for the first texts, in `tools/reading/questions.py`, by ID). Each has `question` in French and `question_en`, three `choices`, the `answer`, and a `why` that quotes or points to the line that answers it. A short text has two or three. A long read has up to two a page, each with the `page` (counted from 0) it is asked after. From A1 to B1 the questions use *est-ce que* and the text's own words. One wrong choice is about as long as the right one and comes from the text, so that nobody can answer by length alone. `ReadingTest` and `LessonsTest` fail if the right answer is the longest too often. The build checks the choices and the pages.
 
 The texts of a level ship as a path through it, and the library's suggested order follows it. Texts written or retold for learners come first, then the originals, each group shortest first, and long reads last.
 

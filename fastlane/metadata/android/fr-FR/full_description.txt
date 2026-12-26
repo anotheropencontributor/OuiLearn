@@ -13,8 +13,8 @@
 
 <p><b>Leçons et lecture</b></p>
 <ul>
-<li>Plus de 130 leçons. La plupart partent de ce qu’on veut dire : commander au café ou exprimer poliment son désaccord. D’autres portent sur la grammaire ou les expressions. Chacune a des exemples, une conversation et des exercices corrigés et expliqués</li>
-<li>Plus de 140 textes avec des questions, à lire ou à écouter. D’abord des messages du quotidien et des histoires en français simple, puis, dès le B2, surtout des originaux de Molière, Hugo, George Sand ou Colette</li>
+<li>Plus de 140 leçons. La plupart partent de ce qu’on veut dire : commander au café ou exprimer poliment son désaccord. D’autres portent sur la grammaire ou les expressions. Chacune a des exemples, une conversation et des exercices corrigés et expliqués</li>
+<li>Plus de 150 textes avec des questions, à lire ou à écouter. D’abord des messages du quotidien et des histoires en français simple, puis, dès le B2, surtout des originaux de Molière, Hugo, George Sand ou Colette</li>
 <li>Touchez un mot dans une leçon ou un texte pour voir son sens, son genre et son registre, et l’ajouter à vos cartes. Cherchez aussi un mot sélectionné dans une autre application</li>
 <li>Une page par point de grammaire, avec ses leçons, ses exercices et les erreurs fréquentes</li>
 <li>Des exercices sur la conjugaison, les expressions, le genre des noms et plus de 100 erreurs fréquentes des anglophones, comme <i>je suis 20 ans</i></li>

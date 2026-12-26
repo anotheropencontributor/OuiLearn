@@ -93,7 +93,7 @@ Each change, also from the View menu or with Ctrl + and Ctrl − (⌘ on a Mac),
 
 The tray icon is there on Linux and Windows. It is on by default, and the View menu turns it off. Minimising the window then hides it in the system tray instead of the taskbar, and OuiLearn keeps running so that reminders still come. One left click on the icon brings the window back, and its menu can also start studying, search, or quit. Closing the window quits OuiLearn, unless **Keep running in the tray when closed** is ticked in the View menu.
 
-When a card, a text, or a list isn't saved yet, on any tab, closing the window or quitting asks first (`UnsavedPages`, `CloseQuestion`). Hiding the window in the tray doesn't ask. Nor does quitting on a Mac with ⌘Q, because Java can't tell it from the Mac shutting down.
+When a card, a text, or a list isn't saved yet, on any tab, closing the window or quitting asks first (`UnsavedPages`, `CloseQuestion`). Hiding the window in the tray doesn't ask. On a Mac, ⌘Q asks, but **Quit** in the app's menu or the Dock doesn't, because Java can't tell those from the Mac shutting down (`QuitKey`).
 
 On Linux the icon is offered over D-Bus as a StatusNotifierItem, which is how KDE Plasma, and GNOME with the AppIndicator extension, read tray icons. That keeps its clear background and lets clicks reach it on Wayland, and it works where Java sees no tray, as on Sway. Where no such tray host runs, Java's own tray icon is used.
 

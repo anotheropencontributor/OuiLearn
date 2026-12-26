@@ -805,7 +805,7 @@ Code: `ui/feedback/Feedback.kt`.
 Builds pre-filled GitHub issue URLs. The app itself sends nothing. Issue titles stay in English whatever the interface language, so reports are easy to triage.
 
 - `reportItem` files a content report for anything with an ID. `ReportDialog` lists the problems that fit it (`CardProblem.forCards`, `forGrammarWords`, `forTexts`, `forQuestions`, `forGenderQuestions`, `forTopics`).
-- `ReportButton` (in `ui/entry/ReportDialog.kt`) is the flag that opens it. The learner's own cards have none, since a report would publish them. It is on cards in review, a word's page, a grammar word, a lesson, a text, a situation and its practice, a common mistake and each of its questions, a topic's word list, and the current question in Le or la (word or ending rule) and Conjugation.
+- `ReportButton` (in `ui/entry/ReportDialog.kt`) is the flag that opens it. The learner's own cards have none, since a report would publish them, nor do questions about them in Le or la. It is on cards in review, a word's page, a grammar word, a lesson, a text, a situation and its practice, a common mistake and each of its questions, a topic's word list, and the current question in Le or la (word or ending rule) and Conjugation.
 - Every flag hides while **Report buttons** is off (`Settings.reportButtons`, key `report_buttons`).
 
 ## Around the app

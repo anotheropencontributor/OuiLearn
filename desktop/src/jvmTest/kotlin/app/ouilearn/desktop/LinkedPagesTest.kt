@@ -70,7 +70,7 @@ class LinkedPagesTest {
         circle(1..4)
         for (page in 3 downTo 1) {
             click("Back")
-            waitFor(meaning(page))
+            waitForPage(page)
             assertEquals(page >= 3, shows(LEAVE))
         }
         click("Back")
@@ -98,7 +98,7 @@ class LinkedPagesTest {
         waitFor("une question")
         assertTrue(shows(LEAVE))
         click("Back")
-        waitFor(meaning(3))
+        waitForPage(3)
         // The word's sheet doesn't come back with the page.
         assertFalse(shows("Open the word"))
         click(LEAVE)
@@ -111,7 +111,7 @@ class LinkedPagesTest {
         val last = MOST_LINKED + 5
         // The page in front took the place of the ones before it past the limit.
         click("Back")
-        waitFor(meaning(MOST_LINKED - 1))
+        waitForPage(MOST_LINKED - 1)
         circle(MOST_LINKED..last)
         click(LEAVE)
         waitFor(LIST)
@@ -129,14 +129,14 @@ class LinkedPagesTest {
         click("compliqué")
         waitFor("complicated, intricate, convoluted")
         click("difficile")
-        waitFor(meaning(1))
+        waitForPage(1)
         click(LEAVE)
         waitFor(LIST)
         click("Back")
-        waitFor(meaning(3))
+        waitForPage(3)
         assertTrue(shows(LEAVE))
         click("Back")
-        waitFor(meaning(2))
+        waitForPage(2)
         assertFalse(shows(LEAVE))
     }
 
@@ -196,16 +196,16 @@ class LinkedPagesTest {
             command(Key.Two)
             waitUntil("Learn", timeoutMillis = 30_000) { !shows(LEAVE) }
             command(Key.Three)
-            waitFor(meaning(4))
+            waitForPage(4)
             waitFor(LEAVE)
             paneBack()
-            waitFor(meaning(3))
+            waitForPage(3)
             clickLast("facile")
             waitFor(LEAVE)
             click(LEAVE)
             waitFor(LIST)
             // The word the row began on is still beside its list.
-            waitFor(meaning(1))
+            waitForPage(1)
         }
     }
 
@@ -246,7 +246,7 @@ class LinkedPagesTest {
             circle(2..3)
             click(LEAVE)
             waitFor(GRADE)
-            waitFor(meaning(1))
+            waitForPage(1)
         }
     }
 
@@ -343,7 +343,7 @@ class LinkedPagesTest {
                 mainClock.advanceTimeByFrame()
                 press(Key.Enter)
                 mainClock.autoAdvance = true
-                waitFor(meaning(2))
+                waitForPage(2)
                 waitForIdle()
                 listOf(Key.One, Key.Two, Key.Three, Key.Four, Key.Enter, Key.Spacebar).forEach(::press)
                 waitForIdle()
@@ -370,23 +370,23 @@ class LinkedPagesTest {
         assertFalse(shows(LEAVE))
         circle(3..4)
         click(LEAVE)
-        waitFor(meaning(1))
+        waitForPage(1)
         assertTrue(shows(LIST))
         circle(2..3)
         for (page in 2 downTo 1) {
             paneBack()
-            waitFor(meaning(page))
+            waitForPage(page)
         }
         assertEquals(1, onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().size)
         // Esc and a back swipe take the pane's pages first, then the list.
         circle(2..2)
         runOnIdle { back.backCompleted() }
-        waitFor(meaning(1))
+        waitForPage(1)
         assertTrue(shows(LIST))
         // Picking the word in the list goes back to it from wherever its links led.
         circle(2..2)
         onAllNodes(hasText("difficile") and hasClickAction() and !hasSetTextAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
-        waitFor(meaning(1))
+        waitForPage(1)
         assertEquals(1, onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().size)
     }
 
@@ -428,7 +428,13 @@ class LinkedPagesTest {
         val name = if (it % 2 == 1) "difficile" else "facile"
         // Beside a list, the word's own row there has the same name.
         if (it > 1) clickLast(name) else click(name)
-        waitFor(meaning(it))
+        waitForPage(it)
+    }
+
+    /** Waits for page number [page] of [circle]. Beside the list, *difficile* has its meaning in its row there too. */
+    private fun DesktopComposeUiTest.waitForPage(page: Int) = waitUntil("page $page, ${meaning(page)}", timeoutMillis = 30_000) {
+        val shown = onAllNodes(hasText(meaning(page), substring = true)).fetchSemanticsNodes().size
+        shown >= if (page % 2 == 1 && shows(LIST)) 2 else 1
     }
 
     private fun meaning(page: Int) = if (page % 2 == 1) "choosy, fussy, picky" else "easy, simple"

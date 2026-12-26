@@ -457,7 +457,9 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) 
             Section(stringResource(title))
             rules.chunked(across).forEach { row ->
                 if (across == 1) {
-                    RuleRow(row.single(), Modifier.fillMaxWidth(), onClick = { onBrowse(row.single().ending) })
+                    // Not the list, which is a new one each time and would make every row again as more come in.
+                    val rule = row.single()
+                    RuleRow(rule, Modifier.fillMaxWidth(), onClick = { onBrowse(rule.ending) })
                     return@forEach
                 }
                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 45,
+ "version": 44,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -12168,6 +12168,9 @@
    "tags": [
     "coup de",
     "talking and lies"
+   ],
+   "uses": [
+    "phone"
    ]
   },
   {
@@ -13855,6 +13858,9 @@
    "tags": [
     "animal idioms",
     "health and sleep"
+   ],
+   "uses": [
+    "unwell"
    ]
   },
   {
@@ -14887,7 +14893,6 @@
     }
    ],
    "tags": [
-    "body idioms",
     "health and sleep"
    ]
   },
@@ -15522,6 +15527,9 @@
    ],
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "invite"
    ]
   },
   {
@@ -15883,8 +15891,8 @@
    ],
    "examples": [
     {
-     "fr": "Peu à peu, le filet s'ouvre et le lion est libre.",
-     "en": "Little by little, the net opens and the lion is free."
+     "fr": "Peu à peu, elle s'habitue à sa nouvelle ville.",
+     "en": "Little by little, she's getting used to her new city."
     }
    ],
    "tags": [
@@ -15924,8 +15932,8 @@
    ],
    "examples": [
     {
-     "fr": "Longtemps, je me suis couché de bonne heure.",
-     "en": "For a long time, I went to bed early."
+     "fr": "Demain, je me lève de bonne heure.",
+     "en": "I'm getting up early tomorrow."
     }
    ],
    "tags": [
@@ -18804,7 +18812,8 @@
     "no and only"
    ],
    "accept": [
-    "not any longer"
+    "not any longer",
+    "no more"
    ]
   },
   {
@@ -22678,6 +22687,9 @@
    "tags": [
     "animal idioms",
     "health and sleep"
+   ],
+   "uses": [
+    "unwell"
    ]
   },
   {
@@ -22838,7 +22850,8 @@
     }
    ],
    "uses": [
-    "feelings"
+    "feelings",
+    "unwell"
    ],
    "tags": [
     "food idioms",
@@ -24899,7 +24912,7 @@
      "card": "c-est-dommage"
     }
    ],
-   "notes": "With que, the subjonctif (subjunctive) follows: c'est de valeur qu'il pleuve.",
+   "notes": "With que, the subjunctive follows: c'est de valeur qu'il pleuve.",
    "region": "qc",
    "uses": [
     "sympathy"
@@ -25183,7 +25196,7 @@
     "feelings"
    ],
    "uses": [
-    "annoyance"
+    "feelings"
    ]
   },
   {
@@ -32643,6 +32656,9 @@
    ],
    "tags": [
     "health and sleep"
+   ],
+   "uses": [
+    "unwell"
    ]
   },
   {
@@ -32742,9 +32758,6 @@
     }
    ],
    "notes": "« Tomber en panne d'essence » means to run out of petrol.",
-   "uses": [
-    "difficulty"
-   ],
    "tags": [
     "daily life"
    ]
@@ -33052,6 +33065,1255 @@
     "gas cooker",
     "kitchen stove",
     "range"
+   ]
+  },
+  {
+   "id": "je-ne-sais-pas",
+   "type": "expression",
+   "level": "A1",
+   "term": "je ne sais pas",
+   "en": [
+    "I don't know"
+   ],
+   "examples": [
+    {
+     "fr": "— Il est quelle heure ? — Je ne sais pas.",
+     "en": "'What time is it?' 'I don't know.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "aucune idée",
+     "note": "Shorter and more casual.",
+     "card": "aucune-idee"
+    }
+   ],
+   "notes": "In casual speech the ne goes: « je sais pas ». It often sounds like « chais pas ».",
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "avoir-chaud",
+   "type": "expression",
+   "level": "A1",
+   "term": "avoir chaud / avoir froid",
+   "en": [
+    "to be hot / to be cold (a person)"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as froid ? Prends mon pull.",
+     "en": "Are you cold? Take my jumper."
+    },
+    {
+     "fr": "J'ai trop chaud, j'ouvre la fenêtre.",
+     "en": "I'm too hot, I'm opening the window."
+    }
+   ],
+   "notes": "French says « avoir » for how a person feels and « faire » for the weather: « il fait froid ».",
+   "tags": [
+    "health and sleep"
+   ]
+  },
+  {
+   "id": "qu-est-ce-que-ca-veut-dire",
+   "type": "expression",
+   "level": "A1",
+   "term": "qu'est-ce que ça veut dire ?",
+   "en": [
+    "what does that mean?"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne connais pas ce mot. Qu'est-ce que ça veut dire ?",
+     "en": "I don't know that word. What does it mean?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça veut dire quoi ?",
+     "register": "familier"
+    }
+   ],
+   "notes": "To ask about one word: « que veut dire ce mot ? ».",
+   "uses": [
+    "help"
+   ],
+   "tags": [
+    "greetings",
+    "talking and lies"
+   ]
+  },
+  {
+   "id": "au-secours",
+   "type": "expression",
+   "level": "A2",
+   "term": "au secours !",
+   "en": [
+    "help!"
+   ],
+   "examples": [
+    {
+     "fr": "Au secours ! Il ne sait pas nager !",
+     "en": "Help! He can't swim!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à l'aide !"
+    }
+   ],
+   "notes": "A cry for danger. When you only need a hand, ask « tu peux m'aider ? » or « vous pouvez m'aider ? ».",
+   "uses": [
+    "help"
+   ],
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "bonne-soiree",
+   "type": "expression",
+   "level": "A1",
+   "term": "bonne soirée",
+   "en": [
+    "have a good evening, have a nice evening"
+   ],
+   "examples": [
+    {
+     "fr": "Merci d'être venus, et bonne soirée !",
+     "en": "Thanks for coming, and have a good evening!"
+    }
+   ],
+   "notes": "Said when you part. When you meet someone in the evening, say « bonsoir », and at bedtime « bonne nuit ».",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "enjoy your evening"
+   ]
+  },
+  {
+   "id": "moi-aussi",
+   "type": "expression",
+   "level": "A1",
+   "term": "moi aussi / moi non plus",
+   "en": [
+    "me too / me neither"
+   ],
+   "examples": [
+    {
+     "fr": "— J'adore ce film. — Moi aussi.",
+     "en": "'I love this film.' 'Me too.'"
+    },
+    {
+     "fr": "— Je n'aime pas le café. — Moi non plus.",
+     "en": "'I don't like coffee.' 'Me neither.'"
+    }
+   ],
+   "notes": "« Moi aussi » answers a positive sentence, « moi non plus » a negative one. To say the opposite, use « moi non » (I don't) after a positive sentence and « moi si » (I do) after a negative one.",
+   "uses": [
+    "agree"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "so do I",
+    "neither do I"
+   ]
+  },
+  {
+   "id": "ca-me-va",
+   "type": "expression",
+   "level": "A2",
+   "term": "ça me va",
+   "en": [
+    "that works for me, that suits me"
+   ],
+   "examples": [
+    {
+     "fr": "— Samedi à midi ? — Ça me va.",
+     "en": "'Saturday at noon?' 'That works for me.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça me convient"
+    }
+   ],
+   "notes": "To ask: « ça te va ? » or « ça vous va ? ». Of clothes, « ça te va bien » means it looks good on you.",
+   "uses": [
+    "invite"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "that's fine by me",
+    "that's fine with me"
+   ]
+  },
+  {
+   "id": "avec-plaisir",
+   "type": "expression",
+   "level": "A2",
+   "term": "avec plaisir",
+   "en": [
+    "with pleasure, I'd love to"
+   ],
+   "examples": [
+    {
+     "fr": "— Tu viens dîner samedi ? — Avec plaisir !",
+     "en": "'Are you coming to dinner on Saturday?' 'I'd love to!'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "volontiers",
+     "card": "lx-volontiers-adv"
+    }
+   ],
+   "notes": "It says yes to an invitation or a request. It can also answer « merci », like « de rien ».",
+   "uses": [
+    "invite",
+    "thank"
+   ],
+   "tags": [
+    "greetings",
+    "reactions"
+   ],
+   "accept": [
+    "gladly",
+    "my pleasure"
+   ]
+  },
+  {
+   "id": "comme-tu-veux",
+   "type": "expression",
+   "level": "A2",
+   "term": "comme tu veux / comme vous voulez",
+   "en": [
+    "as you like, it's up to you"
+   ],
+   "examples": [
+    {
+     "fr": "— On mange ici ou dehors ? — Comme tu veux.",
+     "en": "'Shall we eat here or outside?' 'It's up to you.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "comme tu préfères"
+    }
+   ],
+   "uses": [
+    "indifference",
+    "invite"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "as you wish",
+    "whatever you like"
+   ]
+  },
+  {
+   "id": "se-faire-mal",
+   "type": "expression",
+   "level": "A2",
+   "term": "se faire mal",
+   "en": [
+    "to hurt oneself"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est tombée, mais elle ne s'est pas fait mal.",
+     "en": "She fell, but she didn't hurt herself."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "se blesser",
+     "note": "To be injured, often with a wound."
+    }
+   ],
+   "notes": "« Fait » never agrees here: « elle s'est fait mal ». With a part of the body, add « à »: « il s'est fait mal au genou ».",
+   "uses": [
+    "unwell"
+   ],
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "to get hurt",
+    "to injure oneself"
+   ]
+  },
+  {
+   "id": "ca-fait-mal",
+   "type": "expression",
+   "level": "A1",
+   "term": "ça fait mal",
+   "en": [
+    "it hurts"
+   ],
+   "examples": [
+    {
+     "fr": "Aïe, ça fait mal !",
+     "en": "Ow, that hurts!"
+    }
+   ],
+   "notes": "To say that you're the one in pain: « ça me fait mal ». To say where it hurts, use « avoir mal à »: « j'ai mal au dos ».",
+   "uses": [
+    "unwell"
+   ],
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "that hurts"
+   ]
+  },
+  {
+   "id": "je-crois-que-oui",
+   "type": "expression",
+   "level": "A2",
+   "term": "je crois que oui / je crois que non",
+   "en": [
+    "I think so / I don't think so"
+   ],
+   "examples": [
+    {
+     "fr": "— La poste est ouverte ? — Je crois que oui.",
+     "en": "'Is the post office open?' 'I think so.'"
+    },
+    {
+     "fr": "— Elle vient ce soir ? — Je crois que non.",
+     "en": "'Is she coming tonight?' 'I don't think so.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je pense que oui / je pense que non"
+    }
+   ],
+   "notes": "Keep the que before oui and non. In the same way: « j'espère que oui », « j'espère que non ».",
+   "uses": [
+    "opinion"
+   ],
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "allo",
+   "type": "expression",
+   "level": "A1",
+   "term": "allô",
+   "en": [
+    "hello (on the phone)"
+   ],
+   "examples": [
+    {
+     "fr": "Allô ? Oui, c'est moi.",
+     "en": "Hello? Yes, speaking."
+    }
+   ],
+   "notes": "Only on the phone in France. In Québec, friends also say it when they meet: « Allô, ça va ? ».",
+   "uses": [
+    "phone"
+   ],
+   "tags": [
+    "greetings",
+    "talking and lies"
+   ],
+   "accept": [
+    "hi"
+   ]
+  },
+  {
+   "id": "un-instant",
+   "type": "expression",
+   "level": "A1",
+   "term": "un instant, s'il vous plaît",
+   "en": [
+    "just a moment (please)"
+   ],
+   "examples": [
+    {
+     "fr": "Un instant, s'il vous plaît, je vérifie.",
+     "en": "Just a moment, please, I'll check."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "un moment, s'il vous plaît"
+    }
+   ],
+   "notes": "To a friend: « attends une seconde ».",
+   "uses": [
+    "phone"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "one moment (please)"
+   ]
+  },
+  {
+   "id": "ca-ne-fait-rien",
+   "type": "expression",
+   "level": "A2",
+   "term": "ça ne fait rien",
+   "en": [
+    "it doesn't matter, never mind"
+   ],
+   "examples": [
+    {
+     "fr": "— J'ai oublié ton livre, désolé. — Ça ne fait rien.",
+     "en": "'I forgot your book, sorry.' 'It doesn't matter.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ce n'est pas grave",
+     "card": "c-est-pas-grave"
+    }
+   ],
+   "notes": "In casual speech: « ça fait rien ».",
+   "uses": [
+    "reassure"
+   ],
+   "tags": [
+    "greetings",
+    "reactions"
+   ]
+  },
+  {
+   "id": "excusez-moi-de-vous-deranger",
+   "type": "expression",
+   "level": "A2",
+   "term": "excusez-moi de vous déranger / excuse-moi de te déranger",
+   "en": [
+    "sorry to bother you"
+   ],
+   "examples": [
+    {
+     "fr": "Excusez-moi de vous déranger, vous avez l'heure ?",
+     "en": "Sorry to bother you, do you have the time?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "désolé(e) de vous déranger"
+    }
+   ],
+   "uses": [
+    "politeness",
+    "help",
+    "phone"
+   ],
+   "tags": [
+    "greetings"
+   ]
+  },
+  {
+   "id": "de-la-part-de-qui",
+   "type": "expression",
+   "level": "A2",
+   "term": "c'est de la part de qui ?",
+   "en": [
+    "who's calling (please)?"
+   ],
+   "examples": [
+    {
+     "fr": "— Je voudrais parler à Mme Roy. — C'est de la part de qui ?",
+     "en": "'I'd like to speak to Mrs Roy.' 'Who's calling, please?'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "qui est à l'appareil ?"
+    }
+   ],
+   "notes": "Said on the phone, before a call is passed on. Just give your name.",
+   "uses": [
+    "phone"
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "who's speaking (please)?"
+   ]
+  },
+  {
+   "id": "ne-quittez-pas",
+   "type": "expression",
+   "level": "A2",
+   "term": "ne quittez pas",
+   "en": [
+    "hold the line (please)"
+   ],
+   "examples": [
+    {
+     "fr": "Ne quittez pas, je vais voir si elle est là.",
+     "en": "Hold the line, please, I'll see if she's in."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "restez en ligne"
+    }
+   ],
+   "notes": "Said on the phone. To someone you call tu: « ne quitte pas ».",
+   "uses": [
+    "phone"
+   ],
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "please hold",
+    "hold on (please)"
+   ]
+  },
+  {
+   "id": "se-tromper-de-numero",
+   "type": "expression",
+   "level": "A2",
+   "term": "se tromper de numéro",
+   "en": [
+    "to have the wrong number, to dial the wrong number"
+   ],
+   "examples": [
+    {
+     "fr": "Vous vous êtes trompé de numéro, il n'y a pas de Julie ici.",
+     "en": "You've got the wrong number, there's no Julie here."
+    }
+   ],
+   "notes": "« Se tromper de » goes with other nouns too, without an article: « se tromper de porte », « se tromper de jour ».",
+   "uses": [
+    "phone"
+   ],
+   "tags": [
+    "talking and lies"
+   ]
+  },
+  {
+   "id": "bon-retablissement",
+   "type": "expression",
+   "level": "A2",
+   "term": "bon rétablissement !",
+   "en": [
+    "get well soon!"
+   ],
+   "examples": [
+    {
+     "fr": "Repose-toi bien. Bon rétablissement !",
+     "en": "Get plenty of rest. Get well soon!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "remets-toi vite !"
+    }
+   ],
+   "notes": "In a card or a letter, also « prompt rétablissement ».",
+   "uses": [
+    "unwell",
+    "encourage"
+   ],
+   "tags": [
+    "greetings",
+    "health and sleep"
+   ]
+  },
+  {
+   "id": "toutes-mes-condoleances",
+   "type": "expression",
+   "level": "A2",
+   "term": "toutes mes condoléances",
+   "en": [
+    "my condolences, my deepest sympathy"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai appris la nouvelle pour ton père. Toutes mes condoléances.",
+     "en": "I heard the news about your father. My deepest sympathy."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mes sincères condoléances"
+    }
+   ],
+   "notes": "Only after a death. For other bad news, say « je suis désolé pour toi ».",
+   "uses": [
+    "sympathy"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "I'm sorry for your loss"
+   ]
+  },
+  {
+   "id": "bon-week-end",
+   "type": "expression",
+   "level": "A1",
+   "term": "bon week-end",
+   "en": [
+    "have a good weekend"
+   ],
+   "examples": [
+    {
+     "fr": "Bon week-end, à lundi !",
+     "en": "Have a good weekend, see you on Monday!",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "bonne fin de semaine",
+     "region": "qc",
+     "card": "bonne-fin-de-semaine"
+    }
+   ],
+   "notes": "Also heard in Québec, where « bonne fin de semaine » is the usual wish.",
+   "region": "fr",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "enjoy your weekend"
+   ]
+  },
+  {
+   "id": "bonne-fin-de-semaine",
+   "type": "expression",
+   "level": "A1",
+   "term": "bonne fin de semaine",
+   "en": [
+    "have a good weekend"
+   ],
+   "examples": [
+    {
+     "fr": "Bonne fin de semaine, à lundi !",
+     "en": "Have a good weekend, see you on Monday!",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "bon week-end",
+     "region": "fr",
+     "card": "bon-week-end"
+    }
+   ],
+   "notes": "In France, « bonne fin de semaine » is said around Thursday. It wishes someone a good end to the week, not a good weekend.",
+   "region": "qc",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "enjoy your weekend"
+   ]
+  },
+  {
+   "id": "fais-comme-chez-toi",
+   "type": "expression",
+   "level": "A2",
+   "term": "fais comme chez toi / faites comme chez vous",
+   "en": [
+    "make yourself at home"
+   ],
+   "examples": [
+    {
+     "fr": "Entre, pose ton manteau, fais comme chez toi !",
+     "en": "Come in, put your coat down, make yourself at home!"
+    }
+   ],
+   "uses": [
+    "welcome"
+   ],
+   "tags": [
+    "greetings"
+   ]
+  },
+  {
+   "id": "je-vois-ce-que-tu-veux-dire",
+   "type": "expression",
+   "level": "B1",
+   "term": "je vois ce que tu veux dire / je vois ce que vous voulez dire",
+   "en": [
+    "I see what you mean"
+   ],
+   "examples": [
+    {
+     "fr": "Je vois ce que tu veux dire, mais ça coûterait trop cher.",
+     "en": "I see what you mean, but it would cost too much."
+    }
+   ],
+   "notes": "With mais after it, a kind way to start disagreeing.",
+   "uses": [
+    "concede"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "I know what you mean"
+   ]
+  },
+  {
+   "id": "je-n-en-suis-pas-si-sur",
+   "type": "expression",
+   "level": "B1",
+   "term": "je n'en suis pas si sûr(e)",
+   "en": [
+    "I'm not so sure about that"
+   ],
+   "examples": [
+    {
+     "fr": "— Il va accepter. — Je n'en suis pas si sûre.",
+     "en": "'He'll say yes.' 'I'm not so sure about that.'"
+    }
+   ],
+   "notes": "Gentler than « je ne suis pas d'accord ».",
+   "uses": [
+    "disagree"
+   ],
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "ca-se-discute",
+   "type": "expression",
+   "level": "B1",
+   "term": "ça se discute",
+   "en": [
+    "that's debatable, that's open to question"
+   ],
+   "examples": [
+    {
+     "fr": "— C'est le meilleur restaurant du quartier. — Ça se discute.",
+     "en": "'It's the best restaurant around here.' 'That's debatable.'"
+    }
+   ],
+   "uses": [
+    "disagree"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "that's arguable"
+   ]
+  },
+  {
+   "id": "aucune-idee",
+   "type": "expression",
+   "level": "A2",
+   "term": "aucune idée",
+   "en": [
+    "no idea"
+   ],
+   "examples": [
+    {
+     "fr": "— Elle arrive à quelle heure ? — Aucune idée.",
+     "en": "'What time does she get here?' 'No idea.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je ne sais pas",
+     "card": "je-ne-sais-pas"
+    }
+   ],
+   "notes": "Short for « je n'en ai aucune idée ».",
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "I have no idea"
+   ]
+  },
+  {
+   "id": "vas-y",
+   "type": "expression",
+   "level": "A2",
+   "term": "vas-y / allez-y",
+   "en": [
+    "go ahead, go on"
+   ],
+   "examples": [
+    {
+     "fr": "Vas-y, je t'écoute.",
+     "en": "Go ahead, I'm listening."
+    }
+   ],
+   "notes": "It also cheers someone on: « vas-y, tu peux le faire ! ». The impératif of aller is « va », which takes an s only before y.",
+   "uses": [
+    "encourage"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "go for it"
+   ]
+  },
+  {
+   "id": "ce-sera-pour-une-autre-fois",
+   "type": "expression",
+   "level": "A2",
+   "term": "ce sera pour une autre fois",
+   "en": [
+    "another time, maybe some other time"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne peux pas ce soir. Ce sera pour une autre fois !",
+     "en": "I can't tonight. It'll have to be another time!"
+    }
+   ],
+   "notes": "A friendly way to turn down an invitation.",
+   "uses": [
+    "invite"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "some other time"
+   ]
+  },
+  {
+   "id": "ca-tombe-bien",
+   "type": "expression",
+   "level": "B1",
+   "term": "ça tombe bien",
+   "en": [
+    "that's good timing, that's handy"
+   ],
+   "examples": [
+    {
+     "fr": "Tu es là ? Ça tombe bien, j'ai besoin de toi.",
+     "en": "You're here? That's good timing, I need you."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "ça tombe mal"
+    }
+   ],
+   "uses": [
+    "good-news",
+    "invite"
+   ],
+   "tags": [
+    "reactions",
+    "time phrases"
+   ],
+   "accept": [
+    "good timing",
+    "perfect timing"
+   ]
+  },
+  {
+   "id": "bien-se-passer",
+   "type": "expression",
+   "level": "A2",
+   "term": "bien se passer",
+   "en": [
+    "to go well"
+   ],
+   "examples": [
+    {
+     "fr": "Ne t'inquiète pas, tout va bien se passer.",
+     "en": "Don't worry, it'll all go well."
+    },
+    {
+     "fr": "Alors, ton entretien s'est bien passé ?",
+     "en": "So, did your interview go well?"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "mal se passer"
+    }
+   ],
+   "notes": "Bien comes after a verb in a simple tense: « ça se passe bien ». To ask how something went: « comment ça s'est passé ? ».",
+   "tags": [
+    "effort and trouble"
+   ]
+  },
+  {
+   "id": "pas-grand-chose",
+   "type": "expression",
+   "level": "A2",
+   "term": "pas grand-chose",
+   "en": [
+    "not much"
+   ],
+   "examples": [
+    {
+     "fr": "— Tu as fait quoi hier soir ? — Pas grand-chose.",
+     "en": "'What did you do last night?' 'Not much.'"
+    }
+   ],
+   "notes": "In a full sentence it goes with ne: « je n'ai pas fait grand-chose ».",
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "nothing much"
+   ]
+  },
+  {
+   "id": "faire-connaissance",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire connaissance (avec qqn)",
+   "en": [
+    "to meet (someone), to get to know (someone)"
+   ],
+   "examples": [
+    {
+     "fr": "On a fait connaissance à une fête.",
+     "en": "We met at a party."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire la connaissance (de qqn)"
+    }
+   ],
+   "notes": "For a first meeting. To meet a friend you already know, say « retrouver ».",
+   "tags": [
+    "love and quarrels",
+    "daily life"
+   ]
+  },
+  {
+   "id": "tiens-tenez",
+   "type": "expression",
+   "level": "A2",
+   "term": "tiens / tenez",
+   "en": [
+    "here you are, here",
+    "look!, fancy that!"
+   ],
+   "examples": [
+    {
+     "fr": "Tiens, c'est pour toi.",
+     "en": "Here, this is for you."
+    },
+    {
+     "fr": "Tiens, il neige !",
+     "en": "Look, it's snowing!"
+    }
+   ],
+   "notes": "From tenir (to hold): you say it as you hand something over. « Tiens » also shows mild surprise, even to someone you call vous.",
+   "uses": [
+    "surprise"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "here you go",
+    "oh look"
+   ]
+  },
+  {
+   "id": "oh-la-la",
+   "type": "expression",
+   "level": "A1",
+   "term": "oh là là !",
+   "en": [
+    "oh dear!, goodness!, wow!"
+   ],
+   "examples": [
+    {
+     "fr": "Oh là là, il est déjà midi !",
+     "en": "Goodness, it's noon already!"
+    }
+   ],
+   "notes": "For worry, surprise, or admiration. It has none of the teasing tone of 'ooh la la' in English.",
+   "uses": [
+    "surprise"
+   ],
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "sur-place",
+   "type": "expression",
+   "level": "A2",
+   "term": "sur place",
+   "en": [
+    "to eat in",
+    "on the spot, at the scene"
+   ],
+   "examples": [
+    {
+     "fr": "C'est pour manger sur place.",
+     "en": "It's to eat in."
+    },
+    {
+     "fr": "Les pompiers sont arrivés sur place en dix minutes.",
+     "en": "The firefighters were at the scene within ten minutes."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à emporter",
+     "card": "tp-a-emporter"
+    }
+   ],
+   "notes": "In France, a café asks « sur place ou à emporter ? ». In Québec, the question is « pour ici ou pour emporter ? ».",
+   "uses": [
+    "order"
+   ],
+   "tags": [
+    "food idioms",
+    "daily life"
+   ],
+   "accept": [
+    "for here",
+    "on site",
+    "on the scene"
+   ]
+  },
+  {
+   "id": "passer-le-bonjour",
+   "type": "expression",
+   "level": "B1",
+   "term": "passer le bonjour (à qqn)",
+   "en": [
+    "to say hello to someone (for somebody)"
+   ],
+   "examples": [
+    {
+     "fr": "Passe le bonjour à tes parents !",
+     "en": "Say hello to your parents for me!"
+    }
+   ],
+   "notes": "Also « dis-leur bonjour de ma part ».",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "to say hi to someone (for somebody)"
+   ]
+  },
+  {
+   "id": "se-mettre-d-accord",
+   "type": "expression",
+   "level": "B1",
+   "term": "se mettre d'accord (sur qqch)",
+   "en": [
+    "to agree (on something), to reach an agreement"
+   ],
+   "examples": [
+    {
+     "fr": "On s'est mis d'accord sur la date.",
+     "en": "We agreed on the date."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tomber d'accord (sur qqch)"
+    },
+    {
+     "term": "s'entendre (sur qqch)"
+    }
+   ],
+   "notes": "« Être d'accord » is to think the same. « Se mettre d'accord » is to get there after talking.",
+   "tags": [
+    "talking and lies"
+   ]
+  },
+  {
+   "id": "laisser-tranquille",
+   "type": "expression",
+   "level": "A2",
+   "term": "laisser (qqn) tranquille",
+   "en": [
+    "to leave (someone) alone"
+   ],
+   "examples": [
+    {
+     "fr": "Laisse-moi tranquille, je travaille !",
+     "en": "Leave me alone, I'm working!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ficher la paix (à qqn)",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ],
+   "tags": [
+    "love and quarrels"
+   ],
+   "accept": [
+    "to leave (someone) in peace"
+   ]
+  },
+  {
+   "id": "avoir-les-moyens",
+   "type": "expression",
+   "level": "B1",
+   "term": "avoir les moyens (de + infinitif)",
+   "en": [
+    "to be able to afford (to do something)"
+   ],
+   "examples": [
+    {
+     "fr": "On n'a pas les moyens de partir cet été.",
+     "en": "We can't afford to go away this summer."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pouvoir se permettre (qqch)"
+    }
+   ],
+   "notes": "On its own, « avoir les moyens » is to be well off: « ils ont les moyens ».",
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "to afford (something)"
+   ]
+  },
+  {
+   "id": "prendre-au-serieux",
+   "type": "expression",
+   "level": "B1",
+   "term": "prendre (qqn / qqch) au sérieux",
+   "en": [
+    "to take (someone, something) seriously"
+   ],
+   "examples": [
+    {
+     "fr": "Personne ne prend ses menaces au sérieux.",
+     "en": "No one takes his threats seriously."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "prendre (qqch) à la légère"
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "c-est-beau",
+   "type": "expression",
+   "level": "B1",
+   "term": "c'est beau",
+   "en": [
+    "it's OK, that's fine",
+    "all set"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "— Tu veux que je t'aide ? — Non, c'est beau, j'ai fini.",
+     "en": "'Do you want me to help?' 'No, it's OK, I'm done.'",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'est correct",
+     "register": "familier",
+     "region": "qc",
+     "card": "c-est-correct"
+    },
+    {
+     "term": "c'est bon",
+     "register": "familier"
+    }
+   ],
+   "notes": "Elsewhere, « c'est beau » only means 'it's beautiful', and it can mean that in Québec too.",
+   "region": "qc",
+   "uses": [
+    "reassure"
+   ],
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "etre-dans-le-champ",
+   "type": "expression",
+   "level": "B2",
+   "term": "être dans le champ",
+   "en": [
+    "to be completely wrong, to be way off"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Si tu penses qu'il va s'excuser, tu es dans le champ.",
+     "en": "If you think he's going to apologise, you're way off.",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être dans les patates",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "être à côté de la plaque",
+     "register": "familier",
+     "card": "a-cote-de-la-plaque"
+    }
+   ],
+   "region": "qc",
+   "uses": [
+    "disagree"
+   ],
+   "tags": [
+    "talking and lies",
+    "effort and trouble"
    ]
   }
  ]

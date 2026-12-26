@@ -287,13 +287,13 @@
    "level": "B1"
   },
   {
-   "id": "lx-expres-adv",
-   "term": "exprès",
+   "id": "lx-moineau-noun",
+   "term": "moineau",
    "level": "B1"
   },
   {
-   "id": "lx-largeur-noun",
-   "term": "largeur",
+   "id": "lx-bijoutier-noun",
+   "term": "bijoutier",
    "level": "B1"
   },
   {
@@ -307,8 +307,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-braquer-verb",
-   "term": "braquer",
+   "id": "lx-menotte-noun",
+   "term": "menotte",
    "level": "B2"
   },
   {
@@ -317,8 +317,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-pelle-noun",
-   "term": "pelle",
+   "id": "lx-redonner-verb",
+   "term": "redonner",
    "level": "B2"
   },
   {
@@ -337,8 +337,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-morsure-noun",
-   "term": "morsure",
+   "id": "lx-fouetter-verb",
+   "term": "fouetter",
    "level": "B2"
   },
   {
@@ -427,18 +427,18 @@
    "level": "C1"
   },
   {
-   "id": "lx-piratage-noun",
-   "term": "piratage",
+   "id": "lx-assignation-noun",
+   "term": "assignation",
    "level": "C1"
   },
   {
-   "id": "lx-oeuvrer-verb",
-   "term": "œuvrer",
+   "id": "lx-harceleur-noun",
+   "term": "harceleur",
    "level": "C1"
   },
   {
-   "id": "lx-affichage-noun",
-   "term": "affichage",
+   "id": "lx-delier-verb",
+   "term": "délier",
    "level": "C1"
   },
   {
@@ -447,8 +447,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-limace-noun",
-   "term": "limace",
+   "id": "lx-loulou-noun",
+   "term": "loulou",
    "level": "C1"
   },
   {
@@ -492,8 +492,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-meconnaissable-adj",
-   "term": "méconnaissable",
+   "id": "lx-vieillissement-noun",
+   "term": "vieillissement",
    "level": "C1"
   },
   {
@@ -532,58 +532,58 @@
    "level": "C2"
   },
   {
-   "id": "lx-roturier-noun",
-   "term": "roturier",
+   "id": "lx-demarreur-noun",
+   "term": "démarreur",
    "level": "C2"
   },
   {
-   "id": "lx-guilleret-adj",
-   "term": "guilleret",
+   "id": "lx-novateur-adj",
+   "term": "novateur",
    "level": "C2"
   },
   {
-   "id": "lx-desolant-adj",
-   "term": "désolant",
+   "id": "lx-mesquinerie-noun",
+   "term": "mesquinerie",
    "level": "C2"
   },
   {
-   "id": "lx-tarin-noun",
-   "term": "tarin",
+   "id": "lx-aiguillage-noun",
+   "term": "aiguillage",
    "level": "C2"
   },
   {
-   "id": "lx-glissiere-noun",
-   "term": "glissière",
+   "id": "lx-ricin-noun",
+   "term": "ricin",
    "level": "C2"
   },
   {
-   "id": "lx-mousqueton-noun",
-   "term": "mousqueton",
+   "id": "lx-recoupement-noun",
+   "term": "recoupement",
    "level": "C2"
   },
   {
-   "id": "lx-musque-adj",
-   "term": "musqué",
+   "id": "lx-narquois-adj",
+   "term": "narquois",
    "level": "C2"
   },
   {
-   "id": "lx-pestilence-noun",
-   "term": "pestilence",
+   "id": "lx-rapatriement-noun",
+   "term": "rapatriement",
    "level": "C2"
   },
   {
-   "id": "lx-transi-adj",
-   "term": "transi",
+   "id": "lx-abasourdi-adj",
+   "term": "abasourdi",
    "level": "C2"
   },
   {
-   "id": "lx-envoutement-noun",
-   "term": "envoûtement",
+   "id": "lx-fieffe-adj",
+   "term": "fieffé",
    "level": "C2"
   },
   {
-   "id": "lx-hochement-noun",
-   "term": "hochement",
+   "id": "lx-lechage-noun",
+   "term": "léchage",
    "level": "C2"
   },
   {
@@ -592,8 +592,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-debouche-noun",
-   "term": "débouché",
+   "id": "lx-decrochage-noun",
+   "term": "décrochage",
    "level": "C2"
   },
   {

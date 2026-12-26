@@ -346,6 +346,134 @@
    "unlisted": true
   },
   {
+   "id": "ls-a1-silent-letters-comment-ca-se-prononce",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Comment ça se prononce ?",
+   "en": [
+    "How is it pronounced?"
+   ],
+   "synonyms": [
+    {
+     "term": "Ça se prononce comment ?"
+    },
+    {
+     "term": "Comment est-ce que ça se prononce ?"
+    },
+    {
+     "term": "Comment cela se prononce-t-il ?"
+    },
+    {
+     "term": "Comment on prononce ça ?"
+    },
+    {
+     "term": "Comment est-ce qu'on prononce ça ?"
+    },
+    {
+     "term": "On prononce ça comment ?"
+    },
+    {
+     "term": "Comment prononce-t-on ça ?"
+    },
+    {
+     "term": "Cela se prononce comment ?"
+    },
+    {
+     "term": "Comment est-ce que cela se prononce ?"
+    },
+    {
+     "term": "Comment on le prononce ?"
+    }
+   ],
+   "notes": "Ask this when you can read a word but don't know how to say it.",
+   "tags": [
+    "a1-silent-letters"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-silent-letters-ca-s-ecrit-avec-un-t",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Ça s'écrit avec un t à la fin.",
+   "en": [
+    "It's spelled with a t at the end."
+   ],
+   "tags": [
+    "a1-silent-letters"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-silent-letters-on-ne-dit-pas-le-t",
+   "type": "sentence",
+   "level": "A1",
+   "term": "On ne dit pas le t.",
+   "en": [
+    "You don't say the t."
+   ],
+   "notes": "« On » is 'you' or 'people' in general.",
+   "tags": [
+    "a1-silent-letters"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-silent-letters-excusez-moi-vous-etes-marc",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Excusez-moi, vous êtes Marc ?",
+   "en": [
+    "Excuse me, are you Marc?"
+   ],
+   "synonyms": [
+    {
+     "term": "Excuse-moi, tu es Marc ?"
+    }
+   ],
+   "notes": "The z of « excusez » is silent. The s of « vous » sounds like a z, because « êtes » starts with a vowel.",
+   "tags": [
+    "a1-silent-letters"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-silent-letters-il-est-etudiant-et-elle-est",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Il est étudiant, et elle est étudiante.",
+   "en": [
+    "He's a student, and she's a student."
+   ],
+   "synonyms": [
+    {
+     "term": "Il est étudiant, elle est étudiante."
+    },
+    {
+     "term": "C'est un étudiant, et c'est une étudiante."
+    }
+   ],
+   "notes": "In « étudiant » the last t is silent. In « étudiante » you hear it.",
+   "tags": [
+    "a1-silent-letters"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-silent-letters-je-suis-avec-deux-amis",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je suis avec deux amis.",
+   "en": [
+    "I'm with two friends."
+   ],
+   "notes": "The x of « deux » is usually silent. Before a vowel you hear it as a z.",
+   "tags": [
+    "a1-silent-letters"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-a1-articles-je-voudrais-un-cafe-et-une",
    "type": "sentence",
    "level": "A1",
@@ -366,7 +494,7 @@
    "en": [
     "I like cheese, but I don't like meat."
    ],
-   "notes": "With aimer, adorer, détester and préférer, use le, la or les: you mean the thing in general.",
+   "notes": "With aimer, adorer, détester, and préférer, use le, la, or les: you mean the thing in general.",
    "tags": [
     "a1-articles"
    ],
@@ -425,7 +553,7 @@
    "en": [
     "I don't eat meat."
    ],
-   "notes": "After a negative, un, une, du, de la and des become de (d' before a vowel). After être they stay: « ce n'est pas du sucre ».",
+   "notes": "After a negative, un, une, du, de la, de l', and des become de (d' before a vowel or a silent h). After être they stay: « ce n'est pas du sucre ».",
    "tags": [
     "a1-articles"
    ],
@@ -1183,6 +1311,100 @@
    "unlisted": true
   },
   {
+   "id": "ls-a1-nasal-vowels-un-bon-vin-blanc-s-il",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Un bon vin blanc, s'il vous plaît.",
+   "en": [
+    "A good white wine, please."
+   ],
+   "notes": "Four nasal vowels in a row, one in each of the first four words.",
+   "tags": [
+    "a1-nasal-vowels"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-nasal-vowels-mon-oncle-a-cinquante-ans",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Mon oncle a cinquante ans.",
+   "en": [
+    "My uncle is fifty."
+   ],
+   "synonyms": [
+    {
+     "term": "Mon oncle a 50 ans."
+    }
+   ],
+   "notes": "« Mon » and « oncle » have the same vowel, and you hear an n between them.",
+   "tags": [
+    "a1-nasal-vowels"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-nasal-vowels-mes-enfants-ont-faim",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Mes enfants ont faim.",
+   "en": [
+    "My children are hungry."
+   ],
+   "notes": "French says 'have hunger': « avoir faim ».",
+   "tags": [
+    "a1-nasal-vowels"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-nasal-vowels-ca-prend-combien-de-temps",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Ça prend combien de temps ?",
+   "en": [
+    "How long does it take?"
+   ],
+   "notes": "« Temps » ends in the nasal vowel. The m, p, and s are silent.",
+   "tags": [
+    "a1-nasal-vowels"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-nasal-vowels-c-est-une-bonne-question",
+   "type": "sentence",
+   "level": "A1",
+   "term": "C'est une bonne question.",
+   "en": [
+    "That's a good question."
+   ],
+   "notes": "« Bonne » isn't nasal: you say the n. « Question » ends in the vowel of « bon ».",
+   "tags": [
+    "a1-nasal-vowels"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-nasal-vowels-vous-avez-une-minute",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Vous avez une minute ?",
+   "en": [
+    "Do you have a minute?"
+   ],
+   "synonyms": [
+    {
+     "term": "Tu as une minute ?"
+    }
+   ],
+   "notes": "« Vous » has the vowel of « douze ». « Une » and the end of « minute » have the vowel of « tu ».",
+   "tags": [
+    "a1-nasal-vowels"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-a1-time-quelle-heure-est-il",
    "type": "sentence",
    "level": "A1",
@@ -1468,6 +1690,128 @@
    ],
    "tags": [
     "a1-days"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-plurals-j-ai-deux-chats-et-un",
+   "type": "sentence",
+   "level": "A1",
+   "term": "J'ai deux chats et un chien.",
+   "en": [
+    "I have two cats and a dog."
+   ],
+   "tags": [
+    "a1-plurals"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-plurals-tu-aimes-les-animaux",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Tu aimes les animaux ?",
+   "en": [
+    "Do you like animals?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous aimez les animaux ?"
+    },
+    {
+     "term": "Est-ce que tu aimes les animaux ?"
+    },
+    {
+     "term": "Est-ce que vous aimez les animaux ?"
+    },
+    {
+     "term": "Aimes-tu les animaux ?"
+    },
+    {
+     "term": "Aimez-vous les animaux ?"
+    },
+    {
+     "term": "Tu aimes bien les animaux ?"
+    },
+    {
+     "term": "Vous aimez bien les animaux ?"
+    }
+   ],
+   "notes": "« Un animal, des animaux ». For things in general, French keeps « les ».",
+   "tags": [
+    "a1-plurals"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-plurals-mes-voisins-parlent-italien",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Mes voisins parlent italien.",
+   "en": [
+    "My neighbours speak Italian."
+   ],
+   "notes": "« Parle » and « parlent » sound the same. « Mes » tells you there are several neighbours.",
+   "tags": [
+    "a1-plurals"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-plurals-elle-a-les-cheveux-longs",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Elle a les cheveux longs.",
+   "en": [
+    "She has long hair."
+   ],
+   "notes": "Hair is plural in French. « Un cheveu » is a single hair.",
+   "tags": [
+    "a1-plurals"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-plurals-il-y-a-trois-gateaux-sur",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Il y a trois gâteaux sur la table.",
+   "en": [
+    "There are three cakes on the table."
+   ],
+   "tags": [
+    "a1-plurals"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-plurals-je-voudrais-six-ufs-s-il",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je voudrais six œufs, s'il vous plaît.",
+   "en": [
+    "I'd like six eggs, please."
+   ],
+   "synonyms": [
+    {
+     "term": "Je voudrais six œufs, s'il te plaît."
+    },
+    {
+     "term": "J'aimerais six œufs, s'il vous plaît."
+    },
+    {
+     "term": "J'aimerais six œufs, s'il te plaît."
+    },
+    {
+     "term": "Je voudrais 6 œufs, s'il vous plaît."
+    },
+    {
+     "term": "Six œufs, s'il vous plaît."
+    }
+   ],
+   "notes": "You say the f in « un œuf », but not in « des œufs ».",
+   "tags": [
+    "a1-plurals"
    ],
    "unlisted": true
   },
@@ -2272,7 +2616,7 @@
      "term": "Je vous présente mon amie Julie."
     }
    ],
-   "notes": "« Mon » before a vowel, even for a woman.",
+   "notes": "« Mon » before a vowel or a silent h, even for a woman.",
    "tags": [
     "a2-possessives"
    ],
@@ -2709,6 +3053,7 @@
    "en": [
     "I can't make it tonight."
    ],
+   "register": "familier",
    "notes": "Casual, without « ne ». Written carefully: je ne peux pas.",
    "tags": [
     "a1-messages"
@@ -2728,6 +3073,7 @@
      "term": "Qu'est-ce que vous avez fait ce week-end ?"
     }
    ],
+   "notes": "In Québec: la fin de semaine.",
    "tags": [
     "a2-weekend"
    ],
@@ -2997,6 +3343,7 @@
      "term": "Vous vous levez tôt le week-end ?"
     }
    ],
+   "notes": "In Québec: la fin de semaine.",
    "tags": [
     "a2-routine"
    ],
@@ -3116,6 +3463,180 @@
    ],
    "tags": [
     "a2-restaurant"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-liaison-ils-ont-un-petit-appartement",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Ils ont un petit appartement.",
+   "en": [
+    "They have a small flat."
+   ],
+   "synonyms": [
+    {
+     "term": "Elles ont un petit appartement."
+    },
+    {
+     "term": "Ils ont un petit appart."
+    },
+    {
+     "term": "Elles ont un petit appart."
+    }
+   ],
+   "notes": "Two links: a z in « ils ont », and a t in « petit appartement ».",
+   "tags": [
+    "a2-liaison"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-liaison-on-a-achete-un-ordinateur-en",
+   "type": "sentence",
+   "level": "A2",
+   "term": "On a acheté un ordinateur en avril.",
+   "en": [
+    "We bought a computer in April."
+   ],
+   "notes": "You hear an n in « on a », « un ordinateur », and « en avril ».",
+   "tags": [
+    "a2-liaison"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-liaison-elles-habitent-chez-une-amie",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Elles habitent chez une amie.",
+   "en": [
+    "They live at a friend's."
+   ],
+   "notes": "Without the z you would hear one woman: « elle habite ».",
+   "tags": [
+    "a2-liaison"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-liaison-c-est-un-tres-bon-hotel",
+   "type": "sentence",
+   "level": "A2",
+   "term": "C'est un très bon hôtel.",
+   "en": [
+    "It's a very good hotel."
+   ],
+   "synonyms": [
+    {
+     "term": "Cet hôtel est très bon."
+    },
+    {
+     "term": "C'est un hôtel très bien."
+    }
+   ],
+   "notes": "Before a silent h, « bon » sounds like « bonne ».",
+   "tags": [
+    "a2-liaison"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-liaison-vous-etes-arrives-a-quelle-heure",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Vous êtes arrivés à quelle heure ?",
+   "en": [
+    "What time did you arrive?"
+   ],
+   "synonyms": [
+    {
+     "term": "Tu es arrivé à quelle heure ?"
+    },
+    {
+     "term": "Vous êtes arrivées à quelle heure ?"
+    },
+    {
+     "term": "Vous êtes arrivé à quelle heure ?"
+    },
+    {
+     "term": "Vous êtes arrivée à quelle heure ?"
+    },
+    {
+     "term": "Tu es arrivée à quelle heure ?"
+    },
+    {
+     "term": "À quelle heure est-ce que vous êtes arrivés ?"
+    },
+    {
+     "term": "À quelle heure êtes-vous arrivés ?"
+    },
+    {
+     "term": "À quelle heure vous êtes arrivés ?"
+    },
+    {
+     "term": "À quelle heure est-ce que vous êtes arrivées ?"
+    },
+    {
+     "term": "À quelle heure êtes-vous arrivées ?"
+    },
+    {
+     "term": "À quelle heure vous êtes arrivées ?"
+    },
+    {
+     "term": "À quelle heure est-ce que vous êtes arrivé ?"
+    },
+    {
+     "term": "À quelle heure êtes-vous arrivé ?"
+    },
+    {
+     "term": "À quelle heure vous êtes arrivé ?"
+    },
+    {
+     "term": "À quelle heure est-ce que vous êtes arrivée ?"
+    },
+    {
+     "term": "À quelle heure êtes-vous arrivée ?"
+    },
+    {
+     "term": "À quelle heure vous êtes arrivée ?"
+    },
+    {
+     "term": "À quelle heure est-ce que tu es arrivé ?"
+    },
+    {
+     "term": "À quelle heure es-tu arrivé ?"
+    },
+    {
+     "term": "À quelle heure tu es arrivé ?"
+    },
+    {
+     "term": "À quelle heure est-ce que tu es arrivée ?"
+    },
+    {
+     "term": "À quelle heure es-tu arrivée ?"
+    },
+    {
+     "term": "À quelle heure tu es arrivée ?"
+    }
+   ],
+   "notes": "« Vous êtes » always links. « Êtes arrivés » can be said with a z or without.",
+   "tags": [
+    "a2-liaison"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-liaison-un-cafe-et-un-the-s",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Un café et un thé, s'il vous plaît.",
+   "en": [
+    "A coffee and a tea, please."
+   ],
+   "notes": "The t of « et » is never said.",
+   "tags": [
+    "a2-liaison"
    ],
    "unlisted": true
   },
@@ -3341,6 +3862,100 @@
    "unlisted": true
   },
   {
+   "id": "ls-a2-savoir-connaitre-tu-sais-conduire",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Tu sais conduire ?",
+   "en": [
+    "Can you drive?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous savez conduire ?"
+    }
+   ],
+   "notes": "For a skill you've learned, French says savoir where English says 'can'.",
+   "tags": [
+    "a2-savoir-connaitre"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-savoir-connaitre-je-connais-bien-ce-quartier",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Je connais bien ce quartier.",
+   "en": [
+    "I know this neighbourhood well."
+   ],
+   "tags": [
+    "a2-savoir-connaitre"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-savoir-connaitre-je-sais-que-tu-as-raison",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Je sais que tu as raison.",
+   "en": [
+    "I know you're right."
+   ],
+   "synonyms": [
+    {
+     "term": "Je sais que vous avez raison."
+    }
+   ],
+   "tags": [
+    "a2-savoir-connaitre"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-savoir-connaitre-vous-savez-si-le-magasin-est",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Vous savez si le magasin est ouvert ?",
+   "en": [
+    "Do you know if the shop is open?"
+   ],
+   "synonyms": [
+    {
+     "term": "Tu sais si le magasin est ouvert ?"
+    }
+   ],
+   "tags": [
+    "a2-savoir-connaitre"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-savoir-connaitre-on-se-connait-depuis-l-ecole",
+   "type": "sentence",
+   "level": "A2",
+   "term": "On se connaît depuis l'école.",
+   "en": [
+    "We've known each other since school."
+   ],
+   "tags": [
+    "a2-savoir-connaitre"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-savoir-connaitre-je-ne-sais-pas-encore",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Je ne sais pas encore.",
+   "en": [
+    "I don't know yet."
+   ],
+   "tags": [
+    "a2-savoir-connaitre"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-a2-phone-allo-bonjour-c-est-sophie",
    "type": "sentence",
    "level": "A2",
@@ -3506,7 +4121,7 @@
    "en": [
     "I've only got an hour."
    ],
-   "notes": "« Ne… que » isn't really a negative: it means only.",
+   "notes": "« Ne… que » isn't really a negative: it means only. So des doesn't become de: « je ne mange que des légumes ».",
    "tags": [
     "a2-negation"
    ],
@@ -3625,6 +4240,121 @@
    ],
    "tags": [
     "a2-times-dates"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-tout-je-prends-le-metro-tous-les",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Je prends le métro tous les jours.",
+   "en": [
+    "I take the metro every day."
+   ],
+   "tags": [
+    "a2-tout"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-tout-il-a-plu-toute-la-journee",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Il a plu toute la journée.",
+   "en": [
+    "It rained all day."
+   ],
+   "tags": [
+    "a2-tout"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-tout-tout-le-monde-est-la",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Tout le monde est là ?",
+   "en": [
+    "Is everyone here?"
+   ],
+   "synonyms": [
+    {
+     "term": "Est-ce que tout le monde est là ?"
+    },
+    {
+     "term": "Tout le monde est ici ?"
+    },
+    {
+     "term": "Est-ce que tout le monde est ici ?"
+    },
+    {
+     "term": "On est tous là ?"
+    },
+    {
+     "term": "Nous sommes tous là ?"
+    }
+   ],
+   "notes": "« Tout le monde » is several people, but its verb is singular.",
+   "tags": [
+    "a2-tout"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-tout-j-ai-tout-mange",
+   "type": "sentence",
+   "level": "A2",
+   "term": "J'ai tout mangé.",
+   "en": [
+    "I ate everything."
+   ],
+   "notes": "« Tout » goes between « avoir » and the past participle.",
+   "tags": [
+    "a2-tout"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-tout-tout-va-bien",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Tout va bien ?",
+   "en": [
+    "Is everything OK?"
+   ],
+   "tags": [
+    "a2-tout"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-tout-on-vient-tous-les-deux",
+   "type": "sentence",
+   "level": "A2",
+   "term": "On vient tous les deux.",
+   "en": [
+    "We're both coming."
+   ],
+   "synonyms": [
+    {
+     "term": "On vient toutes les deux."
+    },
+    {
+     "term": "Nous venons tous les deux."
+    },
+    {
+     "term": "Nous venons toutes les deux."
+    },
+    {
+     "term": "Nous venons tous deux."
+    },
+    {
+     "term": "Nous venons toutes deux."
+    }
+   ],
+   "notes": "Two women say « toutes les deux ».",
+   "tags": [
+    "a2-tout"
    ],
    "unlisted": true
   },
@@ -3980,6 +4710,100 @@
    "unlisted": true
   },
   {
+   "id": "ls-a2-adverbs-tu-conduis-trop-vite",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Tu conduis trop vite !",
+   "en": [
+    "You're driving too fast!"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous conduisez trop vite !"
+    }
+   ],
+   "tags": [
+    "a2-adverbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-adverbs-j-ai-mal-dormi-cette-nuit",
+   "type": "sentence",
+   "level": "A2",
+   "term": "J'ai mal dormi cette nuit.",
+   "en": [
+    "I slept badly last night."
+   ],
+   "tags": [
+    "a2-adverbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-adverbs-ferme-la-porte-doucement",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Ferme la porte doucement !",
+   "en": [
+    "Close the door gently!"
+   ],
+   "synonyms": [
+    {
+     "term": "Ferme doucement la porte !"
+    },
+    {
+     "term": "Fermez la porte doucement !"
+    },
+    {
+     "term": "Fermez doucement la porte !"
+    }
+   ],
+   "tags": [
+    "a2-adverbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-adverbs-j-ai-completement-oublie",
+   "type": "sentence",
+   "level": "A2",
+   "term": "J'ai complètement oublié !",
+   "en": [
+    "I completely forgot!"
+   ],
+   "tags": [
+    "a2-adverbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-adverbs-on-se-voit-souvent",
+   "type": "sentence",
+   "level": "A2",
+   "term": "On se voit souvent.",
+   "en": [
+    "We often see each other."
+   ],
+   "tags": [
+    "a2-adverbs"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-adverbs-heureusement-j-ai-mon-parapluie",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Heureusement, j'ai mon parapluie.",
+   "en": [
+    "Luckily, I've got my umbrella."
+   ],
+   "tags": [
+    "a2-adverbs"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-a2-describe-people-il-a-les-yeux-bleus-et",
    "type": "sentence",
    "level": "A2",
@@ -4105,6 +4929,7 @@
      "term": "Je jouais tous les jours au foot."
     }
    ],
+   "notes": "In Québec: jouer au soccer.",
    "tags": [
     "b1-childhood"
    ],
@@ -4223,6 +5048,7 @@
    "en": [
     "Is breakfast included?"
    ],
+   "notes": "In Québec: le déjeuner.",
    "tags": [
     "a2-hotel"
    ],
@@ -4363,6 +5189,90 @@
    "unlisted": true
   },
   {
+   "id": "ls-a2-verbs-a-de-il-commence-a-pleuvoir",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Il commence à pleuvoir.",
+   "en": [
+    "It's starting to rain."
+   ],
+   "tags": [
+    "a2-verbs-a-de"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-verbs-a-de-n-oublie-pas-d-acheter-du",
+   "type": "sentence",
+   "level": "A2",
+   "term": "N'oublie pas d'acheter du pain !",
+   "en": [
+    "Don't forget to buy bread!"
+   ],
+   "synonyms": [
+    {
+     "term": "N'oubliez pas d'acheter du pain !"
+    }
+   ],
+   "tags": [
+    "a2-verbs-a-de"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-verbs-a-de-j-apprends-a-conduire",
+   "type": "sentence",
+   "level": "A2",
+   "term": "J'apprends à conduire.",
+   "en": [
+    "I'm learning to drive."
+   ],
+   "tags": [
+    "a2-verbs-a-de"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-verbs-a-de-j-essaie-de-manger-moins-de",
+   "type": "sentence",
+   "level": "A2",
+   "term": "J'essaie de manger moins de sucre.",
+   "en": [
+    "I'm trying to eat less sugar."
+   ],
+   "tags": [
+    "a2-verbs-a-de"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-verbs-a-de-elle-a-arrete-de-fumer",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Elle a arrêté de fumer.",
+   "en": [
+    "She's stopped smoking."
+   ],
+   "tags": [
+    "a2-verbs-a-de"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-verbs-a-de-je-lui-ai-demande-de-m",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Je lui ai demandé de m'aider.",
+   "en": [
+    "I asked him to help me."
+   ],
+   "notes": "Lui can be a man or a woman.",
+   "tags": [
+    "a2-verbs-a-de"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-a2-celebrations-joyeux-anniversaire",
    "type": "sentence",
    "level": "A2",
@@ -4383,6 +5293,7 @@
    "en": [
     "Happy birthday, Julie! (in Québec)"
    ],
+   "region": "qc",
    "notes": "Québec. In France, « bonne fête » is for a saint's day.",
    "tags": [
     "a2-celebrations"
@@ -4588,8 +5499,15 @@
    "synonyms": [
     {
      "term": "Vous voulez venir dîner samedi ?"
+    },
+    {
+     "term": "Tu veux venir souper samedi ?"
+    },
+    {
+     "term": "Vous voulez venir souper samedi ?"
     }
    ],
+   "notes": "In Québec, « le dîner » is lunch: for the evening, say « venir souper ».",
    "tags": [
     "a2-invite"
    ],
@@ -5571,6 +6489,11 @@
    "en": [
     "I loved the ending."
    ],
+   "synonyms": [
+    {
+     "term": "J'ai beaucoup aimé la fin."
+    }
+   ],
    "tags": [
     "b1-recommend"
    ],
@@ -6252,6 +7175,102 @@
    "unlisted": true
   },
   {
+   "id": "ls-b1-indefinites-il-reste-quelques-places",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Il reste quelques places.",
+   "en": [
+    "There are a few seats left."
+   ],
+   "tags": [
+    "b1-indefinites"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-indefinites-j-ai-vu-ce-film-plusieurs",
+   "type": "sentence",
+   "level": "B1",
+   "term": "J'ai vu ce film plusieurs fois.",
+   "en": [
+    "I've seen this film several times."
+   ],
+   "synonyms": [
+    {
+     "term": "J'ai vu plusieurs fois ce film."
+    }
+   ],
+   "tags": [
+    "b1-indefinites"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-indefinites-chacun-paie-sa-part",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Chacun paie sa part.",
+   "en": [
+    "Everyone pays their own share."
+   ],
+   "tags": [
+    "b1-indefinites"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-indefinites-je-n-en-ai-aucune-idee",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Je n'en ai aucune idée.",
+   "en": [
+    "I have no idea."
+   ],
+   "tags": [
+    "b1-indefinites"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-indefinites-j-ai-quelque-chose-d-important",
+   "type": "sentence",
+   "level": "B1",
+   "term": "J'ai quelque chose d'important à te dire.",
+   "en": [
+    "I've got something important to tell you."
+   ],
+   "synonyms": [
+    {
+     "term": "J'ai à te dire quelque chose d'important."
+    },
+    {
+     "term": "J'ai quelque chose d'important à vous dire."
+    }
+   ],
+   "tags": [
+    "b1-indefinites"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-indefinites-je-n-aime-ni-le-the",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Je n'aime ni le thé ni le café.",
+   "en": [
+    "I don't like tea or coffee."
+   ],
+   "synonyms": [
+    {
+     "term": "Je n'aime ni le café ni le thé."
+    }
+   ],
+   "tags": [
+    "b1-indefinites"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-b1-feelings-je-suis-ravi-que-tu-sois",
    "type": "sentence",
    "level": "B1",
@@ -6846,6 +7865,7 @@
     "Are we working tomorrow?"
    ],
    "register": "familier",
+   "region": "fr",
    "tags": [
     "b2-casual"
    ],
@@ -6903,6 +7923,7 @@
     "Your mate's nice."
    ],
    "register": "familier",
+   "region": "fr",
    "tags": [
     "b2-casual"
    ],
@@ -7172,7 +8193,7 @@
      "term": "Montrez-la-moi."
     }
    ],
-   "notes": "In a positive order: the verb, then le, la or les, then moi, toi, lui, nous, vous or leur.",
+   "notes": "In a positive order: the verb, then le, la, or les, then moi, toi, lui, nous, vous, or leur.",
    "tags": [
     "b1-pronoun-order"
    ],
@@ -7186,6 +8207,7 @@
    "en": [
     "We're going to the cinema tonight, are you up for it?"
    ],
+   "register": "familier",
    "synonyms": [
     {
      "term": "On va au ciné ce soir, ça vous dit ?"
@@ -7248,6 +8270,37 @@
    "term": "Ce matin, j'ai la pêche.",
    "en": [
     "This morning I feel great."
+   ],
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "J'ai la pêche ce matin."
+    },
+    {
+     "term": "Ce matin, j'ai la forme."
+    },
+    {
+     "term": "J'ai la forme ce matin."
+    },
+    {
+     "term": "Ce matin, je suis en pleine forme."
+    },
+    {
+     "term": "Je suis en pleine forme ce matin."
+    },
+    {
+     "term": "Ce matin, je suis en grande forme."
+    },
+    {
+     "term": "Je suis en grande forme ce matin."
+    },
+    {
+     "term": "Ce matin, j'ai la patate."
+    },
+    {
+     "term": "J'ai la patate ce matin."
+    }
    ],
    "tags": [
     "b2-sound-native"
@@ -7467,6 +8520,158 @@
    "unlisted": true
   },
   {
+   "id": "ls-b1-lequel-celui-lequel-tu-preferes",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Lequel tu préfères ?",
+   "en": [
+    "Which one do you prefer?"
+   ],
+   "synonyms": [
+    {
+     "term": "Laquelle tu préfères ?"
+    },
+    {
+     "term": "Tu préfères lequel ?"
+    },
+    {
+     "term": "Tu préfères laquelle ?"
+    },
+    {
+     "term": "Lequel est-ce que tu préfères ?"
+    },
+    {
+     "term": "Laquelle est-ce que tu préfères ?"
+    },
+    {
+     "term": "Lequel préfères-tu ?"
+    },
+    {
+     "term": "Laquelle préfères-tu ?"
+    },
+    {
+     "term": "Vous préférez lequel ?"
+    },
+    {
+     "term": "Vous préférez laquelle ?"
+    },
+    {
+     "term": "Lequel vous préférez ?"
+    },
+    {
+     "term": "Laquelle vous préférez ?"
+    },
+    {
+     "term": "Lequel est-ce que vous préférez ?"
+    },
+    {
+     "term": "Laquelle est-ce que vous préférez ?"
+    },
+    {
+     "term": "Lequel préférez-vous ?"
+    },
+    {
+     "term": "Laquelle préférez-vous ?"
+    }
+   ],
+   "notes": "« Lequel est-ce que tu préfères ? » is more careful.",
+   "tags": [
+    "b1-lequel-celui"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-lequel-celui-celui-la-est-trop-cher",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Celui-là est trop cher.",
+   "en": [
+    "That one's too expensive."
+   ],
+   "synonyms": [
+    {
+     "term": "Celle-là est trop chère."
+    }
+   ],
+   "tags": [
+    "b1-lequel-celui"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-lequel-celui-lequel-des-deux-est-le-moins",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Lequel des deux est le moins cher ?",
+   "en": [
+    "Which of the two is cheaper?"
+   ],
+   "synonyms": [
+    {
+     "term": "Laquelle des deux est la moins chère ?"
+    }
+   ],
+   "tags": [
+    "b1-lequel-celui"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-lequel-celui-c-est-celui-de-mon-frere",
+   "type": "sentence",
+   "level": "B1",
+   "term": "C'est celui de mon frère.",
+   "en": [
+    "It's my brother's."
+   ],
+   "synonyms": [
+    {
+     "term": "C'est celle de mon frère."
+    }
+   ],
+   "tags": [
+    "b1-lequel-celui"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-lequel-celui-prends-celle-qui-te-plait",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Prends celle qui te plaît.",
+   "en": [
+    "Take the one you like."
+   ],
+   "synonyms": [
+    {
+     "term": "Prenez celle qui vous plaît."
+    },
+    {
+     "term": "Prenez celui qui vous plaît."
+    },
+    {
+     "term": "Prends celui qui te plaît."
+    }
+   ],
+   "tags": [
+    "b1-lequel-celui"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-lequel-celui-ceux-qui-veulent-peuvent-rester",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Ceux qui veulent peuvent rester.",
+   "en": [
+    "Anyone who wants to can stay."
+   ],
+   "tags": [
+    "b1-lequel-celui"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-b1-email-madame-monsieur",
    "type": "sentence",
    "level": "B1",
@@ -7511,7 +8716,7 @@
    "level": "B1",
    "term": "Je reste à votre disposition pour tout renseignement complémentaire.",
    "en": [
-    "I remain at your disposal for any further information."
+    "I am available should you need any further information."
    ],
    "tags": [
     "b1-email"
@@ -7682,6 +8887,7 @@
    "en": [
     "No way!"
    ],
+   "register": "familier",
    "tags": [
     "b2-react"
    ],
@@ -7984,6 +9190,11 @@
    "term": "J'ai lu la moitié du livre.",
    "en": [
     "I've read half the book."
+   ],
+   "synonyms": [
+    {
+     "term": "J'ai lu la moitié de ce livre."
+    }
    ],
    "tags": [
     "b1-numbers"
@@ -8554,7 +9765,7 @@
    "en": [
     "She may already have left."
    ],
-   "notes": "« Soit partie » is the past subjunctive, because she would have left before now.",
+   "notes": "« Soit partie » is the subjonctif passé (past subjunctive), because she would have left before now.",
    "tags": [
     "b2-doubt"
    ],
@@ -9222,6 +10433,7 @@
    "en": [
     "Something incredible happened to me."
    ],
+   "register": "familier",
    "tags": [
     "b2-anecdote"
    ],
@@ -9248,6 +10460,7 @@
    "en": [
     "You should have seen his face."
    ],
+   "register": "familier",
    "tags": [
     "b2-anecdote"
    ],
@@ -10840,6 +12053,7 @@
    "en": [
     "I would be grateful if you would kindly reply."
    ],
+   "register": "soutenu",
    "notes": "Soutenu: letters and very formal requests.",
    "tags": [
     "c1-register"
@@ -10868,6 +12082,7 @@
    "en": [
     "You'll get back to me, right?"
    ],
+   "register": "familier",
    "notes": "Familier.",
    "tags": [
     "c1-register"
@@ -10882,6 +12097,7 @@
    "en": [
     "He passed away last year."
    ],
+   "register": "soutenu",
    "notes": "Soutenu; « il est mort » is courant.",
    "tags": [
     "c1-register"
@@ -10896,6 +12112,7 @@
    "en": [
     "I'm broke."
    ],
+   "register": "familier",
    "synonyms": [
     {
      "term": "Je n'ai pas un rond."
@@ -10954,6 +12171,7 @@
    "en": [
     "Hurry up, we'll miss the train!"
    ],
+   "register": "familier",
    "notes": "Familier for « dépêchons-nous ».",
    "tags": [
     "c1-register"
@@ -12090,6 +13308,29 @@
    "en": [
     "She's worried, and rightly so."
    ],
+   "synonyms": [
+    {
+     "term": "Elle est inquiète, et à juste titre."
+    },
+    {
+     "term": "Elle s'inquiète à juste titre."
+    },
+    {
+     "term": "Elle s'inquiète, et à raison."
+    },
+    {
+     "term": "Elle s'inquiète, et avec raison."
+    },
+    {
+     "term": "Elle est inquiète à juste titre."
+    },
+    {
+     "term": "Elle est inquiète, et à raison."
+    },
+    {
+     "term": "Elle est inquiète, et avec raison."
+    }
+   ],
    "tags": [
     "c1-adverb-phrases"
    ],
@@ -12273,7 +13514,7 @@
    "level": "C1",
    "term": "N'en parle pas, tu vas jeter de l'huile sur le feu.",
    "en": [
-    "Don't mention it, you'll add fuel to the fire."
+    "Don't bring it up, you'll add fuel to the fire."
    ],
    "synonyms": [
     {
@@ -12306,6 +13547,7 @@
    "en": [
     "Fair point. (literally: it's not false)"
    ],
+   "register": "familier",
    "synonyms": [
     {
      "term": "Ce n'est pas faux."
@@ -12368,6 +13610,7 @@
    "en": [
     "It's far from certain."
    ],
+   "register": "familier",
    "tags": [
     "c1-irony"
    ],
@@ -13455,6 +14698,29 @@
    "en": [
     "Whatever it takes, we'll finish on time."
    ],
+   "synonyms": [
+    {
+     "term": "Coûte que coûte, on finira à temps."
+    },
+    {
+     "term": "Nous finirons à temps, coûte que coûte."
+    },
+    {
+     "term": "On finira à temps, coûte que coûte."
+    },
+    {
+     "term": "Quoi qu'il en coûte, nous finirons à temps."
+    },
+    {
+     "term": "Quoi qu'il en coûte, on finira à temps."
+    },
+    {
+     "term": "Nous finirons à temps, quoi qu'il en coûte."
+    },
+    {
+     "term": "On finira à temps, quoi qu'il en coûte."
+    }
+   ],
    "tags": [
     "c2-literary-subjunctive"
    ],
@@ -13868,7 +15134,7 @@
    "en": [
     "I'm waiting for the bus."
    ],
-   "notes": "Some verbs take a direct object in French where English adds 'for', 'to' or 'at'. Not « J'attends pour le bus. »",
+   "notes": "Some verbs take a direct object in French where English adds 'for', 'to', or 'at'. Not « J'attends pour le bus. »",
    "tags": [
     "mistake:no-preposition"
    ],
@@ -13882,7 +15148,7 @@
    "en": [
     "I'm looking for my keys."
    ],
-   "notes": "Some verbs take a direct object in French where English adds 'for', 'to' or 'at'. Not « Je cherche pour mes clés. »",
+   "notes": "Some verbs take a direct object in French where English adds 'for', 'to', or 'at'. Not « Je cherche pour mes clés. »",
    "tags": [
     "mistake:no-preposition"
    ],
@@ -13896,7 +15162,7 @@
    "en": [
     "She's listening to the radio."
    ],
-   "notes": "Some verbs take a direct object in French where English adds 'for', 'to' or 'at'. Not « Elle écoute à la radio. »",
+   "notes": "Some verbs take a direct object in French where English adds 'for', 'to', or 'at'. Not « Elle écoute à la radio. »",
    "tags": [
     "mistake:no-preposition"
    ],
@@ -14369,7 +15635,7 @@
      "term": "Je suis allée au cinéma."
     }
    ],
-   "notes": "Most verbs use avoir in the passé composé, but not all. Not « J'ai allé au cinéma. »",
+   "notes": "Most verbs use avoir in the passé composé (past, a finished action), but not all. Not « J'ai allé au cinéma. »",
    "tags": [
     "mistake:etre-avoir"
    ],
@@ -14391,7 +15657,7 @@
      "term": "Elle est née en dix-neuf cent quatre-vingt-dix."
     }
    ],
-   "notes": "Most verbs use avoir in the passé composé, but not all. Not « Elle a né en 1990. »",
+   "notes": "Most verbs use avoir in the passé composé (past, a finished action), but not all. Not « Elle a né en 1990. »",
    "tags": [
     "mistake:etre-avoir"
    ],
@@ -14410,7 +15676,7 @@
      "term": "Je me suis réveillée tard."
     }
    ],
-   "notes": "Most verbs use avoir in the passé composé, but not all. Not « Je m'ai réveillé tard. »",
+   "notes": "Most verbs use avoir in the passé composé (past, a finished action), but not all. Not « Je m'ai réveillé tard. »",
    "tags": [
     "mistake:etre-avoir"
    ],
@@ -14429,7 +15695,7 @@
      "term": "Il faut que vous veniez."
     }
    ],
-   "notes": "Some phrases always trigger the subjunctive. Not « Il faut que tu viens. »",
+   "notes": "Some phrases always trigger the subjonctif (subjunctive). Not « Il faut que tu viens. »",
    "tags": [
     "mistake:subjonctif"
    ],
@@ -14443,7 +15709,7 @@
    "en": [
     "Although he's tired, he's working."
    ],
-   "notes": "Some phrases always trigger the subjunctive. Not « Bien qu'il est fatigué, il travaille. »",
+   "notes": "Some phrases always trigger the subjonctif (subjunctive). Not « Bien qu'il est fatigué, il travaille. »",
    "tags": [
     "mistake:subjonctif"
    ],
@@ -14462,7 +15728,7 @@
      "term": "J'espère que vous serez là."
     }
    ],
-   "notes": "Espérer que takes the indicative, not the subjunctive. Not « J'espère que tu sois là. »",
+   "notes": "Espérer que takes the indicatif, not the subjonctif. Not « J'espère que tu sois là. »",
    "tags": [
     "mistake:subjonctif"
    ],
@@ -14514,7 +15780,7 @@
    "en": [
     "I don't have time."
    ],
-   "notes": "After a negative, un, une, du, de la, and des usually become de. Not « Je n'ai pas du temps. »",
+   "notes": "After a negative, un, une, du, de la, de l', and des usually become de. Not « Je n'ai pas du temps. »",
    "tags": [
     "mistake:pas-de"
    ],
@@ -14528,7 +15794,7 @@
    "en": [
     "There are no tomatoes left."
    ],
-   "notes": "After a negative, un, une, du, de la, and des usually become de. Not « Il n'y a plus des tomates. »",
+   "notes": "After a negative, un, une, du, de la, de l', and des usually become de. Not « Il n'y a plus des tomates. »",
    "tags": [
     "mistake:pas-de"
    ],
@@ -14570,7 +15836,7 @@
    "en": [
     "If I had time, I'd come."
    ],
-   "notes": "After si meaning if, never the future or the conditional. Not « Si j'aurais le temps, je viendrais. »",
+   "notes": "After si meaning if, never the futur simple (will do) or the conditionnel (would do). Not « Si j'aurais le temps, je viendrais. »",
    "tags": [
     "mistake:si-imparfait"
    ],
@@ -14589,7 +15855,7 @@
      "term": "Si vous venez demain, on ira au musée."
     }
    ],
-   "notes": "After si meaning if, never the future or the conditional. Not « Si tu viendras demain, on ira au musée. »",
+   "notes": "After si meaning if, never the futur simple (will do) or the conditionnel (would do). Not « Si tu viendras demain, on ira au musée. »",
    "tags": [
     "mistake:si-imparfait"
    ],
@@ -14608,7 +15874,7 @@
      "term": "Si j'avais su, je ne serais pas venue."
     }
    ],
-   "notes": "After si meaning if, never the future or the conditional. Not « Si j'aurais su, je ne serais pas venu. »",
+   "notes": "After si meaning if, never the futur simple (will do) or the conditionnel (would do). Not « Si j'aurais su, je ne serais pas venu. »",
    "tags": [
     "mistake:si-imparfait"
    ],
@@ -14627,7 +15893,7 @@
      "term": "Quand je serai grande, je serai pilote."
     }
    ],
-   "notes": "After quand and dès que, a future event takes the future. Not « Quand je suis grand, je serai pilote. »",
+   "notes": "After quand and dès que, a future event takes the futur simple (will do). Not « Quand je suis grand, je serai pilote. »",
    "tags": [
     "mistake:quand-futur"
    ],
@@ -14646,7 +15912,7 @@
      "term": "Je vous écrirai quand je serai à Rome."
     }
    ],
-   "notes": "After quand and dès que, a future event takes the future. Not « Je t'écrirai quand je suis à Rome. »",
+   "notes": "After quand and dès que, a future event takes the futur simple (will do). Not « Je t'écrirai quand je suis à Rome. »",
    "tags": [
     "mistake:quand-futur"
    ],
@@ -14660,7 +15926,7 @@
    "en": [
     "When I've finished, I'll go out."
    ],
-   "notes": "After quand and dès que, a future event takes the future. Not « Quand j'ai fini, je sortirai. »",
+   "notes": "After quand and dès que, a future event takes the futur simple (will do). Not « Quand j'ai fini, je sortirai. »",
    "tags": [
     "mistake:quand-futur"
    ],
@@ -14968,7 +16234,7 @@
    "en": [
     "After he left, we tidied up."
    ],
-   "notes": "Après que takes the indicative; avant que takes the subjunctive. Not « Après qu'il soit parti, on a rangé. »",
+   "notes": "Après que takes the indicatif (the usual form); avant que takes the subjonctif (subjunctive). Not « Après qu'il soit parti, on a rangé. »",
    "tags": [
     "mistake:apres-que"
    ],
@@ -14987,7 +16253,7 @@
      "term": "Après être arrivée, je me suis reposée."
     }
    ],
-   "notes": "Après que takes the indicative; avant que takes the subjunctive. Not « Après arriver, je me suis reposé. »",
+   "notes": "Après que takes the indicatif (the usual form); avant que takes the subjonctif (subjunctive). Not « Après arriver, je me suis reposé. »",
    "tags": [
     "mistake:apres-que"
    ],
@@ -15006,7 +16272,7 @@
      "term": "Rentrez avant qu'il fasse nuit."
     }
    ],
-   "notes": "Après que takes the indicative; avant que takes the subjunctive. Not « Rentre avant qu'il fait nuit. »",
+   "notes": "Après que takes the indicatif (the usual form); avant que takes the subjonctif (subjunctive). Not « Rentre avant qu'il fait nuit. »",
    "tags": [
     "mistake:apres-que"
    ],
@@ -15062,7 +16328,7 @@
    "en": [
     "I like coffee."
    ],
-   "notes": "Likes and dislikes take le, la or les. Not « J'aime café. »",
+   "notes": "Likes and dislikes take le, la, or les. Not « J'aime café. »",
    "tags": [
     "mistake:aimer-le"
    ],
@@ -15076,7 +16342,7 @@
    "en": [
     "I hate cheese."
    ],
-   "notes": "Likes and dislikes take le, la or les. Not « Je déteste du fromage. »",
+   "notes": "Likes and dislikes take le, la, or les. Not « Je déteste du fromage. »",
    "tags": [
     "mistake:aimer-le"
    ],
@@ -15090,7 +16356,7 @@
    "en": [
     "She loves cats."
    ],
-   "notes": "Likes and dislikes take le, la or les. Not « Elle adore chats. »",
+   "notes": "Likes and dislikes take le, la, or les. Not « Elle adore chats. »",
    "tags": [
     "mistake:aimer-le"
    ],
@@ -15235,7 +16501,7 @@
    "en": [
     "I like sport."
    ],
-   "notes": "Short words lose their vowel before a vowel. Not « Je aime le sport. »",
+   "notes": "Short words such as je, le, and que lose their vowel before a vowel or a silent h. Not « Je aime le sport. »",
    "tags": [
     "mistake:elision"
    ],
@@ -15249,7 +16515,7 @@
    "en": [
     "The hotel is far."
    ],
-   "notes": "Short words lose their vowel before a vowel. Not « Le hôtel est loin. »",
+   "notes": "Short words such as je, le, and que lose their vowel before a vowel or a silent h. Not « Le hôtel est loin. »",
    "tags": [
     "mistake:elision"
    ],
@@ -15263,7 +16529,7 @@
    "en": [
     "If it rains, we'll stay in."
    ],
-   "notes": "Short words lose their vowel before a vowel. Not « Si il pleut, on reste. »",
+   "notes": "Short words such as je, le, and que lose their vowel before a vowel or a silent h. Not « Si il pleut, on reste. »",
    "tags": [
     "mistake:elision"
    ],
@@ -15277,7 +16543,7 @@
    "en": [
     "Paul loves his mother."
    ],
-   "notes": "Son, sa and ses agree with the thing owned, not the owner. Not « Paul aime son mère. »",
+   "notes": "Son, sa, and ses agree with the thing owned, not the owner. Not « Paul aime son mère. »",
    "tags": [
     "mistake:son-sa"
    ],
@@ -15291,7 +16557,7 @@
    "en": [
     "Julie and her father."
    ],
-   "notes": "Son, sa and ses agree with the thing owned, not the owner. Not « Julie et sa père. »",
+   "notes": "Son, sa, and ses agree with the thing owned, not the owner. Not « Julie et sa père. »",
    "tags": [
     "mistake:son-sa"
    ],
@@ -15305,7 +16571,7 @@
    "en": [
     "She lost her address."
    ],
-   "notes": "Son, sa and ses agree with the thing owned, not the owner. Not « Elle a perdu sa adresse. »",
+   "notes": "Son, sa, and ses agree with the thing owned, not the owner. Not « Elle a perdu sa adresse. »",
    "tags": [
     "mistake:son-sa"
    ],
@@ -15352,7 +16618,7 @@
    "en": [
     "I'm going to Paul's."
    ],
-   "notes": "Chez is at someone's place, or at the doctor's, the hairdresser's and so on. Not « Je vais à la maison de Paul. »",
+   "notes": "Chez is at someone's place, or at the doctor's, the hairdresser's, and so on. Not « Je vais à la maison de Paul. »",
    "tags": [
     "mistake:chez"
    ],
@@ -15366,7 +16632,7 @@
    "en": [
     "I'm going home."
    ],
-   "notes": "Chez is at someone's place, or at the doctor's, the hairdresser's and so on. Not « Je rentre à ma maison. »",
+   "notes": "Chez is at someone's place, or at the doctor's, the hairdresser's, and so on. Not « Je rentre à ma maison. »",
    "tags": [
     "mistake:chez"
    ],
@@ -15380,7 +16646,7 @@
    "en": [
     "I have a dentist's appointment."
    ],
-   "notes": "Chez is at someone's place, or at the doctor's, the hairdresser's and so on. Not « J'ai rendez-vous au dentiste. »",
+   "notes": "Chez is at someone's place, or at the doctor's, the hairdresser's, and so on. Not « J'ai rendez-vous au dentiste. »",
    "tags": [
     "mistake:chez"
    ],
@@ -16147,7 +17413,7 @@
    "en": [
     "He lost his keys."
    ],
-   "notes": "Ces is these or those, ses is his, her or its. Not « Il a perdu ces clés. »",
+   "notes": "Ces is these or those, ses is his, her, or its. Not « Il a perdu ces clés. »",
    "tags": [
     "mistake:ces-ses"
    ],
@@ -16166,7 +17432,7 @@
      "term": "Vous connaissez ces gens-là ?"
     }
    ],
-   "notes": "Ces is these or those, ses is his, her or its. Not « Tu connais ses gens-là ? »",
+   "notes": "Ces is these or those, ses is his, her, or its. Not « Tu connais ses gens-là ? »",
    "tags": [
     "mistake:ces-ses"
    ],
@@ -16274,7 +17540,7 @@
    "en": [
     "I hope the weather's nice tomorrow."
    ],
-   "notes": "Espérer takes the indicative. Not « J'espère qu'il fasse beau demain. »",
+   "notes": "Espérer takes the indicatif (the usual form). Not « J'espère qu'il fasse beau demain. »",
    "tags": [
     "mistake:esperer-indicatif"
    ],
@@ -16305,7 +17571,7 @@
      "term": "J'espère que vous êtes bien arrivées."
     }
    ],
-   "notes": "Espérer takes the indicative. Not « J'espère que tu sois bien arrivé. »",
+   "notes": "Espérer takes the indicatif (the usual form). Not « J'espère que tu sois bien arrivé. »",
    "tags": [
     "mistake:esperer-indicatif"
    ],
@@ -16319,7 +17585,7 @@
    "en": [
     "I think he's ill."
    ],
-   "notes": "Je pense que takes the indicative; je ne pense pas que usually the subjunctive. Not « Je pense qu'il soit malade. »",
+   "notes": "Je pense que takes the indicatif (the usual form); je ne pense pas que usually the subjonctif (subjunctive). Not « Je pense qu'il soit malade. »",
    "tags": [
     "mistake:penser-negatif"
    ],
@@ -16333,7 +17599,7 @@
    "en": [
     "I don't think it's true."
    ],
-   "notes": "Je pense que takes the indicative; je ne pense pas que usually the subjunctive. Not « Je ne crois pas que c'est vrai. »",
+   "notes": "Je pense que takes the indicatif (the usual form); je ne pense pas que usually the subjonctif (subjunctive). Not « Je ne crois pas que c'est vrai. »",
    "tags": [
     "mistake:penser-negatif"
    ],
@@ -16487,7 +17753,7 @@
    "en": [
     "She achieved her goal."
    ],
-   "notes": "To achieve is réaliser, atteindre or réussir. Not « Elle a achevé son objectif. »",
+   "notes": "To achieve is réaliser, atteindre, or réussir. Not « Elle a achevé son objectif. »",
    "tags": [
     "mistake:achever"
    ],
@@ -16501,7 +17767,7 @@
    "en": [
     "He achieved a lot in his life."
    ],
-   "notes": "To achieve is réaliser, atteindre or réussir. Not « Il a achevé beaucoup dans sa vie. »",
+   "notes": "To achieve is réaliser, atteindre, or réussir. Not « Il a achevé beaucoup dans sa vie. »",
    "tags": [
     "mistake:achever"
    ],

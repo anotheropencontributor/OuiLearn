@@ -40,6 +40,11 @@
    "id": "linking",
    "title": "Linking ideas",
    "title_fr": "Relier les idées"
+  },
+  {
+   "id": "sounds",
+   "title": "Sounds",
+   "title_fr": "Les sons"
   }
  ],
  "points": [
@@ -547,7 +552,7 @@
     },
     {
      "id": "laboureur-enfants-simple",
-     "quote": "Creusez partout, ne laissez aucune place sans la travailler.",
+     "quote": "Creusez partout, n'oubliez aucun endroit.",
      "paragraph": 2
     }
    ]
@@ -1246,6 +1251,101 @@
    ]
   },
   {
+   "id": "savoir-connaitre",
+   "group": "verbs",
+   "level": "A2",
+   "name": "savoir ou connaître",
+   "name_en": "savoir or connaître",
+   "hint": "to know a fact or a skill, to know a person or a place",
+   "search": [
+    "to know",
+    "savoir vs connaître",
+    "savoir et connaître",
+    "connaitre",
+    "savoir + infinitif",
+    "how to",
+    "savoir ou pouvoir",
+    "je sais que"
+   ],
+   "lessons": [
+    "a2-savoir-connaitre"
+   ],
+   "also": [
+    "a1-modals",
+    "b1-indirect-questions"
+   ],
+   "mistakes": [
+    "savoir-connaitre"
+   ],
+   "texts": [
+    {
+     "id": "semaine-centre-sportif",
+     "quote": "Vous ne savez pas danser ?",
+     "paragraph": 4
+    },
+    {
+     "id": "chaperon-rouge-simple",
+     "quote": "La petite fille ne savait pas qu'il est dangereux d'écouter un loup.",
+     "paragraph": 3
+    },
+    {
+     "id": "lettre-candidature",
+     "quote": "j'aimerais avoir le temps de connaître les clients",
+     "paragraph": 7
+    }
+   ]
+  },
+  {
+   "id": "verbes-a-de",
+   "group": "verbs",
+   "level": "A2",
+   "name": "verbes suivis de à ou de",
+   "name_en": "verbs with à or de",
+   "hint": "commencer à, essayer de + infinitive",
+   "search": [
+    "verbes à préposition",
+    "verbs with prepositions",
+    "prepositions",
+    "infinitif",
+    "infinitive",
+    "commencer à",
+    "essayer de",
+    "oublier de",
+    "demander à quelqu'un de",
+    "à ou de",
+    "trying to",
+    "verbe + infinitif",
+    "complément du verbe"
+   ],
+   "lessons": [
+    "a2-verbs-a-de"
+   ],
+   "also": [
+    "b1-y-en"
+   ],
+   "mistakes": [
+    "demander",
+    "needs-a"
+   ],
+   "texts": [
+    {
+     "id": "souhaits-ridicules-simple",
+     "quote": "Ils commencent à rêver",
+     "paragraph": 2
+    },
+    {
+     "id": "belle-cheveux-or-simple",
+     "quote": "pour lui demander de l'épouser",
+     "paragraph": 0
+    },
+    {
+     "id": "eveque-chandeliers-simple",
+     "quote": "puis il avait essayé de s'enfuir plusieurs fois",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
    "id": "obligation",
    "group": "verbs",
    "level": "A2",
@@ -1481,6 +1581,50 @@
    ]
   },
   {
+   "id": "pluriel-noms",
+   "group": "nouns",
+   "level": "A1",
+   "name": "pluriel des noms",
+   "name_en": "plural nouns",
+   "hint": "more than one: -s, -x, and -aux",
+   "search": [
+    "plurals",
+    "le pluriel",
+    "plural of nouns",
+    "singular and plural",
+    "singulier et pluriel",
+    "irregular plurals",
+    "pluriels irréguliers",
+    "des yeux",
+    "pluriel en -aux",
+    "pluriel en -x"
+   ],
+   "lessons": [
+    "a1-plurals"
+   ],
+   "also": [
+    "a1-articles",
+    "a1-family"
+   ],
+   "texts": [
+    {
+     "id": "soleil-mariage-simple",
+     "quote": "Les animaux et les plantes ont peur.",
+     "paragraph": 1
+    },
+    {
+     "id": "poupee-cire-simple",
+     "quote": "Elle a des cheveux blonds, des joues roses et des yeux bleus.",
+     "paragraph": 1
+    },
+    {
+     "id": "belle-bois-dormant-simple",
+     "quote": "les gens, les chevaux, les chiens, et même le feu",
+     "paragraph": 4
+    }
+   ]
+  },
+  {
    "id": "nombres",
    "group": "nouns",
    "level": "A1",
@@ -1668,6 +1812,103 @@
    ]
   },
   {
+   "id": "adverbes",
+   "group": "nouns",
+   "level": "A2",
+   "name": "adverbes",
+   "name_en": "adverbs",
+   "hint": "well, badly, slowly: how they're made and where they go",
+   "search": [
+    "adverbes en -ment",
+    "adverbes de manière",
+    "adverbs of manner",
+    "-ly",
+    "bien",
+    "mal",
+    "vite",
+    "lentement",
+    "place de l'adverbe",
+    "adverb position",
+    "bon ou bien",
+    "très ou beaucoup",
+    "well",
+    "badly",
+    "formation des adverbes"
+   ],
+   "lessons": [
+    "a2-adverbs"
+   ],
+   "also": [
+    "a2-compare"
+   ],
+   "mistakes": [
+    "bon-bien"
+   ],
+   "texts": [
+    {
+     "id": "hugo-est-malade",
+     "quote": "Il a très mal dormi cette nuit",
+     "paragraph": 1
+    },
+    {
+     "id": "cadichon-simple",
+     "quote": "Et si je marchais trop lentement, elle me battait avec un gros bâton.",
+     "paragraph": 1
+    },
+    {
+     "id": "loup-agneau-simple",
+     "quote": "Un agneau buvait tranquillement dans une rivière.",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "indefinis",
+   "group": "nouns",
+   "level": "B1",
+   "name": "adjectifs et pronoms indéfinis",
+   "name_en": "some, several, each, none",
+   "hint": "quelques, plusieurs, chaque, chacun, aucun",
+   "search": [
+    "déterminants indéfinis",
+    "pronoms indéfinis",
+    "indefinite pronouns",
+    "indefinite adjectives",
+    "indefinites",
+    "quelqu'un",
+    "quelque chose de",
+    "certains",
+    "ni ni",
+    "neither nor",
+    "every",
+    "somebody",
+    "something"
+   ],
+   "lessons": [
+    "b1-indefinites"
+   ],
+   "also": [
+    "a2-negation"
+   ],
+   "texts": [
+    {
+     "id": "poule-oeufs-or-simple",
+     "quote": "chaque matin, elle pond un œuf en or",
+     "paragraph": 0
+    },
+    {
+     "id": "petits-poissons-simple",
+     "quote": "elle en a coupé quelques-uns",
+     "paragraph": 1
+    },
+    {
+     "id": "lettre-candidature",
+     "quote": "je renseigne chaque jour des visiteurs de plusieurs pays",
+     "paragraph": 6
+    }
+   ]
+  },
+  {
    "id": "possessifs",
    "group": "nouns",
    "level": "A1",
@@ -1742,6 +1983,58 @@
      "id": "cigale-fourmi-simple",
      "quote": "Et cet été, qu'est-ce que tu as fait ?",
      "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "tout",
+   "group": "nouns",
+   "level": "A2",
+   "name": "tout, toute, tous, toutes",
+   "hint": "all, every, everything, everyone",
+   "search": [
+    "tout le monde",
+    "tout le",
+    "tous les jours",
+    "toute la journée",
+    "everybody",
+    "whole",
+    "the whole",
+    "every day",
+    "all day",
+    "déterminant indéfini tout",
+    "pronom tout"
+   ],
+   "lessons": [
+    "a2-tout"
+   ],
+   "also": [
+    "a1-days"
+   ],
+   "mistakes": [
+    "tout-le-monde",
+    "an-annee"
+   ],
+   "texts": [
+    {
+     "id": "cigale-fourmi-simple",
+     "quote": "La cigale chante tous les jours.",
+     "paragraph": 0
+    },
+    {
+     "id": "carte-postale-bretagne",
+     "quote": "il a plu toute la journée",
+     "paragraph": 1
+    },
+    {
+     "id": "chandail-trop-petit",
+     "quote": "tout le monde a un sac à la main",
+     "paragraph": 1
+    },
+    {
+     "id": "cadichon-simple",
+     "quote": "J'ai mangé toutes ses salades et tous ses choux.",
+     "paragraph": 2
     }
    ]
   },
@@ -2225,6 +2518,57 @@
    ]
   },
   {
+   "id": "pronoms-demonstratifs",
+   "group": "pronouns",
+   "level": "B1",
+   "name": "lequel et celui",
+   "name_en": "which one, this one",
+   "hint": "lequel, celui-ci, celle de, ceux qui",
+   "search": [
+    "pronoms démonstratifs",
+    "demonstrative pronouns",
+    "pronoms interrogatifs",
+    "interrogative pronouns",
+    "lequel",
+    "laquelle",
+    "lesquels",
+    "celui",
+    "celle",
+    "ceux",
+    "celui-ci",
+    "celle-là",
+    "celui de",
+    "celle de",
+    "celui qui",
+    "the one",
+    "that one"
+   ],
+   "lessons": [
+    "b1-lequel-celui"
+   ],
+   "also": [
+    "a1-market",
+    "c1-possessive-pronouns"
+   ],
+   "texts": [
+    {
+     "id": "derniere-classe-simple",
+     "quote": "Il portait sa belle redingote verte, celle des jours d'inspection",
+     "paragraph": 1
+    },
+    {
+     "id": "belle-bete-souper",
+     "quote": "je vous aime mieux avec votre figure que ceux qui, avec la figure d'hommes, cachent un cœur faux",
+     "paragraph": 3
+    },
+    {
+     "id": "la-parure",
+     "quote": "un chapelet de diamants qui leur parut entièrement semblable à celui qu'ils cherchaient",
+     "paragraph": 91
+    }
+   ]
+  },
+  {
    "id": "pronoms-possessifs",
    "group": "pronouns",
    "level": "B1",
@@ -2238,19 +2582,10 @@
     "le nôtre",
     "le leur",
     "mine",
-    "yours",
-    "celui de",
-    "celle de",
-    "pronoms démonstratifs",
-    "demonstrative pronouns",
-    "celui-ci",
-    "celle-là"
+    "yours"
    ],
    "lessons": [
     "c1-possessive-pronouns"
-   ],
-   "also": [
-    "a1-market"
    ],
    "texts": [
     {
@@ -2299,6 +2634,7 @@
    ],
    "also": [
     "b2-casual",
+    "b1-lequel-celui",
     "c1-register"
    ],
    "texts": [
@@ -2349,6 +2685,7 @@
     "a1-free-time",
     "a2-weekend",
     "b1-agree",
+    "b1-indefinites",
     "b2-casual"
    ],
    "mistakes": [
@@ -3015,6 +3352,127 @@
      "id": "belle-aux-cheveux-d-or",
      "quote": "bien qu'il ne l'eût point encore vue, il se prit à l'aimer si fort",
      "paragraph": 1
+    }
+   ]
+  },
+  {
+   "id": "lettres-muettes",
+   "group": "sounds",
+   "level": "A1",
+   "name": "lettres muettes",
+   "name_en": "silent letters",
+   "hint": "what you write but don't say: petit, deux",
+   "search": [
+    "pronunciation",
+    "prononciation",
+    "consonnes finales",
+    "final consonants",
+    "e muet",
+    "silent e",
+    "h muet",
+    "silent h",
+    "how to pronounce"
+   ],
+   "lessons": [
+    "a1-silent-letters"
+   ],
+   "also": [
+    "a1-counting",
+    "a1-verbs",
+    "a1-plurals"
+   ],
+   "mistakes": [
+    "elision"
+   ],
+   "texts": [
+    {
+     "id": "petites-annonces",
+     "quote": "petit chien noir et blanc",
+     "paragraph": 3
+    },
+    {
+     "id": "mot-sur-le-frigo",
+     "quote": "Il n'y a plus de lait, plus de pain et plus de fromage !",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "voyelles-nasales",
+   "group": "sounds",
+   "level": "A1",
+   "name": "voyelles nasales",
+   "name_en": "nasal vowels",
+   "hint": "on, an, in: bon, blanc, vin",
+   "search": [
+    "pronunciation",
+    "prononciation",
+    "nasals",
+    "nasales",
+    "son on",
+    "son an",
+    "son in",
+    "u ou ou",
+    "accent québécois",
+    "vowels",
+    "voyelles"
+   ],
+   "lessons": [
+    "a1-nasal-vowels"
+   ],
+   "texts": [
+    {
+     "id": "ardoise-du-cafe",
+     "quote": "Avec le repas, le pain et la carafe d'eau sont gratuits.",
+     "paragraph": 4
+    },
+    {
+     "id": "lievre-tortue-simple",
+     "quote": "il a couru plus vite que le vent",
+     "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "liaison",
+   "group": "sounds",
+   "level": "A2",
+   "name": "liaison",
+   "hint": "les amis, ils ont: joining two words",
+   "search": [
+    "liaisons",
+    "linking words together",
+    "pronunciation",
+    "prononciation",
+    "h aspiré",
+    "aspirated h",
+    "enchaînement"
+   ],
+   "lessons": [
+    "a2-liaison"
+   ],
+   "also": [
+    "a1-counting",
+    "a1-silent-letters"
+   ],
+   "mistakes": [
+    "elision"
+   ],
+   "texts": [
+    {
+     "id": "poupee-cire-simple",
+     "quote": "Le lendemain, des amies arrivent.",
+     "paragraph": 2
+    },
+    {
+     "id": "renart-anguilles-simple",
+     "quote": "des harengs et des anguilles",
+     "paragraph": 1
+    },
+    {
+     "id": "belle-bois-dormant-simple",
+     "quote": "les arbres s'ouvrent devant lui",
+     "paragraph": 5
     }
    ]
   }

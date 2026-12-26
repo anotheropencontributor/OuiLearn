@@ -147,7 +147,7 @@ QUESTIONS = {
         ("Que veut dire « La fourmi n'est pas prêteuse » ?", "What does « La fourmi n'est pas prêteuse » mean?",
          ["Elle n'aime pas prêter.", "Elle n'a rien à prêter.", "Elle prête seulement aux amis."],
          "Elle n'aime pas prêter.",
-         "« Prêteuse » describes someone who lends readily; the ant doesn't, and La Fontaine calls it « son moindre défaut »."),
+         "« Prêteuse » describes someone who lends readily. « C'est là son moindre défaut » is ironic: it's the last fault you'd find in the ant."),
     ],
     "corbeau-renard": [
         ("Comment le renard obtient-il le fromage ?", "How does the fox get the cheese?",
@@ -161,7 +161,7 @@ QUESTIONS = {
     "demain-des-laube": [
         ("Où va le poète ?", "Where is the poet going?",
          ["sur une tombe", "chez une amie qui l'attend à Harfleur", "en voyage en bateau"], "sur une tombe",
-         "The last lines reveal it: « je mettrai sur ta tombe / Un bouquet de houx vert… ». Hugo wrote it for his daughter Léopoldine."),
+         "The last lines reveal it: « je mettrai sur ta tombe / Un bouquet de houx vert… ». Hugo's daughter Léopoldine drowned in the Seine on 4 September 1843, and he dated the poem the eve of the fourth anniversary."),
         ("Que regarde le poète en marchant ?", "What does the poet look at as he walks?",
          ["rien : il marche les yeux fixés sur ses pensées", "les voiles qui descendent vers Harfleur", "l'or du soir"],
          "rien : il marche les yeux fixés sur ses pensées",
@@ -255,9 +255,9 @@ QUESTIONS = {
          "« Toute notre dignité consiste donc en la pensée. »"),
     ],
     "maria-chapdelaine": [
-        ("Quelle saison est-ce ?", "What season is it?",
-         ["avril, mais il y a encore de la neige", "le plein hiver de janvier", "l'été"],
-         "avril, mais il y a encore de la neige",
+        ("À quel moment de l'année la scène se passe-t-elle ?", "At what time of year is the scene set?",
+         ["en avril, avec encore de la neige", "en janvier, en plein hiver", "en juin, avant les moissons"],
+         "en avril, avec encore de la neige",
          "« Le soleil d'avril » shines without warmth, and snow still lies on the road and fields."),
         ("Que montrent les hommes à la sortie de l'église ?", "What do the men show as they leave the church?",
          ["une joie que rien ne peut empêcher", "une grande tristesse", "de la peur devant la forêt"],

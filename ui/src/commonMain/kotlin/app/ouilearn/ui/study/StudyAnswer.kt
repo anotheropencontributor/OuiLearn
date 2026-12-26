@@ -50,6 +50,7 @@ import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Region
 import app.ouilearn.data.TypedWord
 import app.ouilearn.data.db.Direction
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.VerdictIcon
 import app.ouilearn.ui.components.en
@@ -132,6 +133,7 @@ internal fun TypedAnswer(state: StudyUiState, vm: StudyViewModel) {
                     field = app.ouilearn.ui.components.insertAccent(field, accent)
                     vm.onTyped(field.text)
                 },
+                wrap = LocalWideLayout.current,
             )
         }
         SideBySideOrStacked(Modifier.fillMaxWidth(), trail = true) {

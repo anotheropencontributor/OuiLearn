@@ -73,7 +73,7 @@ fun TypedAnswer(key: Any, label: String, open: Boolean, sentence: Boolean = fals
         modifier = Modifier.fillMaxWidth().answerField(key, open),
     )
     if (open) {
-        if (!english) FrenchAccentBar(onInsert = { field = insertAccent(field, it) })
+        if (!english) FrenchAccentBar(onInsert = { field = insertAccent(field, it) }, wrap = LocalWideLayout.current)
         Button(onClick = ::check, shapes = pressShapes(), enabled = field.text.isNotBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text(stringResource(Res.string.study_check))
         }

@@ -52,6 +52,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
@@ -309,6 +310,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
         val frenchFocus = remember { FocusRequester() }
         val englishFocus = remember { FocusRequester() }
         val exampleFocus = remember { FocusRequester() }
+        val translationFocus = remember { FocusRequester() }
         // The cursor goes to what is missing as the page opens. An open card shows itself first.
         var focused by rememberSaveable { mutableStateOf(false) }
         LaunchedEffect(Unit) {
@@ -331,7 +333,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                 if (!columns && (exampleFr.isNotBlank() || exampleEn.isNotBlank() || notes.isNotBlank())) details = true
             }
             val needed: @Composable ColumnScope.() -> Unit = {
-                FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus), singleLine = true) {
+                FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus).focusProperties { next = englishFocus }, singleLine = true) {
                     termField = it
                     typeTerm(it.text)
                 }
@@ -379,14 +381,14 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                 Choices(stringResource(Res.string.edit_region)) {
                     Region.entries.forEach { r -> ChoiceChip(usedIn == r, { usedIn = r }, { Text(regionLabel(r)) }) }
                 }
-                FrenchField(exampleField, Res.string.edit_example_fr, frenchHint, Modifier.focusRequester(exampleFocus).tabLeavesField()) {
+                FrenchField(exampleField, Res.string.edit_example_fr, frenchHint, Modifier.focusRequester(exampleFocus).focusProperties { next = translationFocus }.tabLeavesField()) {
                     exampleField = it
                     exampleFr = it.text
                 }
                 // A card shows an example by its French, so a translation alone has nowhere to go.
                 val alone = exampleEn.isNotBlank() && exampleFr.isBlank()
                 OutlinedTextField(
-                    exampleEn, { exampleEn = it }, Modifier.fillMaxWidth().tabLeavesField(),
+                    exampleEn, { exampleEn = it }, Modifier.fillMaxWidth().focusRequester(translationFocus).tabLeavesField(),
                     label = { Text(stringResource(Res.string.edit_example_en)) },
                     supportingText = if (alone) ({ Text(stringResource(Res.string.edit_example_alone), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }) else null,
                 )
@@ -449,7 +451,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
     }
 }
 
-/** A field for French, with the accents to tap under it. */
+/** A field for French, with the accents to tap under it. Tab goes past them to the English, and Shift Tab from there comes back to them. */
 @Composable
 private fun FrenchField(
     value: TextFieldValue,

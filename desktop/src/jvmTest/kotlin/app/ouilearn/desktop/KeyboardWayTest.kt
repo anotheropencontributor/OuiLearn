@@ -123,6 +123,31 @@ class KeyboardWayTest {
         waitFor("Open full entry")
     }
 
+    @Test
+    fun tabGoesFromTheFrenchPastTheAccentsToTheEnglish() = inApp {
+        click("Browse")
+        click("Add a card")
+        onNode(hasSetTextAction() and hasText("French")).performClick()
+        press(Key.Tab)
+        assertContains(focused(), "English")
+        press(Key.Tab, Key.ShiftLeft)
+        assertContains(focused(), "œ")
+    }
+
+    @Test
+    fun arrowsMoveBetweenTheChoicesOfASetting() = inApp {
+        click("Settings")
+        tabTo("Your French, France")
+        press(Key.Enter)
+        waitUntilFocused("France")
+        press(Key.DirectionDown)
+        waitUntilFocused("Québec")
+        press(Key.DirectionUp)
+        press(Key.DirectionDown)
+        press(Key.Enter)
+        waitForRow("Your French, Québec")
+    }
+
     private fun inApp(launch: Launch? = null, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }, EnglishChoice.UK) { app ->
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent {

@@ -55,8 +55,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -109,6 +112,7 @@ import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_cancel
@@ -471,6 +475,14 @@ private fun FormButton(vm: OwnTextViewModel, id: String?, modifier: Modifier, on
 private fun Fields(vm: OwnTextViewModel, lines: Int) {
     val french = KeyboardOptions(hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"))
     val long = vm.tooLong
+    // With a keyboard, an empty field is there to be written or pasted into straight away.
+    val field = remember { FocusRequester() }
+    val keyboard = hasHardwareKeyboard()
+    LaunchedEffect(Unit) {
+        if (!keyboard || vm.field.isNotEmpty()) return@LaunchedEffect
+        withFrameNanos {}
+        val _ = runCatching { field.requestFocus() }
+    }
     OutlinedTextField(
         value = vm.field,
         onValueChange = vm::write,
@@ -489,7 +501,7 @@ private fun Fields(vm: OwnTextViewModel, lines: Int) {
         keyboardOptions = french,
         minLines = lines,
         maxLines = lines + 2,
-        modifier = Modifier.fillMaxWidth().tabLeavesField(),
+        modifier = Modifier.focusRequester(field).fillMaxWidth().tabLeavesField(),
     )
     val found = vm.titleFound
     OutlinedTextField(

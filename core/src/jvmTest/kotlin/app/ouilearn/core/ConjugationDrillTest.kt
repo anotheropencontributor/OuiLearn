@@ -334,6 +334,16 @@ class ConjugationDrillTest {
     }
 
     @Test
+    fun aReflexiveVerbIsFoundWithOrWithoutSe() {
+        val verbs = listOf("se réfugier", "s'évaporer", "se marier", "marier").map { ConjugationVerb(it, it, "", Level.B1) }
+        for ((typed, found) in listOf(
+            "réfugier" to "se réfugier", "refugier" to "se réfugier", "se réfugier" to "se réfugier",
+            "évaporer" to "s'évaporer", "s’évaporer" to "s'évaporer", "marier" to "marier",
+        )) assertEquals(found, ConjugationVerb.typed(verbs, typed)?.infinitive, typed)
+        assertEquals(null, ConjugationVerb.typed(verbs, "fuir"))
+    }
+
+    @Test
     fun aMeaningThatBelongsToAnotherVerbIsSkipped() {
         assertEquals("to dispatch", ConjugationVerb.glossFor(listOf("to hurry (se dépêcher)", "to dispatch")))
         assertEquals("to untangle", ConjugationVerb.glossFor(listOf("to manage, to get by (s’en sortir)", "to untangle")))

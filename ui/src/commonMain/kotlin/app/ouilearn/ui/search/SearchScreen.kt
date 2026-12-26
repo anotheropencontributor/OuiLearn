@@ -72,6 +72,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Region
@@ -267,8 +268,7 @@ class SearchViewModel(
     private suspend fun verb(query: String, settings: Settings): VerbHit? {
         val typed = BrowseSearch.normalize(query, strictAccents = false).trim()
         if (INFINITIVE_ENDINGS.none(typed::endsWith)) return null
-        val verb = deck.trainers.conjugationVerbs(settings, allLevels = true)
-            .firstOrNull { BrowseSearch.normalize(it.infinitive, strictAccents = false) == typed } ?: return null
+        val verb = ConjugationVerb.typed(deck.trainers.conjugationVerbs(settings, allLevels = true), query) ?: return null
         val forms = FrenchConjugator.conjugate(verb.infinitive, "verbe")?.tenses?.get(VerbTense.Present).orEmpty()
         return VerbHit(verb.infinitive, forms.map { it.spoken }.filter { it.isNotBlank() }.take(3).joinToString(", "))
     }

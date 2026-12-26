@@ -148,8 +148,9 @@ object GenderTrainer {
      * Whether Le or la asks [entry] as one of the everyday nouns, for a learner in [region]. Left
      * out: the other region's words, slang and vulgar words, nouns whose note accepts the other gender too (interview), and
      * nouns that change with the person they describe (un ouvrier, une ouvrière), which have no
-     * single answer. Those are the masculine nouns spelled like an adjective with its own feminine,
-     * listed in [variableAdjectives], apart from the ones that name a thing (le plan, le feu). A
+     * single answer. Those are the nouns in [PERSON_NOUNS], and the masculine nouns spelled like an
+     * adjective with its own feminine, listed in [variableAdjectives], apart from the ones that name a
+     * thing (le plan, le feu). A
      * feminine noun spelled like an adjective names a thing (la rose, la fin), and so does a noun
      * spelled like a verb or an adverb (le dîner, le bien), unless it is in [SKIPPED_NOUNS] (le
      * peu, la reum). A noun French uses with no article (août, minuit) has no le or la to
@@ -160,7 +161,7 @@ object GenderTrainer {
         if (entry.region != Region.All && entry.region != region) return false
         if (entry.register in setOf(Register.Slang, Register.Vulgar)) return false
         if (entry.notes?.contains("also accepted", ignoreCase = true) == true) return false
-        if (entry.term in SKIPPED_NOUNS || Articles.takesNone(entry) || Articles.hidesGender(entry)) return false
+        if (entry.term in SKIPPED_NOUNS || entry.term in PERSON_NOUNS || Articles.takesNone(entry) || Articles.hidesGender(entry)) return false
         return when (entry.gender) {
             Gender.Masculine -> entry.term !in variableAdjectives || entry.term in THING_NOUNS
             Gender.Feminine -> true
@@ -182,6 +183,15 @@ object GenderTrainer {
         "précédent", "présent", "prêt", "public", "purificateur", "quotidien", "reçu", "réel", "remontant",
         "révélateur", "rond", "salin", "secret", "silencieux", "sous-entendu", "sous-marin", "stabilisateur",
         "stupéfiant", "sujet", "surgelé", "terminal", "vécu", "volant", "vrai",
+    )
+
+    /**
+     * Masculine nouns for a person that no adjective gives away. A woman is « une serveuse », « une
+     * vétérane », or the same word: « une témoin ».
+     */
+    private val PERSON_NOUNS = setOf(
+        "boucher", "chef", "clown", "courtisan", "faucheur", "foreur", "hôte", "jumeau", "maître", "sauveur",
+        "serveur", "skipper", "témoin", "tondeur", "vainqueur", "veilleur", "vétéran",
     )
 
     /**

@@ -97,7 +97,8 @@ class ContentSearch(
     }
     private val situationNames = NameSearch(situations) { listOfNotNull(it.title, it.titleFr) }
     private val textNames = NameSearch(texts) { listOf(it.title, it.titleEn, it.author).filter(String::isNotEmpty) }
-    private val topicNames = NameSearch(topics) { listOfNotNull(it.title, it.titleFr, it.summary, it.summaryFr) }
+    private val topicNames = NameSearch(topics) { listOfNotNull(it.title, it.titleFr) }
+    private val topicSummaries = NameSearch(topics) { listOfNotNull(it.title, it.titleFr, it.summary, it.summaryFr) }
     private val tenseNames = NameSearch(VerbTense.entries.toList()) { TENSE_NAMES.getValue(it) }
     private val trainerNames = NameSearch(SearchPlace.entries.filter { it.trainer }) { it.names.toList() }
     private val placeNames = NameSearch(SearchPlace.entries.filter { !it.trainer }) { it.names.toList() }
@@ -113,13 +114,23 @@ class ContentSearch(
                 mistakeNames.find().map(PracticeHit::Slip),
             situations = situationNames.find(),
             texts = textNames.find(),
-            topics = topicNames.find(),
+            topics = if (NOT_A_LETTER.split(query.lowercase()).all { it.isEmpty() || it in SMALL_WORDS }) emptyList() else (topicNames.find() + topicSummaries.find()).distinct(),
             places = placeNames.find(),
         )
     }
 
     companion object {
         private const val SHORTEST_NAME = 3
+
+        private val NOT_A_LETTER = Regex("[^\\p{L}]+")
+
+        /** Words that most summaries hold, which someone types to find the word itself: « avec », "with". */
+        private val SMALL_WORDS = setOf(
+            "à", "and", "are", "aux", "avec", "can", "ce", "ces", "chez", "comme", "dans", "de", "des", "du", "each", "elle", "en",
+            "entre", "est", "et", "for", "from", "how", "in", "into", "is", "it", "la", "le", "les", "leur", "like", "of", "on",
+            "one", "or", "others", "ou", "où", "out", "par", "pas", "pour", "put", "que", "qui", "sa", "sans", "se", "ses", "son",
+            "sur", "that", "the", "their", "them", "to", "un", "une", "up", "vos", "votre", "vous", "what", "with", "you", "your",
+        )
 
         /** What each tense goes by, first its name in French. */
         internal val TENSE_NAMES: Map<VerbTense, List<String>> = mapOf(

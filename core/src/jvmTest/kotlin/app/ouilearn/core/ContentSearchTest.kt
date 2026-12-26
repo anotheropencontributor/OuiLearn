@@ -68,6 +68,11 @@ class ContentSearchTest {
         assertEquals("food", topicsFor("cooking").first())
         assertContains(topicsFor("animaux"), "animals")
         assertEquals(emptyList(), topicsFor("subjunctive"))
+        // Work and careers comes before In the news, which has "work" in its summary.
+        assertEquals("work", topicsFor("work").first())
+        assertEquals("health", topicsFor("santé").first())
+        for (query in listOf("the", "and", "with", "avec", "les", "pour")) assertEquals(emptyList(), topicsFor(query), query)
+        assertContains(topicsFor("food and cooking"), "food")
     }
 
     @Test

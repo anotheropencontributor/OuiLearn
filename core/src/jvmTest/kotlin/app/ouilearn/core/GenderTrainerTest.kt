@@ -84,9 +84,10 @@ class GenderTrainerTest {
         for (id in listOf("lx-rose-noun", "lx-vache-noun", "lx-fin-noun", "lx-diner-noun", "lx-bien-noun", "oasis", "icone", "lx-plan-noun", "lx-feu-noun", "lx-decollete-noun")) {
             assertTrue(asked(id), "$id should be asked")
         }
-        // Un ouvrier, une ouvrière: no single answer. Interview takes either gender. Le peu and le tout are grammar words
-        // first, and la reum is verlan.
-        for (id in listOf("lx-ouvrier-noun", "lx-blond-noun", "interview", "lx-peu-noun", "lx-tout-noun", "fr-reum")) {
+        // Un ouvrier, une ouvrière; un serveur, une serveuse: no single answer. Interview and sitcom take either
+        // gender. Le peu and le tout are grammar words first, and la reum is verlan.
+        for (id in listOf("lx-ouvrier-noun", "lx-blond-noun", "interview", "lx-peu-noun", "lx-tout-noun", "fr-reum", "lx-serveur-noun", "lx-temoin-noun",
+            "lx-sitcom-noun")) {
             assertFalse(asked(id), "$id should not be asked")
         }
     }

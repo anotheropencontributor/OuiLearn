@@ -248,6 +248,14 @@ const val PART_ALL = 0
 const val PART_PHRASES = 1
 const val PART_WORDS = 2
 
+/** Where [CardDao.fresh] looks for new cards when it isn't given a topic. */
+const val AMONG_LEVELS = 0
+const val AMONG_HAND_WRITTEN = 1
+const val AMONG_MET = 2
+
+/** True for a card that has been answered or sorted. The index on the state only helps when the states are named. */
+private const val MET = "state IN ('Learning', 'Review', 'Relearning')"
+
 /**
  * True when card `c` has no mark that keeps a new card back. A listening card that an earlier version
  * made with its word's Not sure mark is let through too: the mark meant nothing on a new card.
@@ -305,7 +313,12 @@ interface CardDao {
     suspend fun deleteAll()
 
     /** The words answered from [since] up to, but not at, [until]: the study day so far, say. */
-    @Query("SELECT DISTINCT entryId FROM cards WHERE (introducedAt >= :since AND introducedAt < :until) OR (lastReview >= :since AND lastReview < :until)")
+    @Query(
+        """
+        SELECT entryId FROM cards WHERE introducedAt >= :since AND introducedAt < :until
+        UNION SELECT entryId FROM cards WHERE $MET AND lastReview >= :since AND lastReview < :until
+        """,
+    )
     suspend fun metSince(since: Long, until: Long): List<String>
 
     /** Of the words the learner asked for, those first met from [since] up to, but not at, [until]. */
@@ -570,12 +583,28 @@ interface CardDao {
      * With a [topic], the topic's words are picked out first: the CASE below asks the same again,
      * but SQLite can only start from the topic's list when it is said on its own, and otherwise goes
      * through every new card.
+     *
+     * Without one, [among] says which words are picked out first in the same way, so that the thousands of
+     * others are neither looked up nor sorted: those of the levels [near], with the learner's own cards and
+     * what they asked for at any level ([AMONG_LEVELS]), the few that aren't in the frequency deck
+     * ([AMONG_HAND_WRITTEN]), or those with a card started ([AMONG_MET]).
+     * A word asked for in one direction only brings its others along, so the levels are asked again below:
+     * a card of a later level mustn't count towards the [limit] of an earlier one.
+     *
+     * The plus before the state keeps SQLite off its index, which leads to nearly every card there is.
      */
     @Query(
         """
         SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
-        WHERE c.state = 'New' AND $FRESH_FLAG AND c.direction IN (:directions)
-            AND (:topic IS NULL OR c.entryId IN (SELECT entryId FROM entry_topics WHERE topic = :topic))
+        WHERE +c.state = 'New' AND $FRESH_FLAG AND c.direction IN (:directions)
+            AND c.entryId IN (
+                SELECT entryId FROM entry_topics WHERE topic = :topic
+                UNION ALL SELECT id FROM entries WHERE :topic IS NULL AND :among = $AMONG_LEVELS AND level IN (:near)
+                UNION ALL SELECT id FROM entries WHERE :topic IS NULL AND :among = $AMONG_LEVELS AND id GLOB 'user-*'
+                UNION ALL SELECT entryId FROM cards WHERE :topic IS NULL AND :among = $AMONG_LEVELS AND priority > 0
+                UNION ALL SELECT id FROM entries WHERE :topic IS NULL AND :among = $AMONG_HAND_WRITTEN AND id NOT GLOB 'lx-*'
+                UNION ALL SELECT entryId FROM cards WHERE :topic IS NULL AND :among = $AMONG_MET AND $MET)
+            AND (:topic IS NOT NULL OR :among != $AMONG_LEVELS OR c.priority > 0 OR e.custom OR e.level IN (:near))
             AND CASE WHEN :topic IS NULL THEN c.priority > 0 OR (e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions)
                     AND e.deck IN (:decks) AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
                     AND NOT ($UNLISTED))
@@ -587,7 +616,7 @@ interface CardDao {
                     AND (c.direction != 'Listening' OR s.flag = 'None')
                     AND s.state != 'New' AND NOT (COALESCE(s.introducedAt, s.lastReview) >= :dayStart AND COALESCE(s.introducedAt, s.lastReview) < :dayEnd)))
             AND NOT EXISTS (
-                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
+                SELECT 1 FROM cards s WHERE s.entryId = e.id AND s.direction != c.direction
                     AND ((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd) OR (s.lastReview >= :dayStart AND s.lastReview < :dayEnd)))
             AND (:part = $PART_ALL OR (:part = $PART_PHRASES) = (e.deck = 'core'))
             AND (:sentences OR e.type != 'Sentence')
@@ -610,6 +639,8 @@ interface CardDao {
         topics: List<String>,
         topic: String?,
         startLevel: String,
+        among: Int,
+        near: List<String>,
         staggered: Boolean,
         dayStart: Long,
         dayEnd: Long,

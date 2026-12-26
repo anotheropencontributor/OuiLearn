@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 # topic	entry_id	# term
 # Words and expressions of the other decks that belong to a topic besides the ones in its « words » list in
 # data.py. They follow the topic's own cards. Read by tools/build_topics.py, which refuses an id without a

@@ -54,6 +54,8 @@ ORIGINALS = (
 
 # Content kept in tools/ for the build scripts. It becomes the CC BY-SA 4.0 decks.
 CONTENT = {
+    "tools/idioms/construction_groups.tsv": WRITTEN,
+    "tools/idioms/families.tsv": WRITTEN,
     "tools/lessons/a1.py": WRITTEN,
     "tools/lessons/a2.py": WRITTEN,
     "tools/lessons/b1.py": WRITTEN,
@@ -61,6 +63,7 @@ CONTENT = {
     "tools/lessons/c1.py": WRITTEN,
     "tools/lessons/c2.py": WRITTEN,
     "tools/topics/data.py": WRITTEN,
+    "tools/topics/words.tsv": WRITTEN,
     "tools/reading/authors.py": WRITTEN,
     "tools/reading/glossary_cards.py": WRITTEN,
     "tools/reading/glossary_forms.py": WRITTEN,
@@ -72,10 +75,12 @@ CONTENT = {
     "tools/reading/retold.py": WRITTEN,
     "tools/reading/retold_more.py": WRITTEN,
     "tools/reading/retold_women.py": WRITTEN,
+    "tools/reading/topics.py": WRITTEN,
     "tools/reading/written.py": WRITTEN,
     "tools/sentence_address.tsv": WRITTEN,
     "tools/sentence_gender.tsv": WRITTEN,
     "tools/sentence_numbers.tsv": WRITTEN,
+    "tools/situation_cards.tsv": WRITTEN,
     "tools/accepted_answers.tsv": ADAPTED,
     "tools/cefr_overrides.tsv": ADAPTED,
     "tools/explicit_meanings.tsv": ADAPTED,

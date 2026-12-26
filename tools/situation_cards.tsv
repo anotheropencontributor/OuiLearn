@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 # situation	entry_id	# term
 # Cards that Say it asks about in one more situation than their deck row names in « uses ». A card belongs
 # where a learner would say it as it stands, or with its verb conjugated. Read by tools/apply_situations.py.

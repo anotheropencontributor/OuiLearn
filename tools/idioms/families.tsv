@@ -1,3 +1,8 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
 # The families of every expression card, one row per card: id, term, families (joined by ", ").
 # tools/apply_families.py writes them as tags on the cards of core.json, topics.json, and frequency.json.
 # A family is what an expression mentions, or what it is about. The names are stored, so none is renamed.

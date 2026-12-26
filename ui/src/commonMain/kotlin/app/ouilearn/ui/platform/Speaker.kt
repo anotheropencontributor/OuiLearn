@@ -13,7 +13,9 @@ package app.ouilearn.ui.platform
 
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.data.Settings
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.emptyFlow
 
 /** How a text read aloud came to its end. */
 enum class SpeechEnd {
@@ -37,6 +39,9 @@ enum class SpeechEnd {
 interface Speaker {
     /** The normalized text currently being read aloud, or null when idle. */
     val speaking: StateFlow<String?>
+
+    /** Tells each time a word from [speak] or [say] stays unread for want of a French voice, which [read] returns instead. */
+    val unread: Flow<Unit> get() = emptyFlow()
 
     /** Reads [text], a word or a sentence as a card writes it; the same text again stops it. */
     fun speak(text: String, settings: Settings) = say(speakable(text), settings)

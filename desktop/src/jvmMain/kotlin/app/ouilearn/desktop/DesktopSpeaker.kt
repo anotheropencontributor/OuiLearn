@@ -26,8 +26,11 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -42,6 +45,8 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _speaking = MutableStateFlow<String?>(null)
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
+    private val _unread = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    override val unread: Flow<Unit> = _unread.asSharedFlow()
     private var process: Process? = null
 
     @Volatile
@@ -168,7 +173,11 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
             NO_FRENCH_VOICE -> SpeechEnd.NoVoice
             else -> SpeechEnd.Failed
         }
-        request.end?.complete(how)
+        if (request.end == null) {
+            if (how == SpeechEnd.NoVoice) _unread.tryEmit(Unit)
+        } else {
+            request.end.complete(how)
+        }
     }
 
     private fun accent(settings: Settings): VoiceAccent = when (settings.voiceAccent) {

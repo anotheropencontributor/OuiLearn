@@ -52,10 +52,14 @@ class Listening(private val speaker: Speaker, private val settings: SettingsRepo
     private var slow = false
     private var run: Job? = null
 
+    /** Whether the voice has got through a paragraph since this was opened, so that it is there when one fails. */
+    private var heard = false
+
     /** Starts listening to [texts], a text's paragraphs, at the one numbered [from]. */
     fun start(texts: List<String>, from: Int) {
         if (texts.isEmpty()) return
-        paragraphs = texts.map { it.replace(CUT, "").trim() }
+        paragraphs = texts.map(Speaker::paragraph)
+        heard = false
         play(from)
     }
 
@@ -75,7 +79,6 @@ class Listening(private val speaker: Speaker, private val settings: SettingsRepo
             before?.cancelAndJoin()
             val chosen = settings.current()
             val spoken = if (slow) chosen.copy(speechRate = (chosen.speechRate * SLOWER).coerceAtLeast(SLOWEST)) else chosen
-            var heard = false
             val end = speaker.read(paragraphs.drop(start), spoken) { n ->
                 if (n > 0) heard = true
                 _state.update { it?.copy(at = start + n) }
@@ -113,9 +116,6 @@ class Listening(private val speaker: Speaker, private val settings: SettingsRepo
     }
 
     private companion object {
-        /** Where a passage is left out, which a voice would spell out or say as « points de suspension ». */
-        val CUT = Regex("\\s*\\[…]")
-
         /** How much slower Slow is than the learner's own speed. */
         const val SLOWER = 0.7f
 

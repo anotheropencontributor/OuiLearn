@@ -83,7 +83,8 @@ fun plainLine(text: String): String {
             else -> out.append(c)
         }
     }
-    return out.toString().trim()
+    // A run of spaces is seen as one, and thousands would make each look at the text slow.
+    return out.filterIndexed { i, c -> !(c.isWhitespace() && i > 0 && out[i - 1].isWhitespace()) }.toString().trim()
 }
 
 private const val END = ":end"

@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.notes.NoteWords
+import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.text.ExpressionWords
 import app.ouilearn.core.text.GrammarWords
@@ -72,16 +73,18 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
 
     /**
      * An unread text of [level] that uses at least [FEWEST_WORDS] of the words just studied, the one with the
-     * most of them, or null when none does. The words that most texts of the level have are no reason to read one.
+     * most of them, or null when none does. Of those with as many, one that isn't about the other region
+     * than the learner's [region] comes first. The words that most texts of the level have are no reason to read one.
      */
-    suspend fun textWith(words: Set<String>, level: Level, read: Set<String>): SuggestedText? {
+    suspend fun textWith(words: Set<String>, level: Level, read: Set<String>, region: Region): SuggestedText? {
         if (words.size < FEWEST_WORDS) return null
         val texts = textsAt(level)
         val unread = texts.filter { it.id !in read }.ifEmpty { return null }
         val uses = levelUses(level)
         val ids = texts.mapTo(HashSet()) { it.id }
         val found = words.map { word -> uses.of(word).filter { it in ids } }.filter { it.size <= texts.size / 2 }.flatten().groupingBy { it }.eachCount()
-        val text = unread.maxBy { found[it.id] ?: 0 }
+        val most = unread.maxOf { found[it.id] ?: 0 }
+        val text = checkNotNull(ReadingLibrary.next(unread.filter { (found[it.id] ?: 0) == most }, level, read, region))
         val count = found[text.id] ?: 0
         return if (count < FEWEST_WORDS) null else SuggestedText(text, count)
     }

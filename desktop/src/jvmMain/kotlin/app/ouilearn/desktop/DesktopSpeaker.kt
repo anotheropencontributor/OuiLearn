@@ -20,6 +20,7 @@ import java.io.File
 import java.io.IOException
 import java.io.OutputStream
 import java.util.concurrent.TimeUnit
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Reads French aloud with the computer's own voices, through the system's speech command: Speech
@@ -36,11 +38,14 @@ import kotlinx.coroutines.launch
  * the Windows speech API through PowerShell. Each text is one short process, stopped when another
  * starts or the screen asks.
  */
-class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : Speaker {
+class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find() }) : Speaker {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _speaking = MutableStateFlow<String?>(null)
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
     private var process: Process? = null
+
+    @Volatile
+    private var engine: SpeechEngine? = null
 
     /** The text asked for last, from when it is asked for until it has been read or stopped. */
     private var asked: Request? = null
@@ -52,21 +57,22 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
     private class Request(val text: String, val end: CompletableDeferred<SpeechEnd>? = null)
 
     @Synchronized
-    override fun speak(text: String, settings: Settings) {
-        val spoken = Speaker.speakable(text)
-        if (spoken.isBlank()) return
-        if (asked?.text == spoken) return stop()
+    override fun say(text: String, settings: Settings) {
+        if (text.isBlank()) return
+        if (asked?.text == text) return stop()
         stop()
-        begin(engine ?: return, Request(spoken), settings)
+        begin(Request(text), settings)
     }
 
     override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd {
         stop()
-        val voice = engine?.takeIf { it.french } ?: return SpeechEnd.NoVoice
+        if (withContext(Dispatchers.IO) { voice() }?.french != true) return SpeechEnd.NoVoice
         texts.forEachIndexed { i, text ->
             onStart(i)
             val end = CompletableDeferred<SpeechEnd>()
-            begin(voice, Request(text, end), settings)
+            // A word asked for since the last paragraph ended is read instead of this one.
+            val free = synchronized(this) { (asked == null).also { if (it) begin(Request(text, end), settings) } }
+            if (!free) return SpeechEnd.Stopped
             try {
                 val how = end.await()
                 if (how != SpeechEnd.Finished) return how
@@ -78,12 +84,19 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
         return SpeechEnd.Finished
     }
 
+    /** The computer's speech command, looked for again until there is one with a French voice, as the learner may have added it since. */
+    private fun voice(): SpeechEngine? = engine?.takeIf { it.french } ?: find().also { engine = it }
+
     @Synchronized
-    private fun begin(voice: SpeechEngine, request: Request, settings: Settings) {
+    private fun begin(request: Request, settings: Settings) {
         asked = request
-        val command = voice.command(request.text, accent(settings), settings.speechRate)
-        // Off the screen's thread: starting a command and handing it a long paragraph can take a moment.
-        scope.launch { run(request, command, voice.input(request.text)) }
+        // Off the screen's thread: finding or starting a command and handing it a long paragraph can take a moment.
+        scope.launch {
+            when (val voice = voice()) {
+                null -> finished(request, NO_FRENCH_VOICE)
+                else -> run(request, voice.command(request.text, accent(settings), settings.speechRate), voice.input(request.text))
+            }
+        }
     }
 
     private fun run(request: Request, command: List<String>, input: String?) {
@@ -175,7 +188,7 @@ sealed class SpeechEngine {
     /** Speech Dispatcher, which KDE and GNOME both use; it picks the French voice of its own engine. */
     data class SpeechDispatcher(val path: String) : SpeechEngine() {
         override fun command(text: String, accent: VoiceAccent, rate: Float) =
-            listOf(path, "--wait", "--language", "fr", "--rate", (((rate - 1f) * 100).toInt().coerceIn(-100, 100)).toString(), "--", text)
+            listOf(path, "--wait", "--language", "fr", "--rate", (((rate - 1f) * 100).roundToInt().coerceIn(-100, 100)).toString(), "--", text)
 
         override fun stopCommand() = listOf(path, "--cancel")
     }
@@ -205,7 +218,7 @@ sealed class SpeechEngine {
         override fun command(text: String, accent: VoiceAccent, rate: Float): List<String> {
             val culture = if (accent == VoiceAccent.Quebec) "fr-CA" else "fr-FR"
             // System.Speech's rate runs from -10 to 10, 0 being normal.
-            val speed = ((rate - 1f) * 10).toInt().coerceIn(-10, 10)
+            val speed = ((rate - 1f) * 10).roundToInt().coerceIn(-10, 10)
             val script = "[Console]::InputEncoding = [Text.Encoding]::UTF8; " +
                 "Add-Type -AssemblyName System.Speech; " +
                 "\$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; " +

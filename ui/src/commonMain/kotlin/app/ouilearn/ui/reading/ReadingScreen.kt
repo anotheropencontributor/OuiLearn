@@ -332,7 +332,8 @@ class ReadingViewModel(
         }
     }
 
-    fun speak(text: String) = words.speak(text)
+    /** Reads the paragraph [text] aloud. */
+    fun speak(text: String) = words.say(Speaker.paragraph(text))
 
     // A text being listened to stops with viewModelScope. The next text may be playing by now, as this
     // page goes only once the other has slid in.
@@ -418,11 +419,13 @@ private fun ReadingPage(
     // Read to its end on this visit, a text is finished, also when the learner looks back up its last
     // page. Turning to another page or listening again reads on.
     var finished by rememberSaveable(id) { mutableStateOf(false) }
+    // A text read before keeps a place again once the learner turns a page or listens, not for a look at it.
+    var readAgain by rememberSaveable(id) { mutableStateOf(false) }
     // The place this page kept last. The same text can be open in Learn and from Today, so the page may
     // come back into view after the learner has read on in the other.
     var kept by rememberSaveable(id) { mutableStateOf("") }
     fun keepPlace(at: ReadingPosition) {
-        if (!reading || finished || id in container.activityProgress.totals.value.readingsDone) return
+        if (!reading || finished || !readAgain && id in container.activityProgress.totals.value.readingsDone) return
         val here = "${at.page}:${at.paragraph}"
         if (here == kept && positions.readOnSince(id, at)) return
         kept = here
@@ -516,6 +519,7 @@ private fun ReadingPage(
             openAtEnd = if (atEnd) to else null
             page = to
             reading = true
+            readAgain = true
             finished = false
             kept = ""
             keepPlace(ReadingPosition(to))
@@ -524,6 +528,7 @@ private fun ReadingPage(
         val pageLists = remember(id) { mutableMapOf<Int, LazyListState>() }
         fun play(from: Int) {
             reading = true
+            readAgain = true
             finished = false
             kept = ""
             vm.listening.start(text.paragraphs.map { it.fr }, from)
@@ -660,6 +665,17 @@ private fun ReadingPage(
                     // Once the voice has been followed, the place is where it stopped until the learner scrolls. Closing
                     // its panel makes the page taller, which can move another paragraph to the top.
                     var voiceLed by remember(cueList) { mutableStateOf(false) }
+                    // Nor is the end in view a sign of having read that far, until then.
+                    var atVoice by remember(cueList) { mutableStateOf(false) }
+                    androidx.compose.runtime.LaunchedEffect(cueList, following) {
+                        if (following) atVoice = true
+                        else if (atVoice) {
+                            // The last scroll towards the voice has stopped by then.
+                            repeat(2) { withFrameNanos { } }
+                            snapshotFlow { cueList.isScrollInProgress }.first { it }
+                            atVoice = false
+                        }
+                    }
                     androidx.compose.runtime.LaunchedEffect(cueList, at, following) {
                         if (following) {
                             voiceLed = true
@@ -697,8 +713,8 @@ private fun ReadingPage(
                             reading = true
                         }
                     }
-                    androidx.compose.runtime.LaunchedEffect(atEnd, last, reading, following, settings?.autoMarkReadings) {
-                        if (!last || !atEnd || !reading || following) return@LaunchedEffect
+                    androidx.compose.runtime.LaunchedEffect(atEnd, last, reading, following || atVoice, settings?.autoMarkReadings) {
+                        if (!last || !atEnd || !reading || following || atVoice) return@LaunchedEffect
                         finished = true
                         positions.forget(id)
                         if (settings?.autoMarkReadings == true && !unmarkedHere) container.activityProgress.markReading(id, true)
@@ -707,8 +723,8 @@ private fun ReadingPage(
                     val endShown by remember(cueList) {
                         derivedStateOf { cueList.layoutInfo.totalItemsCount > 0 && !cueList.canScrollForward }
                     }
-                    androidx.compose.runtime.LaunchedEffect(endShown, last, reading, following) {
-                        if (last && endShown && reading && !following) container.activityProgress.countReading(id)
+                    androidx.compose.runtime.LaunchedEffect(endShown, last, reading, following || atVoice) {
+                        if (last && endShown && reading && !following && (!atVoice || !cueList.canScrollBackward)) container.activityProgress.countReading(id)
                     }
                     // The paragraph being read stays in view, below the top so the one before it shows too.
                     val above = with(density) { 72.dp.roundToPx() }
@@ -789,7 +805,7 @@ private fun ReadingPage(
                                         } else {
                                             ParagraphRow(
                                                 p.fr, p.en, p.footnote, english, marks,
-                                                playing = speaking == app.ouilearn.ui.platform.Speaker.speakable(p.fr),
+                                                playing = speaking == Speaker.paragraph(p.fr),
                                                 onWord = vm.words::open,
                                                 onSpeak = { vm.speak(p.fr) },
                                             )

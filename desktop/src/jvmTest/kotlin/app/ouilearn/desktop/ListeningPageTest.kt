@@ -17,21 +17,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.Density
 import androidx.lifecycle.ViewModelStore
 import app.ouilearn.core.reading.OwnParagraph
 import app.ouilearn.core.reading.OwnText
@@ -81,7 +86,7 @@ class ListeningPageTest {
         var reading: String? = null
         private var end = CompletableDeferred<SpeechEnd>()
 
-        override fun speak(text: String, settings: Settings) {
+        override fun say(text: String, settings: Settings) {
             speaking.value = text
         }
 
@@ -128,12 +133,13 @@ class ListeningPageTest {
         Locale.setDefault(before)
     }
 
-    private fun page(id: String, listen: Boolean = false, wide: Boolean = false, test: DesktopComposeUiTest.() -> Unit) =
-        runDesktopComposeUiTest(width = if (wide) 1280 else 412, height = 800) {
+    /** A page on a phone, in a [wide] window, or on a [small] phone with text twice the size. */
+    private fun page(id: String, listen: Boolean = false, wide: Boolean = false, small: Boolean = false, test: DesktopComposeUiTest.() -> Unit) =
+        runDesktopComposeUiTest(width = if (wide) 1280 else if (small) 320 else 412, height = if (small) 568 else 800) {
             val settings = runBlocking { container.settings.current() }
             setContent {
                 val keys = remember { KeyHandlers() }
-                CompositionLocalProvider(LocalAppServices provides services, LocalWideLayout provides wide, LocalKeyHandlers provides keys) {
+                CompositionLocalProvider(LocalAppServices provides services, LocalWideLayout provides wide, LocalKeyHandlers provides keys, LocalDensity provides Density(1f, if (small) 2f else 1f)) {
                     Box(Modifier.onPreviewKeyEvent(keys::handle)) {
                         OuiLearnTheme(settings) { ReadingScreen(id, {}, {}, {}, {}, listen = listen) }
                     }
@@ -328,6 +334,60 @@ class ListeningPageTest {
             press("Not now")
             assertFalse(shows("No French voice on this device"))
             assertTrue(shows("Perrette va au marché"))
+        }
+    }
+
+    /** Closing the panel leaves the end of the page in view, which says nothing about how far the learner got. */
+    @Test
+    fun leavingTheVoiceBeforeTheEndMarksNothingUntilThePageIsScrolled() {
+        val lines = List(6) { OwnParagraph("Paragraphe ${it + 1}. " + "Il neige ce matin à Québec et nous restons à la maison. ".repeat(4)) }
+        val id = runBlocking { container.texts.add(OwnText("La neige", lines)) }
+        page(id, listen = true) {
+            waitFor("Paragraph 1 of 6")
+            repeat(4) { endsParagraph() }
+            waitFor("Paragraph 5 of 6")
+            press("Stop listening")
+            mainClock.advanceTimeBy(2_000)
+            waitForIdle()
+            assertFalse(read(id))
+            assertFalse(id in container.activityProgress.totals.value.readingsDone)
+            assertEquals(ReadingPosition(0, 4), container.readingPositions.of(id))
+            onAllNodes(hasScrollToIndexAction()).onFirst().performTouchInput { swipeUp() }
+            waitUntil("the end counts", 30_000) { read(id) }
+            assertTrue(id in container.activityProgress.totals.value.readingsDone)
+        }
+    }
+
+    /** Reading a text a second time, a page turned is a place to come back to. */
+    @Test
+    fun aTextReadBeforeKeepsAPlaceOnceAPageIsTurned() {
+        container.activityProgress.markReading(NECKLACE, true)
+        page(NECKLACE, wide = true) {
+            waitFor("Page 1 of 5")
+            press("3. Le bal")
+            waitFor("Page 3 of 5")
+            assertEquals(2, container.readingPositions.of(NECKLACE)?.page)
+            // Today doesn't offer to go on with it.
+            assertFalse(NECKLACE in container.readingPositions.unfinished(container.activityProgress.totals.value.readingsDone))
+        }
+    }
+
+    /** With the largest text on the smallest screen, the words scroll and the buttons stay. */
+    @Test
+    fun thePanelFitsASmallScreenWithLargeText() {
+        voice.french = false
+        page(MILKMAID, listen = true, small = true) {
+            waitFor("No French voice on this device")
+            for (button in listOf("Try again", "Not now")) {
+                val bounds = onAllNodes(hasText(button) and hasClickAction()).onFirst().fetchSemanticsNode().let { it.boundsInRoot to it.size }
+                assertTrue(bounds.first.bottom <= 568f && bounds.first.height >= 47f && bounds.first.height == bounds.second.height.toFloat(), "$button: $bounds")
+            }
+            voice.french = true
+            press("Try again")
+            waitFor("Paragraph 1 of 5")
+            // The place has a line of its own, and Slow is under it.
+            fun bounds(text: String) = onAllNodes(hasText(text)).onFirst().fetchSemanticsNode().boundsInRoot
+            assertTrue(bounds("Slow").top >= bounds("Paragraph 1 of 5").bottom - 1f)
         }
     }
 

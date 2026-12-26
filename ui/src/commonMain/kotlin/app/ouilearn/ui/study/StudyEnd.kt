@@ -344,7 +344,7 @@ internal fun TextToRead(state: StudyUiState, onOpenText: (String) -> Unit) {
     val found by produceState<SuggestedText?>(null, state.answeredWords, read == null) {
         value = read?.let {
             withContext(Dispatchers.Default) {
-                withTimeoutOrNull(TEXT_WAIT_MS) { container.deck.finder.textWith(state.answeredWords, state.settings.startLevel, it) }
+                withTimeoutOrNull(TEXT_WAIT_MS) { container.deck.finder.textWith(state.answeredWords, state.settings.startLevel, it, state.settings.region) }
             }
         }
     }

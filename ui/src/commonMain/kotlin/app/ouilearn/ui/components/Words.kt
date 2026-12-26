@@ -547,9 +547,12 @@ class WordTools(
         }
     }
 
-    fun speak(text: String) {
-        asked = Speaker.speakable(text)
-        scope.launch { speaker.speak(text, settingsRepo.current()) }
+    fun speak(text: String) = say(Speaker.speakable(text))
+
+    /** Reads [text] as it is written. */
+    fun say(text: String) {
+        asked = text
+        scope.launch { speaker.say(text, settingsRepo.current()) }
     }
 
     /** Stops the voice if it still reads what was asked for here, and leaves another page's alone. */

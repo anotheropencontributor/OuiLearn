@@ -257,6 +257,18 @@ class OwnTextFormTest {
         assertEquals(emptyList(), parts(" \n\u200B\n"))
     }
 
+    /** One empty line somewhere doesn't change how the lines above are read. */
+    @Test
+    fun frenchAndEnglishTakeTurnsWithOrWithoutEmptyLines() {
+        val pairs = listOf(OwnParagraph("Le chat dort.", "The cat sleeps."), OwnParagraph("Le chien court.", "The dog runs."), OwnParagraph("Il pleut.", "It rains."))
+        val field = "Le chat dort.\nen | The cat sleeps.\nLe chien court.\nen | The dog runs.\nIl pleut.\nen | It rains."
+        for (joined in listOf(true, false)) {
+            assertEquals(pairs, OwnTextForm.ofField(field.replace("runs.\n", "runs.\n\n"), joined))
+        }
+        assertEquals(pairs, OwnTextForm.ofField(field, joined = true))
+        assertEquals(listOf(OwnParagraph("Un vers", "A line\nAnother")), OwnTextForm.ofField("Un vers\nen | A line\nen | Another\n", joined = false))
+    }
+
     @Test
     fun aTextIsTheSameAfterTheFieldItIsChangedIn() {
         val verse = weekend.copy(paragraphs = weekend.paragraphs + OwnParagraph("Mignonne, allons voir si la rose qui ce matin avait\ndéclose", "Darling,\nlet us see"))
@@ -291,6 +303,8 @@ class OwnTextFormTest {
         fun parts(field: String) = OwnTextForm.ofField(field, joined = true).map { it.fr }
         assertEquals(listOf("Un vers", "Un autre", "La fin"), parts("Un vers\u000BUn autre\u0085La fin"))
         assertEquals(listOf("La page un", "La page deux"), parts("La page un\r\n\u000CLa page deux"))
+        assertEquals(listOf("L’école en\u00A0: face"), parts("L’école  en\u00A0\u202F: face"))
+        assertEquals(listOf("Bonjour à tous."), parts("Bonjour" + " ".repeat(20_000) + "à \t tous."))
         assertEquals(listOf("L’élève a enfin peut-être fini."), parts("L’e\u0301le\u0300ve a en\uFB01n peut\u2011être fini."))
     }
 

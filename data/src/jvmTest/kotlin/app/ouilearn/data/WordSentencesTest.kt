@@ -14,6 +14,7 @@ package app.ouilearn.data
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.runBlocking
 import org.junit.AfterClass
@@ -79,14 +80,29 @@ class WordSentencesTest {
     @Test
     fun aSuggestedTextIsUnreadAtTheLevelAndUsesTheWords() = runBlocking {
         val words = listOf("fromage", "corbeau", "renard").mapTo(LinkedHashSet()) { idOf(it, "nom") }
-        val first = checkNotNull(deck.finder.textWith(words, Level.A1, emptySet()))
+        val first = checkNotNull(deck.finder.textWith(words, Level.A1, emptySet(), Region.France))
         assertEquals(Level.A1, first.text.level)
         assertTrue(words.count { first.text.id in deck.finder.textUses().of(it) } == first.words && first.words >= 2)
-        val next = deck.finder.textWith(words, Level.A1, setOf(first.text.id))
+        val next = deck.finder.textWith(words, Level.A1, setOf(first.text.id), Region.France)
         assertTrue(next?.text?.id != first.text.id)
         // One word, or words that most texts have, are no reason to read a text.
-        assertEquals(null, deck.finder.textWith(setOf(words.first()), Level.A1, emptySet()))
-        assertEquals(null, deck.finder.textWith(setOf(idOf("être", "verbe"), idOf("avoir", "verbe")), Level.A1, emptySet()))
+        assertEquals(null, deck.finder.textWith(setOf(words.first()), Level.A1, emptySet(), Region.France))
+        assertEquals(null, deck.finder.textWith(setOf(idOf("être", "verbe"), idOf("avoir", "verbe")), Level.A1, emptySet(), Region.France))
+    }
+
+    @Test
+    fun aTextOfTheOtherRegionWaitsForOneWithAsManyWords() = runBlocking {
+        // Each region's own everyday texts at A2, with the words only they have between them.
+        val texts = ContentRepository(SourceAssets()).reading().texts.filter { it.level == Level.A2 }
+        val uses = deck.finder.textUses()
+        val marker = deck.finder.wordMarker()
+        val words = texts.associate { t -> t.id to t.paragraphs.flatMapTo(HashSet()) { p -> marker.tappable(p.fr).mapNotNull { w -> w.word?.takeIf { !it.grammar }?.id } } }
+        val quebec = texts.first { it.region == Region.Quebec }
+        val france = texts.first { t -> t.region == Region.France && (words.getValue(t.id) intersect words.getValue(quebec.id)).count { t.id in uses.of(it) && quebec.id in uses.of(it) } > 3 }
+        val others = texts.map { it.id }.toSet() - quebec.id - france.id
+        val both = (words.getValue(france.id) intersect words.getValue(quebec.id)).filter { t -> france.id in uses.of(t) && quebec.id in uses.of(t) }.toSet()
+        assertEquals(quebec.id, deck.finder.textWith(both, Level.A2, others, Region.Quebec)?.text?.id)
+        assertEquals(france.id, deck.finder.textWith(both, Level.A2, others, Region.France)?.text?.id)
     }
 
     @Test

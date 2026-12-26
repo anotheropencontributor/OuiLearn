@@ -57,14 +57,13 @@ class AndroidSpeaker(private val context: Context) : Speaker {
     var available: Boolean = true
         private set
 
-    override fun speak(text: String, settings: Settings) {
-        val spoken = Speaker.speakable(text)
-        if (spoken.isBlank()) return
-        if (_speaking.value == spoken) {
+    override fun say(text: String, settings: Settings) {
+        if (text.isBlank()) return
+        if (_speaking.value == text) {
             stop()
             return
         }
-        begin(spoken, settings, null)
+        begin(text, settings, null)
     }
 
     override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd {

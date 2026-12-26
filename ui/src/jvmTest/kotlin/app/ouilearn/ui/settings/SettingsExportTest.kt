@@ -73,7 +73,7 @@ class SettingsExportTest {
     private object NoSpeech : Speaker {
         override val speaking: StateFlow<String?> = MutableStateFlow(null)
 
-        override fun speak(text: String, settings: Settings) = Unit
+        override fun say(text: String, settings: Settings) = Unit
 
         override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
 

@@ -25,7 +25,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeOff
 import androidx.compose.material.icons.outlined.Close
@@ -67,6 +69,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.ouilearn.ui.components.ChoiceChip
+import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
@@ -118,10 +121,13 @@ internal fun ListeningPanel(ui: ListeningUi, paragraphs: Int, short: Boolean, li
                 Close(listening)
             }
             else -> Column(Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.m)) {
-                Row(Modifier.padding(top = Spacing.xs), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    Place(ui, paragraphs, Modifier.weight(1f))
-                    Slow(ui, listening)
-                    Close(listening, Modifier.offset(x = Spacing.m))
+                // With large text Slow and the cross go under the place, which would break in the middle of a word beside them.
+                FlowRow(Modifier.fillMaxWidth().padding(top = Spacing.xs), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+                    Place(ui, paragraphs, Modifier)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        Slow(ui, listening)
+                        Close(listening, Modifier.offset(x = Spacing.m))
+                    }
                 }
                 if (ui.busy) Busy() else Text(stringResource(pointerWording(Res.string.listen_tap)), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 LinearProgressIndicator(
@@ -204,15 +210,19 @@ private fun NoVoice(listening: Listening) {
         onPauseOrDispose {}
     }
     Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.l), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.AutoMirrored.Outlined.VolumeOff, contentDescription = null)
-            Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
-                Text(stringResource(Res.string.listen_no_voice), style = MaterialTheme.typography.titleSmall)
-                Text(
-                    stringResource(pointerWording(Res.string.listen_no_voice_help)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+        // On a small screen with large text the words scroll, so that the buttons stay in reach.
+        val scroll = rememberScrollState()
+        ScrollCueBox(scroll, MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.weight(1f, fill = false), showArrow = false) {
+            Row(Modifier.verticalScroll(scroll), horizontalArrangement = Arrangement.spacedBy(Spacing.l), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.AutoMirrored.Outlined.VolumeOff, contentDescription = null)
+                Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
+                    Text(stringResource(Res.string.listen_no_voice), style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        stringResource(pointerWording(Res.string.listen_no_voice_help)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {

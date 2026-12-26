@@ -83,20 +83,22 @@ class IosSpeaker : Speaker {
         quietSession()
     }
 
-    override fun speak(text: String, settings: Settings) {
-        val spoken = Speaker.speakable(text)
-        if (spoken.isBlank()) return
-        if (_speaking.value == spoken) return stop()
+    override fun say(text: String, settings: Settings) {
+        if (text.isBlank()) return
+        if (_speaking.value == text) return stop()
         stop()
-        playSession(AVAudioSessionCategoryOptionDuckOthers)
-        begin(spoken, settings, voice(accent(settings)), null)
+        val _ = playSession(AVAudioSessionCategoryOptionDuckOthers)
+        begin(text, settings, voice(accent(settings)), null)
     }
 
     /** A whole text holds other audio back rather than lowering it: two stories at once are none. */
     override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd {
         stop()
         val voice = voice(accent(settings)) ?: return SpeechEnd.NoVoice
-        playSession(0u)
+        if (!playSession(0u)) {
+            quietSession()
+            return SpeechEnd.Busy
+        }
         val watching = watchForOtherAudio()
         try {
             texts.forEachIndexed { i, text ->
@@ -165,10 +167,11 @@ class IosSpeaker : Speaker {
         )
     }
 
-    private fun playSession(options: AVAudioSessionCategoryOptions) {
+    /** False when the device keeps its sound for something else, such as a call. */
+    private fun playSession(options: AVAudioSessionCategoryOptions): Boolean {
         val session = AVAudioSession.sharedInstance()
         session.setCategory(AVAudioSessionCategoryPlayback, AVAudioSessionModeSpokenAudio, options, null)
-        session.setActive(true, null)
+        return session.setActive(true, null)
     }
 
     /** Back to the session the app's sounds use, which the ring switch silences, letting other audio come back up. */

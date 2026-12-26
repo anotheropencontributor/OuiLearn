@@ -27,6 +27,14 @@ class SpeechEngineTest {
         assertEquals("fr", command[command.indexOf("--language") + 1])
     }
 
+    /** 0.8 as a Float is a little more than it says, and cut off it would be one step too fast. */
+    @Test
+    fun aSpeedIsTheNearestOneTheVoiceHas() {
+        for ((rate, speed) in listOf(0.5f to -5, 0.6f to -4, 0.8f to -2, 1f to 0, 1.5f to 5)) {
+            assertTrue("\$s.Rate = $speed;" in SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.France, rate).last(), "$rate")
+        }
+    }
+
     @Test
     fun eSpeakAndSayReadTheTextFromTheirInput() {
         val espeak = SpeechEngine.ESpeak("/usr/bin/espeak-ng")

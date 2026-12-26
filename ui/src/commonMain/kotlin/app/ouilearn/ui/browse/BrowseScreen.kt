@@ -176,7 +176,7 @@ private val begun = setOf(Status.Learning, Status.Known, Status.Shaky, Status.Ma
 
 /** The search and filters the word list of [route] opens with, or null until the learner's level is known for one that needs it. */
 fun wordsStart(route: WordsRoute, settings: Settings?): BrowseFilter? {
-    if (route.byLevel) return settings?.let { BrowseFilter(query = route.query, levels = setOf(it.startLevel), sort = BrowseSort.Common) }
+    if (route.byLevel) return settings?.let { BrowseFilter(query = route.query, levels = setOf(it.startLevel), listSort = BrowseSort.Common, byLevel = true) }
     val group = WordGroup.entries.firstOrNull { it.name == route.show }
     val part = ListPart.entries.firstOrNull { it.name == route.part } ?: ListPart.All
     val level = Level.entries.firstOrNull { it.name == route.level }

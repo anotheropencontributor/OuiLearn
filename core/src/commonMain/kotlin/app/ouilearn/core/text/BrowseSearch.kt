@@ -23,6 +23,7 @@ import app.ouilearn.core.english.EnglishVariant
  * with its article, « la maison » or « l'école », while nouns are stored without one, so the bare
  * noun is searched for too. English is found in any spelling: « color » finds "colour", and a word
  * the 1990 reform spells another way is found either way: « weekend » finds « week-end », « ognon » finds « oignon ».
+ * A hyphen and a space are the same, so « rendez vous » finds « rendez-vous ».
  *
  * Accents are left out on both sides, unless [strictAccents]: then the query keeps them, and the search
  * text it is matched against must keep them too (`SearchTexts.of` with accents).
@@ -35,36 +36,66 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     private val accentedBare = ARTICLE.replaceFirst(accented, "").ifBlank { accented }
 
     private val fulls = spellings(full, strictAccents)
+    /** Without the hyphens added or taken off: "a show-off" comes after "to show off" for "show off". */
+    private val asTyped = (setOf(full.replace(' ', '-'), full.replace('-', ' ')) - full).let { other -> fulls.filter { it !in other } }
     private val bares = if (bare == full) emptyList() else spellings(bare, strictAccents)
 
     /** The query as a word British English spells another way, "check" as "cheque", which only counts in a meaning. « Tiré » isn't "tire". */
     private val otherReading = EnglishSpelling.otherReading(accented).takeIf { it != accented }
 
-    /** English in the plural, « wolves », finds the meaning it is the plural of. A word with an accent isn't English. */
-    private val singulars = if (accented == full || !strictAccents && accented.none { it > 'z' }) {
-        EnglishPlurals.singulars(full).flatMap { one -> EnglishVariant.entries.map { EnglishSpelling.convert(one, it) } + one }.distinct()
-    } else {
-        emptyList()
+    /** A word with an accent isn't English. */
+    private val maybeEnglish = accented == full || !strictAccents && accented.none { it > 'z' }
+
+    /** English in the plural, « wolves », finds the meaning it is the plural of. */
+    private val singulars = if (maybeEnglish) singulars(full) else emptyList()
+
+    /** An English noun typed with its article, "the cat", without it: found only as a whole meaning, since « a pris » is French. */
+    private val nouns = if (!maybeEnglish) emptyList() else {
+        val noun = ENGLISH_ARTICLE.replaceFirst(full, "")
+        if (noun == full) emptyList() else (inEnglish(noun) + EnglishSpelling.otherReading(noun) + singulars(noun)).distinct()
     }
 
     /** Two forms of a word as a card or a dictionary writes them together, « glissant / glissante » or « un ami / une amie ». */
-    private val forms = if ('/' !in full) emptyList() else {
+    private val forms = if ('/' !in full || full.length > LONGEST_NAME) emptyList() else {
         full.replace(BRACKETED, " ").split('/').mapNotNull { it.tidy() }.map { ARTICLE.replaceFirst(it, "") }.filter { it.isNotEmpty() }
     }
 
     /** The query as [names] and [phraseMeanings] give the phrases of a card, with its accents. */
-    val phrases: Set<String> by lazy { spellings(accented, strictAccents = true).flatMapTo(LinkedHashSet()) { names(it) + it } }
+    val phrases: Set<String> by lazy {
+        if (accented.length > LONGEST_NAME) emptySet() else spellings(accented, strictAccents = true).flatMapTo(LinkedHashSet()) { names(it) + it }
+    }
+
+    /** The [phrases] by their letters alone, as [letters] leaves them. Two forms typed together are no name. */
+    val phraseLetters: Set<String> by lazy { if ('/' in full) emptySet() else phrases.mapTo(HashSet(), ::letters) - "" }
+
+    /**
+     * What every text that [matches] holds, whichever spelling it has: "rendez" for « rendez vous » and
+     * « rendez-vous ». Most texts don't, so tens of thousands of them are passed over with one look.
+     */
+    private val always: String = if (full.length > LONGEST_NAME) "" else {
+        val any = fulls + bares + listOfNotNull(otherReading) + forms + singulars + nouns
+        var start = any.minBy { it.length }
+        while (any.any { start !in it }) start = start.dropLast(1)
+        start
+    }
 
     val isEmpty get() = full.isEmpty()
 
-    fun matches(searchText: String) = isEmpty || fulls.any { it in searchText } || bares.any { it in searchText } ||
-        otherReading != null && startsAWord(searchText, otherReading) || isForm(searchText) || isPlural(searchText)
+    /** Whether [term] is what was typed but for its apostrophes and hyphens: « jusqua » is « jusqu'à ». */
+    fun sameLetters(term: String): Boolean = letters(normalize(term, strictAccents)).let { name ->
+        name in phraseLetters || !strictAccents && phraseLetters.any { normalize(it, strictAccents = false) == name }
+    }
+
+    fun matches(searchText: String) = isEmpty || always in searchText && (
+        fulls.any { it in searchText } || bares.any { it in searchText } ||
+            otherReading != null && startsAWord(searchText, otherReading) || isForm(searchText) || isMeaning(searchText, singulars) || isMeaning(searchText, nouns)
+        )
 
     /** Whether the word itself, not a meaning or a synonym, is one of the [forms]. */
     private fun isForm(searchText: String): Boolean = forms.any { it == searchText.substringBefore(" | ") }
 
-    /** Whether one of the meanings is what the query is the plural of. Only a whole one: "men" is not a search for « mandat », a mandate. */
-    private fun isPlural(searchText: String): Boolean = singulars.any { one ->
+    /** Whether one of the meanings is one of [words]. Only a whole one: "men" is not a search for « mandat », a mandate. */
+    private fun isMeaning(searchText: String, words: List<String>): Boolean = words.any { one ->
         one in searchText && searchText.split(" | ").drop(1).any { field ->
             field == one || meanings(field, head = false).any { it == one }
         }
@@ -82,47 +113,53 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     fun isWhole(searchText: String): Boolean {
         if (isEmpty) return false
         val fields = searchText.split(" | ")
-        return fulls.any { it in fields } || bares.any { it == fields.first() }
+        return fulls.any { it in fields } || bares.any { it == fields.first() } || nouns.isNotEmpty() && fields.drop(1).any { it in nouns }
     }
 
     /**
      * How closely the entry matches, from 0 to 5:
      * 0. the entry itself (« pâte »);
      * 1. one of its meanings, variants, synonyms or tags, or one of the meanings a field lists, with
-     *    brackets, "to" and "a" or "the" left out: "pasta" in "(les pâtes) pasta, noodles", "run" in "to run";
+     *    brackets, "to", "to be" and "a" or "the" left out: "pasta" in "(les pâtes) pasta, noodles", "run" in "to run";
      * 2. the start of the entry (« pastis » for « past »);
      * 3. the start of another field or of one of its meanings (« pastaga », a synonym of « pastis », for "pasta");
      * 4. the start of a word inside a field;
      * 5. anywhere else.
-     * A plural of one of its English meanings ranks 2, as « loup » does for "wolves", and one of two forms
-     * looked up together ranks as the entry itself. A query that needed its article taken off ranks one
-     * lower. With [leadA] off, "a" stays on a meaning, since without accents a French « à sec » reads "a sec".
+     * A plural of one of its English meanings ranks 2, as « loup » does for "wolves", an English noun typed
+     * with its article ranks as without it, and one of two forms looked up together ranks as the entry
+     * itself. A query that needed its article taken off ranks one lower. With [leadA] off, "a" stays on a
+     * meaning, since without accents a French « à sec » reads "a sec".
      */
     fun rank(searchText: String, leadA: Boolean = true): Int {
         val fields = searchText.split(" | ")
         val leads = if (leadA) ENGLISH_LEADS else LEADS_BUT_A
         if (isForm(searchText)) return 0
-        val asTyped = fulls.minOf { rank(fields, it, leads) }
-        val withArticle = if (otherReading == null || asTyped < 2) asTyped else minOf(asTyped, maxOf(1, rank(fields, otherReading, leads)))
+        val whole = fulls.minOf { rank(fields, it, leads) }
+        val withArticle = if (otherReading == null || whole < 2) whole else minOf(whole, maxOf(1, rank(fields, otherReading, leads)))
         val best = if (bares.isEmpty()) withArticle else minOf(withArticle, bares.minOf { rank(fields, it, leads) } + 1)
-        return if (best > PLURAL_RANK && isPlural(searchText)) PLURAL_RANK else best
+        return when {
+            best > 1 && isMeaning(searchText, nouns) -> 1
+            best > PLURAL_RANK && isMeaning(searchText, singulars) -> PLURAL_RANK
+            else -> best
+        }
     }
 
     /**
      * How the query matches [meaning], an English meaning of a word: 0 when it is the meaning or one
      * of the meanings it lists as written ("pasta" in "(les pâtes) pasta, noodles"), 1 when only once
-     * "to", "a" or "the" is left out ("cough" in "to cough"), 2 otherwise. Tells a word whose first
-     * meaning is the query from one with the query further down its list, and the noun from the verb.
+     * "to", "to be", "a" or "the" is left out ("cough" in "to cough"), 2 otherwise. Tells a word whose first
+     * meaning is the query from one with the query further down its list, and the noun from the verb: "an
+     * interview" is 1 for "interview" and 2 for "to interview". One that only differs by a hyphen is 2 as well.
      */
     fun meaningMatch(meaning: String): Int {
         if (isEmpty) return 2
         val text = normalize(meaning, strictAccents)
-        val readings = fulls + listOfNotNull(otherReading)
+        val readings = asTyped + listOfNotNull(otherReading)
         if (readings.any { it == text }) return 0
-        var best = 2
+        var best = if (text in nouns) 1 else 2
         for (part in meanings(text, head = false, leads = emptyList())) {
             if (readings.any { it == part }) return 0
-            if (best == 2 && readings.any { it == withoutLead(part) }) best = 1
+            if (best == 2 && (part in nouns || withoutLeads(part).any { it in readings } || withoutLeads(part, ARTICLES).any { it in nouns })) best = 1
         }
         return best
     }
@@ -133,8 +170,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
      */
     fun isExactly(term: String): Boolean {
         if (isEmpty) return false
-        val text = normalize(term, strictAccents = true)
-        return text == accented || text == accentedBare || meanings(text, head = true).any { it == accented || it == accentedBare }
+        val text = normalize(term, strictAccents = true).replace('-', ' ')
+        val typed = setOf(accented.replace('-', ' '), accentedBare.replace('-', ' '))
+        return text in typed || meanings(text, head = true).any { it in typed }
     }
 
     private fun rank(fields: List<String>, q: String, leads: List<String>): Int {
@@ -173,6 +211,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         /** After what matches as it is typed, and before what only holds the letters. */
         private const val PLURAL_RANK = 2
 
+        /** No name of a card has as many letters. Someone who pastes a page isn't typing one, and its spellings would take seconds. */
+        private const val LONGEST_NAME = 200
+
         /**
          * [text] as Browse compares it: lower case, curly apostrophes made straight, and without accents
          * unless [strictAccents]. « œ » is « oe » either way, as a keyboard may have no « œ ».
@@ -184,13 +225,22 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
                 AnswerChecker.normalize(text, accents = true).replace("œ", "oe").replace("æ", "ae")
             }
 
+        /** [text] without what a keyboard makes hard to type or a learner forgets: « aujourd'hui » and « aujourd hui » are « aujourdhui ». */
+        fun letters(text: String): String = text.filter { it.isLetterOrDigit() }
+
+        private fun inEnglish(text: String): List<String> = EnglishVariant.entries.map { EnglishSpelling.convert(text, it) } + text
+
+        private fun singulars(text: String): List<String> = EnglishPlurals.singulars(text).flatMap(::inEnglish).distinct()
+
         /**
-         * The query as typed, then in each English spelling where that differs, then in the other spelling
-         * of a word the 1990 reform changes. With [strictAccents], also with the accents the reform drops
-         * or moves, word by word: « boite » is « boîte », « connait » is « connaît ».
+         * The query as typed, then in each English spelling where that differs, with hyphens for its spaces
+         * or spaces for its hyphens, and in the other spelling of a word the 1990 reform changes. With
+         * [strictAccents], also with the accents the reform drops or moves, word by word: « boite » is
+         * « boîte », « connait » is « connaît ».
          */
         private fun spellings(q: String, strictAccents: Boolean): List<String> {
-            val out = listOf(q) + EnglishVariant.entries.map { EnglishSpelling.convert(q, it) } +
+            if (q.length > LONGEST_NAME) return listOf(q)
+            val out = listOf(q) + EnglishVariant.entries.map { EnglishSpelling.convert(q, it) } + q.replace(' ', '-') + q.replace('-', ' ') +
                 ReformSpelling.searchSpellings(q) + asTheCardsWrite(q)
             if (!strictAccents) return out.distinct()
             val words = q.split(' ')
@@ -211,10 +261,10 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
 
         /**
          * The meanings a field lists, each without its notes in brackets: "(les pâtes) pasta, noodles"
-         * gives "pasta" and "noodles", and "to run" gives "run" as well. The entry's own term, the
-         * [head], is French and may hold a comma (« l'addition, s'il vous plaît »): it is only split
-         * at a slash and freed of its brackets and of what goes after it, « avoir la flemme (de + infinitif) »,
-         * « tenir à + infinitif / nom ».
+         * gives "pasta" and "noodles", "to run" gives "run" as well, and "to be thirsty" gives "thirsty".
+         * The entry's own term, the [head], is French and may hold a comma (« l'addition, s'il vous plaît »):
+         * it is only split at a slash and freed of its brackets and of what goes after it, « avoir la flemme
+         * (de + infinitif) », « tenir à + infinitif / nom ».
          */
         private fun meanings(field: String, head: Boolean, leads: List<String> = ENGLISH_LEADS): List<String> {
             val bracketed = '(' in field || '[' in field
@@ -233,7 +283,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
             for (part in text.split(',', ';', '/')) {
                 val meaning = part.tidy() ?: continue
                 out += meaning
-                withoutLead(meaning, leads)?.let { out += it }
+                out += withoutLeads(meaning, leads)
             }
             return out
         }
@@ -242,7 +292,8 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
          * What a learner types for the whole of a phrase, whatever it is stored with: « casser la tête » and
          * « me casser la tête » for « se casser la tête », « coup de bol » for « un coup de bol », « poser un lapin »
          * for « poser un lapin à qqn », and « rouler qqn dans la farine » with or without its « (qqn) ». Every reflexive
-         * pronoun is « se » here. None for a single word, which has its own rules, unless it is reflexive.
+         * pronoun is « se » here. None for a single word, which has its own rules, unless it is reflexive. One with
+         * hyphens is also what it is with spaces, « rendez vous ».
          */
         fun names(term: String): Set<String> {
             val out = LinkedHashSet<String>()
@@ -253,6 +304,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
                     val verb = REFLEXIVE.replaceFirst(phrase, "")
                     if (verb != phrase) out += "se $verb"
                     if (' ' in verb || '\'' in verb) out += verb
+                    if ('-' in verb) out += verb.replace('-', ' ')
                 }
             }
             return out
@@ -275,9 +327,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         private fun readings(text: String): List<String> =
             if ('(' in text) listOf(text.replace(BRACKETED, " "), text.replace("(", "").replace(")", "")) else listOf(text)
 
-        /** [meaning] without the "to", "a" or "the" it starts with, or null if it has none. */
-        private fun withoutLead(meaning: String, leads: List<String> = ENGLISH_LEADS): String? =
-            leads.firstOrNull { meaning.startsWith(it) && meaning.length > it.length }?.let { meaning.substring(it.length).trimStart() }
+        /** [meaning] without the "to", "a" or "the" it starts with, and without "to be". None if it has none. */
+        private fun withoutLeads(meaning: String, leads: List<String> = ENGLISH_LEADS): List<String> =
+            leads.filter { meaning.startsWith(it) && meaning.length > it.length }.map { meaning.substring(it.length).trimStart() }
 
         /** The text without the spaces a bracket left behind, or null if nothing is left. */
         private fun String.tidy(): String? {
@@ -305,13 +357,15 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         private val BRACKETED = Regex("\\([^)]*\\)|\\[[^]]*]")
 
         /** What an English meaning starts with that a search leaves out: "to" before a verb, "a" or "the" before a noun. */
-        private val ENGLISH_LEADS = listOf("to ", "a ", "an ", "the ")
+        private val ENGLISH_LEADS = listOf("to ", "to be ", "a ", "an ", "the ")
+        private val ARTICLES = listOf("a ", "an ", "the ")
+        private val ENGLISH_ARTICLE = Regex("^(?:a|an|the) +")
 
         /**
          * Without accents « à » reads "a", so « à sec » would be "sec": a field that isn't the card's
          * first meaning may be French, and is read with these leads only.
          */
-        private val LEADS_BUT_A = listOf("to ", "an ", "the ")
+        private val LEADS_BUT_A = listOf("to ", "to be ", "an ", "the ")
 
         /**
          * Where [term] goes in A to Z: lower case, no accents, and brackets and dots ignored, so

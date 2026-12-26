@@ -46,6 +46,9 @@ class WordMarker(
     private val pasted = PastedWords(this.words)
     private val lookup = WordLookup(this.words) { find(it) }
 
+    /** The spellings of the grammar words by their letters alone. */
+    private val grammarLetters by lazy { this.words.grammar.entries.groupBy { BrowseSearch.letters(BrowseSearch.normalize(it.key, strictAccents = false)) } }
+
     /**
      * Builds the search indexes now rather than at the first letter typed, for a screen that is about
      * to search: call it off the main thread.
@@ -64,6 +67,11 @@ class WordMarker(
     /** Every distinct grammar word known to the marker (e.g. « à », « de », « le », « ne... que »). */
     fun allGrammarWords(): List<MarkWord> =
         words.grammar.values.distinctBy { it.id }
+
+    /** The grammar words [search] names but for an apostrophe or a hyphen: « jusqua » for « jusqu'à », a form of « jusque ». */
+    fun grammarWordsLike(search: BrowseSearch): List<MarkWord> =
+        search.phraseLetters.flatMap { grammarLetters[BrowseSearch.normalize(it, strictAccents = false)].orEmpty() }
+            .filter { search.sameLetters(it.key) }.map { it.value }.distinctBy { it.id }
 
     /** Deck words found in [text] for which [keep] is true, in order, without overlaps. Grammar words are left out. */
     fun marks(text: String, keep: (MarkWord) -> Boolean = { true }): List<WordMark> {

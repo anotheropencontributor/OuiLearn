@@ -27,6 +27,62 @@ class BrowseSearchTest {
     }
 
     @Test
+    fun aHyphenAndASpaceAreTheSame() {
+        assertEquals(0, BrowseSearch("rendez vous").rank("rendez-vous | appointment"))
+        assertEquals(1, BrowseSearch("un petit déjeuner").rank("petit-dejeuner | breakfast"))
+        assertEquals(1, BrowseSearch("mother in law").rank("belle-mere | mother-in-law"))
+        assertEquals(1, BrowseSearch("living-room").rank("salon | living room"))
+        assertEquals(2, BrowseSearch("show off").meaningMatch("show-off"), "the verb comes first")
+        assertEquals(1, BrowseSearch("show off").meaningMatch("to show off"))
+        assertTrue(BrowseSearch("rendez vous").phrases.any { it in BrowseSearch.names("rendez-vous") })
+        assertTrue(BrowseSearch("rendez vous").isExactly("rendez-vous"))
+        assertFalse(BrowseSearch("rendez vous").matches("rendre | to give back"))
+    }
+
+    @Test
+    fun aNameIsKnownByItsLetters() {
+        assertTrue(BrowseSearch("jusqua").sameLetters("jusqu'à"))
+        assertTrue(BrowseSearch("jusquà", strictAccents = true).sameLetters("jusqu'à"))
+        assertFalse(BrowseSearch("jusqua", strictAccents = true).sameLetters("jusqu'à"))
+        assertFalse(BrowseSearch("").sameLetters("…"))
+        assertFalse(BrowseSearch("…").sameLetters("…"))
+    }
+
+    @Test
+    fun anEnglishNounIsFoundWithItsArticle() {
+        assertEquals(1, BrowseSearch("a book").rank("livre | book"))
+        assertEquals(1, BrowseSearch("the cat").rank("chat | (male) cat, tomcat"))
+        assertEquals(1, BrowseSearch("an onion").rank("oignon | onion"))
+        assertEquals(1, BrowseSearch("the color").rank("couleur | colour"))
+        assertEquals(1, BrowseSearch("the children").rank("enfant | child"))
+        assertTrue(BrowseSearch("a book").isWhole("livre | book"))
+        assertEquals(1, BrowseSearch("a book").meaningMatch("book"))
+        assertEquals(1, BrowseSearch("an interview").meaningMatch("interview"))
+        assertEquals(2, BrowseSearch("an interview").meaningMatch("to interview"), "the verb comes after the noun")
+        // Only a whole meaning, and never the French.
+        assertFalse(BrowseSearch("a book").matches("reserver | to book ahead"))
+        assertFalse(BrowseSearch("a chat").matches("chat | cat"))
+        assertFalse(BrowseSearch("à book").matches("livre | book"))
+    }
+
+    @Test
+    fun toBeIsLeftOutOfAMeaning() {
+        assertEquals(1, BrowseSearch("thirsty").rank("avoir soif | to be thirsty"))
+        assertEquals(1, BrowseSearch("be thirsty").rank("avoir soif | to be thirsty"))
+        assertEquals(1, BrowseSearch("thirsty").meaningMatch("to be thirsty"))
+    }
+
+    /** A page pasted by mistake is one long query, and each of its spellings would have to be worked out. */
+    @Test
+    fun aPastedPageIsSearchedForOnlyAsItIs() {
+        val page = "le chien d'un ami/une amie, week-end color ".repeat(200)
+        val search = BrowseSearch(page)
+        assertEquals(emptySet(), search.phrases)
+        assertFalse(search.matches("chien | dog"))
+        assertTrue(search.matches("x | " + BrowseSearch.normalize(page, strictAccents = false)))
+    }
+
+    @Test
     fun anEnglishPluralFindsItsSingular() {
         val loup = "loup | louve | wolf"
         assertTrue(BrowseSearch("wolves").matches(loup))

@@ -539,7 +539,7 @@ fun WordListScreen(
                                     }
                                     if (filter.canReset) {
                                         item {
-                                            TextButton(onClick = vm::clearFilters) {
+                                            TextButton(onClick = { vm.clearFilters() }) {
                                                 Text(stringResource(Res.string.browse_clear_filters))
                                             }
                                         }
@@ -629,8 +629,8 @@ fun WordListScreen(
                                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                             Text(stringResource(Res.string.browse_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
                                             val query = filter.query.trim()
-                                            if (filter.narrowed) {
-                                                OutlinedButton(onClick = vm::clearFilters, shapes = pressShapes()) {
+                                            if (filter.leavesOut) {
+                                                OutlinedButton(onClick = { vm.clearFilters(everyLevel = true) }, shapes = pressShapes()) {
                                                     Text(stringResource(Res.string.browse_clear_filters))
                                                 }
                                             } else if (query.isNotEmpty() && results.counts.of(ListPart.All) == 0) {
@@ -759,7 +759,7 @@ fun WordListScreen(
             onToggleVerbForms = vm::toggleVerbForms,
             strictAccents = settings?.strictAccentsSearch == true,
             onStrictAccents = vm::setStrictAccents,
-            onClear = vm::clearFilters,
+            onClear = { vm.clearFilters() },
             onDismiss = { showFilters = false },
         )
     }

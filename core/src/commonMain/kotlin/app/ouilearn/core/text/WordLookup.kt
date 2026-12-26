@@ -142,7 +142,8 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
         for (tw in found) {
             val w = tw.word
             if (w != null) {
-                addCandidate(w, tw.text)
+                // An expression as it was typed, with its apostrophes: « s'est cassé la tête ».
+                addCandidate(w, if (' ' in tw.text) query.substring(tw.start, tw.end).lowercase() else tw.text)
             } else {
                 val folded = AnswerChecker.normalize(tw.text, accents = false)
                 foldedKeys.value[folded]?.forEach { accented ->

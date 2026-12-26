@@ -173,6 +173,12 @@ class DeckRepository(
     /** Forgets what was worked out from the cards, after a restore or a reset replaced them. */
     fun invalidateCaches() = kept.clear()
 
+    /**
+     * Emits again each time a card is made, edited, or deleted, or a deck is updated: lists read once, such
+     * as [shownTerms], then have to be read again.
+     */
+    val cardChanges: Flow<Long> get() = kept.changes
+
     /** Drops every piece of content converted to the old English spelling, after the learner picked another. */
     fun spellingChanged() {
         content.spellingChanged()

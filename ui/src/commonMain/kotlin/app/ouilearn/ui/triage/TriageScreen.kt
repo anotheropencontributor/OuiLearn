@@ -47,6 +47,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -76,6 +77,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.lowWindow
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.ChoiceKeyHint
@@ -372,13 +374,15 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                     }
                 }
             }
-            // With large text the word and its meaning need the room, so this comes after them.
+            // With large text, or on a phone on its side, the word and its meaning need the room, so this comes after them.
             val large = largeText()
-            if (!large) about(Modifier.padding(horizontal = 16.dp))
+            val low = lowWindow()
+            val aboutUnder = large || low
+            if (!aboutUnder) about(Modifier.padding(horizontal = 16.dp))
             val cueScroll = rememberScrollState()
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(cueScroll).padding(20.dp),
+                    Modifier.fillMaxSize().verticalScroll(cueScroll).padding(horizontal = 20.dp, vertical = if (low) 8.dp else 20.dp),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -391,7 +395,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     ExplicitPart(entry, ui.settings, TextAlign.Center)
-                    if (large) about(Modifier.padding(top = 16.dp))
+                    if (aboutUnder) about(Modifier.padding(top = 16.dp))
                 }
             }
             Text(
@@ -400,14 +404,14 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
-            BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp)) {
-                val each = if (large && maxWidth < TWO_LARGE) 1 else 2
+            BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = if (low) 8.dp else 12.dp)) {
+                val each = if (low && maxWidth >= FOUR_ACROSS * LocalDensity.current.fontScale) 4 else if (large && maxWidth < TWO_LARGE) 1 else 2
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf<@Composable () -> Unit>(
-                        { SortButton(Res.string.triage_learn, Res.string.triage_learn_help, 0, filled = true) { sort(Sort.Learn) } },
-                        { SortButton(Res.string.triage_unsure, Res.string.triage_unsure_help, 1) { sort(Sort.Unsure) } },
-                        { SortButton(Res.string.triage_familiar, Res.string.triage_familiar_help, 2) { sort(Sort.Familiar) } },
-                        { SortButton(Res.string.triage_ignore, Res.string.triage_ignore_help, 3) { sort(Sort.Ignore) } },
+                        { SortButton(Res.string.triage_learn, Res.string.triage_learn_help.takeIf { !low }, 0, filled = true) { sort(Sort.Learn) } },
+                        { SortButton(Res.string.triage_unsure, Res.string.triage_unsure_help.takeIf { !low }, 1) { sort(Sort.Unsure) } },
+                        { SortButton(Res.string.triage_familiar, Res.string.triage_familiar_help.takeIf { !low }, 2) { sort(Sort.Familiar) } },
+                        { SortButton(Res.string.triage_ignore, Res.string.triage_ignore_help.takeIf { !low }, 3) { sort(Sort.Ignore) } },
                     ).chunked(each).forEach { row -> EqualButtons(Modifier.fillMaxWidth()) { row.forEach { it() } } }
                 }
             }
@@ -418,22 +422,26 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
 /** Two buttons side by side need this much to keep their lines whole with large text. */
 private val TWO_LARGE = 520.dp
 
-/** A sorting choice with a one-line reminder of what it does, so no choice is a guess. */
+/** All four need this much at the usual text size to stand in one row, by their names alone. */
+private val FOUR_ACROSS = 600.dp
+
+/** A sorting choice with a one-line reminder of what it does, so no choice is a guess. A low window has no room for the reminder. */
 @Composable
-private fun SortButton(label: StringResource, help: StringResource, index: Int, filled: Boolean = false, onClick: () -> Unit) {
+private fun SortButton(label: StringResource, help: StringResource?, index: Int, filled: Boolean = false, onClick: () -> Unit) {
     val pad = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 10.dp)
+    val least = if (help == null) 48.dp else 64.dp
     // Round at the usual height. With large text the button grows, and fully round ends would cut into its lines.
     val shapes = pressShapes(RoundedCornerShape(32.dp))
     val content: @Composable RowScope.() -> Unit = {
         ChoiceKeyHint(index, Modifier.padding(end = 10.dp))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(label), textAlign = TextAlign.Center)
-            Text(stringResource(help), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+            if (help != null) Text(stringResource(help), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
         }
     }
     if (filled) {
-        FilledTonalButton(onClick = onClick, shapes = shapes, border = panelOutline(), contentPadding = pad, modifier = Modifier.heightIn(min = 64.dp), content = content)
+        FilledTonalButton(onClick = onClick, shapes = shapes, border = panelOutline(), contentPadding = pad, modifier = Modifier.heightIn(min = least), content = content)
     } else {
-        OutlinedButton(onClick = onClick, shapes = shapes, contentPadding = pad, modifier = Modifier.heightIn(min = 64.dp), content = content)
+        OutlinedButton(onClick = onClick, shapes = shapes, contentPadding = pad, modifier = Modifier.heightIn(min = least), content = content)
     }
 }

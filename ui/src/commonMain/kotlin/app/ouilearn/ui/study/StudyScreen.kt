@@ -115,6 +115,7 @@ import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isCommandPress
 import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.lowWindow
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.entry.ReportDialog
@@ -254,8 +255,8 @@ private fun StudyPage(
     // How far through the session: answered cards out of answered plus those left.
     val showCard = !state.finished && !state.loading && state.waitingUntil == null
     val done = state.reviewed.toFloat() / (state.reviewed + state.remaining).coerceAtLeast(1)
-    // A phone has one line above the card, with the switch in its menu.
-    val slim = !LocalWideLayout.current
+    // A phone has one line above the card, with the switch in its menu. On its side too, where a second line would take the answer's room.
+    val slim = !LocalWideLayout.current || (lowWindow() && !beside)
 
     PageScaffold(
         topBar = { Column {
@@ -277,7 +278,7 @@ private fun StudyPage(
             }
             val title = titleWith(panel)
             // On a narrow screen the bar keeps to how far the session is, Undo and the menu, which has the rest.
-            val fewButtons = !LocalWideLayout.current
+            val fewButtons = slim
             // Nobody else can correct a card of the learner's own, and its word is theirs to share.
             val reports = reportButtonsOn() && state.entry?.isOwn != true
             // While an answer waits to be saved, on a full device say, nothing here can change it.

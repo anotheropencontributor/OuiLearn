@@ -75,6 +75,26 @@ class ResizedWindowTest {
         }
     }
 
+    /** On a phone on its side the word is what the page is for, and all four answers are in reach. */
+    @Test
+    fun easierWordsShowTheirWordOnAPhoneOnItsSide() = window({ it.copy(startLevel = Level.B1) }) { _, resize ->
+        resize(412, 915)
+        click("Settings")
+        click("What you study")
+        click("Easier words")
+        waitFor("I know it")
+        for (height in listOf(345, 350, 355, 360, 365, 370, 375, 411)) {
+            resize(780, height)
+            // The word is the first text of the page: what explains the page comes under it here.
+            val word = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)).onFirst().fetchSemanticsNode()
+            assertTrue(word.size.height > 40 && word.boundsInRoot.height == word.size.height.toFloat(), "the word doesn’t show whole in $height")
+            for (answer in listOf("I know it", "Learn it")) {
+                val at = onAllNodes(hasText(answer, substring = true) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+                assertTrue(at.height >= 48f && at.bottom <= height, "$answer is at $at in $height")
+            }
+        }
+    }
+
     /** With no room for a note beside the page any more, the one being written goes on as a page of its own. */
     @Test
     fun aNoteBeingWrittenGoesOnWhenTheWindowNarrows() = window { app, resize ->

@@ -113,6 +113,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.frenchUi
@@ -400,7 +401,7 @@ private fun EndingPanel(rule: EndingRule, settings: Settings) {
     NotePanel(
         french = {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m), itemVerticalAlignment = Alignment.CenterVertically) {
-                Text("-${rule.ending}", style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current))
+                Text(saidInFrench("-${rule.ending}"), style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current))
                 Text(
                     stringResource(
                         when {
@@ -518,7 +519,7 @@ private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("-${rule.ending}", style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), fontWeight = FontWeight.Medium)
+                    Text(saidInFrench("-${rule.ending}"), style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), fontWeight = FontWeight.Medium)
                     Text(
                         stringResource(if (rule.strength == Strength.Always) Res.string.gender_always else Res.string.gender_usually),
                         style = MaterialTheme.typography.labelLarge,
@@ -570,7 +571,7 @@ private fun EndingBrowseSheet(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
-                            "-${rule.ending}",
+                            saidInFrench("-${rule.ending}"),
                             style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                         )
                         Tag(
@@ -652,7 +653,7 @@ private fun EndingBrowseSheet(
 private fun NounToAdd(noun: String, meaning: String, queued: Boolean, onAdd: () -> Unit) {
     EndOrUnder(end = { QueueButton(queued, onAdd) }) {
         Column {
-            Text(noun)
+            Text(saidInFrench(noun))
             if (meaning.isNotBlank()) {
                 Text(
                     meaning,

@@ -113,6 +113,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.feedback.rememberFeedback
@@ -805,7 +806,7 @@ internal fun AppearancePreviewCard(settings: app.ouilearn.data.Settings) {
             ) {
                 Text(
                     // As a card shows the noun, with or without un or une (Settings, Study).
-                    app.ouilearn.ui.components.fr(if (settings.showArticles) "une maison" else "maison"),
+                    saidInFrench(app.ouilearn.ui.components.fr(if (settings.showArticles) "une maison" else "maison")),
                     style = headStyle.copy(
                         fontFamily = cardFont,
                         fontSize = headStyle.fontSize * settings.cardTextScale,
@@ -820,7 +821,7 @@ internal fun AppearancePreviewCard(settings: app.ouilearn.data.Settings) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                app.ouilearn.ui.components.fr("Notre maison est près de la gare."),
+                saidInFrench(app.ouilearn.ui.components.fr("Notre maison est près de la gare.")),
                 style = exampleStyle.copy(
                     fontFamily = cardFont,
                     fontSize = exampleStyle.fontSize * settings.cardTextScale,

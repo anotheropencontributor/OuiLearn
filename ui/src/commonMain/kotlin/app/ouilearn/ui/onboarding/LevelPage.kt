@@ -36,6 +36,7 @@ import app.ouilearn.ui.components.TextInfoButton
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.levelSummary
 import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.onboarding_level_cefr
@@ -113,7 +114,7 @@ internal fun CheckPage(words: List<WordToKnow>, page: Int, pages: Int, known: Li
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
                     ) {
-                        Text(fr(shown), style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current, fontWeight = FontWeight.Normal), modifier = Modifier.weight(1f))
+                        Text(saidInFrench(fr(shown)), style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current, fontWeight = FontWeight.Normal), modifier = Modifier.weight(1f))
                         if (picked) Icon(Icons.Outlined.Check, contentDescription = null)
                     }
                 }

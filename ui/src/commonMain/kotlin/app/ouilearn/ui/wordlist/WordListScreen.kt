@@ -112,6 +112,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.posLabel
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
@@ -440,7 +441,7 @@ private fun TickRow(vm: WordListViewModel, item: ListItem, ticked: Boolean, card
 
 @Composable
 private fun French(text: String, modifier: Modifier = Modifier) =
-    Text(fr(text), modifier, style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
+    Text(saidInFrench(fr(text)), modifier, style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
 
 /** A line that leaves something to decide, with the cards it could mean and one of the learner's own. */
 @OptIn(ExperimentalLayoutApi::class)

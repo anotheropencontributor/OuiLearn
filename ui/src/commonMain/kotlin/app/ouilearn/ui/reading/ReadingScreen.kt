@@ -157,6 +157,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.roomToEnd
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.components.verdictContainer
@@ -244,7 +245,7 @@ private fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys
     val active = keys && picked == null
     AnswerKeys(count = choices.size, choosing = true, onChoose = { pick(choices[it]) }, onNext = null, enabled = active)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(fr(q.question), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
+        Text(saidInFrench(fr(q.question)), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
         if (english) Text(en(q.questionEn), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         choices.forEachIndexed { index, choice ->
             AnswerChoice(
@@ -1009,7 +1010,7 @@ private fun TextOverview(text: ReadingText, pages: List<ReadingPage>, page: Int,
             // One under the other: side by side, a panel this narrow breaks most terms over two lines.
             text.glossary.forEach { g ->
                 Column {
-                    Text(fr(g.term), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current))
+                    Text(saidInFrench(fr(g.term)), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current))
                     Text(en(g.en), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -1040,7 +1041,7 @@ private fun TextHead(text: ReadingText) {
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                fr(text.title),
+                saidInFrench(fr(text.title)),
                 style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                 modifier = Modifier.semantics { heading() },
             )
@@ -1081,7 +1082,7 @@ private fun PageHead(text: ReadingText, page: ReadingPage, count: Int) {
 @Composable
 private fun PartTitle(title: String) {
     Text(
-        fr(title),
+        saidInFrench(fr(title)),
         style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current),
         modifier = Modifier.padding(bottom = 8.dp).semantics { heading() },
     )
@@ -1167,7 +1168,7 @@ private fun Glossary(text: ReadingText) {
         Text(stringResource(Res.string.reading_glossary), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         text.glossary.forEach { g ->
             WordAndMeaning(
-                word = { Text(fr(g.term), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current)) },
+                word = { Text(saidInFrench(fr(g.term)), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current)) },
                 meaning = { Text(en(g.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) },
                 gap = 12.dp,
                 share = 0.4f,

@@ -100,6 +100,7 @@ import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sharedLabelSize
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
@@ -717,7 +718,7 @@ private fun TextPanel(icon: ImageVector, title: String, meta: String, quote: Str
 private fun Quote(quote: String, lines: Int, modifier: Modifier = Modifier) {
     val bar = MaterialTheme.colorScheme.primary
     Text(
-        fr(quote),
+        saidInFrench(fr(quote)),
         style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
         maxLines = lines,
         overflow = TextOverflow.Ellipsis,

@@ -99,6 +99,7 @@ import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.platform.rememberFullDay
 import app.ouilearn.ui.res.Res
@@ -367,7 +368,7 @@ private fun WordLine(editor: NoteEditor, onOpenWord: (String) -> Unit) {
             val opens = if (word.found.word.grammar) Modifier else Modifier.clickable(role = Role.Button) { onOpenWord(word.found.word.id) }
             Column(modifier.clip(MaterialTheme.shapes.small).then(opens).heightIn(min = 48.dp).padding(horizontal = Spacing.s, vertical = Spacing.xs), verticalArrangement = Arrangement.Center) {
                 Text(
-                    fr(if (word.found.guessed) "${word.term} ?" else word.term),
+                    saidInFrench(fr(if (word.found.guessed) "${word.term} ?" else word.term)),
                     style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,

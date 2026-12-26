@@ -103,6 +103,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.roundScore
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.setupItem
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.components.tenseLabelWithHint
@@ -440,7 +441,7 @@ private fun Prompt(asked: AskedQuestion, mode: ConjugationMode, answered: Boolea
         under = if (q.answerInEnglish) null else {
             {
                 if (conjugate) Text(en(q.gloss), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-                Text("${q.subject} …", style = ExampleStyle.copy(fontFamily = LocalCardFont.current), textAlign = TextAlign.Center, modifier = Modifier.padding(top = Spacing.s))
+                Text(saidInFrench("${q.subject} …"), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), textAlign = TextAlign.Center, modifier = Modifier.padding(top = Spacing.s))
             }
         },
     ) { style ->

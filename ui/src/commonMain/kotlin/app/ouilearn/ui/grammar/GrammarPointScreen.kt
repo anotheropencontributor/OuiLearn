@@ -57,6 +57,7 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.frenchUi
@@ -251,7 +252,7 @@ private fun LessonRows(title: String, lessons: List<Lesson>, done: Set<String>, 
 private fun Quote(quote: GrammarQuote, text: ReadingText, onOpen: () -> Unit) {
     Panel(onOpen, Modifier.fillMaxWidth()) {
         Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(fr(quote.shown(text.paragraphs[quote.paragraph].fr)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+            Text(saidInFrench(fr(quote.shown(text.paragraphs[quote.paragraph].fr))), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
             Text(
                 listOf(text.level.name, fr(text.title), fr(text.author)).filter { it.isNotBlank() }.joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,

@@ -130,7 +130,10 @@ internal fun longestWord(texts: List<String>, style: TextStyle): Dp {
 
 /** A [text] that stands alone, such as a word or the title of a row, made a little smaller where its longest word would break at a large text size. */
 @Composable
-fun WholeText(text: String, style: TextStyle, modifier: Modifier = Modifier) =
+fun WholeText(text: String, style: TextStyle, modifier: Modifier = Modifier) = WholeText(remember(text) { AnnotatedString(text) }, style, modifier)
+
+@Composable
+fun WholeText(text: AnnotatedString, style: TextStyle, modifier: Modifier = Modifier) =
     Text(text, modifier, style = style.linesToSize(), autoSize = WholeWords(min = style.fontSize * LEAST_WHOLE, max = style.fontSize))
 
 /** Below this share of its size, a word is better broken. */

@@ -113,6 +113,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.feedback.CardProblem
@@ -449,7 +450,7 @@ private fun WordRow(word: TopicWord, onAdd: () -> Unit, onOpen: () -> Unit, modi
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
             Column(Modifier.weight(1f)) {
-                WholeText(fr(row.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                WholeText(saidInFrench(fr(row.term)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
                 Text(
                     listOfNotNull(row.regional()?.let { regionLabel(it) }, en(EnglishChoice.gloss(row.id, row.gloss))).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,

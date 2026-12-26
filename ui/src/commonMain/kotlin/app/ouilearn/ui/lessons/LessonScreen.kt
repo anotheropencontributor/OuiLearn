@@ -158,6 +158,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.entry.reportItem
@@ -501,7 +502,7 @@ private fun LearnPage(
                                 ui.words.forEach { w ->
                                     AssistChip(
                                         onClick = { onWordChip(w.id) },
-                                        label = { Text(fr(w.term), modifier = Modifier.padding(vertical = 6.dp)) },
+                                        label = { Text(saidInFrench(fr(w.term)), modifier = Modifier.padding(vertical = 6.dp)) },
                                         leadingIcon = if (w.started) {
                                             {
                                                 // The tick alone says nothing to a screen reader.

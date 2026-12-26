@@ -270,6 +270,7 @@ internal fun DrillCard(
                     answered = result != null,
                     right = result != null && choice == drill.answer,
                     wrong = result != null && choice != drill.answer && choice == picked,
+                    french = !drill.answerInEnglish,
                 ) { answer(choice) }
             }
         } else {

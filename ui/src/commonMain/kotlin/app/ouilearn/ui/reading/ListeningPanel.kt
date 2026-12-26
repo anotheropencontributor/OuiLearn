@@ -77,6 +77,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.rememberSystemSettings
@@ -276,7 +277,7 @@ internal fun HeardParagraph(french: String, footnote: String?, english: String?,
             .padding(horizontal = HEARD_SIDE, vertical = HEARD_ABOVE),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(fr(french), style = readerStyle(), color = ink)
+        Text(saidInFrench(fr(french)), style = readerStyle(), color = ink)
         footnote?.let { Text(fr(it), style = footnoteStyle(), color = small) }
         english?.let { Text(en(it), style = MaterialTheme.typography.bodyMedium, color = small) }
     }

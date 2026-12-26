@@ -139,6 +139,7 @@ import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
 import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.rowColors
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.saysInstead
 import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.tabPageBottom
@@ -638,7 +639,7 @@ fun WordListScreen(
                                             Column(moving(motion)) {
                                                 // Laid out like a card's row, and opens a page of its own like a card does.
                                                 ListItem(
-                                                    content = { Text(fr(g.term), style = frenchRowStyle) },
+                                                    content = { Text(saidInFrench(fr(g.term)), style = frenchRowStyle) },
                                                     supportingContent = { Text(en(g.gloss), maxLines = meaningLines, overflow = TextOverflow.Ellipsis) },
                                                     trailingContent = {
                                                         Text(g.level.name, style = MaterialTheme.typography.labelMedium)
@@ -896,12 +897,12 @@ private fun FilterSection(title: String, help: String? = null, content: @Composa
 private fun TermAndTags(term: String, style: TextStyle, tags: @Composable () -> Unit) {
     if (largeText()) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-            Text(term, style = style)
+            Text(saidInFrench(term), style = style)
             tags()
         }
     } else {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(term, style = style, modifier = Modifier.weight(1f, fill = false))
+            Text(saidInFrench(term), style = style, modifier = Modifier.weight(1f, fill = false))
             tags()
         }
     }

@@ -330,7 +330,7 @@ private fun ReviewRow(item: ReviewItem) {
     ) {
         EndOrUnder(end = { item.end?.let { Row(content = it) } }, modifier = Modifier.weight(1f), gap = Spacing.s) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(item.french, style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current))
+                Text(saidInFrench(item.french), style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current))
                 item.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         }
@@ -375,7 +375,7 @@ fun WordBlock(vararg groups: Pair<String, List<ReviewItem>>) {
 @Composable
 private fun WordRow(item: ReviewItem) {
     val open = item.onOpen
-    val french = @Composable { Text(item.french, style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current)) }
+    val french = @Composable { Text(saidInFrench(item.french), style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current)) }
     val modifier = Modifier
         .fillMaxWidth()
         .then(if (open != null) Modifier.clickable(role = Role.Button, onClick = open) else Modifier)

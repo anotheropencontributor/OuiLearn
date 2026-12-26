@@ -155,7 +155,7 @@ private fun LevelCheckStepper(onResult: (Level) -> Unit, onRestart: () -> Unit =
         ) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    fr(sample.sampleFrench),
+                    saidInFrench(fr(sample.sampleFrench)),
                     style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
                 )
                 Text(

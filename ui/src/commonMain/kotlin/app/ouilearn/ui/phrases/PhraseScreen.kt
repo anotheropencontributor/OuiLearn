@@ -33,9 +33,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -127,6 +128,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rewardsItem
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.setupItem
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.entry.addGrammarWord
@@ -998,11 +1000,13 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpen: (PhraseIte
         } else {
             q.choices.forEachIndexed { index, choice ->
                 val right = answer != null && choice in q.right
-                AnswerChoice(choiceText(q, choice), index, answered = answer != null, right = right, wrong = answer != null && !right && choice == answer?.given) { submit(choice) }
+                AnswerChoice(choiceText(q, choice), index, answered = answer != null, right = right, wrong = answer != null && !right && choice == answer?.given, french = q.answersInFrench) { submit(choice) }
             }
         }
     }
 }
+
+private val PhraseQuestion.answersInFrench get() = exercise == PhraseExercise.InFrench || exercise == PhraseExercise.Gap
 
 @Composable
 private fun choiceText(q: PhraseQuestion, choice: String): String = when (q.exercise) {
@@ -1055,8 +1059,8 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
             gap && answered -> FrenchText(highlighted(example!!), style, answered = true)
             gap -> {
                 // Read aloud with a pause for the gap rather than the underscores.
-                val spoken = withBlank(example!!, " … ")
-                Text(shown, style = style, modifier = Modifier.semantics { contentDescription = spoken })
+                val spoken = saidInFrench(withBlank(example!!, " … "))
+                Text(shown, style = style, modifier = Modifier.clearAndSetSemantics { text = spoken })
             }
             q.exercise == PhraseExercise.InFrench -> Text(shown, style = style)
             else -> FrenchText(shown, style, answered)

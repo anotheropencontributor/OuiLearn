@@ -109,6 +109,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.platform.PictureSharing
 import app.ouilearn.ui.platform.rememberCreateDocument
 import app.ouilearn.ui.platform.rememberPictureSharing
@@ -454,7 +455,7 @@ private fun SheetHeading(text: String) = Text(
 
 @Composable
 private fun WordRow(word: SharedWord, onPick: (SharedWord) -> Unit) = ListItem(
-    content = { Text(fr(word.french), style = ExampleStyle.copy(fontFamily = LocalCardFont.current)) },
+    content = { Text(saidInFrench(fr(word.french)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current)) },
     supportingContent = { Text(en(EnglishChoice.gloss(word.id, word.meaning)), maxLines = 1, overflow = TextOverflow.Ellipsis) },
     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     modifier = Modifier.clickable(role = Role.Button) { onPick(word) }.padding(horizontal = 8.dp),

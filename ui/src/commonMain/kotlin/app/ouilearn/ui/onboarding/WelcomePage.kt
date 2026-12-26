@@ -47,9 +47,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,6 +56,7 @@ import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.appLanguageLabel
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.platform.rememberOpenDocument
 import app.ouilearn.ui.rememberLanguageSettings
 import app.ouilearn.ui.res.Res
@@ -101,7 +99,7 @@ internal fun WelcomePage(
         about = {
             // The title is French whatever the language, so a screen reader says it in French.
             Text(
-                AnnotatedString(stringResource(Res.string.onboarding_title), SpanStyle(localeList = LocaleList(if (region == Region.Quebec) "fr-CA" else "fr-FR"))),
+                saidInFrench(stringResource(Res.string.onboarding_title)),
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.semantics { heading() },
                 autoSize = WholeWords(min = 20.sp, max = MaterialTheme.typography.headlineMedium.fontSize),

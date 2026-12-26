@@ -97,6 +97,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
@@ -428,7 +429,7 @@ private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onO
         ) {
         Spacer(Modifier.width(4.dp))
         Column(Modifier.weight(1f)) {
-            Text(term, style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+            Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
             Text(meaning, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.width(8.dp))

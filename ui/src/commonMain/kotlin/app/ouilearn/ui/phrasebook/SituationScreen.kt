@@ -61,6 +61,7 @@ import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.readWhole
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.NotesOnPage
@@ -350,7 +351,7 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
                 modifier = Modifier.weight(1f).padding(top = 12.dp),
             ) {
                 // Tags describe the word shown, which may be the learner's regional variant.
-                Text(fr(entry.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.flowItem(width?.minus(16.dp + 4.dp + 48.dp)))
+                Text(saidInFrench(fr(entry.term)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.flowItem(width?.minus(16.dp + 4.dp + 48.dp)))
                 if (entry.level >= s.settings.startLevel && marks?.underline == true && entry.id in s.untouched) {
                     Tag(entry.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
                 }

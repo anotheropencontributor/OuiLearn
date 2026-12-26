@@ -116,6 +116,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.labelWidths
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.readWhole
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_all_words
@@ -363,7 +364,7 @@ private fun Slipping(words: List<SlippingWord>, meanings: Boolean, onOpenEntry: 
                         onClick = { onOpenEntry(word.id) },
                         label = {
                             Text(
-                                fr(word.term),
+                                saidInFrench(fr(word.term)),
                                 style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current),
                                 modifier = Modifier.padding(vertical = 6.dp),
                             )

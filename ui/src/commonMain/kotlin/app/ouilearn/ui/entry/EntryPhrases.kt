@@ -52,6 +52,7 @@ import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_open_entry
@@ -134,7 +135,7 @@ private fun PhraseLine(phrase: Entry, settings: Settings, onOpen: () -> Unit) {
         Column(Modifier.weight(1f)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    fr(phrase.shownTerm()),
+                    saidInFrench(fr(phrase.shownTerm())),
                     style = ExampleStyle.copy(
                         fontFamily = LocalCardFont.current,
                         fontSize = ExampleStyle.fontSize * settings.cardTextScale,

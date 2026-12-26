@@ -83,6 +83,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_slipping
@@ -706,7 +707,7 @@ private fun WordRows(words: List<SlippingWord>, onOpen: (String) -> Unit, modifi
 @Composable
 private fun WordRow(word: SlippingWord, onOpen: (String) -> Unit, modifier: Modifier) {
     WordAndMeaning(
-        word = { Text(fr(word.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = Spacing.xs)) },
+        word = { Text(saidInFrench(fr(word.term)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = Spacing.xs)) },
         meaning = {
             Text(
                 en(word.meaning),

@@ -38,6 +38,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - Switches, checkboxes, and radio options are whole rows with the matching role (`Switch`, `Checkbox`, `RadioButton`).
 - On a phone the tabs show their names. With **Small tabs** (Settings, Appearance), or at a text size where the names don't fit, they show icons only, and a long press or a mouse hover shows the name. Each is announced as a tab with its name either way.
 - After an answer, each word of the sentence that can be opened is an action TalkBack lists ("Meaning of…"), and a keyboard reaches each with Tab. None is there before the answer. In a lesson or a text on a computer, Tab also stops at each paragraph and example, and a screen reader reads it there.
+- French words, sentences, and answers are marked as French, of France or of Québec, so that TalkBack and VoiceOver read them with a French voice in an English app too. A computer's screen readers don't get the mark.
 - Page titles and section titles are headings, and the feedback after an answer is a polite live region, so TalkBack says whether it was right.
 - The rating buttons in Study say in words when the card comes back, rather than the "3 d" they show, and the one a typed answer suggests is announced as suggested, not only coloured.
 - A level's bar on Progress is read as its numbers, such as "A2, 177 of 1,654, 1 being learned". The picture of progress to share is read as the words on it, and each word on it is a button.

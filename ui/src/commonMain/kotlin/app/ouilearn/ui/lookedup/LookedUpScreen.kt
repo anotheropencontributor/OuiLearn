@@ -82,6 +82,7 @@ import app.ouilearn.ui.components.linesToSize
 import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.rememberRowMotion
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
@@ -243,7 +244,7 @@ private fun LookedUpWord(row: LookedUpRow, vm: LookedUpViewModel, open: Boolean,
             verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
         ) {
             // Two buttons leave little room for a long word in large text on a small phone.
-            Text(term, style = ExampleStyle.copy(fontFamily = LocalCardFont.current).linesToSize(), autoSize = WholeWords(min = 10.sp, max = ExampleStyle.fontSize))
+            Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current).linesToSize(), autoSize = WholeWords(min = 10.sp, max = ExampleStyle.fontSize))
             Text(
                 listOfNotNull(row.gender?.let { genderLabel(it) }, row.region?.let { regionLabel(it) }, en(row.meaning)).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,

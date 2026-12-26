@@ -74,6 +74,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -174,11 +175,11 @@ private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, place:
  * shown until then, unless [keys] is off.
  */
 @Composable
-fun AnswerChoice(text: String, index: Int, answered: Boolean, right: Boolean, wrong: Boolean, keys: Boolean = true, onClick: () -> Unit) {
+fun AnswerChoice(text: String, index: Int, answered: Boolean, right: Boolean, wrong: Boolean, keys: Boolean = true, french: Boolean = true, onClick: () -> Unit) {
     AnswerButton(onClick, answered, right, wrong, Modifier.fillMaxWidth().heightIn(min = 52.dp).rightAnswer(right)) {
         // The mark takes the key's place. The key does nothing any more, so the other choices lose theirs.
         if (right || wrong) AnswerMark(right) else if (keys && !answered) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
-        WholeText(text, LocalTextStyle.current, Modifier.weight(1f))
+        WholeText(if (french) saidInFrench(text) else remember(text) { AnnotatedString(text) }, LocalTextStyle.current, Modifier.weight(1f))
     }
 }
 

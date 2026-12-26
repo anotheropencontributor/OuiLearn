@@ -105,6 +105,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
@@ -588,7 +589,7 @@ private fun ColumnScope.Result(
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                     if (text != null && !panel) {
                         Column {
-                            Text(fr(text.title), style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current), modifier = Modifier.semantics { heading() })
+                            Text(saidInFrench(fr(text.title)), style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current), modifier = Modifier.semantics { heading() })
                             Quiet(pluralStringResource(Res.plurals.own_paragraphs, text.paragraphs.size, text.paragraphs.size))
                         }
                     }

@@ -133,7 +133,7 @@ fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifi
                 // The word itself in the middle, not the word and its button, where there is room for that.
                 if (oneLine + with(density) { SPEAK_BUTTON.toPx() } <= room) Spacer(Modifier.width(SPEAK_BUTTON))
                 Text(
-                    text = shown,
+                    text = saidInFrench(shown),
                     style = style,
                     maxLines = if (single) 1 else Int.MAX_VALUE,
                     softWrap = !single,
@@ -477,7 +477,7 @@ private fun AlternativeLine(
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    fr(alt.term),
+                    saidInFrench(fr(alt.term)),
                     style = ExampleStyle.copy(
                         fontFamily = LocalCardFont.current,
                         fontSize = ExampleStyle.fontSize * settings.cardTextScale,

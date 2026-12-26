@@ -124,6 +124,7 @@ import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberRowMotion
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.action_listen
@@ -471,7 +472,7 @@ private fun FirstText(text: ReadingText, position: ReadingPosition?, known: Know
             )
             Column {
                 Text(
-                    fr(text.title),
+                    saidInFrench(fr(text.title)),
                     style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                     modifier = Modifier.semantics { heading() },
                 )
@@ -639,7 +640,7 @@ private fun ReadingCard(text: ReadingText, read: Boolean, position: ReadingPosit
     Panel(onClick = onClick, modifier = modifier) {
         Row(Modifier.padding(Spacing.l), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(fr(text.title), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
+                Text(saidInFrench(fr(text.title)), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
                 if (text.titleEn.isNotEmpty()) Text(en(text.titleEn), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                 if (text.own != null) Text(ownMeta(text), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
                 else @OptIn(ExperimentalLayoutApi::class)

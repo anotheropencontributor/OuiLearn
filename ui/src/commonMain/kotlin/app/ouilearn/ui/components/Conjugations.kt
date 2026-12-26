@@ -257,10 +257,10 @@ fun ConjugationSection(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             WordAndMeaning(
-                                word = { Text(fr(line.pronoun), style = personStyle, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                word = { Text(saidInFrench(fr(line.pronoun)), style = personStyle, color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                 meaning = {
                                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                        Text(fr(line.form), style = formStyle)
+                                        Text(saidInFrench(fr(line.form)), style = formStyle)
                                         if (translation != null) {
                                             Text(
                                                 en(translation),
@@ -314,7 +314,7 @@ fun ConjugationSection(
                                     word = { Text(verbFormLabel(form), style = personStyle, color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                     meaning = {
                                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                            Text(fr(french), style = formStyle)
+                                            Text(saidInFrench(fr(french)), style = formStyle)
                                             if (english != null) {
                                                 Text(
                                                     en(english),

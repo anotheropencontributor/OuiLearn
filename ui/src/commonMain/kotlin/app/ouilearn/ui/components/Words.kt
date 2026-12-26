@@ -65,7 +65,6 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -603,7 +602,7 @@ fun MarkedText(
 ) {
     val found = remember(text, words) { words?.find(text.text).orEmpty() }
     if (found.isEmpty()) {
-        Text(text, modifier, color = color, style = style)
+        Text(saidInFrench(text), modifier, color = color, style = style)
         return
     }
     val tap by rememberUpdatedState(onWord)
@@ -625,11 +624,8 @@ fun MarkedText(
     val underlined = remember(found) { found.filter { it.underline } }
     val lineColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
-    val region = LocalRegion.current
     val meaningOf = stringResource(Res.string.word_action_meaning)
-    val spoken = remember(text, region) {
-        AnnotatedString(text.text, SpanStyle(localeList = LocaleList(if (region == Region.Quebec) "fr-CA" else "fr-FR")))
-    }
+    val spoken = saidInFrench(text.text)
     val actions = remember(found, meaningOf) {
         found.sortedWith(compareBy({ !it.underline }, { it.word == null || it.word.grammar }, { it.word == null }, { it.start }))
             .distinctBy { it.tapped().id }
@@ -705,7 +701,7 @@ fun WordSheet(
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        fr(ui.term),
+                        saidInFrench(fr(ui.term)),
                         style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                         modifier = Modifier.weight(1f),
                     )
@@ -736,7 +732,7 @@ fun WordSheet(
                 entry?.definition?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 entry?.examplesFor(region, includeOther = false)?.firstOrNull()?.let { ex ->
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(fr(ex.fr), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current))
+                        Text(saidInFrench(fr(ex.fr)), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current))
                         Text(en(ex.en), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }

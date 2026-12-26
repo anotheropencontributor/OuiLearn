@@ -73,6 +73,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_count_right
@@ -301,7 +302,7 @@ private fun WordTile(text: String, enabled: Boolean, onClick: () -> Unit) {
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
         shapes = pressShapes(MaterialTheme.shapes.small),
     ) {
-        Text(text, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
+        Text(saidInFrench(text), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
     }
 }
 

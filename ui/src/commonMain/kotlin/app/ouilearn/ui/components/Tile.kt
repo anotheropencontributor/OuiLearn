@@ -135,7 +135,7 @@ private fun Example(tile: ExampleTile, french: TextStyle, modifier: Modifier) {
     Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
         // In the middle of a tile that another in its row makes taller.
         Column(Modifier.weight(1f).padding(Spacing.l), verticalArrangement = Arrangement.Center) {
-            Text(tile.french, style = french, color = MaterialTheme.colorScheme.primary)
+            Text(saidInFrench(tile.french), style = french, color = MaterialTheme.colorScheme.primary)
             Text(tile.means, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(tile.name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = Spacing.xs))
         }

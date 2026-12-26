@@ -98,6 +98,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.components.tenseHelp
 import app.ouilearn.ui.components.tenseLabel
@@ -372,12 +373,12 @@ private fun FormLines(lines: List<Pair<AnnotatedString, String?>>, gap: Dp = 2.d
             lines.forEach { (fr, en) ->
                 if (beside) {
                     Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
-                        Text(fr, Modifier.weight(1f), style = french)
+                        Text(saidInFrench(fr), Modifier.weight(1f), style = french)
                         if (en != null) Text(en, style = english, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 } else {
                     Column(Modifier.semantics(mergeDescendants = true) {}) {
-                        Text(fr, style = french)
+                        Text(saidInFrench(fr), style = french)
                         if (en != null) Text(en, style = english, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -414,7 +415,7 @@ private fun VerbSheet(verbs: List<ConjugationVerb>, onDismiss: () -> Unit, onOpe
                 items(found, key = { it.id }) { verb ->
                     PressRow({ onOpen(verb.id) }, Modifier.padding(horizontal = Spacing.xs)) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            WholeText(fr(verb.infinitive), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                            WholeText(saidInFrench(fr(verb.infinitive)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
                             Text(en(verb.gloss), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Chevron()

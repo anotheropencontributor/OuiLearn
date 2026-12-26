@@ -267,7 +267,11 @@ class SearchViewModel(
         val nearest = results.items.firstOrNull()?.takeIf { it.isExpression }
         val content = library.search.search(query)
         // « subjonctif » is part of the name of fifty constructions, « il faut que + subjonctif ».
-        val pointsFirst = nearest != null && !BrowseSearch(query).isExactly(nearest.displayTerm) && content.points.any { it.isNamed(query) }
+        // So is it of the hint of a few small words: « sans que », "without (followed by the subjonctif, the subjunctive)".
+        val typed = BrowseSearch(query)
+        val onlyMentioned = nearest != null && !typed.isExactly(nearest.displayTerm) ||
+            (results.items.firstOrNull() as? BrowseItem.Grammar)?.word?.let { !typed.matchesText("${it.term} ${it.gloss.replace(HINT, " ")}") } == true
+        val pointsFirst = onlyMentioned && content.points.any { it.isNamed(query) }
         return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, nearest != null, pointsFirst, verb(query, settings), content, library.points)
     }
 
@@ -284,6 +288,9 @@ class SearchViewModel(
         const val WORDS = 5
 
         private val INFINITIVE_ENDINGS = listOf("er", "ir", "re")
+
+        /** What a meaning says in brackets about using the word. */
+        private val HINT = Regex("\\([^)]*\\)")
 
         /** Whether its name, in either language, starts with all of [query]: « subjonctif » and « subjonctif présent ». */
         private fun GrammarPoint.isNamed(query: String): Boolean {

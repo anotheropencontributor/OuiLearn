@@ -201,6 +201,8 @@ class RelatedPagesTest : RoundTests() {
         waitFor("Thanking, and replying to thanks")
         press("Show expressions")
         waitForIdle()
+        // It is under a list that can be longer than the window.
+        onAllNodesWithText("Next situation").onFirst().performScrollTo()
         press("Next situation")
         waitForIdle()
         assertFalse(shows("Thanking, and replying to thanks"), texts().toString())

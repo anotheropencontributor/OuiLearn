@@ -220,8 +220,11 @@ import app.ouilearn.ui.res.lessons_points
 import app.ouilearn.ui.res.links_go_further
 import app.ouilearn.ui.res.links_practise
 import app.ouilearn.ui.res.phrase_another_round
+import app.ouilearn.ui.res.phrase_practise_missed
+import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.report_title_lesson
+import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimations
@@ -348,9 +351,9 @@ private fun LessonPage(
                 val report = lesson?.let { reportItem("Lesson", it.title(false), it.id, Res.string.report_title_lesson) }
                 val info = infoItem(FeatureInfo.Lessons)
                 val finished = ui.stage == LessonStage.Finished
-                val offered = EndOffers.of(ui)
-                val again = if (finished && !offered.again) MenuItem(stringResource(Res.string.phrase_another_round), "arrow.clockwise") { start(true) } else null
-                val read = if (finished && !offered.read) MenuItem(stringResource(Res.string.lesson_review), "book") { vm.review() } else null
+                val offered = finished && offersLesson(ui)
+                val again = if (finished && !offered) MenuItem(stringResource(Res.string.phrase_another_round), "arrow.clockwise") { start(true) } else null
+                val read = if (finished && !offered) MenuItem(stringResource(Res.string.lesson_review), "book") { vm.review() } else null
                 RoundBar(
                     title,
                     onClose = handleBack,
@@ -379,6 +382,7 @@ private fun LessonPage(
                     french,
                     onNext = { ui.next?.let { onOpenLesson(it.id) } },
                     onAgain = { start(true) },
+                    onMissed = { leave { vm.practiseMissed() } },
                     onReview = vm::review,
                     onLearnWords = vm::learnWords,
                     onOpenLink = onOpenLink,
@@ -728,21 +732,14 @@ private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMark
     }
 }
 
-/** What the end page offers as buttons, so that its menu has the rest. */
-private class EndOffers(val again: Boolean, val read: Boolean) {
-    companion object {
-        fun of(ui: LessonUi): EndOffers {
-            val passed = ui.score.stars >= Lessons.DONE_STARS
-            val nothingNext = ui.next == null && ui.lesson?.practice?.hasTrainer != true
-            return EndOffers(again = !passed || nothingNext || ui.score.stars < 3, read = !passed || nothingNext)
-        }
-    }
-}
+/** Whether the end page has buttons for the lesson itself, another round and its page. Its menu has them otherwise. */
+private fun offersLesson(ui: LessonUi): Boolean =
+    ui.result.stars < Lessons.DONE_STARS || ui.next == null && ui.lesson?.practice?.hasTrainer != true
 
 /**
  * How the round went, the sentences missed with the reason for each, what joined the learner's cards,
- * where else the lesson leads, and what to do next. That is another round while the lesson isn't
- * done. Once it is, it is practice of the same point, or the lesson to do next.
+ * where else the lesson leads, and what to do next. While the lesson isn't done, that is what was missed
+ * and then another round. Once it is, it is practice of the same point, or the lesson to do next.
  */
 @Composable
 private fun FinishedPage(
@@ -750,6 +747,7 @@ private fun FinishedPage(
     french: Boolean,
     onNext: () -> Unit,
     onAgain: () -> Unit,
+    onMissed: () -> Unit,
     onReview: () -> Unit,
     onLearnWords: () -> Unit,
     onOpenLink: (AppLink) -> Unit,
@@ -757,8 +755,9 @@ private fun FinishedPage(
     onDone: () -> Unit,
 ) {
     val score = ui.score
-    val rewards = ui.settings.lessonRewards
-    val passed = score.stars >= Lessons.DONE_STARS
+    // Stars and points are for the lesson's own rounds.
+    val rewards = ui.settings.lessonRewards && ui.whole == null
+    val passed = ui.result.stars >= Lessons.DONE_STARS
     val perfect = score.correct >= score.total
     val next = ui.next
     val step = ui.lesson?.practice?.takeIf { passed }?.let { practiceStep(it) }
@@ -766,6 +765,7 @@ private fun FinishedPage(
     val said = listOfNotNull(
         stringResource(
             when {
+                ui.whole != null -> if (perfect) Res.string.phrase_results_all_right else Res.string.round_first_try
                 perfect -> Res.string.lesson_finished_perfect
                 passed -> Res.string.lesson_finished
                 ui.done -> Res.string.lesson_done_before
@@ -777,25 +777,29 @@ private fun FinishedPage(
     Box(Modifier.fillMaxSize()) {
         EndPage(
             foot = {
-                val again = stringResource(Res.string.phrase_another_round) to onAgain
+                val missed = stringResource(Res.string.phrase_practise_missed)
                 val done = stringResource(Res.string.action_done) to onDone
                 val nextLesson = stringResource(Res.string.lesson_next_short) to onNext
+                val read = stringResource(Res.string.lesson_review) to onReview
                 when {
-                    !passed || (step == null && next == null) -> {
+                    !passed || (step == null && next == null) -> if (perfect) {
                         EndButton(stringResource(Res.string.lesson_more), onAgain)
-                        EndLinks(stringResource(Res.string.lesson_review) to onReview, done)
+                        EndLinks(read, done)
+                    } else {
+                        EndButton(missed, onMissed)
+                        EndLinks(stringResource(Res.string.phrase_another_round) to onAgain, read)
                     }
                     step != null -> {
                         EndButton(stringResource(Res.string.conj_start)) { onOpenLink(step) }
                         when {
-                            next == null -> if (perfect) EndLinks(done) else EndLinks(again, done)
+                            next == null -> if (perfect) EndLinks(done) else EndLinks(missed to onMissed, done)
                             perfect -> EndLinks(nextLesson, done)
-                            else -> EndLinks(again, nextLesson)
+                            else -> EndLinks(missed to onMissed, nextLesson)
                         }
                     }
                     else -> {
                         EndButton(stringResource(Res.string.lesson_start_next), onNext)
-                        if (perfect) EndLinks(done) else EndLinks(again, done)
+                        if (perfect) EndLinks(done) else EndLinks(missed to onMissed, done)
                     }
                 }
             },

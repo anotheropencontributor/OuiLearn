@@ -93,6 +93,7 @@ import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.missedHeading
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
+import app.ouilearn.ui.components.rememberRounds
 import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.rightAnswer
 import app.ouilearn.ui.components.roundScore
@@ -193,9 +194,7 @@ fun GenderDrillScreen(
     // The screen can be in French; a card made from a question keeps its meaning in English.
     val englishMeanings = remember(file) { file?.let { GenderTrainer.specials(it, english = true) }.orEmpty().associate { it.id to it.meaning } }
 
-    var round by rememberSaveable { mutableIntStateOf(0) }
-    // What the round before got wrong, by id, when this round is only that.
-    var missed by rememberSaveable { mutableStateOf("") }
+    val rounds = rememberRounds()
     // Nouns up to one level above the learner's own come up as well as the most frequent ones.
     val upTo = settings?.startLevel?.let { Level.entries[minOf(it.ordinal + 1, Level.entries.lastIndex)] }
     val first = pool?.let { words ->
@@ -203,12 +202,12 @@ fun GenderDrillScreen(
         val all = remember(file, words, english) { (GenderTrainer.specials(file, english) + words).associateBy { it.id } }
         // Picked once and kept by id: the missed words change with every answer, and the nouns with a
         // new card or another level, so picking again after a rotation would give other questions.
-        val ids = rememberSaveable(round) {
-            missed.ifEmpty { GenderTrainer.round(file, words, container.genderHistory.missed(), ROUND_SIZE, Random.Default, english, upTo).joinToString("\n") { it.id } }
+        val ids = rememberSaveable(rounds.number) {
+            rounds.only.ifEmpty { GenderTrainer.round(file, words, container.genderHistory.missed(), ROUND_SIZE, Random.Default, english, upTo).map { it.id } }.joinToString("\n")
         }
         remember(ids, all) { ids.split("\n").mapNotNull(all::get) }
     }
-    val held = first?.takeIf { it.isNotEmpty() }?.let { rememberRound(round, it.size, COME_BACK_AFTER) }
+    val held = first?.takeIf { it.isNotEmpty() }?.let { rememberRound(rounds.number, it.size, COME_BACK_AFTER) }
     var totalAnswered by rememberSaveable { mutableIntStateOf(0) }
     var totalCorrect by rememberSaveable { mutableIntStateOf(0) }
     DisposableEffect(Unit) {
@@ -274,8 +273,8 @@ fun GenderDrillScreen(
                             end = { AddButton(q.id in added || (id != null && id in inQueue)) { add(q, id) } },
                         )
                     },
-                    onMissed = { missed = turns.missed.joinToString("\n") { questions[it].id }; round++ },
-                    onAgain = { missed = ""; round++ },
+                    onMissed = { rounds.practise(turns.missed.map { questions[it].id }) },
+                    onAgain = rounds::again,
                     onDone = onBack,
                 )
             } else key(turns.size) {
@@ -289,7 +288,7 @@ fun GenderDrillScreen(
                 Question(
                     file = file ?: return@CentredColumn,
                     question = question,
-                    key = "$round-$index",
+                    key = "${rounds.number}-$index",
                     settings = s,
                     cameBack = turns.isRepeat,
                     inFsrs = isQueued,
@@ -311,7 +310,7 @@ fun GenderDrillScreen(
                         if (turns.index != index) return@Question
                         turns = turns.next()
                         if (turns.done) {
-                            if (infinite) round++ else keep(turns.right, turns.size, missed.isEmpty())
+                            if (infinite) rounds.again() else keep(turns.right, turns.size, !rounds.ofMissed)
                         }
                     },
                 )
@@ -330,16 +329,12 @@ private fun EndingsFlashcardScreen(
     onAddRule: (EndingRule) -> Unit,
 ) {
     val container = appContainer()
-    var round by rememberSaveable { mutableIntStateOf(0) }
-    val seed by rememberSaveable(round) { mutableIntStateOf(Random.nextInt()) }
-    // What the round before got wrong, by ending, when this round is only that.
-    var missed by rememberSaveable { mutableStateOf("") }
-    val only = rememberSaveable(round) { missed }
-    val rules = remember(file, seed) {
-        val endings = only.split(',')
-        file?.endings?.filter { only.isEmpty() || it.ending in endings }?.shuffled(Random(seed)).orEmpty()
+    val rounds = rememberRounds()
+    val seed by rememberSaveable(rounds.number) { mutableIntStateOf(Random.nextInt()) }
+    val rules = remember(file, rounds.number, seed) {
+        file?.endings?.filter { !rounds.ofMissed || it.ending in rounds.only }?.shuffled(Random(seed)).orEmpty()
     }
-    val held = if (rules.isEmpty()) null else rememberRound(round, rules.size)
+    val held = if (rules.isEmpty()) null else rememberRound(rounds.number, rules.size)
     var answered by rememberSaveable { mutableIntStateOf(0) }
     var correctCount by rememberSaveable { mutableIntStateOf(0) }
     var addedEndings by rememberSaveable { mutableStateOf("") }
@@ -381,14 +376,14 @@ private fun EndingsFlashcardScreen(
                     turns.missed.map { rules[it] }.map { rule ->
                         ReviewItem(AnnotatedString("-${rule.ending}"), rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) })
                     },
-                    onMissed = { missed = turns.missed.joinToString(",") { rules[it].ending }; round++ },
-                    onAgain = { missed = ""; round++ },
+                    onMissed = { rounds.practise(turns.missed.map { rules[it].ending }) },
+                    onAgain = rounds::again,
                     onDone = onBack,
                 )
             } else {
                 val index = turns.index
                 val rule = rules[current]
-                val key = "end-$round-$index"
+                val key = "end-${rounds.number}-$index"
                 var picked by rememberSaveable(key) { mutableStateOf<NounGender?>(null) }
                 val haptics = rememberHaptics(s.haptics)
                 val ruleAdded = rule.ending in addedSet || DeckRepository.endingRuleId(rule.ending) in inQueue
@@ -411,7 +406,7 @@ private fun EndingsFlashcardScreen(
                     if (turns.index != index) return
                     turns = turns.next()
                     if (turns.done) {
-                        if (infinite) round++ else onKeep(turns.right, turns.size, missed.isEmpty())
+                        if (infinite) rounds.again() else onKeep(turns.right, turns.size, !rounds.ofMissed)
                     }
                 }
                 AnswerKeys(count = 2, choosing = picked == null, onChoose = { answer(NounGender.entries[it]) }, onNext = { next() })

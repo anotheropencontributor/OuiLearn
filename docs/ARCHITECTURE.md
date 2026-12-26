@@ -206,7 +206,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | Work out a count from the settings | Follow `SettingsRepository.counted`, not `settings`, and compare with `Settings.counted()` |
 | Count cards, or read them for a session | Pass a `StudyScope`, so the number shown is the number studied |
 | Add a kind of practice | Add a `RoutineKind` with its line in `activity` (`ui/routine/Activity.kt`), and for Today its case in `Drill` (`ui/today/NextStep.kt`) |
-| Ask questions in rounds | Use `Round` (`core/practice`), and keep the round by the ids of its questions |
+| Ask questions in rounds | Use `Round` (`core/practice`), and keep the round by the ids of its questions. End it with `EndChoices`, so that what was missed can be practised, and keep no result of that extra round |
 | Rename or remove content | List its ID in `ids.json`. An ID is never used again for something else |
 | Change a table | Add a migration and commit the schema |
 | Write shared code | `commonMain` has no Android or Java in it |

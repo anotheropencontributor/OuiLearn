@@ -44,10 +44,11 @@ import kotlinx.coroutines.withTimeoutOrNull
  * (start-up, restore, reset). Each platform opens the files where it keeps them and passes them in.
  *
  * The database is opened and read as this is made. If that fails, the database is closed again and
- * making it throws; see [openUnlessFull].
+ * making it throws; see [openData].
  *
  * @param store opens the named preference store ("triage", "last_activity" and so on).
  * @param beforeLoad runs before progress is first read, for a platform that moves older files in.
+ * @param databaseFile the file of [database], which is checked here if damage showed the last time.
  * @param log reports a start-up step that failed; the step is tried again on the next start.
  */
 class AppData(
@@ -59,6 +60,7 @@ class AppData(
     store: (name: String) -> KeyValueStore,
     private val log: (message: String, error: Throwable) -> Unit,
     beforeLoad: suspend () -> Unit = {},
+    private val databaseFile: DatabaseFile? = null,
 ) : DataServices {
     override val beta = isBeta(versionName)
     override val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -94,6 +96,10 @@ class AppData(
         // first frame and the routine never sees an empty day that then fills up.
         try {
             runBlockingIo {
+                if (databaseFile?.suspected == true) {
+                    database.checkWhole()
+                    databaseFile.clear()
+                }
                 beforeLoad()
                 progress.load()
                 // Before any page reads the settings, or a restore made in setup would ask for everything again.
@@ -154,6 +160,7 @@ class AppData(
      * disk say, the learner studies the cards already there.
      */
     fun start(): Job = scope.launch {
+        tried("keep the backups of a lost database") { if (!hasCards()) settings.keepBackupsSoFar() }
         try {
             ids.update()
         } catch (e: Exception) {
@@ -292,6 +299,7 @@ class AppData(
         genderSetup.clear()
         waitingTexts.clear()
         lookUps.clear()
+        databaseFile?.deleteKept()
         val _ = tried("wipe what was deleted") { database.wipeDeleted() }
     }
 

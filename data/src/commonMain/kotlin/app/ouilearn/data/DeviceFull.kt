@@ -23,24 +23,41 @@ const val FIRST_SPACE_NEEDED_MB = 40
 /** With less free space than this, an error from the storage is put down to a full device. */
 private const val ALMOST_FULL_BYTES = 10_000_000L
 
+/** What came of an attempt to open the learner's data. */
+sealed interface Opening<out T : Any> {
+    class Opened<T : Any>(val data: T) : Opening<T>
+
+    /** The device is too full. Nothing is lost, and the same call works once there is room. */
+    data object Full : Opening<Nothing>
+
+    /** The database can't be read. It stays where it is until the learner decides ([DatabaseFile]). */
+    data object Damaged : Opening<Nothing>
+}
+
 /**
- * Returns what [open] makes of the learner's data, or null when the device is too full to open it.
- * Nothing is lost then, and the same call works once there is room. Any other failure is thrown.
- * [freeSpace] is the room left where the data is, in bytes.
+ * Opens the learner's data in [file] with [open], or says why it can't be: any failure other than those
+ * two is thrown. [freeSpace] is the room left where the data is, in bytes.
  *
- * On a [first] start null also says that the words won't fit. With room for some of them, the learner
- * would otherwise begin with those and never hear that the rest is missing.
+ * Without a database yet, [Opening.Full] also says that the words won't fit. With room for some of them,
+ * the learner would otherwise begin with those and never hear that the rest is missing.
  */
-fun <T : Any> openUnlessFull(freeSpace: () -> Long, first: Boolean = false, open: () -> T): T? {
+fun <T : Any> openData(file: DatabaseFile, freeSpace: () -> Long, open: () -> T): Opening<T> {
+    if (!file.finishSettingAside()) return Opening.Damaged
     // A place that can't tell its free space says 0, and may have plenty.
-    if (first && freeSpace() in 1 until FIRST_SPACE_NEEDED_MB * 1_000_000L) return null
+    if (file.isMissing && freeSpace() in 1 until FIRST_SPACE_NEEDED_MB * 1_000_000L) return Opening.Full
     return try {
-        open()
+        Opening.Opened(open())
     } catch (e: Exception) {
-        if (!isDeviceFull(e, freeSpace())) throw e
-        null
+        when {
+            isDamaged(e) -> Opening.Damaged
+            isDeviceFull(e, freeSpace()) -> Opening.Full
+            else -> throw e
+        }
     }
 }
+
+/** Whether [e] comes from the storage: a full disk, a file that can't be read or written, or one that another program holds. */
+fun isStorageFailure(e: Throwable): Boolean = ProgressWriter.isStorageFailure(e)
 
 /**
  * Whether [e] comes from a full device. SQLite has an error for that, but reports an input or output

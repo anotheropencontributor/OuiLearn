@@ -45,6 +45,7 @@ import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.applyDefault
+import app.ouilearn.ui.components.DamagedPage
 import app.ouilearn.ui.components.DeviceFullPage
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.OuiLearnNavHost
@@ -52,6 +53,7 @@ import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.followPhone
 import app.ouilearn.ui.now
 import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.startAfresh
 import app.ouilearn.ui.theme.OuiLearnTheme
 import app.ouilearn.ui.theme.colorScheme
@@ -101,7 +103,7 @@ class OuiLearnActivity : ComponentActivity() {
         setContent {
             val opened by app.opened.collectAsStateWithLifecycle()
             val container = opened
-            if (container != null) Pages(container) else DeviceFull()
+            if (container != null) Pages(container) else NotOpen()
         }
     }
 
@@ -122,7 +124,7 @@ class OuiLearnActivity : ComponentActivity() {
                 paintWindow(background)
                 colourBars(dark)
             }
-            CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides container) {
+            CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides container, LocalOpenedBackup provides app.openedBackup) {
                 // Screens fade through this while they change, so it must be the theme's colour.
                 Box(Modifier.fillMaxSize().background(background)) {
                     val pending by launch.collectAsStateWithLifecycle()
@@ -140,9 +142,9 @@ class OuiLearnActivity : ComponentActivity() {
         }
     }
 
-    /** What shows instead while there is no room to open the learner's data. A request the app was opened with waits. */
+    /** What shows instead while the learner's data can't be opened. A request the app was opened with waits. */
     @Composable
-    private fun DeviceFull() {
+    private fun NotOpen() {
         val settings by produceState<Settings?>(null) { value = SettingsRepository(settingsStore).currentOrDefaults() }
         val s = settings ?: return
         val storage = remember { Intent(AndroidSettings.ACTION_INTERNAL_STORAGE_SETTINGS).takeIf { it.resolveActivity(packageManager) != null } }
@@ -154,18 +156,31 @@ class OuiLearnActivity : ComponentActivity() {
                 colourBars(dark)
             }
             val tag by language.collectAsStateWithLifecycle()
+            val damaged by app.damaged.collectAsStateWithLifecycle()
             InterfaceLanguage(tag) {
-                DeviceFullPage(
-                    settings = s,
-                    computer = false,
-                    warnOfUninstalling = true,
-                    retry = { app.openAgain() != null },
-                    first = remember { app.isFirstStart() },
-                    // Some phones keep the page to themselves even though they name it.
-                    openStorageSettings = storage?.let { { val _ = runCatching { startActivity(it) } } },
-                )
+                if (damaged) {
+                    DamagedPage(s, retry = { app.openAgain() != null }, replace = ::goOnWith)
+                } else {
+                    DeviceFullPage(
+                        settings = s,
+                        computer = false,
+                        warnOfUninstalling = true,
+                        retry = { app.openAgain() != null },
+                        first = remember { app.isFirstStart() },
+                        // Some phones keep the page to themselves even though they name it.
+                        openStorageSettings = storage?.let { { val _ = runCatching { startActivity(it) } } },
+                    )
+                }
             }
         }
+    }
+
+    /** Opens a new database in place of the damaged one. Settings asks about the [backup] chosen for it, or setup if that isn't done. */
+    private suspend fun goOnWith(backup: String?): Boolean {
+        app.openedBackup.file = backup
+        if (backup != null) launch.value = Launch.Page(SETTINGS_TAB)
+        // Moved, but without room for a new one: the page for a full device says so, and keeps the backup.
+        return app.openWithoutDamaged() != null || !app.damaged.value
     }
 
     /**
@@ -260,6 +275,9 @@ class OuiLearnActivity : ComponentActivity() {
     private companion object {
         /** Whether the request the activity was opened with still waits for the learner's data, or for the file in it. */
         const val WAITING = "waiting_for_room"
+
+        /** The place of Settings among the tabs. */
+        const val SETTINGS_TAB = 4
 
         /** What [enableEdgeToEdge] puts behind the navigation buttons by itself, before Android 10. */
         val LIGHT_SCRIM = Color(0xE6FFFFFF).toArgb()

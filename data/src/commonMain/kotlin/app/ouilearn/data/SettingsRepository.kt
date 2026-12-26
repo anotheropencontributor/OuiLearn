@@ -82,11 +82,21 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
      */
     suspend fun autoBackupTag(): String {
         try {
-            record { if (it.autoBackupTag.isEmpty()) it.copy(autoBackupTag = AutoBackupSchedule.newTag()) else it }
+            // Files without a tag can only be this device's own if it has made a backup before.
+            record { if (it.autoBackupTag.isEmpty()) it.copy(autoBackupTag = AutoBackupSchedule.newTag(alone = it.lastAutoBackup == 0L)) else it }
         } catch (e: Exception) {
             if (!ProgressWriter.isStorageFailure(e)) throw e
         }
         return current().autoBackupTag
+    }
+
+    /**
+     * With no cards in a database that had its decks before, the learner's progress is gone from it: the
+     * file was damaged, or deleted. The automatic backups made from it are then all that is left, so the
+     * next ones get a new tag and none of those is replaced or deleted.
+     */
+    internal suspend fun keepBackupsSoFar() = record {
+        if (it.deckVersions.isEmpty()) it else it.copy(autoBackupTag = AutoBackupSchedule.newTag(alone = true))
     }
 
     private suspend fun edit(transform: (Settings) -> Settings) {

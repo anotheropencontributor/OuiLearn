@@ -160,6 +160,7 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 | File | What it does |
 | --- | --- |
 | `Main.kt` | Finds the data folder (`DataFolder`), makes sure no other copy has it open (`SingleInstance`), and opens the window |
+| `DesktopStart.kt`, `StartProblemPage.kt` | Opens the learner's data, and shows a window when that can't be done: the disk is full, the database is damaged, the folder can't be used or locked, or the computer runs no programs from the temporary folder and the data folder |
 | `DesktopContainer.kt` | The desktop's `AppServices`: the database, the settings, and the small `.json` files |
 | `DesktopWindow.kt` | The window with its menu bar, tray icon (`DesktopTray`, and `StatusNotifierTray` on Linux), and saved place (`WindowPlace`) |
 | `DesktopSpeaker.kt`, `DesktopSounds.kt`, `DesktopReminders.kt`, `DesktopBackups.kt` | What Android's own services do on a phone. Reminders go out through `Notifier` |

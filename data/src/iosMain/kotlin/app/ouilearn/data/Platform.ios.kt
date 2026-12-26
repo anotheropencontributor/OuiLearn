@@ -20,6 +20,8 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.DayOfWeek
 import platform.Foundation.NSCalendar
 import platform.Foundation.NSFileManager
+import platform.Foundation.NSFileSize
+import platform.Foundation.NSNumber
 import platform.Foundation.NSRecursiveLock
 import platform.Foundation.NSString
 import platform.Foundation.NSUTF8StringEncoding
@@ -58,3 +60,15 @@ internal actual fun writeTextFile(path: String, text: String) {
         "Could not write $path"
     }
 }
+
+internal actual fun fileSize(path: String): Long? =
+    (NSFileManager.defaultManager.attributesOfItemAtPath(path, null)?.get(NSFileSize) as? NSNumber)?.longLongValue
+
+internal actual fun moveFile(from: String, to: String): Boolean = NSFileManager.defaultManager.moveItemAtPath(from, toPath = to, error = null)
+
+internal actual fun deleteFile(path: String) {
+    NSFileManager.defaultManager.removeItemAtPath(path, null)
+}
+
+internal actual fun filesIn(folder: String): List<String> =
+    NSFileManager.defaultManager.contentsOfDirectoryAtPath(folder, null)?.filterIsInstance<String>().orEmpty()

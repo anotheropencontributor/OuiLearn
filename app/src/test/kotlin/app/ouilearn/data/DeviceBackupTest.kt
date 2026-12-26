@@ -65,7 +65,7 @@ class DeviceBackupTest {
     private val agent = Robolectric.buildBackupAgent(DeviceBackupAgent::class.java).create().get()
 
     private fun <T> withDatabase(block: suspend (OuiDatabase) -> T): T {
-        val db = openDatabase(context)
+        val db = openDatabase(context, databaseFile(context))
         return try {
             runBlocking { block(db) }
         } finally {

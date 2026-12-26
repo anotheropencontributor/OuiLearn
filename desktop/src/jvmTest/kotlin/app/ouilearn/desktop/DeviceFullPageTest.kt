@@ -111,7 +111,7 @@ class DeviceFullPageTest {
         val start = DesktopStart(File(folder, "data").apply { mkdirs() }, "test", storeCopy = false, libraryFits = { room })
         assertNull(start.open())
         var app by mutableStateOf<DesktopApp?>(null)
-        setContent { if (app == null) FullDiskPage(start) { app = it } }
+        setContent { if (app == null) StartProblemPage(start) { app = it } }
         waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Try again")).fetchSemanticsNodes().isNotEmpty() }
         onNodeWithText("Try again").performClick()
         waitUntil(timeoutMillis = 30_000) { live().isNotEmpty() && liveText() == "There still isn’t enough space." }

@@ -133,10 +133,11 @@ private const val MOST_FOOT = 0.5f
 
 /** What an [EndPage] offers first: the page's one filled button. */
 @Composable
-fun EndButton(label: String, onClick: () -> Unit) {
-    Button(onClick = onClick, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff()) {
-        Text(label, textAlign = TextAlign.Center)
-    }
+fun EndButton(label: String, onClick: () -> Unit) = EndButton(onClick) { Text(label, textAlign = TextAlign.Center) }
+
+@Composable
+internal fun EndButton(onClick: () -> Unit, content: @Composable RowScope.() -> Unit) {
+    Button(onClick = onClick, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(), content = content)
 }
 
 /** The other ways on from an [EndPage], paler than its [EndButton] and side by side where they fit. */

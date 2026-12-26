@@ -11,41 +11,131 @@
 
 package app.ouilearn.desktop
 
-import app.ouilearn.data.db.OuiDatabase
-import app.ouilearn.data.openUnlessFull
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import app.ouilearn.data.Opening
+import app.ouilearn.data.isStorageFailure
+import app.ouilearn.data.openData
+import app.ouilearn.data.replace
 import java.io.File
 import java.io.IOException
+import java.nio.channels.FileLock
+
+/** What keeps the app from opening. A window says it in place of the app, which would otherwise end without a word. */
+sealed interface StartProblem {
+    data object DiskFull : StartProblem
+
+    data object Damaged : StartProblem
+
+    /** The data folder can't be made, read, or written to. */
+    data object Folder : StartProblem
+
+    /** The data folder is on a drive that can't lock files, so nothing would keep a second copy of the app away. */
+    data object NoLocks : StartProblem
+
+    /** SQLite's library can't run from the temporary folder, nor from the data folder. */
+    data class Library(val temporary: File) : StartProblem
+
+    /** Another copy of the app has the data open. */
+    data object AlreadyOpen : StartProblem
+}
 
 /**
- * Opens the learner's data in [folder], as often as it takes: on a disk too full for it [open] says
- * so with null, and works later once there is room. The settings can be read all the while.
+ * Opens the learner's data in [folder], as often as it takes: when it can't be opened, [problem] says why,
+ * and [open] can work later. The settings can be read all the while.
  */
 class DesktopStart(
     val folder: File,
     private val version: String,
     val languages: Languages = Languages.stored(folder),
     val storeCopy: Boolean = DataFolder.isStoreCopy(),
-    private val libraryFits: () -> Boolean = { libraryFits(File(System.getProperty("java.io.tmpdir"))) },
+    private val temporary: File = File(System.getProperty("java.io.tmpdir")),
+    private val libraryFits: () -> Boolean = { libraryFits(temporary) },
+    private val lock: () -> FileLock? = { SingleInstance.acquire(folder) },
 ) {
-    val settingsStore = DesktopContainer.settingsStore(folder)
+    val settingsStore by lazy { DesktopContainer.settingsStore(folder) }
+    private val file = DesktopContainer.databaseFile(folder)
+    private var held: FileLock? = null
     private var unpacked = false
-
-    /** Whether the app never had its data open in this folder. */
-    fun isFirst(): Boolean = !File(folder, OuiDatabase.NAME).exists()
-
     private var app: DesktopApp? = null
 
+    /** Why the last call of [open] gave nothing. */
+    var problem by mutableStateOf<StartProblem?>(null)
+        private set
+
+    /** Whether the app has no database in this folder, as on its first start. */
+    fun isFirst(): Boolean = file.isMissing
+
     /**
-     * The app on its data, started, or null when the disk is too full. Once it is open every call gives
+     * The app on its data, started, or null when there is a [problem]. Once it is open every call gives
      * the same one: a click on **Try again** that also brings the window to the front asks twice.
      */
     @Synchronized
-    fun open(): DesktopApp? {
-        app?.let { return it }
-        if (!unpacked && !libraryFits()) return null
+    fun open(): DesktopApp? = app ?: run {
+        val found = (if (held == null) findLock() else null) ?: if (unpacked) null else findLibrary()
+        if (found != null) return fail(found)
         unpacked = true
-        app = openUnlessFull({ folder.usableSpace }, isFirst()) { DesktopApp(folder, version, languages, storeCopy, settingsStore) }?.also { it.start() }
-        return app
+        take(::tryOpening)
+    }
+
+    /** The backup to restore into the new database, once there is one. */
+    private var chosen: String? = null
+
+    /**
+     * Sets a damaged database aside, as the learner asked, and opens a new one, with the [backup] they
+     * chose for it. Null when there is still a [problem].
+     */
+    @Synchronized
+    fun openWithoutDamaged(backup: String?): DesktopApp? = app ?: run {
+        chosen = backup ?: chosen
+        take { file.replace(::tryOpening) }
+    }
+
+    private fun findLock(): StartProblem? = try {
+        held = lock()
+        if (held == null) StartProblem.AlreadyOpen else null
+    } catch (_: NoLocksException) {
+        StartProblem.NoLocks
+    } catch (_: IOException) {
+        StartProblem.Folder
+    }
+
+    /** The data folder takes the library where the temporary one runs no programs. */
+    private fun findLibrary(): StartProblem? = when {
+        !runsPrograms(temporary) && SqliteLibrary.unpackTo(folder) -> null
+        !libraryFits() -> StartProblem.DiskFull
+        runsPrograms(temporary) -> null
+        else -> StartProblem.Library(temporary)
+    }
+
+    private fun tryOpening(): Opening<DesktopApp> = openData(file, { folder.usableSpace }) { DesktopApp(folder, version, languages, storeCopy, settingsStore) }
+
+    private fun take(opening: () -> Opening<DesktopApp>): DesktopApp? = try {
+        when (val result = opening()) {
+            is Opening.Opened -> result.data.also {
+                app = it
+                it.openedBackup.file = chosen
+                it.start()
+            }
+            Opening.Full -> fail(StartProblem.DiskFull)
+            Opening.Damaged -> fail(StartProblem.Damaged)
+        }
+    } catch (e: Exception) {
+        if (!isStorageFailure(e)) throw e
+        // The folder itself can be written to by now, so a file in it can't: one made with sudo, say.
+        System.err.println("OuiLearn: $e")
+        fail(StartProblem.Folder)
+    }
+
+    private fun fail(why: StartProblem): DesktopApp? {
+        problem = why
+        return null
+    }
+
+    /** Lets another copy of the app open the folder. */
+    fun release() {
+        held?.release()
     }
 }
 
@@ -55,7 +145,7 @@ private const val LIBRARY_BYTES = 3_000_000
 /**
  * Whether SQLite's library fits in the [temporary] folder, where it is unpacked when the first
  * database opens. Java never tries that again after a failure, so it is found out before. A folder
- * that can't be written to at all is another fault, which has to show as one.
+ * that can't be written to at all is another fault ([runsPrograms]).
  */
 internal fun libraryFits(temporary: File): Boolean {
     if (!temporary.canWrite() || temporary.usableSpace > 2 * LIBRARY_BYTES) return true
@@ -69,5 +159,49 @@ internal fun libraryFits(temporary: File): Boolean {
         }
     } catch (_: IOException) {
         false
+    }
+}
+
+/** Whether programs can run from [folder]. Some computers allow none in the temporary folder. */
+internal fun runsPrograms(folder: File): Boolean = try {
+    val file = File.createTempFile("ouilearn", null, folder)
+    try {
+        file.setExecutable(true) && file.canExecute()
+    } finally {
+        file.delete()
+    }
+} catch (_: IOException) {
+    false
+}
+
+/** SQLite's library, which the driver unpacks into the temporary folder by itself. */
+internal object SqliteLibrary {
+    /** Where the driver looks for its library first, if it is set. */
+    private const val PLACE = "androidx.sqlite.driver.bundled.path"
+
+    /** Unpacks the library into [folder] instead, and has the driver take it from there. False when it can't run there either. */
+    fun unpackTo(folder: File): Boolean {
+        val name = System.mapLibraryName("sqliteJni")
+        val library = SqliteLibrary::class.java.getResourceAsStream("/natives/${system()}/$name") ?: return false
+        return try {
+            library.use { File(folder, name).outputStream().use(it::copyTo) }
+            if (!runsPrograms(folder)) return false
+            System.setProperty(PLACE, folder.absolutePath)
+            true
+        } catch (_: IOException) {
+            false
+        }
+    }
+
+    /** The name the driver has for this computer's kind. */
+    private fun system(): String {
+        val os = System.getProperty("os.name").orEmpty()
+        val arch = System.getProperty("os.arch").orEmpty()
+        val prefix = when {
+            os.startsWith("Windows") -> "windows"
+            os.startsWith("Mac") -> "osx"
+            else -> "linux"
+        }
+        return prefix + if (arch == "aarch64" || arch == "arm64") "_arm64" else "_x64"
     }
 }

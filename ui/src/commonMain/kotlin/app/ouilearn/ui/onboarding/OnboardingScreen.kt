@@ -143,7 +143,8 @@ fun OnboardingScreen(onDone: () -> Unit) {
         }
     }
     val waiting by container.waitingTexts.current.collectAsStateWithLifecycle()
-    val restore = rememberRestore(onRestored = ::finish)
+    val progress by vm.progress.collectAsStateWithLifecycle()
+    val restore = rememberRestore(progress, onRestored = ::finish)
     val enabled = !leaving && !saving && !restore.busy
 
     // A backup opened from outside the app is the one to start from. Once a word has been studied here
@@ -247,6 +248,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                             },
                             restore = restore,
                             shared = waiting.isNotEmpty(),
+                            progress = progress == true,
                             onContinue = ::next,
                         )
                         Page.Level -> LevelPage(

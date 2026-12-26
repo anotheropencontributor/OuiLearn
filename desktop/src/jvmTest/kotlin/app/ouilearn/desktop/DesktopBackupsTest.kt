@@ -86,6 +86,7 @@ class DesktopBackupsTest {
             container.data.start()
             runBlocking {
                 withTimeout(180_000) { container.deckReady.first { it } }
+                container.settings.backedUp(1)
                 container.settings.update { it.copy(autoBackup = true, autoBackupFolder = folder.absolutePath) }
                 container.activityProgress.recordGenderRight()
                 assertTrue(container.autoBackups.run())

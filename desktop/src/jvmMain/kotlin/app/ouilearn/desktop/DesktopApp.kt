@@ -49,6 +49,7 @@ import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.rememberTextSizeStep
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.platform.OpenedBackup
 import app.ouilearn.ui.platform.SystemClock
 import app.ouilearn.ui.platform.SystemScreenReader
 import app.ouilearn.ui.platform.deviceInDarkTheme
@@ -74,6 +75,9 @@ class DesktopApp(
     private val systemMotion: () -> Boolean = { SystemMotion.read(last = SystemAnimations.on) },
 ) {
     val container = DesktopContainer(folder, version, storeCopy, settingsStore)
+
+    /** The backup chosen in place of a damaged database, until Settings or setup asks about it. */
+    val openedBackup = OpenedBackup()
 
     /** The desktop's own choices, which backups leave out: the window's place and the tray. */
     val prefs = FileKeyValueStore(File(folder, "desktop.json").path)

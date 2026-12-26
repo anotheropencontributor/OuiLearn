@@ -46,3 +46,18 @@ internal actual fun writeTextFile(path: String, text: String) {
         Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
     }
 }
+
+internal actual fun fileSize(path: String): Long? = File(path).takeIf { it.isFile }?.length()
+
+internal actual fun moveFile(from: String, to: String): Boolean = try {
+    Files.move(File(from).toPath(), File(to).toPath())
+    true
+} catch (_: IOException) {
+    false
+}
+
+internal actual fun deleteFile(path: String) {
+    File(path).delete()
+}
+
+internal actual fun filesIn(folder: String): List<String> = File(folder).list().orEmpty().toList()

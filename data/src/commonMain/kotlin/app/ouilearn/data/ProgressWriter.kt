@@ -246,6 +246,9 @@ class ProgressWriter(scope: CoroutineScope) : Saver {
 
         private const val FULL = 13
 
+        /** SQLite's numbers for a database that is damaged, and for a file that isn't one. */
+        private val DAMAGE_CODES = setOf(11, 26)
+
         /** SQLite's own numbers for a database that can't be written now and may be later. */
         private val STORAGE_CODES = setOf(
             5, // busy
@@ -275,6 +278,9 @@ class ProgressWriter(scope: CoroutineScope) : Saver {
 
         /** Whether [e] is SQLite's error for a full disk. */
         internal fun isFull(e: Throwable): Boolean = comesFrom(e) { code(it) == FULL }
+
+        /** Whether SQLite found the database damaged. */
+        internal fun isDamage(e: Throwable): Boolean = comesFrom(e) { code(it) in DAMAGE_CODES }
 
         private fun code(e: Throwable): Int? =
             // The low byte is the kind of error; the rest says more about it.

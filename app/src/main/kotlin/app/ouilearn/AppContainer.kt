@@ -23,6 +23,7 @@ import app.ouilearn.data.DataServices
 import app.ouilearn.data.ProgressMove
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.addEarlierProgress
+import app.ouilearn.data.databaseFile
 import app.ouilearn.data.openDatabase
 import app.ouilearn.data.settingsStore
 import app.ouilearn.sound.AndroidSounds
@@ -84,7 +85,8 @@ class AppContainer private constructor(
 
     private companion object {
         fun openData(context: Context): AppData {
-            val database = openDatabase(context)
+            val file = databaseFile(context)
+            val database = openDatabase(context, file)
             return AppData(
                 database = database,
                 settingsStore = context.settingsStore,
@@ -98,6 +100,7 @@ class AppContainer private constructor(
                     ProgressMove(context, database).run()
                     addEarlierProgress(context, database, SettingsRepository(context.settingsStore))
                 },
+                databaseFile = file,
             )
         }
 

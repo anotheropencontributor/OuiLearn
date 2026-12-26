@@ -27,7 +27,6 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -36,6 +35,7 @@ import org.junit.Test
 class DeviceFullTest {
     private val folder = tempDir()
     private val settings = testSettingsStore()
+    private val file = DatabaseFile(File(folder, OuiDatabase.NAME).path, folder.path)
     private var full = false
 
     /** The first page of a new database is as far as this one gets while the device is [full]. */
@@ -66,11 +66,10 @@ class DeviceFullTest {
     @Test
     fun theSameFilesOpenOnceThereIsRoom() = runBlocking<Unit> {
         full = true
-        repeat(3) { assertNull(openUnlessFull({ 0 }) { open() }) }
+        repeat(3) { assertEquals(Opening.Full, openData(file, { 0 }) { open() }) }
         full = false
-        val data = openUnlessFull({ 0 }) { open() }
-        assertNotNull(data)
-        data!!.settings.update { it.copy(newPerDay = 3) }
+        val data = (openData(file, { 0 }) { open() } as Opening.Opened).data
+        data.settings.update { it.copy(newPerDay = 3) }
         assertEquals(3, data.settings.current().newPerDay)
         data.close()
     }
@@ -82,7 +81,7 @@ class DeviceFullTest {
             close()
         }
         // As when older files can't be copied in for want of room.
-        assertNull(openUnlessFull({ 0 }) { open(beforeLoad = { throw IOException("No space left on device") }) })
+        assertEquals(Opening.Full, openData(file, { 0 }) { open(beforeLoad = { throw IOException("No space left on device") }) })
         open().apply {
             assertEquals("à revoir", database.notes().all().single().text)
             close()
@@ -93,20 +92,21 @@ class DeviceFullTest {
     @Test
     fun aFirstStartAsksForRoomForAllTheWords() = runBlocking<Unit> {
         var opened = 0
-        fun start(freeSpace: Long, first: Boolean) = openUnlessFull({ freeSpace }, first) { ++opened }
-        assertNull(start(12_000_000, first = true))
+        fun start(freeSpace: Long) = (openData(file, { freeSpace }) { ++opened } as? Opening.Opened)?.data
+        assertNull(start(12_000_000))
         assertEquals(0, opened)
-        assertEquals(1, start(12_000_000, first = false))
-        assertEquals(2, start(FIRST_SPACE_NEEDED_MB * 1_000_000L, first = true))
+        assertEquals(1, start(FIRST_SPACE_NEEDED_MB * 1_000_000L))
         // A place that can't tell.
-        assertEquals(3, start(0, first = true))
+        assertEquals(2, start(0))
+        File(folder, OuiDatabase.NAME).writeText("a database")
+        assertEquals(3, start(12_000_000))
     }
 
     @Test
     fun anyOtherFailureIsThrown() {
-        val mistake = runCatching { openUnlessFull({ 0 }) { open(beforeLoad = { error("a mistake") }) } }
+        val mistake = runCatching { openData(file, { 0 }) { open(beforeLoad = { error("a mistake") }) } }
         assertEquals("a mistake", mistake.exceptionOrNull()?.message)
-        val denied = runCatching { openUnlessFull({ 5_000_000_000 }) { open(beforeLoad = { throw IOException("Permission denied") }) } }
+        val denied = runCatching { openData(file, { 5_000_000_000 }) { open(beforeLoad = { throw IOException("Permission denied") }) } }
         assertEquals("Permission denied", denied.exceptionOrNull()?.message)
     }
 

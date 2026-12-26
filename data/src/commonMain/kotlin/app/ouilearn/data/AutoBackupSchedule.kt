@@ -34,8 +34,12 @@ object AutoBackupSchedule {
      */
     fun fileName(day: LocalDate, beta: Boolean = false, tag: String = ""): String = "${prefix(beta, tag)}$day$EXTENSION"
 
-    /** A new tag. Without vowels it can't be a word, nor the "beta" in the names of a beta's files. */
-    fun newTag(): String = List(TAG_LENGTH) { TAG_SIGNS.random() }.joinToString("")
+    /**
+     * A new tag. Without vowels it can't be a word, nor the "beta" in the names of a beta's files. One that
+     * starts with a digit stands [alone]: the files without a tag aren't this device's, or must stay.
+     */
+    fun newTag(alone: Boolean = false): String =
+        (listOf(TAG_SIGNS.filter { it.isDigit() == alone }.random()) + List(TAG_LENGTH - 1) { TAG_SIGNS.random() }).joinToString("")
 
     /** Whether a file in the folder is an automatic backup of any device, going by its name. A beta and the normal app each see only their own. */
     fun isBackup(name: String, beta: Boolean = false): Boolean = name.endsWith(EXTENSION) &&
@@ -58,7 +62,7 @@ object AutoBackupSchedule {
      * The files without a tag from before this device's first one count as its own until it has [KEEP]
      * with its tag, so they go one by one as new ones come, the last two together. Later ones are left
      * alone: a device that still has 2.0.1 makes those. Once the first ones with a tag are gone, nothing
-     * tells what came before them.
+     * tells what came before them. A tag that stands alone ([newTag]) never counts any of them.
      */
     fun <T> outdated(files: List<T>, today: LocalDate, beta: Boolean = false, tag: String = "", name: (T) -> String): List<T> {
         val tomorrow = today.plus(1, DateTimeUnit.DAY).toString()
@@ -67,7 +71,7 @@ object AutoBackupSchedule {
 
         val own = starting(prefix(beta, tag))
         val first = own.filterNot { it.ahead }.minOfOrNull { it.day }
-        val older = if (tag.isEmpty() || own.size >= KEEP) emptyList() else starting(prefix(beta)).filter { it.ahead || (first != null && it.day < first) }
+        val older = if (tag.isEmpty() || tag.first().isDigit() || own.size >= KEEP) emptyList() else starting(prefix(beta)).filter { it.ahead || (first != null && it.day < first) }
         val keep = if (own.size == KEEP - 1) KEEP - 1 else KEEP
         return (own + older).sortedWith(compareBy<Dated> { !it.ahead }.thenBy { it.day }).dropLast(keep).map { it.file }
     }

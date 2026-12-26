@@ -17,6 +17,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.OwnDriver
 import java.io.File
 import java.nio.file.Files
 import java.time.LocalTime
@@ -36,7 +37,7 @@ fun memoryDatabase(): OuiDatabase =
 /** A database in [file], opened as the desktop does. */
 fun fileDatabase(file: File): OuiDatabase =
     OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(file.absolutePath))
-        .setDriver(OuiDatabase.limitWal(BundledSQLiteDriver()))
+        .setDriver(OwnDriver(BundledSQLiteDriver()))
         .setQueryCoroutineContext(Watched)
         .build()
 

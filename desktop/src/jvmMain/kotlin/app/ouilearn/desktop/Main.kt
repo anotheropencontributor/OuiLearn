@@ -33,31 +33,30 @@ fun main() {
     System.setProperty("apple.awt.application.name", "OuiLearn")
     System.setProperty("apple.laf.useScreenMenuBar", "true")
     val folder = DataFolder.resolve()
-    val lock = SingleInstance.acquire(folder)
     // The language applies before anything is drawn, so even the first window speaks it.
     val languages = Languages.stored(folder)
     languages.apply()
-    if (lock == null) {
-        System.setProperty(MAC_APPEARANCE, macAppearance(ThemeMode.System))
-        // Opening OuiLearn again brings back the open copy's window, even from the tray.
-        if (!SingleInstance.askToShow(folder)) application { AlreadyOpenWindow() }
-        return
-    }
     val start = DesktopStart(folder, System.getProperty("ouilearn.version") ?: "dev", languages)
     if (System.getProperty("os.name").orEmpty().startsWith("Mac")) {
         val theme = runBlocking { SettingsRepository(start.settingsStore).currentOrDefaults() }.theme
         System.setProperty(MAC_APPEARANCE, macAppearance(theme))
     }
     var app by mutableStateOf(start.open())
+    // Opening OuiLearn again brings back the open copy's window, even from the tray.
+    if (start.problem == StartProblem.AlreadyOpen && SingleInstance.askToShow(folder)) return
     application(exitProcessOnExit = false) {
         val opened = app
-        if (opened != null) OuiLearnWindow(opened) else FullDiskWindow(start) { app = it }
+        when {
+            opened != null -> OuiLearnWindow(opened)
+            start.problem == StartProblem.AlreadyOpen -> AlreadyOpenWindow()
+            else -> StartProblemWindow(start) { app = it }
+        }
     }
     app?.apply {
         notifier.close()
         container.close()
     }
-    lock.release()
+    start.release()
     kotlin.system.exitProcess(0)
 }
 

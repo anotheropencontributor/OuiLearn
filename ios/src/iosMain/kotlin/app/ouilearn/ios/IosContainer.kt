@@ -21,8 +21,10 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.data.AppData
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.DatabaseFile
 import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.OwnDriver
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.IosDocumentFiles
 import app.ouilearn.ui.platform.LauncherIcons
@@ -51,7 +53,7 @@ import platform.UIKit.UIApplicationWillEnterForegroundNotification
  * Application Support is in the device's iCloud or computer backup, like Android's app data.
  */
 class IosContainer private constructor(val data: AppData) : AppServices, DataServices by data {
-    constructor(settingsStore: DataStore<Preferences>) : this(openData(settingsStore))
+    constructor(settingsStore: DataStore<Preferences>, databaseFile: DatabaseFile) : this(openData(settingsStore, databaseFile))
 
     override val speaker = IosSpeaker()
     override val sounds = IosSounds()
@@ -113,9 +115,12 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
             produceFile = { "$appFolder/settings.preferences_pb".toPath() },
         )
 
-        private fun openData(settingsStore: DataStore<Preferences>) = AppData(
+        /** The database as a file. One set aside goes where the device's backups leave it out. */
+        fun databaseFile() = DatabaseFile("$appFolder/${OuiDatabase.NAME}", deviceFolder)
+
+        private fun openData(settingsStore: DataStore<Preferences>, databaseFile: DatabaseFile) = AppData(
             database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>("$appFolder/${OuiDatabase.NAME}"))
-                .setDriver(OuiDatabase.limitWal(BundledSQLiteDriver()))
+                .setDriver(OwnDriver(BundledSQLiteDriver(), databaseFile::suspect))
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .build(),
             settingsStore = settingsStore,
@@ -124,6 +129,7 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
             versionName = appVersionName(),
             store = { name -> FileKeyValueStore("${if (name == AppData.LOOKED_UP) deviceFolder else appFolder}/$name.json") },
             log = { message, error -> println("OuiLearn: $message: $error") },
+            databaseFile = databaseFile,
         )
     }
 }

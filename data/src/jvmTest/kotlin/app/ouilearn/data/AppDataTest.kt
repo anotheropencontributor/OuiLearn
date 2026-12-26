@@ -25,6 +25,7 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.OwnDriver
 import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
@@ -256,7 +257,7 @@ class AppDataTest {
     @Test
     fun aResetLeavesNoneOfTheLearnersWordsInTheFiles() = runBlocking {
         val database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(File(folder, OuiDatabase.NAME).path))
-            .setDriver(OuiDatabase.limitWal(BundledSQLiteDriver()))
+            .setDriver(OwnDriver(BundledSQLiteDriver()))
             .setQueryCoroutineContext(Dispatchers.IO)
             .build()
         val app = open(database = database)

@@ -142,6 +142,9 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### Backups and export
 
 - Several devices can save their automatic backups into one folder, such as a synced one. Each keeps its own seven. They used to replace each other's.
+- If the file with your progress is damaged, OuiLearn says so, keeps the file, and leads you to your backup. On Android it used to start again empty without a word, and on a computer it didn't open.
+- Automatic backups made before such a loss stay. The new ones no longer push them out.
+- If only the settings are lost, the first page says that your cards and progress are still there.
 - **Reset OuiLearn** says that it deletes your texts and routines too, and leaves nothing you wrote in the app's files.
 - On a device with too little room for the words, OuiLearn says so when it first starts. It could open with only part of them.
 - If a restore is interrupted, OuiLearn now also brings back the backup's settings the next time it opens.
@@ -180,6 +183,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### On a computer
 
 - On Linux with a French keyboard, the number keys grade a card, pick an answer, and open a page with Ctrl. Ctrl and / opens the list of shortcuts on a Canadian French keyboard too, and Ctrl and + makes the text bigger on every keyboard.
+- If OuiLearn can't use its folder, or the drive can't lock files, a window says why. It used to close without a word.
 - OuiLearn asks before it closes when a card, a text, or a list you were writing isn't saved.
 - On Linux, the window to pick a file opens over OuiLearn.
 - In a large window, **Today** shows expressions at your level on your first day, and more of your first words on the days after. Before you have any words, Browse shows **My notes** beside the other ways to look something up.

@@ -30,7 +30,6 @@ import app.ouilearn.ui.components.PagePane
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.followsTabs
-import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.ReadableWidth
@@ -143,7 +142,6 @@ import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.rememberLanguageSettings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
-import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.anki_exported
 import app.ouilearn.ui.res.auto_backup_failed
@@ -151,8 +149,6 @@ import app.ouilearn.ui.res.auto_backup_kept
 import app.ouilearn.ui.res.autoplay_never
 import app.ouilearn.ui.res.autoplay_reveal
 import app.ouilearn.ui.res.autoplay_shown
-import app.ouilearn.ui.res.backup_confirm_body
-import app.ouilearn.ui.res.backup_confirm_title
 import app.ouilearn.ui.res.backup_exported
 import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.listen_busy
@@ -161,7 +157,6 @@ import app.ouilearn.ui.res.restore_not_saved
 import app.ouilearn.ui.res.backup_failed
 import app.ouilearn.ui.res.backup_imported
 import app.ouilearn.ui.res.backup_imported_notes_kept
-import app.ouilearn.ui.res.backup_replace
 import app.ouilearn.ui.res.backup_unreadable
 import app.ouilearn.ui.res.backup_unsupported
 import app.ouilearn.ui.res.direction_en_fr
@@ -313,7 +308,7 @@ fun SettingsScreen(
     val importLauncher = rememberOpenDocument { uri ->
         uri?.let(vm::pickedImport)
     }
-    // A backup opened from outside the app, where the system offers that, is asked about like a picked one.
+    // A backup opened from outside the app, or chosen in place of a damaged database, is asked about like a picked one.
     val opened = LocalOpenedBackup.current
     LaunchedEffect(opened.file) {
         val file = opened.file ?: return@LaunchedEffect
@@ -655,15 +650,7 @@ fun SettingsScreen(
             onDismiss = vm::dismissPrompt,
             onConfirm = { vm.confirmPassword(p.uri, it) },
         )
-        is BackupPrompt.ConfirmImport -> ConfirmDialog(
-            title = stringResource(Res.string.backup_confirm_title),
-            text = stringResource(Res.string.backup_confirm_body),
-            confirm = stringResource(Res.string.backup_replace),
-            cancel = stringResource(Res.string.action_cancel),
-            onConfirm = { vm.import(p.uri, p.password) },
-            onCancel = vm::dismissPrompt,
-            destructive = true,
-        )
+        is BackupPrompt.ConfirmImport -> ConfirmRestore(onConfirm = { vm.import(p.uri, p.password) }, onCancel = vm::dismissPrompt)
         null -> Unit
     }
 }

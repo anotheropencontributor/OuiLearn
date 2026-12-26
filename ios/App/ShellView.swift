@@ -13,7 +13,7 @@ import OuiLearnKit
 import SwiftUI
 import UIKit
 
-/** The app, or the page that says the device is too full to open it. */
+/** The app, or the page that says why it can't open. */
 struct ShellView: View {
     @EnvironmentObject private var shell: Shell
 
@@ -21,14 +21,14 @@ struct ShellView: View {
         if shell.opened {
             FrameView()
         } else {
-            FullDeviceController().ignoresSafeArea()
+            NotOpenController().ignoresSafeArea()
         }
     }
 }
 
-/** The shared page for a full device. It goes once the learner's data is open. */
-private struct FullDeviceController: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> UIViewController { OuiLearnApp.shared.fullDevicePage() }
+/** The shared page for a full device or a damaged database. It goes once the learner's data is open. */
+private struct NotOpenController: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> UIViewController { OuiLearnApp.shared.notOpenPage() }
 
     func updateUIViewController(_ controller: UIViewController, context: Context) {}
 }

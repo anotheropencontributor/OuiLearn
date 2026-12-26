@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.answerField
 import app.ouilearn.ui.components.bleed
@@ -51,6 +52,8 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.backup_choose_file
+import app.ouilearn.ui.res.backup_confirm_body
+import app.ouilearn.ui.res.backup_confirm_title
 import app.ouilearn.ui.res.backup_encrypt
 import app.ouilearn.ui.res.backup_encrypt_help
 import app.ouilearn.ui.res.backup_export
@@ -59,6 +62,7 @@ import app.ouilearn.ui.res.backup_password_mismatch
 import app.ouilearn.ui.res.backup_password_repeat
 import app.ouilearn.ui.res.backup_password_short
 import app.ouilearn.ui.res.backup_password_title
+import app.ouilearn.ui.res.backup_replace
 import app.ouilearn.ui.res.backup_wrong_password
 import app.ouilearn.ui.res.reset_backup_first
 import app.ouilearn.ui.res.reset_confirm
@@ -186,3 +190,15 @@ internal fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (C
 
 /** The typed password as characters, without making a String of it. */
 private fun TextFieldState.chars(): CharArray = CharArray(text.length) { text[it] }
+
+/** Asks before a backup takes the place of the progress here. */
+@Composable
+internal fun ConfirmRestore(onConfirm: () -> Unit, onCancel: () -> Unit) = ConfirmDialog(
+    title = stringResource(Res.string.backup_confirm_title),
+    text = stringResource(Res.string.backup_confirm_body),
+    confirm = stringResource(Res.string.backup_replace),
+    cancel = stringResource(Res.string.action_cancel),
+    onConfirm = onConfirm,
+    onCancel = onCancel,
+    destructive = true,
+)

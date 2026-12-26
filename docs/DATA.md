@@ -106,15 +106,35 @@ A failure of any other kind is a fault in the app. It isn't kept, and it shows a
 
 Opening the database needs some free space: about 32 KB for the file SQLite shares its log through, and about 200 KB when an update has to change the tables. The update from a version before 1.1.0 needs about 20 MB, because it copies the table of the words.
 
-`AppData` opens and reads it as it is made. When that fails, it closes the database again and throws, and `openUnlessFull` tells a full device from any other failure. Any other failure still stops the app. SQLite reports a full disk as such only while the first of those files fits. Below that it reports an input or output error, and when an update runs out of room halfway, the failed rollback after it. Both count as a full device when less than 10 MB is free.
+`AppData` opens and reads it as it is made. When that fails, it closes the database again and throws, and `openData` tells a full device and a [damaged database](#when-the-database-is-damaged) from any other failure. Any other failure still stops the app. SQLite reports a full disk as such only while the first of those files fits. Below that it reports an input or output error, and when an update runs out of room halfway, the failed rollback after it. Both count as a full device when less than 10 MB is free.
 
 `DeviceFullPage` then takes the place of the app. An update that couldn't finish has changed nothing, so the page can say that nothing is lost. It tries again when the learner presses **Try again** and each time they come back to it. The same files then open, and the start goes on as usual, with the word, link, or shortcut the app was opened for. The 20 MB the page asks for (`SPACE_NEEDED_MB`) also leaves room for an update of the decks, which takes up to about 16 MB while it runs.
 
-A first start writes all the decks, which takes about 34 MB. With less than 40 MB free (`FIRST_SPACE_NEEDED_MB`), `openUnlessFull` opens nothing and the page asks for that much. An update of the decks that runs out of room leaves the old ones whole, and each start tries again.
+A first start writes all the decks, which takes about 34 MB. With less than 40 MB free (`FIRST_SPACE_NEEDED_MB`), `openData` opens nothing and the page asks for that much. An update of the decks that runs out of room leaves the old ones whole, and each start tries again.
 
 - On Android, `OuiLearnApp.opened` is null until the data is open. Reminders, automatic backups, and the widget call `openAgain`, which tries once more, and leave their turn to the next one when there is still no room. WorkManager keeps a database of its own, and would stop the app when that can't open, so `OuiLearnApp` gives it a configuration that lets a full device pass. It can also delete that database. The reminders and the backup are scheduled again as soon as the data opens.
-- On computers, SQLite's library is unpacked into the temporary folder first. Java never tries that again after a failure, so `DesktopStart` checks that there is room for it. It opens the data once, however often it is asked: a click on **Try again** that also brings the window to the front asks twice. The page warns against uninstalling only in the Microsoft Store copy, where Windows deletes the progress with the app.
-- On iOS, `OuiLearnApp.whenOpen` holds back what needs the data, and `fullDevicePage` is the page.
+- On computers, SQLite's library is unpacked into the temporary folder first. Java never tries that again after a failure, so `DesktopStart` checks that there is room for it. Where the temporary folder runs no programs, the library goes into the data folder instead. It opens the data once, however often it is asked: a click on **Try again** that also brings the window to the front asks twice. The page warns against uninstalling only in the Microsoft Store copy, where Windows deletes the progress with the app.
+- On iOS, `OuiLearnApp.whenOpen` holds back what needs the data, and `notOpenPage` is the page.
+
+### When the database is damaged
+
+A failing disk or a copy that was cut short can leave `ouilearn.db` in a state SQLite can't read. It then reports a damaged file or one that is no database (codes 11 and 26, `isDamaged`). A file that is locked, can't be opened, or has no room to work in is never taken for a damaged one, since the same file may work again a moment later.
+
+`DamagedPage` takes the place of the app and says that nothing has been deleted. It names the folder of the automatic backups, if there is one, and offers three ways on:
+
+- **Choose a backup** makes a new database and opens Settings, which asks about the backup as it always does.
+- **Try again** opens the same file once more.
+- **Start without a backup** asks first, and then makes a new database.
+
+The damaged file stays where it is until the learner picks the first or the last of these. Nothing is moved by a start alone, so starts that fail again and again leave no copies behind. `DatabaseFile.setAside` then moves the database and its log to `ouilearn-damaged-<date>.db`, or `ouilearn-damaged-<date>-2.db` for a second one that day. It is beside the database on the desktop, in the folder for files that aren't backed up on Android, and in `device` on iOS. The name it is going to is noted in `damage-moving` first, and the log goes before the database. If the app is closed in between, the next start finishes the move before it opens anything, so a database never opens without the last changes in its log. Only **Reset OuiLearn** deletes the files set aside.
+
+Damage deeper in the file shows only when that part is read, which can be weeks after the start. SQLite's error is then noted in `damage-seen` (`DatabaseFile.suspect`), and the next start has SQLite read the whole file (`PRAGMA quick_check`) before anything else does. If the file is whole after all, the note goes and the app opens.
+
+- Android's own SQLite deletes a damaged database and starts an empty one. `KeepingDamaged` in `AndroidDatabase.kt` takes that over and leaves the file alone. Reminders, automatic backups, and the widget wait, as they do on a full device.
+- On the desktop and iOS, `OwnDriver` looks at a file as it opens it, and closes it again when it is damaged, since Windows doesn't move a file that is open.
+- Automatic backups from before the damage stay. A database with no cards beside settings that know the decks is a new one after a loss, so the device takes a new tag at that start (`SettingsRepository.keepBackupsSoFar`), and its new backups delete none of the old ones.
+
+A settings file that can't be read starts with the defaults, so the app opens on setup. When the database has answers, the first page says that the cards and progress are still there, and restoring a backup from it asks first.
 
 ## Desktop
 
@@ -139,6 +159,8 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 | Window size and place (`window_x`, `window_y`, `window_width`, `window_height`, `window_maximized`), the tray icon (`tray`, on when unset), whether closing the window keeps the app in the tray (`close_to_tray`) and whether the tray notice has been shown (`told_about_tray`) | `desktop.json` |
 | Microsoft Store copy only: whether the one-time offer of daily backups was answered (`answered`); a reset removes it | `backup_offer.json` |
 | Held while the app is open, so a second copy doesn't open the same data | `.lock` |
+| SQLite's library, only where the temporary folder runs no programs | `libsqliteJni.so`, `sqliteJni.dll`, or `libsqliteJni.dylib` |
+| A damaged database that was set aside, and the notes that go with it ([above](#when-the-database-is-damaged)) | `ouilearn-damaged-<date>.db`, `damage-seen`, `damage-moving` |
 
 The small `.json` files are read once and rewritten whole on every change (`FileKeyValueStore`). A file that can't be read starts empty. A change that can't be written, on a full disk for instance, stays in memory and goes out with the next write. Neither case stops the screen that asked.
 
@@ -361,7 +383,7 @@ A restore also checks every number (`Settings.sanitized`), so a damaged file can
 
 **Export backup** writes `ouilearn-<date>.ouilearn`, and automatic backups write `ouilearn-<tag>-auto-<date>.ouilearn`. A beta writes `ouilearn-beta-<date>.ouilearn` and `ouilearn-beta-<tag>-auto-<date>.ouilearn`.
 
-The tag is four letters and digits that a device picks when it first saves into a folder (`Settings.autoBackupTag`, key `auto_backup_tag`), so devices that save into the same synced folder keep their own files. Automatic backups delete and replace only files with their own tag, and the newest seven of those stay. Up to 2.0.1 the names were `ouilearn-auto-<date>.ouilearn`. Files with such a name from before the device's first one with a tag count as its own until it has seven new ones, and go as those come. Later ones come from a device that still has an older version and are left alone. A device gets a new tag when it is reset, when another folder is chosen, and when Android no longer lets it write to the folder, as on a new phone set up from the old one. The files with its earlier tag then stay until someone deletes them. The tag stands before `auto` because older versions delete every file that starts with `ouilearn-auto-`.
+The tag is four letters and digits that a device picks when it first saves into a folder (`Settings.autoBackupTag`, key `auto_backup_tag`), so devices that save into the same synced folder keep their own files. Automatic backups delete and replace only files with their own tag, and the newest seven of those stay. A tag that starts with a digit belongs to a device that lost its database or its settings. It never counts files without a tag as its own. Up to 2.0.1 the names were `ouilearn-auto-<date>.ouilearn`. Files with such a name from before the device's first one with a tag count as its own until it has seven new ones, and go as those come. Later ones come from a device that still has an older version and are left alone. A device gets a new tag when it is reset, when another folder is chosen, when Android no longer lets it write to the folder, as on a new phone set up from the old one, and after a [damaged database](#when-the-database-is-damaged) was set aside. The files with its earlier tag then stay until someone deletes them. The tag stands before `auto` because older versions delete every file that starts with `ouilearn-auto-`.
 
 - Without a password, the file is UTF-8 JSON, gzipped (`BackupFile.isGzipped`: the bytes `1F 8B` first). That is about an eighth of the size for a long history. With a password, the JSON is compressed and encrypted, as described below.
 - Readers from 1.1.0 take the JSON both gzipped and plain. Versions before 1.1.0 refuse a gzipped file, either as not a backup or as one made by a newer version.
@@ -504,6 +526,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `ProgressJoinTest` (data) | Two histories become one, and adding one twice changes nothing |
 | `FullDiskTest`, `ProgressWriterTest` (data) | On a full disk, answers, marks, notes, own cards, and settings wait and are saved once, in order, a restore that fails loses nothing, and a backup says when it lacks the latest changes |
 | `DeviceFullTest` (data and app), `DeviceFullPageTest` (desktop) | A start with no room says so, loses nothing, and opens the same files once there is some. Reminders, backups, and the widget wait for that too |
+| `DatabaseFileTest` (data), `DamagedDatabaseTest` (app), `StartProblemTest` (desktop) | A damaged database stays until the learner chooses, is set aside whole, and doesn't cost the backups made before. A locked one isn't taken for damaged |
 | `StudyFlowTest` (ui), `UnsavedNoticeTest` (desktop) | A study session waits for its answer to be saved, and the notice says what happened until it is |
 | `ProgressMoveTest` (app) | Lesson scores, missed genders, and practice counts from the preferences files arrive whole in the database, once |
 | `StoredNamesTest` (core and data) | The stored names above |

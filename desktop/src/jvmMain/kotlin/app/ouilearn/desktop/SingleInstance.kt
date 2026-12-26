@@ -20,13 +20,19 @@ import java.nio.file.Files
 import java.nio.file.StandardOpenOption
 import java.nio.file.attribute.PosixFilePermissions
 
+/** The drive can't lock files, as some network drives can't. Nothing would then keep two copies apart. */
+class NoLocksException(cause: IOException) : IOException(cause)
+
 /**
  * Keeps a second copy of the app from opening the same data: two would each write the database and
  * the settings without knowing of the other. The lock goes when the app quits, or when its process
  * ends some other way, so a crash never leaves it stuck.
  */
 object SingleInstance {
-    /** The lock on [folder], held for as long as the app runs, or null when another copy has it. */
+    /**
+     * The lock on [folder], held for as long as the app runs, or null when another copy has it. Throws
+     * [NoLocksException] where files can't be locked, and any other [IOException] when the folder can't be used.
+     */
     fun acquire(folder: File): FileLock? {
         make(folder)
         val channel = FileChannel.open(File(folder, ".lock").toPath(), StandardOpenOption.CREATE, StandardOpenOption.WRITE)
@@ -34,6 +40,9 @@ object SingleInstance {
             channel.tryLock()
         } catch (_: OverlappingFileLockException) {
             null
+        } catch (e: IOException) {
+            channel.close()
+            throw NoLocksException(e)
         }
         if (lock == null) channel.close() else showRequest(folder).delete()
         return lock

@@ -71,9 +71,11 @@ import app.ouilearn.ui.res.setup_backup_busy
 import app.ouilearn.ui.res.setup_body
 import app.ouilearn.ui.res.setup_france_summary
 import app.ouilearn.ui.res.setup_look
+import app.ouilearn.ui.res.setup_progress_here
 import app.ouilearn.ui.res.setup_quebec_summary
 import app.ouilearn.ui.res.setup_shared
 import app.ouilearn.ui.settings.BackupPrompt
+import app.ouilearn.ui.settings.ConfirmRestore
 import app.ouilearn.ui.settings.PasswordDialog
 import app.ouilearn.ui.settings.SettingsMessage
 import app.ouilearn.ui.settings.settingsViewModel
@@ -83,7 +85,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The first page: the interface language, the French to learn, and a way back in for someone with a backup.
- * It says so when something [shared] from another app waits for setup to be done.
+ * It says so when something [shared] from another app waits for setup to be done, and when there is
+ * [progress] here already: the settings were lost, and only they are asked for again.
  */
 @Composable
 internal fun WelcomePage(
@@ -93,6 +96,7 @@ internal fun WelcomePage(
     onRegion: (Region) -> Unit,
     restore: Restore,
     shared: Boolean,
+    progress: Boolean,
     onContinue: () -> Unit,
 ) {
     SetupColumns(
@@ -105,6 +109,7 @@ internal fun WelcomePage(
                 autoSize = WholeWords(min = 20.sp, max = MaterialTheme.typography.headlineMedium.fontSize),
             )
             SetupLine(stringResource(Res.string.setup_body))
+            if (progress) SetupNews(stringResource(Res.string.setup_progress_here))
             if (shared) SetupNews(stringResource(Res.string.setup_shared))
             SetupLink(Icons.Outlined.SettingsBackupRestore, stringResource(Res.string.setup_backup), enabled, Modifier.padding(top = Spacing.s), restore.pick)
             RestoreProgress(restore)
@@ -179,9 +184,12 @@ private val TICK_EDGE = 4.dp
 /** Restoring a backup from setup: [pick] opens the file picker, and [open] takes a file already chosen. [busy] is while the file is being read in. */
 internal class Restore(val pick: () -> Unit, val open: (file: String) -> Unit, val busy: Boolean, val problem: SettingsMessage?)
 
-/** Restores as Settings does, but without asking first: there is no progress here to replace. [onRestored] runs once it is all in. */
+/**
+ * Restores as Settings does, but asks first only when there is [progress] here to replace. That is null
+ * until it is known. [onRestored] runs once it is all in.
+ */
 @Composable
-internal fun rememberRestore(onRestored: () -> Unit): Restore {
+internal fun rememberRestore(progress: Boolean?, onRestored: () -> Unit): Restore {
     val vm = settingsViewModel()
     val prompt by vm.prompt.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
@@ -194,7 +202,8 @@ internal fun rememberRestore(onRestored: () -> Unit): Restore {
             restored()
         }
     }
-    LaunchedEffect(prompt) { (prompt as? BackupPrompt.ConfirmImport)?.let { vm.import(it.uri, it.password) } }
+    LaunchedEffect(prompt, progress) { if (progress == false) (prompt as? BackupPrompt.ConfirmImport)?.let { vm.import(it.uri, it.password) } }
+    if (progress == true) (prompt as? BackupPrompt.ConfirmImport)?.let { asked -> ConfirmRestore(onConfirm = { vm.import(asked.uri, asked.password) }, onCancel = vm::dismissPrompt) }
     (prompt as? BackupPrompt.ImportPassword)?.let { asked ->
         PasswordDialog(wrong = asked.wrong, onDismiss = vm::dismissPrompt, onConfirm = { vm.confirmPassword(asked.uri, it) })
     }

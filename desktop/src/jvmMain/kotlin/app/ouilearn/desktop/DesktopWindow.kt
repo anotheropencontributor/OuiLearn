@@ -32,7 +32,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -66,16 +65,15 @@ import androidx.compose.ui.window.rememberWindowState
 import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.data.KeyValueStore
 import app.ouilearn.data.Settings
-import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LocalWindowTitle
 import app.ouilearn.ui.UnsavedPages
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.ConfirmDialog
-import app.ouilearn.ui.components.DeviceFullPage
 import app.ouilearn.ui.components.Shortcut
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.platform.AutoBackupResult
+import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.autoBackupResult
 import app.ouilearn.ui.platform.deviceInDarkTheme
 import app.ouilearn.ui.theme.colorScheme
@@ -146,6 +144,9 @@ private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
 private val linux = System.getProperty("os.name").orEmpty().startsWith("Linux")
 private val gnome = linux && "GNOME" in System.getenv("XDG_CURRENT_DESKTOP").orEmpty()
 
+/** The place of Settings among the tabs. */
+private const val SETTINGS_TAB = 4
+
 /** How long a window takes to leave full screen or to be restored, in milliseconds. A Mac slides it back. */
 private val CHANGING_PLACEMENT = if (mac) 1000L else 300L
 
@@ -160,7 +161,8 @@ private val TRAY_CHECKS_MS = listOf(0L, 2_000L, 4_000L, 8_000L, 16_000L, 32_000L
  */
 @Composable
 fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
-    var pending by remember { mutableStateOf<Launch?>(null) }
+    // A backup chosen in place of a damaged database is asked about in Settings.
+    var pending by remember { mutableStateOf<Launch?>(if (app.openedBackup.file != null) Launch.Page(SETTINGS_TAB) else null) }
     var visible by remember { mutableStateOf(true) }
     // Tray icons are for Linux and Windows; macOS apps keep to the Dock. On Linux, Java knows only the
     // older kind of tray, so the kind OuiLearn's own icon uses is looked for as well. An app that opens as
@@ -252,7 +254,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         if (!Desktop.isDesktopSupported()) return@LaunchedEffect
         val desktop = Desktop.getDesktop()
         if (desktop.isSupported(Desktop.Action.APP_ABOUT)) desktop.setAboutHandler { open(Launch.About) }
-        if (desktop.isSupported(Desktop.Action.APP_PREFERENCES)) desktop.setPreferencesHandler { open(Launch.Page(4)) }
+        if (desktop.isSupported(Desktop.Action.APP_PREFERENCES)) desktop.setPreferencesHandler { open(Launch.Page(SETTINGS_TAB)) }
         if (desktop.isSupported(Desktop.Action.APP_QUIT_HANDLER)) {
             // Only the key is answered with a question. Otherwise macOS waits for the app to end, and
             // cancelQuit would call off the log-out, restart or shutdown that asked for it. Quit in the
@@ -382,7 +384,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 onClose = ::close,
                 onQuit = ::quit,
             )
-            CompositionLocalProvider(LocalWindowTitle provides setTitle) {
+            CompositionLocalProvider(LocalWindowTitle provides setTitle, LocalOpenedBackup provides app.openedBackup) {
                 AtFullScale {
                     Box(Modifier.fillMaxSize().scrollZoom(::textSize)) {
                         Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges) {
@@ -594,9 +596,9 @@ private fun MenuScope.Item(action: ShortcutAction, onClick: () -> Unit) {
     Item(stringResource(shortcut.label), shortcut = shortcut.menuKey(), onClick = onClick)
 }
 
-/** Shown where the app would be while the disk is too full to open the learner's data, until [onOpened]. */
+/** Shown where the app would be while there is a [StartProblem], until [onOpened]. */
 @Composable
-fun ApplicationScope.FullDiskWindow(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
+fun ApplicationScope.StartProblemWindow(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
     val prefs = remember { FileKeyValueStore(File(start.folder, "desktop.json").path) }
     var raise by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
@@ -613,30 +615,7 @@ fun ApplicationScope.FullDiskWindow(start: DesktopStart, onOpened: (DesktopApp) 
             state.isMinimized = false
             window.toFront()
         }
-        AtFullScale { FullDiskPage(start, onOpened) }
-    }
-}
-
-/** What [FullDiskWindow] shows, in the learner's language and look as far as they can be read. */
-@Composable
-fun FullDiskPage(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
-    val settings by produceState<Settings?>(null) { value = SettingsRepository(start.settingsStore).currentOrDefaults() }
-    val s = settings ?: return
-    InterfaceLanguage(start.languages.shown) {
-        AppLook(s) {
-            DeviceFullPage(
-                settings = s,
-                computer = true,
-                // Elsewhere the learner's folder stays when the app goes.
-                warnOfUninstalling = start.storeCopy,
-                first = remember { start.isFirst() },
-                retry = {
-                    val app = withContext(Dispatchers.IO) { start.open() }
-                    if (app != null) onOpened(app)
-                    app != null
-                },
-            )
-        }
+        AtFullScale { StartProblemPage(start, onOpened) }
     }
 }
 

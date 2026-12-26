@@ -328,13 +328,11 @@ private fun ReviewRow(item: ReviewItem) {
             .padding(horizontal = Spacing.l, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(item.french, style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current))
-            item.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        }
-        item.end?.let {
-            Spacer(Modifier.width(Spacing.s))
-            it()
+        EndOrUnder(end = { item.end?.let { Row(content = it) } }, modifier = Modifier.weight(1f), gap = Spacing.s) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(item.french, style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current))
+                item.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
         }
         if (open != null) {
             Spacer(Modifier.width(Spacing.s))

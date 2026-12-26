@@ -264,7 +264,8 @@ fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
                     stringResource(if (d.revealed) Res.string.practise_hint_browse else Res.string.practise_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Start,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }

@@ -159,6 +159,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - **Common mistakes** has a line between its entries. In a wide window, **Le or la?** has its endings in two or four columns, with the feminine ones first.
 - Pages change and scroll with fewer stutters, and **Le or la?** opens faster.
 - **Progress** and the top of **Browse** count your words faster. Changing a colour, a sound, or an animation in **Settings** no longer makes OuiLearn count everything again.
+- With very large text, the words at the end of a round are no longer split in two. The button beside them goes underneath.
 - The help on Reading and on **Wide layout** is shorter.
 
 ### On phones and tablets

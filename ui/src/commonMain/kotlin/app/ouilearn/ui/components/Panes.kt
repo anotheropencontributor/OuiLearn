@@ -48,17 +48,25 @@ import kotlinx.coroutines.launch
 class Panes internal constructor(private val scope: CoroutineScope, private val keys: PageKeys?, internal val row: KeptFocus) {
     internal val list = FocusRequester()
     internal val page = FocusRequester()
+
+    /** The row whose page is open, where a list tells which one it is. */
+    internal val openRow = FocusRequester()
     internal var inPage by mutableStateOf(false)
 
     /** Whether the focus was last on the page's side. It is still true once the button that had it is gone. */
-    internal var lastInPage = false
+    internal var lastInPage by mutableStateOf(false)
 
     internal val byKeys: Boolean get() = keys?.byKeys == true
 
     internal fun cross() = if (inPage) toList() else toPage()
 
     internal fun toPage() {
-        if (!inPage) row.keep()
+        if (!lastInPage) row.keep()
+        stayInPage()
+    }
+
+    /** As [toPage], from a page that was put in the place of the one with the focus. */
+    internal fun stayInPage() {
         scope.launch {
             // What was pressed can have put another page there.
             repeat(2) { withFrameNanos {} }
@@ -67,11 +75,16 @@ class Panes internal constructor(private val scope: CoroutineScope, private val 
     }
 
     internal fun toList() {
+        lastInPage = false
         scope.launch {
-            if (!row.giveBack(tries = 3)) { val _ = runCatching { list.requestFocus() } }
+            if (row.giveBack(tries = 3) || openRow.takesFocus()) return@launch
+            val _ = list.takesFocus()
         }
     }
 }
+
+/** Asks for the focus where there can be nothing to take it, as for a row that is scrolled out of view. */
+private fun FocusRequester.takesFocus(): Boolean = runCatching { requestFocus() }.getOrDefault(false)
 
 /** The list and the page around this, while they stand side by side. */
 internal val LocalPanes = staticCompositionLocalOf<Panes?> { null }
@@ -82,7 +95,7 @@ fun rememberPanes(split: Boolean): Panes {
     val keys = LocalPageKeys.current
     val row = rememberKeptFocus()
     val panes = remember(scope, keys, row) { Panes(scope, keys, row) }
-    BackHandler(enabled = split && panes.inPage && panes.byKeys) { panes.toList() }
+    BackHandler(enabled = split && panes.lastInPage && panes.byKeys) { panes.toList() }
     KeyHandler(enabled = split) { event -> (event.key == Key.F6 && event.isPlainPress()).also { if (it) panes.cross() } }
     return panes
 }
@@ -105,7 +118,7 @@ fun ListPane(panes: Panes, split: Boolean, modifier: Modifier = Modifier, conten
                 }
             }
             // Below the last row there is only the page.
-            .focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Down) cancelFocusChange() } }
+            .focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Down) cancelFocusChange() else panes.row.keep() } }
             .focusRequester(panes.list)
             .keepsFocus(panes.row),
     ) {
@@ -144,5 +157,5 @@ fun pressInList(open: Boolean, onClick: () -> Unit): () -> Unit {
 @Composable
 internal fun StaysInPage(id: String) {
     val panes = LocalPanes.current ?: return
-    LaunchedEffect(id) { if (panes.lastInPage && !panes.inPage && panes.byKeys) panes.toPage() }
+    LaunchedEffect(id) { if (panes.lastInPage && !panes.inPage && panes.byKeys) panes.stayInPage() }
 }

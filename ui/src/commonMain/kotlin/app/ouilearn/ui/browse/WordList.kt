@@ -305,7 +305,6 @@ fun WordListScreen(
         val keys = LocalPageKeys.current
         // The row with the keyboard focus, if one has it.
         val focused = remember { mutableStateOf<String?>(null) }
-        val rowFocus = remember { FocusRequester() }
         var stepping by remember { mutableStateOf<Job?>(null) }
         // Up and down move through the words. The word beside the list follows, and so does the focus,
         // unless it is in the search field or in the word's page.
@@ -324,6 +323,8 @@ fun WordListScreen(
             val follow = focused.value != null || keys?.idle == true
             val next = if (at < 0) 0 else (at + by).coerceIn(0, rows.lastIndex)
             val (row, picked) = rows[next]
+            // From the word's page, the way back is now to this row.
+            if (panes.lastInPage) panes.row.forget()
             // Passing a word on the way isn't looking it up.
             wordPane?.restart()
             selected = picked.second
@@ -338,7 +339,7 @@ fun WordListScreen(
                 if (!inView) { if (animate) listState.animateScrollToItem(to) else listState.scrollToItem(to) }
                 if (!follow) return@launch
                 withFrameNanos {}
-                val _ = runCatching { rowFocus.requestFocus() }
+                val _ = runCatching { panes.openRow.requestFocus() }
             }
             return true
         }
@@ -670,7 +671,7 @@ fun WordListScreen(
                                                         Text(g.level.name, style = MaterialTheme.typography.labelMedium)
                                                     },
                                                     colors = rowColors(twoPane && item.key == selectedRow),
-                                                    modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, rowFocus) { openGrammar(item) },
+                                                    modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openGrammar(item) },
                                                 )
                                                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                                             }
@@ -701,7 +702,7 @@ fun WordListScreen(
                                                         // The verb's level and tags: a form of an excluded verb is excluded too.
                                                         trailingContent = { RowTags(item.row, settings) },
                                                         colors = rowColors(twoPane && item.key == selectedRow),
-                                                        modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, rowFocus) { openEntry(item, item.entryId) },
+                                                        modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openEntry(item, item.entryId) },
                                                     )
                                                 }
                                                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
@@ -734,7 +735,7 @@ fun WordListScreen(
                                                         },
                                                         trailingContent = { RowTags(row, settings) },
                                                         colors = rowColors(twoPane && item.key == selectedRow),
-                                                        modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, rowFocus) { openEntry(item, row.id) },
+                                                        modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openEntry(item, row.id) },
                                                     )
                                                 }
                                                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))

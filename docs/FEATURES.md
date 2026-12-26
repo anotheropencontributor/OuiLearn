@@ -372,7 +372,7 @@ Everything the learner wrote is in one list (`NotesScreen`, `NotesRoute`), last 
 - `PinButton` is on the yellow panels: missed sentences, the sentences of a lesson joined at its end, the verb on Conjugation's first page, and the phrases of the day. The note's ID comes from the page and the French (`keptNoteId`), so a second press finds it again and takes it out.
 - Someone whose tiles on Today are their own is offered one for My notes after their first note, once (`Settings.notesTileOffered`, key `notes_tile_offered`).
 - **Take notes from a backup** is in the menu of My notes and in Settings (`TakeNotesViewModel`). It says what would come before anything does, and Undo stays until the page closes.
-- The letters with accents, and « and », show while the cursor is in the note. Tab goes on from the text to the line with the word and then to the letters, and Esc leaves the note for the page beside it. That line is silent for a screen reader until the learner goes to it.
+- The letters with accents, and « and », show while the cursor is in the note. Tab goes on from the text to the line with the word and then to the letters, and Esc leaves the note for the page beside it, or in My notes for the list. That line is silent for a screen reader until the learner goes to it.
 
 ### Links and info
 

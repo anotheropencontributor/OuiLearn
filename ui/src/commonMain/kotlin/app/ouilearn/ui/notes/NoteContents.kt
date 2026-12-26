@@ -86,6 +86,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.notes.NoteKind
 import app.ouilearn.data.StudyDay
 import app.ouilearn.ui.components.EndOrUnder
+import app.ouilearn.ui.components.LocalPanes
 import app.ouilearn.ui.components.NOTE_LETTERS
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.appContainer
@@ -159,13 +160,15 @@ fun NoteContents(
     val ground = LocalAccents.current.note
     val scroll = rememberScrollState()
     val focusManager = LocalFocusManager.current
+    val panes = LocalPanes.current
     BoxWithConstraints(modifier) {
         val foot = if (writing) footFor(maxHeight, maxWidth - Spacing.l * 2, links != null) else NoteFoot.Whole
         Column(
             // One group, or the focus would seem to leave the note on its way from the text to a key.
-            // Esc gives the keys back to the page beside the note instead of leaving it.
+            // Esc gives the keys back to the page beside the note instead of leaving it. In My notes the
+            // list is beside it, and Esc goes there as from every page beside a list.
             Modifier.fillMaxSize().onFocusChanged { if (!it.hasFocus) writing = false }.focusGroup().onPreviewKeyEvent { event ->
-                ((focused || inTitle) && event.key == Key.Escape && event.isPlainPress()).also { if (it) focusManager.clearFocus() }
+                (panes == null && (focused || inTitle) && event.key == Key.Escape && event.isPlainPress()).also { if (it) focusManager.clearFocus() }
             },
         ) {
             BoxWithConstraints(Modifier.weight(1f)) {

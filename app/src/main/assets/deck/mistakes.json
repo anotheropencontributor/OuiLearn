@@ -431,7 +431,7 @@
       "en"
      ],
      "answer": "dans",
-     "why": "« Dans » points to the future."
+     "why": "« Dans » counts forward from now: two days from today. « Il y a » looks back, and « en » is how long something takes."
     },
     {
      "prompt": "ten minutes ago",
@@ -449,7 +449,7 @@
    "level": "A2",
    "title": "Chercher, attendre, écouter: no preposition",
    "summary": "Some verbs take a direct object in French where English adds 'for', 'to' or 'at'.",
-   "explanation": "chercher = to look for, attendre = to wait for, écouter = to listen to, regarder = to look at, demander = to ask for, payer = to pay for. Adding « pour » or « à » after them is a classic English speaker's mistake.",
+   "explanation": "The preposition is already inside the French verb: « chercher » is to look for, « attendre » to wait for, « écouter » to listen to, « regarder » to look at, « demander » to ask for, and « payer » to pay for. The thing follows directly: « je cherche mes clés ». Adding « pour » or « à » is a classic English speaker's mistake.",
    "examples": [
     {
      "wrong": "J'attends pour le bus.",
@@ -511,7 +511,7 @@
    "level": "A2",
    "title": "Téléphoner à, répondre à, ressembler à",
    "summary": "The opposite trap: verbs that need à where English has none.",
-   "explanation": "téléphoner à quelqu'un (to phone someone), répondre à (to answer), ressembler à (to look like), obéir à (to obey), plaire à (to please), demander à quelqu'un (to ask someone), dire à quelqu'un (to tell someone). With a pronoun this becomes lui/leur: « je lui téléphone ».",
+   "explanation": "These verbs take « à » before a person or a thing, where English has no preposition: « téléphoner à quelqu'un » (to phone someone), « répondre à » (to answer), « ressembler à » (to look like), « obéir à » (to obey), « plaire à » (to please), « demander à quelqu'un » (to ask someone), and « dire à quelqu'un » (to tell someone). When a pronoun stands for a person, « à » + the person becomes « lui » or « leur »: « je lui téléphone ».",
    "examples": [
     {
      "wrong": "Je dois téléphoner ma mère.",
@@ -538,7 +538,7 @@
       "à le"
      ],
      "answer": "au",
-     "why": "à + le = au."
+     "why": "« Répondre » needs « à », and à + le = au. « À le » is never used before a noun."
     },
     {
      "prompt": "I'll call him tomorrow.",
@@ -1295,7 +1295,7 @@
    "level": "A2",
    "title": "En France, au Canada, à Paris",
    "summary": "Which preposition goes with which place.",
-   "explanation": "Cities: à (à Paris, à Montréal). Feminine countries and continents, usually ending in -e: en (en France, en Italie, en Europe). Masculine countries: au (au Canada, au Japon, au Mexique). Plural countries: aux (aux États-Unis). Masculine countries starting with a vowel take en (en Iran). The same rule covers Québec: « au Québec » for the province, « à Québec » for the city.",
+   "explanation": "Cities take à (à Paris, à Montréal). Feminine countries and continents take en (en France, en Italie, en Europe). Most of them end in -e. Masculine countries take au (au Canada, au Japon, and au Mexique, which is masculine despite its -e), or en if they start with a vowel (en Iran). Plural countries take aux (aux États-Unis). The same rule covers Québec: « au Québec » for the province, « à Québec » for the city.",
    "examples": [
     {
      "wrong": "Je vais à la France.",
@@ -1512,7 +1512,7 @@
       "fera"
      ],
      "answer": "fera",
-     "why": "Espérer takes the indicative."
+     "why": "« Espérer que » takes the indicative, though it sounds like a wish. The weather is tomorrow's, so it's the future: « fera »."
     },
     {
      "prompt": "before he leaves",
@@ -1638,7 +1638,7 @@
       "de l'"
      ],
      "answer": "de l'",
-     "why": "After être the partitive stays."
+     "why": "After être, nothing changes: « c'est de l'eau », « ce n'est pas de l'eau »."
     }
    ]
   },
@@ -3505,7 +3505,7 @@
       "aidé"
      ],
      "answer": "aider",
-     "why": "After « pouvoir », the infinitive: « tu peux m'aider ». Test: « tu peux me vendre » works."
+     "why": "After « pouvoir », the infinitive: « tu peux m'aider ». Test it with vendre: you'd say « tu peux vendre », not « tu peux vendu »."
     },
     {
      "prompt": "Elle a ___ toute la journée.",
@@ -3664,14 +3664,14 @@
      "why": "After « sans », the infinitive: sans dire."
     },
     {
-     "prompt": "Merci de ___ venu.",
+     "prompt": "Merci d'___ venu.",
      "choices": [
       "être",
       "étant",
-      "venir"
+      "avoir"
      ],
      "answer": "être",
-     "why": "After a preposition, the infinitive; here the past one, because the coming is over: merci d'être venu."
+     "why": "After a preposition, the infinitive. The coming is over, so it's the past infinitive, and « venir » takes être: « merci d'être venu »."
     },
     {
      "prompt": "He left without paying.",

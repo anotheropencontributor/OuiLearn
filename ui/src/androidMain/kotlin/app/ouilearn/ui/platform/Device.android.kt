@@ -19,6 +19,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Settings
+import android.view.View
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -38,6 +39,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import app.ouilearn.ui.findActivity
+import java.util.WeakHashMap
 
 @Composable
 actual fun appVersion(): String {
@@ -101,19 +103,24 @@ actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit):
 }
 
 // Every screen shares the activity's view, and while one page slides over another both are there: the
-// screen is let go when the last page that keeps it awake has left, not when the first one does.
-private var screenKeepers = 0
+// screen is let go when the last page that keeps it awake has left, not when the first one does. A word
+// looked up from another app opens a window of its own, which is counted by itself.
+private val screenKeepers = WeakHashMap<View, Int>()
 
 @Composable
 actual fun KeepScreenOn(on: Boolean) {
     val view = LocalView.current
     DisposableEffect(view, on) {
         if (on) {
-            screenKeepers++
+            screenKeepers[view] = (screenKeepers[view] ?: 0) + 1
             view.keepScreenOn = true
         }
         onDispose {
-            if (on && --screenKeepers == 0) view.keepScreenOn = false
+            if (on) {
+                val left = (screenKeepers[view] ?: 1) - 1
+                screenKeepers[view] = left
+                if (left == 0) view.keepScreenOn = false
+            }
         }
     }
 }

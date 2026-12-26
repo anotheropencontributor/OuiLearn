@@ -28,6 +28,7 @@ import app.ouilearn.core.routine.SharedRoutine
 import app.ouilearn.core.routine.goalProgress
 import app.ouilearn.data.ArrivingCourse
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.FewerNew
 import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.LessonProgress
 import app.ouilearn.data.Maturity
@@ -117,7 +118,10 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
         val by = stepper(step.kind)
         when (step.kind) {
             RoutineKind.Reviews -> update { it.copy(dailyGoal = by.next(it.dailyGoal, up)) }
-            RoutineKind.NewWords -> update { it.withNewPerDay(by.next(it.newPerDay, up)) }
+            RoutineKind.NewWords -> data.scope.launch {
+                data.settings.update { it.withNewPerDay(by.next(it.newPerDay, up)) }
+                if (!up) FewerNew.lowered(data.settings, data.study)
+            }
             else -> item(step) { it.copy(target = by.next(it.target, up)) }
         }
     }

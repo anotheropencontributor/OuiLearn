@@ -21,6 +21,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.runDesktopComposeUiTest
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.FirstWeeksOffer
@@ -76,6 +77,23 @@ class FirstWeeksTest {
             waitFor("Start today")
         }
         assertNull(app.settings.routine.course)
+    }
+
+    /** A word that an update gave to the other region is asked about under Next for you, and nothing else on that visit. */
+    @Test
+    fun itWaitsForAnOfferOnThePage() = withApp({ small(it).copy(region = Region.Quebec, studyOtherRegion = false) }) { app ->
+        app.studied(3, 2)
+        runBlocking { app.container.study.grade(app.container.study.cards("lx-yaourt-noun").first(), Rating.Easy, app.settings, 2_000, nowMillis() - 2 * day) }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitUntil("the offer", 60_000) { assertFalse(shows(question)); shows("Leave it paused") }
+            click("Leave it paused")
+            waitUntil(timeoutMillis = 30_000) { !shows("Leave it paused") }
+            isNotAsked()
+            click("Browse")
+            click("Today")
+            waitFor(question)
+        }
     }
 
     @Test

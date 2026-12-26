@@ -172,6 +172,7 @@ internal fun TodayScreen(
     LaunchedEffect(Unit) { vm.refresh() }
     val offersPlan by vm.offersPlan.collectAsStateWithLifecycle()
     // One question a visit: when the page has asked one, the others wait until the learner is back on it.
+    // An offer that comes late takes the place of a question, which would otherwise follow its answer.
     var asked by remember { mutableStateOf<Asked?>(null) }
     val offer = steps?.offer
     val fewerNew by vm.fewerNew.collectAsStateWithLifecycle()
@@ -181,7 +182,7 @@ internal fun TodayScreen(
         fewerNew != null -> Asked.FewerNew
         else -> null
     }
-    LaunchedEffect(asks) { if (asked == null) asked = asks }
+    LaunchedEffect(asks) { if (asked == null || asks == Asked.Offer) asked = asks }
     study?.let {
         FirstWeeksQuestion(it.settings, offersPlan && offer == null && asked == Asked.Plan, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan)
         FewerNewQuestion(it.settings, fewerNew.takeIf { offer == null && asked == Asked.FewerNew }, onAnswer = vm::answerFewerNew)

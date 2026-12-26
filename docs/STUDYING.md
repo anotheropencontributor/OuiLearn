@@ -44,10 +44,10 @@ A session started from the Topics screen is limited to that topic's cards. It ge
 
 Code: `FewerNew.kt` in `data`, `FewerNewQuestion.kt` in `ui/today`.
 
-A learner whose reviews go past the daily maximum is asked once, over Today, whether they want fewer new cards a day. **Change to 8** sets `newPerDay` as the slider in Settings does (`withNewPerDay`), and **Keep 15** or closing the question leaves it. Either answer is kept as `fewer-new` in `Settings.declinedOffers`. All of these must be true (`TodayProgress.fewerNew`):
+A learner whose reviews go past the daily maximum is asked once, over Today, whether they want fewer new cards a day. **Change to 8** sets `newPerDay` as the slider in Settings does (`withNewPerDay`), and **Keep 15** or closing the question leaves it. Either answer is kept as `fewer-new` in `Settings.declinedOffers`. Someone who lowers the number themselves while new cards are paused has answered too (`FewerNew.lowered`). All of these must be true (`TodayProgress.fewerNew`):
 
 - The daily maximum holds reviews back and new cards are paused for it, so not with **Pause new cards while reviews are waiting** off.
-- The learner studied yesterday or the day before (`FewerNew.RECENT`). After three days away or more, the days away can be the reason for the pile.
+- The learner studied yesterday or the day before, and hasn't been away for more than two days in a row during the last week (`FewerNew.isSteady`). Otherwise the days away can be the reason for the pile.
 - There is no break. It has [questions of its own](#after-a-break).
 - At least one card has been answered today.
 - There is a lower number to offer, and there are new cards left to start.

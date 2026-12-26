@@ -102,12 +102,41 @@ class FewerNewTest {
         assertEquals(8, offered())
     }
 
+    /** Four days away or more can leave a pile for longer than the first day back. */
+    @Test
+    fun theDaysAfterTheReturnAreNoReasonEither() = runBlocking {
+        due(30)
+        for (ago in listOf(0, 1, 2)) studied(ago)
+        assertEquals("with no day before them", 8, offered())
+        studied(6)
+        assertNull("three days without an answer", offered())
+        studied(5)
+        assertEquals("a weekend without one", 8, offered())
+        for (ago in listOf(8, 7, 30)) studied(ago)
+        assertEquals("a return a week ago", 8, offered())
+    }
+
+    @Test
+    fun loweringTheNumberWhileNewWordsArePausedIsAnAnswer() = runBlocking {
+        val study = StudyRepository(db)
+        studied(1)
+        studied(0)
+        settings.update { it.withNewPerDay(12) }
+        FewerNew.lowered(settings, study)
+        assertEquals("nothing is paused yet", emptySet<String>(), settings.current().declinedOffers)
+        due(30)
+        assertEquals(6, offered())
+        settings.update { it.withNewPerDay(10) }
+        FewerNew.lowered(settings, study)
+        assertNull(offered())
+        assertEquals(10, settings.current().newPerDay)
+    }
+
     @Test
     fun duringABreakItIsntAsked() = runBlocking {
         studied(12)
         val last = db.reviews().last(before = nowMillis())!!
-        studied(1)
-        studied(0)
+        for (ago in 0..7) studied(ago)
         due(30)
         settings.update { it.copy(afterBreak = last) }
         assertNull(offered())

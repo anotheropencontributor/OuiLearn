@@ -123,7 +123,7 @@ data class BackFromBreak(
     val firstDay: Boolean get() = lastStudied != null && AfterBreak.away(lastStudied.daysAgo.toLong())
 }
 
-/** The review side of [TodayProgress], read together. [lastStudied] is read only after a break or when [FewerNew] needs it. */
+/** The review side of [TodayProgress], read together. [lastStudied] is read only after a break. */
 private data class DueToday(val cards: Due, val steps: StepsWaiting, val lastStudied: StudiedDay?, val askNewBack: Boolean, val fewerNew: Boolean)
 
 /**
@@ -187,9 +187,8 @@ class StatsRepository(
         combine(
             db.reviews().observeCountSince(dayStart, day.end(now)),
             combine(study.observeDue(s, now), study.observeStepsWaiting(s, now)) { cards, steps ->
-                val tooMany = FewerNew.applies(s, cards)
-                val before = if (cards.onBreak || tooMany) study.lastStudied(s, now) else null
-                DueToday(cards, steps, before, asksForNewWords(s, cards, now), fewerNew = tooMany && FewerNew.isRecent(before))
+                val fewerNew = FewerNew.applies(s, cards) && FewerNew.isSteady(db.reviews(), day, now)
+                DueToday(cards, steps, if (cards.onBreak) study.lastStudied(s, now) else null, asksForNewWords(s, cards, now), fewerNew)
             },
             combine(
                 study.observeFreshCount(s, now, limit = enough, besideReviews = false),

@@ -94,6 +94,25 @@ class FewerNewTest {
         assertEquals(setOf("first-weeks", FewerNew.KEY), app.settings.declinedOffers)
     }
 
+    /** Today itself leads to Settings before the first answer of the day. */
+    @Test
+    fun whoeverLowersTheNumberIsntAsked() = withApp { app ->
+        app.studied(today = false)
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Change this")
+            waitFor("New cards per day")
+            onAllNodes(hasContentDescription("New cards per day")).onFirst().performSemanticsAction(SemanticsActions.SetProgress) { it(10f) }
+            waitUntil(timeoutMillis = 30_000) { FewerNew.KEY in app.settings.declinedOffers }
+            assertEquals(10, app.settings.newPerDay)
+        }
+        app.studied()
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            isNotAsked()
+        }
+    }
+
     /** It never comes before the day's first answers, and a visit to Today asks one thing. */
     @Test
     fun itWaitsForAnAnswerAndForOtherQuestions() {

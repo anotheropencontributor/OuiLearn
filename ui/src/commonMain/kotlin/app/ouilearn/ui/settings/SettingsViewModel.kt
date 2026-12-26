@@ -85,6 +85,8 @@ class SettingsViewModel(
     private val levelChanged: suspend (from: Level, to: Level) -> Unit = { _, _ -> },
     /** Notes that the learner chose to pause the cards of a region. */
     private val regionPaused: suspend () -> Unit = {},
+    /** Notes that the learner chose fewer new cards a day. */
+    private val newLowered: suspend () -> Unit = {},
     /** Brings an export that is written to the place the learner picks for it, where that comes last. */
     private val handOver: suspend (String) -> HandedOver = { HandedOver.Saved },
 ) : ViewModel() {
@@ -124,6 +126,7 @@ class SettingsViewModel(
             val now = settingsRepo.current()
             if (now.startLevel != before.startLevel) levelChanged(before.startLevel, now.startLevel)
             if (!now.regionsToStudy.containsAll(before.regionsToStudy)) regionPaused()
+            if (now.newPerDay < before.newPerDay) newLowered()
         }
     }
 

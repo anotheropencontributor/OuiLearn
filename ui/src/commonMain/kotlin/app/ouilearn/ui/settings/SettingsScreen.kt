@@ -20,6 +20,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import app.ouilearn.data.FewerNew
 import app.ouilearn.data.Settings
 import app.ouilearn.data.backupPrefix
 import app.ouilearn.ui.components.ChangingContent
@@ -234,6 +235,7 @@ internal fun settingsViewModel(): SettingsViewModel = appViewModel { c ->
         addListeningCards = { c.study.addListeningCards() },
         levelChanged = c.study::levelChanged,
         regionPaused = { c.deck.paused.pausedByLearner() },
+        newLowered = { FewerNew.lowered(c.settings, c.study) },
         handOver = c.files::handOver,
     )
 }

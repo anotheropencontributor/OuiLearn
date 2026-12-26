@@ -156,21 +156,12 @@ class AppData(
             if (e is CancellationException) throw e
             log("Could not move progress to renamed IDs", e)
         }
-        // An update brings the learner only the sentences it adds. One that was there before and isn't among
-        // the new cards was taken out of them, or its lesson passed while Sentences as cards was off.
-        var known = emptySet<String>()
-        val installed = try {
-            deck.installBundledDecks { id ->
-                if (id == DeckRepository.SENTENCES_DECK) {
-                    val renamed = content.idChanges().entries
-                    known = database.entries().idsInDeck(id).mapTo(HashSet(), renamed::current)
-                }
-            }
+        try {
+            deck.installBundledDecks { id, before -> if (id == DeckRepository.SENTENCES_DECK) addNewLessonSentences(before) }
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             log("Could not install the decks", e)
             if (!hasCards()) return@launch
-            emptyList()
         }
         // The cards are split by the region in the settings, so a restore that still misses its own comes first.
         if (finishRestore()) settingsCameLate()
@@ -183,15 +174,16 @@ class AppData(
             if (e is CancellationException) throw e
             log("Could not refresh the search text of the learner's own cards", e)
         }
-        // Only when the sentences arrive or change, so that a start that brings nothing costs nothing.
-        if (DeckRepository.SENTENCES_DECK in installed) {
-            try {
-                addPassedLessonSentences(except = known)
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
-                log("Could not add the sentences of passed lessons", e)
-            }
-        }
+    }
+
+    /**
+     * Puts the sentences an update adds to passed lessons in the new cards. One that was there [before] and
+     * isn't among them was taken out by the learner, or its lesson passed while Sentences as cards was off.
+     */
+    private suspend fun addNewLessonSentences(before: Set<String>) {
+        if (!settings.current().lessonCards) return
+        val renamed = content.idChanges().entries
+        study.addLessonSentencesWithDeck(lessonProgress.passed, except = before.mapTo(HashSet(), renamed::current))
     }
 
     private suspend fun hasCards(): Boolean = try {
@@ -278,10 +270,10 @@ class AppData(
     /**
      * Puts the sentences of passed lessons in the new cards when Sentences as cards is on. Lessons
      * passed before an update that brought the setting, or in a restored backup, would otherwise
-     * never give theirs; sentences already there are left as they are, and so are those in [except].
+     * never give theirs; sentences already there are left as they are.
      */
-    suspend fun addPassedLessonSentences(except: Set<String> = emptySet()) {
-        if (settings.current().lessonCards) study.addLessonSentences(lessonProgress.passed, except)
+    suspend fun addPassedLessonSentences() {
+        if (settings.current().lessonCards) study.addLessonSentences(lessonProgress.passed)
     }
 
     /** Back to a fresh install; the platform then shows setup again. */

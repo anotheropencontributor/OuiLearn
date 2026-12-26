@@ -148,9 +148,11 @@ class DeckRepository(
 
     /**
      * Installs the bundled decks that are new or have a newer version, and returns their IDs.
-     * [beforeUpdate] gets the ID of each deck that is there already, while its old version still is.
+     * [finish] gets the ID of each and the entries it had before, none when its version isn't known, as
+     * after a restore that was cut short. It runs in the transaction that saves the deck, so what it does
+     * is never missing when the app is closed halfway.
      */
-    suspend fun installBundledDecks(beforeUpdate: suspend (deck: String) -> Unit = {}): List<String> = withContext(Dispatchers.IO) {
+    suspend fun installBundledDecks(finish: suspend (deck: String, before: Set<String>) -> Unit = { _, _ -> }): List<String> = withContext(Dispatchers.IO) {
         val index = content.bundledDecks()
         // Settings and the database are stored apart, so a restore or a cleared database can leave
         // version numbers behind with no cards. An empty database always gets the decks again.
@@ -158,8 +160,7 @@ class DeckRepository(
         val updated = ArrayList<String>()
         for (file in index) {
             if ((installed[file.id] ?: 0) >= file.version) continue
-            if (file.id in installed) beforeUpdate(file.id)
-            installer.install(DeckParser.parse(content.deckJson(file)))
+            installer.install(DeckParser.parse(content.deckJson(file))) { before -> finish(file.id, if (file.id in installed) before else emptySet()) }
             invalidateCaches()
             // Before the version, so that closing the app in between leaves no word without its listening card.
             if (settings.current().listeningCards) db.cards().addListeningCards()

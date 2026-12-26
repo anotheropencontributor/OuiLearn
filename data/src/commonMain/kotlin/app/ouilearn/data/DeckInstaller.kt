@@ -33,7 +33,9 @@ import app.ouilearn.data.db.writeTransaction
  */
 class DeckInstaller(private val db: OuiDatabase) {
 
-    suspend fun install(deck: Deck, now: Long = nowMillis()) = db.writeTransaction {
+    /** [finish] gets the entries the deck had before, and is saved with it or not at all. */
+    suspend fun install(deck: Deck, now: Long = nowMillis(), finish: suspend (before: Set<String>) -> Unit = {}) = db.writeTransaction {
+        val before = db.entries().idsInDeck(deck.id).toSet()
         val incoming = deck.entries.map { it.toEntity(deck.id, custom = false, now) }
         // Writing takes most of an update's time, so an entry that is the same, apart from when it was
         // written, stays. An upsert tries to insert first and fails on each entry that is there, which
@@ -54,7 +56,7 @@ class DeckInstaller(private val db: OuiDatabase) {
             db.topics().insert(deck.topics.flatMap { t -> t.entries.map { EntryTopicEntity(t.id, it) } })
         }
 
-        val removed = db.entries().idsInDeck(deck.id).toSet() - incoming.map { it.id }.toSet()
+        val removed = before - incoming.map { it.id }.toSet()
         // In chunks, like the inserts above: Android 11 and older allow at most 999 values in one query.
         removed.chunked(CHUNK).forEach { chunk ->
             // A note is progress too: without its entry the learner could no longer see it.
@@ -65,6 +67,7 @@ class DeckInstaller(private val db: OuiDatabase) {
                 db.entries().delete(untouched)
             }
         }
+        finish(before)
     }
 
     companion object {

@@ -17,6 +17,9 @@ package app.ouilearn.data
  */
 const val SPACE_NEEDED_MB = 20
 
+/** The same for a first start, which writes all the words. That takes about 34 MB while it runs. */
+const val FIRST_SPACE_NEEDED_MB = 40
+
 /** With less free space than this, an error from the storage is put down to a full device. */
 private const val ALMOST_FULL_BYTES = 10_000_000L
 
@@ -24,12 +27,19 @@ private const val ALMOST_FULL_BYTES = 10_000_000L
  * Returns what [open] makes of the learner's data, or null when the device is too full to open it.
  * Nothing is lost then, and the same call works once there is room. Any other failure is thrown.
  * [freeSpace] is the room left where the data is, in bytes.
+ *
+ * On a [first] start null also says that the words won't fit. With room for some of them, the learner
+ * would otherwise begin with those and never hear that the rest is missing.
  */
-fun <T : Any> openUnlessFull(freeSpace: () -> Long, open: () -> T): T? = try {
-    open()
-} catch (e: Exception) {
-    if (!isDeviceFull(e, freeSpace())) throw e
-    null
+fun <T : Any> openUnlessFull(freeSpace: () -> Long, first: Boolean = false, open: () -> T): T? {
+    // A place that can't tell its free space says 0, and may have plenty.
+    if (first && freeSpace() in 1 until FIRST_SPACE_NEEDED_MB * 1_000_000L) return null
+    return try {
+        open()
+    } catch (e: Exception) {
+        if (!isDeviceFull(e, freeSpace())) throw e
+        null
+    }
 }
 
 /**

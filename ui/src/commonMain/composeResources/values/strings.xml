@@ -2637,6 +2637,7 @@
     <string name="full_title">Your device is full</string>
     <string name="full_title_computer">Your disk is full</string>
     <string name="full_body">OuiLearn needs about %1$d MB of free space to open your progress. Nothing is lost.</string>
+    <string name="full_body_first">OuiLearn needs about %1$d MB of free space to get started.</string>
     <string name="full_advice">Free up some space, for example by deleting videos or apps you no longer use.</string>
     <string name="full_advice_computer">Free up some space, for example by deleting large files you no longer need and emptying the Recycle Bin or Trash.</string>
     <string name="full_warning">Don’t uninstall OuiLearn or clear its data. That would delete your progress.</string>

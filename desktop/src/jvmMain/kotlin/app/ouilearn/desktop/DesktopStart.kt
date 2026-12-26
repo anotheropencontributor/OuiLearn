@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.openUnlessFull
 import java.io.File
 import java.io.IOException
@@ -28,6 +29,10 @@ class DesktopStart(
 ) {
     val settingsStore = DesktopContainer.settingsStore(folder)
     private var unpacked = false
+
+    /** Whether the app never had its data open in this folder. */
+    fun isFirst(): Boolean = !File(folder, OuiDatabase.NAME).exists()
+
     private var app: DesktopApp? = null
 
     /**
@@ -39,7 +44,7 @@ class DesktopStart(
         app?.let { return it }
         if (!unpacked && !libraryFits()) return null
         unpacked = true
-        app = openUnlessFull({ folder.usableSpace }) { DesktopApp(folder, version, languages, storeCopy, settingsStore) }?.also { it.start() }
+        app = openUnlessFull({ folder.usableSpace }, isFirst()) { DesktopApp(folder, version, languages, storeCopy, settingsStore) }?.also { it.start() }
         return app
     }
 }

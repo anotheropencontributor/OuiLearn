@@ -53,12 +53,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import app.ouilearn.data.FIRST_SPACE_NEEDED_MB
 import app.ouilearn.data.SPACE_NEEDED_MB
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.full_advice
 import app.ouilearn.ui.res.full_advice_computer
 import app.ouilearn.ui.res.full_body
+import app.ouilearn.ui.res.full_body_first
 import app.ouilearn.ui.res.full_still
 import app.ouilearn.ui.res.full_storage_settings
 import app.ouilearn.ui.res.full_title
@@ -83,7 +85,7 @@ private const val TRYING_MILLIS = 900L
  * could, and the caller then shows the app. The page also tries by itself each time the learner
  * comes back to it, from deleting something say.
  *
- * [computer] chooses the words. [warnOfUninstalling] is for a device where uninstalling deletes the
+ * [computer] chooses the words, and so does [first], for a learner who has no progress yet. [warnOfUninstalling] is for a device where uninstalling deletes the
  * progress. [openStorageSettings] is null where the system has no such page.
  */
 @Composable
@@ -92,6 +94,7 @@ fun DeviceFullPage(
     computer: Boolean,
     warnOfUninstalling: Boolean,
     retry: suspend () -> Boolean,
+    first: Boolean = false,
     openStorageSettings: (() -> Unit)? = null,
 ) {
     val scope = rememberCoroutineScope()
@@ -151,9 +154,12 @@ fun DeviceFullPage(
                                 modifier = Modifier.padding(top = Spacing.l).semantics { heading() },
                             )
                         }
-                        Text(stringResource(Res.string.full_body, SPACE_NEEDED_MB), style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            if (first) stringResource(Res.string.full_body_first, FIRST_SPACE_NEEDED_MB) else stringResource(Res.string.full_body, SPACE_NEEDED_MB),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
                         Text(stringResource(if (computer) Res.string.full_advice_computer else Res.string.full_advice), style = MaterialTheme.typography.bodyLarge)
-                        if (warnOfUninstalling) Text(stringResource(Res.string.full_warning), style = MaterialTheme.typography.bodyLarge)
+                        if (warnOfUninstalling && !first) Text(stringResource(Res.string.full_warning), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
             }

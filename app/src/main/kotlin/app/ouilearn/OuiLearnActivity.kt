@@ -160,6 +160,7 @@ class OuiLearnActivity : ComponentActivity() {
                     computer = false,
                     warnOfUninstalling = true,
                     retry = { app.openAgain() != null },
+                    first = remember { app.isFirstStart() },
                     // Some phones keep the page to themselves even though they name it.
                     openStorageSettings = storage?.let { { val _ = runCatching { startActivity(it) } } },
                 )

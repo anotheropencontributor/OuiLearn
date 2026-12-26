@@ -89,6 +89,19 @@ class DeviceFullTest {
         }
     }
 
+    /** Room for some of the words isn't enough for a first start, and an update asks for less. */
+    @Test
+    fun aFirstStartAsksForRoomForAllTheWords() = runBlocking<Unit> {
+        var opened = 0
+        fun start(freeSpace: Long, first: Boolean) = openUnlessFull({ freeSpace }, first) { ++opened }
+        assertNull(start(12_000_000, first = true))
+        assertEquals(0, opened)
+        assertEquals(1, start(12_000_000, first = false))
+        assertEquals(2, start(FIRST_SPACE_NEEDED_MB * 1_000_000L, first = true))
+        // A place that can't tell.
+        assertEquals(3, start(0, first = true))
+    }
+
     @Test
     fun anyOtherFailureIsThrown() {
         val mistake = runCatching { openUnlessFull({ 0 }) { open(beforeLoad = { error("a mistake") }) } }

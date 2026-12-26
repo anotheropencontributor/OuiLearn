@@ -15,6 +15,7 @@ import android.app.Application
 import android.content.Context
 import androidx.work.Configuration as WorkConfiguration
 import app.ouilearn.data.AutoBackup
+import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.isDeviceFull
 import app.ouilearn.data.openUnlessFull
 import app.ouilearn.reminders.Reminders
@@ -66,7 +67,10 @@ open class OuiLearnApp : Application(), WorkConfiguration.Provider {
     }
 
     /** Opens the learner's data, and starts what needs it. Null when the device is too full. */
-    private fun open(): AppContainer? = openUnlessFull(::freeSpace, ::makeContainer)?.also(::begin)
+    private fun open(): AppContainer? = openUnlessFull(::freeSpace, isFirstStart(), ::makeContainer)?.also(::begin)
+
+    /** Whether the app never had its data open here. */
+    fun isFirstStart(): Boolean = !getDatabasePath(OuiDatabase.NAME).exists()
 
     protected open fun makeContainer(): AppContainer = AppContainer(this)
 

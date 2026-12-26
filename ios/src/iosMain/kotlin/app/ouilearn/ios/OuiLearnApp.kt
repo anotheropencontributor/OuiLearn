@@ -13,11 +13,13 @@ package app.ouilearn.ios
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ComposeUIViewController
 import app.ouilearn.core.backup.AesGcm
 import app.ouilearn.core.backup.BackupCrypto
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.openUnlessFull
 import app.ouilearn.ui.IosLanguage
 import app.ouilearn.ui.components.DeviceFullPage
@@ -61,7 +63,7 @@ object OuiLearnApp {
     /** Opens the learner's data and lets what waited for it go on. False when the device is too full. */
     private fun open(): Boolean {
         if (container != null) return true
-        container = openUnlessFull(::freeSpace) { IosContainer(settingsStore) }?.also { it.start() } ?: return false
+        container = openUnlessFull(::freeSpace, isFirstStart()) { IosContainer(settingsStore) }?.also { it.start() } ?: return false
         waiting.toList().also { waiting.clear() }.forEach { it() }
         return true
     }
@@ -76,10 +78,13 @@ object OuiLearnApp {
         val settings by produceState<Settings?>(null) { value = SettingsRepository(settingsStore).currentOrDefaults() }
         settings?.let { s ->
             InterfaceLanguage(IosLanguage.shown) {
-                OuiLearnTheme(s) { DeviceFullPage(s, computer = false, warnOfUninstalling = true, retry = { open() }) }
+                OuiLearnTheme(s) { DeviceFullPage(s, computer = false, warnOfUninstalling = true, retry = { open() }, first = remember { isFirstStart() }) }
             }
         }
     }
+
+    /** Whether the app never had its data open here. */
+    private fun isFirstStart(): Boolean = !NSFileManager.defaultManager.fileExistsAtPath("$appFolder/${OuiDatabase.NAME}")
 
     /** The room left where the app keeps its data, in bytes. */
     @OptIn(ExperimentalForeignApi::class)

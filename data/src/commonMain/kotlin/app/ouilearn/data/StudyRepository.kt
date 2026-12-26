@@ -763,24 +763,29 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /**
      * Moves the key sentences of passed lessons to the front of the new cards, so they are reviewed
      * in the one queue from then on. Sentences already started, flagged or asked for are left as
-     * they are, and so are an ignored one and those in [except], so calling it again changes nothing.
-     * Returns how many were added.
+     * they are, and so is an ignored one, so calling it again changes nothing. Returns how many were added.
      */
-    suspend fun addLessonSentences(lessons: Collection<String>, except: Set<String> = emptySet()): Int = addSentences(lessons, except).size
+    suspend fun addLessonSentences(lessons: Collection<String>): Int = saver.save { addSentences(lessons) }.size
+
+    /**
+     * [addLessonSentences] for the transaction that brings a deck, leaving out the sentences in [except].
+     * It doesn't go through [saver]: a save that waits for that transaction would hold it up for good.
+     */
+    internal suspend fun addLessonSentencesWithDeck(lessons: Collection<String>, except: Set<String>) {
+        addSentences(lessons, except)
+    }
 
     /** [addLessonSentences] for one lesson, and which of its sentences joined, for its end page to show. */
-    suspend fun joinLessonSentences(lesson: String): List<String> = addSentences(listOf(lesson))
+    suspend fun joinLessonSentences(lesson: String): List<String> = saver.save { addSentences(listOf(lesson)) }
 
     /** [addLessonSentences] for the right sentences of the Common mistakes the learner got wrong. */
-    suspend fun addMistakeSentences(mistakes: Collection<String>): Int = addSentences(mistakes.map { MISTAKE_TAG + it }).size
+    suspend fun addMistakeSentences(mistakes: Collection<String>): Int = saver.save { addSentences(mistakes.map { MISTAKE_TAG + it }) }.size
 
-    private suspend fun addSentences(sources: Collection<String>, except: Set<String> = emptySet()): List<String> = saver.save {
-        db.writeTransaction {
-            val ids = sources.flatMap { db.entries().sentencesOf(it) } - except
-            val fresh = ids.chunked(QUERY_CHUNK).flatMap { db.cards().untouchedAmong(it) }
-            for (id in fresh) db.cards().setPriority(id, ASKED)
-            fresh
-        }
+    private suspend fun addSentences(sources: Collection<String>, except: Set<String> = emptySet()): List<String> = db.writeTransaction {
+        val ids = sources.flatMap { db.entries().sentencesOf(it) } - except
+        val fresh = ids.chunked(QUERY_CHUNK).flatMap { db.cards().untouchedAmong(it) }
+        for (id in fresh) db.cards().setPriority(id, ASKED)
+        fresh
     }
 
     /** Gives every word a listening card where it has none, for when listening cards are turned on. */

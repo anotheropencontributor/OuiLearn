@@ -47,7 +47,7 @@ Setup is its own stack before the tabs. Study, the drills and trainers, sorting 
 
 A screen's top bar is a `ScreenBar`. On Android and the desktop it draws the Material bar. On iOS it hands the title, the back step, and its `BarButton`s to the page's `NativeBar`, which SwiftUI shows in the navigation bar. Each `BarButton` is an SF Symbol, a word such as Done, or a menu. One that is a switch, such as the reader's translation, is filled and tinted while it is on. Titles are inline.
 
-A pushed page goes back with the system's button and swipe. Some screens have a step to take first, such as unsaved changes to a card, or a lesson's practice, which goes back to the lesson's text. Then the shared `BackHandler` tells the bar, the page shows a back button that takes that step, and the swipe does the same. A tab's first page shows a back button only for such a step, for example out of an open Settings folder.
+A pushed page goes back with the system's button and swipe. Some screens have a step to take first, such as a card with unsaved changes, which keeps a draft, or a lesson's practice, which goes back to the lesson's text. Then the shared `BackHandler` tells the bar, the page shows a back button that takes that step, and the swipe does the same. A tab's first page shows a back button only for such a step, for example out of an open Settings folder.
 
 The pages under the one in front stay alive, so only the front page listens for Back. For the same reason, a text or a study session keeps the screen awake only while its page shows, and the screen is let go when the last such page stops showing.
 
@@ -99,7 +99,7 @@ A long press on the app's icon offers **Start studying**, **Look up a word**, an
 
 ### Files and pictures
 
-The app declares `.ouilearn` as its own file type (`app.ouilearn.backup`), so a backup tapped in Files, Mail, or AirDrop can be opened with OuiLearn. iOS hands the app a copy, Settings opens, and the app asks before restoring it, as for a file picked with **Restore backup**. A card with unsaved changes asks about them first. The file waits until that card is saved or closed, and then Settings opens and asks. Before setup is done, setup starts from the file, as it does with **I have a backup**. Once setup has reached the first word, the file waits, and Settings asks about it when setup is done. The copy is deleted when another file is opened.
+The app declares `.ouilearn` as its own file type (`app.ouilearn.backup`), so a backup tapped in Files, Mail, or AirDrop can be opened with OuiLearn. iOS hands the app a copy, Settings opens, and the app asks before restoring it, as for a file picked with **Restore backup**. A card that is being written closes first, and its draft stays ([FEATURES.md](FEATURES.md#drafts)). Before setup is done, setup starts from the file, as it does with **I have a backup**. Once setup has reached the first word, the file waits, and Settings asks about it when setup is done. The copy is deleted when another file is opened.
 
 A backup, an Anki file, or a saved picture is written to a temporary file first, and then iOS's export sheet asks where it goes (`IosDocumentFiles.handOver`). The app says it is saved only once a place was picked.
 

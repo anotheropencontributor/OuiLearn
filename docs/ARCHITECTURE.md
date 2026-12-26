@@ -98,7 +98,7 @@ Progress points at content by ID, so an ID that has shipped keeps its meaning fo
 
 The progress stores in the last five rows (`data/Progress.kt`) answer from memory. They save in the background through `ProgressWriter`, one save at a time and in order.
 
-What matters only on one device, such as the choices in a trainer, places in texts, and the words looked up, is not in the database but in small files behind `KeyValueStore` ([DATA.md](DATA.md#where-it-is-stored)).
+What matters only on one device, such as the choices in a trainer, places in texts, the words looked up, and the drafts of cards and texts, is not in the database but in small files behind `KeyValueStore` ([DATA.md](DATA.md#where-it-is-stored)).
 
 `ProgressWriter` is also the `Saver` that `StudyRepository`, `DeckRepository`, and `SettingsRepository` save the learner's changes through. It keeps a change that can't be saved and tries it again ([DATA.md](DATA.md#when-a-change-cant-be-saved)). A new kind of change goes through `saver.save` too. Its block may run a second time, so one that adds a row first looks whether it is there. What the app notes for itself, such as the time of the last backup, uses `SettingsRepository.record`, which fails at once instead.
 
@@ -168,6 +168,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Cards from a list](FEATURES.md#cards-from-a-list) | `ui/wordlist`, `core/wordlist`, `data/WordLists.kt` |
 | [My notes](FEATURES.md#my-notes) | `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt` |
 | [Browse](FEATURES.md#browse) | `ui/browse`, `core/text/BrowseSearch.kt` |
+| [Drafts](FEATURES.md#drafts) | `ui/FormKeeper.kt`, `data/FormDrafts.kt` |
 | [Looked-up words](FEATURES.md#looked-up-words) | `ui/lookedup`, `data/LookUps.kt` |
 | [Search](FEATURES.md#search) | `ui/search`, `core/search` |
 | [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `data/Routines`, `data/Courses`, `ui/routine` |

@@ -29,12 +29,13 @@ A pale button beside **Study** starts today's new cards alone (`StudyMode.NewOnl
 
 1. After a break, the question whether to spread the reviews over several days, then whether new words should wait, or two weeks later whether they should come back ([STUDYING.md](STUDYING.md#after-a-break))
 2. The cards that an update paused, or else an offer to move up a level
-3. What the learner picked that day under **Something else**, until it is done
-4. A lesson or text left unfinished
-5. On the first day back from a break, an unread text of two minutes or less at the learner's level
-6. A lesson or text that fits. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`), but not before three lessons or texts are done at A1 (`NextStep.beginning`). At A1 and A2 the text is the one the learner knows most words of ([The library](#the-library)), and the panel says how many
+3. What the learner was writing when the app closed ([Drafts](#drafts))
+4. What the learner picked that day under **Something else**, until it is done
+5. A lesson or text left unfinished
+6. On the first day back from a break, an unread text of two minutes or less at the learner's level
+7. A lesson or text that fits. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`), but not before three lessons or texts are done at A1 (`NextStep.beginning`). At A1 and A2 the text is the one the learner knows most words of ([The library](#the-library)), and the panel says how many
 
-On a wide window an unfinished lesson or text stands under **Continue** instead. Nothing is named twice, and nothing already done counts as unfinished. A text that the routine has waiting for a later day isn't suggested before it.
+On a wide window a draft, or else an unfinished lesson or text, stands under **Continue** instead. Nothing is named twice, and nothing already done counts as unfinished. A text that the routine has waiting for a later day isn't suggested before it.
 
 An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks, as with texts (`ReadingPositions`). When there is one of each, the one left on the later day comes first. A lesson opened through a link, to read its rule again, doesn't count (`LessonRoute.lookedAt`) until its questions start. Once every short text is read they come round again, apart from those finished that day. A wide window and an upright tablet show a text's first lines, as many as fit.
 
@@ -346,6 +347,18 @@ The line under the translation (`core/text/Inflections.kt`) gives the forms a le
 
 - `TypedNoun` (core) reads the French as typed. When it may be a noun, the form also asks for its gender, because Le or la can't ask about a noun without one. « une », « la », and the like in front of it pick the gender, and the card is saved without the article, since `Articles` adds it where the card is shown.
 - Type, level, formality label, region, example, and note are under **More details**, whose line sums up what they are set to. It opens by itself when one of them holds something. A wide window shows them in a second column instead.
+
+### Drafts
+
+Code: `ui/FormKeeper.kt`, `data/FormDrafts.kt`.
+
+A card, a text of the learner's own, a list of words, and the message of a routine stay as a draft until they are saved or used, on this device only. [DATA.md](DATA.md#drafts) says how they are kept.
+
+- `FormKeeper` is a page's draft. `rememberKeeping` hands it every change, and gives the page what to do as the learner leaves: nothing is asked, the draft stays, and a message says so with **Discard** and then **Undo**. A tab that takes the page's place does the same (`Leaving`).
+- The page opened again has the draft in its fields, and `DraftBar` at its top says so, with **Discard**. A page that the system closed and made again is as it was, without the bar.
+- Something still open when the app closed is on Today (`Step.ToDraft`), with **Continue** and **Discard**. What the learner left by themselves isn't. It waits on its page.
+- What came from another app and was only looked at makes no draft, since it is still there. A list does, because its page is where the words are answered.
+- The editor of a routine needs none: it saves every change at once.
 
 ### Cards from a list
 
@@ -748,7 +761,7 @@ They float at the bottom in `TabPill` (`ui/TabPill.kt`): five icons with their n
 - The rail slides out when a screen opens from a tab, and back in on return, keeping the tab it came from marked while it goes.
 - The `Sidebar` has the tab names with their shortcuts, a button that opens the search with the cursor in its field, and today's progress and streak at the foot. Today has both in its study panel, so the foot is empty there.
 - On a screen that isn't one of the five tabs, the sidebar folds to its icons (80 dp, `SIDEBAR_FOLDED`). `screen<T>` pads the screen by that width through `LocalSidebarPadding`, and tab screens are always padded by the open width, so nothing shifts while it moves.
-- The tab a page was opened from goes back to that tab's own page. When that would drop a card with unsaved changes, the page asks first (`AskBeforeLeaving`). On a computer, so does the window before it closes (`UnsavedPages`). Another tab keeps the page for later.
+- The tab a page was opened from goes back to that tab's own page. When that drops a card with unsaved changes, its [draft](#drafts) stays. Another tab keeps the page for later.
 - While **Resize the tabs with the text** is on (`Settings.tabsFollowTextSize`, key `tabs_follow_text_size`, on by default), the rail and the sidebar follow the App text size (`TabsTextSize`). The open sidebar is then up to 1.4 times as wide (`tabsTextScale`), and the five pages are padded by that width.
 
 #### Page widths

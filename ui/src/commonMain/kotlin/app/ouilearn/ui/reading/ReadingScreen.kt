@@ -50,11 +50,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -67,7 +70,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -115,6 +117,7 @@ import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.lowWindow
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.MarkedText
@@ -569,7 +572,7 @@ private fun ReadingPage(
         // With the overview set aside, the page controls and the glossary are back where a narrow page has them.
         val panel = overviewShown(beside)
         // A phone on its side keeps the text more than the controls.
-        val lowWindow = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < 480.dp
+        val lowWindow = lowWindow()
         val hideControls = paged && !panel && (settings?.hideTabsOnScroll ?: true) && !screenReaderOn() && !hasHardwareKeyboard()
         val density = androidx.compose.ui.platform.LocalDensity.current
         // As the phone's tabs do: a page with little left keeps its controls, and they come back as
@@ -630,9 +633,16 @@ private fun ReadingPage(
                         beside && panel -> if (onPage.title != null) 1 else 0
                         else -> 1
                     }
-                    val cueList = androidx.compose.foundation.lazy.rememberLazyListState(
-                        initialFirstVisibleItemIndex = if (startAt > 0) head + startAt.coerceAtMost(onPage.paragraphs.lastIndex) else 0,
-                    )
+                    val cueList = rememberSaveable(saver = placeInText(head)) {
+                        LazyListState(if (startAt > 0) head + startAt.coerceAtMost(onPage.paragraphs.lastIndex) else 0)
+                    }
+                    // In a window that changes its width the list finds the paragraph again by itself. At the
+                    // top it would go to where the hint or the title has moved.
+                    val before = remember(cueList) { intArrayOf(head) }
+                    SideEffect {
+                        if (before[0] != head && cueList.firstVisibleItemIndex < before[0]) cueList.requestScrollToItem(0)
+                        before[0] = head
+                    }
                     androidx.compose.runtime.DisposableEffect(cueList, at) {
                         pageLists[at] = cueList
                         onDispose { if (pageLists[at] === cueList) pageLists.remove(at) }
@@ -749,7 +759,8 @@ private fun ReadingPage(
                             state = cueList,
                             fadeColor = MaterialTheme.colorScheme.background,
                             modifier = Modifier.fillMaxSize(),
-                            showArrow = heard == null && !pointsWithMouse(),
+                            // The page number's bar has its place, and says as much.
+                            showArrow = heard == null && (!paged || panel) && !pointsWithMouse(),
                         ) {
                             LazyColumn(
                                 Modifier.fillMaxSize(), state = cueList,
@@ -1237,3 +1248,13 @@ private fun SourceNote(text: ReadingText) {
         }
     }
 }
+
+/**
+ * Keeps the paragraph at the top of the page while the device is turned or folded. A page has fewer
+ * items above its paragraphs with the overview beside it, so the item's own number would lead to
+ * another paragraph. [head] is how many there are now.
+ */
+private fun placeInText(head: Int): Saver<LazyListState, Any> = listSaver(
+    save = { listOf(it.firstVisibleItemIndex - head, it.firstVisibleItemScrollOffset) },
+    restore = { (paragraph, offset) -> if (paragraph < 0) LazyListState() else LazyListState(head + paragraph, offset) },
+)

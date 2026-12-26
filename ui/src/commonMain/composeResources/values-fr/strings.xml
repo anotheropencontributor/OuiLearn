@@ -514,6 +514,9 @@
     <string name="rewards_topics_none">Choisissez un thème pour voir ici les révisions de ses mots</string>
     <string name="conjugation_summary">Auxiliaire : %1$s · Participe passé : %2$s</string>
     <string name="conjugation_no_compound_tenses">Pas de temps composés : le participe passé ne s’emploie pas.</string>
+    <string name="conjugation_aux_either">Il se conjugue aussi avec %1$s : %2$s.</string>
+    <string name="conjugation_aux_object">Avec un complément d’objet direct, il prend avoir : j’ai %1$s quelque chose.</string>
+    <string name="conjugation_aux_movement">Pour un déplacement, il prend aussi être : je suis %1$s par là.</string>
     <string name="conjugation_practise">S’entraîner sur ce verbe</string>
     <string name="conjugation_other_forms">Autres formes</string>
     <string name="conjugation_show">Afficher la conjugaison</string>
@@ -521,6 +524,7 @@
     <string name="section_my_note">Ma note</string>
     <string name="forms_feminine">féminin %1$s</string>
     <string name="forms_plural">pluriel %1$s</string>
+    <string name="forms_invariable">invariable</string>
     <string name="forms_before_vowel">devant une voyelle %1$s</string>
     <string name="forms_past">passé composé %1$s</string>
     <string name="forms_also_written">s’écrit aussi %1$s</string>
@@ -2129,6 +2133,7 @@
     <string name="conj_slip_etre">Ce verbe se conjugue avec être aux temps composés.</string>
     <string name="conj_slip_etre_object">Ici, ce verbe se conjugue avec être. Avec un complément d’objet direct, il prend avoir : j’ai monté les valises.</string>
     <string name="conj_slip_avoir">Ce verbe se conjugue avec avoir aux temps composés.</string>
+    <string name="conj_slip_avoir_movement">Ici, ce verbe se conjugue avec avoir. Pour un déplacement, il prend aussi être : je suis repassé par là.</string>
     <string name="conj_again_badge">À revoir</string>
     <string name="conj_add_form">Créer une carte « %1$s »</string>
     <string name="conj_form_added">Carte créée</string>

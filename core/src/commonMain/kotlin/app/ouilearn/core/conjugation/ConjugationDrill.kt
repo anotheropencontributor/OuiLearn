@@ -21,6 +21,7 @@ import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.EnglishVerbGloss
 import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.OtherAuxiliary
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbConjugation
 import app.ouilearn.core.text.VerbTense
@@ -93,10 +94,11 @@ enum class ConjugationResult { Correct, AccentSlip, Wrong }
 /** What a wrong French answer got wrong, where the drill can tell. Shown under the answer. */
 sealed interface ConjugationSlip {
     /**
-     * The verb takes the other auxiliary: « j'ai allé » for « je suis allé ». [withObject] is true
-     * for a verb of movement, which takes avoir with a direct object (« j'ai monté les valises »).
+     * The verb takes the other auxiliary: « j'ai allé » for « je suis allé ». [otherwise] says when the
+     * one given is right: with an object (« j'ai monté les valises »), or for a movement (« je suis
+     * repassé », though "to iron" takes avoir).
      */
-    data class Auxiliary(val needed: VerbAuxiliary, val withObject: Boolean = false) : ConjugationSlip
+    data class Auxiliary(val needed: VerbAuxiliary, val otherwise: OtherAuxiliary? = null) : ConjugationSlip
 
     /** The form belongs to other subjects in the tense asked: « mangeons » for « vous … ». */
     data class OtherSubject(val subjects: List<String>) : ConjugationSlip
@@ -187,7 +189,7 @@ class ConjugationDrill(
     /** The tenses ticked that [verb] has. */
     private fun tensesOf(verb: ConjugationVerb, table: VerbConjugation): List<VerbTense> {
         // « advenir » and « résulter » have no je, tu, nous or vous, and no imperative.
-        val thirdOnly = FrenchConjugator.thirdPersonOnly(verb.infinitive)
+        val thirdOnly = thirdPersonOnly(verb)
         // « je suis rené » is hardly used any more.
         val noCompound = FrenchConjugator.compoundTensesUnused(verb.infinitive)
         return tenses.filter {
@@ -197,7 +199,11 @@ class ConjugationDrill(
 
     /** The lines of a tense with [size] of them that [verb] is asked in. */
     private fun personsOf(verb: ConjugationVerb, size: Int): List<Int> =
-        if (size == 6 && FrenchConjugator.thirdPersonOnly(verb.infinitive)) THIRD_PERSONS else (0 until size).toList()
+        if (size == 6 && thirdPersonOnly(verb)) THIRD_PERSONS else (0 until size).toList()
+
+    /** « peu importe », « ces détails importent »: importer has every person only as "to import". */
+    private fun thirdPersonOnly(verb: ConjugationVerb): Boolean =
+        FrenchConjugator.thirdPersonOnly(verb.infinitive) || THINGS_ONLY[verb.infinitive]?.let { verb.gloss.startsWith(it) } == true
 
     /** The question kept as [saved] ([ConjugationQuestion.saved]), or null when its verb isn't among this drill's any more. */
     fun question(saved: String): ConjugationQuestion? {
@@ -269,6 +275,7 @@ class ConjugationDrill(
         private const val TRIES_FOR_ANOTHER_VERB = 30
         private const val TRIES_FOR_NEW = 50
         private val THIRD_PERSONS = listOf(2, 5)
+        private val THINGS_ONLY = mapOf("importer" to "to matter")
 
         /** With common verbs first: how often a question uses one of the most frequent verbs. */
         const val COMMON_EVERY = 5
@@ -368,8 +375,8 @@ class ConjugationDrill(
             val impersonal = isImpersonal(table)
             val agrees = question.tense in COMPOUND && table.participleAgrees && !impersonal
             val pp = table.pastParticiple
-            val masculinePlural = if (pp.endsWith("s") || pp.endsWith("x")) pp else pp + "s"
-            val forms = listOf(pp, pp + "e", masculinePlural, pp + "es")
+            val forms = FrenchConjugator.agreedParticiples(pp)
+            val (_, feminine, masculinePlural, femininePlural) = forms
             val (singular, plural) = forms.take(2) to forms.drop(2)
             val head = if (agrees) line.form.substringBeforeLast(' ') else line.form
 
@@ -384,7 +391,7 @@ class ConjugationDrill(
                 1 -> listOf("tu" to withParticiples(singular))
                 2 -> listOf(
                     "il" to withParticiples(listOf(pp)),
-                    "elle" to withParticiples(listOf(pp + "e")),
+                    "elle" to withParticiples(listOf(feminine)),
                     "on" to withParticiples(forms),
                     "iel" to withParticiples(singular),
                 )
@@ -392,7 +399,7 @@ class ConjugationDrill(
                 4 -> listOf("vous" to withParticiples(forms))
                 else -> listOf(
                     "ils" to withParticiples(listOf(masculinePlural)),
-                    "elles" to withParticiples(listOf(pp + "es")),
+                    "elles" to withParticiples(listOf(femininePlural)),
                     "iels" to withParticiples(plural),
                 )
             }
@@ -411,7 +418,8 @@ class ConjugationDrill(
             }.distinct()
         }
 
-        private const val VOWELS = "aeiouy"
+        // With its accents: « j'égaye » and « j'étaye » are the second spellings of égayer and étayer.
+        private const val VOWELS = "aeiouyéèê"
 
         /**
          * What the wrong French answer [typed] got wrong, or null when the drill can't tell: the other
@@ -437,7 +445,7 @@ class ConjugationDrill(
                 val participle = AnswerChecker.normalize(table.pastParticiple, accents = false)
                 val wrong = if (table.auxiliary == VerbAuxiliary.Etre) "avoir" else "être"
                 if (words.last().startsWith(participle) && words.dropLast(1).any { it in auxiliaryForms(wrong, question.tense) }) {
-                    return ConjugationSlip.Auxiliary(table.auxiliary, withObject = FrenchConjugator.takesAvoirWithObject(question.infinitive))
+                    return ConjugationSlip.Auxiliary(table.auxiliary, FrenchConjugator.otherAuxiliary(question.infinitive))
                 }
             }
             val subjects = lines.indices.filter { it != question.person && fits(question.tense, it) }

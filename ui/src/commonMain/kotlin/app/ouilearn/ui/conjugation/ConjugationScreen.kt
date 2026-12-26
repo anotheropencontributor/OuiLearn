@@ -47,6 +47,7 @@ import app.ouilearn.core.conjugation.ConjugationResult
 import app.ouilearn.core.conjugation.ConjugationSlip
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.text.OtherAuxiliary
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityKind
@@ -122,6 +123,7 @@ import app.ouilearn.ui.res.conj_none_left
 import app.ouilearn.ui.res.conj_not_yet
 import app.ouilearn.ui.res.conj_show_answer
 import app.ouilearn.ui.res.conj_slip_avoir
+import app.ouilearn.ui.res.conj_slip_avoir_movement
 import app.ouilearn.ui.res.conj_slip_etre
 import app.ouilearn.ui.res.conj_slip_etre_object
 import app.ouilearn.ui.res.conj_slip_subject
@@ -448,8 +450,9 @@ private fun slipText(slip: ConjugationSlip?): String? = when (slip) {
     null -> null
     is ConjugationSlip.Auxiliary -> stringResource(
         when {
+            slip.otherwise == OtherAuxiliary.Movement -> Res.string.conj_slip_avoir_movement
+            slip.otherwise == OtherAuxiliary.WithObject -> Res.string.conj_slip_etre_object
             slip.needed == VerbAuxiliary.Avoir -> Res.string.conj_slip_avoir
-            slip.withObject -> Res.string.conj_slip_etre_object
             else -> Res.string.conj_slip_etre
         },
     )

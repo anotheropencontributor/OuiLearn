@@ -447,6 +447,9 @@
     <string name="rewards_topics_none">Put a topic in focus, and reviews of its words show up here</string>
     <string name="conjugation_summary">Auxiliary: %1$s · Past participle: %2$s</string>
     <string name="conjugation_no_compound_tenses">No compound tenses: the past participle isn’t used.</string>
+    <string name="conjugation_aux_either">It can also take %1$s: %2$s.</string>
+    <string name="conjugation_aux_object">With a direct object, it takes avoir: j’ai %1$s quelque chose.</string>
+    <string name="conjugation_aux_movement">For movement, it can also take être: je suis %1$s par là.</string>
     <string name="conjugation_practise">Practise this verb</string>
     <string name="conjugation_other_forms">Other forms</string>
     <!-- French names of the forms that take no subject, shown as they are in every language, and their short English hints. -->
@@ -520,6 +523,7 @@
     <string name="section_my_note">My note</string>
     <string name="forms_feminine">feminine %1$s</string>
     <string name="forms_plural">plural %1$s</string>
+    <string name="forms_invariable">never changes</string>
     <string name="forms_before_vowel">before a vowel %1$s</string>
     <string name="forms_past">passé composé %1$s</string>
     <string name="forms_also_written">also written %1$s</string>
@@ -2076,6 +2080,7 @@
     <string name="conj_slip_etre">This verb takes être in compound tenses.</string>
     <string name="conj_slip_etre_object">This verb takes être here. With a direct object it takes avoir: j’ai monté les valises.</string>
     <string name="conj_slip_avoir">This verb takes avoir in compound tenses.</string>
+    <string name="conj_slip_avoir_movement">This verb takes avoir here. For movement, it can also take être: je suis repassé par là.</string>
     <string name="conj_again_badge">Again</string>
     <string name="conj_add_form">Make a card for “%1$s”</string>
     <string name="conj_form_added">Card made</string>

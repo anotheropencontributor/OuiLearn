@@ -176,14 +176,14 @@ object ReformSpelling {
     }
 
     /**
-     * The circumflex stays where it tells words apart (dû, mûr, sûr, jeûne, the forms of croître
+     * The circumflex stays where it tells words apart (dû, mûr, sûr, jeûne but not jeuner, the forms of croître
      * that look like croire) and in the verb endings of the passé simple and the imperfect
      * subjunctive (nous vîmes, vous fûtes, qu'il fût, nous vînmes), which a letter before î or û
      * other than a or o marks: « connaît » and « goût » lose it, « fît » and « eût » keep it.
      * « Mûr » and « sûr » have it only in the masculine singular: « sure », « surs », « une mure ».
      */
     private fun keepsCircumflex(w: String): Boolean =
-        w in KEEP || w.startsWith("jeûn") || (w !in DROP && VERB_ENDING.containsMatchIn(w))
+        w in KEEP || (w !in DROP && VERB_ENDING.containsMatchIn(w))
 
     /**
      * One word the reform spells another way: [old] and [new] are what changes at the start of the
@@ -276,7 +276,7 @@ object ReformSpelling {
         Respelled("guiboll", "guibol", "es?"),
         Respelled("marioll", "mariol", "es?"),
         Respelled("gageure", "gageüre"),
-        Respelled("arguer", "argüer", ""),
+        Respelled("argu", "argü", VERB_ENDINGS),
         Respelled("contre-attaqu", "contrattaqu", "$VERB_ENDINGS|es?"),
         Respelled("contre-espionnage", "contrespionnage"),
         Respelled("contre-offensive", "controffensive"),
@@ -309,7 +309,7 @@ object ReformSpelling {
     private val PLAIN: List<Plain> = RESPELLED.map { Plain(it) }.filter { it.differs }
 
     private val KEEP = setOf(
-        "dû", "mûr", "sûr",
+        "dû", "mûr", "sûr", "jeûne", "jeûnes",
         "croît", "croîs", "crû", "crûs", "crûe", "crûes", "crûrent", "crûsse", "crûsses", "crûssions", "crûssiez", "crûssent",
     )
 

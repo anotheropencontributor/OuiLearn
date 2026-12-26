@@ -566,6 +566,7 @@ Each form points to the entries it can belong to, with the most frequent reading
 - The feminines that `tools/feminine.tsv` gives a card, where Lexique files them under none (*autrice*, *élue*), point to the card that shows them, and so do their plurals. `FEMININE_PLURALS` in `build_forms.py` has the plurals that take more than a final *s* (*mortes-vivantes*).
 - `GRAMMAR_FIRST` reads a few spellings as the grammar word first (*hélas*, not the passé simple of *héler*; *un* and *une*, the article before the number).
 - `OWN_LEMMA_FORMS` gives a card the forms Lexique files under a lemma of their own: *bel*, *nouvel*, and *vieil*, and the numbers *cents*, *vingts*, and *quatre-vingt* (before another number).
+- `PLURALS` has the plurals Lexique lacks and the app can't work out (*choux-fleurs*, *finals* beside *finaux*).
 - `NOT_FORMS` takes out the readings Lexique files under a word they are no form of (the infinitive *passer* under *prendre*, *porte-bonheurs* under the verb *porter*, *belle-sœur* under *beau-frère*). `check_repo.py` fails if an infinitive is listed as a form of another verb.
 
 #### How a tap picks a meaning

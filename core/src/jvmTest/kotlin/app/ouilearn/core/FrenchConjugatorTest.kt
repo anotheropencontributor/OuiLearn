@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.core.text.EnglishVerbGloss
 import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.OtherAuxiliary
 import app.ouilearn.core.text.ParticipleWords
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbForm
@@ -99,6 +100,11 @@ class FrenchConjugatorTest {
         val lever = assertNotNull(FrenchConjugator.conjugate("se lever"))
         assertEquals("se sont levés", lever.tenses[VerbTense.PasseCompose]!![5].form)
         assertEquals(true, lever.participleAgrees)
+        // « elle s'est coltiné la vaisselle »: what agrees is the object, when it comes first.
+        for (verb in listOf("se coltiner", "se fader", "se farcir", "se rappeler", "s'arroger", "se demander", "se promettre", "s'adjoindre")) {
+            assertEquals(false, FrenchConjugator.conjugate(verb)!!.participleAgrees, verb)
+        }
+        assertEquals("se sont coltiné", FrenchConjugator.conjugate("se coltiner")!!.tenses[VerbTense.PasseCompose]!![5].form)
     }
 
     @Test
@@ -163,6 +169,8 @@ class FrenchConjugatorTest {
         assertNull(FrenchConjugator.conjugate("pouvoir")!!.tenses[VerbTense.Imperatif])
         assertNull(FrenchConjugator.conjugate("falloir")!!.tenses[VerbTense.Imperatif])
         assertEquals(1, FrenchConjugator.conjugate("neiger")!!.tenses[VerbTense.Present]!!.size)
+        assertEquals(listOf("il vente"), FrenchConjugator.conjugate("venter")!!.tenses[VerbTense.Present]!!.map { it.spoken })
+        assertEquals("il a venté", FrenchConjugator.conjugate("venter")!!.tenses[VerbTense.PasseCompose]!![0].spoken)
         assertEquals("je", FrenchConjugator.conjugate("handicaper")!!.tenses[VerbTense.Present]!![0].pronoun)
     }
 
@@ -295,6 +303,11 @@ class FrenchConjugatorTest {
             assertFalse(VerbForm.InfinitifPasse in table.otherForms, verb)
         }
         assertEquals("ils paissent", FrenchConjugator.conjugate("paître")!!.tenses.getValue(VerbTense.Present)[5].spoken)
+        // « il forfait à l'honneur », « il a forfait », and nothing else.
+        val forfaire = FrenchConjugator.conjugate("forfaire")!!.tenses
+        assertEquals(listOf("forfais", "forfais", "forfait", "", "", ""), forfaire.getValue(VerbTense.Present).map { it.form })
+        for (tense in listOf(VerbTense.Imparfait, VerbTense.FuturSimple, VerbTense.Subjonctif, VerbTense.PasseSimple)) assertNull(forfaire[tense], "$tense")
+        assertEquals("j’ai forfait", forfaire.getValue(VerbTense.PasseCompose)[0].spoken)
         // Only the infinitive and the compound tenses.
         val depourvoir = FrenchConjugator.conjugate("dépourvoir")!!
         assertNull(depourvoir.tenses[VerbTense.Present])
@@ -368,13 +381,13 @@ class FrenchConjugatorTest {
         }.filter { it.pos.orEmpty().lowercase().startsWith("verb") }
 
         // Spellings Lexique has that the conjugator doesn't make: older ones with a hyphen, « eussé-je »,
-        // the plural of « pleuvoir » (« les coups pleuvent »), three slips of its own, the passé simple of
+        // the plural of « pleuvoir » (« les coups pleuvent »), « tu ventas », three slips of its own, the passé simple of
         // « dépourvoir », which is only used in the infinitive and the compound tenses, and « sis », the
         // participle of « seoir » in its legal sense of « situé », not its sense of « convenir ».
         val onlyInLexique = setOf(
             "eussé", "co-signons", "dépucèle", "dépucèles", "empaquète", "neigeasse", "pleuvaient", "pleuvent", "pleuvront",
             "re-contacte", "re-contactent", "re-contacter", "re-contacterai", "re-diffuses", "re-penser", "re-programmée",
-            "re-vérifier", "re-veux", "sousestimer", "dépourvut", "sis", "sise",
+            "re-vérifier", "re-veux", "sousestimer", "dépourvut", "sis", "sise", "ventas",
         )
         var supported = 0
         var checked = 0
@@ -612,8 +625,39 @@ class FrenchConjugatorTest {
         assertEquals(listOf("voulez"), others("vouloir", VerbTense.Imperatif, 2))
         // Avoir is right for monter only with an object, which the drill's questions don't have.
         assertEquals(emptyList(), others("monter", VerbTense.PasseCompose, 0))
-        assertTrue(FrenchConjugator.takesAvoirWithObject("monter"))
-        assertFalse(FrenchConjugator.takesAvoirWithObject("aller"))
+        // The 1990 reform writes « dissout » to match « dissoute ».
+        assertEquals(listOf("a dissout"), others("dissoudre", VerbTense.PasseCompose, 2))
+        assertEquals(listOf("ai absout"), others("absoudre", VerbTense.PasseCompose, 0))
+        assertTrue(FrenchConjugator.wordForms("absoudre").containsAll(listOf("absout", "absouts")))
+        // « Tire la chevillette, la bobinette cherra. »
+        assertEquals(listOf("cherra"), others("choir", VerbTense.FuturSimple, 2))
+        assertEquals(listOf("décherrions"), others("déchoir", VerbTense.Conditionnel, 3))
+        assertEquals(listOf("écherront"), others("échoir", VerbTense.FuturSimple, 5))
+        assertEquals(emptyList(), others("choir", VerbTense.FuturProche, 2))
+        assertTrue(FrenchConjugator.wordForms("choir").containsAll(listOf("choira", "cherra", "cherrait")))
+    }
+
+    @Test
+    fun aVerbSaysWhenItTakesTheOtherAuxiliary() {
+        assertEquals(OtherAuxiliary.WithObject, FrenchConjugator.otherAuxiliary("monter"))
+        assertEquals(OtherAuxiliary.Movement, FrenchConjugator.otherAuxiliary("repasser"))
+        for (verb in listOf("disparaître", "choir", "déchoir", "résulter", "surgir", "demeurer")) {
+            assertEquals(OtherAuxiliary.Either, FrenchConjugator.otherAuxiliary(verb), verb)
+        }
+        for (verb in listOf("aller", "manger", "convenir", "se monter")) assertNull(FrenchConjugator.otherAuxiliary(verb), verb)
+        // The table of « se monter » has être alone.
+        assertNull(FrenchConjugator.conjugate("se monter")!!.otherAuxiliary)
+        assertEquals(OtherAuxiliary.WithObject, FrenchConjugator.conjugate("monter")!!.otherAuxiliary)
+        assertEquals("il est demeuré", FrenchConjugator.conjugate("demeurer")!!.tenses[VerbTense.PasseCompose]!![2].spoken.replace("il / elle / on / iel", "il"))
+    }
+
+    @Test
+    fun aParticipleAgreesAsItIsSpelled() {
+        assertEquals(listOf("fini", "finie", "finis", "finies"), FrenchConjugator.agreedParticiples("fini"))
+        assertEquals(listOf("pris", "prise", "pris", "prises"), FrenchConjugator.agreedParticiples("pris"))
+        assertEquals(listOf("mû", "mue", "mus", "mues"), FrenchConjugator.agreedParticiples("mû"))
+        assertEquals(listOf("dissous", "dissoute", "dissous", "dissoutes"), FrenchConjugator.agreedParticiples("dissous"))
+        assertEquals("se sont mus", FrenchConjugator.conjugate("se mouvoir")!!.tenses[VerbTense.PasseCompose]!![5].form)
     }
 
     @Test
@@ -643,7 +687,7 @@ class FrenchConjugatorTest {
 
     @Test
     fun verbsWithFewFormsAreKnownAsSuch() {
-        for (verb in listOf("advenir", "résulter", "incomber", "urger")) assertTrue(FrenchConjugator.thirdPersonOnly(verb), verb)
+        for (verb in listOf("advenir", "résulter", "incomber", "urger", "boumer")) assertTrue(FrenchConjugator.thirdPersonOnly(verb), verb)
         assertFalse(FrenchConjugator.thirdPersonOnly("venir"))
         assertFalse(FrenchConjugator.thirdPersonOnly("arriver"))
         // « poindre » is hardly used outside « il point » and « poindra », so it is left to the dictionary.

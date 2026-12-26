@@ -17,15 +17,18 @@ import app.ouilearn.core.deck.Entry
  * The forms a learner can't guess from the headword, for the line under a card's translation:
  * « beau » has [feminine] « belle », [plural] « beaux » and [beforeVowel] « bel »; « œil » has
  * [plural] « yeux »; « naître » has [pastTense] « il est né ». Regular forms (« petite », « amis »,
- * « il a mangé ») are left out.
+ * « il a mangé ») are left out, but a plural in -s where the ending promises -x is not: « fatals »,
+ * « festivals », « pneus ». [invariable] is for a word that stays as it is where a learner would add
+ * an ending: « des chaussures marron », « des tête-à-tête ».
  */
 data class Inflection(
     val feminine: List<String> = emptyList(),
     val plural: List<String> = emptyList(),
     val beforeVowel: String? = null,
     val pastTense: String? = null,
+    val invariable: Boolean = false,
 ) {
-    val isEmpty: Boolean get() = feminine.isEmpty() && plural.isEmpty() && beforeVowel == null && pastTense == null
+    val isEmpty: Boolean get() = feminine.isEmpty() && plural.isEmpty() && beforeVowel == null && pastTense == null && !invariable
 }
 
 object Inflections {
@@ -37,6 +40,28 @@ object Inflections {
     private val BEFORE_VOWEL = mapOf("beau" to "bel", "nouveau" to "nouvel", "vieux" to "vieil")
 
     /**
+     * Adjectives that never change: nouns used as colours (« des gants crème »), « des idées super »,
+     * « ses soi-disant amies ». « Rose » and « mauve », which were nouns too, do change, and so do words
+     * that usage hasn't settled, such as « bio » and « sexy ».
+     */
+    private val INVARIABLE = setOf(
+        "marron", "orange", "crème", "café", "chocolat", "bordeaux", "isabelle", "super", "soi-disant", "bidon", "nickel",
+        "fluo", "hard", "groggy", "arrière", "bien", "express", "nature",
+    )
+
+    /** Compound nouns with one form in every spelling: « des tête-à-tête ». */
+    private val INVARIABLE_NOUNS = setOf(
+        "bouche-à-bouche", "cessez-le-feu", "haut-le-cœur", "hors-d'œuvre", "hors-la-loi", "laissez-passer", "lève-tôt",
+        "on-dit", "ouï-dire", "pied-à-terre", "pot-au-feu", "rez-de-chaussée", "tête-à-tête", "tire-au-flanc", "va-et-vient",
+    )
+
+    /** « des chauffe-eau », and « des chauffe-eaux » in the 1990 spelling: books have both. */
+    private val PLURAL_WITH_OR_WITHOUT_X = setOf("chauffe-eau", "coupe-feu", "hors-jeu", "pare-feu")
+
+    /** « Une Suissesse » is a woman; the adjective has one form, « une montre suisse ». */
+    private const val NOUN_ONLY = "suissesse"
+
+    /**
      * What to show for [entry], given every spelling forms.json files under it ([WordForms.of]).
      * Null when nothing is irregular.
      */
@@ -45,7 +70,7 @@ object Inflections {
         val others = forms.filter { it != term && ('-' in it) == ('-' in term) }
         val inflection = when (entry.pos) {
             "adjectif" -> adjective(term, others)
-            "nom" -> noun(term, others)
+            "nom" -> noun(entry, others)
             "verbe" -> verb(entry)
             else -> null
         }
@@ -54,27 +79,45 @@ object Inflections {
 
     private fun adjective(term: String, forms: List<String>): Inflection? {
         if (' ' in term) return null
+        if (term in INVARIABLE) return Inflection(invariable = true)
         val singular = forms.filterNot(::isPlural)
         val beforeVowel = BEFORE_VOWEL[term]
-        val feminine = singular.filter { it != term + "e" && it != beforeVowel }
-        val plural = forms.filter { isPlural(it) && it in irregularPlurals(term) }
+        val feminine = singular.filter { it != term + "e" && it != beforeVowel && it != NOUN_ONLY }
+        val plural = forms.filter { it == term + "x" || it == term.removeSuffix("al") + "aux" || (it == term + "s" && surprisingS(term, forms)) }
         return Inflection(feminine = feminine.sorted(), plural = plural.sorted(), beforeVowel = beforeVowel)
     }
 
-    /** -al becomes -aux and -eau/-eu take x; a compound puts its parts in the plural. */
-    private fun irregularPlurals(term: String): Set<String> = buildSet {
-        add(term + "x")
-        if (term.endsWith("al")) add(term.dropLast(2) + "aux")
+    /**
+     * Whether a plural in -s is one to show. A learner expects -aux of a word in -al, but some take -s
+     * and some either (« fatals », « finals » or « finaux »), and -x of one in -au or -eu (« pneus »).
+     */
+    private fun surprisingS(term: String, forms: List<String>): Boolean =
+        term.endsWith("al") || ((term.endsWith("au") || term.endsWith("eu")) && term + "x" !in forms)
+
+    private fun noun(entry: Entry, forms: List<String>): Inflection? {
+        val term = entry.term
+        if (' ' in term) return null
+        if (term in INVARIABLE_NOUNS) return Inflection(invariable = true)
+        if (term in PLURAL_WITH_OR_WITHOUT_X) return Inflection(plural = listOf(term, term + "x"))
+        // The feminine of a person noun is filed under the masculine (amies, princesses): leave it out.
+        val feminine = entry.feminine.map(::singularParts)
+        val plural = forms.filter {
+            when {
+                it == term + "s" -> surprisingS(term, forms)
+                // « arcs-en-ciel », « chauves-souris »: the s can be on any part.
+                '-' in term && it.length > term.length && singularParts(it) == singularParts(term) -> true
+                isPlural(term) || term.endsWith('z') -> false
+                singularParts(it) in feminine -> false
+                else -> isPlural(it) && !it.endsWith("esses") && !(it.endsWith("es") && !term.endsWith('e'))
+            }
+        }
+        // « nouveau-nés » beside « nouveaux-nés », « grand-mères » beside « grands-mères »: both are right.
+        val regular = listOf(term + "s").filter { '-' in term && plural.isNotEmpty() && it in forms }
+        return Inflection(plural = (regular + plural).distinct().sorted())
     }
 
-    private fun noun(term: String, forms: List<String>): Inflection? {
-        if (' ' in term || isPlural(term) || term.endsWith('z')) return null
-        // The feminine of a person noun is filed under the masculine (amies, princesses): leave it out.
-        val plural = forms.filter {
-            isPlural(it) && it != term + "s" && !it.endsWith("esses") && !(it.endsWith("es") && !term.endsWith('e'))
-        }
-        return Inflection(plural = plural.sorted())
-    }
+    /** « experts-comptables » without its plural endings, part by part. */
+    private fun singularParts(word: String): String = word.split('-').joinToString("-") { if (isPlural(it)) it.dropLast(1) else it }
 
     private fun verb(entry: Entry): Inflection? {
         val verb = FrenchConjugator.conjugate(entry.term, entry.pos) ?: return null

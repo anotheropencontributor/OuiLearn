@@ -3574,7 +3574,7 @@ PLURAL_NOTES = {
     "lunette": "For glasses, French uses the plural: des lunettes, mes lunettes de soleil.",
     "économie": "Faire des économies: to save money.",
 }
-# Notes on a card that teaches a harmless meaning of a word that is an insult elsewhere.
+# Notes on a card that teaches a harmless meaning of a word that is an insult elsewhere, or on usage.
 WARNING_NOTES = {
     "gosse": "In Québec, say « enfant » or « jeune ».",
     "tapette": "Said of a person, « tapette » is a homophobic slur, and a strong one in Québec. "
@@ -3594,6 +3594,12 @@ WARNING_NOTES = {
     # Usito's remark on the word.
     "amérindien": "In Québec, « les Amérindiens » is now often replaced by « les Premières Nations » or "
                   "« les Autochtones », because the older name is considered inaccurate, even pejorative.",
+    # Feminines that Usito calls mostly Québec usage, or says France has another form for.
+    "censeur": "« Censeure » is mostly used in Québec. In France, people also say « une censeur ».",
+    "gourou": "In France, people also say « une gourou ».",
+    "mentor": "« Mentore » is mostly used in Québec. In France, « un mentor » can also be a woman.",
+    "possesseur": "« Possesseure » is mostly used in Québec. In France, people also say « une possesseur ».",
+    "vainqueur": "« Vainqueure » is mostly used in Québec. In France, people also say « une vainqueur ».",
 }
 # Notes on one card of a word that has several, such as the adjective « marron » beside the noun.
 CARD_NOTES = {

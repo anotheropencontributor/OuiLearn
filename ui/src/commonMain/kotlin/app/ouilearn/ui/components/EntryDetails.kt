@@ -72,6 +72,7 @@ import app.ouilearn.ui.res.explicit_open_setting
 import app.ouilearn.ui.res.forms_also_written
 import app.ouilearn.ui.res.forms_before_vowel
 import app.ouilearn.ui.res.forms_feminine
+import app.ouilearn.ui.res.forms_invariable
 import app.ouilearn.ui.res.forms_past
 import app.ouilearn.ui.res.forms_plural
 import app.ouilearn.ui.res.section_examples
@@ -417,6 +418,7 @@ private fun FormsLine(entry: Entry, settings: Settings, align: TextAlign) {
         if (forms != null) {
             // A card with its feminine in the headword (« vieux/vieille ») doesn't repeat it here.
             if (forms.feminine.isNotEmpty() && entry.feminine.isEmpty()) add(stringResource(Res.string.forms_feminine, forms.feminine.joinToString(", ")))
+            if (forms.invariable) add(stringResource(Res.string.forms_invariable))
             if (forms.plural.isNotEmpty()) add(stringResource(Res.string.forms_plural, forms.plural.joinToString(", ")))
             forms.beforeVowel?.let { add(stringResource(Res.string.forms_before_vowel, it)) }
             forms.pastTense?.let { add(stringResource(Res.string.forms_past, it)) }

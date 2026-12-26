@@ -76,6 +76,7 @@ crues	lx-cru-adj lx-crue-noun lx-croire-verb lx-croitre-verb
 crèches	lx-creche-noun lx-crecher-verb
 cuisinières	cuisiniere lx-cuisinier-noun
 câline	lx-calin-noun lx-caliner-verb
+cérémonials	ceremonial-noun lx-ceremonial-adj
 danses	lx-danse-noun lx-danser-verb
 disparus	lx-disparu-noun lx-disparu-adj lx-disparaitre-verb
 distraite	lx-distrait-adj lx-distraire-verb
@@ -325,6 +326,7 @@ vue	lx-vue-noun lx-voir-verb
 émissions	lx-emission-noun lx-emettre-verb
 émues	tp-emu lx-emouvoir-verb
 épouses	lx-epoux-noun lx-epouser-verb
+étaux	lx-etau-noun lx-etal-noun
 éteintes	lx-eteint-adj lx-eteindre-verb
 éteints	lx-eteint-adj lx-eteindre-verb
 étonnées	lx-etonne-adj lx-etonner-verb

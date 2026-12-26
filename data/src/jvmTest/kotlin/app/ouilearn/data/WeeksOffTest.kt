@@ -207,6 +207,26 @@ class WeeksOffTest {
         assertEquals(14, open(off.last + 1).streak)
     }
 
+    /** Deleted on Wednesday, a course no longer says that the rest of the week is off. The days gone by stay as they were. */
+    @Test
+    fun aCourseDeletedInItsWeekOffIsOverTheNextDay() = runBlocking {
+        for (studies in listOf(false, true)) {
+            id = courses.keep(course).id
+            twoWeeks()
+            open(off.first + 2)
+            courses.delete(id)
+            val deleted = shown { !it.isWeekOff() }
+            assertEquals(14, deleted.streak)
+            assertFalse(deleted.isWeekOff(off.last))
+            assertTrue(open(off.first + 3).status.routineDay)
+            assertEquals("the day it was deleted began as a rest day", 14, tracker.today.value!!.streak)
+            if (studies) assertEquals(15, finish(off.first + 3).streak)
+            assertEquals(if (studies) 15 else 0, open(off.first + 4).streak)
+            assertEquals(0, open(off.last + 1).streak)
+            assertEquals((off.first..off.first + 2).toSet(), activity.restDays.value.days)
+        }
+    }
+
     /** The teacher says on Wednesday that the week is off after all: the days gone by stay as they were. */
     @Test
     fun aWeekThatBecomesOneOffIsOffFromThatDayOn() = runBlocking {

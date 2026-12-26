@@ -116,6 +116,19 @@ class RestoreInUseTest {
         assertEquals(5, now.streak)
     }
 
+    /** A file that is no backup changes nothing, and the days go on by the routine that is here. */
+    @Test
+    fun theRoutineGoesOnAfterARestoreThatFailed() = runBlocking {
+        setClock(monday + 4)
+        val app = device(goal = 5, days = (1..5).toSet())
+        app.open(monday + 4, goal = 5)
+        val other = File(folder, "other.ouilearn").apply { writeText("not a backup") }
+        assertTrue(runCatching { app.restore(other.path, null) }.isFailure)
+        val now = app.open(monday + 7, goal = 5)
+        assertEquals(setOf(monday + 5, monday + 6), now.restDays.days.filterTo(HashSet()) { it > monday + 4 })
+        assertEquals(monday + 6, now.restDays.checked)
+    }
+
     /** The app was closed when the cards were in and the settings weren't, and couldn't take them on the next start. */
     @Test
     fun daysWaitForTheSettingsOfARestoreThatWasCutShort() = runBlocking {

@@ -44,7 +44,6 @@ GLOSSARY_CARDS = {
         "divans": "lx-divan-noun",
     },
     "loup-chien-simple": {
-        "tant que": "",
         "pelé": "lx-pele-adj",
     },
     "bisclavret-simple": {
@@ -398,7 +397,7 @@ GLOSSARY_CARDS = {
     },
     "chene-roseau-simple": {
         "avoir de quoi": "avoir-de-quoi",
-        "une fois l'orage passé": "",
+        "une fois la tempête passée": "",
     },
     "cadichon-simple": {
         "salades": "",

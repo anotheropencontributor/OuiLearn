@@ -549,7 +549,9 @@ class PhraseDrill(
             // « beaucoup » is already in the thanks.
             "Merci beaucoup !" to setOf("merci beaucoup", "merci bien", "merci infiniment"),
             "Merci infiniment pour votre aide." to setOf("c'est super gentil"),
-            "Merci, bonne journée !" to setOf("bonne soirée", "bon après-midi"),
+            "Merci, bonne journée !" to setOf("bon après-midi"),
+            // The sentence has its « était » already.
+            "Ce film était trop bien !" to setOf("c'est trop bien"),
             // Someone called « madame » isn't greeted with « salut ».
             "Bonjour madame, comment allez-vous ?" to setOf("salut"),
             // An invitation to come in, not an answer to thanks, and « entrez » is for vous.

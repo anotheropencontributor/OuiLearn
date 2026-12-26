@@ -39,7 +39,7 @@ annoyance	tp-avoir-le-seum	# avoir le seum
 annoyance	en-avoir-par-dessus-la-tete	# en avoir par-dessus la tête
 annoyance	il-ne-faut-pas-pousser	# il ne faut pas pousser (mémé dans les orties)
 annoyance	la-goutte-d-eau	# la goutte d'eau qui fait déborder le vase
-annoyance	etre-sur-le-gros-nerf	# être sur le gros nerf
+feelings	etre-sur-le-gros-nerf	# être sur le gros nerf
 annoyance	etre-a-bout	# être à bout
 feelings	avoir-hate-de	# avoir hâte (de)
 feelings	avoir-la-banane	# avoir la banane
@@ -76,3 +76,22 @@ reproach	mettre-son-grain-de-sel	# mettre son grain de sel
 reproach	occupe-toi-de-tes-oignons	# occupe-toi de tes oignons
 reproach	tourner-autour-du-pot	# tourner autour du pot
 promise	faire-de-son-mieux	# faire de son mieux
+invite	ca-te-dit	# ça te dit ?
+invite	et-si-imparfait	# et si + imparfait
+invite	pourquoi-ne-pas	# pourquoi ne pas + infinitif
+invite	avoir-envie-de	# avoir envie de
+invite	d-accord	# d'accord
+invite	ca-marche	# ça marche
+invite	lx-volontiers-adv	# volontiers
+phone	coup-de-fil	# passer un coup de fil (à qqn)
+phone	excusez-moi-de-vous-deranger	# excusez-moi de vous déranger / excuse-moi de te déranger
+phone	pouvez-vous-repeter	# pouvez-vous répéter, s'il vous plaît ?
+unwell	tp-avoir-mal-a	# avoir mal à…
+unwell	tp-se-sentir-mal	# ne pas se sentir bien
+unwell	tp-attraper-froid	# attraper froid
+unwell	tomber-malade	# tomber malade
+unwell	tp-se-casser	# se casser (le bras, la jambe…)
+unwell	tp-prendre-rendez-vous	# prendre rendez-vous
+unwell	pas-dans-son-assiette	# ne pas être dans son assiette
+unwell	malade-comme-un-chien	# malade comme un chien
+unwell	fievre-de-cheval	# une fièvre de cheval

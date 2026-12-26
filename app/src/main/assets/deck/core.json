@@ -464,9 +464,6 @@
     }
    ],
    "notes": "Classic trap: it means « you know », not « you don't know ». A common slip is « vous n'êtes pas sans ignorer », which literally says the opposite.",
-   "uses": [
-    "opinion"
-   ],
    "tags": [
     "opinion and doubt"
    ]
@@ -1016,7 +1013,7 @@
     }
    ],
    "uses": [
-    "add"
+    "alternative"
    ],
    "notes": "Soit is the subjunctive of être, and que ce soit doesn't change before a plural in everyday French. With another verb: que tu viennes ou non.",
    "tags": [
@@ -2004,7 +2001,6 @@
     }
    ],
    "uses": [
-    "opinion",
     "sequence"
    ]
   },
@@ -4627,7 +4623,8 @@
     },
     {
      "term": "avec plaisir",
-     "register": "courant"
+     "register": "courant",
+     "card": "avec-plaisir"
     }
    ],
    "notes": "Used for 'you're welcome' mainly in Québec; in France it only means 'welcome'.",
@@ -8789,7 +8786,6 @@
     "you're welcome",
     "please, go ahead"
    ],
-   "register": "soutenu",
    "examples": [
     {
      "fr": "— Merci. — Je vous en prie.",
@@ -8810,7 +8806,8 @@
      "register": "courant"
     },
     {
-     "term": "avec plaisir"
+     "term": "avec plaisir",
+     "card": "avec-plaisir"
     },
     {
      "term": "bienvenue",
@@ -8829,8 +8826,7 @@
     "welcome"
    ],
    "tags": [
-    "greetings",
-    "formal phrases"
+    "greetings"
    ]
   },
   {
@@ -8852,6 +8848,10 @@
     {
      "term": "c'est pas grave",
      "register": "familier"
+    },
+    {
+     "term": "ça ne fait rien",
+     "card": "ca-ne-fait-rien"
     },
     {
      "term": "ne t'en fais pas"
@@ -8948,7 +8948,8 @@
      "term": "tiens bon !"
     },
     {
-     "term": "bonne chance !"
+     "term": "bonne chance !",
+     "note": "When it depends on luck."
     }
    ],
    "notes": "Used when the task ahead is hard. « Bonne chance » is for things that depend on luck.",
@@ -9036,7 +9037,7 @@
    "uses": [
     "advise"
    ],
-   "notes": "The conditionnel follows, since it's something you'd do in their shoes. To name the person: à la place de Paul, je….",
+   "notes": "The conditionnel follows, since it's something you'd do in their shoes. To name the person: à la place de Paul, je…",
    "tags": [
     "must and should",
     "if and although"
@@ -9616,16 +9617,13 @@
    ],
    "synonyms": [
     {
-     "term": "bonne soirée",
-     "note": "In the evening."
-    },
-    {
      "term": "bonne fin de journée"
     },
     {
      "term": "bon après-midi"
     }
    ],
+   "notes": "Said when you part during the day. In the evening, it's « bonne soirée ».",
    "uses": [
     "goodbye"
    ],
@@ -9882,7 +9880,8 @@
      "term": "il n'y a pas de quoi"
     },
     {
-     "term": "avec plaisir"
+     "term": "avec plaisir",
+     "card": "avec-plaisir"
     },
     {
      "term": "bienvenue",
@@ -10048,7 +10047,8 @@
     }
    ],
    "uses": [
-    "help"
+    "help",
+    "phone"
    ],
    "tags": [
     "greetings",
@@ -10415,9 +10415,6 @@
     }
    ],
    "notes": "The same question can be asked by letting your voice rise at the end, with est-ce que, or by inversion, which is the most formal in France. A question word goes first: où est-ce que tu vas ?",
-   "uses": [
-    "help"
-   ],
    "tags": [
     "stress and questions",
     "everyday basics"
@@ -10465,7 +10462,8 @@
     }
    ],
    "uses": [
-    "agree"
+    "agree",
+    "invite"
    ],
    "tags": [
     "reactions"
@@ -10971,6 +10969,11 @@
    ],
    "synonyms": [
     {
+     "term": "c'est trop bien",
+     "register": "familier",
+     "card": "tp-trop-bien"
+    },
+    {
      "term": "génial",
      "register": "familier"
     },
@@ -10990,6 +10993,10 @@
    ],
    "uses": [
     "good-news"
+   ],
+   "accept": [
+    "it's so good",
+    "so great"
    ]
   },
   {
@@ -11001,7 +11008,7 @@
    "notes": "Recent slang in France.",
    "region": "fr",
    "en": [
-    "it's all sorted, solid, well done"
+    "it's all sorted, it's all good"
    ],
    "synonyms": [
     {
@@ -11538,7 +11545,7 @@
    "gender": "f",
    "region": "qc",
    "en": [
-    "poutine (fries, cheese curds and gravy)"
+    "poutine (fries, cheese curds, and gravy)"
    ],
    "examples": [
     {
@@ -16562,7 +16569,7 @@
    "examples": [
     {
      "fr": "Ce choix est logique, dans la mesure où il coûte moins cher.",
-     "en": "This choice makes sense, insofar as it costs less."
+     "en": "This choice makes sense, in that it costs less."
     }
    ],
    "uses": [
@@ -16717,7 +16724,7 @@
    "examples": [
     {
      "fr": "Il parle trois langues, à savoir le français, l'anglais et l'arabe.",
-     "en": "He speaks three languages, namely French, English and Arabic."
+     "en": "He speaks three languages, namely French, English, and Arabic."
     }
    ],
    "synonyms": [
@@ -17975,7 +17982,8 @@
     }
    ],
    "uses": [
-    "feelings"
+    "feelings",
+    "invite"
    ],
    "variants": [
     {
@@ -18582,9 +18590,6 @@
     }
    ],
    "notes": "This stresses one part of the sentence (mise en relief). Qui stands for the subject, and the verb agrees with it: c'est nous qui sommes. Que stands for anything else, places included: c'est ici que j'habite, not « où ».",
-   "uses": [
-    "opinion"
-   ],
    "tags": [
     "stress and questions"
    ]
@@ -18717,6 +18722,64 @@
    "tags": [
     "time and stages",
     "no and only"
+   ]
+  },
+  {
+   "id": "ne-plus",
+   "type": "construction",
+   "level": "A2",
+   "term": "ne… plus",
+   "en": [
+    "no longer",
+    "not any more"
+   ],
+   "pos": "négation",
+   "examples": [
+    {
+     "fr": "Il n'habite plus ici.",
+     "en": "He doesn't live here any more."
+    },
+    {
+     "fr": "Je n'ai plus faim, merci.",
+     "en": "I'm not hungry any more, thanks."
+    }
+   ],
+   "notes": "The answer to a question with encore: « Tu fumes encore ? — Non, je ne fume plus. » In compound tenses plus goes before the participle: je ne l'ai plus revu. With a noun, plus takes de: « je n'ai plus de pain » (I have no bread left). In speech the ne often drops, and the s of plus is silent, though it can sound like a z before a vowel: « plus ici ».",
+   "tags": [
+    "time and stages",
+    "no and only"
+   ],
+   "accept": [
+    "not any longer"
+   ]
+  },
+  {
+   "id": "ca-te-derange-si",
+   "type": "construction",
+   "level": "A2",
+   "term": "ça te dérange si… ? / ça vous dérange si… ?",
+   "en": [
+    "do you mind if…?"
+   ],
+   "examples": [
+    {
+     "fr": "Ça te dérange si j'ouvre la fenêtre ?",
+     "en": "Do you mind if I open the window?"
+    },
+    {
+     "fr": "Ça vous dérange si je m'assois ici ?",
+     "en": "Do you mind if I sit here?"
+    }
+   ],
+   "notes": "The present follows si. As in English, « oui » means that you do mind, so say « non, pas du tout » to agree.",
+   "uses": [
+    "politeness"
+   ],
+   "tags": [
+    "can and may"
+   ],
+   "accept": [
+    "would you mind if…?"
    ]
   },
   {
@@ -21706,7 +21769,8 @@
     }
    ],
    "uses": [
-    "agree"
+    "agree",
+    "invite"
    ],
    "tags": [
     "reactions"
@@ -28312,7 +28376,7 @@
      "en": "It might rain tonight."
     }
    ],
-   "notes": "Usually for something unwelcome. For good news, say il y a des chances que + subjonctif or il va peut-être….",
+   "notes": "Usually for something unwelcome. For good news, say il y a des chances que + subjonctif or il va peut-être…",
    "tags": [
     "opinion and doubt"
    ]
@@ -28809,6 +28873,9 @@
    "notes": "A suggestion, in the imparfait, usually with on. With the present it is a worry: et s'il ne vient pas ?, what if he doesn't come?",
    "tags": [
     "if and although"
+   ],
+   "uses": [
+    "invite"
    ]
   },
   {
@@ -29066,7 +29133,8 @@
    ],
    "notes": "A suggestion with no subject. Ne and pas stay together before the infinitive. In speech, pourquoi pas also goes before a noun or an adverb: pourquoi pas une pizza ? pourquoi pas demain ?",
    "uses": [
-    "advise"
+    "advise",
+    "invite"
    ],
    "tags": [
     "stress and questions"
@@ -30152,7 +30220,7 @@
      "en": "I was so hungry that I ate everything."
     }
    ],
-   "notes": "Before a noun; before an adjective, use tellement or si: si fort que. In the plural, de tels, de telles: de tels problèmes que….",
+   "notes": "Before a noun; before an adjective, use tellement or si: si fort que. In the plural, de tels, de telles: de tels problèmes que…",
    "uses": [
     "consequence"
    ],

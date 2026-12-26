@@ -22,10 +22,21 @@ internal class Expressions(private val words: WordIndex) {
      */
     class Found(val length: Int, val word: MarkWord, val inside: Set<Int> = emptySet())
 
-    /** The longest expression of two words or more starting at token [i]: a deck one, or else a grammar one. */
+    /** The longest expression starting at token [i]: a deck one, or else a grammar one. Of one word, only those in [SAID_ALONE]. */
     fun expressionAt(text: String, tokens: List<Token>, i: Int): Found? {
         val unbroken = unbrokenAt(text, tokens, i)
-        return expressionAround(text, tokens, i)?.takeIf { it.length > (unbroken?.length ?: 1) } ?: unbroken
+        return expressionAround(text, tokens, i)?.takeIf { it.length > (unbroken?.length ?: 1) } ?: unbroken ?: saidAloneAt(text, tokens, i)
+    }
+
+    /**
+     * « Tiens, il neige ! », « allez, vas-y ! »: an order that stands alone is a phrase of its own. « Tiens la porte »,
+     * « vas-y en train », and « tiens » without a mark after it, as someone searches for it, are the verbs.
+     */
+    private fun saidAloneAt(text: String, tokens: List<Token>, i: Int): Found? {
+        val card = words.byId[SAID_ALONE[tokens[i].text] ?: return null] ?: return null
+        val mark = (tokens[i].end until text.length).firstOrNull { !text[it].isWhitespace() }?.let { text[it] }
+        val before = if (i > 0 && joinable(text, tokens, i - 1, 2)) tokens[i - 1].text else null
+        return Found(1, card).takeIf { mark != null && mark in ",.:!?…" && (before == null || before in BEFORE_SAID_ALONE) }
     }
 
     /** The longest one whose words all stand side by side. */
@@ -487,6 +498,17 @@ internal class Expressions(private val words: WordIndex) {
                 before == null || words.candidates(before).firstOrNull()?.isNoun() != true
             // « Je me passe de café », but « la scène se passe de nuit » and « ça s'est passé de la même façon ».
             "se passer de" -> following.take(4).none { it in HOW_OR_WHEN }
+            // « Je ne sais pas », « je ne sais pas comment faire », but « je ne sais pas nager » can't.
+            "je ne sais pas" -> next == "comment" || !infinitiveSoon(following)
+            // « Ne quittez pas, je vous la passe », but « ne quittez pas la salle ».
+            "ne quittez pas" -> next == null || following.take(3) == listOf("s", "il", "vous")
+            // « Non, c'est beau, j'ai fini » in Québec, but « c'est beau, la neige », « oui, c'est beau », and « c'est trop beau ».
+            "c'est beau" -> n == 3 && tokens.getOrNull(i - 1)?.text in REFUSALS
+            // « Tu es dans le champ » is wrong, but « les vaches sont dans le champ » in a field, and « on est dans le champ de
+            // la caméra » in its view.
+            "être dans le champ" -> next !in OF && (tokens[i].text == "être" || before in PEOPLE)
+            // « Fais comme tu veux », but « comme tu veux partir, partons » gives a reason.
+            "comme tu veux / comme vous voulez" -> !infinitiveSoon(following)
             // « Changer de train », but « changer des pneus »; « manquer de temps », but « manquer des cours ».
             "changer de + nom" -> last.text !in CONTRACTED && next != "la" && next != "l"
             // « Ce mur sert de limite », but « servir des fruits », « il sert de la soupe », and « il sert de plus en plus ».
@@ -610,9 +632,10 @@ internal class Expressions(private val words: WordIndex) {
             "on y va !" -> next == null && (before == null || before in BEFORE_LETS_GO)
             // « Ça suffit ! », « ça suffit comme ça », but « ça suffit pour deux ».
             "ça suffit !" -> next == null || next == "comme" || next == "maintenant"
-            // « Bonne journée ! », « je vous souhaite une bonne journée », but « ce fut une bonne journée ».
+            // « Bonne journée ! », « je vous souhaite une bonne journée », « passez une bonne soirée ! », but « ce fut une bonne journée ».
             // « J'ai bon appétit » says one is hungry.
-            in GREETINGS -> before !in AVOIR_AUX && before !in DETERMINERS || (maxOf(0, i - WISH_REACH) until i).any { "souhaiter" in words.verbLemmas(tokens[it].text, includeSelf = true) }
+            in GREETINGS -> before !in AVOIR_AUX && before !in DETERMINERS || (maxOf(0, i - WISH_REACH) until i).any { "souhaiter" in words.verbLemmas(tokens[it].text, includeSelf = true) } ||
+                tokens.getOrNull(i - 2)?.let { it.text in PASS_IT && startsSentence(text, it.start) } == true
             else -> true
         }
     }
@@ -919,7 +942,8 @@ internal class Expressions(private val words: WordIndex) {
             "mois", "an", "ans", "année", "années", "siècle", "siècles", "temps", "longtemps", "moment", "éternité", "bail", "décennie", "décennies", "quinzaine",
         )
         /** What people say to wish someone something: after « une », most often the thing itself. */
-        private val GREETINGS = setOf("bonne journée", "bonne nuit", "bon voyage !", "bonne chance !", "bon courage !", "bon appétit !")
+        private val GREETINGS = setOf("bonne journée", "bonne soirée", "bonne nuit", "bon week-end", "bonne fin de semaine", "bon voyage !", "bonne chance !", "bon courage !", "bon appétit !")
+        private val PASS_IT = setOf("passe", "passez")
         /** How far back « souhaiter » can stand: « je vous souhaite à tous une bonne journée ». */
         private const val WISH_REACH = 4
         private val AFTER_SURE = setOf("de", "d", "du", "des", "que", "qu")
@@ -977,6 +1001,7 @@ internal class Expressions(private val words: WordIndex) {
         )
         /** Constructions [constructionFits] knows a lookalike of. */
         private val OWN_CHECK = setOf(
+            "je ne sais pas", "ne quittez pas", "c'est beau", "être dans le champ", "comme tu veux / comme vous voulez",
             "et si + imparfait", "que de + nom", "que ne + verbe", "des plus + adjectif", "n'était / n'eût été + nom", "c'est à qui + futur",
             "pour avoir / être + participe passé", "il reste + nom", "il faut + infinitif / nom", "il y a", "il y avait",
             "faute de + nom / infinitif", "en être à + infinitif / nom", "le temps de + infinitif / que + subjonctif",
@@ -1037,6 +1062,11 @@ internal class Expressions(private val words: WordIndex) {
         private val WITH_A = setOf("être", "avoir", "venir", "tenir")
         private val WITH_DE = setOf("servir")
         private val SUBJECTS = setOf("je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles")
+        /** Orders of one word that have a card of their own, by its ID. */
+        private val SAID_ALONE = mapOf("tiens" to "tiens-tenez", "tenez" to "tiens-tenez", "vas-y" to "vas-y", "allez-y" to "vas-y")
+        private val BEFORE_SAID_ALONE = setOf("ah", "oh", "eh", "hé", "ben", "bien", "bon", "mais", "et", "allez", "allons", "non", "oui")
+        private val PEOPLE = setOf("je", "tu", "t", "on", "nous", "vous")
+        private val REFUSALS = setOf("non", "ok", "bon", "correct")
         private val OBJECTS = setOf("le", "la", "l", "les", "me", "m", "te", "t", "se", "s", "nous", "vous")
         /** The subjects a reflexive pronoun goes with. « se » says it by itself. */
         private val SAME_PERSON = mapOf(
@@ -1111,6 +1141,16 @@ internal class Expressions(private val words: WordIndex) {
             "venir à + infinitif" to setOf("dîner", "déjeuner", "souper"),
             // « À la limite, je peux venir », but « à la limite de la ville ».
             "à la limite" to setOf("de", "d", "du", "des"),
+            // « Voler au secours de la reine » is to go to her aid.
+            "au secours !" to setOf("de", "d", "du", "des"),
+            // « Ça me va droit au cœur » touches me.
+            "ça me va" to setOf("droit"),
+            // « Ça ne fait rien d'autre que du bruit », « ça ne fait rien contre la douleur »: it does nothing.
+            "ça ne fait rien" to setOf("de", "d", "contre"),
+            // « On peut bien se passer de lui » does without, and « il va bien se passer quelque chose » says it will happen.
+            "bien se passer" to setOf("de", "d", "du", "des", "quelque"),
+            // « Se faire mal voir », « se faire mal comprendre » are « se faire » + infinitive.
+            "se faire mal" to setOf("voir", "juger", "recevoir", "comprendre"),
             // « Il se fait à manger » cooks for himself.
             "se faire à" to setOf("manger", "dîner", "déjeuner", "souper"),
         )

@@ -38,6 +38,7 @@ a-tout-a-l-heure	à tout à l'heure	greetings, time phrases
 a-vue-d-oeil	à vue d'œil	body idioms, adverb phrases
 accrocher-ses-patins	accrocher ses patins	clothes idioms, work and money
 ah-bon	ah bon ?	reactions
+allo	allô	greetings, talking and lies
 anguille-sous-roche	il y a anguille sous roche	animal idioms, weather and colour idioms, talking and lies
 appeler-un-chat-un-chat	appeler un chat un chat	animal idioms, talking and lies
 apres-coup	après coup	coup de, time phrases
@@ -57,9 +58,13 @@ au-pied-leve	au pied levé	body idioms, time phrases, adverb phrases
 au-pire	au pire	adverb phrases
 au-plus-haut-point	au plus haut point	adverb phrases, formal phrases
 au-revoir	au revoir	greetings
+au-secours	au secours !	reactions
+aucune-idee	aucune idée	reactions
 autres-chats-a-fouetter	avoir d'autres chats à fouetter	animal idioms
 aux-depens-de	aux dépens de	adverb phrases
 avaler-des-couleuvres	avaler des couleuvres	animal idioms, talking and lies
+avec-plaisir	avec plaisir	greetings, reactions
+avoir-chaud	avoir chaud / avoir froid	health and sleep
 avoir-de-la-chance	avoir de la chance	everyday idioms
 avoir-droit-a	avoir droit à	news and society
 avoir-du-front	avoir du front tout le tour de la tête	body idioms, looks and character
@@ -80,6 +85,7 @@ avoir-le-motton	avoir le motton	feelings
 avoir-le-temps	avoir le temps (de)	time phrases
 avoir-le-trac	avoir le trac	feelings
 avoir-les-dents-longues	avoir les dents longues	body idioms, looks and character, work and money
+avoir-les-moyens	avoir les moyens (de + infinitif)	work and money
 avoir-lieu	avoir lieu	time phrases
 avoir-mal-aux-cheveux	avoir mal aux cheveux	body idioms, food idioms, health and sleep
 avoir-plus-d-une-corde-a-son-arc	avoir plus d'une corde à son arc	object idioms
@@ -90,7 +96,7 @@ avoir-son-voyage	avoir son voyage	feelings
 avoir-tort	avoir tort	reactions
 avoir-un-coeur-de-pierre	avoir un cœur de pierre	body idioms, weather and colour idioms, looks and character
 avoir-un-poil-dans-la-main	avoir un poil dans la main	body idioms, looks and character, work and money
-avoir-un-trou-de-memoire	avoir un trou de mémoire	body idioms, health and sleep
+avoir-un-trou-de-memoire	avoir un trou de mémoire	health and sleep
 avoir-voix-au-chapitre	avoir voix au chapitre	news and society, formal phrases
 baisser-les-bras	baisser les bras	body idioms, effort and trouble
 battre-en-breche	battre en brèche	formal phrases
@@ -98,6 +104,7 @@ battre-le-fer-pendant-qu-il-est-chaud	il faut battre le fer pendant qu'il est ch
 bavard-comme-une-pie	bavard comme une pie	animal idioms, looks and character, talking and lies
 beurre-dans-les-epinards	mettre du beurre dans les épinards	food idioms, work and money
 beurre-et-argent-du-beurre	vouloir le beurre et l'argent du beurre	food idioms
+bien-se-passer	bien se passer	effort and trouble
 bien-sur	bien sûr	reactions, adverb phrases
 bienvenue-chez-nous	bienvenue (chez nous) !	greetings
 bienvenue-qc	bienvenue	greetings
@@ -105,14 +112,19 @@ boire-un-coup	boire un coup	food idioms, coup de
 bon-appetit	bon appétit !	food idioms, greetings
 bon-courage	bon courage !	greetings, reactions
 bon-gre-mal-gre	bon gré mal gré	adverb phrases, formal phrases
+bon-retablissement	bon rétablissement !	greetings, health and sleep
 bon-voyage	bon voyage !	greetings
+bon-week-end	bon week-end	greetings, time phrases
 bonjour	bonjour	greetings
 bonne-chance	bonne chance !	greetings, reactions
 bonne-fete	bonne fête !	greetings
+bonne-fin-de-semaine	bonne fin de semaine	greetings, time phrases
 bonne-journee	bonne journée	greetings
 bonne-nuit	bonne nuit	greetings
+bonne-soiree	bonne soirée	greetings
 bonsoir	bonsoir	greetings
 broyer-du-noir	broyer du noir	weather and colour idioms, feelings
+c-est-beau	c'est beau	reactions
 c-est-correct	c'est correct	reactions
 c-est-de-valeur	c'est de valeur	reactions
 c-est-dommage	c'est dommage	reactions
@@ -128,15 +140,20 @@ ca-a-pas-d-allure	ça a pas d'allure	reactions
 ca-caille	ça caille	weather and colour idioms
 ca-depend	ça dépend	reactions
 ca-fait-longtemps	ça fait longtemps	greetings, time phrases
+ca-fait-mal	ça fait mal	health and sleep
 ca-m-est-egal	ça m'est égal	reactions, feelings
 ca-marche	ça marche	reactions
 ca-me-dit-quelque-chose	ça me dit quelque chose	reactions
 ca-me-fait-une-belle-jambe	ça me fait une belle jambe	body idioms, reactions
 ca-me-gonfle	ça m'énerve	feelings
 ca-me-touche	ça me touche beaucoup	reactions, feelings
+ca-me-va	ça me va	reactions
+ca-ne-fait-rien	ça ne fait rien	greetings, reactions
 ca-ne-mange-pas-de-pain	ça ne mange pas de pain	food idioms, reactions
+ca-se-discute	ça se discute	reactions
 ca-suffit	ça suffit !	reactions
 ca-te-dit	ça te dit ?	reactions
+ca-tombe-bien	ça tombe bien	reactions, time phrases
 ca-va-bien	ça va bien, merci	greetings
 ca-va-bien-aller	ça va bien aller	reactions
 ca-y-est	ça y est	reactions
@@ -144,6 +161,7 @@ casser-du-sucre	casser du sucre sur le dos (de qqn)	body idioms, food idioms, lo
 casser-les-oreilles	casser les oreilles (à qqn)	body idioms
 casser-les-pieds	casser les pieds à qqn	body idioms, love and quarrels
 ce-n-est-pas-demain-la-veille	ce n'est pas demain la veille	reactions, time phrases
+ce-sera-pour-une-autre-fois	ce sera pour une autre fois	greetings, time phrases
 chair-de-poule	avoir la chair de poule	animal idioms, body idioms, feelings
 changer-d-avis	changer d'avis	daily life
 chanter-la-pomme	chanter la pomme (à qqn)	food idioms, love and quarrels, talking and lies
@@ -160,6 +178,7 @@ chiens-de-faience	se regarder en chiens de faïence	animal idioms, object idioms
 coeur-d-artichaut	avoir un cœur d'artichaut	body idioms, food idioms, love and quarrels, looks and character
 cogner-des-clous	cogner des clous	object idioms, health and sleep
 combien-ca-coute	combien ça coûte ?	work and money, daily life
+comme-tu-veux	comme tu veux / comme vous voulez	reactions
 comment-ca-va	comment ça va ?	greetings
 comment-dire	comment dire…	reactions, talking and lies
 comment-dit-on	comment dit-on… en français ?	greetings, talking and lies
@@ -221,6 +240,7 @@ de-fil-en-aiguille	de fil en aiguille	object idioms, time phrases, adverb phrase
 de-guerre-lasse	de guerre lasse	adverb phrases, formal phrases
 de-l-eau-dans-le-gaz	il y a de l'eau dans le gaz	weather and colour idioms, love and quarrels, effort and trouble
 de-la-broue-dans-le-toupet	avoir de la broue dans le toupet	body idioms, work and money
+de-la-part-de-qui	c'est de la part de qui ?	talking and lies
 de-nouveau	de nouveau	time phrases
 de-rien	de rien	greetings
 de-suite	de suite	time phrases
@@ -280,6 +300,7 @@ etre-aux-oiseaux	être aux oiseaux	animal idioms, feelings
 etre-bien-dans-sa-peau	être bien dans sa peau	body idioms, feelings
 etre-blanc-comme-neige	être blanc comme neige	weather and colour idioms
 etre-dans-la-lune	être dans la lune	weather and colour idioms, looks and character
+etre-dans-le-champ	être dans le champ	talking and lies, effort and trouble
 etre-dans-le-coup	être dans le coup	coup de
 etre-dans-le-rouge	être dans le rouge	weather and colour idioms, work and money
 etre-dans-les-choux	être dans les choux	food idioms, effort and trouble
@@ -297,11 +318,13 @@ etre-tanne	être tanné (de qqch)	feelings
 etre-tente-de	être tenté de	everyday idioms
 etre-vite-sur-ses-patins	être vite sur ses patins	clothes idioms, looks and character
 excusez-moi	excusez-moi	greetings
+excusez-moi-de-vous-deranger	excusez-moi de vous déranger / excuse-moi de te déranger	greetings
 faim-de-loup	avoir une faim de loup	animal idioms, food idioms
 faire-amende-honorable	faire amende honorable	love and quarrels, formal phrases
 faire-attention	faire attention (à)	everyday idioms
 faire-chou-blanc	faire chou blanc	food idioms, weather and colour idioms, effort and trouble
 faire-confiance	faire confiance (à qqn)	feelings, love and quarrels
+faire-connaissance	faire connaissance (avec qqn)	love and quarrels, daily life
 faire-de-son-mieux	faire de son mieux	effort and trouble
 faire-des-pieds-et-des-mains	faire des pieds et des mains (pour + infinitif)	body idioms, effort and trouble
 faire-du-pouce	faire du pouce	body idioms, daily life
@@ -323,6 +346,7 @@ faire-table-rase	faire table rase (de qqch)	object idioms, formal phrases
 faire-un-bide	faire un bide	news and society
 faire-un-somme	faire un somme	health and sleep
 faire-une-promenade	faire une promenade	daily life
+fais-comme-chez-toi	fais comme chez toi / faites comme chez vous	greetings
 fauche-comme-les-bles	fauché comme les blés	weather and colour idioms, work and money
 felicitations	félicitations !	greetings, reactions
 fermer-la-porte-a-cle	fermer la porte à clé	object idioms, daily life
@@ -358,15 +382,19 @@ il-y-a-belle-lurette	il y a belle lurette	time phrases
 j-ai-faim	avoir faim / avoir soif	food idioms
 jamais-deux-sans-trois	jamais deux sans trois	number idioms, proverbs
 jambes-a-son-cou	prendre ses jambes à son cou	body idioms
+je-crois-que-oui	je crois que oui / je crois que non	reactions
 je-m-appelle	je m'appelle…	greetings
 je-n-en-reviens-pas	je n'en reviens pas	reactions, feelings
+je-n-en-suis-pas-si-sur	je n'en suis pas si sûr(e)	reactions
 je-ne-comprends-pas	je ne comprends pas	greetings, talking and lies
+je-ne-sais-pas	je ne sais pas	reactions
 je-ne-suis-pas-de-cet-avis	je ne suis pas de cet avis	reactions, formal phrases
 je-suis-d-accord	je suis d'accord (avec toi)	reactions
 je-suis-desole	je suis désolé(e)	greetings
 je-suis-desole-pour-toi	je suis désolé(e) pour toi	greetings, reactions
+je-vois-ce-que-tu-veux-dire	je vois ce que tu veux dire / je vois ce que vous voulez dire	reactions
 je-voudrais	je voudrais…	greetings, daily life
-je-vous-en-prie	je vous en prie / je t'en prie	greetings, formal phrases
+je-vous-en-prie	je vous en prie / je t'en prie	greetings
 je-vous-tiendrai-au-courant	je vous tiendrai au courant	talking and lies, work and money
 jeter-l-eponge	jeter l'éponge	object idioms, effort and trouble
 jeter-son-devolu-sur	jeter son dévolu sur (qqn / qqch)	love and quarrels, formal phrases
@@ -395,6 +423,7 @@ la-tete-sur-les-epaules	avoir la tête sur les épaules	body idioms, looks and c
 lache-pas	lâche pas !	reactions, effort and trouble
 lacher-son-fou	lâcher son fou	feelings
 laisser-tomber	laisser tomber	reactions, effort and trouble
+laisser-tranquille	laisser (qqn) tranquille	love and quarrels
 larmes-de-crocodile	verser des larmes de crocodile	animal idioms, feelings, talking and lies
 le-cas-echeant	le cas échéant	adverb phrases, formal phrases
 le-diable-par-la-queue	tirer le diable par la queue	work and money
@@ -439,6 +468,7 @@ mettre-son-grain-de-sel	mettre son grain de sel	food idioms, talking and lies
 mieux-vaut-prevenir	mieux vaut prévenir que guérir	health and sleep, proverbs
 mieux-vaut-tard-que-jamais	mieux vaut tard que jamais	time phrases, proverbs
 mine-de-rien	mine de rien	adverb phrases
+moi-aussi	moi aussi / moi non plus	reactions
 moins-le-quart	moins le quart	time phrases
 mon-oeil	mon œil !	body idioms, reactions
 mon-petit-doigt	mon petit doigt m'a dit	body idioms, talking and lies
@@ -454,6 +484,7 @@ ne-pas-fermer-l-oeil	ne pas fermer l'œil (de la nuit)	body idioms, health and s
 ne-pas-macher-ses-mots	ne pas mâcher ses mots	body idioms, talking and lies
 ne-pas-se-faire-prier	ne pas se faire prier	everyday idioms
 ne-pour-un-petit-pain	être né pour un petit pain	food idioms, work and money
+ne-quittez-pas	ne quittez pas	talking and lies
 ne-serait-ce-que	ne serait-ce que	adverb phrases, formal phrases
 ne-t-en-fais-pas	ne t'en fais pas	reactions
 ne-tient-pas-debout	ne pas tenir debout	reactions
@@ -465,6 +496,7 @@ noyer-le-poisson	noyer le poisson	animal idioms, talking and lies
 nuit-blanche	passer une nuit blanche	weather and colour idioms, health and sleep
 nuit-et-jour	nuit et jour	time phrases
 occupe-toi-de-tes-oignons	occupe-toi de tes oignons	food idioms, reactions
+oh-la-la	oh là là !	reactions
 omelette-sans-casser-des-oeufs	on ne fait pas d'omelette sans casser des œufs	food idioms, proverbs
 on-y-va	on y va !	reactions
 ou-est	où est… ? / où sont… ?	daily life
@@ -487,10 +519,12 @@ pas-de-nouvelles-bonnes-nouvelles	pas de nouvelles, bonnes nouvelles	proverbs
 pas-de-probleme	pas de problème	reactions
 pas-du-tout	pas du tout	reactions, adverb phrases
 pas-forcement	pas forcément	reactions, adverb phrases
+pas-grand-chose	pas grand-chose	reactions
 pas-la-mer-a-boire	ce n'est pas la mer à boire	weather and colour idioms, reactions, effort and trouble
 pas-pire	pas pire	reactions
 pas-un-chat	il n'y a pas un chat	animal idioms
 passer-l-eponge	passer l'éponge	object idioms, love and quarrels
+passer-le-bonjour	passer le bonjour (à qqn)	greetings
 peau-de-l-ours	vendre la peau de l'ours (avant de l'avoir tué)	animal idioms, body idioms
 peigner-la-girafe	peigner la girafe	animal idioms, work and money
 perdre-la-tete	perdre la tête	body idioms, feelings
@@ -517,6 +551,7 @@ pour-des-prunes	pour des prunes	food idioms, adverb phrases
 pour-l-amour-de	pour l'amour de	adverb phrases
 pour-une-bouchee-de-pain	pour une bouchée de pain	food idioms, adverb phrases, work and money
 pouvez-vous-repeter	pouvez-vous répéter, s'il vous plaît ?	greetings, talking and lies
+prendre-au-serieux	prendre (qqn / qqch) au sérieux	everyday idioms
 prendre-du-recul	prendre du recul	everyday idioms
 prendre-la-mouche	prendre la mouche	animal idioms, feelings
 prendre-le-taureau	prendre le taureau par les cornes	animal idioms, effort and trouble
@@ -528,6 +563,7 @@ qc-etre-de-bonne-heure	être de bonne heure	time phrases
 qc-faire-l-epicerie	faire l'épicerie	daily life
 qc-parler-a-travers-son-chapeau	parler à travers son chapeau	clothes idioms, talking and lies
 qc-prendre-une-marche	prendre une marche	daily life
+qu-est-ce-que-ca-veut-dire	qu'est-ce que ça veut dire ?	greetings, talking and lies
 quand-le-chat-n-est-pas-la	quand le chat n'est pas là, les souris dansent	animal idioms, proverbs
 quand-les-poules-auront-des-dents	quand les poules auront des dents	animal idioms, body idioms, reactions, time phrases
 quand-on-parle-du-loup	quand on parle du loup (on en voit la queue)	animal idioms, proverbs
@@ -574,10 +610,12 @@ se-calmer-le-pompon	se calmer le pompon	clothes idioms, feelings
 se-casser-la-tete	se casser la tête	body idioms, effort and trouble
 se-coucher-avec-les-poules	se coucher avec les poules	animal idioms, health and sleep, time phrases
 se-creuser-la-tete	se creuser la tête	body idioms, effort and trouble
+se-faire-mal	se faire mal	health and sleep
 se-faire-passer-un-sapin	se faire passer un sapin	weather and colour idioms, talking and lies, work and money
 se-faire-rouler	se faire rouler	talking and lies, work and money
 se-lever-du-pied-gauche	se lever du pied gauche	body idioms, feelings, health and sleep
 se-mettre-au-vert	se mettre au vert	weather and colour idioms, daily life
+se-mettre-d-accord	se mettre d'accord (sur qqch)	talking and lies
 se-mettre-en-quatre	se mettre en quatre (pour qqn)	number idioms, effort and trouble
 se-mettre-le-doigt-dans-l-oeil	se mettre le doigt dans l'œil	body idioms
 se-prendre-la-tete	se prendre la tête	body idioms, feelings
@@ -587,6 +625,7 @@ se-serrer-les-coudes	se serrer les coudes	body idioms, love and quarrels
 se-tater	se tâter	everyday idioms
 se-tirer-une-buche	tire-toi une bûche	weather and colour idioms, greetings
 se-tourner-les-pouces	se tourner les pouces	body idioms, work and money
+se-tromper-de-numero	se tromper de numéro	talking and lies
 se-vendre-comme-des-petits-pains	se vendre comme des petits pains	food idioms, work and money
 sept-fois-sa-langue	tourner sept fois sa langue dans sa bouche	body idioms, number idioms, talking and lies
 si-je-ne-m-abuse	si je ne m'abuse	reactions, formal phrases
@@ -596,6 +635,7 @@ sur-le-bout-des-doigts	connaître (qqch) sur le bout des doigts	body idioms, wor
 sur-le-coup	sur le coup	coup de, time phrases
 sur-le-pouce	manger sur le pouce	body idioms, food idioms
 sur-le-qui-vive	être sur le qui-vive	feelings
+sur-place	sur place	food idioms, daily life
 sur-son-trente-et-un	être sur son trente-et-un	clothes idioms, number idioms, looks and character
 tant-bien-que-mal	tant bien que mal	effort and trouble, adverb phrases
 tant-mieux	tant mieux	reactions
@@ -615,6 +655,7 @@ tenter-le-coup	tenter le coup	coup de, effort and trouble
 tete-dans-les-nuages	avoir la tête dans les nuages	body idioms, weather and colour idioms, looks and character
 tete-nue	tête nue	body idioms, clothes idioms, looks and character, adverb phrases
 tetu-comme-une-mule	têtu comme une mule	animal idioms, looks and character
+tiens-tenez	tiens / tenez	reactions
 tire-a-quatre-epingles	tiré à quatre épingles	clothes idioms, object idioms, number idioms, looks and character
 tire-par-les-cheveux	tiré par les cheveux	body idioms
 tirer-a-boulets-rouges	tirer à boulets rouges (sur qqn)	weather and colour idioms, object idioms, love and quarrels
@@ -645,6 +686,7 @@ tout-a-l-heure	tout à l'heure	time phrases
 tout-d-un-coup	tout d'un coup	coup de, time phrases, adverb phrases
 tout-est-bien-qui-finit-bien	tout est bien qui finit bien	proverbs
 tout-le-temps	tout le temps	time phrases, adverb phrases
+toutes-mes-condoleances	toutes mes condoléances	greetings
 tp-a-emporter	à emporter	food idioms
 tp-a-l-affiche	à l'affiche	news and society
 tp-a-plus	à plus / A+	greetings, time phrases
@@ -674,7 +716,7 @@ tp-d-acc	d'acc	reactions
 tp-decouvert	être à découvert	work and money
 tp-descendre-dans-la-rue	descendre dans la rue	news and society
 tp-en-ligne	en ligne	daily life
-tp-en-vigueur	en vigueur	news and society, formal phrases
+tp-en-vigueur	en vigueur	news and society
 tp-enregistrer-bagages	enregistrer ses bagages	daily life
 tp-etre-brule	être brûlé	feelings, health and sleep
 tp-etre-debordee	être débordé(e)	work and money
@@ -731,6 +773,7 @@ trente-six-du-mois	tous les trente-six du mois	number idioms, time phrases
 trois-pattes-a-un-canard	ça ne casse pas trois pattes à un canard	animal idioms, body idioms, number idioms, reactions
 trop-tard	trop tard	time phrases
 tu-ou-vous	tu / vous	greetings
+un-instant	un instant, s'il vous plaît	greetings, time phrases
 un-mal-de-chien	un mal de chien	animal idioms, effort and trouble, health and sleep
 un-max-de	un max de	adverb phrases
 un-travail-de-fourmi	un travail de fourmi	animal idioms, effort and trouble, work and money
@@ -742,6 +785,7 @@ une-langue-de-vipere	une langue de vipère	animal idioms, body idioms, love and 
 vaille-que-vaille	vaille que vaille	effort and trouble, adverb phrases, formal phrases
 valoir-la-peine	valoir la peine	reactions
 valoir-le-coup	valoir le coup	coup de, reactions
+vas-y	vas-y / allez-y	reactions
 vessies-pour-des-lanternes	prendre des vessies pour des lanternes	object idioms, talking and lies
 voir-la-vie-en-rose	voir la vie en rose	weather and colour idioms, feelings
 vouloir-c-est-pouvoir	vouloir, c'est pouvoir	effort and trouble, proverbs

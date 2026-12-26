@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "license": "CC BY-SA 4.0",
  "endings": [
   {
@@ -29,6 +29,12 @@
      "gender": "m",
      "en": "million",
      "fr": "mille fois mille"
+    },
+    {
+     "term": "billion",
+     "gender": "m",
+     "en": "trillion",
+     "fr": "mille milliards"
     },
     {
      "term": "pion",
@@ -274,6 +280,13 @@
      "en": "grace (before a meal)",
      "fr": "prière dite avant le repas",
      "level": "C2"
+    },
+    {
+     "term": "décolleté",
+     "gender": "m",
+     "en": "low neckline",
+     "fr": "encolure qui découvre la gorge",
+     "level": "C1"
     },
     {
      "term": "doigté",
@@ -2012,7 +2025,7 @@
     {
      "term": "paroi",
      "gender": "f",
-     "en": "wall (of a cave, tube or organ)",
+     "en": "wall (of a cave, tube, or organ)",
      "fr": "surface qui ferme un espace, comme un mur",
      "level": "C1"
     }

@@ -246,7 +246,7 @@ class WordMarkerTest {
             val found = marker.tappable(text).firstOrNull { text.substring(it.start, it.end).trimEnd('\'', '’').equals(word, ignoreCase = true) }
             return found?.word?.id
         }
-        assertEquals("lx-pas-adv", id("Je ne sais pas.", "pas"))
+        assertEquals("lx-pas-adv", id("Je ne mange pas.", "pas"))
         assertEquals("lx-pas-noun", id("Il a fait un pas en avant.", "pas"))
         assertEquals("lx-etre-verb", id("Je suis ici.", "suis"))
         assertEquals("lx-aller-verb", id("Je suis allé au marché.", "suis allé"))
@@ -648,8 +648,8 @@ class WordMarkerTest {
         val marker = bundledMarker()
         fun id(text: String, word: String): String? =
             marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(word, ignoreCase = true) }?.word?.id
-        assertEquals("week-end", id("Bon week-end !", "week-end"))
-        assertEquals("fin-de-semaine", id("Bonne fin de semaine !", "fin de semaine"))
+        assertEquals("week-end", id("Le week-end, je dors.", "week-end"))
+        assertEquals("fin-de-semaine", id("En fin de semaine, je dors.", "fin de semaine"))
         assertEquals("cellulaire", id("J'ai oublié mon cell à la maison.", "cell"))
         // The 1990 reform's spelling, with no hyphen.
         assertEquals("week-end", id("Bon weekend !", "weekend"))
@@ -1644,6 +1644,42 @@ class WordMarkerTest {
             phrases.filter { (phrase, card) -> phrase.trimEnd('\'') to card !in marks }.map { "$id: $it" }
         }
         assertTrue(missing.isEmpty(), "Not found as one phrase:\n${missing.joinToString("\n")}")
+    }
+
+    @Test
+    fun anEverydayPhraseOpensItsCardOnlyWhereItIsOne() {
+        val marker = bundledMarker()
+        fun opened(text: String) = marker.tappable(text).mapNotNull { it.word?.id }
+        val phrases = listOf(
+            Triple("je-ne-sais-pas", "Je ne sais pas comment faire.", "Je ne sais pas mentir."),
+            Triple("ne-quittez-pas", "Ne quittez pas, je vous la passe.", "Ne quittez pas la salle."),
+            Triple("ne-quittez-pas", "Ne quittez pas s'il vous plaît.", "Ne quittez pas s'il pleut."),
+            Triple("c-est-beau", "Non, c'est beau, j'ai fini.", "C'est beau, la neige, le soir !"),
+            Triple("c-est-beau", "OK, c'est beau.", "Oui, c'est beau, la mer."),
+            Triple("etre-dans-le-champ", "Tu es dans le champ.", "Les vaches sont dans le champ."),
+            Triple("etre-dans-le-champ", "Là, vous êtes vraiment dans le champ.", "Vous êtes dans le champ de la caméra."),
+            Triple("au-secours", "Au secours ! Il ne sait pas nager !", "Le chevalier vola au secours de la reine."),
+            Triple("comme-tu-veux", "Fais comme tu veux.", "Comme tu veux partir, partons."),
+            Triple("ca-me-va", "Samedi, ça me va.", "Ça me va droit au cœur."),
+            Triple("ca-ne-fait-rien", "Ça ne fait rien, j'en ai un autre.", "Ça ne fait rien contre la douleur."),
+            Triple("bien-se-passer", "Tout va bien se passer.", "On peut bien se passer de lui."),
+            Triple("se-faire-mal", "Il s'est fait mal au dos.", "Il s'est fait mal voir."),
+            Triple("bonne-soiree", "Passez une bonne soirée !", "J'ai passé une bonne soirée."),
+            Triple("bon-week-end", "Je te souhaite un bon week-end.", "Tu as eu un bon week-end ?"),
+            Triple("bonne-fin-de-semaine", "Bonne fin de semaine, à lundi !", "C'était une bonne fin de semaine."),
+            Triple("tiens-tenez", "Tiens, il neige !", "Tiens la porte, il neige !"),
+            Triple("tiens-tenez", "Ah, tenez ! Voilà vos clés.", "Vous tenez ? Je lâche."),
+            Triple("vas-y", "Allez, vas-y, raconte !", "Vas-y en train."),
+            Triple("vas-y", "— Je peux ? — Allez-y.", "Allez-y doucement."),
+            Triple("allo", "Allô ? C'est Marie.", "Ah ! C'est Marie."),
+        )
+        for ((card, meant, not) in phrases) {
+            assertTrue(card in opened(meant), "$meant doesn't open $card")
+            assertTrue(card !in opened(not), "$not opens $card")
+        }
+        // Looked up on its own, a word is the verb.
+        assertEquals(listOf("lx-tenir-verb"), opened("tiens"))
+        assertEquals("lx-tenir-verb", marker.singleWords("Tiens, il neige !").first().word?.id)
     }
 
     @Test

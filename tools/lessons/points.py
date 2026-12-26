@@ -126,7 +126,7 @@ GROUPS = [
               lessons=["a1-imperative"], also=["b1-pronoun-order", "c1-official-language"], tenses=["Imperatif"],
               texts=[("loup-cigogne-simple", "Aidez-moi, s'il vous plaît !"),
                      ("chaperon-rouge-simple", "Va la voir et apporte-lui une galette"),
-                     ("laboureur-enfants-simple", "Creusez partout, ne laissez aucune place sans la travailler.")]),
+                     ("laboureur-enfants-simple", "Creusez partout, n'oubliez aucun endroit.")]),
         point("conditionnel", "conditionnel",
               hint="would, could, should",
               search=["conditionnel présent", "conditional", "conditionel", "polite requests", "politeness", "politesse", "je voudrais", "tu devrais"],

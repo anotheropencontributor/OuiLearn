@@ -282,6 +282,7 @@ class WordMarker(
         private val SPLIT_NEGATIONS = setOf(
             GrammarWords.PREFIX + "ne... que",
             GrammarWords.PREFIX + "ne... plus",
+            "ne-plus",
             GrammarWords.PREFIX + "ne... guère",
             GrammarWords.PREFIX + "ne... point",
             GrammarWords.PREFIX + "ne... plus que",

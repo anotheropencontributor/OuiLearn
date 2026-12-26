@@ -19,6 +19,13 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - 72 nouns and phrases of several words now have a card, such as « pomme de terre », « salle à manger », and « permis de conduire ». Tap one in a text to open it, in the plural too.
 - Every expression and construction belongs to one or more families. Expressions go by what they mention or are about, such as animals, feelings, or work and money. Constructions go by what they do, such as comparing.
 - The words were checked again at every level. Meanings that were unclear, incomplete, or in an unhelpful order are corrected. Synonyms and opposites that didn't fit are gone, so an answer that is only loosely related no longer counts as right.
+- More than 3,000 words that had no synonyms now show some, and nearly 2,500 that had no opposites do too. A synonym you type counts as another way to say it.
+- 159 new constructions and linking phrases, from beginner to advanced (CEFR levels A1–C2), such as « il reste », « avoir l'impression de », « tu ferais mieux de », « il est question de », « en être à », and « à en croire ».
+- 46 more everyday phrases have a card, such as « ça me va », « vas-y », « ne quittez pas », and « bon rétablissement ! ». Browse has three new situations: **On the phone**, **Being ill or hurt**, and **Inviting, accepting, and declining**.
+- 72 everyday nouns and phrases of several words have a card, such as « pomme de terre », « salle à manger », « permis de conduire », and « point de vue ». Tap one in a text to open it, in the plural too.
+- More than 50 constructions that had little on their card now have a second example, synonyms, or a note on what follows them and what they are easily confused with.
+- Meanings that were unclear, incomplete, or in an unhelpful order are corrected at every level.
+- Synonyms and opposites that didn't fit are gone, so a typed answer that is only loosely related no longer counts as right.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
 - Nearly 60 more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, they no longer come up as new cards. Those you've started stay in your reviews, and **Exclude it again** on a card's page stops them.
 

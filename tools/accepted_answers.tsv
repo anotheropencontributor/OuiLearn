@@ -13,10 +13,29 @@
 # card's own meanings already take when typed (BundledDeckTest fails on those). A sentence card takes
 # another translation of its whole sentence. Keep the rows sorted by id. Apply with
 # tools/apply_accepted_answers.py, and the sentence cards with tools/build_sentences.py.
+allo	hi
+aucune-idee	I have no idea
+avec-plaisir	gladly
+avec-plaisir	my pleasure
+avoir-les-moyens	to afford (something)
+bon-week-end	enjoy your weekend
+bonne-fin-de-semaine	enjoy your weekend
+bonne-soiree	enjoy your evening
+ca-fait-mal	that hurts
+ca-me-va	that's fine by me
+ca-me-va	that's fine with me
+ca-se-discute	that's arguable
+ca-te-derange-si	would you mind if…?
+ca-tombe-bien	good timing
+ca-tombe-bien	perfect timing
+ce-sera-pour-une-autre-fois	some other time
 cent-hundred	100
 cent-hundred	one hundred
 cinq	5
 cinquante	50
+comme-tu-veux	as you wish
+comme-tu-veux	whatever you like
+de-la-part-de-qui	who's speaking (please)?
 deux	2
 dix	10
 dix-huit	18
@@ -24,7 +43,11 @@ dix-neuf	19
 dix-sept	17
 douze	12
 faire-amende-honorable	to make amends
+fr-trop-bien	it's so good
+fr-trop-bien	so great
 huit	8
+je-vois-ce-que-tu-veux-dire	I know what you mean
+laisser-tranquille	to leave (someone) in peace
 ls-a1-directions-je-cherche-la-rue-victor-hugo	I'm looking for Victor Hugo Street.
 ls-b1-opinion-pour-moi-ce-n-est-pas	For me, it's not important.
 ls-b2-animal-idioms-apres-le-sport-j-ai-une	After sport, I'm starving.
@@ -2784,8 +2807,16 @@ lx-zozo-noun	prat
 mille-thousand	1000
 mille-thousand	1 000
 mille-thousand	one thousand
+moi-aussi	so do I
+moi-aussi	neither do I
+ne-plus	not any longer
+ne-plus	no more
+ne-quittez-pas	please hold
+ne-quittez-pas	hold on (please)
 neuf-nine	9
 onze	11
+pas-grand-chose	nothing much
+passer-le-bonjour	to say hi to someone (for somebody)
 point-de-vue	perspective
 point-de-vue	standpoint
 qc-laveuse	washer
@@ -2798,11 +2829,19 @@ quatre-vingt-dix	90
 quatre-vingts	80
 quinze	15
 s-averer	it turns out
+se-faire-mal	to get hurt
+se-faire-mal	to injure oneself
 seize	16
 sept	7
 six	6
 soixante	60
 soixante-dix	70
+sur-place	for here
+sur-place	on site
+sur-place	on the scene
+tiens-tenez	here you go
+tiens-tenez	oh look
+toutes-mes-condoleances	I'm sorry for your loss
 tp-agence-de-voyages	travel agent
 tp-aller-simple	single
 tp-aller-simple	one-way
@@ -2867,10 +2906,14 @@ tp-point-commun	something in common
 tp-sac-a-dos	knapsack
 tp-transport-en-commun	public transportation
 tp-transport-en-commun	mass transit
+tp-trop-bien	it's awesome
+tp-trop-bien	so good
 tp-venere	fed up
 treize	13
 trente	30
 trois	3
+un-instant	one moment (please)
 un-one	1
 valoir-le-coup	it's worth it
+vas-y	go for it
 vingt	20

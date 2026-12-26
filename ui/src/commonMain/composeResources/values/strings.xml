@@ -1216,6 +1216,8 @@
     <string name="settings_wide_layout_help">On a wide screen, show the tabs down the side and use the extra room: two columns on Today, and what you open beside its list. Pages keep a readable width.</string>
     <string name="settings_rail_side">Side for the tabs</string>
     <string name="settings_rail_side_help">When the wide layout puts the tabs down the side, they go on this side of the screen. Pick the side your hand reaches most easily.</string>
+    <string name="settings_follow_fold">Follow the fold when half open</string>
+    <string name="settings_follow_fold_help">When you stand the phone up half folded, or hold it like a book, cards, questions, and texts split at the fold: what you read goes on one half, and the buttons on the other. Off, pages look the same as on a flat screen.</string>
     <string name="overview_show">Show the overview</string>
     <string name="round_question_of">Question %1$d of %2$d</string>
     <string name="round_place">%1$d of %2$d</string>

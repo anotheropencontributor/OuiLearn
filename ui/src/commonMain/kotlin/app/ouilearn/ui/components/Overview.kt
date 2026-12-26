@@ -123,11 +123,16 @@ private val OVERVIEW_TOP = 8.dp
  * The [OverviewButton] in the page's top bar sets the panel aside: the frame closes to the text,
  * which comes to the middle, and the page asks [overviewShown] for what to keep at its end. That
  * lasts for the visit and is not kept, so the next page opens with its overview again.
+ *
+ * On a device held half open like a book, the overview has the page right of the fold on every wide
+ * layout, and the text the one on the left.
  */
 @Composable
 fun OverviewFrame(textWidth: Dp = ReadableWidth, overview: Boolean = true, paired: Boolean = false, page: @Composable (beside: Boolean) -> Unit) {
     var shown by rememberSaveable { mutableStateOf(true) }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    // Held like a book, the page has its text on the left of the fold and its overview on the right, whatever Wide layout says.
+    val fold = LocalFold.current?.takeIf { !it.across && overview }?.let { rememberFoldLine(it) }
+    BoxWithConstraints(Modifier.fillMaxSize().then(fold?.modifier ?: Modifier)) {
         // A note beside the page has the overview's room. The panel slides out as the note comes in, and back
         // as it goes, so all of it is worked out from the width the page has without one.
         val note = LocalNoteBeside.current
@@ -146,19 +151,24 @@ fun OverviewFrame(textWidth: Dp = ReadableWidth, overview: Boolean = true, paire
         val back = beside && (!shown || open.value == 1f)
         SideEffect { if (leaves) yields = true else if (back) yields = false }
         val switch = if (beside || leaves && !gone) remember(shown, leaves, panel, open) { OverviewSwitch(shown && !leaves, panel, open, leaves = leaves) { shown = !shown } } else null
+        val half = if (fold != null) with(LocalDensity.current) { maxWidth - fold.pixels.toDp() } else 0.dp
+        val book = if (fold != null) remember(half, fold.fold) { OverviewSwitch(true, half - fold.fold.margin - OVERVIEW_EDGE, ALWAYS_OPEN, fold = fold.fold) {} } else null
         // The text keeps its width while the panel or a note slides, so the columns do too.
         val columns = if (beside && paired && text >= PAIRED_FROM * scale) 2 else 1
-        CompositionLocalProvider(LocalOverviewSwitch provides switch, LocalPairedColumns provides columns) {
+        CompositionLocalProvider(LocalOverviewSwitch provides (book ?: switch), LocalPairedColumns provides if (book != null) 1 else columns) {
             val moving = leaves || yields && !back
             val column = when {
+                book != null -> Dp.Unspecified
                 switch == null -> ReadableWidth
                 moving -> lerp(ReadableWidth, text + switch.full, open.value)
                 else -> text + switch.room
             }
-            PageColumn(column, bar = if (switch == null || moving) column else text + switch.full) { page(beside) }
+            PageColumn(column, bar = if (book != null || switch == null || moving) column else text + switch.full) { page(beside || book != null) }
         }
     }
 }
+
+private val ALWAYS_OPEN = mutableFloatStateOf(1f)
 
 /** How many short things stand side by side in a [paired][OverviewFrame] page. */
 val LocalPairedColumns = compositionLocalOf { 1 }
@@ -187,7 +197,7 @@ fun CentredOverviewFrame(columnWidth: Dp, overview: Boolean = true, page: @Compo
         val wanted = columnWidth * scale
         // What the page keeps for its column with the narrowest panel, and the same room on the other side.
         val spared = maxWidth - (OVERVIEW_MIN_WIDTH + OVERVIEW_EDGE + OVERVIEW_GAP) * 2
-        val beside = overview && LocalWideLayout.current && spared >= maxOf(columnWidth, wanted * CROWDED)
+        val beside = overview && LocalFold.current == null && LocalWideLayout.current && spared >= maxOf(columnWidth, wanted * CROWDED)
         val column = if (beside) minOf(wanted, spared) else wanted
         val margin = (maxWidth - column) / 2
         val panel = (margin - OVERVIEW_EDGE - OVERVIEW_GAP).coerceAtMost(OVERVIEW_WIDTH * scale)
@@ -206,9 +216,15 @@ fun CentredOverviewFrame(columnWidth: Dp, overview: Boolean = true, page: @Compo
  */
 val LocalCentredColumn = compositionLocalOf { Dp.Unspecified }
 
-/** The whole room under a top bar, for what keeps to the middle of it at the width of the page's [CentredOverviewFrame] column. */
+/**
+ * The whole room under a top bar, for what keeps to the middle of it at the width of the page's
+ * [CentredOverviewFrame] column. A page of two [halves] takes all of it while it splits at the [LocalFold].
+ */
 @Composable
-fun Modifier.centredPage(): Modifier = fillMaxSize().wrapContentWidth().widthIn(max = LocalCentredColumn.current).fillMaxWidth().pageColumnPlace()
+fun Modifier.centredPage(halves: Boolean = false): Modifier {
+    val width = if (halves && LocalFold.current != null) Dp.Unspecified else LocalCentredColumn.current
+    return fillMaxSize().wrapContentWidth().widthIn(max = width).fillMaxWidth().pageColumnPlace()
+}
 
 /**
  * True where the page's [CentredOverviewFrame] has room for its corner panel. The panel then says
@@ -220,7 +236,8 @@ fun cornerOverview(): Boolean = LocalOverviewSwitch.current?.corner == true
 /**
  * What a page in a [CentredOverviewFrame] has under its top bar: [content] in a column in the
  * middle of the page and, where the frame has room for it, [overview] in the corner. [padding] is
- * the Scaffold's, and [modifier] is the column's own.
+ * the Scaffold's, and [modifier] is the column's own. What has an [overview] is a round of questions,
+ * and those split at a fold.
  */
 @Composable
 fun CentredColumn(
@@ -231,7 +248,7 @@ fun CentredColumn(
 ) {
     // The Scaffold's padding already clears the navigation bar, which a page's keyboard padding then leaves alone.
     OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding)) {
-        Column(Modifier.centredPage().then(modifier), content = content)
+        Column(Modifier.centredPage(halves = overview != null).then(modifier), content = content)
         // One child, so the panel's own spacing doesn't come between its parts.
         if (overview != null) Overview(cornerOverview()) { Column(content = overview) }
     }
@@ -286,10 +303,15 @@ class OverviewSwitch(
     val corner: Boolean = false,
     /** The panel is on its way out for a note beside the page, which has already taken its place. */
     val leaves: Boolean = false,
+    /** The panel has the half of the page right of this fold, and stays there. */
+    val fold: Fold? = null,
     val toggle: () -> Unit,
 ) {
+    /** The panel's distance from the text. */
+    internal val gap: Dp get() = fold?.margin ?: OVERVIEW_GAP
+
     /** The whole room the panel takes beside the text when it is open, its margins included. */
-    val full: Dp get() = width + OVERVIEW_EDGE + OVERVIEW_GAP
+    val full: Dp get() = width + OVERVIEW_EDGE + gap
 
     /** The room it takes right now. */
     val room: Dp get() = full * open.value
@@ -320,8 +342,8 @@ fun overviewShown(beside: Boolean): Boolean = beside && LocalOverviewSwitch.curr
 @Composable
 fun OverviewButton(leading: Boolean = false) {
     val switch = LocalOverviewSwitch.current ?: return
-    // A panel in the page's corner is small and has no button in the bar.
-    if (switch.corner || switch.leaves) return
+    // A panel in the page's corner is small and has no button in the bar. Without the one at the fold, its half would be empty.
+    if (switch.corner || switch.leaves || switch.fold != null) return
     val overPanel = overviewAtStart() && LocalNativeBar.current == null
     if (leading != overPanel) return
     val label = stringResource(Res.string.overview_show)
@@ -355,7 +377,7 @@ private fun overviewAtStart(): Boolean {
 fun Modifier.overviewRoom(beside: Boolean): Modifier {
     val switch = LocalOverviewSwitch.current ?: return this
     if (!beside && !switch.leaves) return this
-    val atStart = overviewAtStart()
+    val atStart = switch.fold == null && overviewAtStart()
     return layout { measurable, constraints ->
         val room = switch.room.roundToPx()
         val text = measurable.measure(constraints.offset(horizontal = -room))
@@ -399,14 +421,37 @@ fun Overview(
     foot: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    OverviewPanel(beside, modifier, readFirst, level) {
+        val scroll = rememberScrollState()
+        Column {
+            ScrollCueBox(scroll, MaterialTheme.colorScheme.surfaceContainerLow, Modifier.weight(1f, fill = false), showArrow = false) {
+                Column(
+                    Modifier.fillMaxWidth().verticalScroll(scroll).padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xl),
+                    content = content,
+                )
+            }
+            foot?.let { Box(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) { it() } }
+        }
+    }
+}
+
+/** The panel of an [Overview] alone, for something else that takes its place for a while and lays itself out. */
+@Composable
+internal fun OverviewPanel(
+    beside: Boolean,
+    modifier: Modifier = Modifier,
+    readFirst: Boolean = true,
+    level: () -> Float? = { null },
+    content: @Composable () -> Unit,
+) {
     val switch = LocalOverviewSwitch.current
     if (switch == null || !beside && !switch.leaves) return
     // Set aside, it stays until it has slid out of the page.
     if (switch.away) return
     if (switch.corner) HoldsPageCorner()
     // A panel in the corner is at the page's end whichever side the tabs are on, with the page's margin to the edge.
-    val atStart = !switch.corner && overviewAtStart()
-    val scroll = rememberScrollState()
+    val atStart = !switch.corner && switch.fold == null && overviewAtStart()
     val ground = MaterialTheme.colorScheme.surfaceContainerLow
     val place = when {
         switch.corner -> Alignment.BottomEnd
@@ -421,8 +466,8 @@ fun Overview(
             border = panelOutline(),
             modifier = Modifier
                 .padding(
-                    start = if (atStart) OVERVIEW_EDGE else OVERVIEW_GAP,
-                    end = if (atStart) OVERVIEW_GAP else OVERVIEW_EDGE,
+                    start = if (atStart) OVERVIEW_EDGE else switch.gap,
+                    end = if (atStart) switch.gap else OVERVIEW_EDGE,
                     top = OVERVIEW_TOP,
                     bottom = OVERVIEW_EDGE,
                 )
@@ -446,18 +491,8 @@ fun Overview(
                     isTraversalGroup = true
                     traversalIndex = if (readFirst) -1f else 1f
                 },
-        ) {
-            Column {
-                ScrollCueBox(scroll, ground, Modifier.weight(1f, fill = false), showArrow = false) {
-                    Column(
-                        Modifier.fillMaxWidth().verticalScroll(scroll).padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.xl),
-                        content = content,
-                    )
-                }
-                foot?.let { Box(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) { it() } }
-            }
-        }
+            content = content,
+        )
     }
 }
 

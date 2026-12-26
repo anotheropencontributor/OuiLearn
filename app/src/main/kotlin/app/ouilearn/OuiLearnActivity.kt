@@ -55,7 +55,9 @@ import app.ouilearn.ui.Launch
 import app.ouilearn.ui.applyDefault
 import app.ouilearn.ui.components.DamagedPage
 import app.ouilearn.ui.components.DeviceFullPage
+import app.ouilearn.ui.components.Hinge
 import app.ouilearn.ui.components.InterfaceLanguage
+import app.ouilearn.ui.components.LocalHinge
 import app.ouilearn.ui.OuiLearnNavHost
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.followPhone
@@ -114,7 +116,9 @@ class OuiLearnActivity : ComponentActivity() {
         setContent {
             val opened by app.opened.collectAsStateWithLifecycle()
             val container = opened
-            if (container != null) Pages(container) else NotOpen()
+            val bends = remember { hinge(this@OuiLearnActivity) }
+            val hinge by bends.collectAsStateWithLifecycle(Hinge())
+            if (container != null) CompositionLocalProvider(LocalHinge provides hinge) { Pages(container) } else NotOpen()
         }
     }
 

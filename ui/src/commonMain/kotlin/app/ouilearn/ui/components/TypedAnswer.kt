@@ -11,6 +11,9 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.text.KeyboardActions
@@ -20,11 +23,16 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -42,11 +50,12 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The answer to the question named by [key], typed in. While the question is [open] it has the
- * accent bar, unless the answer is in [english], and Check under it. Once checked it keeps what was
- * typed and lets go of the keyboard and the focus, so Space or Enter reach Next.
+ * accent bar, unless the answer is in [english], and Check and Show answer under it. Once checked it
+ * keeps what was typed and lets go of the keyboard and the focus, so Space or Enter reach Next. Not
+ * knowing is an answer too: [onShow] counts the question as missed and shows what was asked.
  */
 @Composable
-fun TypedAnswer(key: Any, label: String, open: Boolean, sentence: Boolean = false, english: Boolean = false, onCheck: (String) -> Unit) {
+fun TypedAnswer(key: Any, label: String, open: Boolean, onShow: () -> Unit, sentence: Boolean = false, english: Boolean = false, onCheck: (String) -> Unit) {
     var field by rememberSaveable(key, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
     val keyboard = LocalSoftwareKeyboardController.current
     val focus = LocalFocusManager.current
@@ -76,23 +85,56 @@ fun TypedAnswer(key: Any, label: String, open: Boolean, sentence: Boolean = fals
             modifier = Modifier.fillMaxWidth().then(inView.field()).answerField(key, open).keepsScrollArrowOff(),
         )
     }
-    if (open) {
-        if (!english) FrenchAccentBar(onInsert = { field = insertAccent(field, it) }, wrap = pointsWithMouse())
-        Button(
-            onClick = ::check,
-            shapes = pressShapes(),
-            enabled = field.text.isNotBlank(),
-            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).then(inView.end()).keepsScrollArrowOff(),
-        ) {
+    val oneRow = LocalFold.current?.across == true
+    val accents: (@Composable () -> Unit)? = if (english) null else {
+        { FrenchAccentBar(onInsert = { field = insertAccent(field, it) }, wrap = pointsWithMouse() && !oneRow) }
+    }
+    val check = @Composable { modifier: Modifier ->
+        Button(onClick = ::check, shapes = pressShapes(), enabled = field.text.isNotBlank(), modifier = modifier) {
             Text(stringResource(Res.string.study_check))
+        }
+    }
+    val show = @Composable { modifier: Modifier ->
+        TextButton(onClick = onShow, modifier = modifier) { Text(stringResource(Res.string.conj_show_answer)) }
+    }
+    val underFold = LocalKeysUnderFold.current
+    if (underFold != null) {
+        SideEffect { underFold.keys = if (open) { { KeysAndButtons(accents, { show(Modifier) }, { check(Modifier) }) } } else null }
+        DisposableEffect(underFold) { onDispose { underFold.keys = null } }
+    } else if (open) {
+        if (oneRow) {
+            KeysAndButtons(accents, { show(Modifier) }, { check(Modifier) }, inView.end(), oneRow = true)
+        } else {
+            accents?.invoke()
+            check(Modifier.fillMaxWidth().heightIn(min = 52.dp).then(inView.end()).keepsScrollArrowOff())
+            show(Modifier.fillMaxWidth().heightIn(min = 48.dp).keepsScrollArrowOff())
         }
     }
 }
 
-/** Under a [TypedAnswer]: not knowing is an answer too. It counts as missed and shows what was asked. */
+/** The [accents] for an answer being typed, and the buttons that end it, all in [one row][oneRow] where there is width for that and little height. */
 @Composable
-fun ShowAnswer(onShow: () -> Unit) {
-    TextButton(onClick = onShow, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).keepsScrollArrowOff()) {
-        Text(stringResource(Res.string.conj_show_answer))
+internal fun KeysAndButtons(accents: (@Composable () -> Unit)?, show: @Composable () -> Unit, check: @Composable () -> Unit, modifier: Modifier = Modifier, oneRow: Boolean = false) {
+    val place = modifier.fillMaxWidth().keepsScrollArrowOff()
+    if (oneRow) {
+        Row(place, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.weight(1f)) { accents?.invoke() }
+            show()
+            check()
+        }
+        return
+    }
+    accents?.invoke()
+    SideBySideOrStacked(place, trail = true) {
+        show()
+        check()
     }
 }
+
+/** Where a [TypedAnswer] above a fold leaves its keys for the page to draw below it. */
+@Stable
+internal class KeysUnderFold {
+    var keys by mutableStateOf<(@Composable () -> Unit)?>(null)
+}
+
+internal val LocalKeysUnderFold = compositionLocalOf<KeysUnderFold?> { null }

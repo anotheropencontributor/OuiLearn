@@ -102,7 +102,6 @@ import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.SetupPage
 import app.ouilearn.ui.components.SetupTitle
-import app.ouilearn.ui.components.ShowAnswer
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerChoice
@@ -992,12 +991,13 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpen: (PhraseIte
                 )
             }
         },
+        typed = q.typed,
+        ask = {
+            Prompt(q, repeat = round.isRepeat, answered = answer != null, onSpeak = speak)
+        },
     ) {
-        Prompt(q, repeat = round.isRepeat, answered = answer != null, onSpeak = speak)
-
         if (q.typed) {
-            TypedAnswer(number, stringResource(Res.string.phrase_type_missing), open = answer == null, onCheck = ::submit)
-            if (answer == null) ShowAnswer { submit(" ") }
+            TypedAnswer(number, stringResource(Res.string.phrase_type_missing), open = answer == null, onShow = { submit(" ") }, onCheck = ::submit)
         } else {
             q.choices.forEachIndexed { index, choice ->
                 val right = answer != null && choice in q.right

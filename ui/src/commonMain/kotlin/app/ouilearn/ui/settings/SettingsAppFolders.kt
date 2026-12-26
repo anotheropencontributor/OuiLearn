@@ -32,6 +32,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.about.releaseNotes
 import app.ouilearn.ui.about.rememberLinkOpener
+import app.ouilearn.ui.components.LocalHinge
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.tabletScreen
 import app.ouilearn.ui.notes.TakeNotesDialogs
@@ -110,6 +111,8 @@ import app.ouilearn.ui.res.settings_pure_black_help
 import app.ouilearn.ui.res.settings_rail_side
 import app.ouilearn.ui.res.settings_rail_side_help
 import app.ouilearn.ui.res.moved_title
+import app.ouilearn.ui.res.settings_follow_fold
+import app.ouilearn.ui.res.settings_follow_fold_help
 import app.ouilearn.ui.res.settings_moved_summary
 import app.ouilearn.ui.res.settings_replay_tour
 import app.ouilearn.ui.res.settings_replay_tour_summary
@@ -247,6 +250,14 @@ internal fun AppearanceFolder(
             { stringResource(if (it == RailSide.Right) Res.string.rail_side_right else Res.string.rail_side_left) },
             help = stringResource(Res.string.settings_rail_side_help),
         ) { side -> update { it.copy(railSide = side) } }
+    }
+    if (LocalHinge.current.folds) {
+        SwitchRow(
+            stringResource(Res.string.settings_follow_fold),
+            s.followFold,
+            { v -> update { it.copy(followFold = v) } },
+            stringResource(Res.string.settings_follow_fold_help),
+        )
     }
     appContainer().launcherIcons?.let { AppIconRow(it) }
 }

@@ -61,7 +61,6 @@ import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.RuleLink
-import app.ouilearn.ui.components.ShowAnswer
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.answerStyle
@@ -255,23 +254,27 @@ internal fun DrillCard(
                 }
             }
         },
+        typed = !drill.isChoice,
+        ask = {
+            val prompt = show(drill.prompt)
+            Ask(
+                line = when {
+                    !drill.isChoice -> stringResource(Res.string.lesson_translate_prompt)
+                    Lessons.GAP in drill.prompt -> stringResource(Res.string.lesson_gap_prompt)
+                    else -> null
+                },
+                asked = prompt,
+                // Not for a question such as "Which is correct?".
+                glance = drill.prompt.contains(Lessons.GAP) || !drill.isChoice,
+                tags = if (!repeat) null else {
+                    { Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer) }
+                },
+                under = drill.en?.let { text ->
+                    { CentredLine(en(text), MaterialTheme.typography.bodyMedium) }
+                },
+            ) { style -> Text(prompt, style = style) }
+        },
     ) {
-        val prompt = show(drill.prompt)
-        Ask(
-            line = when {
-                !drill.isChoice -> stringResource(Res.string.lesson_translate_prompt)
-                Lessons.GAP in drill.prompt -> stringResource(Res.string.lesson_gap_prompt)
-                else -> null
-            },
-            asked = prompt,
-            tags = if (!repeat) null else {
-                { Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer) }
-            },
-            under = drill.en?.let { text ->
-                { CentredLine(en(text), MaterialTheme.typography.bodyMedium) }
-            },
-        ) { style -> Text(prompt, style = style) }
-
         if (drill.isChoice) {
             choices.forEachIndexed { index, choice ->
                 AnswerChoice(
@@ -283,8 +286,7 @@ internal fun DrillCard(
                 ) { answer(choice) }
             }
         } else {
-            TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null, sentence = true) { answer(it) }
-            if (result == null) ShowAnswer { answer("") }
+            TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null, onShow = { answer("") }, sentence = true) { answer(it) }
         }
     }
 }

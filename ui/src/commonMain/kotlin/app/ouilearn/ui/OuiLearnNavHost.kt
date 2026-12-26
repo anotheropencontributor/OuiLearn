@@ -75,12 +75,14 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -101,17 +103,25 @@ import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.ShortcutSheet
 import app.ouilearn.ui.components.KeyHandlers
+import app.ouilearn.ui.components.LocalFold
+import app.ouilearn.ui.components.LocalHinge
 import app.ouilearn.ui.components.LocalKeyHandlers
 import app.ouilearn.ui.components.LocalPageKeys
+import app.ouilearn.ui.components.LocalPagePlace
+import app.ouilearn.ui.components.LocalPagesPlace
 import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.components.LocalShowShortcuts
 import app.ouilearn.ui.components.TabBarScroll
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageColumn
+import app.ouilearn.ui.components.PagePlace
+import app.ouilearn.ui.components.PagesPlace
 import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
+import app.ouilearn.ui.components.holdsPages
+import app.ouilearn.ui.components.isPage
 import app.ouilearn.ui.components.keepsFocus
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberKeptFocus
@@ -150,8 +160,11 @@ private inline fun <reified T : Any> NavGraphBuilder.screen(
 ) {
     composable<T> { back ->
         val beside = LocalSidebarPadding.current
-        Box(Modifier.fillMaxSize().padding(beside).consumeWindowInsets(beside)) {
-            PageColumn(if (fullWidth) Dp.Unspecified else width) { content(back) }
+        val place = remember { PagePlace() }
+        CompositionLocalProvider(LocalPagePlace provides place) {
+            Box(Modifier.fillMaxSize().isPage(place).padding(beside).consumeWindowInsets(beside)) {
+                PageColumn(if (fullWidth) Dp.Unspecified else width) { content(back) }
+            }
         }
     }
 }
@@ -205,6 +218,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val wide = wideOn && windowWidthDp() >= WIDE_SCREEN_DP
     // From about a laptop's width, the rail becomes a sidebar with names, search and today's progress.
     val sidebar = wide && windowWidthDp() >= SIDEBAR_SCREEN_DP
+    val hinge = LocalHinge.current
+    val window = with(density) { LocalWindowInfo.current.containerSize.toSize().toDpSize() }
+    val fold = hinge.fold?.within(window)?.takeIf { layoutSettings?.followFold != false && it.usable(density.fontScale) }
+    val pagesPlace = remember { PagesPlace() }
     val haptics = rememberHaptics(hapticsOn)
     val keyHandlers = remember { KeyHandlers() }
     // Page Up, Page Down, Home and End, for whatever a screen leaves them to.
@@ -507,6 +524,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     // slide smoothly over the bar with no 80dp layout jump on push, pop, or predictive back.
     CompositionLocalProvider(
         LocalWideLayout provides wide,
+        LocalFold provides fold,
+        LocalPagesPlace provides pagesPlace,
         LocalSidebarPadding provides sidebarPadding,
         app.ouilearn.ui.components.LocalSidebar provides sidebar,
         LocalKeyHandlers provides keyHandlers,
@@ -537,7 +556,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 }
                 .focusRequester(rootFocus)
                 .focusProperties { canFocus = !pageKeys.leaves }
-                .focusTarget(),
+                .focusTarget()
+                .holdsPages(pagesPlace),
         ) {
             NavHost(
                 nav,

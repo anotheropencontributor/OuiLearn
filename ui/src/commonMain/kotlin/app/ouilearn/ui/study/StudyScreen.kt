@@ -97,6 +97,7 @@ import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NativeBarButton
@@ -256,8 +257,9 @@ private fun StudyPage(
     // How far through the session: answered cards out of answered plus those left.
     val showCard = !state.finished && !state.loading && state.waitingUntil == null
     val done = state.reviewed.toFloat() / (state.reviewed + state.remaining).coerceAtLeast(1)
-    // A phone has one line above the card, with the switch in its menu. On its side too, where a second line would take the answer's room.
-    val slim = !LocalWideLayout.current || (lowWindow() && !beside)
+    // A phone has one line above the card, with the switch in its menu. On its side or half folded too,
+    // where a second line would take the card's room.
+    val slim = !LocalWideLayout.current || LocalFold.current != null || (lowWindow() && !beside)
 
     PageScaffold(
         topBar = { Column {
@@ -444,7 +446,7 @@ private fun StudyPage(
                 )
             }
             // The page's column, which tells the page where it is so the empty sides scroll the card too.
-            Box(Modifier.centredPage()) {
+            Box(Modifier.centredPage(halves = showCard)) {
                 // What the end of the day's cards offers: the rest of them in another session, or a few past
                 // the day's limits. Topic sessions and chosen words end as they are.
                 val plain = vm.ofTheDay

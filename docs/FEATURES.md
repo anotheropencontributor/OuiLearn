@@ -740,7 +740,7 @@ Code: `ui/components/Haptics.kt`, `ui/platform/Sounds.kt`, `sound/Sounds.kt` in 
 
 ### Wide screens
 
-Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`.
+Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`, `ui/components/Fold.kt`.
 
 `LocalWideLayout` is true from 600 dp wide (`WIDE_SCREEN_DP`), which takes in a phone turned on its side, while **Wide layout** is on (`Settings.wideLayout`, key `wide_layout`). Every layout below goes by the width, so a tablet and a computer show the same at the same size.
 
@@ -754,6 +754,25 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`.
 | 1280 dp | Progress has three columns |
 | 1400 dp | Conjugation shows all its tenses, the phrase trainers eight phrases, and **Le or la?** four columns of endings |
 | 1840 dp | A page grows no wider (`LargePageWidth`) and stands in the middle |
+
+#### A phone that folds, half open
+
+While a phone stands half open, a page splits at its fold: what is read goes on one half, and what is pressed on the other. **Follow the fold when half open** (`Settings.followFold`, key `follow_fold`, on by default) turns that off. Only a phone that folds has the switch, under **Settings** → **Appearance**.
+
+| Page | Fold across, as a phone stood on a table | Fold down the middle, as a book |
+| --- | --- | --- |
+| Study | The question above, the answer and its buttons below | Left and right |
+| A typed answer | The field above, the accents and buttons below. With less than 420 dp below the fold the keyboard fills that half, and everything stays above | The card and its field on the left, the accents and buttons on the right |
+| Drills, trainers, and a lesson's questions | The question above, the choices and the feedback below | Left and right |
+| A text | The word that was tapped, or the listening controls, below | The text on the left, and its overview, the word, or the controls on the right. With the English on, each paragraph faces its translation |
+| A lesson, a situation, a word's page | As on a flat screen | The overview takes the right half |
+| A list with a page beside it | As on a flat screen | The two meet at the fold |
+
+- The Android app asks `WindowInfoTracker` for the fold (`hinge` in `PhoneHinge.kt`) and hands it on as `LocalHinge`. The pages split only once the phone has stood half open for 400 ms (`HALF_OPEN_MS`), so opening it changes nothing on the way.
+- `LocalFold` is the fold a page splits at. It is null on a flat screen, with the switch off, and where a half has less than 216 dp, times the text size (`Fold.usable`).
+- 16 dp on each side of the fold stay empty (`Fold.margin`).
+- A word, or a short meaning, that has its half to itself is 1.25 times as large while it takes no more than a third of that half (`largerInHalf`). Sentences and questions keep their size. At any text size a word gets smaller before it breaks (`keepingWhole`).
+- Today, Progress, Settings, setup, and the lists with a fold across them stay as they are.
 
 #### The tabs on a phone
 

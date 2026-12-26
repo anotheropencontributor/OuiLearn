@@ -304,6 +304,14 @@ After a wrong answer in Common mistakes, a link opens the page that explains the
 
 After a lesson or a round of Common mistakes, each missed sentence stands on a yellow panel of its own, whole, with the right word in colour, the reason, and what was answered. A sentence put right at the end of the round comes after the others and says so. When nothing was missed, the yellow panel holds the sentences that joined the learner's cards. The page scrolls under its buttons, so the next step is always in reach. Where the buttons would take half the page or more, as in landscape or at a large text size, they scroll with the rest instead.
 
+#### A phone that folds
+
+A phone that folds can stand on a table half open, or be held like a book. A page laid out over the bend then has a button or a line of text in it, and the half that lies on the table is where the hands are. So the page splits there: what is read stands on the upper or the left half, and what is pressed on the other. Nothing changes sides as an answer opens, and no control lies on the fold.
+
+A word on its own has half of the screen then, and is read from further away than a phone in the hand, so it is drawn larger. A text and a question keep their size, since a larger one would only show fewer lines.
+
+A page is split only where that helps. Today, Settings, and a list are scrolled and tapped all over, so they stay whole. So does every page at a text size that a half has no room for. Folding or opening the phone keeps what was typed, the answer that was open, and the place in a text.
+
 #### Titles, text size, and keys
 
 On a wide layout a page's title stands over the start of what the page shows, and its buttons over the end, so a title is never far from its page on a large screen. A page that asks one thing at a time has Back and its buttons at the edges of the window instead, away from the question in the middle. The empty page at the column's sides scrolls the page too, and with a mouse the scrollbar stands at the page's far edge, not at the column's. A bar of actions at the foot of such a page, as for the words ticked in Pick easier words, is a rounded panel at the foot of the column.

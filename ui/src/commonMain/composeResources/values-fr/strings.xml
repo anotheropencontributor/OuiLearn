@@ -1219,6 +1219,8 @@
     <string name="settings_wide_layout_help">Sur un écran large, afficher les onglets sur le côté et profiter de la place : deux colonnes dans Aujourd’hui, et ce que vous ouvrez à côté de sa liste. Les pages gardent une largeur facile à lire.</string>
     <string name="settings_rail_side">Côté des onglets</string>
     <string name="settings_rail_side_help">Quand l’affichage large place les onglets sur le côté, ils se mettent de ce côté de l’écran. Choisissez le côté que votre main atteint le plus facilement.</string>
+    <string name="settings_follow_fold">S’adapter à la pliure</string>
+    <string name="settings_follow_fold_help">Quand vous posez le téléphone à moitié plié ou que vous le tenez comme un livre, les cartes, les questions et les textes se répartissent de part et d’autre de la pliure : ce qui se lit d’un côté, les boutons de l’autre. Sans cette option, les pages s’affichent comme sur un écran plat.</string>
     <string name="overview_show">Afficher la vue d’ensemble</string>
     <string name="round_question_of">Question %1$d sur %2$d</string>
     <string name="round_place">%1$d sur %2$d</string>

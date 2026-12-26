@@ -51,8 +51,9 @@ val LocalNativeSheets = staticCompositionLocalOf<NativeSheets?> { null }
 /**
  * A bottom sheet: Material's, or the platform's own where it has one ([LocalNativeSheets]), with the
  * same content. [fullHeight] opens it at full height only, for a sheet that reads from the top.
- * Text that belongs to the selection of a page crashes on a press when it stands in another window than
- * that page, so a sheet takes no part in it.
+ * A sheet stands elsewhere than the page under it, so it has no [LocalFold]. Text that belongs to the
+ * selection of a page crashes on a press when it stands in another window than that page, so a sheet
+ * takes no part in that either.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,7 +71,7 @@ fun AppSheet(
             rememberBottomSheetState(initialValue = SheetValue.Hidden)
         }
         ModalBottomSheet(onDismissRequest = onDismissRequest, sheetState = state, containerColor = containerColor) {
-            DisableSelection { content() }
+            CompositionLocalProvider(LocalFold provides null) { DisableSelection { content() } }
         }
         return
     }
@@ -82,9 +83,11 @@ fun AppSheet(
     DisposableEffect(native, fullHeight) {
         val sheet = native.present(fullHeight, { dismiss() }) {
             CompositionLocalProvider(locals) {
-                Surface(color = color, modifier = Modifier.fillMaxSize()) {
-                    // Room at the top for the platform's grabber and close button.
-                    Column(Modifier.padding(top = 48.dp)) { DisableSelection { body.value(this) } }
+                CompositionLocalProvider(LocalFold provides null) {
+                    Surface(color = color, modifier = Modifier.fillMaxSize()) {
+                        // Room at the top for the platform's grabber and close button.
+                        Column(Modifier.padding(top = 48.dp)) { DisableSelection { body.value(this) } }
+                    }
                 }
             }
         }

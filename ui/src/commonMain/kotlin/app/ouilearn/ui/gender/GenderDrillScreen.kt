@@ -424,8 +424,10 @@ private fun EndingsFlashcardScreen(
                             AnswerPanel(good = p == rule.gender, onNext = { next() }, links = listOf(link)) { RuleReason(rule) }
                         }
                     },
+                    ask = {
+                        Ask(stringResource(Res.string.gender_ending_prompt), "-${rule.ending}") { style -> Text("-${rule.ending}", style = style) }
+                    },
                 ) {
-                    Ask(stringResource(Res.string.gender_ending_prompt), "-${rule.ending}") { style -> Text("-${rule.ending}", style = style) }
                     GenderChoiceRow(picked = picked, correct = rule.gender, onPick = { answer(it) })
                 }
             }
@@ -549,22 +551,24 @@ private fun Question(
                 )
             }
         },
+        ask = {
+            // For a word that changes meaning with its gender, the meaning is what decides the answer, so it stands out.
+            val double = question.kind == GenderQuestion.Kind.Double
+            Ask(
+                line = stringResource(if (double) Res.string.gender_double_question else Res.string.gender_question),
+                asked = question.term,
+                under = if (question.meaning.isBlank()) null else {
+                    {
+                        CentredLine(
+                            en(question.meaning),
+                            if (double) MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.bodyLarge,
+                            if (double) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                },
+            ) { style -> FrenchText(fr(question.term), style, answered = picked != null) }
+        },
     ) {
-        // For a word that changes meaning with its gender, the meaning is what decides the answer, so it stands out.
-        val double = question.kind == GenderQuestion.Kind.Double
-        Ask(
-            line = stringResource(if (double) Res.string.gender_double_question else Res.string.gender_question),
-            asked = question.term,
-            under = if (question.meaning.isBlank()) null else {
-                {
-                    CentredLine(
-                        en(question.meaning),
-                        if (double) MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.bodyLarge,
-                        if (double) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            },
-        ) { style -> FrenchText(fr(question.term), style, answered = picked != null) }
         GenderChoiceRow(picked = picked, correct = question.gender, onPick = { answer(it) })
     }
 }

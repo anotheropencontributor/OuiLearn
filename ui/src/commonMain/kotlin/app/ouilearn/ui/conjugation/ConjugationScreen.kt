@@ -86,7 +86,6 @@ import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.RuleLink
-import app.ouilearn.ui.components.ShowAnswer
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TrainerColumn
@@ -377,9 +376,11 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                 )
             }
         },
+        typed = options == null && choices.typing,
+        ask = {
+            Prompt(current, choices.mode, answered = answer != null || (revealed && !choices.typing), onSpeak = speak)
+        },
     ) {
-        Prompt(current, choices.mode, answered = answer != null || (revealed && !choices.typing), onSpeak = speak)
-
         if (options != null) {
             options.forEachIndexed { index, form ->
                 val right = answer != null && ConjugationDrill.check(q, form) != ConjugationResult.Wrong
@@ -395,9 +396,9 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                 key,
                 label = stringResource(if (q.answerInEnglish) Res.string.conj_type_english else Res.string.conj_type_french),
                 open = answer == null,
+                onShow = { vm.selfGrade(knew = false) },
                 english = q.answerInEnglish,
             ) { vm.submit(it, settings.strictAccents) }
-            if (answer == null) ShowAnswer { vm.selfGrade(knew = false) }
         } else if (answer == null) {
             if (!revealed) {
                 Button(onClick = { revealed = true }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {

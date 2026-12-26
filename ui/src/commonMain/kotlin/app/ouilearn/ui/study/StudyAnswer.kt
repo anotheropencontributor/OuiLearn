@@ -12,6 +12,7 @@
 package app.ouilearn.ui.study
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,13 +28,16 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -59,6 +63,8 @@ import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.AnswerInView
+import app.ouilearn.ui.components.KeysAndButtons
+import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberArrival
@@ -85,90 +91,121 @@ import app.ouilearn.ui.res.verdict_wrong
 import app.ouilearn.ui.res.verdict_wrong_accents
 import org.jetbrains.compose.resources.stringResource
 
+/** An answer being typed: its field, and the accents and buttons under it, which a fold may keep apart. */
+@Stable
+internal class TypedCardAnswer {
+    val focus = FocusRequester()
+
+    /** With its cursor, so an accent button types at the cursor and the next letter goes after it. */
+    var field by mutableStateOf(TextFieldValue())
+}
+
+/** What is typed for the card in [state], with the cursor put in its field once for each card, and again as the phone is folded. */
 @Composable
-internal fun TypedAnswer(state: StudyUiState, vm: StudyViewModel, inView: AnswerInView) {
-    val production = state.card?.direction == Direction.Production
-    // Typing a listening card means writing down the French that was heard.
-    val french = production || state.card?.direction == Direction.Listening
-    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
-    // Each new card puts the cursor in the answer field, so the keyboard is ready without a tap.
-    val focus = remember { FocusRequester() }
+internal fun rememberTypedCardAnswer(state: StudyUiState): TypedCardAnswer {
+    val keyboard = LocalSoftwareKeyboardController.current
+    val fold = LocalFold.current
+    val typed = remember(state.card?.entryId, state.card?.direction, state.cardToken) {
+        TypedCardAnswer().apply { field = TextFieldValue(state.typed, TextRange(state.typed.length)) }
+    }
     // The menu that turns typing on still has the window as the field comes in, and Android opens the
     // keyboard only for the window in front.
     val inFront = LocalWindowInfo.current.isWindowFocused
-    var ready by remember(state.card?.entryId, state.card?.direction, state.cardToken) { mutableStateOf(false) }
-    LaunchedEffect(state.card?.entryId, state.card?.direction, state.cardToken, inFront) {
+    // Each new card puts the cursor in the answer field, so the keyboard is ready without a tap.
+    var ready by remember(typed, fold) { mutableStateOf(false) }
+    LaunchedEffect(typed, fold, inFront) {
         if (ready) return@LaunchedEffect
-        val focused = runCatching { focus.requestFocus() }.isSuccess
+        val focused = runCatching { typed.focus.requestFocus() }.isSuccess
         if (inFront && focused) {
             ready = true
             keyboard?.show()
         }
     }
-    // Kept with its cursor, so an accent button types at the cursor and the next letter goes after it.
-    var field by remember(state.card?.entryId, state.card?.direction, state.cardToken) {
-        mutableStateOf(TextFieldValue(state.typed, TextRange(state.typed.length)))
-    }
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        WithoutWordsOffered {
-            OutlinedTextField(
-                value = field,
-                onValueChange = {
-                    field = it
-                    vm.onTyped(it.text)
-                },
-                modifier = Modifier.fillMaxWidth().focusRequester(focus).then(inView.field()).keepsScrollArrowOff(),
-                singleLine = true,
-                label = {
-                    Text(
-                        stringResource(
-                            when {
-                                production -> Res.string.study_type_french
-                                french -> Res.string.study_type_heard
-                                else -> Res.string.study_type_english
-                            },
-                        ),
-                    )
-                },
-                keyboardOptions = KeyboardOptions(
-                    capitalization = KeyboardCapitalization.None,
-                    autoCorrectEnabled = false,
-                    imeAction = ImeAction.Done,
-                    hintLocales = LocaleList(if (!french) "en" else if (state.settings.region == Region.Quebec) "fr-CA" else "fr-FR"),
-                ),
-                keyboardActions = KeyboardActions(onDone = {
-                    keyboard?.hide()
-                    vm.check()
-                }),
-            )
-        }
-        if (french) {
-            app.ouilearn.ui.components.FrenchAccentBar(
-                onInsert = { accent ->
-                    field = app.ouilearn.ui.components.insertAccent(field, accent)
-                    vm.onTyped(field.text)
-                },
-                wrap = pointsWithMouse(),
-            )
-        }
-        SideBySideOrStacked(Modifier.fillMaxWidth().then(inView.end()).keepsScrollArrowOff(), trail = true) {
-            TextButton(onClick = {
+    return typed
+}
+
+/** Typing a listening card means writing down the French that was heard. */
+private val StudyUiState.typesFrench: Boolean
+    get() = card?.direction == Direction.Production || card?.direction == Direction.Listening
+
+@Composable
+internal fun TypedField(typed: TypedCardAnswer, state: StudyUiState, vm: StudyViewModel, inView: AnswerInView) {
+    val keyboard = LocalSoftwareKeyboardController.current
+    WithoutWordsOffered {
+        OutlinedTextField(
+            value = typed.field,
+            onValueChange = {
+                typed.field = it
+                vm.onTyped(it.text)
+            },
+            modifier = Modifier.fillMaxWidth().focusRequester(typed.focus).then(inView.field()).keepsScrollArrowOff(),
+            singleLine = true,
+            label = {
+                Text(
+                    stringResource(
+                        when {
+                            state.card?.direction == Direction.Production -> Res.string.study_type_french
+                            state.typesFrench -> Res.string.study_type_heard
+                            else -> Res.string.study_type_english
+                        },
+                    ),
+                )
+            },
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.None,
+                autoCorrectEnabled = false,
+                imeAction = ImeAction.Done,
+                hintLocales = LocaleList(if (!state.typesFrench) "en" else if (state.settings.region == Region.Quebec) "fr-CA" else "fr-FR"),
+            ),
+            keyboardActions = KeyboardActions(onDone = {
                 keyboard?.hide()
-                vm.reveal()
-            }) {
-                Text(stringResource(Res.string.study_show_answer))
-            }
-            Button(
-                onClick = {
-                    keyboard?.hide()
-                    vm.check()
-                },
-                shapes = pressShapes(),
-                enabled = state.typed.isNotBlank(),
-            ) {
-                Text(stringResource(Res.string.study_check))
-            }
+                vm.check()
+            }),
+        )
+    }
+}
+
+/** The accents, and the buttons that end the answer, all [in one row][oneRow] where the page is wide and low. */
+@Composable
+internal fun TypedKeys(typed: TypedCardAnswer, state: StudyUiState, vm: StudyViewModel, inView: AnswerInView? = null, oneRow: Boolean = false) {
+    val keyboard = LocalSoftwareKeyboardController.current
+    val accents = @Composable {
+        app.ouilearn.ui.components.FrenchAccentBar(
+            onInsert = { accent ->
+                typed.field = app.ouilearn.ui.components.insertAccent(typed.field, accent)
+                vm.onTyped(typed.field.text)
+            },
+            wrap = pointsWithMouse() && !oneRow,
+        )
+    }
+    val show = @Composable {
+        TextButton(onClick = {
+            keyboard?.hide()
+            vm.reveal()
+        }) {
+            Text(stringResource(Res.string.study_show_answer))
         }
+    }
+    val check = @Composable {
+        Button(
+            onClick = {
+                keyboard?.hide()
+                vm.check()
+            },
+            shapes = pressShapes(),
+            enabled = state.typed.isNotBlank(),
+        ) {
+            Text(stringResource(Res.string.study_check))
+        }
+    }
+    KeysAndButtons(accents.takeIf { state.typesFrench }, show, check, inView?.end() ?: Modifier, oneRow)
+}
+
+@Composable
+internal fun TypedAnswer(typed: TypedCardAnswer, state: StudyUiState, vm: StudyViewModel, inView: AnswerInView, oneRow: Boolean = false) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        TypedField(typed, state, vm, inView)
+        TypedKeys(typed, state, vm, inView, oneRow)
     }
 }
 

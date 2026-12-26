@@ -1,0 +1,289 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import app.ouilearn.data.AnswerMode
+import app.ouilearn.data.Choosing
+import app.ouilearn.data.StudyDirections
+import app.ouilearn.ui.components.Fold
+import app.ouilearn.ui.components.FoldHalves
+import app.ouilearn.ui.components.Hinge
+import app.ouilearn.ui.components.LocalFold
+import app.ouilearn.ui.components.LocalHinge
+import app.ouilearn.ui.components.LocalPagePlace
+import app.ouilearn.ui.components.PagePlace
+import app.ouilearn.ui.components.isPage
+import app.ouilearn.ui.conjugation.ConjugationScreen
+import app.ouilearn.ui.gender.GenderDrillScreen
+import app.ouilearn.ui.reading.ReadingScreen
+import app.ouilearn.ui.study.StudyScreen
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
+
+/** The pages that split at the fold of a phone standing half open, and what they keep as it is folded and opened. */
+@OptIn(ExperimentalTestApi::class)
+class HalfFoldedTest : RoundTests() {
+    private var fold by mutableStateOf<Fold?>(null)
+
+    private fun folded(width: Int, page: @Composable () -> Unit, test: DesktopComposeUiTest.() -> Unit) =
+        play({ CompositionLocalProvider(LocalFold provides fold, content = page) }, width, test)
+
+    private fun DesktopComposeUiTest.fold(to: Fold?) {
+        fold = to
+        waitForIdle()
+    }
+
+    private fun DesktopComposeUiTest.placeOf(matcher: SemanticsMatcher) = onAllNodes(matcher).onFirst().fetchSemanticsNode().boundsInRoot
+
+    private fun button(text: String) = hasText(text) and hasClickAction()
+
+    @Test
+    fun aCardAsksAboveTheFoldAndAnswersBelowIt() = folded(400, { StudyScreen(topic = null, words = "lx-lancer-verb", onClose = {}, onOpenEntry = {}) }) {
+        fold(ACROSS)
+        waitUntil(timeoutMillis = 60_000) { shows("Show answer") }
+        val question = hasText("to throw", substring = true)
+        assertTrue(placeOf(question).bottom < 450f, "${texts()}")
+        assertTrue(placeOf(button("Show answer")).top > 450f)
+        press("Show answer")
+        waitForIdle()
+        for (way in listOf(ACROSS, null, DOWN, ACROSS)) {
+            fold(way)
+            assertTrue(shows("Synonyms"), "the answer closed at $way")
+        }
+        assertTrue(placeOf(hasText("lancer") and hasClickAction().not()).top > 450f)
+        assertTrue(placeOf(question).bottom < 450f)
+        assertTrue(placeOf(hasContentDescription("Good", substring = true) and hasClickAction()).top > 450f)
+    }
+
+    @Test
+    fun aTypedAnswerStaysWithItsCursorAsThePhoneIsFolded() {
+        runBlocking { container.settings.update { it.copy(answerMode = AnswerMode.Type) } }
+        folded(400, { StudyScreen(topic = null, words = "lx-lancer-verb", onClose = {}, onOpenEntry = {}) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("Check") }
+            onNode(hasSetTextAction()).performTextInput("lan")
+            for (way in listOf(ACROSS, DOWN, null, ACROSS)) {
+                fold(way)
+                assertEquals("lan", onNode(hasSetTextAction() and isFocused()).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text, "at $way")
+            }
+            assertTrue(placeOf(hasSetTextAction()).bottom < 450f)
+            assertTrue(placeOf(button("Check")).top > 450f)
+            onNode(hasSetTextAction()).performTextInput("cer")
+            press("Check")
+            waitUntil(timeoutMillis = 30_000) { shows("Synonyms") }
+            assertFalse(shows("Check"))
+        }
+    }
+
+    @Test
+    fun aQuestionTypedInADrillKeepsItsKeysInReach() {
+        container.conjugationSetup.update { it.copy(choosing = Choosing.Off) }
+        folded(400, { ConjugationScreen(onBack = {}, verb = "finir") }) {
+            fold(ACROSS)
+            waitUntil(timeoutMillis = 60_000) { shows("Check") }
+            onNode(hasSetTextAction()).performTextInput("fin")
+            assertTrue(placeOf(hasSetTextAction()).bottom < 450f)
+            assertTrue(placeOf(button("Check")).top > 450f)
+            fold(null)
+            assertEquals("fin", onNode(hasSetTextAction()).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text)
+            fold(ACROSS)
+            press("Show answer")
+            waitForIdle()
+            assertFalse(shows("Check"), "the keys stay under the answer")
+            assertTrue(placeOf(button("Next")).top > 450f)
+            press("Next")
+            waitForIdle()
+            assertTrue(placeOf(button("Check")).top > 450f)
+        }
+    }
+
+    @Test
+    fun aQuestionKeepsItsAnswerOnEitherSideOfTheFold() = folded(850, { GenderDrillScreen(onBack = {}, infinite = false) }) {
+        fold(DOWN)
+        waitUntil(timeoutMillis = 60_000) { shows("Masculine") }
+        assertTrue(placeOf(button("Masculine")).left > 425f)
+        press("Masculine")
+        waitForIdle()
+        val said = if (shows("Right")) "Right" else "Not quite"
+        for (way in listOf(null, ACROSS, DOWN)) {
+            fold(way)
+            assertTrue(shows(said) && shows("Next"), "the answer is gone at $way")
+        }
+        assertTrue(placeOf(button("Next")).left > 425f)
+        press("Next")
+        waitForIdle()
+        assertTrue(shows("2 of 20") || shows("2 of 21"), "${texts()}")
+    }
+
+    @Test
+    fun aWordOfATextOpensOnTheOtherSideOfTheFold() = folded(850, { ReadingScreen("train-en-retard", {}, {}, {}, {}) }) {
+        fold(DOWN)
+        val sentences = SemanticsMatcher("has words to look up") { node ->
+            node.config.getOrNull(SemanticsActions.CustomActions).orEmpty().any { it.label.startsWith("Meaning of ") }
+        }
+        waitUntil(timeoutMillis = 60_000) { onAllNodes(sentences).fetchSemanticsNodes().isNotEmpty() }
+        assertTrue(placeOf(sentences).right <= 425f)
+        val meaning = onAllNodes(sentences).fetchSemanticsNodes().first().config[SemanticsActions.CustomActions].first { it.label.startsWith("Meaning of ") }
+        runOnUiThread { meaning.action() }
+        val close = hasContentDescription("Close") and hasClickAction()
+        waitUntil(timeoutMillis = 30_000) { onAllNodes(close).fetchSemanticsNodes().isNotEmpty() }
+        assertTrue(placeOf(close).left > 425f)
+        onAllNodes(close).onFirst().performClick()
+        waitForIdle()
+        assertTrue(onAllNodes(close).fetchSemanticsNodes().isEmpty())
+    }
+
+    /** A short word is drawn larger in its half, and a long one still stays in one piece at the largest text size. */
+    @Test
+    fun aWordIsLargerInItsHalfAndNeverBroken() {
+        fun DesktopComposeUiTest.layout(text: String): TextLayoutResult {
+            val found = ArrayList<TextLayoutResult>()
+            onAllNodes(hasText(text)).onFirst().fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(found)
+            return found.first()
+        }
+        folded(400, { StudyScreen(topic = null, words = "lx-inconditionnellement-adv", onClose = {}, onOpenEntry = {}) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("Show answer") }
+            val usual = layout("unconditionally").layoutInput.style.fontSize.value
+            fold(ACROSS)
+            assertTrue(layout("unconditionally").layoutInput.style.fontSize.value > usual)
+        }
+        folded(400, { CompositionLocalProvider(LocalDensity provides Density(1f, 2f)) { StudyScreen(topic = null, words = "lx-inconditionnellement-adv", onClose = {}, onOpenEntry = {}) } }) {
+            waitUntil(timeoutMillis = 60_000) { shows("Show answer") }
+            for (way in listOf(null, ACROSS)) {
+                fold(way)
+                assertEquals(1, layout("unconditionally").lineCount, "at $way")
+            }
+        }
+    }
+
+    /** An answer that fills the gap in its question, as « survivre » does, doesn't make the question smaller. */
+    @Test
+    fun aMeaningKeepsItsSizeAsItsAnswerOpens() {
+        runBlocking { container.settings.update { it.copy(directions = StudyDirections.EnglishToFrench, cardTextScale = 1.3f) } }
+        folded(850, { StudyScreen(topic = null, words = "lx-survivre-verb", onClose = {}, onOpenEntry = {}) }) {
+            fun size(): Float {
+                val found = ArrayList<TextLayoutResult>()
+                onAllNodes(hasText("to survive", substring = true)).onFirst().fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(found)
+                return found.first().layoutInput.style.fontSize.value
+            }
+            fold(DOWN)
+            waitUntil(timeoutMillis = 60_000) { shows("Show answer") }
+            val asked = size()
+            press("Show answer")
+            waitForIdle()
+            assertEquals(asked, size())
+        }
+    }
+
+    @Test
+    fun aPageThatIsAViewOfItsOwnSplitsAsFarFromItsTopAsItsFold() = runDesktopComposeUiTest(width = 400, height = 900) {
+        setContent {
+            val place = remember { PagePlace() }
+            CompositionLocalProvider(LocalPagePlace provides place) {
+                Box(Modifier.padding(top = 100.dp).fillMaxSize().isPage(place).padding(top = 50.dp)) {
+                    FoldHalves(
+                        Fold(across = true, at = 400.dp, whole = 800.dp, margin = 20.dp),
+                        first = { Box(Modifier.fillMaxSize().testTag("upper")) },
+                        second = { Box(Modifier.fillMaxSize().testTag("lower")) },
+                    )
+                }
+            }
+        }
+        waitForIdle()
+        assertEquals(480f, placeOf(hasTestTag("upper")).bottom)
+        assertEquals(520f, placeOf(hasTestTag("lower")).top)
+    }
+
+    private companion object {
+        val ACROSS = Fold(across = true, at = 450.dp, whole = 900.dp)
+        val DOWN = Fold(across = false, at = 425.dp, whole = 850.dp)
+    }
+}
+
+/** The switch for it, in the whole app. */
+@OptIn(ExperimentalTestApi::class)
+class FollowFoldTest {
+    @Test
+    fun onlyAPhoneThatFoldsHasTheSwitchAndItKeepsPagesWhole() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        var hinge by mutableStateOf(Hinge())
+        runDesktopComposeUiTest(width = 400, height = 900) {
+            setContent { CompositionLocalProvider(LocalHinge provides hinge) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            fun click(name: String) {
+                val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
+                fun shown() = onAllNodes(button).fetchSemanticsNodes().isNotEmpty()
+                waitUntil(name, 30_000) {
+                    if (!shown()) { val _ = runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) } }
+                    shown()
+                }
+                val _ = runCatching { onAllNodes(button).onFirst().performScrollTo() }
+                onAllNodes(button).onFirst().performClick()
+                waitForIdle()
+            }
+            fun top(name: String) = onAllNodes(hasText(name) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.top
+            val switch = hasText("Follow the fold when half open", substring = true)
+            click("Settings")
+            click("Appearance")
+            waitUntil("Appearance", 30_000) { onAllNodes(hasText("App text size", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+            assertTrue(onAllNodes(switch).fetchSemanticsNodes().isEmpty())
+            hinge = Hinge(folds = true)
+            waitForIdle()
+            assertTrue(onAllNodes(switch).fetchSemanticsNodes().isNotEmpty())
+
+            click("Today")
+            click("Le or la?")
+            click("Start")
+            waitUntil("a question", 60_000) { onAllNodes(hasText("Masculine")).fetchSemanticsNodes().isNotEmpty() }
+            val flat = top("Masculine")
+            hinge = Hinge(folds = true, fold = Fold(across = true, at = 450.dp))
+            waitForIdle()
+            assertTrue(top("Masculine") > 450f && top("Masculine") != flat)
+            runBlocking { app.container.settings.update { it.copy(followFold = false) } }
+            waitUntil("the page as on a flat screen", 30_000) { top("Masculine") == flat }
+        }
+    }
+}

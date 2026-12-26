@@ -50,6 +50,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
   - while studying, in a trainer, or in a lesson's questions, after the top bar and before the card or the question
 
   The panel's list of pages or sections says which one is open, and the buttons that hide or fold a panel say whether it is showing. While studying, the choice between all cards, reviews, and new cards is a set of radio buttons. The empty sides of a page that scroll it with a wheel or a drag add nothing for a screen reader.
+- While a phone that folds stands half open, a screen reader goes through the upper half and then the lower one, or the left half and then the right one. **Follow the fold when half open** (Settings, Appearance) turns the split off.
 - In a long read, the page number tells TalkBack the new page as it turns, and it lists the pages.
 - Controls are at least 48 × 48 dp. The days of the study calendar are 48 dp high and share the width of the page.
 - In a drill, the right choice has a tick and a wrong one a cross, and both are read out. The panel with the answer is announced when it opens.

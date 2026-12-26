@@ -94,18 +94,21 @@ import app.ouilearn.ui.theme.SentenceStyle
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** The word as large as it fits, with what reads it aloud and its tags. Where it [titlesPage], a screen reader can go to it as a heading. */
+/**
+ * The word as large as it fits, with what reads it aloud and its tags. Where it [titlesPage], a screen reader can go to it as a heading.
+ * A word that has half of the screen to itself is [larger].
+ */
 @Composable
-fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false, new: Boolean = false, titlesPage: Boolean = false) =
-    Headword(entry.headwordFor(settings), settings, onSpeak, modifier, if (entry.type == EntryType.Sentence) SentenceStyle else HeadwordStyle, titlesPage) {
+fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false, new: Boolean = false, titlesPage: Boolean = false, larger: Boolean = false) =
+    Headword(entry.headwordFor(settings), settings, onSpeak, modifier, if (entry.type == EntryType.Sentence) SentenceStyle else HeadwordStyle, titlesPage, larger && entry.type != EntryType.Sentence) {
         EntryTags(entry, settings, own, new)
     }
 
 /** The same for a [term] without a card, with its own [tags]. */
 @Composable
-fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, base: TextStyle = HeadwordStyle, titlesPage: Boolean = false, tags: @Composable () -> Unit) {
+fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, base: TextStyle = HeadwordStyle, titlesPage: Boolean = false, larger: Boolean = false, tags: @Composable () -> Unit) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        val full = base.copy(
+        val usual = base.copy(
             fontFamily = LocalCardFont.current,
             fontSize = base.fontSize * settings.cardTextScale,
             lineHeight = base.lineHeight * settings.cardTextScale,
@@ -113,9 +116,11 @@ fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifi
         val shown = fr(term)
         val measurer = rememberTextMeasurer()
         val density = LocalDensity.current
+        val gap = if (larger) LARGER_WORD_GAP else WORD_GAP
         BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             // A short expression like "à l'improviste" reads better a little smaller on one line than
             // broken in two. Long ones still wrap at full size rather than shrinking out of reach.
+            val full = if (larger) usual.largerInHalf(shown, maxWidth) else usual
             // The word stands in the middle, so on one line it leaves the button's width free on both sides.
             val whole = constraints.maxWidth
             val speaker = with(density) { SPEAKER_WIDTH.roundToPx() }
@@ -134,7 +139,7 @@ fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifi
                 while (scale < 1f && scale > MIN_SCALE && parts.any { wide(it, sized()) > most }) scale -= 0.01f
                 sized()
             }
-            WordAndSpeaker(shown, style, onSpeak = { onSpeak(term) }) {
+            WordAndSpeaker(shown, style, onSpeak = { onSpeak(term) }, gap = gap) {
                 Text(
                     text = saidInFrench(shown),
                     style = style,
@@ -143,7 +148,7 @@ fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifi
                 )
             }
         }
-        Spacer(Modifier.height(WORD_GAP))
+        Spacer(Modifier.height(gap))
         tags()
     }
 }

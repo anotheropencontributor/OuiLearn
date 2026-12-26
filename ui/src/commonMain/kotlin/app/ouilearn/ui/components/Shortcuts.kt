@@ -126,3 +126,11 @@ fun ShortcutHint(
     if (!LocalShowShortcuts.current) return
     Text(keys, style = MaterialTheme.typography.labelMedium, color = color, modifier = Modifier.goneWithoutRoom().then(modifier))
 }
+
+/** A button's tooltip, with its key beside it while a keyboard is attached. */
+@Composable
+fun withKeys(label: String, action: ShortcutAction): String {
+    if (!LocalShowShortcuts.current) return label
+    val keys = AppShortcuts[action].keys.map { keyLabel(it) }
+    return if (keys.isEmpty()) label else "$label (${keys.joinToString(", ")})"
+}

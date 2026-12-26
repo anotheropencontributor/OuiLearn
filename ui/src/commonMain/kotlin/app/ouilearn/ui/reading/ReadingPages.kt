@@ -49,16 +49,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.reading.ReadingPage
-import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.keyLabel
 import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.components.LocalShowShortcuts
+import app.ouilearn.ui.components.withKeys
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.reading_contents
 import app.ouilearn.ui.res.reading_page_next
@@ -111,14 +109,6 @@ internal fun PageBar(pages: List<ReadingPage>, page: Int, onPage: (Int) -> Unit,
             }
         }
     }
-}
-
-/** A button's tooltip, with its key beside it while a keyboard is attached. */
-@Composable
-private fun withKeys(label: String, action: ShortcutAction): String {
-    if (!LocalShowShortcuts.current) return label
-    val keys = AppShortcuts[action].keys.map { keyLabel(it) }
-    return if (keys.isEmpty()) label else "$label (${keys.joinToString(", ")})"
 }
 
 /** The page number; it opens the list of pages, each with its part's title when it has one. */

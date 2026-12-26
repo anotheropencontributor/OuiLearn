@@ -628,6 +628,7 @@ entry fr-keuf
 entry fr-kinesitherapie
 entry fr-laisser-beton
 entry fr-poser-un-lapin
+entry fr-premiers-secours
 entry fr-reuf
 entry fr-reum
 entry fr-reup
@@ -22183,6 +22184,7 @@ entry pourquoi-ne-pas
 entry pourtant
 entry pourvu-que
 entry pouvez-vous-repeter
+entry premiers-soins
 entry prendre-au-serieux
 entry prendre-du-recul
 entry prendre-la-mouche
@@ -22248,6 +22250,7 @@ entry qc-jambette
 entry qc-lait-frappe
 entry qc-laveuse
 entry qc-les-yeux-plus-grands-que-la-panse
+entry qc-lettre-de-presentation
 entry qc-maringouin
 entry qc-matante
 entry qc-melon-d-eau

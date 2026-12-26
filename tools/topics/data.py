@@ -1411,7 +1411,7 @@ TOPICS = [
     },
     {
         "id": "texting",
-        "title": "Texting, abbreviations, and online life",
+        "title": "Texting and online life",
         "summary": "Abbreviations, texting shortcuts, short forms like resto and RDV, and words for apps and social media.",
         "title_fr": "Textos, abréviations et vie en ligne",
         "summary_fr": "Abréviations, raccourcis de texto, formes courtes comme resto et RDV, et mots des applis et des réseaux sociaux.",

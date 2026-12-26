@@ -18,6 +18,22 @@ package app.ouilearn.core.text
 internal class WordSenses(private val words: WordIndex, exceptions: List<TapException>) {
     private val exceptions: Map<String, List<TapException>> = exceptions.groupBy { it.word }
 
+    /**
+     * Whether « plus » at [i] is the negation where no « ne… plus » is found around its verb: the second of
+     * « ne… plus de lait, plus de pain et plus de fromage », or « ne… donc plus ».
+     */
+    private fun noLonger(text: String, tokens: List<Token>, i: Int): Boolean {
+        if (i < 3) return false
+        if (tokens[i - 1].text == "donc" && joinable(text, tokens, i - 3, 4)) return tokens[i - 3].text in NE && words.verbLemmas(tokens[i - 2].text, includeSelf = true).isNotEmpty()
+        if (tokens.getOrNull(i + 1)?.text !in OF || (tokens[i - 1].text != "et" && ',' !in text.substring(tokens[i - 1].end, tokens[i].start))) return false
+        for (j in i - 1 downTo maxOf(1, i - NEGATION_REACH)) {
+            if (text.substring(tokens[j].end, tokens[j + 1].start).any { it in ".;:!?" }) return false
+            // « il n'y a plus de lait, plus de pain et plus de fromage ».
+            if (tokens[j].text == "plus" && tokens[j + 1].text in OF && (maxOf(0, j - 3) until j).any { tokens[it].text in NE }) return true
+        }
+        return false
+    }
+
     /** Token [i]'s meaning: an entry of [TAP_EXCEPTIONS] if one matches here, otherwise the rules in [single]. */
     fun pick(text: String, tokens: List<Token>, i: Int): MarkWord? {
         exceptionAt(text, tokens, i)?.let { return it }
@@ -36,6 +52,8 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
                 words.grammar["tout"]?.let { return it }
             }
         }
+        // « on n'a plus de lait et plus de pain », « cela ne doit donc plus nous étonner »: no longer, though « ne » is far.
+        if (tokens[i].text == "plus" && noLonger(text, tokens, i)) words.lookupExpression("ne plus")?.let { return it }
         // « vingt et un ans », « mille et une nuits »: after a number and « et », the number one, not the article.
         if (tokens[i].text in UN_UNE && i >= 2 && tokens[i - 1].text == "et" && tokens[i - 2].text in TAKES_ET_UN &&
             joinable(text, tokens, i - 2, 3)
@@ -112,6 +130,10 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         if (text == "mal" && around.afterAvoir && !around.nextIsParticiple) candidates.firstOrNull { it.isNoun() }?.let { return it }
         // « un moindre mal », « un grand mal »: after a determiner and its adjective, the noun too.
         if (text == "mal" && around.determiner && !around.article) candidates.firstOrNull { it.isNoun() }?.let { return it }
+        // « puis-je l'avoir ? », « il nie l'avoir vu »: the verb, though « l' » also stands before the noun « avoir ».
+        if (text == "avoir" && around.before == "l") candidates.firstOrNull { it.isVerb() }?.let { return it }
+        // « un drôle de truc »: the adjective, not the old noun for a rascal.
+        if (text in ODD && around.next in OF) candidates.firstOrNull { it.isAdjective() }?.let { return it }
         // « juste une remarque », « juste à l'heure », « au juste »: only, exactly; « la juste cause » is not.
         if (text in ADVERB_BEFORE_GRAMMAR && ((around.nextIsGrammar && !around.determiner) || around.before == "au")) {
             candidates.firstOrNull { it.isAdverb() }?.let { return it }
@@ -123,9 +145,18 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         // « il vit à Paris », « elle vit simplement »: with a place or a manner after it, « vit » is « vivre »;
         // « il vit la mer », « elle vit que la porte était ouverte » are « voir », and so are « il le vit en rêve »
         // and « il vit là une occasion », with what was seen before it or further on.
-        if (text == "vit" && around.next in AFTER_LIVES && !around.seesObject) candidates.firstOrNull { it.term == "vivre" }?.let { return it }
+        // « Je sais où elle vit », « où vit ton frère ? »: where someone lives.
+        if (text == "vit" && !around.seesObject &&
+            (around.next in AFTER_LIVES || around.before == "où" || (around.twoBefore == "où" && around.next == null))
+        ) candidates.firstOrNull { it.term == "vivre" }?.let { return it }
         // « un match dure 90 minutes », « elles durent jusqu'à midi »: with how long after it, « durer », neither « dur » nor « devoir ».
         if (around.lasts) candidates.firstOrNull { it.term == "durer" }?.let { return it }
+        // « Ce film m'a beaucoup plu » is « plaire », « il a beaucoup plu cette nuit » is « pleuvoir ».
+        if (text == "plu") candidates.firstOrNull { it.term == if (around.pleases) "plaire" else "pleuvoir" }?.let { return it }
+        // « Il plut toute la nuit », but « il plut à tout le monde ».
+        if (text == "plut" && around.before == "il" && around.next !in TO) candidates.firstOrNull { it.term == "pleuvoir" }?.let { return it }
+        // « La neige fondait au soleil », but « ils fondaient une ville » and « ses espoirs se fondaient sur ».
+        if (text in MELTS && (around.nextIsArticle || (around.before == "se" && around.next == "sur"))) candidates.firstOrNull { it.term == "fonder" }?.let { return it }
         // « Tâche d'être à l'heure »: an order to try; « la tâche de traduire » is the task.
         if (text == "tâche" && around.sentenceStart && around.nextIsDeInfinitive) candidates.firstOrNull { it.isVerb() }?.let { return it }
         // « d'ordinaire, il se tait » is usually, with the noun; « rien d'ordinaire » and « rien que d'ordinaire » keep the adjective.
@@ -135,7 +166,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         if (around.pronounBefore && text !in PRONOUNS && !(around.stressedBefore && candidates.any { it.grammar })) {
             candidates.firstOrNull { it.isVerb() }?.let { return it }
         }
-        // « on pourrait reporter la réunion », « il vient souper »: after a verb that takes one, the infinitive.
+        // « on pourrait reporter la réunion », « il vient souper », « elle est partie déjeuner »: after a verb that takes one, the infinitive.
         if (around.afterInfinitiveVerb) candidates.firstOrNull { it.isInfinitive(text) }?.let { return it }
         // « le soir même », « la vertu même », « nous même »: after its noun or a stressed pronoun, the adjective
         // (very, -self), not the adverb « even »; « pas même », « même si » keep the adverb.
@@ -144,6 +175,15 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         ) {
             candidates.firstOrNull { it.isAdjective() }?.let { return it }
         }
+        // « grand et fort », « il est devenu trop fort »: joined to an adjective or after a verb like « être », the
+        // adjective. « Fort étonné », « il est fort tard », and « parle plus fort » are the adverb.
+        if (text == "fort" && around.describes && around.nextIsPlain) candidates.firstOrNull { it.isAdjective() }?.let { return it }
+        // « elle parlait haut », « il chante trop fort »: how it's said or sung.
+        if (text in ALOUD && around.said && !around.determiner) candidates.firstOrNull { it.isAdverb() }?.let { return it }
+        // « il alla droit au palais », « elle a marché droit vers lui »: straight.
+        if (text == "droit" && around.straightTo) candidates.firstOrNull { it.isAdverb() }?.let { return it }
+        // « triste, inquiète, anxieuse », « elle revenait inquiète de tout »: the adjective. « Le bruit inquiète l'école » is the verb.
+        if (text == "inquiète" && !around.pronounBefore && (around.next == null || around.next in AFTER_WORRIED)) candidates.firstOrNull { it.isAdjective() }?.let { return it }
         // « il n'a droit qu'à », « ils ont droit de vote »: after « avoir », the right.
         if (text == "droit" && around.afterAvoir) candidates.firstOrNull { it.isNoun() }?.let { return it }
         // « mon fils entre au collège », « il entre dans la salle »: the verb, not the preposition « between ».
@@ -210,6 +250,10 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         }
         // « elle a été élevée à la campagne »: the passive too, where the adjective would say something else.
         if (chosen.isAdjective() && around.afterEte && chosen.term in VERBS_AFTER_ETE) {
+            candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { return it }
+        }
+        // « elle s'est tue », « elle s'est méprise sur lui »: after an auxiliary, the verb that has it as its participle.
+        if (chosen.isVerb() && around.afterAuxiliary && !chosen.isInfinitive(text) && !chosen.hasParticiple(text)) {
             candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { return it }
         }
         // « elle est partie », « ils ont été faits »: after an auxiliary, the participle rather than the noun,
@@ -351,6 +395,16 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         val afterRienQue: Boolean = false,
         /** After « en » and an object pronoun: « en la prenant ». */
         val gerundPronoun: Boolean = false,
+        /** After « être » or a verb like « devenir », past « trop » and the like, or joined to an adjective. */
+        val describes: Boolean = false,
+        /** Nothing or a small word next: « plus fort que », but not « fort étonné », « fort tard », or « fort aise ». */
+        val nextIsPlain: Boolean = false,
+        /** After « parler », « crier », and the like, past « trop » and « bien ». */
+        val said: Boolean = false,
+        /** After a verb of movement and before where it leads: « aller droit au but ». */
+        val straightTo: Boolean = false,
+        /** « plu » from « plaire »: see [WordSenses.pleases]. */
+        val pleases: Boolean = false,
     ) {
         companion object {
             val NONE = Around(determiner = false)
@@ -382,6 +436,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             ((twoBefore !in STRESSED && twoBefore != "lui") || threeBefore !in BEFORE_STRESSED || words.candidates(word).any { it.isInfinitive(word) })
         val afterEtre = verbBefore != null && (verbBefore in ETRE_AUX || verbBefore in ETRE_OTHER)
         val afterCopula = verbBefore != null && verbBefore in COPULAS
+        val pastDegree = if (before in DEGREE || before == "bien") twoBefore else before
         return Around(
             determiner = determiner,
             before = before,
@@ -398,7 +453,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             afterEte = verbBefore == "été",
             auxiliaryNear = (1..3).asSequence().map { tokens.getOrNull(i - it)?.text }.takeWhile { it != null && it !in DETERMINERS }
                 .any { it in COMPOUND_AUX || it in AUXILIARY_OTHER },
-            afterInfinitiveVerb = verbBefore != null && verbBefore !in COMPOUND_AUX && takesInfinitive(verbBefore),
+            afterInfinitiveVerb = verbBefore != null && verbBefore !in COMPOUND_AUX && (takesInfinitive(verbBefore) || (before != null && words.verbLemmas(before, includeSelf = true).any { it in LEAVES })),
             afterPrepositionEn = before == "en" && !enIsPronoun,
             afterNoun = before != null && before !in NEEDS_DETERMINER && words.candidates(before).firstOrNull()?.isNoun() == true,
             nextIsWord = next != null,
@@ -440,6 +495,13 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
                 ?.let { after -> words.candidates(after).any { it.isInfinitive(after) } } == true,
             afterRienQue = twoBefore == "que" && threeBefore == "rien",
             gerundPronoun = twoBefore == "en" && before in GERUND_PRONOUNS,
+            describes = (pastDegree != null && (pastDegree in ETRE_AUX || pastDegree in ETRE_OTHER || (pastDegree in COPULAS && pastDegree !in SMELLS))) || afterEtre ||
+                (before in AND_OR && twoBefore != null && words.candidates(twoBefore).firstOrNull()?.isAdjective() == true) ||
+                (before in DEGREE && twoBefore in AND_OR && threeBefore != null && words.candidates(threeBefore).firstOrNull()?.isAdjective() == true),
+            nextIsPlain = next == null || (next in words.grammar && nextCandidates.none { it.isAdjective() || it.isAdverb() }),
+            said = pastDegree != null && words.verbLemmas(pastDegree, includeSelf = true).any { it in SAYING },
+            straightTo = (next == null || next in WHERE_TO) && before != null && (before in WENT || words.verbLemmas(before, includeSelf = true).any { it in MOVING }),
+            pleases = word == "plu" && pleases(text, tokens, i),
         )
     }
 
@@ -519,6 +581,12 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         if (tokens[i - 1].text in OBJECT_OR_ARTICLE && i >= 2 && tokens[i - 2].text in BEFORE_OBJECT && joinable(text, tokens, i - 2, 2)) {
             return false
         }
+        // « celui qui l'écoute », but « à qui la faute ? » and « ceux qui le soir… ».
+        if (tokens[i - 1].text in DEFINITE_ARTICLES && i >= 2 && tokens[i - 2].text == "qui" && joinable(text, tokens, i - 2, 2) &&
+            tokens[i].text !in TIMES && (i == 2 || tokens[i - 3].text !in BEFORE_STRESSED)
+        ) {
+            return false
+        }
         // « en la prenant »: « la » is the object of the verb in -ant, not an article.
         if (tokens[i].text.endsWith("ant") && tokens[i - 1].text in OBJECT_OR_ARTICLE && i >= 2 && tokens[i - 2].text == "en" && joinable(text, tokens, i - 2, 2)) {
             return false
@@ -532,7 +600,30 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         return true
     }
 
-    private companion object {
+    internal companion object {
+        /**
+         * Whether « plu » at token [i] comes from « plaire » and not « pleuvoir »: with someone it pleased
+         * (« ça lui a plu »), after « être » (« ils se sont plu ici »), or with a subject that isn't « il ».
+         * « Il a plu à Québec » stays rain.
+         */
+        fun pleases(text: String, tokens: List<Token>, i: Int): Boolean {
+            var k = i - 1
+            while (k >= 0 && joinable(text, tokens, k, 2) && (tokens[k].text in INSIDE_COMPOUND || tokens[k].text.endsWith("ment"))) k--
+            if (k < 0 || !joinable(text, tokens, k, 2)) return false
+            val auxiliary = tokens[k].text.substringBefore('-')
+            if (auxiliary in ETRE_AUX) return true
+            if ('-' in tokens[k].text) return !tokens[k].text.endsWith("il")
+            var s = k - 1
+            if (s >= 0 && tokens[s].text in NE) s--
+            val before = tokens.getOrNull(s)?.takeIf { joinable(text, tokens, s, 2) }?.text ?: return false
+            if (before in PLEASED) return true
+            return auxiliary in AVOIR_AUX && before != "il" && before != "y"
+        }
+
+        /** The person something pleases: « ça m'a plu ». */
+        private val PLEASED = setOf("me", "m", "te", "t", "lui", "leur", "nous", "vous")
+        private val TO = setOf("à", "au", "aux")
+        private val MELTS = setOf("fondait", "fondaient", "fondent", "fondais")
         /**
          * Everyday words that are spelled like a rarer noun in the decks: « il est » is not the east,
          * « son livre » is not a sound, « j'ai été » is not the summer, « je ne sais pas » is not a step.
@@ -546,16 +637,26 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             "mon", "sa", "ma", "ta", "mes", "tes", "ses", "entre", "sur", "sous", "devant", "derrière",
             "peu", "cesse",
         )
-        /**
-         * Adjectives in [NEEDS_DETERMINER] that are only the noun when no noun follows: « la bonne » is the
-         * maid and « une nouvelle » is news, « la bonne date » and « une nouvelle voiture » are not.
-         */
         /** « la plus belle », « les moins chers »: the comparative, never the noun « le plus ». */
         private val COMPARATIVES = setOf("plus", "moins")
         /** Words before which « le », « la », « l' », « les » is an object pronoun: « pour l'avoir fait ». */
         private val BEFORE_INFINITIVE = setOf("de", "d", "pour", "sans", "à", "par")
         private val AFTER_NE = setOf("pas", "plus", "jamais", "rien")
         private val NE = setOf("ne", "n")
+        private val OF = setOf("de", "d")
+        /** How far before « et plus de » the « ne… plus de » can stand. */
+        private const val NEGATION_REACH = 12
+        private val AFTER_WORRIED = setOf("de", "d", "du", "des", "pour", "et", "que", "qu", "à")
+        private val ALOUD = setOf("haut", "bas", "fort")
+        /** Copulas after which « fort » is still how: « ça sent fort ». */
+        private val SMELLS = setOf("sens", "sent", "sentent", "sentait", "sentaient", "sentir")
+        private val SAYING = setOf("parler", "crier", "chanter", "sauter", "voler", "rire")
+        private val MOVING = setOf("aller", "marcher", "courir", "foncer", "filer", "avancer")
+        /** « être » for « aller », in older stories: « il fut droit au palais ». */
+        private val WENT = setOf("fus", "fut", "furent")
+        private val WHERE_TO = setOf("à", "au", "aux", "vers", "sur", "dans", "chez", "devant", "jusqu")
+        /** Verbs an infinitive follows to say what for: « partir déjeuner ». */
+        private val LEAVES = setOf("partir", "sortir", "rentrer", "monter", "descendre", "courir")
         private val NEGATIONS = setOf("pas", "point", "rien", "plus", "jamais", "personne", "aucun", "aucune", "non", "ni")
         private const val PAS_DU_TOUT = "pas-du-tout"
         /** Stressed pronouns, which follow a preposition (« d'elle », « pour nous ») rather than come before a verb. */
@@ -635,7 +736,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         )
         /** Words in [NEEDS_DETERMINER] that are also the noun after these: « de droit », « d'autre part », « un petit somme ». */
         private val NOUN_AFTER = mapOf(
-            "droit" to setOf("de", "d", "même"),
+            "droit" to setOf("de", "d", "même", "en"),
             "part" to setOf("autre"),
             "bas" to setOf("en"),
             "somme" to setOf("petit", "bon"),
@@ -654,9 +755,11 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         private val ADJECTIVE_BEFORE_NOUN = setOf("bonne", "nouvelle", "nouvelles", "seconde")
         /** Adjectives that are adverbs before a small word: « juste une remarque », « juste à l'heure ». */
         private val ADVERB_BEFORE_GRAMMAR = setOf("juste")
+        private val ODD = setOf("drôle", "drôles")
         /** What « vit » is followed by when it is « vivre »: « il vit à Paris », « elle vit seule ». */
         private val AFTER_LIVES = setOf(
             "à", "au", "aux", "en", "dans", "chez", "ici", "là", "seul", "seule", "simplement", "encore", "toujours", "loin", "près", "depuis",
+            "avec", "comme", "longtemps", "très", "assez",
         )
         /** After one of these, a definite article starts what « vit » saw: « il vit encore la mer », « il vit là le danger ». */
         private val ADVERBS_AFTER_LIVES = setOf("ici", "là", "encore", "toujours")

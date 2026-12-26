@@ -471,7 +471,8 @@ class PhraseDrillTest {
         val france = items(PhraseKind.Expressions, Region.France)
         // The person of « à qqn » is a pronoun before the verb, so the gap stops at the verb.
         assertEquals(listOf("en veux", "en veux"), gaps(france, "en-vouloir-a"))
-        assertEquals(listOf("t'en prends"), gaps(france, "s-en-prendre-a"))
+        // « Ne t'en prends pas à moi »: with the person after it, the « à » is part of the phrase.
+        assertEquals(listOf("t'en prends pas à"), gaps(france, "s-en-prendre-a"))
         assertEquals(listOf("tirer les vers du nez"), gaps(france, "tirer-les-vers-du-nez"))
         // « tu / vous » is in most sentences without being the phrase.
         assertTrue(france.filter { it.term == "tu / vous" }.all { item -> item.examples.none { it.hasGap } })

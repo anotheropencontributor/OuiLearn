@@ -138,7 +138,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - In a lesson, **Practise again with new sentences** takes other good orders of the words, such as « J'ai vécu pendant deux ans à Québec » for « J'ai vécu à Québec pendant deux ans ».
 - In lessons and **Common mistakes**, a filled gap no longer leaves a space after an apostrophe, as in « d'accord ».
 - Tapping a word opens the right card in more sentences, such as « dure » in « le film dure deux heures » and « seconde » in « une seconde chance ».
-- A tap also opens a construction in the feminine, in the plural, in other persons and tenses, or in a question, such as « elle est contente de », « il lui arrivait de », and « avez-vous l'intention de ». Ordinary words that only look like one keep their own card.
+- A tap also opens a construction in the feminine, in the plural, in other persons and tenses, or in a question, such as « elle est contente de », « il lui arrivait de », and « avez-vous l'intention de ». It opens around « pas », « plus », « très », or « encore » too, as in « je n'ai pas besoin de » and « j'ai encore faim ». Ordinary words that only look like one keep their own card.
 
 ### Backups
 

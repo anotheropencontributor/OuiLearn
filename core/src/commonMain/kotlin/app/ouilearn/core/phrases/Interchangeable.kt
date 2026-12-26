@@ -30,6 +30,8 @@ internal object Interchangeable {
         listOf("pas de problème", "d'accord", "d'acc", "ça marche", "bien sûr"),
         listOf("d'accord", "d'acc", "ça marche", "pas de problème", "c'est correct"),
         listOf("c'est correct", "ce n'est pas grave"),
+        listOf("bonsoir", "bonne nuit", "à demain"),
+        listOf("on y va !", "c'est parti !"),
         listOf("tout à fait", "bien sûr", "je suis d'accord (avec toi)", "j'avoue"),
         listOf("merci", "merci infiniment"),
         listOf("je suis désolé(e)", "je suis désolé(e) pour toi"),
@@ -42,6 +44,7 @@ internal object Interchangeable {
         listOf("c'est dommage", "tant pis", "pas de chance !"),
         listOf("tant pis", "c'est la vie"),
         listOf("je n'en reviens pas", "sans blague ?"),
+        listOf("ça suffit !", "mais enfin !", "ben voyons !"),
         listOf("pas forcément", "ça dépend"),
         // Feelings
         listOf("c'est dommage", "c'est plate", "c'est poche"),
@@ -55,6 +58,8 @@ internal object Interchangeable {
         listOf("se faire des cheveux blancs", "se faire du souci"),
         listOf("être sur le gros nerf", "avoir les nerfs à fleur de peau", "être sur le qui-vive"),
         listOf("être sur le gros nerf", "avoir le trac"),
+        listOf("être en colère (contre qqn)", "être en (beau) fusil"),
+        listOf("être de bonne humeur / être de mauvaise humeur", "se lever du pied gauche"),
         // States
         listOf("avoir faim / avoir soif", "avoir une faim de loup", "avoir la dalle", "avoir un petit creux", "avoir l'estomac dans les talons"),
         listOf("être à bout", "être en PLS", "être brûlé", "être au bout du rouleau"),
@@ -71,7 +76,7 @@ internal object Interchangeable {
         listOf("peigner la girafe", "se tourner les pouces", "perdre son temps"),
         listOf("perdre son temps", "niaiser avec la puck", "se tâter"),
         listOf("en faire tout un plat", "en faire tout un fromage"),
-        listOf("avoir tort", "se mettre le doigt dans l'œil"),
+        listOf("avoir tort", "se mettre le doigt dans l'œil", "être à côté de la plaque"),
         listOf("avoir un poil dans la main", "avoir la flemme (de + infinitif)"),
         listOf("mettre la main à la pâte", "donner un coup de main (à qqn)"),
         listOf("avoir les pieds sur terre", "avoir la tête sur les épaules"),
@@ -103,6 +108,8 @@ internal object Interchangeable {
         listOf("le coup de grâce", "un coup de massue"),
         // Time and manner
         listOf("coup sur coup", "de suite"),
+        listOf("d'habitude", "en général"),
+        listOf("tout le temps", "sans arrêt", "nuit et jour"),
         listOf("en un clin d'œil", "en un tour de main", "en deux temps, trois mouvements", "en criant ciseau"),
         listOf("il y a belle lurette", "ça fait longtemps"),
         listOf("contre vents et marées", "coûte que coûte"),

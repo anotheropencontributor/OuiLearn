@@ -43,7 +43,7 @@ internal val NEVER_GENERATED = setOf(
 )
 
 // A whole word followed by a space, or an elided one: « le chat », « l'eau », never the « la » of « lame ».
-private val ARTICLE = Regex("""^(?:(?:le|la|les|un|une|des)\s+|l['’]\s*)""", RegexOption.IGNORE_CASE)
+internal val ARTICLE = Regex("""^(?:(?:le|la|les|un|une|des)\s+|l['’]\s*)""", RegexOption.IGNORE_CASE)
 
 /**
  * The feminine endings [inflections] gives an adjective, back to the masculine. A bare « e » is
@@ -96,7 +96,10 @@ private fun notationForms(term: String): List<String> {
             BRACKET.replace(t, " "),
             BRACKET.replace(t) { m -> if (m.groupValues[1].contains(NOT_SPOKEN)) " " else m.groupValues[1] },
         ).flatMap { c -> if (alt in BOTH_HALVES) c.split("…") else listOf(c.substringBefore("…")) }
-        for (c in candidates) {
+        for (candidate in candidates) {
+            // « casser les pieds à qqn » is « me casse les pieds » too, but « en vouloir » without « à » is to want some.
+            val c = candidate.trim().removeSuffix(" qqn")
+            if (c != candidate.trim() && c.endsWith(" à")) tokens(c).dropLast(1).takeIf { it.size > 2 }?.let { rest -> out += rest.joinToString(" ") { it.text } }
             if (PLACEHOLDER.containsMatchIn(c)) continue
             val words = tokens(c).map { it.text }
             if (words.size >= 2) out += words.joinToString(" ")
@@ -152,6 +155,50 @@ internal fun inflections(word: String, pos: String? = null): List<String> {
             "irai", "iras", "ira", "irons", "irez", "iront", "irais", "irait", "iraient").map { stem + it }
     }
     return forms
+}
+
+/**
+ * A noun of several [words] and the other ways it is written. What comes before a preposition takes the
+ * plural (« pommes de terre », « animaux de compagnie », « centres commerciaux ») or loses it (« un réseau
+ * social »). Often only the first word changes (« appareils photo », « un petit pois »), and a noun after
+ * « de » is written both ways (« boucles d'oreilles », « agence de voyage », « salle de bain »).
+ */
+internal fun compoundForms(words: List<String>): List<String> {
+    if (words.size < 2) return emptyList()
+    val head = words.indexOfFirst { it in COMPOUND_LINKS }.let { if (it < 0) words.size else it }
+    if (head == 0) return emptyList()
+    val forms = mutableListOf(words)
+    for (change in listOf(::plural, ::singular)) {
+        forms += words.mapIndexed { i, word -> if (i < head) change(word) else word }
+        forms += listOf(change(words[0])) + words.drop(1)
+    }
+    if (head == words.size - 2 && words[head] in OF) {
+        forms += forms.flatMap { form -> listOf(plural(form.last()), singular(form.last())).map { form.dropLast(1) + it } }
+    }
+    return forms.map { it.joinToString(" ") }.distinct()
+}
+
+private val OF = setOf("de", "d")
+private val COMPOUND_LINKS = OF + setOf("du", "des", "à", "au", "aux", "en")
+
+/** The nouns in -eu and -al that only take an « s ». */
+private val PLAIN_PLURAL = setOf("pneu", "bleu", "bal", "festival", "carnaval", "régal", "récital")
+
+private fun plural(word: String): String = when {
+    word.last() in "sxz" -> word
+    word in PLAIN_PLURAL -> word + "s"
+    word == "travail" -> "travaux"
+    word.endsWith("al") -> word.dropLast(2) + "aux"
+    word.endsWith("au") || word.endsWith("eu") -> word + "x"
+    else -> word + "s"
+}
+
+private fun singular(word: String): String = when {
+    word == "travaux" -> "travail"
+    word.endsWith("eaux") || word.endsWith("eux") -> word.dropLast(1)
+    word.endsWith("aux") -> word.dropLast(3) + "al"
+    word.length > 2 && word.endsWith("s") -> word.dropLast(1)
+    else -> word
 }
 
 /**

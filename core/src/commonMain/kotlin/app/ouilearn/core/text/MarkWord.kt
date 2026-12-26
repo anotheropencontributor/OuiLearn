@@ -27,6 +27,8 @@ data class MarkWord(
     val grammar: Boolean = false,
     /** For a grammar word: how it is used, beyond the gloss. */
     val note: String? = null,
+    /** The feminines of a noun of several words, « femme d'affaires » for « homme d'affaires »: `forms.json` has those of single words. */
+    val feminine: List<String> = emptyList(),
     /** The exact form as it appeared in the sentence when tapped (e.g. "va" for "aller"). */
     val surface: String? = null,
     /** What the form tapped can also be: see [TextWord.other]. */
@@ -40,9 +42,11 @@ data class WordMark(val start: Int, val end: Int, val word: MarkWord)
  * One word of a text, as the learner can tap it: [start] until [end] (exclusive) is what they see,
  * [text] the word itself in lower case, and [word] what it means, or null for a word OuiLearn
  * doesn't know, such as a name. [other] is the word it can also be a form of, where the sentence
- * doesn't settle it for a learner: « déplacé » is out of place, and also « déplacer ».
+ * doesn't settle it for a learner: « déplacé » is out of place, and also « déplacer ». [until] is where the
+ * expression that begins here ends, when words with cards of their own stand inside it: in « j'ai très
+ * envie de », « ai » and « envie de » are two words that open « avoir envie de ».
  */
-data class TextWord(val start: Int, val end: Int, val text: String, val word: MarkWord?, val other: MarkWord? = null)
+data class TextWord(val start: Int, val end: Int, val text: String, val word: MarkWord?, val other: MarkWord? = null, val until: Int = end)
 
 /** Deck entries and grammar words resolved from a search or external Look up query. */
 data class LookupMatches(
@@ -77,21 +81,26 @@ internal fun MarkWord.isNounLike(): Boolean {
     return p.startsWith("nom") || p.startsWith("noun")
 }
 
+/** A verb's term without its « se »: « lever » for « se lever ». */
+internal fun MarkWord.infinitive(): String = term.lowercase().let { if (it.startsWith("s")) REFLEXIVE.replace(it, "").trim() else it.trim() }
+
 /** The verb card itself, not a conjugated form: « pour le manger ». */
-internal fun MarkWord.isInfinitive(text: String): Boolean = isVerb() && REFLEXIVE.replace(term.lowercase(), "").trim() == text
+internal fun MarkWord.isInfinitive(text: String): Boolean = isVerb() && infinitive() == text
 
 /** Whether [text] is this verb's past participle, agreed or not: « partie », « faits ». */
 internal fun MarkWord.hasParticiple(text: String): Boolean {
     if (!isVerb()) return false
-    val lemma = REFLEXIVE.replace(term.lowercase(), "").trim()
+    val lemma = infinitive()
     if (lemma.isEmpty() || ' ' in lemma) return false
+    // Only « eu » and « été » begin with another letter than their verb, and this is asked of nearly every word.
+    if (text.firstOrNull() != lemma[0] && lemma != "avoir" && lemma != "être") return false
     val pp = FrenchConjugator.pastParticiple(lemma) ?: return false
     return matchesParticiple(text, pp)
 }
 
 /** Whether [text] is also this verb's present: the participles in -t of « faire », « écrire », « cuire ». */
 internal fun MarkWord.isPresentToo(text: String): Boolean {
-    val lemma = REFLEXIVE.replace(term.lowercase(), "").trim()
+    val lemma = infinitive()
     // « ouvert », « découvert », « offert »: the -rir verbs say « ouvre », « offre ».
     return text == FrenchConjugator.pastParticiple(lemma) && text.endsWith("t") && !lemma.endsWith("rir")
 }

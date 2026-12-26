@@ -15,6 +15,8 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.notes.NoteWords
+import app.ouilearn.core.reading.GlossaryItem
+import app.ouilearn.core.reading.GlossedWords
 import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.text.ExpressionWords
@@ -23,6 +25,7 @@ import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.Phrase
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.DeckRepository.Companion.CUSTOM_PREFIX
+import app.ouilearn.data.DeckRepository.Companion.QUERY_CHUNK
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -50,7 +53,11 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         val forms = content.wordForms()
         val words = db.entries().markWords().mapNotNull { w ->
             runCatching { Level.valueOf(w.level) }.getOrNull()?.let {
-                MarkWord(w.id, w.term, if (w.id.startsWith(CUSTOM_PREFIX)) w.gloss else Spelling.spell(w.gloss), it, POS.find(w.json)?.groupValues?.get(1), regional = w.region != Region.All.name)
+                MarkWord(
+                    w.id, w.term, if (w.id.startsWith(CUSTOM_PREFIX)) w.gloss else Spelling.spell(w.gloss), it, POS.find(w.json)?.groupValues?.get(1),
+                    regional = w.region != Region.All.name,
+                    feminine = if (' ' in w.term) feminines(w.json) else emptyList(),
+                )
             }
         }
         WordMarker(words, forms, GrammarWords.markWords(GrammarWords.parse(grammarJson)))
@@ -105,13 +112,13 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         return textUses.current() ?: levelUses.get(key = marker to level) { usesIn(marker, textsAt(level).inFrench()) }
     }
 
-    private fun List<ReadingText>.inFrench() = map { t -> t.id to t.paragraphs.map { it.fr } }
+    private fun List<ReadingText>.inFrench() = map { t -> Source(t.id, t.paragraphs.map { it.fr }, t.glossary) }
 
     /**
      * The lessons whose examples use each word, the same way as [textUses].
      */
     suspend fun lessonUses(): WordUses = uses(lessonUses) {
-        content.lessons().lessons.map { l -> l.id to l.examples.map { it.fr } }
+        content.lessons().lessons.map { l -> Source(l.id, l.examples.map { it.fr }) }
     }
 
     /** The expressions each word is in, and the words of each expression, with the [wordMarker]. */
@@ -122,20 +129,33 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         }
     }
 
-    private suspend fun uses(list: KeptLists.Kept<WordUses>, sources: suspend () -> List<Pair<String, List<String>>>): WordUses {
+    /** Every meaning of the entries with these [ids], by id. */
+    internal suspend fun meanings(ids: Collection<String>): Map<String, List<String>> =
+        ids.chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }.associate { it.id to decodeEntry(it.json).en }
+
+    private suspend fun uses(list: KeptLists.Kept<WordUses>, sources: suspend () -> List<Source>): WordUses {
         val marker = wordMarker()
         return list.get(key = marker) { usesIn(marker, sources()) }
     }
 
-    private fun usesIn(marker: WordMarker, sources: List<Pair<String, List<String>>>): WordUses {
+    private suspend fun usesIn(marker: WordMarker, sources: List<Source>): WordUses {
+        val found = sources.map { source ->
+            val words = GlossedWords(source.glossary, marker)
+            source.id to source.lines.flatMap(words::of)
+        }
+        // Only the words a glossary explains need their meanings read.
+        val explained = found.flatMapTo(HashSet()) { (_, words) -> words.mapNotNull { w -> w.word.word?.id.takeIf { w.item != null } } }
+        val meanings = meanings(explained)
         val out = HashMap<String, MutableList<String>>()
-        for ((sourceId, text) in sources) {
-            val ids = LinkedHashSet<String>()
-            for (line in text) marker.tappable(line).forEach { w -> w.word?.let { ids += it.id } }
+        for ((sourceId, words) in found) {
+            val ids = words.mapNotNullTo(LinkedHashSet()) { w -> w.card { meanings[it].orEmpty() } }
             for (id in ids) out.getOrPut(id) { ArrayList(2) } += sourceId
         }
         return WordUses(out)
     }
+
+    /** What [usesIn] reads: a lesson's examples, or a text with its glossary. */
+    private class Source(val id: String, val lines: List<String>, val glossary: List<GlossaryItem> = emptyList())
 
     private companion object {
         /** One word in common is chance. */
@@ -143,6 +163,13 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
 
         /** The part of speech in an entry's stored json, e.g. "pos":"n. m.". */
         private val POS = Regex("\"pos\"\\s*:\\s*\"([^\"]*)\"")
+
+        /** The feminines in an entry's stored json, e.g. "feminine":["petite amie"]. */
+        private val FEMININE = Regex("\"feminine\"\\s*:\\s*\\[([^\\]]*)\\]")
+        private val QUOTED = Regex("\"([^\"]+)\"")
+
+        private fun feminines(json: String): List<String> =
+            FEMININE.find(json)?.let { list -> QUOTED.findAll(list.groupValues[1]).map { it.groupValues[1] }.toList() }.orEmpty()
     }
 }
 

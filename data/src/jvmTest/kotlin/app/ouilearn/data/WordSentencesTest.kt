@@ -68,6 +68,16 @@ class WordSentencesTest {
     }
 
     @Test
+    fun aTextThatExplainsAnotherWordIsNotListed() = runBlocking {
+        // In « Le Barbier de Séville », « cuirassé » is wearing armour; in « L'Albatros », « mime » is the verb.
+        val uses = deck.finder.textUses()
+        assertTrue("barbier-calomnie" !in uses.of(idOf("cuirassé", "nom")))
+        assertTrue("albatros" !in uses.of(idOf("mime", "nom")) && "albatros" in uses.of(idOf("mimer", "verbe")))
+        assertTrue(meetings("cuirassé", "nom", Level.C2).sentences.none { it.source.id == "barbier-calomnie" })
+        assertTrue(meetings("mimer", "verbe", Level.C2).sources.any { it.id == "albatros" })
+    }
+
+    @Test
     fun aWordsPageFindsItsExpressionsTheEasiestFirst() = runBlocking {
         val expressions = deck.finder.expressionWords()
         val entries = deck.getAll(expressions.using(idOf("besoin", "nom"))).values

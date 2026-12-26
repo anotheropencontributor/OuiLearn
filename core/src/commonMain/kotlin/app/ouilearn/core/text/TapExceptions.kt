@@ -133,10 +133,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "After a pronoun, « lourde » is read as a form of the slang verb « lourder » (to fire). Before « de » it is the adjective: laden with.",
     ),
     TapException(
-        "s'était [plu] à", "lx-plaire-verb", "On commence à ne plus s'étonner que nous souhaitions étendre nos désirs au delà des bornes de la sainte ignorance qu'on s'était plu à nous marquer.",
-        "« plu » is the participle of both « pleuvoir » and « plaire », and the rules take « pleuvoir ». « Se plaire à » is to take pleasure in.",
-    ),
-    TapException(
         "[épouse] truitonne", "lx-epouser-verb", "« Épouse Truitonne, ou tu seras un oiseau pendant sept ans.",
         "At the start of a sentence, « Épouse » is read as the noun (wife). Before a name it is the imperative of « épouser »: marry Truitonne.",
     ),
@@ -165,16 +161,8 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "After « le », « fait » is read as the noun (a fact). Here « le » is the object pronoun and « faire plier » is the verb: makes it bend.",
     ),
     TapException(
-        "l'[avoir] une", "lx-avoir-verb", "L'avoir une «intello» comme copine de classe, ça dépannait bien quand on n'avait pas compris un truc.",
-        "After « l' », « avoir » is read as the noun (a credit note). Here « l' » is the object pronoun: having her as a classmate.",
-    ),
-    TapException(
         "être [défendue]", "lx-defendre-verb", "Je ne veux pas me défendre, je ne veux pas être défendue ; j'appartiens tout entière à la révolution sociale et je déclare accepter la responsabilité de tous mes actes.",
         "After « être », a participle with an adjective card of its own is read as that adjective, and « défendu » is forbidden. Here it is the passive of « défendre »: to be defended.",
-    ),
-    TapException(
-        "les [vers] du nez", "lx-ver-noun", "J'ai dû lui tirer les vers du nez pour savoir ce qui s'était passé.",
-        "« vers » is read as the noun « verse ». In « tirer les vers du nez à quelqu'un » (to worm something out of someone) it is the plural of « ver », worm.",
     ),
     TapException(
         "modique [somme]", "le-la-somme", "une modique somme",
@@ -205,20 +193,8 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "With no determiner, « mort » is read as the noun « death ». « Ivre mort » is the adjective: dead drunk.",
     ),
     TapException(
-        "marché [droit]", "lx-droit-adv", "Il a marché droit vers le narrateur.",
-        "« droit » is read as the adjective « right ». After a verb of movement it is the adverb: straight.",
-    ),
-    TapException(
         "si [haut] perchée", "lx-haut-adv", "Pauvrette ! de se voir si haut perchée, elle se croyait au moins aussi grande que le monde…",
         "After « si », « haut » is read as the adjective. It says how high she is perched: the adverb.",
-    ),
-    TapException(
-        "sauté si [haut]", "lx-haut-adv", "Elle avait sauté si haut hors de l'eau, qu'elle s'était élancée sur l'herbe.",
-        "After « si », « haut » is read as the adjective. It says how high the carp jumped: the adverb.",
-    ),
-    TapException(
-        "parlé [bas]", "lx-bas-adv", "Elle a parlé bas de peur qu'on ne l'entende.",
-        "« bas » is read as the adjective « low ». After « parler » it is the adverb: quietly.",
     ),
     TapException(
         "bois plus [bas]", "lx-bas-adv", "Mais je bois plus bas que vous.",
@@ -363,5 +339,29 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
     TapException(
         "[croquant] aux amandes", "lx-croquant-noun", "croquant aux amandes",
         "« croquant » is read as the adjective « crunchy ». Here it is the biscuit, the noun.",
+    ),
+    TapException(
+        "[nouvelle] incroyable", "lx-nouvelle-noun", "Une fois sur le quai, il a appris une nouvelle incroyable.",
+        "« incroyable » is also a noun, so « nouvelle » is read as the adjective « new ». Here it is the noun: a piece of news.",
+    ),
+    TapException(
+        "pour la [baiser]", "lx-baiser-verb", "Le bon connétable demanda son épée pour la baiser.",
+        "After « la », « baiser » is read as the noun « kiss ». Here « la » is the object and « baiser » the verb: to kiss it.",
+    ),
+    TapException(
+        "peuple [sorte]", "lx-sortir-verb", "Il agite les masses sans que le peuple sorte de ses foyers.",
+        "« sorte » is read as the noun « sort, kind ». After « sans que le peuple » it is the subjunctive of « sortir »: leaves.",
+    ),
+    TapException(
+        "ambitieux [pervers]", "lx-pervers-adj", "Les personnages ne sont que des ambitieux pervers.",
+        "« ambitieux » is read as an adjective, so « pervers » is read as the noun. Here « ambitieux » is the noun and « pervers » its adjective: wicked.",
+    ),
+    TapException(
+        "[destinée] au trône", "lx-destiner-verb", "Mademoiselle, destinée au trône ; Mademoiselle, le seul parti de France qui fût digne de Monsieur.",
+        "« destinée » is read as the noun « fate ». Before « au trône » it is the participle of « destiner »: intended for the throne.",
+    ),
+    TapException(
+        "[ouvert] du lundi", "lx-ouvert-adj", "Ouvert du lundi au samedi, de 8 h à 18 h.",
+        "First in a sentence, « Ouvert » is read as the participle of « ouvrir ». On a sign it is the adjective: open.",
     ),
 )

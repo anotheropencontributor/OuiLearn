@@ -169,7 +169,7 @@ class TextWords(
                     if (g.start > cursor) {
                         val gap = text.substring(cursor, g.start)
                         marker.tappable(gap).forEach { sub ->
-                            rest += sub.copy(start = sub.start + cursor, end = sub.end + cursor)
+                            rest += sub.copy(start = sub.start + cursor, end = sub.end + cursor, until = sub.until + cursor)
                         }
                     }
                     cursor = maxOf(cursor, g.end)
@@ -177,7 +177,7 @@ class TextWords(
                 if (cursor < w.end) {
                     val gap = text.substring(cursor, w.end)
                     marker.tappable(gap).forEach { sub ->
-                        rest += sub.copy(start = sub.start + cursor, end = sub.end + cursor)
+                        rest += sub.copy(start = sub.start + cursor, end = sub.end + cursor, until = sub.until + cursor)
                     }
                 }
             }

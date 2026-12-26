@@ -434,7 +434,7 @@ class BundledDeckTest {
             "tp-faire-des-heures-sup: faire des heures supplémentaires", "tp-faire-du-stop: faire de l'auto-stop",
             "tp-bande-dessinee: BD",
         )
-        val regional = setOf("char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande")
+        val regional = setOf("char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande", "s-en-mordre-les-doigts: s'en mordre les pouces")
         val found = written.flatMap { e -> e.variants.filter { it.card == null }.map { "${e.id}: ${it.term}" } }.toSet()
         assertEquals(same + regional, found)
     }

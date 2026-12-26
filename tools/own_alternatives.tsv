@@ -124,18 +124,21 @@ lx-avantage-noun		désavantage
 lx-avertir-verb	prévenir	
 lx-aviser-verb	avertir | prévenir	
 lx-bagnole-noun	voiture | auto	
+lx-baise-noun	sexe	
 lx-baisse-noun	diminution	hausse | augmentation
 lx-baisser-verb		monter | augmenter
 lx-balade-noun	promenade	
 lx-balader-verb	promener	
 lx-banal-adj		original
 lx-bandage-noun	pansement	
+lx-bander-verb	panser	débander
 lx-barrer-verb	bloquer	
 lx-bas-adj		haut
 lx-bas-adv		haut
 lx-bas-noun		haut
 lx-baser-verb	fonder	
 lx-bataille-noun	combat	
+lx-batard-adj	illégitime	légitime
 lx-batir-verb	construire	démolir | détruire
 lx-battre-verb	vaincre	
 lx-bavard-adj		silencieux | taciturne
@@ -147,6 +150,7 @@ lx-benefice-noun	profit	perte | déficit
 lx-benir-verb		maudire
 lx-bien-adv		mal
 lx-bien-noun		mal
+lx-bite-noun	pénis	
 lx-bizarre-adj		normal
 lx-bizarrement-adv	étrangement	
 lx-blaguer-verb	plaisanter	
@@ -155,6 +159,7 @@ lx-blanchir-verb		noircir
 lx-blogue-noun	blog	
 lx-bonde-adj		vide
 lx-bonte-noun	gentillesse	méchanceté
+lx-bordel-noun	désordre | pagaille	
 lx-boss-noun	patron | chef	
 lx-boucher-verb		déboucher
 lx-boucle-adj		raide
@@ -163,6 +168,8 @@ lx-bougie-noun	chandelle
 lx-bouquin-noun	livre	
 lx-boutique-noun	magasin	
 lx-brancher-verb		débrancher
+lx-branler-verb	vaciller	
+lx-branleur-noun	fainéant	
 lx-brave-adj		lâche
 lx-brievement-adv		longuement
 lx-briller-verb	étinceler	
@@ -209,7 +216,9 @@ lx-chauffage-noun		climatisation
 lx-chauffer-verb		refroidir
 lx-chef-noun	patron	
 lx-cher-adj	coûteux	
+lx-chiant-adj	ennuyeux	
 lx-chic-adj	élégant	
+lx-chier-verb	déféquer	
 lx-choix-noun	sélection	
 lx-chorale-noun	chœur	
 lx-chouette-adj	super | génial	
@@ -228,6 +237,7 @@ lx-cloche-adj	bête | stupide
 lx-clope-noun	cigarette	
 lx-coach-noun	entraîneur	
 lx-cocher-verb		décocher
+lx-cochon-adj	grivois | obscène	
 lx-cogner-verb	frapper	
 lx-colere-noun	rage | fureur	
 lx-colerique-adj	irascible	
@@ -252,6 +262,8 @@ lx-complot-noun	conspiration
 lx-comportement-noun	conduite	
 lx-comprehension-noun		incompréhension
 lx-comprime-noun	pilule	
+lx-con-adj	bête	intelligent
+lx-con-noun	idiot | abruti	
 lx-conclusion-noun		introduction
 lx-conditionnel-adj		inconditionnel
 lx-confesser-verb	avouer	
@@ -261,6 +273,7 @@ lx-confus-adj		clair
 lx-congeler-verb		décongeler
 lx-connaissance-noun		ignorance
 lx-connecter-verb		déconnecter
+lx-connerie-noun	bêtise	
 lx-connexion-noun		déconnexion
 lx-connu-adj	célèbre	
 lx-conseiller-verb	recommander	déconseiller
@@ -281,6 +294,8 @@ lx-cooperer-verb	collaborer
 lx-copie-noun		original
 lx-correct-adj		incorrect | faux
 lx-coucher-noun		lever
+lx-couille-noun	testicule	
+lx-couillon-noun	idiot | imbécile	
 lx-couloir-noun	corridor	
 lx-coupable-adj		innocent
 lx-coupure-noun	entaille	
@@ -303,6 +318,7 @@ lx-croustille-noun	chips
 lx-cru-adj		cuit
 lx-cruaute-noun		bonté
 lx-cuit-adj		cru
+lx-cul-noun	derrière	
 lx-culpabilite-noun		innocence
 lx-danger-noun		sécurité
 lx-dangereux-adj		sûr
@@ -353,6 +369,7 @@ lx-depart-noun		arrivée
 lx-dependant-adj		indépendant
 lx-depenser-verb		économiser
 lx-deplaire-verb		plaire
+lx-depuceler-verb	déflorer	
 lx-derober-verb	voler	
 lx-derouler-verb		enrouler
 lx-derriere-adv		devant
@@ -456,6 +473,7 @@ lx-embarrassant-adj	gênant
 lx-embarrasser-verb	gêner	
 lx-embauche-noun	recrutement	licenciement
 lx-embaucher-verb	engager | recruter	licencier
+lx-emmerde-noun	ennui	
 lx-emouvoir-verb	toucher	
 lx-empecher-verb		permettre
 lx-employe-noun	salarié	employeur | patron
@@ -492,6 +510,7 @@ lx-entraineur-noun	coach
 lx-entree-noun		sortie
 lx-entretien-noun	entrevue | interview	
 lx-entrevue-noun	entretien	
+lx-entuber-verb	arnaquer | duper	
 lx-envelopper-verb	emballer	déballer
 lx-environ-adv		exactement
 lx-envoi-noun		réception
@@ -553,6 +572,7 @@ lx-fatiguer-verb	épuiser	reposer
 lx-faute-noun	erreur	
 lx-faux-adv		juste
 lx-femme-noun		homme
+lx-femmelette-noun	mauviette	
 lx-ferme-adj		mou
 lx-fidele-adj		infidèle
 lx-fierte-noun		honte
@@ -574,6 +594,11 @@ lx-forcement-adv	inévitablement
 lx-forcer-verb	obliger | contraindre	
 lx-fort-adv		doucement
 lx-fourrure-noun	pelage	
+lx-foutaise-noun	baliverne | fadaise	
+lx-foutre-noun	sperme	
+lx-foutre-verb	ficher	
+lx-foutrement-adv	vachement | sacrément	
+lx-foutu-adj	fichu	
 lx-fragile-adj		solide
 lx-franc-adj	sincère | honnête	
 lx-franchise-noun		hypocrisie
@@ -587,6 +612,7 @@ lx-frise-adj		raide
 lx-froid-noun		chaleur | chaud
 lx-fute-adj	malin | rusé	
 lx-futur-noun		passé
+lx-gadoue-noun	boue	
 lx-gaffe-noun	bévue	
 lx-gagnant-noun		perdant
 lx-gamin-adj	espiègle	
@@ -612,6 +638,7 @@ lx-gentiment-adv		méchamment
 lx-gigantesque-adj		minuscule
 lx-glace-adj		brûlant
 lx-global-adj		partiel
+lx-gonzesse-noun	nana | meuf	mec
 lx-gosse-noun	gamin	
 lx-grace-noun	élégance	
 lx-grand-adj		petit
@@ -625,6 +652,7 @@ lx-gros-adj		mince | maigre
 lx-grossier-adj	impoli	poli
 lx-grotte-noun	caverne	
 lx-guerrier-adj		pacifique
+lx-gueuler-verb	hurler | crier	chuchoter
 lx-habille-adj		nu
 lx-habiller-verb		déshabiller
 lx-habit-noun	vêtement	
@@ -767,6 +795,7 @@ lx-longueur-noun		largeur
 lx-loser-noun	perdant	
 lx-louper-verb	rater | manquer	
 lx-lourd-adj		léger
+lx-lover-verb	enrouler	dérouler
 lx-luire-verb	briller	
 lx-lumineux-adj		sombre
 lx-lutte-noun	combat	
@@ -811,6 +840,9 @@ lx-meneur-noun	leader | chef
 lx-mental-adj		physique
 lx-mepris-noun	dédain	respect | estime
 lx-mepriser-verb	dédaigner	estimer
+lx-merder-verb		réussir
+lx-merdier-noun	désordre | pagaille	
+lx-merdique-adj	nul | minable	excellent
 lx-merveilleux-adj	magnifique	
 lx-meuf-noun	fille	mec
 lx-meurtre-noun	assassinat	
@@ -857,6 +889,7 @@ lx-necessairement-adv	forcément | inévitablement
 lx-net-adj		flou
 lx-neuf-adj		usé | vieux
 lx-niaiseux-adj	stupide	
+lx-nichon-noun	sein	
 lx-nier-verb		avouer | admettre
 lx-noble-adj	aristocratique	
 lx-noce-noun	mariage	
@@ -930,6 +963,7 @@ lx-physiquement-adv		mentalement
 lx-piger-verb	comprendre	
 lx-piqure-noun	injection	
 lx-pire-adj		meilleur
+lx-pisser-verb	uriner	
 lx-placer-verb	mettre	
 lx-plafond-noun		sol
 lx-plaindre-verb		envier
@@ -1097,8 +1131,10 @@ lx-sagesse-noun		folie
 lx-sain-adj		malade
 lx-saisir-verb		lâcher
 lx-salaire-noun	paie	
+lx-salaud-adj	ignoble	gentil
 lx-salete-noun		propreté
 lx-salir-verb		nettoyer
+lx-saloperie-noun	saleté	
 lx-sante-noun		maladie
 lx-saoul-adj		sobre
 lx-satisfaction-noun		insatisfaction | mécontentement
@@ -1120,6 +1156,7 @@ lx-serre-adj		ample | large
 lx-serrer-verb		desserrer
 lx-serviteur-noun		maître
 lx-severe-adj		indulgent
+lx-shit-noun	haschich | hasch	
 lx-show-noun	spectacle	
 lx-silencieux-adj		bruyant
 lx-similaire-adj		différent
@@ -1178,6 +1215,7 @@ lx-suspendre-verb	accrocher	décrocher
 lx-sympathique-adj	gentil	antipathique
 lx-talent-noun	don	
 lx-talentueux-adj	doué	
+lx-tapin-noun	boulot | turbin	
 lx-tare-adj	dingue	
 lx-tarif-noun	prix	
 lx-tas-noun	amas | monceau	

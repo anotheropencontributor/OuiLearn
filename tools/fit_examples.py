@@ -102,6 +102,19 @@ KEEP = {
     ("supplément", "Il y a un supplément pour les gros bagages."),
     ("résolu", "Elle s'est avancée d'un pas résolu."),
     ("enfreindre", "Quiconque enfreint le règlement sera exclu."),
+    # The English stays mild where the meaning is a strong swear word.
+    ("bite", "Quelqu'un a dessiné une bite sur le mur des toilettes."),
+    ("branlette", "Cet humoriste fait encore des blagues sur la branlette."),
+    ("chier", "Ce pigeon va chier sur ma voiture !"),
+    ("chiotte", "Après avoir mangé ce curry, j'ai passé une demi-heure aux chiottes."),
+    ("enculer", "Il a crié « va te faire enculer » à l'arbitre, et il a été expulsé."),
+    ("enfoiré", "Cet enfoiré est parti sans payer."),
+    ("merde", "J'ai marché dans une merde de chien."),
+    ("pisse", "Ça pue la pisse."),
+    ("pisser", "Le chien a pissé sur le tapis."),
+    ("salaud", "Ce salaud m'a volé mon vélo."),
+    ("salopard", "Ce salopard a menti à tout le monde."),
+    ("trouduc", "Ce trouduc s'est garé devant ma porte."),
 }
 # Examples whose English repeats the gloss although the French shows another word, the noun on a verb's card.
 DROP = {

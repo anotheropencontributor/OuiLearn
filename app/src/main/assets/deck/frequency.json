@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 54,
+ "version": 55,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -5456,7 +5456,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Putain, j'ai raté mon train !",
+     "en": "Damn, I've missed my train!"
+    }
+   ]
   },
   {
    "id": "lx-rappeler-verb",
@@ -5500,13 +5506,18 @@
    "examples": [
     {
      "fr": "Qu'est-ce qu'elles foutent ?",
-     "en": "What the fuck are they doing?"
+     "en": "What the hell are they doing?"
     }
    ],
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "ficher"
+    }
+   ]
   },
   {
    "id": "lx-tout-noun",
@@ -8981,8 +8992,8 @@
    "register": "vulgaire",
    "examples": [
     {
-     "fr": "J’ai marché dans une merde de chien.",
-     "en": "I stepped in dog shit."
+     "fr": "J'ai marché dans une merde de chien.",
+     "en": "I stepped in dog poo."
     }
    ],
    "tags": [
@@ -11706,7 +11717,18 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "derrière"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle a glissé sur la glace et elle est tombée sur le cul.",
+     "en": "She slipped on the ice and fell on her backside."
+    }
+   ]
   },
   {
    "id": "lx-soiree-noun",
@@ -15371,6 +15393,13 @@
     {
      "term": "bazar",
      "register": "familier"
+    },
+    {
+     "term": "désordre"
+    },
+    {
+     "term": "pagaille",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -18403,6 +18432,12 @@
     "(vulgar, baiser quelqu'un) to have sex with",
     "to fuck",
     "to screw"
+   ],
+   "examples": [
+    {
+     "fr": "Le chevalier s'incline et baise la main de la reine.",
+     "en": "The knight bows and kisses the queen's hand."
+    }
    ]
   },
   {
@@ -18793,7 +18828,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Il l'a traitée de pute, et elle a porté plainte.",
+     "en": "He called her a whore, and she went to the police."
+    }
+   ]
   },
   {
    "id": "lx-moitie-noun",
@@ -18923,7 +18964,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Le lion ouvre grand la gueule.",
+     "en": "The lion opens its mouth wide."
+    }
+   ]
   },
   {
    "id": "lx-appartement-noun",
@@ -20058,6 +20105,17 @@
    "unlisted": true,
    "accept": [
     "foolish act"
+   ],
+   "synonyms": [
+    {
+     "term": "bêtise"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J'ai fait une grosse connerie.",
+     "en": "I did a really stupid thing."
+    }
    ]
   },
   {
@@ -20657,7 +20715,22 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "idiot"
+    },
+    {
+     "term": "abruti",
+     "register": "familier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Arrête de faire le con et aide-moi !",
+     "en": "Stop acting like an idiot and help me!"
+    }
+   ]
   },
   {
    "id": "lx-personnel-adj",
@@ -23235,7 +23308,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Le mot « chat » s'écrit avec un a.",
+     "en": "The word \"chat\" is spelled with the letter A."
+    }
+   ]
   },
   {
    "id": "lx-arbre-noun",
@@ -26735,7 +26814,18 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "déféquer"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce pigeon va chier sur ma voiture !",
+     "en": "That pigeon is going to poo on my car!"
+    }
+   ]
   },
   {
    "id": "lx-devant-adv",
@@ -30258,7 +30348,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Ce salaud m'a volé mon vélo.",
+     "en": "That scumbag stole my bike."
+    }
+   ]
   },
   {
    "id": "lx-menace-noun",
@@ -33098,13 +33194,22 @@
    ],
    "pos": "nom",
    "rank": 1272,
-   "gender": "m",
+   "gender": "mf",
    "register": "vulgaire",
    "tags": [
     "fréquence"
    ],
    "unlisted": true,
-   "region": "fr"
+   "region": "fr",
+   "feminine": [
+    "enfoirée"
+   ],
+   "examples": [
+    {
+     "fr": "Cet enfoiré est parti sans payer.",
+     "en": "That jerk left without paying."
+    }
+   ]
   },
   {
    "id": "lx-employe-noun",
@@ -36789,7 +36894,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "fichu",
+     "register": "familier"
+    }
+   ]
   },
   {
    "id": "lx-prof-noun",
@@ -39540,7 +39651,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Arrête d'emmerder ta sœur !",
+     "en": "Stop bugging your sister!"
+    }
+   ]
   },
   {
    "id": "lx-adulte-noun",
@@ -39990,7 +40107,18 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "uriner"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le chien a pissé sur le tapis.",
+     "en": "The dog peed on the rug."
+    }
+   ]
   },
   {
    "id": "lx-bouge-noun",
@@ -40754,7 +40882,18 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "testicule"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il a reçu le ballon dans les couilles.",
+     "en": "The ball hit him in the nuts."
+    }
+   ]
   },
   {
    "id": "lx-suivant-adj",
@@ -42879,12 +43018,26 @@
    "synonyms": [
     {
      "term": "stupide"
+    },
+    {
+     "term": "bête"
     }
    ],
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "antonyms": [
+    {
+     "term": "intelligent"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "C'est trop con, on a raté le début du film.",
+     "en": "It's so stupid, we missed the start of the film."
+    }
+   ]
   },
   {
    "id": "lx-declaration-noun",
@@ -44782,7 +44935,18 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "pénis"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Quelqu'un a dessiné une bite sur le mur des toilettes.",
+     "en": "Someone drew a willy on the toilet wall."
+    }
+   ]
   },
   {
    "id": "lx-troupe-noun",
@@ -58724,6 +58888,17 @@
      "term": "foirer",
      "register": "familier"
     }
+   ],
+   "antonyms": [
+    {
+     "term": "réussir"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J'ai complètement merdé à l'examen.",
+     "en": "I completely screwed up the exam."
+    }
    ]
   },
   {
@@ -62319,7 +62494,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Le roi avait trois fils légitimes et un bâtard.",
+     "en": "The king had three legitimate sons and a bastard."
+    }
+   ]
   },
   {
    "id": "lx-tube-noun",
@@ -63579,7 +63760,13 @@
     "fréquence"
    ],
    "unlisted": true,
-   "region": "fr"
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Ce salopard a menti à tout le monde.",
+     "en": "That scumbag lied to everyone."
+    }
+   ]
   },
   {
    "id": "lx-girl-noun",
@@ -65797,7 +65984,23 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "enrouler"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "dérouler"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le marin love le cordage sur le pont.",
+     "en": "The sailor is coiling the rope on the deck."
+    }
+   ]
   },
   {
    "id": "lx-defier-verb",
@@ -71173,7 +71376,18 @@
     "fréquence"
    ],
    "unlisted": true,
-   "register": "familier"
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "saleté"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "C'est quoi, cette saloperie sur le tapis ?",
+     "en": "What's this filth on the rug?"
+    }
+   ]
   },
   {
    "id": "lx-drap-noun",
@@ -82691,12 +82905,21 @@
    "synonyms": [
     {
      "term": "pénible"
+    },
+    {
+     "term": "ennuyeux"
     }
    ],
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "C'est chiant, il faut tout recommencer.",
+     "en": "It's annoying, we have to start all over again."
+    }
+   ]
   },
   {
    "id": "lx-flirter-verb",
@@ -86927,7 +87150,18 @@
     "fréquence"
    ],
    "unlisted": true,
-   "region": "fr"
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "sein"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce soutien-gorge me fait mal aux nichons.",
+     "en": "This bra hurts my boobs."
+    }
+   ]
   },
   {
    "id": "lx-barman-noun",
@@ -87651,14 +87885,30 @@
    "en": [
     "to bandage",
     "to flex, to tighten the muscles, to strain, to tauten",
-    "to have a hard-on, to get a hard-on"
+    "(vulgar) to have a hard-on, to get a hard-on"
    ],
    "pos": "verbe",
    "rank": 3533,
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "panser"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "débander"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'infirmière lui a bandé la main.",
+     "en": "The nurse bandaged his hand."
+    }
+   ]
   },
   {
    "id": "lx-traite-noun",
@@ -88141,7 +88391,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Il a crié « va te faire enculer » à l'arbitre, et il a été expulsé.",
+     "en": "He shouted \"get stuffed\" at the referee and was sent off."
+    }
+   ]
   },
   {
    "id": "lx-jupe-noun",
@@ -88364,6 +88620,23 @@
    "synonyms": [
     {
      "term": "de merde"
+    },
+    {
+     "term": "nul"
+    },
+    {
+     "term": "minable"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "excellent"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le son est merdique dans cette salle.",
+     "en": "The sound is crappy in this room."
     }
    ]
   },
@@ -89664,6 +89937,17 @@
    "explicitAnswers": [
     "(vulgar, se branler) to masturbate",
     "to wank"
+   ],
+   "synonyms": [
+    {
+     "term": "vaciller"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La table branle un peu.",
+     "en": "The table wobbles a bit."
+    }
    ]
   },
   {
@@ -92750,7 +93034,21 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "grivois"
+    },
+    {
+     "term": "obscène"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il raconte toujours des histoires cochonnes.",
+     "en": "He's always telling dirty stories."
+    }
+   ]
   },
   {
    "id": "lx-fusion-noun",
@@ -97791,7 +98089,22 @@
     "fréquence"
    ],
    "unlisted": true,
-   "register": "familier"
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "baliverne",
+     "register": "familier"
+    },
+    {
+     "term": "fadaise"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Tout ce qu'il raconte, c'est de la foutaise.",
+     "en": "Everything he says is crap."
+    }
+   ]
   },
   {
    "id": "lx-fugitif-noun",
@@ -102349,7 +102662,32 @@
     "fréquence"
    ],
    "unlisted": true,
-   "region": "fr"
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "nana",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "meuf",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "mec",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "C'est qui, la gonzesse sur la photo ?",
+     "en": "Who's the chick in the photo?"
+    }
+   ]
   },
   {
    "id": "lx-perspective-noun",
@@ -102542,7 +102880,7 @@
    "examples": [
     {
      "fr": "Après avoir mangé ce curry, j'ai passé une demi-heure aux chiottes.",
-     "en": "After eating that curry, I spent half an hour in the shitter."
+     "en": "After eating that curry, I spent half an hour in the loo."
     }
    ],
    "tags": [
@@ -104029,6 +104367,22 @@
    "register": "familier",
    "accept": [
     "base"
+   ],
+   "synonyms": [
+    {
+     "term": "ignoble"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "gentil"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce que tu as fait est vraiment salaud.",
+     "en": "What you did was really rotten."
+    }
    ]
   },
   {
@@ -104265,19 +104619,24 @@
    "register": "vulgaire",
    "synonyms": [
     {
-     "term": "baiser"
+     "term": "baiser",
+     "register": "vulgaire"
     },
     {
-     "term": "défoncer"
-    },
-    {
-     "term": "faire l'amour"
+     "term": "défoncer",
+     "register": "vulgaire"
     }
    ],
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Je me suis fait niquer : cette montre est fausse.",
+     "en": "I got screwed: this watch is a fake."
+    }
+   ]
   },
   {
    "id": "lx-chaton-noun",
@@ -105643,15 +106002,15 @@
    "level": "B2",
    "term": "monté",
    "en": [
-    "hung"
+    "(bien monté) well-hung, hung"
    ],
    "pos": "adjectif",
    "rank": 4301,
-   "register": "populaire",
+   "register": "familier",
    "examples": [
     {
-     "fr": "bien monté",
-     "en": "well-hung"
+     "fr": "Il se vante d'être bien monté.",
+     "en": "He brags about being well-hung."
     }
    ],
    "tags": [
@@ -109315,7 +109674,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Elle m'a traitée de pétasse devant tout le monde.",
+     "en": "She called me a tart in front of everyone."
+    }
+   ]
   },
   {
    "id": "lx-epouvantable-adj",
@@ -117899,7 +118264,22 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "désordre"
+    },
+    {
+     "term": "pagaille",
+     "register": "familier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Quel merdier dans ce garage !",
+     "en": "What a mess in this garage!"
+    }
+   ]
   },
   {
    "id": "lx-blues-noun",
@@ -119943,8 +120323,8 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Il est possible, pour l'homme adulte, d'avoir un orgasme sans éjaculer.",
-     "en": "It is possible for an adult man to have an orgasm without ejaculating."
+     "fr": "Le mot « orgasme » vient du grec.",
+     "en": "The word \"orgasm\" comes from Greek."
     }
    ],
    "tags": [
@@ -120457,7 +120837,26 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "hurler"
+    },
+    {
+     "term": "crier"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "chuchoter"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Pas la peine de gueuler, je t'entends !",
+     "en": "No need to yell, I can hear you!"
+    }
+   ]
   },
   {
    "id": "lx-chauffage-noun",
@@ -121784,7 +122183,18 @@
     "fréquence"
    ],
    "unlisted": true,
-   "register": "vulgaire"
+   "register": "vulgaire",
+   "synonyms": [
+    {
+     "term": "sexe"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il ne pense qu'à la baise.",
+     "en": "All he thinks about is sex."
+    }
+   ]
   },
   {
    "id": "lx-intestin-noun",
@@ -122112,7 +122522,7 @@
    "examples": [
     {
      "fr": "Ça pue la pisse.",
-     "en": "It reeks of piss."
+     "en": "It reeks of pee."
     }
    ],
    "tags": [
@@ -126921,17 +127331,32 @@
    "level": "B2",
    "term": "branleur",
    "en": [
-    "wanker"
+    "wanker",
+    "(vulgar) slacker, lazy so-and-so"
    ],
    "pos": "nom",
    "rank": 5215,
-   "gender": "m",
+   "gender": "mf",
    "register": "vulgaire",
    "tags": [
     "fréquence"
    ],
    "unlisted": true,
-   "region": "fr"
+   "region": "fr",
+   "feminine": [
+    "branleuse"
+   ],
+   "synonyms": [
+    {
+     "term": "fainéant"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce branleur n'a rien fait de la journée.",
+     "en": "That slacker hasn't done a thing all day."
+    }
+   ]
   },
   {
    "id": "lx-beneficier-verb",
@@ -130476,7 +130901,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Mon amie de Shanghai parle wu avec ses parents.",
+     "en": "My friend from Shanghai speaks Wu with her parents."
+    }
+   ]
   },
   {
    "id": "lx-transformation-noun",
@@ -133448,6 +133879,9 @@
    "synonyms": [
     {
      "term": "problème"
+    },
+    {
+     "term": "ennui"
     }
    ],
    "tags": [
@@ -137082,9 +137516,10 @@
     "fréquence"
    ],
    "unlisted": true,
-   "synonyms": [
+   "examples": [
     {
-     "term": "se pignoler"
+     "fr": "Autrefois, des médecins croyaient que se masturber rendait aveugle.",
+     "en": "In the past, some doctors believed that masturbating made you blind."
     }
    ]
   },
@@ -143578,7 +144013,7 @@
    "examples": [
     {
      "fr": "Tu m'écoutes, merdeuse ?!",
-     "en": "You hear me, you little shit?!"
+     "en": "Are you listening to me, you little brat?!"
     }
    ],
    "tags": [
@@ -144551,6 +144986,12 @@
    ],
    "feminine": [
     "emmerdeuse"
+   ],
+   "examples": [
+    {
+     "fr": "Notre voisin est un emmerdeur : il se plaint de tout.",
+     "en": "Our neighbour is a pain in the arse: he complains about everything."
+    }
    ]
   },
   {
@@ -150586,7 +151027,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Les orgies romaines ont inspiré beaucoup de peintres.",
+     "en": "Roman orgies inspired many painters."
+    }
+   ]
   },
   {
    "id": "lx-panda-noun",
@@ -152333,7 +152780,23 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "illégitime"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "légitime"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce duc était le fils bâtard du roi.",
+     "en": "This duke was the king's bastard son."
+    }
+   ]
   },
   {
    "id": "lx-injonction-noun",
@@ -153796,7 +154259,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Ce trouduc s'est garé devant ma porte.",
+     "en": "That jerk parked in front of my door."
+    }
+   ]
   },
   {
    "id": "lx-epanouir-verb",
@@ -156541,7 +157010,7 @@
    "level": "C1",
    "term": "shit",
    "en": [
-    "cannabis"
+    "hash, hashish (cannabis resin)"
    ],
    "pos": "nom",
    "rank": 6698,
@@ -156550,7 +157019,24 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "haschich"
+    },
+    {
+     "term": "hasch"
+    }
+   ],
+   "accept": [
+    "cannabis"
+   ],
+   "examples": [
+    {
+     "fr": "Il s'est fait arrêter avec du shit dans son sac.",
+     "en": "He got arrested with hash in his bag."
+    }
+   ]
   },
   {
    "id": "lx-speculation-noun",
@@ -161160,7 +161646,18 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "sperme"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "En argot, « foutre » veut dire « sperme ».",
+     "en": "In slang, \"foutre\" means \"sperm\"."
+    }
+   ]
   },
   {
    "id": "lx-insultant-adj",
@@ -166070,7 +166567,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Démerde-toi tout seul !",
+     "en": "Manage on your own!"
+    }
+   ]
   },
   {
    "id": "lx-entuber-verb",
@@ -166086,7 +166589,22 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "synonyms": [
+    {
+     "term": "arnaquer",
+     "register": "familier"
+    },
+    {
+     "term": "duper"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le vendeur nous a bien entubés.",
+     "en": "The salesman really duped us."
+    }
+   ]
   },
   {
    "id": "lx-fausser-verb",
@@ -171029,7 +171547,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Cet humoriste fait encore des blagues sur la branlette.",
+     "en": "That comedian is still making jokes about masturbation."
+    }
+   ]
   },
   {
    "id": "lx-clemence-noun",
@@ -175495,12 +176019,29 @@
    ],
    "pos": "nom",
    "rank": 7702,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "unlisted": true,
-   "register": "populaire"
+   "register": "populaire",
+   "feminine": [
+    "couillonne"
+   ],
+   "synonyms": [
+    {
+     "term": "idiot"
+    },
+    {
+     "term": "imbécile"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je me suis fait avoir comme un couillon.",
+     "en": "I got taken in like an idiot."
+    }
+   ]
   },
   {
    "id": "lx-educatif-adj",
@@ -177188,7 +177729,7 @@
    "term": "catin",
    "en": [
     "harlot, slattern, whore",
-    "(Québec) doll, mannequin, dummy"
+    "(Québec, informal, dated) doll, mannequin, dummy"
    ],
    "pos": "nom",
    "rank": 7793,
@@ -177197,7 +177738,18 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Dans ce roman, une catin tombe amoureuse d'un comte.",
+     "en": "In this novel, a harlot falls in love with a count."
+    },
+    {
+     "fr": "La petite joue avec sa catin.",
+     "en": "The little girl is playing with her doll.",
+     "region": "qc"
+    }
+   ]
   },
   {
    "id": "lx-couver-verb",
@@ -181001,7 +181553,23 @@
     "fréquence"
    ],
    "unlisted": true,
-   "register": "familier"
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "vachement",
+     "register": "familier"
+    },
+    {
+     "term": "sacrément",
+     "register": "familier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "C'est foutrement bon !",
+     "en": "It's bloody good!"
+    }
+   ]
   },
   {
    "id": "lx-gag-noun",
@@ -204289,7 +204857,13 @@
      "term": "onanisme"
     }
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "La masturbation est longtemps restée un sujet tabou.",
+     "en": "Masturbation remained a taboo subject for a long time."
+    }
+   ]
   },
   {
    "id": "lx-mollet-noun",
@@ -207670,7 +208244,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "L'ouvrière enlève les nopes du drap.",
+     "en": "The worker removes the knots from the cloth."
+    }
+   ]
   },
   {
    "id": "lx-pelerinage-noun",
@@ -216975,7 +217555,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Le mot « fellation » vient du latin.",
+     "en": "The word \"fellatio\" comes from Latin."
+    }
+   ]
   },
   {
    "id": "lx-interphone-noun",
@@ -219759,7 +220345,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Les Grecs tiraient du sil une couleur jaune.",
+     "en": "The Greeks made a yellow colour from ochre clay."
+    }
+   ]
   },
   {
    "id": "lx-tau-noun",
@@ -219843,18 +220435,25 @@
    ],
    "pos": "verbe",
    "rank": 10265,
-   "register": "familier",
+   "register": "populaire",
    "tags": [
     "fréquence"
    ],
    "synonyms": [
     {
-     "term": "encloquer"
+     "term": "encloquer",
+     "register": "familier"
     }
    ],
    "unlisted": true,
    "accept": [
     "to impregnate"
+   ],
+   "examples": [
+    {
+     "fr": "Dans ce film, un riche homme d'affaires engrosse sa maîtresse.",
+     "en": "In this film, a rich businessman gets his mistress pregnant."
+    }
    ]
   },
   {
@@ -224075,7 +224674,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "À cette époque, la loi punissait la sodomie.",
+     "en": "At that time, the law punished sodomy."
+    }
+   ]
   },
   {
    "id": "lx-tiers-monde-noun",
@@ -233748,7 +234353,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Des fentons relient la cheminée au mur.",
+     "en": "Iron ties join the chimney to the wall."
+    }
+   ]
   },
   {
    "id": "lx-ingeniosite-noun",
@@ -234308,7 +234919,13 @@
    "tags": [
     "fréquence"
    ],
-   "region": "fr"
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "J'ai acheté du lait à la supérette du coin.",
+     "en": "I bought some milk at the local mini-market."
+    }
+   ]
   },
   {
    "id": "lx-cotier-adj",
@@ -239296,7 +239913,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Au XVIIe siècle, on jouait à l'hombre à la cour.",
+     "en": "In the 17th century, people played ombre at court."
+    }
+   ]
   },
   {
    "id": "lx-kayak-noun",
@@ -240556,7 +241179,13 @@
     "fréquence"
    ],
    "unlisted": true,
-   "register": "vulgaire"
+   "register": "vulgaire",
+   "examples": [
+    {
+     "fr": "Il a une réputation de baiseur.",
+     "en": "He has a reputation as a womaniser."
+    }
+   ]
   },
   {
    "id": "lx-chevreuil-noun",
@@ -241848,6 +242477,18 @@
    "register": "familier",
    "accept": [
     "sissy"
+   ],
+   "synonyms": [
+    {
+     "term": "mauviette",
+     "register": "familier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il traite de femmelette tout homme qui pleure, et ça me choque.",
+     "en": "He calls any man who cries a wimp, and it shocks me."
+    }
    ]
   },
   {
@@ -242212,12 +242853,7 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true,
-   "synonyms": [
-    {
-     "term": "Amérindienne"
-    }
-   ]
+   "unlisted": true
   },
   {
    "id": "lx-catapulte-noun",
@@ -263015,8 +263651,8 @@
    "level": "C2",
    "term": "dépuceler",
    "en": [
-    "(informal) to take (someone's) virginity",
-    "(figurative) to use for the first time"
+    "to take (someone's) virginity",
+    "(humorous, dépuceler une bouteille) to open (a bottle)"
    ],
    "pos": "verbe",
    "rank": 12834,
@@ -263026,6 +263662,18 @@
    "unlisted": true,
    "accept": [
     "to deflower"
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "déflorer"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On va dépuceler cette bouteille de champagne !",
+     "en": "We're going to open this bottle of champagne!"
+    }
    ]
   },
   {
@@ -266573,12 +267221,12 @@
    "level": "C2",
    "term": "tapin",
    "en": [
-    "(slang, dated) job"
+    "(slang, dated) work, job"
    ],
    "pos": "nom",
    "rank": 13046,
    "gender": "m",
-   "register": "familier",
+   "register": "populaire",
    "tags": [
     "fréquence"
    ],
@@ -266586,7 +267234,23 @@
    "explicit": [
     "(France, slang, faire le tapin) to work as a prostitute, to solicit"
    ],
-   "explicitWarning": true
+   "explicitWarning": true,
+   "synonyms": [
+    {
+     "term": "boulot",
+     "register": "familier"
+    },
+    {
+     "term": "turbin",
+     "register": "familier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Dans l'argot des années 1930, « tapin » voulait dire « travail ».",
+     "en": "In 1930s slang, \"tapin\" meant \"work\"."
+    }
+   ]
   },
   {
    "id": "lx-trappeur-noun",
@@ -272888,6 +273552,17 @@
    "register": "familier",
    "accept": [
     "private parts"
+   ],
+   "examples": [
+    {
+     "fr": "Il est tombé sur les foufounes.",
+     "en": "He fell on his bum.",
+     "region": "qc"
+    },
+    {
+     "fr": "En France, « foufoune » désigne le sexe de la femme.",
+     "en": "In France, \"foufoune\" means the female genitals."
+    }
    ]
   },
   {
@@ -305047,7 +305722,7 @@
    "id": "lx-das-noun",
    "type": "word",
    "level": "C2",
-   "term": "das",
+   "term": "DAS",
    "en": [
     "SAR (specific absorption rate, of a phone)"
    ],
@@ -305057,7 +305732,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Le DAS de ce téléphone est assez bas.",
+     "en": "This phone has a fairly low SAR."
+    }
+   ]
   },
   {
    "id": "lx-defection-noun",
@@ -318105,11 +318786,17 @@
    "pos": "nom",
    "rank": 16195,
    "gender": "m",
-   "notes": "Also feminine: la bamboula means “bamboula”. Said of a person, « bamboula » is a racist slur.",
+   "notes": "Also feminine: la bamboula means “a wild party” (informal). Said of a person, « bamboula » is a racist slur.",
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Le musée expose un bamboula, un tambour africain.",
+     "en": "The museum displays a bamboula, an African drum."
+    }
+   ]
   },
   {
    "id": "lx-barde-noun",
@@ -319194,7 +319881,7 @@
    "level": "B1",
    "term": "moufle",
    "en": [
-    "mitten",
+    "(France) mitten",
     "block and tackle"
    ],
    "pos": "nom",
@@ -319202,6 +319889,17 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Mets tes moufles, il neige !",
+     "en": "Put your mittens on, it's snowing!",
+     "region": "fr"
+    },
+    {
+     "fr": "On soulève le moteur avec une moufle.",
+     "en": "We lift the engine with a block and tackle."
+    }
    ]
   },
   {
@@ -344007,7 +344705,13 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Le cunnilingus peut transmettre certaines infections.",
+     "en": "Cunnilingus can pass on certain infections."
+    }
+   ]
   },
   {
    "id": "lx-dedoublement-noun",
@@ -354505,7 +355209,13 @@
      "term": "orgastique"
     }
    ],
-   "unlisted": true
+   "unlisted": true,
+   "examples": [
+    {
+     "fr": "Ce gâteau au chocolat est orgasmique !",
+     "en": "This chocolate cake is orgasmic!"
+    }
+   ]
   },
   {
    "id": "lx-planant-adj",
@@ -368040,7 +368750,7 @@
    "level": "C2",
    "term": "grognasse",
    "en": [
-    "a grouchy, unpleasant woman (insult)"
+    "(insult) cow, old bag (woman)"
    ],
    "pos": "nom",
    "rank": 19243,
@@ -368048,7 +368758,15 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "register": "vulgaire",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Il a traité la gérante de grognasse et on l'a mis dehors.",
+     "en": "He called the manager an old cow and got thrown out."
+    }
+   ]
   },
   {
    "id": "lx-grouillot-noun",
@@ -369053,7 +369771,14 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "register": "populaire",
+   "examples": [
+    {
+     "fr": "Cette crevure a volé l'argent de sa grand-mère.",
+     "en": "That scumbag stole his grandmother's money."
+    }
+   ]
   },
   {
    "id": "lx-criminologue-noun",
@@ -374293,7 +375018,7 @@
    "level": "B2",
    "term": "gadoue",
    "en": [
-    "mud, muck",
+    "(France, informal) mud, muck",
     "(Québec) slush"
    ],
    "pos": "nom",
@@ -374301,6 +375026,23 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "synonyms": [
+    {
+     "term": "boue"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants jouent dans la gadoue.",
+     "en": "The children are playing in the mud.",
+     "region": "fr"
+    },
+    {
+     "fr": "Mes bottes sont pleines de gadoue.",
+     "en": "My boots are covered in slush.",
+     "region": "qc"
+    }
    ]
   },
   {

@@ -118,6 +118,9 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                ("gibet", "nom"), ("caca", "adjectif")}
 # Wiktionary has no label, or a stronger one than the word carries today.
 REGISTER_FIXES = {("truc", "nom"): "familier",
+                  ("dépuceler", "verbe"): "familier", ("grognasse", "nom"): "vulgaire",
+                  ("crevure", "nom"): "populaire", ("engrosser", "verbe"): "populaire",
+                  ("tapin", "nom"): "populaire", ("monté", "adjectif"): "familier",
                   ("époustouflant", "adjectif"): "familier", ("saloperie", "nom"): "familier",
                   ("bouquin", "nom"): "familier", ("gratis", "adverbe"): "familier",
                   ("pipi", "nom"): "familier", ("mamie", "nom"): "familier", ("papi", "nom"): "familier",
@@ -284,8 +287,8 @@ NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravo
 # which rest on other descriptions of Québec French. Wiktionary's labels give no region, so without
 # this they would be listed for both. A word with the mark on only some of its meanings stays out
 # (« basket », « moufle »), and so does one Québec's own media use (« parking », « pull », « shopping »).
-FRANCE_ONLY = {("mec", "nom"), ("pote", "nom"), ("frangin", "nom"), ("clope", "nom"), ("toubib", "nom"),
-               ("nana", "nom"), ("bosser", "verbe"), ("môme", "nom"), ("mouflet", "nom"),
+FRANCE_ONLY = {("grognasse", "nom"), ("mec", "nom"), ("pote", "nom"), ("frangin", "nom"), ("clope", "nom"),
+               ("toubib", "nom"), ("nana", "nom"), ("bosser", "verbe"), ("môme", "nom"), ("mouflet", "nom"),
                ("flingue", "nom"), ("enfoiré", "nom"), ("salopard", "nom"), ("nichon", "nom"),
                ("gonzesse", "nom"), ("tonton", "nom"), ("branleur", "nom"), ("emmerde", "nom"),
                ("costard", "nom"), ("pépé", "nom"), ("tong", "nom"), ("bide", "nom"), ("jules", "nom"),
@@ -331,7 +334,7 @@ QUEBEC_ONLY = {("carter", "verbe"), ("caller", "verbe"),
                ("tire", "nom")}
 # Lexique writes every lemma in lower case. These cards show their capital; ids and fixes keep the
 # lower-case lemma.
-CAPITALISED = {"noël": "Noël"}
+CAPITALISED = {"noël": "Noël", "das": "DAS"}
 # Lexique writes these in the 1990 spelling only, while the deck keeps to the traditional one
 # (« chaîne », « boîte »). Typed answers take both.
 RESPELLED = {"traine": "traîne", "boitier": "boîtier"}
@@ -784,7 +787,7 @@ PRONOMINAL = {"souvenir", "méfier", "évanouir", "écrouler", "emparer", "suici
 H_ASPIRE = {"hâter", "heurter", "hisser", "hasarder", "hérisser"}
 # The other-gender sense is too obscure to be worth a note.
 NO_NOTE = {"espace", "part", "période", "liquide", "pipe", "barbe", "marine", "aigle", "tata", "suspense",
-           "foudre", "tire", "pique", "bouffe"}
+           "foudre", "tire", "pique", "bouffe", "bamboula"}
 # Wiktionary's synonyms here are archaic negation words, not alternatives.
 NO_SYNONYMS = {"pas"}
 # Wiktionary's examples are for a sense the card doesn't show (« moi avec », me too, is regional);
@@ -2817,6 +2820,13 @@ SYNONYM_FIXES = {
     ("cocu", "cornard"): {"term": "cornard", "register": "populaire"},
     ("fêtard", "bambocheur"): {"term": "bambocheur", "register": "familier"},
     ("farfelu", "ridicule"): {"term": "extravagant"},
+    # A neutral word can't answer for a slur or for a vulgar verb.
+    ("squaw", "Amérindienne"): None,
+    ("niquer", "faire l'amour"): None,
+    ("niquer", "baiser"): {"term": "baiser", "register": "vulgaire"},
+    ("niquer", "défoncer"): {"term": "défoncer", "register": "vulgaire"},
+    ("masturber", "se pignoler"): None,
+    ("engrosser", "encloquer"): {"term": "encloquer", "register": "familier"},
 }
 # Examples are left out when the English swears or the French uses a word from tools/unlisted.tsv,
 # so cards a child may see stay clean. The swearing words themselves are unlisted cards.
@@ -3192,7 +3202,7 @@ WARNING_NOTES = {
     "gosse": "In Québec, say « enfant » or « jeune ».",
     "tapette": "Said of a person, « tapette » is a homophobic slur, and a strong one in Québec. "
                "For the tool, « une tapette à mouches » is always safe.",
-    "bamboula": "Said of a person, « bamboula » is a racist slur.",
+    "bamboula": "Also feminine: la bamboula means “a wild party” (informal). Said of a person, « bamboula » is a racist slur.",
     "chien": "« Une chienne » is a female dog; said of a woman, it is a vulgar insult.",
     "chatte": "« Un chat » is the usual word for any cat.",
     "baiser": "As a verb, « baiser » is vulgar today: to kiss someone is « embrasser ».",

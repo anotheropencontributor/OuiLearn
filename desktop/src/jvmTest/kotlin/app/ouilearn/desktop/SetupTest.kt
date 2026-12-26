@@ -134,7 +134,7 @@ class SetupTest {
             click("Light")
             click("Remind me each day")
             waitUntil(timeoutMillis = 30_000) { settings(app).remindersEnabled }
-            assertEquals(skipped(app).copy(newPerDay = 8, dailyGoal = 15, remindersEnabled = true), settings(app))
+            assertEquals(skipped(app).copy(newPerDay = 8, easierPerDay = 3, dailyGoal = 15, remindersEnabled = true), settings(app))
             key(Key.Enter)
             waitFor("Something else")
         }

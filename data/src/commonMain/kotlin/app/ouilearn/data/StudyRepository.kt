@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Fsrs
@@ -207,32 +208,33 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val metLinks = links(met)
         // Easier words the learner hasn't sorted yet can take a few of today's new-card slots, so
         // they get checked a little at a time instead of in one long sorting session.
-        val easier = if (topic != null || newLeft == 0 || !settings.mixEasierWords) emptyList() else {
-            val slots = minOf(newLeft, (settings.easierPerDay - db.cards().introducedBelowSince(dayStart, day.end(now), settings.startLevel.name)).coerceAtLeast(0))
-            if (slots == 0) emptyList() else {
-                // More than the slots, for the words that wait for another day.
-                val ids = untriaged(settings, slots * 2)
-                if (ids.isEmpty()) emptyList() else {
-                    val byEntry = db.cards().forEntries(ids).groupBy { it.entryId }
-                    val cards = ids.mapNotNull { id ->
-                        // A word is never met first by ear.
-                        val cards = byEntry[id].orEmpty().filter { it.direction.name in directions && it.direction != Direction.Listening }
-                        cards.firstOrNull { it.direction == Direction.Recognition } ?: cards.firstOrNull()
-                    }
-                    apart(cards, met, metLinks).take(slots)
-                }
+        val easierBefore = if (topic != null || newLeft == 0 || !settings.mixEasierWords) 0 else
+            db.cards().introducedBelowSince(dayStart, day.end(now), settings.startLevel.name)
+        // They leave a third of the day at least, or someone with three new cards a day would never see a
+        // word of their own level.
+        val mostEasier = (introduced + newLeft).let { it - (it + 2) / 3 }
+        val slots = if (topic != null || !settings.mixEasierWords) 0 else minOf(newLeft, (minOf(settings.easierPerDay, mostEasier) - easierBefore).coerceAtLeast(0))
+        // More than the slots, for the words that wait for another day.
+        val easierIds = if (slots == 0) emptyList() else untriaged(settings, slots * 2)
+        val easierCards = if (easierIds.isEmpty()) emptyList() else {
+            val byEntry = db.cards().forEntries(easierIds).groupBy { it.entryId }
+            easierIds.mapNotNull { id ->
+                // A word is never met first by ear.
+                val cards = byEntry[id].orEmpty().filter { it.direction.name in directions && it.direction != Direction.Listening }
+                cards.firstOrNull { it.direction == Direction.Recognition } ?: cards.firstOrNull()
             }
         }
-        val easierIds = easier.map { it.entryId }.toSet()
-        val freshLeft = newLeft - easier.size
+        val easierToday = minOf(slots, easierCards.size)
+        val freshLeft = newLeft - easierToday
         val random = settings.newCardOrder == NewCardOrder.Random
         // Yesterday's words come back in the other direction ahead of every word not met yet, so on
         // their own they would leave some days with hardly a new word. Each direction gets its turn.
         val takesTurns = scope.staggered
+        val today = day.dayNumber(now)
         // With fewer new cards than directions, a word not met yet opens some of the days instead, or the
         // hundreds of words that come back after moving up a level would take every one of them.
-        val unmetOpens = freshLeft < directions.size && day.dayNumber(now) % directions.size == 0L
-        val turnsForMet = if (unmetOpens) freshLeft - 1 else (freshLeft * (directions.size - 1) + directions.size - 1) / directions.size
+        fun unmetOpens(left: Int) = left < directions.size && today % directions.size == 0L
+        fun turnsForMet(left: Int) = if (unmetOpens(left)) (left - 1).coerceAtLeast(0) else (left * (directions.size - 1) + directions.size - 1) / directions.size
         var started: Map<String, Started>? = null
         suspend fun freshPart(only: String?, part: Int): List<CardEntity> {
             // A word can have a new card in every direction studied, and one that is busy in all but one.
@@ -254,15 +256,29 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             val unmet = if (allMet) read(scope.sentences, listOf(Direction.Recognition.name)) else emptyList()
             // The other way round, words already met can sit far behind a long list of words asked for, and
             // anywhere in a random order.
-            val metShort = takesTurns && rows.size >= limit && rows.count { it.direction != Direction.Recognition } < turnsForMet
+            val metShort = takesTurns && rows.size >= limit && rows.count { it.direction != Direction.Recognition } < turnsForMet(freshLeft)
             val met = if (metShort) read(sentences = false, directions - Direction.Recognition.name) else emptyList()
             return (rows + words + unmet + met).filter { it.entryId !in easierIds && it.entryId !in busy }.distinctBy { it.entryId }
+        }
+        // The most frequent words are nearly all verbs and small words. A beginner's first forty have people,
+        // food, and places among them, and then the words go on by frequency.
+        suspend fun openingFirst(words: List<CardEntity>, only: String?): List<CardEntity> {
+            if (settings.startLevel != Level.A1 || Level.A1 !in settings.levels || EntryType.Word !in settings.types) return words
+            if (only != null || settings.topics.isNotEmpty() || FREQUENCY_DECK !in settings.decks) return words
+            val counts = started ?: startedByLevel().also { started = it }
+            if ((counts[Level.A1.name]?.words ?: 0) >= OPENING_WORDS.size) return words
+            val cards = db.cards().forEntries(OPENING_WORDS).filter {
+                it.state == CardState.New && it.flag == Flag.None && it.priority == 0 && it.entryId !in met && it.direction != Direction.Listening &&
+                    it.direction.name in directions && (!takesTurns || it.direction == Direction.Recognition)
+            }.sortedBy { OPENING_WORDS.indexOf(it.entryId) }
+            val ordinary = words.indexOfFirst { it.priority == 0 && !it.entryId.startsWith(DeckRepository.CUSTOM_PREFIX) }.let { if (it < 0) words.size else it }
+            return (words.take(ordinary) + cards + words.drop(ordinary)).distinctBy { it.entryId }
         }
         // In random order each level is shuffled as a whole. Otherwise the frequency words and the
         // expressions and idioms are read apart, each in its own order, and mixed level by level.
         suspend fun freshCards(only: String?): List<CardEntity> {
             if (random) return freshPart(only, PART_ALL)
-            val words = freshPart(only, PART_WORDS)
+            val words = openingFirst(freshPart(only, PART_WORDS), only)
             val phrases = freshPart(only, PART_PHRASES)
             if (words.isEmpty() || phrases.isEmpty()) return words + phrases
             val entries = db.entries().getAll((words + phrases).map { it.entryId }).associateBy { it.id }
@@ -286,51 +302,66 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
                 opening = { if (it == firstCards) OPENING_PHRASES else 0 },
             ) { counts[Level.entries.getOrNull(it % 10)?.name] ?: Started(0, 0) }
         }
+        val waitingNew = if (freshLeft == 0) emptyList() else freshCards(topic)
+        // Sentences from lessons and mistakes come with the words asked for, but take at most a third
+        // of the day's new cards, so a day of lessons doesn't stall the words for days after it. The
+        // rest wait their turn. They come off the top: in the turns below they would only use up those
+        // of the words not met yet, which sort behind them.
+        val sentenceIds = if (topic != null) emptySet() else
+            waitingNew.filter { it.priority > 0 }.map { it.entryId }.distinct()
+                .chunked(QUERY_CHUNK).flatMap { db.entries().sentencesAmong(it) }.toSet()
+        val sentences = if (sentenceIds.isEmpty()) emptyList() else {
+            val ofToday = sentenceShare(introduced - easierBefore + freshLeft, today) - db.cards().introducedSentencesSince(dayStart, day.end(now))
+            waitingNew.filter { it.entryId in sentenceIds }.distinctBy { it.entryId }.take(ofToday.coerceIn(0, freshLeft))
+        }
+        val wordsLeft = freshLeft - sentences.size
         fun inTurns(cards: List<CardEntity>): List<CardEntity> {
             if (!takesTurns) return cards
             val (unmet, met) = cards.partition { it.direction == Direction.Recognition }
-            return takeTurns(unmet, met, metForEach = directions.size - 1, unmetOpens)
+            return takeTurns(unmet, met, metForEach = directions.size - 1, unmetOpens(wordsLeft))
         }
-        val usual = if (freshLeft == 0) emptyList() else inTurns(freshCards(topic))
+        val usual = inTurns(waitingNew.filter { it.entryId !in sentenceIds })
         // Words the learner added on purpose come first, as the sheet that adds them says, ahead of
         // the topics they chose to start with. Those fill the rest of today's new cards before
         // anything else, taking turns so each gets a share. Once all their words have been started,
         // the usual order carries on.
-        // Sentences from lessons and mistakes come with the words asked for, but take at most a third
-        // of the day's new cards, so a day of lessons doesn't stall the words for days after it. The
-        // rest wait their turn.
-        val sentenceIds = if (topic != null) emptySet() else
-            usual.filter { it.priority > 0 }.map { it.entryId }.distinct()
-                .chunked(QUERY_CHUNK).flatMap { db.entries().sentencesAmong(it) }.toSet()
-        val sentenceShare = maxOf(1, freshLeft / SENTENCE_SHARE)
-        var sentencesTaken = 0
         // A word asked for comes back in its other direction in turn with new ones, like any other. Moving
         // up a level asks for hundreds of these at once, so they get their turns and no more.
+        val turns = turnsForMet(wordsLeft)
         var metTaken = 0
         val asked = if (topic != null) emptyList() else usual
             .filter { it.priority > 0 }
             .distinctBy { it.entryId }
-            .filter { !takesTurns || it.direction == Direction.Recognition || it.entryId in sentenceIds || metTaken++ < turnsForMet }
-            .filter { it.entryId !in sentenceIds || sentencesTaken++ < sentenceShare }
-            .take(freshLeft)
+            .filter { !takesTurns || it.direction == Direction.Recognition || metTaken++ < turns }
+            .take(wordsLeft)
         val askedIds = asked.map { it.entryId }.toSet()
-        val first = if (topic != null || freshLeft - asked.size <= 0) emptyList() else {
+        // An easier word gives way to the one asked for that says the same.
+        val easier = if (easierToday == 0) emptyList() else apart(easierCards, met + askedIds, metLinks + links(askedIds)).take(easierToday)
+        val easierNow = easier.map { it.entryId }.toSet()
+        val first = if (topic != null || wordsLeft - asked.size <= 0) emptyList() else {
             takeTurns(settings.firstTopics.filter { it in settings.topics }.sorted().map { inTurns(freshCards(it)) })
                 .filter { it.entryId !in askedIds }
                 .distinctBy { it.entryId }
-                .take(freshLeft - asked.size)
+                .take(wordsLeft - asked.size)
         }
-        val held = sentenceIds - askedIds
-        val candidates = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }
+        val candidates = (asked + first + usual).distinctBy { it.entryId }
         val starting = asked.filter { !takesTurns || it.direction == Direction.Recognition }.map { it.entryId }.toSet()
         val startedToday = if (askedIds.isEmpty()) emptySet() else db.cards().askedForAndStartedSince(dayStart, day.end(now)).toSet()
-        val chosen = apart(candidates, met + easierIds, metLinks + links(easierIds), askedIds, starting, startedToday).take(freshLeft)
+        val chosen = apart(candidates, met + easierNow, metLinks + links(easierNow), askedIds, starting, startedToday).take(wordsLeft)
         // Those that come back go between the others, so a learner who stops halfway meets new words too.
-        val fresh = if (asked.any { it.direction != Direction.Recognition && it.entryId !in sentenceIds }) inTurns(chosen) else chosen
+        val words = if (asked.any { it.direction != Direction.Recognition }) inTurns(chosen) else chosen
+        val fresh = interleave(words, sentences)
 
         val within = (settings.dailyGoal.coerceAtLeast(1) - learning.size).coerceAtLeast(0).takeIf { due?.fewNew == true && mode == StudyMode.All }
-        return Session(learning + AfterBreak.order(reviews, interleave(fresh, easier), within), easierIds, onBreak)
+        return Session(learning + AfterBreak.order(reviews, interleave(fresh, easier), within), easierNow, onBreak)
     }
+
+    /**
+     * How many of [cards] new ones on study day [today] are sentences: one in [SENTENCE_SHARE] at most. With
+     * fewer cards than that, a sentence comes every few days, so someone who takes one a day gets words as well.
+     */
+    private fun sentenceShare(cards: Int, today: Long): Int =
+        if (cards >= SENTENCE_SHARE) cards / SENTENCE_SHARE else if (today % SENTENCE_SHARE < cards) 1 else 0
 
     /**
      * [cards] with two words for one thing on different days: « une fin de semaine » waits when « un
@@ -724,7 +755,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
                         lapses = card.lapses,
                     ),
                 ).copy(flag = flag)
-                Flag.Shaky -> if (card.state == CardState.New || card.stability > SHAKY_STABILITY) {
+                // The word is heard once it has settled, so a listening card not started yet waits for that without a mark.
+                Flag.Shaky -> if (card.direction == Direction.Listening && card.state == CardState.New) {
+                    card.copy(flag = Flag.None)
+                } else if (card.state == CardState.New || card.stability > SHAKY_STABILITY) {
                     card.withMemory(
                         Memory(
                             state = CardState.Review,
@@ -905,6 +939,16 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
         /** How many of the core deck's cards, phrases and numbers in turn, a new beginner meets before the first frequency word. */
         const val OPENING_PHRASES = 8
+
+        private const val FREQUENCY_DECK = "frequency"
+
+        /** The first words of a new beginner, after which they come by frequency. */
+        internal val OPENING_WORDS = listOf(
+            "etre-verb", "avoir-verb", "homme-noun", "femme-noun", "aller-verb", "maison-noun", "vouloir-verb", "eau-noun", "enfant-noun", "faire-verb",
+            "ami-noun", "pain-noun", "manger-verb", "cafe-noun", "boire-verb", "oui-adv", "non-adv", "famille-noun", "ville-noun", "pere-noun",
+            "mere-noun", "habiter-verb", "parler-verb", "travail-noun", "aimer-verb", "jour-noun", "voiture-noun", "venir-verb", "rue-noun", "ecole-noun",
+            "grand-adj", "petit-adj", "bon-adj", "aujourd-hui-adv", "demain-adv", "temps-noun", "heure-noun", "prendre-verb", "voir-verb", "chat-noun", "chien-noun",
+        ).map { "lx-$it" }
 
         /** The place in the mix of cards that are neither asked for nor the learner's own, before their level is added. */
         private const val ORDINARY_CARDS = 2100

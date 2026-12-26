@@ -579,7 +579,7 @@ interface CardDao {
             AND CASE WHEN :topic IS NULL THEN c.priority > 0 OR (e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions)
                     AND e.deck IN (:decks) AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
                     AND NOT ($UNLISTED))
-                ELSE e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions) AND NOT ($UNLISTED)
+                ELSE (c.priority > 0 OR (e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions) AND NOT ($UNLISTED)))
                     AND EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic) END
             AND (c.direction = 'Recognition' OR (NOT :staggered AND c.direction != 'Listening') OR EXISTS (
                 SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != 'Listening'
@@ -687,6 +687,9 @@ interface CardDao {
      */
     @Query("SELECT COUNT(*) FROM cards WHERE introducedAt >= :since AND introducedAt < :until")
     suspend fun introducedSince(since: Long, until: Long): Int
+
+    @Query("SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId WHERE c.introducedAt >= :since AND c.introducedAt < :until AND e.type = 'Sentence'")
+    suspend fun introducedSentencesSince(since: Long, until: Long): Int
 
     @Query(
         "SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId WHERE c.introducedAt >= :since AND c.introducedAt < :until AND e.level < :below",
@@ -946,7 +949,7 @@ interface ReviewDao {
         """
         SELECT e.id AS id, e.term AS term, e.gloss AS gloss, COUNT(*) AS misses
         FROM reviews r JOIN entries e ON e.id = r.entryId
-        WHERE r.reviewedAt >= :since AND r.rating = 1 AND r.stateBefore = 'Review'
+        WHERE r.reviewedAt >= :since AND r.rating = 1 AND r.stateBefore = 'Review' AND e.type != 'Sentence'
             AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = r.entryId AND c.flag = 'Ignored')
             AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR EXISTS (SELECT 1 FROM cards c WHERE c.entryId = r.entryId AND c.priority > 0))
         GROUP BY e.id

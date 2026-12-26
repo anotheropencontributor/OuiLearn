@@ -39,8 +39,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** How many cards a day. */
-internal enum class Pace(val newPerDay: Int, val goal: Int) { Light(8, 15), Steady(15, 25), Intense(30, 50) }
+/** How many cards a day, and how many of the new ones can be [easier] words: five of eight would leave hardly any of the learner's level. */
+internal enum class Pace(val newPerDay: Int, val goal: Int, val easier: Int = 5) { Light(8, 15, easier = 3), Steady(15, 25), Intense(30, 50) }
 
 /**
  * What setup saves, all at once: when the first word is answered, or on **Skip**, which keeps what was

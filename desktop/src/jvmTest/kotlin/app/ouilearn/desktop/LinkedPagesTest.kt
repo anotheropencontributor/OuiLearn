@@ -84,13 +84,7 @@ class LinkedPagesTest {
     fun aWordOfAnExampleIsPartOfTheRow() = opened {
         circle(1..3)
         val example = onAllNodes(hasText("C’est une question difficile.")).onFirst()
-        example.performScrollTo()
-        // Its words can be tapped once the word list is read.
-        waitUntil("the word's sheet", timeoutMillis = 30_000) {
-            example.performTouchInput { click(Offset(width * 0.38f, height / 2f)) }
-            waitForIdle()
-            shows("Open the word")
-        }
+        openWordAt(example, 0.38f)
         click("Open the word")
         waitFor("une question")
         assertTrue(shows(LEAVE))
@@ -298,6 +292,22 @@ class LinkedPagesTest {
 
     private fun DesktopComposeUiTest.shows(text: String) =
         onAllNodes(hasText(text, substring = true) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
+
+    /**
+     * Taps the word [across] a sentence until its sheet is there: words can be tapped once the word list is
+     * read, and what loads above the sentence meanwhile moves it away. Each tap has time to open the sheet,
+     * since another one starts it over.
+     */
+    private fun DesktopComposeUiTest.openWordAt(sentence: SemanticsNodeInteraction, across: Float) {
+        val end = System.nanoTime() + 30_000_000_000
+        while (!shows("Open the word")) {
+            assertTrue(System.nanoTime() < end, "the word's sheet didn't open")
+            sentence.performScrollTo()
+            sentence.performTouchInput { click(Offset(width * across, height / 2f)) }
+            val next = System.nanoTime() + 2_000_000_000
+            waitUntil("the word's sheet, or time for another tap", timeoutMillis = 30_000) { shows("Open the word") || System.nanoTime() > next }
+        }
+    }
 
     private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(text, timeoutMillis = 30_000) { shows(text) }
 

@@ -22653,8 +22653,11 @@ point tu-interrogatif
 point tu-vous
 point y-en
 reading a-la-claire-fontaine
+reading affiche-poubelles
 reading albatros
 reading angeline-montbrun
+reading appartement-a-visiter
+reading ardoise-du-cafe
 reading au-clair-de-la-lune
 reading au-voleur
 reading autorite-politique
@@ -22671,11 +22674,13 @@ reading cadichon-simple
 reading candide-jardin
 reading carte-postale-bretagne
 reading cendrillon-simple
+reading chandail-trop-petit
 reading chanson-d-automne
 reading chaperon-rouge-simple
 reading charte-canadienne
 reading chasse-galerie-simple
 reading chat-botte-simple
+reading chemin-de-la-maison
 reading chene-roseau
 reading chene-roseau-simple
 reading chevre-de-monsieur-seguin
@@ -22708,6 +22713,7 @@ reading femme-reveille-toi
 reading germinal-ouverture
 reading grenouille-boeuf-simple
 reading hiver-blanc
+reading hugo-est-malade
 reading hugo-misere
 reading il-pleure
 reading j-accuse
@@ -22722,6 +22728,7 @@ reading laboureur-enfants-simple
 reading laitiere-simple
 reading les-miserables-preface
 reading les-separes
+reading lettre-candidature
 reading lettre-lauzun
 reading lettres-au-peuple
 reading lievre-tortue
@@ -22767,6 +22774,8 @@ reading renart-anguilles-simple
 reading rose-latulipe-simple
 reading roseau-pensant
 reading roses-de-saadi
+reading semaine-centre-sportif
+reading semaine-sans-cellulaire
 reading servitude-volontaire
 reading sido
 reading soir-d-hiver
@@ -22777,6 +22786,7 @@ reading sous-la-pluie
 reading texto-de-montreal
 reading tirade-du-nez
 reading tour-du-monde-simple
+reading train-en-retard
 reading trois-mousquetaires-simple
 reading tyrannie-majorite
 reading un-coeur-simple

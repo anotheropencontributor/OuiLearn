@@ -82,4 +82,6 @@ GLOSSARY_FORMS = {
     },
     "discours-methode": {"avoir coutume de": ["ont point coutume de"]},
     "la-grive": {"mettre à profit": ["Mettons à profit"]},
+    "train-en-retard": {"venir chercher": ["viens te chercher"]},
+    "affiche-poubelles": {"se permettre de": ["me permets donc de"]},
 }

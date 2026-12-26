@@ -65,6 +65,8 @@ class DesktopApp(
     val languages: Languages = Languages.stored(folder),
     storeCopy: Boolean = DataFolder.isStoreCopy(),
     settingsStore: DataStore<Preferences> = DesktopContainer.settingsStore(folder),
+    /** Whether the computer is set to show animations. */
+    private val systemMotion: () -> Boolean = { SystemMotion.read(last = SystemAnimations.on) },
 ) {
     val container = DesktopContainer(folder, version, storeCopy, settingsStore)
 
@@ -85,7 +87,7 @@ class DesktopApp(
         }
         container.scope.launch(Dispatchers.IO) {
             while (true) {
-                SystemAnimations.on = SystemMotion.read(last = SystemAnimations.on)
+                SystemAnimations.on = systemMotion()
                 delay(MOTION_CHECK_MS)
             }
         }

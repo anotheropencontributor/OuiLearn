@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 17,
  "categories": [
   {
    "id": "calques",
@@ -262,7 +262,8 @@
       "Je suis impatient !",
       "Je suis impatiente !",
       "Je m'en réjouis !",
-      "J'ai très hâte !"
+      "J'ai très hâte !",
+      "J'ai trop hâte !"
      ],
      "why": "« J'ai hâte ! » is the everyday way to look forward to something. « Je suis impatient » also works and agrees with who is speaking."
     }
@@ -431,7 +432,7 @@
       "en"
      ],
      "answer": "dans",
-     "why": "« Dans » points to the future."
+     "why": "« Dans » counts forward from now: two days from today. « Il y a » looks back, and « en » is how long something takes."
     },
     {
      "prompt": "ten minutes ago",
@@ -449,7 +450,7 @@
    "level": "A2",
    "title": "Chercher, attendre, écouter: no preposition",
    "summary": "Some verbs take a direct object in French where English adds 'for', 'to' or 'at'.",
-   "explanation": "chercher = to look for, attendre = to wait for, écouter = to listen to, regarder = to look at, demander = to ask for, payer = to pay for. Adding « pour » or « à » after them is a classic English speaker's mistake.",
+   "explanation": "The preposition is already inside the French verb: « chercher » is to look for, « attendre » to wait for, « écouter » to listen to, « regarder » to look at, « demander » to ask for, and « payer » to pay for. The thing follows directly: « je cherche mes clés ». Adding « pour » or « à » is a classic English speaker's mistake.",
    "examples": [
     {
      "wrong": "J'attends pour le bus.",
@@ -493,7 +494,7 @@
       "les"
      ],
      "answer": "les",
-     "why": "Payer takes the thing directly: payer les boissons. You only use pour when saying who you paid for: payer pour quelqu'un."
+     "why": "Payer takes the thing directly: payer les boissons. « Payer pour » is for the person you pay for (payer pour quelqu'un), or for the thing when you give the amount: payer dix euros pour un livre."
     },
     {
      "prompt": "Listen to me!",
@@ -511,7 +512,7 @@
    "level": "A2",
    "title": "Téléphoner à, répondre à, ressembler à",
    "summary": "The opposite trap: verbs that need à where English has none.",
-   "explanation": "téléphoner à quelqu'un (to phone someone), répondre à (to answer), ressembler à (to look like), obéir à (to obey), plaire à (to please), demander à quelqu'un (to ask someone), dire à quelqu'un (to tell someone). With a pronoun this becomes lui/leur: « je lui téléphone ».",
+   "explanation": "These verbs take « à » before a person or a thing, where English has no preposition: « téléphoner à quelqu'un » (to phone someone), « répondre à » (to answer), « ressembler à » (to look like), « obéir à » (to obey), « plaire à » (to please), « demander à quelqu'un » (to ask someone), and « dire à quelqu'un » (to tell someone). When a pronoun stands for a person, « à » + the person becomes « lui » or « leur »: « je lui téléphone ».",
    "examples": [
     {
      "wrong": "Je dois téléphoner ma mère.",
@@ -538,7 +539,7 @@
       "à le"
      ],
      "answer": "au",
-     "why": "à + le = au."
+     "why": "« Répondre » needs « à », and à + le = au. « À le » is never used before a noun."
     },
     {
      "prompt": "I'll call him tomorrow.",
@@ -693,6 +694,9 @@
     {
      "prompt": "the current government",
      "answer": "le gouvernement actuel",
+     "accept": [
+      "l'actuel gouvernement"
+     ],
      "why": "Actuel means 'current' or 'present', so le gouvernement actuel is the one in power now."
     }
    ]
@@ -1275,7 +1279,7 @@
       "pour"
      ],
      "answer": "pour",
-     "why": "Pour is for a planned length of time, usually with partir, venir or aller. Pendant describes how long something lasts or lasted."
+     "why": "Pour is for a planned length of time, usually with partir, venir or aller. « Pendant le week-end » would say when you leave."
     },
     {
      "prompt": "She's been ill for a week. → Elle est malade ___ une semaine.",
@@ -1295,7 +1299,7 @@
    "level": "A2",
    "title": "En France, au Canada, à Paris",
    "summary": "Which preposition goes with which place.",
-   "explanation": "Cities: à (à Paris, à Montréal). Feminine countries and continents, usually ending in -e: en (en France, en Italie, en Europe). Masculine countries: au (au Canada, au Japon, au Mexique). Plural countries: aux (aux États-Unis). Masculine countries starting with a vowel take en (en Iran). The same rule covers Québec: « au Québec » for the province, « à Québec » for the city.",
+   "explanation": "Cities take à (à Paris, à Montréal). Feminine countries and continents take en (en France, en Italie, en Europe). Most of them end in -e. Masculine countries take au (au Canada, au Japon, and au Mexique, which is masculine despite its -e), or en if they start with a vowel (en Iran). Plural countries take aux (aux États-Unis). The same rule covers Québec: « au Québec » for the province, « à Québec » for the city.",
    "examples": [
     {
      "wrong": "Je vais à la France.",
@@ -1410,7 +1414,7 @@
    "level": "A2",
    "title": "Je suis allé: verbs that take être",
    "summary": "Most verbs use avoir in the passé composé, but not all.",
-   "explanation": "A small group of verbs, mostly of movement and change of state, take être: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir, devenir, retourner, and their compounds (revenir, rentrer). All reflexive verbs do too: « je me suis levé ». Marcher, courir, and grandir keep avoir. With the verbs in the list, the past participle agrees with the subject: « elle est partie ». Sortir, entrer, monter, descendre, rentrer, retourner, and passer take avoir when they have an object: « elle est sortie », but « elle a sorti la poubelle » (she took the bin out).",
+   "explanation": "A small group of verbs, mostly of movement and change of state, take être: aller, venir, arriver, partir, entrer, sortir, monter, descendre, passer, rester, tomber, naître, mourir, devenir, retourner, and their compounds (revenir, rentrer). All reflexive verbs do too: « je me suis levé ». Marcher, courir, and grandir keep avoir. With the verbs in the list, the past participle agrees with the subject: « elle est partie ». Sortir, entrer, monter, descendre, rentrer, retourner, and passer take avoir when they have an object: « elle est sortie », but « elle a sorti la poubelle » (she took the bin out).",
    "examples": [
     {
      "wrong": "J'ai allé au cinéma.",
@@ -1512,7 +1516,7 @@
       "fera"
      ],
      "answer": "fera",
-     "why": "Espérer takes the indicative."
+     "why": "« Espérer que » takes the indicative, though it sounds like a wish. The weather is tomorrow's, so it's the future: « fera »."
     },
     {
      "prompt": "before he leaves",
@@ -1638,7 +1642,7 @@
       "de l'"
      ],
      "answer": "de l'",
-     "why": "After être the partitive stays."
+     "why": "After être, nothing changes: « c'est de l'eau », « ce n'est pas de l'eau »."
     }
    ]
   },
@@ -1947,7 +1951,7 @@
    "level": "B1",
    "title": "An or année, soir or soirée?",
    "summary": "The short word counts or marks a point; the long one is the time and what fills it.",
-   "explanation": "« An, jour, matin, soir » count or mark a point in time: « vingt ans », « tous les jours », « ce soir ». « Année, journée, matinée, soirée » stress the stretch of time or what happens in it, and go with words such as « toute », « bonne », « chaque », « plusieurs » and « quelques »: « toute la journée », « bonne année », « chaque année », « la deuxième année ».",
+   "explanation": "« An, jour, matin, soir » count or mark a point in time: « vingt ans », « tous les jours », « ce soir ». « Année, journée, matinée, soirée » stress the stretch of time or what happens in it, and go with « toute » and « bonne »: « toute la journée », « bonne soirée ». « Chaque », « plusieurs », and « quelques » go with « année », but with the short « jour », « matin », and « soir »: « chaque année », « chaque jour ».",
    "examples": [
     {
      "wrong": "J'ai travaillé tout le jour.",
@@ -2200,7 +2204,9 @@
       "Je me souviens pas.",
       "Je m'en souviens pas.",
       "Je ne m'en souviens plus.",
-      "Je ne me souviens plus."
+      "Je ne me souviens plus.",
+      "Je me rappelle pas.",
+      "Je ne me rappelle plus."
      ]
     }
    ]
@@ -2210,8 +2216,8 @@
    "category": "grammar",
    "level": "B2",
    "title": "Ce dont j'ai besoin, not « ce que j'ai besoin »",
-   "summary": "With a verb built with de, what is ce dont.",
-   "explanation": "When the verb is built with « de », what is « ce dont », and the which or that after a noun is « dont »: avoir besoin de, parler de, se souvenir de, avoir envie de, avoir peur de. « Ce que » and « que » are only for verbs with a direct object: « ce que je veux ».",
+   "summary": "With a verb built with de, 'what' is ce dont.",
+   "explanation": "Look at the verb. If it's built with « de », 'what' is « ce dont »: « ce dont j'ai besoin » (avoir besoin de). After a noun, 'which' or 'that' is « dont »: « le livre dont je parle » (parler de). The same goes for se souvenir de, avoir envie de, and avoir peur de. « Ce que » and « que » are for verbs with a direct object: « ce que je veux ». English hides the difference, because it leaves its 'of' or 'about' at the end or drops it.",
    "examples": [
     {
      "wrong": "C'est tout ce que j'ai besoin.",
@@ -2268,7 +2274,7 @@
    "level": "C1",
    "title": "Après qu'il est parti: après que and the indicative",
    "summary": "Après que takes the indicative; avant que takes the subjunctive.",
-   "explanation": "« Après que » is followed by the indicative, because what it introduces has happened: « après qu'il est parti ». « Avant que » takes the subjunctive: « avant qu'il parte ». Many speakers use the subjunctive after « après que » too, but grammars still count it as a mistake. When both verbs have the same subject, use « après » with a past infinitive instead: « après avoir mangé, il est sorti ».",
+   "explanation": "« Après que » is followed by the indicative, because what it introduces has happened: « après qu'il est parti ». « Avant que » takes the subjunctive: « avant qu'il parte ». Many speakers use the subjunctive after « après que » too, but most grammars still count it as a mistake. When both verbs have the same subject, use « après » with a past infinitive instead: « après avoir mangé, il est sorti ». In the same way, use « avant de » + infinitive: « ferme la fenêtre avant de partir ».",
    "examples": [
     {
      "wrong": "Après qu'il soit parti, on a rangé.",
@@ -2288,10 +2294,10 @@
    ],
    "drills": [
     {
-     "prompt": "After the guests had left, we went to bed. → Après que les invités ___ partis, nous nous sommes couchés.",
-     "answer": "étaient",
+     "prompt": "After the guests left, we went to bed. → Après que les invités ___ partis, nous nous sommes couchés.",
+     "answer": "sont",
      "choices": [
-      "étaient",
+      "sont",
       "soient",
       "fussent"
      ],
@@ -2307,14 +2313,14 @@
      "why": "Same subject, so après with a past infinitive. Manger takes avoir: après avoir mangé."
     },
     {
-     "prompt": "Before you leave, close the window. → Avant que tu ___, ferme la fenêtre.",
-     "answer": "partes",
+     "prompt": "Close the window before it rains. → Ferme la fenêtre avant qu'il ___.",
+     "answer": "pleuve",
      "choices": [
-      "partes",
-      "pars",
-      "partiras"
+      "pleuve",
+      "pleut",
+      "pleuvra"
      ],
-     "why": "Avant que takes the subjunctive: que tu partes."
+     "why": "Avant que takes the subjunctive: qu'il pleuve."
     }
    ]
   },
@@ -2617,7 +2623,7 @@
    "level": "A1",
    "title": "J'aime, not « je aime »",
    "summary": "Short words lose their vowel before a vowel.",
-   "explanation": "Je, me, te, se, le, la, de, ne and que drop their vowel before a word that starts with a vowel or a silent h, and take an apostrophe: j'aime, l'hôtel, je n'ai pas, qu'il. Ce does it before est and était: c'est, c'était. Si only does this before il and ils: s'il, but si elle. It isn't optional, in speech or in writing.",
+   "explanation": "Je, me, te, se, le, la, de, ne and que drop their vowel before a word that starts with a vowel or a silent h, and take an apostrophe: j'aime, l'hôtel, je n'ai pas, qu'il. The h is never heard, but a few words in h count as starting with a consonant, so nothing drops: le haricot, le héros. Ce does it before est and était: c'est, c'était. Si only does this before il and ils: s'il, but si elle. It isn't optional, in speech or in writing.",
    "examples": [
     {
      "wrong": "Je aime le sport.",
@@ -2662,7 +2668,11 @@
      "accept": [
       "S'il vient, appelez-moi.",
       "S'il vient, téléphone-moi.",
-      "S'il vient, téléphonez-moi."
+      "S'il vient, téléphonez-moi.",
+      "Appelle-moi s'il vient.",
+      "Appelez-moi s'il vient.",
+      "Téléphone-moi s'il vient.",
+      "Téléphonez-moi s'il vient."
      ],
      "why": "« Si » becomes « s' » before « il »."
     }
@@ -2761,18 +2771,20 @@
       "Je t'appellerai mardi.",
       "Je vous appellerai mardi.",
       "Je te téléphone mardi.",
-      "Je vous téléphone mardi."
+      "Je vous téléphone mardi.",
+      "Je vais t'appeler mardi.",
+      "Je vais vous appeler mardi."
      ],
      "why": "One particular Tuesday takes no article and no word for 'on'. « Le mardi » would mean every Tuesday."
     },
     {
-     "prompt": "On Sundays I sleep late.",
-     "answer": "Le dimanche, je dors tard.",
+     "prompt": "On Sundays I get up late.",
+     "answer": "Le dimanche, je me lève tard.",
      "accept": [
-      "Le dimanche je dors tard.",
-      "Je dors tard le dimanche.",
-      "Tous les dimanches, je dors tard.",
-      "Le dimanche, je fais la grasse matinée."
+      "Je me lève tard le dimanche.",
+      "Tous les dimanches, je me lève tard.",
+      "Le dimanche, je fais la grasse matinée.",
+      "Je fais la grasse matinée le dimanche."
      ],
      "why": "« Le dimanche » means every Sunday."
     }
@@ -2948,7 +2960,7 @@
    "level": "A2",
    "title": "Présenter quelqu'un = to introduce someone",
    "summary": "Introduire means to insert or bring in.",
-   "explanation": "To introduce one person to another is « présenter »: « je te présente ma sœur ». « Introduire » means to put something in (introduire une carte, a key, a coin) or to bring something new in (introduire une mode, a fashion). « Se présenter » is to introduce yourself.",
+   "explanation": "To introduce one person to another is « présenter »: « je te présente ma sœur ». « Introduire » means to put something in (« introduire une carte », a card) or to bring something new in (« introduire une mode », a fashion). « Se présenter » is to introduce yourself.",
    "examples": [
     {
      "wrong": "Je t'introduis mon ami Paul.",
@@ -3392,7 +3404,7 @@
     {
      "wrong": "Du café est un croissant.",
      "right": "Du café et un croissant.",
-     "en": "A coffee and a croissant."
+     "en": "Some coffee and a croissant."
     }
    ],
    "drills": [
@@ -3505,7 +3517,7 @@
       "aidé"
      ],
      "answer": "aider",
-     "why": "After « pouvoir », the infinitive: « tu peux m'aider ». Test: « tu peux me vendre » works."
+     "why": "After « pouvoir », the infinitive: « tu peux m'aider ». Test it with vendre: you'd say « tu peux vendre », not « tu peux vendu »."
     },
     {
      "prompt": "Elle a ___ toute la journée.",
@@ -3664,14 +3676,14 @@
      "why": "After « sans », the infinitive: sans dire."
     },
     {
-     "prompt": "Merci de ___ venu.",
+     "prompt": "Merci d'___ venu.",
      "choices": [
       "être",
       "étant",
-      "venir"
+      "avoir"
      ],
      "answer": "être",
-     "why": "After a preposition, the infinitive; here the past one, because the coming is over: merci d'être venu."
+     "why": "After a preposition, the infinitive. The coming is over, so it's the past infinitive, and « venir » takes être: « merci d'être venu »."
     },
     {
      "prompt": "He left without paying.",
@@ -3741,7 +3753,7 @@
    "level": "B1",
    "title": "Tu me manques = I miss you",
    "summary": "With manquer, the person missed is the subject.",
-   "explanation": "« Manquer à » works the other way round from 'to miss': the person you miss is the subject. « Tu me manques » is I miss you (you are lacking to me). « Je te manque » is you miss me. « Mes amis me manquent » is I miss my friends.",
+   "explanation": "« Manquer à » works the other way round from 'to miss': the person you miss is the subject. « Tu me manques » is I miss you (you are lacking to me). « Je te manque » is you miss me. « Mes amis me manquent » is I miss my friends. To miss a bus or a chance works as in English, without « à »: « j'ai manqué le bus ».",
    "examples": [
     {
      "wrong": "Je manque toi.",
@@ -4040,7 +4052,11 @@
      "accept": [
       "On est retournés au même hôtel.",
       "On est retourné au même hôtel.",
-      "Nous sommes retournées au même hôtel."
+      "Nous sommes retournées au même hôtel.",
+      "Nous sommes retournés dans le même hôtel.",
+      "On est retournés dans le même hôtel.",
+      "On est retourné dans le même hôtel.",
+      "Nous sommes retournées dans le même hôtel."
      ],
      "why": "Going back to a place: « retourner », with être."
     }
@@ -4151,7 +4167,7 @@
    "level": "B2",
    "title": "Les lettres que j'ai écrites",
    "summary": "With avoir, the participle agrees with a direct object placed before it.",
-   "explanation": "A participle after avoir doesn't change when the object comes after it: « j'ai écrit une lettre ». When the direct object comes first, as a pronoun or through « que », the participle agrees with it: « la lettre que j'ai écrite », « je l'ai écrite ». You can hear it with participles ending in a consonant: écrite, prise, faite, mise.",
+   "explanation": "With avoir, the participle doesn't change when the object comes after it: « j'ai écrit une lettre ». When the direct object comes first, as a pronoun or through « que », the participle agrees with it: « la lettre que j'ai écrite », « je l'ai écrite ». Most of the time you only see it. You hear it when the participle ends in a silent consonant: « écrit » → « écrite », « pris » → « prise », « fait » → « faite », « mis » → « mise ».",
    "examples": [
     {
      "wrong": "Les photos que j'ai pris sont belles.",
@@ -4254,7 +4270,7 @@
    "level": "B2",
    "title": "J'espère qu'il viendra, not « qu'il vienne »",
    "summary": "Espérer takes the indicative.",
-   "explanation": "Once learners know that wishes take the subjunctive, they use it after espérer too. But « espérer que » takes the indicative, usually the future: « j'espère qu'il viendra », « j'espère que tu vas bien ». « Souhaiter que », which also means to hope, does take the subjunctive. In the negative, « je n'espère pas que » can take the subjunctive too.",
+   "explanation": "« Espérer que » takes the indicative, usually the future: « j'espère qu'il viendra », « j'espère que tu vas bien ». It feels like a wish, and wishes take the subjunctive, so many learners say « qu'il vienne ». Keep the subjunctive for « souhaiter que » (to wish): « je souhaite qu'il vienne ». In the negative, « je n'espère pas que » can take the subjunctive too.",
    "examples": [
     {
      "wrong": "J'espère qu'il fasse beau demain.",
@@ -4270,13 +4286,14 @@
    "drills": [
     {
      "prompt": "J'espère que vous ___ un bon voyage.",
+     "en": "I hope you had a good trip.",
      "choices": [
       "avez fait",
       "ayez fait",
-      "faire"
+      "fassiez"
      ],
      "answer": "avez fait",
-     "why": "« Espérer que » takes the indicative."
+     "why": "« Espérer que » takes the indicative. « Ayez fait » and « fassiez » are subjunctives."
     },
     {
      "prompt": "Je souhaite que tout se ___ bien.",
@@ -4362,7 +4379,7 @@
    "level": "B2",
    "title": "Définitivement = for good",
    "summary": "Definitely is sans aucun doute or absolument.",
-   "explanation": "« Définitivement » means permanently, for good: « il est parti définitivement ». For 'definitely', say « sans aucun doute », « absolument », « vraiment » or « c'est sûr ». Using définitivement for definitely is an anglicism you'll hear, especially in Québec, but it often confuses.",
+   "explanation": "« Définitivement » means permanently, for good: « il est parti définitivement ». For 'definitely', say « sans aucun doute », « absolument », « vraiment », or « c'est sûr ». Using « définitivement » for definitely is an anglicism you'll hear, especially in Québec, but many readers will take it to mean for good.",
    "examples": [
     {
      "wrong": "C'est définitivement le meilleur film de l'année.",
@@ -4455,7 +4472,9 @@
      "prompt": "She's pretending not to see me.",
      "answer": "Elle fait semblant de ne pas me voir.",
      "accept": [
-      "Elle fait comme si elle ne me voyait pas."
+      "Elle fait comme si elle ne me voyait pas.",
+      "Elle fait mine de ne pas me voir.",
+      "Elle feint de ne pas me voir."
      ],
      "why": "« Faire semblant de », with « ne pas » before the infinitive."
     }
@@ -4512,9 +4531,12 @@
       "Il faut traiter cette question.",
       "Il faut régler ce problème.",
       "Nous devons traiter ce problème.",
-      "On doit traiter ce problème."
+      "On doit traiter ce problème.",
+      "Nous devons nous occuper de ce problème.",
+      "Il faut s'occuper de ce problème.",
+      "On doit s'occuper de ce problème."
      ],
-     "why": "« Traiter », « régler » or « aborder », not « adresser »."
+     "why": "« Traiter » or « régler », not « adresser »."
     }
    ]
   },
@@ -4576,7 +4598,7 @@
    "level": "B2",
    "title": "Lancer un projet, not « initier un projet »",
    "summary": "Initier means to introduce someone to something.",
-   "explanation": "« Initier quelqu'un à » is to introduce someone to a subject: « il m'a initié au jazz ». To start a project or a process, say « lancer », « entreprendre » or « engager ». « Initier un projet » is a business anglicism that careful French avoids.",
+   "explanation": "« Initier » is something you do to a person, not to a project: « initier quelqu'un à » is to introduce someone to a subject, as in « il m'a initié au jazz ». To start a project or a process, say « lancer », « entreprendre », or « engager ». « Initier un projet » is a business anglicism that careful French avoids.",
    "examples": [
     {
      "wrong": "La ville a initié un nouveau programme.",
@@ -4626,7 +4648,7 @@
    "level": "B2",
    "title": "Achever = to finish",
    "summary": "To achieve is réaliser, atteindre or réussir.",
-   "explanation": "« Achever » is to finish or complete: « il a achevé son roman ». It can also mean to finish off, kill. To achieve a goal is « atteindre », to achieve something difficult « réussir à » or « réaliser ».",
+   "explanation": "« Achever » is to finish or complete: « il a achevé son roman ». It can also mean to finish off, to kill. For 'achieve', the verb depends on what you achieve: « atteindre un objectif » (a goal), « réaliser un rêve » (a dream), « accomplir de grandes choses » (great things), and « réussir à » + infinitive for managing to do something.",
    "examples": [
     {
      "wrong": "Elle a achevé son objectif.",
@@ -4786,7 +4808,7 @@
    "level": "C1",
    "title": "Elle s'est lavé les mains",
    "summary": "A reflexive verb's participle doesn't agree when the direct object follows.",
-   "explanation": "With a reflexive verb, the participle agrees with « se » only when « se » is the direct object: « elle s'est lavée » (she washed herself). When the direct object comes after the verb, « se » is indirect and there's no agreement: « elle s'est lavé les mains ». Verbs where « se » means to each other with « à » don't agree either: « ils se sont parlé », « elles se sont téléphoné ». Verbs that only exist with « se » agree with the subject: « elle s'est évanouie », « elles se sont souvenues ». S'arroger (to claim for oneself) is an exception: « ils se sont arrogé des droits ».",
+   "explanation": "The participle agrees with « se » only when « se » is the direct object. Ask who or what was washed. In « elle s'est lavée », it's herself, so the participle agrees. In « elle s'est lavé les mains », it's her hands, and they come after the verb, so it doesn't. With a verb built with « à », « se » is indirect and there's no agreement: « ils se sont parlé » (parler à), « elles se sont téléphoné » (téléphoner à). Verbs that only exist with « se » agree with the subject: « elle s'est évanouie », « elles se sont souvenues ». One exception is « s'arroger » (to claim for oneself): « ils se sont arrogé des droits ».",
    "examples": [
     {
      "wrong": "Elle s'est lavée les mains.",
@@ -4839,7 +4861,7 @@
     {
      "wrong": "Il faut pallier au manque de personnel.",
      "right": "Il faut pallier le manque de personnel.",
-     "en": "The staff shortage has to be made up for."
+     "en": "We have to make up for the staff shortage."
     },
     {
      "wrong": "Ces mesures pallient aux retards.",
@@ -4931,7 +4953,13 @@
       "Il faut parler plus.",
       "Nous devons parler plus.",
       "On doit parler plus.",
-      "Il faut qu'on parle plus."
+      "Il faut qu'on parle plus.",
+      "Il faut qu'on se parle davantage.",
+      "Il faut qu'on se parle plus.",
+      "On doit se parler davantage.",
+      "On doit se parler plus.",
+      "Nous devons nous parler davantage.",
+      "Nous devons nous parler plus."
      ],
      "why": "More: « davantage »."
     }
@@ -4993,7 +5021,7 @@
    "level": "C2",
    "title": "Conjecture or conjoncture?",
    "summary": "A conjecture is a guess; the conjoncture is the situation.",
-   "explanation": "« Une conjecture » is a guess or a hypothesis: « se perdre en conjectures ». « La conjoncture » is the state of affairs at a given moment, especially the economy: « la conjoncture économique ». The two look alike, and swapping them is a slip readers notice.",
+   "explanation": "« Une conjecture » is a guess or a hypothesis: « se perdre en conjectures ». « La conjoncture » is the state of affairs at a given moment, especially the economy: « la conjoncture économique ». To tell them apart, think of « conjonction »: « la conjoncture » is circumstances coming together.",
    "examples": [
     {
      "wrong": "La conjecture économique ne permet pas d'investir.",
@@ -5041,7 +5069,7 @@
    "level": "C2",
    "title": "Éminent or imminent?",
    "summary": "Éminent is distinguished; imminent is about to happen.",
-   "explanation": "« Éminent » describes a person of great merit: « un éminent chercheur ». « Imminent » describes an event that is about to happen: « un danger imminent », « un départ imminent ». A crisis can be imminent, never éminent.",
+   "explanation": "« Éminent » describes a person of great merit: « un éminent chercheur ». « Imminent » describes an event that is about to happen: « un danger imminent », « un départ imminent ». A crisis can be « imminente », never « éminente ».",
    "examples": [
     {
      "wrong": "Les experts annoncent une catastrophe éminente.",
@@ -5089,7 +5117,7 @@
    "level": "C2",
    "title": "Acception or acceptation?",
    "summary": "An acception is a sense of a word; acceptation is accepting.",
-   "explanation": "« Une acception » is one of the senses of a word: « dans toutes les acceptions du terme ». « L'acceptation » is the act of accepting: « l'acceptation d'une offre », « l'acceptation de soi ». The set phrase is « dans toutes les acceptions du terme », not « acceptations ».",
+   "explanation": "« Une acception » is one of the senses of a word: « dans toutes les acceptions du terme ». « L'acceptation » is the act of accepting: « l'acceptation d'une offre », « l'acceptation de soi ». The set phrase is « dans toute l'acception du terme », or « dans toutes les acceptions du terme », never « acceptation ».",
    "examples": [
     {
      "wrong": "Il est artiste dans toute l'acceptation du terme.",
@@ -5139,7 +5167,7 @@
    "level": "C2",
    "title": "Perpétrer or perpétuer?",
    "summary": "You perpétrer a crime; you perpétuer a tradition.",
-   "explanation": "« Perpétrer » means to commit, and only takes crimes and misdeeds: « perpétrer un attentat ». « Perpétuer » means to keep something going: « perpétuer une tradition, un souvenir ». They are close in spelling and nothing else.",
+   "explanation": "« Perpétrer » means to commit, and only takes crimes and misdeeds: « perpétrer un attentat ». « Perpétuer » means to keep something going: « perpétuer une tradition, un souvenir ». To remember which is which, link « perpétuer » to « perpétuel »: it goes on and on.",
    "examples": [
     {
      "wrong": "Ils perpètrent la tradition familiale.",
@@ -5193,7 +5221,7 @@
    "level": "C2",
    "title": "Infester or infecter?",
    "summary": "Pests infester a place; germs infecter a wound.",
-   "explanation": "« Infester » means to overrun, of animals or pests: « une maison infestée de cafards ». « Infecter » means to infect, of germs, viruses or pollution: « la plaie s'est infectée ». A building full of rats is « infesté », not « infecté ».",
+   "explanation": "« Infester » means to overrun, of pests or weeds: « une maison infestée de cafards ». « Infecter » means to infect, of germs, viruses, or pollution: « la plaie s'est infectée ». A building full of rats is « infesté », not « infecté ».",
    "examples": [
     {
      "wrong": "Le grenier est infecté de souris.",
@@ -5242,7 +5270,7 @@
    "level": "C2",
    "title": "Prodige or prodigue?",
    "summary": "A prodige is a wonder; prodigue means lavish.",
-   "explanation": "« Un prodige » is a marvel or a gifted child: « un enfant prodige », « un prodige du violon ». « Prodigue » means wasteful or lavish: « l'enfant prodigue » of the parable is the son who squandered his share, then came home. The two phrases differ by one letter and mean quite different things.",
+   "explanation": "« Un prodige » is a marvel or a gifted child: « un enfant prodige », « un prodige du violon ». « Prodigue » means wasteful or lavish: « l'enfant prodigue » of the parable is the son who squandered his share, then came home. The two phrases differ by one letter, so check which child you mean.",
    "examples": [
     {
      "wrong": "Elle joue du piano depuis l'âge de trois ans : c'est une enfant prodigue.",
@@ -5342,7 +5370,7 @@
    "level": "C2",
    "title": "Irruption or éruption?",
    "summary": "You faire irruption into a room; a volcano is in éruption.",
-   "explanation": "« Faire irruption » means to burst in: « il a fait irruption dans la réunion ». « Une éruption » is what a volcano does, or a sudden rash: « le volcan est entré en éruption », « une éruption de boutons ». A person never makes « éruption » into a room.",
+   "explanation": "« Faire irruption » means to burst in: « il a fait irruption dans la réunion ». « Une éruption » is what a volcano does, or a sudden rash: « le volcan est entré en éruption », « une éruption de boutons ». The start of the word helps: « ir- » is in, as in bursting in, and « é- » is out, as lava comes out.",
    "examples": [
     {
      "wrong": "Les manifestants ont fait éruption dans la salle.",
@@ -5631,7 +5659,7 @@
    "level": "A1",
    "title": "Lundi and janvier take a small letter",
    "summary": "Days and months aren't capitalised.",
-   "explanation": "English writes Monday and January with a capital letter. French writes « lundi » and « janvier » in small letters, except at the start of a sentence, and so does the top of a letter: « Paris, le 4 janvier 2027 ».",
+   "explanation": "English writes Monday and January with a capital letter. French writes « lundi » and « janvier » in small letters, except at the start of a sentence. The date at the top of a letter follows the same rule: « Paris, le 4 janvier 2027 ».",
    "examples": [
     {
      "wrong": "On se voit Lundi ?",

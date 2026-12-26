@@ -65,7 +65,8 @@ internal fun withDesktopApp(
     val zone = TimeZone.getDefault()
     TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
     appClock = ClockFrom(day.atTime(12, 0).toInstant(ZoneOffset.UTC).toKotlinInstant())
-    val app = DesktopApp(folder, "test")
+    // The Windows and Mac machines that run the tests on GitHub are set to show no animations.
+    val app = DesktopApp(folder, "test", systemMotion = { true })
     try {
         app.languages.defaultOnFirstSetup()
         app.languages.setLanguage(AppLanguage.English)

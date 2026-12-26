@@ -338,7 +338,7 @@ private fun missedSentence(mistake: Mistake, drill: Drill, given: String?, putRi
             Lessons.GAP in whole -> wholeAnswer(drill, show)
             else -> AnnotatedString(show(drill.answer), answerStyle())
         },
-        spoken = if (drill.answerInEnglish) asked else if (Lessons.GAP in whole) whole.replace(Lessons.GAP, drill.answer) else drill.answer,
+        spoken = if (drill.answerInEnglish) asked else if (Lessons.GAP in whole) Lessons.fill(whole, drill.answer) else drill.answer,
         reason = if (drill.answerInEnglish) en(drill.answer) + "\n" + why else why,
         answered = given?.let { show(it) },
         putRight = putRight,

@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "groups": [
   {
    "id": "tenses",
@@ -1172,6 +1172,11 @@
      "id": "texto-de-montreal",
      "quote": "On peut faire du ski.",
      "paragraph": 3
+    },
+    {
+     "id": "semaine-centre-sportif",
+     "quote": "Vous voulez jouer au tennis",
+     "paragraph": 3
     }
    ]
   },
@@ -1541,6 +1546,11 @@
      "id": "renard-bouc-simple",
      "quote": "Le renard monte sur son dos, puis sur ses cornes, et il sort du puits.",
      "paragraph": 4
+    },
+    {
+     "id": "chemin-de-la-maison",
+     "quote": "Du métro à la maison, c'est quinze minutes à pied.",
+     "paragraph": 5
     }
    ]
   },
@@ -2571,6 +2581,11 @@
      "id": "petites-annonces",
      "quote": "Téléphonez le soir après 18 heures.",
      "paragraph": 0
+    },
+    {
+     "id": "semaine-centre-sportif",
+     "quote": "Mardi : tennis, de 18 h à 20 h",
+     "paragraph": 1
     }
    ]
   },
@@ -2660,6 +2675,11 @@
      "id": "poupee-cire-simple",
      "quote": "Elle met la poupée au soleil, près de la fenêtre.",
      "paragraph": 2
+    },
+    {
+     "id": "chemin-de-la-maison",
+     "quote": "Nous habitons entre un dépanneur et une petite école.",
+     "paragraph": 4
     }
    ]
   },

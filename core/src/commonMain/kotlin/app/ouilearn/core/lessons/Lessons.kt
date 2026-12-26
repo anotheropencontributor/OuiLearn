@@ -112,7 +112,7 @@ data class Exercise(
 
     /** The finished French sentence: the gap filled in, or the answer itself. */
     val sentence: String
-        get() = if (type == ExerciseType.Gap && fr != null) fr.replace(Lessons.GAP, answer) else answer
+        get() = if (type == ExerciseType.Gap && fr != null) Lessons.fill(fr, answer) else answer
 }
 
 /** How well a run through a lesson went. */
@@ -160,6 +160,10 @@ object Lessons {
         lessons.filter { tense.name in it.practice.tenses }.minByOrNull { it.practice.tenses.size }
 
     const val GAP = "___"
+
+    /** [sentence] with [answer] in its [gap]. After an elided word (« d' ») the next one follows with no space. */
+    fun fill(sentence: String, answer: String, gap: String = GAP): String =
+        (if (answer.endsWith('\'') || answer.endsWith('’')) sentence.replace("$gap ", answer) else sentence).replace(gap, answer)
 
     /** The stars a run needs for the lesson to count as done. */
     const val DONE_STARS = 2

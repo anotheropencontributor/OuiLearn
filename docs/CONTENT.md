@@ -325,7 +325,7 @@ Built by `build_reading.py` from the files in `tools/reading/`:
 - `long_reads.py`: whole stories too long for one sitting, read a page at a time.
 - `originals_women.py`: originals of every kind by women writers, from Marie de France to Colette, including the long read *La Belle aux cheveux d'or*.
 - `retold.py`, `retold_more.py`, and `retold_women.py`: retellings in simple French, written for OuiLearn after public-domain stories.
-- `written.py`: everyday texts written for OuiLearn (notes, messages, small ads, and short accounts), credited to OuiLearn.
+- `written.py`: everyday texts written for OuiLearn (notes, messages, small ads, menus, notices, conversations, letters, and short accounts), credited to OuiLearn.
 - `authors.py`: the one sentence on an author's record that ends the note of each of their texts (see the end of this section).
 - `glossary_cards.py`: the card a glossary word opens, by text, where the app can't tell it from the meanings (see the glossary below).
 - `glossary_forms.py`: how a text writes a glossary entry that the app can't find by its term, such as an expression with a conjugated verb.

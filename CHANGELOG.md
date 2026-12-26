@@ -59,6 +59,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 ### Studying and lessons
 
+- Ten more everyday texts to read, from beginner to intermediate (CEFR levels A1–B1), set in France and in Québec: a café menu, the way to a friend's home, a week at a sports centre, a note about a sick child, a late train, a flat to visit, a sweater to exchange, a job application, a notice about sorting rubbish, and a week without a phone.
 - A typed answer is wrong when it is a word the card lists as its opposite, even one only a letter or two away, such as « décélérer » for « accélérer ».
 - Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
 - British spelling covers many more words, such as "synchronise".
@@ -66,6 +67,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - A lesson's sentence that you took out of your new cards stays out when an update brings new sentences.
 - A clock that had been set ahead no longer holds words back.
 - Some inaccuracies in the lessons, the grammar points, the common mistakes, and the reading texts are fixed. The phrase trainers no longer offer a wrong choice that would also fit.
+- The explanations in the lessons, the common mistakes, and the notes on the reading texts are clearer. More exercises explain their answer, and more right answers are accepted.
+- In lessons and **Common mistakes**, a filled gap no longer leaves a space after an apostrophe, as in « d'accord ».
 - Tapping a word opens the right card in more sentences, such as « dure » in « le film dure deux heures » and « seconde » in « une seconde chance ».
 
 ### Backups

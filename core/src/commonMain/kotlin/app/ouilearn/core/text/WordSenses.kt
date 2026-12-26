@@ -519,7 +519,8 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             val then = tokens[i + 3].text
             val that = then == "que" || then == "qu"
             when (tokens[i + 1].text) {
-                "avec" -> if ((that || (then in DETERMINERS && then !in NOUN_FOLLOWS)) && words.candidates(tokens[i + 2].text).firstOrNull()?.isNoun() == true) return true
+                // « Il vit avec courage sa maladie » and « elle vit avec passion chaque instant » are « vivre ».
+                "avec" -> if ((that || (then in DETERMINERS && then !in NOUN_FOLLOWS && tokens[i + 2].text in AT_THE_SIGHT)) && words.candidates(tokens[i + 2].text).firstOrNull()?.isNoun() == true) return true
                 "très", "assez" -> if (that) return true
             }
         }
@@ -774,9 +775,13 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         /** After one of these, a definite article starts what « vit » saw: « il vit encore la mer », « il vit là le danger ». */
         private val ADVERBS_AFTER_LIVES = setOf("ici", "là", "encore", "toujours")
         private val DEFINITE_ARTICLES = setOf("le", "la", "l", "les")
-        /** What starts the thing seen further on: « il vit dans ses yeux une grande peur », « vit dans l'ombre deux oreilles ». */
-        /** How far on it is looked for, so that a text without marks stays quick. */
+        /** « Il vit avec surprise son frère entrer ». */
+        private val AT_THE_SIGHT = setOf(
+            "surprise", "stupeur", "stupéfaction", "étonnement", "horreur", "effroi", "terreur", "épouvante", "consternation", "soulagement", "satisfaction",
+        )
+        /** How far on the thing seen is looked for, so that a text without marks stays quick. */
         private const val SEEN_REACH = 60
+        /** What starts the thing seen further on: « il vit dans ses yeux une grande peur », « vit dans l'ombre deux oreilles ». */
         private val SEEN_START = setOf(
             "un", "une", "quelque", "quelques", "plusieurs", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix",
         )

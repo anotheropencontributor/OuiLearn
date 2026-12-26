@@ -290,8 +290,8 @@ internal class Expressions(private val words: WordIndex) {
         if (next == "nouveau" && (last == "à" || last == "de") && word.term != "quelque chose de + adjectif" && following.getOrNull(1)?.let { w -> words.candidates(w).firstOrNull()?.isNoun() } != true) return false
         // « Elle s'est vouée à lui » and « tu t'es brûlé » are « se vouer » and « se brûler », but « t'es sûr ? » is « tu es sûr ? ».
         if (word.term.startsWith("être ") && before in ONLY_REFLEXIVE && (before != "t" || tokens.getOrNull(i - 2)?.text == "tu")) return false
-        // « Nous nous sommes brûlés », « vous ne vous êtes pas brûlé ».
-        if (word.term.startsWith("être ") && (before == "nous" || before == "vous") && tokens.getOrNull(lastBefore(tokens, i - 1, NE))?.text == before) return false
+        // « Nous nous sommes brûlés », « vous ne vous êtes pas brûlé », but « vous, vous êtes brûlé ».
+        if (word.term.startsWith("être ") && twice(text, tokens, i, before)) return false
         // « La page a été entièrement mise à jour » and « une fois mise à jour » are « mettre à jour », not the noun.
         if (word.isNoun() && words.candidates(tokens[i].text).any { it.hasParticiple(tokens[i].text) }) {
             val verb = beforeAdverbs(text, tokens, i)
@@ -412,10 +412,29 @@ internal class Expressions(private val words: WordIndex) {
     private fun isFormOf(word: String?, verbs: Set<String>): Boolean =
         word != null && words.verbLemmas(word.substringBefore('-'), includeSelf = true).any { it in verbs }
 
-    /** Whether [following] goes on as a clause after « ça » or « cela »: « dure », « ne va pas », « te plaît », but not « pour toi ». */
+    /** Whether [before] is « nous » or « vous » as the subject of the verb at [i]: « nous tenons », but « il nous tient » and « nous nous tenons ». */
+    private fun weOrYou(text: String, tokens: List<Token>, i: Int, before: String?): Boolean =
+        ((before == "nous" && tokens[i].text.endsWith("ons")) || (before == "vous" && tokens[i].text.endsWith("ez"))) && !twice(text, tokens, i, before)
+
+    /** Whether [before], the word before token [i], is « nous » or « vous » said twice: « nous nous tenons », « vous ne vous êtes pas ». */
+    private fun twice(text: String, tokens: List<Token>, i: Int, before: String?): Boolean {
+        if (before != "nous" && before != "vous") return false
+        val first = lastBefore(tokens, i - 1, NE)
+        return tokens.getOrNull(first)?.text == before && joinable(text, tokens, first, i - first)
+    }
+
+    /**
+     * Whether [following] goes on as a clause after « ça » or « cela »: « dure », « ne va pas », « te plaît », « l'amuse »,
+     * but not « pour toi », « maintenant », « la nuit », or « l'été ».
+     */
     private fun clauseFollows(following: List<String>): Boolean {
         val next = following.firstOrNull() ?: return false
-        return next in NE || next == "y" || (next in OBJECTS && next !in DETERMINERS) || next in PERSON || (next !in words.grammar && words.verbLemmas(next, includeSelf = true).isNotEmpty())
+        if (next in NE || next == "y" || (next in OBJECTS && next !in DETERMINERS) || next in PERSON) return true
+        val hasObject = next == "en" || next in OBJECTS
+        val verb = if (hasObject) following.getOrNull(1) ?: return false else next
+        if (verb == "été") return false
+        val first = words.candidates(verb).firstOrNull()
+        return verb !in words.grammar && words.verbLemmas(verb, includeSelf = true).isNotEmpty() && first?.isAdverb() != true && !(hasObject && first?.isNoun() == true)
     }
 
     /** What tells constructions made of small words from the same words side by side by chance. */
@@ -489,11 +508,11 @@ internal class Expressions(private val words: WordIndex) {
             "il n'est pas question de + infinitif / que + subjonctif" -> tokens[i].text != "pas" || (before == null && (last.text != "question" || next == null))
             // « Se mettre à l'aise », « à l'abri », « à sa place » say where or how, not what is started.
             "se mettre à" -> !isPlace(following) && next !in setOf("côté", "part", "plat", "nu")
-            // « Il me casse les pieds », but « il a cassé les pieds de la table ».
-            "casser les pieds à qqn" -> next !in OF || before in PERSON
+            // « Il me casse les pieds », « il casse les pieds de tout le monde », but « il a cassé les pieds de la table ».
+            "casser les pieds à qqn" -> next !in OF || following.none { it in WITH_FEET }
             // « Je tiens à vous remercier », « elle tient à toi », « je tiens à mes amis », but « il tient à la main », « je le tiens à distance », and
             // « s'en tenir à la loi » (to keep to it).
-            "tenir à + infinitif / nom" -> before != "en" && last.text !in CONTRACTED && (tokens[i].text == "tenir" || (before !in OBJECTS && (next in STRONG_PRONOUNS || (next in POSSESSIVES && (subject in SPEAKING || subject in ONLY_JE) && !isPlace(following)) || infinitiveSoon(following))))
+            "tenir à + infinitif / nom" -> before != "en" && last.text !in CONTRACTED && (tokens[i].text == "tenir" || ((before !in OBJECTS || weOrYou(text, tokens, i, before)) && (next in STRONG_PRONOUNS || (next in POSSESSIVES && (subject in SPEAKING || subject in ONLY_JE) && !isPlace(following)) || infinitiveSoon(following))))
             // « Ce livre est à lire », but « c'est à dire » for « c'est-à-dire », and « c'est à partir de lundi ».
             "être à + infinitif" -> (next != "dire" || (before != "c" && before != "ce")) && (next != "partir" || following.getOrNull(1) !in OF)
             // « Je viens de rentrer », but « je viens de Londres » and « ce mot vient d'une racine latine ».
@@ -525,12 +544,17 @@ internal class Expressions(private val words: WordIndex) {
             "pleuvoir" -> last.text != "plu" || !WordSenses.pleases(text, tokens, i + n - 1)
             "plaire" -> last.text != "plu" || WordSenses.pleases(text, tokens, i + n - 1)
             // « Il lit tout le temps », « il parle tout le temps de toi », but « tout le temps perdu », « tout le temps que tu veux »,
-            // « prendre tout le temps de réfléchir », and « tu as tout le temps ». « On a tout le temps des problèmes » is always.
-            "tout le temps" -> next !in OF_TIME && (next != null || before !in AVOIR_AUX) && (next !in OF || when {
+            // « prendre tout le temps de réfléchir », and « tu as tout le temps ». « On a tout le temps des problèmes » and « il y en a tout le temps » are always.
+            "tout le temps" -> next !in OF_TIME && (next != null || before !in AVOIR_AUX || tokens.getOrNull(i - 2)?.text in EN_Y) && (next !in OF || when {
                 before == null || before in DURING -> false
-                before in AVOIR_AUX -> following.getOrNull(1) != "monde" && !infinitiveSoon(following.drop(1))
+                before in AVOIR_AUX -> (following.getOrNull(1) != "monde" || tokens.getOrNull(i - 2)?.text == "y") && !infinitiveSoon(following.drop(1))
                 else -> words.verbLemmas(before, includeSelf = true).let { verbs -> verbs.isNotEmpty() && verbs.none { it in TAKING_TIME } }
             })
+            // « Il pleut de nouveau », « il y a de nouveau du bruit », but « qu'est-ce qu'il y a de nouveau ? », « ce qu'il y a de nouveau
+            // dans cette version », and « quelqu'un de nouveau »: new.
+            "de nouveau" -> (before != "un" || tokens.getOrNull(i - 2)?.text != "quelqu") &&
+                !(tokens.getOrNull(i - 2)?.text == "y" && before?.substringBefore('-') in THERE_BE && (i - 4..i - 3).any { tokens.getOrNull(it)?.text in QUE } &&
+                    (if (next == null) !digitFollows(text, last.end) else next in WHERE_NEW))
             // « Merci ! — De rien. », but « elle ne se souvient de rien », « comme si de rien n'était », and « de tout et de rien ».
             "de rien" -> opens && before != "et" && next == null
             // « À plus ! », « bon, à plus les amis », but « à plus de cent mètres », « à plus grande échelle », and « prêt à plus ».
@@ -543,9 +567,13 @@ internal class Expressions(private val words: WordIndex) {
             // « Pour finir, on a mangé un dessert », « pour finir il a dit oui », but « pour finir à temps » and « une heure pour finir ».
             "pour finir" -> opens && (next == null || next in SUBJECTS || next == "j")
             // « Au fait, tu viens ? », but « au fait des dangers », « grâce au fait que », « venons-en au fait », and « vous voilà au fait ».
-            "au fait" -> next !in OF && next !in QUE && before !in BEFORE_THE_FACT && !isFormOf(before, TO_THE_FACT)
+            // « Comment ça va, au fait ? » is often written without its comma.
+            "au fait" -> next !in OF && next !in QUE && before !in BEFORE_THE_FACT && (!isFormOf(before, TO_THE_FACT) ||
+                (next == null && before?.let { '-' !in it && isFormOf(it, COMING) && words.candidates(it).none { verb -> verb.isInfinitive(it) } } == true && markAfter(text, last.end) == '?'))
             // « Au pire, on prendra un taxi », but « prépare-toi au pire », « elle a échappé au pire et », and « au pire moment ».
-            "au pire" -> next?.let { w -> words.candidates(w).firstOrNull()?.isNoun() } != true && (opens || (next != null && next !in OF && next !in QUE && next != "qui" && !isFormOf(before, TO_THE_WORST)))
+            // « On attendra au pire dix minutes » says how long.
+            "au pire" -> next?.let { w -> words.candidates(w).firstOrNull()?.isNoun() } != true && (opens || digitFollows(text, last.end) || next in A_OR_ONE || (next != null && words.candidates(next).any { it.isNumber() }) ||
+                (next != null && next !in OF && next !in QUE && next != "qui" && !isFormOf(before, TO_THE_WORST)))
             // « Je suis brûlé », « tu vas être brûlé » (worn out) are said of someone, « le rôti est brûlé », « il doit être brûlé » of a roast.
             "être brûlé" -> n == 2 && (subject in SPEAKING || subject == "t" || tokens[i].text.substringAfter('-', "") in SPEAKING ||
                 (tokens[i].text == "être" && (before == null || (maxOf(0, i - SUBJECT_REACH) until i).any { tokens[it].text in SPEAKING || tokens[it].text in ONLY_JE })))
@@ -561,12 +589,17 @@ internal class Expressions(private val words: WordIndex) {
                 val asked = tokens[i + 1].text.substringAfterLast('-', "").takeIf { it in SUBJECTS }
                 val who = asked ?: at?.takeIf { !infinitive || (it + 1 until i).none { k -> "falloir" in words.verbLemmas(tokens[k].text) } }?.let { tokens[it].text }
                 val verb = tokens[i + 1].text.substringBefore('-')
+                val clause = (maxOf(0, i - CLAUSE_REACH) until i).filter { joinable(text, tokens, it, i - it + 1) }.map { tokens[it].text }
+                // « Ta sœur va t'en vouloir »: a noun is the subject.
+                val someone = infinitive && who == null && tokens.getOrNull(lastBefore(tokens, i - 1, NEGATIONS))?.text in THEY_WILL
                 when (before) {
-                    "me", "m" -> who !in ONLY_JE && (who != null || !infinitive)
-                    "te", "t" -> if (who == null) last.text != "veux" && !infinitive else who != "tu"
-                    // « Elle nous en veut », « ne nous en voulez pas », but « nous en voulons » wants some.
-                    "nous" -> who != "nous" && !verb.endsWith("ons") && (who != null || verb.endsWith("ez") || tokens.getOrNull(i - 2)?.text !in NE && words.candidates(tokens.getOrNull(i - 2)?.text.orEmpty()).firstOrNull()?.isNoun() == true)
-                    "vous" -> who != "vous" && !verb.endsWith("ez") && (who != null || words.candidates(tokens.getOrNull(i - 2)?.text.orEmpty()).firstOrNull()?.isNoun() == true)
+                    // « Il ne faut pas m'en vouloir », « arrête de m'en vouloir », but « je ne peux pas m'empêcher de m'en vouloir ».
+                    "me", "m" -> who !in ONLY_JE && (who != null || !infinitive || someone || "faut" in clause || clause.none { it in ONLY_JE })
+                    "te", "t" -> if (who == null) last.text != "veux" && (!infinitive || someone) else who != "tu"
+                    // « Elle nous en veut », « personne ne vous en veut », but « nous en voulons », « vous en voulez », and
+                    // « certains d'entre nous en veulent » want some, and « vous allez vous en vouloir » is « s'en vouloir ».
+                    "nous", "vous" -> !verb.endsWith(if (before == "nous") "ons" else "ez") &&
+                        (if (infinitive) someone || (who != null && who != before) else tokens.getOrNull(i - 2)?.text !in BEFORE_US)
                     "lui", "leur" -> true
                     // « À qui en veux-tu ? »
                     "qui" -> asked != null && tokens.getOrNull(i - 2)?.text == "à"
@@ -904,7 +937,20 @@ internal class Expressions(private val words: WordIndex) {
         private val BEFORE_BYE = setOf("allez", "bon", "ok", "dit", "salut", "ciao", "bye", "merci", "alors")
         private val BEFORE_THE_FACT = setOf("voilà", "droit")
         private val TO_THE_FACT = setOf("être", "aller", "venir", "arriver", "tenir", "mettre")
+        private val COMING = setOf("aller", "venir", "arriver")
         private val TO_THE_WORST = setOf("préparer", "attendre", "échapper", "penser", "croire", "passer", "résigner", "parer", "mener", "conduire")
+        private val A_OR_ONE = setOf("un", "une")
+        private val WITH_FEET = setOf(
+            "chaise", "chaises", "table", "tables", "lit", "lits", "fauteuil", "fauteuils", "canapé", "canapés", "meuble", "meubles", "tabouret", "tabourets",
+            "banc", "bancs", "lampe", "lampes", "verre", "verres", "statue", "statues", "armoire", "commode", "buffet",
+        )
+        /** What follows « ce qu'il y a de nouveau » when it asks for news. */
+        private val WHERE_NEW = setOf("dans", "chez", "ici", "là", "là-bas", "sur", "avec", "en", "à", "au", "aux", "pour", "depuis", "cette", "aujourd'hui")
+        /** « Ma sœur va m'en vouloir »: verbs whose form has a noun for a subject when no pronoun is near. */
+        private val THEY_WILL = setOf("va", "vont", "allait", "allaient", "doit", "doivent", "peut", "peuvent", "pourrait", "pourraient", "devrait", "devraient")
+        /** « Certains d'entre nous », « chez vous ». */
+        private val BEFORE_US = setOf("entre", "de", "d", "chez", "avec", "pour", "sans", "parmi", "à")
+        private const val CLAUSE_REACH = 10
         private val ONLY_REFLEXIVE = setOf("me", "m", "te", "t", "se", "s")
         private val AFTER_ETRE = ETRE_AUX + setOf("été", "être")
         /** Verbs that take time as such: « elle a pris tout le temps de choisir ». */
@@ -936,7 +982,7 @@ internal class Expressions(private val words: WordIndex) {
             "faute de + nom / infinitif", "en être à + infinitif / nom", "le temps de + infinitif / que + subjonctif",
             "se faire à", "se passer de", "changer de + nom", "manquer de + nom", "quelque chose de + adjectif", "en avoir pour…",
             "servir de", "on ne peut plus + adjectif", "ce n'est pas que + subjonctif", "se mettre à", "tenir à + infinitif / nom", "être à + infinitif",
-            "il n'est pas question de + infinitif / que + subjonctif", "venir de", "rien à faire", "de rien", "à plus / A+", "tant que", "lâche pas !", "pour finir", "au fait", "au pire", "être brûlé", "c'est chaud", "en vouloir à qqn",
+            "il n'est pas question de + infinitif / que + subjonctif", "venir de", "rien à faire", "de nouveau", "de rien", "à plus / A+", "tant que", "lâche pas !", "pour finir", "au fait", "au pire", "être brûlé", "c'est chaud", "en vouloir à qqn",
             "casser les pieds à qqn",
             "où est… ? / où sont… ?", "même si", "ainsi que", "plutôt que (de)", "trop bien", "vu que", "attention à",
             "tout le temps", "on y va !", "ça suffit !", "pleuvoir", "plaire",
@@ -944,7 +990,7 @@ internal class Expressions(private val words: WordIndex) {
         /** Expressions that are something else after these words: « ce qui se passe d'étrange » is not « to do without ». */
         private val NOT_AFTER = mapOf(
             // « Rien de nouveau », « quoi de nouveau ? »: new.
-            "de nouveau" to setOf("rien", "quoi"),
+            "de nouveau" to setOf("rien", "quoi", "personne", "grand-chose"),
             "d'habitude" to setOf("force", "manque", "question", "changer", "changé", "change"),
             "se passer de" to setOf("qui", "que", "ça", "cela", "il"),
             "se faire à" to setOf("qui", "ça", "cela"),

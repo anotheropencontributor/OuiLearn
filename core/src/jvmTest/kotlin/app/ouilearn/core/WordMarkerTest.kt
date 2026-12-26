@@ -523,6 +523,7 @@ class WordMarkerTest {
             "Il vit ici le jour et travaille la nuit.", "Il vit en France la semaine.", "Tout flatteur vit aux dépens de celui qui l'écoute.",
             "Il vit seul à la campagne.", "Elle vit dans une maison où il y a un jardin.",
             "Je sais où elle vit.", "Où vit ton frère ?", "La tortue vit longtemps.", "Elle vit avec une amie.", "Elle vit avec simplicité.",
+            "Elle vit avec passion chaque instant.", "Il vit avec courage sa maladie.",
         )) assertEquals("lx-vivre-verb", id(lives, "vit"), lives)
         for (saw in listOf("Elle vit avec horreur que la porte était ouverte.", "Il vit avec surprise son frère entrer.", "Il vit très bien que tout était fini.")) {
             assertEquals("lx-voir-verb", id(saw, "vit"), saw)
@@ -1047,6 +1048,23 @@ class WordMarkerTest {
             "Je tiens à mes amis." to "tiens à=tenir-a",
             "J'ai beau essayer, rien ne marche." to "ai beau=avoir-beau",
             "Ça me casse les pieds de devoir attendre." to "casse les pieds=casser-les-pieds",
+            "Il casse les pieds de tout le monde." to "casse les pieds=casser-les-pieds",
+            "Nous tenons à vous remercier." to "tenons à=tenir-a",
+            "Vous tenez à votre voiture." to "tenez à=tenir-a",
+            "Et vous, vous êtes sûr de venir ?" to "êtes sûr de=etre-sur-de",
+            "Nous, nous sommes brûlés ce soir." to "sommes brûlés=tp-etre-brule",
+            "Il y a de nouveau du bruit." to "de nouveau=de-nouveau",
+            "Je crois qu'il y a de nouveau un problème." to "de nouveau=de-nouveau",
+            "Personne ne vous en veut." to "vous=grammar:vous en veut=en-vouloir-a",
+            "Ceux qui nous en veulent sont jaloux." to "nous=grammar:nous en veulent=en-vouloir-a",
+            "Il ne faut pas m'en vouloir." to "m'=grammar:me en vouloir=en-vouloir-a",
+            "Je suis désolé. Arrête de m'en vouloir." to "m'=grammar:me en vouloir=en-vouloir-a",
+            "Ta sœur va t'en vouloir." to "t'=grammar:te en vouloir=en-vouloir-a",
+            "Comment ça va au fait ?" to "au fait=au-fait",
+            "On attendra au pire dix minutes." to "au pire=au-pire",
+            "Ça coûte au pire 20 euros." to "au pire=au-pire",
+            "Il y en a tout le temps." to "tout le temps=tout-le-temps",
+            "Tant que ça l'amuse, laisse-le faire." to "Tant que=tant-que",
         )
         for ((text, expected) in found) assertTrue(" $expected " in opened(text), "« $text »: ${opened(text)}")
         val apart = listOf(
@@ -1115,6 +1133,22 @@ class WordMarkerTest {
             "au-pire" to "Il est arrivé au pire moment.",
             "au-pire" to "Il faut se préparer au pire et espérer.",
             "tenir-a" to "Je tiens à votre disposition les documents.",
+            "tenir-a" to "Nous nous tenons à vos côtés.",
+            "tenir-a" to "Vous nous tenez à l'œil.",
+            "casser-les-pieds" to "Il a cassé les pieds du lit.",
+            "de-nouveau" to "Qu'est-ce qu'il y a de nouveau ?",
+            "de-nouveau" to "Qu'y a-t-il de nouveau ?",
+            "de-nouveau" to "Voilà ce qu'il y a de nouveau dans cette version.",
+            "de-nouveau" to "J'ai rencontré quelqu'un de nouveau.",
+            "en-vouloir-a" to "Certains d'entre nous en veulent plus.",
+            "en-vouloir-a" to "Vous allez vous en vouloir.",
+            "en-vouloir-a" to "Je n'arrête pas de m'en vouloir.",
+            "au-fait" to "Il faut en venir au fait.",
+            "au-pire" to "Il faut s'attendre au pire.",
+            "tout-le-temps" to "On a tout le temps.",
+            "tant-que" to "Tu travailles tant que ça en ce moment ?",
+            "tant-que" to "Ça coûte tant que ça maintenant ?",
+            "tant-que" to "Tu voyages tant que ça l'été ?",
         )
         val ids = listOf("core.json", "frequency.json", "topics.json").flatMap { DeckParser.parse(File(deckDir(), it).readText()).entries }.mapTo(HashSet()) { it.id }
         for ((id, text) in apart) {

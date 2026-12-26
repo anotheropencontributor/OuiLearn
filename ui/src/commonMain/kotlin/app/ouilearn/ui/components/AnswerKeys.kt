@@ -20,16 +20,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.platform.hasHardwareKeyboard
@@ -83,7 +86,8 @@ fun AnswerKeys(count: Int, choosing: Boolean, onChoose: (Int) -> Unit, onNext: (
 /**
  * Puts the cursor in the answer field of the question named by [key] while it is [open], so with a
  * keyboard attached each answer can be typed without clicking the field first. Without one the field
- * waits for a tap: the on-screen keyboard would cover part of the question.
+ * waits for a tap: the on-screen keyboard would cover part of the question. As the phone is folded or
+ * opened, a field that was being typed in takes its cursor and the keyboard back.
  */
 @Composable
 fun Modifier.answerField(key: Any?, open: Boolean): Modifier {
@@ -92,8 +96,23 @@ fun Modifier.answerField(key: Any?, open: Boolean): Modifier {
     LaunchedEffect(key, open, keyboard) {
         if (open && keyboard) { val _ = runCatching { focus.requestFocus() } }
     }
-    return focusRequester(focus)
+    val cursor = LocalAnswerCursor.current
+    val keys = LocalSoftwareKeyboardController.current
+    LaunchedEffect(cursor) {
+        if (cursor == null || !cursor.comesBack) return@LaunchedEffect
+        cursor.comesBack = false
+        if (open && runCatching { focus.requestFocus() }.isSuccess) keys?.show()
+    }
+    return focusRequester(focus).onFocusChanged { cursor?.onMove(it.isFocused) }
 }
+
+/**
+ * The cursor of an answer field on a page that a fold splits. The field loses it as it moves to the other
+ * layout, so the page tells the field that it [comesBack], and the field says as it comes and goes ([onMove]).
+ */
+internal class AnswerCursor(var comesBack: Boolean, val onMove: (inField: Boolean) -> Unit)
+
+internal val LocalAnswerCursor = compositionLocalOf<AnswerCursor?> { null }
 
 /**
  * A key's name in a small outlined cap, in the colour of the text beside it, shown only while a

@@ -762,7 +762,7 @@ While a phone stands half open, a page splits at its fold: what is read goes on 
 | Page | Fold across, as a phone stood on a table | Fold down the middle, as a book |
 | --- | --- | --- |
 | Study | The question above, the answer and its buttons below | Left and right |
-| A typed answer | The field above, the accents and buttons below. With less than 420 dp below the fold the keyboard fills that half, and everything stays above | The card and its field on the left, the accents and buttons on the right |
+| A typed answer | The field above, the accents and buttons below. With less than 420 dp below the fold the keyboard fills that half, and everything stays above | In Study the card and its field on the left, the accents and buttons on the right. In drills, trainers, and a lesson's questions, the field is on the right too, with its accents and buttons |
 | Drills, trainers, and a lesson's questions | The question above, the choices and the feedback below | Left and right |
 | A text | The word that was tapped, or the listening controls, below | The text on the left, and its overview, the word, or the controls on the right. With the English on, each paragraph faces its translation |
 | A lesson, a situation, a word's page | As on a flat screen | The overview takes the right half |

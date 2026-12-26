@@ -147,7 +147,8 @@ internal fun TextStyle.keepingWhole(text: String, room: Dp): TextStyle {
     val full = this
     return remember(text, full, room, density, measurer) {
         val width = with(density) { room.toPx() }
-        val words = text.split(' ')
+        // A line may end after a hyphen too.
+        val words = text.replace("-", "- ").split(' ')
         fun widest(style: TextStyle) = words.maxOf { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width }
         val longest = widest(full)
         var scale = if (longest > width) (width / longest).coerceAtLeast(LEAST_KEPT) else 1f

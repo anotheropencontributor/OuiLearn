@@ -105,7 +105,10 @@ class HalfFoldedTest : RoundTests() {
     fun aTypedAnswerStaysWithItsCursorAsThePhoneIsFolded() {
         runBlocking { container.settings.update { it.copy(answerMode = AnswerMode.Type) } }
         folded(400, { StudyScreen(topic = null, words = "lx-lancer-verb", onClose = {}, onOpenEntry = {}) }) {
+            fold(ACROSS)
             waitUntil(timeoutMillis = 60_000) { shows("Check") }
+            waitForIdle()
+            assertEquals("", onNode(hasSetTextAction() and isFocused()).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text, "a card that opens as the phone stands half open")
             onNode(hasSetTextAction()).performTextInput("lan")
             for (way in listOf(ACROSS, DOWN, null, ACROSS)) {
                 fold(way)
@@ -130,7 +133,7 @@ class HalfFoldedTest : RoundTests() {
             assertTrue(placeOf(hasSetTextAction()).bottom < 450f)
             assertTrue(placeOf(button("Check")).top > 450f)
             fold(null)
-            assertEquals("fin", onNode(hasSetTextAction()).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text)
+            assertEquals("fin", onNode(hasSetTextAction() and isFocused()).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text)
             fold(ACROSS)
             press("Show answer")
             waitForIdle()

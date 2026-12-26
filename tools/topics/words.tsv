@@ -801,6 +801,7 @@ work	lx-specialise-adj	# spécialisé
 work	lx-titulaire-noun	# titulaire
 work	de-la-broue-dans-le-toupet	# avoir de la broue dans le toupet
 work	qc-etre-dans-le-jus	# être dans le jus
+work	qc-lettre-de-presentation	# lettre de présentation
 health	lx-fatigue-adj	# fatigué
 health	lx-mal-noun	# mal
 health	lx-accident-noun	# accident
@@ -936,6 +937,8 @@ health	lx-vertebre-noun	# vertèbre
 health	tp-etre-brule	# être brûlé
 health	qc-physiotherapeute	# physiothérapeute
 health	qc-urgentologue	# urgentologue
+health	premiers-soins	# premiers soins
+health	fr-premiers-secours	# premiers secours
 travel	lx-arriver-verb	# arriver
 travel	lx-partir-verb	# partir
 travel	lx-pays-noun	# pays

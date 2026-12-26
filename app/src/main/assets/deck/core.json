@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 46,
+ "version": 47,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -6544,6 +6544,9 @@
    "synonyms": [
     {
      "term": "entretien"
+    },
+    {
+     "term": "entrevue"
     }
    ],
    "tags": [
@@ -43396,6 +43399,12 @@
      "card": "lx-gomme-noun"
     }
    ],
+   "synonyms": [
+    {
+     "term": "gomme à effacer",
+     "gender": "f"
+    }
+   ],
    "examples": [
     {
      "fr": "As-tu une efface ? Je me suis trompé.",
@@ -43552,7 +43561,7 @@
      "region": "qc"
     }
    ],
-   "notes": "Plural: « des aiguise-crayons ».",
+   "notes": "Plural: des aiguise-crayons.",
    "accept": [
     "sharpener"
    ]
@@ -44039,7 +44048,10 @@
      "region": "qc"
     }
    ],
-   "notes": "Plural: des walkies-talkies."
+   "notes": "Plural: des walkies-talkies.",
+   "accept": [
+    "two-way radio"
+   ]
   },
   {
    "id": "qc-carcajou",
@@ -44163,7 +44175,8 @@
    "accept": [
     "day care",
     "daycare centre",
-    "nursery"
+    "nursery",
+    "childcare"
    ]
   },
   {
@@ -44297,7 +44310,10 @@
      "region": "qc"
     }
    ],
-   "notes": "Also une berceuse. Plural: « des chaises berçantes »."
+   "notes": "Also une berceuse. Plural: des chaises berçantes.",
+   "accept": [
+    "rocker"
+   ]
   },
   {
    "id": "qc-patin-a-roues-alignees",
@@ -44496,6 +44512,9 @@
      "en": "The ferry leaves in ten minutes.",
      "region": "qc"
     }
+   ],
+   "accept": [
+    "ferry boat"
    ]
   },
   {
@@ -44586,7 +44605,8 @@
    "notes": "The whole building, with its stands. La patinoire is the ice itself, indoors or outdoors.",
    "accept": [
     "skating rink",
-    "hockey rink"
+    "hockey rink",
+    "rink"
    ]
   },
   {
@@ -44768,7 +44788,10 @@
    "accept": [
     "cabin crew member",
     "air steward",
-    "air hostess"
+    "air hostess",
+    "stewardess",
+    "steward",
+    "cabin crew"
    ]
   },
   {
@@ -44801,7 +44824,9 @@
    ],
    "accept": [
     "to have a green thumb",
-    "to be good with plants"
+    "to be good with plants",
+    "to be green-fingered",
+    "to be good at gardening"
    ]
   },
   {
@@ -44918,7 +44943,9 @@
     "to be overwhelmed",
     "to be very busy",
     "to be snowed under",
-    "to be run off one's feet"
+    "to be run off one's feet",
+    "to be overloaded",
+    "to be really busy"
    ]
   },
   {
@@ -44955,7 +44982,8 @@
     "completely broke",
     "broke",
     "stony broke",
-    "skint"
+    "skint",
+    "penniless"
    ]
   },
   {
@@ -44990,7 +45018,8 @@
     "it's bucketing down",
     "it's pouring down",
     "it's pouring rain",
-    "it's raining heavily"
+    "it's raining heavily",
+    "it's raining hard"
    ]
   },
   {
@@ -45036,7 +45065,9 @@
     "to get angry",
     "to blow a fuse",
     "to blow one's top",
-    "to freak out"
+    "to freak out",
+    "to get mad",
+    "to lose one's cool"
    ]
   },
   {
@@ -45077,8 +45108,37 @@
    "accept": [
     "to have a rough time",
     "to have trouble",
-    "to find it hard"
+    "to find it hard",
+    "to have a tough time",
+    "to have difficulty"
    ]
+  },
+  {
+   "id": "qc-lettre-de-presentation",
+   "type": "word",
+   "level": "B1",
+   "term": "lettre de présentation",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "cover letter, covering letter (UK)"
+   ],
+   "variants": [
+    {
+     "term": "lettre de motivation",
+     "gender": "f",
+     "card": "tp-lettre-de-motivation"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Joins une lettre de présentation à ton CV.",
+     "en": "Attach a cover letter to your CV.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des lettres de présentation."
   },
   {
    "id": "fr-carte-bleue",
@@ -45326,8 +45386,68 @@
    ],
    "accept": [
     "to die",
-    "to croak"
+    "to croak",
+    "to snuff it",
+    "to pop one's clogs"
    ]
+  },
+  {
+   "id": "premiers-soins",
+   "type": "word",
+   "level": "B1",
+   "term": "premiers soins",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "first aid"
+   ],
+   "variants": [
+    {
+     "term": "premiers secours",
+     "gender": "mpl",
+     "region": "fr",
+     "card": "fr-premiers-secours"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle a suivi un cours de premiers soins.",
+     "en": "She took a first-aid course.",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "fr-premiers-secours",
+   "type": "word",
+   "level": "B1",
+   "term": "premiers secours",
+   "pos": "nom",
+   "gender": "mpl",
+   "region": "fr",
+   "en": [
+    "first aid"
+   ],
+   "variants": [
+    {
+     "term": "premiers soins",
+     "gender": "mpl",
+     "card": "premiers-soins"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "secourisme"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il a suivi une formation aux premiers secours.",
+     "en": "He did a first-aid course.",
+     "region": "fr"
+    }
+   ],
+   "notes": "In Québec, people say premiers soins."
   }
  ]
 }

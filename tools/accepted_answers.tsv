@@ -3023,6 +3023,8 @@ fr-c-est-carre	it's sorted
 fr-c-est-carre	all good
 fr-casser-sa-pipe	to die
 fr-casser-sa-pipe	to croak
+fr-casser-sa-pipe	to snuff it
+fr-casser-sa-pipe	to pop one's clogs
 fr-faire-la-bise	to greet with a kiss
 fr-faire-la-bise	to greet with a kiss on the cheek
 fr-faire-la-bise	to kiss on both cheeks
@@ -11042,11 +11044,17 @@ puisse	may you
 qc-agent-de-bord	cabin crew member
 qc-agent-de-bord	air steward
 qc-agent-de-bord	air hostess
+qc-agent-de-bord	stewardess
+qc-agent-de-bord	steward
+qc-agent-de-bord	cabin crew
 qc-aiguise-crayon	sharpener
 qc-arena	skating rink
 qc-arena	hockey rink
+qc-arena	rink
 qc-avoir-le-pouce-vert	to have a green thumb
 qc-avoir-le-pouce-vert	to be good with plants
+qc-avoir-le-pouce-vert	to be green-fingered
+qc-avoir-le-pouce-vert	to be good at gardening
 qc-balayeuse	hoover
 qc-balayeuse	vacuum
 qc-barrer-la-porte	to lock up
@@ -11065,9 +11073,12 @@ qc-casse-comme-un-clou	completely broke
 qc-casse-comme-un-clou	broke
 qc-casse-comme-un-clou	stony broke
 qc-casse-comme-un-clou	skint
+qc-casse-comme-un-clou	penniless
 qc-centre-de-la-petite-enfance	day care
 qc-centre-de-la-petite-enfance	daycare centre
 qc-centre-de-la-petite-enfance	nursery
+qc-centre-de-la-petite-enfance	childcare
+qc-chaise-bercante	rocker
 qc-chandail	jersey
 qc-chandail	sweatshirt
 qc-chicaner	to bicker
@@ -11082,6 +11093,8 @@ qc-ecoeurant	sickening
 qc-en-arracher	to have a rough time
 qc-en-arracher	to have trouble
 qc-en-arracher	to find it hard
+qc-en-arracher	to have a tough time
+qc-en-arracher	to have difficulty
 qc-en-arriere	back
 qc-en-arriere	at the back
 qc-en-arriere	in the rear
@@ -11092,6 +11105,8 @@ qc-etre-dans-le-jus	to be overwhelmed
 qc-etre-dans-le-jus	to be very busy
 qc-etre-dans-le-jus	to be snowed under
 qc-etre-dans-le-jus	to be run off one's feet
+qc-etre-dans-le-jus	to be overloaded
+qc-etre-dans-le-jus	to be really busy
 qc-etre-de-bonne-heure	to be ahead of time
 qc-etre-de-bonne-heure	to arrive early
 qc-exacto	utility knife
@@ -11115,6 +11130,7 @@ qc-il-pleut-a-boire-debout	it's bucketing down
 qc-il-pleut-a-boire-debout	it's pouring down
 qc-il-pleut-a-boire-debout	it's pouring rain
 qc-il-pleut-a-boire-debout	it's raining heavily
+qc-il-pleut-a-boire-debout	it's raining hard
 qc-laveuse	washer
 qc-les-yeux-plus-grands-que-la-panse	to bite off more than one can chew
 qc-les-yeux-plus-grands-que-la-panse	to bite off more than you can chew
@@ -11135,6 +11151,8 @@ qc-pogner-les-nerfs	to get angry
 qc-pogner-les-nerfs	to blow a fuse
 qc-pogner-les-nerfs	to blow one's top
 qc-pogner-les-nerfs	to freak out
+qc-pogner-les-nerfs	to get mad
+qc-pogner-les-nerfs	to lose one's cool
 qc-pourriel	junk mail
 qc-pourriel	junk email
 qc-prendre-une-marche	to go for a stroll
@@ -11156,10 +11174,12 @@ qc-styromousse	expanded polystyrene
 qc-suce	soother
 qc-tabagie	smoke shop
 qc-tabagie	tobacco shop
+qc-traversier	ferry boat
 qc-urgentologue	emergency doctor
 qc-urgentologue	ER doctor
 qc-vente-de-garage	car boot sale
 qc-vente-de-garage	jumble sale
+qc-walkie-talkie	two-way radio
 qu-est-ce-qu-il-y-a	what's up
 qu-est-ce-qu-il-y-a	what is it
 qu-est-ce-que-c-est	what's this

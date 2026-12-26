@@ -362,7 +362,7 @@ TOPICS = [
               synonyms=[A("date limite")]),
             E("lettre-de-motivation", "une lettre de motivation", "B1", ["cover letter, covering letter (UK)"],
               [X("Chaque candidature doit comprendre une lettre de motivation.", "Every application must include a cover letter.")],
-              type="word", gender="f", pos="nom", synonyms=[A("lettre de présentation", "courant", "qc", gender="f")]),
+              type="word", gender="f", pos="nom", variants=[A("lettre de présentation", region="qc", gender="f", card="qc-lettre-de-presentation")]),
             E("teletravail", "le télétravail", "B1", ["working from home", "remote work"],
               [X("Je suis en télétravail le lundi et le vendredi.", "I work from home on Mondays and Fridays.")],
               type="word", gender="m", pos="nom"),
@@ -678,7 +678,8 @@ TOPICS = [
         "entries": [
             W("chips", "chips", "A2", ["crisps (UK), potato chips (US)"], "fpl", "nom",
               [X("On a acheté des chips et des boissons pour la soirée.", "We bought crisps and drinks for the party.")],
-              notes="Not chips as in fish and chips: those are des frites. In Québec, also des croustilles."),
+              synonyms=[A("croustilles", region="qc", gender="fpl", card="lx-croustille-noun")],
+              notes="Not chips as in fish and chips: those are des frites."),
             W("cafetiere", "cafetière", "A2", ["coffee maker", "coffee pot"], "f", "nom",
               [X("Il reste du café dans la cafetière.", "There's some coffee left in the pot.")]),
             E("a-point", "à point", "A2", ["medium (steak)"],

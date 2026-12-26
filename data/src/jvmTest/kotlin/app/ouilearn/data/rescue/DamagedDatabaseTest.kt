@@ -124,6 +124,19 @@ class DamagedDatabaseTest {
         }
     }
 
+    /** A new column or table fails here until [Tables] reads it: a rescue would leave it behind without a word. */
+    @Test
+    fun everyColumnIsKnown() {
+        val columns = onFile(whole) {
+            prepare("SELECT t.name, count(*) FROM sqlite_master t, pragma_table_info(t.name) WHERE t.type = 'table' AND t.name NOT LIKE 'sqlite_%' GROUP BY 1").use { rows ->
+                buildMap { while (rows.step()) put(rows.getText(0), rows.getInt(1)) }
+            }
+        }
+        // The topics come with the decks.
+        assertEquals(COLUMNS.keys, Tables.all.map { it.name }.toSet())
+        assertEquals(COLUMNS, columns - setOf("topics", "entry_topics", "room_master_table", "android_metadata"))
+    }
+
     /** SQLite can read nothing at all without it. */
     @Test
     fun theFirstPageIsNotNeeded() {
@@ -335,6 +348,13 @@ class DamagedDatabaseTest {
 
         /** The tables that take many pages each, or have rows unlike all others. */
         private val LARGE = setOf("entries", "cards", "reviews", "notes", "free_notes", "note_links", "note_words", "lesson_records")
+
+        /** The tables that are read, with how many columns each has. */
+        private val COLUMNS = mapOf(
+            "entries" to 13, "cards" to 13, "reviews" to 8, "notes" to 3, "lesson_records" to 6, "lesson_marks" to 3, "gender_missed" to 2,
+            "readings_done" to 2, "readings_today" to 1, "routine_days" to 1, "activity_counts" to 2, "goal_days" to 1, "rest_days" to 1,
+            "free_notes" to 6, "note_links" to 3, "note_words" to 3, "note_versions" to 2, "deleted_notes" to 2,
+        )
 
         private lateinit var whole: File
         private lateinit var older: File

@@ -26,6 +26,7 @@ import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.data.checkBeforeUpdate
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.OwnDriver
+import app.ouilearn.data.rescue.Rescue
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.IosDocumentFiles
 import app.ouilearn.ui.platform.LauncherIcons
@@ -129,11 +130,17 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
         /** The database as a file. One set aside goes where the device's backups leave it out. */
         fun databaseFile() = DatabaseFile("$appFolder/${OuiDatabase.NAME}", deviceFolder)
 
-        private fun openData(settingsStore: DataStore<Preferences>, databaseFile: DatabaseFile) = AppData(
-            database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>("$appFolder/${OuiDatabase.NAME}"))
-                .setDriver(OwnDriver(BundledSQLiteDriver(), databaseFile::suspect, databaseFile::checkBeforeUpdate))
+        /** Saves what a damaged [file] still holds. */
+        fun rescue(file: DatabaseFile, freeSpace: () -> Long) = Rescue(file, freeSpace) { path -> openDatabase(path, OwnDriver(BundledSQLiteDriver())) }
+
+        private fun openDatabase(path: String, driver: OwnDriver): OuiDatabase =
+            OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(path))
+                .setDriver(driver)
                 .setQueryCoroutineContext(Dispatchers.IO)
-                .build(),
+                .build()
+
+        private fun openData(settingsStore: DataStore<Preferences>, databaseFile: DatabaseFile) = AppData(
+            database = openDatabase("$appFolder/${OuiDatabase.NAME}", OwnDriver(BundledSQLiteDriver(), databaseFile::suspect, databaseFile::checkBeforeUpdate)),
             settingsStore = settingsStore,
             assets = BundleAssets,
             files = IosDocumentFiles,

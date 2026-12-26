@@ -34,6 +34,9 @@ fun openDatabase(context: Context, file: DatabaseFile): OuiDatabase {
 fun databaseFile(context: Context) =
     DatabaseFile(context.getDatabasePath(OuiDatabase.NAME).path, context.noBackupFilesDir.path)
 
+/** A new database at [path], opened like the app's own, for what a damaged one still holds. */
+fun openDatabaseAt(context: Context, path: String): OuiDatabase = open(context, path)
+
 private fun open(
     context: Context,
     name: String,

@@ -125,13 +125,14 @@ A first start writes all the decks, which takes about 34 MB. With less than 40 M
 
 A failing disk or a copy that was cut short can leave `ouilearn.db` in a state SQLite can't read. It then reports a damaged file or one that is no database (codes 11 and 26, `isDamaged`). A file that is locked, can't be opened, or has no room to work in is never taken for a damaged one, since the same file may work again a moment later. On the desktop and iOS, SQLite waits up to three seconds for a file that another program holds, such as one that makes backups.
 
-`DamagedPage` takes the place of the app and says that nothing has been deleted. It names the folder of the automatic backups, if there is one, and offers three ways on:
+`DamagedPage` takes the place of the app and says that nothing has been deleted. It lists what can still be read of the file and what is missing, names the folder of the automatic backups with the day of the last one, if there is one, and offers these ways on:
 
+- **Continue with this progress** makes a new database from [what can still be read](#what-is-saved-from-a-damaged-database). It is there only if something can.
 - **Choose a backup** makes a new database and opens Settings, which asks about the backup as it always does.
 - **Try again** opens the same file once more.
 - **Start without a backup** asks first, and then makes a new database.
 
-The damaged file stays where it is until the learner picks the first or the last of these. Nothing is moved by a start alone, so starts that fail again and again leave no copies behind. `DatabaseFile.setAside` then moves the database and its log to `ouilearn-damaged-<date>.db`, or `ouilearn-damaged-<date>-2.db` for a second one that day. It is beside the database on the desktop, in the folder for files that aren't backed up on Android, and in `device` on iOS. The name it is going to is noted in `damage-moving` first, and the log goes before the database. If the app is closed between the two, the next start finishes the move before it opens anything, so a database never opens without the last changes in its log. If nothing had moved yet, because another program held the file for example, the app looks at the file again and asks again. A note that can't be read keeps nobody out: the log that has gone ahead then gives the name, and without one nothing had moved. If the note is still there after the move, the database in the old place is the new one, and stays. Only **Reset OuiLearn** deletes the files set aside.
+The damaged file stays where it is until the learner picks one of these other than **Try again**. Nothing is moved by a start alone, so starts that fail again and again leave no copies behind. `DatabaseFile.setAside` then moves the database and its log to `ouilearn-damaged-<date>.db`, or `ouilearn-damaged-<date>-2.db` for a second one that day. It is beside the database on the desktop, in the folder for files that aren't backed up on Android, and in `device` on iOS. The name it is going to is noted in `damage-moving` first, and the log goes before the database. If the app is closed between the two, the next start finishes the move before it opens anything, so a database never opens without the last changes in its log. If nothing had moved yet, because another program held the file for example, the app looks at the file again and asks again. A note that can't be read keeps nobody out: the log that has gone ahead then gives the name, and without one nothing had moved. If the note is still there after the move, the database in the old place is the new one, and stays. Only **Reset OuiLearn** deletes the files set aside.
 
 Damage deeper in the file shows only when that part is read, which can be weeks after the start. SQLite's error is then noted in `damage-seen` (`DatabaseFile.suspect`), and the next start has SQLite read the whole file before anything else does (`DatabaseFile.check`). If the file is whole after all, the note goes and the app opens.
 
@@ -143,7 +144,22 @@ A new version of the app that changes the tables has the file checked in the sam
 
 - Android's own SQLite deletes a damaged database and starts an empty one. `KeepingDamaged` in `AndroidDatabase.kt` takes that over and leaves the file alone. Reminders, automatic backups, and the widget wait, as they do on a full device.
 - On the desktop and iOS, `OwnDriver` looks at a file as it opens it, and closes it again when it is damaged, since Windows doesn't move a file that is open. When Room fails a step later, it leaves its connection open, so the desktop closes that one too (`closeLeft`).
-- Automatic backups from before the damage stay. A database with no cards beside settings that know the decks is a new one after a loss, so the device takes a new tag at that start (`SettingsRepository.keepBackupsSoFar`), and its new backups delete none of the old ones.
+- Automatic backups from before the damage stay. A database with no decks beside settings that know them is a new one after a loss, so the device takes a new tag at that start (`SettingsRepository.keepBackupsSoFar`), and its new backups delete none of the old ones.
+
+#### What is saved from a damaged database
+
+Most damage covers a page or two of 4 KB among thousands. SQLite reads on only as far as the damage, so the `rescue` folder in `data` has a reader of its own for the file format. It opens the file for reading only, and never through SQLite, which can write to a file it opens.
+
+1. `Pages` gives each page as SQLite would see it, with the newest whole copy from the log. `Trees` follows a table from its first page, and finds the pages that nothing sound leads to any more.
+2. `DamagedDatabase` gives those stray pages back to their tables by what their rows look like (`Tables`). An index names every row of its table, so it tells which strays are the right ones and how many rows are missing.
+3. `DamagedProgress` checks each row and brings its numbers into range, as a restore does. A card whose own row is lost is worked out again from its answers (`LostCard`), or from what the indexes still say of it. The words of the decks come from the app. A note that lacks a part of its text is kept, and the whole one in a backup that is restored later takes its place.
+4. `Rescue` first gives the page its list (`look`). When the learner goes on, it makes the new database, has SQLite check it, and closes it.
+
+What isn't known for certain is said: the list has the number of missing rows where an index tells it, and “Some may be missing” where that index is damaged too. A page can also hold an older state, as a drive can leave it when the power goes. The rows it lacks are counted if the table has an index, which the smallest have not. A few cards can also stand as they did before their last answers. SQLite's own check doesn't notice that either.
+
+The new database is written as `ouilearn-rescuing.db` beside the files set aside, and gets the name `ouilearn-rescued.db` once it is complete. Only then is the damaged one set aside and the new one put in its place. If the app is closed before that second name, the next start deletes what was written and asks again. If it is closed after the damaged file, or only its log, has moved, the next start puts the new one in its place before it opens anything. With too little room, the page says how much it takes: 50 MB, and about 120 bytes for each answer.
+
+The decks are installed again as the app opens with the new database. That one may hold less than the last backup, so the backups made so far are kept, as for a new database after a loss.
 
 A database that a newer version has changed isn't damaged either. `OwnDriver` compares its `user_version` with the one the app knows and throws `NewerDatabaseException`. On a computer, a page then asks the learner to install the newest version. Phones don't install an older version over a newer one.
 
@@ -174,6 +190,7 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 | Held while the app is open, so a second copy doesn't open the same data | `.lock` |
 | SQLite's library, only where the temporary folder runs no programs | `libsqliteJni.so`, `sqliteJni.dll`, or `libsqliteJni.dylib` |
 | A damaged database that was set aside, and the notes that go with it ([above](#when-the-database-is-damaged)) | `ouilearn-damaged-<date>.db`, `damage-seen`, `damage-moving` |
+| Only while a database is made from a damaged one | `ouilearn-rescuing.db`, `ouilearn-rescued.db` |
 
 The small `.json` files are read once and rewritten whole on every change (`FileKeyValueStore`). A damaged file starts empty. One that is there and can't be read, as while another program holds it, is left as it is until the next start, and what changes meanwhile is lost when the app closes. A change that can't be written, on a full disk for instance, stays in memory and goes out with the next write. None of these stops the screen that asked.
 
@@ -555,6 +572,8 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `FullDiskTest`, `ProgressWriterTest` (data) | On a full disk, answers, marks, notes, own cards, and settings wait and are saved once, in order, a restore that fails loses nothing, and a backup says when it lacks the latest changes |
 | `DeviceFullTest` (data and app), `DeviceFullPageTest` (desktop) | A start with no room says so, loses nothing, and opens the same files once there is some. Reminders, backups, and the widget wait for that too |
 | `DatabaseFileTest` (data), `DamagedDatabaseTest` (app), `StartProblemTest` (desktop) | A damaged database stays until the learner chooses, is set aside whole, and doesn't cost the backups made before. One that is locked, badly connected, or from a newer version isn't taken for damaged, and an index that doesn't fit its table is made again, also before an update |
+| `DamagedDatabaseTest` (data) | Damage of many kinds costs only the rows it covers, what is missing is said, and a whole file gives the same rows as SQLite |
+| `RescueTest` (data), `DamagedDatabaseTest` (app) | What can still be read is what the app goes on with. The damaged file stays as it was, and a rescue that is stopped, runs out of room, or can't move a file loses nothing |
 | `StudyFlowTest` (ui), `UnsavedNoticeTest` (desktop) | A study session waits for its answer to be saved, and the notice says what happened until it is |
 | `ProgressMoveTest` (app) | Lesson scores, missed genders, and practice counts from the preferences files arrive whole in the database, once |
 | `StoredNamesTest` (core and data) | The stored names above |

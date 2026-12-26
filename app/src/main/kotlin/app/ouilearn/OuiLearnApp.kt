@@ -17,10 +17,15 @@ import android.content.Context
 import androidx.work.Configuration as WorkConfiguration
 import app.ouilearn.data.AutoBackup
 import app.ouilearn.data.Opening
+import app.ouilearn.data.Settings
 import app.ouilearn.data.databaseFile
 import app.ouilearn.data.isDeviceFull
 import app.ouilearn.data.openData
+import app.ouilearn.data.openDatabaseAt
 import app.ouilearn.data.replace
+import app.ouilearn.data.rescue.Rescue
+import app.ouilearn.data.rescue.RescueResult
+import app.ouilearn.data.rescue.Rescued
 import app.ouilearn.reminders.Reminders
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
@@ -114,6 +119,19 @@ open class OuiLearnApp : Application(), WorkConfiguration.Provider {
     /** Sets a damaged database aside, as the learner asked, and opens a new one. Null when it couldn't be moved. */
     suspend fun openWithoutDamaged(): AppContainer? = opened.value ?: withContext(Dispatchers.IO) {
         opening.withLock { opened.value ?: take(file.replace(::freeSpace, ::tryOpening)) }
+    }
+
+    private val rescue by lazy { Rescue(file, ::freeSpace) { path -> openDatabaseAt(this, path) } }
+
+    /** What a damaged database still holds, or null if nothing; see [Rescue.look]. */
+    suspend fun look(settings: Settings, again: Boolean): Rescued? = rescue.look(settings, again)
+
+    /** Goes on with what a damaged database still holds, as the learner asked after they were [shown] it. */
+    suspend fun openRescued(settings: Settings, shown: Rescued): RescueResult<AppContainer> = withContext(Dispatchers.IO) {
+        opening.withLock {
+            opened.value?.let { RescueResult.Went(Opening.Opened(it)) }
+                ?: rescue.goOn(settings, shown, ::tryOpening).also { if (it is RescueResult.Went) take(it.opening) }
+        }
     }
 
     private fun begin(container: AppContainer) {

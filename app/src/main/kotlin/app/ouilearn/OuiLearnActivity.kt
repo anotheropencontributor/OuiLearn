@@ -196,7 +196,13 @@ class OuiLearnActivity : ComponentActivity() {
             val damaged by app.damaged.collectAsStateWithLifecycle()
             InterfaceLanguage(tag) {
                 if (damaged) {
-                    DamagedPage(s, retry = { app.openAgain() != null }, replace = ::goOnWith)
+                    DamagedPage(
+                        settings = s,
+                        retry = { app.openAgain() != null },
+                        replace = ::goOnWith,
+                        look = { again -> app.look(s, again) },
+                        goOn = { shown -> app.openedBackup.file = null; app.openRescued(s, shown) },
+                    )
                 } else {
                     DeviceFullPage(
                         settings = s,

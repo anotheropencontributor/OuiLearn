@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -63,6 +62,7 @@ import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -70,6 +70,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.data.NotePage
@@ -135,8 +136,14 @@ class NoteFrameState internal constructor(val place: NotePlace, internal val nav
 
 private val LocalNoteFrame = compositionLocalOf<NoteFrameState?> { null }
 
-/** True while a note stands beside the page, in the place the page's overview has at other times. */
-val LocalNoteBeside = compositionLocalOf { false }
+/**
+ * A page that can have a note beside it, in the room its overview has at other times: whether the note is
+ * [open], and how wide the page is without it ([whole]).
+ */
+class NoteBeside(val open: Boolean, val whole: Dp)
+
+/** Null where a note has no place beside the page. */
+val LocalNoteBeside = compositionLocalOf<NoteBeside?> { null }
 
 /** The least room a page to read keeps beside a note, at the usual text size. */
 val READING_LEAST = 540.dp
@@ -180,14 +187,16 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
         val width = NOTE_WIDTH * scale
         var part by remember { mutableFloatStateOf(HALF) }
         val height = maxHeight * part
-        val taken = (if (place == NotePlace.Below) height else width + NOTE_GAP) * way.value.coerceIn(0f, 1f)
-        val room = when {
-            place == NotePlace.OwnPage -> Modifier
-            place == NotePlace.Below -> Modifier.padding(bottom = taken)
-            onRight -> Modifier.absolutePadding(right = taken)
-            else -> Modifier.absolutePadding(left = taken)
+        // Read while the page is laid out, so that nothing else is worked out again as the note slides.
+        val room = Modifier.layout { measurable, constraints ->
+            val full = if (place == NotePlace.OwnPage) 0.dp else if (place == NotePlace.Below) height else width + NOTE_GAP
+            val taken = (full * way.value.coerceIn(0f, 1f)).roundToPx()
+            val page = measurable.measure(if (place == NotePlace.Below) constraints.offset(vertical = -taken) else constraints.offset(horizontal = -taken))
+            layout(constraints.maxWidth, constraints.maxHeight) { page.place(if (place == NotePlace.Beside && !onRight) taken else 0, 0) }
         }
-        CompositionLocalProvider(LocalNoteFrame provides state, LocalNoteBeside provides (shown && place == NotePlace.Beside)) {
+        val whole = maxWidth
+        val beside = remember(shown, place, whole) { NoteBeside(shown, whole).takeIf { place == NotePlace.Beside } }
+        CompositionLocalProvider(LocalNoteFrame provides state, LocalNoteBeside provides beside) {
             Box(Modifier.fillMaxSize().then(room)) { content() }
         }
         val note = held ?: return@BoxWithConstraints

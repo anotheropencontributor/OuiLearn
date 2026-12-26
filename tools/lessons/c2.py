@@ -431,6 +431,71 @@ LESSONS = [
         ],
     ),
     lesson(
+        "c2-one-phrase-words", "Words that live in one phrase", "Les mots d'une seule expression",
+        "Recognise old words that survive in set phrases, and use those phrases in the right register.",
+        "Reconnaître des mots anciens qui survivent dans des locutions, et employer celles-ci dans le bon registre.",
+        "Some words, or meanings of words, survive in a single phrase. In « avoir maille à partir », « maille » is an old coin of the lowest value and « partir » still means to share: nobody can "
+        "split such a coin, so people quarrel. « Escient » lives on in « à bon escient », « ambages » in « sans ambages », « insu » in « à l'insu de ». You can't use these words "
+        "elsewhere, so learn the whole phrase. Most belong to careful or written French.",
+        "#maille-a-partir #sans-ambages #a-bon-escient #a-l-insu-de #jeter-son-devolu-sur #faire-fi-de #faire-amende-honorable #de-guerre-lasse #avoir-voix-au-chapitre "
+        "#de-charybde-en-scylla #tant-s-en-faut",
+        [
+            ("Il a eu maille à partir avec le fisc.", "He had a run-in with the tax authorities."),
+            ("Elle nous a répondu sans ambages.", "She answered us plainly."),
+            ("Les stagiaires n'ont pas voix au chapitre.", "The interns have no say in the matter."),
+            ("De guerre lasse, il a fini par signer.", "Worn down at last, he ended up signing."),
+            ("Le journal a dû faire amende honorable.", "The newspaper had to apologise publicly."),
+            ("Ils ont jeté leur dévolu sur une ferme en ruine.", "They set their hearts on a ruined farm."),
+        ],
+        [
+            ("Hélène", "Finalement, vous avez vendu la maison de famille ?", "So, did you sell the family house in the end?"),
+            ("Antoine", "Oui, de guerre lasse. Mon frère avait maille à partir avec tous les voisins.", "Yes, we gave in. My brother was at odds with all the neighbours."),
+            ("Hélène", "Et votre sœur, qu'en pense-t-elle ?", "And what does your sister think of it?"),
+            ("Antoine", "Elle nous en veut : nous avions choisi l'acheteur à son insu.", "She's angry with us: we'd chosen the buyer without her knowledge."),
+            ("Hélène", "Aïe. Il va falloir faire amende honorable.", "Ouch. You'll have to admit you were wrong."),
+        ],
+        [
+            gap("Dans sa jeunesse, il a eu ___ à partir avec la justice.", "In his youth, he had a run-in with the law.", ["maille", "paille", "médaille"], "maille",
+                "« Maille » here isn't a stitch but a coin of the Middle Ages, worth half a « denier »."),
+            gap("Je vous le dis sans ___ : ce projet est mauvais.", "I'll tell you plainly: this is a bad plan.", ["ambages", "bagages", "ombrages"], "ambages",
+                "« Ambages », roundabout talk, is only used today in « sans ambages ».", accept=["détour", "détours"]),
+            gap("L'argent public doit être dépensé à bon ___.", "Public money must be spent wisely.", ["escient", "conscient", "patient"], "escient",
+                "« Escient » comes from the Latin verb for to know. It only appears in « à bon escient » and a few phrases like it."),
+            gap("De guerre ___, il a accepté leur offre.", "Worn down at last, he accepted their offer.", ["lasse", "las", "basse"], "lasse",
+                "« Lasse » stays feminine even when a man gives in. The phrase never changes."),
+            gap("Elle a jeté son ___ sur un petit appartement près du port.", "She set her heart on a small flat near the harbour.", ["dévolu", "révolu", "voulu"], "dévolu",
+                "« Un dévolu » was a claim to a vacant post in the Church. « Révolu » means over, past."),
+            reply("Pourquoi n'as-tu rien dit à la réunion ?", "Why didn't you say anything at the meeting?",
+                  ["Je n'y ai pas voix au chapitre.", "Je n'y ai pas maille à partir.", "Je n'y fais pas amende honorable."], "Je n'y ai pas voix au chapitre.",
+                  "I have no say in it.", "« Avoir maille à partir avec quelqu'un » is to be at odds with them, and « faire amende honorable » is to admit that you were wrong."),
+            reply("Tu as quitté cet appartement humide pour un autre, encore pire ?", "You left that damp flat for another one that's even worse?",
+                  ["Oui, je suis tombé de Charybde en Scylla.", "Oui, j'ai fait amende honorable.", "Oui, j'y ai voix au chapitre."], "Oui, je suis tombé de Charybde en Scylla.",
+                  "Yes, out of the frying pan into the fire.", "Charybdis and Scylla were two sea monsters: whoever escaped one met the other."),
+            build("Il a tout organisé à l'insu de ses parents.", "He organised everything without his parents' knowledge.", extra=["inconnu"]),
+            build("Le ministre fait fi des critiques.", "The minister brushes the criticism aside.", extra=["fin"]),
+            translate("The interns have no say in the matter.", "Les stagiaires n'ont pas voix au chapitre.",
+                      accept=["Les stagiaires n'ont pas leur mot à dire.", "Les stagiaires n'ont aucune voix au chapitre."]),
+        ],
+        more=[
+            section("Where they come from", "D'où elles viennent",
+                    "The law and the Church left many of them. « L'amende honorable » was a public confession of a crime. « Le chapitre » is the assembly of monks or canons, where some had a voice and "
+                    "others hadn't. « Fi ! » was a cry of disgust, and « faire fi de » is to treat something as if it were worth nothing.",
+                    [
+                        ("Faisant fi des conseils de son avocat, elle a tout avoué.", "Disregarding her lawyer's advice, she confessed to everything."),
+                        ("Dans cette famille, les enfants ont voix au chapitre.", "In this family, the children have a say."),
+                        ("Le producteur a jeté son dévolu sur un roman inconnu.", "The producer set his sights on an unknown novel."),
+                    ]),
+            section("What still changes", "Ce qui varie encore",
+                    "The old word is frozen, but the possessive around it isn't: « à mon insu », « à leur insu », « à son corps défendant » (against his or her will). « De guerre lasse » and « sans "
+                    "ambages » never change. « Tant s'en faut » (far from it) usually follows a negative.",
+                    [
+                        ("On l'a filmé à son insu.", "He was filmed without his knowledge."),
+                        ("Elles ont témoigné à leur corps défendant.", "They testified against their will."),
+                        ("Il n'est pas naïf, tant s'en faut.", "He isn't naive, far from it."),
+                    ]),
+        ],
+    ),
+    lesson(
         "c2-older-french", "Read older French", "Lire le français d'autrefois",
         "Read texts from the 16th to the 18th century: old spellings, old words and old negations.",
         "Lire des textes du XVIe au XVIIIe siècle : graphies, mots et négations d'autrefois.",

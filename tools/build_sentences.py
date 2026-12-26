@@ -49,11 +49,26 @@ OTHER_FORMS = (ROOT / "tools/sentence_address.tsv", ROOT / "tools/sentence_gende
 SLUG_WORDS = 6
 # The lessons whose phrases belong to one region or register, so the card says so.
 REGION = {"b1-quebec": "qc", "b2-quebec-speech": "qc", "c1-slang": "fr"}
-REGISTER = {"b1-quebec": "familier", "b2-quebec-speech": "familier", "b2-casual": "familier", "c1-slang": "populaire", "c2-older-french": "littéraire"}
-# Phrases of those lessons that are less marked than the rest.
+REGISTER = {"b1-quebec": "familier", "b2-quebec-speech": "familier", "b2-casual": "familier", "c1-slang": "populaire", "c2-older-french": "littéraire",
+            "c2-one-phrase-words": "soutenu"}
+# Phrases of those lessons that are less marked than the rest, and the familiar ones of other lessons.
 PHRASE_REGISTER = {"ls-b1-quebec-on-va-magasiner-samedi": None, "ls-b1-quebec-bonne-fin-de-semaine": None,
                    "ls-c1-slang-c-est-ouf": "familier", "ls-c1-slang-il-est-relou-lui": "familier",
-                   "ls-c1-slang-c-est-chelou-ce-truc": "familier", "ls-c1-slang-ca-me-saoule": "familier"}
+                   "ls-c1-slang-c-est-chelou-ce-truc": "familier", "ls-c1-slang-ca-me-saoule": "familier",
+                   "ls-b2-body-idioms-arrete-tu-me-casses-les-pieds": "familier",
+                   "ls-b2-food-idioms-monter-ce-meuble-ce-n-est": "familier",
+                   "ls-b2-food-idioms-n-en-fais-pas-tout-un": "familier",
+                   "ls-b2-food-idioms-il-ne-reste-qu-une-minute": "familier",
+                   "ls-b2-food-idioms-il-faut-toujours-qu-elle-mette": "familier",
+                   "ls-b2-weather-colour-idioms-prends-ton-temps-il-n-y": "familier",
+                   "ls-b2-mood-idioms-j-ai-toujours-le-trac-avant": "familier",
+                   "ls-b2-mood-idioms-j-en-ai-par-dessus-la": "familier",
+                   "ls-b2-mood-idioms-il-a-pete-les-plombs-en": "familier",
+                   "ls-b2-character-idioms-leur-fils-a-la-langue-bien": "familier",
+                   "ls-b2-character-idioms-notre-voisin-c-est-une-bonne": "familier",
+                   "ls-b2-work-money-idioms-pendant-que-je-travaille-il-se": "familier",
+                   "ls-c1-number-idioms-on-se-voit-tous-les-trente": "familier",
+                   "ls-c1-news-idioms-le-maire-a-voulu-remettre-les": "familier"}
 
 
 def slug(text):

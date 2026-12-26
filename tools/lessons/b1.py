@@ -1205,4 +1205,70 @@ LESSONS = [
                     ]),
         ],
     ),
+    lesson(
+        "b1-proverbs", "Proverbs in conversation", "Les proverbes dans la conversation",
+        "Recognise common proverbs, even half said, and use one at the right moment.",
+        "Reconnaître les proverbes courants, même à moitié dits, et en placer un au bon moment.",
+        "French proverbs keep an old, short grammar. « Qui » on its own means the person who: « qui ne risque rien n'a rien » is "
+        "'whoever risks nothing has nothing'. « Mieux vaut A que B » means that A is better than B. Articles often disappear, as in « pas de "
+        "nouvelles, bonnes nouvelles ». People also say only the first half when everyone knows the end, so learn both.",
+        "#mieux-vaut-tard-que-jamais #mieux-vaut-prevenir #qui-ne-risque-rien #pas-de-nouvelles-bonnes-nouvelles #petit-a-petit-l-oiseau "
+        "#jamais-deux-sans-trois #tel-pere-tel-fils #vouloir-c-est-pouvoir #tout-est-bien-qui-finit-bien",
+        [
+            ("Tu as fini ? Mieux vaut tard que jamais !", "You've finished? Better late than never!"),
+            ("Prends un parapluie : mieux vaut prévenir que guérir.", "Take an umbrella: better safe than sorry."),
+            ("Essaie quand même : qui ne risque rien n'a rien.", "Try anyway: nothing ventured, nothing gained."),
+            ("Il n'a pas appelé. Pas de nouvelles, bonnes nouvelles.", "He hasn't called. No news is good news."),
+            ("Deux pannes cette semaine ? Jamais deux sans trois !", "Two breakdowns this week? Things come in threes!"),
+            ("Il adore le foot, comme son père. Tel père, tel fils !", "He loves football, just like his dad. Like father, like son!"),
+        ],
+        [
+            ("Sofia", "Alors, ton entretien, ça a donné quoi ?", "So, how did your interview go?"),
+            ("Malo", "Aucune idée. Ça fait une semaine, et rien.", "No idea. It's been a week, and nothing."),
+            ("Sofia", "Bon, pas de nouvelles…", "Well, no news…"),
+            ("Malo", "…bonnes nouvelles, je sais. Et si c'est non ?", "…is good news, I know. And what if it's a no?"),
+            ("Sofia", "Tu postuleras ailleurs. Qui ne risque rien n'a rien !", "You'll apply somewhere else. Nothing ventured, nothing gained!"),
+        ],
+        [
+            gap("Mets ta ceinture : mieux vaut ___ que guérir.", "Put your seat belt on: better safe than sorry.", ["prévenir", "soigner", "attendre"], "prévenir",
+                "Literally, it's better to prevent than to cure. « Soigner » is to treat someone who is already ill, and « attendre » is to wait."),
+            gap("___ ne risque rien n'a rien.", "Nothing ventured, nothing gained.", ["Qui", "Que", "Celui"], "Qui",
+                "In proverbs, « qui » alone means the person who. « Celui » would need « qui » after it, and « que » can't be the subject."),
+            gap("Pas de nouvelles, ___ nouvelles.", "No news is good news.", ["bonnes", "belles", "grandes"], "bonnes",
+                "« Une bonne nouvelle » is good news. A proverb is fixed, so no other adjective will do."),
+            gap("Petit à petit, l'oiseau fait son ___.", "Little by little, the bird builds its nest.", ["nid", "lit", "œuf"], "nid",
+                "« Un nid » is a nest. « Un lit » is a bed, and birds lay an egg, « un œuf »: they don't make one."),
+            reply("Je viens de rendre mon livre à la bibliothèque, avec un mois de retard.", "I've just taken my book back to the library, a month late.",
+                  ["Mieux vaut tard que jamais !", "Jamais deux sans trois !", "Tel père, tel fils !"], "Mieux vaut tard que jamais !",
+                  "Better late than never!", "The book is late, but it's back. « Jamais deux sans trois » is for something that has already happened twice, and « tel père, tel fils » is for a family likeness."),
+            reply("J'ai raté mon bus et perdu mes clés. Quoi encore ?", "I've missed my bus and lost my keys. What next?",
+                  ["Jamais deux sans trois…", "Tout est bien qui finit bien.", "Pas de nouvelles, bonnes nouvelles."], "Jamais deux sans trois…",
+                  "Things come in threes…", "Two things have gone wrong, so a third may follow. « Tout est bien qui finit bien » would mean that the trouble is over."),
+            reply("Je parle encore lentement, mais petit à petit…", "I still speak slowly, but little by little…",
+                  ["…l'oiseau fait son nid !", "…les souris dansent !", "…on n'a rien !"], "…l'oiseau fait son nid !",
+                  "…the bird builds its nest!", "This is the second half of « petit à petit, l'oiseau fait son nid ». The other two are the ends of « quand le chat n'est pas là, les souris dansent » and « qui ne risque rien n'a rien », the second one changed."),
+            build("Mieux vaut tard que jamais.", "Better late than never.", extra=["toujours"]),
+            build("Tout est bien qui finit bien.", "All's well that ends well.", extra=["que"]),
+            translate("Like father, like son.", "Tel père, tel fils."),
+            translate("Where there's a will, there's a way.", "Vouloir, c'est pouvoir.", accept=["Quand on veut, on peut.", "Qui veut peut."]),
+        ],
+        more=[
+            section("Two halves", "Deux moitiés",
+                    "Many proverbs set two short halves side by side: « vouloir, c'est pouvoir », « tel père, tel fils ». « Tel » agrees with its noun, so "
+                    "for a mother and daughter it's « telle mère, telle fille ». To bring a proverb into a sentence, add « comme on dit » (as they say).",
+                    [
+                        ("Elle est devenue médecin, comme sa mère. Telle mère, telle fille !", "She became a doctor, like her mother. Like mother, like daughter!"),
+                        ("Elle a réussi du premier coup. Vouloir, c'est pouvoir, comme on dit.", "She passed first time. Where there's a will, there's a way, as they say."),
+                        ("On a eu très peur, mais tout est bien qui finit bien.", "We were really scared, but all's well that ends well."),
+                    ]),
+            section("« Qui » for anyone", "« Qui » pour tout le monde",
+                    "Proverbs that begin with « qui » are about people in general. Outside proverbs, you'd say « celui qui » (the one who) or « ceux qui » "
+                    "(those who). Some proverbs put both verbs in the future: « qui vivra verra », literally whoever lives will see.",
+                    [
+                        ("Est-ce que ça va marcher ? Qui vivra verra.", "Is it going to work? Time will tell."),
+                        ("Ils sont tous les deux fous de jeux vidéo : qui se ressemble s'assemble.", "They're both mad about video games: birds of a feather flock together."),
+                        ("Tu te moques de moi ? Rira bien qui rira le dernier !", "Are you making fun of me? He who laughs last laughs longest!"),
+                    ]),
+        ],
+    ),
 ]

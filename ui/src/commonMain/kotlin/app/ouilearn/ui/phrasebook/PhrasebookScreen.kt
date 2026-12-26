@@ -11,10 +11,6 @@
 
 package app.ouilearn.ui.phrasebook
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,6 +28,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.FeatureInfo
@@ -97,12 +94,10 @@ fun PhrasebookScreen(
     ) { padding ->
         val animate = LocalAnimations.current
         val speed = LocalAnimationSpeed.current
-        AnimatedContent(
-            targetState = tab,
-            transitionSpec = {
-                if (animate) sideStep(targetState > initialState, speed) else EnterTransition.None togetherWith ExitTransition.None
-            },
+        ChangingContent(
+            tab,
             label = "learn tab",
+            change = { sideStep(targetState > initialState, speed) },
             modifier = Modifier
                 .padding(padding)
                 .fillMaxSize(),

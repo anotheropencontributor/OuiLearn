@@ -11,7 +11,6 @@
 
 package app.ouilearn.ui.tutorial
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -44,6 +43,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.coerceIn
+import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.commandKey
 import app.ouilearn.ui.platform.pointsWithMouse
@@ -51,9 +51,6 @@ import app.ouilearn.ui.res.tour_keys_body
 import app.ouilearn.ui.res.tour_keys_title
 import app.ouilearn.ui.theme.animSpring
 import kotlin.math.roundToInt
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -312,13 +309,7 @@ fun TutorialDialog(
                         )
                     }
                     Spacer(Modifier.heightIn(min = 10.dp))
-                    AnimatedContent(
-                        targetState = page,
-                        transitionSpec = {
-                            if (animate) sideStep(targetState > initialState, speed) else EnterTransition.None togetherWith ExitTransition.None
-                        },
-                        label = "tour",
-                    ) { p ->
+                    ChangingContent(page, label = "tour", change = { sideStep(targetState > initialState, speed) }) { p ->
                         val scroll = rememberScrollState()
                         app.ouilearn.ui.components.ScrollCueBox(
                             state = scroll,

@@ -73,12 +73,10 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
-import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.rememberSystemSettings
@@ -110,7 +108,7 @@ internal fun ListeningPanel(ui: ListeningUi, paragraphs: Int, short: Boolean, li
         color = colors.surfaceContainerHigh,
         shape = MaterialTheme.shapes.large,
         border = panelOutline(),
-        modifier = modifier.fillMaxWidth().entrance(rememberArrival(), rise = 12.dp),
+        modifier = modifier.fillMaxWidth(),
     ) {
         when {
             ui.quiet -> NoVoice(listening)

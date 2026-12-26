@@ -11,10 +11,6 @@
 
 package app.ouilearn.ui.settings
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -26,6 +22,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.Settings
 import app.ouilearn.data.backupPrefix
+import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
@@ -475,16 +472,10 @@ fun SettingsScreen(
                     }
                 }
                 // Searching shows the matching rows of every folder in place of the open one.
-                AnimatedContent(
-                    targetState = if (trimmedQuery.isEmpty()) selected else null,
-                    transitionSpec = {
-                        if (animate) {
-                            sideStep(forward = (targetState?.ordinal ?: -1) > (initialState?.ordinal ?: -1), speed)
-                        } else {
-                            EnterTransition.None togetherWith ExitTransition.None
-                        }
-                    },
+                ChangingContent(
+                    if (trimmedQuery.isEmpty()) selected else null,
                     label = "settings folder",
+                    change = { sideStep(forward = (targetState?.ordinal ?: -1) > (initialState?.ordinal ?: -1), speed) },
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                 ) { shown ->
                     val match = SearchMatch()
@@ -520,12 +511,10 @@ fun SettingsScreen(
             return@PageScaffold
         }
         // A folder slides in from the side and back out, like the app's other screens.
-        AnimatedContent(
-            targetState = openFolder,
-            transitionSpec = {
-                if (animate) sideStep(forward = targetState != null, speed) else EnterTransition.None togetherWith ExitTransition.None
-            },
+        ChangingContent(
+            openFolder,
             label = "settings folder",
+            change = { sideStep(forward = targetState != null, speed) },
             modifier = Modifier
                 .padding(padding)
                 .consumeWindowInsets(padding)

@@ -11,10 +11,6 @@
 
 package app.ouilearn.ui.onboarding
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -56,6 +52,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.placement.VocabularyCheck
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.Swipe
@@ -222,14 +219,11 @@ fun OnboardingScreen(onDone: () -> Unit) {
                     TextButton(onClick = ::skip, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.setup_skip)) }
                 }
             }
-            AnimatedContent(
-                targetState = page to checkPage,
-                transitionSpec = {
-                    // The check stands to the side of the level, which it comes back to with an answer.
-                    val forward = compareValuesBy(targetState, initialState, { it.first }, { it.second }) > 0
-                    if (animate) sideStep(forward, speed) else EnterTransition.None togetherWith ExitTransition.None
-                },
+            ChangingContent(
+                page to checkPage,
                 label = "setup page",
+                // The check stands to the side of the level, which it comes back to with an answer.
+                change = { sideStep(forward = compareValuesBy(targetState, initialState, { it.first }, { it.second }) > 0, speed) },
                 // A swipe goes back a page, and on from the first. The others need their button.
                 modifier = Modifier.weight(1f).sideSwipe(accepts = { if (it == Swipe.Next) enabled && page == Page.Welcome else canGoBack }) {
                     if (it == Swipe.Next) next() else goBack()

@@ -11,14 +11,11 @@
 
 package app.ouilearn.ui.reading
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -112,6 +109,7 @@ import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
@@ -139,6 +137,7 @@ import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.TabBarScroll
 import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.VerdictTitle
 import app.ouilearn.ui.components.WordAndMeaning
 import app.ouilearn.ui.components.WordMarks
@@ -608,12 +607,10 @@ private fun ReadingPage(
         }
         OverviewBox(Modifier.padding(padding)) {
             Column(Modifier.fillMaxSize().overviewRoom(beside)) {
-                AnimatedContent(
-                    targetState = shownPage,
-                    transitionSpec = {
-                        if (animate) sideStep(targetState > initialState, speed) else EnterTransition.None togetherWith ExitTransition.None
-                    },
+                ChangingContent(
+                    shownPage,
                     label = "reading page",
+                    change = { sideStep(targetState > initialState, speed) },
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
@@ -759,13 +756,16 @@ private fun ReadingPage(
                                 verticalArrangement = Arrangement.spacedBy(16.dp),
                             ) {
                                 // The overview has the way to listen at its foot; without it the page has it at its top.
-                                val listenTop: @Composable () -> Unit = {
-                                    if (!panel && heard == null) ListenButton(::listenHere, Modifier.padding(top = 12.dp))
+                                val listenTop: @Composable ColumnScope.() -> Unit = {
+                                    Unfold(!panel && heard == null) { ListenButton(::listenHere, Modifier.padding(top = 12.dp)) }
+                                }
+                                val hint: @Composable ColumnScope.() -> Unit = {
+                                    Unfold(heard?.quiet != false) { WordHint(dashes = settings?.markHardWords == true) }
                                 }
                                 if (at == 0 && beside) {
                                     item(key = "hint") {
                                         Column {
-                                            if (heard?.quiet != false) WordHint(dashes = settings?.markHardWords == true)
+                                            hint()
                                             listenTop()
                                         }
                                     }
@@ -785,7 +785,7 @@ private fun ReadingPage(
                                             }
                                         }
                                     }
-                                    item(key = "hint") { if (heard?.quiet != false) WordHint(dashes = settings?.markHardWords == true) }
+                                    item(key = "hint") { Column(content = hint) }
                                 } else if (beside && panel) {
                                     onPage.title?.let { title -> item(key = "page-head") { PartTitle(title) } }
                                 } else {
@@ -862,12 +862,17 @@ private fun ReadingPage(
                     // Brought here once, so the saved spot is used for this one page only.
                     androidx.compose.runtime.LaunchedEffect(Unit) { if (restore?.page == at) restore = null }
                 }
-                heard?.let {
+                // The panel keeps what it said while it goes.
+                var lastHeard by remember { mutableStateOf(heard) }
+                heard?.let { lastHeard = it }
+                Unfold(heard != null) {
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        ListeningPanel(
-                            it, text.paragraphs.size, short = lowWindow, vm.listening,
-                            Modifier.widthIn(max = READER_WIDTH * readingScale()).padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp),
-                        )
+                        lastHeard?.let {
+                            ListeningPanel(
+                                it, text.paragraphs.size, short = lowWindow, vm.listening,
+                                Modifier.widthIn(max = READER_WIDTH * readingScale()).padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp),
+                            )
+                        }
                     }
                 }
             }

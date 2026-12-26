@@ -67,6 +67,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - A lesson's sentence that you took out of your new cards stays out when an update brings new sentences.
 - A clock that had been set ahead no longer holds words back.
 - Some inaccuracies in the lessons, the grammar points, the common mistakes, and the reading texts are fixed. The phrase trainers no longer offer a wrong choice that would also fit.
+- The explanations in the lessons, the common mistakes, and the notes on the reading texts are clearer. More exercises explain their answer, and more right answers are accepted.
+- In lessons and **Common mistakes**, a filled gap no longer leaves a space after an apostrophe, as in « d'accord ».
 - Tapping a word opens the right card in more sentences, such as « dure » in « le film dure deux heures » and « seconde » in « une seconde chance ».
 
 ### Backups

@@ -171,7 +171,7 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 | SQLite's library, only where the temporary folder runs no programs | `libsqliteJni.so`, `sqliteJni.dll`, or `libsqliteJni.dylib` |
 | A damaged database that was set aside, and the notes that go with it ([above](#when-the-database-is-damaged)) | `ouilearn-damaged-<date>.db`, `damage-seen`, `damage-moving` |
 
-The small `.json` files are read once and rewritten whole on every change (`FileKeyValueStore`). A file that can't be read starts empty. A change that can't be written, on a full disk for instance, stays in memory and goes out with the next write. Neither case stops the screen that asked.
+The small `.json` files are read once and rewritten whole on every change (`FileKeyValueStore`). A damaged file starts empty. One that is there and can't be read, as while another program holds it, is left as it is until the next start, and what changes meanwhile is lost when the app closes. A change that can't be written, on a full disk for instance, stays in memory and goes out with the next write. None of these stops the screen that asked.
 
 Backups are the same files on both, so a backup from a phone restores on a computer and the other way round. As on Android, what only matters on one computer (the language, the window, and the sorting history) stays out of backups. Reset puts the language and spelling back to following the computer, as on Android, and leaves the window alone.
 

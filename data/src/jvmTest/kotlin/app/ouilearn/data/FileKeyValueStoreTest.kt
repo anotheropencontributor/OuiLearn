@@ -87,24 +87,34 @@ class FileKeyValueStoreTest {
         assertEquals("2", again.string("b"))
     }
 
-    /** iOS locks the app's files until the device is unlocked once, and another program can hold a file on a computer. */
+    /** Another program can hold a file on a computer, and what uses a store writes back what it read as the app started. */
     @Test
-    fun aFileThatCantBeReadYetIsNeverWrittenOver() {
-        FileKeyValueStore(file.path).edit {
-            putString("best", "12")
-            putString("last", "Monday")
+    fun aFileThatCantBeReadIsNeverWrittenOver() {
+        ReadingPositions(FileKeyValueStore(file.path)).apply {
+            save("la-valise", ReadingPosition(1, 4))
+            save("le-train", ReadingPosition(0, 2))
         }
-        var locked = true
-        val store = FileKeyValueStore(file.path) { path -> if (locked) error("locked") else File(path).readText() }
-        assertNull(store.string("best"))
-        store.edit { putString("last", "Tuesday") }
-        assertEquals("Tuesday", store.string("last"))
-        assertEquals("Monday", FileKeyValueStore(file.path).string("last"))
+        var held = true
+        val store = FileKeyValueStore(file.path) { path -> if (held) error("held") else File(path).readText() }
+        val positions = ReadingPositions(store)
+        positions.save("la-lettre", ReadingPosition(2, 1))
+        assertEquals(ReadingPosition(2, 1), positions.of("la-lettre"))
 
-        locked = false
-        assertEquals("12", store.string("best"))
-        store.edit { putString("new", "yes") }
+        held = false
+        positions.save("la-lettre", ReadingPosition(2, 5))
+        positions.forget("la-lettre")
+        val again = ReadingPositions(FileKeyValueStore(file.path))
+        assertEquals(setOf("la-valise", "le-train"), again.current.value.keys)
+        assertEquals(ReadingPosition(1, 4), again.of("la-valise"))
+    }
+
+    @Test
+    fun aResetEmptiesAFileThatCouldntBeRead() {
+        FileKeyValueStore(file.path).edit { putString("a", "1") }
+        val store = FileKeyValueStore(file.path) { error("held") }
+        store.edit { clear() }
+        store.edit { putString("b", "2") }
         val again = FileKeyValueStore(file.path)
-        assertEquals(listOf("12", "Tuesday", "yes"), listOf("best", "last", "new").map(again::string))
+        assertEquals(listOf(null, "2"), listOf("a", "b").map(again::string))
     }
 }

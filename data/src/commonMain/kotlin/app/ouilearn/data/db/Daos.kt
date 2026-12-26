@@ -893,6 +893,13 @@ interface ReviewDao {
     @Query("UPDATE reviews SET entryId = :to WHERE entryId = :from")
     suspend fun move(from: String, to: String)
 
+    /** Files the review of [from] made at [reviewedAt] under [to]. */
+    @Query("UPDATE reviews SET entryId = :to WHERE entryId = :from AND direction = :direction AND reviewedAt = :reviewedAt")
+    suspend fun moveOne(from: String, to: String, direction: Direction, reviewedAt: Long)
+
+    @Query("SELECT * FROM reviews WHERE entryId = :entryId ORDER BY reviewedAt")
+    suspend fun of(entryId: String): List<ReviewEntity>
+
     /** Reviews of cards that had graduated, which is what the daily review limit counts, from [since] up to, but not at, [until]. */
     @Query("SELECT COUNT(*) FROM reviews WHERE reviewedAt >= :since AND reviewedAt < :until AND stateBefore = 'Review'")
     suspend fun countGraduatedSince(since: Long, until: Long): Int

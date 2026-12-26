@@ -305,6 +305,7 @@ private val BesideList: @Composable (Any, Navigator, (() -> Unit)?) -> Unit = { 
                 onOpenText = textOpener(nav),
                 onOpenNote = { nav.open(it) },
                 onExplicitSetting = { nav.open(CardSettingsRoute) },
+                onReplace = { nav.replace(EntryRoute(it)) },
                 inPane = true,
                 onPaneBack = back,
             )
@@ -754,6 +755,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                         onOpenText = openText,
                         onOpenNote = { nav.open(it) },
                         onExplicitSetting = { nav.open(CardSettingsRoute) },
+                        onReplace = { nav.replace(EntryRoute(it)) },
                         onNoteFocusChanged = { noteFocused = it },
                     )
                 }

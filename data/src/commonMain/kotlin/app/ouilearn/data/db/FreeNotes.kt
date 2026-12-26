@@ -138,6 +138,17 @@ interface FreeNoteDao {
     @Query("DELETE FROM note_links WHERE kind = :kind AND targetId = :targetId")
     suspend fun deleteLinksTo(kind: String, targetId: String)
 
+    @Query("SELECT * FROM note_links WHERE kind = :kind AND targetId = :targetId ORDER BY rowid")
+    suspend fun linksTo(kind: String, targetId: String): List<NoteLinkEntity>
+
+    /** Like [copyLinks], but each link keeps its place in its note. One to a note that links to [to] already stays, for [deleteLinksTo]. */
+    @Query("UPDATE OR IGNORE note_links SET targetId = :to WHERE kind = :kind AND targetId = :from")
+    suspend fun moveLinks(kind: String, from: String, to: String)
+
+    /** [moveLinks] in one note. */
+    @Query("UPDATE OR IGNORE note_links SET targetId = :to WHERE noteId = :noteId AND kind = :kind AND targetId = :from")
+    suspend fun moveLinkIn(noteId: String, kind: String, from: String, to: String)
+
     @Query("DELETE FROM note_links WHERE noteId IN (:ids)")
     suspend fun deleteLinks(ids: List<String>)
 
@@ -162,6 +173,17 @@ interface FreeNoteDao {
 
     @Query("DELETE FROM note_words WHERE entryId = :entryId")
     suspend fun deleteWordFromAll(entryId: String)
+
+    @Query("SELECT * FROM note_words WHERE entryId = :entryId ORDER BY rowid")
+    suspend fun wordsNaming(entryId: String): List<NoteWordEntity>
+
+    /** Like [copyWord], but the word keeps its place in each note. In one that has [to] already it stays, for [deleteWordFromAll]. */
+    @Query("UPDATE OR IGNORE note_words SET entryId = :to WHERE entryId = :from")
+    suspend fun moveWord(from: String, to: String)
+
+    /** [moveWord] in one note. */
+    @Query("UPDATE OR IGNORE note_words SET entryId = :to WHERE noteId = :noteId AND entryId = :from")
+    suspend fun moveWordIn(noteId: String, from: String, to: String)
 
     /**
      * Those of [ids], which are entries', that a free note holds as a word or that had a note, since deleted.

@@ -28,6 +28,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The page shows the constructions, linking words, and expressions that use the word, such as « avoir besoin de » on the page of « besoin ». An expression's page leads to its main words, its families, and the lessons that practise it.
 - The page also leads to the word's topics and to any common mistake about it. From a verb, you can go on to practice on that verb, and from a grammar word to its grammar points.
 - The other words under **Easily mixed up** open their own page.
+- When OuiLearn has a card that says the same as one of your own, you can join the two on either page. The built-in card takes over your progress, and what you wrote is kept in its note.
 - Synonyms, opposites, and examples now come before the sentences from lessons and texts, so you see them without scrolling.
 - What the other region says is now under **Synonyms**, with its label and the wording it stands for. On the page of « pétard », « être en (beau) fusil » stands for « être en pétard ».
 - With **Show region-specific equivalents** off, **Opposites** also leaves out the other region's words.

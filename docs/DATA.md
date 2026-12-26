@@ -213,6 +213,8 @@ Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later
 - Lesson scores: the better of the two best runs, the runs of both added up, the later last run, and the earlier date of finishing. When one of the two was finished on a day nobody knows, before 2.0.0, there is no date.
 - Passages read: the earlier date, in the same way.
 
+When a learner joins a card of their own with the deck's (`CardJoiner`), the cards merge in the same way, except that the times seen and forgotten are added up and the word stays in study whatever its region. Nothing new is stored: the deck's card, its reviews, and its note are ordinary rows, in the database, in backups, and for older versions. The learner's entry is deleted, as with **Delete**. An older backup that still has it brings it back beside the joined card, and its page offers to join them again.
+
 ### Cards split by region
 
 Until 2.0.0, a card with a word of one region showed the other region's learners their own word instead: *fin de semaine* was *week-end* in France, under one ID and one schedule. Since 2.0.0, each word has its own card, and a card is the same word everywhere. `split` in `ids.json` lists the cards that showed another word, by the region of the learner who saw it, with the card that teaches that word now. The list is closed, because a new pair has two cards from the start.
@@ -481,6 +483,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `IdRegistryTest` (core) | Every ID is recorded, every ID that left is renamed or retired, none comes back, renames lead to content that exists |
 | `IdUpdaterTest` (app) | Progress moves from renamed IDs, chains included, and merges as above |
 | `CardSplitTest` (core), `CardSplitterTest` (data) | What was learnt on a card that showed two words is on both cards after the update or the restore of an older backup, once, and nothing the learner had is changed |
+| `SameWordTest` (core), `JoinedCardsTest` (data), `TwoCardsPagesTest` (desktop) | Only cards that say the same are offered to be joined, joining keeps every review, note, and mark, and Undo brings both back, with what was done since |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `NoteMergeTest` (core) | Every row of the table for notes, and three devices that write and restore in any order: none loses a text, and none has one twice |
 | `NoteDraftsTest` (data) | What is typed while a save fails, or just before the note closes, is saved, and two editors of one note agree |

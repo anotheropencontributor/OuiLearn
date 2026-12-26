@@ -109,6 +109,12 @@ class WordPane internal constructor(
                 }
             }
 
+            /** The page picked in the list keeps its place under the new one, or the row would no longer belong to it. */
+            override fun replace(route: Any) {
+                val name = nameInPane(route) ?: return nav.replace(route)
+                row.value = names.drop(1).dropLast(1).let { between -> listOf(picked) + between + name }
+            }
+
             override fun close(): Boolean {
                 if (back != null) back() else onClose()
                 return true

@@ -477,6 +477,31 @@ class FullDiskTest {
         assertEquals(CardState.New, card(id).state)
     }
 
+    /** The two cards were joined and only then did something fail: trying again must not take the way back. */
+    @Test
+    fun cardsJoinedBeforeTheFailureCanStillBeTakenApart() = runBlocking {
+        val id = word("glombiner")
+        val card = Entry(id = "glombiner", type = EntryType.Word, level = Level.A1, term = "glombiner", en = listOf("to glombiner"))
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(card)))
+        data.deck.saveNote(id, "un")
+        val same = SameCards(data.deck.get(id)!!, card)
+        val before = db.cards().all().toSet()
+        disk.failsAfterwards = true
+        val joining = stuck { data.deck.joiner.join(same) }
+        disk.failsAfterwards = false
+        assertTrue(data.retryUnsaved())
+        val joined = joining.await()!!
+        assertEquals(mapOf("glombiner" to "un"), db.notes().all().associate { it.entryId to it.text })
+
+        disk.failsAfterwards = true
+        val undone = stuck { data.deck.joiner.undo(joined) }
+        disk.failsAfterwards = false
+        assertTrue(data.retryUnsaved())
+        undone.await()
+        assertEquals(before, db.cards().all().toSet())
+        assertEquals(mapOf(id to "un"), db.notes().all().associate { it.entryId to it.text })
+    }
+
     /** Something graver than a failed save goes to whoever asked for it, and later changes are still saved. */
     @Test
     fun anErrorDoesNotStopLaterSaves() = runBlocking {

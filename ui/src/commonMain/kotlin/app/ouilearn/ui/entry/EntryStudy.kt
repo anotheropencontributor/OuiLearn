@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.SameCards
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyDay
 import app.ouilearn.data.db.CardEntity
@@ -52,6 +53,9 @@ import app.ouilearn.data.mark
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.platform.DateStyle
@@ -70,7 +74,10 @@ import app.ouilearn.ui.res.entry_excluded_included
 import app.ouilearn.ui.res.entry_excluded_paused
 import app.ouilearn.ui.res.entry_flags_help
 import app.ouilearn.ui.res.entry_include_word
+import app.ouilearn.ui.res.entry_join
 import app.ouilearn.ui.res.entry_reset
+import app.ouilearn.ui.res.entry_same_in_deck
+import app.ouilearn.ui.res.entry_same_own
 import app.ouilearn.ui.res.entry_unlisted
 import app.ouilearn.ui.res.entry_unlisted_keep
 import app.ouilearn.ui.res.entry_unlisted_paused
@@ -271,6 +278,18 @@ internal fun EntryLeftOut(state: EntryUi, entry: Entry, onLearn: () -> Unit, onE
             if (asked) onExclude else onLearn,
         )
     }
+}
+
+/**
+ * That there are two cards for one word, the learner's [own] and the deck's, and the button that makes
+ * them one. It says what the other card means, since that is what tells whether they are the same.
+ */
+@Composable
+internal fun EntrySame(state: EntryUi, own: Boolean, onJoin: (SameCards) -> Unit) {
+    val same = state.same ?: return
+    val other = if (own) same.deck else same.own
+    val offer = stringResource(if (own) Res.string.entry_same_in_deck else Res.string.entry_same_own, fr(other.headwordFor(state.settings)), other.en.joinToString("; ") { en(it) })
+    LeftOut(offer, stringResource(Res.string.entry_join)) { onJoin(same) }
 }
 
 @Composable

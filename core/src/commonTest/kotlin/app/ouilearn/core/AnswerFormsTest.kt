@@ -288,6 +288,16 @@ class AnswerFormsTest {
     }
 
     @Test
+    fun eachQuestionOfACardMayBeAskedAnyWay() {
+        val help = card("vous pouvez m'aider ? / tu peux m'aider ?", "can you help me?")
+        listOf("vous pouvez m'aider ?", "pouvez-vous m'aider ?", "peux-tu m'aider", "est-ce que tu peux m'aider ?").forEach { assertEquals(Verdict.Correct, help.french(it), it) }
+        assertEquals(Verdict.Wrong, help.french("m'aider pouvez-vous ?"))
+        val age = card("quel âge as-tu ? / quel âge avez-vous ?", "how old are you?").copy(synonyms = listOf(Alternative("tu as quel âge ? / vous avez quel âge ?")))
+        assertEquals(Verdict.Correct, age.french("quel âge est-ce que vous avez ?"))
+        assertEquals(Verdict.Close, age.french("quel âge es-tu ?"))
+    }
+
+    @Test
     fun celaIsCa() {
         assertEquals(Verdict.Correct, card("ça dépend", "it depends").french("cela dépend"))
         assertEquals(Verdict.Wrong, card("ça va ?", "how are you?").french("cela va ?"))

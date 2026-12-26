@@ -42739,7 +42739,8 @@
     "time phrases"
    ],
    "accept": [
-    "what age are you"
+    "what age are you",
+    "what's your age"
    ]
   },
   {
@@ -43302,7 +43303,8 @@
    "accept": [
     "just kidding",
     "only joking",
-    "I'm just joking"
+    "I'm just joking",
+    "I'm only joking"
    ]
   },
   {

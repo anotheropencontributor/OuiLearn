@@ -199,7 +199,8 @@ class AnswerChecker(
      * question. « As tu » and « est ce que » without their hyphens are near misses.
      */
     private fun askedAnotherWay(typed: String, terms: List<String>): AnswerResult? {
-        val questions = terms.filter { '?' in it && typed.length <= 2 * it.length + EST_CE_QUE }
+        // « Vous pouvez m'aider ? / tu peux m'aider ? » is two questions.
+        val questions = terms.flatMap { it.split(SLASH) }.filter { '?' in it && typed.length <= 2 * it.length + EST_CE_QUE }
         questions.firstNotNullOfOrNull { term -> QuestionForms.alike(typed, term, genderOf)?.let { term to it } }?.let { (term, alike) ->
             val verdict = verdict(alike.first, alike.second)
             return AnswerResult(verdict, term, accentsOnly = verdict == Verdict.Wrong)

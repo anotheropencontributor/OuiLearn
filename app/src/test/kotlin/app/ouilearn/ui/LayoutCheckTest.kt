@@ -624,7 +624,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         scrollCapture("search", 3)
         compose.onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("relou")
         idle()
-        val result = hasText("relou") and hasClickAction() and !hasSetTextAction()
+        val result = hasText("relou", substring = true) and hasClickAction() and !hasSetTextAction()
         compose.waitUntil(20_000) { compose.onAllNodes(result).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
         compose.onAllNodes(result).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()

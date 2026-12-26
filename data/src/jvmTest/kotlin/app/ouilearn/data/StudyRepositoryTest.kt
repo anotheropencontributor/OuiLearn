@@ -318,9 +318,21 @@ class StudyRepositoryTest {
     fun easierWordsLeaveRoomForTheLearnersLevel() = runBlocking {
         installFrequency(words("e", Level.A1, 40) + words("c", Level.B2, 40))
         val b2 = settings.copy(startLevel = Level.B2, mixEasierWords = true, easierPerDay = 5)
+        suspend fun check(easier: Int, s: Settings, now: Long) {
+            val session = repo.buildSession(s, now = now)
+            assertEquals("${s.newPerDay} a day", listOf(easier, s.newPerDay - easier), listOf(session.easier.size, session.cards.count { it.entryId.startsWith("c") }))
+        }
+        // Someone from before easier words followed the pace, or who set the number themselves.
         for ((perDay, easier) in mapOf(1 to 0, 2 to 1, 3 to 2, 8 to 5, 15 to 5)) {
-            val session = repo.buildSession(b2.copy(newPerDay = perDay), now = noon)
-            assertEquals("$perDay a day", listOf(easier, perDay - easier), listOf(session.easier.size, session.cards.count { it.entryId.startsWith("c") }))
+            check(easier, b2.copy(newPerDay = perDay, easierFollowsPace = null), noon)
+            check(easier, b2.copy(newPerDay = perDay, easierFollowsPace = false), noon)
+        }
+        // A third, over three days where a day doesn't divide.
+        for ((perDay, easier) in mapOf(1 to 0, 2 to 2, 3 to 3, 8 to 8, 15 to 15, 30 to 15)) {
+            val s = b2.copy(newPerDay = perDay)
+            val three = (0..2).map { s.mostEasier(perDay, StudyDay(s.dayStartHour).dayNumber(noon + it * 86_400_000L)) }
+            assertEquals("$perDay a day", easier, three.sum())
+            three.forEachIndexed { n, share -> check(share, s, noon + n * 86_400_000L) }
         }
     }
 

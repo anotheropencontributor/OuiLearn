@@ -1385,6 +1385,8 @@
     <string name="study_easier_stop">Arrêter les mots plus faciles</string>
     <string name="study_easier_keep">Les garder</string>
     <string name="settings_easier_per_day">Mots plus faciles par jour</string>
+    <string name="settings_easier_follows">Pas plus d’un tiers environ de vos nouvelles cartes. Choisissez un nombre ici pour le fixer vous-même.</string>
+    <string name="settings_easier_own">Au moins un tiers des nouvelles cartes de chaque jour est gardé pour d’autres mots.</string>
     <string name="mistakes_you_answered">Votre réponse : %1$s</string>
     <string name="phrasebook_other">Autres situations</string>
     <string name="folder_expanded">Ouvert</string>

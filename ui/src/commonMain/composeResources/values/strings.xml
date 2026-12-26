@@ -1372,6 +1372,8 @@
     <string name="study_easier_stop">Stop easier words</string>
     <string name="study_easier_keep">Keep them</string>
     <string name="settings_easier_per_day">Easier words per day</string>
+    <string name="settings_easier_follows">No more than about a third of your new cards. Choose a number here to set it yourself.</string>
+    <string name="settings_easier_own">At least a third of each day’s new cards is left for other words.</string>
     <string name="mistakes_you_answered">You answered: %1$s</string>
     <string name="phrasebook_other">Other situations</string>
     <string name="folder_expanded">Open</string>

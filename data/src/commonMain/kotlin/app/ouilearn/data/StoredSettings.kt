@@ -76,6 +76,8 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("review_mastered", { reviewMastered }) { copy(reviewMastered = it) },
     flag("mix_easier_words", { mixEasierWords }) { copy(mixEasierWords = it) },
     number("easier_per_day", { easierPerDay }) { copy(easierPerDay = it) },
+    // Unset for someone from before it existed, until they change their pace.
+    flag("easier_follows_pace", { easierFollowsPace }) { copy(easierFollowsPace = it) },
     flag("study_day_intervals", { studyDayIntervals }) { copy(studyDayIntervals = it) },
     flag("pause_new_when_behind", { pauseNewWhenBehind }) { copy(pauseNewWhenBehind = it) },
     flag("topic_practice_counts", { topicPracticeCounts }) { copy(topicPracticeCounts = it) },

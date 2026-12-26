@@ -116,7 +116,7 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
         val by = stepper(step.kind)
         when (step.kind) {
             RoutineKind.Reviews -> update { it.copy(dailyGoal = by.next(it.dailyGoal, up)) }
-            RoutineKind.NewWords -> update { it.copy(newPerDay = by.next(it.newPerDay, up)) }
+            RoutineKind.NewWords -> update { it.withNewPerDay(by.next(it.newPerDay, up)) }
             else -> item(step) { it.copy(target = by.next(it.target, up)) }
         }
     }

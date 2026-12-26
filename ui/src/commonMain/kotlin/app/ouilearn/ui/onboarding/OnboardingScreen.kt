@@ -296,7 +296,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                             refused = refused,
                             onPace = {
                                 pace = it
-                                change { s -> s.copy(newPerDay = it.newPerDay, dailyGoal = it.goal, easierPerDay = it.easier) }
+                                change { s -> s.withNewPerDay(it.newPerDay).copy(dailyGoal = it.goal) }
                             },
                             onRemind = { on ->
                                 refused = false

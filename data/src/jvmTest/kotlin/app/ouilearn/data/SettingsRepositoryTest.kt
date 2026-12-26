@@ -139,6 +139,7 @@ class SettingsRepositoryTest {
             reviewMastered = false,
             mixEasierWords = false,
             easierPerDay = 9,
+            easierFollowsPace = false,
             studyDayIntervals = false,
             pauseNewWhenBehind = false,
             topicPracticeCounts = false,
@@ -243,7 +244,25 @@ class SettingsRepositoryTest {
         // And from someone who hasn't been told what moved since.
         assertEquals(false, read.movedSeen)
         assertEquals("asked, not decided", null, read.newWaitAfterBreak)
+        assertEquals("their days stay as they were", null, read.easierFollowsPace)
         settings.reset()
+    }
+
+    /** Someone who had the app keeps their easier words until they change their pace, and a number they set stays theirs. */
+    @Test
+    fun easierWordsFollowThePaceOnceItIsChanged() = runBlocking {
+        settings.import(mapOf("new_per_day" to "8", "easier_per_day" to "5"))
+        assertEquals(5, settings.current().easierShown)
+        settings.update { it.copy(dailyGoal = 40).withNewPerDay(8) }
+        assertEquals("the same pace", null, settings.current().easierFollowsPace)
+        settings.update { it.withNewPerDay(9) }
+        assertEquals(listOf(true, 5, 3), settings.current().let { listOf(it.easierFollowsPace, it.easierPerDay, it.easierShown) })
+        settings.update { it.withNewPerDay(30) }
+        assertEquals("never more than they had", 5, settings.current().easierShown)
+        settings.update { it.withEasierPerDay(12).withNewPerDay(20) }
+        assertEquals(listOf(false, 12), settings.current().let { listOf(it.easierFollowsPace, it.easierShown) })
+        settings.reset()
+        assertEquals("a new learner", true, settings.current().easierFollowsPace)
     }
 
     @Test

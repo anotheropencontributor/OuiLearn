@@ -210,10 +210,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         // they get checked a little at a time instead of in one long sorting session.
         val easierBefore = if (topic != null || newLeft == 0 || !settings.mixEasierWords) 0 else
             db.cards().introducedBelowSince(dayStart, day.end(now), settings.startLevel.name)
-        // They leave a third of the day at least, or someone with three new cards a day would never see a
-        // word of their own level.
-        val mostEasier = (introduced + newLeft).let { it - (it + 2) / 3 }
-        val slots = if (topic != null || !settings.mixEasierWords) 0 else minOf(newLeft, (minOf(settings.easierPerDay, mostEasier) - easierBefore).coerceAtLeast(0))
+        val today = day.dayNumber(now)
+        val slots = if (topic != null || !settings.mixEasierWords) 0 else
+            minOf(newLeft, (settings.mostEasier(introduced + newLeft, today) - easierBefore).coerceAtLeast(0))
         // More than the slots, for the words that wait for another day.
         val easierIds = if (slots == 0) emptyList() else untriaged(settings, slots * 2)
         val easierCards = if (easierIds.isEmpty()) emptyList() else {
@@ -230,7 +229,6 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         // Yesterday's words come back in the other direction ahead of every word not met yet, so on
         // their own they would leave some days with hardly a new word. Each direction gets its turn.
         val takesTurns = scope.staggered
-        val today = day.dayNumber(now)
         // With fewer new cards than directions, a word not met yet opens some of the days instead, or the
         // hundreds of words that come back after moving up a level would take every one of them.
         fun unmetOpens(left: Int) = left < directions.size && today % directions.size == 0L

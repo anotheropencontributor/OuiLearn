@@ -79,6 +79,8 @@ The setup asks for a level, but all levels stay enabled. The level decides the o
 
 Above A1, the learner can sort the easier words quickly: learn it, not sure, I know it, or don't show again. A B2 learner can still have gaps in A2 vocabulary, and hiding easier cards would leave those gaps open. The words just below the learner's level come up first there, since someone who knows them knows « bonjour » too.
 
+A few easier words also come with the new cards each day. They take about a third of them at most: at three or eight new cards a day, five easier words left little room for the level the learner chose. The share holds over three days, so that it works for two cards a day. A single card a day is always of their level. Someone who had the app before keeps their number until they change how many new cards they want, and a number set by hand stays as it is, whatever the pace.
+
 The level doesn't have to be right for good. Once the learner has started most of the words of their level, Today and the Lessons tab offer to move up. A learner who knows the easier words at once is offered to mark the rest of that level as known. Each offer is made once, and nothing changes until the learner says yes. Moving up keeps all progress: the words already started stay in review, and those not met yet still come up.
 
 ### Today

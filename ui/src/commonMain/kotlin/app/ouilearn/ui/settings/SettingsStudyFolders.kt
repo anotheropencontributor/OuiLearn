@@ -69,6 +69,8 @@ import app.ouilearn.ui.res.settings_daily_goal
 import app.ouilearn.ui.res.settings_day_start
 import app.ouilearn.ui.res.settings_decks
 import app.ouilearn.ui.res.settings_directions
+import app.ouilearn.ui.res.settings_easier_follows
+import app.ouilearn.ui.res.settings_easier_own
 import app.ouilearn.ui.res.settings_easier_per_day
 import app.ouilearn.ui.res.settings_english
 import app.ouilearn.ui.res.settings_english_help
@@ -346,7 +348,7 @@ internal fun StudyFolder(
     )
     SectionHeader(stringResource(Res.string.settings_limits))
     SliderRow(stringResource(Res.string.settings_new_per_day), s.newPerDay.toFloat(), 0f..60f, 59, { "${it.roundToInt()}" }) { v ->
-        vm.update { it.copy(newPerDay = v.roundToInt()) }
+        vm.update { it.withNewPerDay(v.roundToInt()) }
     }
     SliderRow(stringResource(Res.string.settings_daily_goal), s.dailyGoal.toFloat(), 5f..200f, 38, { "${it.roundToInt()}" }) { v ->
         vm.update { it.copy(dailyGoal = v.roundToInt()) }
@@ -422,9 +424,14 @@ internal fun ContentFolder(
             stringResource(Res.string.settings_mix_easier_help),
         )
         if (s.mixEasierWords) {
-            SliderRow(stringResource(Res.string.settings_easier_per_day), s.easierPerDay.toFloat(), 1f..20f, 18, { "${it.roundToInt()}" }) { v ->
-                vm.update { it.copy(easierPerDay = v.roundToInt()) }
-            }
+            SliderRow(
+                stringResource(Res.string.settings_easier_per_day),
+                s.easierShown.toFloat(),
+                1f..20f,
+                18,
+                { "${it.roundToInt()}" },
+                summary = stringResource(if (s.easierFollowsPace == true) Res.string.settings_easier_follows else Res.string.settings_easier_own),
+            ) { v -> vm.update { it.withEasierPerDay(v.roundToInt()) } }
         }
     }
     LevelsRow(stringResource(Res.string.settings_levels), s.levels) { v ->

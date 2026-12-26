@@ -154,13 +154,15 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
      * The settings before anything stored is read. Typing the article is on for a new learner, and off for
      * someone who [setUp] the app before that setting existed, so they keep typing as they did. In the same
      * way Today's page for the first days is only for someone who started with it, and the page about what
-     * moved in 2.0.0 for someone who didn't. Whether new words wait after a break is asked rather than decided.
+     * moved in 2.0.0 for someone who didn't. Whether new words wait after a break is asked rather than decided,
+     * and the easier words mixed in follow the pace once someone who had the app changes it.
      */
     private fun startingFrom(setUp: Boolean) = Settings(
         genderWhenTyping = !setUp,
         firstDays = !setUp,
         movedSeen = !setUp,
         newWaitAfterBreak = if (setUp) null else true,
+        easierFollowsPace = if (setUp) null else true,
     )
 
     @Serializable

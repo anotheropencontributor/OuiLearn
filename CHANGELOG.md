@@ -78,7 +78,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Sentences from lessons no longer take the place of new words. When many of them were waiting, a day could have hardly a word you hadn't met.
 - If you start as a beginner, your first forty words include people, food, and places as well as the most common verbs.
 - When you start at A1, **Today** offers lessons until you've done three, and **Conjugation** starts with the present.
-- With few new cards a day, or with **Light** chosen in setup, more of the new words are at your own level. Easier words could take every place.
+- With few new cards a day, more of the new words are at your own level. Easier words could take every place. If you're new, or once you change how many new cards you get, they now take about a third at most.
 - Marking a word **Not sure** no longer brings its listening card before you have studied the word.
 - When more than a few cards are still to come back, a session offers a short break. It used to say that you were almost done.
 - A session left open until the next day offers the new day's cards.

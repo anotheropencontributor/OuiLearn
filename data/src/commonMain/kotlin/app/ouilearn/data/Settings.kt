@@ -75,6 +75,12 @@ data class Settings(
     /** Let a few unsorted easier words take some of each day's new-card slots. */
     val mixEasierWords: Boolean = true,
     val easierPerDay: Int = 5,
+    /**
+     * Whether easier words also take no more than about a third of the day's new cards, however few those are
+     * ([mostEasier]). On for new learners, and false once a learner has set [easierPerDay] themselves. Null for
+     * anyone who studied before it existed: their days stay as they were until they change [newPerDay].
+     */
+    val easierFollowsPace: Boolean? = true,
     /** Count the time between reviews in study days, as Anki does, rather than by the clock. */
     val studyDayIntervals: Boolean = true,
     /** No new cards on a day when more reviews are due than the daily review limit leaves room for. */
@@ -221,6 +227,26 @@ data class Settings(
     /** Whether Le or la includes the C1 and C2 exceptions: as set, or from C1 when never set. */
     val genderAdvancedExceptionsOn: Boolean
         get() = genderAdvancedExceptions ?: (startLevel >= Level.C1)
+
+    /** How many of the [places] for new cards on the study day numbered [day] easier words can take. */
+    fun mostEasier(places: Int, day: Long): Int = minOf(
+        easierPerDay,
+        // A third over any three days, so that it holds for two cards a day too. Otherwise a third is left at
+        // least, or someone with three new cards a day would never see a word of their own level. A single card
+        // is always of their level.
+        if (easierFollowsPace == true && places > 1) (places + day.mod(3)) / 3 else places - (places + 2) / 3,
+    )
+
+    /** [easierPerDay] as Settings shows it: with [easierFollowsPace], no more than a day has room for. */
+    val easierShown: Int
+        get() = if (easierFollowsPace == true) minOf(easierPerDay, maxOf(1, (newPerDay + 1) / 3)) else easierPerDay
+
+    /** Another number of new cards a day. Easier words follow it from then on, unless the learner has set how many. */
+    fun withNewPerDay(count: Int): Settings =
+        if (count == newPerDay) this else copy(newPerDay = count, easierFollowsPace = easierFollowsPace ?: true)
+
+    /** The learner's own number of easier words a day, which another pace leaves as it is. */
+    fun withEasierPerDay(count: Int): Settings = copy(easierPerDay = count, easierFollowsPace = false)
 
     val regionsToStudy: List<Region>
         get() = if (studyOtherRegion) Region.entries else listOf(Region.All, region)

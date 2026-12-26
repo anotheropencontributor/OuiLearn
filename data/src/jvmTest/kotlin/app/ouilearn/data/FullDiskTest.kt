@@ -538,6 +538,13 @@ class FullDiskTest {
                             return statement.step()
                         }
                     }
+                    // Room notes in memory which tables a page follows, and that needs no room on the disk.
+                    if (sql.startsWith("INSERT OR IGNORE INTO room_table_modification_log")) return object : SQLiteStatement by statement {
+                        override fun step(): Boolean {
+                            val before = changes()
+                            return statement.step().also { changesBefore += changes() - before }
+                        }
+                    }
                     if (!sql.startsWith("END TRANSACTION")) return statement
                     return object : SQLiteStatement by statement {
                         override fun step(): Boolean {

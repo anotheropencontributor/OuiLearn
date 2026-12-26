@@ -39,14 +39,19 @@ import org.junit.Test
 
 class SharedProgressTest {
     private lateinit var db: OuiDatabase
+    private val progress by lazy { testProgress(db) }
 
     @Before
     fun setUp() {
         db = memoryDatabase()
     }
 
+    // Progress is written in the background; closing the database under a write crashes SQLite.
     @After
-    fun tearDown() = db.close()
+    fun tearDown() = runBlocking {
+        progress.flush()
+        db.close()
+    }
 
     // A Tuesday.
     private val today = LocalDate(2026, 12, 22)
@@ -110,7 +115,6 @@ class SharedProgressTest {
         val content = ContentRepository(SourceAssets())
         val lessons = content.lessons().lessons
         val text = content.reading().texts.first().id
-        val progress = testProgress(db)
         progress.replacing {
             progress.lessons.replace(listOf(BackupLesson(lessons[0].id, 10, 10, lastRun = 1_790_000_000_000)), mapOf(lessons[1].id to true))
             progress.activity.replace(BackupActivity(readingsDone = listOf(text)))

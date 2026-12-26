@@ -104,6 +104,8 @@ class NoteDraftsTest {
         repeat(200) { draft.write("Cours", "a".repeat(it + 1)) }
         drafts.close(draft)
         drafts.flush()
+        // The note is still followed for a moment after its page closed, so the database may be being read.
+        scope.coroutineContext.job.cancelAndJoin()
         db.close()
         db = fileDatabase(file)
         assertEquals(200, row().text.length)

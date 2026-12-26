@@ -25,6 +25,8 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.isoDayNumber
 import okio.Path.Companion.toPath
@@ -66,7 +68,11 @@ class IosDataTest {
 
     @AfterTest
     fun tearDown() {
-        runBlocking { data.finish() }
+        runBlocking {
+            data.finish()
+            // Room closes a database that is still being read, and SQLite then crashes.
+            data.scope.coroutineContext.job.cancelAndJoin()
+        }
         data.database.close()
         NSFileManager.defaultManager.removeItemAtPath(folder, null)
     }

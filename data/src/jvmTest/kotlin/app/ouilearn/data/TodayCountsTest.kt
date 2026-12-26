@@ -151,9 +151,9 @@ class TodayCountsTest {
     @Test
     fun aRoutineAsksForNoMoreNewWordsThanAreLeft() = runBlocking {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val progress = testProgress(db)
         try {
             settings.update { it.copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.NewWords)))) }
-            val progress = testProgress(db)
             val tracker = RoutineTracker(db, settings, progress.activity, progress.lessons, scope)
             fun target(t: RoutineToday?) = t?.status?.items?.single()?.item?.target
             assertEquals(10, target(withTimeout(30_000) { tracker.today.first { it != null } }))
@@ -174,10 +174,10 @@ class TodayCountsTest {
                     .map { it.copy(introducedAt = now, state = CardState.Learning, lastReview = now, due = now + 600_000) },
             )
             assertTrue(withTimeout(30_000) { tracker.today.first { it?.status?.complete == true } }!!.status.complete)
-            progress.flush()
         } finally {
-            // Before the database closes, so no query of the tracker's is still running.
+            // Before the database closes, so no query of the tracker's is still running, nor a save it asked for.
             scope.coroutineContext.job.cancelAndJoin()
+            progress.flush()
         }
     }
 }

@@ -628,7 +628,8 @@ fun WordListScreen(
                                         }
                                     }
                                 }
-                                if (lessons.isNotEmpty()) {
+                                // Read before the cards, they would stand at the top alone, and the count would then come in out of sight above them.
+                                if (items != null && lessons.isNotEmpty()) {
                                     item(key = "list:lessons") {
                                         val french = frenchUi()
                                         RelatedLinks(

@@ -83,7 +83,7 @@ internal fun LazyListScope.ownTextPreview(text: OwnText) {
     val reading = text.asReading("")
     item(key = "head") { SelectableText { OwnTextHead(reading, english = true) } }
     itemsIndexed(text.paragraphs, key = { i, _ -> i }) { _, paragraph ->
-        SelectableText {
+        SelectableText(copy = fr(paragraph.fr)) {
             Column(Modifier.padding(top = Spacing.xs), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(saidInFrench(fr(paragraph.fr)), style = readerStyle())
                 paragraph.en?.let { Text(en(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }

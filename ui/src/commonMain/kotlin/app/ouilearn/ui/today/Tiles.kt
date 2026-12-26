@@ -62,6 +62,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerType
@@ -99,6 +100,7 @@ import app.ouilearn.ui.components.TileInRow
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.inWords
+import app.ouilearn.ui.components.isMenuPress
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pressShapes
@@ -556,6 +558,7 @@ private fun BoardTile(
                 this.shape = shape
             }
             .hoverable(hover)
+            .onKeyEvent { event -> event.isMenuPress().also { if (it) menu = true } }
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) {

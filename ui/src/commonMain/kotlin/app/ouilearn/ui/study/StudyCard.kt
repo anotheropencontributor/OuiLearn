@@ -209,6 +209,7 @@ internal fun StudyCardMenu(state: StudyUiState, vm: StudyViewModel, onOpenEntry:
                 }
             }
         },
+        ofPage = true,
         content = content,
     )
 }

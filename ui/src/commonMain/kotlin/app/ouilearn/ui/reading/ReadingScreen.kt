@@ -1109,8 +1109,8 @@ private fun ParagraphRow(
     FirstLineRow(
         line = style.lineHeight,
         text = {
-            // A click on a word still opens its meaning; a drag selects the paragraph to copy it.
-            SelectableText {
+            // A click on a word still opens its meaning; a drag from beside the words selects them to copy.
+            SelectableText(copy = fr(french)) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     MarkedText(fr(french), marks, style, onWord = onWord)
                     // French under a line that isn't French, so it shows with the English hidden too.

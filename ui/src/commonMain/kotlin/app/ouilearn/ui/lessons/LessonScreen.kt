@@ -695,7 +695,7 @@ private fun SectionTitle(text: String) {
 private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMarks?, onWord: (MarkWord) -> Unit, showEnglish: Boolean) {
     Row(verticalAlignment = Alignment.Top) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            SelectableText { MarkedText(fr(line.fr), marks, ExampleStyle.copy(fontFamily = LocalCardFont.current), onWord) }
+            SelectableText(copy = fr(line.fr)) { MarkedText(fr(line.fr), marks, ExampleStyle.copy(fontFamily = LocalCardFont.current), onWord) }
             var revealed by rememberSaveable(line.fr) { mutableStateOf(false) }
             if (showEnglish || revealed) {
                 SelectableText { Text(en(line.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }

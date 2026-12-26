@@ -116,6 +116,13 @@ class KeyboardWayTest {
         waitFor("Check")
     }
 
+    @Test
+    fun theMenuKeyOpensTheMenuOfTheCard() = inApp(Launch.Study) {
+        waitFor("Show answer")
+        press(Key.F10, Key.ShiftLeft)
+        waitFor("Open full entry")
+    }
+
     private fun inApp(launch: Launch? = null, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }, EnglishChoice.UK) { app ->
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent {

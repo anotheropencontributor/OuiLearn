@@ -520,7 +520,7 @@ class LessonsTest {
         val lessons = data.lessons
         fun path(learner: Level, done: Set<String>): List<String> {
             val seen = done.toMutableSet()
-            return List(12) { Lessons.suggest(lessons, learner, seen, { 0f }, limit = 1).single().id.also { seen += it } }
+            return List(14) { Lessons.suggest(lessons, learner, seen, { 0f }, limit = 1).single().id.also { seen += it } }
         }
         fun half(level: Level) = lessons.filter { it.level == level }.let { all -> all.take(all.size / 2) }.map { it.id }.toSet()
         for (done in listOf(emptySet(), half(Level.A1))) {

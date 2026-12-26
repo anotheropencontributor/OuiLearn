@@ -11,8 +11,8 @@
 
 The situation lessons in a1.py to c1.py teach grammar where a situation needs it; these cover the
 points a learner otherwise meets only in passing: articles, questions, the imperative, pouvoir,
-vouloir, and devoir, the present of -ir and -re verbs, ce and cette, stressed, object, and relative pronouns, possessives, negation,
-pronoun order, the gérondif, c'est and il est, dont and lequel, the passive, the futur antérieur,
+vouloir, and devoir, the present of -ir and -re verbs, ce and cette, tout, plural nouns, stressed, object, and relative pronouns,
+possessives, negation, silent letters, nasal vowels, liaison, pronoun order, the gérondif, c'est and il est, dont and lequel, the passive, the futur antérieur,
 faire + infinitive, and possessive pronouns.
 """
 from model import lesson, section, gap, reply, build, translate
@@ -780,9 +780,459 @@ A1 = [
                     ]),
         ],
     ),
+    lesson(
+        "a1-silent-letters", "Letters you don't say", "Les lettres muettes",
+        "Look at a word and know which letters to leave out.",
+        "Voir un mot et savoir quelles lettres ne se prononcent pas.",
+        "French spelling keeps many letters that nobody says. A consonant at the end of a word is usually silent, like the t of « salut », the s of « Paris », "
+        "and the x of « deux ». Four consonants are often said: c, r, f, and l, the ones in the English word 'careful'. You hear them in « avec », "
+        "« bonjour », « neuf », and « hôtel ». An -e at the end is silent too, but you say the consonant before it: « anglais » ends in a vowel, "
+        "« anglaise » in a z sound.",
+        "lettre fin prénom hôtel ami petit grand étudiant avec",
+        [
+            ("Comment ça se prononce ?", "How is it pronounced?", "Ask this when you can read a word but don't know how to say it."),
+            ("Ça s'écrit avec un t à la fin.", "It's spelled with a t at the end."),
+            ("On ne dit pas le t.", "You don't say the t.", "« On » is 'you' or 'people' in general."),
+            ("Excusez-moi, vous êtes Marc ?", "Excuse me, are you Marc?", "The z of « excusez » is silent. The s of « vous » sounds like a z, because « êtes » starts with a vowel."),
+            ("Il est étudiant, et elle est étudiante.", "He's a student, and she's a student.", "In « étudiant » the last t is silent. In « étudiante » you hear it."),
+            ("Je suis avec deux amis.", "I'm with two friends.", "The x of « deux » is usually silent. Before a vowel you hear it as a z."),
+        ],
+        [
+            ("Réceptionniste", "Bonjour, monsieur. Votre nom, s'il vous plaît ?", "Hello, sir. Your name, please?"),
+            ("M. Thibaud", "Je m'appelle Marc Thibaud.", "My name is Marc Thibaud."),
+            ("Réceptionniste", "Thibaud ? Ça s'écrit avec un t à la fin ?", "Thibaud? Is it spelled with a t at the end?"),
+            ("M. Thibaud", "Non, avec un d. On ne dit pas le d.", "No, with a d. You don't say the d."),
+            ("Réceptionniste", "D'accord. Merci, monsieur Thibaud.", "All right. Thank you, Mr Thibaud."),
+        ],
+        [
+            reply("On entend la dernière lettre dans quel mot ?", "In which word do you hear the last letter?",
+                  ["avec", "salut", "beaucoup"], "avec", "with",
+                  "C is one of the four consonants you often hear at the end, with r, f, and l. The t of « salut » and the p of « beaucoup » are silent."),
+            gap("Léa est ___.", "Léa is short.", ["petite", "petit", "petits"], "petite",
+                "Léa is a woman, so « petite », and the -e makes you say the second t. « Petit » is for a man and « petits » for several people, and both end in a silent letter."),
+            gap("Vous ___ anglais ?", "Do you speak English?", ["parlez", "parler", "parle"], "parlez",
+                "With « vous » the verb ends in -ez. « Parler » sounds just the same, but it is the dictionary form, 'to speak'. « Parle » goes with « je »."),
+            gap("On ___ « au revoir » en français.", "You say « au revoir » in French.", ["dit", "dis", "dites"], "dit",
+                "With « on » it is « dit ». « Dis » goes with « tu » and sounds the same, since the last letter is silent in both. « Dites » goes with « vous »."),
+            reply("Le s de « vous avez », ça se prononce comment ?", "How is the s of « vous avez » pronounced?",
+                  ["Comme un z.", "On ne le dit pas.", "Comme un s."], "Comme un z.", "Like a z.",
+                  "« Avez » starts with a vowel, so the s of « vous » comes back, and it sounds like a z. In « vous parlez » it stays silent."),
+            build("Ça s'écrit avec un t à la fin.", "It's spelled with a t at the end.", extra=["une"],
+                  why="The names of letters are masculine: « un t », « un d », « un e »."),
+            build("Je suis avec deux amis.", "I'm with two friends.", extra=["ami"],
+                  why="« Amis » has an -s for the plural, but you don't hear it. What you hear is « deux », with a z sound before « amis »."),
+            translate("How is it pronounced?", "Comment ça se prononce ?",
+                      accept=["Ça se prononce comment ?", "Comment est-ce que ça se prononce ?", "Comment cela se prononce-t-il ?", "Comment on prononce ça ?",
+                              "Comment est-ce qu'on prononce ça ?", "On prononce ça comment ?", "Comment prononce-t-on ça ?", "Cela se prononce comment ?",
+                              "Comment est-ce que cela se prononce ?", "Comment on le prononce ?"],
+                      why="It works like « ça s'écrit comment ? », and « comment » can go first or last."),
+            translate("He's a student, and she's a student.", "Il est étudiant, et elle est étudiante.",
+                      accept=["Il est étudiant, elle est étudiante.", "C'est un étudiant, et c'est une étudiante."],
+                      why="The -e of « étudiante » is silent, but it lets you hear the t."),
+        ],
+        more=[
+            section("The last consonant", "La consonne finale",
+                    "D, p, s, t, x, and z are silent at the end of most words: « grand », « beaucoup », « vous », « salut », « deux », « chez ». A few short "
+                    "words keep theirs, like « bus », « fils » (son), and « sept ». "
+                    "Among the four you often hear, watch the r: it is silent in « monsieur » and at the "
+                    "end of verbs in -er, like « parler ». The c of « blanc » is silent too.",
+                    [
+                        ("Merci beaucoup, monsieur.", "Thank you very much, sir.", "You don't hear the p of « beaucoup » or the r of « monsieur »."),
+                        ("Trois cafés, ça fait neuf euros.", "Three coffees, that's nine euros.", "Every s is silent here, and so is the t of « fait ». The f of « neuf » is said."),
+                        ("Je viens à Paris en août.", "I'm coming to Paris in August.",
+                         "« Août » sounds like « ou » in Québec. In France many people say the t as well."),
+                    ]),
+            section("The silent -e", "Le e muet",
+                    "An -e with no accent isn't said at the end of a word, except in tiny ones like « je » and « de ». In the south of France you may hear it lightly. The consonant before it is always said. "
+                    "That is often how you tell a woman from a man: « grande » and « grand », « française » and « français ». An é is always said: « café ».",
+                    [
+                        ("Il est français, elle est française.", "He's French, and she's French.", "« Français » ends in a vowel sound, « française » in a z sound."),
+                        ("Un grand café et une grande salade, s'il vous plaît.", "A large coffee and a large salad, please.",
+                         "You hear the d of « grande », but not the d of « grand »."),
+                        ("Paul est petit, et Léa est petite.", "Paul is short, and Léa is short."),
+                    ]),
+            section("The letter h", "La lettre h",
+                    "The h is never said. « Hôtel » starts with an o sound, and « th » is just a t: « thé », « Thomas ». « Le » (the) and « je » lose their e before most words in h, "
+                    "as they do before a vowel: « l'hôtel », « j'habite ». But « ch » "
+                    "usually sounds like English sh, as in « chez », and « ph » like f, as in « photo ».",
+                    [
+                        ("Thomas habite à Lille.", "Thomas lives in Lille.", "« Thomas » starts with a t, and « habite » with an a."),
+                        ("L'hôtel est ici.", "The hotel is here."),
+                        ("Un thé, s'il vous plaît.", "A tea, please."),
+                    ]),
+            section("When a silent letter comes back", "Quand la consonne revient",
+                    "Before a word that starts with a vowel or a silent h, many small words let you hear their last letter. An s or an x then sounds like a z: "
+                    "« vous avez », « deux enfants », « les amis ». This link between two words is called a liaison. Learn « vous avez » and « les amis » as if each were one word.",
+                    [
+                        ("Vous avez un prénom français ?", "Do you have a French first name?", "The s of « vous » sounds like a z."),
+                        ("J'ai trois enfants.", "I have three children.", "The s of « trois » sounds like a z."),
+                        ("C'est un petit hôtel.", "It's a small hotel.", "The h doesn't count, so you hear the last t of « petit »."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a1-nasal-vowels", "Say on, an, in, and u", "Les voyelles nasales et le u",
+        "Tell « bon » from « bonne », « cinq » from « cent », and « tu » from « tout ».",
+        "Distinguer « bon » de « bonne », « cinq » de « cent » et « tu » de « tout ».",
+        "In « bon », the n isn't said as an n. It tells you to let the vowel out through your nose as well as your mouth, and to stop before your tongue goes up for an n. "
+        "These are the nasal vowels. Three do most of the work: « on » as in « bon », « an » or « en » as in « blanc » and « cent », and « in » or « ain » as in « vin » "
+        "and « pain ». Order « un bon vin blanc » and you have said them all.",
+        "vin pain vent oncle tante cousin maman temps bon blanc",
+        [
+            ("Un bon vin blanc, s'il vous plaît.", "A good white wine, please.", "Four nasal vowels in a row, one in each of the first four words."),
+            ("Mon oncle a cinquante ans.", "My uncle is fifty.", "« Mon » and « oncle » have the same vowel, and you hear an n between them."),
+            ("Mes enfants ont faim.", "My children are hungry.", "French says 'have hunger': « avoir faim »."),
+            ("Ça prend combien de temps ?", "How long does it take?", "« Temps » ends in the nasal vowel. The m, p, and s are silent."),
+            ("C'est une bonne question.", "That's a good question.", "« Bonne » isn't nasal: you say the n. « Question » ends in the vowel of « bon »."),
+            ("Vous avez une minute ?", "Do you have a minute?", "« Vous » has the vowel of « douze ». « Une » and the end of « minute » have the vowel of « tu »."),
+        ],
+        [
+            ("Léa", "Bonjour. C'est combien, la lampe ?", "Hello. How much is the lamp?"),
+            ("Vendeur", "Cent euros, madame.", "A hundred euros, madam."),
+            ("Léa", "Cinq euros ? Super !", "Five euros? Great!"),
+            ("Vendeur", "Non, pas cinq. Cent !", "No, not five. A hundred!"),
+            ("Léa", "Ah, cent euros ! C'est un peu cher.", "Oh, a hundred euros! That's a bit expensive."),
+            ("Vendeur", "Bon. Cinquante ?", "All right. Fifty?"),
+        ],
+        [
+            reply("On entend le n dans quel mot ?", "In which word do you hear the n?",
+                  ["bonne", "cousin", "bon"], "bonne", "good (before a feminine noun)",
+                  "The n is doubled and an -e follows, so you say it. In « cousin » and « bon » the n is the last letter, and it only makes the vowel nasal."),
+            reply("Quel mot finit comme « vin » ?", "Which word ends like « vin »?",
+                  ["pain", "oncle", "vent"], "pain", "bread",
+                  "« In » and « ain » are two spellings of one sound. « Vent » ends like « blanc », and « oncle » ends in an l."),
+            gap("Ça prend combien de ___ ?", "How long does it take?", ["temps", "tante", "trente"], "temps",
+                "« Temps » is 'time', and it ends in the vowel. In « tante » (aunt) and « trente » (thirty), the -e makes you say the t."),
+            gap("Julie est ___.", "Julie is American.", ["américaine", "américain", "américains"], "américaine",
+                "Julie is a woman, so « américaine », and you hear the n. « Américain » is for a man and ends in the vowel of « vin ». « Américains » is for several people."),
+            gap("Ma fille a ___ ans.", "My daughter is twelve.", ["douze", "deux", "treize"], "douze",
+                "« Douze » has the « ou » of « vous ». « Deux » is two, and « treize » thirteen. All three have a z sound before « ans », so listen to the vowel."),
+            build("Mon cousin vient demain matin.", "My cousin's coming tomorrow morning.", extra=["ma"],
+                  why="« Cousin » is masculine, so « mon ». « Cousin », « vient », « demain », and « matin » all end in the vowel of « vin »."),
+            build("C'est une bonne question.", "That's a good question.", extra=["bon"],
+                  why="« Question » is feminine, so « bonne », with an n you can hear."),
+            translate("My uncle is fifty.", "Mon oncle a cinquante ans.", accept=["Mon oncle a 50 ans."],
+                      why="Age goes with « avoir », and « ans » can't be left out."),
+            translate("My children are hungry.", "Mes enfants ont faim.",
+                      why="« Avoir faim » is 'to be hungry'. With several children, the verb is « ont »."),
+        ],
+        more=[
+            section("One sound, several spellings", "Un son, plusieurs écritures",
+                    "« An », « am », « en », and « em » usually sound the same: « tante », « lampe », « vent », « temps ». So do « in », « im », « ain », and « aim »: « cinq », « pain », « faim ». "
+                    "The « ien » of « bien » and « chien » ends in that sound too. The m takes the place of the n before b and p: « combien », « lampe ».",
+                    [
+                        ("Ma tante a trente ans.", "My aunt is thirty.", "The same vowel three times: « tante », « trente », « ans »."),
+                        ("Mon cousin vient demain matin.", "My cousin's coming tomorrow morning.", "The vowel of « vin » four times: « cousin », « vient », « demain », « matin »."),
+                        ("Mon oncle habite à Lyon.", "My uncle lives in Lyon."),
+                        ("Cinq euros, ou cent euros ?", "Five euros, or a hundred euros?",
+                         "« Cinq » has the vowel of « vin » and ends in a k. « Cent » has the vowel of « blanc », and you hear its t before « euros »."),
+                    ]),
+            section("When you do say the n", "Quand on dit le n",
+                    "The vowel usually isn't nasal when another vowel follows the n or m, or when the letter is doubled. Then you say the n or m as in English: « une », « année », « bonne », « pomme ». "
+                    "That is how you hear the feminine of many words: « un, une », « bon, bonne », « canadien, canadienne ».",
+                    [
+                        ("Le pain est bon, et la salade est bonne.", "The bread is good, and the salad is good."),
+                        ("Marc est canadien, et Julie est canadienne.", "Marc is Canadian, and Julie is Canadian."),
+                        ("J'ai un cousin et une cousine.", "I have two cousins, a man and a woman."),
+                        ("Bonne année, maman !", "Happy New Year, Mum!", "« Bonne » and « année » have no nasal vowel. « Maman » ends in one."),
+                    ]),
+            section("Un, in France and in Québec", "« Un » en France et au Québec",
+                    "In Québec, « un », « brun », and « lundi » have a vowel of their own, like the one of « vin » but with the lips rounded. In Paris and the north of France, most people "
+                    "say « un » and « in » the same way. Both are right. « An » and « in » don't sound quite the same in Montréal as in Paris either, so listen to people from both.",
+                    [
+                        ("Mon frère est brun.", "My brother has brown hair."),
+                        ("J'ai un chien brun.", "I have a brown dog.", "In Québec, « un » and « brun » have one vowel and « chien » another. In Paris, many people use the same one in all three."),
+                        ("À lundi !", "See you on Monday!"),
+                    ]),
+            section("Tu or tout: u and ou", "« Tu » ou « tout » ?",
+                    "« Ou » is the vowel of English 'soup': « vous », « douze », « tout » (all). English has no « u ». Say 'ee', hold it, and round your lips as if to whistle: « tu », « une », « jus ». "
+                    "In Québec, a t or a d before the sound « u » or « i » has a little s or z after it: « tu » is close to 'tsu', and « dix » to 'dzis'.",
+                    [
+                        ("Elle a deux ans.", "She's two."),
+                        ("Elle a douze ans.", "She's twelve.", "Only the vowel changes. « Deux » has the « eu » of « euro »."),
+                        ("C'est tout ?", "Is that all?"),
+                        ("Un jus de pomme, s'il vous plaît.", "An apple juice, please."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a1-plurals", "One cake, two cakes: the plural", "Le pluriel des noms",
+        "Talk about several things, and hear when there is more than one.",
+        "Parler de plusieurs choses et entendre s'il y en a plus d'une.",
+        "Most nouns add an -s in the plural, as in English: « un livre, des livres ». But nobody says this -s, so « livre » and « livres » sound the same. What you hear is the word "
+        "in front: « le livre » or « les livres », « mon ami » or « mes amis ». Listen for « les », « des », and « mes », and always say them yourself. A noun that already ends "
+        "in -s, -x, or -z doesn't change: « un prix, des prix ».",
+        "gâteau cadeau animal cheval journal hôpital cheveu œil œuf jeu prix",
+        [
+            ("J'ai deux chats et un chien.", "I have two cats and a dog."),
+            ("Tu aimes les animaux ?", "Do you like animals?", "« Un animal, des animaux ». For things in general, French keeps « les »."),
+            ("Mes voisins parlent italien.", "My neighbours speak Italian.", "« Parle » and « parlent » sound the same. « Mes » tells you there are several neighbours."),
+            ("Elle a les cheveux longs.", "She has long hair.", "Hair is plural in French. « Un cheveu » is a single hair."),
+            ("Il y a trois gâteaux sur la table.", "There are three cakes on the table."),
+            ("Je voudrais six œufs, s'il vous plaît.", "I'd like six eggs, please.", "You say the f in « un œuf », but not in « des œufs »."),
+        ],
+        [
+            ("Nadia", "Samedi, c'est l'anniversaire de Léo. On achète un gâteau ?", "It's Léo's birthday on Saturday. Shall we buy a cake?"),
+            ("Tom", "Deux gâteaux ! Il y a neuf enfants.", "Two cakes! There are nine children."),
+            ("Nadia", "D'accord. Et les cadeaux ?", "OK. What about presents?"),
+            ("Tom", "Il aime les animaux et les jeux.", "He likes animals and games."),
+            ("Nadia", "Alors, un livre sur les chevaux et un jeu.", "Then a book about horses and a game."),
+        ],
+        [
+            gap("Regarde les ___ !", "Look at the horses!", ["chevaux", "chevals", "cheval"], "chevaux",
+                "Most nouns in -al end in -aux in the plural: « un cheval, des chevaux ». « Chevals » doesn't exist, and « cheval » is a single horse."),
+            gap("Paul a les ___ noirs.", "Paul has black hair.", ["cheveux", "chevaux", "cheveu"], "cheveux",
+                "Hair on the head is « les cheveux », always with -eux when you mean all of it. « Chevaux » are horses, and « cheveu » is one single hair."),
+            gap("___ magasins sont fermés.", "The shops are closed.", ["Les", "Le", "La"], "Les",
+                "« Magasins » and « sont » are plural, so « les ». « Magasin » and « magasins » sound the same, so « les » does the work when you speak."),
+            gap("Il y a deux ___ pour Lyon.", "There are two buses to Lyon.", ["bus", "buses", "buss"], "bus",
+                "A noun that ends in -s stays as it is: « un bus, deux bus ». « Buses » is the English plural."),
+            reply("Vous désirez ?", "What would you like?",
+                  ["Deux gâteaux, s'il vous plaît.", "Deux gâteau, s'il vous plaît.", "Un gâteaux, s'il vous plaît."], "Deux gâteaux, s'il vous plaît.",
+                  "Two cakes, please.",
+                  "After « deux », « gâteau » takes an -x. « Deux gâteau » would sound just the same in a shop, since the -x is silent, "
+                  "but it is a spelling mistake. « Un » is only one cake, so it can't go with « gâteaux »."),
+            build("Où sont mes livres ?", "Where are my books?", extra=["mon"],
+                  why="Several books: « mes livres » and « sont ». « Mon livre » would be one."),
+            build("Mes voisins parlent italien.", "My neighbours speak Italian.", extra=["parle"],
+                  why="Several neighbours: « parlent ». The ending -ent is silent, so it sounds like « parle »."),
+            translate("Do you like animals?", "Tu aimes les animaux ?",
+                      accept=["Vous aimez les animaux ?", "Est-ce que tu aimes les animaux ?", "Est-ce que vous aimez les animaux ?", "Aimes-tu les animaux ?",
+                              "Aimez-vous les animaux ?", "Tu aimes bien les animaux ?", "Vous aimez bien les animaux ?"],
+                      why="« Animal » becomes « animaux », and after « aimer » French keeps « les »."),
+            translate("I'd like six eggs, please.", "Je voudrais six œufs, s'il vous plaît.",
+                      accept=["Je voudrais six œufs, s'il te plaît.", "J'aimerais six œufs, s'il vous plaît.", "J'aimerais six œufs, s'il te plaît.",
+                              "Je voudrais 6 œufs, s'il vous plaît.", "Six œufs, s'il vous plaît."],
+                      why="« Œuf » takes a plain -s. You hear a z sound after « six », and no f."),
+        ],
+        more=[
+            section("What you hear", "Ce qu'on entend",
+                    "Since the -s is silent, the small word in front carries the plural: « un » becomes « des », « le » and « la » become « les », « mon » and « ma » become « mes ». "
+                    "Before a vowel or a silent h, you also hear a z: « les amis », « mes enfants ». The verb can help too, as with « est » and « sont ».",
+                    [
+                        ("Le magasin est ouvert.", "The shop is open."),
+                        ("Les magasins sont ouverts.", "The shops are open."),
+                        ("Mes amis arrivent samedi.", "My friends are arriving on Saturday.", "« Arrive » and « arrivent » sound the same. You hear « mes » and its z."),
+                        ("Il y a deux bus et trois taxis.", "There are two buses and three taxis.", "« Bus » already ends in -s, so it doesn't change."),
+                    ]),
+            section("-x after -eau and -eu", "Un -x après -eau et -eu",
+                    "Nouns in -eau, and nearly all those in -eu, take an -x, which is silent too: « des gâteaux », « des bateaux », « des jeux ». Nouns in -ou take an -s, except seven. "
+                    "The ones you'll need are « genoux » (knees), « bijoux » (jewellery), and « choux » (cabbages).",
+                    [
+                        ("Vous avez des jeux pour enfants ?", "Do you have any children's games?"),
+                        ("Il y a beaucoup de bateaux aujourd'hui.", "There are a lot of boats today."),
+                        ("Elle adore les bijoux.", "She loves jewellery."),
+                    ]),
+            section("From -al to -aux", "De -al à -aux",
+                    "This plural you can hear: « un journal, des journaux », « un animal, des animaux ». « Le travail » (work) changes in the same way: « des travaux » are building work or roadworks. "
+                    "A few nouns in -al just take an -s, like « des festivals ». And one plural looks nothing like its singular: « un œil, des yeux ».",
+                    [
+                        ("Il y a deux hôpitaux dans la ville.", "There are two hospitals in the town."),
+                        ("Mon père achète deux journaux le dimanche.", "My father buys two newspapers on Sundays."),
+                        ("Il y a des travaux dans ma rue.", "There are roadworks in my street."),
+                        ("Léo a les yeux bleus.", "Léo has blue eyes.", "« Bleu » takes an -s, not an -x."),
+                    ]),
+            section("One in English, several in French", "Singulier ou pluriel ?",
+                    "« Les cheveux » (hair), « les gens » (people), and « les vacances » (a holiday) are plural in French. It goes the other way for clothes with two legs: "
+                    "one pair of trousers is « un pantalon », and one pair of jeans « un jean ». You'll also meet « des pantalons » and « des jeans » for "
+                    "one pair. A family's name takes no -s: « les Martin ».",
+                    [
+                        ("Les gens sont sympas ici.", "People are nice here."),
+                        ("Tu pars en vacances ?", "Are you going on holiday?"),
+                        ("J'ai un pantalon noir.", "I have a pair of black trousers."),
+                        ("On mange chez les Martin samedi.", "We're eating at the Martins' on Saturday."),
+                    ]),
+        ],
+    ),
 ]
 
 A2 = [
+    lesson(
+        "a2-liaison", "Link your words: the liaison", "La liaison",
+        "Know when a silent letter comes back, and when it never does.",
+        "Savoir quand une consonne muette se prononce, et quand elle reste muette.",
+        "Many words end in a consonant you don't say. When the next word starts with a vowel or a silent h, that consonant may come back and join the two words: « vous » ends in a vowel "
+        "sound, but in « vous avez » you hear a z. Words that belong closely together always link: « les amis », « ils ont », « un petit hôtel », « dans une heure ». "
+        "After « et », and after a noun in the singular, there is never a link.",
+        "voyelle ensemble appartement étage hôpital ancien haricot octobre énorme",
+        [
+            ("Ils ont un petit appartement.", "They have a small flat.", "Two links: a z in « ils ont », and a t in « petit appartement »."),
+            ("On a acheté un ordinateur en avril.", "We bought a computer in April.", "You hear an n in « on a », « un ordinateur », and « en avril »."),
+            ("Elles habitent chez une amie.", "They live at a friend's.", "Without the z you would hear one woman: « elle habite »."),
+            ("C'est un très bon hôtel.", "It's a very good hotel.", "Before a silent h, « bon » sounds like « bonne »."),
+            ("Vous êtes arrivés à quelle heure ?", "What time did you arrive?", "« Vous êtes » always links. « Êtes arrivés » can be said with a z or without."),
+            ("Un café et un thé, s'il vous plaît.", "A coffee and a tea, please.", "The t of « et » is never said."),
+        ],
+        [
+            ("Karim", "Ils sont sympas, tes voisins ?", "Are your neighbours nice?"),
+            ("Julie", "Oui, très. Ils ont une fille et deux garçons.", "Yes, very. They have a daughter and two sons."),
+            ("Karim", "Et ils ont un chien ?", "And do they have a dog?"),
+            ("Julie", "Non, un énorme chat !", "No, a huge cat!"),
+            ("Karim", "Ils sont arrivés cet été ?", "Did they move here this summer?"),
+            ("Julie", "Non, ils sont arrivés en octobre.", "No, they moved here in October."),
+        ],
+        [
+            reply("Quel son est-ce qu'on entend entre « ils » et « ont » ?", "What sound do you hear between « ils » and « ont »?",
+                  ["Le son z.", "Le son s.", "Le son t."], "Le son z.", "The z sound.",
+                  "In a link, -s, -x, and -z all sound like a z. With an s sound, people would hear « ils sont », 'they are'."),
+            gap("Elles ___ froid.", "They're cold.", ["ont", "sont", "a"], "ont",
+                "« Avoir froid » is 'to be cold', so « elles ont froid », with a z sound. « Elles sont » has a clear s. « A » goes with « elle »."),
+            reply("Où est-ce qu'on fait la liaison ?", "Where do you make the link?",
+                  ["les hôpitaux", "les haricots", "les héros"], "les hôpitaux", "the hospitals",
+                  "The h of « hôpital » doesn't count, so you hear a z. « Haricot » and « héros » act as if they started with a consonant, and nothing links to them."),
+            gap("C'est un ___ ami.", "He's a good friend.", ["bon", "bonne", "bons"], "bon",
+                "« Ami » is masculine, so you write « bon », even if it sounds like « bonne » here. « Bons » would go with several friends."),
+            gap("C'est ___ ancienne école.", "It's my old school.", ["mon", "ma", "mes"], "mon",
+                "« École » is feminine, but « ma » becomes « mon » before a vowel, and its n links to « ancienne ». « Mes » is for several schools."),
+            build("Elles habitent chez une amie.", "They live at a friend's.", extra=["à"],
+                  why="« Chez » is 'at someone's home'. Its z links to « une »."),
+            build("Vous êtes arrivés à quelle heure ?", "What time did you arrive?", extra=["avez"],
+                  why="« Arriver » goes with « être » in the passé composé."),
+            translate("They have a small flat.", "Ils ont un petit appartement.",
+                      accept=["Elles ont un petit appartement.", "Ils ont un petit appart.", "Elles ont un petit appart."],
+                      why="« Petit » goes before the noun. Say a z after « ils » and a t after « petit »."),
+            translate("It's a very good hotel.", "C'est un très bon hôtel.", accept=["Cet hôtel est très bon.", "C'est un hôtel très bien."],
+                      why="« Bon » goes before the noun, and « très » before « bon »."),
+        ],
+        more=[
+            section("Always", "Toujours",
+                    "Link an article, a number, or an adjective to the noun that follows it: « des œufs », « trois étages », « un petit appartement ». Link a pronoun to its verb: « nous avons », « on habite ». "
+                    "Link « dans », « en », « chez », « sans », and « très » to the next word. Set phrases link too, like « tout à l'heure » and « de temps en temps ».",
+                    [
+                        ("Nous avons trois enfants.", "We have three children.", "Two links, both with a z."),
+                        ("Je reviens dans une heure.", "I'll be back in an hour."),
+                        ("Elle vient de temps en temps.", "She comes from time to time.", "« Temps en » links with a z."),
+                        ("Vous avez des amis ici ?", "Do you have friends here?"),
+                    ]),
+            section("How the sound changes", "Le son qui change",
+                    "In a link, -s, -x, and -z sound like a z, and -d sounds like a t: « un grand hôtel ». An -n is said as an n. « Un », « mon », and « on » usually keep their nasal vowel before it, "
+                    "but « bon » and « ancien » sound like « bonne » and « ancienne ». « Premier » and « dernier » let you hear their r: « au premier étage "
+                    "». The f of « neuf » becomes a v in two places: « neuf heures » and « neuf ans ».",
+                    [
+                        ("C'est un grand hôpital.", "It's a big hospital.", "The d of « grand » sounds like a t."),
+                        ("Il est neuf heures.", "It's nine o'clock.", "The f of « neuf » sounds like a v."),
+                        ("Mon ancien appartement est au dixième étage.", "My old flat is on the tenth floor.", "« Ancien » sounds like « ancienne » before « appartement »."),
+                    ]),
+            section("Never", "Jamais",
+                    "There is no link after « et », or after a noun in the singular, apart from set phrases: « un étudiant anglais ». There is none before "
+                    "« onze » and « oui ». And some words in h act as if they started with a consonant: "
+                    "« les haricots », « les héros », « en haut ». They are the ones where « le » doesn't become « l' »: « le haricot ». A dictionary marks them, often with a star.",
+                    [
+                        ("J'adore les haricots verts.", "I love green beans.", "No z before « haricots »."),
+                        ("Mon chat est malade.", "My cat is ill.", "« Chat » is a noun in the singular, so its t stays silent."),
+                        ("Elle a un fils et une fille.", "She has a son and a daughter.", "Nothing links « et » to « une ». The s of « fils » is part of the word and always said."),
+                        ("Mes fils ont onze ans.", "My sons are eleven.", "Nothing links « ont » to « onze »."),
+                    ]),
+            section("As you like", "Au choix",
+                    "Other links are up to you: after « être », as in « elle est ici »; after « avoir » in the passé composé (past, a finished action), as "
+                    "in « ils ont acheté »; after « pas »; "
+                    "or between a plural noun and its adjective. You'll hear them in "
+                    "the news and in a speech, and few of them among friends, in France and in Québec alike. "
+                    "« C'est un » is the one you'll hear most. With the others, when in doubt, leave them out.",
+                    [
+                        ("Je suis allé à Québec.", "I went to Québec City.", "« Je suis allé » with a z sounds careful, without it relaxed."),
+                        ("Ce n'est pas important.", "It isn't important.", "Most people don't link « pas » when they chat."),
+                        ("On a visité des villes intéressantes.", "We visited some interesting towns."),
+                    ]),
+            section("One sound, another meaning", "Un son qui change tout",
+                    "Some pairs differ only by a link. « Ils ont » (they have) has a z, and « ils sont » (they are) an s. « Elle arrive » and « elles arrivent » are the same but for the z.",
+                    [
+                        ("Elle arrive demain.", "She's arriving tomorrow."),
+                        ("Elles arrivent demain.", "They're arriving tomorrow.", "You hear a z after « elles »."),
+                        ("Ils ont faim, et ils sont fatigués.", "They're hungry, and they're tired."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a2-tout", "All, every, everything", "Tout, toute, tous, toutes",
+        "Say every day, all day, everyone, and everything.",
+        "Dire tous les jours, toute la journée, tout le monde et tout.",
+        "Before a noun, « tout » agrees with it, and the article stays: « tout le gâteau », « toute la journée », « tous les jours », « toutes les semaines ». In the singular it means the whole of one "
+        "thing, and in the plural all of them, or every one. So « toute la semaine » is all week, and « toutes les semaines » is every week. On its own, « tout » is 'everything' "
+        "and doesn't change: « j'ai tout compris ».",
+        "#tous-les-jours #tout-le-temps #pas-du-tout journée monde gâteau seul entier",
+        [
+            ("Je prends le métro tous les jours.", "I take the metro every day."),
+            ("Il a plu toute la journée.", "It rained all day."),
+            ("Tout le monde est là ?", "Is everyone here?", "« Tout le monde » is several people, but its verb is singular."),
+            ("J'ai tout mangé.", "I ate everything.", "« Tout » goes between « avoir » and the past participle."),
+            ("Tout va bien ?", "Is everything OK?"),
+            ("On vient tous les deux.", "We're both coming.", "Two women say « toutes les deux »."),
+        ],
+        [
+            ("Camille", "Tu as tout pris ?", "Have you got everything?"),
+            ("Marc", "Oui, toutes les valises sont dans la voiture.", "Yes, all the suitcases are in the car."),
+            ("Camille", "Et les jouets de Léo ?", "And Léo's toys?"),
+            ("Marc", "Pas tous ! On part une semaine, pas toute l'année.", "Not all of them! We're going for a week, not the whole year."),
+            ("Camille", "Bon. Tout le monde est prêt ? On y va !", "OK. Is everyone ready? Let's go!"),
+        ],
+        [
+            gap("Il a neigé ___ la nuit.", "It snowed all night.", ["toute", "tout", "toutes"], "toute",
+                "One whole night, and « nuit » is feminine: « toute la nuit ». « Tout » is masculine, and « toutes » needs a plural: « toutes les nuits », every night."),
+            gap("Elle court ___ les matins.", "She runs every morning.", ["tous", "tout", "toutes"], "tous",
+                "« Matins » is masculine and plural, so « tous les matins ». « Tout » is singular, and « toutes » is feminine."),
+            gap("Tout le monde ___ content.", "Everyone's happy.", ["est", "sont", "es"], "est",
+                "« Tout le monde » goes with « est », like « il ». « Sont » goes with « les gens »: « les gens sont contents »."),
+            gap("Ma grand-mère habite ___ seule.", "My grandmother lives all on her own.", ["toute", "tout", "tous"], "toute",
+                "For a woman, « toute seule ». A man says « tout seul »."),
+            reply("Il reste du gâteau ?", "Is there any cake left?",
+                  ["Non, on a tout mangé.", "Non, on a mangé toute.", "Non, on tout a mangé."], "Non, on a tout mangé.", "No, we ate it all.",
+                  "« Tout » on its own goes between « a » and « mangé », and it keeps this form whatever you ate."),
+            reply("On entend le s de « tous » dans quelle phrase ?", "In which sentence do you hear the s of « tous »?",
+                  ["Ils sont tous là.", "Je lis tous les jours.", "Tous les bus sont là."], "Ils sont tous là.", "They're all here.",
+                  "Here « tous » stands on its own, for 'all of them', so you say the s. Before « les » it is silent, and « tous » sounds like « tout »."),
+            build("Il y a un bus toutes les dix minutes.", "There's a bus every ten minutes.", extra=["tous"],
+                  why="« Minutes » is feminine, so « toutes ». With a number, « toutes les » still means 'every'."),
+            build("Je n'ai pas tout compris.", "I didn't understand everything.", extra=["tous"],
+                  why="« Tout » goes after « pas » and before the past participle. « Tous » would be about several people or things."),
+            translate("Is everyone here?", "Tout le monde est là ?",
+                      accept=["Est-ce que tout le monde est là ?", "Tout le monde est ici ?", "Est-ce que tout le monde est ici ?", "On est tous là ?", "Nous sommes tous là ?"],
+                      why="'Everyone' is « tout le monde », with a verb in the singular."),
+            translate("We're both coming.", "On vient tous les deux.",
+                      accept=["On vient toutes les deux.", "Nous venons tous les deux.", "Nous venons toutes les deux.", "Nous venons tous deux.", "Nous venons toutes deux."],
+                      why="« Tous les deux » is 'both', for two people or two things. When both are feminine, it is « toutes les deux »."),
+        ],
+        more=[
+            section("The whole, or every", "Tout le, tous les",
+                    "« Tout le » and « toute la » are the whole of one thing: « tout le film », « toute la famille ». « Tous les » and « toutes les » are all the things, or how often: « tous les soirs ». "
+                    "Add a number for a longer gap: « tous les deux jours » is every other day. For a length of time, use « journée », « matinée », and « soirée »: « toute la journée ».",
+                    [
+                        ("Elle a travaillé toute la semaine.", "She worked all week."),
+                        ("Elle travaille toutes les semaines.", "She works every week."),
+                        ("Je cours tous les deux jours.", "I run every other day."),
+                        ("Toute la famille est venue.", "The whole family came."),
+                    ]),
+            section("Everything and everyone", "Tout et tout le monde",
+                    "« Tout » alone is 'everything', or 'all' in « c'est tout » (that's all). As the object, it goes after the verb (« il mange tout »), "
+                    "but before a past participle or an infinitive: « j'ai tout vu », « je veux tout voir ». « Tout le monde » is 'everyone', not 'the "
+                    "whole world', which is « le monde entier ».",
+                    [
+                        ("Tout est prêt pour la fête.", "Everything's ready for the party."),
+                        ("Je n'ai pas tout compris.", "I didn't understand everything.", "With « ne… pas », « tout » comes after « pas »."),
+                        ("Tout le monde aime le chocolat.", "Everyone likes chocolate."),
+                        ("Elle a voyagé dans le monde entier.", "She has travelled all over the world."),
+                    ]),
+            section("The s of « tous »", "Le s de « tous »",
+                    "Before a noun, the s of « tous » is silent: « tous les jours ». When « tous » stands for the people or things themselves, you say it: 'tooss'. "
+                    "« Toute » and « toutes » sound the same. In everyday Québec speech, « tout » itself often sounds like « toute ».",
+                    [
+                        ("Tous mes amis sont venus.", "All my friends came.", "The s is silent, before « mes amis »."),
+                        ("Mes amis sont tous venus.", "My friends all came.", "You say the s."),
+                        ("Elles sont toutes d'accord.", "They all agree."),
+                        ("C'est pour vous tous.", "It's for all of you.", "You say the s."),
+                    ]),
+            section("Tout seul, tout de suite", "Tout seul, tout de suite",
+                    "Before an adjective or an adverb, « tout » means 'very' or 'completely': « tout petit », « tout près ». With a feminine word that "
+                    "starts with a consonant, it becomes « toute » or « toutes »: « toute petite », « toutes petites ». "
+                    "In set phrases it never changes: « tout de suite » (right away), « tout droit » (straight on), « pas du tout » (not at all).",
+                    [
+                        ("Il est venu tout seul.", "He came all on his own."),
+                        ("La gare est tout près.", "The station's very close."),
+                        ("J'arrive tout de suite.", "I'll be right there."),
+                        ("Je n'aime pas du tout ce film.", "I don't like this film at all.", ["Je n'aime pas ce film du tout."]),
+                    ]),
+        ],
+    ),
     lesson(
         "a2-object-pronouns", "Use le, la, and les", "Les pronoms le, la, les",
         "Avoid repeating a noun with le, la, les, me, te, nous, and vous.",
@@ -1187,6 +1637,291 @@ A2 = [
                     ]),
         ],
     ),
+    lesson(
+        "a2-savoir-connaitre", "Say you know: savoir or connaître", "Savoir ou connaître",
+        "Say what you know, who you know, and what you can do.",
+        "Dire ce qu'on sait, qui on connaît et ce qu'on sait faire.",
+        "French has two verbs for 'to know'. « Savoir » is for facts and skills: « je sais que tu as raison », « elle sait nager ». "
+        "« Connaître » is for people, places, and things you've met, visited, or used: « je connais Léa », « tu connais Lyon ? ». "
+        "What comes next often decides it: « que », « où », « quand », « comment », « si », or an infinitive all go with « savoir », and "
+        "never with « connaître ». In the présent (present tense): je sais, nous savons, ils savent; je connais, il connaît, nous connaissons.",
+        "savoir connaître nager conduire réponse vérité adresse #par-coeur",
+        [
+            ("Tu sais conduire ?", "Can you drive?", "For a skill you've learned, French says savoir where English says 'can'."),
+            ("Je connais bien ce quartier.", "I know this neighbourhood well."),
+            ("Je sais que tu as raison.", "I know you're right."),
+            ("Vous savez si le magasin est ouvert ?", "Do you know if the shop is open?"),
+            ("On se connaît depuis l'école.", "We've known each other since school."),
+            ("Je ne sais pas encore.", "I don't know yet."),
+        ],
+        [
+            ("Inès", "Tu connais Marc, le voisin d'en face ?", "Do you know Marc, who lives across the street?"),
+            ("Théo", "Je le connais de vue, c'est tout. Pourquoi ?", "I know him by sight, that's all. Why?"),
+            ("Inès", "Il sait réparer les vélos. Tu sais où il travaille ?", "He can fix bikes. Do you know where he works?"),
+            ("Théo", "Non, mais je connais un bon magasin près de la gare.", "No, but I know a good shop near the station."),
+            ("Inès", "Super ! Tu sais s'il est ouvert le lundi ?", "Great! Do you know if it's open on Mondays?"),
+        ],
+        [
+            gap("Tu ___ où j'ai mis mes clés ?", "Do you know where I've put my keys?", ["sais", "connais", "peux"], "sais",
+                "« Où » comes next, so it's « savoir ». « Connaître » needs a person, a place, or a thing after it, and « tu peux » means "
+                "'you can'."),
+            gap("Nous ___ bien la Bretagne.", "We know Brittany well.", ["connaissons", "savons", "connaissent"], "connaissons",
+                "A place you've been to takes « connaître ». « Savons » would need a fact or a skill, and « connaissent » goes with « ils » "
+                "or « elles »."),
+            gap("Mon fils ne ___ pas nager.", "My son can't swim.", ["sait", "connaît", "sais"], "sait",
+                "Swimming is something you learn, so it's « savoir » + infinitive. « Connaître » is never followed by an infinitive, and « sais » goes "
+                "with « je » or « tu ». « Il ne peut pas nager » would mean that something stops him, such as a cold."),
+            gap("Léa ? Oui, je ___ bien.", "Léa? Yes, I know her well.", ["la connais", "le connais", "la sais"], "la connais",
+                "A person takes « connaître », and « la » stands for Léa. « Je le connais » would be about a man. « Savoir » doesn't go with a "
+                "person: « je le sais » is 'I know that', about a fact."),
+            reply("Tu connais Québec ?", "Do you know Québec City?",
+                  ["Non, mais je sais que c'est beau.", "Non, mais je connais que c'est beau.", "Non, je ne sais pas Québec."],
+                  "Non, mais je sais que c'est beau.", "No, but I know it's beautiful.",
+                  "« Que » introduces a fact, so it's « savoir ». A city takes « connaître »: « je ne connais pas Québec »."),
+            build("Je ne sais pas comment il s'appelle.", "I don't know what his name is.", extra=["connais"],
+                  why="« Comment » comes next, so it's « savoir ». « Connais » would need a noun after it, such as « son nom »."),
+            build("Tu connais un bon dentiste ?", "Do you know a good dentist?", extra=["sais"],
+                  why="A person takes « connaître ». « Sais » would go with a fact: « tu sais où il y a un dentiste ? »."),
+            translate("I don't know how to drive.", "Je ne sais pas conduire.",
+                      why="« Savoir » + infinitive already means 'to know how to', so there's no « comment » here."),
+            translate("I know you're tired.", "Je sais que tu es fatigué.",
+                      accept=["Je sais que tu es fatiguée.", "Je sais que vous êtes fatigué.", "Je sais que vous êtes fatiguée.",
+                              "Je sais que vous êtes fatigués.", "Je sais que vous êtes fatiguées."],
+                      why="A fact takes « savoir », and « que » can't be left out, even though English says 'I know you're tired'."),
+        ],
+        more=[
+            section("Can: savoir or pouvoir?", "Savoir ou pouvoir ?",
+                    "English uses 'can' for both. « Savoir » + infinitive is a skill you've learned. « Pouvoir » + infinitive is about being "
+                    "free, able, or allowed to do something.",
+                    [
+                        ("Elle sait lire et écrire.", "She can read and write."),
+                        ("Je sais nager, mais je ne peux pas aujourd'hui.", "I can swim, but I can't today.",
+                         "Swimming is a skill, but something stops you today.", ["Je sais nager, mais aujourd'hui je ne peux pas."]),
+                        ("Tu peux ouvrir la fenêtre ?", "Can you open the window?"),
+                    ]),
+            section("Savoir que, savoir si", "Savoir que, savoir si",
+                    "After « savoir », the question word is followed by the subject and then the verb, as in 'I know where he is': « je sais où il est ». "
+                    "When the subject is a noun, the verb can also come first: « je sais où est Paul ». « Si » means 'if' or 'whether', and becomes « s' » "
+                    "before « il » and « ils ».",
+                    [
+                        ("Je ne sais pas quand il arrive.", "I don't know when he's arriving."),
+                        ("Vous savez combien ça coûte ?", "Do you know how much it costs?"),
+                        ("On ne sait pas si le train est à l'heure.", "We don't know if the train is on time."),
+                    ]),
+            section("When both are right", "Quand les deux sont possibles",
+                    "With a few nouns you can use either verb: a name, an answer, the truth, an address, a language, or a song or a poem you know by heart.",
+                    [
+                        ("Tu connais la réponse ?", "Do you know the answer?", "« Tu sais la réponse ? » is right too."),
+                        ("Elle connaît cette chanson par cœur.", "She knows this song by heart.", "« Elle sait cette chanson par cœur » is right too."),
+                        ("Qui connaît la vérité ?", "Who knows the truth?"),
+                    ]),
+            section("In the passé composé", "Au passé composé",
+                    "In the passé composé (past, a finished action), « j'ai su » usually means 'I found out', and « j'ai connu » 'I met' or "
+                    "'I got to know'. With « toujours », it's still 'known': « je l'ai toujours su » is 'I've always known'.",
+                    [
+                        ("J'ai connu mon mari à Lyon.", "I met my husband in Lyon."),
+                        ("Je l'ai su par sa sœur.", "I found out from his sister."),
+                        ("Comment est-ce que tu l'as su ?", "How did you find out?"),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a2-adverbs", "Say how: bien, vite, lentement", "Dire comment : bien, vite, lentement",
+        "Say how you do something, and put the adverb in the right place.",
+        "Dire comment on fait quelque chose et bien placer l'adverbe.",
+        "Many adverbs are the feminine of an adjective + -ment, as English adds -ly: lente, « lentement »; facile, « facilement ». The most "
+        "common ones have a form of their own: « bien » (well), « mal » (badly), and « vite » (fast, quickly). In French the adverb usually comes right "
+        "after the verb, and never between the subject and the verb: 'I often read' is « je lis souvent ». The ending of these adverbs never changes: "
+        "« elles parlent lentement ».",
+        "bien mal vite lentement facilement vraiment heureusement doucement",
+        [
+            ("Tu conduis trop vite !", "You're driving too fast!"),
+            ("J'ai mal dormi cette nuit.", "I slept badly last night."),
+            ("Ferme la porte doucement !", "Close the door gently!", ["Ferme doucement la porte !"]),
+            ("J'ai complètement oublié !", "I completely forgot!"),
+            ("On se voit souvent.", "We often see each other."),
+            ("Heureusement, j'ai mon parapluie.", "Luckily, I've got my umbrella."),
+        ],
+        [
+            ("Paul", "Alors, ton examen du permis ?", "So, how was your driving test?"),
+            ("Nina", "Ça s'est mal passé. J'ai roulé trop vite.", "It went badly. I drove too fast."),
+            ("Paul", "Mince ! Tu conduis bien, d'habitude.", "Oh no! You usually drive well."),
+            ("Nina", "Oui, mais j'ai vraiment eu peur.", "Yes, but I was really scared.", ["Oui, mais j'ai eu vraiment peur."]),
+            ("Paul", "La prochaine fois, respire et roule doucement.", "Next time, breathe and drive slowly."),
+            ("Nina", "Heureusement, j'ai encore une chance en mai.", "Luckily, I've got another chance in May."),
+        ],
+        [
+            gap("Elle chante très ___.", "She sings very well.", ["bien", "bonne", "bon"], "bien",
+                "To say how someone does something, you need the adverb « bien ». « Bon » and « bonne » are adjectives and describe a noun: « une "
+                "bonne chanteuse »."),
+            gap("Ce film est ___ drôle.", "This film is really funny.", ["vraiment", "vraiement", "vrai"], "vraiment",
+                "« Vrai » ends in a vowel, so -ment goes straight on the masculine, with no e. « Vrai » alone is an adjective: « c'est vrai ».",
+                accept=["très"]),
+            gap("J'ai ___ mangé !", "I've eaten too much!", ["trop", "très", "trop de"], "trop",
+                "'Too much' with a verb is « trop », and it goes before the participle. « Très » goes with an adjective or an adverb, and « trop de » "
+                "with a noun: « trop de pain »."),
+            gap("___, le musée est fermé aujourd'hui.", "Unfortunately, the museum is closed today.",
+                ["Malheureusement", "Malheureuse", "Heureusement"], "Malheureusement",
+                "'Unfortunately' is « malheureusement », from the feminine « malheureuse », which is an adjective (unhappy). « Heureusement » is the "
+                "opposite, 'luckily'."),
+            reply("Tu fais du sport ?", "Do you do any sport?",
+                  ["Oui, je cours souvent le matin.", "Oui, je souvent cours le matin.", "Oui, je cours le souvent matin."],
+                  "Oui, je cours souvent le matin.", "Yes, I often run in the morning.",
+                  "The adverb comes right after the verb. Unlike 'often' in English, « souvent » can't stand between « je » and the verb, or between « le » "
+                  "and « matin »."),
+            build("Elle a très bien dormi.", "She slept very well.", extra=["bonne"],
+                  why="« Bien » goes before the participle, with « très » in front of it. « Bonne » is an adjective: « une bonne nuit »."),
+            build("On mange souvent au restaurant.", "We often eat out.", extra=["mangeons"],
+                  accept=["On mange au restaurant souvent."],
+                  why="« Souvent » comes after the verb. « On » takes the same form as « il »: « on mange », but « nous mangeons »."),
+            translate("You speak too fast.", "Tu parles trop vite.",
+                      accept=["Vous parlez trop vite.", "Tu parles trop rapidement.", "Vous parlez trop rapidement."],
+                      why="« Vite » is the adverb. « Rapide » is an adjective: « un train rapide »."),
+            translate("I really like this song.", "J'aime beaucoup cette chanson.",
+                      accept=["J'aime vraiment cette chanson.", "J'aime vraiment beaucoup cette chanson.", "Cette chanson me plaît beaucoup.",
+                              "Cette chanson me plaît vraiment."],
+                      why="« Beaucoup » comes right after the verb. « J'aime vraiment » says it too."),
+        ],
+        more=[
+            section("From adjective to adverb", "De l'adjectif à l'adverbe",
+                    "Start from the feminine: douce, « doucement »; heureuse, « heureusement ». When the masculine ends in a vowel, start from the "
+                    "masculine: poli, « poliment ». Adjectives in -ent and -ant change to -emment and -amment, which sound the same: évident, "
+                    "« évidemment »; constant, « constamment ». Learn these by heart: lent, « lentement »; gentil, « gentiment »; énorme, « énormément ».",
+                    [
+                        ("Il répond toujours poliment.", "He always answers politely."),
+                        ("Elle m'a gentiment prêté sa voiture.", "She kindly lent me her car.", ["Elle m'a prêté gentiment sa voiture."]),
+                        ("Je l'ai vu récemment.", "I saw him recently.", "Récent ends in -ent, so the adverb ends in -emment."),
+                        ("Évidemment, tu es invité !", "You're invited, of course!"),
+                    ]),
+            section("Bon or bien, rapide or vite", "Bon ou bien, rapide ou vite",
+                    "« Bon », « mauvais », and « rapide » are adjectives and describe a noun. « Bien », « mal », and « vite » are adverbs and go with a verb. "
+                    "One exception to learn: « sentir bon » (to smell good) and « "
+                    "sentir mauvais » (to smell bad). After « c'est », both are right: « c'est bien » is "
+                    "praise, and « c'est bon » is about taste or means 'that's fine'.",
+                    [
+                        ("C'est un bon joueur, il joue bien.", "He's a good player: he plays well."),
+                        ("Elle est rapide : elle court vite.", "She's quick: she runs fast.",
+                         "In casual speech in Québec, « vite » can be an adjective too: « elle est vite »."),
+                        ("J'ai mal compris la question.", "I misunderstood the question."),
+                        ("Ça sent bon !", "That smells good!"),
+                    ]),
+            section("With the passé composé", "Avec le passé composé",
+                    "In the passé composé (past, a finished action), short, common adverbs usually go before the participle: « bien », « mal », "
+                    "« trop », « assez », « beaucoup », « déjà », « souvent », « vraiment ». Most others go after it: « lentement », « tôt », « tard », « ici ». "
+                    "Several in -ment fit in both places: « il a complètement changé », "
+                    "« il a changé complètement ». « Vite » goes after it for speed (« il a roulé vite ») "
+                    "and before it for 'soon' (« il a vite compris »). An adverb about the whole sentence often comes first.",
+                    [
+                        ("Il a beaucoup plu cette semaine.", "It's rained a lot this week.", ["Il a plu beaucoup cette semaine."]),
+                        ("Elle a conduit lentement à cause de la neige.", "She drove slowly because of the snow."),
+                        ("Je me suis levé tôt ce matin.", "I got up early this morning."),
+                        ("Malheureusement, je n'ai pas bien compris.", "Unfortunately, I didn't quite understand."),
+                    ]),
+            section("Très, beaucoup, trop, assez", "Très, beaucoup, trop, assez",
+                    "« Très » goes before an adjective or an adverb, and « beaucoup » goes with a verb. They never go together: 'very much' is just "
+                    "« beaucoup ». « Trop » (too, too much) and « assez » (enough) go with adjectives, adverbs, and verbs. "
+                    "Before a noun, add « de »: « beaucoup de travail », « trop de pain ». But « avoir faim », « avoir soif », and « avoir peur » take « très »: "
+                    "« j'ai très faim ».",
+                    [
+                        ("J'aime beaucoup ton idée.", "I really like your idea."),
+                        ("Tu travailles trop !", "You work too much!"),
+                        ("Ce sac est assez grand pour nous deux.", "This bag is big enough for both of us."),
+                        ("C'est trop bien !", "It's so good!", "Casual: trop can mean very or so, above all among young people."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a2-verbs-a-de", "Start to, try to: verbs with à or de", "Commencer à, essayer de",
+        "Say what you start, try, or forget to do, and what you ask others to do.",
+        "Dire ce qu'on commence, essaie ou oublie de faire et ce qu'on demande aux autres.",
+        "When one verb follows another, the second is an infinitive, and many verbs need « à » or « de » in between. With « à »: "
+        "commencer, apprendre, réussir, and aider quelqu'un. With « de »: essayer, oublier, décider, finir, and arrêter. With nothing: vouloir, "
+        "pouvoir, devoir, savoir, aimer, and espérer. English 'to' or -ing doesn't tell you which one it is, so learn the verb and its small word "
+        "together: « commencer à », « essayer de ». « De » becomes « d' » before a vowel or a silent h.",
+        "commencer essayer oublier décider réussir arrêter demander promettre",
+        [
+            ("Il commence à pleuvoir.", "It's starting to rain."),
+            ("N'oublie pas d'acheter du pain !", "Don't forget to buy bread!"),
+            ("J'apprends à conduire.", "I'm learning to drive."),
+            ("J'essaie de manger moins de sucre.", "I'm trying to eat less sugar."),
+            ("Elle a arrêté de fumer.", "She's stopped smoking."),
+            ("Je lui ai demandé de m'aider.", "I asked him to help me.", "Lui can be a man or a woman."),
+        ],
+        [
+            ("Emma", "Tu as réussi à réserver l'hôtel ?", "Did you manage to book the hotel?"),
+            ("Lucas", "Non, j'ai oublié d'appeler !", "No, I forgot to call!"),
+            ("Emma", "Lucas ! Tu m'as promis de le faire hier.", "Lucas! You promised me you'd do it yesterday."),
+            ("Lucas", "Je sais. Je vais essayer d'appeler ce soir.", "I know. I'll try to call tonight."),
+            ("Emma", "Et demande-leur de garder nos valises le dernier jour.", "And ask them to look after our suitcases on the last day."),
+            ("Lucas", "D'accord. Arrête de t'inquiéter !", "OK. Stop worrying!"),
+        ],
+        [
+            gap("J'ai décidé ___ changer de travail.", "I've decided to change jobs.", ["de", "à", "pour"], "de",
+                "It's « décider de ». « À » goes with verbs like « commencer », and « pour » would give a reason: 'in order to'."),
+            gap("Mon fils apprend ___ nager.", "My son is learning to swim.", ["à", "de", "pour"], "à",
+                "It's « apprendre à ». « De » goes with verbs like « essayer », and « pour » would mean 'in order to'."),
+            gap("___ te voir bientôt.", "I hope to see you soon.", ["J'espère", "J'espère de", "J'espère à"], "J'espère",
+                "After « espérer », the infinitive comes straight away, with no « à » or « de », as after « vouloir » and « aimer »."),
+            gap("J'ai demandé ___ de m'aider.", "I asked Paul to help me.", ["à Paul", "Paul", "pour Paul"], "à Paul",
+                "The person you ask takes « à », and what you ask them to do takes « de ». « Demander Paul » would be asking to see him or speak to him."),
+            gap("C'est difficile, mais j'essaie ___ faire.", "It's hard, but I'm trying to do it.", ["de le", "du", "pour le"], "de le",
+                "It's « essayer de », and here « le » is a pronoun ('it'), so the two words stay apart. « Du » is only for the article: « le début du film ». « Essayer » isn't followed by « pour »."),
+            reply("Pourquoi tu es en retard ?", "Why are you late?",
+                  ["J'ai oublié de mettre mon réveil.", "J'ai oublié pour mettre mon réveil.", "J'ai oublié mettre mon réveil."],
+                  "J'ai oublié de mettre mon réveil.", "I forgot to set my alarm.", "It's « oublier de ». « De » can't be left out before the infinitive, and « pour » would mean 'in order to'."),
+            build("Elle m'aide à préparer le repas.", "She's helping me cook the meal.", extra=["de"],
+                  why="It's « aider quelqu'un à ». « De » goes with verbs like « oublier » or « finir »."),
+            build("J'ai promis à ma mère de l'appeler.", "I promised my mother I'd call her.", extra=["pour"],
+                  why="« Promettre à quelqu'un de » + infinitive: the person takes « à », and the promise « de ». « Pour » isn't used after « promettre »."),
+            translate("I'm trying to understand.", "J'essaie de comprendre.",
+                      accept=["J'essaye de comprendre.", "Je tente de comprendre.", "Je cherche à comprendre."],
+                      why="It's « essayer de ». In the présent (present tense), both « j'essaie » and « j'essaye » are right."),
+        ],
+        more=[
+            section("Verbs with à", "Avec à",
+                    "Among the most useful are commencer à, continuer à, apprendre à, réussir à (to manage to), penser à (to remember to), hésiter à, "
+                    "aider quelqu'un à, and inviter quelqu'un à.",
+                    [
+                        ("Pense à prendre tes clés.", "Remember to take your keys."),
+                        ("On a réussi à trouver un hôtel.", "We managed to find a hotel."),
+                        ("Je continue à chercher un appartement.", "I'm still looking for a flat.", "« Continuer de » is just as right."),
+                    ]),
+            section("Verbs with de", "Avec de",
+                    "Many more take « de »: essayer de, oublier de, décider de, choisir de, finir de, arrêter de, refuser de, éviter de, and rêver de. So "
+                    "do many expressions with « avoir »: avoir envie de, avoir besoin de, and avoir peur de. But « avoir du mal » (to find it hard) takes « à »: "
+                    "« j'ai du mal à dormir ».",
+                    [
+                        ("Vous avez fini de manger ?", "Have you finished eating?"),
+                        ("Ils ont décidé de se marier.", "They've decided to get married."),
+                        ("J'ai envie de rester à la maison.", "I feel like staying at home.",
+                         "In Québec you'll also hear « j'ai le goût de rester à la maison »."),
+                    ]),
+            section("Verbs with nothing in between", "Sans préposition",
+                    "The infinitive comes straight after vouloir, pouvoir, devoir, savoir, aimer, adorer, préférer, détester, espérer, and aller. « Venir » "
+                    "changes its meaning: « viens voir » is 'come and see', while « je viens de le voir » is 'I've just seen it'.",
+                    [
+                        ("Je préfère marcher.", "I'd rather walk."),
+                        ("On espère revenir l'année prochaine.", "We hope to come back next year."),
+                        ("Viens voir !", "Come and see!"),
+                    ]),
+            section("Ask someone to do something", "Demander à quelqu'un de",
+                    "The person takes « à », and the action « de »: « demander à Paul de venir ». Dire, permettre, proposer, conseiller, and promettre work the same "
+                    "way. A pronoun for the person is « me », « te », « lui », « nous », « vous », or « leur ».",
+                    [
+                        ("Dis à ton frère de m'appeler.", "Tell your brother to call me."),
+                        ("Je leur ai proposé de venir avec nous.", "I suggested they come with us."),
+                        ("Le médecin m'a conseillé de me reposer.", "The doctor advised me to rest."),
+                    ]),
+            section("Not to do it", "Ne pas le faire",
+                    "Before an infinitive, « ne pas » stays together. A pronoun goes just before the infinitive, and « à » and « de » never join with the "
+                    "pronouns « le » and « les »: « j'ai oublié de le dire ».",
+                    [
+                        ("Essaie de ne pas oublier.", "Try not to forget."),
+                        ("Je lui ai dit de ne pas attendre.", "I told her not to wait.", "Lui can be a man or a woman."),
+                        ("On a oublié de les inviter.", "We forgot to invite them."),
+                    ]),
+        ],
+    ),
 ]
 
 B1 = [
@@ -1533,6 +2268,203 @@ B1 = [
                         ("Ah, si j'avais su !", "Oh, if only I'd known!"),
                         ("Il m'a dit qu'il avait trouvé un appartement.", "He told me he had found a flat."),
                         ("Elle pensait qu'on était déjà partis.", "She thought we had already left."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b1-indefinites", "Some, several, each, none", "Quelques, plusieurs, chaque, aucun",
+        "Talk about a few, several, each one, or none at all.",
+        "Parler de plusieurs personnes ou choses, de chacune ou d'aucune.",
+        "« Quelques » (a few, some), « plusieurs » (several), and « certains » or "
+        "« certaines » (some, but not others) go straight before a plural noun: « quelques amis », "
+        "« plusieurs fois ». « Chaque » (each, every) goes before a singular noun, while « chacun » or « chacune » (each one) stands alone: « chaque "
+        "élève a un livre », « chacun a un livre ». « Aucun » or « aucune » (no, not one) is nearly always singular as well. With a verb, it needs « ne » "
+        "but not « pas »: « je n'ai aucun doute ». Without one, it stands alone or after « sans »: « aucun problème », « sans aucun doute ».",
+        "idée doute raison élève erreur #quelque-chose-de #ne-aucun #ne-ni-ni",
+        [
+            ("Il reste quelques places.", "There are a few seats left."),
+            ("J'ai vu ce film plusieurs fois.", "I've seen this film several times.", ["J'ai vu plusieurs fois ce film."]),
+            ("Chacun paie sa part.", "Everyone pays their own share."),
+            ("Je n'en ai aucune idée.", "I have no idea."),
+            ("J'ai quelque chose d'important à te dire.", "I've got something important to tell you.",
+             ["J'ai à te dire quelque chose d'important."]),
+            ("Je n'aime ni le thé ni le café.", "I don't like tea or coffee.", ["Je n'aime ni le café ni le thé."]),
+        ],
+        [
+            ("Sarah", "On fait un cadeau à Nadia ? Elle part vendredi.", "Shall we get Nadia a present? She's leaving on Friday."),
+            ("Karim", "Bonne idée. Chacun met dix euros ?", "Good idea. Shall we put in ten euros each?"),
+            ("Sarah", "D'accord. J'ai écrit à plusieurs collègues, mais certains n'ont pas répondu.",
+             "OK. I've written to several colleagues, but some haven't answered."),
+            ("Karim", "Elle aime le chocolat ?", "Does she like chocolate?"),
+            ("Sarah", "Ni le chocolat ni les fleurs ! Il faut quelque chose d'original.",
+             "Neither chocolate nor flowers! We need something original."),
+            ("Karim", "Aucun problème, j'ai quelques idées.", "No problem, I've got a few ideas."),
+        ],
+        [
+            gap("___ élève a son ordinateur.", "Each pupil has their own computer.", ["Chaque", "Chacun", "Quelques"], "Chaque",
+                "Before a singular noun, it's « chaque ». « Chacun » stands alone, without a noun, and « quelques » needs a plural: « quelques élèves »."),
+            gap("Il y a trois chambres, et ___ a sa salle de bain.", "There are three bedrooms, and each one has its own bathroom.",
+                ["chacune", "chaque", "certaines"], "chacune",
+                "No noun follows, so it's the pronoun, in the feminine for « chambre ». « Chaque » needs a noun after it, and « certaines » would "
+                "need a plural verb."),
+            gap("Je n'ai ___ nouvelle de lui depuis lundi.", "I haven't had any news of him since Monday.", ["aucune", "aucun", "plusieurs"],
+                "aucune",
+                "« Nouvelle » is feminine, so it's « aucune », with « ne » and no « pas ». « Plusieurs » means 'several' and needs a plural."),
+            gap("On cherche quelqu'un ___ sérieux.", "We're looking for someone reliable.", ["de", "qui", "très"], "de",
+                "An adjective after « quelqu'un » needs « de ». « Qui » would need a verb (« quelqu'un qui est sérieux »), and « très » can only "
+                "come after « de »: « quelqu'un de très sérieux »."),
+            gap("J'ai pris beaucoup de photos, mais ___ sont ratées.", "I took a lot of photos, but a few of them didn't come out.",
+                ["quelques-unes", "quelques", "quelques-uns"], "quelques-unes",
+                "No noun follows, so « quelques » becomes « quelques-unes », in the feminine for « photos »."),
+            reply("Vous avez des questions ?", "Do you have any questions?", ["Non, aucune.", "Non, aucun.", "Non, pas aucune."], "Non, aucune.",
+                  "No, none.",
+                  "« Aucune » stands for « aucune question », which is feminine and singular. It means 'not one' by itself, so « pas » would be one "
+                  "negative too many."),
+            build("J'ai lu quelque chose d'intéressant.", "I read something interesting.", extra=["intéressante"],
+                  why="After « quelque chose », an adjective takes « de » and stays masculine, even though « une chose » is feminine."),
+            build("Aucun magasin n'est ouvert le dimanche.", "No shops are open on Sundays.", extra=["pas"],
+                  why="« Aucun » goes with « ne » alone, because it already means 'not one'. The noun and the verb are singular."),
+            translate("She speaks neither English nor French.", "Elle ne parle ni anglais ni français.",
+                      accept=["Elle ne parle ni français ni anglais.", "Elle ne parle ni l'anglais ni le français.",
+                              "Elle ne parle ni le français ni l'anglais.", "Elle ne parle pas anglais ni français.",
+                              "Elle ne parle pas français ni anglais.", "Elle ne parle pas l'anglais ni le français.",
+                              "Elle ne parle pas le français ni l'anglais."],
+                      why="« Ni » goes before each word, with « ne » in front of the verb and no « pas ». « Elle ne parle pas anglais ni français » is "
+                          "right too, with a single « ni »."),
+        ],
+        more=[
+            section("Quelques, plusieurs, certains", "Quelques, plusieurs, certains",
+                    "« Quelques » is a small number, « plusieurs » is more than one or two, and « certains » picks out part of a group. In Québec, « plusieurs » "
+                    "can also mean a large number. « Plusieurs » and « certains » can stand alone; « quelques » then becomes « quelques-uns » or « "
+                    "quelques-unes ». After the verb, "
+                    "they need « en » before it: « j'en ai plusieurs ».",
+                    [
+                        ("Plusieurs personnes m'ont posé la question.", "Several people have asked me that."),
+                        ("Certains pensent que c'est trop cher.", "Some people think it's too expensive."),
+                        ("Quelques-unes de ces photos sont magnifiques.", "A few of these photos are beautiful."),
+                    ]),
+            section("Chaque, chacun, tous les", "Chaque, chacun, tous les",
+                    "« Chaque » is always singular, so 'every two days' is « tous les deux jours ». « Chacun de » is 'each of', and « chacun » after a price or "
+                    "a number is 'each'.",
+                    [
+                        ("Chaque année, on va à la mer.", "Every year we go to the seaside."),
+                        ("Je prends ce médicament tous les deux jours.", "I take this medicine every other day."),
+                        ("Chacun de nous a une clé.", "Each of us has a key."),
+                        ("Ces livres coûtent cinq euros chacun.", "These books cost five euros each.",
+                         "In speech you'll also hear « cinq euros chaque », but write « chacun »."),
+                    ]),
+            section("Something good, nobody else", "Quelque chose de bon, personne d'autre",
+                    "After « quelque chose », « quelqu'un », « rien », and « personne », an adjective takes « de » and stays in the masculine singular. "
+                    "« Autre » (else) works the same way: « quelqu'un d'autre ».",
+                    [
+                        ("Sa mère est quelqu'un de très gentil.", "His mother is a very kind person.", "Gentil stays masculine, even for a woman."),
+                        ("Il n'y a rien d'intéressant à la télé.", "There's nothing interesting on TV.",
+                         ["Il n'y a rien à la télé d'intéressant."]),
+                        ("Personne d'autre n'est venu.", "Nobody else came."),
+                    ]),
+            section("Ni… ni", "Ni… ni",
+                    "« Ni… ni » (neither… nor) goes with « ne » and takes the place of « pas ». « Un », « une », « du », « de la », and « des » usually disappear: « je n'ai "
+                    "ni frère ni sœur ». After « être », they stay: « ce n'est ni un hôtel ni un restaurant ». « Le », « la », and « les » always stay. "
+                    "After two subjects with « ni », the verb is usually plural.",
+                    [
+                        ("Je n'ai ni voiture ni vélo.", "I have neither a car nor a bike.", ["Je n'ai ni vélo ni voiture."]),
+                        ("Ce n'est ni bon ni mauvais.", "It's neither good nor bad.", ["Ce n'est ni mauvais ni bon."]),
+                        ("Ni Paul ni Léa ne sont venus.", "Neither Paul nor Léa came.", ["Ni Léa ni Paul ne sont venus."]),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b1-lequel-celui", "Which one? This one", "Lequel ? Celui-ci",
+        "Ask which one, and answer without repeating the noun.",
+        "Demander lequel et répondre sans répéter le nom.",
+        "« Lequel » (which one) takes the place of « quel » + noun and agrees with that noun: « lequel », « laquelle », « lesquels », « lesquelles ». "
+        "« Celui » (the one) agrees as well: « celui », « celle », « ceux », « celles ». It can't stand alone. Add « -ci » or « -là » (this one, that one), "
+        "« de » (« celui de Paul », Paul's), or « qui », « que », or « où » (« celui que je veux », the one I want).",
+        "choisir préférer modèle taille couleur différence",
+        [
+            ("Lequel tu préfères ?", "Which one do you prefer?", "« Lequel est-ce que tu préfères ? » is more careful."),
+            ("Celui-là est trop cher.", "That one's too expensive."),
+            ("Lequel des deux est le moins cher ?", "Which of the two is cheaper?"),
+            ("C'est celui de mon frère.", "It's my brother's."),
+            ("Prends celle qui te plaît.", "Take the one you like."),
+            ("Ceux qui veulent peuvent rester.", "Anyone who wants to can stay."),
+        ],
+        [
+            ("Vendeuse", "Bonjour ! Vous cherchez un vélo ?", "Hello! Are you looking for a bike?"),
+            ("Client", "Oui. Quelle est la différence entre ces deux-là ?", "Yes. What's the difference between these two?"),
+            ("Vendeuse", "Celui-ci est plus léger, et celui-là est plus solide.", "This one's lighter, and that one's sturdier."),
+            ("Client", "Lequel est le plus confortable ?", "Which one is more comfortable?"),
+            ("Vendeuse", "Le bleu, sans hésiter.", "The blue one, without a doubt."),
+            ("Client", "Alors, je prends celui-là.", "Then I'll take that one."),
+        ],
+        [
+            gap("Il y a deux sorties. ___ est la plus proche ?", "There are two exits. Which one is nearer?",
+                ["Laquelle", "Lequel", "Lesquelles"], "Laquelle",
+                "« Sortie » is feminine, and you're asking about one of them: « laquelle ». « Lequel » is masculine, and « lesquelles » is plural.",
+                accept=["Quelle"]),
+            gap("___ robe tu vas mettre ?", "Which dress are you going to wear?", ["Quelle", "Laquelle", "Quel"], "Quelle",
+                "With a noun right after it, 'which' is « quel », here in the feminine for « robe ». « Laquelle » replaces the noun: « laquelle tu vas "
+                "mettre ? »."),
+            gap("Mes chaussures sont vieilles, mais ___ de Zoé sont neuves.", "My shoes are old, but Zoé's are new.", ["celles", "ceux", "celles-là"], "celles",
+                "« Chaussures » is feminine plural, so it's « celles de Zoé ». « Ceux » is masculine, and « -là » isn't added before « de »."),
+            gap("Je voudrais ce gâteau, ___ est au fond.", "I'd like that cake, the one at the back.", ["celui qui", "celui que", "celui"], "celui qui",
+                "A verb (est) comes next, so « celui qui ». « Que » would need a subject after it, and « celui » can't stand alone."),
+            gap("Je n'aime pas le pull noir, je préfère ___.", "I don't like the black jumper. I prefer the blue one.", ["le bleu", "celui bleu", "ce bleu"],
+                "le bleu",
+                "With a colour or a size, 'the … one' is just the article and the adjective: « le bleu », « la petite ». « Celui » never comes "
+                "straight before an adjective like these, and « ce bleu » would be 'this blue', the colour itself."),
+            reply("C'est lequel, ton sac ?", "Which one is your bag?",
+                  ["C'est celui qui est sur la chaise.", "C'est celle qui est sur la chaise.", "C'est ce qui est sur la chaise."],
+                  "C'est celui qui est sur la chaise.", "It's the one on the chair.",
+                  "« Sac » is masculine, so « celui ». « Celle » is feminine, and « ce qui » means 'what', for something you haven't named."),
+            build("Laquelle de ces photos est la plus récente ?", "Which of these photos is the most recent?", extra=["quelle"],
+                  why="Before « de », you need the pronoun « laquelle ». « Quelle » goes straight before a noun: « quelle photo »."),
+            build("Ceux qui ont fini peuvent partir.", "Those who have finished can leave.", extra=["que"],
+                  why="« Ceux qui » + a verb is 'those who'. « Ceux que » would need a subject: « ceux que je connais »."),
+            translate("Which one do you prefer?", "Lequel tu préfères ?",
+                      accept=["Laquelle tu préfères ?", "Tu préfères lequel ?", "Tu préfères laquelle ?", "Lequel est-ce que tu préfères ?",
+                              "Laquelle est-ce que tu préfères ?", "Lequel préfères-tu ?", "Laquelle préfères-tu ?", "Vous préférez lequel ?",
+                              "Vous préférez laquelle ?", "Lequel vous préférez ?", "Laquelle vous préférez ?",
+                              "Lequel est-ce que vous préférez ?", "Laquelle est-ce que vous préférez ?", "Lequel préférez-vous ?",
+                              "Laquelle préférez-vous ?"],
+                      why="'Which one' is « lequel », or « laquelle » for something feminine. « Quel » would need the noun after it."),
+        ],
+        more=[
+            section("Quel or lequel?", "Quel ou lequel ?",
+                    "« Quel » comes before a noun, or before « être » when the noun "
+                    "comes next: « quel bus ? », « quelle est la différence ? ». « Lequel » replaces a "
+                    "noun you've already named, also before « être »: « lequel est le moins cher ? ». It can be followed by « de » and the group you choose from.",
+                    [
+                        ("Quel bus va à la gare ?", "Which bus goes to the station?"),
+                        ("Lequel de ces bus va à la gare ?", "Which of these buses goes to the station?"),
+                        ("J'ai deux parapluies, tu veux lequel ?", "I've got two umbrellas. Which one do you want?"),
+                    ]),
+            section("This one, that one", "Celui-ci, celui-là",
+                    "In writing, « -ci » is the nearer of two things and « -là » the one further away. In speech, « -là » is common for both, so people "
+                    "point or say more. « Ça » "
+                    "points at something you don't name, while « celui-là » stands for a noun: 'that jumper' becomes « celui-là ». With a colour or a size, French "
+                    "needs only the article: « le bleu » (the blue one), « la petite » (the small one).",
+                    [
+                        ("Celle-ci est à moi, celle-là est à toi.", "This one's mine, and that one's yours."),
+                        ("Pas celui-ci, l'autre !", "Not this one, the other one!"),
+                        ("Je vais prendre ceux-là, s'il vous plaît.", "I'll take those, please."),
+                    ]),
+            section("Paul's: celui de", "Celui de",
+                    "French has no 's. When the thing is already named, say « celui de » + its owner, its place, or its time.",
+                    [
+                        ("Mon téléphone ne marche plus, je prends celui de Léa.", "My phone's stopped working, so I'm using Léa's."),
+                        ("Les pommes du marché sont meilleures que celles du supermarché.", "The apples from the market are better than the ones from the supermarket."),
+                        ("On prend le train de midi ou celui de treize heures ?", "Shall we take the twelve o'clock train or the one o'clock?"),
+                    ]),
+            section("The one who, the one I want", "Celui qui, celui que",
+                    "Use « celui qui » before a verb, « celui que » before a subject, "
+                    "and « celui où » for a place or a time. « Que » becomes « qu' » before a vowel "
+                    "(« celui qu'il veut »), but « qui » never changes. English can say 'the one I want', but "
+                    "French never leaves out « que ». With no noun before them, « celui qui » and « ceux qui » mean the person or the people who.",
+                    [
+                        ("Ce n'est pas celui que j'ai commandé.", "That's not the one I ordered."),
+                        ("Quel café ? Celui où on s'est rencontrés ?", "Which café? The one where we met?"),
+                        ("Ceux qui arrivent tôt ont les meilleures places.", "Those who arrive early get the best seats."),
                     ]),
         ],
     ),

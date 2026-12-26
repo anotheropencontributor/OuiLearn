@@ -114,7 +114,7 @@ class GrammarPointsTest {
             "some" to "articles",
             "il est" to "cest-il-est",
             "pourquoi" to "interrogation",
-            "celui-ci" to "pronoms-possessifs",
+            "celui-ci" to "pronoms-demonstratifs",
         )
         first.forEach { (query, id) -> assertEquals(id, found(query).firstOrNull(), "for $query: ${found(query)}") }
         assertEquals(listOf("cod", "coi", "ordre-pronoms"), found("object pronouns"))

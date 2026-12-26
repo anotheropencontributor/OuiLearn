@@ -8,7 +8,7 @@
 # Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
 # the GPL allows.
 
-"""Build app/src/main/assets/deck/topics.json from tools/topics/data.py.
+"""Build app/src/main/assets/deck/topics.json from tools/topics/data.py and words.tsv.
 
 Topic words that already exist in the core or frequency decks are referenced by
 id, so a word is never learned twice. Everything else becomes a card in the
@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
+WORDS = ROOT / "tools/topics/words.tsv"
 sys.path.insert(0, str(Path(__file__).resolve().parent / "topics"))
 from apply_unlisted import read_list  # noqa: E402
 from data import TOPICS  # noqa: E402
@@ -70,6 +71,20 @@ def same_expression(term):
     return keys
 
 
+def read_words(problems):
+    """The rows of words.tsv: the ids each topic has besides those in data.py."""
+    more = {topic["id"]: [] for topic in TOPICS}
+    for line in WORDS.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        topic, entry_id = line.split("\t")[:2]
+        if topic in more:
+            more[topic].append(entry_id)
+        else:
+            problems.append(f"words.tsv: no topic {topic}")
+    return more
+
+
 def main(version):
     existing, by_id, expressions = {}, {}, {}
     for entry in load("core.json") + load("frequency.json"):
@@ -85,6 +100,7 @@ def main(version):
     seen, unlisted = set(), read_list()
     # A topic can also list a card that another topic defines, by its tp- id.
     topic_entries = {entry["id"] for topic in TOPICS for entry in topic["entries"]}
+    more = read_words(problems)
     for topic in TOPICS:
         ids = []
         for word in topic["words"].split():
@@ -122,6 +138,10 @@ def main(version):
             seen.add(entry["id"])
             entries.append(entry)
             ids.append(entry["id"])
+        for word_id in more[topic["id"]]:
+            if word_id not in by_id and word_id not in topic_entries:
+                problems.append(f"{topic['id']}: no entry with id {word_id}")
+            ids.append(word_id)
         for word_id in ids:
             if word_id in unlisted:
                 problems.append(f"{topic['id']}: {word_id} is unlisted (tools/unlisted.tsv), so it can't be in a topic")

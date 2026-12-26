@@ -48,9 +48,9 @@ TOPICS = [
     {
         "id": "people",
         "title": "Introducing yourself and others",
-        "summary": "Names, age, family, looks and personality.",
+        "summary": "Names, age, nationality, family, looks, and personality.",
         "title_fr": "Se présenter et présenter quelqu’un",
-        "summary_fr": "Nom, âge, famille, physique et caractère.",
+        "summary_fr": "Nom, âge, nationalité, famille, physique et caractère.",
         "words": """nom prénom âge:nom adresse anniversaire naissance célibataire:adjectif marié:adjectif veuf naître
             homme femme garçon fille bébé enfant adolescent ado adulte personne:nom gens voisin
             grand:adjectif petit:adjectif mince gros:adjectif maigre beau:adjectif joli laid jeune:adjectif vieux:adjectif âgé blond:adjectif brun roux:adjectif chauve:adjectif barbe moustache cheveu œil
@@ -662,9 +662,9 @@ TOPICS = [
     {
         "id": "law",
         "title": "Law and paperwork",
-        "summary": "Paperwork, rights, the courts and official procedures.",
+        "summary": "Paperwork, rights, crime, the courts, and official procedures.",
         "title_fr": "Droit et démarches",
-        "summary_fr": "Paperasse, droits, tribunaux et démarches officielles.",
+        "summary_fr": "Paperasse, droits, criminalité, tribunaux et démarches officielles.",
         "words": """loi droit:nom avocat juge tribunal procès plainte témoin coupable:adjectif innocent:adjectif amende contravention
             formulaire démarche mairie permis signer
             justice police policier gendarme crime délit vol voleur victime accusé prison peine condamner arrêter enquête preuve contrat

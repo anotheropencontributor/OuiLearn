@@ -22,6 +22,7 @@ import app.ouilearn.core.lessons.LessonRecord
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.phrases.PhraseKind
@@ -231,6 +232,21 @@ class LessonsTest {
         }
     }
 
+    /** Every accepted answer is shown as « Also correct », so one that differs only in what never counts is left out. */
+    @Test
+    fun noAcceptedAnswerRepeatsAnother() {
+        fun check(where: String, answer: String, accept: List<String>) = accept.forEachIndexed { i, other ->
+            val before = Drill(prompt = "", answer = answer, accept = accept.take(i))
+            assertNotEquals(DrillResult.Correct, Mistakes.check(before, other, strictAccents = true), "$where: $other")
+        }
+        for (lesson in data.lessons) for (e in lesson.exercises.filter { it.type == ExerciseType.Gap || it.type == ExerciseType.Translate }) {
+            check(lesson.id, e.answer, e.accept)
+        }
+        for (mistake in Mistakes.parse(File(deckDir, "mistakes.json").readText()).mistakes) for (drill in mistake.drills) {
+            check(mistake.id, drill.answer, drill.accept)
+        }
+    }
+
     @Test
     fun typedAnswersFollowStrictAccents() {
         val e = Exercise(ExerciseType.Translate, en = "How old are you?", answer = "Quel âge avez-vous ?")
@@ -278,6 +294,28 @@ class LessonsTest {
             assertEquals(ExerciseType.Build, it.type)
         }
         assertEquals(lesson.exercises, Lessons.round(lesson, more = false, random = Random(1)))
+    }
+
+    /** « J'ai vécu pendant deux ans à Québec » is as right as the order the lesson shows. */
+    @Test
+    fun anExampleRebuiltFromTilesTakesItsOtherRightOrders() {
+        val lines = data.lessons.flatMap { l -> l.examples.filter { it.accept.isNotEmpty() }.map { l to it } }
+        assertTrue(lines.size > 100)
+        for ((lesson, line) in lines) for (other in line.accept) {
+            val tiles = Lessons.tiles(line.fr)
+            assertEquals(tiles.sorted(), Lessons.tiles(other).sorted(), "${lesson.id}: $other")
+            assertNotEquals(tiles, Lessons.tiles(other), "${lesson.id}: $other")
+            // The first word keeps its capital, so an order that starts with another one can't be made from the tiles.
+            assertEquals(tiles.first(), Lessons.tiles(other).first(), "${lesson.id}: $other")
+        }
+
+        val (lesson, line) = lines.first { (lesson, line) -> lesson.dialogue.any { it.fr == line.fr } }
+        val asked = (0 until 50).firstNotNullOf { seed ->
+            Lessons.round(lesson, more = true, random = Random(seed)).firstOrNull { it.answer == line.fr }
+        }
+        assertEquals(line.accept, asked.accept)
+        assertTrue(Lessons.checkTiles(asked, Lessons.tiles(line.accept.first())))
+        assertFalse(Lessons.checkTiles(asked, Lessons.tiles(line.fr).reversed()))
     }
 
     @Test

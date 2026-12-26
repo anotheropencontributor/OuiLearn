@@ -712,7 +712,9 @@ class BundledDeckTest {
                 .flatMap { listOf(it.answer) + it.accept }
             // And the sentence with the other "you" or the other gender, where the English doesn't say.
             val other = otherForms[e.id].orEmpty()
-            assertEquals((accepted + other).filter { it != e.term }.toSet(), e.synonyms.map { it.term }.toSet(), "${e.id}: synonyms out of date")
+            // And the other right orders of its own words.
+            val orders = lesson.phrases.first { it.fr == e.term }.accept
+            assertEquals((accepted + other + orders).filter { it != e.term }.toSet(), e.synonyms.map { it.term }.toSet(), "${e.id}: synonyms out of date")
         }
         assertTrue(all.filter { it.type == EntryType.Sentence }.all { it in cards }, "Sentences belong in sentences.json")
     }

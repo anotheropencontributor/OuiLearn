@@ -63,11 +63,17 @@ data class Lesson(
 
     /** Every French example in the lesson, in the order it is shown. */
     val examples: List<LessonLine>
-        get() = phrases + sections.flatMap { it.examples } + dialogue.map { LessonLine(it.fr, it.en) }
+        get() = phrases + sections.flatMap { it.examples } + dialogue.map { LessonLine(it.fr, it.en, accept = it.accept) }
 }
 
 @Serializable
-data class LessonLine(val fr: String, val en: String, val note: String? = null)
+data class LessonLine(
+    val fr: String,
+    val en: String,
+    val note: String? = null,
+    /** Other right orders of the same words, for when the line is rebuilt from tiles. */
+    val accept: List<String> = emptyList(),
+)
 
 @Serializable
 data class LessonSection(
@@ -80,7 +86,7 @@ data class LessonSection(
 }
 
 @Serializable
-data class DialogueLine(val speaker: String, val fr: String, val en: String)
+data class DialogueLine(val speaker: String, val fr: String, val en: String, val accept: List<String> = emptyList())
 
 @Serializable
 enum class ExerciseType {
@@ -267,9 +273,9 @@ object Lessons {
             .distinctBy { it.fr }
             .shuffled(random)
             .take(EXTRA_PRACTICE)
-            // Rebuilt from tiles, not typed: an example has no list of other right answers, so a typed
-            // translation would mark correct French wrong.
-            .map { line -> Exercise(ExerciseType.Build, en = line.en, answer = line.fr) }
+            // Rebuilt from tiles, not typed: an example lists only other orders of its own words, so a
+            // typed translation would mark correct French wrong.
+            .map { line -> Exercise(ExerciseType.Build, en = line.en, answer = line.fr, accept = line.accept) }
         return (lesson.exercises.shuffled(random).take(4) + made).shuffled(random)
     }
 

@@ -292,7 +292,7 @@ TOPICS = [
               synonyms=[A("prendre un congé")]),
             E("etre-debordee", "être débordé(e)", "B1", ["to be swamped", "to be snowed under"],
               [X("Désolé, je suis débordé cette semaine.", "Sorry, I'm swamped this week.")],
-              synonyms=[A("avoir du pain sur la planche", note="To have a lot of work ahead."), A("être dans le jus", "familier"),
+              synonyms=[A("avoir du pain sur la planche", note="To have a lot of work ahead."), A("être dans le jus", "familier", "qc"),
                         A("être dans le rush", "familier", "qc")]),
             E("faire-le-point", "faire le point", "B1", ["to take stock", "to go over where things stand"],
               [X("On se voit demain pour faire le point sur le projet.", "Let's meet tomorrow to go over where the project stands.")]),
@@ -305,7 +305,8 @@ TOPICS = [
               register="soutenu", notes="Standard opening for a polite follow-up email.", uses=["promise"]),
             E("cordialement", "cordialement", "A2", ["kind regards", "best regards"],
               [X("Dans l'attente de votre réponse, cordialement, Julie Martin.", "Looking forward to your reply. Kind regards, Julie Martin.")],
-              notes="The everyday sign-off for work emails. « Bien à vous » is a little warmer; « Veuillez agréer… » is for formal letters."),
+              notes="The everyday sign-off for work emails in France. In Québec it can sound more personal, and « Salutations » is more neutral. "
+                    "« Bien à vous » is a little warmer; « Veuillez agréer… » is for formal letters."),
             E("poser-sa-candidature", "poser sa candidature", "B1", ["to apply (for a job)", "to put oneself forward"],
               [X("J'ai posé ma candidature pour le poste de comptable.", "I applied for the accountant job.")],
               notes="Postuler à un poste means the same. Not « appliquer », which is to apply a rule, a method or a cream."),
@@ -660,8 +661,8 @@ TOPICS = [
             W("trente-sous", "trente-sous", "B1", ["quarter (25-cent coin)"], "m", "nom",
               [X("As-tu un trente-sous pour le parcomètre ?", "Have you got a quarter for the parking meter?", "qc")], region="qc",
               synonyms=[A("pièce de vingt-cinq cents", gender="f")],
-              notes="Also written « trente sous ». It doesn't change in the plural: deux trente-sous. The name dates from when 25 English "
-                    "cents were worth 30 French sous."),
+              notes="Also written « trente sous ». It doesn't change in the plural: deux trente-sous. The name dates from when a piastre "
+                    "was worth 120 sous, so a quarter of it was worth thirty."),
         ],
     },
     {
@@ -837,7 +838,7 @@ TOPICS = [
         "title_fr": "Politique et institutions",
         "summary_fr": "Élections, parlements et gouvernements en France, au Québec et au Canada, et le vocabulaire du débat politique.",
         "words": """gouvernement élection vote voter député ministre président parti citoyen manifestation réforme
-            débat pouvoir sondage mesure parlement élu amendement opposition majorité ministère fonctionnaire
+            débat pouvoir:nom sondage mesure parlement élu amendement opposition majorité ministère fonctionnaire
             mandat électeur candidat constitution fédéral municipal #cela-dit""",
         "entries": [
             W("inegalite", "inégalité", "B2", ["inequality"], "f", "nom",
@@ -1406,7 +1407,7 @@ TOPICS = [
             W("chef-d-oeuvre", "chef-d'œuvre", "B1", ["masterpiece"], "m", "nom",
               [X("Pour beaucoup, ce film est un chef-d'œuvre.", "For many people, this film is a masterpiece.")],
               notes="Plural: des chefs-d'œuvre (the s goes on chef, and isn't heard)."),
-            W("patrimoine", "patrimoine", "B2", ["heritage"], "m", "nom",
+            W("patrimoine", "patrimoine", "B2", ["heritage", "assets, estate (of a person or a family)"], "m", "nom",
               [X("Les Journées du patrimoine ouvrent des lieux habituellement fermés au public.", "Heritage Days open places that are usually closed to the public.")]),
             W("sculpteur", "sculpteur", "B2", ["sculptor"], "m", "nom",
               [X("Camille Claudel était une sculptrice de génie.", "Camille Claudel was a brilliant sculptor.")],

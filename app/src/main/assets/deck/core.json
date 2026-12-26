@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 43,
+ "version": 44,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -502,8 +502,7 @@
      "register": "familier"
     },
     {
-     "term": "quand même",
-     "register": "familier"
+     "term": "quand même"
     }
    ],
    "uses": [
@@ -1236,22 +1235,6 @@
      "en": "This project is not only useful but also profitable."
     }
    ],
-   "synonyms": [
-    {
-     "term": "en plus de + nom / infinitif"
-    },
-    {
-     "term": "sans compter que"
-    },
-    {
-     "term": "et en plus",
-     "register": "familier"
-    },
-    {
-     "term": "de surcroît",
-     "register": "soutenu"
-    }
-   ],
    "notes": "« Mais en plus » is the most natural in speech; « mais encore » is more formal.",
    "uses": [
     "add"
@@ -1389,8 +1372,7 @@
      "term": "pourtant"
     },
     {
-     "term": "quand même",
-     "register": "familier"
+     "term": "quand même"
     }
    ],
    "uses": [
@@ -1761,8 +1743,7 @@
      "register": "soutenu"
     },
     {
-     "term": "quand même",
-     "register": "familier"
+     "term": "quand même"
     }
    ],
    "uses": [
@@ -2613,7 +2594,7 @@
     {
      "term": "être dans le jus",
      "register": "familier",
-     "note": "Heard in both France and Québec."
+     "note": "Everyday in Québec, less common in France."
     }
    ],
    "tags": [
@@ -10410,12 +10391,12 @@
     {
      "term": "tu viens ce soir ?",
      "register": "familier",
-     "note": "Just raise your voice at the end."
+     "note": "Just let your voice rise at the end."
     },
     {
      "term": "viens-tu ce soir ?",
      "register": "soutenu",
-     "note": "Inversion."
+     "note": "Inversion. Formal in France, everyday speech in Québec with tu and vous."
     },
     {
      "term": "tu viens-tu ce soir ?",
@@ -10424,7 +10405,7 @@
      "note": "Spoken Québec French adds -tu."
     }
    ],
-   "notes": "Three ways to ask the same question, from casual intonation to formal inversion. A question word goes first: où est-ce que tu vas ?",
+   "notes": "The same question can be asked by letting your voice rise at the end, with est-ce que, or by inversion, which is the most formal in France. A question word goes first: où est-ce que tu vas ?",
    "uses": [
     "help"
    ],
@@ -16175,7 +16156,7 @@
      "en": "For one thing, the rent is high; for another, the area is noisy."
     }
    ],
-   "notes": "Sets out two points or reasons one after the other, usually pointing the same way, unlike English « on the other hand », which often contrasts. For a contrast, use d'un côté… de l'autre.",
+   "notes": "Sets out two points or reasons one after the other. They often point the same way, but they can also be set against each other. For a clear contrast, d'un côté… de l'autre is a safe choice.",
    "uses": [
     "add",
     "sequence"
@@ -28946,7 +28927,7 @@
      "en": "Why not ask your sister?"
     }
    ],
-   "notes": "A suggestion with no subject. Ne and pas stay together before the infinitive. In speech, pourquoi pas + nom: pourquoi pas demain ?",
+   "notes": "A suggestion with no subject. Ne and pas stay together before the infinitive. In speech, pourquoi pas also goes before a noun or an adverb: pourquoi pas une pizza ? pourquoi pas demain ?",
    "uses": [
     "advise"
    ],
@@ -30631,7 +30612,7 @@
      "term": "il est important de + infinitif"
     }
    ],
-   "notes": "Peu importe is the opposite, and is said every day: it doesn't matter.",
+   "notes": "Peu importe is the opposite, and is common in everyday speech: it doesn't matter.",
    "tags": [
     "must and should"
    ]
@@ -30803,7 +30784,7 @@
    "term": "il ne tient qu'à… de + infinitif",
    "en": [
     "it is entirely up to (someone) to",
-    "it depends only on (someone) to"
+    "it rests entirely with (someone) to"
    ],
    "pos": "loc. impersonnelle",
    "register": "soutenu",
@@ -31077,7 +31058,7 @@
    "uses": [
     "surprise"
    ],
-   "notes": "An exclamation, at the start of the sentence. No article after de. Every day, people say qu'est-ce qu'il y a comme monde !",
+   "notes": "An exclamation, at the start of the sentence. No article after de. In everyday speech, people say qu'est-ce qu'il y a comme monde !",
    "tags": [
     "stress and questions"
    ]

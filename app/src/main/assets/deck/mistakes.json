@@ -1,5 +1,5 @@
 {
- "version": 18,
+ "version": 19,
  "categories": [
   {
    "id": "calques",
@@ -334,7 +334,9 @@
      "answer": "C'est logique.",
      "accept": [
       "Ça se tient.",
-      "Ça a du sens."
+      "Ça a du sens.",
+      "Cela a du sens.",
+      "Cela se tient."
      ],
      "why": "« C'est logique » and « ça se tient » are the most natural ways to say something makes sense."
     }
@@ -963,7 +965,8 @@
       "Vous devez vous reposer.",
       "Il faut que vous vous reposiez.",
       "Vous avez besoin de vous reposer.",
-      "Il faut te reposer."
+      "Il faut te reposer.",
+      "Il faut vous reposer."
      ],
      "why": "Resting is se reposer, with the reflexive pronoun. « Tu dois rester » would mean you have to stay."
     }
@@ -1343,7 +1346,11 @@
       "Il y a vingt minutes que j'attends.",
       "Voilà vingt minutes que j'attends.",
       "J'attends depuis 20 minutes.",
-      "Ça fait 20 minutes que j'attends."
+      "Ça fait 20 minutes que j'attends.",
+      "Il y a 20 minutes que j'attends.",
+      "Voilà 20 minutes que j'attends.",
+      "Cela fait vingt minutes que j'attends.",
+      "Cela fait 20 minutes que j'attends."
      ],
      "why": "Still waiting means the present tense with depuis: j'attends depuis vingt minutes. « Ça fait… que » says the same thing."
     },
@@ -2043,7 +2050,7 @@
    "level": "B1",
    "title": "Partir, quitter or laisser?",
    "summary": "Three verbs for to leave, and they are not interchangeable.",
-   "explanation": "« Quitter » needs a direct object, a place or a person: « je quitte Paris », « elle a quitté son mari ». « Partir » has no direct object; add « de » for where from: « je pars de Paris », « le train part à midi ». « Laisser » is to leave something or someone somewhere, and also to let: « j'ai laissé mes clés sur la table », « laisse-moi parler ».",
+   "explanation": "« Quitter » needs a direct object, a place or a person: « je quitte Paris », « elle a quitté son mari ». The phone is an exception: « ne quittez pas » (hold the line). « Partir » has no direct object; add « de » for where from: « je pars de Paris », « le train part à midi ». « Laisser » is to leave something or someone somewhere, and also to let: « j'ai laissé mes clés sur la table », « laisse-moi parler ».",
    "examples": [
     {
      "wrong": "Je pars la maison à 8 heures.",
@@ -2579,7 +2586,11 @@
       "Quoiqu'il pleuve, on sort.",
       "Quoiqu'il pleuve, nous sortons.",
       "Même s'il pleut, on sort.",
-      "Même s'il pleut, nous sortons."
+      "Même s'il pleut, nous sortons.",
+      "Bien qu'il pleuve, on va sortir.",
+      "Bien qu'il pleuve, nous allons sortir.",
+      "Même s'il pleut, on va sortir.",
+      "Même s'il pleut, nous allons sortir."
      ]
     }
    ],
@@ -2764,7 +2775,9 @@
       "Je suis prof.",
       "Je suis professeure.",
       "Je suis enseignant.",
-      "Je suis enseignante."
+      "Je suis enseignante.",
+      "Je suis instituteur.",
+      "Je suis institutrice."
      ],
      "why": "No article after « je suis » for a job. A woman can also say « professeure »."
     }
@@ -3006,7 +3019,10 @@
       "Je me lève tard le dimanche.",
       "Tous les dimanches, je me lève tard.",
       "Le dimanche, je fais la grasse matinée.",
-      "Je fais la grasse matinée le dimanche."
+      "Je fais la grasse matinée le dimanche.",
+      "Les dimanches, je me lève tard.",
+      "Je me lève tard les dimanches.",
+      "Je me lève tard tous les dimanches."
      ],
      "why": "« Le dimanche » means every Sunday."
     }
@@ -3079,8 +3095,8 @@
    "category": "verbs",
    "level": "A2",
    "title": "Jouer au tennis, jouer du piano",
-   "summary": "Jouer à for games and sports, jouer de for instruments.",
-   "explanation": "English 'play' takes no preposition. French needs one, and it decides the meaning: « jouer à » + a game or a sport (jouer au foot, jouer aux cartes), « jouer de » + an instrument (jouer du piano, jouer de la guitare). The usual merging applies: à + le = au, de + le = du.",
+   "summary": "Jouer à for games and sports you play, jouer de for instruments.",
+   "explanation": "English 'play' takes no preposition. French needs one, and it decides the meaning: « jouer à » + a game or a sport (jouer au foot, jouer aux cartes), « jouer de » + an instrument (jouer du piano, jouer de la guitare). The usual merging applies: à + le = au, de + le = du. Sports that aren't games take « faire »: faire du ski, faire de la natation.",
    "examples": [
     {
      "wrong": "Je joue le piano.",
@@ -3125,7 +3141,7 @@
      "accept": [
       "Je fais du tennis."
      ],
-     "why": "Sports take « jouer à »: au tennis."
+     "why": "A sport you play takes « jouer à »: au tennis. « Faire du tennis » is right too."
     }
    ],
    "words": [
@@ -3302,7 +3318,10 @@
       "Tu n'es pas forcé de venir.",
       "Tu n'es pas forcée de venir.",
       "Vous n'êtes pas forcé de venir.",
-      "Vous n'êtes pas forcée de venir."
+      "Vous n'êtes pas forcée de venir.",
+      "Vous n'êtes pas obligées de venir.",
+      "Vous n'êtes pas forcés de venir.",
+      "Vous n'êtes pas forcées de venir."
      ],
      "why": "« Ne pas être obligé de » means not to have to."
     }
@@ -3528,7 +3547,8 @@
      "accept": [
       "Elle est la meilleure de l'équipe.",
       "C'est la meilleure joueuse de l'équipe.",
-      "C'est elle la meilleure de l'équipe."
+      "C'est elle la meilleure de l'équipe.",
+      "Elle est la meilleure joueuse de l'équipe."
      ],
      "why": "After a superlative, « de »."
     }
@@ -4137,7 +4157,8 @@
      "answer": "Ça dépend du temps.",
      "accept": [
       "Ça dépend de la météo.",
-      "Cela dépend du temps."
+      "Cela dépend du temps.",
+      "Cela dépend de la météo."
      ],
      "why": "Dépendre de, with de + le = du."
     }
@@ -4581,7 +4602,11 @@
       "C'était toi qui m'as appelé.",
       "C'était toi qui m'as appelée.",
       "C'était vous qui m'avez appelé.",
-      "C'était vous qui m'avez appelée."
+      "C'était vous qui m'avez appelée.",
+      "C'est toi qui m'as téléphoné.",
+      "C'est vous qui m'avez téléphoné.",
+      "C'était toi qui m'as téléphoné.",
+      "C'était vous qui m'avez téléphoné."
      ],
      "why": "« Qui » stands for « toi », so « as »."
     }
@@ -5093,7 +5118,9 @@
      "accept": [
       "Quoi que vous décidiez, je vous aiderai.",
       "Quoi que tu décides, je vais t'aider.",
-      "Quoi que vous décidiez, je vais vous aider."
+      "Quoi que vous décidiez, je vais vous aider.",
+      "Peu importe ce que tu décides, je t'aiderai.",
+      "Peu importe ce que vous décidez, je vous aiderai."
      ],
      "why": "Whatever: « quoi que », in two words, with the subjunctive."
     }
@@ -5654,7 +5681,9 @@
      "answer": "L'hôtel était infesté de punaises de lit.",
      "accept": [
       "L'hôtel était infesté de punaises.",
-      "L'hôtel a été infesté de punaises de lit."
+      "L'hôtel a été infesté de punaises de lit.",
+      "L'hôtel était infesté par les punaises de lit.",
+      "L'hôtel était infesté par des punaises de lit."
      ],
      "why": "Overrun by pests: « infesté de »."
     }
@@ -6014,10 +6043,8 @@
      "accept": [
       "Il est neuf heures trente.",
       "Il est 9 h 30.",
-      "Il est 9h30.",
       "Il est vingt et une heures trente.",
-      "Il est 21 h 30.",
-      "Il est 21h30."
+      "Il est 21 h 30."
      ],
      "why": "The time is always « il est », whatever English uses."
     }
@@ -6165,7 +6192,6 @@
      "answer": "Le train part à 18 h.",
      "accept": [
       "Le train part à dix-huit heures.",
-      "Le train part à 18h.",
       "Le train part à six heures du soir.",
       "Le train part à 6 heures du soir.",
       "Le train part à 18:00.",
@@ -6224,10 +6250,8 @@
      "accept": [
       "Il est six heures trente.",
       "Il est 6 h 30.",
-      "Il est 6h30.",
       "Il est dix-huit heures trente.",
-      "Il est 18 h 30.",
-      "Il est 18h30."
+      "Il est 18 h 30."
      ],
      "why": "« Heure » is feminine, so half past is « et demie »."
     }

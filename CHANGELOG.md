@@ -104,6 +104,33 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - More neutral meanings are on their cards and always show, such as « les règles » and « faire l'amour ».
 
 ### Backups and export
+### Studying and lessons
+
+- Ten more everyday texts to read, from beginner to intermediate (CEFR levels A1–B1), set in France and in Québec: a café menu, the way to a friend's home, a week at a sports centre, a note about a sick child, a late train, a flat to visit, a sweater to exchange, a job application, a notice about sorting rubbish, and a week without a phone.
+- Twelve new lessons are about expressions, one at B1, seven at B2, three at C1, and one at C2: proverbs, moods, work and money, love and quarrels, character, food, the body, weather and colours, saying how something was done, numbers, the news, and old words that live in one phrase. Each has a conversation and exercises, and leads to practice on its expressions.
+- A grammar point's page has **Practise this point**, a round of questions from its lessons and common mistakes. Your lesson scores stay as they are.
+- At the end of a study session, OuiLearn suggests a reading text at your level that uses some of the words you've just studied, when it has one you haven't read.
+- A typed answer is wrong when it is a word the card lists as its opposite, even one only a letter or two away, such as « décélérer » for « accélérer ».
+- Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
+- British spelling covers many more words, such as "synchronise".
+- **Today** no longer promises more new cards than a session holds near the end of a level.
+- Topics hold about twice as many words and expressions, all from the word list. Your progress on them counts already, so a topic you had finished may have new words to offer. If it is set to come first, its new words come before the others again.
+- **Le or la?** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
+- **Conjugation** also asks about verbs used only with « se », such as « se réfugier » and « se bagarrer ».
+- **Linking words** has six more, such as « car », « concernant », and « auparavant ». Situations have about 70 more things to say.
+- Listening cards and dictation know about 40 more words that sound like another, such as « né » and « nez ».
+- When you mix up two words such as « poivre » and « poivron » or « rendre » and « retourner », the answer says what tells them apart, for 27 more groups of words.
+- A lesson's sentence that you took out of your new cards stays out when an update brings new sentences.
+- A clock that had been set ahead no longer holds words back.
+- **About OuiLearn** says which part of the content was written for OuiLearn, and links to [a page](docs/LICENSING.md) that shows which licence covers what and how to credit what you reuse. A file exported to Anki names its sources and licence too.
+- Some inaccuracies in the lessons, the grammar points, the common mistakes, and the reading texts are fixed. The phrase trainers no longer offer a wrong choice that would also fit.
+- The explanations in the lessons, the common mistakes, and the notes on the reading texts are clearer. More exercises explain their answer, and more right answers are accepted.
+- In a lesson, **Practise again with new sentences** takes other good orders of the words, such as « J'ai vécu pendant deux ans à Québec » for « J'ai vécu à Québec pendant deux ans ».
+- In lessons and **Common mistakes**, a filled gap no longer leaves a space after an apostrophe, as in « d'accord ».
+- Tapping a word opens the right card in more sentences, such as « dure » in « le film dure deux heures » and « seconde » in « une seconde chance ».
+- A tap also opens a construction in the feminine, in the plural, in other persons and tenses, or in a question, such as « elle est contente de », « il lui arrivait de », and « avez-vous l'intention de ». Ordinary words that only look like one keep their own card.
+
+### Backups
 
 - Several devices can save their automatic backups into one folder, such as a synced one. Each keeps its own seven. They used to replace each other's.
 - **Reset OuiLearn** says that it deletes your texts and routines too, and leaves nothing you wrote in the app's files.

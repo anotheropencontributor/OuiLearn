@@ -18,7 +18,8 @@ reviewed in the one FSRS queue like any other card. The first tag says where a c
 lesson id, or "mistake:" and the mistake id.
 
 A key phrase that is also the answer of one of its lesson's translate exercises takes that
-exercise's accepted answers as synonyms, so a typed card counts them too, and so do the forms in
+exercise's accepted answers as synonyms, so a typed card counts them too, and so do the other orders
+of its words that the lesson accepts, and the forms in
 tools/sentence_address.tsv (the other "you"), tools/sentence_gender.tsv (said by or to a woman), and
 tools/sentence_numbers.tsv (figures and times said another way). A row of tools/accepted_answers.tsv
 gives a card another English translation it takes without showing it.
@@ -138,6 +139,7 @@ def entries():
             if lid in REGION:
                 entry["region"] = REGION[lid]
             others = [a for a in accepted.get(phrase["fr"], []) if a != phrase["fr"]]
+            others += [a for a in phrase.get("accept", []) if a not in others]
             if others:
                 entry["synonyms"] = [{"term": a} for a in others]
             if phrase.get("note"):

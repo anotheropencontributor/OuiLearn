@@ -53,6 +53,12 @@ def resolve(word, by_term, by_id):
     return found[0]["id"] if found else None
 
 
+def reorders(sentence, other):
+    """Whether other is another order of the words of sentence."""
+    words, others = (s.rstrip(" ?!.…").split() for s in (sentence, other))
+    return words != others and sorted(words) == sorted(others)
+
+
 def check(lesson, problems):
     lid = lesson["id"]
     for ex in lesson["exercises"]:
@@ -69,8 +75,17 @@ def check(lesson, problems):
         for other in ex.get("accept", []):
             if kind == "gap" and other in ex["choices"]:
                 problems.append(f"{lid}: « {other} » is a choice, so it can't be accepted too: {ex['fr']}")
-            if kind == "build" and sorted(other.rstrip(" ?!.…").split()) != sorted(ex["answer"].rstrip(" ?!.…").split()):
+            if kind == "build" and not reorders(ex["answer"], other):
                 problems.append(f"{lid}: another order must have the same words as « {ex['answer']} »: « {other} »")
+    orders = {}
+    for line in [*lesson["phrases"], *(e for s in lesson["sections"] for e in s["examples"]), *lesson["dialogue"]]:
+        accept = line.get("accept", [])
+        for other in accept:
+            if not reorders(line["fr"], other):
+                problems.append(f"{lid}: another order must have the same words as « {line['fr']} »: « {other} »")
+        # Practise again asks for a line once, however often the lesson shows it.
+        if orders.setdefault(line["fr"], accept) != accept:
+            problems.append(f"{lid}: « {line['fr']} » is there twice, with different orders")
     for text in json.dumps(lesson, ensure_ascii=False).split('"'):
         if "  " in text or " ," in text:
             problems.append(f"{lid}: odd spacing in « {text} »")

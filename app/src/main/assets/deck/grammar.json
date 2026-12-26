@@ -11,7 +11,8 @@
   },
   {
    "term": "l'",
-   "en": "the, or him, her, it, before a vowel or a silent h (le or la: l'ami, je l'aime)"
+   "en": "the, or him, her, it, before a vowel or a silent h (le or la: l'ami, je l'aime)",
+   "note": "In l'on (si l'on veut), l' means nothing: l'on is a careful way to say on."
   },
   {
    "term": "les",
@@ -35,7 +36,7 @@
   },
   {
    "term": "de",
-   "en": "of, from; some, any (after a negative: pas de sucre, no sugar)",
+   "en": "of, from; some, any (after a negative: pas de sucre, no sugar); to, or not translated (before an infinitive: essayer de dormir, to try to sleep)",
    "forms": [
     "d'"
    ],
@@ -48,7 +49,7 @@
   },
   {
    "term": "au",
-   "en": "to the, at the, in the (à + le: au café, au Canada)"
+   "en": "to the, at the, in the (à + le: au café, au Canada); with (un pain au chocolat)"
   },
   {
    "term": "aux",
@@ -122,11 +123,11 @@
   },
   {
    "term": "leur",
-   "en": "to them (je leur parle, I'm talking to them); their (before a noun: leur maison, their house)"
+   "en": "to them (je leur parle, I'm talking to them); their (before a noun: leur maison, their house); theirs (after le or la: le leur, la leur)"
   },
   {
    "term": "leurs",
-   "en": "their (before a plural noun)"
+   "en": "their (before a plural noun); theirs (les leurs)"
   },
   {
    "term": "y",
@@ -135,7 +136,7 @@
   },
   {
    "term": "en",
-   "en": "in, to, by (en France, en mai, en train); some, of it, of them (j'en veux, I want some)"
+   "en": "in, to, by (en France, en mai, en train); while, by (before -ant: en mangeant, while eating); some, of it, of them (j'en veux, I want some)"
   },
   {
    "term": "moi",
@@ -490,7 +491,7 @@
   },
   {
    "term": "même si",
-   "en": "even if",
+   "en": "even if, even though",
    "forms": [
     "même s'"
    ]
@@ -960,11 +961,11 @@
   },
   {
    "term": "ne... plus",
-   "en": "no longer, not anymore (wraps a verb: je ne veux plus, I don't want to anymore)"
+   "en": "no longer, not any more (wraps a verb: je ne veux plus, I don't want to any more)"
   },
   {
    "term": "ne... plus que",
-   "en": "now only, nothing but… anymore (wraps a verb: elle ne mange plus que des légumes, she only eats vegetables now)"
+   "en": "now only, nothing but… any more (wraps a verb: elle ne mange plus que des légumes, she only eats vegetables now)"
   },
   {
    "term": "ne... guère",
@@ -976,7 +977,7 @@
   },
   {
    "term": "venir de",
-   "en": "to have just done something (il vient de partir, he just left)"
+   "en": "to have just done something (il vient de partir, he's just left)"
   },
   {
    "term": "être en train de",

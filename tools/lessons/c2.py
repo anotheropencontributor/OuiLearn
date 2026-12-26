@@ -135,7 +135,8 @@ LESSONS = [
                     "appear, it is often in the present, even for yesterday's news.",
                     [
                         ("Hausse des prix de l'énergie.", "Energy prices rise."),
-                        ("Accord trouvé à Bruxelles après dix heures de discussions.", "Agreement reached in Brussels after ten hours of talks."),
+                        ("Accord trouvé à Bruxelles après dix heures de discussions.", "Agreement reached in Brussels after ten hours of talks.",
+                         ["Accord trouvé après dix heures de discussions à Bruxelles."]),
                         ("Le gouvernement recule sur la réforme.", "The government backs down on the reform."),
                         ("Tempête sur la côte atlantique : des milliers de maisons sans électricité.", "Storm on the Atlantic coast: thousands of homes without power."),
                     ]),
@@ -224,7 +225,8 @@ LESSONS = [
                     "salarié » means the employer must inform the employee. « Est tenu de » (is required to) and « il appartient à » (it is "
                     "for… to) say the same more explicitly.",
                     [
-                        ("Le vendeur remet à l'acheteur une copie de l'acte.", "The seller gives the buyer a copy of the deed."),
+                        ("Le vendeur remet à l'acheteur une copie de l'acte.", "The seller gives the buyer a copy of the deed.",
+                         ["Le vendeur remet une copie de l'acte à l'acheteur."]),
                         ("Le locataire est tenu d'assurer le logement.", "The tenant is required to insure the property."),
                         ("Il appartient au demandeur de prouver le préjudice.", "It is for the claimant to prove the damage."),
                     ]),
@@ -284,7 +286,8 @@ LESSONS = [
                     [
                         ("L'entreprise annonce un plan social.", "The company announces job cuts."),
                         ("Elle a disparu à l'âge de 90 ans.", "She died at the age of 90."),
-                        ("Il est demandeur d'emploi depuis six mois.", "He's been out of work for six months."),
+                        ("Il est demandeur d'emploi depuis six mois.", "He's been out of work for six months.",
+                         ["Il est depuis six mois demandeur d'emploi."]),
                         ("La mairie organise des activités pour le troisième âge.", "The town hall organises activities for older people.", "« Le troisième âge », the third age, softens « les vieux »."),
                     ]),
             section("Saying more or saying less", "Exagérer ou dire moins",
@@ -376,7 +379,8 @@ LESSONS = [
         [
             ("La conjoncture économique est difficile.", "The economic situation is difficult."),
             ("Ce ne sont que des conjectures.", "Those are only guesses."),
-            ("Un éminent spécialiste a été consulté.", "A distinguished specialist was consulted."),
+            ("Un éminent spécialiste a été consulté.", "A distinguished specialist was consulted.",
+             ["Un spécialiste éminent a été consulté."]),
             ("Le départ du train est imminent.", "The train is about to leave."),
             ("Le crime a été perpétré la nuit dernière.", "The crime was committed last night."),
             ("Ces fêtes perpétuent une vieille tradition.", "These festivals keep an old tradition alive."),
@@ -396,7 +400,7 @@ LESSONS = [
                 "« Imminent » means about to happen; « éminent » means distinguished.",
                 accept=["proche"]),
             gap("Le vol a été ___ en plein jour.", "The theft was committed in broad daylight.", ["perpétré", "perpétué", "prodigué"], "perpétré",
-                "« Perpétrer » is to commit a crime; « perpétuer » is to keep something alive.",
+                "« Perpétrer » is to commit a crime; « perpétuer » is to keep something alive, and « prodiguer » to give generously (care, advice).",
                 accept=["commis"]),
             gap("Il a exprimé son désaccord, ___ sa colère.", "He expressed his disagreement, and even his anger.", ["voire", "voire même", "même voire"], "voire",
                 "« Voire » already means 'and even'. Usage guides advise against adding « même » in careful writing.",
@@ -411,7 +415,7 @@ LESSONS = [
                 why="« Éminent » goes with a person; « imminent » with an event about to happen."),
             translate("These are only guesses.", "Ce ne sont que des conjectures.",
                       accept=["Ce ne sont que des suppositions.", "Ce sont seulement des conjectures.", "Ce ne sont que des hypothèses.",
-                              "Ce sont seulement des suppositions."],
+                              "Ce sont seulement des suppositions.", "Ce ne sont que des supputations."],
                 why="« Ne… que » means only. « Une conjecture » is a guess; « la conjoncture » is the economic situation."),
         ],
         more=[
@@ -420,7 +424,8 @@ LESSONS = [
                     "(accepting); « infester » (to overrun, of pests) and « infecter » (to infect); « prodigue » (wasteful, as in l'enfant "
                     "prodigue) and « prodige » (a prodigy); « effraction » (breaking in) and « infraction » (an offence).",
                     [
-                        ("Le mot est pris ici dans son acception juridique.", "The word is used here in its legal sense."),
+                        ("Le mot est pris ici dans son acception juridique.", "The word is used here in its legal sense.",
+                         ["Le mot est ici pris dans son acception juridique."]),
                         ("La cave est infestée de rats.", "The cellar is overrun with rats."),
                         ("Le voleur est entré par effraction.", "The thief broke in."),
                         ("C'est un jeune prodige du piano.", "He's a young piano prodigy."),
@@ -456,7 +461,8 @@ LESSONS = [
             ("Hélène", "Finalement, vous avez vendu la maison de famille ?", "So, did you sell the family house in the end?"),
             ("Antoine", "Oui, de guerre lasse. Mon frère avait maille à partir avec tous les voisins.", "Yes, we gave in. My brother was at odds with all the neighbours."),
             ("Hélène", "Et votre sœur, qu'en pense-t-elle ?", "And what does your sister think of it?"),
-            ("Antoine", "Elle nous en veut : nous avions choisi l'acheteur à son insu.", "She's angry with us: we'd chosen the buyer without her knowledge."),
+            ("Antoine", "Elle nous en veut : nous avions choisi l'acheteur à son insu.", "She's angry with us: we'd chosen the buyer without her knowledge.",
+             ["Elle nous en veut : nous avions choisi à son insu l'acheteur."]),
             ("Hélène", "Aïe. Il va falloir faire amende honorable.", "Ouch. You'll have to admit you were wrong."),
         ],
         [
@@ -516,7 +522,7 @@ LESSONS = [
             ("Il étoit tard quand ils arrivèrent.", "It was late when they arrived (old spelling).", "Old spelling of « il était »."),
             ("Les François aiment la conversation.", "The French love conversation (old spelling).", "« François » was the old spelling of « Français »."),
             ("Je ne l'ai point vu.", "I haven't seen him at all.", "« Ne… point », a stronger « ne… pas », is now literary or regional."),
-            ("Jadis, il y avait ici une forêt.", "Long ago there was a forest here."),
+            ("Jadis, il y avait ici une forêt.", "Long ago there was a forest here.", ["Jadis, il y avait une forêt ici."]),
             ("Il y a moult façons de le dire.", "There are many ways of saying it.", "« Moult », an old word for many, is used today as a joke."),
             ("Je n'y vois goutte.", "I can't see a thing.", "« Ne… goutte », an old negation, survives in this phrase."),
         ],

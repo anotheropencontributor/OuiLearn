@@ -89,7 +89,8 @@ LESSONS = [
         "convaincre constater convenir enjeu aggraver",
         [
             ("Force est de constater que la situation s'aggrave.", "One has to admit that the situation is getting worse."),
-            ("Il convient de prendre des mesures rapidement.", "Steps should be taken quickly."),
+            ("Il convient de prendre des mesures rapidement.", "Steps should be taken quickly.",
+             ["Il convient de prendre rapidement des mesures."]),
             ("Il est indéniable que ce projet a des avantages.", "It is undeniable that this project has advantages."),
             ("Comment ne pas voir que nous sommes tous concernés ?", "How can we fail to see that this concerns us all?"),
             ("L'enjeu est de taille.", "The stakes are high."),
@@ -131,7 +132,8 @@ LESSONS = [
                         ("On m'objectera que c'est trop cher.", "People will object that it's too expensive."),
                         ("Certains diront que c'est utopique.", "Some will say it's utopian."),
                         ("Or, les chiffres prouvent le contraire.", "Yet the figures prove the opposite."),
-                        ("C'est précisément là que réside le problème.", "That is precisely where the problem lies."),
+                        ("C'est précisément là que réside le problème.", "That is precisely where the problem lies.",
+                         ["C'est précisément là que le problème réside.", "C'est là précisément que réside le problème."]),
                     ]),
             section("Calls to action", "Appeler à l'action",
                     "End persuasive speech with a clear, shared call: « Il nous appartient de… » (it is up to us to), « Il est temps de… ».",
@@ -192,7 +194,7 @@ LESSONS = [
                     "Buy yourself time and stay courteous: « C'est une excellente question », « Si je comprends bien votre "
                     "question… ». If you don't have the answer, say so and offer to send it: « je vous le communiquerai ».",
                     [
-                        ("C'est une excellente question.", "That's an excellent question."),
+                        ("C'est une excellente question.", "That's an excellent question.", ["C'est une question excellente."]),
                         ("Si je comprends bien, vous me demandez si…", "If I understand correctly, you're asking whether…"),
                         ("Je n'ai pas le chiffre exact en tête, mais je vous le communiquerai.", "I don't know the exact figure off the top of my head, but I'll send it to you."),
                         ("Cela dépasse un peu le cadre de mon exposé.", "That goes a little beyond the scope of my talk."),
@@ -202,10 +204,12 @@ LESSONS = [
                     "« se stabiliser » (level off). The amount follows « de », where English has 'by' or nothing: « les ventes ont "
                     "augmenté de 5 % ».",
                     [
-                        ("Les ventes ont progressé de 12 % en un an.", "Sales grew by 12% in a year."),
-                        ("Le chômage a chuté brutalement.", "Unemployment fell sharply."),
+                        ("Les ventes ont progressé de 12 % en un an.", "Sales grew by 12% in a year.",
+                         ["Les ventes ont progressé en un an de 12 %."]),
+                        ("Le chômage a chuté brutalement.", "Unemployment fell sharply.", ["Le chômage a brutalement chuté."]),
                         ("Les prix se sont stabilisés.", "Prices have levelled off."),
-                        ("On observe une nette hausse depuis 2020.", "There has been a clear rise since 2020."),
+                        ("On observe une nette hausse depuis 2020.", "There has been a clear rise since 2020.",
+                         ["On observe depuis 2020 une nette hausse."]),
                     ]),
         ],
     ),
@@ -219,7 +223,8 @@ LESSONS = [
         "French puts the subject after the verb: « peut-être faudrait-il… » (perhaps we should…).",
         "remarque améliorer permettre",
         [
-            ("Votre rapport est très complet ; je me permets toutefois une remarque.", "Your report is very thorough; I would, however, make one remark."),
+            ("Votre rapport est très complet ; je me permets toutefois une remarque.", "Your report is very thorough; I would, however, make one remark.",
+             ["Votre rapport est très complet ; toutefois je me permets une remarque."]),
             ("Il serait souhaitable que les délais soient respectés.", "It would be desirable for the deadlines to be met."),
             ("Peut-être faudrait-il revoir la conclusion.", "Perhaps the conclusion should be revisited."),
             ("Ce n'est pas tout à fait ce que j'attendais.", "It's not quite what I was expecting."),
@@ -247,8 +252,13 @@ LESSONS = [
                 why="« À » + infinitive says what remains to be done to something: « des points à améliorer »."),
             build("Peut-être faudrait-il revoir la conclusion.", "Perhaps the conclusion should be revisited.", extra=["que"],
                 why="With « que », there's no inversion: « peut-être qu'il faudrait revoir la conclusion »."),
-            translate("It's not quite what I was expecting.", "Ce n'est pas tout à fait ce que j'attendais.", accept=["Ce n'est pas exactement ce que j'attendais.", "C'est pas tout à fait ce que j'attendais.", "Ce n'est pas tout à fait ce à quoi je m'attendais.", "C'est pas tout à fait ce à quoi je m'attendais.",
-                              "Ce n'est pas exactement ce à quoi je m'attendais.", "Ce n'est pas vraiment ce que j'attendais."],
+            translate("It's not quite what I was expecting.", "Ce n'est pas tout à fait ce que j'attendais.", accept=["Ce n'est pas exactement ce que j'attendais.",
+                                                                                                                      "C'est pas tout à fait ce que j'attendais.",
+                                                                                                                      "Ce n'est pas tout à fait ce à quoi je m'attendais.",
+                                                                                                                      "C'est pas tout à fait ce à quoi je m'attendais.",
+                                                                                                                      "Ce n'est pas exactement ce à quoi je m'attendais.",
+                                                                                                                      "Ce n'est pas vraiment ce que j'attendais.",
+                                                                                                                      "Ce n'est pas vraiment ce à quoi je m'attendais."],
                 why="« Pas tout à fait » (not quite) softens the criticism. « Attendre » takes a direct object, so « ce que »."),
         ],
         more=[
@@ -303,7 +313,7 @@ LESSONS = [
                 accept=["sûr", "certain"]),
             gap("Tu as cassé le vase ? Bravo, c'est ___ !", "You broke the vase? Well done, very smart!", ["malin", "malheureux", "mauvais"], "malin",
                 "« C'est malin ! » is ironic: it means that was stupid.",
-                accept=["intelligent"]),
+                accept=["intelligent", "fin"]),
             reply("Il faudrait peut-être partir plus tôt pour éviter les bouchons.", "Maybe we should leave earlier to avoid the traffic.",
                   ["C'est pas faux.", "C'est pas donné.", "Bravo, c'est malin !"], "C'est pas faux.",
                   "Fair point.", "« C'est pas faux » agrees in a relaxed way. « C'est pas donné » means it's expensive, and « Bravo, c'est malin ! » would tell the other person they'd done something stupid."),
@@ -356,7 +366,8 @@ LESSONS = [
             ("Je préfère partir tôt, quitte à attendre à l'aéroport.", "I'd rather leave early, even if it means waiting at the airport."),
         ],
         [
-            ("Avocate", "Mon client affirme qu'il était chez lui ce soir-là.", "My client states that he was at home that evening."),
+            ("Avocate", "Mon client affirme qu'il était chez lui ce soir-là.", "My client states that he was at home that evening.",
+             ["Mon client affirme qu'il était ce soir-là chez lui."]),
             ("Procureur", "Or, une caméra a filmé en ville, à 22 heures, un homme qui lui ressemble beaucoup.", "Yet a camera in town filmed a man who looks very like him at 10 p.m."),
             ("Avocate", "Faute d'images nettes, rien ne prouve que c'était lui.", "Without clear pictures, nothing proves it was him."),
             ("Procureur", "Son nom est écrit dans le dos de son maillot. Dès lors, le doute n'est plus permis.", "His name is on the back of his shirt. There can therefore be no doubt."),
@@ -377,10 +388,13 @@ LESSONS = [
             build("Faute de temps, nous n'avons pas pu tout voir.", "For lack of time, we couldn't see everything.", extra=["pour"],
                 why="« Faute de » already means for lack of, so there's no « pour ». The noun takes no article."),
             build("Le dossier est incomplet. Dès lors, il ne peut être accepté.", "The file is incomplete. Therefore it cannot be accepted.", extra=["lorsque"],
-                why="« Dès lors » (therefore) stands alone; « dès lors que » would open a clause. « Pouvoir » can drop « pas » in "
-                    "formal French."),
+                why="« Dès lors » (therefore) stands alone, while « lorsque » (when) would open a clause. « Pouvoir » can drop « pas » "
+                    "in formal French."),
             translate("Besides, nobody likes him.", "D'ailleurs, personne ne l'aime.", accept=["Du reste, personne ne l'aime.",
-                              "De plus, personne ne l'aime.", "En plus, personne ne l'aime.", "En outre, personne ne l'aime."],
+                                                                                               "De plus, personne ne l'aime.",
+                                                                                               "En plus, personne ne l'aime.",
+                                                                                               "En outre, personne ne l'aime.",
+                                                                                               "Au demeurant, personne ne l'aime."],
                 why="« Personne » as the subject still takes « ne », and never « pas »."),
         ],
         more=[
@@ -389,7 +403,8 @@ LESSONS = [
                     "« Actuellement » means currently, not actually (en fait).",
                     [
                         ("En fait, je ne suis pas d'accord.", "Actually, I don't agree."),
-                        ("On pourrait éventuellement reporter la réunion.", "We could possibly postpone the meeting."),
+                        ("On pourrait éventuellement reporter la réunion.", "We could possibly postpone the meeting.",
+                         ["On pourrait reporter éventuellement la réunion."]),
                         ("Finalement, il a accepté.", "Eventually, he accepted."),
                         ("Actuellement, je travaille à Lyon.", "At the moment, I'm working in Lyon."),
                     ]),
@@ -414,9 +429,11 @@ LESSONS = [
         [
             ("Il s'est excusé du bout des lèvres.", "He apologised half-heartedly."),
             ("Elle a remplacé un collègue au pied levé.", "She stood in for a colleague at a moment's notice."),
-            ("Ils ont débarqué chez nous à l'improviste.", "They turned up at our place unexpectedly."),
+            ("Ils ont débarqué chez nous à l'improviste.", "They turned up at our place unexpectedly.",
+             ["Ils ont débarqué à l'improviste chez nous."]),
             ("Sur le coup, je n'ai rien dit.", "At the time, I said nothing."),
-            ("On a réparé le toit tant bien que mal.", "We repaired the roof as best we could."),
+            ("On a réparé le toit tant bien que mal.", "We repaired the roof as best we could.",
+             ["On a réparé tant bien que mal le toit."]),
             ("Elle s'inquiète, et à juste titre.", "She's worried, and rightly so."),
         ],
         [
@@ -433,7 +450,7 @@ LESSONS = [
                 "« Sur le coup » is at that very moment. « Après coup », with no article, is afterwards, once you've had time to think."),
             gap("Réservez : à Noël, ils seront ___ complets.", "Book ahead: at Christmas they're sure to be full.", ["à coup sûr", "sans doute", "en vain"], "à coup sûr",
                 "« À coup sûr » is certain. « Sans doute » only means probably today, and « en vain » is to no avail.",
-                accept=["sûrement", "certainement", "sans aucun doute", "assurément"]),
+                accept=["sûrement", "certainement", "sans aucun doute", "assurément", "forcément", "à tous les coups"]),
             gap("Il critique à tort et à ___, sans rien connaître au sujet.", "He criticises without thinking, and he knows nothing about the subject.", ["travers", "raison", "droite"], "travers",
                 "« À tort et à travers » is without thinking. « À tort ou à raison » (rightly or wrongly) is another phrase, with « ou »."),
             gap("C'est un outil puissant : utilisez-le à bon ___.", "It's a powerful tool: use it wisely.", ["escient", "compte", "port"], "escient",
@@ -472,7 +489,8 @@ LESSONS = [
                         ("Après coup, je me suis dit que j'avais été dur avec lui.", "In hindsight, I thought I'd been hard on him."),
                         ("Du jour au lendemain, elle a tout quitté.", "She left everything overnight."),
                         ("À la longue, on s'habitue au bruit.", "Over time, you get used to the noise."),
-                        ("Il a perdu deux matchs coup sur coup.", "He lost two matches in quick succession."),
+                        ("Il a perdu deux matchs coup sur coup.", "He lost two matches in quick succession.",
+                         ["Il a perdu coup sur coup deux matchs."]),
                     ]),
         ],
     ),
@@ -505,27 +523,31 @@ LESSONS = [
                 "Verlan swaps the sounds: fou → ouf. « Chelou » comes from « louche », and « relou » from « lourd »."),
             gap("Il me pose dix fois la même question, il est ___.", "He asks me the same question ten times, he's a pain.", ["relou", "chelou", "ouf"], "relou",
                 "« Relou » (from « lourd ») means annoying. « Chelou » is weird, and « ouf » insane.",
-                accept=["lourd", "pénible", "saoulant", "soûlant", "casse-pieds"]),
+                accept=["lourd", "pénible", "saoulant", "soûlant", "casse-pieds", "gossant", "gonflant"]),
             gap("On a perdu la finale, j'ai le ___.", "We lost the final, I'm gutted.", ["seum", "relou", "moral"], "seum",
-                "« Avoir le seum » means to be gutted or bitter."),
+                "« Avoir le seum » means to be gutted or bitter. « Avoir le moral » is the opposite, to be in good spirits, and "
+                "« relou » is an adjective."),
             reply("C'était comment, le concert ?", "How was the concert?",
                   ["C'était ouf !", "C'était relou, j'ai adoré.", "J'ai le seum, c'était génial."], "C'était ouf !",
                   "It was insane!", "« Ouf » is enthusiastic. The others contradict themselves: « relou » is a complaint, and « avoir le seum » is to be gutted."),
             reply("Tu trouves pas ça chelou ?", "Don't you think that's weird?",
                   ["Si, carrément bizarre.", "Non, je suis chelou.", "Oui, j'ai chelou."], "Si, carrément bizarre.",
-                  "Yes, really weird.", "Answering yes to a negative question takes « si », not « oui »."),
+                  "Yes, really weird.", "To say yes to a negative question, French uses « si ». « Je suis chelou » would mean that you're the weird one, "
+                  "and « chelou » is an adjective, so it doesn't follow « j'ai »."),
             build("C'est chelou, ce truc.", "That's weird.", extra=["relou"],
                 why="« Chelou » is weird; « relou » is annoying."),
             build("On se capte plus tard ?", "Catch you later?", extra=["capté"],
                 why="The present is enough for a plan, as in « on se voit demain ? ». « Capté » is the participle."),
             translate("It's doing my head in.", "Ça me saoule.",
-                      accept=["Ça me soûle.", "Ça me soule.", "Ça me gonfle.", "Ça me gave.", "Ça me rend dingue.", "Ça me prend la tête.", "Ça me tape sur les nerfs.", "Ça me tape sur le système.", "Ça me casse les pieds."],
+                      accept=["Ça me soûle.", "Ça me gonfle.", "Ça me gave.", "Ça me rend dingue.", "Ça me prend la tête.",
+                              "Ça me tape sur les nerfs.", "Ça me tape sur le système.", "Ça me casse les pieds."],
                 why="« Saouler » is literally to make drunk. Something that « te saoule » gets on your nerves."),
         ],
         more=[
             section("Everyday slang for all ages", "L'argot courant",
-                    "In France, some slang is used at any age, including in casual conversation at work: « bosser », « un boulot », « la bouffe » (food), "
-                    "« le fric » (money), « un mec » (a guy), « flipper » (to be scared). « Bosser », « un mec », and « flipper » are region-specific to France.",
+                    "In France, some slang is used at any age, including in casual conversation at work: « bosser », « un boulot », "
+                    "« la bouffe » (food), « le fric » (money), « un mec » (a guy), « flipper » (to be scared). « Bosser » and « un "
+                    "mec » are region-specific to France.",
                     [
                         ("J'ai plus de fric.", "I've got no money left.", "The s of « plus » is silent here, which tells the listener that none is left."),
                         ("La bouffe était bonne ?", "Was the food good?"),
@@ -601,7 +623,8 @@ LESSONS = [
                     [
                         ("En deux temps, trois mouvements, la table était mise.", "The table was laid in no time."),
                         ("Elle n'a fait ni une ni deux : elle a appelé la police.", "She didn't think twice: she called the police."),
-                        ("J'aurais dû tourner sept fois ma langue dans ma bouche.", "I should have thought before I spoke."),
+                        ("J'aurais dû tourner sept fois ma langue dans ma bouche.", "I should have thought before I spoke.",
+                         ["J'aurais dû tourner ma langue sept fois dans ma bouche."]),
                     ]),
             section("Thirty-six, a hundred, a thousand", "Trente-six, cent, mille",
                     "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. Clothes have their numbers too: « tiré à quatre épingles » is "
@@ -695,7 +718,8 @@ LESSONS = [
         "dissertation thèse argument conclusion introduction plan démontrer #certes #d-une-part-d-autre-part #en-definitive #dans-la-mesure-ou",
         [
             ("On peut se demander dans quelle mesure le progrès technique nous rend plus libres.", "One may ask to what extent technical progress makes us freer."),
-            ("Il convient tout d'abord de définir les termes du sujet.", "First of all, the terms of the question need defining."),
+            ("Il convient tout d'abord de définir les termes du sujet.", "First of all, the terms of the question need defining.",
+             ["Il convient de définir tout d'abord les termes du sujet."]),
             ("Certes, le numérique facilite l'accès au savoir, mais il ne garantit pas la réflexion.", "Admittedly, digital technology makes knowledge easier to reach, but it doesn't guarantee thought."),
             ("Force est de constater que les inégalités persistent.", "One has to acknowledge that inequality persists."),
             ("D'une part, la loi protège ; d'autre part, elle contraint.", "On the one hand, the law protects; on the other, it constrains."),
@@ -736,7 +760,8 @@ LESSONS = [
                     "cependant nuancer ce point de vue » and « Reste à savoir si… » are standard.",
                     [
                         ("Après avoir montré les avantages du projet, nous verrons ses limites.", "Having shown the project's advantages, we will look at its limits."),
-                        ("Il faut cependant nuancer ce point de vue.", "This view needs some qualification, however."),
+                        ("Il faut cependant nuancer ce point de vue.", "This view needs some qualification, however.",
+                         ["Il faut nuancer cependant ce point de vue."]),
                         ("Reste à savoir si cette solution est durable.", "It remains to be seen whether this solution will last."),
                     ]),
             section("Examples and evidence", "Les exemples",
@@ -744,7 +769,8 @@ LESSONS = [
                     "bring one in. After the first two, the subject follows the verb, which agrees with it: « en témoignent les "
                     "chiffres ».",
                     [
-                        ("Comme le montre l'exemple de la Révolution tranquille, une société peut changer vite.", "As the example of the Quiet Revolution shows, a society can change quickly."),
+                        ("Comme le montre l'exemple de la Révolution tranquille, une société peut changer vite.", "As the example of the Quiet Revolution shows, a society can change quickly.",
+                         ["Comme le montre l'exemple de la Révolution tranquille, une société peut vite changer."]),
                         ("En témoigne le succès de ces initiatives locales.", "The success of these local initiatives bears this out."),
                         ("Prenons l'exemple des réseaux sociaux.", "Take the example of social media."),
                     ]),
@@ -832,7 +858,7 @@ LESSONS = [
         "words.",
         "affirmer #pretendre soutenir nier reconnaître admettre avouer souligner rappeler estimer préciser déclarer",
         [
-            ("Il prétend avoir tout réglé lui-même.", "He claims he sorted it all out himself."),
+            ("Il prétend avoir tout réglé lui-même.", "He claims he sorted it all out himself.", ["Il prétend avoir lui-même tout réglé."]),
             ("La ministre a affirmé que le budget serait tenu.", "The minister stated that the budget would be met."),
             ("Elle soutient qu'elle n'a rien reçu.", "She maintains that she received nothing."),
             ("Le directeur a reconnu une erreur.", "The director admitted a mistake."),
@@ -858,7 +884,7 @@ LESSONS = [
             reply("Pourquoi le journaliste écrit « il prétend » et pas « il dit » ?", "Why does the journalist write 'he claims' and not 'he says'?",
                   ["Pour montrer qu'il doute de ce qu'il rapporte.", "Parce que c'est plus court.", "Parce que « dire » est familier."],
                   "Pour montrer qu'il doute de ce qu'il rapporte.", "To show he doubts what he's reporting.",
-                  "« Prétendre » carries doubt. « Dire » isn't casual, and both verbs are short."),
+                  "« Prétendre » carries doubt. It isn't shorter than « dire », and « dire » isn't casual: it suits any register."),
             build("Il nie avoir été au courant.", "He denies having known about it.", extra=["de"],
                 why="« Nier » is followed directly by the infinitive, without « de »."),
             build("Le directeur a reconnu une erreur.", "The director admitted a mistake.", extra=["nié"],
@@ -905,7 +931,8 @@ LESSONS = [
         ],
         [
             ("Maud", "Tu as suivi le bras de fer entre la mairie et les commerçants ?", "Have you been following the standoff between the council and the shopkeepers?"),
-            ("Idriss", "Oui. L'adjoint au maire est monté au créneau hier soir.", "Yes. The deputy mayor stepped in last night."),
+            ("Idriss", "Oui. L'adjoint au maire est monté au créneau hier soir.", "Yes. The deputy mayor stepped in last night.",
+             ["Oui. L'adjoint au maire est monté hier soir au créneau."]),
             ("Maud", "Il soutenait les commerçants en mars ! Il a retourné sa veste ?", "He was backing the shopkeepers in March! Has he changed sides?"),
             ("Idriss", "Disons qu'il ne veut pas porter le chapeau.", "Let's say he doesn't want to take the blame."),
             ("Maud", "Et dès qu'on lui pose la question, c'est la langue de bois.", "And the moment anyone asks him about it, you get waffle."),
@@ -931,7 +958,8 @@ LESSONS = [
                   accept=["L'opposition tire sur le budget à boulets rouges."],
                   why="« Un boulet » is a cannonball. « Une balle » is a bullet, and nobody heats those until they glow."),
             build("Le gouvernement est au pied du mur.", "The government is being forced to act.", extra=["bas"],
-                  why="At the foot of the wall, all you can do is act. « Être dos au mur » is a little different: there's no way to retreat."),
+                  why="« Être au pied du mur » is to be unable to put off acting or deciding. « Être dos au mur » is close, but "
+                      "stresses that there's no way to retreat."),
             translate("The plan caused an outcry.", "Le projet a provoqué une levée de boucliers.",
                       accept=["Le projet a suscité une levée de boucliers.", "Le projet a déclenché une levée de boucliers.", "Le projet a entraîné une levée de boucliers.",
                               "Le projet a causé une levée de boucliers.", "Le plan a provoqué une levée de boucliers.", "Le plan a suscité une levée de boucliers.",
@@ -959,7 +987,8 @@ LESSONS = [
                     "« La langue de bois » (wooden language) is the careful, empty talk of someone who avoids the question. You can « manier » or « pratiquer » it. Its opposite is « parler sans "
                     "détour » or, in formal French, « sans ambages ».",
                     [
-                        ("Il manie la langue de bois à merveille.", "He's a master of waffle."),
+                        ("Il manie la langue de bois à merveille.", "He's a master of waffle.",
+                         ["Il manie à merveille la langue de bois."]),
                         ("Pas de langue de bois, s'il vous plaît : oui ou non ?", "No waffle, please: yes or no?"),
                         ("Elle a répondu sans détour.", "She gave a straight answer."),
                     ]),

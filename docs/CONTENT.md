@@ -368,15 +368,17 @@ Built by `build_lessons.py` from the Python files in `tools/lessons/`, using the
 
 - an `id` (`a2-restaurant`), a `title` and `goal` in English and French, and a `tip`
 - `words`: deck terms, or `#id` when a term is ambiguous
-- key `phrases`: `fr`, `en`, and an optional `note`
+- key `phrases`: `fr`, `en`, an optional `note`, and an optional `accept`
 - `sections`: a title in both languages, a short explanation, and at least three examples
-- a `dialogue`: speaker, French, and English
+- a `dialogue`: speaker, French, English, and an optional `accept`
 - `exercises`:
 
   - `gap`: a sentence with one `___`, its translation, `choices`, and the `answer`. `accept` lists other words that fit, for a learner who types the gap (*manqué* for *raté*); none of them may be a choice.
   - `reply`: a `line` someone says (with `line_en`), and the right answer among `choices`.
   - `build`: put the shuffled words in order. `extra` adds decoy tiles, and `accept` lists other orders of the same words that are right too.
   - `translate`: type the French for `en`. `accept` lists other correct answers.
+
+**Practise again** also asks for the lines of the phrases, sections, and dialogue, to be rebuilt from their words. `accept` on a line lists the other orders that are as good (*J'ai vécu pendant deux ans à Québec*), as a list at the end of the line in the Python files. The learner sees them as “Also correct”, so leave out an order that is only just possible. A key phrase's card takes them too.
 
 The app shows multiple-choice answers in a shuffled order, different on each try, so the order in the file doesn't matter. Every exercise needs a `why`, shown after each answer, that says why the answer is right and, for multiple choice, what is wrong with the others. The build script checks that the words exist in the decks (hand-written entries are preferred over the frequency list), that choices contain the answer, that a gap has exactly one blank, and the France-style spacing. `LessonsTest` checks the rest: at least ten lessons per level, and in each lesson twelve examples, seven exercises, a four-line dialogue, and every exercise type.
 
@@ -427,9 +429,10 @@ The key phrases of every lesson and the right examples of Common mistakes, as ca
 
 A lesson phrase's id is `ls-`, the lesson id, and the first words of the phrase. A mistake example's id is `mk-`, the mistake id, and its first words. Editing a phrase's later words keeps its card. Rewording its start makes a new card and leaves the old one in place for learners who started it. Sentences are unlisted, take their source's level, and have the source as their first tag (`mistake:` before a mistake id). The Québec, casual, slang, and older-French lessons set the region or register (`REGION` and `REGISTER` in the script). A mistake example's note gives the mistake's summary and the wrong form.
 
-A card's `synonyms` hold the other sentences a typed answer may give. They come from four places:
+A card's `synonyms` hold the other sentences a typed answer may give. They come from five places:
 
 - Where a lesson's translate exercise asks for the same phrase or accepts it, the exercise's other answers. So an answer the lesson accepts is accepted on the card too.
+- The phrase's own `accept` in the lesson, the other right orders of its words.
 - `tools/sentence_address.tsv` (card id, tab, sentence), where the English "you" doesn't say whether tu or vous is meant. It gives the sentence with the other one. Where the sentence agrees with vous, it also has vous meaning several people (« Vous êtes libres jeudi ? »), unless the English says one person. Cards where the sentence settles it stay as they are: a shop, a waiter, an office, a formal letter or a presentation, a cue such as "(polite)", familiar or Québec speech, and quotations.
 - `tools/sentence_gender.tsv`, where the English doesn't say who speaks or is spoken to. It gives the sentence said by or to a woman (« Je suis prête, et toi ? »), or the masculine for a card written in the feminine. It covers each mix of tu, vous, and gender that a card needs, including vous for a group of women (« Vous n'êtes pas obligées de venir »). Cards whose English says who it is, such as "(to a woman)", keep one form.
 - `tools/sentence_numbers.tsv`, for a card written with figures or with a time such as « six heures et quart ». It gives the figures spelled out (« le trois mai », « le premier juin », « dix-huit heures ») and the other clock form (« six heures quinze », « 6 h 15 »).

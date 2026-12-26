@@ -48,9 +48,11 @@ A1 = [
             gap("J'adore ___ chocolat.", "I love chocolate.", ["le", "du", "un"], "le",
                 "After adorer, aimer and détester you talk about the thing in general, so « le ». « Du chocolat » is 'some chocolate', and « un chocolat » a single one."),
             gap("Je ne mange pas ___ viande.", "I don't eat meat.", ["de", "de la", "la"], "de",
-                "After a negative, « de la » becomes « de »."),
+                "After a negative, « de la » becomes « de ». « La viande » would be meat in general, as in « je n'aime pas la viande "
+                "», or a piece you both know about."),
             gap("Il y a ___ pommes dans le panier.", "There are apples in the basket.", ["des", "les", "de la"], "des",
-                "Several apples not mentioned before: « des »."),
+                "Several apples not mentioned before: « des ». « Les pommes » would be the apples you both know about, and « de la » "
+                "is for one thing you don't count."),
             reply("Tu veux du café ?", "Do you want some coffee?",
                   ["Non merci, je n'aime pas le café.", "Non merci, je n'aime pas du café.", "Non merci, je n'aime pas de café."],
                   "Non merci, je n'aime pas le café.", "No thanks, I don't like coffee.",
@@ -104,7 +106,8 @@ A1 = [
             ("Mia", "Je suis de Lyon. Et toi ?", "I'm from Lyon. And you?"),
             ("Hugo", "De Nantes. Qu'est-ce que tu fais dans la vie ?", "From Nantes. What do you do for a living?"),
             ("Mia", "Je suis infirmière. Pourquoi ?", "I'm a nurse. Why?"),
-            ("Hugo", "Parce que ma sœur est infirmière aussi !", "Because my sister's a nurse too!"),
+            ("Hugo", "Parce que ma sœur est infirmière aussi !", "Because my sister's a nurse too!",
+             ["Parce que ma sœur est aussi infirmière !", "Parce que ma sœur aussi est infirmière !"]),
         ],
         [
             gap("___ tu as faim ?", "Are you hungry?", ["Est-ce que", "Qu'est-ce que", "Quel"], "Est-ce que",
@@ -121,9 +124,12 @@ A1 = [
             build("Qu'est-ce que vous voulez ?", "What do you want?", extra=["quoi"],
                   why="'What' at the start is « qu'est-ce que ». « Quoi » goes at the end: « vous voulez quoi ? »."),
             translate("When does the shop open?", "Quand est-ce que le magasin ouvre ?",
-                      accept=["Le magasin ouvre quand ?", "Quand ouvre le magasin ?", "Quand le magasin ouvre-t-il ?", "À quelle heure le magasin ouvre-t-il ?",
-                              "À quelle heure ouvre le magasin ?", "À quelle heure est-ce que le magasin ouvre ?",
-                              "Le magasin ouvre à quelle heure ?"],
+                      accept=["Le magasin ouvre quand ?", "Quand ouvre le magasin ?", "Quand le magasin ouvre-t-il ?",
+                              "À quelle heure le magasin ouvre-t-il ?", "À quelle heure ouvre le magasin ?",
+                              "À quelle heure est-ce que le magasin ouvre ?", "Le magasin ouvre à quelle heure ?",
+                              "La boutique ouvre quand ?", "Quand est-ce que la boutique ouvre ?", "Quand ouvre la boutique ?",
+                              "À quelle heure ouvre la boutique ?", "À quelle heure est-ce que la boutique ouvre ?",
+                              "La boutique ouvre à quelle heure ?"],
                       why="« Quand » + « est-ce que » + the sentence in its usual order. French has no word for 'does' here."),
             translate("Do you speak English?", "Est-ce que vous parlez anglais ?",
                       accept=["Est-ce que tu parles anglais ?", "Vous parlez anglais ?", "Tu parles anglais ?",
@@ -161,10 +167,10 @@ A1 = [
         [
             ("Attendez ici, s'il vous plaît.", "Wait here, please."),
             ("Prends ton manteau, il fait froid.", "Take your coat, it's cold."),
-            ("Tournez à gauche après la poste.", "Turn left after the post office."),
+            ("Tournez à gauche après la poste.", "Turn left after the post office.", ["Tournez après la poste à gauche."]),
             ("Regarde, il neige !", "Look, it's snowing!"),
             ("Ne touche pas, c'est chaud !", "Don't touch, it's hot!", "For a negative order, ne and pas go around the verb."),
-            ("Allons au cinéma ce soir.", "Let's go to the cinema tonight."),
+            ("Allons au cinéma ce soir.", "Let's go to the cinema tonight.", ["Allons ce soir au cinéma."]),
         ],
         [
             ("Maman", "Viens m'aider, s'il te plaît.", "Come and help me, please."),
@@ -195,7 +201,7 @@ A1 = [
                       why="« Oublier » is an -er verb, so the « tu » form drops its s: « n'oublie pas ». With « vous », « n'oubliez pas »."),
         ],
         more=[
-            section("Don't!", "La défense",
+            section("Don't!", "L'interdiction",
                     "To say don't, put « ne » before the verb and « pas » after it. A pronoun stays before the verb: « ne le touche pas ».",
                     [
                         ("Ne parlez pas trop fort.", "Don't talk too loudly."),
@@ -273,7 +279,8 @@ A1 = [
                     [
                         ("Ma grand-mère est très gentille.", "My grandmother is very kind."),
                         ("C'est une longue histoire.", "It's a long story."),
-                        ("Il est heureux, et elle est heureuse aussi.", "He's happy, and she's happy too."),
+                        ("Il est heureux, et elle est heureuse aussi.", "He's happy, and she's happy too.",
+                         ["Il est heureux, et elle aussi est heureuse."]),
                         ("Une vieille dame habite en face.", "An old lady lives opposite."),
                     ]),
             section("Before a vowel", "Devant une voyelle",
@@ -291,8 +298,9 @@ A1 = [
         "Use mon, ma, mes and ce, cette, ces correctly.",
         "Employer correctement mon, ma, mes et ce, cette, ces.",
         "Possessives agree with the thing owned, not with the owner: « sa mère » is his mother or her mother. Before a feminine word "
-        "starting with a vowel, use « mon, ton, son » to make it easier to say: « mon amie ». « Ce » becomes « cet » before a masculine "
-        "word starting with a vowel sound: « cet hôtel ». Add « -ci » or « -là » to the noun to say this one or that one: « ce livre-là ».",
+        "starting with a vowel or a silent h, use « mon, ton, son » to make it easier to say: « mon amie ». « Ce » becomes « cet » "
+        "before a masculine word starting with a vowel sound: « cet hôtel ». Add « -ci » or « -là » to the noun to say this one or "
+        "that one: « ce livre-là ».",
         "frère sœur ami hôtel appartement voiture vélo",
         [
             ("C'est mon frère et ma sœur.", "This is my brother and my sister."),
@@ -355,7 +363,7 @@ A1 = [
         "where you're going or where you've come from.",
         "cinéma gare plage école bureau hôpital marché coin voisin",
         [
-            ("Je vais au cinéma ce soir.", "I'm going to the cinema tonight."),
+            ("Je vais au cinéma ce soir.", "I'm going to the cinema tonight.", ["Je vais ce soir au cinéma."]),
             ("On se retrouve à la gare ?", "Shall we meet at the station?"),
             ("Elle travaille à l'hôpital.", "She works at the hospital."),
             ("Je rentre du bureau à six heures.", "I get back from the office at six."),
@@ -365,7 +373,8 @@ A1 = [
         [
             ("Inès", "Tu vas où ?", "Where are you going?"),
             ("Paul", "Au marché, puis à la boulangerie.", "To the market, then to the bakery."),
-            ("Inès", "Tu passes à la pharmacie aussi ?", "Are you stopping at the chemist's too?"),
+            ("Inès", "Tu passes à la pharmacie aussi ?", "Are you stopping at the chemist's too?",
+             ["Tu passes aussi à la pharmacie ?"]),
             ("Paul", "Non, après, je vais au bureau.", "No, after that I'm going to the office."),
             ("Inès", "Alors moi, je vais à la pharmacie !", "Then I'll go to the chemist's!"),
         ],
@@ -400,8 +409,8 @@ A1 = [
                         ("Elle sort de la piscine.", "She's getting out of the pool."),
                     ]),
             section("Games and music", "Les jeux et la musique",
-                    "Jouer à is for games and sports, jouer de for instruments, so the same merging happens: jouer au foot, jouer aux "
-                    "cartes, jouer du piano, jouer de la guitare.",
+                    "Jouer à is for games and sports you play, jouer de for instruments, so the same merging happens: jouer au foot, "
+                    "jouer aux cartes, jouer du piano, jouer de la guitare.",
                     [
                         ("Le samedi, je joue au foot.", "On Saturdays I play football."),
                         ("Ils jouent aux cartes.", "They're playing cards."),
@@ -466,7 +475,7 @@ A2 = [
                     [
                         ("Ta lettre ? Je l'ai lue hier.", "Your letter? I read it yesterday."),
                         ("Les photos, tu les as prises où ?", "The photos, where did you take them?",
-                         "Here you can hear the agreement: pris becomes prises."),
+                         "Here you can hear the agreement: pris becomes prises.", ["Les photos, où tu les as prises ?"]),
                         ("Je ne les ai pas vus.", "I didn't see them."),
                     ]),
             section("Le or lui?", "Le ou lui ?",
@@ -507,8 +516,9 @@ A2 = [
         [
             gap("J'ai une voisine ___ fait du yoga.", "I have a neighbour who does yoga.", ["qui", "que", "où"], "qui",
                 "A verb (fait) comes straight after, so « qui »."),
-            gap("C'est le restaurant ___ on a mangé samedi.", "That's the restaurant where we ate on Saturday.", ["où", "que", "qui"], "où",
-                "A place where something happened takes « où ». « Que » would be the object of a verb (« le restaurant que j'aime »), and « qui » its subject (« le restaurant qui ferme »)."),
+            gap("C'est le restaurant ___ on a mangé samedi.", "That's the restaurant where we ate on Saturday.", ["où", "qu'", "qui"], "où",
+                "A place where something happened takes « où ». « Que » (« qu' » before a vowel) would be the object of a verb (« le "
+                "restaurant que j'aime »), and « qui » its subject (« le restaurant qui ferme »)."),
             gap("Le pull ___ tu portes est joli.", "The jumper you're wearing is nice.", ["que", "qui", "où"], "que",
                 "A subject (tu) comes next, so « que »."),
             gap("Dis-moi ___ tu penses.", "Tell me what you think.", ["ce que", "ce qui", "que"], "ce que",
@@ -522,7 +532,8 @@ A2 = [
                   why="A subject (« je ») comes next, so « que ». English can leave out 'that', but French can't leave out « que »."),
             translate("The film I saw was great.", "Le film que j'ai vu était génial.",
                       accept=["Le film que j'ai vu était super.", "Le film que j'ai regardé était génial.",
-                              "Le film que j'ai regardé était super.", "Le film que j'ai vu était excellent."],
+                              "Le film que j'ai regardé était super.", "Le film que j'ai vu était excellent.",
+                              "Le film que j'ai regardé était excellent."],
                       why="« Que » can't be left out, even though English says 'the film I saw'. « Était » describes how it was."),
         ],
         more=[
@@ -564,7 +575,8 @@ A2 = [
             ("Zoé", "Tu as fait les courses ?", "Did you do the shopping?"),
             ("Malik", "Non, je n'ai rien acheté. Je n'ai plus d'argent.", "No, I didn't buy anything. I've got no money left."),
             ("Zoé", "Tu ne fais jamais rien !", "You never do anything!"),
-            ("Malik", "Ce n'est pas vrai, j'ai fait la vaisselle hier.", "That's not true, I did the washing-up yesterday."),
+            ("Malik", "Ce n'est pas vrai, j'ai fait la vaisselle hier.", "That's not true, I did the washing-up yesterday.",
+             ["Ce n'est pas vrai, hier j'ai fait la vaisselle."]),
             ("Zoé", "Une fois ! Tu ne la fais qu'une fois par mois.", "Once! You only do it once a month."),
         ],
         [
@@ -580,7 +592,8 @@ A2 = [
                   why="« Jamais » takes the place of « pas », so you never use both. It goes before the participle."),
             build("Elle ne mange que des légumes.", "She only eats vegetables.", extra=["pas"],
                   why="« Ne… que » is 'only'. « Que » goes right before the thing you limit, and there's no « pas »."),
-            translate("I don't know anyone here.", "Je ne connais personne ici.", accept=["Je connais personne ici."],
+            translate("I don't know anyone here.", "Je ne connais personne ici.", accept=["Je connais personne ici.",
+                                                                                          "Ici, je ne connais personne."],
                       why="« Ne… personne » is 'not… anyone', with no « pas ». You use « connaître » for knowing people."),
             translate("She doesn't live here any more.", "Elle n'habite plus ici.", accept=["Elle habite plus ici.", "Elle ne vit plus ici."],
                       why="« Ne… plus » is 'not any more'. « Ne » becomes « n' » before a vowel or a silent h."),
@@ -595,11 +608,13 @@ A2 = [
                         ("Je n'ai rencontré personne.", "I didn't meet anyone."),
                     ]),
             section("One-word answers", "Répondre en un mot",
-                    "On their own, the negative words drop « ne ». « Pas du tout » means not at all, and « moi non plus » means me neither.",
+                    "On their own, the negative words drop « ne ». « Pas du tout » means not at all, and « moi non plus » means me "
+                    "neither. To say yes to a negative question, use « si ». In Québec, « oui » is common too.",
                     [
                         ("Tu as faim ? Pas du tout.", "Are you hungry? Not at all."),
                         ("Qui a appelé ? Personne.", "Who called? Nobody."),
                         ("Tu n'aimes pas le froid ? Moi non plus.", "You don't like the cold? Me neither."),
+                        ("Tu n'as pas faim ? Si, un peu.", "Aren't you hungry? Yes, a little."),
                     ]),
         ],
     ),
@@ -615,7 +630,8 @@ A2 = [
         [
             ("C'est mon voisin. Il est très gentil.", "That's my neighbour. He's very kind."),
             ("Elle est infirmière.", "She's a nurse."),
-            ("C'est une infirmière formidable.", "She's a wonderful nurse.", "With an adjective, the job becomes a noun: c'est une…"),
+            ("C'est une infirmière formidable.", "She's a wonderful nurse.", "With an adjective, the job becomes a noun: c'est une…",
+             ["C'est une formidable infirmière."]),
             ("Tu as vu Venise ? C'est magnifique !", "Have you seen Venice? It's magnificent!"),
             ("Ce livre ? Il est passionnant.", "This book? It's gripping."),
             ("Il est important de dormir assez.", "It's important to get enough sleep.",
@@ -624,7 +640,8 @@ A2 = [
         [
             ("Léo", "C'est qui, la fille avec Marc ?", "Who's the girl with Marc?"),
             ("Jade", "C'est Camille. Elle est italienne.", "That's Camille. She's Italian."),
-            ("Léo", "Ah bon ? Elle parle très bien français.", "Really? She speaks French very well."),
+            ("Léo", "Ah bon ? Elle parle très bien français.", "Really? She speaks French very well.",
+             ["Ah bon ? Elle parle français très bien."]),
             ("Jade", "Oui, c'est une prof de français, en fait !", "Yes, she's a French teacher, actually!"),
             ("Léo", "Ah, c'est logique.", "Ah, that makes sense."),
         ],
@@ -644,8 +661,8 @@ A2 = [
                       "next."),
             build("Il est important de voter.", "It's important to vote.", extra=["à"],
                   why="« Il est » + adjective takes « de » before an infinitive that comes next. « À » goes with « c'est facile à faire »."),
-            translate("She's a doctor.", "Elle est médecin.", accept=["C'est un médecin.", "C'est une médecin.",
-                              "Elle est docteure.", "Elle est docteur."],
+            translate("She's a doctor.", "Elle est médecin.", accept=["C'est un médecin.", "C'est une médecin.", "Elle est docteure.",
+                                                                      "Elle est docteur.", "C'est un docteur.", "C'est une docteure."],
                       why="A job after « elle est » has no article. With « c'est », it needs one: « c'est un médecin »."),
         ],
         more=[
@@ -705,13 +722,16 @@ A2 = [
                   why="« Il ne faut pas » is a ban for everyone: 'you mustn't'. « Dois » would need « tu » or « je »."),
             translate("I have to work tomorrow.", "Je dois travailler demain.",
                       accept=["Il faut que je travaille demain.", "Demain, je dois travailler.", "Demain, il faut que je travaille.",
-                              "Je suis obligé de travailler demain.", "Je suis obligée de travailler demain."],
+                              "Je suis obligé de travailler demain.", "Je suis obligée de travailler demain.",
+                              "Demain, je suis obligé de travailler.", "Demain, je suis obligée de travailler."],
                       why="« Devoir » + infinitive: je dois travailler."),
             translate("You don't have to pay.", "Vous n'êtes pas obligé de payer.",
                       accept=["Tu n'es pas obligé de payer.", "Tu n'as pas besoin de payer.", "Vous n'avez pas besoin de payer.",
                               "Pas besoin de payer.", "Vous n'êtes pas obligés de payer.", "Tu n'es pas obligée de payer.",
-                              "Vous n'êtes pas obligée de payer.", "Vous n'êtes pas obligées de payer.",
-                              "Tu n'as pas à payer.", "Vous n'avez pas à payer.", "Ce n'est pas nécessaire de payer.", "Il n'est pas nécessaire de payer."],
+                              "Vous n'êtes pas obligée de payer.", "Vous n'êtes pas obligées de payer.", "Tu n'as pas à payer.",
+                              "Vous n'avez pas à payer.", "Ce n'est pas nécessaire de payer.", "Il n'est pas nécessaire de payer.",
+                              "Tu n'es pas forcé de payer.", "Tu n'es pas forcée de payer.", "Vous n'êtes pas forcé de payer.",
+                              "Vous n'êtes pas forcée de payer.", "Vous n'êtes pas forcés de payer.", "Vous n'êtes pas forcées de payer."],
                       why="« Ne pas être obligé de » or « ne pas avoir besoin de ». « Vous ne devez pas payer » would mean you mustn't pay."),
         ],
         more=[
@@ -743,16 +763,18 @@ A2 = [
         [
             ("J'apprends le français depuis six mois.", "I've been learning French for six months."),
             ("Je suis arrivé il y a trois jours.", "I arrived three days ago."),
-            ("J'ai vécu à Québec pendant deux ans.", "I lived in Québec City for two years."),
+            ("J'ai vécu à Québec pendant deux ans.", "I lived in Québec City for two years.", ["J'ai vécu pendant deux ans à Québec."]),
             ("J'ai fait le trajet en une heure.", "I did the journey in an hour."),
             ("Le train part dans dix minutes.", "The train leaves in ten minutes."),
-            ("Tu habites ici depuis quand ?", "How long have you lived here?"),
+            ("Tu habites ici depuis quand ?", "How long have you lived here?", ["Tu habites depuis quand ici ?"]),
         ],
         [
-            ("Clara", "Tu travailles ici depuis longtemps ?", "Have you worked here long?"),
-            ("Raphaël", "Depuis mars. Je suis arrivé à Bordeaux il y a un an.", "Since March. I came to Bordeaux a year ago."),
+            ("Clara", "Tu travailles ici depuis longtemps ?", "Have you worked here long?", ["Tu travailles depuis longtemps ici ?"]),
+            ("Raphaël", "Depuis mars. Je suis arrivé à Bordeaux il y a un an.", "Since March. I came to Bordeaux a year ago.",
+             ["Depuis mars. Je suis arrivé il y a un an à Bordeaux."]),
             ("Clara", "Et avant ?", "And before that?"),
-            ("Raphaël", "J'ai travaillé à Lille pendant cinq ans.", "I worked in Lille for five years."),
+            ("Raphaël", "J'ai travaillé à Lille pendant cinq ans.", "I worked in Lille for five years.",
+             ["J'ai travaillé pendant cinq ans à Lille."]),
             ("Clara", "Bon, la réunion commence dans cinq minutes. On y va ?", "Right, the meeting starts in five minutes. Shall we go?"),
         ],
         [
@@ -796,7 +818,8 @@ A2 = [
                     "dans deux jours ». « Pour » is a planned length of time: « je pars pour une semaine ».",
                     [
                         ("J'ai lu ce livre en deux jours.", "I read this book in two days."),
-                        ("Je pars en vacances dans deux jours.", "I'm going on holiday in two days."),
+                        ("Je pars en vacances dans deux jours.", "I'm going on holiday in two days.",
+                         ["Je pars dans deux jours en vacances."]),
                         ("Je pars pour une semaine.", "I'm going away for a week."),
                     ]),
         ],
@@ -845,7 +868,8 @@ B1 = [
                   why="« Parler à quelqu'un de quelque chose »: « m' » is to me and « en » is about it. « En » always comes last."),
             translate("Give it to me (with two pronouns).", "Donne-le-moi.", accept=["Donnez-le-moi.", "Donne-la-moi.", "Donnez-la-moi."],
                   why="In a positive order, the thing comes first and then the person, with hyphens: « donne-le-moi ». Use « la » if the thing is feminine."),
-            translate("You're welcome.", "Je vous en prie.", accept=["Je t'en prie.", "De rien.", "Il n'y a pas de quoi.", "Pas de quoi."],
+            translate("You're welcome.", "Je vous en prie.", accept=["Je t'en prie.", "De rien.", "Il n'y a pas de quoi.", "Pas de quoi.",
+                                                                     "Avec plaisir.", "Ce n'est rien."],
                   why="Learn « je vous en prie » whole. « Je t'en prie » is for someone you call « tu », and « de rien » is more casual."),
         ],
         more=[
@@ -886,9 +910,10 @@ B1 = [
         ],
         [
             ("Yanis", "Ton français est super ! Tu l'as appris comment ?", "Your French is great! How did you learn it?"),
-            ("Emma", "En vivant à Lyon pendant deux ans.", "By living in Lyon for two years."),
+            ("Emma", "En vivant à Lyon pendant deux ans.", "By living in Lyon for two years.", ["En vivant pendant deux ans à Lyon."]),
             ("Yanis", "Et tu prenais des cours ?", "And did you take lessons?"),
-            ("Emma", "Un peu, mais j'ai surtout progressé en parlant avec mes voisins.", "A bit, but I mostly improved by talking to my neighbours."),
+            ("Emma", "Un peu, mais j'ai surtout progressé en parlant avec mes voisins.", "A bit, but I mostly improved by talking to my neighbours.",
+             ["Un peu, mais j'ai progressé surtout en parlant avec mes voisins."]),
             ("Yanis", "C'est en forgeant qu'on devient forgeron !", "Practice makes perfect!"),
         ],
         [
@@ -981,7 +1006,9 @@ B1 = [
                   why="After « je veux que », the subjunctive of être is « que tu sois ». « Es » is the present indicative."),
             translate("We need to talk.", "Il faut qu'on parle.",
                       accept=["Il faut que nous parlions.", "On doit parler.", "Nous devons parler.", "Il faut qu'on se parle.",
-                              "On doit se parler.", "On a besoin de parler.", "Nous avons besoin de parler."],
+                              "On doit se parler.", "On a besoin de parler.", "Nous avons besoin de parler.", "Il faut qu'on discute.",
+                              "Il faut que nous discutions.", "On doit discuter.", "Nous devons discuter.", "Nous devons nous parler.",
+                              "Il faut que nous nous parlions."],
                       why="« Il faut que » + subjunctive. With « on », the subjunctive of parler is « qu'on parle »."),
         ],
         more=[
@@ -1030,13 +1057,16 @@ B1 = [
             ("Tu sais où il habite ?", "Do you know where he lives?"),
             ("Dis-moi ce que tu veux.", "Tell me what you want."),
             ("Je ne sais pas ce qui se passe.", "I don't know what's going on."),
-            ("Pouvez-vous me dire à quelle heure part le train ?", "Can you tell me what time the train leaves?"),
+            ("Pouvez-vous me dire à quelle heure part le train ?", "Can you tell me what time the train leaves?",
+             ["Pouvez-vous me dire à quelle heure le train part ?"]),
             ("Je voudrais savoir combien ça coûte.", "I'd like to know how much it costs."),
         ],
         [
-            ("Touriste", "Excusez-moi, vous savez où se trouve la gare ?", "Excuse me, do you know where the station is?"),
+            ("Touriste", "Excusez-moi, vous savez où se trouve la gare ?", "Excuse me, do you know where the station is?",
+             ["Excusez-moi, vous savez où la gare se trouve ?"]),
             ("Passante", "C'est tout droit. Mais je ne sais pas s'il y a encore des trains.", "It's straight ahead. But I don't know if there are still any trains."),
-            ("Touriste", "Vous savez à quelle heure part le dernier ?", "Do you know what time the last one leaves?"),
+            ("Touriste", "Vous savez à quelle heure part le dernier ?", "Do you know what time the last one leaves?",
+             ["Vous savez à quelle heure le dernier part ?"]),
             ("Passante", "Non, désolée. Demandez au guichet ce qu'ils vous conseillent.", "No, sorry. Ask at the ticket office what they suggest."),
         ],
         [
@@ -1066,7 +1096,8 @@ B1 = [
                     "savoir… ». It's how people ask strangers and staff for information.",
                     [
                         ("Pourriez-vous me dire où sont les toilettes ?", "Could you tell me where the toilets are?"),
-                        ("Savez-vous si la pharmacie est ouverte le dimanche ?", "Do you know if the chemist's is open on Sundays?"),
+                        ("Savez-vous si la pharmacie est ouverte le dimanche ?", "Do you know if the chemist's is open on Sundays?",
+                         ["Savez-vous si le dimanche la pharmacie est ouverte ?"]),
                         ("Je voudrais savoir pourquoi ma commande n'est pas arrivée.", "I'd like to know why my order hasn't arrived."),
                     ]),
             section("Reporting a question", "Rapporter une question",
@@ -1108,7 +1139,8 @@ B1 = [
                 "« Partir » takes être, so the plus-que-parfait is « elle était partie »."),
             gap("Je n'avais ___ vu un si beau paysage.", "I had never seen such a beautiful landscape.", ["jamais", "rien", "personne"], "jamais",
                 "« Ne… jamais » is never, and it goes around the auxiliary: « je n'avais jamais vu ». « Rien » is nothing, and "
-                "« personne » is nobody."),
+                "« personne » is nobody.",
+                accept=["encore jamais"]),
             reply("Pourquoi tu n'es pas entré ?", "Why didn't you go in?",
                   ["J'avais oublié mes clés.", "J'oublierai mes clés.", "J'oublie mes clés."], "J'avais oublié mes clés.",
                   "I'd forgotten my keys.",
@@ -1127,7 +1159,8 @@ B1 = [
                     [
                         ("Il pleuvait, et je n'avais pas pris de parapluie.", "It was raining, and I hadn't taken an umbrella."),
                         ("La veille, on avait beaucoup marché.", "The day before, we had walked a lot."),
-                        ("Ils s'étaient rencontrés à Lyon dix ans plus tôt.", "They had met in Lyon ten years earlier."),
+                        ("Ils s'étaient rencontrés à Lyon dix ans plus tôt.", "They had met in Lyon ten years earlier.",
+                         ["Ils s'étaient rencontrés dix ans plus tôt à Lyon."]),
                     ]),
             section("After si and in reported speech", "Après si et dans le discours rapporté",
                     "« Si » + plus-que-parfait is a regret about the past: « si j'avais su ! » (if only I'd known!). In reported speech, "
@@ -1224,9 +1257,10 @@ B2 = [
         [
             ("Votre point de vue est intéressant, mais le mien est différent.", "Your point of view is interesting, but mine is different."),
             ("Nos arguments sont plus solides que les leurs.", "Our arguments are stronger than theirs."),
-            ("Mon idée rejoint la vôtre sur un point.", "My idea agrees with yours on one point."),
+            ("Mon idée rejoint la vôtre sur un point.", "My idea agrees with yours on one point.",
+             ["Mon idée rejoint sur un point la vôtre."]),
             ("Je préfère ma méthode à celle de mon collègue.", "I prefer my method to my colleague's."),
-            ("À chacun le sien.", "Each to their own."),
+            ("À chacun le sien.", "To each what is theirs."),
             ("Je ne parle pas de votre projet, je parle du nôtre.", "I'm not talking about your project, I'm talking about ours."),
         ],
         [
@@ -1254,7 +1288,8 @@ B2 = [
             build("Ce n'est pas ma faute, c'est la tienne.", "It's not my fault, it's yours.", extra=["ta"],
                   why="« Faute » is feminine, so 'yours' is « la tienne ». « Ta » needs a noun."),
             translate("Our project is cheaper than theirs.", "Notre projet coûte moins cher que le leur.",
-                      accept=["Notre projet est moins cher que le leur.", "Notre projet est moins coûteux que le leur."],
+                      accept=["Notre projet est moins cher que le leur.", "Notre projet est moins coûteux que le leur.",
+                              "Notre projet est meilleur marché que le leur.", "Notre projet revient moins cher que le leur."],
                       why="« Projet » is masculine singular, so 'theirs' is « le leur ». « Leur » takes no e."),
         ],
         more=[
@@ -1300,10 +1335,13 @@ B2 = [
         ],
         [
             ("Lina", "Tu as vu ? Le pont va être fermé pendant six mois.", "Have you seen? The bridge is going to be closed for six months."),
-            ("Hugo", "Oui, la décision a été prise par la mairie hier.", "Yes, the decision was taken by the council yesterday."),
-            ("Lina", "Et on fait comment pour aller travailler ?", "And how are we supposed to get to work?"),
+            ("Hugo", "Oui, la décision a été prise par la mairie hier.", "Yes, the decision was taken by the council yesterday.",
+             ["Oui, la décision a été prise hier par la mairie."]),
+            ("Lina", "Et on fait comment pour aller travailler ?", "And how are we supposed to get to work?",
+             ["Et comment on fait pour aller travailler ?"]),
             ("Hugo", "Des bus seront mis en place, apparemment.", "Buses will be laid on, apparently."),
-            ("Lina", "On nous a déjà promis ça l'année dernière…", "We were promised that last year…"),
+            ("Lina", "On nous a déjà promis ça l'année dernière…", "We were promised that last year…",
+             ["On nous a promis ça déjà l'année dernière…"]),
         ],
         [
             gap("La lettre a été ___ par la directrice.", "The letter was signed by the director.", ["signée", "signé", "signer"], "signée",
@@ -1328,7 +1366,8 @@ B2 = [
             build("Ce plat se mange chaud.", "This dish is eaten hot.", extra=["est"],
                   why="« Se manger » says how a dish is usually eaten, with no « être »."),
             translate("French is spoken here.", "On parle français ici.",
-                      accept=["Ici, on parle français.", "Le français est parlé ici.", "Le français se parle ici."],
+                      accept=["Ici, on parle français.", "Le français est parlé ici.", "Le français se parle ici.",
+                              "On parle le français ici.", "Ici, on parle le français."],
                       why="With no doer named, « on » is the most natural choice."),
         ],
         more=[
@@ -1402,11 +1441,18 @@ B2 = [
             build("Nous aurons fini dans une heure.", "We'll have finished in an hour.", extra=["serons"],
                   why="« Finir » takes « avoir »: « nous aurons fini »."),
             translate("Call me when you've arrived.", "Appelle-moi quand tu seras arrivé.",
-                      accept=["Appelle-moi quand tu seras arrivée.", "Appelez-moi quand vous serez arrivé.", "Appelez-moi quand vous serez arrivée.",
-                              "Appelez-moi quand vous serez arrivés.", "Appelez-moi quand vous serez arrivées.",
-                              "Appelle-moi dès que tu seras arrivé.", "Appelle-moi dès que tu seras arrivée.",
-                              "Appelez-moi dès que vous serez arrivé.", "Appelez-moi dès que vous serez arrivée.",
-                              "Appelez-moi dès que vous serez arrivés.", "Appelez-moi dès que vous serez arrivées."],
+                      accept=["Appelle-moi quand tu seras arrivée.", "Appelez-moi quand vous serez arrivé.",
+                              "Appelez-moi quand vous serez arrivée.", "Appelez-moi quand vous serez arrivés.",
+                              "Appelez-moi quand vous serez arrivées.", "Appelle-moi dès que tu seras arrivé.",
+                              "Appelle-moi dès que tu seras arrivée.", "Appelez-moi dès que vous serez arrivé.",
+                              "Appelez-moi dès que vous serez arrivée.", "Appelez-moi dès que vous serez arrivés.",
+                              "Appelez-moi dès que vous serez arrivées.", "Quand tu seras arrivé, appelle-moi.",
+                              "Quand tu seras arrivée, appelle-moi.", "Appelle-moi lorsque tu seras arrivé.",
+                              "Appelle-moi lorsque tu seras arrivée.", "Appelle-moi une fois que tu seras arrivé.",
+                              "Appelle-moi une fois que tu seras arrivée.", "Téléphone-moi quand tu seras arrivé.",
+                              "Téléphone-moi quand tu seras arrivée.", "Quand vous serez arrivé, appelez-moi.",
+                              "Quand vous serez arrivée, appelez-moi.", "Quand vous serez arrivés, appelez-moi.",
+                              "Quand vous serez arrivées, appelez-moi."],
                       why="The arrival is still to come, so after « quand » French uses the futur antérieur: « tu seras arrivé »."),
         ],
         more=[
@@ -1448,7 +1494,8 @@ B2 = [
         [
             ("Le garagiste", "Bonjour, qu'est-ce qui ne va pas ?", "Hello, what's the problem?"),
             ("La cliente", "Les freins font un bruit bizarre. Je voudrais les faire vérifier.", "The brakes are making a strange noise. I'd like to have them checked."),
-            ("Le garagiste", "D'accord. Vous voulez qu'on fasse aussi la vidange ?", "OK. Do you want us to do an oil change as well?"),
+            ("Le garagiste", "D'accord. Vous voulez qu'on fasse aussi la vidange ?", "OK. Do you want us to do an oil change as well?",
+             ["D'accord. Vous voulez qu'on fasse la vidange aussi ?", "D'accord. Vous voulez aussi qu'on fasse la vidange ?"]),
             ("La cliente", "Oui, je ne l'ai pas fait faire depuis un an.", "Yes, I haven't had one done for a year."),
             ("Le garagiste", "Très bien. Je vous fais signer le devis et on s'en occupe.", "Fine. I'll get you to sign the quote and we'll see to it."),
         ],
@@ -1485,7 +1532,8 @@ B2 = [
                     "infinitive: « laisse-moi parler ».",
                     [
                         ("Le prof fait travailler ses élèves.", "The teacher makes his pupils work."),
-                        ("La prof fait lire un poème aux élèves.", "The teacher has the pupils read a poem."),
+                        ("La prof fait lire un poème aux élèves.", "The teacher has the pupils read a poem.",
+                         ["La prof fait lire aux élèves un poème."]),
                         ("Je lui ai fait goûter le fromage.", "I had him taste the cheese."),
                     ]),
             section("Se faire", "Se faire + infinitif",
@@ -1523,9 +1571,8 @@ B2 = [
         [
             gap("Je suis ravie que vous ___ venus.", "I'm delighted you came.", ["soyez", "êtes", "ayez"], "soyez",
                 "« Être ravi que » takes the subjunctive, and « venir » takes « être »: « que vous soyez venus ». « Êtes » is the indicative."),
-            gap("C'est dommage qu'ils n'___ pas gagné.", "It's a shame they didn't win.", ["aient", "ont", "soient"], "aient",
-                "« C'est dommage que » takes the subjunctive: « qu'ils aient gagné ». « Ont » is the indicative, and « gagner » doesn't take "
-                "« être »."),
+            gap("C'est dommage qu'ils n'___ pas gagné.", "It's a shame they didn't win.", ["aient", "ont", "auraient"], "aient",
+                "« C'est dommage que » takes the subjunctive: « qu'ils aient gagné ». « Ont » is the indicative, and « auraient » the conditional."),
             gap("Bien qu'elle ___ tout préparé, la fête a été annulée.", "Although she had prepared everything, the party was cancelled.", ["ait", "a", "avait"], "ait",
                 "« Bien que » always takes the subjunctive, here the past subjunctive for something done first. « A » and « avait » are "
                 "indicative."),
@@ -1584,7 +1631,8 @@ B2 = [
         [
             ("Agathe", "Tu as fini les lettres que je t'ai données ?", "Have you finished the letters I gave you?"),
             ("Victor", "Oui, je les ai toutes écrites ce matin.", "Yes, I wrote them all this morning."),
-            ("Agathe", "Et les clés de la salle, tu les as mises où ?", "And the keys to the room, where did you put them?"),
+            ("Agathe", "Et les clés de la salle, tu les as mises où ?", "And the keys to the room, where did you put them?",
+             ["Et les clés de la salle, où tu les as mises ?"]),
             ("Victor", "Je les ai laissées sur ton bureau.", "I left them on your desk."),
         ],
         [
@@ -1595,7 +1643,8 @@ B2 = [
                 "« L' » stands for « ma valise », feminine singular, and comes before the verb, so « mise ».",
                 accept=["posée"]),
             gap("J'ai ___ une lettre à ma grand-mère.", "I wrote a letter to my grandmother.", ["écrit", "écrite", "écrites"], "écrit",
-                "The object, « une lettre », comes after the verb, so the participle stays as it is."),
+                "The object, « une lettre », comes after the verb, so the participle stays as it is.",
+                accept=["rédigé"]),
             gap("Mes sœurs ? Je leur ai ___ hier.", "My sisters? I phoned them yesterday.", ["téléphoné", "téléphonées", "téléphonés"], "téléphoné",
                 "« Leur » is an indirect object (téléphoner à quelqu'un), so there's no agreement."),
             reply("Tu as vu mes lunettes ?", "Have you seen my glasses?",
@@ -1624,7 +1673,7 @@ B2 = [
                     "There is no agreement with « en », with an indirect object, or when the object comes after the verb. « Fait » before an "
                     "infinitive never agrees.",
                     [
-                        ("Des fraises ? J'en ai trop mangé.", "Strawberries? I ate too many."),
+                        ("Des fraises ? J'en ai trop mangé.", "Strawberries? I ate too many.", ["Des fraises ? J'en ai mangé trop."]),
                         ("Je leur ai écrit la semaine dernière.", "I wrote to them last week."),
                         ("La maison qu'ils ont fait construire est immense.", "The house they had built is huge."),
                     ]),
@@ -1644,12 +1693,14 @@ B2 = [
             ("Je vous écris afin de confirmer notre rendez-vous.", "I am writing to confirm our appointment."),
             ("Parle doucement pour que le bébé ne se réveille pas.", "Speak quietly so the baby doesn't wake up."),
             ("Il est parti tôt de peur de rater son train.", "He left early for fear of missing his train."),
-            ("Range tes affaires de façon à laisser le passage libre.", "Put your things away so as to leave the way clear."),
+            ("Range tes affaires de façon à laisser le passage libre.", "Put your things away so as to leave the way clear.",
+             ["Range tes affaires de façon à laisser libre le passage."]),
             ("Elle suit des cours en vue d'un examen.", "She's taking classes with an exam in mind."),
         ],
         [
             ("Inès", "Pourquoi tu apprends l'allemand ?", "Why are you learning German?"),
-            ("Paul", "Pour travailler à Berlin l'année prochaine.", "To work in Berlin next year."),
+            ("Paul", "Pour travailler à Berlin l'année prochaine.", "To work in Berlin next year.",
+             ["Pour travailler l'année prochaine à Berlin."]),
             ("Inès", "Ah, et tu prends des cours ?", "Oh, and are you taking classes?"),
             ("Paul", "Oui, deux soirs par semaine, pour que mes futurs collègues me comprennent !", "Yes, two evenings a week, so that my future colleagues can understand me!"),
         ],
@@ -1657,11 +1708,11 @@ B2 = [
             gap("Je t'explique ___ tu comprennes.", "I'm explaining so that you understand.", ["pour que", "pour", "parce que"], "pour que",
                 "There are two subjects (je, tu), so « pour que » and the subjunctive. « Pour » needs an infinitive, and « parce que » gives "
                 "a cause, not a purpose.",
-                accept=["afin que", "de sorte que"]),
+                accept=["afin que", "de sorte que", "de façon que", "de manière que"]),
             gap("Il travaille le samedi ___ gagner un peu plus.", "He works on Saturdays to earn a bit more.", ["pour", "pour que", "afin que"], "pour",
                 "There is one subject (he works, he earns), so « pour » and the infinitive. « Pour que » and « afin que » need a new subject "
                 "and the subjunctive.",
-                accept=["afin de", "histoire de", "en vue de"]),
+                accept=["afin de", "histoire de", "en vue de", "dans le but de", "de façon à", "de manière à"]),
             gap("Prends un parapluie, de peur qu'il ___.", "Take an umbrella, in case it rains.", ["pleuve", "pleut", "pleuvra"], "pleuve",
                 "« De peur que » takes the subjunctive: « qu'il pleuve ». Careful writing often adds « ne »: « de peur qu'il ne pleuve ».",
                 accept=["ne pleuve"]),
@@ -1677,8 +1728,11 @@ B2 = [
                       accept=["Je fais des économies pour acheter une voiture.", "J'économise pour m'acheter une voiture.",
                               "Je fais des économies pour m'acheter une voiture.", "Je mets de l'argent de côté pour acheter une voiture.",
                               "J'économise pour acheter un char.", "Je fais des économies pour acheter un char.",
-                              "J'économise de l'argent pour acheter une voiture.",
-                              "J'économise de l'argent pour m'acheter une voiture."],
+                              "J'économise de l'argent pour acheter une voiture.", "J'économise de l'argent pour m'acheter une voiture.",
+                              "J'épargne pour acheter une voiture.", "J'épargne pour m'acheter une voiture.",
+                              "Je mets de l'argent de côté pour m'acheter une voiture.", "J'économise afin d'acheter une voiture.",
+                              "Je fais des économies afin d'acheter une voiture.", "J'économise pour acheter une auto.",
+                              "Je fais des économies pour acheter une auto."],
                       why="One subject, so « pour » + infinitive."),
         ],
         more=[
@@ -1738,7 +1792,7 @@ C1 = [
                 accept=["désirant", "voulant", "demandant", "qui souhaitent", "qui veulent", "qui demandent"]),
             gap("C'est un argument très ___.", "It's a very convincing argument.", ["convaincant", "convainquant", "convaincu"], "convaincant",
                 "The adjective is spelt « convaincant »; « convainquant » is the participle (en convainquant). « Convaincu » means convinced.",
-                accept=["persuasif"]),
+                accept=["persuasif", "probant"]),
             reply("Cette phrase est-elle correcte : « En sortant du bus, la pluie a commencé » ?", "Is this sentence correct: 'Getting off the bus, the rain started'?",
                   ["Non, c'est la pluie qui sortirait du bus. Il faut : « Quand je suis sorti du bus, il a commencé à pleuvoir. »", "Oui, c'est parfait.", "Oui, si on ajoute une virgule."],
                   "Non, c'est la pluie qui sortirait du bus. Il faut : « Quand je suis sorti du bus, il a commencé à pleuvoir. »",
@@ -1840,7 +1894,7 @@ C2 = [
                     "takes), « vaille que vaille » (somehow or other), « soit dit en passant » (incidentally). « Qui l'eût cru ? » (who'd have "
                     "thought it?) and « ne fût-ce que » (if only) keep a literary ring.",
                     [
-                        ("Il faut réussir coûte que coûte.", "We have to succeed whatever it takes."),
+                        ("Il faut réussir coûte que coûte.", "We have to succeed whatever it takes.", ["Il faut coûte que coûte réussir."]),
                         ("Soit dit en passant, il ne m'a jamais remboursé.", "Incidentally, he never paid me back."),
                         ("On a continué vaille que vaille.", "We carried on somehow or other."),
                     ]),
@@ -1905,8 +1959,10 @@ C2 = [
                     [
                         ("Peut-être le directeur acceptera-t-il.", "Perhaps the director will accept."),
                         ("Sans doute les enfants sont-ils fatigués.", "No doubt the children are tired."),
-                        ("La maison où habitait mon grand-père a été vendue.", "The house where my grandfather lived has been sold."),
-                        ("Je te rends le livre que m'a prêté Julie.", "I'm giving you back the book Julie lent me."),
+                        ("La maison où habitait mon grand-père a été vendue.", "The house where my grandfather lived has been sold.",
+                         ["La maison où mon grand-père habitait a été vendue."]),
+                        ("Je te rends le livre que m'a prêté Julie.", "I'm giving you back the book Julie lent me.",
+                         ["Je te rends le livre que Julie m'a prêté."]),
                     ]),
             section("Speech or writing?", "À l'oral ou à l'écrit ?",
                     "Each of these has an everyday version. In speech, put the adverb after the verb, or use « que »: « il viendra peut-être », "
@@ -1930,7 +1986,7 @@ C2 = [
         "savoir:verbe oser cesser craindre abuser #si-je-ne-m-abuse #ne-guere #de-peur-que",
         [
             ("Je ne saurais vous dire.", "I couldn't tell you."),
-            ("Il ne cesse de pleuvoir depuis lundi.", "It hasn't stopped raining since Monday."),
+            ("Il ne cesse de pleuvoir depuis lundi.", "It hasn't stopped raining since Monday.", ["Il ne cesse depuis lundi de pleuvoir."]),
             ("Je n'ose y croire.", "I hardly dare believe it."),
             ("Si je ne m'abuse, nous nous sommes déjà rencontrés.", "If I'm not mistaken, we've met before."),
             ("Partez avant qu'il ne soit trop tard.", "Leave before it's too late."),

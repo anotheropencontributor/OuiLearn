@@ -12,7 +12,7 @@
         <item quantity="one">Practice this one</item>
         <item quantity="other">Practice these %1$d</item>
     </plurals>
-    <string name="about_summary">Licenses, sources, and credits</string>
+    <string name="about_summary">Licenses, sources, credits, and privacy</string>
     <string name="about_licensing">Which license covers what</string>
     <string name="about_credit_sounds">Sound effects, synthesized for OuiLearn by tools/make_sounds.py</string>
     <string name="setup_look">The theme and the English spelling follow your device. Change them, and the colors, in Settings.</string>

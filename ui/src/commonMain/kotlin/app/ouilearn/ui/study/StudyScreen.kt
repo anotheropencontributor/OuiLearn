@@ -119,6 +119,7 @@ import app.ouilearn.ui.entry.ReportDialog
 import app.ouilearn.ui.entry.reportButtonsOn
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.platform.KeepScreenOn
+import app.ouilearn.ui.wordlist.isOwn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_more
@@ -268,7 +269,8 @@ private fun StudyPage(
             val title = titleWith(panel)
             // On a narrow screen the bar keeps to how far the session is, Undo and the menu, which has the rest.
             val fewButtons = !LocalWideLayout.current
-            val reports = reportButtonsOn()
+            // Nobody else can correct a card of the learner's own, and its word is theirs to share.
+            val reports = reportButtonsOn() && state.entry?.isOwn != true
             // While an answer waits to be saved, on a full device say, nothing here can change it.
             val canUndo = state.canUndo && !state.saving
             val actions: @Composable RowScope.() -> Unit = {

@@ -975,7 +975,8 @@
     <string name="theme_dark">Sombre</string>
     <string name="settings_reminders">Rappels</string>
     <string name="settings_reminder_enabled">Rappel quotidien</string>
-    <string name="settings_reminder_help">Envoyé seulement si l’objectif n’est pas atteint et que des cartes attendent</string>
+    <string name="settings_reminder_help">Une notification, envoyée seulement si l’objectif n’est pas atteint et que des cartes attendent</string>
+    <string name="settings_reminder_routine">Une notification, envoyée seulement tant qu’il reste une étape de votre routine, ou que l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="settings_reminder_time">Heure du rappel</string>
     <string name="settings_data">Sauvegardes et données</string>
     <string name="settings_about">Aide et à propos</string>
@@ -987,7 +988,7 @@
     <string name="settings_folder_motion">Animations et célébrations</string>
 
     <string name="backup_export">Exporter une sauvegarde</string>
-    <string name="backup_export_help">Progression, historique, notes, vos propres cartes et réglages</string>
+    <string name="backup_export_help">Progression, historique, notes, vos propres textes et cartes, routines et réglages</string>
     <string name="backup_import">Restaurer une sauvegarde</string>
     <string name="backup_import_help">Remplace la progression sur cet appareil et garde vos notes</string>
     <string name="backup_encrypt">Protéger par un mot de passe</string>
@@ -1000,7 +1001,7 @@
     <string name="backup_wrong_password">Mot de passe incorrect</string>
     <string name="backup_choose_file">Choisir un fichier</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil ?</string>
-    <string name="backup_confirm_body">Votre progression, votre historique, vos propres cartes et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes restent, et celles de la sauvegarde s’y ajoutent. Pensez à exporter une sauvegarde avant.</string>
+    <string name="backup_confirm_body">Votre progression, votre historique, vos propres cartes, vos routines et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes et vos textes restent, et ceux de la sauvegarde s’y ajoutent. Pensez à exporter une sauvegarde avant.</string>
     <string name="backup_replace">Remplacer</string>
     <string name="backup_exported">Sauvegarde enregistrée</string>
     <string name="backup_incomplete">Sauvegarde enregistrée sans vos derniers changements. Votre appareil ne les a pas encore enregistrés et manque peut-être d’espace.</string>
@@ -1019,7 +1020,7 @@
     <string name="anki_exported">Fichier Anki enregistré</string>
 
     <string name="about_title">À propos de OuiLearn</string>
-    <string name="about_summary">Licences, sources et remerciements</string>
+    <string name="about_summary">Licences, sources, remerciements et confidentialité</string>
     <string name="about_body">OuiLearn enseigne le français aux anglophones, de débutant à avancé. Chaque mot ou expression que vous apprenez devient une carte, qui revient au moment où vous risquez de l’oublier (répétition espacée). Vous y trouverez aussi des leçons, des textes et des exercices à tous les niveaux.</string>
     <string name="about_source">Logiciel libre sous licence GNU GPL v3. Code source :</string>
     <string name="about_privacy">OuiLearn n’a pas accès à Internet, n’affiche aucune publicité et ne vous suit pas. Votre progression est enregistrée sur votre appareil. Elle n’en sort que dans une sauvegarde, ou si vous l’exportez ou la partagez.</string>
@@ -1190,7 +1191,7 @@
     <string name="font_serif">Avec empattements</string>
     <string name="font_sans">Sans empattements</string>
     <string name="settings_animations">Animations</string>
-    <string name="settings_animations_help">Cartes qui se retournent, transitions entre les écrans et progression. Désactivées aussi quand les animations sont coupées dans les réglages d’Android.</string>
+    <string name="settings_animations_help">Cartes qui se retournent, transitions entre les écrans et progression. Désactivées aussi quand les animations sont coupées dans les réglages de l’appareil.</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="settings_keep_screen_on">Garder l’écran allumé pendant l’étude</string>
     <string name="settings_keep_screen_on_help">Pratique quand l’appareil est posé sur un bureau ou un support</string>
@@ -1424,11 +1425,11 @@
     <string name="reset_title">Réinitialiser OuiLearn</string>
     <string name="reset_summary">Effacer toute la progression et les réglages, et recommencer depuis la configuration</string>
     <string name="reset_confirm_title">Tout effacer ?</string>
-    <string name="reset_confirm_body">Cela supprime votre progression, l’historique des révisions, vos séries, vos notes, vos propres cartes et vos réglages sur cet appareil, puis relance la configuration. La langue de l’interface redevient celle de l’appareil. C’est irréversible, sauf si vous avez une sauvegarde.</string>
+    <string name="reset_confirm_body">Cela supprime votre progression, l’historique des révisions, vos séries, vos notes, vos textes, vos routines, vos propres cartes et vos réglages sur cet appareil, puis relance la configuration. La langue de l’interface redevient celle de l’appareil. C’est irréversible, sauf si vous avez une sauvegarde.</string>
     <string name="reset_backup_first">Exporter d’abord une sauvegarde</string>
     <string name="reset_understand">Je comprends que c’est irréversible</string>
     <string name="reset_confirm">Tout effacer</string>
-    <string name="settings_haptics_help">Légères vibrations quand vous répondez, évaluez une carte, changez d’onglet ou atteignez votre objectif. Le retour tactile d’Android doit être activé.</string>
+    <string name="settings_haptics_help">Légères vibrations quand vous répondez, évaluez une carte, changez d’onglet ou atteignez votre objectif. Le retour tactile de l’appareil doit être activé.</string>
     <string name="settings_sounds">Effets sonores</string>
     <string name="settings_sounds_help">Des sons doux pour les bonnes réponses, les leçons terminées et l’objectif du jour. Muets quand l’appareil est en mode silencieux ou vibreur.</string>
     <string name="settings_sound_volume">Volume des sons</string>
@@ -2645,7 +2646,8 @@
     <string name="note_word_hint_click">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>
     <string name="listen_tap_click">Cliquez sur un paragraphe pour écouter à partir de là</string>
     <string name="listen_no_voice_help_click">Ajoutez-en une dans les réglages de l’ordinateur, ou installez eSpeak NG sous Linux, puis revenez. Tout le reste fonctionne sans elle.</string>
-    <string name="settings_reminder_help_open">Seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>
+    <string name="settings_reminder_help_open">Une notification, seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>
+    <string name="settings_reminder_routine_open">Une notification, seulement quand OuiLearn est ouvert, tant qu’il reste une étape de votre routine, ou que l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="shortcuts_title">Raccourcis clavier</string>
     <string name="shortcuts_anywhere">Partout</string>
     <string name="shortcuts_study">Pendant l’étude des cartes</string>
@@ -2682,7 +2684,8 @@
     <string name="about_credit_openjdk">Environnement d’exécution OpenJDK, fourni avec l’application de bureau</string>
 
     <!-- The iPhone and iPad app: reminders handed over ahead of time, and what iOS itself shows. -->
-    <string name="settings_reminder_help_ahead">Envoyé seulement si l’objectif n’est pas atteint et que des cartes attendent. Les rappels s’arrêtent après deux semaines sans ouvrir OuiLearn.</string>
+    <string name="settings_reminder_help_ahead">Une notification, envoyée seulement si l’objectif n’est pas atteint et que des cartes attendent. Les rappels s’arrêtent après deux semaines sans ouvrir OuiLearn.</string>
+    <string name="settings_reminder_routine_ahead">Une notification, envoyée seulement tant qu’il reste une étape de votre routine, ou que l’objectif n’est pas atteint et que des cartes attendent. Les rappels s’arrêtent après deux semaines sans ouvrir OuiLearn.</string>
     <string name="backup_file_kind">Sauvegarde OuiLearn</string>
     <string name="photos_reason">OuiLearn ajoute à vos photos l’image que vous enregistrez. Vos autres photos lui restent invisibles.</string>
     <string name="siri_study">Étudier avec %1$s</string>

@@ -44,6 +44,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.ui.Launch
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -117,6 +118,24 @@ class NewCardTest {
             waitFor(alone)
             type("Example sentence (French)", "La girouette tourne.")
             waitUntil(timeoutMillis = 30_000) { !shows(alone) }
+        }
+    }
+
+    /** A report is a public issue on GitHub, and nobody else can correct this card. */
+    @Test
+    fun aSessionOffersNoReportOfACardOfOnesOwn() {
+        for (width in listOf(412, 1440)) for (own in listOf(true, false)) withApp { app ->
+            runBlocking {
+                val id = if (own) app.container.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "monsecret", en = listOf("my secret"))) else "lx-chien-noun"
+                app.container.study.prioritise(id)
+            }
+            runDesktopComposeUiTest(width = width, height = 915) {
+                setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
+                waitFor("Show answer")
+                assertEquals(own, shows("monsecret"))
+                if (width == 412) click("More options")
+                assertEquals(!own, shows("Report a problem with this card"), "width $width, own $own")
+            }
         }
     }
 

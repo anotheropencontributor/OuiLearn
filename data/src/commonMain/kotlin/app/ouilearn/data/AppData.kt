@@ -15,6 +15,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.copyLog
+import app.ouilearn.data.db.wipeDeleted
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -285,6 +286,7 @@ class AppData(
         genderSetup.clear()
         waitingTexts.clear()
         lookUps.clear()
+        val _ = tried("wipe what was deleted") { database.wipeDeleted() }
     }
 
     override suspend fun retryUnsaved(): Boolean = writer.retry()

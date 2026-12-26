@@ -24,6 +24,14 @@ import androidx.room.useWriterConnection
 suspend fun <R> OuiDatabase.writeTransaction(block: suspend () -> R): R =
     useWriterConnection { it.immediateTransaction { block() } }
 
+/** Leaves nothing of what was deleted in the files: SQLite keeps it there until something else needs the space. */
+suspend fun OuiDatabase.wipeDeleted() {
+    useWriterConnection { db ->
+        db.usePrepared("VACUUM") { it.step() }
+        db.usePrepared("PRAGMA wal_checkpoint(TRUNCATE)") { it.step() }
+    }
+}
+
 /** Copies what the write-ahead log holds into the database file, as far as the pages reading it allow. */
 suspend fun OuiDatabase.copyLog() {
     useWriterConnection { it.usePrepared("PRAGMA wal_checkpoint(PASSIVE)") { result -> result.step() } }

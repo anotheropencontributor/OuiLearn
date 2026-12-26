@@ -315,12 +315,18 @@ fun EntryMeaning(
     ) {
         val align = if (centred) TextAlign.Center else TextAlign.Start
         if (meanings.isNotEmpty()) Text(meanings.joinToString("; ") { en(it) }, style = MaterialTheme.typography.titleLarge, textAlign = align)
-        if (settings.showExplicit) {
-            ExplicitMeanings(entry.explicit, align)
-        } else if (entry.explicitWarning) {
-            ExplicitWarning(entry.explicitRegion, align, onExplicitSetting)
-        }
+        ExplicitPart(entry, settings, align, onExplicitSetting)
         FormsLine(entry, settings, align)
+    }
+}
+
+/** The explicit meanings of [entry] where the learner wants them, or else the notice of a word that needs one. */
+@Composable
+internal fun ExplicitPart(entry: Entry, settings: Settings, align: TextAlign, onOpenSetting: (() -> Unit)? = null) {
+    if (settings.showExplicit) {
+        ExplicitMeanings(entry.explicit, align)
+    } else if (entry.explicitWarning) {
+        ExplicitWarning(entry.explicitRegion, align, onOpenSetting)
     }
 }
 

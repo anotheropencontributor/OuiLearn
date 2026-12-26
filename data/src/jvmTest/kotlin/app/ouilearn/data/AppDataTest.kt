@@ -14,6 +14,8 @@ package app.ouilearn.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.IOException
 import androidx.datastore.preferences.core.Preferences
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -248,6 +250,29 @@ class AppDataTest {
         data.restore(backup, null)
         assertEquals(listOf("lx-maison-noun", "de"), words())
         assertEquals(emptyList<String>(), errors)
+    }
+
+    /** On a shared computer the folder can be read by others, and SQLite keeps deleted text in its files. */
+    @Test
+    fun aResetLeavesNoneOfTheLearnersWordsInTheFiles() = runBlocking {
+        val database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(File(folder, OuiDatabase.NAME).path))
+            .setDriver(OuiDatabase.limitWal(BundledSQLiteDriver()))
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        val app = open(database = database)
+        try {
+            app.start().join()
+            app.deck.notes.add("Lundi", "un secret bien gardé")
+            app.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "zorglub", en = listOf("thing")))
+            fun kept(text: String) = folder.walk().filter { it.isFile }.any { String(it.readBytes(), Charsets.UTF_8).contains(text) }
+            assertTrue(kept("un secret bien gardé") && kept("zorglub"))
+            app.resetEverything()
+            assertFalse(kept("un secret bien gardé"))
+            assertFalse(kept("zorglub"))
+            assertEquals(emptyList<String>(), errors)
+        } finally {
+            close(app)
+        }
     }
 
     @Test

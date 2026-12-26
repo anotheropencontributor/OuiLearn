@@ -51,6 +51,7 @@ import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.platform.is24HourClock
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.percent
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.rememberTimeFormatter
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.answer_flip
@@ -112,6 +113,9 @@ import app.ouilearn.ui.res.settings_reminder_enabled
 import app.ouilearn.ui.res.settings_reminder_help
 import app.ouilearn.ui.res.settings_reminder_help_ahead
 import app.ouilearn.ui.res.settings_reminder_help_open
+import app.ouilearn.ui.res.settings_reminder_routine
+import app.ouilearn.ui.res.settings_reminder_routine_ahead
+import app.ouilearn.ui.res.settings_reminder_routine_open
 import app.ouilearn.ui.res.settings_reminder_time
 import app.ouilearn.ui.res.settings_reminders
 import app.ouilearn.ui.res.settings_retention
@@ -228,13 +232,17 @@ internal fun GeneralFolder(
         { v -> vm.update { it.copy(swipeGestures = v) } },
         stringResource(Res.string.settings_swipe_help),
     )
-    SwitchRow(
-        stringResource(Res.string.settings_keep_screen_on),
-        s.keepScreenOn,
-        { v -> vm.update { it.copy(keepScreenOn = v) } },
-        stringResource(Res.string.settings_keep_screen_on_help),
-    )
+    // A computer goes by its own power settings.
+    if (!pointsWithMouse()) {
+        SwitchRow(
+            stringResource(Res.string.settings_keep_screen_on),
+            s.keepScreenOn,
+            { v -> vm.update { it.copy(keepScreenOn = v) } },
+            stringResource(Res.string.settings_keep_screen_on_help),
+        )
+    }
     SectionHeader(stringResource(Res.string.settings_reminders))
+    val routine = s.routine.enabled
     SwitchRow(
         stringResource(Res.string.settings_reminder_enabled),
         s.remindersEnabled,
@@ -247,9 +255,9 @@ internal fun GeneralFolder(
         },
         stringResource(
             when {
-                appContainer().remindersNeedApp -> Res.string.settings_reminder_help_open
-                appContainer().remindersSetAhead -> Res.string.settings_reminder_help_ahead
-                else -> Res.string.settings_reminder_help
+                appContainer().remindersNeedApp -> if (routine) Res.string.settings_reminder_routine_open else Res.string.settings_reminder_help_open
+                appContainer().remindersSetAhead -> if (routine) Res.string.settings_reminder_routine_ahead else Res.string.settings_reminder_help_ahead
+                else -> if (routine) Res.string.settings_reminder_routine else Res.string.settings_reminder_help
             },
         ),
     )

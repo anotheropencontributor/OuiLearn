@@ -13,6 +13,7 @@ package app.ouilearn.ui.notes
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -27,6 +28,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
@@ -100,6 +102,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.platform.rememberFullDay
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.explicit_meaning
 import app.ouilearn.ui.res.note_label
 import app.ouilearn.ui.res.note_put_back
 import app.ouilearn.ui.res.note_saved
@@ -155,78 +158,100 @@ fun NoteContents(
     val ground = LocalAccents.current.note
     val scroll = rememberScrollState()
     val focusManager = LocalFocusManager.current
-    Column(
-        // One group, or the focus would seem to leave the note on its way from the text to a key.
-        // Esc gives the keys back to the page beside the note instead of leaving it.
-        modifier.onFocusChanged { if (!it.hasFocus) writing = false }.focusGroup().onPreviewKeyEvent { event ->
-            ((focused || inTitle) && event.key == Key.Escape && event.isPlainPress()).also { if (it) focusManager.clearFocus() }
-        },
-    ) {
-        BoxWithConstraints(Modifier.weight(1f)) {
-            val height = maxHeight
-            var head by remember { mutableIntStateOf(0) }
-            val density = LocalDensity.current
-            ScrollCueBox(scroll, ground, Modifier.fillMaxSize(), showArrow = false) {
-                Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = Spacing.l)) {
-                    Row(Modifier.onSizeChanged { head = it.height }, verticalAlignment = Alignment.Top) {
-                        Column(Modifier.weight(1f).padding(top = Spacing.m)) {
-                            TitleField(editor, Modifier.focusRequester(titleFocus).onFocusChanged {
-                                inTitle = it.isFocused
-                                if (inTitle) {
+    BoxWithConstraints(modifier) {
+        val foot = if (writing) footFor(maxHeight, maxWidth - Spacing.l * 2, links != null) else NoteFoot.Whole
+        Column(
+            // One group, or the focus would seem to leave the note on its way from the text to a key.
+            // Esc gives the keys back to the page beside the note instead of leaving it.
+            Modifier.fillMaxSize().onFocusChanged { if (!it.hasFocus) writing = false }.focusGroup().onPreviewKeyEvent { event ->
+                ((focused || inTitle) && event.key == Key.Escape && event.isPlainPress()).also { if (it) focusManager.clearFocus() }
+            },
+        ) {
+            BoxWithConstraints(Modifier.weight(1f)) {
+                val height = maxHeight
+                var head by remember { mutableIntStateOf(0) }
+                val density = LocalDensity.current
+                ScrollCueBox(scroll, ground, Modifier.fillMaxSize(), showArrow = false) {
+                    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = Spacing.l)) {
+                        Row(Modifier.onSizeChanged { head = it.height }, verticalAlignment = Alignment.Top) {
+                            Column(Modifier.weight(1f).padding(top = Spacing.m)) {
+                                TitleField(editor, Modifier.focusRequester(titleFocus).onFocusChanged {
+                                    inTitle = it.isFocused
+                                    if (inTitle) {
+                                        writing = true
+                                        lastInTitle = true
+                                    }
+                                    onFocus(inTitle || focused)
+                                }) {
+                                    val _ = runCatching { textFocus.requestFocus() }
+                                }
+                                StatusLine(editor, page)
+                            }
+                            // Their icons end where the text does.
+                            Row(Modifier.offset(x = Spacing.m)) { buttons() }
+                        }
+                        TextField(
+                            editor, height,
+                            // The rest of the note, so that a tap anywhere in it writes. A little less, or rounding would make it scroll.
+                            minHeight = if (below == null) (height - with(density) { head.toDp() } - Spacing.s - 1.dp).coerceAtLeast(LEAST_TEXT) else LEAST_TEXT * 2,
+                            Modifier.focusRequester(textFocus).onFocusChanged {
+                                focused = it.isFocused
+                                if (focused) {
+                                    editor.isWritten = true
                                     writing = true
-                                    lastInTitle = true
+                                    lastInTitle = false
                                 }
                                 onFocus(inTitle || focused)
-                            }) {
-                                val _ = runCatching { textFocus.requestFocus() }
-                            }
-                            StatusLine(editor, page)
-                        }
-                        // Their icons end where the text does.
-                        Row(Modifier.offset(x = Spacing.m)) { buttons() }
+                            },
+                        )
+                        below?.invoke(this)
                     }
-                    TextField(
-                        editor, height,
-                        // The rest of the note, so that a tap anywhere in it writes. A little less, or rounding would make it scroll.
-                        minHeight = if (below == null) (height - with(density) { head.toDp() } - Spacing.s - 1.dp).coerceAtLeast(LEAST_TEXT) else LEAST_TEXT * 2,
-                        Modifier.focusRequester(textFocus).onFocusChanged {
-                            focused = it.isFocused
-                            if (focused) {
-                                editor.isWritten = true
-                                writing = true
-                                lastInTitle = false
-                            }
-                            onFocus(inTitle || focused)
-                        },
+                }
+            }
+            Column(Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = if (links == null) Spacing.l else Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                if (note.beforeEmptied != null) {
+                    NoteAction(stringResource(Res.string.note_put_back), editor::putBack)
+                }
+                editor.tooLong?.let { what ->
+                    Text(
+                        stringResource(if (what == TooLong.Text) Res.string.note_too_long else Res.string.note_title_too_long, grouped(what.limit)),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     )
-                    below?.invoke(this)
                 }
-            }
-        }
-        Column(Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = if (links == null) Spacing.l else Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            if (note.beforeEmptied != null) {
-                NoteAction(stringResource(Res.string.note_put_back), editor::putBack)
-            }
-            editor.tooLong?.let { what ->
-                Text(
-                    stringResource(if (what == TooLong.Text) Res.string.note_too_long else Res.string.note_title_too_long, grouped(what.limit)),
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                )
-            }
-            WordLine(editor, onOpenWord)
-            if (writing) {
-                LetterKeys { letter ->
-                    if (lastInTitle) editor.typeTitle(insertAccent(editor.title, letter)) else editor.type(insertAccent(editor.text, letter))
-                    val _ = runCatching { (if (lastInTitle) titleFocus else textFocus).requestFocus() }
+                if (foot <= NoteFoot.KeysInOneRow) WordLine(editor, onOpenWord)
+                if (writing && foot != NoteFoot.None) {
+                    LetterKeys(oneRow = foot != NoteFoot.Whole) { letter ->
+                        if (lastInTitle) editor.typeTitle(insertAccent(editor.title, letter)) else editor.type(insertAccent(editor.text, letter))
+                        val _ = runCatching { (if (lastInTitle) titleFocus else textFocus).requestFocus() }
+                    }
                 }
+                links?.invoke()
             }
-            links?.invoke()
         }
     }
 }
 
 private val LEAST_TEXT = 96.dp
+
+/** What the foot of a note keeps while a phone's keyboard leaves little of the page: less from each one to the next. */
+private enum class NoteFoot { Whole, KeysInOneRow, OnlyKeys, None }
+
+/** The most of the foot that leaves three lines to write in, on a note this [high] and with keys this [wide]. */
+@Composable
+private fun footFor(high: Dp, wide: Dp, links: Boolean): NoteFoot = with(LocalDensity.current) {
+    val room = high - (TEXT_LINE * 3).toDp() - if (links) 52.dp else Spacing.l
+    val keys = KEY_HEIGHT * keyScale() + Spacing.s
+    // Its two lines, and the button under them when the text is large.
+    val word = if (largeText()) 68.sp.toDp() + 72.dp else WORD_LINE + Spacing.s
+    val rows = (NOTE_LETTERS.size + keysInRow(wide) - 1) / keysInRow(wide)
+    when {
+        room >= word + keys * rows -> NoteFoot.Whole
+        room >= word + keys -> NoteFoot.KeysInOneRow
+        room >= keys -> NoteFoot.OnlyKeys
+        else -> NoteFoot.None
+    }
+}
 
 /** A line to press in a note, whose letters start or, at the [end] of a row, stop where the note's text does. */
 @Composable
@@ -292,7 +317,7 @@ private fun StatusLine(editor: NoteEditor, page: PageName?) {
 
 @Composable
 private fun TextField(editor: NoteEditor, viewport: Dp, minHeight: Dp, modifier: Modifier) {
-    val style = ExampleStyle.copy(fontFamily = LocalCardFont.current, lineHeight = 27.sp, color = MaterialTheme.colorScheme.onSurface)
+    val style = ExampleStyle.copy(fontFamily = LocalCardFont.current, lineHeight = TEXT_LINE, color = MaterialTheme.colorScheme.onSurface)
     val marked = LocalAccents.current.noteKey
     val word = editor.word?.takeIf { it.text == editor.text.text }?.found
     val transformation = remember(word?.start, word?.end, marked) {
@@ -347,7 +372,11 @@ private fun WordLine(editor: NoteEditor, onOpenWord: (String) -> Unit) {
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(en(word.meaning), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                val explicit = word.explicit.takeIf { it.isNotEmpty() }?.joinToString("; ") { en(it) }
+                val meanings = listOfNotNull(en(word.meaning), explicit?.let { stringResource(Res.string.explicit_meaning, it) })
+                meanings.forEach { line ->
+                    Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3 - meanings.size, overflow = TextOverflow.Ellipsis)
+                }
             }
         }
         val cards: @Composable () -> Unit = {
@@ -380,34 +409,57 @@ private fun WordLine(editor: NoteEditor, onOpenWord: (String) -> Unit) {
 }
 
 private val WORD_LINE = 60.dp
+private val TEXT_LINE = 27.sp
 
-/** The letters with accents and the quotation marks, in as many equal rows as they need: one where there is room. */
+/**
+ * The letters with accents and the quotation marks, in as many equal rows as they need: one where there
+ * is room. [oneRow] keeps them in one that moves sideways, where the keyboard leaves no height for more.
+ */
 @Composable
-private fun LetterKeys(onKey: (String) -> Unit) {
+private fun LetterKeys(oneRow: Boolean, onKey: (String) -> Unit) {
     BoxWithConstraints {
-        val scale = if (largeText()) 1.4f else 1f
-        val inRow = listOf(NOTE_LETTERS.size, NOTE_LETTERS.size / 2).firstOrNull { (maxWidth + KEY_GAP) / it - KEY_GAP >= KEY_WIDTH * scale } ?: (NOTE_LETTERS.size / 3 + 1)
-        val ink = MaterialTheme.colorScheme.onSurface
+        val scale = keyScale()
+        val inRow = keysInRow(maxWidth)
+        if (oneRow && inRow < NOTE_LETTERS.size) {
+            // Half a key at the edge shows that there are more.
+            val width = (maxWidth + KEY_GAP) / (((maxWidth + KEY_GAP) / (KEY_WIDTH * scale * 1.2f + KEY_GAP)).toInt() + 0.5f) - KEY_GAP
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(KEY_GAP)) {
+                NOTE_LETTERS.forEach { LetterKey(it, Modifier.width(width), onKey) }
+            }
+            return@BoxWithConstraints
+        }
         Column(verticalArrangement = Arrangement.spacedBy(KEY_GAP)) {
             NOTE_LETTERS.chunked(inRow).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(KEY_GAP)) {
-                    row.forEach { letter ->
-                        Surface(
-                            onClick = { onKey(letter) },
-                            color = LocalAccents.current.noteKey,
-                            contentColor = ink,
-                            shape = MaterialTheme.shapes.small,
-                            border = panelOutline(),
-                            modifier = Modifier.weight(1f).semantics { role = Role.Button },
-                        ) {
-                            Box(Modifier.height(KEY_HEIGHT * scale), contentAlignment = Alignment.Center) { Text(letter, style = MaterialTheme.typography.titleMedium) }
-                        }
-                    }
+                    row.forEach { LetterKey(it, Modifier.weight(1f), onKey) }
                     repeat(inRow - row.size) { Box(Modifier.weight(1f)) }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun LetterKey(letter: String, modifier: Modifier, onKey: (String) -> Unit) {
+    Surface(
+        onClick = { onKey(letter) },
+        color = LocalAccents.current.noteKey,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        shape = MaterialTheme.shapes.small,
+        border = panelOutline(),
+        modifier = modifier.semantics { role = Role.Button },
+    ) {
+        Box(Modifier.height(KEY_HEIGHT * keyScale()), contentAlignment = Alignment.Center) { Text(letter, style = MaterialTheme.typography.titleMedium) }
+    }
+}
+
+@Composable
+private fun keyScale(): Float = if (largeText()) 1.4f else 1f
+
+@Composable
+private fun keysInRow(width: Dp): Int {
+    val scale = keyScale()
+    return listOf(NOTE_LETTERS.size, NOTE_LETTERS.size / 2).firstOrNull { (width + KEY_GAP) / it - KEY_GAP >= KEY_WIDTH * scale } ?: (NOTE_LETTERS.size / 3 + 1)
 }
 
 private val KEY_GAP = 6.dp

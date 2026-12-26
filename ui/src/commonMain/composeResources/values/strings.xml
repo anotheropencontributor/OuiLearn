@@ -967,7 +967,8 @@
     <string name="theme_dark">Dark</string>
     <string name="settings_reminders">Reminders</string>
     <string name="settings_reminder_enabled">Daily reminder</string>
-    <string name="settings_reminder_help">Only sent if you haven’t met your goal and cards are waiting</string>
+    <string name="settings_reminder_help">A notification, sent only if you haven’t met your goal and cards are waiting</string>
+    <string name="settings_reminder_routine">A notification, sent only while something is left of your routine, or your goal isn’t met and cards are waiting</string>
     <string name="settings_reminder_time">Reminder time</string>
     <string name="settings_data">Backups and data</string>
     <string name="settings_about">Help and about</string>
@@ -979,7 +980,7 @@
     <string name="settings_folder_motion">Animations and celebrations</string>
 
     <string name="backup_export">Export backup</string>
-    <string name="backup_export_help">Progress, history, notes, your own cards, and settings</string>
+    <string name="backup_export_help">Progress, history, notes, your own texts and cards, routines, and settings</string>
     <string name="backup_import">Restore backup</string>
     <string name="backup_import_help">Replaces the progress on this device, and keeps your notes</string>
     <string name="backup_encrypt">Protect with a password</string>
@@ -992,7 +993,7 @@
     <string name="backup_wrong_password">Wrong password</string>
     <string name="backup_choose_file">Choose file</string>
     <string name="backup_confirm_title">Replace progress on this device?</string>
-    <string name="backup_confirm_body">Your current progress, history, own cards, and settings will be replaced by those in the backup. Your notes stay, and those in the backup are added. Consider exporting a backup first.</string>
+    <string name="backup_confirm_body">Your current progress, history, own cards, routines, and settings will be replaced by those in the backup. Your notes and texts stay, and those in the backup are added. Consider exporting a backup first.</string>
     <string name="backup_replace">Replace</string>
     <string name="backup_exported">Backup saved</string>
     <string name="backup_incomplete">Backup saved without your latest changes. Your device hasn’t saved them yet, and may be out of space.</string>
@@ -1010,7 +1011,7 @@
     <string name="anki_exported">Anki file saved</string>
 
     <string name="about_title">About OuiLearn</string>
-    <string name="about_summary">Licences, sources, and credits</string>
+    <string name="about_summary">Licences, sources, credits, and privacy</string>
     <string name="about_body">OuiLearn teaches French to English speakers, from beginner to advanced. Each word or expression you learn becomes a flashcard, which comes back just before you’d forget it (spaced repetition). There are also lessons, texts, and practice at every level.</string>
     <string name="about_source">Free software under the GNU GPL v3. Source code:</string>
     <string name="about_privacy">OuiLearn has no internet permission, no ads, and no tracking. Your progress is saved on your device. It goes elsewhere only in a backup, or when you export or share it.</string>
@@ -1190,7 +1191,7 @@
     <string name="font_serif">Serif</string>
     <string name="font_sans">Sans serif</string>
     <string name="settings_animations">Animations</string>
-    <string name="settings_animations_help">Card flips, screen transitions, and progress. Also off when animations are turned off in Android’s settings.</string>
+    <string name="settings_animations_help">Card flips, screen transitions, and progress. Also off when animations are turned off in your device’s settings.</string>
     <string name="settings_haptics">Vibration</string>
     <string name="settings_keep_screen_on">Keep the screen on while studying</string>
     <string name="settings_keep_screen_on_help">Useful when the device is on a desk or a stand</string>
@@ -1408,11 +1409,11 @@
     <string name="reset_title">Reset OuiLearn</string>
     <string name="reset_summary">Erase all progress and settings, and start again from setup</string>
     <string name="reset_confirm_title">Erase everything?</string>
-    <string name="reset_confirm_body">This deletes your progress, review history, streaks, notes, your own cards, and your settings on this device, then starts setup again. The interface language goes back to your device’s language. It can’t be undone, unless you have a backup.</string>
+    <string name="reset_confirm_body">This deletes your progress, review history, streaks, notes, texts, routines, own cards, and settings on this device, then starts setup again. The interface language goes back to your device’s language. It can’t be undone, unless you have a backup.</string>
     <string name="reset_backup_first">Export a backup first</string>
     <string name="reset_understand">I understand this can’t be undone</string>
     <string name="reset_confirm">Erase everything</string>
-    <string name="settings_haptics_help">Light taps when you answer, grade a card, switch tabs, or reach your goal. Android’s touch feedback must be on.</string>
+    <string name="settings_haptics_help">Light taps when you answer, grade a card, switch tabs, or reach your goal. Your device’s touch feedback must be on.</string>
     <string name="settings_sounds">Sound effects</string>
     <string name="settings_sounds_help">Soft sounds for right answers, finished lessons, and your daily goal. Silent when your device is on silent or vibrate.</string>
     <string name="settings_sound_volume">Sound volume</string>
@@ -2570,7 +2571,8 @@
     <string name="note_word_hint_click">Put the cursor on a word to see what it means</string>
     <string name="listen_tap_click">Click any paragraph to hear it from there</string>
     <string name="listen_no_voice_help_click">Add one in the computer’s settings, or install eSpeak NG on Linux, then come back. Everything else works without it.</string>
-    <string name="settings_reminder_help_open">Only while OuiLearn is open, and only if you haven’t met your goal and cards are waiting</string>
+    <string name="settings_reminder_help_open">A notification, only while OuiLearn is open, and only if you haven’t met your goal and cards are waiting</string>
+    <string name="settings_reminder_routine_open">A notification, only while OuiLearn is open, and only while something is left of your routine, or your goal isn’t met and cards are waiting</string>
     <string name="shortcuts_title">Keyboard shortcuts</string>
     <string name="shortcuts_anywhere">Anywhere</string>
     <string name="shortcuts_study">While studying cards</string>
@@ -2612,7 +2614,8 @@
     <string name="licence_gpl2_ce" translatable="false">GPL 2.0 with Classpath Exception</string>
 
     <!-- The iPhone and iPad app: reminders handed over ahead of time, and what iOS itself shows. -->
-    <string name="settings_reminder_help_ahead">Only sent if you haven’t met your goal and cards are waiting. Reminders stop after two weeks without opening OuiLearn.</string>
+    <string name="settings_reminder_help_ahead">A notification, sent only if you haven’t met your goal and cards are waiting. Reminders stop after two weeks without opening OuiLearn.</string>
+    <string name="settings_reminder_routine_ahead">A notification, sent only while something is left of your routine, or your goal isn’t met and cards are waiting. Reminders stop after two weeks without opening OuiLearn.</string>
     <string name="backup_file_kind">OuiLearn backup</string>
     <string name="photos_reason">OuiLearn adds the picture you save to your photos. It can’t see the ones you have.</string>
     <string name="siri_study">Study with %1$s</string>

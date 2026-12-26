@@ -75,6 +75,7 @@ import app.ouilearn.ui.phrasebook.PractiseScreen
 import app.ouilearn.ui.phrasebook.SituationScreen
 import app.ouilearn.ui.phrasebook.SituationsScreen
 import app.ouilearn.ui.phrases.PhraseScreen
+import app.ouilearn.ui.platform.KeepScreenOn
 import app.ouilearn.ui.reading.ListenScreen
 import app.ouilearn.ui.reading.OwnTextScreen
 import app.ouilearn.ui.reading.ReadingScreen
@@ -179,6 +180,13 @@ private val noSwipe: SwipeFrame = { _, content -> content() }
  */
 fun isTaskRoute(route: Any): Boolean = when (route) {
     is StudyRoute, is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute, is EditRoute, is OwnTextRoute, is WordListRoute -> true
+    else -> false
+}
+
+/** Whether the screen stays on over [route] when the learner asked for that. The study and reading pages see to it themselves. */
+internal fun staysOn(route: Any): Boolean = when (route) {
+    is LessonRoute, is SituationRoute, is MistakeRoute, is GrammarPointRoute -> true
+    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> true
     else -> false
 }
 
@@ -327,6 +335,10 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
     val unsaved by container.unsaved.collectAsStateWithLifecycle()
     val page = @Composable {
         CompositionLocalProvider(LocalLeaveLinks provides leaveLinks(nav.linked, nav::leaveLinks)) { RoutePage(route, recording, tabs, swipe) }
+    }
+    if (staysOn(route)) {
+        val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+        KeepScreenOn(settings?.keepScreenOn == true)
     }
     UnsavedNotice(unsaved, container::retryUnsaved) {
         NoteMessages {

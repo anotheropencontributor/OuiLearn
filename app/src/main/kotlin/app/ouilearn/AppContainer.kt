@@ -12,6 +12,7 @@
 package app.ouilearn
 
 import android.content.Context
+import android.content.Intent
 import android.util.Log
 import app.ouilearn.data.AndroidAssets
 import app.ouilearn.data.AndroidDocumentFiles
@@ -27,9 +28,12 @@ import app.ouilearn.data.settingsStore
 import app.ouilearn.sound.AndroidSounds
 import app.ouilearn.speech.AndroidSpeaker
 import app.ouilearn.ui.platform.AppServices
+import java.io.File
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Android's [AppServices]: the learner's data in the app's private files, kept in [data] as on every
@@ -58,6 +62,19 @@ class AppContainer private constructor(
     suspend fun addPassedLessonSentences() = data.addPassedLessonSentences()
 
     override val launcherIcons = AndroidLauncherIcons(context)
+
+    override suspend fun resetEverything() {
+        data.resetEverything()
+        withContext(Dispatchers.IO) {
+            // What lies outside the data: the last picture shared, and the way into the backup folder.
+            File(context.cacheDir, "shared").deleteRecursively()
+            for (grant in context.contentResolver.persistedUriPermissions.toList()) {
+                val flags = (if (grant.isReadPermission) Intent.FLAG_GRANT_READ_URI_PERMISSION else 0) or
+                    (if (grant.isWritePermission) Intent.FLAG_GRANT_WRITE_URI_PERMISSION else 0)
+                context.contentResolver.releasePersistableUriPermission(grant.uri, flags)
+            }
+        }
+    }
 
     /** Writes today's automatic backup now; false when the folder can't be written to. */
     override suspend fun autoBackupNow(): Boolean = AutoBackup.run(context, this)

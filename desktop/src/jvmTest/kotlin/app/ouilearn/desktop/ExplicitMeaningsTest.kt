@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -24,8 +25,16 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.text.TextRange
+import app.ouilearn.core.deck.Level
+import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.LocalDesktopLanguage
+import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.theme.OuiLearnTheme
+import app.ouilearn.ui.triage.TriageScreen
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -73,6 +82,40 @@ class ExplicitMeaningsTest {
     fun aSessionShowsItWithTheAnswerOnly() = studied(showExplicit = true) {
         waitFor(EXPLICIT)
         assertFalse(shows(WARNING))
+    }
+
+    /** Sorting asks whether a word is known, so what it is also known for has to be said there. */
+    @Test
+    fun sortingSaysThatThereIsOne() = withDesktopApp({ pastSetup(it).copy(firstDays = false, startLevel = Level.C2) }) { app ->
+        val cards = app.container.data.database.cards()
+        runBlocking { cards.upsertAll(cards.all().filter { it.entryId != "lx-brouter-verb" }.map { it.copy(flag = Flag.Mastered) }) }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent {
+                CompositionLocalProvider(LocalAppServices provides app.container, LocalDesktopLanguage provides app.languages) {
+                    OuiLearnTheme(app.container.settingsState.value!!) { TriageScreen(onClose = {}, onPickWords = {}) }
+                }
+            }
+            waitFor("to graze")
+            waitFor(WARNING)
+            assertEquals(0, onAllNodes(hasText(WARNING) and hasClickAction()).fetchSemanticsNodes().size)
+            runBlocking { app.container.settings.update { it.copy(showExplicit = true) } }
+            waitFor(EXPLICIT)
+            assertFalse(shows(WARNING))
+        }
+    }
+
+    @Test
+    fun aNoteSetsItApart() = withDesktopApp({ pastSetup(it).copy(firstDays = false, showExplicit = true) }) { app ->
+        runBlocking { app.container.deck.notes.add("Lundi", "brouter") }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.Page(2), onLaunchHandled = {}) }
+            click("My notes")
+            click("Lundi")
+            onNode(hasSetTextAction() and hasText("brouter")).performTextInputSelection(TextRange(3))
+            waitFor(EXPLICIT)
+            assertTrue(shows("to graze"))
+            assertFalse(shows("to graze;"))
+        }
     }
 
     private fun studied(showExplicit: Boolean, answer: DesktopComposeUiTest.() -> Unit) =

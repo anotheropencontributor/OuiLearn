@@ -68,6 +68,7 @@ import app.ouilearn.data.routineKind
 import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.platform.KeepScreenOn
 import app.ouilearn.ui.platform.percent
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_card_two
 import app.ouilearn.ui.res.gender_title
@@ -423,7 +424,8 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(top = 8.dp),
                     )
-                    info.settings.forEach { setting ->
+                    // Settings leaves this one out on a computer too.
+                    info.settings.filterNot { it == InfoSetting.KeepScreenOn && pointsWithMouse() }.forEach { setting ->
                         val on = setting.get(s)
                         ListItem(
                             content = { Text(stringResource(setting.title)) },

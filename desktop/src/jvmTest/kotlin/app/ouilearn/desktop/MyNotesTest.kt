@@ -16,6 +16,7 @@ import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.saveable.SaveableStateRegistry
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -38,11 +39,14 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.unit.Density
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.IOException
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -301,6 +305,27 @@ class MyNotesTest {
             onNode(hasSetTextAction() and hasText("étagère")).performTouchInput { click(Offset(30f, 30f)) }
             waitFor("Add to my cards")
             onNode(hasText("shelf", substring = true)).assertExists()
+        }
+    }
+
+    /** The sizes are what a keyboard leaves of a small phone, upright and on its side, with ordinary and large text. */
+    @Test
+    fun aPhonesKeyboardLeavesLinesToWriteIn() = withApp { app ->
+        runBlocking { app.container.deck.notes.add("Lundi, cours de français", "un chien difficile\nune valise\nbrouter\nla maison\nle jardin") }
+        for ((width, height, font) in listOf(Triple(360, 370, 1f), Triple(361, 480, 1.3f), Triple(360, 380, 1.3f), Triple(362, 480, 2f), Triple(320, 330, 2f), Triple(800, 170, 1f), Triple(412, 560, 1f))) {
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = font)) { Screens(app, launch = Launch.Page(2), onLaunchHandled = {}) } }
+                click("My notes")
+                click("Lundi, cours de français")
+                val field = onNode(hasSetTextAction() and hasText("brouter", substring = true))
+                field.performTextInputSelection(TextRange("un chien difficile\nune valise\nbr".length))
+                waitForIdle()
+                waitUntil("the word", timeoutMillis = 30_000) { onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().isNotEmpty() }
+                Thread.sleep(500)
+                waitForIdle()
+                val lines = field.fetchSemanticsNode().boundsInRoot.height / (27 * font)
+                assertTrue(lines >= if (height < 200) 2.5f else 3f, "$width x $height at $font leaves $lines lines")
+            }
         }
     }
 

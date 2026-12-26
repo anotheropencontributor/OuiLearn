@@ -51,7 +51,7 @@ interface NotificationPermission {
 @Composable
 expect fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit): NotificationPermission
 
-/** Keeps the screen awake while [on] and this is shown, for reading and study sessions. */
+/** Keeps the screen awake while [on] and this is shown. A computer goes by its own power settings. */
 @Composable
 expect fun KeepScreenOn(on: Boolean)
 

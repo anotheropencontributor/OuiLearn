@@ -81,6 +81,9 @@ class LookUps(
 
     fun remove(gone: List<LookedUp>) = inTurn { words -> words.filter { word -> gone.none(word::sameWord) } }
 
+    /** Takes off the words whose cards have the ids [gone], once those are deleted. */
+    fun removeCards(gone: Collection<String>) = gone.toSet().let { ids -> inTurn { words -> words.filterNot { it.kind == LookedUpKind.Card && it.word in ids } } }
+
     /** Puts back what was removed, where it was. A word looked up again since stays where it is now. */
     suspend fun putBack(removed: List<LookedUp>) = change { words ->
         (words + removed.filter { gone -> words.none(gone::sameWord) }).sortedByDescending { it.at }

@@ -43,6 +43,7 @@ data class FoundWord(
     val term: String,
     val meaning: String,
     val status: WordStatus,
+    val explicit: List<String> = emptyList(),
 ) {
     /** The word can still go to the learner's cards. A small grammar word never does. */
     val canAdd: Boolean get() = status == WordStatus.New || status == WordStatus.NotInDeck
@@ -163,13 +164,14 @@ class NoteEditor(val draft: NoteDraft, private val data: DataServices, scope: Co
                 return@collectLatest
             }
             val entry = data.deck.get(found.word.id)
-            val explicit = data.settings.current().showExplicit
+            val explicit = if (data.settings.current().showExplicit) entry?.explicit.orEmpty() else emptyList()
             data.study.observeCards(found.word.id).collect { cards ->
                 word = FoundWord(
                     found, written,
                     entry?.let { Articles.withArticle(it) ?: it.shownTerm() } ?: found.word.term,
-                    entry?.meanings(explicit)?.joinToString("; ") ?: found.word.gloss,
+                    entry?.en?.joinToString("; ") ?: found.word.gloss,
                     WordTools.statusOf(cards),
+                    explicit,
                 )
             }
         }

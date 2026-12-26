@@ -85,7 +85,9 @@ EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste"
                  "beigne",
                  # Usito gives one form for a man or a woman.
                  "saltimbanque", "dirlo", "barjot",
-                 "drag"}
+                 "drag",
+                 # Usito and the TLFi or Wiktionnaire give both.
+                 "skipper", "chaman", "trampoline"}
 # Wiktionary lists both genders, but one is standard today.
 USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 # The gender Wiktionary or Lexique gives here is not the one the dictionaries give.
@@ -96,7 +98,7 @@ USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 # Plural only, so « les » or « des » and never « un » or « une ».
                 "fiançailles": "fpl", "ténèbres": "fpl", "mœurs": "fpl", "entrailles": "fpl", "obsèques": "fpl",
                 "prémices": "fpl", "vêpres": "fpl", "annales": "fpl", "arrhes": "fpl",
-                "dépens": "mpl", "pourparlers": "mpl", "beaux-parents": "mpl", "confins": "mpl", "gravats": "mpl",
+                "dépens": "mpl", "badlands": "mpl", "pourparlers": "mpl", "beaux-parents": "mpl", "confins": "mpl", "gravats": "mpl",
                 # One gender in use, though Lexique or Wiktionary gives both or the other.
                 "graphique": "m", "pseudonyme": "m", "brownie": "m", "récup": "f", "caniche": "m",
                 "doberman": "m", "hybride": "m", "quinoa": "m", "synopsis": "m", "miso": "m", "typhoïde": "f",
@@ -104,7 +106,8 @@ USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 "disco": "m",
                 # The person is « un » or « une extra », and the meaning says so.
                 "extra": "m",
-                "pickles": "mpl"}
+                "pickles": "mpl",
+                "silicone": "f"}
 # Wiktionary labels its first sense, and the card shows other meanings (tools/frequency_fixes.tsv) or
 # the label is wrong for them: « chef » is literary as "head" of a body, not as "boss".
 NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), ("cependant", "adverbe"),
@@ -132,12 +135,17 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                # « Voire » is literary only in its old senses, and Usito gives « tracasser » no label.
                ("voire", "adverbe"), ("tracasser", "verbe"),
                # Each of its two meanings has its own region, and only the slap is informal.
-               ("beigne", "nom")}
+               ("beigne", "nom"),
+               # Neutral as "to sober up", like « dessoûler ».
+               ("dessaouler", "verbe"),
+               # One meaning is informal, and says so.
+               ("polar", "nom")}
 # Wiktionary has no label, or a stronger one than the word carries today.
 REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("dépuceler", "verbe"): "familier", ("grognasse", "nom"): "vulgaire",
                   ("crevure", "nom"): "populaire", ("engrosser", "verbe"): "populaire",
                   ("tapin", "nom"): "populaire", ("monté", "adjectif"): "familier",
+                  ("mailer", "verbe"): "familier",
                   ("époustouflant", "adjectif"): "familier", ("saloperie", "nom"): "familier",
                   ("bouquin", "nom"): "familier", ("gratis", "adverbe"): "familier",
                   ("pipi", "nom"): "familier", ("mamie", "nom"): "familier", ("papi", "nom"): "familier",
@@ -303,20 +311,33 @@ REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("diablement", "adverbe"): "familier", ("bagarreur", "nom"): "familier",
                   ("bagarreur", "adjectif"): "familier", ("fauter", "verbe"): "familier",
                   ("chamaillerie", "nom"): "familier", ("bastonner", "verbe"): "familier",
-                  ("dessaouler", "verbe"): "familier", ("baluchon", "nom"): "familier",
+                  ("baluchon", "nom"): "familier",
                   ("barbichette", "nom"): "familier", ("bedon", "nom"): "familier",
                   ("galopin", "nom"): "familier", ("jouissif", "adjectif"): "familier",
                   ("pouponner", "verbe"): "familier", ("déstresser", "verbe"): "familier",
                   ("resquilleur", "nom"): "familier", ("geignard", "adjectif"): "familier",
                   ("docu", "nom"): "familier", ("marrer", "verbe"): "familier",
                   ("crétin", "nom"): "familier", ("bagarrer", "verbe"): "familier",
-                  ("coke", "nom"): "familier", ("black", "nom"): "familier", ("condo", "nom"): "familier"}
+                  ("coke", "nom"): "familier", ("black", "nom"): "familier", ("condo", "nom"): "familier",
+                  ("bla-bla", "nom"): "familier", ("gratos", "adverbe"): "familier",
+                  ("relaxe", "adjectif"): "familier", ("gigoter", "verbe"): "familier",
+                  ("bougon", "adjectif"): "familier", ("daron", "nom"): "familier",
+                  ("pétage", "nom"): "familier", ("braillard", "adjectif"): "familier",
+                  ("labeur", "nom"): "littéraire", ("homicide", "adjectif"): "littéraire",
+                  ("châtier", "verbe"): "littéraire", ("souiller", "verbe"): "littéraire",
+                  ("fat", "adjectif"): "littéraire", ("opprobre", "nom"): "littéraire",
+                  ("turpitude", "nom"): "littéraire", ("suaire", "nom"): "littéraire",
+                  ("bouter", "verbe"): "littéraire", ("couard", "nom"): "littéraire",
+                  ("déité", "nom"): "littéraire", ("feu", "adjectif"): "soutenu",
+                  ("magnifier", "verbe"): "soutenu"}
 # Said in France too.
 NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
              # Said in France: « le running », « un drugstore ».
              ("drugstore", "nom"), ("running", "nom"),
              # The doughnut is said in Québec and the slap in France.
-             ("beigne", "nom")}
+             ("beigne", "nom"),
+             # Only the auntie is France's, and that meaning says so.
+             ("tata", "nom")}
 # Said in France, not in Québec: Usito or the OQLF marks them as French and European usage (F/E), in
 # every meaning the card shows, and no Québec source uses them so. Neither marks « mail » and « meuf »,
 # which rest on other descriptions of Québec French. Wiktionary's labels give no region, so without
@@ -338,7 +359,7 @@ FRANCE_ONLY = {("grognasse", "nom"), ("mec", "nom"), ("pote", "nom"), ("frangin"
                ("moutard", "nom"), ("rouste", "nom"), ("troquet", "nom"), ("bidasse", "nom"),
                ("caillasse", "nom"), ("gazole", "nom"), ("citronnade", "nom"), ("dancing", "nom"),
                ("nurse", "nom"), ("groom", "nom"), ("gosse", "nom"), ("planton", "nom"),
-               ("mile", "nom"), ("yard", "nom"), ("tata", "nom"), ("came", "nom"),
+               ("mile", "nom"), ("yard", "nom"), ("came", "nom"),
                ("baraka", "nom"), ("loubard", "nom"), ("bonniche", "nom"), ("serpillière", "nom"),
                ("sèche-linge", "nom"), ("lave-linge", "nom"), ("croche-pied", "nom"),
                ("pressing", "nom"), ("pull-over", "nom"), ("camping-car", "nom"), ("roller", "nom"),
@@ -371,13 +392,17 @@ FRANCE_ONLY = {("grognasse", "nom"), ("mec", "nom"), ("pote", "nom"), ("frangin"
                ("acter", "verbe"), ("parpaing", "nom"), ("visionnage", "nom"), ("muser", "verbe"),
                ("nouba", "nom"), ("dînette", "nom"), ("pichenette", "nom"), ("intox", "nom"),
                ("maréchaussée", "nom"), ("scanneur", "nom"),
-               ("crève", "nom"), ("yaourt", "nom"), ("soja", "nom")}
+               ("crève", "nom"), ("yaourt", "nom"), ("soja", "nom"),
+               ("proviseur", "nom"), ("mont-de-piété", "nom"), ("crumble", "nom"), ("cocard", "nom"),
+               ("daron", "nom"), ("mailer", "verbe")}
 # Said in Québec only, though Wiktionary gives no region.
 QUEBEC_ONLY = {("carter", "verbe"), ("caller", "verbe"),
                # Only the taffy is on the card.
                ("tire", "nom"),
                # Usito and the OQLF: « yogourt » in Québec, « yaourt » in France.
-               ("yogourt", "nom")}
+               ("yogourt", "nom"),
+               # France says « kinésithérapie », a card of its own in core.json.
+               ("physiothérapie", "nom")}
 # Lexique writes every lemma in lower case. These cards show their capital; ids and fixes keep the
 # lower-case lemma.
 CAPITALISED = {"noël": "Noël", "das": "DAS"}
@@ -1281,6 +1306,8 @@ SYNONYM_FIXES = {
     ("incorrect", "abusif"): None,
     ("raquette", "palette"): None,
     ("tartine", "pavé"): None,
+    ("pavé", "tartine"): None,
+    ("rabe", "reste"): None,
     ("agriculteur", "habitant"): None,
     ("climatisation", "air climatisation"): None,
     ("bouilloire", "bouillotte"): None,
@@ -2991,6 +3018,22 @@ SYNONYM_FIXES = {
     ("turlupiner", "tracasser"): {"term": "tracasser"},
     # Only the slap.
     ("beigne", "baffe"): None,
+    # Another meaning or another register than the card's.
+    ("initier", "commencer"): None,
+    ("initier", "démarrer"): None,
+    ("initier", "terminer"): None,
+    ("initier", "finir"): None,
+    ("initier", "cesser"): None,
+    ("gaillard", "gaillard d'avant"): None,
+    ("rancunier", "rancuneux"): None,
+    ("voiturier", "roulier"): None,
+    ("voiturier", "charretier"): None,
+    ("cadran", "réveil"): None,
+    ("cadran", "réveille-matin"): None,
+    ("tiare", "diadème"): None,
+    # Québec's word for the wolverine, and only the informal use of « bobine » is a face.
+    ("glouton", "carcajou"): {"term": "carcajou", "region": "qc"},
+    ("bouille", "bobine"): {"term": "bobine", "register": "familier", "region": "fr"},
 }
 # Examples are left out when the English swears or the French uses a word from tools/unlisted.tsv,
 # so cards a child may see stay clean. The swearing words themselves are unlisted cards.
@@ -3374,6 +3417,13 @@ WARNING_NOTES = {
     "beigne": "« Un beigne » is the pastry, « une beigne » the slap.",
     "garde-robe": "In Québec, a closet is usually masculine: « un garde-robe ».",
     "baiser": "As a verb, « baiser » is vulgar today: to kiss someone is « embrasser ».",
+    "pourcent": "Usually written « pour cent ».",
+    "physiothérapie": "In France, the usual word is « kinésithérapie », or « kiné » for short.",
+    "gagneur": "A « gagneur » has the will to win. Whoever wins a game or a prize is « le gagnant » or « la gagnante ».",
+    "ravoir": "Only used in the infinitive.",
+    # Usito's remark on the word.
+    "amérindien": "In Québec, « les Amérindiens » is now often replaced by « les Premières Nations » or "
+                  "« les Autochtones », because the older name is considered inaccurate, even pejorative.",
 }
 
 

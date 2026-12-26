@@ -5502,8 +5502,8 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Une épithète flatteuse.",
-     "en": "A flattering epithet."
+     "fr": "Elle n'a pas apprécié cette épithète moqueuse.",
+     "en": "She didn't appreciate that mocking epithet."
     }
    ],
    "tags": [
@@ -5605,7 +5605,7 @@
    "examples": [
     {
      "fr": "« Chien » est une anagramme de « niche ».",
-     "en": "'Chien' is an anagram of 'niche'."
+     "en": "\"Chien\" is an anagram of \"niche\"."
     }
    ],
    "tags": [
@@ -5639,7 +5639,7 @@
    "level": "C1",
    "term": "éloge",
    "en": [
-    "praise",
+    "praise, tribute",
     "eulogy"
    ],
    "gender": "m",
@@ -5647,7 +5647,7 @@
    "examples": [
     {
      "fr": "Il a fait un vibrant éloge de son collègue.",
-     "en": "He gave a glowing tribute to his colleague."
+     "en": "He paid a glowing tribute to his colleague."
     }
    ],
    "tags": [
@@ -5806,7 +5806,8 @@
    "term": "gageure",
    "en": [
     "challenge",
-    "near-impossible feat"
+    "near-impossible feat",
+    "(Québec) bet, wager"
    ],
    "gender": "f",
    "pos": "nom",
@@ -5870,15 +5871,15 @@
    "level": "C1",
    "term": "aléa",
    "en": [
-    "hazard",
+    "hazard, vagary",
     "unforeseen event"
    ],
    "gender": "m",
    "pos": "nom",
    "examples": [
     {
-     "fr": "Les aléas du climat.",
-     "en": "The vagaries of the weather."
+     "fr": "Les agriculteurs dépendent des aléas du climat.",
+     "en": "Farmers depend on the vagaries of the weather."
     }
    ],
    "tags": [
@@ -11407,6 +11408,51 @@
     {
      "fr": "Elle met du lait de soya dans son café.",
      "en": "She puts soya milk in her coffee."
+    }
+   ]
+  },
+  {
+   "id": "fr-kinesitherapie",
+   "type": "word",
+   "level": "C2",
+   "term": "kinésithérapie",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "physiotherapy (UK), physical therapy (US)"
+   ],
+   "variants": [
+    {
+     "term": "physiothérapie",
+     "gender": "f",
+     "region": "qc",
+     "card": "lx-physiotherapie-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le médecin m'a prescrit dix séances de kinésithérapie.",
+     "en": "The doctor prescribed me ten physiotherapy sessions."
+    }
+   ],
+   "notes": "Often shortened to « kiné », which is also the word for the physiotherapist."
+  },
+  {
+   "id": "ceremonial-noun",
+   "type": "word",
+   "level": "C2",
+   "term": "cérémonial",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "ceremonial, ritual",
+    "protocol, etiquette"
+   ],
+   "examples": [
+    {
+     "fr": "La remise des médailles suit un cérémonial très précis.",
+     "en": "The medal presentation follows a very precise ritual."
     }
    ]
   },

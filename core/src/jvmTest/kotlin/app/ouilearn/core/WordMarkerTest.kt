@@ -1190,7 +1190,7 @@ class WordMarkerTest {
         block()
         return (thread.currentThreadCpuTime - before).nanoseconds
     }
-    
+
     /** A long text with no full stop must not be read to its end again at every « et si » or « un tel ». */
     @Test
     fun aLongTextWithoutFullStopsIsReadQuickly() {

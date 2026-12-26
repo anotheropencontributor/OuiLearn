@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.DeckRepository.Companion.FREQUENCY_DECK
+import app.ouilearn.data.DeckRepository.Companion.QUERY_CHUNK
 import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
@@ -76,16 +77,24 @@ internal class NewCardReader(
         // the learner asked for. So when asked-for cards may have filled it, the words are read without them.
         val crowded = full && scope.sentences && topic == null && part != PART_PHRASES && rows.any { it.priority > 0 }
         val words = if (crowded) fresh(sentences = false) else emptyList()
+        fun short(read: List<CardEntity>, most: Int, kind: (CardEntity) -> Boolean) =
+            turns.staggered && read.size >= limit && read.count(kind) < most
         // Turning listening cards on makes hundreds of cards of words already met, which could fill
         // the query in the same way.
-        val allMet = full && turns.staggered && rows.count { it.isFirstOfWord } < places
-        val unmet = if (allMet) fresh(scope.sentences, listOf(Direction.Recognition.name)) else emptyList()
+        val first = listOf(Direction.Recognition.name)
+        val unmet = if (short(rows, places) { it.isFirstOfWord }) fresh(scope.sentences, first) else emptyList()
+        // Sentences that wait would pass for words not met yet, here and in the first rows.
+        val hidden = short(words, places) { it.isFirstOfWord } && (unmet.isEmpty() || holdSentences(unmet))
+        val unmetWords = if (hidden) fresh(sentences = false, first) else emptyList()
         // The other way round, words already met can sit far behind a long list of words asked for, and
         // anywhere in a random order.
-        val metShort = full && turns.staggered && rows.count { !it.isFirstOfWord } < turns.forMet
-        val met = if (metShort) fresh(sentences = false, directions - Direction.Recognition.name) else emptyList()
-        return (rows + words + unmet + met).filter { it.entryId !in busy }.distinctBy { it.entryId }
+        val metShort = listOf(rows, words).any { read -> short(read, turns.forMet) { !it.isFirstOfWord } }
+        val met = if (metShort) fresh(sentences = false, directions - first.toSet()) else emptyList()
+        return (rows + words + unmet + unmetWords + met).filter { it.entryId !in busy }.distinctBy { it.entryId }
     }
+
+    private suspend fun holdSentences(cards: List<CardEntity>): Boolean =
+        cards.map { it.entryId }.chunked(QUERY_CHUNK).any { db.entries().sentencesAmong(it).isNotEmpty() }
 
     /**
      * [words] with those of [OPENING_WORDS] before the ordinary ones. The most frequent words are nearly all

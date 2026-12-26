@@ -396,6 +396,65 @@ class SessionRulesTest {
         assertEquals("flflflfff", fresh(settings.copy(newPerDay = 9)).joinToString("") { it.take(1) })
     }
 
+    /** Listening cards have just been turned on, so there is one for every word already met. */
+    @Test
+    fun sentencesThatWaitLeaveRoomForWordsNotMetYet() = runBlocking {
+        install("frequency", words("f", Level.A2, 200))
+        passLesson(40)
+        repo.addListeningCards()
+        for (n in 1..100) start("f$n", due = noon + 300 * day)
+        val new = session(settings.copy(newPerDay = 15, listeningCards = true)).cards.fresh()
+        assertEquals(15, new.size)
+        assertEquals("a third are sentences", 5, new.count { it.entryId.startsWith("ls-") })
+        assertEquals("and one other card in three is a word not met yet", 3, new.count { it.entryId.startsWith("f") && it.direction == Direction.Recognition })
+    }
+
+    /** Here words asked for and met already fill the first rows, and the sentences come behind them. */
+    @Test
+    fun sentencesBehindWordsThatComeBackLeaveRoomForWordsNotMetYet() = runBlocking {
+        install("frequency", words("f", Level.A2, 60))
+        passLesson(20)
+        for (n in 1..20) {
+            repo.prioritise("f$n")
+            start("f$n")
+        }
+        val new = session().cards.fresh()
+        assertEquals("a third are sentences", 1, new.count { it.entryId.startsWith("ls-") })
+        assertEquals("words that come back", 2, new.count { it.direction == Direction.Production })
+        assertEquals("words not met yet", 2, new.count { it.entryId.startsWith("f") && it.direction == Direction.Recognition })
+    }
+
+    /** A list from a text, of which the harder words were met first: they wait behind the easier ones, and the sentences ahead of all. */
+    @Test
+    fun sentencesThatWaitLeaveRoomForWordsThatComeBack() = runBlocking {
+        install("frequency", words("f", Level.A2, 60) + words("g", Level.B1, 5))
+        passLesson(10)
+        for (n in 1..60) db.cards().prioritise("f$n", LISTED)
+        for (n in 1..5) db.cards().prioritise("g$n", LISTED)
+        for (n in 1..5) start("g$n")
+        suspend fun back() = session().cards.fresh().count { it.entryId.startsWith("g") }
+        assertEquals("sentences not met yet", 2, back())
+        for (n in 1..10) start("ls-$n")
+        assertEquals("sentences that come back", 2, back())
+    }
+
+    /** With three directions, a sentence and a word not met yet both come every third day. Not on the same one, or the word never would. */
+    @Test
+    fun theDayOfASentenceMovesPastTheDayOfANewWord() = runBlocking {
+        install("frequency", words("f", Level.A2, 60))
+        passLesson(20)
+        repo.addListeningCards()
+        for (n in 1..40) start("f$n", due = noon + 300 * day)
+        val one = settings.copy(newPerDay = 1, listeningCards = true)
+        val met = (0 until 18).map { n ->
+            val now = noon + n * day
+            session(one, now).cards.fresh().single().also { start(it.entryId, at = now, due = now + 300 * day, direction = it.direction) }
+        }
+        val (sentences, words) = met.partition { it.entryId.startsWith("ls-") }
+        assertEquals(6, sentences.size)
+        assertTrue("$words", words.count { it.direction == Direction.Recognition } >= 3)
+    }
+
     // The order of words
 
     @Test

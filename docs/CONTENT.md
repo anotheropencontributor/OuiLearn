@@ -351,7 +351,7 @@ Each text has these fields:
 - `licence`, left out for the public domain
 - an optional `note`
 - `paragraphs` and a `glossary`
-- `lessons` that practise what the text uses, and `topics` (Arts and culture by default)
+- `lessons` that practise what the text uses, and `topics` (Arts and culture by default). `tools/reading/topics.py` gives most texts their topics, and a topic's page leads to its texts. List a topic only when the text uses a good number of its words or is about it.
 - `questions`
 
 The library filters on kind, form, theme, region, and length, and searches the titles and the author. Its sort by author reads the last name from `author`, after a title such as *Madame* or *Comtesse de*. Some authors need to be listed in `ReadingLibrary` (`SURNAMES`, `NOT_A_PERSON`): one whose last name is several words (*Leprince de Beaumont*), one who is known by a whole name (*Marie de France*), or one that is not a person (*République française*). A pen name is credited with the real name in brackets after it, *Fadette (Henriette Dessaulles)*, and sorts by the pen name.

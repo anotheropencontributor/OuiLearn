@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 42,
+ "version": 43,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -621,6 +621,9 @@
    ],
    "uses": [
     "annoyance"
+   ],
+   "tags": [
+    "love and quarrels"
    ]
   },
   {
@@ -651,6 +654,9 @@
      "term": "faire",
      "note": "After comment: je ne sais pas comment faire."
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -685,6 +691,10 @@
    "uses": [
     "annoyance",
     "apologise"
+   ],
+   "tags": [
+    "feelings",
+    "love and quarrels"
    ]
   },
   {
@@ -1081,6 +1091,10 @@
      "term": "même juste pour",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
    ]
   },
   {
@@ -2020,6 +2034,10 @@
    ],
    "uses": [
     "reproach"
+   ],
+   "tags": [
+    "animal idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -2061,6 +2079,10 @@
     }
    ],
    "uses": [
+    "feelings"
+   ],
+   "tags": [
+    "animal idioms",
     "feelings"
    ]
   },
@@ -2106,6 +2128,10 @@
      "term": "être donné",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "work and money"
    ]
   },
   {
@@ -2127,6 +2153,10 @@
      "term": "tomber amoureux au premier regard",
      "register": "courant"
     }
+   ],
+   "tags": [
+    "weather and colour idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -2165,7 +2195,10 @@
      "note": "Love at first sight."
     }
    ],
-   "notes": "Tomber en amour is everyday Québec French; in France it sounds like a calque from English."
+   "notes": "Tomber en amour is everyday Québec French; in France it sounds like a calque from English.",
+   "tags": [
+    "love and quarrels"
+   ]
   },
   {
    "id": "tomber-en-amour",
@@ -2189,7 +2222,10 @@
      "card": "tomber-amoureux"
     }
    ],
-   "notes": "Everyday French in Québec. In France it sounds like a calque from English."
+   "notes": "Everyday French in Québec. In France it sounds like a calque from English.",
+   "tags": [
+    "love and quarrels"
+   ]
   },
   {
    "id": "mettre-les-pieds-dans-le-plat",
@@ -2223,6 +2259,10 @@
      "term": "commettre un impair",
      "register": "soutenu"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "food idioms"
    ]
   },
   {
@@ -2250,6 +2290,10 @@
      "term": "perdre connaissance",
      "register": "courant"
     }
+   ],
+   "tags": [
+    "food idioms",
+    "daily life"
    ]
   },
   {
@@ -2292,6 +2336,9 @@
    ],
    "uses": [
     "indifference"
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -2369,6 +2416,10 @@
    ],
    "uses": [
     "annoyance"
+   ],
+   "tags": [
+    "body idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -2397,6 +2448,10 @@
      "term": "être distrait",
      "register": "courant"
     }
+   ],
+   "tags": [
+    "weather and colour idioms",
+    "looks and character"
    ]
   },
   {
@@ -2429,6 +2484,11 @@
      "register": "familier",
      "note": "Heard in both France and Québec."
     }
+   ],
+   "tags": [
+    "food idioms",
+    "object idioms",
+    "work and money"
    ]
   },
   {
@@ -2456,7 +2516,11 @@
      "note": "To live frugally."
     }
    ],
-   "notes": "Cutting back because money is short. Faire des économies is saving, which can be a free choice."
+   "notes": "Cutting back because money is short. Faire des économies is saving, which can be a free choice.",
+   "tags": [
+    "clothes idioms",
+    "work and money"
+   ]
   },
   {
    "id": "tirer-les-vers-du-nez",
@@ -2481,6 +2545,10 @@
     {
      "term": "soutirer des informations à qqn"
     }
+   ],
+   "tags": [
+    "animal idioms",
+    "body idioms"
    ]
   },
   {
@@ -2516,6 +2584,10 @@
      "register": "familier",
      "region": "qc"
     }
+   ],
+   "tags": [
+    "weather and colour idioms",
+    "object idioms"
    ]
   },
   {
@@ -2541,6 +2613,10 @@
     {
      "term": "mettre qqn sur la piste"
     }
+   ],
+   "tags": [
+    "animal idioms",
+    "body idioms"
    ]
   },
   {
@@ -2573,6 +2649,9 @@
      "term": "dormir tard",
      "register": "courant"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -2603,6 +2682,9 @@
      "term": "être tatillon",
      "register": "courant"
     }
+   ],
+   "tags": [
+    "animal idioms"
    ]
   },
   {
@@ -2644,6 +2726,9 @@
    "uses": [
     "disagree",
     "opinion"
+   ],
+   "tags": [
+    "number idioms"
    ]
   },
   {
@@ -2674,6 +2759,9 @@
     {
      "term": "aller droit au but"
     }
+   ],
+   "tags": [
+    "object idioms"
    ]
   },
   {
@@ -2707,6 +2795,10 @@
    ],
    "uses": [
     "encourage"
+   ],
+   "tags": [
+    "weather and colour idioms",
+    "reactions"
    ]
   },
   {
@@ -2745,6 +2837,9 @@
      "term": "ne pas lâcher",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "object idioms"
    ]
   },
   {
@@ -2766,6 +2861,9 @@
     {
      "term": "vouloir tout et son contraire"
     }
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -2791,6 +2889,9 @@
    ],
    "uses": [
     "indifference"
+   ],
+   "tags": [
+    "animal idioms"
    ]
   },
   {
@@ -2819,6 +2920,11 @@
      "register": "familier",
      "note": "I'm stumped."
     }
+   ],
+   "tags": [
+    "animal idioms",
+    "body idioms",
+    "reactions"
    ]
   },
   {
@@ -2853,6 +2959,9 @@
    ],
    "uses": [
     "reassure"
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -2887,6 +2996,9 @@
    ],
    "uses": [
     "disagree"
+   ],
+   "tags": [
+    "body idioms"
    ]
   },
   {
@@ -2918,6 +3030,11 @@
    ],
    "uses": [
     "annoyance"
+   ],
+   "tags": [
+    "body idioms",
+    "food idioms",
+    "feelings"
    ]
   },
   {
@@ -2956,6 +3073,11 @@
      "term": "être paresseux comme une couleuvre",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "looks and character",
+    "work and money"
    ]
   },
   {
@@ -2996,6 +3118,10 @@
      "term": "c'est pas évident",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "food idioms",
+    "reactions"
    ]
   },
   {
@@ -3029,6 +3155,9 @@
    ],
    "uses": [
     "difficulty"
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -3059,6 +3188,11 @@
    ],
    "uses": [
     "sequence"
+   ],
+   "tags": [
+    "object idioms",
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -3083,6 +3217,11 @@
     {
      "term": "à la dernière minute"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -3114,6 +3253,10 @@
     {
      "term": "à tort et à travers"
     }
+   ],
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
    ]
   },
   {
@@ -3145,6 +3288,9 @@
      "term": "à bon escient",
      "register": "soutenu"
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -3180,6 +3326,10 @@
    ],
    "uses": [
     "opinion"
+   ],
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
    ]
   },
   {
@@ -3204,6 +3354,10 @@
     {
      "term": "de gré ou de force"
     }
+   ],
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
    ]
   },
   {
@@ -3229,6 +3383,9 @@
     {
      "term": "être sur ses gardes"
     }
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -3251,6 +3408,10 @@
      "term": "dormir dehors",
      "register": "courant"
     }
+   ],
+   "tags": [
+    "weather and colour idioms",
+    "daily life"
    ]
   },
   {
@@ -3279,6 +3440,10 @@
    ],
    "uses": [
     "disagree"
+   ],
+   "tags": [
+    "reactions",
+    "formal phrases"
    ]
   },
   {
@@ -3306,6 +3471,9 @@
    ],
    "uses": [
     "encourage"
+   ],
+   "tags": [
+    "animal idioms"
    ]
   },
   {
@@ -3333,6 +3501,9 @@
    ],
    "uses": [
     "topic"
+   ],
+   "tags": [
+    "animal idioms"
    ]
   },
   {
@@ -3358,6 +3529,10 @@
    ],
    "uses": [
     "indifference"
+   ],
+   "tags": [
+    "body idioms",
+    "reactions"
    ]
   },
   {
@@ -3388,6 +3563,10 @@
      "term": "facilement",
      "register": "courant"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "adverb phrases"
    ]
   },
   {
@@ -3435,6 +3614,9 @@
    "notes": "Plate is pronounced like « platte » and has the same form in the masculine and feminine: un film plate, une soirée plate.",
    "uses": [
     "sympathy"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -3475,6 +3657,9 @@
    ],
    "uses": [
     "annoyance"
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -3510,6 +3695,9 @@
    ],
    "uses": [
     "annoyance"
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -3547,6 +3735,9 @@
      "term": "se faire arnaquer",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "weather and colour idioms"
    ]
   },
   {
@@ -3582,6 +3773,9 @@
      "term": "se faire arnaquer",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -3614,6 +3808,10 @@
    ],
    "uses": [
     "surprise"
+   ],
+   "tags": [
+    "clothes idioms",
+    "object idioms"
    ]
   },
   {
@@ -3654,6 +3852,9 @@
    ],
    "uses": [
     "encourage"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -3685,6 +3886,10 @@
      "register": "courant",
      "card": "tp-faire-du-stop"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "daily life"
    ]
   },
   {
@@ -3845,6 +4050,9 @@
      "region": "fr",
      "card": "lx-shopping-noun"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -3917,6 +4125,10 @@
    "uses": [
     "feelings",
     "good-news"
+   ],
+   "tags": [
+    "animal idioms",
+    "feelings"
    ]
   },
   {
@@ -3963,6 +4175,10 @@
    ],
    "uses": [
     "annoyance"
+   ],
+   "tags": [
+    "object idioms",
+    "feelings"
    ]
   },
   {
@@ -4053,6 +4269,9 @@
      "term": "des tonnes de",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -4090,6 +4309,9 @@
      "term": "des tonnes de",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -4124,6 +4346,10 @@
      "term": "prendre sa retraite",
      "register": "courant"
     }
+   ],
+   "tags": [
+    "clothes idioms",
+    "work and money"
    ]
   },
   {
@@ -4152,6 +4378,10 @@
      "card": "accrocher-ses-patins",
      "note": "From sport or any other job."
     }
+   ],
+   "tags": [
+    "clothes idioms",
+    "work and money"
    ]
   },
   {
@@ -4184,6 +4414,10 @@
    ],
    "uses": [
     "welcome"
+   ],
+   "tags": [
+    "weather and colour idioms",
+    "greetings"
    ]
   },
   {
@@ -4217,6 +4451,9 @@
    "uses": [
     "reassure",
     "sympathy"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -4260,6 +4497,9 @@
    "notes": "Used for 'you're welcome' mainly in Québec; in France it only means 'welcome'.",
    "uses": [
     "thank"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -7363,6 +7603,10 @@
    ],
    "uses": [
     "surprise"
+   ],
+   "tags": [
+    "reactions",
+    "feelings"
    ]
   },
   {
@@ -7408,6 +7652,9 @@
    ],
    "uses": [
     "surprise"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -7439,6 +7686,9 @@
    "notes": "Mild surprise. Intonation matters: a rising « Ah bon ? » invites more information.",
    "uses": [
     "surprise"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -7476,6 +7726,9 @@
    ],
    "uses": [
     "good-news"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -7518,6 +7771,9 @@
    "uses": [
     "indifference",
     "sympathy"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -7556,6 +7812,10 @@
    ],
    "uses": [
     "good-news"
+   ],
+   "tags": [
+    "greetings",
+    "reactions"
    ]
   },
   {
@@ -7593,6 +7853,10 @@
    ],
    "uses": [
     "good-news"
+   ],
+   "tags": [
+    "clothes idioms",
+    "reactions"
    ]
   },
   {
@@ -7632,6 +7896,10 @@
    ],
    "uses": [
     "sympathy"
+   ],
+   "tags": [
+    "greetings",
+    "reactions"
    ]
   },
   {
@@ -7672,6 +7940,9 @@
    ],
    "uses": [
     "sympathy"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -7713,6 +7984,9 @@
    "uses": [
     "annoyance",
     "sympathy"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -7768,6 +8042,9 @@
    ],
    "uses": [
     "annoyance"
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -7812,6 +8089,9 @@
    ],
    "uses": [
     "annoyance"
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -7848,6 +8128,9 @@
    ],
    "uses": [
     "indifference"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -7875,6 +8158,10 @@
    ],
    "uses": [
     "indifference"
+   ],
+   "tags": [
+    "reactions",
+    "feelings"
    ]
   },
   {
@@ -7915,6 +8202,9 @@
    ],
    "uses": [
     "opinion"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -7995,6 +8285,9 @@
    "notes": "Say « être d'accord avec qqn » or « être d'accord pour + infinitif », never « d'accord à… ».",
    "uses": [
     "agree"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -8030,6 +8323,10 @@
    ],
    "uses": [
     "agree"
+   ],
+   "tags": [
+    "reactions",
+    "adverb phrases"
    ]
   },
   {
@@ -8056,6 +8353,10 @@
    ],
    "uses": [
     "disagree"
+   ],
+   "tags": [
+    "reactions",
+    "adverb phrases"
    ]
   },
   {
@@ -8089,6 +8390,10 @@
    ],
    "uses": [
     "disagree"
+   ],
+   "tags": [
+    "reactions",
+    "formal phrases"
    ]
   },
   {
@@ -8121,6 +8426,9 @@
    "uses": [
     "concede",
     "disagree"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -8156,6 +8464,9 @@
    ],
    "uses": [
     "hesitate"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -8183,6 +8494,9 @@
    "uses": [
     "hesitate",
     "rephrase"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -8307,6 +8621,9 @@
    ],
    "uses": [
     "thank"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -8356,6 +8673,10 @@
    "uses": [
     "thank",
     "welcome"
+   ],
+   "tags": [
+    "greetings",
+    "formal phrases"
    ]
   },
   {
@@ -8399,6 +8720,10 @@
    "uses": [
     "apologise",
     "reassure"
+   ],
+   "tags": [
+    "greetings",
+    "reactions"
    ]
   },
   {
@@ -8435,6 +8760,9 @@
    ],
    "uses": [
     "reassure"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -8472,6 +8800,10 @@
    "notes": "Used when the task ahead is hard. « Bonne chance » is for things that depend on luck.",
    "uses": [
     "encourage"
+   ],
+   "tags": [
+    "greetings",
+    "reactions"
    ]
   },
   {
@@ -8600,6 +8932,9 @@
    ],
    "uses": [
     "promise"
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -8723,7 +9058,10 @@
    "uses": [
     "welcome"
    ],
-   "notes": "« Faites comme chez vous », or « fais comme chez toi » to a friend, comes next: make yourself at home."
+   "notes": "« Faites comme chez vous », or « fais comme chez toi » to a friend, comes next: make yourself at home.",
+   "tags": [
+    "greetings"
+   ]
   },
   {
    "id": "ca-me-touche",
@@ -8750,6 +9088,10 @@
    "uses": [
     "feelings",
     "thank"
+   ],
+   "tags": [
+    "reactions",
+    "feelings"
    ]
   },
   {
@@ -8790,6 +9132,9 @@
    "uses": [
     "feelings",
     "good-news"
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -8827,6 +9172,9 @@
     }
    ],
    "uses": [
+    "feelings"
+   ],
+   "tags": [
     "feelings"
    ]
   },
@@ -8876,6 +9224,9 @@
    ],
    "uses": [
     "annoyance"
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -8909,6 +9260,9 @@
    "notes": "Say bonjour when you walk into a shop or start talking to someone; skipping it sounds rude in France. In Québec, and in some regions of France, « bonjour » also means goodbye during the day.",
    "uses": [
     "greet"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -8946,6 +9300,9 @@
    "uses": [
     "goodbye",
     "greet"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -8966,6 +9323,9 @@
    "notes": "From late afternoon onwards. « Bonne soirée » is what you say when leaving.",
    "uses": [
     "greet"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9009,6 +9369,9 @@
    ],
    "uses": [
     "goodbye"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9049,6 +9412,10 @@
    ],
    "uses": [
     "goodbye"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
    ]
   },
   {
@@ -9080,6 +9447,9 @@
    ],
    "uses": [
     "goodbye"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9123,6 +9493,9 @@
    "notes": "Common answers: ça va bien, très bien, pas mal, bof (not great).",
    "uses": [
     "greet"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9170,6 +9543,9 @@
    ],
    "uses": [
     "greet"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9199,6 +9575,9 @@
    ],
    "uses": [
     "greet"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9229,6 +9608,9 @@
    "notes": "Add an -e in writing if you are a woman: enchantée.",
    "uses": [
     "greet"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9250,6 +9632,9 @@
    "uses": [
     "order",
     "politeness"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9287,6 +9672,9 @@
    "uses": [
     "politeness",
     "thank"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9330,6 +9718,9 @@
    "uses": [
     "politeness",
     "thank"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9365,6 +9756,9 @@
     "apologise",
     "help",
     "politeness"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9389,6 +9783,9 @@
    "notes": "Use vous with strangers, older people and at work until someone suggests tu (on peut se tutoyer ?). People in Québec switch to tu much sooner than in France.",
    "uses": [
     "politeness"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9431,6 +9828,9 @@
    ],
    "uses": [
     "help"
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -9467,6 +9867,9 @@
    ],
    "uses": [
     "help"
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -9493,7 +9896,10 @@
    "uses": [
     "help"
    ],
-   "notes": "To ask what a French word means, say qu'est-ce que ça veut dire ?"
+   "notes": "To ask what a French word means, say qu'est-ce que ça veut dire ?",
+   "tags": [
+    "work and money"
+   ]
   },
   {
    "id": "parlez-vous-anglais",
@@ -9522,6 +9928,9 @@
    ],
    "uses": [
     "help"
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -9554,6 +9963,9 @@
    ],
    "uses": [
     "help"
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -9589,6 +10001,10 @@
    ],
    "uses": [
     "order"
+   ],
+   "tags": [
+    "work and money",
+    "daily life"
    ]
   },
   {
@@ -9628,6 +10044,10 @@
    "uses": [
     "order",
     "politeness"
+   ],
+   "tags": [
+    "greetings",
+    "daily life"
    ]
   },
   {
@@ -9662,6 +10082,10 @@
    ],
    "uses": [
     "order"
+   ],
+   "tags": [
+    "food idioms",
+    "work and money"
    ]
   },
   {
@@ -9690,6 +10114,10 @@
    "notes": "L'addition is said in Québec too, and language guides there prefer it in a restaurant.",
    "uses": [
     "order"
+   ],
+   "tags": [
+    "work and money",
+    "daily life"
    ]
   },
   {
@@ -9753,7 +10181,10 @@
      "card": "fr-avoir-la-dalle"
     }
    ],
-   "notes": "French uses avoir, not être: j'ai faim, j'ai soif, j'ai chaud, j'ai froid, j'ai peur, j'ai 30 ans."
+   "notes": "French uses avoir, not être: j'ai faim, j'ai soif, j'ai chaud, j'ai froid, j'ai peur, j'ai 30 ans.",
+   "tags": [
+    "food idioms"
+   ]
   },
   {
    "id": "est-ce-que",
@@ -9836,6 +10267,9 @@
    ],
    "uses": [
     "agree"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -9896,6 +10330,9 @@
    ],
    "uses": [
     "apologise"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9919,6 +10356,10 @@
    "notes": "Said just before eating. In very formal settings some people avoid it, but it's normal almost everywhere.",
    "uses": [
     "politeness"
+   ],
+   "tags": [
+    "food idioms",
+    "greetings"
    ]
   },
   {
@@ -9937,6 +10378,9 @@
    ],
    "uses": [
     "politeness"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -9964,6 +10408,10 @@
    ],
    "uses": [
     "encourage"
+   ],
+   "tags": [
+    "greetings",
+    "reactions"
    ]
   },
   {
@@ -10328,6 +10776,9 @@
      "fr": "Ce film était trop bien !",
      "en": "That film was so good!"
     }
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -10352,6 +10803,9 @@
      "fr": "Tout est prêt pour demain, c'est carré.",
      "en": "Everything is ready for tomorrow, all sorted."
     }
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -10375,6 +10829,9 @@
      "fr": "J'ai trop la dalle, on mange quand ?",
      "en": "I'm starving, when are we eating?"
     }
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -10398,6 +10855,9 @@
      "fr": "Je me suis tapé l'affiche devant toute la classe.",
      "en": "I embarrassed myself in front of the whole class."
     }
+   ],
+   "tags": [
+    "object idioms"
    ]
   },
   {
@@ -10423,7 +10883,10 @@
      "en": "Drop it, he won't change his mind."
     }
    ],
-   "notes": "Verlan for laisser tomber, made famous by Renaud's song « Laisse béton » (1977). Everyone knows it, but it now sounds dated or jokey."
+   "notes": "Verlan for laisser tomber, made famous by Renaud's song « Laisse béton » (1977). Everyone knows it, but it now sounds dated or jokey.",
+   "tags": [
+    "everyday idioms"
+   ]
   },
   {
    "id": "fr-un-truc-de-ouf",
@@ -10447,6 +10910,9 @@
      "fr": "Il m'est arrivé un truc de ouf ce matin !",
      "en": "Something crazy happened to me this morning!"
     }
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -10463,7 +10929,10 @@
      "en": "In France, friends greet each other with cheek kisses."
     }
    ],
-   "notes": "Usual between friends and family in France and in Québec. Québec usually gives two kisses; in France it's most often two, but anywhere from one to four depending on the region."
+   "notes": "Usual between friends and family in France and in Québec. Québec usually gives two kisses; in France it's most often two, but anywhere from one to four depending on the region.",
+   "tags": [
+    "greetings"
+   ]
   },
   {
    "id": "qc-breuvage",
@@ -10897,6 +11366,9 @@
      "region": "qc",
      "card": "qc-frette"
     }
+   ],
+   "tags": [
+    "weather and colour idioms"
    ]
   },
   {
@@ -10970,6 +11442,9 @@
      "fr": "Il parle à travers son chapeau, il n'a même pas lu le rapport.",
      "en": "He's talking nonsense, he hasn't even read the report."
     }
+   ],
+   "tags": [
+    "clothes idioms"
    ]
   },
   {
@@ -10993,6 +11468,9 @@
      "en": "We're going for a walk in the park after lunch.",
      "region": "qc"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -11015,6 +11493,9 @@
      "region": "qc",
      "card": "qc-prendre-une-marche"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -11038,6 +11519,9 @@
      "en": "I have to do the grocery shopping before going home.",
      "region": "qc"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -11062,6 +11546,10 @@
      "en": "Don't forget to lock the door when leaving.",
      "region": "qc"
     }
+   ],
+   "tags": [
+    "object idioms",
+    "daily life"
    ]
   },
   {
@@ -11090,6 +11578,10 @@
     {
      "term": "verrouiller la porte"
     }
+   ],
+   "tags": [
+    "object idioms",
+    "daily life"
    ]
   },
   {
@@ -11172,7 +11664,10 @@
      "region": "qc"
     }
    ],
-   "notes": "In Québec it can also be a warm \"of course!\": « Ben voyons, ça me fait plaisir ! »"
+   "notes": "In Québec it can also be a warm \"of course!\": « Ben voyons, ça me fait plaisir ! »",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "mais-enfin",
@@ -11195,6 +11690,9 @@
      "region": "qc",
      "card": "qc-ben-voyons"
     }
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -11222,7 +11720,10 @@
      "en": "He took a step backwards."
     }
    ],
-   "notes": "For behind, both regions also say derrière. Derrière can't mean backwards."
+   "notes": "For behind, both regions also say derrière. Derrière can't mean backwards.",
+   "tags": [
+    "adverb phrases"
+   ]
   },
   {
    "id": "qc-etre-de-bonne-heure",
@@ -11245,6 +11746,9 @@
      "en": "You're early today!",
      "region": "qc"
     }
+   ],
+   "tags": [
+    "time phrases"
    ]
   },
   {
@@ -11267,6 +11771,9 @@
      "region": "qc",
      "card": "qc-etre-de-bonne-heure"
     }
+   ],
+   "tags": [
+    "time phrases"
    ]
   },
   {
@@ -11305,6 +11812,7 @@
     }
    ],
    "tags": [
+    "body idioms",
     "coup de"
    ]
   },
@@ -11324,7 +11832,8 @@
     }
    ],
    "tags": [
-    "coup de"
+    "coup de",
+    "daily life"
    ]
   },
   {
@@ -11342,6 +11851,7 @@
     }
    ],
    "tags": [
+    "body idioms",
     "coup de"
    ]
   },
@@ -11360,7 +11870,9 @@
     }
    ],
    "tags": [
-    "coup de"
+    "weather and colour idioms",
+    "coup de",
+    "daily life"
    ]
   },
   {
@@ -11379,7 +11891,9 @@
     }
    ],
    "tags": [
-    "coup de"
+    "weather and colour idioms",
+    "coup de",
+    "daily life"
    ]
   },
   {
@@ -11397,6 +11911,7 @@
     }
    ],
    "tags": [
+    "weather and colour idioms",
     "coup de"
    ]
   },
@@ -11416,7 +11931,10 @@
     }
    ],
    "tags": [
-    "coup de"
+    "weather and colour idioms",
+    "coup de",
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -11434,6 +11952,7 @@
     }
    ],
    "tags": [
+    "body idioms",
     "coup de"
    ]
   },
@@ -11452,7 +11971,9 @@
     }
    ],
    "tags": [
-    "coup de"
+    "body idioms",
+    "coup de",
+    "feelings"
    ]
   },
   {
@@ -11523,7 +12044,9 @@
     }
    ],
    "tags": [
-    "coup de"
+    "body idioms",
+    "coup de",
+    "adverb phrases"
    ]
   },
   {
@@ -11577,6 +12100,7 @@
     }
    ],
    "tags": [
+    "body idioms",
     "coup de"
    ]
   },
@@ -11595,6 +12119,7 @@
     }
    ],
    "tags": [
+    "body idioms",
     "coup de"
    ]
   },
@@ -11613,6 +12138,7 @@
     }
    ],
    "tags": [
+    "object idioms",
     "coup de"
    ]
   },
@@ -11631,6 +12157,8 @@
     }
    ],
    "tags": [
+    "weather and colour idioms",
+    "object idioms",
     "coup de"
    ]
   },
@@ -11651,6 +12179,7 @@
    ],
    "notes": "D'un coup de baguette magique also means as if by magic: on ne règle pas ce problème d'un coup de baguette magique.",
    "tags": [
+    "object idioms",
     "coup de"
    ]
   },
@@ -11670,7 +12199,9 @@
     }
    ],
    "tags": [
-    "coup de"
+    "object idioms",
+    "coup de",
+    "work and money"
    ]
   },
   {
@@ -11688,6 +12219,7 @@
     }
    ],
    "tags": [
+    "object idioms",
     "coup de"
    ]
   },
@@ -11706,6 +12238,7 @@
     }
    ],
    "tags": [
+    "clothes idioms",
     "coup de"
    ]
   },
@@ -11725,7 +12258,9 @@
     }
    ],
    "tags": [
-    "coup de"
+    "weather and colour idioms",
+    "coup de",
+    "feelings"
    ]
   },
   {
@@ -11761,7 +12296,8 @@
     }
    ],
    "tags": [
-    "coup de"
+    "coup de",
+    "news and society"
    ]
   },
   {
@@ -11835,7 +12371,9 @@
     }
    ],
    "tags": [
-    "coup de"
+    "object idioms",
+    "coup de",
+    "work and money"
    ]
   },
   {
@@ -11853,7 +12391,9 @@
     }
    ],
    "tags": [
-    "coup de"
+    "body idioms",
+    "coup de",
+    "feelings"
    ]
   },
   {
@@ -11872,7 +12412,8 @@
     }
    ],
    "tags": [
-    "coup de"
+    "coup de",
+    "news and society"
    ]
   },
   {
@@ -11891,7 +12432,9 @@
    ],
    "notes": "Without « tout », d'un coup means all at once, in one go: il a bu son verre d'un coup.",
    "tags": [
-    "coup de"
+    "coup de",
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -11911,7 +12454,9 @@
    ],
    "notes": "At that very moment, often with the idea that you saw it differently later: sur le coup, je n'ai rien dit. Au début simply means at the beginning.",
    "tags": [
-    "coup de"
+    "coup de",
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -11929,7 +12474,9 @@
     }
    ],
    "tags": [
-    "coup de"
+    "coup de",
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -11948,7 +12495,8 @@
    ],
    "notes": "Stronger than sans doute, which today means probably.",
    "tags": [
-    "coup de"
+    "coup de",
+    "adverb phrases"
    ]
   },
   {
@@ -11967,7 +12515,9 @@
    ],
    "notes": "Stresses that things came fast, one after the other. De suite only counts them in a row: trois fois de suite.",
    "tags": [
-    "coup de"
+    "coup de",
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -11985,7 +12535,8 @@
     }
    ],
    "tags": [
-    "coup de"
+    "coup de",
+    "feelings"
    ]
   },
   {
@@ -12018,7 +12569,8 @@
     }
    ],
    "tags": [
-    "coup de"
+    "coup de",
+    "reactions"
    ],
    "uses": [
     "opinion"
@@ -12061,6 +12613,7 @@
     }
    ],
    "tags": [
+    "food idioms",
     "coup de"
    ]
   },
@@ -12099,6 +12652,7 @@
     }
    ],
    "tags": [
+    "number idioms",
     "coup de"
    ]
   },
@@ -12117,7 +12671,9 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "body idioms",
+    "daily life"
    ]
   },
   {
@@ -12173,6 +12729,7 @@
    ],
    "tags": [
     "animal idioms",
+    "weather and colour idioms",
     "proverbs"
    ]
   },
@@ -12211,6 +12768,7 @@
    ],
    "tags": [
     "animal idioms",
+    "weather and colour idioms",
     "proverbs"
    ]
   },
@@ -12229,7 +12787,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "food idioms"
    ]
   },
   {
@@ -12247,7 +12806,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "time phrases"
    ]
   },
   {
@@ -12290,7 +12850,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "weather and colour idioms"
    ]
   },
   {
@@ -12308,7 +12869,9 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "object idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -12327,7 +12890,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "weather and colour idioms"
    ]
   },
   {
@@ -12345,7 +12909,9 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "body idioms",
+    "feelings"
    ]
   },
   {
@@ -12364,7 +12930,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "looks and character"
    ]
   },
   {
@@ -12382,7 +12949,10 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "body idioms",
+    "reactions",
+    "time phrases"
    ]
   },
   {
@@ -12400,7 +12970,9 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "time phrases",
+    "daily life"
    ]
   },
   {
@@ -12418,7 +12990,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "looks and character"
    ]
   },
   {
@@ -12436,7 +13009,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "feelings"
    ]
   },
   {
@@ -12454,7 +13028,9 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "weather and colour idioms",
+    "feelings"
    ]
   },
   {
@@ -12508,7 +13084,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "looks and character"
    ]
   },
   {
@@ -12526,7 +13103,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "looks and character"
    ]
   },
   {
@@ -12544,7 +13122,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "looks and character"
    ]
   },
   {
@@ -12562,7 +13141,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "looks and character"
    ]
   },
   {
@@ -12580,7 +13160,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "looks and character"
    ]
   },
   {
@@ -12598,7 +13179,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "looks and character"
    ]
   },
   {
@@ -12616,7 +13198,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "feelings"
    ]
   },
   {
@@ -12635,7 +13218,8 @@
    ],
    "notes": "French gives cunning to the monkey; rusé comme un renard is the fox version.",
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "looks and character"
    ]
   },
   {
@@ -12653,7 +13237,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "looks and character"
    ]
   },
   {
@@ -12672,7 +13257,9 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "body idioms",
+    "feelings"
    ]
   },
   {
@@ -12709,7 +13296,9 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "weather and colour idioms",
+    "proverbs"
    ]
   },
   {
@@ -12728,7 +13317,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "work and money"
    ]
   },
   {
@@ -12746,7 +13336,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "food idioms"
    ]
   },
   {
@@ -12800,7 +13391,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "body idioms"
    ]
   },
   {
@@ -12819,7 +13411,9 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "object idioms",
+    "looks and character"
    ]
   },
   {
@@ -12837,7 +13431,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "looks and character"
    ]
   },
   {
@@ -12855,7 +13450,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "body idioms"
    ]
   },
   {
@@ -12891,7 +13487,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "daily life"
    ]
   },
   {
@@ -12910,7 +13507,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "object idioms"
    ]
   },
   {
@@ -12937,7 +13535,9 @@
    ],
    "region": "qc",
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "body idioms",
+    "feelings"
    ]
   },
   {
@@ -12964,6 +13564,11 @@
     }
    ],
    "uses": [
+    "feelings"
+   ],
+   "tags": [
+    "animal idioms",
+    "body idioms",
     "feelings"
    ]
   },
@@ -12993,7 +13598,7 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "object idioms"
    ]
   },
   {
@@ -13024,6 +13629,9 @@
     {
      "term": "hésiter"
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -13051,7 +13659,8 @@
    ],
    "region": "fr",
    "tags": [
-    "food idioms"
+    "food idioms",
+    "feelings"
    ]
   },
   {
@@ -13089,7 +13698,9 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "object idioms",
+    "reactions"
    ]
   },
   {
@@ -13109,7 +13720,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "reactions"
    ]
   },
   {
@@ -13129,7 +13741,8 @@
    ],
    "region": "fr",
    "tags": [
-    "food idioms"
+    "food idioms",
+    "work and money"
    ]
   },
   {
@@ -13154,7 +13767,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "reactions"
    ]
   },
   {
@@ -13172,7 +13786,10 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "body idioms",
+    "food idioms",
+    "love and quarrels",
+    "looks and character"
    ]
   },
   {
@@ -13209,7 +13826,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "number idioms"
    ]
   },
   {
@@ -13227,7 +13845,9 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "number idioms",
+    "looks and character"
    ]
   },
   {
@@ -13246,7 +13866,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "work and money"
    ]
   },
   {
@@ -13265,7 +13886,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "reactions"
    ]
   },
   {
@@ -13303,7 +13925,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "weather and colour idioms"
    ]
   },
   {
@@ -13321,7 +13944,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "time phrases"
    ]
   },
   {
@@ -13359,6 +13982,7 @@
     }
    ],
    "tags": [
+    "body idioms",
     "food idioms"
    ]
   },
@@ -13379,7 +14003,8 @@
    ],
    "notes": "Familiar. En vain says the same in neutral or formal French.",
    "tags": [
-    "food idioms"
+    "food idioms",
+    "adverb phrases"
    ]
   },
   {
@@ -13397,7 +14022,9 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "weather and colour idioms",
+    "looks and character"
    ]
   },
   {
@@ -13415,7 +14042,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "time phrases"
    ]
   },
   {
@@ -13439,7 +14067,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "work and money"
    ]
   },
   {
@@ -13458,7 +14087,7 @@
    ],
    "notes": "Falling for a trick or a trap. Se faire avoir is broader: being cheated, fooled or caught out.",
    "tags": [
-    "everyday idioms"
+    "object idioms"
    ]
   },
   {
@@ -13494,7 +14123,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "feelings"
    ]
   },
   {
@@ -13512,7 +14142,9 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "weather and colour idioms",
+    "looks and character"
    ]
   },
   {
@@ -13531,7 +14163,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "reactions"
    ]
   },
   {
@@ -13558,7 +14191,8 @@
    ],
    "region": "fr",
    "tags": [
-    "body idioms"
+    "body idioms",
+    "food idioms"
    ]
   },
   {
@@ -13576,7 +14210,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "looks and character"
    ]
   },
   {
@@ -13620,7 +14255,9 @@
    ],
    "region": "fr",
    "tags": [
-    "body idioms"
+    "body idioms",
+    "weather and colour idioms",
+    "looks and character"
    ]
   },
   {
@@ -13656,7 +14293,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "adverb phrases"
    ]
   },
   {
@@ -13674,7 +14312,9 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -13711,7 +14351,9 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "feelings",
+    "love and quarrels"
    ]
   },
   {
@@ -13730,7 +14372,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "feelings"
    ]
   },
   {
@@ -13748,7 +14391,9 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "weather and colour idioms",
+    "feelings"
    ]
   },
   {
@@ -13766,7 +14411,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "looks and character"
    ]
   },
   {
@@ -13784,7 +14430,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "adverb phrases"
    ]
   },
   {
@@ -13802,7 +14449,9 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "adverb phrases",
+    "work and money"
    ]
   },
   {
@@ -13856,7 +14505,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "daily life"
    ]
   },
   {
@@ -13874,7 +14524,9 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "looks and character",
+    "work and money"
    ]
   },
   {
@@ -13947,7 +14599,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "food idioms"
    ]
   },
   {
@@ -13966,7 +14619,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "work and money"
    ]
   },
   {
@@ -13984,7 +14638,9 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "weather and colour idioms",
+    "looks and character"
    ]
   },
   {
@@ -14002,7 +14658,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "adverb phrases"
    ]
   },
   {
@@ -14020,7 +14677,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "adverb phrases"
    ]
   },
   {
@@ -14093,7 +14751,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "feelings"
    ]
   },
   {
@@ -14111,7 +14770,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "feelings"
    ]
   },
   {
@@ -14129,7 +14789,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "feelings"
    ]
   },
   {
@@ -14147,7 +14808,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "daily life"
    ]
   },
   {
@@ -14183,7 +14845,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "work and money"
    ]
   },
   {
@@ -14220,7 +14883,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "daily life"
    ]
   },
   {
@@ -14256,7 +14920,9 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "object idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -14274,7 +14940,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "weather and colour idioms",
+    "object idioms"
    ]
   },
   {
@@ -14292,7 +14959,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "weather and colour idioms"
    ]
   },
   {
@@ -14310,7 +14977,9 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "clothes idioms",
+    "number idioms",
+    "looks and character"
    ]
   },
   {
@@ -14328,7 +14997,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "weather and colour idioms",
+    "number idioms"
    ]
   },
   {
@@ -14346,7 +15016,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "animal idioms",
+    "weather and colour idioms"
    ]
   },
   {
@@ -14364,7 +15035,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -14382,7 +15054,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "reactions"
    ]
   },
   {
@@ -14401,7 +15073,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "reactions"
    ]
   },
   {
@@ -14419,7 +15091,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "feelings"
    ]
   },
   {
@@ -14455,7 +15127,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "weather and colour idioms",
+    "feelings"
    ]
   },
   {
@@ -14473,7 +15146,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms"
    ]
   },
   {
@@ -14492,7 +15165,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "weather and colour idioms",
+    "reactions"
    ]
   },
   {
@@ -14510,7 +15184,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "animal idioms",
+    "object idioms"
    ]
   },
   {
@@ -14533,7 +15208,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms"
    ]
   },
   {
@@ -14551,7 +15226,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "reactions"
    ]
   },
   {
@@ -14594,7 +15269,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "daily life"
    ]
   },
   {
@@ -14619,7 +15294,10 @@
      "card": "faire-la-queue"
     }
    ],
-   "notes": "Also said in Belgium."
+   "notes": "Also said in Belgium.",
+   "tags": [
+    "daily life"
+   ]
   },
   {
    "id": "tirer-son-epingle-du-jeu",
@@ -14636,7 +15314,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms"
    ]
   },
   {
@@ -14654,7 +15332,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "body idioms",
+    "looks and character"
    ]
   },
   {
@@ -14672,7 +15351,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "body idioms"
    ]
   },
   {
@@ -14708,7 +15387,9 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "body idioms",
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -14744,6 +15425,7 @@
     }
    ],
    "tags": [
+    "time phrases",
     "adverb phrases"
    ]
   },
@@ -14784,6 +15466,7 @@
     }
    ],
    "tags": [
+    "time phrases",
     "adverb phrases"
    ]
   },
@@ -14803,6 +15486,7 @@
     }
    ],
    "tags": [
+    "time phrases",
     "adverb phrases"
    ]
   },
@@ -14863,6 +15547,7 @@
     }
    ],
    "tags": [
+    "reactions",
     "adverb phrases"
    ]
   },
@@ -14881,6 +15566,7 @@
     }
    ],
    "tags": [
+    "time phrases",
     "adverb phrases"
    ]
   },
@@ -14904,6 +15590,7 @@
     }
    ],
    "tags": [
+    "time phrases",
     "adverb phrases"
    ]
   },
@@ -14940,6 +15627,7 @@
     }
    ],
    "tags": [
+    "time phrases",
     "adverb phrases"
    ]
   },
@@ -17439,7 +18127,10 @@
      "en": "It's cold this morning, take your coat."
     }
    ],
-   "notes": "For the weather, French uses faire: il fait beau, il fait mauvais. For how you feel, it uses avoir: j'ai chaud, j'ai froid."
+   "notes": "For the weather, French uses faire: il fait beau, il fait mauvais. For how you feel, it uses avoir: j'ai chaud, j'ai froid.",
+   "tags": [
+    "weather and colour idioms"
+   ]
   },
   {
    "id": "tous-les-jours",
@@ -17455,7 +18146,10 @@
      "en": "I take the bus every day."
     }
    ],
-   "notes": "Tous les matins, tous les soirs and toutes les semaines work the same way."
+   "notes": "Tous les matins, tous les soirs and toutes les semaines work the same way.",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "la-prochaine-fois",
@@ -17470,6 +18164,9 @@
      "fr": "La prochaine fois, je viens avec toi.",
      "en": "Next time, I'm coming with you."
     }
+   ],
+   "tags": [
+    "time phrases"
    ]
   },
   {
@@ -17486,7 +18183,10 @@
      "en": "Shall we talk about it later?"
     }
    ],
-   "notes": "Trois jours plus tard: three days later."
+   "notes": "Trois jours plus tard: three days later.",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "s-en-aller",
@@ -17504,7 +18204,10 @@
      "en": "It's late, I'm off."
     }
    ],
-   "notes": "Va-t'en ! means go away!"
+   "notes": "Va-t'en ! means go away!",
+   "tags": [
+    "daily life"
+   ]
   },
   {
    "id": "attention-a",
@@ -17521,7 +18224,10 @@
      "en": "Mind the step!"
     }
    ],
-   "notes": "À and the article join up as usual: attention au chien, attention aux voitures."
+   "notes": "À and the article join up as usual: attention au chien, attention aux voitures.",
+   "tags": [
+    "everyday idioms"
+   ]
   },
   {
    "id": "a-pied",
@@ -17537,7 +18243,12 @@
      "en": "Let's walk, it's ten minutes away."
     }
    ],
-   "notes": "French says à pied and à vélo, but en voiture, en bus and en train."
+   "notes": "French says à pied and à vélo, but en voiture, en bus and en train.",
+   "tags": [
+    "body idioms",
+    "adverb phrases",
+    "daily life"
+   ]
   },
   {
    "id": "avoir-raison",
@@ -17553,7 +18264,10 @@
      "en": "You're right, it's simpler."
     }
    ],
-   "notes": "French uses avoir, not être. The opposite is avoir tort: to be wrong."
+   "notes": "French uses avoir, not être. The opposite is avoir tort: to be wrong.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "n-importe-qui",
@@ -17570,7 +18284,10 @@
      "en": "Don't give your address to just anyone."
     }
    ],
-   "notes": "N'importe quoi, n'importe où and n'importe quand work the same way. C'est n'importe quoi ! means that's nonsense!"
+   "notes": "N'importe quoi, n'importe où and n'importe quand work the same way. C'est n'importe quoi ! means that's nonsense!",
+   "tags": [
+    "everyday idioms"
+   ]
   },
   {
    "id": "avoir-le-temps",
@@ -17586,7 +18303,10 @@
      "en": "Do you have time for a coffee?"
     }
    ],
-   "notes": "Prendre son temps: to take your time."
+   "notes": "Prendre son temps: to take your time.",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "trop-tard",
@@ -17601,6 +18321,9 @@
      "fr": "Trop tard, le train est déjà parti.",
      "en": "Too late, the train has already left."
     }
+   ],
+   "tags": [
+    "time phrases"
    ]
   },
   {
@@ -17634,7 +18357,10 @@
      "en": "There's no point running; you have to set off in good time."
     }
    ],
-   "notes": "From the moral of La Fontaine's « Le Lièvre et la Tortue ». À point here means at the right moment; on a menu, un steak à point is a medium steak."
+   "notes": "From the moral of La Fontaine's « Le Lièvre et la Tortue ». À point here means at the right moment; on a menu, un steak à point is a medium steak.",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "mieux-vaut",
@@ -17687,7 +18413,10 @@
      "en": "Are you sure you want to leave?"
     }
    ],
-   "notes": "J'en suis sûr: I'm sure of it. Bien sûr means of course."
+   "notes": "J'en suis sûr: I'm sure of it. Bien sûr means of course.",
+   "tags": [
+    "everyday idioms"
+   ]
   },
   {
    "id": "par-terre",
@@ -17704,7 +18433,10 @@
      "en": "Don't leave your socks on the floor."
     }
    ],
-   "notes": "Tomber par terre: to fall over, to fall on the floor."
+   "notes": "Tomber par terre: to fall over, to fall on the floor.",
+   "tags": [
+    "adverb phrases"
+   ]
   },
   {
    "id": "s-habituer-a",
@@ -17737,7 +18469,10 @@
      "en": "I tried everything, no use: the car won't start."
     }
    ],
-   "notes": "Je n'ai rien à faire is something else: I have nothing to do."
+   "notes": "Je n'ai rien à faire is something else: I have nothing to do.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "fou-de-joie",
@@ -17753,6 +18488,9 @@
      "fr": "Quand elle a eu son diplôme, elle était folle de joie.",
      "en": "When she got her degree, she was overjoyed."
     }
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -17770,7 +18508,10 @@
      "en": "The fishermen set off at daybreak."
     }
    ],
-   "notes": "Au coucher du soleil: at sunset."
+   "notes": "Au coucher du soleil: at sunset.",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "au-debut",
@@ -17787,7 +18528,10 @@
      "en": "At first, I didn't understand a thing."
     }
    ],
-   "notes": "Au début du film: at the start of the film."
+   "notes": "Au début du film: at the start of the film.",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "a-la-recherche-de",
@@ -17803,6 +18547,9 @@
      "fr": "Il est à la recherche d'un logement.",
      "en": "He's looking for somewhere to live."
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -17820,7 +18567,10 @@
      "en": "She speaks ill of everyone."
     }
    ],
-   "notes": "The opposite is dire du bien de qqn."
+   "notes": "The opposite is dire du bien de qqn.",
+   "tags": [
+    "love and quarrels"
+   ]
   },
   {
    "id": "sans-autre-forme-de-proces",
@@ -17837,7 +18587,11 @@
      "en": "He was fired without further ado."
     }
    ],
-   "notes": "Literally without any other kind of trial. In La Fontaine's « Le Loup et l'Agneau », the wolf eats the lamb this way."
+   "notes": "Literally without any other kind of trial. In La Fontaine's « Le Loup et l'Agneau », the wolf eats the lamb this way.",
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
+   ]
   },
   {
    "id": "raison-du-plus-fort",
@@ -17853,7 +18607,10 @@
      "en": "The boss had the last word: might is right."
     }
    ],
-   "notes": "The first line of La Fontaine's « Le Loup et l'Agneau »."
+   "notes": "The first line of La Fontaine's « Le Loup et l'Agneau ».",
+   "tags": [
+    "proverbs"
+   ]
   },
   {
    "id": "tenir-bon",
@@ -17869,6 +18626,9 @@
      "fr": "Le vent soufflait fort, mais la tente a tenu bon.",
      "en": "The wind was blowing hard, but the tent held firm."
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -17884,6 +18644,10 @@
      "fr": "Il est rentré de l'école en pleurs.",
      "en": "He came home from school in tears."
     }
+   ],
+   "tags": [
+    "feelings",
+    "adverb phrases"
    ]
   },
   {
@@ -17900,7 +18664,10 @@
      "en": "The club pleads poverty, but it still buys players."
     }
    ],
-   "notes": "In La Fontaine's fable the cicada really is hungry: elle alla crier famine chez la fourmi."
+   "notes": "In La Fontaine's fable the cicada really is hungry: elle alla crier famine chez la fourmi.",
+   "tags": [
+    "work and money"
+   ]
   },
   {
    "id": "nuit-et-jour",
@@ -17917,7 +18684,11 @@
      "en": "The rescue teams worked night and day."
     }
    ],
-   "notes": "Jour et nuit is said too."
+   "notes": "Jour et nuit is said too.",
+   "tags": [
+    "time phrases",
+    "adverb phrases"
+   ]
   },
   {
    "id": "aux-depens-de",
@@ -17933,7 +18704,10 @@
      "en": "They built the road at the expense of the forest."
     }
    ],
-   "notes": "With a possessive: à mes dépens, à ses dépens (at my expense, at his or her expense)."
+   "notes": "With a possessive: à mes dépens, à ses dépens (at my expense, at his or her expense).",
+   "tags": [
+    "adverb phrases"
+   ]
   },
   {
    "id": "a-peu-pres",
@@ -17950,6 +18724,9 @@
      "fr": "Il y a à peu près deux heures de route.",
      "en": "It's roughly a two-hour drive."
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -17966,6 +18743,9 @@
      "fr": "Sans mentir, j'ai attendu trois heures.",
      "en": "Honestly, I waited three hours."
     }
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -17983,7 +18763,11 @@
      "en": "He has probably already left."
     }
    ],
-   "notes": "A false friend: sans doute means probably. Without a doubt is sans aucun doute. For certainly, say à coup sûr or sans aucun doute."
+   "notes": "A false friend: sans doute means probably. Without a doubt is sans aucun doute. For certainly, say à coup sûr or sans aucun doute.",
+   "tags": [
+    "reactions",
+    "adverb phrases"
+   ]
   },
   {
    "id": "honteux-et-confus",
@@ -18000,7 +18784,10 @@
      "en": "Caught cheating, he left looking sheepish."
     }
    ],
-   "notes": "From La Fontaine's « Le Corbeau et le Renard ». Often said with a smile about someone caught out."
+   "notes": "From La Fontaine's « Le Corbeau et le Renard ». Often said with a smile about someone caught out.",
+   "tags": [
+    "feelings"
+   ]
   },
   {
    "id": "des-l-aube",
@@ -18016,6 +18803,9 @@
      "fr": "Nous partirons dès l'aube.",
      "en": "We'll set off at first light."
     }
+   ],
+   "tags": [
+    "time phrases"
    ]
   },
   {
@@ -18032,6 +18822,9 @@
      "fr": "On voyait la mer au loin.",
      "en": "You could see the sea in the distance."
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -18049,7 +18842,10 @@
      "en": "The cherry trees are in bloom."
     }
    ],
-   "notes": "Also written en fleurs."
+   "notes": "Also written en fleurs.",
+   "tags": [
+    "weather and colour idioms"
+   ]
   },
   {
    "id": "sans-raison",
@@ -18064,6 +18860,9 @@
      "fr": "Il s'est fâché sans raison.",
      "en": "He got angry for no reason."
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -18100,6 +18899,10 @@
      "fr": "Cette décision m'a agacé au plus haut point.",
      "en": "That decision annoyed me intensely."
     }
+   ],
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
    ]
   },
   {
@@ -18116,6 +18919,9 @@
      "fr": "Depuis quelque temps, il a l'air fatigué.",
      "en": "He's been looking tired lately."
     }
+   ],
+   "tags": [
+    "time phrases"
    ]
   },
   {
@@ -18134,7 +18940,10 @@
      "en": "Be sure to close the door properly when you leave."
     }
    ],
-   "notes": "Prendre soin de is the everyday way to say look after: prendre soin de ses plantes."
+   "notes": "Prendre soin de is the everyday way to say look after: prendre soin de ses plantes.",
+   "tags": [
+    "formal phrases"
+   ]
   },
   {
    "id": "le-meilleur-des-mondes",
@@ -18150,7 +18959,10 @@
      "en": "All is for the best in the best of all possible worlds."
     }
    ],
-   "notes": "From Voltaire's Candide, which mocks this idea. Usually said with irony when things are going badly."
+   "notes": "From Voltaire's Candide, which mocks this idea. Usually said with irony when things are going badly.",
+   "tags": [
+    "formal phrases"
+   ]
   },
   {
    "id": "cultiver-notre-jardin",
@@ -18167,7 +18979,10 @@
      "en": "The world is in a bad way, but we must tend our own garden."
     }
    ],
-   "notes": "The last line of Voltaire's Candide. Cultiver son jardin: to look after your own affairs and lead a quiet, useful life."
+   "notes": "The last line of Voltaire's Candide. Cultiver son jardin: to look after your own affairs and lead a quiet, useful life.",
+   "tags": [
+    "proverbs"
+   ]
   },
   {
    "id": "a-la-verite",
@@ -18185,7 +19000,11 @@
      "en": "To tell the truth, I knew nothing about it."
     }
    ],
-   "notes": "In speech: à vrai dire, or pour être honnête."
+   "notes": "In speech: à vrai dire, or pour être honnête.",
+   "tags": [
+    "reactions",
+    "formal phrases"
+   ]
   },
   {
    "id": "a-grands-coups-de",
@@ -18201,6 +19020,9 @@
      "fr": "Le film a été lancé à grands coups de publicité.",
      "en": "The film was launched with heavy advertising."
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -18217,6 +19039,9 @@
      "fr": "Il a appris le français pour l'amour de la littérature.",
      "en": "He learnt French for the love of literature."
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -18234,7 +19059,10 @@
      "en": "He called me in the middle of the night."
     }
    ],
-   "notes": "En plein air: outdoors. En plein jour: in broad daylight."
+   "notes": "En plein air: outdoors. En plein jour: in broad daylight.",
+   "tags": [
+    "adverb phrases"
+   ]
   },
   {
    "id": "dans-le-cadre-de",
@@ -18250,6 +19078,9 @@
      "fr": "Ce projet est financé dans le cadre d'un programme européen.",
      "en": "This project is funded as part of a European programme."
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -18266,7 +19097,10 @@
      "en": "Everyone came, including my brother."
     }
    ],
-   "notes": "Non compris: not included."
+   "notes": "Non compris: not included.",
+   "tags": [
+    "adverb phrases"
+   ]
   },
   {
    "id": "porter-atteinte-a",
@@ -18283,6 +19117,10 @@
      "fr": "Cette loi porte atteinte à la liberté d'expression.",
      "en": "This law infringes freedom of expression."
     }
+   ],
+   "tags": [
+    "news and society",
+    "formal phrases"
    ]
   },
   {
@@ -18300,6 +19138,11 @@
      "fr": "Les travaux ont été faits en conformité avec les normes.",
      "en": "The work was done in accordance with the standards."
     }
+   ],
+   "tags": [
+    "adverb phrases",
+    "news and society",
+    "formal phrases"
    ]
   },
   {
@@ -18317,7 +19160,10 @@
      "en": "Every child has a right to an education."
     }
    ],
-   "notes": "Avoir le droit de + infinitive: to be allowed to."
+   "notes": "Avoir le droit de + infinitive: to be allowed to.",
+   "tags": [
+    "news and society"
+   ]
   },
   {
    "id": "faire-un-somme",
@@ -18334,7 +19180,11 @@
      "en": "I'm going to take a nap before I leave."
     }
    ],
-   "notes": "Un somme is a short sleep; une somme is a sum of money. Faire la sieste means the same."
+   "notes": "Un somme is a short sleep; une somme is a sum of money. Faire la sieste means the same.",
+   "tags": [
+    "daily life",
+    "formal phrases"
+   ]
   },
   {
    "id": "tete-nue",
@@ -18350,7 +19200,13 @@
      "en": "He went out bareheaded despite the cold."
     }
    ],
-   "notes": "Pieds nus: barefoot. Before the noun, nu takes a hyphen and doesn't change: nu-tête, nu-pieds."
+   "notes": "Pieds nus: barefoot. Before the noun, nu takes a hyphen and doesn't change: nu-tête, nu-pieds.",
+   "tags": [
+    "body idioms",
+    "clothes idioms",
+    "looks and character",
+    "adverb phrases"
+   ]
   },
   {
    "id": "se-rire-de",
@@ -18367,6 +19223,9 @@
      "fr": "Elle se rit des difficultés.",
      "en": "She makes light of difficulties."
     }
+   ],
+   "tags": [
+    "formal phrases"
    ]
   },
   {
@@ -18401,7 +19260,11 @@
      "en": "He won three times in a row."
     }
    ],
-   "notes": "Using it for tout de suite (right away), as in Maria Chapdelaine, is common in speech but criticised in careful French. Coup sur coup adds that things came fast, one after the other."
+   "notes": "Using it for tout de suite (right away), as in Maria Chapdelaine, is common in speech but criticised in careful French. Coup sur coup adds that things came fast, one after the other.",
+   "tags": [
+    "time phrases",
+    "adverb phrases"
+   ]
   },
   {
    "id": "a-carreaux",
@@ -18417,7 +19280,10 @@
      "en": "He's wearing a checked shirt."
     }
    ],
-   "notes": "À rayures: striped. À pois: spotted."
+   "notes": "À rayures: striped. À pois: spotted.",
+   "tags": [
+    "clothes idioms"
+   ]
   },
   {
    "id": "etre-tente-de",
@@ -18432,6 +19298,9 @@
      "fr": "Je suis tenté de tout laisser tomber.",
      "en": "I'm tempted to give it all up."
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -18449,7 +19318,10 @@
      "en": "This old bike has come in really handy."
     }
    ],
-   "notes": "Tu peux me rendre un service ? : can you do me a favour?"
+   "notes": "Tu peux me rendre un service ? : can you do me a favour?",
+   "tags": [
+    "everyday idioms"
+   ]
   },
   {
    "id": "a-demain",
@@ -18464,6 +19336,10 @@
      "fr": "Bonne nuit, à demain !",
      "en": "Good night, see you tomorrow!"
     }
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
    ]
   },
   {
@@ -18480,7 +19356,10 @@
      "en": "'Are you coming tonight?' 'It depends, I'm tired.'"
     }
    ],
-   "notes": "Ça dépend de toi: it's up to you."
+   "notes": "Ça dépend de toi: it's up to you.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "pas-de-probleme",
@@ -18495,6 +19374,9 @@
      "fr": "— Tu peux m'aider ? — Pas de problème !",
      "en": "'Can you help me?' 'No problem!'"
     }
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -18511,6 +19393,9 @@
      "fr": "À quelle heure commence le film ?",
      "en": "What time does the film start?"
     }
+   ],
+   "tags": [
+    "time phrases"
    ]
   },
   {
@@ -18527,7 +19412,10 @@
      "en": "You're lucky, the weather's nice for your holiday."
     }
    ],
-   "notes": "In the negative: il n'a pas de chance."
+   "notes": "In the negative: il n'a pas de chance.",
+   "tags": [
+    "everyday idioms"
+   ]
   },
   {
    "id": "faire-attention",
@@ -18543,6 +19431,9 @@
      "fr": "Fais attention, la route est glissante.",
      "en": "Be careful, the road is slippery."
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -18559,7 +19450,10 @@
      "en": "Hurry up, we're going to be late!"
     }
    ],
-   "notes": "En avance: early. À l'heure: on time."
+   "notes": "En avance: early. À l'heure: on time.",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "ca-fait-longtemps",
@@ -18576,7 +19470,11 @@
      "en": "Hi! Long time no see!"
     }
    ],
-   "notes": "With que and the present: ça fait longtemps que j'habite ici (I've lived here for a long time)."
+   "notes": "With que and the present: ça fait longtemps que j'habite ici (I've lived here for a long time).",
+   "tags": [
+    "greetings",
+    "time phrases"
+   ]
   },
   {
    "id": "avoir-sommeil",
@@ -18591,6 +19489,9 @@
      "fr": "Il est tard, j'ai sommeil.",
      "en": "It's late, I'm sleepy."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -18607,6 +19508,9 @@
      "fr": "J'ai hâte de te voir !",
      "en": "I can't wait to see you!"
     }
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -18623,7 +19527,10 @@
      "en": "It's a long way, but it's worth it."
     }
    ],
-   "notes": "Ça vaut le coup means the same and is a little more casual."
+   "notes": "Ça vaut le coup means the same and is a little more casual.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "faire-de-son-mieux",
@@ -18638,6 +19545,9 @@
      "fr": "Je ne promets rien, mais je vais faire de mon mieux.",
      "en": "I can't promise anything, but I'll do my best."
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -18653,6 +19563,9 @@
      "fr": "Arrête de perdre ton temps sur ton téléphone.",
      "en": "Stop wasting your time on your phone."
     }
+   ],
+   "tags": [
+    "time phrases"
    ]
   },
   {
@@ -18668,6 +19581,9 @@
      "fr": "Le concert aura lieu samedi soir.",
      "en": "The concert will take place on Saturday evening."
     }
+   ],
+   "tags": [
+    "time phrases"
    ]
   },
   {
@@ -18684,6 +19600,9 @@
      "fr": "Le pays fait face à une grave crise.",
      "en": "The country is facing a serious crisis."
     }
+   ],
+   "tags": [
+    "body idioms"
    ]
   },
   {
@@ -18700,6 +19619,9 @@
      "fr": "Avant de décider, j'ai besoin de prendre du recul.",
      "en": "Before deciding, I need to step back."
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -18715,6 +19637,10 @@
      "fr": "Ce projet me tient à cœur.",
      "en": "This project means a lot to me."
     }
+   ],
+   "tags": [
+    "body idioms",
+    "feelings"
    ]
   },
   {
@@ -18732,7 +19658,10 @@
      "en": "This study calls into question our ideas about sleep."
     }
    ],
-   "notes": "Remettre en cause means the same."
+   "notes": "Remettre en cause means the same.",
+   "tags": [
+    "everyday idioms"
+   ]
   },
   {
    "id": "etre-a-bout",
@@ -18749,7 +19678,10 @@
      "en": "After three nights without sleep, she's worn out."
     }
    ],
-   "notes": "À bout de souffle: out of breath."
+   "notes": "À bout de souffle: out of breath.",
+   "tags": [
+    "feelings"
+   ]
   },
   {
    "id": "mettre-en-valeur",
@@ -18765,6 +19697,9 @@
      "fr": "Ce guide met en valeur les quartiers moins connus.",
      "en": "This guide highlights the lesser-known neighbourhoods."
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -18781,7 +19716,11 @@
      "en": "He recorded the conversation without his colleagues knowing."
     }
    ],
-   "notes": "With a possessive: à mon insu (without my knowing)."
+   "notes": "With a possessive: à mon insu (without my knowing).",
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
+   ]
   },
   {
    "id": "faire-fi-de",
@@ -18798,6 +19737,9 @@
      "fr": "Il a fait fi des conseils de son médecin.",
      "en": "He brushed aside his doctor's advice."
     }
+   ],
+   "tags": [
+    "formal phrases"
    ]
   },
   {
@@ -18814,6 +19756,10 @@
      "fr": "Après deux ans de procédure, les habitants ont eu gain de cause.",
      "en": "After two years of proceedings, the residents won their case."
     }
+   ],
+   "tags": [
+    "news and society",
+    "formal phrases"
    ]
   },
   {
@@ -18831,6 +19777,9 @@
      "fr": "Une tenue correcte est de mise.",
      "en": "Smart dress is expected."
     }
+   ],
+   "tags": [
+    "formal phrases"
    ]
   },
   {
@@ -18847,6 +19796,10 @@
      "fr": "Elle s'est plainte, à juste titre.",
      "en": "She complained, and rightly so."
     }
+   ],
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
    ]
   },
   {
@@ -18863,6 +19816,10 @@
      "fr": "Il a signé en connaissance de cause.",
      "en": "He signed knowing full well what it meant."
     }
+   ],
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
    ]
   },
   {
@@ -19775,6 +20732,10 @@
    ],
    "uses": [
     "goodbye"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
    ]
   },
   {
@@ -19799,6 +20760,9 @@
    ],
    "uses": [
     "greet"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -19821,6 +20785,9 @@
    ],
    "uses": [
     "goodbye"
+   ],
+   "tags": [
+    "greetings"
    ]
   },
   {
@@ -19845,6 +20812,9 @@
    "notes": "With que, the subjunctive follows: c'est dommage que tu partes.",
    "uses": [
     "sympathy"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -19873,7 +20843,10 @@
      "card": "lx-tantot-adv"
     }
    ],
-   "notes": "The tense tells you which: later today with the future or present, earlier today with the past. À tout à l'heure means see you later. In Québec, tantôt is used the same way."
+   "notes": "The tense tells you which: later today with the future or present, earlier today with the past. À tout à l'heure means see you later. In Québec, tantôt is used the same way.",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "ca-marche",
@@ -19897,6 +20870,9 @@
    ],
    "uses": [
     "agree"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -19925,6 +20901,9 @@
    "notes": "French uses avoir, not être. The opposite is avoir raison.",
    "uses": [
     "disagree"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -19950,6 +20929,10 @@
     {
      "term": "peu à peu"
     }
+   ],
+   "tags": [
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -19970,6 +20953,10 @@
      "fr": "Il a quitté son travail du jour au lendemain.",
      "en": "He quit his job all of a sudden."
     }
+   ],
+   "tags": [
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -19990,6 +20977,9 @@
      "fr": "C'est fini, il faut tourner la page.",
      "en": "It's over, you have to put it behind you."
     }
+   ],
+   "tags": [
+    "object idioms"
    ]
   },
   {
@@ -20014,6 +21004,9 @@
    "notes": "Always after a mild compliment, to say it was no better than that.",
    "uses": [
     "opinion"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -20033,6 +21026,9 @@
      "fr": "Cette fois, c'est moi qui aurai le dernier mot.",
      "en": "This time, I'll have the last word."
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -20064,6 +21060,9 @@
    ],
    "uses": [
     "encourage"
+   ],
+   "tags": [
+    "body idioms"
    ]
   },
   {
@@ -20089,6 +21088,10 @@
     {
      "term": "de bon cœur"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "adverb phrases"
    ]
   },
   {
@@ -20110,6 +21113,9 @@
      "fr": "Il m'a posé la question, mine de rien.",
      "en": "He asked me the question, casually, as if it didn't matter."
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -20130,6 +21136,10 @@
      "fr": "On s'habitue à tout, à la longue.",
      "en": "You get used to anything, over time."
     }
+   ],
+   "tags": [
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -20155,6 +21165,10 @@
      "term": "ça va de soi",
      "register": "courant"
     }
+   ],
+   "tags": [
+    "reactions",
+    "formal phrases"
    ]
   },
   {
@@ -20175,6 +21189,9 @@
      "fr": "Il faut tirer ça au clair avant la réunion.",
      "en": "We need to clear this up before the meeting."
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -20195,6 +21212,10 @@
      "fr": "Il prend la mouche pour un rien.",
      "en": "He gets huffy over nothing."
     }
+   ],
+   "tags": [
+    "animal idioms",
+    "feelings"
    ]
   },
   {
@@ -20222,7 +21243,11 @@
      "register": "soutenu"
     }
    ],
-   "notes": "Both « coûte » are subjunctives, in an old construction with no « que » in front of the verb: let it cost what it may."
+   "notes": "Both « coûte » are subjunctives, in an old construction with no « que » in front of the verb: let it cost what it may.",
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
+   ]
   },
   {
    "id": "vaille-que-vaille",
@@ -20249,7 +21274,11 @@
      "register": "familier"
     }
    ],
-   "notes": "« Vaille » is the subjunctive of « valoir », in an old construction with no « que » in front of the verb: let it be worth what it may."
+   "notes": "« Vaille » is the subjunctive of « valoir », in an old construction with no « que » in front of the verb: let it be worth what it may.",
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
+   ]
   },
   {
    "id": "si-je-ne-m-abuse",
@@ -20275,7 +21304,11 @@
      "term": "sauf erreur de ma part"
     }
    ],
-   "notes": "« Ne » without « pas », as in careful French."
+   "notes": "« Ne » without « pas », as in careful French.",
+   "tags": [
+    "reactions",
+    "formal phrases"
+   ]
   },
   {
    "id": "le-cas-echeant",
@@ -20303,6 +21336,10 @@
      "term": "s'il y a lieu",
      "register": "soutenu"
     }
+   ],
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
    ]
   },
   {
@@ -20535,7 +21572,11 @@
      "en": "It doesn't bother me at all."
     }
    ],
-   "notes": "« Du tout » makes other negatives stronger too: « rien du tout » (nothing at all), « plus du tout » (not any more at all)."
+   "notes": "« Du tout » makes other negatives stronger too: « rien du tout » (nothing at all), « plus du tout » (not any more at all).",
+   "tags": [
+    "reactions",
+    "adverb phrases"
+   ]
   },
   {
    "id": "pas-pire",
@@ -20565,7 +21606,10 @@
      "register": "courant"
     }
    ],
-   "notes": "Despite « pire » (worse), it's praise: « c'est pas pire » means it's pretty good."
+   "notes": "Despite « pire » (worse), it's praise: « c'est pas pire » means it's pretty good.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "coup-de-barre",
@@ -20594,7 +21638,9 @@
     }
    ],
    "tags": [
-    "coup de"
+    "object idioms",
+    "coup de",
+    "daily life"
    ]
   },
   {
@@ -20613,7 +21659,8 @@
    ],
    "notes": "A loir is a dormouse, which sleeps through the winter.",
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "daily life"
    ]
   },
   {
@@ -20631,7 +21678,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -20650,7 +21698,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "daily life"
    ]
   },
   {
@@ -20706,7 +21755,9 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "weather and colour idioms",
+    "looks and character"
    ]
   },
   {
@@ -20724,7 +21775,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "work and money"
    ]
   },
   {
@@ -20743,7 +21795,10 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "body idioms",
+    "love and quarrels",
+    "looks and character"
    ]
   },
   {
@@ -20761,7 +21816,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "feelings"
    ]
   },
   {
@@ -20780,7 +21836,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "food idioms"
    ]
   },
   {
@@ -20799,7 +21856,10 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "object idioms",
+    "feelings",
+    "daily life"
    ],
    "uses": [
     "feelings"
@@ -20840,7 +21900,9 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "adverb phrases",
+    "work and money"
    ]
   },
   {
@@ -20860,7 +21922,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "looks and character"
    ]
   },
   {
@@ -20880,7 +21943,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "reactions"
    ]
   },
   {
@@ -20900,7 +21964,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "feelings"
    ]
   },
   {
@@ -20919,7 +21984,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "weather and colour idioms"
    ]
   },
   {
@@ -20978,7 +22044,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "object idioms"
    ]
   },
   {
@@ -20997,7 +22064,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "looks and character"
    ]
   },
   {
@@ -21022,7 +22090,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "feelings"
    ],
    "uses": [
     "feelings"
@@ -21064,7 +22133,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "feelings"
    ]
   },
   {
@@ -21105,7 +22175,8 @@
    ],
    "notes": "The opposite is être mal dans sa peau, to feel unhappy with oneself.",
    "tags": [
-    "body idioms"
+    "body idioms",
+    "feelings"
    ],
    "uses": [
     "feelings"
@@ -21127,7 +22198,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "looks and character"
    ]
   },
   {
@@ -21163,7 +22235,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "feelings"
    ]
   },
   {
@@ -21182,7 +22255,9 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "weather and colour idioms",
+    "feelings"
    ]
   },
   {
@@ -21200,7 +22275,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "work and money"
    ]
   },
   {
@@ -21237,7 +22313,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -21256,7 +22333,9 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "weather and colour idioms",
+    "looks and character"
    ]
   },
   {
@@ -21294,7 +22373,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -21313,7 +22393,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "food idioms"
    ]
   },
   {
@@ -21331,7 +22412,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "adverb phrases"
    ]
   },
   {
@@ -21369,7 +22451,10 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "number idioms",
+    "feelings",
+    "daily life"
    ]
   },
   {
@@ -21406,7 +22491,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "looks and character"
    ]
   },
   {
@@ -21461,7 +22547,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "number idioms"
    ]
   },
   {
@@ -21479,7 +22566,9 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "number idioms",
+    "feelings"
    ],
    "uses": [
     "encourage"
@@ -21504,7 +22593,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "feelings"
    ],
    "uses": [
     "feelings"
@@ -21525,7 +22615,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "feelings"
    ],
    "uses": [
     "feelings"
@@ -21547,7 +22638,9 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "food idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -21584,7 +22677,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "feelings"
    ]
   },
   {
@@ -21618,7 +22712,9 @@
    "notes": "A baboune is a pout, the face of someone who sulks.",
    "region": "qc",
    "tags": [
-    "body idioms"
+    "body idioms",
+    "feelings",
+    "love and quarrels"
    ]
   },
   {
@@ -21653,7 +22749,10 @@
    ],
    "region": "qc",
    "tags": [
-    "body idioms"
+    "body idioms",
+    "clothes idioms",
+    "number idioms",
+    "looks and character"
    ]
   },
   {
@@ -21681,6 +22780,12 @@
      "region": "qc",
      "card": "deux-pieds-dans-la-meme-bottine"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "clothes idioms",
+    "number idioms",
+    "looks and character"
    ]
   },
   {
@@ -21698,7 +22803,9 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "object idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -21754,6 +22861,7 @@
     }
    ],
    "tags": [
+    "body idioms",
     "weather and colour idioms"
    ]
   },
@@ -21774,7 +22882,9 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "reactions",
+    "time phrases"
    ],
    "uses": [
     "reassure"
@@ -21795,7 +22905,9 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "object idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -21814,7 +22926,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "adverb phrases"
    ]
   },
   {
@@ -21869,7 +22982,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "time phrases"
    ]
   },
   {
@@ -21908,7 +23022,8 @@
    ],
    "notes": "In Québec it can also mean that something isn't going as planned.",
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -21956,7 +23071,8 @@
    ],
    "notes": "Common in France, where several public holidays fall in May.",
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "work and money"
    ]
   },
   {
@@ -21982,7 +23098,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "weather and colour idioms",
+    "work and money"
    ]
   },
   {
@@ -22000,7 +23117,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "number idioms"
    ]
   },
   {
@@ -22024,7 +23141,9 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "number idioms",
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -22043,7 +23162,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms"
    ]
   },
   {
@@ -22061,7 +23180,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "body idioms",
+    "object idioms"
    ]
   },
   {
@@ -22081,7 +23201,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "clothes idioms",
+    "reactions"
    ]
   },
   {
@@ -22099,7 +23220,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms"
    ]
   },
   {
@@ -22117,7 +23238,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "clothes idioms",
+    "work and money"
    ],
    "uses": [
     "encourage"
@@ -22138,7 +23260,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "work and money"
    ]
   },
   {
@@ -22156,7 +23279,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "number idioms",
+    "work and money"
    ],
    "uses": [
     "difficulty"
@@ -22178,7 +23302,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "reactions"
    ],
    "uses": [
     "disagree"
@@ -22201,7 +23325,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "daily life"
    ]
   },
   {
@@ -22230,7 +23355,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "feelings"
    ],
    "uses": [
     "annoyance"
@@ -22254,7 +23380,8 @@
    ],
    "notes": "Se prendre la tête avec qqn is to argue with someone.",
    "tags": [
-    "everyday idioms"
+    "body idioms",
+    "feelings"
    ]
   },
   {
@@ -22274,7 +23401,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "feelings"
    ],
    "uses": [
     "difficulty"
@@ -22312,7 +23440,7 @@
    ],
    "region": "fr",
    "tags": [
-    "everyday idioms"
+    "news and society"
    ]
   },
   {
@@ -22331,7 +23459,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "reactions"
    ]
   },
   {
@@ -22350,7 +23478,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "work and money"
    ]
   },
   {
@@ -22376,7 +23505,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "body idioms",
+    "daily life"
    ]
   },
   {
@@ -22395,7 +23525,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "clothes idioms",
+    "news and society"
    ]
   },
   {
@@ -22415,7 +23546,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "clothes idioms"
    ]
   },
   {
@@ -22439,7 +23570,10 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "clothes idioms",
+    "object idioms",
+    "number idioms",
+    "looks and character"
    ]
   },
   {
@@ -22457,7 +23591,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "work and money"
    ],
    "uses": [
     "difficulty"
@@ -22478,7 +23612,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "number idioms"
    ]
   },
   {
@@ -22497,7 +23632,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "number idioms",
+    "time phrases"
    ]
   },
   {
@@ -22516,7 +23652,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "number idioms"
    ]
   },
   {
@@ -22534,7 +23670,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "weather and colour idioms"
    ]
   },
   {
@@ -22553,7 +23689,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "time phrases"
    ]
   },
   {
@@ -22572,7 +23708,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "object idioms"
    ]
   },
   {
@@ -22591,7 +23727,8 @@
    ],
    "notes": "Mettre qqn au pied du mur is to force someone to act or decide.",
    "tags": [
-    "everyday idioms"
+    "body idioms",
+    "object idioms"
    ]
   },
   {
@@ -22610,7 +23747,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "body idioms"
    ]
   },
   {
@@ -22629,7 +23766,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "time phrases"
    ]
   },
   {
@@ -22648,7 +23785,7 @@
    ],
    "notes": "English says to take French leave.",
    "tags": [
-    "everyday idioms"
+    "daily life"
    ]
   },
   {
@@ -22667,7 +23804,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "body idioms"
    ]
   },
   {
@@ -22687,7 +23824,10 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "animal idioms",
+    "body idioms",
+    "number idioms",
+    "reactions"
    ],
    "uses": [
     "opinion"
@@ -22720,7 +23860,7 @@
    "notes": "With que, the subjunctive follows: c'est de valeur qu'il pleuve.",
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "reactions"
    ],
    "uses": [
     "sympathy"
@@ -22759,7 +23899,7 @@
    "notes": "Said without ne. Avoir de l'allure is to make sense: ça a de l'allure, that's reasonable.",
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "reactions"
    ],
    "uses": [
     "disagree"
@@ -22795,7 +23935,7 @@
    "notes": "In France, correct mostly means right or acceptable (un prix correct).",
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "reactions"
    ],
    "uses": [
     "reassure"
@@ -22826,7 +23966,7 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "weather and colour idioms"
    ]
   },
   {
@@ -22860,7 +24000,8 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "daily life"
    ]
   },
   {
@@ -22893,6 +24034,10 @@
      "term": "somnoler",
      "card": "lx-somnoler-verb"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "daily life"
    ]
   },
   {
@@ -22921,7 +24066,7 @@
    "notes": "Avoir le motton can also mean to be rolling in money, and faire le motton is to make a lot of money.",
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "feelings"
    ],
    "uses": [
     "feelings"
@@ -22958,7 +24103,8 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -22986,7 +24132,8 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "body idioms",
+    "feelings"
    ]
   },
   {
@@ -23020,7 +24167,7 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "feelings"
    ]
   },
   {
@@ -23046,6 +24193,9 @@
      "region": "qc",
      "card": "lacher-son-fou"
     }
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -23085,7 +24235,8 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "clothes idioms",
+    "feelings"
    ],
    "uses": [
     "annoyance"
@@ -23127,7 +24278,7 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "feelings"
    ],
    "uses": [
     "annoyance"
@@ -23160,7 +24311,8 @@
    "notes": "Also virer une brosse. Être sur la brosse is to be on a bender.",
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "daily life"
    ]
   },
   {
@@ -23199,7 +24351,7 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "work and money"
    ]
   },
   {
@@ -23227,7 +24379,8 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "clothes idioms",
+    "looks and character"
    ]
   },
   {
@@ -23260,7 +24413,9 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "object idioms",
+    "time phrases",
+    "adverb phrases"
    ]
   },
   {
@@ -23294,7 +24449,8 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "body idioms",
+    "looks and character"
    ]
   },
   {
@@ -23329,7 +24485,8 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "food idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -23357,7 +24514,8 @@
    "notes": "An old saying about the modest prospects of French Canadians, quoted today mostly to reject that attitude.",
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "food idioms",
+    "work and money"
    ]
   },
   {
@@ -23392,7 +24550,8 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "body idioms",
+    "work and money"
    ]
   },
   {
@@ -23426,6 +24585,10 @@
      "term": "être débordé",
      "card": "tp-etre-debordee"
     }
+   ],
+   "tags": [
+    "weather and colour idioms",
+    "work and money"
    ]
   },
   {
@@ -23459,7 +24622,7 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "feelings"
    ],
    "uses": [
     "feelings"
@@ -23489,7 +24652,8 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "food idioms",
+    "work and money"
    ]
   },
   {
@@ -23523,7 +24687,8 @@
    ],
    "region": "qc",
    "tags": [
-    "everyday idioms"
+    "weather and colour idioms",
+    "object idioms"
    ]
   },
   {
@@ -23555,6 +24720,10 @@
      "register": "familier",
      "card": "chercher-la-petite-bete"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "number idioms"
    ]
   },
   {
@@ -23573,6 +24742,7 @@
     }
    ],
    "tags": [
+    "animal idioms",
     "proverbs"
    ],
    "uses": [
@@ -23594,6 +24764,7 @@
     }
    ],
    "tags": [
+    "time phrases",
     "proverbs"
    ]
   },
@@ -23675,6 +24846,7 @@
     }
    ],
    "tags": [
+    "work and money",
     "proverbs"
    ]
   },
@@ -23694,6 +24866,7 @@
    ],
    "notes": "For a mother and daughter: telle mère, telle fille.",
    "tags": [
+    "looks and character",
     "proverbs"
    ]
   },
@@ -23756,6 +24929,7 @@
    ],
    "notes": "What happens twice will happen a third time, good or bad.",
    "tags": [
+    "number idioms",
     "proverbs"
    ]
   },
@@ -23813,6 +24987,8 @@
     }
    ],
    "tags": [
+    "time phrases",
+    "work and money",
     "proverbs"
    ]
   },
@@ -23850,6 +25026,7 @@
     }
    ],
    "tags": [
+    "time phrases",
     "proverbs"
    ]
   },
@@ -23868,6 +25045,8 @@
     }
    ],
    "tags": [
+    "clothes idioms",
+    "looks and character",
     "proverbs"
    ]
   },
@@ -23886,6 +25065,8 @@
     }
    ],
    "tags": [
+    "body idioms",
+    "love and quarrels",
     "proverbs"
    ]
   },
@@ -23904,6 +25085,7 @@
     }
    ],
    "tags": [
+    "weather and colour idioms",
     "proverbs"
    ]
   },
@@ -23922,6 +25104,7 @@
     }
    ],
    "tags": [
+    "work and money",
     "proverbs"
    ],
    "uses": [
@@ -23943,6 +25126,7 @@
     }
    ],
    "tags": [
+    "love and quarrels",
     "proverbs"
    ]
   },
@@ -23982,6 +25166,7 @@
     }
    ],
    "tags": [
+    "food idioms",
     "proverbs"
    ]
   },
@@ -24036,6 +25221,7 @@
     }
    ],
    "tags": [
+    "weather and colour idioms",
     "proverbs"
    ],
    "uses": [
@@ -24058,7 +25244,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "reactions",
+    "time phrases"
    ]
   },
   {
@@ -24077,6 +25264,7 @@
     }
    ],
    "tags": [
+    "object idioms",
     "proverbs"
    ]
   },
@@ -24095,6 +25283,7 @@
     }
    ],
    "tags": [
+    "weather and colour idioms",
     "proverbs"
    ],
    "uses": [
@@ -24116,6 +25305,7 @@
     }
    ],
    "tags": [
+    "animal idioms",
     "proverbs"
    ]
   },
@@ -24134,6 +25324,7 @@
     }
    ],
    "tags": [
+    "weather and colour idioms",
     "proverbs"
    ]
   },
@@ -24153,6 +25344,7 @@
     }
    ],
    "tags": [
+    "time phrases",
     "proverbs"
    ],
    "uses": [
@@ -24175,6 +25367,7 @@
     }
    ],
    "tags": [
+    "object idioms",
     "formal phrases"
    ]
   },
@@ -24193,6 +25386,7 @@
     }
    ],
    "tags": [
+    "body idioms",
     "formal phrases"
    ]
   },
@@ -24213,6 +25407,7 @@
    ],
    "notes": "Faire prendre des vessies pour des lanternes à qqn is to fool someone.",
    "tags": [
+    "object idioms",
     "formal phrases"
    ]
   },
@@ -24233,6 +25428,7 @@
     }
    ],
    "tags": [
+    "love and quarrels",
     "formal phrases"
    ]
   },
@@ -24253,6 +25449,8 @@
     }
    ],
    "tags": [
+    "body idioms",
+    "adverb phrases",
     "formal phrases"
    ]
   },
@@ -24272,6 +25470,8 @@
    ],
    "notes": "The older meaning is the opposite: to take the risks so that someone else profits. Both are in use.",
    "tags": [
+    "food idioms",
+    "weather and colour idioms",
     "formal phrases"
    ]
   },
@@ -24291,6 +25491,8 @@
     }
    ],
    "tags": [
+    "object idioms",
+    "news and society",
     "formal phrases"
    ]
   },
@@ -24311,6 +25513,7 @@
     }
    ],
    "tags": [
+    "love and quarrels",
     "formal phrases"
    ]
   },
@@ -24350,6 +25553,7 @@
     }
    ],
    "tags": [
+    "adverb phrases",
     "formal phrases"
    ]
   },
@@ -24411,6 +25615,7 @@
     }
    ],
    "tags": [
+    "news and society",
     "formal phrases"
    ]
   },
@@ -24448,6 +25653,8 @@
     }
    ],
    "tags": [
+    "object idioms",
+    "adverb phrases",
     "formal phrases"
    ]
   },
@@ -24468,6 +25675,7 @@
     }
    ],
    "tags": [
+    "news and society",
     "formal phrases"
    ]
   },
@@ -24497,7 +25705,10 @@
      "term": "bon anniversaire !"
     }
    ],
-   "notes": "In Québec, bonne fête is the usual way to say happy birthday, though joyeux anniversaire is said too. In France, bonne fête wishes someone a happy name day or a happy festival (bonne fête des mères)."
+   "notes": "In Québec, bonne fête is the usual way to say happy birthday, though joyeux anniversaire is said too. In France, bonne fête wishes someone a happy name day or a happy festival (bonne fête des mères).",
+   "tags": [
+    "greetings"
+   ]
   },
   {
    "id": "bonne-fete",
@@ -24521,7 +25732,10 @@
      "card": "joyeux-anniversaire"
     }
    ],
-   "notes": "In France, bonne fête wishes someone a happy name day or a happy festival (bonne fête des mères)."
+   "notes": "In France, bonne fête wishes someone a happy name day or a happy festival (bonne fête des mères).",
+   "tags": [
+    "greetings"
+   ]
   },
   {
    "id": "a-tout-a-l-heure",
@@ -24548,6 +25762,10 @@
    "notes": "For later the same day. À plus tard is vaguer.",
    "uses": [
     "goodbye"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
    ]
   },
   {
@@ -24575,6 +25793,10 @@
    ],
    "uses": [
     "goodbye"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
    ]
   },
   {
@@ -24609,6 +25831,9 @@
    ],
    "uses": [
     "indifference"
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -24629,6 +25854,9 @@
      "fr": "Ça y est, il recommence à pleuvoir.",
      "en": "Here we go, it's raining again."
     }
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -24645,6 +25873,9 @@
      "fr": "Tout le monde est prêt ? C'est parti !",
      "en": "Is everyone ready? Here we go!"
     }
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -24664,6 +25895,9 @@
    ],
    "uses": [
     "reassure"
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -24680,6 +25914,9 @@
      "fr": "À la limite, je peux venir samedi, mais pas avant.",
      "en": "At a push, I can come on Saturday, but not before."
     }
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -24707,6 +25944,9 @@
    "uses": [
     "disagree",
     "annoyance"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -25217,7 +26457,10 @@
      "en": "It's a quarter past three."
     }
    ],
-   "notes": "After the hour: trois heures et quart. Before it, « moins le quart ». It also adds a quarter to an amount: une heure et quart, an hour and a quarter."
+   "notes": "After the hour: trois heures et quart. Before it, « moins le quart ». It also adds a quarter to an amount: une heure et quart, an hour and a quarter.",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "et-demie",
@@ -25234,7 +26477,10 @@
      "en": "It's half past eight."
     }
    ],
-   "notes": "Demie agrees with « heure », which is feminine: une heure et demie. After a masculine noun it's « et demi »: un an et demi, and usually midi et demi, minuit et demi. Before a noun, demi takes a hyphen and doesn't change: une demi-heure. In Québec, « un quatre et demie » (written « 4 ½ ») is a flat with four rooms and a bathroom."
+   "notes": "Demie agrees with « heure », which is feminine: une heure et demie. After a masculine noun it's « et demi »: un an et demi, and usually midi et demi, minuit et demi. Before a noun, demi takes a hyphen and doesn't change: une demi-heure. In Québec, « un quatre et demie » (written « 4 ½ ») is a flat with four rooms and a bathroom.",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "moins-le-quart",
@@ -25256,7 +26502,10 @@
      "region": "qc"
     }
    ],
-   "notes": "Before the hour, French takes the minutes away: moins le quart, moins dix, moins cinq. In Québec, people often say « moins quart » without « le »."
+   "notes": "Before the hour, French takes the minutes away: moins le quart, moins dix, moins cinq. In Québec, people often say « moins quart » without « le ».",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "quart-d-heure",
@@ -25291,7 +26540,10 @@
      "en": "For once, the bus is on time."
     }
    ],
-   "notes": "Early is « en avance », late is « en retard »."
+   "notes": "Early is « en avance », late is « en retard ».",
+   "tags": [
+    "time phrases"
+   ]
   },
   {
    "id": "jour-ferie",

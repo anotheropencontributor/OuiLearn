@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 34,
+ "version": 35,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -200,6 +200,10 @@
      "fr": "Bonjour, ça fait combien pour les deux ?",
      "en": "Hello, how much is it for both?"
     }
+   ],
+   "tags": [
+    "work and money",
+    "daily life"
    ]
   },
   {
@@ -216,7 +220,11 @@
      "en": "'What size are you?' 'A 38.'"
     }
    ],
-   "notes": "For shoes, ask about la pointure: vous faites quelle pointure ?"
+   "notes": "For shoes, ask about la pointure: vous faites quelle pointure ?",
+   "tags": [
+    "clothes idioms",
+    "daily life"
+   ]
   },
   {
    "id": "tp-grele",
@@ -666,6 +674,9 @@
      "term": "faire des heures supplémentaires",
      "register": "courant"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -687,6 +698,9 @@
     {
      "term": "prendre un congé"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -718,6 +732,9 @@
      "register": "familier",
      "region": "qc"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -734,6 +751,9 @@
      "fr": "On se voit demain pour faire le point sur le projet.",
      "en": "Let's meet tomorrow to go over where the project stands."
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -772,6 +792,10 @@
    "notes": "Standard opening for a polite follow-up email.",
    "uses": [
     "promise"
+   ],
+   "tags": [
+    "work and money",
+    "formal phrases"
    ]
   },
   {
@@ -789,7 +813,11 @@
      "en": "Looking forward to your reply. Kind regards, Julie Martin."
     }
    ],
-   "notes": "The everyday sign-off for work emails. « Bien à vous » is a little warmer; « Veuillez agréer… » is for formal letters."
+   "notes": "The everyday sign-off for work emails. « Bien à vous » is a little warmer; « Veuillez agréer… » is for formal letters.",
+   "tags": [
+    "greetings",
+    "work and money"
+   ]
   },
   {
    "id": "tp-poser-sa-candidature",
@@ -806,7 +834,10 @@
      "en": "I applied for the accountant job."
     }
    ],
-   "notes": "Postuler à un poste means the same. Not « appliquer », which is to apply a rule, a method or a cream."
+   "notes": "Postuler à un poste means the same. Not « appliquer », which is to apply a rule, a method or a cream.",
+   "tags": [
+    "work and money"
+   ]
   },
   {
    "id": "tp-entretien-d-embauche",
@@ -1102,6 +1133,9 @@
      "fr": "Je voudrais prendre rendez-vous avec le docteur Leroy.",
      "en": "I'd like to make an appointment with Dr Leroy."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1156,6 +1190,9 @@
      "register": "familier",
      "region": "qc"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1333,6 +1370,9 @@
     {
      "term": "prendre froid"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1348,6 +1388,9 @@
      "fr": "Je me suis fait vacciner contre la grippe.",
      "en": "I got my flu jab."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1387,6 +1430,10 @@
      "term": "se fracturer",
      "register": "soutenu"
     }
+   ],
+   "tags": [
+    "body idioms",
+    "daily life"
    ]
   },
   {
@@ -1572,7 +1619,10 @@
      "term": "valider son billet"
     }
    ],
-   "notes": "Paper train tickets used to be stamped in yellow machines on the platform. SNCF stopped asking for it on most trains in 2022 and 2023 and began taking the machines away, and e-tickets never needed it. Bus and tram tickets are still « compostés » in many towns."
+   "notes": "Paper train tickets used to be stamped in yellow machines on the platform. SNCF stopped asking for it on most trains in 2022 and 2023 and began taking the machines away, and e-tickets never needed it. Bus and tram tickets are still « compostés » in many towns.",
+   "tags": [
+    "daily life"
+   ]
   },
   {
    "id": "tp-rater-le-train",
@@ -1598,6 +1648,9 @@
      "register": "familier",
      "region": "fr"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1614,6 +1667,9 @@
      "fr": "On fait escale à Montréal avant Paris.",
      "en": "We have a layover in Montréal before Paris."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1629,6 +1685,9 @@
      "fr": "Il faut enregistrer les bagages une heure avant le vol.",
      "en": "Luggage must be checked in an hour before the flight."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1659,6 +1718,9 @@
      "region": "qc",
      "card": "faire-du-pouce"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1684,6 +1746,9 @@
    ],
    "uses": [
     "help"
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1701,7 +1766,11 @@
      "en": "Keep going straight, then turn left."
     }
    ],
-   "pos": "adverbe"
+   "pos": "adverbe",
+   "tags": [
+    "adverb phrases",
+    "daily life"
+   ]
   },
   {
    "id": "tp-heure-de-pointe",
@@ -1863,6 +1932,9 @@
    "notes": "From least to most cooked: bleu, saignant, à point, bien cuit.",
    "uses": [
     "order"
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -1886,6 +1958,9 @@
      "region": "qc",
      "card": "qc-faire-l-epicerie"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -1907,6 +1982,9 @@
     {
      "term": "avoir une petite faim"
     }
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -1928,6 +2006,9 @@
     {
      "term": "faire dorer"
     }
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -1960,6 +2041,9 @@
    ],
    "uses": [
     "order"
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -1992,6 +2076,9 @@
    ],
    "uses": [
     "order"
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -2011,6 +2098,9 @@
    ],
    "uses": [
     "thank"
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -2034,6 +2124,9 @@
    "notes": "In France, la carte is the full list of dishes and le menu a fixed-price set of courses. In Québec, le menu usually means the list, and the set meal is la table d'hôte.",
    "uses": [
     "order"
+   ],
+   "tags": [
+    "food idioms"
    ]
   },
   {
@@ -2353,6 +2446,9 @@
      "fr": "On fait le ménage tous les samedis.",
      "en": "We clean the house every Saturday."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -2372,6 +2468,10 @@
    "notes": "« Fais comme chez toi » is what you say to a guest.",
    "uses": [
     "welcome"
+   ],
+   "tags": [
+    "feelings",
+    "daily life"
    ]
   },
   {
@@ -2503,6 +2603,9 @@
     {
      "term": "tirer le diable par la queue"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -2523,6 +2626,9 @@
     {
      "term": "mettre de l'argent de côté"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -2569,6 +2675,9 @@
     {
      "term": "être dans le rouge"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -2671,6 +2780,9 @@
      "fr": "Elle a porté plainte pour vol.",
      "en": "She reported the theft to the police."
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -2723,6 +2835,9 @@
      "fr": "Remplissez ce formulaire en lettres majuscules.",
      "en": "Fill in this form in capital letters."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -2790,7 +2905,11 @@
      "en": "The new law comes into force on 1 January."
     }
    ],
-   "register": "soutenu"
+   "register": "soutenu",
+   "tags": [
+    "news and society",
+    "formal phrases"
+   ]
   },
   {
    "id": "tp-delai-de-retractation",
@@ -2966,6 +3085,9 @@
     {
      "term": "hors ligne"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -3026,6 +3148,9 @@
      "fr": "Cliquez sur le lien pour confirmer.",
      "en": "Click the link to confirm."
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -3192,6 +3317,9 @@
     {
      "term": "faire le tri"
     }
+   ],
+   "tags": [
+    "daily life"
    ]
   },
   {
@@ -3435,6 +3563,9 @@
      "fr": "Elle fait campagne pour un meilleur accès aux soins.",
      "en": "She is campaigning for better access to healthcare."
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -3451,6 +3582,9 @@
      "fr": "Il se présente aux municipales.",
      "en": "He is running in the local elections."
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -3469,6 +3603,9 @@
    ],
    "uses": [
     "opinion"
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -3484,6 +3621,9 @@
      "fr": "Des milliers de personnes sont descendues dans la rue.",
      "en": "Thousands of people took to the streets."
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -3501,7 +3641,11 @@
      "en": "Enough waffle, answer the question!"
     }
    ],
-   "gender": "f"
+   "gender": "f",
+   "tags": [
+    "body idioms",
+    "news and society"
+   ]
   },
   {
    "id": "tp-faire-la-une",
@@ -3516,6 +3660,9 @@
      "fr": "Le scandale a fait la une de tous les journaux.",
      "en": "The scandal was on the front page of every paper."
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -3719,6 +3866,9 @@
     {
      "term": "rejeter une loi"
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -4014,6 +4164,9 @@
      "term": "ne pas pouvoir se voir",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "love and quarrels"
    ]
   },
   {
@@ -4041,6 +4194,9 @@
    ],
    "uses": [
     "reassure"
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -4062,6 +4218,9 @@
     {
      "term": "faire la paix"
     }
+   ],
+   "tags": [
+    "love and quarrels"
    ]
   },
   {
@@ -4100,7 +4259,10 @@
      "card": "lx-meuf-noun"
     }
    ],
-   "notes": "In Québec « un chum » can also mean a male friend; context makes it clear."
+   "notes": "In Québec « un chum » can also mean a male friend; context makes it clear.",
+   "tags": [
+    "love and quarrels"
+   ]
   },
   {
    "id": "tp-copain-copine",
@@ -4124,7 +4286,10 @@
      "card": "tp-chum-blonde"
     }
    ],
-   "notes": "« Un copain » or « une copine », without mon or ma, is usually just a friend."
+   "notes": "« Un copain » or « une copine », without mon or ma, is usually just a friend.",
+   "tags": [
+    "love and quarrels"
+   ]
   },
   {
    "id": "tp-petit-ami",
@@ -4232,7 +4397,10 @@
      "en": "I'm taking my driving test tomorrow."
     }
    ],
-   "notes": "False friend: passer un examen means taking it. To pass is « réussir un examen » or « être reçu », and to fail is « rater un examen » or « échouer à un examen »."
+   "notes": "False friend: passer un examen means taking it. To pass is « réussir un examen » or « être reçu », and to fail is « rater un examen » or « échouer à un examen ».",
+   "tags": [
+    "work and money"
+   ]
   },
   {
    "id": "tp-secher-un-cours",
@@ -4257,6 +4425,9 @@
      "region": "qc",
      "card": "tp-foxer-un-cours"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -4283,6 +4454,9 @@
      "register": "familier",
      "card": "tp-secher-un-cours"
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -4298,6 +4472,9 @@
      "fr": "Je prends toujours des notes à la main.",
      "en": "I always take notes by hand."
     }
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -4338,7 +4515,10 @@
     }
    ],
    "region": "fr",
-   "notes": "French marks are out of 20; the pass mark is 10."
+   "notes": "French marks are out of 20; the pass mark is 10.",
+   "tags": [
+    "work and money"
+   ]
   },
   {
    "id": "tp-maths",
@@ -4708,7 +4888,10 @@
      "region": "fr"
     }
    ],
-   "notes": "From Arabic for 'poison'. It started in suburban youth speech and is now heard from most people under forty in France, but it still sounds like slang."
+   "notes": "From Arabic for 'poison'. It started in suburban youth speech and is now heard from most people under forty in France, but it still sounds like slang.",
+   "tags": [
+    "feelings"
+   ]
   },
   {
    "id": "tp-c-est-chaud",
@@ -4737,7 +4920,10 @@
      "register": "familier"
     }
    ],
-   "notes": "« Je suis chaud » means 'I'm up for it'. In Québec, « être chaud » usually means being tipsy."
+   "notes": "« Je suis chaud » means 'I'm up for it'. In Québec, « être chaud » usually means being tipsy.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "tp-c-est-mort",
@@ -4762,6 +4948,9 @@
      "term": "c'est fichu",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -4780,7 +4969,10 @@
     }
    ],
    "register": "familier",
-   "notes": "In careful French « trop » means 'too (much)'. In casual speech, in both regions, it often just means 'really'."
+   "notes": "In careful French « trop » means 'too (much)'. In casual speech, in both regions, it often just means 'really'.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "tp-grave",
@@ -4832,7 +5024,10 @@
     }
    ],
    "register": "familier",
-   "notes": "Used much like English 'like', in both France and Québec. Overusing it sounds very young."
+   "notes": "Used much like English 'like', in both France and Québec. Overusing it sounds very young.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "tp-en-mode",
@@ -4879,7 +5074,10 @@
      "register": "familier"
     }
    ],
-   "notes": "On its own, a casual way to agree. In full sentences it keeps its ordinary meaning, 'I admit'."
+   "notes": "On its own, a casual way to agree. In full sentences it keeps its ordinary meaning, 'I admit'.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "tp-ca-passe-creme",
@@ -4904,6 +5102,10 @@
      "term": "ça passe",
      "register": "familier"
     }
+   ],
+   "tags": [
+    "food idioms",
+    "reactions"
    ]
   },
   {
@@ -4923,7 +5125,10 @@
    ],
    "register": "familier",
    "region": "fr",
-   "notes": "PLS is « position latérale de sécurité », the first-aid recovery position. A joke that became common slang."
+   "notes": "PLS is « position latérale de sécurité », the first-aid recovery position. A joke that became common slang.",
+   "tags": [
+    "feelings"
+   ]
   },
   {
    "id": "tp-wesh",
@@ -4949,7 +5154,10 @@
      "register": "familier"
     }
    ],
-   "notes": "From Algerian Arabic. Associated with young urban speech; from a learner it can sound forced, but you will hear it. In Québec, some teenagers pick it up from French videos."
+   "notes": "From Algerian Arabic. Associated with young urban speech; from a learner it can sound forced, but you will hear it. In Québec, some teenagers pick it up from French videos.",
+   "tags": [
+    "greetings"
+   ]
   },
   {
    "id": "tp-c-est-malade",
@@ -4980,7 +5188,10 @@
      "card": "tp-ouf"
     }
    ],
-   "notes": "Typical of Québec. In France, « t'es malade ! » usually means 'are you crazy?'."
+   "notes": "Typical of Québec. In France, « t'es malade ! » usually means 'are you crazy?'.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "tp-full",
@@ -5055,7 +5266,10 @@
      "card": "lx-amusant-adj"
     }
    ],
-   "notes": "In Québec « le fun » is masculine and very everyday. « Pas le fun » means 'not nice, a drag'."
+   "notes": "In Québec « le fun » is masculine and very everyday. « Pas le fun » means 'not nice, a drag'.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "tp-avoir-de-la-misere",
@@ -5079,6 +5293,9 @@
      "term": "avoir du mal à",
      "card": "avoir-du-mal-a"
     }
+   ],
+   "tags": [
+    "everyday idioms"
    ]
   },
   {
@@ -5108,6 +5325,9 @@
      "register": "familier",
      "card": "lx-creve-adj"
     }
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -5592,7 +5812,10 @@
      "register": "familier"
     }
    ],
-   "notes": "Also written « dac » in texts."
+   "notes": "Also written « dac » in texts.",
+   "tags": [
+    "reactions"
+   ]
   },
   {
    "id": "tp-a-plus",
@@ -5616,7 +5839,11 @@
      "card": "a-plus-tard"
     }
    ],
-   "notes": "Often written « A+ » or « @+ » in messages."
+   "notes": "Often written « A+ » or « @+ » in messages.",
+   "tags": [
+    "greetings",
+    "time phrases"
+   ]
   },
   {
    "id": "tp-appli",
@@ -6559,7 +6786,11 @@
     }
    ],
    "gender": "f",
-   "pos": "nom"
+   "pos": "nom",
+   "tags": [
+    "object idioms",
+    "news and society"
+   ]
   },
   {
    "id": "tp-bras-de-fer",
@@ -6577,7 +6808,11 @@
     }
    ],
    "gender": "m",
-   "pos": "nom"
+   "pos": "nom",
+   "tags": [
+    "body idioms",
+    "news and society"
+   ]
   },
   {
    "id": "tp-monter-au-creneau",
@@ -6592,6 +6827,10 @@
      "fr": "La ministre est montée au créneau pour défendre la réforme.",
      "en": "The minister stepped up to defend the reform."
     }
+   ],
+   "tags": [
+    "object idioms",
+    "news and society"
    ]
   },
   {
@@ -6608,7 +6847,10 @@
      "en": "According to our sources, the minister is expected to resign."
     }
    ],
-   "notes": "A standard phrase in reports before a story is officially confirmed."
+   "notes": "A standard phrase in reports before a story is officially confirmed.",
+   "tags": [
+    "news and society"
+   ]
   },
   {
    "id": "tp-a-l-heure-ou",
@@ -6855,6 +7097,9 @@
      "fr": "Il était une fois une princesse qui ne voulait pas se marier.",
      "en": "Once upon a time there was a princess who didn't want to get married."
     }
+   ],
+   "tags": [
+    "time phrases"
    ]
   },
   {
@@ -6872,7 +7117,10 @@
     }
    ],
    "gender": "m",
-   "pos": "nom"
+   "pos": "nom",
+   "tags": [
+    "news and society"
+   ]
   },
   {
    "id": "tp-a-l-affiche",
@@ -6887,6 +7135,9 @@
      "fr": "Qu'est-ce qu'il y a à l'affiche cette semaine ?",
      "en": "What's on this week?"
     }
+   ],
+   "tags": [
+    "news and society"
    ]
   },
   {
@@ -6903,7 +7154,10 @@
      "en": "His new song is a huge hit."
     }
    ],
-   "register": "familier"
+   "register": "familier",
+   "tags": [
+    "news and society"
+   ]
   },
   {
    "id": "tp-rentree-litteraire",
@@ -6921,7 +7175,10 @@
    ],
    "gender": "f",
    "pos": "nom",
-   "notes": "In France, late August to October, when most new novels come out, ahead of the big literary prizes of October and November. Québec's new books come out in the autumn too."
+   "notes": "In France, late August to October, when most new novels come out, ahead of the big literary prizes of October and November. Québec's new books come out in the autumn too.",
+   "tags": [
+    "news and society"
+   ]
   }
  ],
  "topics": [

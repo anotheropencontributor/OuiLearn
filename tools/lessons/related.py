@@ -7,10 +7,10 @@
 # Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
 # the GPL allows.
 
-"""Links from each lesson to the Say it situations and the common mistakes that go with it.
+"""Links from each lesson to the Say it situations, the common mistakes, and the families of expressions that go with it.
 
 The app shows these at the end of a lesson, and the reverse links on the situation and mistake
-screens, so a learner can move between the three. Ids are checked by build_lessons.py.
+screens and over a family's expressions in Browse, so a learner can move between them. Ids are checked by build_lessons.py.
 """
 
 # lesson id: (situation ids, mistake ids)
@@ -136,4 +136,18 @@ RELATED = {
     "c2-literary-subjunctive": ([], []),
     "c2-inversion": ([], []),
     "c2-literary-ne": (["purpose"], []),
+}
+
+# lesson id: the families (apply_families.py) it teaches expressions of, at least two of each.
+FAMILIES = {
+    "a1-greetings": ["greetings"],
+    "a1-time": ["time phrases"],
+    "a2-celebrations": ["greetings"],
+    "b1-opinion": ["reactions"],
+    "b1-agree": ["reactions"],
+    "b1-coup": ["coup de"],
+    "b2-react": ["reactions"],
+    "b2-animal-idioms": ["animal idioms"],
+    "b2-sound-native": ["weather and colour idioms", "feelings", "reactions"],
+    "c1-idioms": ["animal idioms", "body idioms", "object idioms", "feelings"],
 }

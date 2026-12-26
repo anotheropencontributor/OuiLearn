@@ -83,6 +83,10 @@ TENSES = {"Present", "PasseCompose", "Imparfait", "FuturProche", "FuturSimple", 
 TRAINERS = {"expression": "expressions", "idiom": "expressions", "construction": "constructions", "connector": "linking"}
 
 
+# A lesson leads to a family of expressions when it teaches at least this many of them.
+MIN_OF_FAMILY = 2
+
+
 def practice(lid, phrase_cards, topic_ids, grammar_terms, problems):
     """The lesson's "Practise it" links and the grammar words it teaches, from lessons/practice.py."""
     from lessons import practice as p
@@ -134,7 +138,7 @@ def library(level, module, before, problems):
 def main(version):
     from lessons import practice as p
     from lessons.order import AFTER, BEFORE
-    from lessons.related import RELATED
+    from lessons.related import FAMILIES, RELATED
     situation_ids = {x["id"] for x in json.loads((DECK_DIR / "situations.json").read_text(encoding="utf-8"))["situations"]}
     mistake_ids = {x["id"] for x in json.loads((DECK_DIR / "mistakes.json").read_text(encoding="utf-8"))["mistakes"]}
     by_term, by_id = entries()
@@ -144,6 +148,11 @@ def main(version):
             phrase_cards.setdefault(e["term"], []).append(e)
     topic_ids = {t["id"] for t in json.loads((DECK_DIR / "topics.json").read_text(encoding="utf-8"))["topics"]}
     grammar_terms = {w["term"] for w in json.loads((DECK_DIR / "grammar.json").read_text(encoding="utf-8"))["words"]}
+    families = {}
+    for deck in ("core", "topics"):
+        for e in json.loads((DECK_DIR / f"{deck}.json").read_text(encoding="utf-8"))["entries"]:
+            for tag in e.get("tags", []):
+                families.setdefault(tag, set()).add(e["id"])
     lessons, problems, seen = [], [], set()
     for level, module in LEVELS:
         for lesson in library(level, module, BEFORE, problems):
@@ -169,25 +178,30 @@ def main(version):
                 if mid not in mistake_ids:
                     problems.append(f"{lesson['id']}: unknown mistake '{mid}'")
             lesson["situations"], lesson["mistakes"] = list(situations), list(mistakes)
+            lesson["families"] = list(FAMILIES.get(lesson["id"], []))
             lesson["after"] = list(AFTER.get(lesson["id"], []))
             for before in lesson["after"]:
                 if before not in seen or before == lesson["id"]:
                     problems.append(f"{lesson['id']}: '{before}' must be a lesson earlier in the library")
             lesson["practice"], lesson["teaches"] = practice(lesson["id"], phrase_cards, topic_ids, grammar_terms, problems)
+            taught = set(lesson["words"]) | {card for cards in lesson["practice"].values() if isinstance(cards, list) for card in cards}
+            for family in lesson["families"]:
+                if len(taught & families.get(family, set())) < MIN_OF_FAMILY:
+                    problems.append(f"{lesson['id']}: teaches fewer than {MIN_OF_FAMILY} of the family '{family}'")
             check(lesson, problems)
             lessons.append(lesson)
     grammar_ids = {l["id"] for level in grammar.LESSONS.values() for l in level}
     for lid in BEFORE:
         if lid in seen and lid not in grammar_ids:
             problems.append(f"lessons/order.py: BEFORE only places grammar lessons, and {lid} is not one")
-    for name, table in (("order.py", {**AFTER, **BEFORE}), ("practice.py", {**p.TENSES, **p.PHRASES, **p.TOPICS, **p.TEACHES, **dict.fromkeys(p.GENDER)})):
+    for name, table in (("order.py", {**AFTER, **BEFORE}), ("related.py", FAMILIES), ("practice.py", {**p.TENSES, **p.PHRASES, **p.TOPICS, **p.TEACHES, **dict.fromkeys(p.GENDER)})):
         for lid in table:
             if lid not in seen:
                 problems.append(f"lessons/{name}: unknown lesson '{lid}'")
     if problems:
         sys.exit("\n".join(problems))
     keys = ["id", "level", "title", "title_fr", "goal", "goal_fr", "tip", "words", "phrases", "sections", "dialogue", "exercises",
-            "situations", "mistakes", "after", "practice", "teaches"]
+            "situations", "mistakes", "families", "after", "practice", "teaches"]
     out = {"version": version, "lessons": [{k: l[k] for k in keys if l.get(k)} for l in lessons]}
     path = DECK_DIR / "lessons.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

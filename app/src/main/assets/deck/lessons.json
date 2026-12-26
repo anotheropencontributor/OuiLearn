@@ -242,6 +242,9 @@
    "mistakes": [
     "presenter"
    ],
+   "families": [
+    "greetings"
+   ],
    "practice": {
     "expressions": [
      "bonjour",
@@ -2221,6 +2224,9 @@
    "mistakes": [
     "il-est-heure",
     "demi-heure"
+   ],
+   "families": [
+    "time phrases"
    ],
    "after": [
     "a1-counting"
@@ -9647,6 +9653,9 @@
     "thank",
     "welcome"
    ],
+   "families": [
+    "greetings"
+   ],
    "practice": {
     "expressions": [
      "joyeux-anniversaire",
@@ -11463,6 +11472,9 @@
     "penser-a-de",
     "dependre-de"
    ],
+   "families": [
+    "reactions"
+   ],
    "practice": {
     "expressions": [
      "a-mon-avis",
@@ -11675,6 +11687,9 @@
    "situations": [
     "agree",
     "disagree"
+   ],
+   "families": [
+    "reactions"
    ],
    "practice": {
     "expressions": [
@@ -13253,6 +13268,9 @@
     "sympathy",
     "indifference"
    ],
+   "families": [
+    "reactions"
+   ],
    "practice": {
     "expressions": [
      "sans-blague",
@@ -14391,6 +14409,9 @@
    ],
    "situations": [
     "help"
+   ],
+   "families": [
+    "coup de"
    ],
    "after": [
     "a1-verbs"
@@ -19103,6 +19124,9 @@
      "why": "« Une faim de loup » is a wolf's hunger. « Je meurs de faim » says the same."
     }
    ],
+   "families": [
+    "animal idioms"
+   ],
    "after": [
     "b1-coup"
    ],
@@ -19370,6 +19394,11 @@
     "indifference",
     "agree"
    ],
+   "families": [
+    "weather and colour idioms",
+    "feelings",
+    "reactions"
+   ],
    "practice": {
     "expressions": [
      "tasse-de-the",
@@ -19584,6 +19613,12 @@
      ],
      "why": "« Poser un lapin à quelqu'un »: the person goes before the verb as « m' »."
     }
+   ],
+   "families": [
+    "animal idioms",
+    "body idioms",
+    "object idioms",
+    "feelings"
    ],
    "after": [
     "b2-sound-native"

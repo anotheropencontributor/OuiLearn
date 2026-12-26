@@ -295,6 +295,13 @@ class PhraseDrillTest {
         assertEquals(setOf(Level.B1), PhraseDrill.defaultLevels(Level.C2, setOf(Level.A1, Level.B1)))
     }
 
+    /** A group inside a larger one says nothing new, and hides which of the two to change. */
+    @Test
+    fun noGroupOfPhrasesStandsInsideAnother() {
+        val groups = Interchangeable.groups.map { it.toSet() }
+        assertEquals(emptyList(), groups.filterIndexed { i, group -> groups.indices.any { it != i && groups[it].containsAll(group) } })
+    }
+
     @Test
     fun phrasesThatCanStandInForEachOtherAreNeverEachOthersWrongChoice() {
         val pools = listOf(Region.France, Region.Quebec).flatMap { region -> PhraseKind.entries.flatMap { items(it, region) } }

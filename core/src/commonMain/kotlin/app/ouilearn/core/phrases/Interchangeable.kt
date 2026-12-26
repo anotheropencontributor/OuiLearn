@@ -18,7 +18,7 @@ package app.ouilearn.core.phrases
  * choice against another in the same group. Terms are written as the trainers show them.
  */
 internal object Interchangeable {
-    private val groups: List<List<String>> = listOf(
+    val groups: List<List<String>> = listOf(
         // Greetings and replies
         listOf("bonjour", "salut"),
         listOf("salut", "au revoir", "à bientôt", "à plus tard", "à plus / A+"),
@@ -133,10 +133,7 @@ internal object Interchangeable {
         listOf("se serrer la ceinture", "avoir du mal à boucler les fins de mois"),
         listOf("ça marche", "ça te dit ?"),
         // Constructions
-        listOf("avoir intérêt à + infinitif", "tu devrais + infinitif"),
-        listOf("il faut que + subjonctif", "avoir à + infinitif"),
         listOf("faire attention (à)", "attention à"),
-        listOf("ce n'est pas la peine de + infinitif", "rien ne sert de + infinitif"),
         listOf("tenir à + infinitif / nom", "avoir envie de"),
         listOf("avoir tendance à + infinitif", "avoir l'habitude de + infinitif"),
         listOf("tu devrais + infinitif", "tu ferais mieux de + infinitif", "avoir intérêt à + infinitif", "il vaut mieux + infinitif / que + subjonctif", "mieux vaut", "autant + infinitif"),

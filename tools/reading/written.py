@@ -195,7 +195,7 @@ WRITTEN = [
                   ("chauffage", "heating"), ("plombier", "plumber"), ("merci d'avance", "thank you in advance"), ("cordialement", "kind regards")],
         lessons=["a2-phone", "b1-complain"],
         questions=[
-            ("Depuis quand le chauffage ne marche-t-il plus ?", "Since when has the heating not been working?", ["depuis jeudi", "depuis six mois", "depuis ce matin"],
+            ("Depuis quand le chauffage ne marche-t-il plus ?", "When did the heating stop working?", ["depuis jeudi", "depuis six mois", "depuis ce matin"],
              "depuis jeudi", "« le chauffage ne marche plus dans mon appartement depuis jeudi »"),
             ("Que demande Nadia ?", "What does Nadia ask for?", ["un plombier", "un nouvel appartement", "un rendez-vous au bureau"], "un plombier",
              "« Pouvez-vous envoyer un plombier rapidement ? »"),

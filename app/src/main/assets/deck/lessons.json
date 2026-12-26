@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -752,7 +752,7 @@
     {
      "fr": "Je ne mange pas de viande.",
      "en": "I don't eat meat.",
-     "note": "After a negative, un, une, du, de la and des become de (d' before a vowel)."
+     "note": "After a negative, un, une, du, de la and des become de (d' before a vowel). After être they stay: « ce n'est pas du sucre »."
     }
    ],
    "sections": [
@@ -834,7 +834,7 @@
       "des"
      ],
      "answer": "du",
-     "why": "You mean an amount of bread, so « du ». « Le pain » would be bread in general."
+     "why": "You mean an amount of bread, so « du ». « Tu veux le pain ? » would offer the bread you can both see."
     },
     {
      "type": "gap",
@@ -1722,7 +1722,7 @@
     {
      "speaker": "Nina",
      "fr": "Moi, j'adore le cinéma.",
-     "en": "Me, I love the cinema."
+     "en": "I love the cinema."
     },
     {
      "speaker": "Hugo",
@@ -2029,7 +2029,7 @@
       "dans"
      ],
      "answer": "à",
-     "why": "A clock time takes « à »."
+     "why": "A clock time takes « à ». « Dans dix heures » would be ten hours from now."
     },
     {
      "type": "reply",
@@ -2749,7 +2749,7 @@
     },
     {
      "fr": "Je cherche la rue Victor-Hugo.",
-     "en": "I'm looking for Victor Hugo Street."
+     "en": "I'm looking for rue Victor-Hugo."
     }
    ],
    "sections": [
@@ -3004,7 +3004,7 @@
     {
      "title": "There isn't any",
      "title_fr": "Il n'y en a pas",
-     "text": "In a negative sentence, « un », « une », « du », « de la » and « des » all become « de »: « il y a un jardin » → « il n'y a pas de jardin ».",
+     "text": "In a negative sentence, « un », « une », « du », « de la » and « des » all become « de »: « il y a un jardin » → « il n'y a pas de jardin ». After « être » they stay: « ce n'est pas un jardin ».",
      "examples": [
       {
        "fr": "Il n'y a pas de balcon.",
@@ -3660,8 +3660,8 @@
        "en": "Can I help you?"
       },
       {
-       "fr": "Tu veux un café ?",
-       "en": "Do you want a coffee?"
+       "fr": "Tu veux venir avec nous ?",
+       "en": "Do you want to come with us?"
       },
       {
        "fr": "On doit partir tôt demain.",
@@ -4078,7 +4078,7 @@
     {
      "title": "Spelling",
      "title_fr": "Épeler",
-     "text": "To spell a name, French uses the names of the letters. Two are easy to swap: G is « gé » and J is « ji ». E sounds like « euh » and I like « i ». W is « double v » and Y is « i grec ». Accents are said too: é is « e accent aigu », è is « e accent grave ».",
+     "text": "To spell a name, French uses the names of the letters. Two are easy to swap: G is « gé » and J is « ji ». E sounds like « euh » and I like the ee in see. W is « double v » and Y is « i grec ». Accents are said too: é is « e accent aigu », è is « e accent grave ».",
      "examples": [
       {
        "fr": "Vous pouvez épeler votre nom ?",
@@ -4108,8 +4108,8 @@
        "en": "You mean tomorrow morning?"
       },
       {
-       "fr": "Désolé, je parle un peu français.",
-       "en": "Sorry, I speak a little French."
+       "fr": "Je parle un peu français.",
+       "en": "I speak a little French."
       },
       {
        "fr": "Je suis débutante.",
@@ -4232,9 +4232,11 @@
      "en": "I'm a beginner.",
      "answer": "Je suis débutant.",
      "accept": [
-      "Je suis débutante."
+      "Je suis débutante.",
+      "Je suis un débutant.",
+      "Je suis une débutante."
      ],
-     "why": "A woman says « débutante ». No article before it, as with jobs."
+     "why": "A woman says « débutante ». It usually has no article here, as with jobs."
     }
    ],
    "situations": [
@@ -4256,7 +4258,7 @@
    "title_fr": "Parler de ses loisirs",
    "goal": "Say what you do in your free time and how often.",
    "goal_fr": "Dire ce qu'on fait pendant son temps libre et à quelle fréquence.",
-   "tip": "« Faire de » is the everyday verb for activities: « faire du vélo », « faire de la natation », « faire du yoga ». « Jouer à » is for games and sports with a ball, « jouer de » for instruments. To say how often, put « souvent », « parfois » or « toujours » right after the verb. In Québec the weekend is « la fin de semaine ».",
+   "tip": "« Faire de » is the everyday verb for activities: « faire du vélo », « faire de la natation », « faire du yoga ». « Jouer à » is for games and sports such as tennis or football, « jouer de » for instruments. To say how often, put « souvent », « parfois » or « toujours » right after the verb. In Québec the weekend is « la fin de semaine ».",
    "words": [
     "lx-faire-verb",
     "lx-jouer-verb",
@@ -4405,7 +4407,7 @@
       "toujours"
      ],
      "answer": "jamais",
-     "why": "« Ne » needs a partner: « ne… jamais » means never. « Souvent » and « toujours » don't go with « ne »."
+     "why": "« Ne » needs a partner: « ne… jamais » means never. « Souvent » and « toujours » don't make a negative."
     },
     {
      "type": "reply",
@@ -4685,7 +4687,7 @@
    "title_fr": "Poser des questions",
    "goal": "Ask yes or no questions, and questions with où, quand, comment, combien and pourquoi.",
    "goal_fr": "Poser des questions fermées et des questions avec où, quand, comment, combien et pourquoi.",
-   "tip": "In speech, the simplest question is a statement said with a rising voice: « Tu es prêt ? ». Putting « est-ce que » in front works everywhere: « Est-ce que tu es prêt ? ». Turning the verb and subject round (« Es-tu prêt ? ») is more formal and common in writing. A question word goes first with est-ce que, or at the end in casual speech: « Tu habites où ? ».",
+   "tip": "In speech, the simplest question is a statement said with a rising voice: « Tu es prêt ? ». Putting « est-ce que » in front works everywhere: « Est-ce que tu es prêt ? ». Turning the verb and subject round (« Es-tu prêt ? ») is more formal and common in writing, though in Québec it's everyday speech with tu and vous. A question word goes first with est-ce que, or at the end in casual speech: « Tu habites où ? ».",
    "words": [
     "est-ce-que",
     "lx-quand-adv",
@@ -4747,7 +4749,7 @@
     {
      "title": "Formal questions",
      "title_fr": "Les questions soutenues",
-     "text": "In formal speech and in writing, the subject pronoun goes after the verb, joined by a hyphen. When the verb ends in a vowel before « il » or « elle », add « -t- » to make it easier to say.",
+     "text": "In formal speech and in writing, the subject pronoun goes after the verb, joined by a hyphen. When the verb ends in a vowel before « il », « elle », or « on », add « -t- » to make it easier to say.",
      "examples": [
       {
        "fr": "Parlez-vous français ?",
@@ -5035,7 +5037,7 @@
     {
      "speaker": "Maman",
      "fr": "Après, ne mange pas tout le fromage !",
-     "en": "Then, don't eat all the cheese!"
+     "en": "After that, don't eat all the cheese!"
     }
    ],
    "exercises": [
@@ -5713,7 +5715,7 @@
     {
      "speaker": "Inès",
      "fr": "Moi, j'ai lu et j'ai regardé une série.",
-     "en": "Me, I read and watched a series."
+     "en": "I read and watched a series."
     },
     {
      "speaker": "Théo",
@@ -6077,7 +6079,7 @@
     {
      "title": "In the past",
      "title_fr": "Au passé",
-     "text": "Reflexive verbs always take « être » in the passé composé, with the pronoun in front: « je me suis levé », « elle s'est habillée », « nous nous sommes dépêchés ».",
+     "text": "Reflexive verbs always take « être » in the passé composé, with the pronoun in front: « je me suis levé », « elle s'est habillée », « nous nous sommes dépêchés ». When a part of the body follows, the participle doesn't agree: « elle s'est brossé les dents ».",
      "examples": [
       {
        "fr": "Je me suis levé tard ce matin.",
@@ -6178,7 +6180,7 @@
       "réveiller"
      ],
      "answer": "réveillée",
-     "why": "Reflexive verbs take « être » in the past, so the participle agrees: réveillée."
+     "why": "Reflexive verbs take « être » in the past, and here the participle agrees with « elle »: réveillée."
     },
     {
      "type": "reply",
@@ -6294,7 +6296,8 @@
       },
       {
        "fr": "Je suis allergique aux noix.",
-       "en": "I'm allergic to nuts."
+       "en": "I'm allergic to nuts.",
+       "note": "In France « noix » alone can be taken to mean walnuts. « Fruits à coque » covers tree nuts, but not peanuts, which are « les arachides »."
       },
       {
        "fr": "Est-ce qu'il y a du gluten dedans ?",
@@ -6550,7 +6553,7 @@
     {
      "speaker": "Médecin",
      "fr": "Depuis quand ?",
-     "en": "Since when?"
+     "en": "How long have you had it?"
     },
     {
      "speaker": "Patient",
@@ -7566,7 +7569,7 @@
     {
      "title": "Colours",
      "title_fr": "Les couleurs",
-     "text": "Colours go after the noun and agree: une chemise blanche, des chaussures noires. Colours named after things don't change: des pulls marron, des sacs orange.",
+     "text": "Colours go after the noun and agree: une chemise blanche, des chaussures noires. Most colours named after things don't change: des pulls marron, des sacs orange. « Rose » does: des robes roses.",
      "examples": [
       {
        "fr": "Je cherche une chemise blanche.",
@@ -7593,7 +7596,7 @@
      "examples": [
       {
        "fr": "C'est en solde ?",
-       "en": "Is it on sale?"
+       "en": "Is it in the sale?"
       },
       {
        "fr": "Je voudrais échanger ce pull.",
@@ -7668,7 +7671,7 @@
       "plaît"
      ],
      "answer": "va",
-     "why": "« Aller » means to fit or suit: ça me va."
+     "why": "« Aller » means to fit or suit: ça me va. « Elle ne me plaît pas » means you don't like it."
     },
     {
      "type": "reply",
@@ -7872,10 +7875,10 @@
      "choices": [
       "irons",
       "allerons",
-      "allons aller"
+      "iront"
      ],
      "answer": "irons",
-     "why": "The future stem of « aller » is ir-: nous irons."
+     "why": "The future stem of « aller » is ir-, and « nous » takes -ons: nous irons. « Iront » goes with ils."
     },
     {
      "type": "gap",
@@ -7884,10 +7887,10 @@
      "choices": [
       "auras",
       "avras",
-      "aurais"
+      "aura"
      ],
      "answer": "auras",
-     "why": "The future stem of « avoir » is aur-."
+     "why": "The future stem of « avoir » is aur-, and « tu » takes -as: tu auras. « Aura » sounds the same but goes with il."
     },
     {
      "type": "reply",
@@ -8059,15 +8062,15 @@
    "exercises": [
     {
      "type": "gap",
-     "fr": "Ce restaurant est ___ que l'autre.",
-     "en": "This restaurant is better than the other one.",
+     "fr": "C'est un ___ restaurant que l'autre.",
+     "en": "It's a better restaurant than the other one.",
      "choices": [
       "meilleur",
       "plus bon",
       "mieux"
      ],
      "answer": "meilleur",
-     "why": "« Bon » becomes « meilleur », never « plus bon »."
+     "why": "« Bon » becomes « meilleur », never « plus bon ». « Mieux » is for « bien », and it doesn't go before a noun."
     },
     {
      "type": "gap",
@@ -8104,7 +8107,7 @@
      ],
      "answer": "Pour moi, oui !",
      "en": "For me, yes!",
-     "why": "The other two aren't complete answers."
+     "why": "« Il est mieux » compares it with one other film, and « plus que » needs something after it."
     },
     {
      "type": "build",
@@ -8475,7 +8478,7 @@
       "porte"
      ],
      "answer": "a",
-     "why": "Eye and hair colour take « avoir »: « elle a les yeux verts ». « Porter » is for clothes and glasses."
+     "why": "Eye and hair colour take « avoir »: « elle a les yeux verts ». « Porter » is for clothes, glasses, and beards."
     },
     {
      "type": "gap",
@@ -8655,7 +8658,7 @@
     {
      "speaker": "Camille",
      "fr": "Moi, au contraire, je parlais sans arrêt !",
-     "en": "Me, on the contrary, I talked non-stop!"
+     "en": "I was the opposite: I talked non-stop!"
     },
     {
      "speaker": "Bastien",
@@ -9390,7 +9393,7 @@
    "title_fr": "Les pronoms le, la, les",
    "goal": "Avoid repeating a noun with le, la, les, me, te, nous and vous.",
    "goal_fr": "Éviter de répéter un nom avec le, la, les, me, te, nous et vous.",
-   "tip": "Object pronouns go before the verb, not after it as in English: « je la vois » (I see her). « Le » and « la » become « l' » before a vowel. With a verb and an infinitive, the pronoun goes before the infinitive: « je vais le faire ». In the passé composé it goes before avoir, and the participle agrees with a feminine or plural pronoun: « je l'ai vue ».",
+   "tip": "Object pronouns go before the verb, not after it as in English: « je la vois » (I see her). Only a positive command puts them after: « prends-le ». « Le » and « la » become « l' » before a vowel. With a verb and an infinitive, the pronoun goes before the infinitive: « je vais le faire ». In the passé composé it goes before avoir, and the participle agrees with a feminine or plural pronoun: « je l'ai vue ».",
    "words": [
     "lx-voir-verb",
     "lx-connaitre-verb",
@@ -9658,7 +9661,7 @@
     {
      "title": "Qui or que?",
      "title_fr": "Qui ou que ?",
-     "text": "Look at what comes next. A verb straight after means « qui »; a subject such as je, tu, Marie or les enfants means « que ».",
+     "text": "Look at what comes next. A verb means « qui », even with ne, me, or le in front of it; a subject such as je, tu, Marie, or les enfants means « que ».",
      "examples": [
       {
        "fr": "Le train qui part à midi est complet.",
@@ -9875,7 +9878,7 @@
     {
      "title": "In the past",
      "title_fr": "Au passé",
-     "text": "« Ne » goes before avoir or être, and « pas, jamais, rien, plus » before the participle. « Personne » is the exception: it goes after the participle.",
+     "text": "« Ne » goes before avoir or être, and « pas, jamais, rien, plus » before the participle. « Personne » goes after the participle.",
      "examples": [
       {
        "fr": "Je n'ai jamais vu la mer.",
@@ -10710,7 +10713,7 @@
    "title_fr": "Raconter une histoire",
    "goal": "Combine the imparfait and the passé composé in a story.",
    "goal_fr": "Combiner l'imparfait et le passé composé dans un récit.",
-   "tip": "In a story, the imparfait sets the scene (what was going on) and the passé composé moves the action forward (what happened). « Je dormais quand le téléphone a sonné »: I was sleeping (background) when the phone rang (event). « Pendant que » goes with the imparfait, « tout à coup » and « soudain » with the passé composé.",
+   "tip": "In a story, the imparfait sets the scene (what was going on) and the passé composé moves the action forward (what happened). « Je dormais quand le téléphone a sonné »: I was sleeping (background) when the phone rang (event). « Pendant que » usually goes with the imparfait, « tout à coup » and « soudain » with the passé composé.",
    "words": [
     "lx-soudain-adv",
     "lx-arriver-verb",
@@ -10854,7 +10857,7 @@
       "Tout à coup"
      ],
      "answer": "Pendant",
-     "why": "« Pendant que » introduces something ongoing, with the imparfait."
+     "why": "« Pendant que » introduces something ongoing, here in the imparfait."
     },
     {
      "type": "gap",
@@ -10863,7 +10866,7 @@
      "choices": [
       "a frappé",
       "frappait",
-      "frappe"
+      "frappera"
      ],
      "answer": "a frappé",
      "why": "« Soudain » introduces an event: passé composé."
@@ -10972,7 +10975,7 @@
     },
     {
      "fr": "Pour moi, ce n'est pas important.",
-     "en": "For me, it's not important."
+     "en": "To me, it's not important."
     }
    ],
    "sections": [
@@ -11038,7 +11041,7 @@
     {
      "speaker": "Ahmed",
      "fr": "Ça, je ne sais pas. On verra.",
-     "en": "That, I don't know. We'll see."
+     "en": "That I don't know. We'll see."
     }
    ],
    "exercises": [
@@ -11279,11 +11282,11 @@
      "en": "He's wrong: it's not the right road.",
      "choices": [
       "tort",
-      "faux",
+      "erreur",
       "mal"
      ],
      "answer": "tort",
-     "why": "Being wrong (a person) is « avoir tort »."
+     "why": "Being wrong (a person) is « avoir tort ». « Erreur » goes with faire: il fait erreur."
     },
     {
      "type": "reply",
@@ -12135,7 +12138,7 @@
      ],
      "answer": "Je suis parfois trop perfectionniste.",
      "en": "I'm sometimes too much of a perfectionist.",
-     "why": "A classic, honest-sounding answer."
+     "why": "You're asked for a weakness, so you name one. « Je suis très fort » is a strength, and « je n'en ai aucune idée » (I have no idea) dodges the question."
     },
     {
      "type": "build",
@@ -12187,7 +12190,7 @@
    "title_fr": "Premiers pas avec le subjonctif",
    "goal": "Use the subjunctive after il faut que, je veux que, pour que and avant que.",
    "goal_fr": "Employer le subjonctif après il faut que, je veux que, pour que et avant que.",
-   "tip": "The subjunctive follows « que » when the first part of the sentence expresses a need, a wish or a purpose: « il faut que tu viennes ». To make it, take the « ils » form of the present, drop -ent and add -e, -es, -e, -ions, -iez, -ent: ils partent, que je parte. A few common verbs are irregular: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir (que je puisse), savoir (que je sache), vouloir (que je veuille). When both parts have the same subject, use the infinitive: « je veux partir », never « je veux que je parte ».",
+   "tip": "The subjunctive follows « que » when the first part of the sentence expresses a need, a wish or a purpose: « il faut que tu viennes ». To make it, take the « ils » form of the present, drop -ent and add -e, -es, -e or -ent: ils partent, que je parte. With « nous » and « vous » it looks like the imparfait: que nous partions. A few common verbs are irregular: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir (que je puisse), savoir (que je sache), vouloir (que je veuille). When both parts have the same subject, use the infinitive: « je veux partir », never « je veux que je parte ».",
    "words": [
     "il-faut-que",
     "lx-vouloir-verb",
@@ -12874,7 +12877,7 @@
    "title_fr": "Si j'étais…",
    "goal": "Talk about imaginary situations with si + imparfait.",
    "goal_fr": "Parler de situations imaginaires avec si + imparfait.",
-   "tip": "For something unlikely or imaginary, French uses « si » + imparfait, then the conditional: « si j'avais de l'argent, je voyagerais ». Never put the conditional right after « si ». The order can be swapped: « je voyagerais si j'avais de l'argent ».",
+   "tip": "For something unlikely or imaginary, French uses « si » + imparfait, then the conditional: « si j'avais de l'argent, je voyagerais ». Never put the conditional right after this « si ». The order can be swapped: « je voyagerais si j'avais de l'argent ».",
    "words": [
     "lx-si-adv",
     "lx-riche-adj",
@@ -12985,7 +12988,7 @@
     {
      "speaker": "Alice",
      "fr": "Moi, si je parlais japonais, j'irais à Kyoto.",
-     "en": "Me, if I spoke Japanese, I'd go to Kyoto."
+     "en": "If I spoke Japanese, I'd go to Kyoto."
     },
     {
      "speaker": "Omar",
@@ -13004,7 +13007,7 @@
       "ai"
      ],
      "answer": "avais",
-     "why": "After « si », use the imparfait, never the conditional."
+     "why": "In an imaginary situation, « si » takes the imparfait, never the conditional."
     },
     {
      "type": "gap",
@@ -13317,7 +13320,7 @@
    "title_fr": "Jaser avec des Québécois",
    "goal": "Understand and use common Québec everyday expressions.",
    "goal_fr": "Comprendre et employer des expressions courantes du Québec.",
-   "tip": "Québec French shares its grammar with France but has its own everyday words and a more relaxed use of « tu ». « Jaser » is to chat, « magasiner » to go shopping, « une blonde » a girlfriend and « un chum » a boyfriend or a mate. « C'est plate » means it's boring or a drag, and « pantoute » means not at all. Questions often add « -tu »: « Tu viens-tu ? »",
+   "tip": "Québec French shares most of its grammar with France but has its own everyday words and a more relaxed use of « tu ». « Jaser » is to chat, « magasiner » to go shopping, « une blonde » a girlfriend and « un chum » a boyfriend or a mate. « C'est plate » means it's boring or a drag, and « pantoute » means not at all. Questions often add « -tu »: « Tu viens-tu ? »",
    "words": [
     "jaser",
     "magasiner",
@@ -13459,7 +13462,7 @@
       "journée"
      ],
      "answer": "semaine",
-     "why": "Québec says « fin de semaine » for weekend."
+     "why": "Québec says « fin de semaine » for weekend. « En fin de journée » would be late in the day."
     },
     {
      "type": "reply",
@@ -13877,7 +13880,7 @@
      "en": "This exhibition is really worth it.",
      "choices": [
       "coup",
-      "prix",
+      "pouce",
       "temps"
      ],
      "answer": "coup",
@@ -13889,11 +13892,11 @@
      "en": "I got sunburnt at the beach.",
      "choices": [
       "soleil",
-      "chaud",
+      "main",
       "feu"
      ],
      "answer": "soleil",
-     "why": "« Un coup de soleil » is a sunburn; « un coup de feu » is a gunshot."
+     "why": "« Un coup de soleil » is a sunburn; « un coup de feu » is a gunshot and « un coup de main » is help."
     },
     {
      "type": "reply",
@@ -14544,11 +14547,11 @@
      "en": "It's a bit long, but it's worth it.",
      "choices": [
       "coup",
-      "prix",
+      "coût",
       "temps"
      ],
      "answer": "coup",
-     "why": "« Ça vaut le coup » (or « ça vaut la peine ») is the everyday way to say it's worth it. « Le prix » and « le temps » don't make the phrase."
+     "why": "« Ça vaut le coup » (or « ça vaut la peine ») is the everyday way to say it's worth it. « Le coût » is the cost: it sounds the same, but it isn't the phrase. « Le temps » doesn't make it either."
     },
     {
      "type": "reply",
@@ -14661,7 +14664,7 @@
     {
      "title": "Rough numbers",
      "title_fr": "Les nombres approximatifs",
-     "text": "Add -aine to a number to make it rough: « une dizaine » (about ten), « une vingtaine », « une trentaine », « une centaine ». These are feminine nouns and take « de ». For about a thousand, say « un millier ». « Une douzaine » can be exact, as in « une douzaine d'œufs », and « une quinzaine de jours » is two weeks. With age, « la quarantaine » means your forties.",
+     "text": "Add -aine to a round number to make it rough: « une dizaine » (about ten), « une vingtaine », « une trentaine », « une centaine ». These are feminine nouns and take « de ». For about a thousand, say « un millier ». « Une douzaine » can be exact, as in « une douzaine d'œufs », and « une quinzaine de jours » is two weeks. With age, « la quarantaine » means your forties.",
      "examples": [
       {
        "fr": "J'ai attendu une dizaine de minutes.",
@@ -15083,7 +15086,7 @@
     },
     {
      "type": "translate",
-     "en": "Give it to me.",
+     "en": "Give it to me (with two pronouns).",
      "answer": "Donne-le-moi.",
      "accept": [
       "Donnez-le-moi.",
@@ -15977,7 +15980,7 @@
    "phrases": [
     {
      "fr": "D'une part, c'est moins cher ; d'autre part, c'est plus écologique.",
-     "en": "On the one hand it's cheaper; on the other, it's greener."
+     "en": "For one thing it's cheaper; for another, it's greener."
     },
     {
      "fr": "En revanche, le prix reste élevé.",
@@ -16053,7 +16056,7 @@
     {
      "speaker": "Inès",
      "fr": "Oui. D'une part, l'air serait plus propre ; d'autre part, les rues seraient plus sûres.",
-     "en": "Yes. On the one hand the air would be cleaner; on the other, the streets would be safer."
+     "en": "Yes. For one thing the air would be cleaner; for another, the streets would be safer."
     },
     {
      "speaker": "Paul",
@@ -16085,7 +16088,7 @@
     {
      "type": "gap",
      "fr": "D'une part, c'est rapide ; d'___ part, c'est simple.",
-     "en": "On the one hand it's fast; on the other, it's simple.",
+     "en": "For one thing it's fast; for another, it's simple.",
      "choices": [
       "autre",
       "une autre",
@@ -16297,7 +16300,7 @@
       "aurai"
      ],
      "answer": "aurais",
-     "why": "Regret: past conditional of « devoir », j'aurais dû."
+     "why": "Regret: past conditional of « devoir », j'aurais dû. « J'avais dû partir » would mean I'd had to leave."
     },
     {
      "type": "gap",
@@ -17169,7 +17172,7 @@
     {
      "type": "gap",
      "fr": "Je m'en ___ dès demain.",
-     "en": "I'll take care of it tomorrow.",
+     "en": "I'll take care of it first thing tomorrow.",
      "choices": [
       "occupe",
       "prends",
@@ -17449,7 +17452,7 @@
    "title_fr": "Mettre en relief",
    "goal": "Highlight what matters with cleft sentences and dislocation.",
    "goal_fr": "Mettre en valeur l'essentiel avec les tournures emphatiques.",
-   "tip": "French stresses a word not with the voice but with structure. « C'est… qui / que » singles something out: « C'est Marie qui a gagné ». « Ce qui… c'est » and « ce que… c'est » build up to the point: « Ce qui m'énerve, c'est le bruit ». Spoken French also moves the topic to the front or the end with a pronoun: « Le chocolat, j'adore ça ».",
+   "tip": "French often stresses a word with the structure of the sentence, where English would use the voice. « C'est… qui / que » singles something out: « C'est Marie qui a gagné ». « Ce qui… c'est » and « ce que… c'est » build up to the point: « Ce qui m'énerve, c'est le bruit ». Spoken French also moves the topic to the front or the end with a pronoun: « Le chocolat, j'adore ça ».",
    "words": [
     "lx-important-adj",
     "lx-essentiel-adj",
@@ -17539,7 +17542,7 @@
     {
      "speaker": "Ben",
      "fr": "Non, c'est Léo. Moi, je n'aime pas les croissants.",
-     "en": "No, it was Léo. Me, I don't like croissants."
+     "en": "No, it was Léo. I don't like croissants."
     },
     {
      "speaker": "Julie",
@@ -17969,11 +17972,14 @@
      "en": "Believe it or not, I won the lottery!",
      "choices": [
       "Figure",
-      "Imagine-toi",
+      "Raconte",
       "Pense"
      ],
      "answer": "Figure",
-     "why": "« Figure-toi que » is the classic hook."
+     "why": "« Figure-toi que » is the classic hook.",
+     "accept": [
+      "Imagine"
+     ]
     },
     {
      "type": "gap",
@@ -18212,10 +18218,10 @@
      "choices": [
       "naquit",
       "naissa",
-      "naît"
+      "naquis"
      ],
      "answer": "naquit",
-     "why": "« Naître » has an irregular passé simple: naquit."
+     "why": "« Naître » has an irregular passé simple: il naquit. « Naquis » goes with je."
     },
     {
      "type": "reply",
@@ -18272,7 +18278,7 @@
    "title_fr": "Les expressions avec des animaux",
    "goal": "Understand and use the animal idioms French speakers use in everyday conversation.",
    "goal_fr": "Comprendre et employer les expressions avec des animaux de la conversation courante.",
-   "tip": "French animals rarely match English ones: a frog in the throat is « un chat dans la gorge », and pigs flying is « quand les poules auront des dents ». Don't translate the animal, learn the whole picture. Comparisons with « comme » (têtu comme une mule, muet comme une carpe) are the easiest way to start.",
+   "tip": "French animals often don't match English ones: a frog in the throat is « un chat dans la gorge », and pigs flying is « quand les poules auront des dents ». Don't translate the animal, learn the whole picture. Comparisons with « comme » (têtu comme une mule, muet comme une carpe) are the easiest way to start.",
    "words": [
     "chat-dans-la-gorge",
     "faim-de-loup",
@@ -18296,7 +18302,7 @@
     },
     {
      "fr": "Après le sport, j'ai une faim de loup.",
-     "en": "After sport, I'm starving."
+     "en": "After exercise, I'm always starving."
     },
     {
      "fr": "Cette musique me donne la chair de poule.",
@@ -18409,7 +18415,7 @@
      "en": "I'm starving!",
      "choices": [
       "loup",
-      "lion",
+      "souris",
       "cochon"
      ],
      "answer": "loup",
@@ -18425,7 +18431,10 @@
       "chèvre"
      ],
      "answer": "mule",
-     "why": "« Têtu comme une mule » matches the English."
+     "why": "« Têtu comme une mule » matches the English. « Une bourrique », a donkey, is said too.",
+     "accept": [
+      "bourrique"
+     ]
     },
     {
      "type": "gap",
@@ -18487,7 +18496,10 @@
      "answer": "J'ai une faim de loup.",
      "accept": [
       "J'ai une faim de loup !",
-      "Je meurs de faim."
+      "Je meurs de faim.",
+      "Je crève de faim.",
+      "Je suis affamé.",
+      "Je suis affamée."
      ]
     }
    ],
@@ -19006,7 +19018,7 @@
     },
     {
      "fr": "D'après un témoin, l'incendie aurait commencé vers minuit.",
-     "en": "According to a witness, the fire started at around midnight."
+     "en": "According to a witness, the fire reportedly started at around midnight."
     },
     {
      "fr": "L'information n'a pas encore été confirmée.",
@@ -19820,7 +19832,7 @@
    "title_fr": "Les relatifs dont et lequel",
    "goal": "Link ideas with dont, lequel and its forms.",
    "goal_fr": "Relier des idées avec dont, lequel et ses formes.",
-   "tip": "« Dont » stands for « de » and what follows it: « le livre dont je parle » (parler de), « l'homme dont la fille est actrice » (whose). After other prepositions, use « lequel, laquelle, lesquels, lesquelles », which agree with the noun: « la table sur laquelle ». With « à » and « de » they merge: « auquel », « duquel ». For people, « qui » after a preposition is more usual: « l'ami avec qui je voyage ».",
+   "tip": "« Dont » stands for « de » and what follows it: « le livre dont je parle » (parler de), « l'homme dont la fille est actrice » (whose). After other prepositions, use « lequel, laquelle, lesquels, lesquelles », which agree with the noun: « la table sur laquelle ». With « à » and « de » they merge, except « laquelle »: « auquel », « duquel », but « à laquelle ». For people, « qui » after a preposition is more usual: « l'ami avec qui je voyage ».",
    "words": [
     "lx-besoin-noun",
     "lx-souvenir-verb",
@@ -19933,7 +19945,7 @@
      "choices": [
       "dont",
       "que",
-      "duquel"
+      "auquel"
      ],
      "answer": "dont",
      "why": "Parler de, so « dont »."
@@ -19968,7 +19980,7 @@
      "en": "My neighbour, whose daughter is a doctor, helped me.",
      "choices": [
       "dont",
-      "duquel",
+      "qui",
       "que"
      ],
      "answer": "dont",
@@ -20041,7 +20053,7 @@
    "title_fr": "Les pronoms possessifs",
    "goal": "Compare views and things with le mien, le vôtre and celui de.",
    "goal_fr": "Comparer des points de vue et des choses avec le mien, le vôtre et celui de.",
-   "tip": "Possessive pronouns agree with the thing, like possessive adjectives: « le mien, la mienne, les miens, les miennes ». « Le nôtre » and « le vôtre » have a circumflex, unlike « notre » and « votre », and their o is closed, as in « eau ». With « à » and « de » they merge: « au mien », « du vôtre ». When the owner is a noun, use « celui de, celle de »: « mon avis et celui de Marie ». In a discussion they let you set two positions side by side without repeating the noun.",
+   "tip": "Possessive pronouns agree with the thing, like possessive adjectives: « le mien, la mienne, les miens, les miennes ». « Le nôtre » and « le vôtre » have a circumflex, unlike « notre » and « votre », and their o is closed, as in « eau ». With « à » and « de », « le » and « les » merge: « au mien », « du vôtre », but « à la mienne ». When the owner is a noun, use « celui de, celle de »: « mon avis et celui de Marie ». In a discussion they let you set two positions side by side without repeating the noun.",
    "words": [
     "lx-avis-noun",
     "lx-point-noun",
@@ -20070,7 +20082,7 @@
     },
     {
      "fr": "À chacun le sien.",
-     "en": "To each their own."
+     "en": "Each to their own."
     },
     {
      "fr": "Je ne parle pas de votre projet, je parle du nôtre.",
@@ -20081,7 +20093,7 @@
     {
      "title": "Forms and contractions",
      "title_fr": "Formes et contractions",
-     "text": "Each pronoun has four forms. With « à » and « de », « le » and « les » merge as usual: au mien, aux tiens, du sien, des leurs. A few set phrases use them too.",
+     "text": "Le mien, le tien, and le sien have four forms; le nôtre, le vôtre, and le leur have three, with one plural for both genders. With « à » and « de », « le » and « les » merge as usual: au mien, aux tiens, du sien, des leurs. A few set phrases use them too.",
      "examples": [
       {
        "fr": "Je pense à mes enfants et vous aux vôtres.",
@@ -20695,7 +20707,7 @@
    "title_fr": "Faire faire quelque chose",
    "goal": "Say you have something done, or make someone do something.",
    "goal_fr": "Dire qu'on fait faire quelque chose, ou qu'on fait agir quelqu'un.",
-   "tip": "« Faire » and an infinitive means to have something done or to make someone do it: « je fais réparer ma voiture » (I'm having my car repaired), « il me fait rire » (he makes me laugh). Pronouns go before « faire », not before the infinitive: « je la fais réparer ». « Se faire » and an infinitive is for things done to you or for you: « je me suis fait couper les cheveux ». « Laisser » works the same way: « laisse-moi parler ».",
+   "tip": "« Faire » and an infinitive means to have something done or to make someone do it: « je fais réparer ma voiture » (I'm having my car repaired), « il me fait rire » (he makes me laugh). Pronouns go before « faire », not before the infinitive: « je la fais réparer » (after it in a positive command: « fais-la réparer »). « Se faire » and an infinitive is for things done to you or for you: « je me suis fait couper les cheveux ». « Laisser » works the same way: « laisse-moi parler ».",
    "words": [
     "lx-reparer-verb",
     "lx-couper-verb",
@@ -21143,7 +21155,7 @@
      "examples": [
       {
        "fr": "La tarte, c'est moi qui l'ai faite.",
-       "en": "The tart, I made it."
+       "en": "I'm the one who made the tart."
       },
       {
        "fr": "Les choses qu'il a dites m'ont blessée.",
@@ -21269,11 +21281,12 @@
     },
     {
      "type": "build",
-     "en": "I read it yesterday.",
+     "en": "I read it yesterday (the letter).",
      "answer": "Je l'ai lue hier.",
      "extra": [
       "lu"
-     ]
+     ],
+     "why": "« L' » stands for « la lettre », feminine, and comes before the verb: lue."
     },
     {
      "type": "translate",
@@ -21337,8 +21350,8 @@
      "en": "He left early for fear of missing his train."
     },
     {
-     "fr": "Range tes affaires de façon à laisser le passage.",
-     "en": "Put your things away so as to leave room to get past."
+     "fr": "Range tes affaires de façon à laisser le passage libre.",
+     "en": "Put your things away so as to leave the way clear."
     },
     {
      "fr": "Elle suit des cours en vue d'un examen.",
@@ -21403,7 +21416,7 @@
     },
     {
      "speaker": "Paul",
-     "fr": "Oui, le soir, afin que mon niveau soit correct avant de partir.",
+     "fr": "Oui, le soir, afin que mon niveau soit correct avant mon départ.",
      "en": "Yes, in the evenings, so that my level is decent before I go."
     }
    ],
@@ -21655,7 +21668,7 @@
       "parti"
      ],
      "answer": "décédé",
-     "why": "« Décéder » is the formal verb; « crever » is crude and rude when said of people."
+     "why": "« Décéder » is the formal verb; « crever » is crude and rude when said of people. « Parti » is a gentle way to say it, not a formal one."
     },
     {
      "type": "gap",
@@ -22507,11 +22520,11 @@
      "choices": [
       "C'est pas faux.",
       "C'est faux, pas.",
-      "Ce n'est pas bête du tout, non."
+      "Bravo, c'est malin !"
      ],
      "answer": "C'est pas faux.",
      "en": "Fair point.",
-     "why": "« C'est pas faux » agrees in a relaxed, slightly humorous way."
+     "why": "« C'est pas faux » agrees in a relaxed, slightly humorous way. « Bravo, c'est malin ! » would tell the other person they'd done something stupid."
     },
     {
      "type": "gap",
@@ -22590,7 +22603,7 @@
     },
     {
      "fr": "Il est fatigué ; en effet, il n'a pas dormi.",
-     "en": "He's tired; indeed, he hasn't slept."
+     "en": "He's tired; the fact is, he hasn't slept."
     },
     {
      "fr": "Je ne l'aime pas. D'ailleurs, personne ne l'aime.",
@@ -22687,7 +22700,7 @@
     {
      "type": "gap",
      "fr": "Il a raté le train. ___, il n'avait pas mis de réveil.",
-     "en": "He missed the train. Indeed, he hadn't set an alarm.",
+     "en": "He missed the train. The fact is, he hadn't set an alarm.",
      "choices": [
       "En effet",
       "Or",
@@ -23232,7 +23245,7 @@
    "title_fr": "Rédiger une dissertation",
    "goal": "Set out a question, argue both sides and reach a nuanced conclusion in formal French.",
    "goal_fr": "Poser une question, argumenter des deux côtés et aboutir à une conclusion nuancée dans un français soutenu.",
-   "tip": "A French essay turns its subject into a question, « la problématique », in the introduction, then answers it in two or three parts. The classic plan is « thèse, antithèse, synthèse »: one view, the opposite view, then a position that goes beyond both. Each part opens and closes with a link sentence. In Québec, cégep students write « la dissertation critique », which takes one side and defends it.",
+   "tip": "A French essay turns its subject into a question, « la problématique », in the introduction, then answers it in two or three parts. The classic plan is « thèse, antithèse, synthèse »: one view, the opposite view, then a position that goes beyond both. Each part opens and closes with a link sentence. In Québec, cégep students write « la dissertation critique », which takes a position on a given statement and defends it.",
    "words": [
     "lx-dissertation-noun",
     "lx-these-noun",
@@ -23532,7 +23545,7 @@
     },
     {
      "speaker": "Antoine",
-     "fr": "Voyons. « Vous êtes prié de régulariser votre situation sous trente jours. »",
+     "fr": "Voyons. « Vous êtes priée de régulariser votre situation sous trente jours. »",
      "en": "Let's see. 'You are requested to settle your situation within thirty days.'"
     },
     {
@@ -24806,7 +24819,7 @@
     {
      "title": "Saying more or saying less",
      "title_fr": "Exagérer ou dire moins",
-     "text": "Hyperbole and litotes pull in opposite directions. Hyperbole is the everyday one: « c'est la fin du monde », « j'ai attendu des siècles ». Litotes is more French than English: a negative that means a strong positive, as in « ce n'est pas donné » (it's expensive) or « il n'est pas idiot » (he's clever).",
+     "text": "Hyperbole and litotes pull in opposite directions. Hyperbole is the everyday one: « c'est la fin du monde », « j'ai attendu des siècles ». Litotes works like 'not bad' in English: a negative that means a strong positive, as in « ce n'est pas donné » (it's expensive) or « il n'est pas idiot » (he's clever).",
      "examples": [
       {
        "fr": "J'ai attendu des siècles chez le médecin.",
@@ -25000,7 +25013,7 @@
     {
      "fr": "Je me souviens.",
      "en": "I remember.",
-     "note": "Québec's motto, on every Québec licence plate."
+     "note": "Québec's motto, found on its licence plates."
     }
    ],
    "sections": [

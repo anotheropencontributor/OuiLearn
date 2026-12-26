@@ -45,6 +45,7 @@ lx-ambulancier-noun	ambulancière	# ambulancier
 lx-amerindien-noun	amérindienne	# amérindien
 lx-ami-noun	amie	# ami
 lx-amine-adj	aminée	# aminé
+lx-amiral-noun	amirale	# amiral
 lx-amoureux-noun	amoureuse	# amoureux
 lx-amuseur-noun	amuseuse	# amuseur
 lx-animateur-noun	animatrice	# animateur
@@ -53,6 +54,7 @@ lx-apiculteur-noun	apicultrice	# apiculteur
 lx-appelant-noun	appelante	# appelant
 lx-apprenant-noun	apprenante	# apprenant
 lx-apprenti-noun	apprentie	# apprenti
+lx-archer-noun	archère	# archer
 lx-archiduc-noun	archiduchesse	# archiduc
 lx-armateur-noun	armatrice	# armateur
 lx-armurier-noun	armurière	# armurier
@@ -96,6 +98,7 @@ lx-basketteur-noun	basketteuse	# basketteur
 lx-batelier-noun	batelière	# batelier
 lx-batisseur-noun	bâtisseuse	# bâtisseur
 lx-battant-noun	battante	# battant
+lx-batteur-noun	batteuse	# batteur
 lx-baveux-noun	baveuse	# baveux
 lx-becheur-noun	bêcheuse	# bêcheur
 lx-benjamin-noun	benjamine	# benjamin
@@ -103,6 +106,7 @@ lx-berger-noun	bergère	# berger
 lx-bien-aime-noun	bien-aimée	# bien-aimé
 lx-bienfaiteur-noun	bienfaitrice	# bienfaiteur
 lx-bienvenu-adj	bienvenue	# bienvenu
+lx-bienvenu-noun	bienvenue	# bienvenu
 lx-bigot-noun	bigote	# bigot
 lx-bijoutier-noun	bijoutière	# bijoutier
 lx-biker-noun	bikeuse	# biker
@@ -333,7 +337,7 @@ lx-empote-noun	empotée	# empoté
 lx-enchanteur-noun	enchanteresse	# enchanteur
 lx-encherisseur-noun	enchérisseuse	# enchérisseur
 lx-ennemi-noun	ennemie	# ennemi
-lx-enqueteur-noun	enquêteuse	# enquêteur
+lx-enqueteur-noun	enquêtrice,enquêteuse	# enquêteur
 lx-enseignant-noun	enseignante	# enseignant
 lx-entendant-noun	entendante	# entendant
 lx-entraineur-noun	entraîneuse	# entraîneur
@@ -408,6 +412,7 @@ lx-fumeur-noun	fumeuse	# fumeur
 lx-fusilier-noun	fusilière	# fusilier
 lx-fuyard-noun	fuyarde	# fuyard
 lx-gagnant-noun	gagnante	# gagnant
+lx-gagneur-noun	gagneuse	# gagneur
 lx-galopin-noun	galopine	# galopin
 lx-gamin-noun	gamine	# gamin
 lx-garant-noun	garante	# garant
@@ -529,6 +534,7 @@ lx-magasinier-noun	magasinière	# magasinier
 lx-magicien-noun	magicienne	# magicien
 lx-magistrat-noun	magistrate	# magistrat
 lx-magouilleur-noun	magouilleuse	# magouilleur
+lx-mal-adj		# mal
 lx-mal-aime-noun	mal-aimée	# mal-aimé
 lx-malfaiteur-noun	malfaitrice	# malfaiteur
 lx-malin-noun	maligne	# malin
@@ -546,6 +552,7 @@ lx-marginal-noun	marginale	# marginal
 lx-marie-noun	mariée	# marié
 lx-marieur-noun	marieuse	# marieur
 lx-marquis-noun	marquise	# marquis
+lx-martyr-noun	martyre	# martyr
 lx-masseur-noun	masseuse	# masseur
 lx-mathematicien-noun	mathématicienne	# mathématicien
 lx-matheux-noun	matheuse	# matheux
@@ -597,6 +604,7 @@ lx-neurochirurgien-noun	neurochirurgienne	# neurochirurgien
 lx-nietzscheen-adj	nietzschéenne	# nietzschéen
 lx-nigaud-noun	nigaude	# nigaud
 lx-noceur-noun	noceuse	# noceur
+lx-nouveau-noun	nouvelle	# nouveau
 lx-objecteur-noun	objectrice	# objecteur
 lx-obsede-noun	obsédée	# obsédé
 lx-observateur-noun	observatrice	# observateur
@@ -628,6 +636,7 @@ lx-partisan-noun	partisane	# partisan
 lx-passager-noun	passagère	# passager
 lx-passant-noun	passante	# passant
 lx-passeur-noun	passeuse	# passeur
+lx-pasteur-noun	pasteure	# pasteur
 lx-patient-noun	patiente	# patient
 lx-patineur-noun	patineuse	# patineur
 lx-patissier-noun	pâtissière	# pâtissier
@@ -645,6 +654,7 @@ lx-perdant-noun	perdante	# perdant
 lx-persecuteur-noun	persécutrice	# persécuteur
 lx-perturbateur-noun	perturbatrice	# perturbateur
 lx-pervers-noun	perverse	# pervers
+lx-pestifere-noun	pestiférée	# pestiféré
 lx-petit-noun	petite	# petit
 lx-pharmacien-noun	pharmacienne	# pharmacien
 lx-physicien-noun	physicienne	# physicien
@@ -683,8 +693,10 @@ lx-pourvoyeur-noun	pourvoyeuse	# pourvoyeur
 lx-praticien-noun	praticienne	# praticien
 lx-precepteur-noun	préceptrice	# précepteur
 lx-precheur-noun	prêcheuse	# prêcheur
+lx-predateur-noun	prédatrice	# prédateur
 lx-predecesseur-noun	prédécesseure,prédécesseuse	# prédécesseur
 lx-predicateur-noun	prédicatrice	# prédicateur
+lx-prefet-noun	préfète	# préfet
 lx-premier-ne-noun	première-née	# premier-né
 lx-premier-noun	première	# premier
 lx-preneur-noun	preneuse	# preneur
@@ -756,6 +768,7 @@ lx-ressortissant-noun	ressortissante	# ressortissant
 lx-restaurateur-noun	restauratrice	# restaurateur
 lx-revenant-noun	revenante	# revenant
 lx-revendeur-noun	revendeuse	# revendeur
+lx-reverend-noun	révérende	# révérend
 lx-reveur-noun	rêveuse	# rêveur
 lx-rieur-noun	rieuse	# rieur
 lx-rigolo-noun	rigolote	# rigolo
@@ -774,6 +787,7 @@ lx-sauvageon-noun	sauvageonne	# sauvageon
 lx-sauveteur-noun	sauveteuse	# sauveteur
 lx-savant-noun	savante	# savant
 lx-scelerat-noun	scélérate	# scélérat
+lx-scout-noun	scoute	# scout
 lx-seducteur-noun	séductrice	# séducteur
 lx-semeur-noun	semeuse	# semeur
 lx-senateur-noun	sénatrice	# sénateur
@@ -806,6 +820,7 @@ lx-speaker-noun	speakerine	# speaker
 lx-spectateur-noun	spectatrice	# spectateur
 lx-speculateur-noun	spéculatrice	# spéculateur
 lx-sportif-noun	sportive	# sportif
+lx-sprinter-noun	sprinteuse	# sprinter
 lx-squatteur-noun	squatteuse	# squatteur
 lx-statisticien-noun	statisticienne	# statisticien
 lx-stripteaseur-noun	stripteaseuse	# stripteaseur
@@ -830,6 +845,7 @@ lx-suzerain-noun	suzeraine	# suzerain
 lx-sympathisant-noun	sympathisante	# sympathisant
 lx-tacticien-noun	tacticienne	# tacticien
 lx-tagueur-noun	tagueuse	# tagueur
+lx-tailleur-noun	tailleuse	# tailleur
 lx-tanneur-noun	tanneuse	# tanneur
 lx-tapissier-noun	tapissière	# tapissier
 lx-tatoueur-noun	tatoueuse	# tatoueur
@@ -899,6 +915,7 @@ lx-voleur-noun	voleuse	# voleur
 lx-voltigeur-noun	voltigeuse	# voltigeur
 lx-votant-noun	votante	# votant
 lx-voyageur-noun	voyageuse	# voyageur
+lx-voyant-noun	voyante	# voyant
 lx-voyeur-noun	voyeuse	# voyeur
 lx-voyou-noun	voyoute	# voyou
 pecheur-sinner	pécheresse	# pécheur

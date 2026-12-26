@@ -1,5 +1,5 @@
 {
- "version": 13,
+ "version": 14,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -32,8 +32,8 @@
    "level": "A1"
   },
   {
-   "id": "lx-compter-verb",
-   "term": "compter",
+   "id": "lx-papa-noun",
+   "term": "papa",
    "level": "A1"
   },
   {
@@ -62,13 +62,13 @@
    "level": "A1"
   },
   {
-   "id": "lx-dejeuner-noun",
-   "term": "déjeuner",
+   "id": "lx-gauche-noun",
+   "term": "gauche",
    "level": "A1"
   },
   {
-   "id": "lx-chapeau-noun",
-   "term": "chapeau",
+   "id": "lx-poulet-noun",
+   "term": "poulet",
    "level": "A1"
   },
   {
@@ -137,8 +137,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-louer-verb",
-   "term": "louer",
+   "id": "lx-poids-noun",
+   "term": "poids",
    "level": "A2"
   },
   {
@@ -157,8 +157,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-betise-noun",
-   "term": "bêtise",
+   "id": "lx-malheur-noun",
+   "term": "malheur",
    "level": "A2"
   },
   {
@@ -192,8 +192,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-pointure-noun",
-   "term": "pointure",
+   "id": "lx-autocollant-noun",
+   "term": "autocollant",
    "level": "A2"
   },
   {
@@ -227,8 +227,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-ressortir-verb",
-   "term": "ressortir",
+   "id": "lx-conscient-adj",
+   "term": "conscient",
    "level": "B1"
   },
   {
@@ -267,8 +267,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-grossir-verb",
-   "term": "grossir",
+   "id": "lx-ciseau-noun",
+   "term": "ciseau",
    "level": "B1"
   },
   {
@@ -282,23 +282,23 @@
    "level": "B1"
   },
   {
-   "id": "lx-tondre-verb",
-   "term": "tondre",
+   "id": "lx-phoque-noun",
+   "term": "phoque",
    "level": "B1"
   },
   {
-   "id": "lx-moineau-noun",
-   "term": "moineau",
+   "id": "lx-expres-adv",
+   "term": "exprès",
    "level": "B1"
   },
   {
-   "id": "lx-bijoutier-noun",
-   "term": "bijoutier",
+   "id": "lx-largeur-noun",
+   "term": "largeur",
    "level": "B1"
   },
   {
-   "id": "lx-tiret-noun",
-   "term": "tiret",
+   "id": "lx-enneige-adj",
+   "term": "enneigé",
    "level": "B1"
   },
   {
@@ -317,18 +317,18 @@
    "level": "B2"
   },
   {
-   "id": "lx-evaluation-noun",
-   "term": "évaluation",
+   "id": "lx-redonner-verb",
+   "term": "redonner",
    "level": "B2"
   },
   {
-   "id": "lx-afficher-verb",
-   "term": "afficher",
+   "id": "lx-affamer-verb",
+   "term": "affamer",
    "level": "B2"
   },
   {
-   "id": "lx-trafiquer-verb",
-   "term": "trafiquer",
+   "id": "lx-lointain-adj",
+   "term": "lointain",
    "level": "B2"
   },
   {
@@ -342,23 +342,23 @@
    "level": "B2"
   },
   {
-   "id": "lx-miette-noun",
-   "term": "miette",
+   "id": "lx-tacher-verb",
+   "term": "tâcher",
    "level": "B2"
   },
   {
-   "id": "lx-fortement-adv",
-   "term": "fortement",
+   "id": "lx-sondage-noun",
+   "term": "sondage",
    "level": "B2"
   },
   {
-   "id": "lx-glacer-verb",
-   "term": "glacer",
+   "id": "lx-berger-noun",
+   "term": "berger",
    "level": "B2"
   },
   {
-   "id": "lx-foin-noun",
-   "term": "foin",
+   "id": "lx-devise-noun",
+   "term": "devise",
    "level": "B2"
   },
   {
@@ -387,13 +387,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-rangee-noun",
-   "term": "rangée",
+   "id": "lx-delice-noun",
+   "term": "délice",
    "level": "B2"
   },
   {
-   "id": "lx-eventail-noun",
-   "term": "éventail",
+   "id": "lx-visser-verb",
+   "term": "visser",
    "level": "B2"
   },
   {
@@ -407,8 +407,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-partenariat-noun",
-   "term": "partenariat",
+   "id": "lx-bocal-noun",
+   "term": "bocal",
    "level": "C1"
   },
   {
@@ -427,8 +427,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-assignation-noun",
-   "term": "assignation",
+   "id": "lx-piratage-noun",
+   "term": "piratage",
    "level": "C1"
   },
   {
@@ -447,8 +447,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-loulou-noun",
-   "term": "loulou",
+   "id": "lx-limace-noun",
+   "term": "limace",
    "level": "C1"
   },
   {
@@ -462,13 +462,13 @@
    "level": "C1"
   },
   {
-   "id": "lx-retenu-adj",
-   "term": "retenu",
+   "id": "lx-gravure-noun",
+   "term": "gravure",
    "level": "C1"
   },
   {
-   "id": "lx-enoncer-verb",
-   "term": "énoncer",
+   "id": "lx-paperasserie-noun",
+   "term": "paperasserie",
    "level": "C1"
   },
   {
@@ -477,8 +477,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-grossierete-noun",
-   "term": "grossièreté",
+   "id": "lx-eveil-noun",
+   "term": "éveil",
    "level": "C1"
   },
   {
@@ -497,13 +497,13 @@
    "level": "C1"
   },
   {
-   "id": "lx-entremetteur-noun",
-   "term": "entremetteur",
+   "id": "lx-enclume-noun",
+   "term": "enclume",
    "level": "C1"
   },
   {
-   "id": "lx-amourette-noun",
-   "term": "amourette",
+   "id": "lx-aeroporte-adj",
+   "term": "aéroporté",
    "level": "C2"
   },
   {
@@ -512,38 +512,38 @@
    "level": "C2"
   },
   {
-   "id": "lx-chapelier-noun",
-   "term": "chapelier",
+   "id": "lx-etinceler-verb",
+   "term": "étinceler",
    "level": "C2"
   },
   {
-   "id": "lx-epoustoufler-verb",
-   "term": "époustoufler",
+   "id": "lx-plaisantin-noun",
+   "term": "plaisantin",
    "level": "C2"
   },
   {
-   "id": "lx-ratatiner-verb",
-   "term": "ratatiner",
+   "id": "lx-briguer-verb",
+   "term": "briguer",
    "level": "C2"
   },
   {
-   "id": "lx-baratineur-noun",
-   "term": "baratineur",
+   "id": "lx-emmenagement-noun",
+   "term": "emménagement",
    "level": "C2"
   },
   {
-   "id": "lx-roturier-noun",
-   "term": "roturier",
+   "id": "lx-demarreur-noun",
+   "term": "démarreur",
    "level": "C2"
   },
   {
-   "id": "lx-frasque-noun",
-   "term": "frasque",
+   "id": "lx-huee-noun",
+   "term": "huée",
    "level": "C2"
   },
   {
-   "id": "lx-desolant-adj",
-   "term": "désolant",
+   "id": "lx-mesquinerie-noun",
+   "term": "mesquinerie",
    "level": "C2"
   },
   {
@@ -552,28 +552,28 @@
    "level": "C2"
   },
   {
-   "id": "lx-glissiere-noun",
-   "term": "glissière",
+   "id": "lx-ricin-noun",
+   "term": "ricin",
    "level": "C2"
   },
   {
-   "id": "lx-recoupement-noun",
-   "term": "recoupement",
+   "id": "lx-tonus-noun",
+   "term": "tonus",
    "level": "C2"
   },
   {
-   "id": "lx-narquois-adj",
-   "term": "narquois",
+   "id": "lx-telepherique-noun",
+   "term": "téléphérique",
    "level": "C2"
   },
   {
-   "id": "lx-reveche-adj",
-   "term": "revêche",
+   "id": "lx-santal-noun",
+   "term": "santal",
    "level": "C2"
   },
   {
-   "id": "lx-becher-verb",
-   "term": "bêcher",
+   "id": "lx-butiner-verb",
+   "term": "butiner",
    "level": "C2"
   },
   {
@@ -592,8 +592,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-chemiser-verb",
-   "term": "chemiser",
+   "id": "lx-debouche-noun",
+   "term": "débouché",
    "level": "C2"
   },
   {

@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 40,
+ "version": 41,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -31,9 +31,6 @@
     },
     {
      "term": "quoi que je fasse"
-    },
-    {
-     "term": "j'ai tout essayé, mais…"
     }
    ],
    "notes": "The result is always disappointing or surprising. Avoir agrees with the subject; beau never changes.",
@@ -314,7 +311,8 @@
    ],
    "synonyms": [
     {
-     "term": "dès que"
+     "term": "dès que",
+     "note": "Built the other way round: dès qu'il est arrivé, il est reparti."
     },
     {
      "term": "aussitôt que"
@@ -349,11 +347,8 @@
    ],
    "synonyms": [
     {
-     "term": "pour autant que + subjonctif",
-     "register": "soutenu"
-    },
-    {
-     "term": "si jamais"
+     "term": "il suffit que + subjonctif",
+     "note": "Il suffit qu'on le contredise pour qu'il se mette en colère."
     },
     {
      "term": "du moment que"
@@ -453,7 +448,8 @@
    ],
    "synonyms": [
     {
-     "term": "toujours est-il que"
+     "term": "toujours est-il que",
+     "register": "soutenu"
     },
     {
      "term": "n'empêche",
@@ -652,7 +648,8 @@
      "term": "procéder"
     },
     {
-     "term": "faire"
+     "term": "faire",
+     "note": "After comment: je ne sais pas comment faire."
     }
    ]
   },
@@ -682,9 +679,6 @@
     },
     {
      "term": "être fâché contre qqn"
-    },
-    {
-     "term": "être en froid avec qqn"
     }
    ],
    "notes": "S'en vouloir = to blame oneself. Imperative: Ne m'en veux pas / ne m'en voulez pas.",
@@ -1148,7 +1142,8 @@
    "synonyms": [
     {
      "term": "au fait",
-     "register": "courant"
+     "register": "courant",
+     "note": "To bring up something new."
     },
     {
      "term": "d'ailleurs"
@@ -1351,8 +1346,7 @@
      "register": "soutenu"
     },
     {
-     "term": "en plus",
-     "register": "familier"
+     "term": "en plus"
     }
    ],
    "notes": "D'ailleurs backs up what was just said with another point. To change the subject, say au fait.",
@@ -1560,8 +1554,7 @@
      "register": "soutenu"
     },
     {
-     "term": "en plus",
-     "register": "familier"
+     "term": "en plus"
     }
    ],
    "uses": [
@@ -1592,8 +1585,7 @@
      "term": "alors"
     },
     {
-     "term": "par conséquent",
-     "register": "soutenu"
+     "term": "par conséquent"
     },
     {
      "term": "fait que",
@@ -1661,7 +1653,8 @@
      "term": "tandis que"
     },
     {
-     "term": "même si"
+     "term": "même si",
+     "note": "For the sense even though."
     }
    ],
    "notes": "Alors que can also say when (il est arrivé alors que je partais), but mostly it sets two facts against each other. Lorsque and quand only say when.",
@@ -1755,15 +1748,10 @@
    ],
    "synonyms": [
     {
-     "term": "en d'autres termes",
-     "register": "soutenu"
+     "term": "en d'autres termes"
     },
     {
      "term": "c'est-à-dire"
-    },
-    {
-     "term": "bref",
-     "register": "familier"
     }
    ],
    "uses": [
@@ -2027,7 +2015,7 @@
     },
     {
      "term": "faire faux bond à qqn",
-     "register": "soutenu"
+     "note": "Wider: to let someone down."
     }
    ],
    "uses": [
@@ -2136,7 +2124,8 @@
    ],
    "synonyms": [
     {
-     "term": "tomber sous le charme de"
+     "term": "tomber amoureux au premier regard",
+     "register": "courant"
     }
    ]
   },
@@ -2221,6 +2210,11 @@
     }
    ],
    "synonyms": [
+    {
+     "term": "se mettre les pieds dans les plats",
+     "register": "familier",
+     "region": "qc"
+    },
     {
      "term": "faire une gaffe",
      "register": "familier"
@@ -2327,6 +2321,14 @@
      "term": "avoir envie de",
      "card": "avoir-envie-de"
     }
+   ],
+   "antonyms": [
+    {
+     "term": "avoir la flemme (de + infinitif)",
+     "register": "familier",
+     "region": "fr",
+     "card": "avoir-la-flemme"
+    }
    ]
   },
   {
@@ -2415,7 +2417,8 @@
    "synonyms": [
     {
      "term": "être débordé",
-     "register": "courant"
+     "register": "courant",
+     "note": "Stronger: to be swamped."
     },
     {
      "term": "avoir beaucoup à faire",
@@ -2444,12 +2447,13 @@
    ],
    "synonyms": [
     {
-     "term": "faire des économies",
+     "term": "réduire ses dépenses",
      "register": "courant"
     },
     {
      "term": "vivre chichement",
-     "register": "soutenu"
+     "register": "soutenu",
+     "note": "To live frugally."
     }
    ],
    "notes": "Cutting back because money is short. Faire des économies is saving, which can be a free choice."
@@ -2664,9 +2668,6 @@
     {
      "term": "noyer le poisson",
      "note": "To deliberately muddy the issue."
-    },
-    {
-     "term": "passer par quatre chemins"
     }
    ],
    "antonyms": [
@@ -2741,9 +2742,8 @@
      "term": "tenir bon"
     },
     {
-     "term": "lâche pas !",
-     "register": "familier",
-     "region": "qc"
+     "term": "ne pas lâcher",
+     "register": "familier"
     }
    ]
   },
@@ -3024,8 +3024,7 @@
      "register": "familier"
     },
     {
-     "term": "vaille que vaille",
-     "register": "soutenu"
+     "term": "vaille que vaille"
     }
    ],
    "uses": [
@@ -3355,10 +3354,6 @@
     {
      "term": "ça ne m'avance à rien",
      "register": "courant"
-    },
-    {
-     "term": "je m'en fiche",
-     "register": "familier"
     }
    ],
    "uses": [
@@ -4120,7 +4115,8 @@
      "term": "raccrocher les crampons",
      "register": "familier",
      "region": "fr",
-     "card": "raccrocher-les-crampons"
+     "card": "raccrocher-les-crampons",
+     "note": "Only from sport."
     }
    ],
    "synonyms": [
@@ -4153,7 +4149,8 @@
      "term": "accrocher ses patins",
      "register": "familier",
      "region": "qc",
-     "card": "accrocher-ses-patins"
+     "card": "accrocher-ses-patins",
+     "note": "From sport or any other job."
     }
    ]
   },
@@ -7321,7 +7318,7 @@
     {
      "term": "blairer",
      "register": "familier",
-     "note": "Only in the negative: je ne peux pas le blairer."
+     "note": "Only of people, in the negative: je ne peux pas le blairer."
     }
    ]
   },
@@ -7350,17 +7347,12 @@
      "region": "fr"
     },
     {
-     "term": "ça me sidère",
-     "register": "soutenu"
+     "term": "ça me sidère"
     },
     {
      "term": "voyons donc !",
      "register": "familier",
      "region": "qc"
-    },
-    {
-     "term": "sans blague ?",
-     "register": "familier"
     }
    ],
    "uses": [
@@ -7465,7 +7457,8 @@
    ],
    "synonyms": [
     {
-     "term": "ça tombe bien"
+     "term": "ça tombe bien",
+     "note": "When it comes at the right time."
     },
     {
      "term": "super",
@@ -7629,11 +7622,6 @@
      "register": "familier",
      "region": "qc",
      "card": "c-est-plate"
-    },
-    {
-     "term": "mince alors",
-     "register": "familier",
-     "region": "fr"
     }
    ],
    "uses": [
@@ -7841,7 +7829,8 @@
     },
     {
      "term": "je m'en fiche",
-     "register": "familier"
+     "register": "familier",
+     "note": "Blunter: I don't care."
     },
     {
      "term": "ça me dérange pas",
@@ -8056,10 +8045,7 @@
      "term": "pas nécessairement"
     },
     {
-     "term": "ça dépend"
-    },
-    {
-     "term": "pas toujours"
+     "term": "pas obligatoirement"
     }
    ],
    "uses": [
@@ -8093,15 +8079,6 @@
     },
     {
      "term": "je vois les choses autrement"
-    },
-    {
-     "term": "pas du tout !",
-     "register": "familier"
-    },
-    {
-     "term": "n'importe quoi !",
-     "register": "familier",
-     "note": "Rude."
     }
    ],
    "uses": [
@@ -8164,10 +8141,6 @@
      "register": "familier"
     },
     {
-     "term": "bon ben…",
-     "register": "familier"
-    },
-    {
      "term": "disons que…"
     },
     {
@@ -8199,9 +8172,6 @@
      "term": "mettons que…",
      "register": "familier",
      "region": "qc"
-    },
-    {
-     "term": "admettons que + subjonctif"
     }
    ],
    "uses": [
@@ -8229,7 +8199,7 @@
     },
     {
      "term": "soit dit en passant",
-     "register": "soutenu"
+     "note": "For an aside, not a new subject."
     }
    ],
    "notes": "Au fait brings up something new: by the way. D'ailleurs adds a point that backs up what was just said: besides.",
@@ -8283,8 +8253,7 @@
    ],
    "synonyms": [
     {
-     "term": "revenons à nos moutons",
-     "register": "familier"
+     "term": "revenons à nos moutons"
     },
     {
      "term": "pour reprendre ce que je disais"
@@ -8580,19 +8549,14 @@
    ],
    "synonyms": [
     {
-     "term": "tu aurais dû + infinitif"
-    },
-    {
-     "term": "t'avais qu'à…",
-     "register": "familier"
-    },
-    {
-     "term": "il fallait + infinitif"
+     "term": "tu aurais dû + infinitif",
+     "note": "You should have: only for a reproach."
     }
    ],
    "uses": [
     "reproach"
-   ]
+   ],
+   "notes": "Often a reproach, as here. It can also be a plain possibility: tu aurais pu gagner, you could have won."
   },
   {
    "id": "je-vous-tiendrai-au-courant",
@@ -8746,21 +8710,14 @@
    ],
    "synonyms": [
     {
-     "term": "faites comme chez vous"
-    },
-    {
-     "term": "fais comme chez toi"
-    },
-    {
-     "term": "tire-toi une bûche",
-     "register": "familier",
-     "region": "qc",
-     "card": "se-tirer-une-buche"
+     "term": "soyez les bienvenus !",
+     "register": "soutenu"
     }
    ],
    "uses": [
     "welcome"
-   ]
+   ],
+   "notes": "« Faites comme chez vous », or « fais comme chez toi » to a friend, comes next: make yourself at home."
   },
   {
    "id": "ca-me-touche",
@@ -9192,11 +9149,6 @@
     {
      "term": "ça va",
      "register": "familier"
-    },
-    {
-     "term": "ça peut aller",
-     "register": "familier",
-     "note": "So-so."
     }
    ],
    "antonyms": [
@@ -9318,8 +9270,7 @@
      "term": "merci bien"
     },
     {
-     "term": "merci infiniment",
-     "register": "soutenu"
+     "term": "merci infiniment"
     },
     {
      "term": "je vous remercie",
@@ -9496,8 +9447,7 @@
      "term": "pardon ?"
     },
     {
-     "term": "comment ?",
-     "register": "familier"
+     "term": "comment ?"
     },
     {
      "term": "tu peux répéter ?",
@@ -9532,15 +9482,12 @@
     {
      "term": "comment on dit… en français ?",
      "register": "familier"
-    },
-    {
-     "term": "qu'est-ce que ça veut dire ?",
-     "note": "What does that mean?"
     }
    ],
    "uses": [
     "help"
-   ]
+   ],
+   "notes": "To ask what a French word means, say qu'est-ce que ça veut dire ?"
   },
   {
    "id": "parlez-vous-anglais",
@@ -9982,13 +9929,6 @@
      "en": "'Achoo!' 'Bless you!'"
     }
    ],
-   "synonyms": [
-    {
-     "term": "santé !",
-     "register": "familier",
-     "note": "Mostly Swiss. In France and Québec, à tes souhaits is the usual answer."
-    }
-   ],
    "uses": [
     "politeness"
    ]
@@ -10363,15 +10303,18 @@
    "level": "A2",
    "term": "trop bien",
    "register": "familier",
-   "notes": "Colloquial use of trop to mean very.",
-   "region": "fr",
+   "notes": "In casual speech, in both regions, trop often just means very.",
    "en": [
     "so good, awesome"
    ],
    "synonyms": [
     {
-     "term": "très bien",
-     "region": "all"
+     "term": "génial",
+     "register": "familier"
+    },
+    {
+     "term": "super",
+     "register": "familier"
     }
    ],
    "examples": [
@@ -10905,13 +10848,22 @@
      "term": "ça caille",
      "register": "familier",
      "region": "fr",
-     "card": "ca-caille"
+     "card": "ca-caille",
+     "note": "For il fait frette."
     }
    ],
    "examples": [
     {
      "fr": "Il fait vraiment frette ce matin !",
      "en": "It's really freezing this morning!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "très froid"
+    },
+    {
+     "term": "glacial"
     }
    ]
   },
@@ -10955,7 +10907,8 @@
    "variants": [
     {
      "term": "embêtant(e)",
-     "card": "lx-embetant-adj"
+     "card": "lx-embetant-adj",
+     "register": "familier"
     }
    ],
    "examples": [
@@ -11148,13 +11101,20 @@
     {
      "term": "se disputer",
      "region": "all",
-     "card": "lx-disputer-verb"
+     "card": "lx-disputer-verb",
+     "note": "For se chicaner."
     }
    ],
    "examples": [
     {
      "fr": "Les enfants arrêtent pas de se chicaner.",
      "en": "The kids won't stop arguing."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "gronder",
+     "note": "To scold."
     }
    ]
   },
@@ -11172,7 +11132,8 @@
    "variants": [
     {
      "term": "papoter",
-     "card": "lx-papoter-verb"
+     "card": "lx-papoter-verb",
+     "register": "familier"
     }
    ],
    "examples": [
@@ -11235,9 +11196,9 @@
    "type": "expression",
    "level": "B1",
    "term": "en arrière",
-   "region": "qc",
    "en": [
-    "in the back, behind"
+    "in the back, behind",
+    "backwards"
    ],
    "variants": [
     {
@@ -11249,8 +11210,13 @@
     {
      "fr": "Le parc est juste en arrière de l'école.",
      "en": "The park is right behind the school."
+    },
+    {
+     "fr": "Il a fait un pas en arrière.",
+     "en": "He took a step backwards."
     }
-   ]
+   ],
+   "notes": "For behind, both regions also say derrière. Derrière can't mean backwards."
   },
   {
    "id": "qc-etre-de-bonne-heure",
@@ -11497,6 +11463,14 @@
      "en": "We found a flat by a real stroke of luck."
     }
    ],
+   "variants": [
+    {
+     "term": "un coup de bol",
+     "register": "familier",
+     "region": "fr",
+     "card": "coup-de-bol"
+    }
+   ],
    "tags": [
     "coup de"
    ]
@@ -11513,9 +11487,17 @@
    "examples": [
     {
      "fr": "Il a eu son examen sur un coup de bol.",
-     "en": "He passed his exam by sheer luck."
+     "en": "He passed his exam by sheer luck.",
+     "region": "fr"
     }
    ],
+   "variants": [
+    {
+     "term": "un coup de chance",
+     "card": "coup-de-chance"
+    }
+   ],
+   "region": "fr",
    "tags": [
     "coup de"
    ]
@@ -12274,6 +12256,12 @@
     {
      "fr": "Tiens, voilà Marc ! Quand on parle du loup…",
      "en": "Look, here's Marc! Speak of the devil…"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en parlant du loup (on en voit la queue)",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -13051,7 +13039,8 @@
    "synonyms": [
     {
      "term": "avoir la frite",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "region": "fr",
@@ -13437,6 +13426,12 @@
      "en": "Her books sell like hot cakes."
     }
    ],
+   "synonyms": [
+    {
+     "term": "se vendre comme des petits pains chauds",
+     "region": "qc"
+    }
+   ],
    "tags": [
     "food idioms"
    ]
@@ -13545,9 +13540,17 @@
    "examples": [
     {
      "fr": "J'ai pris trois desserts, j'ai eu les yeux plus gros que le ventre.",
-     "en": "I took three desserts, my eyes were bigger than my stomach."
+     "en": "I took three desserts, my eyes were bigger than my stomach.",
+     "region": "fr"
     }
    ],
+   "synonyms": [
+    {
+     "term": "avoir les yeux plus grands que la panse",
+     "region": "qc"
+    }
+   ],
+   "region": "fr",
    "tags": [
     "body idioms"
    ]
@@ -13599,9 +13602,17 @@
    "examples": [
     {
      "fr": "Ma grand-mère a la main verte.",
-     "en": "My grandmother has green fingers."
+     "en": "My grandmother has green fingers.",
+     "region": "fr"
     }
    ],
+   "synonyms": [
+    {
+     "term": "avoir le pouce vert",
+     "region": "qc"
+    }
+   ],
+   "region": "fr",
    "tags": [
     "body idioms"
    ]
@@ -14948,7 +14959,8 @@
      "term": "en plus"
     },
     {
-     "term": "en outre"
+     "term": "en outre",
+     "register": "soutenu"
     },
     {
      "term": "par ailleurs"
@@ -14980,7 +14992,8 @@
      "term": "de plus"
     },
     {
-     "term": "en outre"
+     "term": "en outre",
+     "register": "soutenu"
     }
    ],
    "notes": "Everyday speech. En plus de + noun means « in addition to »: en plus de son travail.",
@@ -15036,7 +15049,8 @@
    ],
    "synonyms": [
     {
-     "term": "à l'inverse"
+     "term": "à l'inverse",
+     "note": "Compares two cases. It can't contradict what was just said."
     },
     {
      "term": "bien au contraire"
@@ -15352,9 +15366,9 @@
    "level": "B2",
    "term": "si bien que",
    "en": [
-    "so much so that",
     "with the result that",
-    "so"
+    "so",
+    "so much so that"
    ],
    "pos": "conjonction",
    "examples": [
@@ -15700,7 +15714,8 @@
      "term": "premièrement"
     },
     {
-     "term": "en premier lieu"
+     "term": "en premier lieu",
+     "register": "soutenu"
     }
    ],
    "uses": [
@@ -15825,7 +15840,8 @@
      "term": "bref"
     },
     {
-     "term": "en gros"
+     "term": "en gros",
+     "register": "familier"
     }
    ],
    "uses": [
@@ -17109,14 +17125,7 @@
      "en": "I have as many books as you."
     }
    ],
-   "synonyms": [
-    {
-     "term": "plus de… que"
-    },
-    {
-     "term": "moins de… que"
-    }
-   ]
+   "notes": "For more or fewer, say plus de… que or moins de… que: j'ai plus de livres que toi, j'ai moins de livres que toi."
   },
   {
    "id": "le-plus-le-moins",
@@ -19496,7 +19505,7 @@
      "term": "lorsque"
     },
     {
-     "term": "pendant que"
+     "term": "alors que"
     }
    ],
    "uses": [
@@ -20109,7 +20118,7 @@
    "examples": [
     {
      "fr": "À la longue, ce bruit devient insupportable.",
-     "en": "In the long run, that noise becomes unbearable."
+     "en": "After a while, that noise becomes unbearable."
     },
     {
      "fr": "On s'habitue à tout, à la longue.",
@@ -20216,7 +20225,7 @@
    "term": "vaille que vaille",
    "en": [
     "somehow or other",
-    "for better or worse"
+    "after a fashion"
    ],
    "pos": "locution",
    "examples": [
@@ -20372,7 +20381,8 @@
      "term": "il n'empêche que"
     },
     {
-     "term": "toujours est-il que"
+     "term": "toujours est-il que",
+     "register": "soutenu"
     }
    ],
    "uses": [
@@ -20570,7 +20580,8 @@
    "synonyms": [
     {
      "term": "un coup de pompe",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr"
     },
     {
      "term": "un coup de fatigue"
@@ -20931,12 +20942,16 @@
    "en": [
     "it's a godsend"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Pour les humoristes, ce scandale, c'est pain bénit.",
-     "en": "For comedians, this scandal is a godsend."
+     "en": "For comedians, this scandal is a godsend.",
+     "region": "fr"
     }
    ],
+   "notes": "In Québec, c'est (du) pain bénit means it serves someone right.",
+   "region": "fr",
    "tags": [
     "food idioms"
    ]
@@ -21320,12 +21335,12 @@
    "term": "se mettre dans la peau (de qqn)",
    "en": [
     "to put oneself in (someone's) shoes",
-    "to get into (a character's) skin"
+    "to get into character (as)"
    ],
    "examples": [
     {
      "fr": "Pour jouer ce rôle, il s'est mis dans la peau d'un vieux marin.",
-     "en": "To play this part, he got into the skin of an old sailor."
+     "en": "To play this part, he got into character as an old sailor."
     }
    ],
    "tags": [
@@ -21913,7 +21928,7 @@
      "card": "lx-pleuvoir-verb"
     }
    ],
-   "notes": "In France, mouiller only means to make wet.",
+   "notes": "In France, mouiller usually means to make wet. Saying it of rain is regional there, though everyone knows the rhyme « Il pleut, il mouille ».",
    "region": "qc",
    "tags": [
     "weather and colour idioms"
@@ -22272,9 +22287,24 @@
    "examples": [
     {
      "fr": "Son dernier film a fait un bide.",
-     "en": "His last film was a flop."
+     "en": "His last film was a flop.",
+     "region": "fr"
     }
    ],
+   "synonyms": [
+    {
+     "term": "faire un flop",
+     "register": "familier"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "faire un tabac",
+     "register": "familier",
+     "card": "tp-faire-un-tabac"
+    }
+   ],
+   "region": "fr",
    "tags": [
     "everyday idioms"
    ]
@@ -22399,7 +22429,7 @@
    ],
    "synonyms": [
     {
-     "term": "être sur son trente-et-un"
+     "term": "sur son trente-et-un"
     }
    ],
    "tags": [
@@ -23032,7 +23062,8 @@
    "synonyms": [
     {
      "term": "en avoir plein son casque",
-     "register": "familier"
+     "register": "familier",
+     "region": "qc"
     },
     {
      "term": "en avoir assez",
@@ -23073,7 +23104,8 @@
    "synonyms": [
     {
      "term": "pogner les nerfs",
-     "register": "familier"
+     "register": "familier",
+     "region": "qc"
     },
     {
      "term": "s'emporter",
@@ -23144,7 +23176,8 @@
    "synonyms": [
     {
      "term": "couper les coins ronds",
-     "register": "familier"
+     "register": "familier",
+     "region": "qc"
     },
     {
      "term": "faire les choses à moitié",
@@ -23242,7 +23275,7 @@
    ],
    "synonyms": [
     {
-     "term": "avoir de l'audace",
+     "term": "être effronté",
      "register": "courant"
     }
    ],
@@ -24320,7 +24353,7 @@
    "level": "C2",
    "term": "faire amende honorable",
    "en": [
-    "to make amends",
+    "to admit one's fault",
     "to apologise publicly"
    ],
    "register": "soutenu",
@@ -24332,6 +24365,9 @@
    ],
    "tags": [
     "formal phrases"
+   ],
+   "accept": [
+    "to make amends"
    ]
   },
   {
@@ -24694,11 +24730,13 @@
     {
      "term": "râler",
      "register": "familier",
-     "card": "lx-raler-verb"
+     "card": "lx-raler-verb",
+     "note": "To complain, the Québec sense."
     },
     {
      "term": "pleurer",
-     "register": "courant"
+     "register": "courant",
+     "note": "To cry."
     }
    ]
   },
@@ -25120,7 +25158,8 @@
     {
      "term": "rillettes",
      "gender": "fpl",
-     "card": "rillettes"
+     "card": "rillettes",
+     "note": "The nearest French equivalent: meat cooked in its own fat and shredded."
     }
    ],
    "examples": [
@@ -25152,7 +25191,8 @@
      "term": "cretons",
      "gender": "mpl",
      "region": "qc",
-     "card": "qc-cretons"
+     "card": "qc-cretons",
+     "note": "The Québec spread is minced pork cooked with onion and spices."
     }
    ]
   },

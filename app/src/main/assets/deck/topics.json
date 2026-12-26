@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 32,
+ "version": 33,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -54,7 +54,7 @@
    "examples": [
     {
      "fr": "Ses parents sont divorcés depuis longtemps.",
-     "en": "Their parents have been divorced for a long time."
+     "en": "Her parents have been divorced for a long time."
     }
    ],
    "feminine": [
@@ -608,9 +608,6 @@
    "synonyms": [
     {
      "term": "date limite"
-    },
-    {
-     "term": "délai"
     }
    ]
   },
@@ -710,7 +707,7 @@
    "synonyms": [
     {
      "term": "avoir du pain sur la planche",
-     "register": "familier"
+     "note": "To have a lot of work ahead."
     },
     {
      "term": "être dans le jus",
@@ -1151,7 +1148,8 @@
     },
     {
      "term": "filer un mauvais coton",
-     "register": "familier"
+     "register": "familier",
+     "note": "Stronger: to be in a bad way."
     },
     {
      "term": "ne pas filer",
@@ -1597,7 +1595,8 @@
     },
     {
      "term": "louper son train",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr"
     }
    ]
   },
@@ -1906,14 +1905,7 @@
    "register": "familier",
    "synonyms": [
     {
-     "term": "avoir faim"
-    },
-    {
-     "term": "avoir la dalle",
-     "register": "familier",
-     "region": "fr",
-     "note": "Very hungry.",
-     "card": "fr-avoir-la-dalle"
+     "term": "avoir une petite faim"
     }
    ]
   },
@@ -2506,8 +2498,7 @@
    ],
    "synonyms": [
     {
-     "term": "tirer le diable par la queue",
-     "register": "familier"
+     "term": "tirer le diable par la queue"
     }
    ]
   },
@@ -2552,6 +2543,7 @@
      "term": "hypothèque",
      "gender": "f",
      "region": "qc",
+     "note": "In France, une hypothèque is the charge on the property that secures the loan.",
      "card": "lx-hypotheque-noun"
     }
    ]
@@ -2572,8 +2564,7 @@
    ],
    "synonyms": [
     {
-     "term": "être dans le rouge",
-     "register": "familier"
+     "term": "être dans le rouge"
     }
    ]
   },
@@ -2641,8 +2632,7 @@
    ],
    "synonyms": [
     {
-     "term": "pièce justificative",
-     "register": "soutenu"
+     "term": "pièce justificative"
     }
    ]
   },
@@ -2752,7 +2742,11 @@
    "register": "familier",
    "synonyms": [
     {
-     "term": "démarches administratives",
+     "term": "papiers",
+     "register": "courant"
+    },
+    {
+     "term": "formulaires",
      "register": "courant"
     }
    ]
@@ -3156,7 +3150,7 @@
    "pos": "nom",
    "synonyms": [
     {
-     "term": "dérèglement climatique"
+     "term": "réchauffement planétaire"
     }
    ]
   },
@@ -3607,7 +3601,7 @@
      "card": "tp-assemblee-nationale"
     }
    ],
-   "notes": "The elected house of Canada's federal Parliament in Ottawa. Its members are also called députés."
+   "notes": "The elected house of Canada's federal Parliament in Ottawa. Its members are also called députés. In Québec, l'Assemblée nationale is the province's own parliament."
   },
   {
    "id": "tp-circonscription",
@@ -3720,7 +3714,7 @@
    ],
    "antonyms": [
     {
-     "term": "rejeter un texte"
+     "term": "rejeter une loi"
     }
    ]
   },
@@ -4135,7 +4129,7 @@
    "level": "A2",
    "term": "petit ami",
    "en": [
-    "boyfriend"
+    "boyfriend, girlfriend"
    ],
    "gender": "mf",
    "pos": "nom",
@@ -4235,16 +4229,7 @@
      "en": "I'm taking my driving test tomorrow."
     }
    ],
-   "notes": "False friend: passer un examen means taking it. To pass is « réussir un examen » or « être reçu ».",
-   "antonyms": [
-    {
-     "term": "rater un examen",
-     "register": "familier"
-    },
-    {
-     "term": "échouer à un examen"
-    }
-   ]
+   "notes": "False friend: passer un examen means taking it. To pass is « réussir un examen » or « être reçu », and to fail is « rater un examen » or « échouer à un examen »."
   },
   {
    "id": "tp-secher-un-cours",
@@ -4560,7 +4545,7 @@
    "level": "B2",
    "term": "vénère",
    "en": [
-    "really annoyed, fed up"
+    "really annoyed, really angry"
    ],
    "pos": "adjectif",
    "examples": [
@@ -4578,10 +4563,15 @@
     },
     {
      "term": "furax",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-furax-adj"
     }
    ],
-   "notes": "Verlan of « énervé ». Slangier than « énervé »; keep it for friends."
+   "notes": "Verlan of « énervé ». Slangier than « énervé »; keep it for friends.",
+   "accept": [
+    "fed up"
+   ]
   },
   {
    "id": "tp-style",
@@ -4634,6 +4624,7 @@
     {
      "term": "glander",
      "register": "familier",
+     "region": "fr",
      "note": "Closer to 'to laze about'.",
      "card": "lx-glander-verb"
     }
@@ -4710,7 +4701,8 @@
     },
     {
      "term": "avoir les boules",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "notes": "From Arabic for 'poison'. It started in suburban youth speech and is now heard from most people under forty in France, but it still sounds like slang."
@@ -4908,10 +4900,6 @@
     {
      "term": "ça passe",
      "register": "familier"
-    },
-    {
-     "term": "pas de souci",
-     "register": "familier"
     }
    ]
   },
@@ -5015,6 +5003,13 @@
    "pos": "adverbe",
    "register": "familier",
    "region": "qc",
+   "synonyms": [
+    {
+     "term": "plein",
+     "register": "familier",
+     "note": "For loads of: plein de monde."
+    }
+   ],
    "variants": [
     {
      "term": "très",
@@ -5493,8 +5488,8 @@
    "pos": "abréviation",
    "examples": [
     {
-     "fr": "Merci pour le café, t'es un bg",
-     "en": "Thanks for the coffee, you're a legend",
+     "fr": "Merci pour le café, t'es un bg.",
+     "en": "Thanks for the coffee, you're a legend.",
      "region": "fr"
     }
    ],
@@ -5607,7 +5602,8 @@
    "register": "familier",
    "synonyms": [
     {
-     "term": "à tout à l'heure"
+     "term": "à plus tard",
+     "card": "a-plus-tard"
     }
    ],
    "notes": "Often written « A+ » or « @+ » in messages."
@@ -6059,7 +6055,7 @@
    ],
    "synonyms": [
     {
-     "term": "hausse des prix",
+     "term": "envolée des prix",
      "gender": "f"
     }
    ]
@@ -6452,8 +6448,7 @@
    "level": "B2",
    "term": "désinformation",
    "en": [
-    "disinformation",
-    "misinformation"
+    "disinformation"
    ],
    "gender": "f",
    "pos": "nom",
@@ -6463,24 +6458,7 @@
      "en": "The platform removed thousands of disinformation accounts."
     }
    ],
-   "synonyms": [
-    {
-     "term": "infox",
-     "gender": "f",
-     "region": "fr",
-     "note": "The official French term for 'fake news'."
-    },
-    {
-     "term": "fausses nouvelles",
-     "gender": "fpl",
-     "region": "qc"
-    },
-    {
-     "term": "fake news",
-     "gender": "fpl",
-     "register": "familier"
-    }
-   ]
+   "notes": "Spread on purpose. What is spread by mistake is « la mésinformation ». The false stories themselves are « des infox » (the official term in France), « de fausses nouvelles » (Québec) or, in casual speech, « des fake news »."
   },
   {
    "id": "tp-donnees-personnelles",
@@ -6535,9 +6513,6 @@
    "synonyms": [
     {
      "term": "encadrer"
-    },
-    {
-     "term": "réguler"
     }
    ],
    "notes": "« La réglementation » is the set of rules; « la régulation » is keeping a market or system in balance."
@@ -6799,8 +6774,7 @@
    "variants": [
     {
      "term": "BD",
-     "gender": "f",
-     "register": "familier"
+     "gender": "f"
     }
    ],
    "notes": "Called « le neuvième art » in France and Belgium, where it is taken very seriously."

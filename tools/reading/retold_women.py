@@ -119,7 +119,7 @@ WOMEN_RETOLD = [
         year=1858,
         form="story",
         paragraphs=[
-            ("La maman de Sophie avait des petits poissons dans un bol d'eau. Elle les aimait beaucoup, et elle leur donnait du pain chaque matin.",
+            ("La maman de Sophie avait de petits poissons dans un bol d'eau. Elle les aimait beaucoup, et elle leur donnait du pain chaque matin.",
              "Sophie's mother had some little fish in a bowl of water. She loved them very much, and she gave them bread every morning."),
             ("Un jour, Sophie a joué à faire la cuisine avec un petit couteau. Elle a eu une idée : « Je vais préparer un plat de poissons ! » Elle a pris les poissons, elle a mis du sel dessus et elle en a coupé quelques-uns. Bientôt, tous les poissons étaient morts.",
              "One day Sophie played at cooking with a little knife. She had an idea: \"I'll make a fish dish!\" She took the fish, put salt on them and cut some of them up. Soon all the fish were dead."),
@@ -228,7 +228,7 @@ WOMEN_RETOLD = [
              "A king stepped on a cat's tail. But the cat was a wizard. He was furious, and he said: \"Your son will be unhappy until the day he sees that his nose is too long.\""),
             ("Le prince Désir est né, et son nez était énorme. Mais tout le monde au palais lui disait : « Vous avez un nez magnifique ! Tous les héros avaient un grand nez. » Alors le prince était très content de son nez.",
              "Prince Désir was born, and his nose was enormous. But everyone at the palace told him: \"You have a magnificent nose! All heroes had big noses.\" So the prince was very pleased with his nose."),
-            ("À vingt ans, il a vu le portrait de la princesse Mignone et il l'a aimée. Mais quand il a voulu lui baiser la main, l'enchanteur est arrivé et il a enlevé la princesse.",
+            ("À vingt ans, il a vu le portrait de la princesse Mignone et il est tombé amoureux d'elle. Mais quand il a voulu lui baiser la main, l'enchanteur est arrivé et il a enlevé la princesse.",
              "At twenty he saw a portrait of Princess Mignone and fell in love with her. But when he went to kiss her hand, the wizard arrived and carried the princess off."),
             ("Il a cherché la princesse partout. En route, il a rencontré une vieille fée. Elle parlait sans arrêt de son nez : « Que votre nez est long ! » Le prince pensait : « Elle est folle ! » et il est parti.",
              "He looked for the princess everywhere. On the way he met an old fairy. She kept talking about his nose: \"How long your nose is!\" The prince thought: \"She's mad!\" and he left."),

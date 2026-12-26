@@ -40,7 +40,8 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
      * Other French words whose first English meaning matches one of this entry's meanings, so a
      * typed « débuter » for "to begin" counts as another way to say it rather than a mistake. The
      * word has to be of the same kind: « boire », to drink, is not another way to say « boisson »,
-     * a drink. The learner's own cards say too little about their kind, so they match any.
+     * a drink. The learner's own cards say too little about their kind, so they match any. A word the
+     * card lists as its opposite is never one, even when the two share an English word.
      */
     suspend fun sameMeaning(entry: Entry): List<String> {
         val index = meanings.get(context = Dispatchers.IO) {
@@ -49,9 +50,10 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
             }
         }
         val kind = if (entry.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(entry)
+        val opposites = entry.antonyms.map { it.term }
         return meaningKeys(entry)
             .flatMap { index[it].orEmpty() }.filter { kind == null || it.kind == null || it.kind == kind }
-            .map { it.term }.plus(content.wordDifferences().eitherFor(entry.id)).distinct().filter { it != entry.term }
+            .map { it.term }.plus(content.wordDifferences().eitherFor(entry.id)).distinct().filter { it != entry.term && it !in opposites }
     }
 
     /** A label with a comma, "(Québec, informal) window", leaves "(Québec", which would match every card with that label. */

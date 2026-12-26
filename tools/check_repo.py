@@ -214,6 +214,8 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
     frequency = [e for e in all_entries.values() if e["id"].startswith("lx-")]
     for entry, field, value in apply_frequency_fixes.differences(frequency):
         errors.append(("Frequency fixes", f"{entry['id']} {field} is {entry.get(field)!r}, tools want {value!r} (run build_decks.py)"))
+    for message in apply_frequency_fixes.problems(frequency):
+        errors.append(("Own alternatives", f"tools/own_alternatives.tsv: {message}"))
 
     import copy
     # Every example shows the card's own word: fit_examples.py has nothing to change in frequency.json, and

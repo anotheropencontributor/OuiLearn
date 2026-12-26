@@ -9,8 +9,8 @@
 # the GPL allows.
 
 """Sets the answers in tools/accepted_answers.tsv on their cards as "accept": English answers a typed
-card takes besides the meanings it shows. build_decks.py runs it once the meanings are final.
---check only reports.
+card takes besides the meanings it shows. build_decks.py runs it once the meanings are final. The
+sentence cards get theirs from build_sentences.py, which writes that deck anew. --check only reports.
 """
 import json
 import sys
@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 LIST = Path(__file__).resolve().parent / "accepted_answers.tsv"
 DECKS = ("core", "frequency", "topics")
+# How the ids of the sentence cards start.
+SENTENCES = ("ls-", "mk-")
 
 
 def read_list() -> dict[str, list[str]]:
@@ -69,7 +71,7 @@ def problems(entries: dict[str, dict], listed: dict[str, list[str]]) -> list[str
 
 def main() -> None:
     check = "--check" in sys.argv[1:]
-    listed = read_list()
+    listed = {entry_id: answers for entry_id, answers in read_list().items() if not entry_id.startswith(SENTENCES)}
     entries, stale = {}, []
     for name in DECKS:
         path = DECK_DIR / f"{name}.json"

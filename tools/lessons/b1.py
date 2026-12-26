@@ -6,8 +6,8 @@ LESSONS = [
         "Combine the imparfait and the passé composé in a story.",
         "Combiner l'imparfait et le passé composé dans un récit.",
         "In a story, the imparfait sets the scene (what was going on) and the passé composé moves the action forward (what happened). "
-        "« Je dormais quand le téléphone a sonné »: I was sleeping (background) when the phone rang (event). « Pendant que » goes with the "
-        "imparfait, « tout à coup » and « soudain » with the passé composé.",
+        "« Je dormais quand le téléphone a sonné »: I was sleeping (background) when the phone rang (event). « Pendant que » usually goes with "
+        "the imparfait, « tout à coup » and « soudain » with the passé composé.",
         "soudain arriver voir rencontrer moment histoire sonner pleuvoir cuisiner éteindre",
         [
             ("Je dormais quand le téléphone a sonné.", "I was asleep when the phone rang."),
@@ -29,8 +29,8 @@ LESSONS = [
             gap("Il faisait nuit quand nous ___.", "It was dark when we arrived.", ["sommes arrivés", "arrivions", "arrivons"], "sommes arrivés",
                 "The event that happens takes the passé composé."),
             gap("___ que je lisais, le chat dormait.", "While I was reading, the cat was sleeping.", ["Pendant", "Quand soudain", "Tout à coup"], "Pendant",
-                "« Pendant que » introduces something ongoing, with the imparfait."),
-            gap("Soudain, quelqu'un ___ à la porte.", "Suddenly someone knocked at the door.", ["a frappé", "frappait", "frappe"], "a frappé",
+                "« Pendant que » introduces something ongoing, here in the imparfait."),
+            gap("Soudain, quelqu'un ___ à la porte.", "Suddenly someone knocked at the door.", ["a frappé", "frappait", "frappera"], "a frappé",
                 "« Soudain » introduces an event: passé composé."),
             reply("Qu'est-ce qui s'est passé ?", "What happened?",
                   ["Je marchais et je suis tombé.", "Je marche et je tombe.", "Je marchais et je tombais."], "Je marchais et je suis tombé.",
@@ -75,13 +75,13 @@ LESSONS = [
             ("Je pense que tu as raison.", "I think you're right."),
             ("Je ne pense pas que ce soit possible.", "I don't think it's possible."),
             ("Qu'est-ce que tu en penses ?", "What do you think about it?"),
-            ("Pour moi, ce n'est pas important.", "For me, it's not important."),
+            ("Pour moi, ce n'est pas important.", "To me, it's not important."),
         ],
         [
             ("Lucie", "Qu'est-ce que tu penses du nouveau maire ?", "What do you think of the new mayor?"),
             ("Ahmed", "Je trouve qu'il a de bonnes idées.", "I think he has some good ideas."),
             ("Lucie", "Tu crois qu'il va tenir ses promesses ?", "Do you think he'll keep his promises?"),
-            ("Ahmed", "Ça, je ne sais pas. On verra.", "That, I don't know. We'll see."),
+            ("Ahmed", "Ça, je ne sais pas. On verra.", "That I don't know. We'll see."),
         ],
         [
             gap("À mon ___, il a tort.", "In my opinion, he's wrong.", ["avis", "opinion", "pensée"], "avis",
@@ -143,8 +143,8 @@ LESSONS = [
                 "The phrase is « être d'accord »."),
             gap("Tu ___ raison, je me suis trompé.", "You're right, I was wrong.", ["as", "es", "fais"], "as",
                 "Being right is « avoir raison »."),
-            gap("Il a ___ : ce n'est pas la bonne route.", "He's wrong: it's not the right road.", ["tort", "faux", "mal"], "tort",
-                "Being wrong (a person) is « avoir tort »."),
+            gap("Il a ___ : ce n'est pas la bonne route.", "He's wrong: it's not the right road.", ["tort", "erreur", "mal"], "tort",
+                "Being wrong (a person) is « avoir tort ». « Erreur » goes with faire: il fait erreur."),
             reply("Les enfants passent trop de temps devant les écrans.", "Children spend too much time on screens.",
                   ["C'est vrai, mais ça dépend des familles.", "Oui, j'ai d'accord.", "Non, je suis tort."], "C'est vrai, mais ça dépend des familles.",
                   "True, but it depends on the family.", "The other two misuse « avoir » and « être »."),
@@ -372,7 +372,7 @@ LESSONS = [
                 "« Être à l'aise avec » means to be comfortable with."),
             reply("Quels sont vos points faibles ?", "What are your weaknesses?",
                   ["Je suis parfois trop perfectionniste.", "Je suis très fort.", "Je n'en ai aucune idée."], "Je suis parfois trop perfectionniste.",
-                  "I'm sometimes too much of a perfectionist.", "A classic, honest-sounding answer."),
+                  "I'm sometimes too much of a perfectionist.", "You're asked for a weakness, so you name one. « Je suis très fort » is a strength, and « je n'en ai aucune idée » (I have no idea) dodges the question."),
             build("J'aime travailler en équipe.", "I like working in a team.", extra=["dans"]),
             build("Pourquoi voulez-vous ce poste ?", "Why do you want this job?", extra=["la"]),
             translate("What are your strengths?", "Quels sont vos points forts ?", accept=["Quelles sont vos forces ?", "Quels sont vos atouts ?",
@@ -520,7 +520,7 @@ LESSONS = [
         "Talk about imaginary situations with si + imparfait.",
         "Parler de situations imaginaires avec si + imparfait.",
         "For something unlikely or imaginary, French uses « si » + imparfait, then the conditional: « si j'avais de l'argent, je voyagerais ». "
-        "Never put the conditional right after « si ». The order can be swapped: « je voyagerais si j'avais de l'argent ».",
+        "Never put the conditional right after this « si ». The order can be swapped: « je voyagerais si j'avais de l'argent ».",
         "si riche argent monde pouvoir",
         [
             ("Si j'étais riche, j'achèterais une maison au bord de la mer.", "If I were rich, I'd buy a house by the sea."),
@@ -533,12 +533,12 @@ LESSONS = [
         [
             ("Alice", "Si tu pouvais vivre n'importe où, tu choisirais quoi ?", "If you could live anywhere, what would you choose?"),
             ("Omar", "Je vivrais à Lisbonne. Et toi ?", "I'd live in Lisbon. And you?"),
-            ("Alice", "Moi, si je parlais japonais, j'irais à Kyoto.", "Me, if I spoke Japanese, I'd go to Kyoto."),
+            ("Alice", "Moi, si je parlais japonais, j'irais à Kyoto.", "If I spoke Japanese, I'd go to Kyoto."),
             ("Omar", "Alors commence les cours !", "Then start taking lessons!"),
         ],
         [
             gap("Si j'___ le temps, je viendrais.", "If I had time, I'd come.", ["avais", "aurais", "ai"], "avais",
-                "After « si », use the imparfait, never the conditional."),
+                "In an imaginary situation, « si » takes the imparfait, never the conditional."),
             gap("Si tu étais là, tout ___ plus facile.", "If you were here, everything would be easier.", ["serait", "sera", "était"], "serait",
                 "The other half of the sentence takes the conditional."),
             gap("Qu'est-ce que tu ___ à ma place ?", "What would you do in my place?", ["ferais", "faisais", "feras"], "ferais",
@@ -640,7 +640,7 @@ LESSONS = [
         "b1-quebec", "Chat with Quebecers", "Jaser avec des Québécois",
         "Understand and use common Québec everyday expressions.",
         "Comprendre et employer des expressions courantes du Québec.",
-        "Québec French shares its grammar with France but has its own everyday words and a more relaxed use of « tu ». « Jaser » is to chat, "
+        "Québec French shares most of its grammar with France but has its own everyday words and a more relaxed use of « tu ». « Jaser » is to chat, "
         "« magasiner » to go shopping, « une blonde » a girlfriend and « un chum » a boyfriend or a mate. « C'est plate » means it's boring or "
         "a drag, and « pantoute » means not at all. Questions often add « -tu »: « Tu viens-tu ? »",
         "jaser magasiner chum blonde char souper:verbe #c-est-plate fâcher",
@@ -664,7 +664,7 @@ LESSONS = [
             gap("Je vais ___ au centre d'achats.", "I'm going shopping at the shopping centre.", ["magasiner", "shopper", "magasin"], "magasiner",
                 "« Magasiner » is the Québec verb for going shopping."),
             gap("On se voit en fin de ___ ?", "Shall we meet up at the weekend?", ["semaine", "week-end", "journée"], "semaine",
-                "Québec says « fin de semaine » for weekend."),
+                "Québec says « fin de semaine » for weekend. « En fin de journée » would be late in the day."),
             reply("T'as-tu aimé le show ?", "Did you like the show?",
                   ["Oui, c'était vraiment bon !", "Oui, pantoute.", "Oui, c'était plate en masse."], "Oui, c'était vraiment bon !",
                   "Yes, it was really good!", "« Pantoute » means not at all, and « plate » means boring, so they contradict the yes."),
@@ -787,10 +787,10 @@ LESSONS = [
                 "« Un coup de fil » is a phone call, from the old telephone wire."),
             gap("Tu peux jeter un coup d'___ à mon CV ?", "Can you have a quick look at my CV?", ["œil", "main", "tête"], "œil",
                 "« Jeter un coup d'œil » is to take a quick look."),
-            gap("Cette expo vaut vraiment le ___.", "This exhibition is really worth it.", ["coup", "prix", "temps"], "coup",
+            gap("Cette expo vaut vraiment le ___.", "This exhibition is really worth it.", ["coup", "pouce", "temps"], "coup",
                 "« Valoir le coup » means to be worth it."),
-            gap("J'ai pris un coup de ___ à la plage.", "I got sunburnt at the beach.", ["soleil", "chaud", "feu"], "soleil",
-                "« Un coup de soleil » is a sunburn; « un coup de feu » is a gunshot."),
+            gap("J'ai pris un coup de ___ à la plage.", "I got sunburnt at the beach.", ["soleil", "main", "feu"], "soleil",
+                "« Un coup de soleil » is a sunburn; « un coup de feu » is a gunshot and « un coup de main » is help."),
             reply("Tu tiens le coup avec tous ces examens ?", "Are you coping with all these exams?",
                   ["Oui, ça va, je tiens le coup.", "Oui, je donne le coup.", "Oui, j'ai un coup de soleil."], "Oui, ça va, je tiens le coup.",
                   "Yes, I'm all right, I'm coping.", "« Tenir le coup » is to hold out."),
@@ -977,8 +977,8 @@ LESSONS = [
             gap("Le film se ___ à Montréal.", "The film is set in Montréal.", ["passe", "fait", "trouve"], "passe",
                 "« Se passer à » gives the setting. « Se faire » would say where it was made, and « se trouver » is where a thing is.",
                 accept=["déroule"]),
-            gap("C'est un peu long, mais ça vaut le ___.", "It's a bit long, but it's worth it.", ["coup", "prix", "temps"], "coup",
-                "« Ça vaut le coup » (or « ça vaut la peine ») is the everyday way to say it's worth it. « Le prix » and « le temps » don't make the phrase."),
+            gap("C'est un peu long, mais ça vaut le ___.", "It's a bit long, but it's worth it.", ["coup", "coût", "temps"], "coup",
+                "« Ça vaut le coup » (or « ça vaut la peine ») is the everyday way to say it's worth it. « Le coût » is the cost: it sounds the same, but it isn't the phrase. « Le temps » doesn't make it either."),
             reply("Tu me conseilles ce roman ?", "Would you recommend this novel?",
                   ["Oui, je l'ai lu en deux jours !", "Il s'agit de mon frère.", "Oui, ça se passe."], "Oui, je l'ai lu en deux jours !",
                   "Yes, I read it in two days!",
@@ -1060,7 +1060,7 @@ LESSONS = [
         ],
         more=[
             section("Rough numbers", "Les nombres approximatifs",
-                    "Add -aine to a number to make it rough: « une dizaine » (about ten), « une vingtaine », « une trentaine », « une centaine ». "
+                    "Add -aine to a round number to make it rough: « une dizaine » (about ten), « une vingtaine », « une trentaine », « une centaine ». "
                     "These are feminine nouns and take « de ». For about a thousand, say « un millier ». « Une douzaine » can be exact, as in "
                     "« une douzaine d'œufs », and « une quinzaine de jours » is two weeks. With age, « la quarantaine » means your forties.",
                     [

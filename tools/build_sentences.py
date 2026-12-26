@@ -20,7 +20,8 @@ lesson id, or "mistake:" and the mistake id.
 A key phrase that is also the answer of one of its lesson's translate exercises takes that
 exercise's accepted answers as synonyms, so a typed card counts them too, and so do the forms in
 tools/sentence_address.tsv (the other "you"), tools/sentence_gender.tsv (said by or to a woman), and
-tools/sentence_numbers.tsv (figures and times said another way).
+tools/sentence_numbers.tsv (figures and times said another way). A row of tools/accepted_answers.tsv
+gives a card another English translation it takes without showing it.
 A mistake's card has the wrong version in its note, after the example's own note, if it has one,
 or else the mistake's summary.
 
@@ -35,6 +36,8 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
+
+import apply_accepted_answers
 
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
@@ -141,6 +144,11 @@ def entries():
     unknown = set(forms) - {e["id"] for e in out}
     if unknown:
         sys.exit(f"tools/sentence_address.tsv, sentence_gender.tsv, or sentence_numbers.tsv names cards that don't exist: {', '.join(sorted(unknown))}")
+    answers = {eid: listed for eid, listed in apply_accepted_answers.read_list().items() if eid.startswith(apply_accepted_answers.SENTENCES)}
+    for entry in out:
+        apply_accepted_answers.apply(entry, answers.get(entry["id"], []))
+    if found := apply_accepted_answers.problems({e["id"]: e for e in out}, answers):
+        sys.exit("\n".join(found))
     return out
 
 

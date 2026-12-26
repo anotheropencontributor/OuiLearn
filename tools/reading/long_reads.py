@@ -278,7 +278,7 @@ LONG_READS = [
         glossary=[("or et pierreries", "gold and precious stones"), ("parure", "set of jewels; finery"), ("dot", "dowry"), ("espérances", "here: expected inheritance"),
                   ("commis", "clerk"), ("paré(e)", "dressed up, adorned"), ("déclassé(e)", "someone who has lost their social rank"),
                   ("point", "not (literary, = pas)"), ("caste", "caste, social class"), ("finesse", "delicacy, refinement"),
-                  ("native", "innate, natural (f. of natif)"), ("souplesse", "suppleness, grace"), ("éperdus", "wild, desperate (éperdu)"),
+                  ("native", "innate, natural (f. of natif)"), ("souplesse", "suppleness (souplesse d'esprit: quickness of mind)"), ("éperdus", "wild, desperate (éperdu)"),
                   ("capitonnées", "padded, upholstered (capitonné)"), ("torchères", "tall lamp stands"), ("calorifère", "stove, heater (old)"),
                   ("féerie", "fairyland, enchantment"), ("gélinotte", "hazel grouse, a game bird"), ("toilette", "here: gown, evening dress"),
                   ("nippée", "dressed (informal, nipper)"), ("effarée", "alarmed, horrified (effaré)"), ("pierreries", "precious stones"),

@@ -128,6 +128,8 @@ class DeckRepositoryTest {
             Entry(id = "s-eprendre", type = EntryType.Word, level = Level.C1, term = "s'éprendre", en = listOf("to fall in love"), pos = "verbe pronominal"),
             Entry(id = "chassis", type = EntryType.Word, level = Level.C1, term = "châssis", en = listOf("chassis, frame", "(Québec, informal) window"), pos = "nom", gender = Gender.Masculine),
             Entry(id = "piastre", type = EntryType.Word, level = Level.B2, term = "piastre", en = listOf("(Québec, informal) dollar, buck"), pos = "nom", gender = Gender.Feminine),
+            Entry(id = "suivre", type = EntryType.Word, level = Level.A1, term = "suivre", en = listOf("to follow", "to take (a course)"), pos = "verbe", antonyms = listOf(Alternative("mener"))),
+            Entry(id = "mener", type = EntryType.Word, level = Level.B1, term = "mener", en = listOf("to take, to lead"), pos = "verbe"),
             Entry(id = "user-1", type = EntryType.Word, level = Level.A1, term = "bibine", en = listOf("drink")),
         )
         val fresh = memoryDatabase()
@@ -144,6 +146,8 @@ class DeckRepositoryTest {
             assertEquals(emptySet<String>(), alsoRight("canette"))
             assertEquals(setOf("influer"), alsoRight("influencer"))
             assertEquals(emptySet<String>(), alsoRight("influence"))
+            // Opposites can share an English word.
+            assertEquals(emptySet<String>(), alsoRight("suivre"))
             // "kind" the adjective and "kind" the noun.
             assertEquals(setOf("aimable"), alsoRight("gentil"))
             assertEquals(emptySet<String>(), alsoRight("genre"))

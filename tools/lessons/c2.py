@@ -253,7 +253,7 @@ LESSONS = [
                     ]),
             section("Saying more or saying less", "Exagérer ou dire moins",
                     "Hyperbole and litotes pull in opposite directions. Hyperbole is the everyday one: « c'est la fin du monde », « j'ai attendu "
-                    "des siècles ». Litotes is more French than English: a negative that means a strong positive, as in « ce n'est pas donné » "
+                    "des siècles ». Litotes works like 'not bad' in English: a negative that means a strong positive, as in « ce n'est pas donné » "
                     "(it's expensive) or « il n'est pas idiot » (he's clever).",
                     [
                         ("J'ai attendu des siècles chez le médecin.", "I waited for ages at the doctor's."),
@@ -277,7 +277,7 @@ LESSONS = [
             ("L'enfer, c'est les autres.", "Hell is other people.", "Sartre, Huis clos (1944)."),
             ("Il faut cultiver notre jardin.", "We must tend our garden.", "The last line of Voltaire's Candide: look after what is within reach."),
             ("Le cœur a ses raisons que la raison ne connaît point.", "The heart has its reasons that reason knows nothing of.", "Pascal, Pensées."),
-            ("Je me souviens.", "I remember.", "Québec's motto, on every Québec licence plate."),
+            ("Je me souviens.", "I remember.", "Québec's motto, found on its licence plates."),
         ],
         [
             ("Sophie", "Tu as vu ce titre ? « L'enfer, c'est les réunions ».", "Did you see this headline? 'Hell is meetings'."),

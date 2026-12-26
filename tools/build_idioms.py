@@ -24,13 +24,15 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 sys.path.insert(0, str(Path(__file__).resolve().parent / "idioms"))
 from data import FAMILIES  # noqa: E402
 
-KEYS = ("id", "type", "level", "rank", "term", "en", "register", "examples", "synonyms", "variants", "notes", "region", "tags", "uses")
+KEYS = ("id", "type", "level", "rank", "term", "en", "register", "examples", "synonyms", "antonyms", "variants", "notes", "region", "tags", "uses")
 
 APPLIED = ("unlisted", "feminine", "crude", "accept")
 
 
 def entry(family, row):
     ident, kind, level, term, meanings, fr, en, extras = row
+    if unknown := extras.keys() - set(KEYS):
+        sys.exit(f"{ident}: unknown key {', '.join(sorted(unknown))}")
     example = {"fr": fr, "en": en}
     if "region" in extras:
         example["region"] = extras["region"]

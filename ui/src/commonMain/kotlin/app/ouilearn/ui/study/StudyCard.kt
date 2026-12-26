@@ -64,6 +64,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -125,6 +126,7 @@ import app.ouilearn.ui.components.formatInterval
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.replacingAlpha
 import app.ouilearn.ui.components.spokenInterval
 import app.ouilearn.ui.components.tabletScreen
 import app.ouilearn.ui.components.rememberHaptics
@@ -266,7 +268,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                 .weight(1f)
                 .fillMaxWidth()
                 .graphicsLayer {
-                    alpha = enter.value.coerceIn(0f, 1f)
+                    alpha = replacingAlpha(enter.value)
                     translationX = (1f - enter.value) * 32.dp.toPx()
                 },
         ) {
@@ -317,44 +319,47 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                 }
 
                 var answerAt by remember { mutableFloatStateOf(0f) }
-                AnimatedVisibility(
-                    visible = state.revealed,
-                    modifier = Modifier.onPlaced { answerAt = it.positionInParent().y },
-                    enter = if (animate) fadeIn(motion.defaultEffectsSpec()) + expandVertically(screenSpring(speed, IntSize.VisibilityThreshold)) else EnterTransition.None,
-                    exit = ExitTransition.None,
-                ) {
-                    // A long question fills a phone on its side, or any phone with large text, and its
-                    // answer would open below the edge of the page.
-                    val head = with(LocalDensity.current) { ANSWER_HEAD.toPx() }
-                    LaunchedEffect(transition.isRunning) {
-                        val least = (answerAt + head - scroll.viewportSize).roundToInt()
-                        if (transition.isRunning || scroll.value >= least) return@LaunchedEffect
-                        if (animate) scroll.animateScrollTo(least) else scroll.scrollTo(least)
-                    }
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        state.answer?.let {
-                            val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry) else it.matched
-                            VerdictBanner(it.verdict, matched, state.typed, sentence = entry.term.takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
+                // One for each card: an answer still opening as its card is graded would show the next one's.
+                key(state.cardToken) {
+                    AnimatedVisibility(
+                        visible = state.revealed,
+                        modifier = Modifier.onPlaced { answerAt = it.positionInParent().y },
+                        enter = if (animate) fadeIn(motion.defaultEffectsSpec()) + expandVertically(screenSpring(speed, IntSize.VisibilityThreshold), expandFrom = Alignment.Top) else EnterTransition.None,
+                        exit = ExitTransition.None,
+                    ) {
+                        // A long question fills a phone on its side, or any phone with large text, and its
+                        // answer would open below the edge of the page.
+                        val head = with(LocalDensity.current) { ANSWER_HEAD.toPx() }
+                        LaunchedEffect(transition.isRunning) {
+                            val least = (answerAt + head - scroll.viewportSize).roundToInt()
+                            if (transition.isRunning || scroll.value >= least) return@LaunchedEffect
+                            if (animate) scroll.animateScrollTo(least) else scroll.scrollTo(least)
                         }
-                        if (card.direction == Direction.Production) {
-                            Headword(entry, settings, vm::speak)
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            state.answer?.let {
+                                val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry) else it.matched
+                                VerdictBanner(it.verdict, matched, state.typed, sentence = entry.term.takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
+                            }
+                            if (card.direction == Direction.Production) {
+                                Headword(entry, settings, vm::speak)
+                                Spacer(Modifier.height(16.dp))
+                            }
+                            EntryDetails(
+                                entry, settings, vm::speak, Modifier.fillMaxWidth(),
+                                note = state.note,
+                                // The card asked with the first ones.
+                                meanings = if (card.direction == Direction.Production) entry.en.drop(PROMPT_GLOSSES) else entry.en,
+                                centred = true,
+                                // The answer above already said it.
+                                differences = state.typedWord?.difference == null,
+                                // Only here, below the answer. The view model keeps the card while the other word is open.
+                                onOpenEntry = { id, _ -> onOpenEntry(id) },
+                                ownPage = false,
+                            )
+                            val notes = LocalOpenNotes.current
+                            NoteButton(state.note, entry.id) { text -> vm.saveNote(text) { undo -> notes?.say(Res.string.note_deleted, undo) } }
                             Spacer(Modifier.height(16.dp))
                         }
-                        EntryDetails(
-                            entry, settings, vm::speak, Modifier.fillMaxWidth(),
-                            note = state.note,
-                            // The card asked with the first ones.
-                            meanings = if (card.direction == Direction.Production) entry.en.drop(PROMPT_GLOSSES) else entry.en,
-                            centred = true,
-                            // The answer above already said it.
-                            differences = state.typedWord?.difference == null,
-                            // Only here, below the answer. The view model keeps the card while the other word is open.
-                            onOpenEntry = { id, _ -> onOpenEntry(id) },
-                            ownPage = false,
-                        )
-                        val notes = LocalOpenNotes.current
-                        NoteButton(state.note, entry.id) { text -> vm.saveNote(text) { undo -> notes?.say(Res.string.note_deleted, undo) } }
-                        Spacer(Modifier.height(16.dp))
                     }
                 }
             }
@@ -429,7 +434,8 @@ private fun CardLead(state: StudyUiState, scroll: ScrollState, least: Dp) {
     LaunchedEffect(target) {
         if (state.revealed || state.asksTyping) lead.animateTo(target, spec) else lead.snapTo(target)
     }
-    Spacer(Modifier.height(lead.value))
+    // The effect runs after a frame is drawn, so without a movement the new place is taken here.
+    Spacer(Modifier.height(if (LocalAnimations.current) lead.value else target))
 }
 
 /**

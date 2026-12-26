@@ -127,7 +127,7 @@ fun QuestionPage(
             ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
                 Box(Modifier.fillMaxSize().verticalScroll(scroll)) {
                     Column(
-                        Modifier.fillMaxWidth().entrance(rememberArrival(key), rise = 16.dp).onGloballyPositioned { page = it }.padding(QUESTION_PADDING),
+                        Modifier.fillMaxWidth().entrance(rememberArrival(key), rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }.padding(QUESTION_PADDING),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         CompositionLocalProvider(

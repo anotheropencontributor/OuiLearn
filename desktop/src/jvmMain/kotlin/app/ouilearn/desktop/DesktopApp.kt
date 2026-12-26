@@ -50,6 +50,7 @@ import app.ouilearn.ui.components.rememberTextSizeStep
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.SystemClock
+import app.ouilearn.ui.platform.SystemScreenReader
 import app.ouilearn.ui.platform.deviceInDarkTheme
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.OuiLearnTheme
@@ -98,6 +99,7 @@ class DesktopApp(
                 SystemDarkTheme.on = SystemColors.dark(last = SystemDarkTheme.on)
                 SystemAnimations.on = systemMotion()
                 SystemClock.twentyFourHour = SystemClockFormat.read(last = SystemClock.twentyFourHour)
+                SystemScreenReader.on = voiceOverRuns(last = SystemScreenReader.on)
                 val _ = withTimeoutOrNull(SYSTEM_CHECK_MS) { front.receive() }
             }
         }

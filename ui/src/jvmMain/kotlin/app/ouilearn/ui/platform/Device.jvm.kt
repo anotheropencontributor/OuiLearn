@@ -14,7 +14,10 @@ package app.ouilearn.ui.platform
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.window.DialogProperties
@@ -80,7 +83,12 @@ actual fun hearsStatesOnly(): Boolean = true
 actual fun bundlesSkia(): Boolean = true
 
 @Composable
-actual fun screenReaderOn(): Boolean = false
+actual fun screenReaderOn(): Boolean = SystemScreenReader.on
+
+/** Whether a screen reader is known to run. The desktop app asks a Mac, and it is no until it has. */
+object SystemScreenReader {
+    var on: Boolean by mutableStateOf(false)
+}
 
 @Composable
 actual fun tooltipIsInTheWay(): Boolean = false

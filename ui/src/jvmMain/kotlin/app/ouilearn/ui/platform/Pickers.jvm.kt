@@ -89,7 +89,18 @@ private fun pickFile(mode: Int, title: String, suggested: String?): String? {
     if (suggested != null) dialog.file = suggested
     dialog.isVisible = true
     val name = dialog.file ?: return null
-    return File(dialog.directory.orEmpty(), name).absolutePath
+    val picked = File(dialog.directory.orEmpty(), name)
+    return (if (linux && suggested != null) withEnding(picked, suggested) else picked).absolutePath
+}
+
+/**
+ * [picked] with the ending of the [suggested] name when it was typed without one, which GNOME's and KDE's own
+ * apps add too. A file that has that name already keeps it: the dialog asked only about the name typed.
+ */
+internal fun withEnding(picked: File, suggested: String): File {
+    val ending = suggested.substringAfterLast('.', "")
+    if (ending.isEmpty() || '.' in picked.name) return picked
+    return picked.resolveSibling("${picked.name}.$ending").takeIf { !it.exists() && !picked.exists() } ?: picked
 }
 
 private fun pickFolder(title: String, start: File?): File? {

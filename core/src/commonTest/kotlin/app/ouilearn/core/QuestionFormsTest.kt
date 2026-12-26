@@ -154,6 +154,16 @@ class QuestionFormsTest {
             right = listOf("Ces chaussures coûtent combien ?", "Combien ces chaussures coûtent-elles ?"),
             wrong = listOf("Combien ces chaussures coûtent-ils ?"),
         )
+        question(
+            "La lettre est arrivée ?",
+            right = listOf("La lettre est-elle arrivée ?"),
+            wrong = listOf("La lettre est arrivée-t-elle ?", "Est arrivée la lettre ?"),
+        )
+        question(
+            "Comment Paul a fait ce gâteau ?",
+            right = listOf("Comment Paul a-t-il fait ce gâteau ?"),
+            wrong = listOf("Comment Paul a fait-il ce gâteau ?"),
+        )
     }
 
     /** Not after « pourquoi », nor between the two parts of a verb, nor before an object. */
@@ -185,9 +195,18 @@ class QuestionFormsTest {
             wrong = listOf("Le train à quelle heure part demain ?", "À quelle heure le train demain part ?"),
         )
         question(
+            "Le prochain train part à quelle heure ?",
+            right = listOf("À quelle heure part le prochain train ?", "À quelle heure le prochain train part-il ?"),
+            wrong = listOf("Le prochain train à quelle heure part ?"),
+        )
+        question(
+            "Les avions partent quand ?",
+            right = listOf("Quand partent les avions ?", "Quand les avions partent-ils ?"),
+        )
+        question(
             "Quand a été construit ce pont ?",
             right = listOf("Ce pont a été construit quand ?", "Quand ce pont a-t-il été construit ?", "Quand est-ce que ce pont a été construit ?"),
-            wrong = listOf("Quand a ce pont été construit ?"),
+            wrong = listOf("Quand a ce pont été construit ?", "Quand construit ce pont a été ?"),
         )
         question(
             "Pourquoi le magasin ferme ?",
@@ -197,7 +216,7 @@ class QuestionFormsTest {
         question(
             "Où Pierre a-t-il caché la bague ?",
             right = listOf("Pierre a caché la bague où ?", "Où est-ce que Pierre a caché la bague ?"),
-            wrong = listOf("Où a caché Pierre la bague ?", "Où a Pierre caché la bague ?", "Où a caché la bague Pierre ?"),
+            wrong = listOf("Où a caché Pierre la bague ?", "Où la bague Pierre a caché ?", "Où a Pierre caché la bague ?", "Où a caché la bague Pierre ?"),
         )
         question(
             "Combien coûte un kilo de pommes ?",
@@ -430,6 +449,16 @@ class QuestionFormsTest {
             "Tu comprends pourquoi il part ?",
             right = listOf("Comprends-tu pourquoi il part ?", "Est-ce que tu comprends pourquoi il part ?"),
             wrong = listOf("Pourquoi comprends-tu il part ?"),
+        )
+        question(
+            "Ta mère sait où tu es ?",
+            right = listOf("Ta mère sait-elle où tu es ?", "Est-ce que ta mère sait où tu es ?"),
+            wrong = listOf("Ta mère sait où es-tu ?"),
+        )
+        question(
+            "C'est le livre que tu m'as conseillé ?",
+            right = listOf("Est-ce le livre que tu m'as conseillé ?", "Est-ce que c'est le livre que tu m'as conseillé ?"),
+            wrong = listOf("C'est le livre que m'as-tu conseillé ?"),
         )
         question(
             "C'est la ville où tu es né ?",

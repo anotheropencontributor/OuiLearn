@@ -246,19 +246,22 @@ internal object QuestionForms {
                 if (question[from] == "pourquoi" && after.isNotEmpty() && (being || !opensComplement(after, 0))) return emptyList()
                 // « Tu as de quoi besoin ? »
                 if (after.firstOrNull() in QuestionWords.HAD) return emptyList()
-                // « Tu ferais si tu gagnais quoi ? », « vous faites dimanche quoi ? », « tu penses de mon idée quoi ? »
-                val late = isTime(before.last()) || before.last() in DAYS || (startsWithPronoun(before) && before.getOrNull(before.size - 2).let { it in DETERMINERS && it !in EITHER })
+                // « Tu ferais si tu gagnais quoi ? », « vous faites dimanche quoi ? », « tu penses de mon idée quoi ? », « tu as envie quoi de faire ? »
+                val late = isTime(before.last()) || before.last() in DAYS || before.last() in QuestionWords.HAD || (startsWithPronoun(before) && before.getOrNull(before.size - 2).let { it in DETERMINERS && it !in EITHER })
                 if (before.drop(1).any { it == "si" || it == "quand" } || (question[from] == "quoi" && start == from && late)) return emptyList()
-                if (!isAfterVerb(before, question, ends)) return emptyList()
             }
-            return ends.map { end -> Reading(before + question.drop(end + 1), question.subList(start, end + 1)) }
+            return ends.filter { !typed || isAfterVerb(before, question, it) }.map { end -> Reading(before + question.drop(end + 1), question.subList(start, end + 1)) }
         }
 
-        /** Whether [before], what stands before the question word, has its verb. After a noun the verb can't be told, so only the end of the sentence or a time or place may follow there. */
-        private fun isAfterVerb(before: List<String>, question: List<String>, ends: List<Int>): Boolean {
+        /**
+         * Whether [before], what stands before the words that ask, has its verb. After a noun the verb can't be
+         * told, so only the end of the sentence or a time or place may follow [end] there: « le prochain train
+         * part à quelle heure ? », not « le prochain train à quelle heure part ? ».
+         */
+        private fun isAfterVerb(before: List<String>, question: List<String>, end: Int): Boolean {
             if (startsWithPronoun(before)) return ('\'' in before[0] && !isClitic(before[0].substringAfter('\''))) || before.drop(1).any { !isClitic(it) }
             if (before.size <= (if (before[0] in DETERMINERS) 2 else 1)) return false
-            return ends.any { it == question.lastIndex || opensComplement(question, it + 1) }
+            return end == question.lastIndex || opensComplement(question, end + 1)
         }
 
         /** [statement] and the words that ask, and « combien as-tu d'enfants ? » as « combien d'enfants as-tu ? ». */
@@ -303,7 +306,7 @@ internal object QuestionForms {
                 val noun = first in DETERMINERS || first in names || first in SOMEONE || first.startsWith("l'")
                 if (noun || (first !in SUBJECTS && !isClitic(first) && first !in NEGATIONS && !opensComplement(rest, from) && !isVerbal(first) && (typed || names.isEmpty()))) {
                     val shortest = from + if (first in DETERMINERS) 2 else 1
-                    for (until in shortest..rest.size) if (endsNoun(rest, until)) found += rest.subList(from, until) + rest.take(from) + rest.drop(until)
+                    for (until in shortest..rest.size) if (endsNoun(rest, from, until)) found += rest.subList(from, until) + rest.take(from) + rest.drop(until)
                 }
                 if (!isVerbal(first)) break
                 from++
@@ -311,11 +314,11 @@ internal object QuestionForms {
             return found
         }
 
-        /** Whether a noun and what belongs to it can end before [until]: not « un kilo » in « un kilo de pommes », nor at a pronoun. */
-        private fun endsNoun(words: List<String>, until: Int): Boolean {
+        /** Whether a noun and what belongs to it can go [from] here to before [until]: not « un kilo » in « un kilo de pommes », nor as far as a pronoun or a verb. */
+        private fun endsNoun(words: List<String>, from: Int, until: Int): Boolean {
             val next = words.getOrNull(until)
             val last = words[until - 1]
-            if (last in PRONOUNS || last in PREPOSITIONS || last in DETERMINERS || last in BEING || last in QuestionWords.HELPING || QuestionWords.isHaving(last)) return false
+            if (last in PRONOUNS || last in PREPOSITIONS || last in DETERMINERS || last in QuestionWords.HELPING || hasAuxiliary(words.subList(from, until))) return false
             return next == null || (next != "de" && opensComplement(words, until))
         }
 
@@ -402,12 +405,25 @@ internal object QuestionForms {
             val elided = (pronoun == "je" || pronoun == "ce") && group.first().first() in VOWELS
             // « On sert-vous ? » has its subject already, and « les-ils dorment ? » is no « les enfants dorment-ils ? ».
             if (typed && (pronoun in YOU_AND_I && before.any { it in SUBJECTS } || before.size == 1 && before[0] in DETERMINERS)) return null
+            if (typed && hasVerbOrClause(before)) return null
             return when {
                 before.isNotEmpty() && pronoun in YOU_AND_I -> before + (if (elided) listOf("j'" + group.first()) + group.drop(1) else listOf(pronoun) + group) + rest
                 before.isNotEmpty() -> if (typed && !agrees(before, pronoun)) null else before + group + rest
                 elided -> listOf(pronoun.first() + "'" + group.first()) + group.drop(1) + rest
                 else -> listOf(pronoun) + group + rest
             }
+        }
+
+        /**
+         * Whether [before] has the verb of the question already, or opens a clause inside it: a pronoun goes neither
+         * after a participle nor into that clause, as in « la lettre est arrivée-t-elle ? » or « ta mère sait où es-tu ? ».
+         */
+        private fun hasVerbOrClause(before: List<String>) =
+            hasAuxiliary(before) || before.any { it in ASKING || it == "que" || it.startsWith("qu'") || it == "si" || it == "dont" }
+
+        /** Whether « être » or « avoir » is among [words]. « Les avions » are no form of « avoir ». */
+        private fun hasAuxiliary(words: List<String>) = words.indices.any { i ->
+            (QuestionWords.isHaving(words[i]) || words[i].substringAfterLast('\'') in BEING) && words.getOrNull(i - 1) !in DETERMINERS
         }
 
         /** Whether [pronoun] can repeat [subject], as « elle » does « la gare ». Not « il part-il », nor « la gare est-il ». */

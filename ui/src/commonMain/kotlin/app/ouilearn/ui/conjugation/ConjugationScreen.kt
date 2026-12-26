@@ -65,8 +65,7 @@ import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.ComeInWith
-import app.ouilearn.ui.components.EndButton
-import app.ouilearn.ui.components.EndLinks
+import app.ouilearn.ui.components.EndChoices
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
@@ -112,7 +111,6 @@ import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.conj_add_form
@@ -143,7 +141,6 @@ import app.ouilearn.ui.res.mistakes_accent
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_you_answered
-import app.ouilearn.ui.res.phrase_another_round
 import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
 import app.ouilearn.ui.res.round_comes_back_here
@@ -263,10 +260,7 @@ private fun Finished(vm: ConjugationViewModel, end: ConjugationEnd, settings: Se
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     EndSound(settings)
     EndPage(
-        foot = {
-            EndButton(stringResource(Res.string.phrase_another_round), vm::again)
-            EndLinks(stringResource(Res.string.action_done) to onDone)
-        },
+        foot = { EndChoices(if (end.missed.isEmpty()) null else ({ vm.practiseMissed() }), { vm.again() }, onDone) },
     ) {
         EndScore(end.right, end.asked, stringResource(if (end.missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
         ReviewList(

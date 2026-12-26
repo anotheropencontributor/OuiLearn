@@ -70,8 +70,7 @@ import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.ComeInWith
-import app.ouilearn.ui.components.EndButton
-import app.ouilearn.ui.components.EndLinks
+import app.ouilearn.ui.components.EndChoices
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
@@ -102,7 +101,6 @@ import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.gender_add_rule_to_fsrs
 import app.ouilearn.ui.res.gender_comes_back
@@ -132,7 +130,6 @@ import app.ouilearn.ui.res.gender_rule_usually_m
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.gender_verb_compound
 import app.ouilearn.ui.res.gender_verb_compound_exception
-import app.ouilearn.ui.res.phrase_another_round
 import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
 import app.ouilearn.ui.res.report_title_rule
@@ -169,10 +166,10 @@ fun GenderDrillScreen(
     // Settled before the first answer, which would make a new learner look like one who has practised.
     LaunchedEffect(Unit) { container.genderSetup.settle(practised = container.activityProgress.totals.value.genderRight > 0) }
     val practice = if (endingsMode) GenderPractice.Endings else if (infinite) GenderPractice.Infinite else GenderPractice.Round
-    val keep: (Int, Int) -> Unit = { right, asked ->
+    val keep: (Int, Int, Boolean) -> Unit = { right, asked, whole ->
         if (asked > 0) container.lastActivity.finished(ActivityKind.Gender)
-        // Only what the first page's card starts leaves its result there.
-        if (container.genderSetup.practice.value == practice) container.keepResult(Trainer.Gender, right, asked)
+        // Only what the first page's card starts leaves its result there, and not a round of what was missed.
+        if (whole && container.genderSetup.practice.value == practice) container.keepResult(Trainer.Gender, right, asked)
     }
 
     if (endingsMode) {
@@ -197,6 +194,8 @@ fun GenderDrillScreen(
     val englishMeanings = remember(file) { file?.let { GenderTrainer.specials(it, english = true) }.orEmpty().associate { it.id to it.meaning } }
 
     var round by rememberSaveable { mutableIntStateOf(0) }
+    // What the round before got wrong, by id, when this round is only that.
+    var missed by rememberSaveable { mutableStateOf("") }
     // Nouns up to one level above the learner's own come up as well as the most frequent ones.
     val upTo = settings?.startLevel?.let { Level.entries[minOf(it.ordinal + 1, Level.entries.lastIndex)] }
     val first = pool?.let { words ->
@@ -205,7 +204,7 @@ fun GenderDrillScreen(
         // Picked once and kept by id: the missed words change with every answer, and the nouns with a
         // new card or another level, so picking again after a rotation would give other questions.
         val ids = rememberSaveable(round) {
-            GenderTrainer.round(file, words, container.genderHistory.missed(), ROUND_SIZE, Random.Default, english, upTo).joinToString("\n") { it.id }
+            missed.ifEmpty { GenderTrainer.round(file, words, container.genderHistory.missed(), ROUND_SIZE, Random.Default, english, upTo).joinToString("\n") { it.id } }
         }
         remember(ids, all) { ids.split("\n").mapNotNull(all::get) }
     }
@@ -215,7 +214,7 @@ fun GenderDrillScreen(
     DisposableEffect(Unit) {
         onDispose {
             container.speaker.stop()
-            if (infinite) keep(totalCorrect, totalAnswered)
+            if (infinite) keep(totalCorrect, totalAnswered, true)
         }
     }
     // What was added here, which has no card to look for until it is made.
@@ -275,7 +274,8 @@ fun GenderDrillScreen(
                             end = { AddButton(q.id in added || (id != null && id in inQueue)) { add(q, id) } },
                         )
                     },
-                    onAgain = { round++ },
+                    onMissed = { missed = turns.missed.joinToString("\n") { questions[it].id }; round++ },
+                    onAgain = { missed = ""; round++ },
                     onDone = onBack,
                 )
             } else key(turns.size) {
@@ -311,7 +311,7 @@ fun GenderDrillScreen(
                         if (turns.index != index) return@Question
                         turns = turns.next()
                         if (turns.done) {
-                            if (infinite) round++ else keep(turns.right, turns.size)
+                            if (infinite) round++ else keep(turns.right, turns.size, missed.isEmpty())
                         }
                     },
                 )
@@ -326,19 +326,25 @@ private fun EndingsFlashcardScreen(
     settings: Settings?,
     infinite: Boolean,
     onBack: () -> Unit,
-    onKeep: (Int, Int) -> Unit,
+    onKeep: (right: Int, asked: Int, whole: Boolean) -> Unit,
     onAddRule: (EndingRule) -> Unit,
 ) {
     val container = appContainer()
     var round by rememberSaveable { mutableIntStateOf(0) }
     val seed by rememberSaveable(round) { mutableIntStateOf(Random.nextInt()) }
-    val rules = remember(file, seed) { file?.endings?.shuffled(Random(seed)).orEmpty() }
+    // What the round before got wrong, by ending, when this round is only that.
+    var missed by rememberSaveable { mutableStateOf("") }
+    val only = rememberSaveable(round) { missed }
+    val rules = remember(file, seed) {
+        val endings = only.split(',')
+        file?.endings?.filter { only.isEmpty() || it.ending in endings }?.shuffled(Random(seed)).orEmpty()
+    }
     val held = if (rules.isEmpty()) null else rememberRound(round, rules.size)
     var answered by rememberSaveable { mutableIntStateOf(0) }
     var correctCount by rememberSaveable { mutableIntStateOf(0) }
     var addedEndings by rememberSaveable { mutableStateOf("") }
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
-    DisposableEffect(Unit) { onDispose { if (infinite) onKeep(correctCount, answered) } }
+    DisposableEffect(Unit) { onDispose { if (infinite) onKeep(correctCount, answered, true) } }
     val addedSet = remember(addedEndings) { addedEndings.split(',').filter { it.isNotEmpty() }.toSet() }
 
     ComeInWith(ready = settings != null && held != null)
@@ -375,7 +381,8 @@ private fun EndingsFlashcardScreen(
                     turns.missed.map { rules[it] }.map { rule ->
                         ReviewItem(AnnotatedString("-${rule.ending}"), rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) })
                     },
-                    onAgain = { round++ },
+                    onMissed = { missed = turns.missed.joinToString(",") { rules[it].ending }; round++ },
+                    onAgain = { missed = ""; round++ },
                     onDone = onBack,
                 )
             } else {
@@ -404,7 +411,7 @@ private fun EndingsFlashcardScreen(
                     if (turns.index != index) return
                     turns = turns.next()
                     if (turns.done) {
-                        if (infinite) round++ else onKeep(turns.right, turns.size)
+                        if (infinite) round++ else onKeep(turns.right, turns.size, missed.isEmpty())
                     }
                 }
                 AnswerKeys(count = 2, choosing = picked == null, onChoose = { answer(NounGender.entries[it]) }, onNext = { next() })
@@ -652,12 +659,9 @@ private fun ruleReason(file: GenderFile, question: GenderQuestion, french: Boole
 }
 
 @Composable
-private fun Finished(score: Int, total: Int, missed: List<ReviewItem>, onAgain: () -> Unit, onDone: () -> Unit) {
+private fun Finished(score: Int, total: Int, missed: List<ReviewItem>, onMissed: () -> Unit, onAgain: () -> Unit, onDone: () -> Unit) {
     EndPage(
-        foot = {
-            EndButton(stringResource(Res.string.phrase_another_round), onAgain)
-            EndLinks(stringResource(Res.string.action_done) to onDone)
-        },
+        foot = { EndChoices(onMissed.takeIf { missed.isNotEmpty() }, onAgain, onDone) },
     ) {
         EndScore(score, total, stringResource(if (missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
         ReviewList(missedHeading(missed.size), missed)

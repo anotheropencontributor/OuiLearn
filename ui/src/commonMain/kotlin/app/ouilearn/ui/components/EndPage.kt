@@ -71,6 +71,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.asked_for_answer
 import app.ouilearn.ui.res.gender_add_to_fsrs
 import app.ouilearn.ui.res.gender_in_fsrs
@@ -80,6 +81,8 @@ import app.ouilearn.ui.res.missed_several
 import app.ouilearn.ui.res.mistake_rule
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.next_for_you
+import app.ouilearn.ui.res.phrase_another_round
+import app.ouilearn.ui.res.phrase_practise_missed
 import app.ouilearn.ui.res.review_show_more
 import app.ouilearn.ui.res.round_score
 import app.ouilearn.ui.theme.ExampleStyle
@@ -145,6 +148,20 @@ fun EndLinks(vararg links: Pair<String, () -> Unit>) {
                 Text(label, textAlign = TextAlign.Center)
             }
         }
+    }
+}
+
+/** The ways on from a round: [onMissed], what the learner missed, comes first where there is something, and else [onAgain], another round. */
+@Composable
+fun EndChoices(onMissed: (() -> Unit)?, onAgain: () -> Unit, onDone: () -> Unit) {
+    val another = stringResource(Res.string.phrase_another_round)
+    val done = stringResource(Res.string.action_done) to onDone
+    if (onMissed == null) {
+        EndButton(another, onAgain)
+        EndLinks(done)
+    } else {
+        EndButton(stringResource(Res.string.phrase_practise_missed), onMissed)
+        EndLinks(another to onAgain, done)
     }
 }
 

@@ -78,8 +78,7 @@ import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CheckRow
-import app.ouilearn.ui.components.EndButton
-import app.ouilearn.ui.components.EndLinks
+import app.ouilearn.ui.components.EndChoices
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
@@ -137,7 +136,6 @@ import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.conj_again_badge
@@ -164,7 +162,6 @@ import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_also_right
-import app.ouilearn.ui.res.phrase_another_round
 import app.ouilearn.ui.res.phrase_blank
 import app.ouilearn.ui.res.phrase_card_constructions
 import app.ouilearn.ui.res.phrase_card_every
@@ -206,7 +203,6 @@ import app.ouilearn.ui.res.phrase_loading
 import app.ouilearn.ui.res.phrase_not_enough
 import app.ouilearn.ui.res.phrase_one_kind
 import app.ouilearn.ui.res.phrase_other_choices
-import app.ouilearn.ui.res.phrase_practise_missed
 import app.ouilearn.ui.res.phrase_q_function
 import app.ouilearn.ui.res.phrase_q_gap
 import app.ouilearn.ui.res.phrase_q_gap_type
@@ -1192,17 +1188,7 @@ private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Setti
     val own by vm.own.collectAsStateWithLifecycle()
     EndSound(settings)
     EndPage(
-        foot = {
-            val another = stringResource(Res.string.phrase_another_round)
-            val done = stringResource(Res.string.action_done) to onDone
-            if (results.missed.isEmpty()) {
-                EndButton(another, vm::again)
-                EndLinks(done)
-            } else {
-                EndButton(stringResource(Res.string.phrase_practise_missed), vm::practiseMissed)
-                EndLinks(another to vm::again, done)
-            }
-        },
+        foot = { EndChoices(if (results.missed.isEmpty()) null else ({ vm.practiseMissed() }), { vm.again() }, onDone) },
     ) {
         EndScore(results.right, results.total, stringResource(if (results.missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
         ReviewList(

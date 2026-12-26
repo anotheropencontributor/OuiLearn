@@ -784,6 +784,25 @@ class ConjugationDrillTest {
         assertEquals(null, ConjugationSession.restore(ConjugationDrill(few.take(1), setOf(VerbTense.PasseCompose), ConjugationMode.Conjugate), listOf("0,0,1,5", "true|gone|Present|0|false", "", "", "", "")))
     }
 
+    /** What a round missed can be a round of its own: just those questions, in their order, and what is missed again comes back. */
+    @Test
+    fun aRoundOfWhatWasMissedAsksJustThat() {
+        val drill = ConjugationDrill(few, setOf(VerbTense.Present), ConjugationMode.Conjugate)
+        val given = listOf("parler|Present|0|false", "venir|Present|2|false", "finir|Present|1|false").map { assertNotNull(drill.question(it)) }
+        var session = ConjugationSession(drill, given = given)
+        assertEquals(3, session.length)
+        session.record(session.next()!!, correct = false)
+        assertEquals(given[1], session.next()?.question)
+        session = assertNotNull(ConjugationSession.restore(drill, session.saved()))
+        session.record(session.current!!, correct = true)
+        val rest = generateSequence { session.next()?.also { session.record(it, correct = true) } }.toList()
+        assertEquals(listOf(given[2] to true, given[0] to false), rest.map { it.question to it.firstTry })
+        assertEquals(2, session.right)
+        assertTrue(session.complete)
+        // Without one of its verbs, it isn't that round any more.
+        assertEquals(null, ConjugationSession.restore(ConjugationDrill(few.take(1), setOf(VerbTense.Present), ConjugationMode.Conjugate), session.saved()))
+    }
+
     /** One tense and three verbs make eighteen questions, so a round of ten has no need to ask one twice. */
     @Test
     fun aRoundAsksNoQuestionTwice() {

@@ -578,15 +578,19 @@ data class SessionQuestion(val question: ConjugationQuestion, val firstTry: Bool
 /**
  * The run of one practice session: questions answered wrong come back a few questions later, once,
  * and a verb is not asked twice in a row. With a [length], that many different questions are asked,
- * and those still to come back are asked before the end. Without one it never ends.
+ * and those still to come back are asked before the end. Without one it never ends. With questions
+ * [given], the round is those, in their order.
  *
  * [saved] keeps it as text while the app is closed, and [restore] goes on from there.
  */
 class ConjugationSession(
     private val drill: ConjugationDrill,
     private val random: Random = Random.Default,
-    private val length: Int? = null,
+    length: Int? = null,
+    val given: List<ConjugationQuestion> = emptyList(),
 ) {
+    val length: Int? = if (given.isEmpty()) length else given.size
+
     /** Questions answered, those that came back included. */
     var answered = 0
         private set
@@ -621,6 +625,7 @@ class ConjugationSession(
                 SessionQuestion(waiting.second, firstTry = false)
             }
             complete -> null
+            given.isNotEmpty() -> SessionQuestion(given[asked], firstTry = true)
             else -> drill.next(random, recentVerbs.toSet(), askedKeys)?.let { SessionQuestion(it, firstTry = true) }
         }
         current?.takeIf { it.firstTry }?.let {
@@ -660,6 +665,7 @@ class ConjugationSession(
         misses.joinToString("\n") { it.saved },
         recentVerbs.joinToString("\n"),
         askedKeys.joinToString("\n"),
+        given.joinToString("\n") { it.saved },
     )
 
     companion object {
@@ -668,10 +674,14 @@ class ConjugationSession(
 
         /** The session [saved] kept, or null when [drill] can't ask its question any more. */
         fun restore(drill: ConjugationDrill, saved: List<String>, random: Random = Random.Default): ConjugationSession? {
-            if (saved.size != 6) return null
+            // A round kept by a version before 2.1.0 has no list of given questions.
+            if (saved.size !in 6..7) return null
             val counts = saved[0].split(',').mapNotNull { it.toIntOrNull() }.takeIf { it.size == 4 } ?: return null
             fun lines(text: String) = text.split('\n').filter { it.isNotEmpty() }
-            return ConjugationSession(drill, random, counts[3].takeIf { it > 0 }).apply {
+            val asGiven = lines(saved.getOrElse(6) { "" })
+            val given = asGiven.mapNotNull(drill::question)
+            if (given.size != asGiven.size) return null
+            return ConjugationSession(drill, random, counts[3].takeIf { it > 0 }, given).apply {
                 answered = counts[0]
                 right = counts[1]
                 asked = counts[2]

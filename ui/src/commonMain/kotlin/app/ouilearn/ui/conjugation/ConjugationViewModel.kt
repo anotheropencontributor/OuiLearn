@@ -221,9 +221,20 @@ class ConjugationViewModel(
         // One verb can have fewer forms than a round has questions: « il faut » is all of its present.
         val asks = if (of.verb == null || of.length == ConjugationChoices.KEEP_GOING) of else of.copy(length = drill.forms().coerceIn(1, of.length))
         this.asks = asks
+        run(drill, ConjugationSession(drill, length = asks.length.takeIf { it != ConjugationChoices.KEEP_GOING }))
+    }
+
+    /** Asks what the round just finished got wrong. [again] then goes back to a round like that one. */
+    fun practiseMissed() {
+        val missed = _end.value?.missed?.takeIf { it.isNotEmpty() } ?: return
+        val drill = asks?.let(::drill) ?: return
+        run(drill, ConjugationSession(drill, given = missed))
+    }
+
+    private fun run(drill: ConjugationDrill, of: ConjugationSession) {
         this.drill = drill
         typesNow = false
-        session = ConjugationSession(drill, length = asks.length.takeIf { it != ConjugationChoices.KEEP_GOING })
+        session = of
         _end.value = null
         showScore()
         _started.value = true
@@ -299,8 +310,8 @@ class ConjugationViewModel(
     }
 
     private fun showPlace() {
-        val length = asks?.length?.takeIf { it != ConjugationChoices.KEEP_GOING }
-        _place.value = length?.let { askedCount to it + session?.missed.orEmpty().size }
+        val s = session
+        _place.value = s?.length?.let { askedCount to it + s.missed.size }
     }
 
     private fun showEnd(s: ConjugationSession) {
@@ -323,7 +334,7 @@ class ConjugationViewModel(
 
     private fun keep(s: ConjugationSession) {
         if (s.right + s.missed.size > 0) finished()
-        if (asks?.own == true) keepResult(s.right, s.right + s.missed.size)
+        if (asks?.own == true && s.given.isEmpty()) keepResult(s.right, s.right + s.missed.size)
     }
 
     fun submit(typed: String, strictAccents: Boolean) {

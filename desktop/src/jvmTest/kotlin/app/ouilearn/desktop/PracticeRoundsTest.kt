@@ -115,6 +115,20 @@ class PracticeRoundsTest : RoundTests() {
             assertEquals(17, right)
             assertEquals(17, container.activityProgress.totals.value.genderRight)
             assertTrue(shows("Look at these again"))
+            // The three missed are a round of their own, which leaves the result of the whole one alone.
+            press("Practise what you missed")
+            waitUntil(timeoutMillis = 30_000) { shows("1 of 3") }
+            val terms = missed.map { id -> genders.entries.first { (_, all) -> all.any { it.id == id } }.key }
+            repeat(3) {
+                assertTrue(texts().any { it in terms }, "${texts()}")
+                val term = texts().first { it in terms }
+                val question = genders.getValue(term).first { it.id in missed }
+                press(if (question.gender == NounGender.Masculine) "Masculine" else "Feminine")
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
+            assertTrue(shows("3 out of 3") && !shows("Practise what you missed"), "${texts()}")
             press("Another round")
             waitUntil(timeoutMillis = 30_000) { shows("1 of 20") }
         }
@@ -171,6 +185,15 @@ class PracticeRoundsTest : RoundTests() {
             assertTrue(shows("${endings.size - 2} out of ${endings.size}"))
             assertTrue(shows(asked.first()))
             assertTrue(shows(asked.last()))
+            press("Practise what you missed")
+            waitForIdle()
+            assertTrue(shows("1 of 2") && texts().any { it == asked.first() || it == asked.last() }, "${texts()}")
+            repeat(2) {
+                press("Masculine")
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
             press("Another round")
             waitForIdle()
             assertTrue(shows("1 of ${endings.size}"))
@@ -404,6 +427,15 @@ class PracticeRoundsTest : RoundTests() {
         fun saved() = runBlocking { container.settings.current().trainerResults }[Trainer.Conjugation]
         waitUntil(timeoutMillis = 30_000) { saved() != null }
         assertEquals(10, saved()?.asked)
+        // What was missed is asked again on its own, also after the app was closed, and then a round is a new one.
+        press("Practise what you missed")
+        waitUntil(timeoutMillis = 30_000) { shows("1 of 10") }
+        press("Show answer")
+        waitForIdle()
+        press("Next")
+        waitForIdle()
+        leaveAndComeBack(closed = true)
+        waitUntil(timeoutMillis = 30_000) { shows("2 of 11") }
     }
 
     /** The link goes once it's used, and Enter stays with Next instead of opening the word's page from the link beside it. */

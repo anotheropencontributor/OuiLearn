@@ -3613,6 +3613,8 @@ CARD_NOTES = {
                           "noun: une heure et demie, but un an et demi.",
     ("comédien", "nom"): "A comedian, who makes people laugh, is « un comique » or « un humoriste ».",
     ("cuisinier", "nom"): "« Une cuisinière » is also the cooker in a kitchen.",
+    ("fermer", "verbe"): "« Fermer la lumière » and « fermer la télé » are informal. The usual verb is « éteindre ».",
+    ("ouvrir", "verbe"): "« Ouvrir la lumière » and « ouvrir la télé » are informal. The usual verb is « allumer ».",
     ("hurricane", "nom"): "The usual word is « ouragan ».",
     ("martyre", "nom"): "« Une martyre » is a woman who is a martyr. A man is « un martyr », without the e.",
     ("mi-temps", "nom"): "« Un mi-temps » is a part-time job. Travailler à mi-temps: to work part-time.",

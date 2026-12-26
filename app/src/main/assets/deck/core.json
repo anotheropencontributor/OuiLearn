@@ -17074,7 +17074,8 @@
    "en": [
     "basically",
     "roughly",
-    "in a nutshell"
+    "in a nutshell",
+    "(acheter, vendre en gros) in bulk, wholesale"
    ],
    "pos": "loc. adverbiale",
    "register": "familier",
@@ -17092,6 +17093,7 @@
      "term": "grosso modo"
     }
    ],
+   "notes": "To buy in bulk is « acheter en gros », and in this sense it isn't informal. A shop sells « au détail ».",
    "uses": [
     "conclude",
     "rephrase"
@@ -20155,6 +20157,39 @@
     }
    ],
    "notes": "No article after de. Servir à + infinitif: to be used for. Ça ne sert à rien: it's no use.",
+   "tags": [
+    "everyday basics"
+   ]
+  },
+  {
+   "id": "en-tant-que",
+   "type": "construction",
+   "level": "B1",
+   "term": "en tant que + nom",
+   "en": [
+    "as (in the role of)",
+    "in one's capacity as"
+   ],
+   "examples": [
+    {
+     "fr": "En tant que parent, je comprends votre inquiétude.",
+     "en": "As a parent, I understand your concern."
+    },
+    {
+     "fr": "Je te le dis en tant qu'amie.",
+     "en": "I'm telling you this as a friend."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en qualité de + nom",
+     "register": "soutenu"
+    },
+    {
+     "term": "comme"
+    }
+   ],
+   "notes": "No article before the role: en tant que médecin, as a doctor. « En tant que tel » means 'as such'.",
    "tags": [
     "everyday basics"
    ]

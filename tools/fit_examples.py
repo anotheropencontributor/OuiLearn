@@ -49,6 +49,8 @@ KEEP = {
     ("guignol", "Vas-tu arrêter de faire le guignol ?"),
     ("découdre", "Il faut en découdre."),
     ("démêlé", "Il a eu quelques démêlés avec la justice."),
+    ("fermer", "N'oublie pas de fermer le robinet."),
+    ("panne", "Nous avons eu une panne de voiture."),
     ("guise", "Je l'ai laissé chanter à sa guise."),
     # A participle that reads as the verb here, although it could be the adjective.
     ("cuire", "Le repas cuit."),

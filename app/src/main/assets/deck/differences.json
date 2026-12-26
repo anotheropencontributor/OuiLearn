@@ -228,7 +228,7 @@
   {"words": ["lx-ouvrir-verb", "lx-allumer-verb"],
    "text": "You use « allumer » for a light, a TV, or a phone, and « ouvrir » for a door, a book, or a file."},
   {"words": ["lx-fermer-verb", "lx-eteindre-verb"],
-   "text": "You use « éteindre » for a light, a TV, or a fire, and « fermer » for a door, a book, or a shop."},
+   "text": "You use « éteindre » for a light, a TV, or a fire, and « fermer » for a door, a book, a shop, or a tap."},
   {"words": ["lx-nettoyer-verb", "lx-ranger-verb"],
    "text": "« Nettoyer » is to clean, to take the dirt away. « Ranger » is to tidy up, to put things in their place."},
   {"words": ["lx-rendre-verb", "lx-retourner-verb"],

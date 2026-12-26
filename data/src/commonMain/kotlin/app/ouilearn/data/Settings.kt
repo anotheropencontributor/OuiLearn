@@ -136,6 +136,8 @@ data class Settings(
     val wideLayout: Boolean = true,
     /** With [wideLayout], the side the tabs go down: left by default, right for someone who holds a tablet in their right hand. */
     val railSide: RailSide = RailSide.Left,
+    /** On a device that folds, a page that has two parts splits at the hinge while the device stands half open. */
+    val followFold: Boolean = true,
     /** On a phone, the floating tabs slide away while scrolling down a page and come back on scrolling up. */
     val hideTabsOnScroll: Boolean = true,
     /** On a phone, the floating tabs are icons alone, without their names. */
@@ -275,6 +277,7 @@ data class Settings(
         reportButtons = DEFAULTS.reportButtons,
         wideLayout = DEFAULTS.wideLayout,
         railSide = DEFAULTS.railSide,
+        followFold = DEFAULTS.followFold,
         hideTabsOnScroll = DEFAULTS.hideTabsOnScroll,
         smallTabs = DEFAULTS.smallTabs,
         keyHints = DEFAULTS.keyHints,

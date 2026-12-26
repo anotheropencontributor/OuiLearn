@@ -688,6 +688,8 @@ class BackupManagerTest {
             "saved_routines",
             // 2.1.0
             "show_explicit_meanings", "easier_follows_pace",
+            // 2.2.0
+            "follow_fold",
         )
         assertEquals(names, settings.export().keys)
         // 2.0.0, and only there after a break.

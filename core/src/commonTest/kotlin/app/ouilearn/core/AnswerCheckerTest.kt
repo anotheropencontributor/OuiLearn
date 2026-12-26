@@ -760,6 +760,17 @@ class AnswerCheckerTest {
     private fun english(typed: String, vararg meanings: String, type: EntryType = EntryType.Word) =
         checker.checkEnglish(typed, oasis.copy(id = "any", type = type, en = meanings.toList(), gender = null)).verdict
 
+    /** Opposites are often two letters apart in English, and "nearly" would tell the learner they knew it. */
+    @Test
+    fun theOppositesMeaningIsNoTypo() {
+        val abnormal = oasis.copy(id = "anormal", term = "anormal", en = listOf("abnormal"), gender = null)
+        val normal = oasis.copy(id = "normal", term = "normal", en = listOf("normal"), gender = null)
+        assertEquals(Verdict.Close, checker.checkEnglish("normal", abnormal).verdict)
+        assertEquals(Verdict.Wrong, checker.checkEnglish("normal", abnormal, listOf(normal)).verdict)
+        assertEquals(Verdict.Close, checker.checkEnglish("abnormall", abnormal, listOf(normal)).verdict)
+        assertEquals(Verdict.Correct, checker.checkEnglish("abnormal", abnormal, listOf(normal, abnormal)).verdict, "its own meaning comes first")
+    }
+
     @Test
     fun severalMeaningsTypedAtOnceAreRightWhenEachOneIs() {
         assertEquals(Verdict.Correct, english("house, home", "house", "home"))

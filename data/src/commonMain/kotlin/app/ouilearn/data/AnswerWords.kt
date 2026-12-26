@@ -85,6 +85,14 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
             .flatMap { listOf(it.term) + it.feminine } - differences.eitherFor(entry.id).toSet()
     }
 
+    /** The cards of the opposites [entry] lists, whose meanings are wrong for it. A noun's opposite isn't the verb of the same letters. */
+    suspend fun opposites(entry: Entry): List<Entry> {
+        if (entry.antonyms.isEmpty()) return emptyList()
+        val terms = entry.antonyms.filter { it.card == null }.map { it.term }
+        return db.entries().withTerms(terms).map { decodeEntry(it.json) }.filter { it.pos == entry.pos } +
+            db.entries().getAll(entry.antonyms.mapNotNull { it.card }).map { decodeEntry(it.json) }
+    }
+
     /** What tells [entry] apart from the words easily mistaken for it, each time with the cards of those words. */
     suspend fun differences(entry: Entry): List<Pair<String, List<Entry>>> {
         val found = content.wordDifferences().about(entry.id)

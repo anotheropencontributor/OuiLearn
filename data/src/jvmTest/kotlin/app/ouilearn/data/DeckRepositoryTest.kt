@@ -154,6 +154,10 @@ class DeckRepositoryTest {
             // Opposites can share an English word.
             assertEquals(emptySet<String>(), alsoRight("suivre"))
             assertEquals("only the other card lists it", emptySet<String>(), alsoRight("la"))
+            suspend fun opposites(id: String) = repo.answers.opposites(words.first { it.id == id }).map { it.id }
+            assertEquals(listOf("mener"), opposites("suivre"))
+            assertEquals(listOf("la"), opposites("ci"))
+            assertEquals(emptyList<String>(), opposites("la"))
             // "kind" the adjective and "kind" the noun.
             assertEquals(setOf("aimable"), alsoRight("gentil"))
             assertEquals(emptySet<String>(), alsoRight("genre"))

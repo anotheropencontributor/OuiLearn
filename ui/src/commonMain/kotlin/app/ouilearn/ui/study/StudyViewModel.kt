@@ -324,7 +324,7 @@ class StudyViewModel(
                     s.typed, entry, s.settings.region, s.soundsLike?.all.orEmpty(),
                     ruledOut = homophones?.of(entry.id)?.bare.orEmpty(),
                 )
-                Direction.Recognition -> checker.checkEnglish(s.typed, entry)
+                Direction.Recognition -> checker.checkEnglish(s.typed, entry, deck.answers.opposites(entry))
             }
             val another = when (result.verdict) {
                 Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound, Verdict.Close, Verdict.Wrong -> true

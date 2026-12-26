@@ -31,9 +31,10 @@ internal object EnglishAnswers {
      * A card also takes the answers of [Entry.accept] and [Entry.explicitAnswers], which it doesn't
      * show. The result then names the card's own first meaning, so no message shows an answer the card
      * doesn't. The explicit ones count only as they are written: many are a letter away from an ordinary
-     * word, and a wrong "duck" for « banane » must not be told it is close.
+     * word, and a wrong "duck" for « banane » must not be told it is close. A meaning of one of the
+     * [opposites] is no typo either: "normal" for « anormal ».
      */
-    fun check(input: String, entry: Entry): AnswerResult {
+    fun check(input: String, entry: Entry, opposites: List<Entry> = emptyList()): AnswerResult {
         val typed = english(input)
         if (typed.isEmpty()) return AnswerResult(Verdict.Wrong, null)
         val word = entry.type == EntryType.Word
@@ -54,6 +55,7 @@ internal object EnglishAnswers {
                 (if (ONES.containsMatchIn(accepted)) impersonal else keys).any { a -> wanted.any { b -> EnglishSpelling.sameAnswer(a, b) } }
             }
         }?.let { return AnswerResult(Verdict.Correct, onCard(it)) }
+        if (opposites.any { check(input, it).verdict == Verdict.Correct }) return AnswerResult(Verdict.Wrong, null)
         val spelled = EnglishSpelling.canonical(typed)
         val number = entry.pos == PartOfSpeech.Numeral.french
         options.firstOrNull { option ->
@@ -64,7 +66,7 @@ internal object EnglishAnswers {
         // Several meanings typed at once, "house, home" or "house / home", are right when each one is.
         val parts = if (whole) emptyList() else topLevelParts(input).flatMap { if (ANY_BRACKET.containsMatchIn(it)) listOf(it) else it.split(SLASH) }
             .filter { it.any(Char::isLetterOrDigit) }
-        if (parts.size > 1) return parts.map { check(it, entry) }.maxBy { SEVERITY[it.verdict.ordinal] }
+        if (parts.size > 1) return parts.map { check(it, entry, opposites) }.maxBy { SEVERITY[it.verdict.ordinal] }
         return AnswerResult(Verdict.Wrong, null)
     }
 

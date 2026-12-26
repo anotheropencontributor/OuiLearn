@@ -224,9 +224,10 @@ class AnswerChecker(
 
     /**
      * A card also takes the answers of [Entry.accept], which it doesn't show. The result then names
-     * the card's own first meaning, so no message shows an answer the card doesn't.
+     * the card's own first meaning, so no message shows an answer the card doesn't. A meaning of one of
+     * the [opposites] is wrong, however near it is.
      */
-    fun checkEnglish(input: String, entry: Entry): AnswerResult = EnglishAnswers.check(input, entry)
+    fun checkEnglish(input: String, entry: Entry, opposites: List<Entry> = emptyList()): AnswerResult = EnglishAnswers.check(input, entry, opposites)
 
     private class Match(val verdict: Verdict, val article: String?)
 

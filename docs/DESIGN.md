@@ -172,6 +172,8 @@ Texts travel as lines anyone can read and write, not as a code, because people w
 
 Any text can be listened to. The voice reads one paragraph at a time and the page follows it, so a learner can read along, look away, or go back to a sentence they missed. The controls stay under the text and leave the words alone: while they are open, a tap picks the paragraph to hear, and closing them brings back the meanings. Slow is one button, because a voice that is right for a word is often too fast for a page. Hearing a text to its end counts as reading it.
 
+The end of a study session can suggest a text, because words just reviewed are easiest to recognise in a story the same day. The text has to be unread, at the learner's level, and hold at least two of the session's words. Words that a quarter of the texts have don't count. When nothing fits, nothing is suggested, and the line never takes the place of the main button.
+
 ### Tapping a word, and the underline
 
 Every word in a lesson, a story, or a situation that is in the decks can be tapped, and so can the words of an example on a word's page. In a trainer, a drill, or a lesson's questions, the finished sentence can be tapped once the question is answered. Before that, a tap would give the answer away. A look at a word counts as nothing: the question and its answer are still there afterwards. The sheet starts with what the word means in this sentence, then shows the rest of what a card shows (gender, type, register, and an example) and one action, **Add to my cards**. That is the same "learn it" as when sorting easier words. A word added this way is always studied, even when the learner's settings would otherwise leave it out, for instance a topic they haven't focused on, the other region, or a level or card type they turned off. They asked for that word, and the sheet tells them it comes first among their new cards.
@@ -179,6 +181,10 @@ Every word in a lesson, a story, or a situation that is in the decks can be tapp
 The dashed underline is on by default, and one switch turns it off in Settings or in the feature info sheets. It marks only the words at or above the learner's level that they haven't learned yet. Underlining every unknown A1 word for a beginner, or every known word for anyone, would be noise. The line is dashed, under the baseline, and in the accent colour, so it doesn't look like a link or a spelling mistake.
 
 The app recognises a word in its other forms too, irregular verbs included. Where one spelling could be two words, the app goes by the words around it. For a participle that is also an adjective, such as « déplacé » (moved, or uncalled for), the sheet offers the other reading as well. An everyday word spelled like a rarer noun (« il est », « son livre ») is only taken as the noun after a determiner. A word used only in France or only in Québec never takes the spelling of a general word, because a wrong meaning is worse than none.
+
+### Expressions on a word's page
+
+A word is often learned for what it is said with: « besoin » matters mostly in « avoir besoin de ». So its page shows the constructions first, then the expressions, below its own examples. A very common verb is in so many that they say little about it, so « faire » shows only those with no other word to look up. An expression mostly used in the other region shows with its label, unless the learner has turned the other region's words off.
 
 ### Info buttons
 
@@ -242,7 +248,7 @@ With a keyboard attached, the common actions have keys: search, the five tabs, s
 
 Screens move the way they are arranged. A screen you open slides in from the right on a spring and slides back out when you leave. The tabs, setup steps, and tour pages slide a little towards the side they sit on and fade, and so does Today when setup is done. The same layout makes sideways swipes predictable. On a tab, a swipe moves to the next tab, and the Learn tab's own three tabs come first. On a page you came to from somewhere, a swipe to the right goes back. Once a question is answered, a swipe to the left is the same as Next. A swipe never answers or grades anything and never leaves a round of exercises half done. Swiping can be turned off.
 
-A word leads to its synonyms and opposites, to the words in its examples, and from there to more words, often round in a circle. Back always goes back one page, to the place where that page was left, however many are open and whichever way the learner goes back. A word opened a second time is a new step, as in a browser, so Back never skips a page the learner remembers. From the third word or grammar point in a row, a cross in the top bar leaves them all for the page the row began on. A link to the page already open does nothing. A row keeps 40 pages, because each takes memory. Past that, the next page takes the place of the one in front, and the page the row began on always stays.
+A word leads to its synonyms and opposites, to the expressions it is in, to the words in its examples, and from there to more words, often round in a circle. Back always goes back one page, to the place where that page was left, however many are open and whichever way the learner goes back. A word opened a second time is a new step, as in a browser, so Back never skips a page the learner remembers. From the third word or grammar point in a row, a cross in the top bar leaves them all for the page the row began on. A link to the page already open does nothing. A row keeps 40 pages, because each takes memory. Past that, the next page takes the place of the one in front, and the page the row began on always stays.
 
 On a wide window the word opened from a list stands beside it, and what it links to opens there too, so the list isn't lost to the first synonym. The same rules hold in that pane, with an arrow of its own. The word picked in the list is where the row begins, so that is where the cross leads, and picking it again does the same. Lessons, texts, and practice open over the list, since they need the room.
 
@@ -274,7 +280,7 @@ Learn is for what to do next, and Browse is for finding something. Its first pag
 
 One search covers the whole app. A learner who types « imparfait » may want the lesson, the practice, or the word, and shouldn't have to know which part of the app has it. Words come first, because a search is most often for a word.
 
-Each point of grammar has a page, although the lessons are named after what they teach to say. Someone who has met object pronouns in a class or a book looks for them by that name, in French or in English. The page only gathers what is there already: the lessons, the common mistakes, the practice, and sentences from the texts.
+Each point of grammar has a page, although the lessons are named after what they teach to say. Someone who has met object pronouns in a class or a book looks for them by that name, in French or in English. The page only gathers what is there already: the lessons, the common mistakes, the practice, and sentences from the texts. Its round of questions is made of the ones written for those lessons and mistakes. It keeps no score, because a lesson's stars stand for a whole lesson, and a second measure of the same questions would only confuse.
 
 ### Beside a class
 

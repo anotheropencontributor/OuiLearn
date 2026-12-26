@@ -30,6 +30,9 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - What the other region says is now under **Synonyms**, with its label. It also says which wording it stands for: on the page of « pétard », « être en (beau) fusil » stands for « être en pétard ».
 - With **Show region-specific equivalents** off, **Opposites** also leaves out the other region's words.
 - A word's page leads to its topics, and a verb's to practice on that verb.
+- A word's page shows the constructions and expressions that use it, such as « avoir besoin de » on the page of « besoin ». With many of them, the first few show and a button brings the rest. An expression's page leads to its main words.
+- Under **Easily mixed up**, the other words open their own page.
+- When there is a common mistake about a word, the word's page leads to it, and the mistake's page leads to its words. A grammar word's page leads to its grammar points and common mistakes too, and they lead back to it.
 
 ### Browse and search
 
@@ -45,6 +48,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - « En » and other small words that the search left out are listed again, and « ne… guère » is listed once.
 - In **Progress**, the number of words you know and each level open the words they count.
 - Lessons and common mistakes lead to their grammar, and in a situation, other ways to say something open their card.
+- A topic's page also has the lessons and the reading texts on it. Many more texts now have their topics.
+- The end of a reading text also leads to the grammar points it shows.
 - A topic under a reading text opens the topic's page. It used to start a study session.
 - The word list keeps room for its words on a phone held sideways and with very large text.
 
@@ -70,6 +75,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - Ten more everyday texts to read, from beginner to intermediate (CEFR levels A1–B1), set in France and in Québec: a café menu, the way to a friend's home, a week at a sports centre, a note about a sick child, a late train, a flat to visit, a sweater to exchange, a job application, a notice about sorting rubbish, and a week without a phone.
 - Twelve new lessons are about expressions, one at B1, seven at B2, three at C1, and one at C2: proverbs, moods, work and money, love and quarrels, character, food, the body, weather and colours, saying how something was done, numbers, the news, and old words that live in one phrase. Each has a conversation and exercises, and leads to practice on its expressions.
+- A grammar point's page has **Practise this point**, a round of questions from its lessons and common mistakes. Your lesson scores stay as they are.
+- At the end of a study session, OuiLearn suggests a reading text at your level that uses some of the words you've just studied, when it has one you haven't read.
 - A typed answer is wrong when it is a word the card lists as its opposite, even one only a letter or two away, such as « décélérer » for « accélérer ».
 - Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
 - British spelling covers many more words, such as "synchronise".

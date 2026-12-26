@@ -462,6 +462,7 @@
     <string name="section_other_ways">Synonymes</string>
     <string name="section_opposites">Contraires</string>
     <string name="section_examples">Exemples</string>
+    <string name="section_word_by_word">Mot par mot</string>
     <string name="section_mixed_up">À ne pas confondre</string>
     <string name="section_notes">Remarques d’usage</string>
     <string name="section_conjugations">Conjugaison</string>
@@ -1200,6 +1201,7 @@
         <item quantity="other">Vous pouvez vous arrêter ici ou continuer : il reste %1$d cartes.</item>
     </plurals>
     <string name="mistakes_title">Erreurs fréquentes</string>
+    <string name="mistakes_words">Les mots en question</string>
     <string name="mistakes_intro">Chaque fiche explique l’erreur et la bonne tournure, avec quelques exercices rapides. Les explications sont en anglais. Commencez par celles que vous reconnaissez dans votre propre français.</string>
     <plurals name="mistakes_card">
         <item quantity="one">Un mélange de %1$d question</item>
@@ -1239,6 +1241,16 @@
         <item quantity="one">%1$d mot commencé sur %2$d</item>
         <item quantity="many">%1$d mots commencés sur %2$d</item>
         <item quantity="other">%1$d mots commencés sur %2$d</item>
+    </plurals>
+    <plurals name="topics_lessons">
+        <item quantity="one">%1$d leçon sur ce thème</item>
+        <item quantity="many">%1$d leçons sur ce thème</item>
+        <item quantity="other">%1$d leçons sur ce thème</item>
+    </plurals>
+    <plurals name="topics_texts">
+        <item quantity="one">%1$d texte à lire</item>
+        <item quantity="many">%1$d textes à lire</item>
+        <item quantity="other">%1$d textes à lire</item>
     </plurals>
     <plurals name="topics_known">
         <item quantity="one">%1$d connu</item>
@@ -1342,6 +1354,11 @@
         <item quantity="one">S’entraîner sur ce mot</item>
         <item quantity="many">S’entraîner sur ces %1$d mots</item>
         <item quantity="other">S’entraîner sur ces %1$d mots</item>
+    </plurals>
+    <plurals name="study_text_words">
+        <item quantity="one">Un texte à lire, avec %1$d des mots que vous venez d’étudier</item>
+        <item quantity="many">Un texte à lire, avec %1$d des mots que vous venez d’étudier</item>
+        <item quantity="other">Un texte à lire, avec %1$d des mots que vous venez d’étudier</item>
     </plurals>
     <string name="study_practise_slipped_note">Cet entraînement n’enregistre aucune révision.</string>
     <string name="study_easier_label">Mot plus facile</string>
@@ -1599,6 +1616,14 @@
     <string name="grammar_title">Grammaire</string>
     <string name="grammar_builds_on">S’appuie sur</string>
     <string name="grammar_in_texts">Dans les textes</string>
+    <string name="grammar_practise">S’entraîner sur ce point</string>
+    <plurals name="grammar_practise_note">
+        <item quantity="one">%1$d question tirée de ses leçons et de ses erreurs fréquentes. Vos résultats aux leçons ne changent pas.</item>
+        <item quantity="many">%1$d questions tirées de ses leçons et de ses erreurs fréquentes. Vos résultats aux leçons ne changent pas.</item>
+        <item quantity="other">%1$d questions tirées de ses leçons et de ses erreurs fréquentes. Vos résultats aux leçons ne changent pas.</item>
+    </plurals>
+    <string name="grammar_practise_few">Il y a trop peu de questions sur ce point pour en faire une série.</string>
+    <string name="grammar_practise_all">Vous avez vu toutes les questions sur ce point.</string>
     <string name="grammar_also">Aussi dans</string>
     <string name="info_practice_body">Des questions sur un seul point à la fois : le genre des noms, les terminaisons des verbes, les erreurs fréquentes, les expressions, les mots de liaison et quoi dire dans une situation. Vous pouvez aussi écouter un texte entier. Quand une leçon terminée propose un entraînement, il vient en premier.\n\nCes exercices sont en plus. Vos révisions et vos nouvelles cartes sont dans Aujourd’hui.</string>
     <string name="info_grammar_body">Tous les points de grammaire des leçons, à tous les niveaux. Chacun a une page avec ses leçons, celles sur lesquelles elles s’appuient, les erreurs fréquentes, de quoi s’entraîner et des phrases tirées des textes. Ouvrez une phrase pour lire la suite.</string>

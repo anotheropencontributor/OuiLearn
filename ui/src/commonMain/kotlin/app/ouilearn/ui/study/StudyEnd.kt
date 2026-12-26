@@ -37,6 +37,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -51,18 +52,23 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.data.Extra
 import app.ouilearn.data.StudyMode
+import app.ouilearn.data.SuggestedText
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.EndButton
 import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndTitle
+import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.WordBlock
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
@@ -98,6 +104,7 @@ import app.ouilearn.ui.res.study_practice_done_body
 import app.ouilearn.ui.res.study_practice_empty
 import app.ouilearn.ui.res.study_practise_slipped
 import app.ouilearn.ui.res.study_practise_slipped_note
+import app.ouilearn.ui.res.study_text_words
 import app.ouilearn.ui.res.study_wait_body
 import app.ouilearn.ui.res.study_wait_go
 import app.ouilearn.ui.res.study_wait_later
@@ -106,10 +113,14 @@ import app.ouilearn.ui.res.today_back_more
 import app.ouilearn.ui.res.today_goal_left
 import app.ouilearn.ui.res.today_goal_met
 import app.ouilearn.ui.res.today_goal_progress
+import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.animSpring
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -320,6 +331,35 @@ internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit) {
         )
     }
 }
+
+/**
+ * A text to read next that uses some of the session's words. It comes in with the page or not at all, so
+ * that nothing moves under a finger, and nothing stands here when no unread text at the learner's level fits.
+ */
+@Composable
+internal fun TextToRead(state: StudyUiState, onOpenText: (String) -> Unit) {
+    val container = appContainer()
+    val totals by container.activityProgress.totals.collectAsStateWithLifecycle(null)
+    val read = totals?.readingsDone
+    val found by produceState<SuggestedText?>(null, state.answeredWords, read == null) {
+        value = read?.let {
+            withContext(Dispatchers.Default) {
+                withTimeoutOrNull(TEXT_WAIT_MS) { container.deck.finder.textWith(state.answeredWords, state.settings.startLevel, it) }
+            }
+        }
+    }
+    val suggested = found ?: return
+    PageRow(
+        requireNotNull(LinkKind.Reading.routine?.activity?.icon),
+        fr(suggested.text.title),
+        { onOpenText(suggested.text.id) },
+        Modifier.entrance(rememberEntrance(3)),
+        detail = pluralStringResource(Res.plurals.study_text_words, suggested.words, suggested.words),
+    )
+}
+
+/** How long the end of a session waits for its text: no longer than its parts take to come in. */
+private const val TEXT_WAIT_MS = 400L
 
 @Composable
 internal fun Finished(

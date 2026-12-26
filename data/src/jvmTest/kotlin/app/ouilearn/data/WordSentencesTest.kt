@@ -67,6 +67,29 @@ class WordSentencesTest {
     }
 
     @Test
+    fun aWordsPageFindsItsExpressionsTheEasiestFirst() = runBlocking {
+        val expressions = deck.finder.expressionWords()
+        val entries = deck.getAll(expressions.using(idOf("besoin", "nom"))).values
+        assertTrue(entries.any { it.term == "avoir besoin de" })
+        val coup = expressions.using(idOf("coup", "nom")).let { ids -> deck.getAll(ids).let { found -> ids.map(found::getValue) } }
+        assertEquals(coup.map { it.level }.sorted(), coup.map { it.level })
+        assertTrue(coup.none { it.unlisted })
+    }
+
+    @Test
+    fun aSuggestedTextIsUnreadAtTheLevelAndUsesTheWords() = runBlocking {
+        val words = listOf("fromage", "corbeau", "renard").mapTo(LinkedHashSet()) { idOf(it, "nom") }
+        val first = checkNotNull(deck.finder.textWith(words, Level.A1, emptySet()))
+        assertEquals(Level.A1, first.text.level)
+        assertTrue(words.count { first.text.id in deck.finder.textUses().of(it) } == first.words && first.words >= 2)
+        val next = deck.finder.textWith(words, Level.A1, setOf(first.text.id))
+        assertTrue(next?.text?.id != first.text.id)
+        // One word, or words that most texts have, are no reason to read a text.
+        assertEquals(null, deck.finder.textWith(setOf(words.first()), Level.A1, emptySet()))
+        assertEquals(null, deck.finder.textWith(setOf(idOf("être", "verbe"), idOf("avoir", "verbe")), Level.A1, emptySet()))
+    }
+
+    @Test
     fun aWordOfTheLearnersOwnHasNone() = runBlocking {
         val id = DeckRepository.CUSTOM_PREFIX + "covoit"
         deck.own.save(Entry(id = id, type = EntryType.Word, level = Level.A1, term = "covoit", en = listOf("ride share")))

@@ -90,7 +90,7 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<SearchRoute>() -> Res.string.sidebar_search
         destination.hasRoute<WordsRoute>() -> Res.string.browse_all_words
         destination.hasRoute<NotesRoute>() || destination.hasRoute<NoteRoute>() -> Res.string.notes_title
-        destination.hasRoute<GrammarRoute>() || destination.hasRoute<GrammarPointRoute>() -> Res.string.grammar_title
+        destination.hasRoute<GrammarRoute>() || destination.hasRoute<GrammarPointRoute>() || destination.hasRoute<PointPracticeRoute>() -> Res.string.grammar_title
         else -> null
     }
     return if (page == null) "OuiLearn" else stringResource(Res.string.window_title, stringResource(page))

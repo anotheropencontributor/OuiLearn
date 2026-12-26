@@ -886,7 +886,7 @@ private fun LessonWords(ui: LessonUi, onLearnWords: () -> Unit) {
 
 /** A missed exercise's finished sentence, with the reason for the answer or, without one, its meaning. */
 @Composable
-private fun missedSentence(exercise: Exercise, given: String?, putRight: Boolean, page: NotePage?): MissedSentence = MissedSentence(
+internal fun missedSentence(exercise: Exercise, given: String?, putRight: Boolean, page: NotePage?): MissedSentence = MissedSentence(
     french = if (exercise.type == ExerciseType.Gap) filledIn(exercise.fr.orEmpty(), Lessons.GAP, exercise.answer) else AnnotatedString(fr(exercise.sentence), answerStyle()),
     spoken = exercise.sentence,
     reason = exercise.why?.let { fr(it) } ?: en(exercise.en),

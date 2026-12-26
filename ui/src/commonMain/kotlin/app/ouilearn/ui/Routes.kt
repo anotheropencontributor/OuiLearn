@@ -29,6 +29,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable object GrammarRoute
 @Serializable data class GrammarPointRoute(val id: String)
+@Serializable data class PointPracticeRoute(val id: String)
 @Serializable object SituationsRoute
 @Serializable object ProgressRoute
 

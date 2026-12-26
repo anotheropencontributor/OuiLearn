@@ -89,6 +89,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.answer.Choices
 import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.reading.ReadingKind
@@ -163,6 +164,7 @@ import app.ouilearn.ui.components.verdictContainer
 import app.ouilearn.ui.components.verdictInk
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NotesOnPage
@@ -214,6 +216,7 @@ import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.screenSpring
+import kotlin.math.abs
 import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -273,12 +276,17 @@ private fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys
 data class ReadingUi(
     val text: ReadingText? = null,
     val lessons: List<Lesson> = emptyList(),
+    /** Points of grammar the text shows at work, the closest to its level first. */
+    val points: List<GrammarPoint> = emptyList(),
     val topics: List<Topic> = emptyList(),
     /** The texts at this one's level, in the library's order, to offer the next one at the end. */
     val levelTexts: List<ReadingText> = emptyList(),
     /** A text of the learner's own was deleted while it was open. */
     val gone: Boolean = false,
 )
+
+/** How many points of grammar the end of a text leads to. */
+private const val MOST_POINTS = 3
 
 class ReadingViewModel(
     private val content: ContentRepository,
@@ -313,7 +321,9 @@ class ReadingViewModel(
             words.setText(text.glossary, text.paragraphs.flatMap { listOfNotNull(it.fr, it.footnote) })
             val lessons = content.lessons().lessons.filter { it.id in text.lessons }
             val levelTexts = content.reading().texts.filter { it.level == text.level }
-            _state.update { it.copy(text = text, lessons = lessons, levelTexts = levelTexts) }
+            val points = content.grammarPoints().points.filter { point -> point.texts.any { it.id == id } }
+                .sortedBy { abs(it.level.ordinal - text.level.ordinal) }.take(MOST_POINTS)
+            _state.update { it.copy(text = text, lessons = lessons, points = points, levelTexts = levelTexts) }
             deckReady.first { it }
             val topics = content.topics().filter { it.id in text.topics }
             _state.update { it.copy(topics = topics) }
@@ -392,6 +402,7 @@ private fun ReadingPage(
     val visit by rememberSaveable(id) { mutableStateOf(Random.nextInt()) }
     var answeredQuestions by rememberSaveable(id, visit) { mutableStateOf("") }
     val french = frenchUi()
+    val points = ui.points.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) }
     // Opened at a sentence, a text is only looked at: it keeps the place the learner was reading at
     // and isn't marked read, until they turn a page, or read on from its start with no place kept.
     var reading by rememberSaveable(id) { mutableStateOf(paragraph == null) }
@@ -818,6 +829,7 @@ private fun ReadingPage(
                                         read = read,
                                         next = if (text.own != null) null else nextUnread(ui.levelTexts, id, totals.readingsDone),
                                         links = ui.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) } +
+                                            points +
                                             ui.topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
                                         onMarkRead = ::markRead,
                                         onOpenReading = onOpenReading,

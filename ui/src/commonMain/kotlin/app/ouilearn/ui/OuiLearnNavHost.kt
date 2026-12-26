@@ -493,6 +493,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<MistakesRoute>(width = LargePageWidth) { back -> page(MistakesRoute, back) }
                 screen<MistakeRoute>(fullWidth = true) { back -> page(back.toRoute<MistakeRoute>(), back) }
                 screen<DrillRoute>(fullWidth = true) { back -> page(back.toRoute<DrillRoute>(), back) }
+                screen<PointPracticeRoute>(fullWidth = true) { back -> page(back.toRoute<PointPracticeRoute>(), back) }
                 screen<TriageRoute>(fullWidth = true) { back -> page(TriageRoute, back) }
                 // Browse and its pages keep the whole width: with room, what is open stands beside the list.
                 composable<BrowseRoute> { back -> TabBox(tabFrame, reselectTicks[2]) { page(BrowseRoute, back) } }

@@ -15,14 +15,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -30,6 +33,7 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.GrammarQuote
 import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.PointPractice
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.reading.ReadingText
@@ -51,7 +55,9 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.practiceLinks
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.frenchUi
@@ -60,9 +66,13 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.grammar_also
 import app.ouilearn.ui.res.grammar_builds_on
 import app.ouilearn.ui.res.grammar_in_texts
+import app.ouilearn.ui.res.grammar_practise
+import app.ouilearn.ui.res.grammar_practise_few
+import app.ouilearn.ui.res.grammar_practise_note
 import app.ouilearn.ui.res.lessons_done
 import app.ouilearn.ui.res.links_practise
 import app.ouilearn.ui.res.mistakes_title
+import app.ouilearn.ui.res.mistakes_words
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -71,6 +81,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** A point with everything in the app that goes with it. */
@@ -82,8 +93,12 @@ data class PointUi(
     val mistakes: List<Mistake>,
     val practice: Practice,
     val quotes: List<Pair<GrammarQuote, ReadingText>>,
+    /** The small words its lessons teach, such as « dont ». */
+    val words: List<String>,
     val also: List<Lesson>,
     val done: Set<String>,
+    /** How many questions the lessons and the mistakes have on it. */
+    val questions: Int = 0,
 )
 
 class GrammarPointViewModel(content: ContentRepository, lessonProgress: LessonProgress, id: String) : ViewModel() {
@@ -101,8 +116,10 @@ class GrammarPointViewModel(content: ContentRepository, lessonProgress: LessonPr
             mistakes = content.mistakes().mistakes.filter { it.id in point.mistakes },
             practice = practice(point, lessons),
             quotes = point.texts.mapNotNull { quote -> texts[quote.id]?.let { quote to it } },
+            words = point.lessons.flatMap { library[it]?.teaches.orEmpty() }.distinct(),
             also = (point.also - before).mapNotNull(library::get),
             done = LessonProgress.done(records, marks),
+            questions = content.questionsOn(point).size,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -130,6 +147,7 @@ fun GrammarPointScreen(
     onBack: (() -> Unit)?,
     onOpenLink: (AppLink) -> Unit,
     onOpenText: (textId: String, paragraph: Int) -> Unit,
+    onPractise: () -> Unit,
 ) {
     val vm = appViewModel(key = "point-$id") { GrammarPointViewModel(it.content, it.lessonProgress, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
@@ -156,7 +174,9 @@ fun GrammarPointScreen(
                         PlaceRow(null, mistake.shownTitle(), mistake.level.name, { onOpenLink(AppLink(LinkKind.Mistake, mistake.id, mistake.title)) })
                     }
                 }
+                PractisePoint(shown.questions, onPractise)
                 RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(shown.practice, emptyList(), french), onOpenLink)
+                RelatedLinks(stringResource(Res.string.mistakes_words), shown.words.map { AppLink(LinkKind.GrammarWord, it, it) }, onOpenLink)
                 if (shown.quotes.isNotEmpty()) {
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                         GroupHeading(stringResource(Res.string.grammar_in_texts))
@@ -166,6 +186,24 @@ fun GrammarPointScreen(
                 LessonRows(stringResource(Res.string.grammar_also), shown.also, shown.done, french, onOpenLink)
             }
         }
+    }
+}
+
+/** A round on the point itself, or why there is none. */
+@Composable
+private fun PractisePoint(questions: Int, onPractise: () -> Unit) {
+    val enough = questions >= PointPractice.FEWEST
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        if (enough) {
+            FilledTonalButton(onClick = onPractise, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(stringResource(Res.string.grammar_practise), textAlign = TextAlign.Center)
+            }
+        }
+        Text(
+            if (enough) pluralStringResource(Res.plurals.grammar_practise_note, questions, questions) else stringResource(Res.string.grammar_practise_few),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

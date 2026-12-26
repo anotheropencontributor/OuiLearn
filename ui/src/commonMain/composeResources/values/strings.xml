@@ -402,6 +402,7 @@
     <string name="section_other_ways">Synonyms</string>
     <string name="section_opposites">Opposites</string>
     <string name="section_examples">Examples</string>
+    <string name="section_word_by_word">Word by word</string>
     <string name="section_mixed_up">Easily mixed up</string>
     <string name="section_notes">Usage notes</string>
     <string name="section_conjugations">Conjugations</string>
@@ -1199,6 +1200,7 @@
         <item quantity="other">You can stop here or keep going: %1$d cards left.</item>
     </plurals>
     <string name="mistakes_title">Common mistakes</string>
+    <string name="mistakes_words">The words it’s about</string>
     <string name="mistakes_intro">Each one explains the mistake and the fix, with a few quick drills. Start with the ones you recognise in your own French.</string>
     <plurals name="mistakes_card">
         <item quantity="one">A mix of %1$d question</item>
@@ -1235,6 +1237,14 @@
     <plurals name="topics_words_started">
         <item quantity="one">%1$d of %2$d words started</item>
         <item quantity="other">%1$d of %2$d words started</item>
+    </plurals>
+    <plurals name="topics_lessons">
+        <item quantity="one">%1$d lesson on this</item>
+        <item quantity="other">%1$d lessons on this</item>
+    </plurals>
+    <plurals name="topics_texts">
+        <item quantity="one">%1$d text to read</item>
+        <item quantity="other">%1$d texts to read</item>
     </plurals>
     <plurals name="topics_known">
         <item quantity="one">%1$d known</item>
@@ -1333,6 +1343,10 @@
     <plurals name="study_practise_slipped">
         <item quantity="one">Practise this one</item>
         <item quantity="other">Practise these %1$d</item>
+    </plurals>
+    <plurals name="study_text_words">
+        <item quantity="one">A text to read, with %1$d of the words you’ve just studied</item>
+        <item quantity="other">A text to read, with %1$d of the words you’ve just studied</item>
     </plurals>
     <string name="study_practise_slipped_note">This practice saves no review.</string>
     <string name="study_easier_label">Easier word</string>
@@ -1580,6 +1594,13 @@
     <string name="grammar_title">Grammar</string>
     <string name="grammar_builds_on">Builds on</string>
     <string name="grammar_in_texts">In the texts</string>
+    <string name="grammar_practise">Practise this point</string>
+    <plurals name="grammar_practise_note">
+        <item quantity="one">%1$d question from its lessons and common mistakes. Your lesson scores stay as they are.</item>
+        <item quantity="other">%1$d questions from its lessons and common mistakes. Your lesson scores stay as they are.</item>
+    </plurals>
+    <string name="grammar_practise_few">There are too few questions on this point for a round.</string>
+    <string name="grammar_practise_all">You’ve now had every question on this point.</string>
     <string name="grammar_also">Also in</string>
     <string name="info_practice_body">Questions on one thing at a time: genders, verb endings, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. When you have finished a lesson with something to practise, that comes first.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
     <string name="info_grammar_body">Every point of grammar in the lessons, at all levels. Each has a page with its lessons, the lessons those build on, common mistakes, practice, and sentences from the reading texts. Open a sentence to read on from there.\n\nTenses and moods keep their French names, as in French courses.</string>

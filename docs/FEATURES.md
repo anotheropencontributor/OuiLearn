@@ -97,6 +97,8 @@ Code: `ui/mistakes`, `core/mistakes`.
 
 Reads `mistakes.json`, shows the explanation and examples, and runs drills. A drill is a fixed set for one mistake, or a random mix of 12. `Mistakes.check` checks the answers. A miss comes back once at the end, and the score counts first tries. Every drill has a `why`, shown after answering whether the answer was right or wrong, and `MistakesTest` fails if one is missing.
 
+`Mistake.words` and `Mistake.grammarWords` name the cards and grammar words a mistake is about. The mistake's page links to them, and their pages link back.
+
 After a wrong answer, `RuleLink` in the `AnswerPanel` opens the mistake's page. The round is saved with the drill's screen, so Back shows the same question with its answer. Conjugation has the same link to the lesson on the tense (`Lessons.teaching`), for the tenses that have one.
 
 ## Learn and topics
@@ -135,7 +137,8 @@ Code: `ui/grammar`, `core/lessons/GrammarPoints.kt`.
 - `GrammarPoints.of` gives the point of a lesson, or null for the lessons that have none.
 - `forMistake` and `forTense` go from a common mistake or a tense to its points, and `byGroup` gives them all in the order to list them.
 - `search` finds a point by its names in either language, with `BrowseSearch`. It leaves out the plural "s", so « pronom COD » finds « pronoms COD », and a match inside a word doesn't count. When no name holds the words as typed, it finds the points that have each of them, in any order: « plus que parfait » finds « plus-que-parfait ».
-- The page lists the point's lessons, the lessons those build on, common mistakes, practice, and sentences from the texts. `GrammarQuote.shown` marks with « … » where a sentence was cut short. A sentence opens its text at that paragraph (`ReadingRoute.paragraph`). The learner's own place in the text stays until they turn a page. With no place kept, reading on from the text's start counts too. The visit doesn't change what Today offers to go on with.
+- The page lists the point's lessons, the lessons those build on, common mistakes, practice, the small words those lessons teach (`Lesson.teaches`), and sentences from the texts. `GrammarQuote.shown` marks with « … » where a sentence was cut short. A sentence opens its text at that paragraph (`ReadingRoute.paragraph`). The learner's own place in the text stays until they turn a page. With no place kept, reading on from the text's start counts too. The visit doesn't change what Today offers to go on with.
+- **Practise this point** opens `PointPracticeScreen`, a round of up to 12 questions (`PointPractice`) made of the exercises of the point's lessons and the drills of its mistakes. No question comes twice until all have been asked, and the last page says when that is so. A few questions left over go into the round before them. A point with fewer than five questions says so in place of the button. The round is saved with its screen only: it changes no lesson score, no card, and no count.
 - `GrammarPointRoute` holds the point's id, looked up through `idChanges().points`, so a link to a renamed point still opens.
 - The name is in the interface language, with the other one under it. A tense or a mood has only its French name, with a short English hint.
 
@@ -193,7 +196,7 @@ Code: `ui/topics`.
 The topics with their progress from `entry_topics`, and a page for each.
 
 - `TopicsScreen` shows them as tiles with how many of their words are started, or as rows beside the open topic on a wide window. Topics in focus come first, in the order set as the page opens, so a tile doesn't move away when its focus changes.
-- `TopicScreen` has the topic's words, then its expressions, each with where the learner is or **Add**, one **Practise** button for a study session, and the one place to put the topic in focus.
+- `TopicScreen` has the topic's words, then its expressions, each with where the learner is or **Add**, one **Practise** button for a study session, and the one place to put the topic in focus. Two rows above the words unfold its lessons (those with the topic in `Practice.topics`) and its reading texts (`ReadingText.topics`).
 - The bar and its numbers count words started. Known and Learning beside a word follow the same rule as Progress.
 - `Settings.topicPracticeCounts` (key `topic_practice_counts`, the **Count as reviews** switch on a topic's page) is on by default. While it is off, a topic's session is free practice. `StudyRepository.practiceSession` reads up to 20 of the topic's words in any state, and `SessionCards` grades them in memory without writing cards or reviews, so the goal and the streak are untouched. A routine step for that topic still counts the words. Again puts the card back three cards later, and undo works on that queue.
 - Marks from the ⋮ menu (`StudyViewModel.flag`) and notes (`saveNote`) still save, as they do anywhere else, since the learner asks for them.
@@ -222,8 +225,12 @@ Finds the words of a text and opens a sheet for the one tapped.
 
 Code: `ui/entry`, `data/WordSentences.kt`, `core/text/SentencePairs.kt`.
 
-The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its synonyms, opposites, and examples come next, then **Where you'll meet it**, which is looked up in the lessons and texts and can take a moment longer, so nothing above it moves under a finger.
+The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its synonyms, opposites, and examples come next. Then come the common mistakes about it, the constructions and expressions that use it, and **Where you'll meet it**. These are looked up in the decks, lessons, and texts and can take a moment longer, so nothing above them moves under a finger.
 
+- `ExpressionWords` (`core/text`) works out which words an expression is made of, with the word finder, so there is no list to keep. `WordFinder.expressionWords()` keeps the result with that finder. Constructions stand under a heading of their own before the expressions, the easiest first. Three show at first, and the rest when asked for.
+- Words such as « être », « faire », and « pas » (`LIGHT`) count only in an expression that has no other word, since they are in hundreds. Grammar words never count. What a construction has in brackets doesn't either.
+- `MISREAD` in the same file holds the expressions whose words the finder takes for others, such as « tomber des nues ». Look at it when expressions are added.
+- An expression's page has **Word by word**, with a link to each of those words.
 - **Where you'll meet it** shows up to three sentences from lessons and texts at the learner's level or below. The nearest level comes first, and lessons and texts take turns. Each has its English and the way to where it comes from. With no sentence to show, up to three places that use the word stand there themselves, and more are behind **Everywhere you'll meet it**.
 - An expression, a construction, or a linking word also leads to the lessons that practise it (`Lessons.practising`), their grammar points, and its families in Browse.
 - `SentencePairs` cuts a paragraph and its English into sentences, and gives them only when both sides have the same number. So a sentence never stands over the wrong English.
@@ -285,7 +292,7 @@ The chips that join screens, and the info sheets.
 - A topic's link opens its page, except under a lesson's **Practise it**, where it starts a session with the topic's words (`LinkKind.TopicPractice`).
 - Lessons and common mistakes link to the grammar point they are about (`GrammarPoints.of` and `forMistake`). A word's page links to its topics and, inside a verb's conjugation, to questions on that verb if Conjugation asks about it.
 - In a situation, another way to say an expression opens its card when it has one (`DeckRepository.namedBeside`).
-- Lessons list their situations, mistakes, and families of expressions and constructions (`tools/lessons/related.py`), and reading texts list their lessons and topics. The reverse links are worked out when a screen opens.
+- Lessons list their situations, mistakes, and families of expressions and constructions (`tools/lessons/related.py`), and reading texts list their lessons and topics. A text also ends with up to three of the grammar points that quote it. The reverse links are worked out when a screen opens.
 - A word's page has up to three sentences from lessons and texts under **Where you'll meet it** ([A word's page](#a-words-page)), and a link to every lesson and text that uses the word, from `WordFinder.lessonUses()` and `textUses()`. Every text, or every lesson example, is read with the word finder once, on the first page that needs it. The result is kept with that finder, so it is worked out again only when the finder is.
 - A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). When a lesson is passed, its first trainer is the end page's main button instead (`practiceStep`).
 - A Conjugation link carries its tenses in `ConjugationRoute(tenses)`. It starts one session with them through `ConjugationViewModel.start(tenses)`, without saving them as the learner's choice. A verb found in the search opens `ConjugationRoute(verb)`, which asks only that verb in the same way.

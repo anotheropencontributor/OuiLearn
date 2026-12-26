@@ -41,7 +41,7 @@ class WordMarker(
     private val words = WordIndex(words, forms, grammar)
     private val expressions = Expressions(this.words)
     private val senses = WordSenses(this.words, exceptions)
-    private val lookup = WordLookup(this.words, ::find)
+    private val lookup = WordLookup(this.words) { find(it) }
 
     /**
      * Builds the search indexes now rather than at the first letter typed, for a screen that is about
@@ -106,12 +106,19 @@ class WordMarker(
         if (end == w.end) w else w.copy(end = end)
     }
 
-    private fun find(text: String): List<TextWord> {
+    /**
+     * The words [text] is made of, each on its own: « tomber », « dans », « les », and « pommes » where
+     * [tappable] finds one expression.
+     */
+    fun singleWords(text: String): List<TextWord> = find(text, whole = false)
+
+    /** With [whole], an expression is one word. */
+    private fun find(text: String, whole: Boolean = true): List<TextWord> {
         val tokens = tokens(text)
         val out = ArrayList<TextWord>(tokens.size)
         var i = 0
         while (i < tokens.size) {
-            val expression = expressions.expressionAt(text, tokens, i)
+            val expression = if (whole) expressions.expressionAt(text, tokens, i) else null
             if (expression != null) {
                 val (n, word) = expression
                 if (word.id in SPLIT_NEGATIONS && n >= 3) {

@@ -162,38 +162,46 @@ enum class LinkKind(val routine: RoutineKind? = null) {
     Word,
     /** The cards of a [PhraseFamily], in the word list. */
     Family,
+    /** A small word such as « dont », by its term. */
+    GrammarWord,
 }
 
 /** [asWritten] keeps the label as the deck has it, for the one title that shows both regions' punctuation. */
 data class AppLink(val kind: LinkKind, val id: String, val label: String, val asWritten: Boolean = false)
 
 /** A row of links to related lessons, situations, mistakes, texts and topics, with a heading. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RelatedLinks(title: String, links: List<AppLink>, onOpen: (AppLink) -> Unit, modifier: Modifier = Modifier) {
     if (links.isEmpty()) return
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            links.forEach { link ->
-                AssistChip(
-                    onClick = { onOpen(link) },
-                    // A chip is as tall as one line; the padding keeps a title that wraps clear of its edges.
-                    label = { Text(if (link.asWritten) link.label else fr(link.label), modifier = Modifier.padding(vertical = 6.dp)) },
-                    leadingIcon = {
-                        Icon(
-                            link.kind.routine?.activity?.icon ?: when (link.kind) {
-                                LinkKind.Topic, LinkKind.TopicPractice -> Icons.Outlined.Category
-                                LinkKind.Grammar -> Icons.Outlined.Spellcheck
-                                LinkKind.Family -> Icons.Outlined.FormatQuote
-                                else -> Icons.Outlined.Translate
-                            },
-                            contentDescription = null,
-                            modifier = Modifier.size(AssistChipDefaults.IconSize),
-                        )
-                    },
-                )
-            }
+        LinkChips(links, onOpen)
+    }
+}
+
+/** The chips of [RelatedLinks], for a place that has its heading already. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LinkChips(links: List<AppLink>, onOpen: (AppLink) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        links.forEach { link ->
+            AssistChip(
+                onClick = { onOpen(link) },
+                // A chip is as tall as one line; the padding keeps a title that wraps clear of its edges.
+                label = { Text(if (link.asWritten) link.label else fr(link.label), modifier = Modifier.padding(vertical = 6.dp)) },
+                leadingIcon = {
+                    Icon(
+                        link.kind.routine?.activity?.icon ?: when (link.kind) {
+                            LinkKind.Topic, LinkKind.TopicPractice -> Icons.Outlined.Category
+                            LinkKind.Grammar -> Icons.Outlined.Spellcheck
+                            LinkKind.Family -> Icons.Outlined.FormatQuote
+                            else -> Icons.Outlined.Translate
+                        },
+                        contentDescription = null,
+                        modifier = Modifier.size(AssistChipDefaults.IconSize),
+                    )
+                },
+            )
         }
     }
 }

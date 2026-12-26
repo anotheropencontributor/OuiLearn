@@ -85,8 +85,13 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
             .flatMap { listOf(it.term) + it.feminine } - differences.eitherFor(entry.id).toSet()
     }
 
-    /** What tells [entry] apart from the words easily mistaken for it. */
-    suspend fun differences(entry: Entry): List<String> = content.wordDifferences().about(entry.id).map { it.text }
+    /** What tells [entry] apart from the words easily mistaken for it, each time with the cards of those words. */
+    suspend fun differences(entry: Entry): List<Pair<String, List<Entry>>> {
+        val found = content.wordDifferences().about(entry.id)
+        if (found.isEmpty()) return emptyList()
+        val cards = db.entries().getAll(found.flatMap { it.words }.distinct() - entry.id).associate { it.id to decodeEntry(it.json) }
+        return found.map { difference -> difference.text to difference.words.mapNotNull(cards::get) }
+    }
 
     /**
      * What a learner typed for [card], when it is another card's word or one of its forms, so the

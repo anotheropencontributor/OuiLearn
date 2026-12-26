@@ -219,6 +219,7 @@ Common mistakes for English speakers, written by hand. Each mistake has:
 - some `examples`, each with `wrong`, `right`, and `en`. An example the summary doesn't fit also has a `note`, which its sentence card shows instead.
 - at least two `drills`. A drill with `choices` is multiple choice. Without them it is typed, and `accept` lists other correct answers. `why` is required. It is shown after every answer and should say why the answer is right and, for multiple choice, why the other choices are wrong.
 - an optional `practice` (`tenses`, as `VerbTense` names, and `gender`), which adds a **Practise it** row that opens Conjugation in those tenses or Le or la, as for lessons below
+- `words`, the ids of the cards it is about, and `grammarWords`, the grammar words it is about by their terms. The pages of those words lead to the mistake.
 - `"verbatim": true` if its examples must not be re-spaced for the learner's region (the punctuation lesson)
 
 Write French in France style, with a space before ? ! : and ;. In French and in English, use the apostrophe and quotation marks the keyboard types (' and "). The app adapts the spacing for Québec and shows ’, ‘ ’, and “ ” on screen. Typed answers ignore case, punctuation, and hyphens, and accept missing accents with a warning.

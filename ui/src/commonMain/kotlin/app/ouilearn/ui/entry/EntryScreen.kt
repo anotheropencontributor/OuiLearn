@@ -238,13 +238,19 @@ class EntryViewModel(
             }
             _verbHomographs.value = homographs
             _participleLink.value = participleLink(entry)
+            val expressions = deck.finder.expressionWords()
+            val using = expressions.using(id)
+            val phrases = deck.getAll(using)
             val lessons = Lessons.practising(id, content.lessons().lessons)
             _places.value = EntryPlaces(
-                deck.finder.sentences.of(id, settingsRepo.current().startLevel),
-                situations,
-                content.topics().filter { id in it.entries },
-                lessons,
-                if (lessons.isEmpty()) emptyList() else content.grammarPoints().let { points -> lessons.mapNotNull { points.of(it.id) }.distinct() },
+                meetings = deck.finder.sentences.of(id, settingsRepo.current().startLevel),
+                situations = situations,
+                topics = content.topics().filter { id in it.entries },
+                lessons = lessons,
+                points = if (lessons.isEmpty()) emptyList() else content.grammarPoints().let { points -> lessons.mapNotNull { points.of(it.id) }.distinct() },
+                phrases = using.mapNotNull { phrases[it] },
+                words = expressions.of(id),
+                mistakes = content.mistakes().mistakes.filter { id in it.words },
             )
             _askable.value = isVerb && deck.trainers.conjugationVerbs(settingsRepo.current(), allLevels = true).any { it.infinitive == entry.term }
         }
@@ -479,6 +485,7 @@ private fun EntryPage(
                     places?.let {
                         val bare = vm.custom && entry.examples.isEmpty()
                         // With a mouse, the text of the page can be selected and copied.
+                        SelectableText(parts = true) { EntryPhrases(it, state.settings, onOpenLink) }
                         SelectableText(parts = true) {
                             EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(EditRoute(id, sentence = true)) }) else null)
                         }

@@ -11,11 +11,15 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.notes.NoteWords
+import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.text.ExpressionWords
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.Phrase
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.DeckRepository.Companion.CUSTOM_PREFIX
 import app.ouilearn.data.db.OuiDatabase
@@ -29,6 +33,7 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     private val textUses = kept.list<WordUses>()
     private val lessonUses = kept.list<WordUses>()
     private val noteWords = kept.list<NoteWords>()
+    private val expressionWords = kept.list<ExpressionWords>()
 
     /** Sentences for a word's page, from the same lessons and texts. */
     val sentences = WordSentences(this, content)
@@ -65,10 +70,32 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     }
 
     /**
+     * An unread text of [level] that uses at least [FEWEST_WORDS] of the words just studied, the one with the
+     * most of them, or null when none does. The words that a quarter of the texts have are no reason to read one.
+     */
+    suspend fun textWith(words: Set<String>, level: Level, read: Set<String>): SuggestedText? {
+        if (words.size < FEWEST_WORDS) return null
+        val texts = content.reading().texts
+        val uses = textUses()
+        val found = words.map { uses.of(it) }.filter { it.size <= texts.size / 4 }.flatten().groupingBy { it }.eachCount()
+        val text = texts.filter { it.level == level && it.id !in read }.maxByOrNull { found[it.id] ?: 0 } ?: return null
+        val count = found[text.id] ?: 0
+        return if (count < FEWEST_WORDS) null else SuggestedText(text, count)
+    }
+
+    /**
      * The lessons whose examples use each word, the same way as [textUses].
      */
     suspend fun lessonUses(): WordUses = uses(lessonUses) {
         content.lessons().lessons.map { l -> l.id to l.examples.map { it.fr } }
+    }
+
+    /** The expressions each word is in, and the words of each expression, with the [wordMarker]. */
+    suspend fun expressionWords(): ExpressionWords {
+        val marker = wordMarker()
+        return expressionWords.get(key = marker) {
+            ExpressionWords(marker, db.entries().phrases().map { Phrase(it.id, it.term, EntryType.valueOf(it.type)) })
+        }
     }
 
     private suspend fun uses(list: KeptLists.Kept<WordUses>, sources: suspend () -> List<Pair<String, List<String>>>): WordUses {
@@ -85,10 +112,16 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     }
 
     private companion object {
+        /** One word in common is chance. */
+        const val FEWEST_WORDS = 2
+
         /** The part of speech in an entry's stored json, e.g. "pos":"n. m.". */
         private val POS = Regex("\"pos\"\\s*:\\s*\"([^\"]*)\"")
     }
 }
+
+/** A [text] to read, with how many of the words just studied it uses. */
+data class SuggestedText(val text: ReadingText, val words: Int)
 
 /** The ids of the reading texts, or of the lessons, whose French uses each word, by word id, in content order. */
 class WordUses(private val byWord: Map<String, List<String>>) {

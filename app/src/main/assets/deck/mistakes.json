@@ -72,6 +72,11 @@
      "answer": "Elle a quarante ans.",
      "why": "Keep « ans »: « elle a quarante » on its own is unclear."
     }
+   ],
+   "words": [
+    "lx-avoir-verb",
+    "lx-an-noun",
+    "lx-age-noun"
    ]
   },
   {
@@ -135,6 +140,20 @@
      ],
      "why": "Sleepiness is something you have: avoir sommeil. « Elle est sommeil » is a direct copy of English."
     }
+   ],
+   "words": [
+    "lx-avoir-verb",
+    "lx-faim-noun",
+    "lx-soif-noun",
+    "lx-peur-noun",
+    "lx-raison-noun",
+    "lx-tort-noun",
+    "lx-sommeil-noun",
+    "j-ai-faim",
+    "avoir-raison",
+    "avoir-tort",
+    "avoir-sommeil",
+    "avoir-peur-de"
    ]
   },
   {
@@ -188,6 +207,12 @@
      ],
      "why": "Feeling cold is avoir froid. « Tu es froid ? » would ask whether the person is cold-hearted or cold to the touch."
     }
+   ],
+   "words": [
+    "lx-chaud-adj",
+    "lx-froid-adj",
+    "lx-chaud-noun",
+    "lx-froid-noun"
    ]
   },
   {
@@ -223,6 +248,10 @@
      ],
      "why": "Ne… plus means 'no longer': je n'ai plus faim. In speech people often drop the ne: « j'ai plus faim »."
     }
+   ],
+   "words": [
+    "lx-plein-adj",
+    "lx-faim-noun"
    ]
   },
   {
@@ -267,6 +296,12 @@
      ],
      "why": "« J'ai hâte ! » is the everyday way to look forward to something. « Je suis impatient » also works and agrees with who is speaking."
     }
+   ],
+   "words": [
+    "lx-excite-adj",
+    "lx-hate-noun",
+    "lx-exciter-verb",
+    "avoir-hate-de"
    ]
   },
   {
@@ -303,6 +338,9 @@
      ],
      "why": "« C'est logique » and « ça se tient » are the most natural ways to say something makes sense."
     }
+   ],
+   "words": [
+    "lx-sens-noun"
    ]
   },
   {
@@ -342,6 +380,10 @@
      ],
      "why": "Finishing something uses avoir: j'ai fini. « Je suis fini » would mean 'I'm done for'."
     }
+   ],
+   "words": [
+    "lx-finir-verb",
+    "lx-fini-adj"
    ]
   },
   {
@@ -392,6 +434,10 @@
      ],
      "why": "Making friends is se faire des amis, with the reflexive se. In the passé composé it takes être: je me suis fait."
     }
+   ],
+   "words": [
+    "lx-decision-noun",
+    "lx-prendre-verb"
    ]
   },
   {
@@ -442,6 +488,9 @@
      ],
      "why": "Il y a comes before the length of time: il y a dix minutes. « Dix minutes il y a » keeps the English word order and doesn't work."
     }
+   ],
+   "words": [
+    "il-y-a"
    ]
   },
   {
@@ -504,6 +553,12 @@
      ],
      "why": "Écouter already means 'to listen to', so the pronoun attaches directly: écoute-moi. There's no « à »."
     }
+   ],
+   "words": [
+    "lx-chercher-verb",
+    "lx-attendre-verb",
+    "lx-ecouter-verb",
+    "lx-regarder-verb"
    ]
   },
   {
@@ -563,6 +618,11 @@
      "answer": "à sa",
      "why": "Ressembler always takes à: elle ressemble à sa sœur. Without à the sentence is incomplete, and de is the wrong preposition."
     }
+   ],
+   "words": [
+    "lx-telephoner-verb",
+    "lx-repondre-verb",
+    "lx-ressembler-verb"
    ]
   },
   {
@@ -607,6 +667,10 @@
      ],
      "why": "« Aller voir » is the everyday way to visit someone. « Rendre visite à » is a little more formal."
     }
+   ],
+   "words": [
+    "lx-visiter-verb",
+    "lx-visite-noun"
    ]
   },
   {
@@ -656,6 +720,10 @@
      "answer": "sait",
      "why": "Savoir + infinitive means knowing how to do something: elle sait parler trois langues. Connaître never takes an infinitive."
     }
+   ],
+   "words": [
+    "lx-savoir-verb",
+    "lx-connaitre-verb"
    ]
   },
   {
@@ -699,6 +767,9 @@
      ],
      "why": "Actuel means 'current' or 'present', so le gouvernement actuel is the one in power now."
     }
+   ],
+   "words": [
+    "actuellement"
    ]
   },
   {
@@ -734,6 +805,10 @@
      "answer": "We could possibly move the meeting.",
      "why": "Éventuellement means 'possibly' or 'if need be'. Nothing has been decided; it's only a suggestion."
     }
+   ],
+   "words": [
+    "eventuellement",
+    "lx-eventuel-adj"
    ]
   },
   {
@@ -769,6 +844,10 @@
      ],
      "why": "A library is une bibliothèque; at a university it's often shortened to la BU. Une librairie is a bookshop."
     }
+   ],
+   "words": [
+    "librairie",
+    "lx-bibliotheque-noun"
    ]
   },
   {
@@ -805,6 +884,10 @@
      "answer": "aider",
      "why": "To help is aider. « Assister quelqu'un » is formal, like a professional assistant, and « assister à » means to attend."
     }
+   ],
+   "words": [
+    "lx-assister-verb",
+    "assister-a"
    ]
   },
   {
@@ -841,6 +924,10 @@
      "answer": "C'est une idée judicieuse.",
      "why": "A sensible idea is judicieuse, sensée or raisonnable. « Une idée sensible » would be a touchy, delicate idea."
     }
+   ],
+   "words": [
+    "sensible",
+    "lx-raisonnable-adj"
    ]
   },
   {
@@ -880,6 +967,9 @@
      ],
      "why": "Resting is se reposer, with the reflexive pronoun. « Tu dois rester » would mean you have to stay."
     }
+   ],
+   "words": [
+    "lx-rester-verb"
    ]
   },
   {
@@ -915,6 +1005,9 @@
      "answer": "exige",
      "why": "A demand is stronger than a request, so it's exiger. « Demande » would only say that the union is asking for a rise."
     }
+   ],
+   "words": [
+    "lx-demander-verb"
    ]
   },
   {
@@ -966,6 +1059,12 @@
      ],
      "why": "Postuler à (or pour) un poste, or poser sa candidature. « J'applique pour la position » copies the English word for word."
     }
+   ],
+   "words": [
+    "le-la-poste",
+    "lx-position-noun",
+    "lx-postuler-verb",
+    "lx-appliquer-verb"
    ]
   },
   {
@@ -1002,6 +1101,9 @@
      "answer": "agenda",
      "why": "Your planner for appointments is un agenda. Un journal is a newspaper or a diary you write your thoughts in, and l'ordre du jour belongs to a meeting."
     }
+   ],
+   "words": [
+    "lx-agenda-noun"
    ]
   },
   {
@@ -1044,6 +1146,9 @@
      "answer": "This road is wide.",
      "why": "Large describes width. A long road is longue, and a big one is grande."
     }
+   ],
+   "words": [
+    "lx-large-adj"
    ]
   },
   {
@@ -1079,6 +1184,9 @@
      "answer": "L'endroit",
      "why": "A place is un endroit. « La location est parfaite » would mean the rental is perfect."
     }
+   ],
+   "words": [
+    "location"
    ]
   },
   {
@@ -1114,6 +1222,9 @@
      "answer": "soutenons",
      "why": "Soutenir is to support an idea, a person or a project. « Nous supportons ce projet » would mean we're putting up with it."
     }
+   ],
+   "words": [
+    "supporter"
    ]
   },
   {
@@ -1155,6 +1266,9 @@
      "answer": "compréhensive",
      "why": "Compréhensif (compréhensive for a woman) means understanding. Sympathique would only say she was nice."
     }
+   ],
+   "words": [
+    "lx-sympathique-adj"
    ]
   },
   {
@@ -1191,6 +1305,9 @@
      ],
      "why": "Money in general is l'argent: j'ai besoin d'argent. « J'ai besoin de monnaie » would mean you need coins or change."
     }
+   ],
+   "words": [
+    "lx-monnaie-noun"
    ]
   },
   {
@@ -1239,6 +1356,9 @@
      "answer": "Je travaille chez eux depuis cinq ans.",
      "why": "Present tense + depuis means it's still true now. The passé composé with pendant means it's over."
     }
+   ],
+   "grammarWords": [
+    "depuis"
    ]
   },
   {
@@ -1291,6 +1411,11 @@
      "answer": "depuis",
      "why": "She is still ill, so it's the present tense with depuis. Pendant would describe a finished period."
     }
+   ],
+   "grammarWords": [
+    "pendant",
+    "depuis",
+    "pour"
    ]
   },
   {
@@ -1356,6 +1481,9 @@
      ],
      "why": "Québec the city takes à; the province takes au."
     }
+   ],
+   "words": [
+    "lx-pays-noun"
    ]
   },
   {
@@ -1406,6 +1534,9 @@
      "answer": "C'est",
      "why": "When « it » refers to an idea or a whole situation rather than a noun, use c'est."
     }
+   ],
+   "grammarWords": [
+    "ce"
    ]
   },
   {
@@ -1471,7 +1602,11 @@
     "tenses": [
      "PasseCompose"
     ]
-   }
+   },
+   "words": [
+    "lx-aller-verb",
+    "lx-venir-verb"
+   ]
   },
   {
    "id": "subjonctif",
@@ -1541,7 +1676,11 @@
     "tenses": [
      "Subjonctif"
     ]
-   }
+   },
+   "words": [
+    "lx-falloir-verb",
+    "il-faut-que"
+   ]
   },
   {
    "id": "en-y",
@@ -1594,6 +1733,10 @@
      "answer": "en",
      "why": "With a number, French needs en to stand for 'of them': j'en ai quatre. « Je les ai quatre » doesn't work."
     }
+   ],
+   "grammarWords": [
+    "en",
+    "y"
    ]
   },
   {
@@ -1644,6 +1787,9 @@
      "answer": "de l'",
      "why": "After être, nothing changes: « c'est de l'eau », « ce n'est pas de l'eau »."
     }
+   ],
+   "words": [
+    "lx-pas-adv"
    ]
   },
   {
@@ -1693,6 +1839,10 @@
      "answer": "bien",
      "why": "C'est bien gives a judgement on a situation or an action: well done. C'est bon is about taste, or means 'that's fine, enough'."
     }
+   ],
+   "words": [
+    "lx-bon-adj",
+    "lx-bien-adv"
    ]
   },
   {
@@ -1817,7 +1967,11 @@
      "Imparfait",
      "Conditionnel"
     ]
-   }
+   },
+   "words": [
+    "lx-si-adv",
+    "si-imparfait-conditionnel"
+   ]
   },
   {
    "id": "quand-futur",
@@ -1878,7 +2032,10 @@
     "tenses": [
      "FuturSimple"
     ]
-   }
+   },
+   "grammarWords": [
+    "quand"
+   ]
   },
   {
    "id": "partir-quitter",
@@ -1943,6 +2100,11 @@
       "Laissez-moi parler."
      ]
     }
+   ],
+   "words": [
+    "lx-partir-verb",
+    "lx-quitter-verb",
+    "lx-laisser-verb"
    ]
   },
   {
@@ -2011,6 +2173,16 @@
      ],
      "why": "Chaque goes with année; tous les ans also works."
     }
+   ],
+   "words": [
+    "lx-an-noun",
+    "lx-annee-noun",
+    "lx-jour-noun",
+    "lx-journee-noun",
+    "lx-soir-noun",
+    "lx-soiree-noun",
+    "lx-matin-noun",
+    "lx-matinee-noun"
    ]
   },
   {
@@ -2075,6 +2247,9 @@
      ],
      "why": "Bleus comes after the noun, so des stays."
     }
+   ],
+   "grammarWords": [
+    "des"
    ]
   },
   {
@@ -2138,6 +2313,9 @@
      ],
      "why": "Penser de and a thing becomes en: qu'en penses-tu ?"
     }
+   ],
+   "words": [
+    "lx-penser-verb"
    ]
   },
   {
@@ -2209,6 +2387,10 @@
       "Je ne me rappelle plus."
      ]
     }
+   ],
+   "words": [
+    "lx-souvenir-verb",
+    "lx-rappeler-verb"
    ]
   },
   {
@@ -2266,6 +2448,13 @@
      ],
      "why": "Avoir peur de, so ce dont."
     }
+   ],
+   "words": [
+    "lx-besoin-noun",
+    "avoir-besoin-de"
+   ],
+   "grammarWords": [
+    "dont"
    ]
   },
   {
@@ -2322,6 +2511,9 @@
      ],
      "why": "Avant que takes the subjunctive: qu'il pleuve."
     }
+   ],
+   "grammarWords": [
+    "après que"
    ]
   },
   {
@@ -2395,7 +2587,14 @@
     "tenses": [
      "Subjonctif"
     ]
-   }
+   },
+   "words": [
+    "bien-que"
+   ],
+   "grammarWords": [
+    "bien que",
+    "malgré"
+   ]
   },
   {
    "id": "aimer-le",
@@ -2450,6 +2649,12 @@
      ],
      "why": "Aimer takes le even in the negative: « je n'aime pas le thé ». « Pas de thé » is for an amount you don't have."
     }
+   ],
+   "words": [
+    "lx-aimer-verb"
+   ],
+   "grammarWords": [
+    "le"
    ]
   },
   {
@@ -2563,6 +2768,9 @@
      ],
      "why": "No article after « je suis » for a job. A woman can also say « professeure »."
     }
+   ],
+   "words": [
+    "lx-metier-noun"
    ]
   },
   {
@@ -2615,6 +2823,12 @@
      "answer": "Je vais à la gare.",
      "why": "« Gare » is feminine, so « à la » stays as it is."
     }
+   ],
+   "grammarWords": [
+    "au",
+    "du",
+    "à",
+    "de"
    ]
   },
   {
@@ -2676,6 +2890,9 @@
      ],
      "why": "« Si » becomes « s' » before « il »."
     }
+   ],
+   "grammarWords": [
+    "je"
    ]
   },
   {
@@ -2731,6 +2948,11 @@
      ],
      "why": "« Frère » is masculine, so « son », even for her brother. Age takes avoir."
     }
+   ],
+   "grammarWords": [
+    "son",
+    "sa",
+    "ses"
    ]
   },
   {
@@ -2788,6 +3010,9 @@
      ],
      "why": "« Le dimanche » means every Sunday."
     }
+   ],
+   "words": [
+    "lx-lundi-noun"
    ]
   },
   {
@@ -2844,6 +3069,9 @@
      ],
      "why": "People's trades take « chez »: chez le médecin, chez le boulanger."
     }
+   ],
+   "grammarWords": [
+    "chez"
    ]
   },
   {
@@ -2899,6 +3127,9 @@
      ],
      "why": "Sports take « jouer à »: au tennis."
     }
+   ],
+   "words": [
+    "lx-jouer-verb"
    ]
   },
   {
@@ -2952,6 +3183,9 @@
      ],
      "why": "« Entrer dans », with être in the passé composé."
     }
+   ],
+   "words": [
+    "lx-entrer-verb"
    ]
   },
   {
@@ -3006,6 +3240,10 @@
      ],
      "why": "« Se présenter » is to introduce yourself."
     }
+   ],
+   "words": [
+    "lx-presenter-verb",
+    "lx-introduire-verb"
    ]
   },
   {
@@ -3068,6 +3306,9 @@
      ],
      "why": "« Ne pas être obligé de » means not to have to."
     }
+   ],
+   "words": [
+    "lx-devoir-verb"
    ]
   },
   {
@@ -3120,6 +3361,10 @@
      ],
      "why": "« Leur » before the verb, without -s."
     }
+   ],
+   "grammarWords": [
+    "leur",
+    "leurs"
    ]
   },
   {
@@ -3172,6 +3417,12 @@
      ],
      "why": "Singular verb after « tout le monde »."
     }
+   ],
+   "words": [
+    "lx-monde-noun"
+   ],
+   "grammarWords": [
+    "tout le monde"
    ]
   },
   {
@@ -3225,6 +3476,10 @@
      ],
      "why": "« Dans » counts from now."
     }
+   ],
+   "grammarWords": [
+    "dans",
+    "en"
    ]
   },
   {
@@ -3277,6 +3532,9 @@
      ],
      "why": "After a superlative, « de »."
     }
+   ],
+   "words": [
+    "meilleur-better"
    ]
   },
   {
@@ -3332,6 +3590,11 @@
      ],
      "why": "The radio as a medium takes « à »."
     }
+   ],
+   "words": [
+    "lx-bus-noun",
+    "lx-autobus-noun",
+    "lx-radio-noun"
    ]
   },
   {
@@ -3386,6 +3649,9 @@
      ],
      "why": "The verb avoir, so « a » without an accent."
     }
+   ],
+   "grammarWords": [
+    "à"
    ]
   },
   {
@@ -3436,6 +3702,9 @@
      ],
      "why": "First « est » (être), then « et » (and)."
     }
+   ],
+   "grammarWords": [
+    "et"
    ]
   },
   {
@@ -3488,6 +3757,10 @@
      ],
      "why": "Where is « où », with an accent."
     }
+   ],
+   "grammarWords": [
+    "ou",
+    "où"
    ]
   },
   {
@@ -3591,6 +3864,12 @@
      ],
      "why": "Après + avoir + participle."
     }
+   ],
+   "words": [
+    "apres-avoir-participe"
+   ],
+   "grammarWords": [
+    "après"
    ]
   },
   {
@@ -3643,6 +3922,12 @@
      ],
      "why": "Avant de + infinitive."
     }
+   ],
+   "words": [
+    "avant-de-infinitif"
+   ],
+   "grammarWords": [
+    "avant"
    ]
   },
   {
@@ -3693,6 +3978,9 @@
      ],
      "why": "Sans + infinitive."
     }
+   ],
+   "grammarWords": [
+    "sans"
    ]
   },
   {
@@ -3745,6 +4033,10 @@
      ],
      "why": "« Parler à quelqu'un »: à qui."
     }
+   ],
+   "grammarWords": [
+    "qui",
+    "lequel"
    ]
   },
   {
@@ -3795,6 +4087,9 @@
      ],
      "why": "The person you miss is the subject."
     }
+   ],
+   "words": [
+    "lx-manquer-verb"
    ]
   },
   {
@@ -3846,6 +4141,10 @@
      ],
      "why": "Dépendre de, with de + le = du."
     }
+   ],
+   "words": [
+    "lx-dependre-verb",
+    "ca-depend"
    ]
   },
   {
@@ -3899,6 +4198,9 @@
      ],
      "why": "Before a number, « plus de »."
     }
+   ],
+   "words": [
+    "lx-plus-adv"
    ]
   },
   {
@@ -3953,6 +4255,12 @@
      ],
      "why": "A thing you bring: « apporter »."
     }
+   ],
+   "words": [
+    "lx-amener-verb",
+    "lx-emmener-verb",
+    "lx-apporter-verb",
+    "lx-emporter-verb"
    ]
   },
   {
@@ -4003,6 +4311,12 @@
      ],
      "why": "Inside a sentence, « ce que », shortened before « il »."
     }
+   ],
+   "words": [
+    "ce-qui-ce-que"
+   ],
+   "grammarWords": [
+    "ce"
    ]
   },
   {
@@ -4060,6 +4374,11 @@
      ],
      "why": "Going back to a place: « retourner », with être."
     }
+   ],
+   "words": [
+    "lx-rentrer-verb",
+    "lx-retourner-verb",
+    "lx-revenir-verb"
    ]
   },
   {
@@ -4111,6 +4430,10 @@
      ],
      "why": "Pointing at them: « ces »."
     }
+   ],
+   "grammarWords": [
+    "ces",
+    "ses"
    ]
   },
   {
@@ -4262,6 +4585,9 @@
      ],
      "why": "« Qui » stands for « toi », so « as »."
     }
+   ],
+   "grammarWords": [
+    "qui"
    ]
   },
   {
@@ -4313,6 +4639,9 @@
      ],
      "why": "« Espérer que » + indicative, here the future."
     }
+   ],
+   "words": [
+    "lx-esperer-verb"
    ]
   },
   {
@@ -4371,7 +4700,11 @@
     "tenses": [
      "Subjonctif"
     ]
-   }
+   },
+   "words": [
+    "lx-penser-verb",
+    "lx-croire-verb"
+   ]
   },
   {
    "id": "definitivement",
@@ -4426,6 +4759,9 @@
      ],
      "why": "For good: « définitivement »."
     }
+   ],
+   "words": [
+    "lx-definitivement-adv"
    ]
   },
   {
@@ -4478,6 +4814,9 @@
      ],
      "why": "« Faire semblant de », with « ne pas » before the infinitive."
     }
+   ],
+   "words": [
+    "pretendre"
    ]
   },
   {
@@ -4538,6 +4877,10 @@
      ],
      "why": "« Traiter » or « régler », not « adresser »."
     }
+   ],
+   "words": [
+    "lx-adresser-verb",
+    "lx-aborder-verb"
    ]
   },
   {
@@ -4590,6 +4933,10 @@
      ],
      "why": "« Responsable de » or « chargé de »."
     }
+   ],
+   "words": [
+    "lx-responsable-adj",
+    "lx-charge-noun"
    ]
   },
   {
@@ -4640,6 +4987,10 @@
      ],
      "why": "« Lancer » a project."
     }
+   ],
+   "words": [
+    "lx-initier-verb",
+    "lx-lancer-verb"
    ]
   },
   {
@@ -4690,6 +5041,9 @@
      ],
      "why": "Achieving a dream: « réaliser »."
     }
+   ],
+   "words": [
+    "lx-achever-verb"
    ]
   },
   {
@@ -4743,6 +5097,13 @@
      ],
      "why": "Whatever: « quoi que », in two words, with the subjunctive."
     }
+   ],
+   "words": [
+    "quoique",
+    "quoi-que-subjonctif"
+   ],
+   "grammarWords": [
+    "quoique"
    ]
   },
   {
@@ -4800,6 +5161,12 @@
      ],
      "why": "« Temps » is masculine singular: « quel que »."
     }
+   ],
+   "words": [
+    "quel-que-soit"
+   ],
+   "grammarWords": [
+    "quel"
    ]
   },
   {
@@ -4848,6 +5215,9 @@
      "answer": "Elles se sont téléphoné.",
      "why": "« Téléphoner à »: « se » is indirect, so no agreement."
     }
+   ],
+   "words": [
+    "lx-laver-verb"
    ]
   },
   {
@@ -4901,6 +5271,9 @@
      ],
      "why": "« Pallier » + direct object."
     }
+   ],
+   "words": [
+    "lx-pallier-verb"
    ]
   },
   {
@@ -4963,6 +5336,10 @@
      ],
      "why": "More: « davantage »."
     }
+   ],
+   "words": [
+    "lx-davantage-adv",
+    "lx-avantage-noun"
    ]
   },
   {
@@ -5013,6 +5390,10 @@
      ],
      "why": "The adjective is « fatigant », and it agrees: fatigante."
     }
+   ],
+   "words": [
+    "lx-convaincant-adj",
+    "lx-convaincre-verb"
    ]
   },
   {
@@ -5061,6 +5442,10 @@
      ],
      "why": "Guesses are « conjectures »; « se perdre en conjectures » is the set phrase."
     }
+   ],
+   "words": [
+    "lx-conjecture-noun",
+    "lx-conjoncture-noun"
    ]
   },
   {
@@ -5109,6 +5494,10 @@
      ],
      "why": "About to happen: « imminent », agreeing with the noun."
     }
+   ],
+   "words": [
+    "lx-eminent-adj",
+    "lx-imminent-adj"
    ]
   },
   {
@@ -5159,6 +5548,9 @@
      ],
      "why": "A sense of a word is « une acception »."
     }
+   ],
+   "words": [
+    "lx-acceptation-noun"
    ]
   },
   {
@@ -5213,6 +5605,10 @@
      ],
      "why": "To keep alive: « perpétuer »."
     }
+   ],
+   "words": [
+    "lx-perpetrer-verb",
+    "lx-perpetuer-verb"
    ]
   },
   {
@@ -5262,6 +5658,10 @@
      ],
      "why": "Overrun by pests: « infesté de »."
     }
+   ],
+   "words": [
+    "lx-infester-verb",
+    "lx-infecter-verb"
    ]
   },
   {
@@ -5311,6 +5711,10 @@
      ],
      "why": "A gifted child: « enfant prodige »."
     }
+   ],
+   "words": [
+    "lx-prodige-noun",
+    "lx-prodigue-adj"
    ]
   },
   {
@@ -5362,6 +5766,10 @@
      ],
      "why": "Breaking in: « entrer par effraction »."
     }
+   ],
+   "words": [
+    "lx-effraction-noun",
+    "lx-infraction-noun"
    ]
   },
   {
@@ -5407,6 +5815,10 @@
      "answer": "Il a fait irruption dans mon bureau.",
      "why": "To burst in: « faire irruption »."
     }
+   ],
+   "words": [
+    "lx-irruption-noun",
+    "lx-eruption-noun"
    ]
   },
   {
@@ -5456,6 +5868,10 @@
      ],
      "why": "A crash: « entrer en collision »."
     }
+   ],
+   "words": [
+    "lx-collision-noun",
+    "lx-collusion-noun"
    ]
   },
   {
@@ -5508,6 +5924,10 @@
      ],
      "why": "Digital, for technology, is « numérique »."
     }
+   ],
+   "words": [
+    "lx-digital-adj",
+    "lx-numerique-adj"
    ]
   },
   {
@@ -5552,6 +5972,10 @@
      ],
      "why": "« Milliard » is a noun, so it takes « un » and « de », like « un million d'euros »."
     }
+   ],
+   "words": [
+    "milliard",
+    "billion"
    ]
   },
   {
@@ -5597,6 +6021,9 @@
      ],
      "why": "The time is always « il est », whatever English uses."
     }
+   ],
+   "words": [
+    "lx-heure-noun"
    ]
   },
   {
@@ -5651,6 +6078,10 @@
      ],
      "why": "The day comes before the month, as a plain number: « le 4 juillet »."
     }
+   ],
+   "words": [
+    "lx-date-noun",
+    "lx-premier-adj"
    ]
   },
   {
@@ -5693,6 +6124,10 @@
      "answer": "mardi",
      "why": "Days take a small letter, and one day is singular: « le mardi 3 février »."
     }
+   ],
+   "words": [
+    "lx-lundi-noun",
+    "lx-janvier-noun"
    ]
   },
   {
@@ -5738,6 +6173,9 @@
      ],
      "why": "Use the 24-hour clock, or « du soir » with the 12-hour clock."
     }
+   ],
+   "words": [
+    "lx-heure-noun"
    ]
   },
   {
@@ -5793,6 +6231,12 @@
      ],
      "why": "« Heure » is feminine, so half past is « et demie »."
     }
+   ],
+   "words": [
+    "lx-demi-adj",
+    "lx-demi-noun",
+    "lx-heure-noun",
+    "tp-demi-heure"
    ]
   }
  ]

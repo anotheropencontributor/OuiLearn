@@ -127,7 +127,7 @@ internal fun PractisePage(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ExerciseCard(
+internal fun ExerciseCard(
     exercise: Exercise,
     key: String,
     settings: Settings,

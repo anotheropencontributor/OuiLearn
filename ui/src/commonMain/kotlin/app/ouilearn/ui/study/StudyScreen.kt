@@ -152,6 +152,9 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
+/** How far into a session the texts are read: once the first card is on screen and answered. */
+private const val TEXTS_AFTER_MS = 5_000L
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StudyScreen(
@@ -161,6 +164,7 @@ fun StudyScreen(
     more: Boolean = false,
     onClose: () -> Unit,
     onOpenEntry: (String) -> Unit,
+    onOpenText: (String) -> Unit = {},
     /** Opens another session in this one's place; true to start it with the next batch past the day's limits. */
     onStudyMode: (app.ouilearn.data.StudyMode, Boolean) -> Unit = { _, _ -> },
     /** Words to practise freely, joined by commas, instead of the day's cards. */
@@ -172,10 +176,16 @@ fun StudyScreen(
         StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty(), whole = whole)
     }
     val state by vm.state.collectAsStateWithLifecycle()
+    val container = appContainer()
+    // Which text uses which word takes a while to work out on a slow phone: it is ready by the end of the session this way.
+    LaunchedEffect(Unit) {
+        delay(TEXTS_AFTER_MS)
+        container.deck.finder.textUses()
+    }
     // A card has the session's overview beside it. The end of a session and the wait for a
     // learning step are pages of their own, with nothing to put there.
     CentredOverviewFrame(FocusWidth, overview = !state.finished && state.waitingUntil == null) { beside, column ->
-        StudyPage(vm, topic, mode, beside, column, onClose, onOpenEntry, onStudyMode)
+        StudyPage(vm, topic, mode, beside, column, onClose, onOpenEntry, onOpenText, onStudyMode)
     }
 }
 
@@ -189,6 +199,7 @@ private fun StudyPage(
     column: Dp,
     onClose: () -> Unit,
     onOpenEntry: (String) -> Unit,
+    onOpenText: (String) -> Unit,
     onStudyMode: (StudyMode, Boolean) -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -452,7 +463,10 @@ private fun StudyPage(
                             onMore = onMore,
                             slipped = state.slippedWords.size,
                             onPractise = vm::practiseSlipped,
-                            words = { SessionWords(state, onOpenEntry) },
+                            words = {
+                                SessionWords(state, onOpenEntry)
+                                TextToRead(state, onOpenText)
+                            },
                         )
                     }
                     state.waitingUntil != null -> Waiting(

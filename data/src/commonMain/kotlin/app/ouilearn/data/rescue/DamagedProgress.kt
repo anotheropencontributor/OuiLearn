@@ -122,10 +122,10 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
         val pageOf = HashMap<Pair<String, Direction>, Int>()
         // The last time that a card on each page was answered or marked. The page is from then or later.
         val written = HashMap<Int, Long>()
-        val lost = HashMap<Long, LostCard>()
+        val lost = ArrayList<LostCard>()
         val older = HashMap<Pair<String, Direction>, OlderCard>()
         var isOlder = false
-        val cardReach = file.read(Tables.cards, { id, key -> lostCard(key)?.let { lost[id] = it } != null }) { card, id, page ->
+        val cardReach = file.read(Tables.cards, { id, key -> lostCard(key, id)?.let { lost += it } != null }) { card, id, page ->
             if (pageOf.put(card.key, page) != null) return@read
             card.lastReview?.takeIf { it <= now }?.let { written[page] = maxOf(it, written[page] ?: 0) }
             if (card.isTouched || card.entryId in sentences) keep(card)
@@ -137,22 +137,25 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
                 if (due != card.due) older[card.key] = OlderCard(card, state, due, isNew = state == CardState.New && due == 0L)
             } else if (state != CardState.New && due != 0L) {
                 // The row is from before the word was started, and says no more of it than a lost one.
-                lost[id] = LostCard(card.entryId, card.direction, before = card)
+                lost += LostCard(card.entryId, card.direction, before = card, number = id)
                 pageOf -= card.key
             }
         }
         isOlder = isOlder || cardReach.isOlder
         if (lost.isNotEmpty()) {
-            for ((id, card) in lost) {
+            val byNumber = HashMap<Long, LostCard>()
+            for (card in lost) {
+                val id = card.number ?: continue
+                byNumber[id] = card
                 // After a restore, an index page from before it can have another word's state under this number.
                 val isSure = card.before == null || !cardReach.isOlder || states.sure(id) != null && dues.sure(id) != null
                 card.due = dues.likely(id)
                 card.state = if (isSure) states.likely(id) ?: CardState.Review.takeIf { (card.due ?: 0) > 0 } else null
             }
-            file.index("index_cards_introducedAt") { id, entry -> lost[id]?.introducedAt = entry.long(0)?.takeIf(Tables::isTime) }
+            file.index("index_cards_introducedAt") { id, entry -> byNumber[id]?.introducedAt = entry.long(0)?.takeIf(Tables::isTime) }
         }
         // Where the cards' index is damaged or from earlier too, the answers say which are missing.
-        val byKey = lost.values.associateByTo(HashMap()) { it.entryId to it.direction }
+        val byKey = lost.associateByTo(HashMap()) { it.entryId to it.direction }
         val answers = HashMap<Pair<String, Direction>, ArrayList<ReviewEntity>>()
         val since = HashMap<Pair<String, Direction>, ArrayList<ReviewEntity>>()
         val earlier = HashSet<Pair<String, Direction>>()
@@ -165,12 +168,12 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
             val key = review.entryId to review.direction
             val page = pageOf[key]
             if (page == null) {
-                if (key in byKey || cardReach.unsure || isOlder) answers.getOrPut(key) { ArrayList() } += review
+                if (key in byKey || !cardReach.isNamed || isOlder) answers.getOrPut(key) { ArrayList() } += review
             } else if (isOlder && review.reviewedAt <= now) {
                 val card = older[key]
                 if (card != null) {
                     if (review.reviewedAt > (card.card.lastReview ?: -1)) card.later += review
-                } else if (review.reviewedAt > (written[page] ?: -1)) {
+                } else if (review.reviewedAt > maxOf(written[page] ?: -1, cards[key]?.lastReview ?: -1)) {
                     since.getOrPut(key) { ArrayList() } += review
                 } else {
                     earlier += key
@@ -180,7 +183,8 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
         reviews = count
         for ((key, card) in older) {
             if (card.later.isEmpty()) continue
-            if (!card.isNew) keep(card.card.after(card.later, card.state, card.due, fsrs))
+            // After a restore, the number can be another word's after all, and answers count for more than a reset.
+            if (!card.isNew || cardReach.isOlder) keep(card.card.after(card.later, card.state.takeIf { !card.isNew }, card.due.takeIf { !card.isNew }, fsrs))
             else if (key.first in sentences) keep(CardEntity(key.first, key.second))
             else cards -= key
         }
@@ -195,7 +199,10 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
                 answers[key] = later
             }
         }
-        for (key in answers.keys) if (key !in byKey) byKey[key] = LostCard(key.first, key.second)
+        // The answers of a word that the learner made and deleted are still there.
+        for (key in answers.keys) if (key !in byKey && (!Tables.isOwn(key.first) || key.first in own)) byKey[key] = LostCard(key.first, key.second)
+        // A word that was answered has its answers. One without any has the number of another then.
+        if (cardReach.isOlder && reviewReach.isWhole) for ((key, card) in byKey) if (card.introducedAt != null && key !in answers) card.state = null
         val gone = byKey.values.filter { card ->
             val other = Direction.entries.firstNotNullOfOrNull { cards[card.entryId to it] }
             val again = card.rebuilt(answers[card.entryId to card.direction].orEmpty(), other, fsrs, now)
@@ -267,7 +274,7 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
         if (!Tables.isOwn(card.entryId) || card.entryId in own) cards[card.key] = card
     }
 
-    private fun lostCard(key: List<String>): LostCard? = Direction.entries.firstOrNull { it.name == key.getOrNull(1) }?.let { LostCard(key[0], it) }
+    private fun lostCard(key: List<String>, number: Long?): LostCard? = Direction.entries.firstOrNull { it.name == key.getOrNull(1) }?.let { LostCard(key[0], it, number = number) }
 
     /**
      * Writes it all to the new and empty [database]. The decks, and the cards of the words not started yet, come

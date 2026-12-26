@@ -65,6 +65,7 @@ internal class StudiedLearner(private val db: OuiDatabase, private val days: Int
         val cards = HashMap<Pair<String, Direction>, CardEntity>()
         var next = 0
         var reviewed = ArrayList<ReviewEntity>()
+        val beforeLast = HashMap<Pair<String, Direction>, CardEntity>()
         for (d in 0 until days) {
             val now = start + d * day + 9 * 3_600_000L
             val changed = LinkedHashSet<Pair<String, Direction>>()
@@ -76,6 +77,7 @@ internal class StudiedLearner(private val db: OuiDatabase, private val days: Int
                 do {
                     val rating = Rating.entries[listOf(0, 1, 2, 2, 2, 2, 2, 3).random(random)]
                     val result = fsrs.review(card.memory(), rating, at, seed = at)
+                    beforeLast[key] = card
                     reviewed += ReviewEntity(entryId = key.first, direction = key.second, reviewedAt = at, rating = rating.grade, stateBefore = card.state, intervalMinutes = result.interval.inWholeMinutes, durationMs = 2_000L + random.nextInt(9_000))
                     card = card.withMemory(result.memory).copy(introducedAt = card.introducedAt ?: at)
                     at += 60_000L * 5 + random.nextInt(1000)
@@ -105,7 +107,14 @@ internal class StudiedLearner(private val db: OuiDatabase, private val days: Int
                 })
             }
             // An answer taken back leaves a gap in the numbers.
-            reviewed.last().let { r -> if (d % 13 == 5) db.reviews().idOf(r.entryId, r.direction, r.reviewedAt)?.let { db.reviews().delete(it) } }
+            if (d % 13 == 5) {
+                val last = reviewed.last()
+                val key = last.entryId to last.direction
+                val card = beforeLast.getValue(key)
+                db.reviews().idOf(last.entryId, last.direction, last.reviewedAt)?.let { db.reviews().delete(it) }
+                db.cards().upsertAll(listOf(card))
+                if (card.state == CardState.New) cards -= key else cards[key] = card
+            }
             reviewed = ArrayList()
             afterDay(d)
         }

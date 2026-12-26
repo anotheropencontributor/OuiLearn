@@ -379,10 +379,8 @@ class DamagedDatabaseTest {
         }
     }
 
-    /** A restore gives SQLite's numbers to other cards. A page from before it then has words that are elsewhere, and not those that belong there. */
-    @Test
-    fun aPageFromBeforeARestoreCostsNoCard() = runBlocking<Unit> {
-        val file = copy()
+    /** Gives the rows of the cards in [file] new numbers, as restoring a backup does, and returns the cards. */
+    private suspend fun restore(file: File): List<CardEntity> {
         val db = fileDatabase(file)
         val before = db.cards().all()
         db.writeTransaction {
@@ -391,6 +389,14 @@ class DamagedDatabaseTest {
         }
         db.finishLog()
         db.close()
+        return before
+    }
+
+    /** A restore gives SQLite's numbers to other cards. A page from before it then has words that are elsewhere, and not those that belong there. */
+    @Test
+    fun aPageFromBeforeARestoreCostsNoCard() = runBlocking<Unit> {
+        val file = copy()
+        val before = restore(file)
         val now = file.readBytes()
         val old = whole.readBytes()
         val studied = before.filter { it.reps > 0 }
@@ -410,6 +416,33 @@ class DamagedDatabaseTest {
             }
             // Where the index of the keys has a page from before, a new word can get the state of another. It loses nothing by that.
             if (page in ofCards) for (card in untouched) assertEquals("page $page: $card", null, cards[card.entryId to card.direction]?.takeIf { it.state != CardState.New })
+        }
+    }
+
+    /** The index of the keys can be damaged as well. Which word a number is for by now isn't known then, and no card may be matched by it. */
+    @Test
+    fun aWordKeepsItsOwnProgressWithoutTheIndexOfTheKeys() = runBlocking<Unit> {
+        val file = copy()
+        val before = restore(file)
+        val now = file.readBytes()
+        val old = whole.readBytes()
+        val ofCards = Truth(file.path).leaves.getValue("cards")
+        val ofKeys = indexPages(KEYS, file)
+        val root = onFile(file) { prepare("SELECT rootpage FROM sqlite_master WHERE name = '$KEYS'").use { it.step(); it.getInt(0) } }
+        val answered = before.filter { it.reps > 0 }
+        val untouched = before.filter { it.state == CardState.New && it.flag == Flag.None && it.priority == 0 }
+        for ((what, gone) in mapOf("root" to listOf(root), "half" to ofKeys.filterIndexed { n, _ -> n % 2 == 0 })) for (outdated in listOf(ofCards, ofCards.filterIndexed { n, _ -> n % 2 == 0 })) {
+            file.writeBytes(now.copyOf().also { bytes ->
+                assertTrue(bytes.takeFrom(old, outdated) > 5)
+                for (page in gone) bytes.page(page) { 0 }
+            })
+            val cards = rescuedCards(file) { assertTrue(it.latestLost && it.words.unsure) }
+            for (card in answered) {
+                val again = cards[card.entryId to card.direction]
+                assertEquals("$what: $card", listOf(card.state, card.lastReview, card.reps), again?.let { listOf(it.state, it.lastReview, it.reps) })
+                assertTrue("$what: $card $again", abs(again!!.due - card.due) <= 86_400_000L)
+            }
+            for (card in untouched) assertEquals("$what: $card", null, cards[card.entryId to card.direction]?.takeIf { it.state != CardState.New })
         }
     }
 

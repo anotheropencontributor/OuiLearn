@@ -109,8 +109,20 @@ internal class Cursor(private val bytes: ByteArray, var at: Int = 0) {
     }
 }
 
-/** The pages of one table that can be reached from its first one, and how many couldn't be. */
-internal class Tree(val leaves: List<Int>, val broken: Int)
+/**
+ * The pages of one table that can be reached from its first one, and how many couldn't be. The rows on each have
+ * numbers in one of the [ranges], by the page above.
+ */
+internal class Tree(val leaves: List<Int>, val broken: Int, private val ranges: List<LongRange>) {
+    private val rangeOf = leaves.indices.associate { leaves[it] to ranges[it] }
+
+    /** Whether a [row] stands where it doesn't belong, as on a page from before a restore, or where nothing leads to while another page has its place. */
+    fun isMisplaced(row: Row): Boolean {
+        rangeOf[row.page]?.let { return row.id !in it }
+        val at = ranges.binarySearch { if (row.id in it) 0 else it.first.compareTo(row.id) }
+        return at >= 0
+    }
+}
 
 /**
  * Reads tables and indexes from the [pages] of a database that may be damaged, one page at a time: a
@@ -131,22 +143,31 @@ internal class Trees(private val pages: Pages) {
     /** The rows' pages of the table that begins at page [root], in order, without those that don't fit it. */
     fun table(root: Int, fits: (page: Int) -> Boolean): Tree {
         val leaves = ArrayList<Int>()
+        val ranges = ArrayList<LongRange>()
         var broken = 0
-        val open = ArrayDeque(listOf(root))
+        // Each with the numbers its rows can have by the page above.
+        val open = ArrayDeque(listOf(root to Long.MIN_VALUE..Long.MAX_VALUE))
         while (open.isNotEmpty()) {
-            val number = open.removeLast()
+            val (number, ids) = open.removeLast()
             val page = if (number in reached) null else treePage(number)
             when (page?.u8(headAt(number))) {
                 Pages.LEAF_TABLE -> if (fits(number)) {
                     leaves += number
+                    ranges += ids
                 } else {
                     broken++
                     continue
                 }
                 Pages.INNER_TABLE -> {
-                    val (below, lost) = below(number, page)
-                    open += below.asReversed()
-                    broken += lost
+                    var from = ids.first
+                    val all = cells(page, headAt(number), inner = true).map { at ->
+                        // The number beside each of them is the highest of its rows.
+                        val to = Cursor(page, at + 4).varint() ?: from
+                        ((if (at + 4 <= pages.usable) page.i32(at) else 0) to from..to).also { from = to + 1 }
+                    } + (page.i32(headAt(number) + 8) to from..ids.last)
+                    val good = all.filter { (below, _) -> below in 2..pages.count }.distinctBy { it.first }
+                    open += good.asReversed()
+                    broken += all.size - good.size
                 }
                 else -> {
                     broken++
@@ -155,7 +176,7 @@ internal class Trees(private val pages: Pages) {
             }
             reached += number
         }
-        return Tree(leaves, broken)
+        return Tree(leaves, broken, ranges)
     }
 
     /** The pages that an inner page leads to, in order, and how many of them can't be right. */
@@ -190,13 +211,16 @@ internal class Trees(private val pages: Pages) {
 
     /**
      * Hands each entry of the index that begins at page [root] to [visit]. The last value of an entry is the
-     * number of its row. False when a part of the index can't be read, after some of it was handed over.
+     * number of its row. False when a part of the index can't be read, after some of it was handed over. With an
+     * [order], entries that stand where they don't belong by it, as on a page from an earlier time, are left out.
      */
-    fun index(root: Int, visit: (Row) -> Unit): Boolean {
-        val open = ArrayDeque(listOf(root))
+    fun index(root: Int, order: Comparator<Row>? = null, visit: (Row) -> Unit): Boolean {
+        val open = ArrayDeque(listOf(Branch(root, null, null)))
         val seen = HashSet<Int>()
+        var whole = true
         while (open.isNotEmpty()) {
-            val number = open.removeLast()
+            val branch = open.removeLast()
+            val number = branch.page
             val page = treePage(number) ?: return false
             if (!seen.add(number)) return false
             val inner = when (page.u8(0)) {
@@ -204,22 +228,28 @@ internal class Trees(private val pages: Pages) {
                 Pages.LEAF_INDEX -> false
                 else -> return false
             }
+            var after = branch.after
             for (at in cells(page, 0, inner)) {
                 // The shortest entry, that of an empty value in the first row, is four bytes and can be the last of its page.
                 val start = if (inner) at + 4 else at
                 if (at < 8 || start >= pages.usable) return false
-                if (inner) open += page.i32(at)
                 val cursor = Cursor(page, start)
                 val length = cursor.varint() ?: return false
                 val bytes = payload(page, cursor.at, length, inPage = (pages.usable - 12) * 64 / 255 - 23) ?: return false
                 val row = Row.read(0, number, bytes, length)
                 if (row == null || row.isCut || row.size == 0) return false
-                visit(row)
+                if (inner) open += Branch(page.i32(at), after, row)
+                val isPlaced = order == null || (after == null || order.compare(after, row) < 0) && (branch.before == null || order.compare(row, branch.before) < 0)
+                if (isPlaced) visit(row) else whole = false
+                if (inner) after = row
             }
-            if (inner) open += page.i32(8)
+            if (inner) open += Branch(page.i32(8), after, branch.before)
         }
-        return true
+        return whole
     }
+
+    /** A [page] of an index, with the entries of the page above that its own stand [after] and [before]. */
+    private class Branch(val page: Int, val after: Row?, val before: Row?)
 
     /** How many rows the index that begins at page [root] names, or null if some of its pages can't be read. */
     fun count(root: Int): Long? {

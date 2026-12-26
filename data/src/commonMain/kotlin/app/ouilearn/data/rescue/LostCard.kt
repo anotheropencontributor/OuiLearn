@@ -25,8 +25,8 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.ReviewEntity
 
 /**
- * What the indexes still hold of a card whose own row is damaged, or from [before] the learner started it. Null
- * for what can't be read there either.
+ * What the indexes still hold of a card whose own row is damaged, or from [before] the learner started it. They
+ * have it under its [number]. Null for what can't be read there either.
  */
 internal class LostCard(
     val entryId: String,
@@ -35,6 +35,7 @@ internal class LostCard(
     var due: Long? = null,
     var introducedAt: Long? = null,
     val before: CardEntity? = null,
+    val number: Long? = null,
 ) {
     val started: Boolean get() = state != null && state != CardState.New
 
@@ -48,7 +49,7 @@ internal class LostCard(
 
     private fun started(reviews: List<ReviewEntity>, other: CardEntity?, fsrs: Fsrs, now: Long): CardEntity? {
         val mark = other?.flag ?: Flag.None
-        if (reviews.isNotEmpty()) return answered(reviews.sortedBy { it.reviewedAt }, fsrs).copy(flag = mark)
+        if (reviews.isNotEmpty()) return answered(reviews.inOrder(), fsrs).copy(flag = mark)
         if (!started) return if (mark == Flag.None || before != null) null else CardEntity(entryId, direction, flag = mark)
         val due = due ?: now
         // A word marked as known comes back after half a year, and one marked Not sure within days.
@@ -83,7 +84,7 @@ internal class LostCard(
  * the word after the last answer. Null where they can't say.
  */
 internal fun CardEntity.after(later: List<ReviewEntity>, state: CardState?, due: Long?, fsrs: Fsrs): CardEntity {
-    val answers = later.sortedBy { it.reviewedAt }
+    val answers = later.inOrder()
     val last = answers.last()
     val answered = answers.fold(this) { card, review ->
         val rating = Rating.entries.first { it.grade == review.rating }
@@ -93,6 +94,9 @@ internal fun CardEntity.after(later: List<ReviewEntity>, state: CardState?, due:
     val isMarked = due - last.nextTime !in -MINUTE..MINUTE && state == CardState.Review
     return if (isMarked) answered.copy(state = CardState.Review, step = 0, due = due) else answered.copy(due = due)
 }
+
+/** Each once: a page from before a restore has answers that are elsewhere too. */
+private fun List<ReviewEntity>.inOrder() = sortedBy { it.reviewedAt }.distinctBy { it.reviewedAt }
 
 /** The interval that was given is in the review, so a card is due when the learner was told. */
 private val ReviewEntity.nextTime: Long get() = reviewedAt + intervalMinutes * MINUTE

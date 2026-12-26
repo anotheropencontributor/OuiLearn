@@ -43,10 +43,18 @@ import app.ouilearn.data.toEntityOrNull
  * A table with progress in it, and how to [read] one of its rows: null for a row that can't be one of its
  * own. That finds damaged rows, and it tells which table a page belongs to when the page above it is gone.
  * The columns are in the order of the entity, in which every version so far has written them, with the [keys]
- * columns of the table's key first. Of a table that is [byKey], a missing row has to be named by its key, which
- * only the key's own index holds. The learner's own [texts] are kept also where a part of them is damaged.
+ * columns of the table's key first. In a table that is [numbered], the key is SQLite's own number for the row, and
+ * has no index. Of a table that is [byKey], a missing row has to be named by its key, which only the key's own
+ * index holds. The learner's own [texts] are kept also where a part of them is damaged.
  */
-internal class Table<out T : Any>(val name: String, val keys: Int = 1, val byKey: Boolean = false, val texts: List<Int> = emptyList(), val read: (Row) -> T?)
+internal class Table<out T : Any>(
+    val name: String,
+    val keys: Int = 1,
+    val numbered: Boolean = false,
+    val byKey: Boolean = false,
+    val texts: List<Int> = emptyList(),
+    val read: (Row) -> T?,
+)
 
 /** A row of the words' table, which came with [deck]. The [json] is there for a card of the learner's own: the decks bring back the others. */
 internal class StoredEntry(val id: String, val deck: String, val json: String?)
@@ -86,7 +94,7 @@ internal object Tables {
         card.toBackup().toEntityOrNull()
     }
 
-    val reviews = Table("reviews") { row ->
+    val reviews = Table("reviews", numbered = true) { row ->
         val id = row.id(1)
         val direction = named<Direction>(row.text(2))
         val at = row.long(3)
@@ -189,9 +197,9 @@ internal object Tables {
         if (row.size != 2 || row.isCut || name == null || value == null) null else ActivityCountEntity(name, value)
     }
 
-    val routineDays = Table("routine_days") { row -> row.day()?.let(::RoutineDayEntity) }
-    val goalDays = Table("goal_days") { row -> row.day()?.let(::GoalDayEntity) }
-    val restDays = Table("rest_days") { row -> row.day()?.let(::RestDayEntity) }
+    val routineDays = Table("routine_days", numbered = true) { row -> row.day()?.let(::RoutineDayEntity) }
+    val goalDays = Table("goal_days", numbered = true) { row -> row.day()?.let(::GoalDayEntity) }
+    val restDays = Table("rest_days", numbered = true) { row -> row.day()?.let(::RestDayEntity) }
 
     val all: List<Table<Any>> = listOf(
         entries, cards, reviews, notes, freeNotes, noteLinks, noteWords, noteVersions, deletedNotes, lessonRecords, lessonMarks,

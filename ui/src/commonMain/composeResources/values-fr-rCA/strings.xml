@@ -8,8 +8,6 @@
     <string name="today_ask_spread_title">Répartir les révisions?</string>
     <string name="study_in_french">Comment le dit-on en français?</string>
     <string name="study_listening_show_word">Pas de son? Afficher le mot</string>
-    <string name="study_done_reviews">Toutes les révisions sont terminées!</string>
-    <string name="study_done_new">Nouvelles cartes terminées!</string>
     <string name="entry_reset_title">Réinitialiser cette carte?</string>
     <string name="notes_take_title">Ajouter ces notes?</string>
     <string name="keep_text_title">Garder ce texte dans Mes notes?</string>
@@ -42,7 +40,9 @@
     <string name="gender_mode_endings_help">Les terminaisons elles-mêmes : -tion, masculin ou féminin?</string>
     <string name="gender_ending_prompt">Cette terminaison est-elle masculine ou féminine?</string>
     <string name="gender_double_question">Quel genre donne ce sens?</string>
+    <string name="gender_question">Masculin ou féminin?</string>
     <string name="practice_situations">Que diriez-vous?</string>
+    <string name="info_situations_body">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Touchez une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. Que diriez-vous? décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
     <string name="info_mistakes_body">Les erreurs que font souvent les anglophones en français, chacune expliquée avec des exemples faux et corrigés, puis travaillée. Les leçons qui y touchent renvoient vers elles et, quand c’est utile, « Pour s’entraîner » ouvre la conjugaison aux temps concernés ou « Le ou la? ».</string>
     <string name="info_gender_title">Le ou la?</string>
     <string name="reading_questions">Avez-vous compris?</string>
@@ -52,6 +52,7 @@
     <string name="phrase_q_in_french">Comment le dit-on en français?</string>
     <string name="phrase_q_gap">Quels mots complètent la phrase?</string>
     <string name="phrase_q_function">Quel est son rôle dans la phrase?</string>
+    <string name="info_situations_body_click">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Cliquez sur une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. Que diriez-vous? décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
     <string name="offer_level_title">Passer au niveau %1$s?</string>
     <string name="offer_known_body">Vous connaissiez déjà les dix derniers. Marquer les autres comme connus?</string>
     <string name="list_several">Plusieurs cartes s’écrivent ainsi. Laquelle voulez-vous?</string>

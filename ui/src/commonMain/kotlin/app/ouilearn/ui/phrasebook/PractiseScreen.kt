@@ -26,7 +26,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -70,7 +69,6 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.isNextKey
-import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.reportItem
@@ -82,6 +80,7 @@ import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practise_hint
+import app.ouilearn.ui.res.practise_hint_browse
 import app.ouilearn.ui.res.practise_next
 import app.ouilearn.ui.res.practise_question
 import app.ouilearn.ui.res.practise_register_formal
@@ -256,13 +255,13 @@ fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
                             }
                         }
                     }
-                    FilledTonalButton(onClick = vm::next, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    Button(onClick = vm::next, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                         Text(stringResource(Res.string.practise_next))
                         NextKeyHint(Modifier.padding(start = 10.dp))
                     }
                 }
                 Text(
-                    stringResource(Res.string.practise_hint),
+                    stringResource(if (d.revealed) Res.string.practise_hint_browse else Res.string.practise_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Start,

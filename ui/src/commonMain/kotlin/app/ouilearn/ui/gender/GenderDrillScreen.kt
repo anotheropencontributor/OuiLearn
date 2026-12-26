@@ -124,6 +124,7 @@ import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.gender_no_rule
 import app.ouilearn.ui.res.gender_pick_f
 import app.ouilearn.ui.res.gender_pick_m
+import app.ouilearn.ui.res.gender_question
 import app.ouilearn.ui.res.gender_rule_always_f
 import app.ouilearn.ui.res.gender_rule_always_m
 import app.ouilearn.ui.res.gender_rule_usually_f
@@ -549,7 +550,7 @@ private fun Question(
         // For a word that changes meaning with its gender, the meaning is what decides the answer, so it stands out.
         val double = question.kind == GenderQuestion.Kind.Double
         Ask(
-            line = if (double) stringResource(Res.string.gender_double_question) else null,
+            line = stringResource(if (double) Res.string.gender_double_question else Res.string.gender_question),
             asked = question.term,
             under = if (question.meaning.isBlank()) null else {
                 {

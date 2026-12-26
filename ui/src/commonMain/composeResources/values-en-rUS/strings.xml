@@ -45,7 +45,7 @@
     </plurals>
     <string name="links_practise">Practice it</string>
     <string name="info_lessons_body">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The next one is chosen for your level and the words you know, but every lesson is open. Tap a word in an example to see what it means and add it to your cards. After the questions, “Practice it” leads to exercises on the same point.</string>
-    <string name="info_mistakes_body">Mistakes English speakers often make in French, each explained with wrong and right examples, then drilled. Lessons that touch on a mistake link to it, and where it helps, “Practice it” opens Conjugation in the tenses concerned or Le or la.</string>
+    <string name="info_mistakes_body">Mistakes English speakers often make in French, each explained with wrong and right examples, then drilled. Lessons that touch on a mistake link to it, and where it helps, “Practice it” opens Conjugation in the right tenses, or “Le or la?”.</string>
     <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practice it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Its page also has the lessons and the texts on it.</string>
     <string name="conj_mode_title">What to practice</string>
     <string name="conj_start">Start practicing</string>

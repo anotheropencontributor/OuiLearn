@@ -56,7 +56,6 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.report_comment
 import app.ouilearn.ui.res.report_github_account
-import app.ouilearn.ui.res.report_privacy
 import app.ouilearn.ui.res.report_send
 import app.ouilearn.ui.res.report_title
 import org.jetbrains.compose.resources.StringResource
@@ -69,7 +68,7 @@ fun ReportDialog(
     title: StringResource = Res.string.report_title,
     problems: List<CardProblem> = CardProblem.forCards,
 ) {
-    var problem by rememberSaveable { mutableStateOf(problems.first()) }
+    var problem by rememberSaveable { mutableStateOf<CardProblem?>(null) }
     var comment by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -101,22 +100,18 @@ fun ReportDialog(
                         label = { Text(stringResource(Res.string.report_comment)) },
                         minLines = 2,
                     )
-                    Text(
-                        stringResource(Res.string.report_privacy),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onSend(problem, comment) }) { Text(stringResource(Res.string.report_send)) } },
+        confirmButton = { TextButton(onClick = { problem?.let { onSend(it, comment) } }, enabled = problem != null) { Text(stringResource(Res.string.report_send)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) } },
     )
 }
 
 /**
  * Said before anything else in a report dialog: reports are GitHub issues, and GitHub only takes them
- * from a signed-in account, so someone without one knows before leaving the app.
+ * from a signed-in account, so someone without one knows before leaving the app. It says too that
+ * nothing is sent yet, where a phone shows it without scrolling.
  */
 @Composable
 fun GitHubAccountNote() {

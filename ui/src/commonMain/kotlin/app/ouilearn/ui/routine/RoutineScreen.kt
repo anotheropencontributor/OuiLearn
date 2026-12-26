@@ -131,6 +131,7 @@ import app.ouilearn.ui.res.routine_confetti
 import app.ouilearn.ui.res.routine_days
 import app.ouilearn.ui.res.routine_days_named
 import app.ouilearn.ui.res.routine_enabled
+import app.ouilearn.ui.res.routine_enabled_help
 import app.ouilearn.ui.res.routine_full
 import app.ouilearn.ui.res.routine_goal_so_far
 import app.ouilearn.ui.res.routine_goals
@@ -142,11 +143,11 @@ import app.ouilearn.ui.res.routine_named_done
 import app.ouilearn.ui.res.routine_named_done_week
 import app.ouilearn.ui.res.routine_off
 import app.ouilearn.ui.res.routine_paste
-import app.ouilearn.ui.res.routine_reminder
 import app.ouilearn.ui.res.routine_reminder_at
 import app.ouilearn.ui.res.routine_reminder_days
 import app.ouilearn.ui.res.routine_reminder_every
 import app.ouilearn.ui.res.routine_reminder_off
+import app.ouilearn.ui.res.routine_reminders
 import app.ouilearn.ui.res.routine_rename
 import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.routine_share
@@ -316,7 +317,7 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
 
         Parts(s, goals, open.part, panels)
         RowDivider()
-        SwitchRow(stringResource(Res.string.routine_enabled), routine.enabled) { on -> vm.routine { it.copy(enabled = on) } }
+        SwitchRow(stringResource(Res.string.routine_enabled), routine.enabled, line = stringResource(Res.string.routine_enabled_help)) { on -> vm.routine { it.copy(enabled = on) } }
         SwitchRow(stringResource(Res.string.routine_confetti), routine.confetti) { on -> vm.routine { it.copy(confetti = on) } }
     }
 }
@@ -493,7 +494,7 @@ private fun AllDone(s: Settings, done: Set<RoutineStep>, week: WeekInUse?, vm: R
 private fun Parts(s: Settings, goals: List<GoalProgress>, onOpen: (RoutinePart) -> Unit, panels: Boolean) {
     val goalLines = if (goals.isEmpty()) stringResource(Res.string.routine_goals_none) else goals.map { goalSoFar(it) }.joinToString("\n")
     val times = s.reminderTimes.map { formatReminderTime(it) }.joinToString(", ")
-    val reminder = if (s.remindersEnabled) stringResource(Res.string.routine_reminder_at, times) else stringResource(Res.string.routine_reminder)
+    val reminder = if (s.remindersEnabled) stringResource(Res.string.routine_reminder_at, times) else stringResource(Res.string.routine_reminders)
     val when_ = stringResource(
         when {
             !s.remindersEnabled -> Res.string.routine_reminder_off
@@ -516,7 +517,7 @@ private fun Parts(s: Settings, goals: List<GoalProgress>, onOpen: (RoutinePart) 
 
 @Composable
 private fun PartPanel(icon: ImageVector, title: String, detail: String, modifier: Modifier, onClick: () -> Unit) = Panel(onClick, modifier) {
-    Row(Modifier.padding(Spacing.l), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+    Row(Modifier.fillMaxHeight().padding(Spacing.l), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
@@ -542,7 +543,7 @@ internal fun Quiet(text: String, modifier: Modifier = Modifier, align: TextAlign
 }
 
 @Composable
-internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(label: String, checked: Boolean, line: String? = null, onChange: (Boolean) -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -551,7 +552,14 @@ internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> U
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        if (line == null) {
+            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        } else {
+            Column(Modifier.weight(1f).padding(vertical = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(label, style = MaterialTheme.typography.bodyLarge)
+                Quiet(line)
+            }
+        }
         Switch(checked = checked, onCheckedChange = null)
     }
 }

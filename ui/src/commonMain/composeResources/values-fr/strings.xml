@@ -375,8 +375,8 @@
         <item quantity="other">Vous avez travaillé %1$d cartes. Elles ne comptent pas comme révisions, donc les dates de leurs prochaines révisions ne changent pas.</item>
     </plurals>
     <string name="study_done_title">C’est tout pour l’instant</string>
-    <string name="study_done_reviews">Toutes les révisions sont terminées !</string>
-    <string name="study_done_new">Nouvelles cartes terminées !</string>
+    <string name="study_done_reviews">Toutes les révisions sont terminées</string>
+    <string name="study_done_new">Nouvelles cartes terminées</string>
     <string name="study_done_today">Les cartes du jour sont terminées</string>
     <plurals name="study_more_new">
         <item quantity="one">Apprendre %1$d nouveau mot de plus</item>
@@ -938,7 +938,7 @@
     <string name="settings_gender_typing">Le genre compte à l’écrit</string>
     <string name="settings_gender_typing_help">Un nom tapé en français doit avoir un, une, le ou la. Sans article, la réponse montre le nom avec son article et propose Difficile.</string>
     <string name="settings_show_articles">Noms avec un ou une</string>
-    <string name="settings_show_articles_help">Les cartes affichent et prononcent « une maison » plutôt que « maison », pour retenir chaque nom avec son genre.</string>
+    <string name="settings_show_articles_help">Les cartes affichent et prononcent « une maison » plutôt que « maison », pour retenir chaque nom avec son genre</string>
     <string name="settings_new_per_day">Nouvelles cartes par jour</string>
     <string name="settings_max_reviews">Révisions maximum par jour</string>
     <string name="settings_daily_goal">Objectif quotidien</string>
@@ -964,7 +964,7 @@
     <string name="deck_core">Expressions et tournures</string>
     <string name="deck_frequency">Les 20\u00a0000 mots les plus fréquents</string>
     <string name="settings_review_mastered">Revoir les cartes marquées « Je connais »</string>
-    <string name="settings_review_mastered_help">Les revoir à quelques mois d’intervalle.</string>
+    <string name="settings_review_mastered_help">Les revoir à quelques mois d’intervalle</string>
     <string name="settings_day_start">La journée commence à</string>
     <string name="settings_cards">Cartes et leçons</string>
     <string name="settings_show_examples">Afficher les exemples</string>
@@ -1143,7 +1143,7 @@
     <string name="moved_title">Ce qui a changé de place</string>
     <string name="moved_body">Vos cartes, votre série et vos réglages sont tels que vous les avez laissés.</string>
     <string name="moved_today">La page Aujourd’hui est plus courte</string>
-    <string name="moved_today_line">Vos cartes, une prochaine étape, vos exercices et Mes notes</string>
+    <string name="moved_today_line">Vos cartes, la prochaine étape, vos exercices et Mes notes</string>
     <string name="moved_practice">Tous les exercices sont dans Apprendre</string>
     <string name="moved_practice_line">Conjugaison, Expressions et le reste</string>
     <string name="moved_situations">Les situations sont dans Parcourir</string>
@@ -1196,7 +1196,7 @@
     <string name="settings_high_contrast_help">Texte secondaire plus marqué, et un contour autour des panneaux et des réponses</string>
     <string name="settings_report_buttons">Boutons de signalement</string>
     <string name="settings_wide_layout">Affichage large</string>
-    <string name="settings_wide_layout_help">Sur un écran large, comme une tablette ou un téléphone tourné à l’horizontale, afficher les onglets sur le côté et garder les pages à une largeur facile à lire. Quand il y a la place, Aujourd’hui s’affiche en deux colonnes, Parcourir montre ce que vous ouvrez à côté de la liste, un texte ou une leçon affiche sa vue d’ensemble dans un panneau à côté, et les onglets deviennent une barre latérale avec la recherche.</string>
+    <string name="settings_wide_layout_help">Sur un écran large, afficher les onglets sur le côté et profiter de la place : deux colonnes dans Aujourd’hui, et ce que vous ouvrez à côté de sa liste. Les pages gardent une largeur facile à lire.</string>
     <string name="settings_rail_side">Côté des onglets</string>
     <string name="settings_rail_side_help">Quand l’affichage large place les onglets sur le côté, ils se mettent de ce côté de l’écran. Choisissez le côté que votre main atteint le plus facilement.</string>
     <string name="overview_show">Afficher la vue d’ensemble</string>
@@ -1292,9 +1292,9 @@
     </plurals>
     <string name="topics_put_in_focus">Choisir ce thème</string>
     <plurals name="topics_started_of">
-        <item quantity="one">%1$s/%2$s commencé</item>
-        <item quantity="many">%1$s/%2$s commencés</item>
-        <item quantity="other">%1$s/%2$s commencés</item>
+        <item quantity="one">%1$s sur %2$s commencé</item>
+        <item quantity="many">%1$s sur %2$s commencés</item>
+        <item quantity="other">%1$s sur %2$s commencés</item>
     </plurals>
     <string name="topics_in_focus_first">Choisi, passe en premier</string>
     <string name="topics_in_focus_mixed">Choisi, mêlé au reste</string>
@@ -1320,12 +1320,12 @@
     <string name="practise_register_technical">une tournure technique</string>
     <string name="practise_reveal">Voir les expressions</string>
     <string name="practise_next">Situation suivante</string>
-    <string name="practise_hint">Dites votre réponse à voix haute avant de regarder. Pour voir toutes les situations, ouvrez Situations dans l’onglet Parcourir.</string>
+    <string name="practise_hint">Dites votre réponse à voix haute avant de regarder.</string>
+    <string name="practise_hint_browse">Pour voir toutes les situations, ouvrez Situations dans l’onglet Parcourir.</string>
 
     <string name="report_title">Signaler un problème sur cette carte</string>
     <string name="report_comment">Que faudrait-il changer ? (facultatif)</string>
-    <string name="report_privacy">Cela ouvre un signalement prérempli sur GitHub dans votre navigateur. Rien n’est publié tant que vous ne le soumettez pas. Vous pouvez écrire en français ou en anglais.</string>
-    <string name="report_github_account">Les signalements passent par GitHub : il vous faut un compte GitHub gratuit pour en envoyer un. GitHub vous demande de vous connecter ou de créer un compte avant de publier votre signalement.</string>
+    <string name="report_github_account">Les signalements passent par GitHub, où il faut un compte gratuit. Rien n’est publié tant que vous ne l’avez pas envoyé là-bas. Vous pouvez écrire en français ou en anglais.</string>
     <string name="report_send">Continuer sur GitHub</string>
     <string name="problem_translation">La traduction est fausse</string>
     <string name="problem_incomplete">La traduction est incomplète</string>
@@ -1383,7 +1383,7 @@
     <string name="triage_ignore">Ne plus afficher</string>
     <string name="triage_ignore_help">Le retirer des révisions</string>
     <string name="settings_mix_easier">Mêler des mots plus faciles aux nouvelles cartes</string>
-    <string name="settings_mix_easier_help">Chaque jour, quelques mots plus faciles que vous n’avez pas encore triés prennent la place de nouvelles cartes.</string>
+    <string name="settings_mix_easier_help">Chaque jour, quelques mots plus faciles que vous n’avez pas encore triés prennent la place de nouvelles cartes</string>
     <string name="study_type_answers">Taper les réponses</string>
     <string name="study_new_word">Nouveau mot</string>
     <string name="study_new_other">Nouveau</string>
@@ -1560,6 +1560,7 @@
     <string name="gender_verb_compound">Les noms qui commencent par un verbe, comme le porte-monnaie et le lave-vaisselle, sont masculins.</string>
     <string name="gender_verb_compound_exception">Une exception : les noms qui commencent par un verbe, comme le porte-monnaie, sont masculins, mais celui-ci est féminin.</string>
     <string name="gender_double_question">Quel genre donne ce sens ?</string>
+    <string name="gender_question">Masculin ou féminin ?</string>
     <string name="gender_double_hint">%1$s change de sens selon le genre. Le %1$s : %2$s. La %1$s : %3$s.</string>
     <string name="gender_elision_hint">Retenez-le avec un ou une (%1$s) : le ou la deviendrait l’ et cacherait le genre.</string>
     <string name="gender_comes_back">Ce nom reviendra plus tard.</string>
@@ -1791,7 +1792,7 @@
     <string name="settings_lesson_translations">Anglais sous les phrases des leçons</string>
     <string name="settings_lesson_translations_help">Quand c’est désactivé, l’anglais reste caché jusqu’à ce que vous touchiez « Voir l’anglais ». Vous pouvez ainsi essayer de comprendre le français d’abord.</string>
     <string name="settings_lesson_typed_gaps">Taper les mots manquants dès le B1</string>
-    <string name="settings_lesson_typed_gaps_help">Dans les leçons de niveau B1 et plus, tapez le mot manquant au lieu de le choisir dans une liste.</string>
+    <string name="settings_lesson_typed_gaps_help">Dans les leçons de niveau B1 et plus, tapez le mot manquant au lieu de le choisir dans une liste</string>
     <string name="stats_rewards_title">Étoiles et points</string>
     <string name="stats_rewards_breakdown">Révisions, leçons, lectures, Le ou la, conjugaison et exercices</string>
     <string name="today_easier_pick">Choisir dans la liste</string>
@@ -1919,15 +1920,15 @@
     <string name="info_lessons_title">Leçons</string>
     <string name="info_lessons_body">Chaque leçon porte sur quelque chose que vous voudrez savoir dire. Lisez l’essentiel et les exemples, écoutez-les, puis entraînez-vous. La prochaine est choisie selon votre niveau et les mots que vous connaissez, mais toutes les leçons sont ouvertes. Touchez un mot dans un exemple pour voir ce qu’il veut dire et l’ajouter à vos cartes. Après les questions, « Pour s’entraîner » mène à des exercices sur le même point.</string>
     <string name="info_situations_title">Situations</string>
-    <string name="info_situations_body">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Touchez une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
+    <string name="info_situations_body">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Touchez une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. Que diriez-vous ? décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
     <string name="info_reading_title">Lecture</string>
-    <string name="info_reading_body">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn. À partir du B2, et pour quelques textes courts au B1, vous lisez les originaux, ainsi que des articles, des entretiens et des récits en français d’aujourd’hui, écrits pour OuiLearn. Aux niveaux A1 et A2, la page commence par le texte dont vous connaissez déjà la plus grande part des mots, dès que vous en connaissez quelques-uns. Les petits mots comme « le » ne comptent pas. Les textes longs se lisent page par page, et Lecture retient où vous en êtes. Écouter lit un texte à voix haute, un paragraphe à la fois. Touchez un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
+    <string name="info_reading_body">Des récits, des poèmes, des discours, des essais et des lois, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien. Surtout à partir du B2, vous lisez les originaux, ainsi que des textes en français d’aujourd’hui écrits pour OuiLearn. Aux niveaux A1 et A2, la page commence par le texte dont vous connaissez le mieux les mots.\n\nTouchez un mot pour voir son sens ou l’ajouter à vos nouvelles cartes. Écouter lit le texte à voix haute, et le bouton de traduction affiche l’anglais sous chaque paragraphe. Lecture retient où vous en êtes.</string>
     <string name="info_easier_title">Mots plus faciles</string>
     <string name="info_easier_body">Les mots sous votre niveau que vous n’avez pas encore triés. Triez-les un par un ou choisissez-les dans une liste. Ceux que vous connaissez ne reviennent qu’à quelques mois d’intervalle, les autres passent en tête de vos nouvelles cartes. Vous pouvez aussi en glisser quelques-uns chaque jour dans vos nouvelles cartes.</string>
     <string name="info_mistakes_title">Erreurs fréquentes</string>
     <string name="info_mistakes_body">Les erreurs que font souvent les anglophones en français, chacune expliquée avec des exemples faux et corrigés, puis travaillée. Les leçons qui y touchent renvoient vers elles et, quand c’est utile, « Pour s’entraîner » ouvre la conjugaison aux temps concernés ou « Le ou la ? ».</string>
     <string name="info_gender_title">Le ou la ?</string>
-    <string name="info_gender_body">Les terminaisons qui trahissent le genre d’un nom, leur fiabilité et les exceptions courantes. Les séries reprennent d’abord les noms que vous avez ratés.</string>
+    <string name="info_gender_body">Les terminaisons qui trahissent le genre d’un nom, leur fiabilité et les exceptions courantes. Les noms que vous avez ratés reviennent dans les séries suivantes.</string>
     <string name="info_topics_title">Thèmes</string>
     <string name="info_topics_body">Des listes de mots par thème, avec le nombre de mots déjà commencés. Ouvrez un thème pour voir ses mots, l’étudier à part, ou le choisir pour ajouter ses mots à vos nouvelles cartes, en premier ou mêlés au reste. Sa page donne aussi les leçons et les textes sur ce thème.</string>
     <string name="sayit_tab_reading">Lecture</string>
@@ -2148,7 +2149,7 @@
     <string name="conj_answer_card">Cartes à retourner</string>
     <string name="conj_answer_card_help">Pensez à la réponse, retournez la carte et dites si vous la saviez</string>
     <string name="conj_verbs_title">Verbes</string>
-    <string name="conj_common_verbs">Verbes courants d’abord</string>
+    <string name="conj_common_verbs">Davantage de verbes courants</string>
     <string name="conj_common_verbs_help">Une question sur cinq porte sur l’un des 50 verbes les plus courants, comme être, avoir, aller et faire, et les autres sur des verbes jusqu’au niveau B1. Activé par défaut jusqu’au B1.</string>
     <string name="conj_tenses_title">Temps</string>
     <string name="conj_tenses_help">Choisissez-en au moins un. Les questions mélangent les temps choisis. Tant que vous n’y touchez pas, ils suivent votre niveau.</string>
@@ -2267,6 +2268,7 @@
     <string name="routine_kind_named_text">Texte à terminer</string>
     <string name="routine_screen_title">Routine</string>
     <string name="routine_enabled">Afficher ma routine</string>
+    <string name="routine_enabled_help">Dans Aujourd’hui, dans Progrès et dans les rappels. Quand c’est désactivé, vos étapes et vos jours sont gardés.</string>
     <string name="routine_days">Jours</string>
     <string name="routine_days_hint">Un jour sans étape est un jour de repos, et votre série de routine continue.</string>
     <string name="routine_add_step">Ajouter une étape</string>
@@ -2384,7 +2386,7 @@
     <string name="routine_about_phrases">Chaque situation compte quand vous en affichez les expressions.</string>
     <string name="routine_about_lesson">La leçon reste dans votre liste jusqu’à ce qu’elle soit réussie. Vos jours d’affilée continuent même si elle n’est pas terminée.</string>
     <string name="routine_about_text">Le texte reste dans votre liste jusqu’à ce que vous arriviez à la fin. Vos jours d’affilée continuent même si vous ne l’avez pas fini.</string>
-    <string name="routine_about_text_check">Le texte reste dans votre liste jusqu’à ce que vous le marquiez comme lu. Votre série ne l’attend pas.</string>
+    <string name="routine_about_text_check">Le texte reste dans votre liste jusqu’à ce que vous le marquiez comme lu. Vos jours d’affilée continuent même si vous ne l’avez pas marqué comme lu.</string>
     <string name="routine_step_in">Une étape de «\u00a0%1$s\u00a0»</string>
     <string name="routine_step_in_unnamed">Une étape de votre routine</string>
     <string name="routine_step_remove">Retirer cette étape</string>
@@ -2407,9 +2409,8 @@
     <string name="routine_goals_none">Pour ce qui prend des mois, comme connaître 1\u00a0000 mots</string>
     <string name="routine_goals_hint">Vos objectifs restent les vôtres quand vous changez de routine.</string>
     <string name="routine_goal_so_far">%1$s\u00a0: %2$s sur %3$s</string>
-    <string name="routine_reminder">Rappel</string>
     <string name="routine_reminder_at">Rappel à %1$s</string>
-    <string name="routine_reminder_off">Désactivé</string>
+    <string name="routine_reminder_off">Désactivés</string>
     <string name="routine_reminder_days">Les jours de routine, s’il reste quelque chose à faire</string>
     <string name="routine_reminder_every">Tous les jours, s’il reste quelque chose à faire</string>
     <string name="routine_named_done">Vous avez terminé les leçons et les textes de cette routine.</string>
@@ -2474,7 +2475,7 @@
         <item quantity="other">%1$d étapes</item>
     </plurals>
     <string name="routines_title">Mes routines</string>
-    <string name="routines_saved">Gardées</string>
+    <string name="routines_saved">Enregistrées</string>
     <string name="routines_none">Aucune pour l’instant. Quand vous changez de routine, celle que vous avez est gardée ici.</string>
     <string name="routines_unnamed">Routine sans nom</string>
     <string name="routines_more">Plus d’options : %1$s</string>
@@ -2657,7 +2658,7 @@
     <string name="phrase_day_another_expression">Une autre expression</string>
     <string name="phrase_day_another_construction">Une autre construction</string>
     <string name="phrase_day_another_linking">Un autre mot de liaison</string>
-    <string name="phrase_day_open">En savoir plus</string>
+    <string name="phrase_day_open">Voir la fiche</string>
     <string name="phrase_another_round">Une autre série</string>
     <string name="link_addition">Ajoute une idée</string>
     <string name="link_contrast">Oppose ou concède</string>
@@ -2672,7 +2673,7 @@
     <string name="link_choice">Propose un choix</string>
     <string name="info_expressions_body">Travaillez les expressions de vos cartes : leur sens, comment les dire et où les placer. Le sens d’une expression idiomatique n’est pas dans ses mots (poser un lapin, ne pas venir au rendez-vous). Modifier permet de choisir une seule famille, comme les animaux ou les émotions. Ce que vous ratez revient, et rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="info_constructions_body">Les constructions sont des structures à compléter, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Taper les mots manquants fait travailler les formes demandées. Modifier permet de choisir une seule famille, comme la comparaison. Ce que vous ratez revient, et rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
-    <string name="info_linking_body">Les mots de liaison relient les idées : donc annonce une conséquence, cependant une opposition, d’abord met les faits dans l’ordre. Une série demande leur sens, lequel convient ou quel est son rôle. Ce que vous ratez revient, et rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
+    <string name="info_linking_body">Les mots de liaison relient les idées : donc annonce une conséquence, cependant une opposition, d’abord met les faits dans l’ordre. Une série demande ce qu’un mot veut dire, lequel convient ou à quoi il sert. Ce que vous ratez revient, et rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="settings_types_help">Les expressions comprennent les expressions idiomatiques. Les constructions sont des structures à compléter (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant).</string>
     <plurals name="phrase_count">
         <item quantity="one">%1$d carte</item>
@@ -2710,8 +2711,8 @@
     <string name="settings_lesson_translations_help_click">Quand c’est désactivé, l’anglais reste caché jusqu’à ce que vous cliquiez sur « Voir l’anglais ». Vous pouvez ainsi essayer de comprendre le français d’abord.</string>
     <string name="settings_mark_words_summary_click">Un trait pointillé sous les mots de votre niveau ou au-dessus que vous n’avez pas encore appris, dans les leçons, les situations et les lectures. Cliquez sur un mot pour voir ce qu’il veut dire.</string>
     <string name="info_lessons_body_click">Chaque leçon porte sur quelque chose que vous voudrez savoir dire. Lisez l’essentiel et les exemples, écoutez-les, puis entraînez-vous. La prochaine est choisie selon votre niveau et les mots que vous connaissez, mais toutes les leçons sont ouvertes. Cliquez sur un mot dans un exemple pour voir ce qu’il veut dire et l’ajouter à vos cartes. Après les questions, « Pour s’entraîner » mène à des exercices sur le même point.</string>
-    <string name="info_situations_body_click">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Cliquez sur une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
-    <string name="info_reading_body_click">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn. À partir du B2, et pour quelques textes courts au B1, vous lisez les originaux, ainsi que des articles, des entretiens et des récits en français d’aujourd’hui, écrits pour OuiLearn. Aux niveaux A1 et A2, la page commence par le texte dont vous connaissez déjà la plus grande part des mots, dès que vous en connaissez quelques-uns. Les petits mots comme « le » ne comptent pas. Les textes longs se lisent page par page, et Lecture retient où vous en êtes. Écouter lit un texte à voix haute, un paragraphe à la fois. Cliquez sur un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
+    <string name="info_situations_body_click">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Cliquez sur une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. Que diriez-vous ? décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
+    <string name="info_reading_body_click">Des récits, des poèmes, des discours, des essais et des lois, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien. Surtout à partir du B2, vous lisez les originaux, ainsi que des textes en français d’aujourd’hui écrits pour OuiLearn. Aux niveaux A1 et A2, la page commence par le texte dont vous connaissez le mieux les mots.\n\nCliquez sur un mot pour voir son sens ou l’ajouter à vos nouvelles cartes. Écouter lit le texte à voix haute, et le bouton de traduction affiche l’anglais sous chaque paragraphe. Lecture retient où vous en êtes.</string>
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>
     <string name="note_word_hint_click">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>
     <string name="listen_tap_click">Cliquez sur un paragraphe pour écouter à partir de là</string>

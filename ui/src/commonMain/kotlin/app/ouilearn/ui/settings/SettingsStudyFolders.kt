@@ -37,7 +37,6 @@ import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.LanguageSettings
 import app.ouilearn.ui.appLanguageLabel
 import app.ouilearn.ui.components.ReminderTimesRow
-import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.interfaceLocale
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.oneDecimal
@@ -112,12 +111,6 @@ import app.ouilearn.ui.res.settings_phrase_every_help
 import app.ouilearn.ui.res.settings_phrase_every_value
 import app.ouilearn.ui.res.settings_region_primary
 import app.ouilearn.ui.res.settings_reminder_enabled
-import app.ouilearn.ui.res.settings_reminder_help
-import app.ouilearn.ui.res.settings_reminder_help_ahead
-import app.ouilearn.ui.res.settings_reminder_help_open
-import app.ouilearn.ui.res.settings_reminder_routine
-import app.ouilearn.ui.res.settings_reminder_routine_ahead
-import app.ouilearn.ui.res.settings_reminder_routine_open
 import app.ouilearn.ui.res.settings_reminder_time
 import app.ouilearn.ui.res.settings_reminders
 import app.ouilearn.ui.res.settings_retention
@@ -255,13 +248,7 @@ internal fun GeneralFolder(
                 vm.update { it.copy(remindersEnabled = v) }
             }
         },
-        stringResource(
-            when {
-                appContainer().remindersNeedApp -> if (routine) Res.string.settings_reminder_routine_open else Res.string.settings_reminder_help_open
-                appContainer().remindersSetAhead -> if (routine) Res.string.settings_reminder_routine_ahead else Res.string.settings_reminder_help_ahead
-                else -> if (routine) Res.string.settings_reminder_routine else Res.string.settings_reminder_help
-            },
-        ),
+        reminderHelp(routine),
     )
     if (s.remindersEnabled) RemindersOff(notificationPermission, systemSettings)
     if (s.remindersEnabled && visible(stringResource(Res.string.settings_reminder_time))) {

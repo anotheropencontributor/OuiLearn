@@ -79,6 +79,7 @@ import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
 import app.ouilearn.ui.components.WholeWords
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.linesToSize
 import app.ouilearn.ui.components.smallestLabel
 import app.ouilearn.ui.platform.NotificationPermission
@@ -87,6 +88,12 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.reminder_permission_denied
+import app.ouilearn.ui.res.settings_reminder_help
+import app.ouilearn.ui.res.settings_reminder_help_ahead
+import app.ouilearn.ui.res.settings_reminder_help_open
+import app.ouilearn.ui.res.settings_reminder_routine
+import app.ouilearn.ui.res.settings_reminder_routine_ahead
+import app.ouilearn.ui.res.settings_reminder_routine_open
 import org.jetbrains.compose.resources.stringResource
 
 /** Tracks whether any setting matched the current search pass without triggering an extra frame. */
@@ -180,6 +187,16 @@ private fun ActionRow(title: String, summary: String?, padding: PaddingValues, o
         modifier = Modifier.clickable(role = Role.Button, onClick = onClick),
     )
 }
+
+/** When the daily reminder comes, on this device and with or without a [routine]. */
+@Composable
+internal fun reminderHelp(routine: Boolean): String = stringResource(
+    when {
+        appContainer().remindersNeedApp -> if (routine) Res.string.settings_reminder_routine_open else Res.string.settings_reminder_help_open
+        appContainer().remindersSetAhead -> if (routine) Res.string.settings_reminder_routine_ahead else Res.string.settings_reminder_help_ahead
+        else -> if (routine) Res.string.settings_reminder_routine else Res.string.settings_reminder_help
+    },
+)
 
 /** Under a reminder that is on, when the system shows none of the app's: they can be turned off there, or taken back, at any time. */
 @Composable

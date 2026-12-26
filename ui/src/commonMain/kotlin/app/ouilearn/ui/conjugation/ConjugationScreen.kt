@@ -35,6 +35,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
@@ -182,11 +183,16 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
     // Opened from a "Practise it" link or from the search: start at once with its tenses or its verb, the first time only.
     val verbs by vm.verbs.collectAsStateWithLifecycle()
     var presetUsed by rememberSaveable { mutableStateOf(false) }
+    // The page stays empty until then: its first page would only flash by.
+    var starting by remember { mutableStateOf(!presetUsed && (preset.isNotEmpty() || verb != null)) }
     LaunchedEffect(verbs, preset, verb) {
-        if (!presetUsed && (preset.isNotEmpty() || verb != null) && !verbs.isNullOrEmpty()) {
+        val read = verbs ?: return@LaunchedEffect
+        if (!presetUsed && (preset.isNotEmpty() || verb != null) && read.isNotEmpty()) {
             presetUsed = true
             vm.start(preset.ifEmpty { null }, verb)
+            if (vm.started.value) snapshotFlow { started }.first { it }
         }
+        starting = false
     }
     val leave = {
         when {
@@ -200,8 +206,8 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
     }
     val title = stringResource(Res.string.conj_title)
 
-    ComeInWith(ready = verbs != null)
-    TrainerColumn(starts = !started && !changing) {
+    ComeInWith(ready = verbs != null && !starting)
+    TrainerColumn(starts = !started && !changing && !starting) {
         PageScaffold(
             topBar = {
                 if (started) {
@@ -232,6 +238,7 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
             },
         ) { padding ->
             val s = settings ?: return@PageScaffold
+            if (starting) return@PageScaffold
             if (!started && !changing) {
                 ConjugationStart(vm, padding, s, onChange = { changing = true }, onOpenEntry)
                 return@PageScaffold

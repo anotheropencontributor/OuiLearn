@@ -86,6 +86,7 @@ import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.noteDay
+import app.ouilearn.ui.notes.rememberNoteDates
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_pick_word
 import app.ouilearn.ui.res.gender_in_fsrs
@@ -145,6 +146,7 @@ fun LookedUpScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, onMakeOwn: (String
             val days = remember(words, hour) { StudyDay(hour).let { day -> words.groupBy { day.date(it.at) } }.values }
             val list = rememberLazyListState()
             val motion = rememberRowMotion()
+            val dates = rememberNoteDates()
             LazyScrollCueBox(list, MaterialTheme.colorScheme.background, Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize(), bottomInset = LocalTabBarClearance.current) {
                 LazyColumn(state = list, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = tabPageBottom(Spacing.xl))) {
                     item(key = "keep") { LookUpsKeptRow(keeping, trailing = { Chevron() }) { vm.keep(it) } }
@@ -159,7 +161,7 @@ fun LookedUpScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, onMakeOwn: (String
                         }
                     }
                     for (day in days) {
-                        item(key = "day:${day.first().key}") { GroupHeading(noteDay(day.first().at), Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = Spacing.xs)) }
+                        item(key = "day:${day.first().key}") { GroupHeading(noteDay(day.first().at, dates = dates), Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = Spacing.xs)) }
                         items(day, key = { it.key }) { row ->
                             LookedUpWord(row, vm, open = beside && row.inPane == shown, moving(motion).padding(horizontal = Spacing.l - PLACE_INSET)) {
                                 val name = row.inPane

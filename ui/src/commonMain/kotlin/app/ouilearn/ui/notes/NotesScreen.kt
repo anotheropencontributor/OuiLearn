@@ -267,6 +267,7 @@ private fun NoteList(lines: List<NoteLine>, query: String, grouped: Boolean, ope
     val search = remember(query) { NoteSearch(query).takeUnless { it.isEmpty } }
     val day = StudyDay(appContainer().settingsState.collectAsStateWithLifecycle().value?.dayStartHour ?: 0)
     val firstDay = weekStart()
+    val dates = rememberNoteDates()
     val groups = if (grouped) lines.groupBy { weekOf(it.changed, day, firstDay) } else emptyMap()
     LazyScrollCueBox(list, MaterialTheme.colorScheme.background, Modifier.fillMaxSize(), bottomInset = LocalTabBarClearance.current) {
         LazyColumn(
@@ -276,12 +277,12 @@ private fun NoteList(lines: List<NoteLine>, query: String, grouped: Boolean, ope
             verticalArrangement = Arrangement.spacedBy(if (grouped) Spacing.xs else Spacing.s),
         ) {
             if (!grouped) {
-                items(lines, key = { it.id }) { NoteCard(it, search, yellow = true) { onOpen(it) } }
+                items(lines, key = { it.id }) { NoteCard(it, search, dates, yellow = true) { onOpen(it) } }
                 return@LazyColumn
             }
             for ((week, notes) in groups) {
                 item(key = "week-$week") { GroupHeading(stringResource(week.label), Modifier.padding(top = Spacing.s, bottom = Spacing.xs)) }
-                items(notes, key = { it.id }) { NoteCard(it, search, yellow = it.id == open, chosen = it.id == open) { onOpen(it) } }
+                items(notes, key = { it.id }) { NoteCard(it, search, dates, yellow = it.id == open, chosen = it.id == open) { onOpen(it) } }
             }
         }
     }
@@ -303,7 +304,7 @@ private fun weekOf(time: Long, day: StudyDay, firstDay: DayOfWeek): Week {
 
 /** One note in the list, with the line that [search] found in it. Beside the open note, only its own line is [yellow]. */
 @Composable
-private fun NoteCard(line: NoteLine, search: NoteSearch?, yellow: Boolean, chosen: Boolean? = null, onClick: () -> Unit) {
+private fun NoteCard(line: NoteLine, search: NoteSearch?, dates: NoteDates, yellow: Boolean, chosen: Boolean? = null, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         color = if (yellow) LocalAccents.current.note else Color.Transparent,
@@ -315,17 +316,17 @@ private fun NoteCard(line: NoteLine, search: NoteSearch?, yellow: Boolean, chose
             if (chosen != null) selected = chosen
         },
     ) {
-        NoteCardText(line, search, small = chosen != null)
+        NoteCardText(line, search, dates, small = chosen != null)
     }
 }
 
 @Composable
-private fun NoteCardText(line: NoteLine, search: NoteSearch?, small: Boolean) {
+private fun NoteCardText(line: NoteLine, search: NoteSearch?, dates: NoteDates, small: Boolean) {
     Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         val start = search?.line(line.text) ?: noteStart(line.text, between = "\n")
         val title = line.title.ifBlank { start }
         EndOrUnder(
-            end = { Text(noteDay(line.changed), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp)) },
+            end = { Text(noteDay(line.changed, dates = dates), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp)) },
             under = 0.dp,
             alignment = Alignment.Top,
         ) {

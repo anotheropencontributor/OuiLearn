@@ -56,8 +56,8 @@ class SessionCards(private val practice: Boolean = false) {
      */
     val answered: Int get() = answers.distinctBy { it.id to it.direction }.size
 
-    /** The words of the cards answered, each once. */
-    val answeredWords: Set<String> get() = answers.mapTo(LinkedHashSet()) { it.id }
+    /** The words of the cards answered, each once, without those put away since. */
+    val answeredWords: Set<String> get() = answers.filterNot { it.forgotten }.mapTo(LinkedHashSet()) { it.id }
 
     val canUndo: Boolean get() = steps.isNotEmpty()
 

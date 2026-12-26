@@ -34,6 +34,7 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     private val lessonUses = kept.list<WordUses>()
     private val noteWords = kept.list<NoteWords>()
     private val expressionWords = kept.list<ExpressionWords>()
+    private val levelUses = kept.list<WordUses>()
 
     /** Sentences for a word's page, from the same lessons and texts. */
     val sentences = WordSentences(this, content)
@@ -66,22 +67,42 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
      * card is found in the texts once the finder is built again.
      */
     suspend fun textUses(): WordUses = uses(textUses) {
-        content.reading().texts.map { t -> t.id to t.paragraphs.map { it.fr } }
+        content.reading().texts.inFrench()
     }
 
     /**
      * An unread text of [level] that uses at least [FEWEST_WORDS] of the words just studied, the one with the
-     * most of them, or null when none does. The words that a quarter of the texts have are no reason to read one.
+     * most of them, or null when none does. The words that most texts of the level have are no reason to read one.
      */
     suspend fun textWith(words: Set<String>, level: Level, read: Set<String>): SuggestedText? {
         if (words.size < FEWEST_WORDS) return null
-        val texts = content.reading().texts
-        val uses = textUses()
-        val found = words.map { uses.of(it) }.filter { it.size <= texts.size / 4 }.flatten().groupingBy { it }.eachCount()
-        val text = texts.filter { it.level == level && it.id !in read }.maxByOrNull { found[it.id] ?: 0 } ?: return null
+        val texts = textsAt(level)
+        val unread = texts.filter { it.id !in read }.ifEmpty { return null }
+        val uses = levelUses(level)
+        val ids = texts.mapTo(HashSet()) { it.id }
+        val found = words.map { word -> uses.of(word).filter { it in ids } }.filter { it.size <= texts.size / 2 }.flatten().groupingBy { it }.eachCount()
+        val text = unread.maxBy { found[it.id] ?: 0 }
         val count = found[text.id] ?: 0
         return if (count < FEWEST_WORDS) null else SuggestedText(text, count)
     }
+
+    /** Reads the texts that [textWith] chooses from ahead of time, unless the learner has read them all. */
+    suspend fun prepareTexts(level: Level, read: Set<String>) {
+        if (textsAt(level).any { it.id !in read }) levelUses(level)
+    }
+
+    private suspend fun textsAt(level: Level): List<ReadingText> = content.reading().texts.filter { it.level == level }
+
+    /**
+     * [textUses] if a word's page had them worked out already, or else those of the texts of [level] alone. All
+     * the texts take several times as long to read, and a study session needs no others.
+     */
+    private suspend fun levelUses(level: Level): WordUses {
+        val marker = wordMarker()
+        return textUses.current() ?: levelUses.get(key = marker to level) { usesIn(marker, textsAt(level).inFrench()) }
+    }
+
+    private fun List<ReadingText>.inFrench() = map { t -> t.id to t.paragraphs.map { it.fr } }
 
     /**
      * The lessons whose examples use each word, the same way as [textUses].
@@ -100,15 +121,17 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
 
     private suspend fun uses(list: KeptLists.Kept<WordUses>, sources: suspend () -> List<Pair<String, List<String>>>): WordUses {
         val marker = wordMarker()
-        return list.get(key = marker) {
-            val out = HashMap<String, MutableList<String>>()
-            for ((sourceId, text) in sources()) {
-                val ids = LinkedHashSet<String>()
-                for (line in text) marker.tappable(line).forEach { w -> w.word?.let { ids += it.id } }
-                for (id in ids) out.getOrPut(id) { ArrayList(2) } += sourceId
-            }
-            WordUses(out)
+        return list.get(key = marker) { usesIn(marker, sources()) }
+    }
+
+    private fun usesIn(marker: WordMarker, sources: List<Pair<String, List<String>>>): WordUses {
+        val out = HashMap<String, MutableList<String>>()
+        for ((sourceId, text) in sources) {
+            val ids = LinkedHashSet<String>()
+            for (line in text) marker.tappable(line).forEach { w -> w.word?.let { ids += it.id } }
+            for (id in ids) out.getOrPut(id) { ArrayList(2) } += sourceId
         }
+        return WordUses(out)
     }
 
     private companion object {

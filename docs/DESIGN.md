@@ -172,7 +172,7 @@ Texts travel as lines anyone can read and write, not as a code, because people w
 
 Any text can be listened to. The voice reads one paragraph at a time and the page follows it, so a learner can read along, look away, or go back to a sentence they missed. The controls stay under the text and leave the words alone: while they are open, a tap picks the paragraph to hear, and closing them brings back the meanings. Slow is one button, because a voice that is right for a word is often too fast for a page. Hearing a text to its end counts as reading it.
 
-The end of a study session can suggest a text, because words just reviewed are easiest to recognise in a story the same day. The text has to be unread, at the learner's level, and hold at least two of the session's words. Words that a quarter of the texts have don't count. When nothing fits, nothing is suggested, and the line never takes the place of the main button.
+The end of a study session can suggest a text, because words just reviewed are easiest to recognise in a story the same day. The text has to be unread, at the learner's level, and hold at least two of the session's words. Words that more than half the texts of that level have don't count. When nothing fits, nothing is suggested, and the line never takes the place of the main button.
 
 ### Tapping a word, and the underline
 

@@ -73,11 +73,11 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.grammar.title
-import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back

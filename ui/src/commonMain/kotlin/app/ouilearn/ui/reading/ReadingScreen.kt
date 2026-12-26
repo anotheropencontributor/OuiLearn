@@ -321,9 +321,11 @@ class ReadingViewModel(
             words.setText(text.glossary, text.paragraphs.flatMap { listOfNotNull(it.fr, it.footnote) })
             val lessons = content.lessons().lessons.filter { it.id in text.lessons }
             val levelTexts = content.reading().texts.filter { it.level == text.level }
+            _state.update { it.copy(text = text, lessons = lessons, levelTexts = levelTexts) }
+            // Only the end of the text shows them, so the text doesn't wait.
             val points = content.grammarPoints().points.filter { point -> point.texts.any { it.id == id } }
                 .sortedBy { abs(it.level.ordinal - text.level.ordinal) }.take(MOST_POINTS)
-            _state.update { it.copy(text = text, lessons = lessons, points = points, levelTexts = levelTexts) }
+            _state.update { it.copy(points = points) }
             deckReady.first { it }
             val topics = content.topics().filter { it.id in text.topics }
             _state.update { it.copy(topics = topics) }

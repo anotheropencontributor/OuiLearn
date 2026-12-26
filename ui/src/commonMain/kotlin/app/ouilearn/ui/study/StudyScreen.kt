@@ -148,6 +148,7 @@ import app.ouilearn.ui.res.today_goal_progress
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -178,9 +179,11 @@ fun StudyScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val container = appContainer()
     // Which text uses which word takes a while to work out on a slow phone: it is ready by the end of the session this way.
+    // The cards may still be on their way in after an update, and the word finder is kept as it was first built.
     LaunchedEffect(Unit) {
+        container.deckReady.first { it }
         delay(TEXTS_AFTER_MS)
-        container.deck.finder.textUses()
+        container.deck.finder.prepareTexts(container.settings.current().startLevel, container.activityProgress.totals.value.readingsDone)
     }
     // A card has the session's overview beside it. The end of a session and the wait for a
     // learning step are pages of their own, with nothing to put there.

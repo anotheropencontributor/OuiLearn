@@ -152,6 +152,7 @@ import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -238,20 +239,25 @@ class EntryViewModel(
             }
             _verbHomographs.value = homographs
             _participleLink.value = participleLink(entry)
-            val expressions = deck.finder.expressionWords()
-            val using = expressions.using(id)
-            val phrases = deck.getAll(using)
-            val lessons = Lessons.practising(id, content.lessons().lessons)
-            _places.value = EntryPlaces(
-                meetings = deck.finder.sentences.of(id, settingsRepo.current().startLevel),
-                situations = situations,
-                topics = content.topics().filter { id in it.entries },
-                lessons = lessons,
-                points = if (lessons.isEmpty()) emptyList() else content.grammarPoints().let { points -> lessons.mapNotNull { points.of(it.id) }.distinct() },
-                phrases = using.mapNotNull { phrases[it] },
-                words = expressions.of(id),
-                mistakes = content.mistakes().mistakes.filter { id in it.words },
-            )
+            val level = settingsRepo.current().startLevel
+            _places.value = withContext(Dispatchers.Default) {
+                // Read beside the expressions: the first page after a start waits for both to be worked out.
+                val meetings = async { deck.finder.sentences.of(id, level) }
+                val expressions = deck.finder.expressionWords()
+                val using = expressions.using(id)
+                val phrases = deck.getAll(using)
+                val lessons = Lessons.practising(id, content.lessons().lessons)
+                EntryPlaces(
+                    meetings = meetings.await(),
+                    situations = situations,
+                    topics = content.topics().filter { id in it.entries },
+                    lessons = lessons,
+                    points = if (lessons.isEmpty()) emptyList() else content.grammarPoints().let { points -> lessons.mapNotNull { points.of(it.id) }.distinct() },
+                    phrases = using.mapNotNull { phrases[it] },
+                    words = expressions.of(id),
+                    mistakes = content.mistakes().mistakes.filter { id in it.words },
+                )
+            }
             _askable.value = isVerb && deck.trainers.conjugationVerbs(settingsRepo.current(), allLevels = true).any { it.infinitive == entry.term }
         }
     }

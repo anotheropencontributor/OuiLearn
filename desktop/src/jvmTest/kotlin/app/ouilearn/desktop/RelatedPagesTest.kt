@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.lessons.Lessons
@@ -158,7 +159,7 @@ class RelatedPagesTest : RoundTests() {
             container.settings.update { it.copy(newPerDay = 3) }
             container.study.prioritiseAll(listOf("lx-fromage-noun", "lx-renard-noun", "lx-corbeau-noun"))
             // A session has been through its cards for a while by then.
-            container.deck.finder.textUses()
+            container.deck.finder.prepareTexts(Level.A1, emptySet())
         }
         var text: String? = null
         play({ StudyScreen(topic = null, onClose = {}, onOpenEntry = {}, onOpenText = { text = it }) }) {

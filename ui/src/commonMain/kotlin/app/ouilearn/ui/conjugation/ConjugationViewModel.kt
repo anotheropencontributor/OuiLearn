@@ -423,7 +423,7 @@ class ConjugationViewModel(
     fun makeCard(question: ConjugationQuestion, note: String) {
         if (question.french in _made.value) return
         _made.value = _made.value + question.french
-        // Common verbs first also asks about verbs outside the learner's levels.
+        // More of the common verbs also asks about verbs outside the learner's levels.
         val level = (allVerbs ?: _verbs.value)?.firstOrNull { it.id == question.verbId }?.level ?: Level.A1
         // In the app's scope, so stopping or leaving straight away still saves the card.
         appScope.launch {

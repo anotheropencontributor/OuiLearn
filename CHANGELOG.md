@@ -101,6 +101,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - **Another round** in a lesson has at least three pieces to put in order, and none that is only punctuation. It takes other good orders of the words, such as « J'ai vécu pendant deux ans à Québec » for « J'ai vécu à Québec pendant deux ans ».
 - **Show answer** no longer says that you got it wrong.
 - A lesson you open through a link no longer takes the place of the unfinished one on **Today**.
+- At the end of a round, **Le or la?** and **Conjugation** also offer to ask only what you missed.
 - **Le or la?** remembers that you added an ending's rule to your cards.
 - **Keep the screen on while studying** also works in lessons, trainers, situations, common mistakes, and sorting.
 - A card of your own no longer has the button to report a problem, which would have made its text public.
@@ -146,6 +147,17 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - A backup with a password is harder to break into: guessing each password takes about twice as long. Older backups open as before, and older versions open the new ones.
 - In the Anki export, a card says how casual or formal it is and has its topics as tags. The file names its sources and licence. Anki no longer skips a card of your own that starts with #.
 - **About OuiLearn** says which part of the content was written for OuiLearn. It links to [a page](docs/LICENSING.md) that shows which licence covers what and how to credit what you reuse.
+
+### Look and animations
+
+- If you graded a card quickly, the answer of the next one could show for a moment. It stays hidden now.
+- An answer opens from its first line down, so the meaning is there at once.
+- The word list keeps still while you type a search. The rows used to slide past each other.
+- With animations off, a page no longer shows the one before it for an instant.
+- Parts of a page that come or go slide into place on **Today**, on a word's page, and when a note opens beside a page. They used to jump.
+- The panel that says what to do next has the same blue in **Learn**, in **Practice**, and on **Today**. In dark mode, the button **Again** is a quieter red.
+- **Common mistakes** has a line between its entries. In a wide window, **Le or la?** has its endings in two or four columns, with the feminine ones first.
+- The help on Reading and on **Wide layout** is shorter.
 
 ### On phones and tablets
 

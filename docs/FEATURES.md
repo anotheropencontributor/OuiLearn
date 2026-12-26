@@ -80,6 +80,7 @@ The endings, and practice of the nouns or of the endings themselves: until the l
 - `GenderTrainer.round` puts missed words, exceptions, and words that change meaning first. Half of what is left comes from every noun up to one level above the learner's, and the rest from the most frequent nouns.
 - After each answer the trainer explains the ending rule, with the ending's `note` where it has one (-eur, where meaning splits the words better than counting does). For a word that changes meaning with its gender, the meaning asked about stands out, and the sentence for the right gender is in bold (`boldPart`). Where l' hides the gender, it suggests un or une.
 - **Add this ending to my cards** saves the rule as one of the learner's own cards, with a fixed ID for each ending (`DeckRepository.endingRuleId`), so adding it twice keeps one card. Those cards start with a hyphen (*-ence*). Browse leaves them out unless the **My own cards** filter is on, and word taps never match them.
+- **Practise what you missed** at the end of a round asks only those nouns or endings, and leaves the last result as it was.
 - Missed words are kept in `GenderHistory`: the `gender_missed` table, newest last, 200 at most. They go into backups and Android's own backup, and Reset clears them.
 
 ### Conjugation
@@ -88,7 +89,7 @@ Code: `ui/conjugation`, `core/conjugation`.
 
 Practice of verb forms, in rounds or without an end, opened from **Practice** in Learn, from a tile on Today, and from the search.
 
-`TrainerWords.conjugationVerbs` lists the listed, non-slang verbs at the learner's levels, most frequent first. `ConjugationDrill` asks about a verb, a tense the learner picked, and a person, with `FrenchConjugator` for the French and `EnglishVerbGloss` for the English. It favours common verbs by taking the lower of two random positions. **Common verbs first** (`ConjugationChoices.commonVerbs`) is on by default while the learner's level is B1 or below. One question in five then uses one of the 50 most frequent verbs at any level, and the others come from verbs up to B1, whatever levels the learner studies.
+`TrainerWords.conjugationVerbs` lists the listed, non-slang verbs at the learner's levels, most frequent first. `ConjugationDrill` asks about a verb, a tense the learner picked, and a person, with `FrenchConjugator` for the French and `EnglishVerbGloss` for the English. It favours common verbs by taking the lower of two random positions. **More of the common verbs** (`ConjugationChoices.commonVerbs`) is on by default while the learner's level is B1 or below. One question in five then uses one of the 50 most frequent verbs at any level, and the others come from verbs up to B1, whatever levels the learner studies.
 
 Until the learner ticks or unticks a tense, the tenses follow their level (`ConjugationDrill.defaultTenses`, through `ConjugationChoices.tensesFor`), and the card is named after it:
 
@@ -129,7 +130,7 @@ Verbs only used in the third person (*advenir*, *résulter*, *incomber*, *urger*
 
 #### Rounds
 
-- `ConjugationSession` brings a missed question back three questions later, once. A round of 10 or 20 (`ConjugationChoices.length`) counts new questions, asks each one once while there are others to ask, and brings up whatever still waits before it ends. A round on one verb has no more questions than the verb has forms in the tenses asked (`ConjugationDrill.forms`).
+- `ConjugationSession` brings a missed question back three questions later, once. A round of 10 or 20 (`ConjugationChoices.length`) counts new questions, asks each one once while there are others to ask, and brings up whatever still waits before it ends. **Practise what you missed** asks the missed questions again as a round of their own (`given`), which leaves the last result as it was. A round on one verb has no more questions than the verb has forms in the tenses asked (`ConjugationDrill.forms`).
 - `ConjugationChoices.lengthFor` gives a new learner 10 questions. Someone who practised before rounds had a length goes on without an end until they choose.
 - Right answers on the first try count in `ActivityProgress` for the points and stars. **Add to my cards** adds the verb to new cards with a priority, and **Make a card** adds the exact form as one of the learner's own cards.
 - The verb on the first page comes from `VerbOfTheDay.pick`: one the learner has started, with all six persons, and otherwise one of the 60 most common at their levels. **Look one up** opens any verb the trainer knows.
@@ -669,7 +670,11 @@ Anything that animates should check `LocalAnimations`, which is false when anima
 | `rememberEntrance` | Blocks settle in from top to bottom the first time a screen shows, not on every return to a tab |
 | `rememberArrival` | The next question or an answer's feedback rises into place |
 | `springProgress` | A step progress bar moves on a spring |
-| `Unfold` | A section opens and folds back |
+| `Unfold` | A section opens from its first line and folds back |
+| `ChangingContent` | One page takes another's place, as in Learn or Settings. With animations off, the old one isn't drawn at all |
+| `rememberRowMotion` | The rows of a list move to their new places when one folds, comes, or goes |
+| `easesHeight` | What stands under a panel that changes height follows it instead of jumping |
+| `PassingNote` | A line over a page fades in and out, and keeps its words while it goes |
 | `rememberGrowth` | Charts grow in once |
 
 ### Buttons and rows
@@ -850,6 +855,7 @@ Code: `ui/feedback/Feedback.kt`.
 Builds pre-filled GitHub issue URLs. The app itself sends nothing. Issue titles stay in English whatever the interface language, so reports are easy to triage.
 
 - `reportItem` files a content report for anything with an ID. `ReportDialog` lists the problems that fit it (`CardProblem.forCards`, `forGrammarWords`, `forTexts`, `forQuestions`, `forGenderQuestions`, `forTopics`).
+- The learner chooses the problem before **Continue to GitHub** can be pressed, so no report goes out with the first one by mistake.
 - `ReportButton` (in `ui/entry/ReportDialog.kt`) is the flag that opens it. The learner's own cards have none, since a report would publish them, nor do questions about them in Le or la. It is on cards in review, a word's page, a grammar word, a lesson, a text, a situation and its practice, a common mistake and each of its questions, a topic's word list, and the current question in Le or la (word or ending rule) and Conjugation.
 - Every flag hides while **Report buttons** is off (`Settings.reportButtons`, key `report_buttons`).
 

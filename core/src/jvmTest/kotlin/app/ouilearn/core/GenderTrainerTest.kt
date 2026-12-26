@@ -148,7 +148,8 @@ class GenderTrainerTest {
     /** The strengths promised in the lesson must hold on the words the app actually ships. */
     @Test
     fun rulesHoldOnTheBundledNouns() {
-        val byRule = nouns.mapNotNull { e ->
+        // A noun counts once, not again in each noun of several words it starts: la crème, la crème sure.
+        val byRule = nouns.distinctBy { it.term.substringBefore(' ') to it.gender }.mapNotNull { e ->
             val g = if (e.gender == Gender.Masculine) m else f
             GenderTrainer.hint(file, e.term, g)?.let { it.rule.ending to it.follows }
         }.groupBy({ it.first }, { it.second })

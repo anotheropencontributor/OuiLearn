@@ -221,7 +221,10 @@ class BundledDeckTest {
     @Test
     fun regionalEntriesOfferTheOtherRegion() {
         // Everyone calls these by their Québec name.
-        val samePlace = setOf("qc-poutine", "qc-cabane-a-sucre")
+        val samePlace = setOf(
+            "qc-poutine", "qc-cabane-a-sucre", "qc-fromage-en-grains", "qc-feves-au-lard", "qc-tire-d-erable", "qc-erabliere",
+            "qc-temps-des-sucres", "qc-joual",
+        )
         written.filter { it.region == Region.Quebec && it.id !in samePlace }
             .forEach { e ->
                 assertTrue((e.variants + e.synonyms).any { it.region != Region.Quebec }, "${e.id} has no equivalent outside Québec")

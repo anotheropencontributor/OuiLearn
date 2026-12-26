@@ -2474,6 +2474,10 @@ SYNONYM_FIXES = {
     ("chewing-gum", "gomme"): {"term": "gomme à mâcher", "region": "qc", "card": "gomme"},
     ("chewing-gum", "gomme à mâcher"): {"term": "gomme à mâcher", "region": "qc", "card": "gomme"},
     # The other region's word is one meaning of a card without a region.
+    ("bâtiment", "bâtisse"): {"term": "bâtisse", "region": "qc"},
+    ("sursauter", "faire le saut"): {"term": "faire le saut", "register": "familier", "region": "qc", "card": "qc-faire-le-saut"},
+    ("trébucher", "s'enfarger"): {"term": "s'enfarger", "register": "familier", "region": "qc", "card": "qc-s-enfarger"},
+    ("portemanteau", "patère"): {"term": "patère", "region": "qc"},
     ("camisole", "débardeur"): {"term": "débardeur", "region": "fr"},
     ("camping-car", "motorisé"): {"term": "motorisé", "region": "qc", "card": "lx-motorise-adj"},
     ("motorisé", "camping-car"): {"term": "camping-car", "region": "fr", "card": "lx-camping-car-noun"},

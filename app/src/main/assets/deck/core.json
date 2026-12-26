@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 46,
+ "version": 47,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -24479,6 +24479,13 @@
    "en": [
     "checked"
    ],
+   "variants": [
+    {
+     "term": "carreauté",
+     "region": "qc",
+     "card": "qc-carreaute"
+    }
+   ],
    "examples": [
     {
      "fr": "Il porte une chemise à carreaux.",
@@ -28718,6 +28725,14 @@
     {
      "fr": "Cette robe m'a tapé dans l'œil.",
      "en": "That dress caught my eye."
+    }
+   ],
+   "variants": [
+    {
+     "term": "tomber dans l'œil",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-tomber-dans-l-oeil"
     }
    ],
    "tags": [
@@ -45458,6 +45473,5967 @@
     }
    ],
    "notes": "In Québec, people say premiers soins."
+  },
+  {
+   "id": "qc-douillette",
+   "type": "word",
+   "level": "B1",
+   "term": "douillette",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "duvet, quilt (UK), comforter (US)"
+   ],
+   "variants": [
+    {
+     "term": "couette",
+     "gender": "f",
+     "card": "lx-couette-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Prends une autre douillette, il fait froid cette nuit.",
+     "en": "Take another duvet, it's cold tonight.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "bed cover",
+    "eiderdown"
+   ]
+  },
+  {
+   "id": "qc-linge-a-vaisselle",
+   "type": "word",
+   "level": "B1",
+   "term": "linge à vaisselle",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "tea towel (UK), dish towel (US)"
+   ],
+   "variants": [
+    {
+     "term": "torchon",
+     "gender": "m",
+     "region": "fr",
+     "card": "lx-torchon-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Prends un linge à vaisselle et aide-moi à essuyer.",
+     "en": "Take a tea towel and help me dry.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des linges à vaisselle.",
+   "accept": [
+    "dishcloth",
+    "dish cloth",
+    "kitchen towel"
+   ]
+  },
+  {
+   "id": "qc-savon-a-vaisselle",
+   "type": "word",
+   "level": "B1",
+   "term": "savon à vaisselle",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "washing-up liquid (UK), dish soap (US)"
+   ],
+   "variants": [
+    {
+     "term": "liquide vaisselle",
+     "gender": "m",
+     "card": "liquide-vaisselle"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il ne reste plus de savon à vaisselle.",
+     "en": "There's no washing-up liquid left.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des savons à vaisselle.",
+   "accept": [
+    "dishwashing liquid",
+    "dish detergent"
+   ]
+  },
+  {
+   "id": "liquide-vaisselle",
+   "type": "word",
+   "level": "B1",
+   "term": "liquide vaisselle",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "washing-up liquid (UK), dish soap (US)"
+   ],
+   "variants": [
+    {
+     "term": "savon à vaisselle",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-savon-a-vaisselle"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mets une goutte de liquide vaisselle dans l'eau.",
+     "en": "Put a drop of washing-up liquid in the water."
+    }
+   ],
+   "notes": "Liquide à vaisselle is also said. Plural: des liquides vaisselle.",
+   "accept": [
+    "dishwashing liquid",
+    "dish detergent"
+   ]
+  },
+  {
+   "id": "qc-porte-poussiere",
+   "type": "word",
+   "level": "B2",
+   "term": "porte-poussière",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "dustpan"
+   ],
+   "variants": [
+    {
+     "term": "pelle à poussière",
+     "gender": "f",
+     "region": "fr",
+     "card": "lx-pelle-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Donne-moi le balai et le porte-poussière.",
+     "en": "Give me the broom and the dustpan.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des porte-poussières."
+  },
+  {
+   "id": "qc-salle-de-lavage",
+   "type": "word",
+   "level": "B1",
+   "term": "salle de lavage",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "laundry room"
+   ],
+   "variants": [
+    {
+     "term": "buanderie",
+     "gender": "f",
+     "card": "lx-buanderie-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La sécheuse est dans la salle de lavage.",
+     "en": "The tumble dryer is in the laundry room.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des salles de lavage.",
+   "accept": [
+    "utility room"
+   ]
+  },
+  {
+   "id": "qc-brassee",
+   "type": "word",
+   "level": "B2",
+   "term": "brassée",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "load of washing (UK), load of laundry (US)"
+   ],
+   "variants": [
+    {
+     "term": "lessive",
+     "gender": "f",
+     "card": "lx-lessive-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je fais une brassée de draps ce matin.",
+     "en": "I'm doing a load of sheets this morning.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In both regions, une brassée is also an armful: une brassée de fleurs.",
+   "accept": [
+    "load",
+    "wash",
+    "load of clothes"
+   ]
+  },
+  {
+   "id": "qc-calorifere",
+   "type": "word",
+   "level": "C1",
+   "term": "calorifère",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "radiator, heater"
+   ],
+   "variants": [
+    {
+     "term": "radiateur",
+     "gender": "m",
+     "card": "lx-radiateur-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mes bottes sèchent à côté du calorifère.",
+     "en": "My boots are drying next to the radiator.",
+     "region": "qc"
+    }
+   ],
+   "notes": "An old word in France."
+  },
+  {
+   "id": "qc-avertisseur-de-fumee",
+   "type": "word",
+   "level": "B2",
+   "term": "avertisseur de fumée",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "smoke alarm, smoke detector"
+   ],
+   "variants": [
+    {
+     "term": "détecteur de fumée",
+     "gender": "m",
+     "card": "detecteur-de-fumee"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il faut changer la pile de l'avertisseur de fumée.",
+     "en": "The battery in the smoke alarm needs changing.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des avertisseurs de fumée.",
+   "accept": [
+    "fire alarm"
+   ]
+  },
+  {
+   "id": "detecteur-de-fumee",
+   "type": "word",
+   "level": "B2",
+   "term": "détecteur de fumée",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "smoke detector, smoke alarm"
+   ],
+   "variants": [
+    {
+     "term": "avertisseur de fumée",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-avertisseur-de-fumee"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Chaque logement doit avoir un détecteur de fumée.",
+     "en": "Every home must have a smoke detector."
+    }
+   ],
+   "notes": "Plural: des détecteurs de fumée.",
+   "accept": [
+    "fire alarm"
+   ]
+  },
+  {
+   "id": "qc-debarrer",
+   "type": "word",
+   "level": "B1",
+   "term": "débarrer",
+   "pos": "verbe",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "to unlock"
+   ],
+   "variants": [
+    {
+     "term": "déverrouiller",
+     "card": "lx-deverrouiller-verb"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Peux-tu débarrer la porte ? J'ai oublié mes clés.",
+     "en": "Can you unlock the door? I forgot my keys.",
+     "region": "qc"
+    }
+   ],
+   "notes": "The opposite is barrer, to lock.",
+   "accept": [
+    "to open"
+   ]
+  },
+  {
+   "id": "patere",
+   "type": "word",
+   "level": "C1",
+   "term": "patère",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "coat hook, peg",
+    "(Québec) coat stand"
+   ],
+   "variants": [
+    {
+     "term": "portemanteau",
+     "gender": "m",
+     "card": "lx-portemanteau-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Accroche ton manteau à la patère.",
+     "en": "Hang your coat on the hook."
+    }
+   ],
+   "accept": [
+    "clothes hook",
+    "coat peg",
+    "coat rack"
+   ]
+  },
+  {
+   "id": "qc-papier-de-toilette",
+   "type": "word",
+   "level": "B1",
+   "term": "papier de toilette",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "toilet paper"
+   ],
+   "variants": [
+    {
+     "term": "papier toilette",
+     "gender": "m",
+     "card": "papier-toilette"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "papier hygiénique",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Achète du papier de toilette à l'épicerie.",
+     "en": "Buy some toilet paper at the grocery store.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "toilet roll",
+    "loo roll",
+    "toilet tissue",
+    "bathroom tissue"
+   ]
+  },
+  {
+   "id": "papier-toilette",
+   "type": "word",
+   "level": "B1",
+   "term": "papier toilette",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "toilet paper"
+   ],
+   "variants": [
+    {
+     "term": "papier de toilette",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-papier-de-toilette"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "papier hygiénique",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il n'y a plus de papier toilette.",
+     "en": "There's no toilet paper left."
+    }
+   ],
+   "notes": "Informal in France: PQ.",
+   "accept": [
+    "toilet roll",
+    "loo roll",
+    "toilet tissue",
+    "bathroom tissue"
+   ]
+  },
+  {
+   "id": "qc-papier-sable",
+   "type": "word",
+   "level": "B2",
+   "term": "papier sablé",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "sandpaper"
+   ],
+   "variants": [
+    {
+     "term": "papier de verre",
+     "gender": "m",
+     "card": "papier-de-verre"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Passe un coup de papier sablé avant de peindre.",
+     "en": "Go over it with sandpaper before you paint.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des papiers sablés.",
+   "accept": [
+    "glasspaper",
+    "emery paper"
+   ]
+  },
+  {
+   "id": "papier-de-verre",
+   "type": "word",
+   "level": "B2",
+   "term": "papier de verre",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "sandpaper"
+   ],
+   "variants": [
+    {
+     "term": "papier sablé",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-papier-sable"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il ponce la porte avec du papier de verre.",
+     "en": "He's sanding the door with sandpaper."
+    }
+   ],
+   "notes": "Plural: des papiers de verre.",
+   "accept": [
+    "glasspaper",
+    "emery paper"
+   ]
+  },
+  {
+   "id": "qc-rotie",
+   "type": "word",
+   "level": "A2",
+   "term": "rôtie",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "slice of toast, piece of toast"
+   ],
+   "variants": [
+    {
+     "term": "toast",
+     "gender": "m",
+     "card": "lx-toast-noun"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pain grillé",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je mange deux rôties avec de la confiture.",
+     "en": "I have two slices of toast with jam.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Toast is said in Québec too, often as une toast.",
+   "accept": [
+    "toast"
+   ]
+  },
+  {
+   "id": "qc-pain-dore",
+   "type": "word",
+   "level": "B1",
+   "term": "pain doré",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "French toast"
+   ],
+   "variants": [
+    {
+     "term": "pain perdu",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-pain-perdu"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le dimanche, on fait du pain doré avec du sirop d'érable.",
+     "en": "On Sundays, we make French toast with maple syrup.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "eggy bread"
+   ]
+  },
+  {
+   "id": "fr-pain-perdu",
+   "type": "word",
+   "level": "B1",
+   "term": "pain perdu",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "French toast"
+   ],
+   "variants": [
+    {
+     "term": "pain doré",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-pain-dore"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Avec le pain rassis, elle fait du pain perdu.",
+     "en": "With the stale bread, she makes French toast.",
+     "region": "fr"
+    }
+   ],
+   "accept": [
+    "eggy bread"
+   ]
+  },
+  {
+   "id": "qc-pain-tranche",
+   "type": "word",
+   "level": "B1",
+   "term": "pain tranché",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "sliced bread, sandwich loaf"
+   ],
+   "variants": [
+    {
+     "term": "pain de mie",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-pain-de-mie"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Achète un pain tranché pour les sandwichs.",
+     "en": "Buy a sliced loaf for the sandwiches.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des pains tranchés.",
+   "accept": [
+    "sliced loaf",
+    "sandwich bread"
+   ]
+  },
+  {
+   "id": "fr-pain-de-mie",
+   "type": "word",
+   "level": "B1",
+   "term": "pain de mie",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "sandwich bread, sliced bread"
+   ],
+   "variants": [
+    {
+     "term": "pain tranché",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-pain-tranche"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il me faut du pain de mie pour les croque-monsieur.",
+     "en": "I need sandwich bread for the toasted ham and cheese sandwiches.",
+     "region": "fr"
+    }
+   ],
+   "notes": "The soft loaf with hardly any crust. Plural: des pains de mie.",
+   "accept": [
+    "sliced loaf",
+    "sandwich loaf",
+    "white bread"
+   ]
+  },
+  {
+   "id": "qc-bar-laitier",
+   "type": "word",
+   "level": "B1",
+   "term": "bar laitier",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "ice-cream parlour, ice-cream stand"
+   ],
+   "variants": [
+    {
+     "term": "glacier",
+     "gender": "m",
+     "card": "lx-glacier-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On s'arrête au bar laitier après la plage ?",
+     "en": "Shall we stop at the ice-cream stand after the beach?",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des bars laitiers.",
+   "accept": [
+    "ice cream shop",
+    "dairy bar",
+    "ice-cream shop"
+   ]
+  },
+  {
+   "id": "cassonade",
+   "type": "word",
+   "level": "B2",
+   "term": "cassonade",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "brown sugar"
+   ],
+   "synonyms": [
+    {
+     "term": "sucre roux",
+     "gender": "m",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ajoute deux cuillères de cassonade à la pâte.",
+     "en": "Add two spoonfuls of brown sugar to the mixture."
+    }
+   ],
+   "notes": "In Québec, it is soft and moist. In France, it is dry cane sugar in larger grains.",
+   "accept": [
+    "demerara sugar",
+    "soft brown sugar",
+    "cane sugar"
+   ]
+  },
+  {
+   "id": "qc-sucre-a-glacer",
+   "type": "word",
+   "level": "B2",
+   "term": "sucre à glacer",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "icing sugar (UK), powdered sugar (US)"
+   ],
+   "variants": [
+    {
+     "term": "sucre glace",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-sucre-glace"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Saupoudrez le gâteau de sucre à glacer.",
+     "en": "Dust the cake with icing sugar.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In Québec, sucre en poudre is a name for it too.",
+   "accept": [
+    "confectioners' sugar",
+    "confectioner's sugar"
+   ]
+  },
+  {
+   "id": "fr-sucre-glace",
+   "type": "word",
+   "level": "B2",
+   "term": "sucre glace",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "icing sugar (UK), powdered sugar (US)"
+   ],
+   "variants": [
+    {
+     "term": "sucre à glacer",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-sucre-a-glacer"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mélangez le sucre glace et le jus de citron.",
+     "en": "Mix the icing sugar and the lemon juice.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Not the same as sucre en poudre, which is caster sugar in France.",
+   "accept": [
+    "confectioners' sugar",
+    "confectioner's sugar"
+   ]
+  },
+  {
+   "id": "sucre-en-poudre",
+   "type": "word",
+   "level": "B2",
+   "term": "sucre en poudre",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "(France) caster sugar (UK), superfine sugar (US)",
+    "(Québec) icing sugar (UK), powdered sugar (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Ajoutez cent grammes de sucre en poudre aux œufs.",
+     "en": "Add a hundred grams of caster sugar to the eggs.",
+     "region": "fr"
+    }
+   ],
+   "notes": "It's worth asking which one a recipe means. The word for icing sugar is sucre glace in France, and sucre à glacer in Québec.",
+   "accept": [
+    "granulated sugar"
+   ]
+  },
+  {
+   "id": "qc-cremage",
+   "type": "word",
+   "level": "B2",
+   "term": "crémage",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "icing (UK), frosting (US)"
+   ],
+   "variants": [
+    {
+     "term": "glaçage",
+     "gender": "m",
+     "card": "lx-glacage-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants ont léché le crémage du gâteau.",
+     "en": "The children licked the icing off the cake.",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "qc-patates-pilees",
+   "type": "word",
+   "level": "B1",
+   "term": "patates pilées",
+   "pos": "nom",
+   "gender": "fpl",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "mashed potatoes"
+   ],
+   "variants": [
+    {
+     "term": "purée",
+     "gender": "f",
+     "card": "lx-puree-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il y a du poulet et des patates pilées pour souper.",
+     "en": "There's chicken and mashed potatoes for dinner.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Purée de pommes de terre is the more formal name.",
+   "accept": [
+    "mash",
+    "mashed potato"
+   ]
+  },
+  {
+   "id": "qc-noix-de-grenoble",
+   "type": "word",
+   "level": "B2",
+   "term": "noix de Grenoble",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "walnut"
+   ],
+   "variants": [
+    {
+     "term": "noix",
+     "gender": "f",
+     "card": "lx-noix-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle met des noix de Grenoble dans ses muffins.",
+     "en": "She puts walnuts in her muffins.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In Québec, noix alone is any nut. In France, noix de Grenoble are only the walnuts grown around that city."
+  },
+  {
+   "id": "qc-jujube",
+   "type": "word",
+   "level": "B2",
+   "term": "jujube",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "gummy sweet (UK), gummy candy (US)"
+   ],
+   "synonyms": [
+    {
+     "term": "bonbon gélifié",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a mangé des jujubes au cinéma.",
+     "en": "We ate gummy sweets at the cinema.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In France, a jujube is only the fruit of the jujube tree.",
+   "accept": [
+    "gummy",
+    "jelly sweet",
+    "gumdrop"
+   ]
+  },
+  {
+   "id": "qc-popsicle",
+   "type": "word",
+   "level": "B1",
+   "term": "popsicle",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "ice lolly (UK), popsicle (US)"
+   ],
+   "synonyms": [
+    {
+     "term": "glace à l'eau",
+     "gender": "f"
+    },
+    {
+     "term": "sucette glacée",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants mangent des popsicles sur le balcon.",
+     "en": "The children are eating ice lollies on the balcony.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From a brand name.",
+   "accept": [
+    "ice pop"
+   ]
+  },
+  {
+   "id": "qc-barre-tendre",
+   "type": "word",
+   "level": "B1",
+   "term": "barre tendre",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "cereal bar (UK), granola bar (US)"
+   ],
+   "variants": [
+    {
+     "term": "barre de céréales",
+     "gender": "f",
+     "card": "barre-de-cereales"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J'ai une barre tendre dans mon sac pour la collation.",
+     "en": "I have a cereal bar in my bag for a snack.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des barres tendres.",
+   "accept": [
+    "chewy bar"
+   ]
+  },
+  {
+   "id": "barre-de-cereales",
+   "type": "word",
+   "level": "B1",
+   "term": "barre de céréales",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "cereal bar (UK), granola bar (US)"
+   ],
+   "variants": [
+    {
+     "term": "barre tendre",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-barre-tendre"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle mange une barre de céréales avant le sport.",
+     "en": "She eats a cereal bar before doing sport."
+    }
+   ],
+   "notes": "Plural: des barres de céréales.",
+   "accept": [
+    "muesli bar"
+   ]
+  },
+  {
+   "id": "qc-fromage-en-grains",
+   "type": "word",
+   "level": "B1",
+   "term": "fromage en grains",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "cheese curds"
+   ],
+   "examples": [
+    {
+     "fr": "Le fromage en grains est meilleur quand il est frais.",
+     "en": "Cheese curds are better when they are fresh.",
+     "region": "qc"
+    }
+   ],
+   "notes": "The cheese on a poutine. Fresh curds squeak when you bite them.",
+   "accept": [
+    "curds",
+    "curd cheese"
+   ]
+  },
+  {
+   "id": "qc-feves-au-lard",
+   "type": "word",
+   "level": "B2",
+   "term": "fèves au lard",
+   "pos": "nom",
+   "gender": "fpl",
+   "region": "qc",
+   "en": [
+    "baked beans (slow-cooked with pork)"
+   ],
+   "synonyms": [
+    {
+     "term": "bines",
+     "gender": "fpl",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Au chalet, on déjeune avec des œufs et des fèves au lard.",
+     "en": "At the cottage, we have eggs and baked beans for breakfast.",
+     "region": "qc"
+    }
+   ],
+   "notes": "A traditional dish, sweetened with molasses or maple syrup.",
+   "accept": [
+    "pork and beans",
+    "beans"
+   ]
+  },
+  {
+   "id": "sirop-d-erable",
+   "type": "word",
+   "level": "A2",
+   "term": "sirop d'érable",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "maple syrup"
+   ],
+   "examples": [
+    {
+     "fr": "Je mets du sirop d'érable sur mes crêpes.",
+     "en": "I put maple syrup on my pancakes."
+    }
+   ],
+   "notes": "Québec makes most of the world's maple syrup."
+  },
+  {
+   "id": "qc-tire-d-erable",
+   "type": "word",
+   "level": "B2",
+   "term": "tire d'érable",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "maple taffy"
+   ],
+   "examples": [
+    {
+     "fr": "On verse la tire d'érable sur la neige et on l'enroule sur un bâton.",
+     "en": "The maple taffy is poured on the snow and rolled up on a stick.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Maple syrup boiled until thick. La tire on its own is usually this.",
+   "accept": [
+    "maple toffee"
+   ]
+  },
+  {
+   "id": "tarte-au-sucre",
+   "type": "word",
+   "level": "B1",
+   "term": "tarte au sucre",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "sugar pie, sugar tart"
+   ],
+   "examples": [
+    {
+     "fr": "Ma grand-mère fait la meilleure tarte au sucre.",
+     "en": "My grandmother makes the best sugar pie.",
+     "region": "qc"
+    }
+   ],
+   "notes": "A classic of Québec, and also of the north of France and Belgium, where it is a sweet, bready tart. Plural: des tartes au sucre."
+  },
+  {
+   "id": "qc-poudre-a-pate",
+   "type": "word",
+   "level": "B2",
+   "term": "poudre à pâte",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "baking powder"
+   ],
+   "variants": [
+    {
+     "term": "levure chimique",
+     "gender": "f",
+     "card": "levure-chimique"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ajoute une cuillère à thé de poudre à pâte.",
+     "en": "Add a teaspoon of baking powder.",
+     "region": "qc"
+    }
+   ],
+   "notes": "The usual word in Québec kitchens, although dictionaries prefer levure chimique."
+  },
+  {
+   "id": "levure-chimique",
+   "type": "word",
+   "level": "B2",
+   "term": "levure chimique",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "baking powder"
+   ],
+   "variants": [
+    {
+     "term": "poudre à pâte",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-poudre-a-pate"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mélangez la farine et la levure chimique.",
+     "en": "Mix the flour and the baking powder."
+    }
+   ],
+   "notes": "Levure on its own can be yeast."
+  },
+  {
+   "id": "qc-creme-sure",
+   "type": "word",
+   "level": "B2",
+   "term": "crème sure",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "sour cream"
+   ],
+   "synonyms": [
+    {
+     "term": "crème aigre",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mets de la crème sure sur les nachos.",
+     "en": "Put some sour cream on the nachos.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In France, crème fraîche often takes its place.",
+   "accept": [
+    "soured cream"
+   ]
+  },
+  {
+   "id": "qc-boite-a-lunch",
+   "type": "word",
+   "level": "B1",
+   "term": "boîte à lunch",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "lunch box"
+   ],
+   "variants": [
+    {
+     "term": "gamelle",
+     "gender": "f",
+     "region": "fr",
+     "card": "lx-gamelle-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ton sandwich est dans ta boîte à lunch.",
+     "en": "Your sandwich is in your lunch box.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des boîtes à lunch."
+  },
+  {
+   "id": "qc-gateau-de-fete",
+   "type": "word",
+   "level": "A2",
+   "term": "gâteau de fête",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "birthday cake"
+   ],
+   "variants": [
+    {
+     "term": "gâteau d'anniversaire",
+     "gender": "m",
+     "card": "gateau-d-anniversaire"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle a soufflé les bougies de son gâteau de fête.",
+     "en": "She blew out the candles on her birthday cake.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In Québec, la fête is also a person's birthday. Plural: des gâteaux de fête."
+  },
+  {
+   "id": "gateau-d-anniversaire",
+   "type": "word",
+   "level": "A2",
+   "term": "gâteau d'anniversaire",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "birthday cake"
+   ],
+   "variants": [
+    {
+     "term": "gâteau de fête",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-gateau-de-fete"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Qui veut du gâteau d'anniversaire ?",
+     "en": "Who wants some birthday cake?"
+    }
+   ],
+   "notes": "Plural: des gâteaux d'anniversaire."
+  },
+  {
+   "id": "fr-casse-dalle",
+   "type": "word",
+   "level": "C1",
+   "term": "casse-dalle",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "sandwich, snack"
+   ],
+   "variants": [
+    {
+     "term": "casse-croûte",
+     "gender": "m",
+     "card": "lx-casse-croute-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J'ai préparé un casse-dalle pour le train.",
+     "en": "I made myself a sandwich for the train.",
+     "region": "fr"
+    }
+   ],
+   "notes": "From avoir la dalle, to be starving.",
+   "accept": [
+    "bite to eat"
+   ]
+  },
+  {
+   "id": "qc-soie-dentaire",
+   "type": "word",
+   "level": "B1",
+   "term": "soie dentaire",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "dental floss"
+   ],
+   "variants": [
+    {
+     "term": "fil dentaire",
+     "gender": "m",
+     "card": "fil-dentaire"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le dentiste me répète de passer la soie dentaire.",
+     "en": "The dentist keeps telling me to floss.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "floss"
+   ]
+  },
+  {
+   "id": "fil-dentaire",
+   "type": "word",
+   "level": "B1",
+   "term": "fil dentaire",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "dental floss"
+   ],
+   "variants": [
+    {
+     "term": "soie dentaire",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-soie-dentaire"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Utilise du fil dentaire avant de te brosser les dents.",
+     "en": "Use dental floss before brushing your teeth."
+    }
+   ],
+   "accept": [
+    "floss"
+   ]
+  },
+  {
+   "id": "qc-feu-sauvage",
+   "type": "word",
+   "level": "B2",
+   "term": "feu sauvage",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "cold sore"
+   ],
+   "variants": [
+    {
+     "term": "bouton de fièvre",
+     "gender": "m",
+     "card": "bouton-de-fievre"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J'ai un feu sauvage sur la lèvre.",
+     "en": "I have a cold sore on my lip.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des feux sauvages.",
+   "accept": [
+    "fever blister"
+   ]
+  },
+  {
+   "id": "bouton-de-fievre",
+   "type": "word",
+   "level": "B2",
+   "term": "bouton de fièvre",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "cold sore"
+   ],
+   "variants": [
+    {
+     "term": "feu sauvage",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-feu-sauvage"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Quand elle est fatiguée, elle a des boutons de fièvre.",
+     "en": "When she is tired, she gets cold sores."
+    }
+   ],
+   "notes": "Plural: des boutons de fièvre.",
+   "accept": [
+    "fever blister"
+   ]
+  },
+  {
+   "id": "qc-acetaminophene",
+   "type": "word",
+   "level": "B2",
+   "term": "acétaminophène",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "paracetamol (UK), acetaminophen (US)"
+   ],
+   "variants": [
+    {
+     "term": "paracétamol",
+     "gender": "m",
+     "card": "lx-paracetamol-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Prends de l'acétaminophène pour ta fièvre.",
+     "en": "Take some paracetamol for your fever.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "tylenol"
+   ]
+  },
+  {
+   "id": "qc-revitalisant",
+   "type": "word",
+   "level": "B2",
+   "term": "revitalisant",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "(hair) conditioner"
+   ],
+   "variants": [
+    {
+     "term": "après-shampoing",
+     "gender": "m",
+     "card": "apres-shampoing"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Laisse le revitalisant deux minutes avant de rincer.",
+     "en": "Leave the conditioner in for two minutes before you rinse.",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "apres-shampoing",
+   "type": "word",
+   "level": "B2",
+   "term": "après-shampoing",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "(hair) conditioner"
+   ],
+   "variants": [
+    {
+     "term": "revitalisant",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-revitalisant"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Cet après-shampoing sent la noix de coco.",
+     "en": "This conditioner smells of coconut."
+    }
+   ],
+   "notes": "Also spelt après-shampooing."
+  },
+  {
+   "id": "qc-marchette",
+   "type": "word",
+   "level": "B2",
+   "term": "marchette",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "walking frame (UK), walker (US)"
+   ],
+   "variants": [
+    {
+     "term": "déambulateur",
+     "gender": "m",
+     "card": "lx-deambulateur-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Depuis son opération, il se déplace avec une marchette.",
+     "en": "Since his operation, he gets around with a walking frame.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Also a baby walker.",
+   "accept": [
+    "Zimmer frame",
+    "baby walker"
+   ]
+  },
+  {
+   "id": "qc-prepose-aux-beneficiaires",
+   "type": "word",
+   "level": "B2",
+   "term": "préposé aux bénéficiaires",
+   "pos": "nom",
+   "gender": "mf",
+   "region": "qc",
+   "en": [
+    "care assistant, orderly (in a hospital or care home)"
+   ],
+   "variants": [
+    {
+     "term": "aide-soignant",
+     "gender": "mf",
+     "card": "lx-aide-soignant-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Une préposée aux bénéficiaires l'aide à se laver.",
+     "en": "A care assistant helps him wash.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des préposés aux bénéficiaires, des préposées aux bénéficiaires.",
+   "feminine": [
+    "préposée aux bénéficiaires"
+   ],
+   "accept": [
+    "healthcare assistant",
+    "nursing assistant",
+    "care worker",
+    "carer"
+   ]
+  },
+  {
+   "id": "qc-diachylon",
+   "type": "word",
+   "level": "C1",
+   "term": "diachylon",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "plaster (UK), sticking plaster (UK), band-aid (US)"
+   ],
+   "variants": [
+    {
+     "term": "sparadrap",
+     "gender": "m",
+     "card": "lx-sparadrap-noun"
+    },
+    {
+     "term": "pansement",
+     "gender": "m",
+     "card": "lx-pansement-noun"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "plaster",
+     "gender": "m",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mets un diachylon sur ton pouce.",
+     "en": "Put a plaster on your thumb.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In everyday speech, people often say un plaster, as in English.",
+   "accept": [
+    "adhesive bandage"
+   ]
+  },
+  {
+   "id": "qc-dietetiste",
+   "type": "word",
+   "level": "C1",
+   "term": "diététiste",
+   "pos": "nom",
+   "gender": "mf",
+   "region": "qc",
+   "en": [
+    "dietitian"
+   ],
+   "variants": [
+    {
+     "term": "diététicien",
+     "gender": "mf",
+     "region": "fr",
+     "card": "fr-dieteticien"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La diététiste lui a préparé un menu.",
+     "en": "The dietitian drew up a menu for him.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "dietician",
+    "nutritionist"
+   ]
+  },
+  {
+   "id": "fr-dieteticien",
+   "type": "word",
+   "level": "C1",
+   "term": "diététicien",
+   "pos": "nom",
+   "gender": "mf",
+   "region": "fr",
+   "en": [
+    "dietitian"
+   ],
+   "variants": [
+    {
+     "term": "diététiste",
+     "gender": "mf",
+     "region": "qc",
+     "card": "qc-dietetiste"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle a pris rendez-vous avec un diététicien.",
+     "en": "She made an appointment with a dietitian.",
+     "region": "fr"
+    }
+   ],
+   "feminine": [
+    "diététicienne"
+   ],
+   "accept": [
+    "dietician",
+    "nutritionist"
+   ]
+  },
+  {
+   "id": "maison-de-retraite",
+   "type": "word",
+   "level": "B1",
+   "term": "maison de retraite",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "retirement home, care home"
+   ],
+   "synonyms": [
+    {
+     "term": "résidence pour aînés",
+     "gender": "f",
+     "region": "qc"
+    },
+    {
+     "term": "EHPAD",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-ehpad"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mon grand-père vit dans une maison de retraite.",
+     "en": "My grandfather lives in a retirement home."
+    }
+   ],
+   "notes": "Plural: des maisons de retraite.",
+   "accept": [
+    "nursing home",
+    "old people's home"
+   ]
+  },
+  {
+   "id": "fr-ehpad",
+   "type": "word",
+   "level": "C1",
+   "term": "EHPAD",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "care home, nursing home"
+   ],
+   "variants": [
+    {
+     "term": "CHSLD",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-chsld"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "maison de retraite",
+     "gender": "f",
+     "card": "maison-de-retraite"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Sa mère est entrée en EHPAD au printemps.",
+     "en": "His mother moved into a care home in the spring.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for établissement d'hébergement pour personnes âgées dépendantes. Also written Ehpad.",
+   "accept": [
+    "old people's home",
+    "retirement home"
+   ]
+  },
+  {
+   "id": "qc-chsld",
+   "type": "word",
+   "level": "C1",
+   "term": "CHSLD",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "long-term care home, nursing home"
+   ],
+   "variants": [
+    {
+     "term": "EHPAD",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-ehpad"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Son père attend une place en CHSLD.",
+     "en": "Her father is waiting for a place in a long-term care home.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Short for centre d'hébergement et de soins de longue durée, a home for people who need care day and night.",
+   "accept": [
+    "care home",
+    "long-term care centre"
+   ]
+  },
+  {
+   "id": "qc-carte-soleil",
+   "type": "word",
+   "level": "B1",
+   "term": "carte soleil",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "health insurance card"
+   ],
+   "variants": [
+    {
+     "term": "carte Vitale",
+     "gender": "f",
+     "region": "fr",
+     "card": "tp-carte-vitale"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "carte d'assurance maladie",
+     "gender": "f",
+     "region": "qc",
+     "card": "tp-carte-d-assurance-maladie"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Avez-vous votre carte soleil ?",
+     "en": "Do you have your health insurance card?",
+     "region": "qc"
+    }
+   ],
+   "notes": "From the sun in its picture. Plural: des cartes soleil.",
+   "accept": [
+    "health card"
+   ]
+  },
+  {
+   "id": "qc-brocheuse",
+   "type": "word",
+   "level": "B1",
+   "term": "brocheuse",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "stapler"
+   ],
+   "variants": [
+    {
+     "term": "agrafeuse",
+     "gender": "f",
+     "card": "tp-agrafeuse"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il n'y a plus d'agrafes dans la brocheuse.",
+     "en": "There are no staples left in the stapler.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Agrafeuse, the standard word, is said in Québec too."
+  },
+  {
+   "id": "qc-brocher",
+   "type": "word",
+   "level": "B2",
+   "term": "brocher",
+   "pos": "verbe",
+   "region": "qc",
+   "en": [
+    "to staple"
+   ],
+   "variants": [
+    {
+     "term": "agrafer",
+     "card": "lx-agrafer-verb"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Broche ces deux feuilles ensemble.",
+     "en": "Staple these two sheets together.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "to staple together"
+   ]
+  },
+  {
+   "id": "qc-crayon-a-mine",
+   "type": "word",
+   "level": "B1",
+   "term": "crayon à mine",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "pencil"
+   ],
+   "variants": [
+    {
+     "term": "crayon à papier",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-crayon-a-papier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Écris au crayon à mine, pas au stylo.",
+     "en": "Write in pencil, not in pen.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Crayon de plomb is said too. Plural: des crayons à mine.",
+   "accept": [
+    "lead pencil"
+   ]
+  },
+  {
+   "id": "fr-crayon-a-papier",
+   "type": "word",
+   "level": "B1",
+   "term": "crayon à papier",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "pencil"
+   ],
+   "variants": [
+    {
+     "term": "crayon à mine",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-crayon-a-mine"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il dessine au crayon à papier.",
+     "en": "He's drawing in pencil.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Crayon on its own is usually enough. Plural: des crayons à papier.",
+   "accept": [
+    "lead pencil"
+   ]
+  },
+  {
+   "id": "qc-semaine-de-relache",
+   "type": "word",
+   "level": "B1",
+   "term": "semaine de relâche",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "half-term (UK), spring break (US)"
+   ],
+   "synonyms": [
+    {
+     "term": "vacances d'hiver",
+     "gender": "fpl",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On part en Gaspésie pendant la semaine de relâche.",
+     "en": "We're going to Gaspésie during spring break.",
+     "region": "qc"
+    }
+   ],
+   "notes": "A week off school, in late February or early March. Often shortened to la relâche. Plural: des semaines de relâche.",
+   "accept": [
+    "reading week",
+    "winter break",
+    "March break"
+   ]
+  },
+  {
+   "id": "fr-grandes-vacances",
+   "type": "word",
+   "level": "B1",
+   "term": "grandes vacances",
+   "pos": "nom",
+   "gender": "fpl",
+   "region": "fr",
+   "en": [
+    "summer holidays (UK), summer vacation (US)"
+   ],
+   "synonyms": [
+    {
+     "term": "vacances d'été",
+     "gender": "fpl"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Que fais-tu pendant les grandes vacances ?",
+     "en": "What are you doing in the summer holidays?",
+     "region": "fr"
+    }
+   ],
+   "notes": "The two months in July and August when schools are closed.",
+   "accept": [
+    "school holidays",
+    "summer break"
+   ]
+  },
+  {
+   "id": "qc-bal-de-finissants",
+   "type": "word",
+   "level": "B2",
+   "term": "bal de finissants",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "school prom (graduation dance)"
+   ],
+   "synonyms": [
+    {
+     "term": "bal de promo",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle a choisi sa robe pour le bal de finissants.",
+     "en": "She has chosen her dress for the prom.",
+     "region": "qc"
+    }
+   ],
+   "notes": "At the end of secondary school. Plural: des bals de finissants.",
+   "accept": [
+    "prom",
+    "graduation ball",
+    "graduation dance"
+   ]
+  },
+  {
+   "id": "qc-autobus-scolaire",
+   "type": "word",
+   "level": "B1",
+   "term": "autobus scolaire",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "school bus"
+   ],
+   "variants": [
+    {
+     "term": "car scolaire",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-car-scolaire"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'autobus scolaire passe à sept heures et demie.",
+     "en": "The school bus comes at half past seven.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des autobus scolaires."
+  },
+  {
+   "id": "fr-car-scolaire",
+   "type": "word",
+   "level": "B1",
+   "term": "car scolaire",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "school bus, school coach"
+   ],
+   "variants": [
+    {
+     "term": "autobus scolaire",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-autobus-scolaire"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants du village prennent le car scolaire.",
+     "en": "The village children take the school bus.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Plural: des cars scolaires."
+  },
+  {
+   "id": "qc-camp-de-jour",
+   "type": "word",
+   "level": "B1",
+   "term": "camp de jour",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "day camp"
+   ],
+   "variants": [
+    {
+     "term": "centre aéré",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-centre-aere"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Cet été, ma fille va au camp de jour du quartier.",
+     "en": "This summer, my daughter is going to the local day camp.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des camps de jour.",
+   "accept": [
+    "summer camp",
+    "holiday club"
+   ]
+  },
+  {
+   "id": "fr-centre-aere",
+   "type": "word",
+   "level": "B1",
+   "term": "centre aéré",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "holiday club (UK), day camp (US)"
+   ],
+   "variants": [
+    {
+     "term": "camp de jour",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-camp-de-jour"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "centre de loisirs",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le mercredi, les enfants vont au centre aéré.",
+     "en": "On Wednesdays, the children go to the holiday club.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Activities for schoolchildren on days without school. The official name is now centre de loisirs. Plural: des centres aérés.",
+   "accept": [
+    "outdoor centre",
+    "playscheme"
+   ]
+  },
+  {
+   "id": "qc-babillard",
+   "type": "word",
+   "level": "B1",
+   "term": "babillard",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "noticeboard (UK), bulletin board (US)"
+   ],
+   "variants": [
+    {
+     "term": "panneau d'affichage",
+     "gender": "m",
+     "card": "panneau-d-affichage"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'horaire est affiché au babillard.",
+     "en": "The timetable is up on the noticeboard.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "pinboard"
+   ]
+  },
+  {
+   "id": "panneau-d-affichage",
+   "type": "word",
+   "level": "B1",
+   "term": "panneau d'affichage",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "noticeboard (UK), bulletin board (US)",
+    "billboard"
+   ],
+   "variants": [
+    {
+     "term": "babillard",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-babillard"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les résultats sont sur le panneau d'affichage.",
+     "en": "The results are on the noticeboard."
+    }
+   ],
+   "notes": "Plural: des panneaux d'affichage.",
+   "accept": [
+    "scoreboard",
+    "hoarding"
+   ]
+  },
+  {
+   "id": "qc-travailleur-autonome",
+   "type": "word",
+   "level": "B2",
+   "term": "travailleur autonome",
+   "pos": "nom",
+   "gender": "mf",
+   "region": "qc",
+   "en": [
+    "self-employed person, freelancer"
+   ],
+   "variants": [
+    {
+     "term": "travailleur indépendant",
+     "gender": "mf",
+     "card": "travailleur-independant"
+    },
+    {
+     "term": "auto-entrepreneur",
+     "gender": "mf",
+     "region": "fr",
+     "card": "fr-auto-entrepreneur"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il est travailleur autonome depuis cinq ans.",
+     "en": "He has been self-employed for five years.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des travailleurs autonomes, des travailleuses autonomes.",
+   "feminine": [
+    "travailleuse autonome"
+   ],
+   "accept": [
+    "self-employed worker",
+    "freelance worker",
+    "self-employed"
+   ]
+  },
+  {
+   "id": "travailleur-independant",
+   "type": "word",
+   "level": "B2",
+   "term": "travailleur indépendant",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "self-employed person, freelancer"
+   ],
+   "variants": [
+    {
+     "term": "travailleur autonome",
+     "gender": "mf",
+     "region": "qc",
+     "card": "qc-travailleur-autonome"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les travailleurs indépendants fixent eux-mêmes leurs tarifs.",
+     "en": "Self-employed people set their own rates."
+    }
+   ],
+   "notes": "Plural: des travailleurs indépendants, des travailleuses indépendantes.",
+   "feminine": [
+    "travailleuse indépendante"
+   ],
+   "accept": [
+    "self-employed worker",
+    "freelance worker",
+    "self-employed"
+   ]
+  },
+  {
+   "id": "fr-auto-entrepreneur",
+   "type": "word",
+   "level": "B2",
+   "term": "auto-entrepreneur",
+   "pos": "nom",
+   "gender": "mf",
+   "region": "fr",
+   "en": [
+    "self-employed person, sole trader (with a simplified status)"
+   ],
+   "variants": [
+    {
+     "term": "travailleur autonome",
+     "gender": "mf",
+     "region": "qc",
+     "card": "qc-travailleur-autonome"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle est auto-entrepreneuse et travaille chez elle.",
+     "en": "She is self-employed and works from home.",
+     "region": "fr"
+    }
+   ],
+   "notes": "The official name is now micro-entrepreneur. Plural: des auto-entrepreneurs, des auto-entrepreneuses.",
+   "feminine": [
+    "auto-entrepreneuse"
+   ],
+   "accept": [
+    "self-employed",
+    "freelancer",
+    "self-employed worker"
+   ]
+  },
+  {
+   "id": "fr-cdi",
+   "type": "word",
+   "level": "B2",
+   "term": "CDI",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "permanent contract, permanent job"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a enfin signé un CDI.",
+     "en": "She has finally signed a permanent contract.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for contrat à durée indéterminée. The plural doesn't change: des CDI.",
+   "accept": [
+    "open-ended contract",
+    "permanent position"
+   ]
+  },
+  {
+   "id": "fr-cdd",
+   "type": "word",
+   "level": "B2",
+   "term": "CDD",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "fixed-term contract, temporary contract"
+   ],
+   "examples": [
+    {
+     "fr": "Son CDD se termine en juin.",
+     "en": "His fixed-term contract ends in June.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for contrat à durée déterminée. The plural doesn't change: des CDD.",
+   "accept": [
+    "temporary job",
+    "short-term contract"
+   ]
+  },
+  {
+   "id": "qc-quart-de-travail",
+   "type": "word",
+   "level": "B2",
+   "term": "quart de travail",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "shift (at work)"
+   ],
+   "synonyms": [
+    {
+     "term": "poste",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Son quart de travail commence à minuit.",
+     "en": "His shift starts at midnight.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Often just un quart. Le quart de nuit: the night shift. Plural: des quarts de travail.",
+   "accept": [
+    "work shift",
+    "working shift"
+   ]
+  },
+  {
+   "id": "fiche-de-paie",
+   "type": "word",
+   "level": "B2",
+   "term": "fiche de paie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "payslip (UK), pay stub (US)"
+   ],
+   "variants": [
+    {
+     "term": "talon de paie",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-talon-de-paie"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bulletin de salaire",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Garde toutes tes fiches de paie.",
+     "en": "Keep all your payslips."
+    }
+   ],
+   "notes": "Also spelt paye. Plural: des fiches de paie.",
+   "accept": [
+    "wage slip"
+   ]
+  },
+  {
+   "id": "qc-talon-de-paie",
+   "type": "word",
+   "level": "B2",
+   "term": "talon de paie",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "payslip (UK), pay stub (US)"
+   ],
+   "variants": [
+    {
+     "term": "fiche de paie",
+     "gender": "f",
+     "card": "fiche-de-paie"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mes heures sont indiquées sur mon talon de paie.",
+     "en": "My hours are shown on my payslip.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Also spelt paye. Plural: des talons de paie.",
+   "accept": [
+    "wage slip"
+   ]
+  },
+  {
+   "id": "qc-assurance-emploi",
+   "type": "word",
+   "level": "B2",
+   "term": "assurance-emploi",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "employment insurance, unemployment benefit"
+   ],
+   "variants": [
+    {
+     "term": "assurance chômage",
+     "gender": "f",
+     "region": "fr",
+     "card": "fr-assurance-chomage"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il reçoit de l'assurance-emploi depuis janvier.",
+     "en": "He has been getting unemployment benefit since January.",
+     "region": "qc"
+    }
+   ],
+   "notes": "The federal scheme. In everyday French, people also say être sur le chômage.",
+   "accept": [
+    "unemployment insurance",
+    "unemployment benefits"
+   ]
+  },
+  {
+   "id": "fr-assurance-chomage",
+   "type": "word",
+   "level": "B2",
+   "term": "assurance chômage",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "unemployment insurance, unemployment benefit"
+   ],
+   "variants": [
+    {
+     "term": "assurance-emploi",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-assurance-emploi"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les salariés ont droit à l'assurance chômage.",
+     "en": "Employees are entitled to unemployment benefit.",
+     "region": "fr"
+    }
+   ],
+   "accept": [
+    "unemployment benefits"
+   ]
+  },
+  {
+   "id": "fr-rsa",
+   "type": "word",
+   "level": "C1",
+   "term": "RSA",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "basic income benefit (for people with little or no income)"
+   ],
+   "variants": [
+    {
+     "term": "aide sociale",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-aide-sociale"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il touche le RSA depuis qu'il a perdu son emploi.",
+     "en": "He has been getting income support since he lost his job.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for revenu de solidarité active.",
+   "accept": [
+    "income support",
+    "welfare",
+    "basic income support"
+   ]
+  },
+  {
+   "id": "qc-aide-sociale",
+   "type": "word",
+   "level": "B2",
+   "term": "aide sociale",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "social assistance, welfare (benefit)"
+   ],
+   "variants": [
+    {
+     "term": "RSA",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-rsa"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle reçoit de l'aide sociale depuis qu'elle a perdu son logement.",
+     "en": "She has been on social assistance since she lost her flat.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In France, l'aide sociale is public support in general, and the benefit itself is the RSA.",
+   "accept": [
+    "income support",
+    "social welfare",
+    "benefits",
+    "social security"
+   ]
+  },
+  {
+   "id": "qc-numero-d-assurance-sociale",
+   "type": "word",
+   "level": "B2",
+   "term": "numéro d'assurance sociale",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "social insurance number"
+   ],
+   "variants": [
+    {
+     "term": "numéro de sécurité sociale",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-numero-de-securite-sociale"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'employeur demande ton numéro d'assurance sociale.",
+     "en": "The employer asks for your social insurance number.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Usually shortened to NAS. It's used all over Canada, for work and tax.",
+   "accept": [
+    "SIN",
+    "national insurance number",
+    "social security number"
+   ]
+  },
+  {
+   "id": "fr-numero-de-securite-sociale",
+   "type": "word",
+   "level": "B2",
+   "term": "numéro de sécurité sociale",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "social security number"
+   ],
+   "variants": [
+    {
+     "term": "numéro d'assurance sociale",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-numero-d-assurance-sociale"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Votre numéro de sécurité sociale est sur votre carte Vitale.",
+     "en": "Your social security number is on your health insurance card.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Informally: numéro de Sécu.",
+   "accept": [
+    "national insurance number"
+   ]
+  },
+  {
+   "id": "qc-nip",
+   "type": "word",
+   "level": "B1",
+   "term": "NIP",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "PIN"
+   ],
+   "variants": [
+    {
+     "term": "code secret",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-code-secret"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Entrez votre NIP et appuyez sur OK.",
+     "en": "Enter your PIN and press OK.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Short for numéro d'identification personnel.",
+   "accept": [
+    "PIN number",
+    "PIN code",
+    "personal identification number"
+   ]
+  },
+  {
+   "id": "fr-code-secret",
+   "type": "word",
+   "level": "B1",
+   "term": "code secret",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "PIN (of a bank card)",
+    "secret code"
+   ],
+   "variants": [
+    {
+     "term": "NIP",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-nip"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "code confidentiel",
+     "gender": "m",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ne donnez votre code secret à personne.",
+     "en": "Don't give your PIN to anyone.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Often just le code. Plural: des codes secrets.",
+   "accept": [
+    "PIN number",
+    "PIN code"
+   ]
+  },
+  {
+   "id": "qc-argent-comptant",
+   "type": "word",
+   "level": "B1",
+   "term": "argent comptant",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "cash"
+   ],
+   "variants": [
+    {
+     "term": "espèces",
+     "gender": "fpl",
+     "card": "tp-especes"
+    },
+    {
+     "term": "liquide",
+     "gender": "m",
+     "card": "lx-liquide-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je n'ai pas d'argent comptant sur moi.",
+     "en": "I don't have any cash on me.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Payer comptant: to pay cash. In both regions, prendre quelque chose pour argent comptant is to take it at face value.",
+   "accept": [
+    "ready cash",
+    "ready money"
+   ]
+  },
+  {
+   "id": "fr-composter",
+   "type": "word",
+   "level": "B1",
+   "term": "composter",
+   "pos": "verbe",
+   "region": "fr",
+   "en": [
+    "to stamp, to validate (a ticket)"
+   ],
+   "synonyms": [
+    {
+     "term": "valider",
+     "card": "lx-valider-verb"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "N'oubliez pas de composter votre billet.",
+     "en": "Don't forget to stamp your ticket.",
+     "region": "fr"
+    }
+   ],
+   "notes": "In both regions, composter is also to compost.",
+   "accept": [
+    "to punch",
+    "to compost"
+   ]
+  },
+  {
+   "id": "fr-pv",
+   "type": "word",
+   "level": "B2",
+   "term": "PV",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "(parking or speeding) ticket, fine"
+   ],
+   "variants": [
+    {
+     "term": "contravention",
+     "gender": "f",
+     "card": "lx-contravention-noun"
+    },
+    {
+     "term": "amende",
+     "gender": "f",
+     "card": "lx-amende-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J'ai eu un PV pour excès de vitesse.",
+     "en": "I got a speeding ticket.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for procès-verbal. In Québec, people say un ticket or une contravention.",
+   "accept": [
+    "parking ticket",
+    "speeding ticket"
+   ]
+  },
+  {
+   "id": "fr-carte-grise",
+   "type": "word",
+   "level": "B2",
+   "term": "carte grise",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "vehicle registration document (UK), car registration (US)"
+   ],
+   "synonyms": [
+    {
+     "term": "certificat d'immatriculation",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le policier a demandé mon permis et la carte grise.",
+     "en": "The police officer asked for my licence and the registration document.",
+     "region": "fr"
+    }
+   ],
+   "notes": "The official name is certificat d'immatriculation. Plural: « des cartes grises ».",
+   "accept": [
+    "registration document",
+    "registration certificate",
+    "logbook",
+    "vehicle registration"
+   ]
+  },
+  {
+   "id": "qc-remorqueuse",
+   "type": "word",
+   "level": "B1",
+   "term": "remorqueuse",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "tow truck, breakdown lorry (UK)"
+   ],
+   "variants": [
+    {
+     "term": "dépanneuse",
+     "gender": "f",
+     "card": "depanneuse"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On attend la remorqueuse depuis une heure.",
+     "en": "We've been waiting for the tow truck for an hour.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "recovery vehicle",
+    "wrecker"
+   ]
+  },
+  {
+   "id": "depanneuse",
+   "type": "word",
+   "level": "B1",
+   "term": "dépanneuse",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "breakdown lorry (UK), tow truck"
+   ],
+   "variants": [
+    {
+     "term": "remorqueuse",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-remorqueuse"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Une dépanneuse a emporté la voiture.",
+     "en": "A breakdown lorry took the car away."
+    }
+   ],
+   "accept": [
+    "recovery vehicle",
+    "wrecker"
+   ]
+  },
+  {
+   "id": "quad",
+   "type": "word",
+   "level": "B2",
+   "term": "quad",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "quad bike (UK), four-wheeler (US)"
+   ],
+   "variants": [
+    {
+     "term": "quatre-roues",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-quatre-roues"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ils font du quad dans la forêt.",
+     "en": "They go quad biking in the forest."
+    }
+   ],
+   "notes": "In Québec, often called un VTT.",
+   "accept": [
+    "quad",
+    "ATV",
+    "quad biking"
+   ]
+  },
+  {
+   "id": "qc-quatre-roues",
+   "type": "word",
+   "level": "B2",
+   "term": "quatre-roues",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "quad bike (UK), four-wheeler (US)"
+   ],
+   "variants": [
+    {
+     "term": "quad",
+     "gender": "m",
+     "card": "quad"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il se rend à sa cabane en quatre-roues.",
+     "en": "He gets to his cabin on a quad bike.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Also called un VTT. The plural doesn't change: des quatre-roues.",
+   "accept": [
+    "quad",
+    "ATV"
+   ]
+  },
+  {
+   "id": "vtt",
+   "type": "word",
+   "level": "B1",
+   "term": "VTT",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "(France) mountain bike",
+    "(Québec) quad bike (UK), ATV (US)"
+   ],
+   "synonyms": [
+    {
+     "term": "vélo de montagne",
+     "gender": "m",
+     "region": "qc"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a fait du VTT en montagne.",
+     "en": "We went mountain biking.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for vélo tout-terrain in France, and mostly for véhicule tout-terrain in Québec, where the bike is un vélo de montagne.",
+   "accept": [
+    "mountain biking",
+    "quad"
+   ]
+  },
+  {
+   "id": "qc-feu-de-circulation",
+   "type": "word",
+   "level": "B1",
+   "term": "feu de circulation",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "traffic light, set of traffic lights"
+   ],
+   "variants": [
+    {
+     "term": "feu tricolore",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-feu-tricolore"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Tourne à gauche au prochain feu de circulation.",
+     "en": "Turn left at the next traffic light.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Le feu is enough in both regions. Plural: des feux de circulation.",
+   "accept": [
+    "traffic lights",
+    "stoplight",
+    "lights"
+   ]
+  },
+  {
+   "id": "fr-feu-tricolore",
+   "type": "word",
+   "level": "B1",
+   "term": "feu tricolore",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "traffic light, set of traffic lights"
+   ],
+   "variants": [
+    {
+     "term": "feu de circulation",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-feu-de-circulation"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le feu tricolore est en panne au carrefour.",
+     "en": "The traffic light is out of order at the crossroads.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Le feu is enough in both regions, and le feu rouge is also said of the whole light. Plural: des feux tricolores.",
+   "accept": [
+    "traffic lights",
+    "stoplight",
+    "lights"
+   ]
+  },
+  {
+   "id": "qc-borne-fontaine",
+   "type": "word",
+   "level": "B2",
+   "term": "borne-fontaine",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "fire hydrant"
+   ],
+   "variants": [
+    {
+     "term": "bouche d'incendie",
+     "gender": "f",
+     "card": "bouche-d-incendie"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ne te gare pas devant la borne-fontaine.",
+     "en": "Don't park in front of the fire hydrant.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In France, it is a small public drinking fountain. Plural: des bornes-fontaines.",
+   "accept": [
+    "hydrant"
+   ]
+  },
+  {
+   "id": "bouche-d-incendie",
+   "type": "word",
+   "level": "B2",
+   "term": "bouche d'incendie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "fire hydrant"
+   ],
+   "variants": [
+    {
+     "term": "borne-fontaine",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-borne-fontaine"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "borne d'incendie",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les pompiers cherchent une bouche d'incendie.",
+     "en": "The firefighters are looking for a fire hydrant."
+    }
+   ],
+   "notes": "Plural: des bouches d'incendie.",
+   "accept": [
+    "hydrant"
+   ]
+  },
+  {
+   "id": "qc-halte-routiere",
+   "type": "word",
+   "level": "B1",
+   "term": "halte routière",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "rest area, services (UK), rest stop (US)"
+   ],
+   "variants": [
+    {
+     "term": "aire de repos",
+     "gender": "f",
+     "card": "aire-de-repos"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On va manger à la prochaine halte routière.",
+     "en": "We'll eat at the next rest area.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des haltes routières.",
+   "accept": [
+    "service area",
+    "service station",
+    "motorway services"
+   ]
+  },
+  {
+   "id": "aire-de-repos",
+   "type": "word",
+   "level": "B1",
+   "term": "aire de repos",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "rest area, lay-by (UK), rest stop (US)"
+   ],
+   "variants": [
+    {
+     "term": "halte routière",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-halte-routiere"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une aire de repos dans dix kilomètres.",
+     "en": "There's a rest area in ten kilometres."
+    }
+   ],
+   "notes": "With petrol and food, it is une aire de service. Plural: des aires de repos.",
+   "accept": [
+    "motorway services",
+    "service area"
+   ]
+  },
+  {
+   "id": "qc-coffre-a-gants",
+   "type": "word",
+   "level": "B2",
+   "term": "coffre à gants",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "glove compartment, glove box"
+   ],
+   "variants": [
+    {
+     "term": "boîte à gants",
+     "gender": "f",
+     "card": "boite-a-gants"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les papiers sont dans le coffre à gants.",
+     "en": "The papers are in the glove compartment.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des coffres à gants."
+  },
+  {
+   "id": "boite-a-gants",
+   "type": "word",
+   "level": "B2",
+   "term": "boîte à gants",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "glove compartment, glove box"
+   ],
+   "variants": [
+    {
+     "term": "coffre à gants",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-coffre-a-gants"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Regarde dans la boîte à gants, il y a une carte.",
+     "en": "Look in the glove compartment, there's a map."
+    }
+   ],
+   "notes": "Plural: des boîtes à gants."
+  },
+  {
+   "id": "qc-siege-d-auto",
+   "type": "word",
+   "level": "B1",
+   "term": "siège d'auto",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "car seat, child seat"
+   ],
+   "variants": [
+    {
+     "term": "siège auto",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-siege-auto"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le bébé s'est endormi dans son siège d'auto.",
+     "en": "The baby fell asleep in the car seat.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des sièges d'auto.",
+   "accept": [
+    "baby seat",
+    "child car seat",
+    "baby car seat"
+   ]
+  },
+  {
+   "id": "fr-siege-auto",
+   "type": "word",
+   "level": "B1",
+   "term": "siège auto",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "car seat, child seat"
+   ],
+   "variants": [
+    {
+     "term": "siège d'auto",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-siege-d-auto"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Tu as attaché la petite dans son siège auto ?",
+     "en": "Have you strapped the little one into her car seat?",
+     "region": "fr"
+    }
+   ],
+   "notes": "Plural: des sièges auto.",
+   "accept": [
+    "baby seat",
+    "child car seat",
+    "baby car seat"
+   ]
+  },
+  {
+   "id": "qc-ecocentre",
+   "type": "word",
+   "level": "B2",
+   "term": "écocentre",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "recycling centre, tip (UK)"
+   ],
+   "variants": [
+    {
+     "term": "déchetterie",
+     "gender": "f",
+     "card": "dechetterie"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Va porter les vieux pots de peinture à l'écocentre.",
+     "en": "Take the old tins of paint to the recycling centre.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "waste collection centre"
+   ]
+  },
+  {
+   "id": "dechetterie",
+   "type": "word",
+   "level": "B2",
+   "term": "déchetterie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "recycling centre, tip (UK)"
+   ],
+   "variants": [
+    {
+     "term": "écocentre",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-ecocentre"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a emporté le vieux canapé à la déchetterie.",
+     "en": "We took the old sofa to the tip."
+    }
+   ],
+   "notes": "Also spelt déchèterie. In Québec, écocentre is far more common.",
+   "accept": [
+    "dump",
+    "waste collection centre"
+   ]
+  },
+  {
+   "id": "qc-vidangeur",
+   "type": "word",
+   "level": "B2",
+   "term": "vidangeur",
+   "pos": "nom",
+   "gender": "mf",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "dustman (UK), garbage collector (US)"
+   ],
+   "variants": [
+    {
+     "term": "éboueur",
+     "gender": "mf",
+     "card": "lx-eboueur-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les vidangeurs passent le mardi matin.",
+     "en": "The dustmen come on Tuesday mornings.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Éboueur is the standard word in Québec too. Les vidanges is an informal word for the rubbish.",
+   "feminine": [
+    "vidangeuse"
+   ],
+   "accept": [
+    "garbage man",
+    "bin man",
+    "binman",
+    "refuse collector"
+   ]
+  },
+  {
+   "id": "batisse",
+   "type": "word",
+   "level": "B2",
+   "term": "bâtisse",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "building (often large and plain)",
+    "(Québec) any large building"
+   ],
+   "variants": [
+    {
+     "term": "bâtiment",
+     "gender": "m",
+     "card": "lx-batiment-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Une vieille bâtisse domine le village.",
+     "en": "An old building towers over the village."
+    }
+   ]
+  },
+  {
+   "id": "nid-de-poule",
+   "type": "word",
+   "level": "B2",
+   "term": "nid-de-poule",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "pothole"
+   ],
+   "examples": [
+    {
+     "fr": "Au printemps, les rues sont pleines de nids-de-poule.",
+     "en": "In spring, the streets are full of potholes."
+    }
+   ],
+   "notes": "Literally a hen's nest. Plural: des nids-de-poule."
+  },
+  {
+   "id": "qc-service-au-volant",
+   "type": "word",
+   "level": "B2",
+   "term": "service au volant",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "drive-through"
+   ],
+   "variants": [
+    {
+     "term": "drive",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-drive"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a pris nos cafés au service au volant.",
+     "en": "We got our coffees at the drive-through.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des services au volant.",
+   "accept": [
+    "drive-thru",
+    "drive-in"
+   ]
+  },
+  {
+   "id": "fr-drive",
+   "type": "word",
+   "level": "B2",
+   "term": "drive",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "click and collect (picked up by car)",
+    "drive-through"
+   ],
+   "variants": [
+    {
+     "term": "service au volant",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-service-au-volant"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je fais mes courses en ligne et je passe au drive.",
+     "en": "I do my shopping online and pick it up by car.",
+     "region": "fr"
+    }
+   ],
+   "notes": "The word comes from English, but the supermarket sense is French.",
+   "accept": [
+    "drive-thru",
+    "pick-up point",
+    "collection point"
+   ]
+  },
+  {
+   "id": "qc-distributrice",
+   "type": "word",
+   "level": "B2",
+   "term": "distributrice",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "vending machine"
+   ],
+   "variants": [
+    {
+     "term": "distributeur",
+     "gender": "m",
+     "card": "lx-distributeur-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une distributrice de boissons au fond du couloir.",
+     "en": "There's a drinks machine at the end of the corridor.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Also the feminine of distributeur, a company or a person that distributes.",
+   "accept": [
+    "drinks machine",
+    "distributor",
+    "snack machine"
+   ]
+  },
+  {
+   "id": "qc-glace-noire",
+   "type": "word",
+   "level": "B2",
+   "term": "glace noire",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "black ice"
+   ],
+   "variants": [
+    {
+     "term": "verglas",
+     "gender": "m",
+     "card": "tp-verglas"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ralentis, il y a de la glace noire sur le pont.",
+     "en": "Slow down, there's black ice on the bridge.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In Québec, verglas is mostly the ice that freezing rain leaves on everything."
+  },
+  {
+   "id": "deneiger",
+   "type": "word",
+   "level": "B1",
+   "term": "déneiger",
+   "pos": "verbe",
+   "en": [
+    "to clear the snow (from)"
+   ],
+   "examples": [
+    {
+     "fr": "Je dois déneiger la voiture avant de partir.",
+     "en": "I have to clear the snow off the car before I leave."
+    }
+   ],
+   "accept": [
+    "to clear of snow",
+    "to remove snow",
+    "to remove the snow",
+    "to clear snow",
+    "to shovel"
+   ]
+  },
+  {
+   "id": "qc-habit-de-neige",
+   "type": "word",
+   "level": "B1",
+   "term": "habit de neige",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "snowsuit"
+   ],
+   "synonyms": [
+    {
+     "term": "combinaison de ski",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mets ton habit de neige avant de sortir jouer.",
+     "en": "Put on your snowsuit before you go out to play.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des habits de neige."
+  },
+  {
+   "id": "qc-brunante",
+   "type": "word",
+   "level": "B2",
+   "term": "brunante",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "dusk, nightfall"
+   ],
+   "variants": [
+    {
+     "term": "crépuscule",
+     "gender": "m",
+     "card": "lx-crepuscule-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On rentrait toujours à la brunante.",
+     "en": "We always came home at dusk.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "twilight"
+   ]
+  },
+  {
+   "id": "qc-erabliere",
+   "type": "word",
+   "level": "B2",
+   "term": "érablière",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "maple grove",
+    "sugar bush (where maple syrup is made)"
+   ],
+   "examples": [
+    {
+     "fr": "Son oncle a une érablière de mille arbres.",
+     "en": "Her uncle has a sugar bush of a thousand trees.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "maple forest",
+    "maple farm",
+    "maple plantation"
+   ]
+  },
+  {
+   "id": "qc-temps-des-sucres",
+   "type": "word",
+   "level": "B2",
+   "term": "temps des sucres",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "maple syrup season"
+   ],
+   "examples": [
+    {
+     "fr": "Le temps des sucres annonce la fin de l'hiver.",
+     "en": "Maple syrup season means that winter is nearly over.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In March and April, when families go to the cabane à sucre. Les sucres is often enough.",
+   "accept": [
+    "sugar season",
+    "sugaring season",
+    "maple season",
+    "sugaring-off season"
+   ]
+  },
+  {
+   "id": "qc-temps-des-fetes",
+   "type": "word",
+   "level": "B1",
+   "term": "temps des fêtes",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "festive season, holiday season (US)"
+   ],
+   "variants": [
+    {
+     "term": "fêtes de fin d'année",
+     "gender": "fpl",
+     "card": "fetes-de-fin-d-annee"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On voit toute la famille pendant le temps des fêtes.",
+     "en": "We see the whole family during the festive season.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From before Christmas until after New Year. Often written with a capital: le temps des Fêtes.",
+   "accept": [
+    "Christmas season",
+    "Christmas holidays",
+    "holidays",
+    "Christmas time"
+   ]
+  },
+  {
+   "id": "fetes-de-fin-d-annee",
+   "type": "word",
+   "level": "B1",
+   "term": "fêtes de fin d'année",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "Christmas and New Year celebrations, festive season"
+   ],
+   "variants": [
+    {
+     "term": "temps des fêtes",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-temps-des-fetes"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Que fais-tu pour les fêtes de fin d'année ?",
+     "en": "What are you doing for Christmas and New Year?"
+    }
+   ],
+   "notes": "Often just les fêtes.",
+   "accept": [
+    "holiday season",
+    "end-of-year celebrations",
+    "Christmas holidays",
+    "Christmas and New Year",
+    "holidays"
+   ]
+  },
+  {
+   "id": "qc-avant-midi",
+   "type": "word",
+   "level": "A2",
+   "term": "avant-midi",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "morning (until noon)"
+   ],
+   "variants": [
+    {
+     "term": "matinée",
+     "gender": "f",
+     "card": "lx-matinee-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je travaille tout l'avant-midi.",
+     "en": "I work all morning.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Also feminine: une avant-midi. The plural often doesn't change: des avant-midi.",
+   "accept": [
+    "forenoon"
+   ]
+  },
+  {
+   "id": "qc-magasinage",
+   "type": "word",
+   "level": "A2",
+   "term": "magasinage",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "shopping"
+   ],
+   "variants": [
+    {
+     "term": "shopping",
+     "gender": "m",
+     "card": "lx-shopping-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On fait notre magasinage de Noël en novembre.",
+     "en": "We do our Christmas shopping in November.",
+     "region": "qc"
+    }
+   ],
+   "notes": "For groceries, people say faire l'épicerie."
+  },
+  {
+   "id": "qc-bas-culotte",
+   "type": "word",
+   "level": "B2",
+   "term": "bas-culotte",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "tights (UK), pantyhose (US)"
+   ],
+   "variants": [
+    {
+     "term": "collant",
+     "gender": "m",
+     "card": "lx-collant-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il y a un trou dans mon bas-culotte.",
+     "en": "There's a hole in my tights.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des bas-culottes."
+  },
+  {
+   "id": "chemise-de-nuit",
+   "type": "word",
+   "level": "B1",
+   "term": "chemise de nuit",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "nightdress, nightgown"
+   ],
+   "synonyms": [
+    {
+     "term": "jaquette",
+     "gender": "f",
+     "register": "familier",
+     "region": "qc",
+     "card": "lx-jaquette-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle dort en chemise de nuit.",
+     "en": "She sleeps in a nightdress."
+    }
+   ],
+   "notes": "Plural: « des chemises de nuit ».",
+   "accept": [
+    "nightie",
+    "nightshirt"
+   ]
+  },
+  {
+   "id": "qc-carreaute",
+   "type": "word",
+   "level": "B2",
+   "term": "carreauté",
+   "pos": "adjectif",
+   "region": "qc",
+   "en": [
+    "checked, plaid"
+   ],
+   "variants": [
+    {
+     "term": "à carreaux",
+     "card": "a-carreaux"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il porte une chemise carreautée.",
+     "en": "He's wearing a checked shirt.",
+     "region": "qc"
+    }
+   ],
+   "feminine": [
+    "carreautée"
+   ],
+   "accept": [
+    "chequered",
+    "checkered",
+    "tartan"
+   ]
+  },
+  {
+   "id": "qc-achalande",
+   "type": "word",
+   "level": "B2",
+   "term": "achalandé",
+   "pos": "adjectif",
+   "region": "qc",
+   "en": [
+    "busy, crowded"
+   ],
+   "variants": [
+    {
+     "term": "fréquenté",
+     "card": "lx-frequente-adj"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le métro est très achalandé le matin.",
+     "en": "The underground is very busy in the morning.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In France, bien achalandé is mostly said of a shop with plenty of goods.",
+   "feminine": [
+    "achalandée"
+   ],
+   "accept": [
+    "packed",
+    "popular"
+   ]
+  },
+  {
+   "id": "qc-achalandage",
+   "type": "word",
+   "level": "C1",
+   "term": "achalandage",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "number of visitors, crowds",
+    "(public transport) ridership"
+   ],
+   "variants": [
+    {
+     "term": "affluence",
+     "gender": "f",
+     "card": "lx-affluence-noun"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "fréquentation",
+     "gender": "f",
+     "card": "lx-frequentation-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'achalandage des musées a augmenté cet été.",
+     "en": "The number of visitors to the museums went up this summer.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "traffic",
+    "footfall",
+    "attendance",
+    "number of customers",
+    "visitor numbers"
+   ]
+  },
+  {
+   "id": "qc-message-texte",
+   "type": "word",
+   "level": "B1",
+   "term": "message texte",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "text message"
+   ],
+   "variants": [
+    {
+     "term": "texto",
+     "gender": "m",
+     "register": "familier",
+     "card": "lx-texto-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Envoie-moi un message texte quand tu arrives.",
+     "en": "Send me a text when you get there.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des messages textes. Texto is said in Québec too.",
+   "accept": [
+    "text",
+    "SMS"
+   ]
+  },
+  {
+   "id": "qc-clavarder",
+   "type": "word",
+   "level": "B2",
+   "term": "clavarder",
+   "pos": "verbe",
+   "region": "qc",
+   "en": [
+    "to chat (online)"
+   ],
+   "variants": [
+    {
+     "term": "tchatter",
+     "region": "fr",
+     "card": "fr-tchatter"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ils clavardent tous les soirs.",
+     "en": "They chat online every evening.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From clavier, keyboard, and bavarder, to chat."
+  },
+  {
+   "id": "fr-tchatter",
+   "type": "word",
+   "level": "B2",
+   "term": "tchatter",
+   "pos": "verbe",
+   "region": "fr",
+   "en": [
+    "to chat (online)"
+   ],
+   "variants": [
+    {
+     "term": "clavarder",
+     "region": "qc",
+     "card": "qc-clavarder"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle tchatte avec ses copines sur son téléphone.",
+     "en": "She chats with her friends on her phone.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Also spelt chatter."
+  },
+  {
+   "id": "qc-clavardage",
+   "type": "word",
+   "level": "B2",
+   "term": "clavardage",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "(online) chat"
+   ],
+   "variants": [
+    {
+     "term": "tchat",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-tchat"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le service à la clientèle répond par clavardage.",
+     "en": "Customer service replies by online chat.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From clavier, keyboard, and bavardage, chatter.",
+   "accept": [
+    "live chat",
+    "chatting"
+   ]
+  },
+  {
+   "id": "fr-tchat",
+   "type": "word",
+   "level": "B2",
+   "term": "tchat",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "(online) chat"
+   ],
+   "variants": [
+    {
+     "term": "clavardage",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-clavardage"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Posez votre question sur le tchat.",
+     "en": "Ask your question in the online chat.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Also spelt chat, but said as in English.",
+   "accept": [
+    "live chat",
+    "chat room"
+   ]
+  },
+  {
+   "id": "qc-infolettre",
+   "type": "word",
+   "level": "B1",
+   "term": "infolettre",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "newsletter (by email)"
+   ],
+   "variants": [
+    {
+     "term": "newsletter",
+     "gender": "f",
+     "region": "fr",
+     "card": "fr-newsletter"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "lettre d'information",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Inscris-toi à notre infolettre.",
+     "en": "Sign up for our newsletter.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "email newsletter",
+    "e-newsletter"
+   ]
+  },
+  {
+   "id": "fr-newsletter",
+   "type": "word",
+   "level": "B1",
+   "term": "newsletter",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "newsletter (by email)"
+   ],
+   "variants": [
+    {
+     "term": "infolettre",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-infolettre"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "lettre d'information",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je reçois la newsletter du musée.",
+     "en": "I get the museum's newsletter.",
+     "region": "fr"
+    }
+   ],
+   "notes": "The recommended term is lettre d'information.",
+   "accept": [
+    "email newsletter",
+    "e-newsletter"
+   ]
+  },
+  {
+   "id": "qc-infonuagique",
+   "type": "word",
+   "level": "C1",
+   "term": "infonuagique",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "cloud computing"
+   ],
+   "variants": [
+    {
+     "term": "cloud",
+     "gender": "m",
+     "card": "lx-cloud-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'entreprise a migré vers l'infonuagique.",
+     "en": "The company has moved to cloud computing.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "cloud"
+   ]
+  },
+  {
+   "id": "hameconnage",
+   "type": "word",
+   "level": "C1",
+   "term": "hameçonnage",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "phishing"
+   ],
+   "synonyms": [
+    {
+     "term": "phishing",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce courriel est une tentative d'hameçonnage.",
+     "en": "This email is a phishing attempt."
+    }
+   ],
+   "notes": "From hameçon, a fish hook. Common in Québec, and the official word in France, where people mostly say phishing.",
+   "accept": [
+    "phishing scam"
+   ]
+  },
+  {
+   "id": "qc-divulgacher",
+   "type": "word",
+   "level": "B2",
+   "term": "divulgâcher",
+   "pos": "verbe",
+   "region": "qc",
+   "en": [
+    "to spoil (a plot)"
+   ],
+   "variants": [
+    {
+     "term": "spoiler",
+     "register": "familier",
+     "card": "tp-spoiler"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ne me divulgâche pas la fin de la série !",
+     "en": "Don't spoil the end of the series for me!",
+     "region": "qc"
+    }
+   ],
+   "notes": "From divulguer, to reveal, and gâcher, to spoil. France's dictionaries have it now.",
+   "accept": [
+    "to give away",
+    "to give away the ending"
+   ]
+  },
+  {
+   "id": "qc-telejournal",
+   "type": "word",
+   "level": "B1",
+   "term": "téléjournal",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "(television) news"
+   ],
+   "variants": [
+    {
+     "term": "journal télévisé",
+     "gender": "m",
+     "card": "journal-televise"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mes parents regardent le téléjournal de vingt-deux heures.",
+     "en": "My parents watch the ten o'clock news.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des téléjournaux.",
+   "accept": [
+    "news bulletin",
+    "newscast"
+   ]
+  },
+  {
+   "id": "journal-televise",
+   "type": "word",
+   "level": "B1",
+   "term": "journal télévisé",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "(television) news"
+   ],
+   "variants": [
+    {
+     "term": "téléjournal",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-telejournal"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "JT",
+     "gender": "m",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On regarde le journal télévisé pendant le dîner.",
+     "en": "We watch the news during dinner."
+    }
+   ],
+   "notes": "In France, often shortened to le JT. Plural: des journaux télévisés.",
+   "accept": [
+    "news bulletin",
+    "newscast"
+   ]
+  },
+  {
+   "id": "qc-teleroman",
+   "type": "word",
+   "level": "B2",
+   "term": "téléroman",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "soap opera, TV serial"
+   ],
+   "variants": [
+    {
+     "term": "feuilleton",
+     "gender": "m",
+     "card": "lx-feuilleton-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce téléroman a duré vingt ans.",
+     "en": "This soap opera ran for twenty years.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "soap",
+    "television series",
+    "TV series"
+   ]
+  },
+  {
+   "id": "qc-tic-tac-toe",
+   "type": "word",
+   "level": "B2",
+   "term": "tic-tac-toe",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "noughts and crosses (UK), tic-tac-toe (US)"
+   ],
+   "variants": [
+    {
+     "term": "morpion",
+     "gender": "m",
+     "region": "fr",
+     "card": "lx-morpion-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On joue au tic-tac-toe en attendant.",
+     "en": "We play noughts and crosses while we wait.",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "qc-roche-papier-ciseaux",
+   "type": "word",
+   "level": "B1",
+   "term": "roche-papier-ciseaux",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "rock paper scissors"
+   ],
+   "variants": [
+    {
+     "term": "pierre-feuille-ciseaux",
+     "gender": "m",
+     "region": "fr",
+     "card": "fr-pierre-feuille-ciseaux"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On joue à roche-papier-ciseaux pour décider ?",
+     "en": "Shall we play rock paper scissors to decide?",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "paper scissors stone",
+    "scissors paper stone"
+   ]
+  },
+  {
+   "id": "fr-pierre-feuille-ciseaux",
+   "type": "word",
+   "level": "B1",
+   "term": "pierre-feuille-ciseaux",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "rock paper scissors"
+   ],
+   "variants": [
+    {
+     "term": "roche-papier-ciseaux",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-roche-papier-ciseaux"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "chifoumi",
+     "gender": "m",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On le joue à pierre-feuille-ciseaux ?",
+     "en": "Shall we settle it with rock paper scissors?",
+     "region": "fr"
+    }
+   ],
+   "accept": [
+    "paper scissors stone",
+    "scissors paper stone"
+   ]
+  },
+  {
+   "id": "qc-souque-a-la-corde",
+   "type": "word",
+   "level": "C1",
+   "term": "souque à la corde",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "tug of war"
+   ],
+   "variants": [
+    {
+     "term": "tir à la corde",
+     "gender": "m",
+     "card": "tir-a-la-corde"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La fête se termine par une souque à la corde.",
+     "en": "The party ends with a tug of war.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From souquer, to pull hard on a rope."
+  },
+  {
+   "id": "tir-a-la-corde",
+   "type": "word",
+   "level": "C1",
+   "term": "tir à la corde",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "tug of war"
+   ],
+   "variants": [
+    {
+     "term": "souque à la corde",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-souque-a-la-corde"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les deux classes se sont affrontées au tir à la corde.",
+     "en": "The two classes faced each other in a tug of war."
+    }
+   ]
+  },
+  {
+   "id": "qc-tir-au-poignet",
+   "type": "word",
+   "level": "B2",
+   "term": "tir au poignet",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "arm wrestling"
+   ],
+   "variants": [
+    {
+     "term": "bras de fer",
+     "gender": "m",
+     "card": "tp-bras-de-fer"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il a battu son frère au tir au poignet.",
+     "en": "He beat his brother at arm wrestling.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "arm wrestle"
+   ]
+  },
+  {
+   "id": "qc-carre-de-sable",
+   "type": "word",
+   "level": "B1",
+   "term": "carré de sable",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "sandpit (UK), sandbox (US)"
+   ],
+   "variants": [
+    {
+     "term": "bac à sable",
+     "gender": "m",
+     "card": "bac-a-sable"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les petits jouent dans le carré de sable.",
+     "en": "The little ones are playing in the sandpit.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des carrés de sable."
+  },
+  {
+   "id": "bac-a-sable",
+   "type": "word",
+   "level": "B1",
+   "term": "bac à sable",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "sandpit (UK), sandbox (US)"
+   ],
+   "variants": [
+    {
+     "term": "carré de sable",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-carre-de-sable"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle a perdu sa pelle dans le bac à sable.",
+     "en": "She lost her spade in the sandpit."
+    }
+   ],
+   "notes": "Plural: des bacs à sable."
+  },
+  {
+   "id": "qc-cinq-a-sept",
+   "type": "word",
+   "level": "B1",
+   "term": "cinq à sept",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "after-work drinks, happy hour"
+   ],
+   "variants": [
+    {
+     "term": "apéro",
+     "gender": "m",
+     "register": "familier",
+     "card": "lx-apero-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On se retrouve au cinq à sept vendredi ?",
+     "en": "Shall we meet up for after-work drinks on Friday?",
+     "region": "qc"
+    }
+   ],
+   "notes": "From five to seven in the evening. In France, un cinq à sept is more often a lovers' meeting. The plural doesn't change: des cinq à sept.",
+   "accept": [
+    "after-work party",
+    "drinks after work",
+    "cocktail party",
+    "after-work get-together"
+   ]
+  },
+  {
+   "id": "qc-conjoint-de-fait",
+   "type": "word",
+   "level": "B2",
+   "term": "conjoint de fait",
+   "pos": "nom",
+   "gender": "mf",
+   "region": "qc",
+   "en": [
+    "common-law partner, unmarried partner"
+   ],
+   "variants": [
+    {
+     "term": "concubin",
+     "gender": "mf",
+     "card": "lx-concubin-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ils sont conjoints de fait depuis dix ans.",
+     "en": "They have been living together for ten years.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des conjoints de fait, des conjointes de fait.",
+   "feminine": [
+    "conjointe de fait"
+   ],
+   "accept": [
+    "common-law spouse",
+    "common-law husband",
+    "common-law wife",
+    "partner"
+   ]
+  },
+  {
+   "id": "fr-pacs",
+   "type": "word",
+   "level": "B2",
+   "term": "pacs",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "civil partnership"
+   ],
+   "examples": [
+    {
+     "fr": "Ils ont signé un pacs avant d'acheter leur maison.",
+     "en": "They entered into a civil partnership before buying their house.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for pacte civil de solidarité. The verb is se pacser.",
+   "accept": [
+    "civil union",
+    "civil solidarity pact"
+   ]
+  },
+  {
+   "id": "qc-garde-partagee",
+   "type": "word",
+   "level": "B2",
+   "term": "garde partagée",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "shared custody, joint custody"
+   ],
+   "variants": [
+    {
+     "term": "garde alternée",
+     "gender": "f",
+     "region": "fr",
+     "card": "fr-garde-alternee"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les parents ont la garde partagée de leurs deux enfants.",
+     "en": "The parents have shared custody of their two children.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In France, it is usually two families who share a nanny.",
+   "accept": [
+    "alternating custody"
+   ]
+  },
+  {
+   "id": "fr-garde-alternee",
+   "type": "word",
+   "level": "B2",
+   "term": "garde alternée",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "shared custody, joint custody"
+   ],
+   "variants": [
+    {
+     "term": "garde partagée",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-garde-partagee"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Depuis le divorce, les enfants sont en garde alternée.",
+     "en": "Since the divorce, the children have been in shared custody.",
+     "region": "fr"
+    }
+   ],
+   "notes": "The children often spend one week with each parent.",
+   "accept": [
+    "alternating custody"
+   ]
+  },
+  {
+   "id": "qc-fee-des-dents",
+   "type": "word",
+   "level": "B1",
+   "term": "fée des dents",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "tooth fairy"
+   ],
+   "variants": [
+    {
+     "term": "petite souris",
+     "gender": "f",
+     "region": "fr",
+     "card": "fr-petite-souris"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La fée des dents est passée cette nuit.",
+     "en": "The tooth fairy came last night.",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "fr-petite-souris",
+   "type": "word",
+   "level": "B1",
+   "term": "petite souris",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "tooth fairy (a little mouse, in France)"
+   ],
+   "variants": [
+    {
+     "term": "fée des dents",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-fee-des-dents"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La petite souris lui a laissé deux euros sous l'oreiller.",
+     "en": "The tooth fairy left her two euros under the pillow.",
+     "region": "fr"
+    }
+   ],
+   "accept": [
+    "little mouse"
+   ]
+  },
+  {
+   "id": "sans-abrisme",
+   "type": "word",
+   "level": "C1",
+   "term": "sans-abrisme",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "homelessness"
+   ],
+   "variants": [
+    {
+     "term": "itinérance",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-itinerance"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La ville veut lutter contre le sans-abrisme.",
+     "en": "The city wants to tackle homelessness."
+    }
+   ]
+  },
+  {
+   "id": "qc-itinerance",
+   "type": "word",
+   "level": "B2",
+   "term": "itinérance",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "homelessness"
+   ],
+   "variants": [
+    {
+     "term": "sans-abrisme",
+     "gender": "m",
+     "card": "sans-abrisme"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'itinérance augmente dans les grandes villes.",
+     "en": "Homelessness is rising in the big cities.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In France, the word is about travelling from place to place."
+  },
+  {
+   "id": "qc-peine-d-amour",
+   "type": "word",
+   "level": "B1",
+   "term": "peine d'amour",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "heartbreak, broken heart"
+   ],
+   "variants": [
+    {
+     "term": "chagrin d'amour",
+     "gender": "m",
+     "card": "chagrin-d-amour"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle écoute des chansons tristes, elle a une peine d'amour.",
+     "en": "She's listening to sad songs, she has a broken heart.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des peines d'amour.",
+   "accept": [
+    "heartache",
+    "lovesickness"
+   ]
+  },
+  {
+   "id": "chagrin-d-amour",
+   "type": "word",
+   "level": "B1",
+   "term": "chagrin d'amour",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "heartbreak, broken heart"
+   ],
+   "variants": [
+    {
+     "term": "peine d'amour",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-peine-d-amour"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il se remet mal d'un chagrin d'amour.",
+     "en": "He's struggling to get over a broken heart."
+    }
+   ],
+   "notes": "Plural: des chagrins d'amour.",
+   "accept": [
+    "heartache",
+    "lovesickness"
+   ]
+  },
+  {
+   "id": "qc-joual",
+   "type": "word",
+   "level": "C1",
+   "term": "joual",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "joual (the popular French of Québec)"
+   ],
+   "examples": [
+    {
+     "fr": "Cette pièce de théâtre est écrite en joual.",
+     "en": "This play is written in joual.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From an old way of saying cheval. The word goes back to the working-class districts of Montréal, and can be used proudly or as a criticism.",
+   "accept": [
+    "popular Québec French",
+    "Québec slang",
+    "Quebec slang"
+   ]
+  },
+  {
+   "id": "qc-bibitte",
+   "type": "word",
+   "level": "B1",
+   "term": "bibitte",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "bug, insect, creepy-crawly"
+   ],
+   "variants": [
+    {
+     "term": "bestiole",
+     "gender": "f",
+     "card": "lx-bestiole-noun"
+    },
+    {
+     "term": "insecte",
+     "gender": "m",
+     "card": "lx-insecte-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une bibitte dans ma tente !",
+     "en": "There's a bug in my tent!",
+     "region": "qc"
+    }
+   ],
+   "notes": "Also spelt bibite or bébitte.",
+   "accept": [
+    "beastie"
+   ]
+  },
+  {
+   "id": "qc-boucane",
+   "type": "word",
+   "level": "B2",
+   "term": "boucane",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "smoke"
+   ],
+   "variants": [
+    {
+     "term": "fumée",
+     "gender": "f",
+     "card": "lx-fumee-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La cuisine est pleine de boucane.",
+     "en": "The kitchen is full of smoke.",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "qc-garrocher",
+   "type": "word",
+   "level": "B2",
+   "term": "garrocher",
+   "pos": "verbe",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "to throw, to chuck"
+   ],
+   "variants": [
+    {
+     "term": "lancer",
+     "card": "lx-lancer-verb"
+    },
+    {
+     "term": "jeter",
+     "card": "lx-jeter-verb"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Arrête de garrocher tes affaires partout !",
+     "en": "Stop chucking your things all over the place!",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "to fling",
+    "to hurl",
+    "to toss",
+    "to sling"
+   ]
+  },
+  {
+   "id": "qc-achalant",
+   "type": "word",
+   "level": "B2",
+   "term": "achalant",
+   "pos": "adjectif",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "annoying"
+   ],
+   "variants": [
+    {
+     "term": "agaçant",
+     "card": "lx-agacant-adj"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les maringouins sont achalants ce soir.",
+     "en": "The mosquitoes are annoying this evening.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From achaler, to bother.",
+   "feminine": [
+    "achalante"
+   ],
+   "accept": [
+    "irritating",
+    "bothersome"
+   ]
+  },
+  {
+   "id": "qc-bouette",
+   "type": "word",
+   "level": "B2",
+   "term": "bouette",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "mud"
+   ],
+   "variants": [
+    {
+     "term": "boue",
+     "gender": "f",
+     "card": "lx-boue-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Enlève tes bottes, elles sont pleines de bouette.",
+     "en": "Take off your boots, they are covered in mud.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "muck"
+   ]
+  },
+  {
+   "id": "qc-quetaine",
+   "type": "word",
+   "level": "B2",
+   "term": "quétaine",
+   "pos": "adjectif",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "tacky, cheesy, naff (UK)"
+   ],
+   "variants": [
+    {
+     "term": "ringard",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-ringard-adj"
+    },
+    {
+     "term": "kitsch",
+     "card": "lx-kitsch-adj"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Cette chanson est quétaine, mais je l'adore.",
+     "en": "This song is cheesy, but I love it.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Also spelt kétaine.",
+   "accept": [
+    "corny",
+    "kitsch",
+    "tasteless",
+    "in bad taste",
+    "old-fashioned"
+   ]
+  },
+  {
+   "id": "qc-maganer",
+   "type": "word",
+   "level": "B2",
+   "term": "maganer",
+   "pos": "verbe",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "to damage, to wear out"
+   ],
+   "variants": [
+    {
+     "term": "abîmer",
+     "card": "lx-abimer-verb"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le sel magane les bottes.",
+     "en": "Salt ruins boots.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Magané is battered, said of a thing, or worn out and unwell, said of a person.",
+   "accept": [
+    "to ruin",
+    "to spoil",
+    "to wreck",
+    "to mistreat"
+   ]
+  },
+  {
+   "id": "qc-malcommode",
+   "type": "word",
+   "level": "B2",
+   "term": "malcommode",
+   "pos": "adjectif",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "unruly, naughty (child)",
+    "grumpy, difficult (adult)"
+   ],
+   "variants": [
+    {
+     "term": "turbulent",
+     "card": "lx-turbulent-adj"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants sont malcommodes quand il pleut.",
+     "en": "The children are unruly when it rains.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In both regions, an object that is malcommode is awkward to use.",
+   "accept": [
+    "awkward",
+    "badly behaved",
+    "impractical",
+    "bad-tempered",
+    "cantankerous"
+   ]
+  },
+  {
+   "id": "qc-jasette",
+   "type": "word",
+   "level": "B2",
+   "term": "jasette",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "chat"
+   ],
+   "variants": [
+    {
+     "term": "causette",
+     "gender": "f",
+     "register": "familier",
+     "card": "lx-causette-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a fait un brin de jasette avec la voisine.",
+     "en": "We had a bit of a chat with the neighbour.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From jaser, to chat. Avoir de la jasette: to be talkative.",
+   "accept": [
+    "natter",
+    "small talk",
+    "conversation"
+   ]
+  },
+  {
+   "id": "qc-smatte",
+   "type": "word",
+   "level": "B2",
+   "term": "smatte",
+   "pos": "adjectif",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "nice, kind",
+    "smart, clever"
+   ],
+   "variants": [
+    {
+     "term": "gentil",
+     "card": "lx-gentil-adj"
+    },
+    {
+     "term": "malin",
+     "card": "lx-malin-adj"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "C'est smatte de m'avoir attendu.",
+     "en": "It was nice of you to wait for me.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From English smart. Faire le smatte: to show off."
+  },
+  {
+   "id": "qc-bazou",
+   "type": "word",
+   "level": "C1",
+   "term": "bazou",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "old banger (UK), jalopy (US)"
+   ],
+   "variants": [
+    {
+     "term": "tacot",
+     "gender": "m",
+     "register": "familier",
+     "card": "lx-tacot-noun"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "minoune",
+     "gender": "f",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il roule encore dans son vieux bazou.",
+     "en": "He's still driving around in his old banger.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "old car",
+    "wreck",
+    "clunker",
+    "beater",
+    "rust bucket"
+   ]
+  },
+  {
+   "id": "qc-poque",
+   "type": "word",
+   "level": "B2",
+   "term": "poque",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "bump, dent",
+    "bruise"
+   ],
+   "variants": [
+    {
+     "term": "bosse",
+     "gender": "f",
+     "card": "lx-bosse-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une poque sur la portière.",
+     "en": "There's a dent in the car door.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "knock",
+    "mark"
+   ]
+  },
+  {
+   "id": "qc-cossin",
+   "type": "word",
+   "level": "C1",
+   "term": "cossin",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "thingamajig, knick-knack",
+    "(des cossins) stuff, junk"
+   ],
+   "variants": [
+    {
+     "term": "bidule",
+     "gender": "m",
+     "register": "familier",
+     "card": "lx-bidule-noun"
+    },
+    {
+     "term": "truc",
+     "gender": "m",
+     "register": "familier",
+     "card": "lx-truc-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le garage est plein de cossins.",
+     "en": "The garage is full of junk.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "thingy",
+    "bits and bobs",
+    "odds and ends",
+    "whatsit",
+    "trinket"
+   ]
+  },
+  {
+   "id": "qc-icitte",
+   "type": "word",
+   "level": "B2",
+   "term": "icitte",
+   "pos": "adverbe",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "here"
+   ],
+   "variants": [
+    {
+     "term": "ici",
+     "card": "lx-ici-adv"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Viens icitte deux minutes !",
+     "en": "Come here for a minute!",
+     "region": "qc"
+    }
+   ],
+   "notes": "Heard in speech and in songs. In writing, use ici."
+  },
+  {
+   "id": "qc-astheure",
+   "type": "word",
+   "level": "B2",
+   "term": "astheure",
+   "pos": "adverbe",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "now, nowadays"
+   ],
+   "variants": [
+    {
+     "term": "maintenant",
+     "card": "lx-maintenant-adv"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Astheure, tout le monde a un cellulaire.",
+     "en": "Nowadays, everyone has a mobile phone.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From « à cette heure ». Also spelt asteure or à c't'heure.",
+   "accept": [
+    "these days",
+    "right now",
+    "at the moment"
+   ]
+  },
+  {
+   "id": "qc-coudonc",
+   "type": "word",
+   "level": "B2",
+   "term": "coudonc",
+   "pos": "interjection",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "say, hey (before a question, when something is odd)",
+    "oh well (giving in)"
+   ],
+   "synonyms": [
+    {
+     "term": "dis donc",
+     "register": "familier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Coudonc, as-tu perdu tes clés ?",
+     "en": "Hey, have you lost your keys or something?",
+     "region": "qc"
+    }
+   ],
+   "notes": "From « écoute donc ».",
+   "uses": [
+    "surprise"
+   ],
+   "accept": [
+    "listen",
+    "well",
+    "by the way",
+    "well then"
+   ]
+  },
+  {
+   "id": "aie",
+   "type": "word",
+   "level": "A2",
+   "term": "aïe",
+   "pos": "interjection",
+   "en": [
+    "ouch, ow"
+   ],
+   "variants": [
+    {
+     "term": "ayoye",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-ayoye"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ouille"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Aïe ! Je me suis fait mal au genou.",
+     "en": "Ouch! I've hurt my knee."
+    }
+   ]
+  },
+  {
+   "id": "qc-ayoye",
+   "type": "word",
+   "level": "B1",
+   "term": "ayoye",
+   "pos": "interjection",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "ouch, ow",
+    "wow (when something is astonishing)"
+   ],
+   "variants": [
+    {
+     "term": "aïe",
+     "card": "aie"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ayoye, ça fait mal !",
+     "en": "Ouch, that hurts!",
+     "region": "qc"
+    }
+   ],
+   "uses": [
+    "surprise"
+   ]
+  },
+  {
+   "id": "qc-mets-en",
+   "type": "word",
+   "level": "B2",
+   "term": "mets-en",
+   "pos": "interjection",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "you bet, absolutely, I'll say"
+   ],
+   "synonyms": [
+    {
+     "term": "et comment"
+    },
+    {
+     "term": "carrément",
+     "card": "lx-carrement-adv"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "— Tu as aimé ça ? — Mets-en !",
+     "en": "'Did you like it?' 'You bet!'",
+     "region": "qc"
+    }
+   ],
+   "notes": "A strong yes. It has nothing to do with putting anything anywhere.",
+   "uses": [
+    "agree"
+   ],
+   "accept": [
+    "definitely",
+    "for sure",
+    "totally",
+    "of course",
+    "too right",
+    "and how"
+   ]
+  },
+  {
+   "id": "qc-epeurant",
+   "type": "word",
+   "level": "B1",
+   "term": "épeurant",
+   "pos": "adjectif",
+   "region": "qc",
+   "en": [
+    "scary, frightening"
+   ],
+   "variants": [
+    {
+     "term": "effrayant",
+     "card": "lx-effrayant-adj"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "flippant",
+     "register": "familier",
+     "card": "flippant"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le film est trop épeurant pour les petits.",
+     "en": "The film is too scary for little ones.",
+     "region": "qc"
+    }
+   ],
+   "feminine": [
+    "épeurante"
+   ],
+   "accept": [
+    "terrifying"
+   ]
+  },
+  {
+   "id": "flippant",
+   "type": "word",
+   "level": "B2",
+   "term": "flippant",
+   "pos": "adjectif",
+   "register": "familier",
+   "en": [
+    "scary, creepy"
+   ],
+   "variants": [
+    {
+     "term": "épeurant",
+     "region": "qc",
+     "card": "qc-epeurant"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "effrayant",
+     "card": "lx-effrayant-adj"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Cette vieille maison est un peu flippante la nuit.",
+     "en": "This old house is a bit creepy at night."
+    }
+   ],
+   "notes": "From flipper, to freak out. Not the English \"flippant\".",
+   "feminine": [
+    "flippante"
+   ],
+   "accept": [
+    "frightening",
+    "freaky",
+    "spooky",
+    "disturbing"
+   ]
+  },
+  {
+   "id": "malaisant",
+   "type": "word",
+   "level": "C1",
+   "term": "malaisant",
+   "pos": "adjectif",
+   "en": [
+    "cringeworthy, awkward"
+   ],
+   "synonyms": [
+    {
+     "term": "gênant",
+     "card": "lx-genant-adj"
+    },
+    {
+     "term": "embarrassant",
+     "card": "lx-embarrassant-adj"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Sa blague était malaisante, personne n'a ri.",
+     "en": "His joke was cringeworthy, nobody laughed."
+    }
+   ],
+   "notes": "From malaise.",
+   "feminine": [
+    "malaisante"
+   ],
+   "accept": [
+    "embarrassing",
+    "cringe",
+    "uncomfortable",
+    "cringy",
+    "cringey"
+   ]
+  },
+  {
+   "id": "qc-capotant",
+   "type": "word",
+   "level": "B2",
+   "term": "capotant",
+   "pos": "adjectif",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "amazing, brilliant, thrilling"
+   ],
+   "variants": [
+    {
+     "term": "génial",
+     "register": "familier",
+     "card": "lx-genial-adj"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "trippant",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le spectacle était capotant.",
+     "en": "The show was amazing.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From capoter, which can be to be thrilled as well as to panic.",
+   "feminine": [
+    "capotante"
+   ],
+   "accept": [
+    "awesome",
+    "fantastic",
+    "incredible",
+    "exciting",
+    "great"
+   ]
+  },
+  {
+   "id": "qc-tripper",
+   "type": "word",
+   "level": "B2",
+   "term": "tripper",
+   "pos": "verbe",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "to have a great time",
+    "(tripper sur) to be mad about"
+   ],
+   "variants": [
+    {
+     "term": "s'éclater",
+     "card": "lx-eclater-verb"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a trippé toute la soirée.",
+     "en": "We had a great time all evening.",
+     "region": "qc"
+    }
+   ],
+   "notes": "From English trip. Je trippe sur cette chanson: I love this song.",
+   "accept": [
+    "to have a blast",
+    "to have a ball",
+    "to have fun",
+    "to love"
+   ]
+  },
+  {
+   "id": "qc-s-enfarger",
+   "type": "word",
+   "level": "B2",
+   "term": "s'enfarger",
+   "pos": "verbe pronominal",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "to trip (over)"
+   ],
+   "variants": [
+    {
+     "term": "trébucher",
+     "card": "lx-trebucher-verb"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il s'est enfargé dans le tapis.",
+     "en": "He tripped over the rug.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Enfarger quelqu'un: to trip someone up.",
+   "accept": [
+    "to stumble",
+    "to trip up",
+    "to get tangled up"
+   ]
+  },
+  {
+   "id": "qc-faire-le-saut",
+   "type": "expression",
+   "level": "B2",
+   "term": "faire le saut",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "to jump (with fright), to get a fright"
+   ],
+   "variants": [
+    {
+     "term": "sursauter",
+     "card": "lx-sursauter-verb"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Tu m'as fait faire le saut !",
+     "en": "You made me jump!",
+     "region": "qc"
+    }
+   ],
+   "notes": "In both regions, faire le saut is also to take the plunge.",
+   "uses": [
+    "surprise"
+   ],
+   "tags": [
+    "feelings"
+   ],
+   "accept": [
+    "to be startled",
+    "to take the plunge",
+    "to give a start",
+    "to start"
+   ]
+  },
+  {
+   "id": "qc-tomber-dans-l-oeil",
+   "type": "expression",
+   "level": "B2",
+   "term": "tomber dans l'œil (à qqn)",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "to catch (someone's) eye",
+    "to take (someone's) fancy"
+   ],
+   "variants": [
+    {
+     "term": "taper dans l'œil",
+     "register": "familier",
+     "card": "taper-dans-l-oeil"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce manteau m'est tombé dans l'œil.",
+     "en": "That coat caught my eye.",
+     "region": "qc"
+    }
+   ],
+   "notes": "With de as well: tomber dans l'œil de quelqu'un.",
+   "tags": [
+    "body idioms",
+    "love and quarrels"
+   ],
+   "accept": [
+    "to catch the eye of",
+    "to catch someone's fancy",
+    "to take a fancy to",
+    "to attract someone",
+    "to attract someone's attention"
+   ]
   }
  ]
 }

@@ -49,10 +49,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "« rangée » is also a noun, a row. After « bien » it is the adjective: tidy, settled.",
     ),
     TapException(
-        "[tire] d'érable", "lx-tire-noun", "tire d'érable",
-        "With no determiner, « tire » is read as a form of « tirer ». « Tire d'érable » is maple taffy, the noun.",
-    ),
-    TapException(
         "[fondu] au noir", "lx-fondu-noun", "fondu au noir",
         "With no determiner, « fondu » is read as the participle of « fondre ». A « fondu au noir » is a fade to black, the noun.",
     ),

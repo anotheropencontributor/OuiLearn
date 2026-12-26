@@ -867,9 +867,10 @@ class ConjugationDrillTest {
             .filter { it.type == EntryType.Word && it.pos.orEmpty().startsWith("verbe") }
             .mapNotNull { ConjugationVerb.of(it.id, it.en, it.term, it.level) }
         assertTrue(verbs.size > 1_000)
-        val random = Random(4)
         var without = 0
         for (verb in verbs.distinctBy { it.infinitive }) {
+            // Each verb draws its own questions, so a new verb doesn't change those of the others.
+            val random = Random(verb.infinitive.hashCode())
             val table = FrenchConjugator.conjugate(verb.infinitive) ?: continue
             val real = table.tenses.values.flatten().mapTo(HashSet()) { it.form }
             for (drill in listOf(setOf(VerbTense.Present), VerbTense.entries.toSet()).map { ConjugationDrill(listOf(verb), it, ConjugationMode.Conjugate) }) {

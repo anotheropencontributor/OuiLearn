@@ -13,6 +13,9 @@
 # After changing a row, apply it and run tools/lock_deck.py --update, which records the change in tools/deck_lock/ (MAINTAINING.md).
 # entry_id	feminine	# term
 flic		# flic
+flippant	flippante	# flippant
+fr-auto-entrepreneur	auto-entrepreneuse	# auto-entrepreneur
+fr-dieteticien	diététicienne	# diététicien
 fr-keuf		# keuf
 lx-abruti-noun	abrutie	# abruti
 lx-academicien-noun	académicienne	# académicien
@@ -946,12 +949,26 @@ lx-voyageur-noun	voyageuse	# voyageur
 lx-voyant-noun	voyante	# voyant
 lx-voyeur-noun	voyeuse	# voyeur
 lx-voyou-noun	voyoute	# voyou
+malaisant	malaisante	# malaisant
 pecheur-sinner	pécheresse	# pécheur
+qc-achalande	achalandée	# achalandé
+qc-achalant	achalante	# achalant
 qc-agent-de-bord	agente de bord	# agent de bord
+qc-capotant	capotante	# capotant
+qc-carreaute	carreautée	# carreauté
+qc-conjoint-de-fait	conjointe de fait	# conjoint de fait
+qc-dietetiste		# diététiste
 qc-dispendieux	dispendieuse	# dispendieux
+qc-epeurant	épeurante	# épeurant
 qc-gossant	gossante	# gossant
+qc-malcommode		# malcommode
 qc-physiotherapeute		# physiothérapeute
+qc-prepose-aux-beneficiaires	préposée aux bénéficiaires	# préposé aux bénéficiaires
+qc-quetaine		# quétaine
+qc-smatte		# smatte
+qc-travailleur-autonome	travailleuse autonome	# travailleur autonome
 qc-urgentologue		# urgentologue
+qc-vidangeur	vidangeuse	# vidangeur
 tp-abonne	abonnée	# abonné
 tp-chelou	cheloue	# chelou
 tp-cordonnier	cordonnière	# cordonnier
@@ -988,4 +1005,5 @@ tp-soulage	soulagée	# soulagé
 tp-style	stylée	# stylé
 tp-supporter	supportrice	# supporter
 tp-vegan	végane	# végan
+travailleur-independant	travailleuse indépendante	# travailleur indépendant
 un-one	une	# un

@@ -36,7 +36,7 @@ A pale button beside **Study** starts today's new cards alone (`StudyMode.NewOnl
 
 On a wide window an unfinished lesson or text stands under **Continue** instead. Nothing is named twice, and nothing already done counts as unfinished. A text that the routine has waiting for a later day isn't suggested before it.
 
-An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks, as with texts (`ReadingPositions`). When there is one of each, the one left on the later day comes first. A lesson opened through a link, to read its rule again, doesn't count (`LessonRoute.lookedAt`) until one of its questions is answered. Once every short text is read they come round again, apart from those finished that day. A wide window and an upright tablet show a text's first lines, as many as fit.
+An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks, as with texts (`ReadingPositions`). When there is one of each, the one left on the later day comes first. A lesson opened through a link, to read its rule again, doesn't count (`LessonRoute.lookedAt`) until its questions start. Once every short text is read they come round again, apart from those finished that day. A wide window and an upright tablet show a text's first lines, as many as fit.
 
 **Something else** offers a lesson, a text, and a drill, with what is unfinished first. The pick is kept in `LastActivityStore` with its study day, on the device only.
 
@@ -396,7 +396,7 @@ The tab's first page (`BrowseScreen`) has the way into the search, four counts o
 - In a low window, or with very large text, the parts and filters scroll away with the words, which would otherwise have no room.
 - On a wide window a word opens beside the list in a `WordPane`. The words, grammar words, and grammar points opened from it take its place there, with the same rules as a row of linked pages, and every other link opens over the list. The search and My notes use the same pane.
 - Some words are filed as one kind but also known as a linking word or a construction: the grammar words *et*, *parce que*, and *ne… que*, or the frequency adverbs *cependant* and *ensuite*. They are listed under that kind too, from the curated lists in `core/deck/AlsoListedAs.kt`. Their own type, which study settings use, doesn't change. `BundledDeckTest` checks that every word on those lists is in the content.
-- Tapping a grammar word opens `GrammarWordScreen` (`GrammarWordRoute`). It shows the meaning and note from `grammar.json`, the lessons that teach it (`Lesson.teaches`), the other lessons and texts that use it, a report button, and **Add to my cards**, which saves it as the learner's own card. A grammar word is left out of the list when a hand-written card teaches the same word (`RowsIndex.deckTerms`), as *puisque* and *ne… guère* do.
+- Tapping a grammar word opens `GrammarWordScreen` (`GrammarWordRoute`). It shows the meaning and note from `grammar.json`, the lessons that teach it (`Lesson.teaches`), sentences it is met in with the lessons and texts they come from, a report button, and **Add to my cards**, which saves it as the learner's own card. A grammar word is left out of the list when a hand-written card teaches the same word (`RowsIndex.deckTerms`), as *puisque* and *ne… guère* do.
 
 #### The order of results
 
@@ -421,7 +421,7 @@ Equal matches go by level and frequency. A grammar word counts as A1, after the 
 
 #### Strict accents
 
-Search ignores accents unless **Strict accents in search** is on (`Settings.strictAccentsSearch`, key `strict_accents_search`, off by default). It is a switch at the top of the filter sheet and in Settings, General, and a chip under the search field while it is on. As a setting, it stays on through Clear all.
+Search ignores accents unless **Strict accents in search** is on (`Settings.strictAccentsSearch`, key `strict_accents_search`, off by default). It is a switch at the end of the filter sheet, under **Search**, and in Settings, General, and a chip under the search field while it is on. As a setting, it stays on through Clear all.
 
 The search texts stored with the entries have no accents. So `SearchTexts.accented` reads every entry once, splitting the work across the cores, and keeps the texts with accents until the cards change or the setting goes off. For the learner's own cards, the only ones edited in the app, it also keeps the stored text from that read, so a card edited since is searched by its term and meaning until the texts are read again. Meanwhile the list with nothing typed still shows, and a search waits with the loading bar.
 

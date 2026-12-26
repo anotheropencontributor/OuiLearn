@@ -2629,7 +2629,7 @@ lx-cabane-noun	cabane	nom	B1	f					cabin, hut, shack | shed | (informal, France)
 lx-cabanon-noun	cabanon	nom	C1	m					shed | (holiday) cottage (in Provence)			
 lx-cabaret-noun	cabaret	nom	C1	m					cabaret, nightclub | (Québec) tray | (dated) tavern			
 lx-cabernet-noun	cabernet	nom	C2	m					Cabernet (grape variety)			
-lx-cabillaud-noun	cabillaud	nom	C2	m			fr		cod	morue		
+lx-cabillaud-noun	cabillaud	nom	C2	m			fr		cod	morue (region: qc)		
 lx-cabine-noun	cabine	nom	B1	f					cabin (of a plane or ship) | booth, cubicle (cabine d'essayage: fitting room)			
 lx-cabinet-noun	cabinet	nom	B1	m					office, practice (of a doctor, a lawyer) | cabinet (of ministers) | (les cabinets) toilet			
 lx-cablage-noun	câblage	nom	C2	m					wiring, cabling			
@@ -3039,7 +3039,7 @@ lx-catastrophe-noun	catastrophe	nom	B1	f					disaster, catastrophe	désastre | c
 lx-catastrophique-adj	catastrophique	adjectif	C1						catastrophic	désastreux		
 lx-catatonie-noun	catatonie	nom	C2	f					catatonia			
 lx-catatonique-adj	catatonique	adjectif	C2						catatonic			
-lx-catch-noun	catch	nom	C1	m			fr		wrestling, professional wrestling	lutte		
+lx-catch-noun	catch	nom	C1	m			fr		wrestling, professional wrestling	lutte (region: qc)		
 lx-catcher-verb	catcher	verbe	C2						(France) to wrestle | (Québec, informal) to catch | (Québec, informal) to get, to understand			
 lx-catcheur-noun	catcheur	nom	C1	mf	catcheuse		fr		professional wrestler			
 lx-catechisme-noun	catéchisme	nom	C1	m					catechism	caté (register: familier)		
@@ -3566,7 +3566,7 @@ lx-cithare-noun	cithare	nom	C2	f					zither (musical instrument)
 lx-citoyen-noun	citoyen	nom	B1	mf	citoyenne				citizen			
 lx-citoyennete-noun	citoyenneté	nom	B2	f					citizenship	nationalité	apatridie	
 lx-citron-noun	citron	nom	A1	m					lemon			
-lx-citronnade-noun	citronnade	nom	C2	f			fr		still lemonade, lemon squash	limonade		
+lx-citronnade-noun	citronnade	nom	C2	f			fr		still lemonade, lemon squash	limonade (region: qc)		
 lx-citronnier-noun	citronnier	nom	C2	m					lemon tree			
 lx-citrouille-noun	citrouille	nom	A2	f					pumpkin	potiron		
 lx-civet-noun	civet	nom	C2	m					game stew (in wine), civet (civet de lièvre: jugged hare)			
@@ -4704,7 +4704,7 @@ lx-creatinine-noun	créatinine	nom	C2	f					creatinine
 lx-creation-noun	création	nom	B1	f					creation		destruction	
 lx-creativite-noun	créativité	nom	B1	f					creativity			
 lx-creature-noun	créature	nom	B1	f					creature			
-lx-creche-noun	crèche	nom	B1	f					(France) day nursery, crèche | Nativity scene, crib	garderie | centre de la petite enfance (region: qc)		
+lx-creche-noun	crèche	nom	B1	f					(France) day nursery, crèche | Nativity scene, crib	garderie (region: qc) | centre de la petite enfance (region: qc)		
 lx-crecher-verb	crécher	verbe	C1			familier	fr		(informal) to live, to stay, to crash			
 lx-credibilite-noun	crédibilité	nom	C1	f					credibility			
 lx-credible-adj	crédible	adjectif	B2						credible	plausible		
@@ -8611,7 +8611,7 @@ lx-garde-noun	garde	nom	B1	mf					guard | (la) custody, care
 lx-garde-robe-noun	garde-robe	nom	B1	f					wardrobe (clothes) | wardrobe (cupboard) | (Québec) built-in wardrobe, closet			In Québec, a closet is usually masculine: « un garde-robe ».
 lx-gardenia-noun	gardénia	nom	C2	m					gardenia			
 lx-garder-verb	garder	verbe	A2						to keep, to retain | to guard, to look after (a child, a pet) | (se garder de) to be careful not to	conserver	jeter	
-lx-garderie-noun	garderie	nom	B1	f					day care, day-care centre, nursery	centre de la petite enfance (region: qc) | crèche (region: fr)		
+lx-garderie-noun	garderie	nom	B1	f					(Québec) day care, day-care centre, nursery | (France) care before and after school	centre de la petite enfance (region: qc) | crèche (region: fr)		
 lx-gardien-noun	gardien	nom	A2	mf	gardienne				guard, warden, caretaker | (gardien de but) goalkeeper | guardian | (Québec) babysitter, childminder			
 lx-gardiennage-noun	gardiennage	nom	C2	m					guarding, security | caretaking | (Québec) babysitting, childminding	surveillance		
 lx-gardon-noun	gardon	nom	C1	m					roach (freshwater fish)			
@@ -9594,7 +9594,7 @@ lx-hypophyse-noun	hypophyse	nom	C2	f					pituitary gland, hypophysis
 lx-hypotension-noun	hypotension	nom	C2	f					hypotension		hypertension	
 lx-hypothalamus-noun	hypothalamus	nom	C2	m					hypothalamus			
 lx-hypothecaire-adj	hypothécaire	adjectif	C2						mortgage			
-lx-hypotheque-noun	hypothèque	nom	C1	f					mortgage	prêt immobilier		
+lx-hypotheque-noun	hypothèque	nom	C1	f					mortgage	prêt immobilier (region: fr)		In France, « une hypothèque » is the security for a loan, not the loan itself. In Québec, people say it for both, though the exact term for the loan is « un prêt hypothécaire ».
 lx-hypothequer-verb	hypothéquer	verbe	C1						to mortgage | to jeopardise, to compromise (the future)			
 lx-hypothermie-noun	hypothermie	nom	C1	f					hypothermia			
 lx-hypothese-noun	hypothèse	nom	B2	f					hypothesis, assumption, theory	conjecture | supposition		
@@ -10832,7 +10832,7 @@ lx-kilowatt-noun	kilowatt	nom	C2	m					kilowatt
 lx-kilt-noun	kilt	nom	C2	m					kilt			
 lx-kimchi-noun	kimchi	nom	C2	m					kimchi			
 lx-kimono-noun	kimono	nom	C1	m					kimono			
-lx-kine-noun	kiné	nom	B1	mf		familier			physio (physiotherapist)	kinésithérapeute (region: fr) | physiothérapeute (region: qc)		
+lx-kine-noun	kiné	nom	B1	mf		familier	fr		physio (physiotherapist)	kinésithérapeute (region: fr) | physiothérapeute (region: qc)		
 lx-kiosque-noun	kiosque	nom	B1	m					kiosk | newsstand | (Québec) stand, booth (at a fair)			
 lx-kippa-noun	kippa	nom	C2	f					kippah, skullcap			
 lx-kir-noun	kir	nom	C2	m					kir (beverage)			
@@ -11362,7 +11362,7 @@ lx-lut-noun	lut	nom	C2	m					lute (sealing paste)
 lx-luth-noun	luth	nom	C2	m					lute			
 lx-lutherien-adj	luthérien	adjectif	C2		luthérienne				Lutheran			
 lx-lutin-noun	lutin	nom	C1	m					imp, elf, pixie	esprit follet | farfadet		
-lx-lutte-noun	lutte	nom	B1	f					struggle, fight, battle | wrestling	combat | catch (region: fr)		
+lx-lutte-noun	lutte	nom	B1	f					struggle, fight, battle | wrestling (in Québec, professional wrestling too)	combat | catch (region: fr)		
 lx-lutter-verb	lutter	verbe	B1						to struggle, to fight | to wrestle			
 lx-lutteur-noun	lutteur	nom	C1	mf	lutteuse				wrestler | fighter	combattant		
 lx-lutz-noun	lutz	nom	C1	m					lutz (jump)			
@@ -12403,7 +12403,7 @@ lx-mortellement-adv	mortellement	adverbe	C1						fatally, mortally | deadly (mor
 lx-mortier-noun	mortier	nom	C1	m					mortar			
 lx-mortifier-verb	mortifier	verbe	C2						to mortify, to humiliate	humilier		
 lx-mortuaire-adj	mortuaire	adjectif	C1						funeral, mortuary (chambre mortuaire: mortuary)	funéraire		
-lx-morue-noun	morue	nom	C1	f					cod	cabillaud (region: fr)		
+lx-morue-noun	morue	nom	C1	f					cod (in France, mostly salted or dried)	cabillaud (region: fr)		
 lx-morve-noun	morve	nom	C1	f					snot, nasal mucus | glanders			
 lx-morveux-adj	morveux	adjectif	C1		morveuse				snotty, runny-nosed | (un morveux, informal) brat, snotty kid			
 lx-mosaique-noun	mosaïque	nom	C2	f					mosaic (artwork)			
@@ -16470,7 +16470,7 @@ lx-rocheux-adj	rocheux	adjectif	C1		rocheuse				rocky
 lx-rock-noun	rock	nom	A2	m					rock (style of music)			
 lx-rocket-noun	rocket	nom	C1	f					rocket (weapon, usually written roquette)			
 lx-rockeur-noun	rockeur	nom	C2	mf	rockeuse				rocker, rock musician			
-lx-rocking-chair-noun	rocking-chair	nom	C2	m			fr		rocking chair	chaise berçante (region: qc)		
+lx-rocking-chair-noun	rocking-chair	nom	C2	m			fr		rocking chair	chaise berçante (region: qc) | fauteuil à bascule		
 lx-rodeo-noun	rodéo	nom	C1	m					rodeo			
 lx-roder-verb	rôder	verbe	B2						to prowl, to lurk, to loiter			
 lx-rodeur-noun	rôdeur	nom	C1	mf	rôdeuse				prowler			
@@ -19364,7 +19364,7 @@ lx-victuaille-noun	victuaille	nom	C2	f					(victuailles) provisions, victuals
 lx-vidange-noun	vidange	nom	C1	f					emptying, draining | oil change | (Québec, informal, vidanges) rubbish (UK), garbage, trash (US)		remplissage	
 lx-vidanger-verb	vidanger	verbe	C2						to drain, to empty | to change the oil of	vider	remplir	
 lx-vide-adj	vide	adjectif	A2						empty | devoid | blank (page, tape)		plein	
-lx-vide-grenier-noun	vide-grenier	nom	C2	m			fr		car boot sale (UK), garage sale (US)	vente de garage (region: qc)		
+lx-vide-grenier-noun	vide-grenier	nom	C2	m			fr		car boot sale (UK), community garage sale (US)	vente de garage (region: qc)		
 lx-vide-noun	vide	nom	B1	m					emptiness | empty space, void | vacuum			
 lx-vide-ordures-noun	vide-ordures	nom	C2	m					rubbish chute (UK), garbage chute (US)			
 lx-video-noun	vidéo	nom	A2	f					video			

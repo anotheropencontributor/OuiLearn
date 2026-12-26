@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 58,
+ "version": 59,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -60275,7 +60275,7 @@
    "term": "lutte",
    "en": [
     "struggle, fight, battle",
-    "wrestling"
+    "wrestling (in Québec, professional wrestling too)"
    ],
    "pos": "nom",
    "rank": 2201,
@@ -170466,7 +170466,8 @@
    ],
    "synonyms": [
     {
-     "term": "lutte"
+     "term": "lutte",
+     "region": "qc"
     }
    ]
   },
@@ -171115,9 +171116,11 @@
    ],
    "synonyms": [
     {
-     "term": "prêt immobilier"
+     "term": "prêt immobilier",
+     "region": "fr"
     }
-   ]
+   ],
+   "notes": "In France, « une hypothèque » is the security for a loan, not the loan itself. In Québec, people say it for both, though the exact term for the loan is « un prêt hypothécaire »."
   },
   {
    "id": "lx-minorite-noun",
@@ -174046,7 +174049,8 @@
    ],
    "synonyms": [
     {
-     "term": "garderie"
+     "term": "garderie",
+     "region": "qc"
     },
     {
      "term": "centre de la petite enfance",
@@ -179557,7 +179561,8 @@
    "level": "B1",
    "term": "garderie",
    "en": [
-    "day care, day-care centre, nursery"
+    "(Québec) day care, day-care centre, nursery",
+    "(France) care before and after school"
    ],
    "pos": "nom",
    "rank": 6995,
@@ -179578,12 +179583,20 @@
    "examples": [
     {
      "fr": "Je vais chercher mon fils à la garderie.",
-     "en": "I'm going to pick up my son from nursery."
+     "en": "I'm going to pick up my son from nursery.",
+     "region": "qc"
+    },
+    {
+     "fr": "Après l'école, elle reste à la garderie jusqu'à dix-huit heures.",
+     "en": "After school, she stays in after-school care until six o'clock.",
+     "region": "fr"
     }
    ],
    "accept": [
     "childcare",
-    "crèche"
+    "crèche",
+    "after-school care",
+    "after-school club"
    ]
   },
   {
@@ -226150,7 +226163,7 @@
    "level": "C1",
    "term": "morue",
    "en": [
-    "cod"
+    "cod (in France, mostly salted or dried)"
    ],
    "pos": "nom",
    "rank": 8907,
@@ -252182,6 +252195,11 @@
     {
      "fr": "On lui a passé une camisole de force.",
      "en": "They put a straitjacket on him."
+    },
+    {
+     "fr": "Il porte une camisole sous sa chemise.",
+     "en": "He's wearing a vest under his shirt.",
+     "region": "qc"
     }
    ],
    "synonyms": [
@@ -327476,7 +327494,8 @@
    "accept": [
     "physical therapist",
     "physiotherapist"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-lagon-noun",
@@ -332007,7 +332026,8 @@
    ],
    "synonyms": [
     {
-     "term": "limonade"
+     "term": "limonade",
+     "region": "qc"
     }
    ]
   },
@@ -361388,7 +361408,7 @@
    "level": "C2",
    "term": "vide-grenier",
    "en": [
-    "car boot sale (UK), garage sale (US)"
+    "car boot sale (UK), community garage sale (US)"
    ],
    "pos": "nom",
    "rank": 14590,
@@ -361408,6 +361428,10 @@
      "term": "vente de garage",
      "region": "qc"
     }
+   ],
+   "accept": [
+    "flea market",
+    "garage sale"
    ]
   },
   {
@@ -421951,6 +421975,9 @@
     {
      "term": "chaise berçante",
      "region": "qc"
+    },
+    {
+     "term": "fauteuil à bascule"
     }
    ]
   },
@@ -482335,7 +482362,8 @@
    ],
    "synonyms": [
     {
-     "term": "morue"
+     "term": "morue",
+     "region": "qc"
     }
    ]
   },

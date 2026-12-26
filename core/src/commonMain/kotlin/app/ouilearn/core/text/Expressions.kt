@@ -653,6 +653,10 @@ internal class Expressions(private val words: WordIndex) {
             "on y va !" -> next == null && (before == null || before in BEFORE_LETS_GO)
             // « Ça suffit ! », « ça suffit comme ça », but « ça suffit pour deux ».
             "ça suffit !" -> next == null || next == "comme" || next == "maintenant"
+            // « Un cinq à sept entre collègues », but « ouvert de cinq à sept » and « cinq à sept personnes » count.
+            "cinq à sept" -> before != "de" && (before in DETERMINERS || before == "au" || next?.let { w -> words.candidates(w).firstOrNull()?.isNoun() } != true)
+            // « La petite souris est passée » for a tooth, but « une petite souris grise » is a small mouse.
+            "petite souris" -> before == "la" || (before == null && next == null)
             // « On peut voir la carte ? » asks for the menu, but « la carte postale » and « la carte de crédit » are cards of their own.
             "la carte / le menu" -> last.text != "carte" || next !in OTHER_CARDS
             // « Bonne journée ! », « je vous souhaite une bonne journée », « passez une bonne soirée ! », but « ce fut une bonne journée ».
@@ -1035,7 +1039,7 @@ internal class Expressions(private val words: WordIndex) {
             "casser les pieds à qqn", "d'ailleurs",
             "où est… ? / où sont… ?", "même si", "ainsi que", "plutôt que (de)", "trop bien", "vu que", "attention à",
             "tout le temps", "on y va !", "ça suffit !", "pleuvoir", "plaire",
-            "la carte / le menu",
+            "cinq à sept", "petite souris", "la carte / le menu",
         ) + GREETINGS
         private val OTHER_CARDS = setOf("bancaire", "bleue", "grise", "postale", "soleil", "vitale", "de", "d")
         /** Expressions that are something else after these words: « ce qui se passe d'étrange » is not « to do without ». */
@@ -1048,6 +1052,8 @@ internal class Expressions(private val words: WordIndex) {
             "empêcher (qqn) de + infinitif" to setOf("s"),
             // « Il se trouve que » is « it so happens that ».
             "trouver que + indicatif" to setOf("se"),
+            // « Prendre pour argent comptant » is to take at face value.
+            "argent comptant" to setOf("pour"),
             // « Et ainsi de suite » is « and so on ».
             "de suite" to setOf("ainsi"),
             // « Y a pas à discuter ».

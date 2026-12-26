@@ -1910,6 +1910,34 @@ class WordMarkerTest {
     }
 
     @Test
+    fun aRegionalExpressionLeavesTheSameWordsSaidPlainlyAlone() {
+        val marker = bundledMarker(topics = true)
+        fun opened(text: String, form: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(form, ignoreCase = true) }?.word?.id
+
+        assertEquals("qc-mets-en", opened("Tu as aimé ça ? Mets-en !", "mets-en"))
+        assertEquals("qc-mets-en", opened("mets-en", "mets-en"))
+        assertEquals("lx-mettre-verb", opened("Mets-en deux dans le sac.", "mets"))
+
+        for (text in listOf("cinq à sept", "On se retrouve au cinq à sept vendredi ?", "Lors du cinq à sept, on a ri.")) {
+            assertEquals("qc-cinq-a-sept", opened(text, "cinq à sept"), text)
+        }
+        for (text in listOf("C'est ouvert de cinq à sept.", "Il dort de cinq à sept heures par nuit.", "On sera cinq à sept personnes.")) {
+            assertEquals("sept", opened(text, "sept"), text)
+        }
+
+        assertEquals("fr-petite-souris", opened("La petite souris est passée.", "petite souris"))
+        assertEquals("lx-souris-noun", opened("Une petite souris grise dort.", "souris"))
+
+        assertEquals("qc-argent-comptant", opened("Payez en argent comptant.", "argent comptant"))
+        assertEquals("lx-argent-noun", opened("Il a pris ça pour argent comptant.", "argent"))
+
+        assertEquals("fr-carte-grise", opened("Où est la carte grise ?", "carte grise"))
+
+        assertEquals("nid-de-poule", opened("Il y a des nids-de-poule.", "nids-de-poule"))
+        assertEquals("qc-borne-fontaine", opened("Il y a des bornes-fontaines.", "bornes-fontaines"))
+    }
+
+    @Test
     fun everySeveralWordNounOpensFromItsPluralInItsNote() {
         val marker = bundledMarker(topics = true)
         val plural = Regex("Plural: des ([^.,]+)[.,]")

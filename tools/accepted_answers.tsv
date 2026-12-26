@@ -295,8 +295,6 @@ aimer-mieux	to like better
 aimer-mieux	would prefer to
 aimer-mieux	would sooner
 aimer-mieux	to like more
-aire-de-repos	motorway services
-aire-de-repos	service area
 aller-infinitif	going to
 aller-infinitif	to be gonna
 alors-que	although
@@ -918,7 +916,7 @@ bonne-soiree	have a great evening
 bonne-soiree	have a lovely evening
 bonnes-vacances	have a nice holiday
 bonnes-vacances	have a great holiday
-bouche-d-incendie	hydrant
+borne-d-incendie	hydrant
 bouton-de-fievre	fever blister
 bref	in brief
 bref	to make a long story short
@@ -3119,8 +3117,11 @@ fr-pacs	civil union
 fr-pacs	civil solidarity pact
 fr-pain-de-mie	sliced loaf
 fr-pain-de-mie	sandwich loaf
-fr-pain-de-mie	white bread
 fr-pain-perdu	eggy bread
+fr-papier-toilette	toilet roll
+fr-papier-toilette	loo roll
+fr-papier-toilette	toilet tissue
+fr-papier-toilette	bathroom tissue
 fr-petite-souris	little mouse
 fr-pierre-feuille-ciseaux	paper scissors stone
 fr-pierre-feuille-ciseaux	scissors paper stone
@@ -10734,10 +10735,6 @@ panneau-d-affichage	scoreboard
 panneau-d-affichage	hoarding
 papier-de-verre	glasspaper
 papier-de-verre	emery paper
-papier-toilette	toilet roll
-papier-toilette	loo roll
-papier-toilette	toilet tissue
-papier-toilette	bathroom tissue
 papillons-dans-l-estomac	to have butterflies
 papillons-dans-l-estomac	to have butterflies in one's tummy
 papillons-dans-l-estomac	to have butterflies in the stomach
@@ -11272,7 +11269,6 @@ qc-cossin	trinket
 qc-coton-ouate	hoodie
 qc-coudonc	listen
 qc-coudonc	well
-qc-coudonc	by the way
 qc-coudonc	well then
 qc-crayon-a-mine	lead pencil
 qc-creme-sure	soured cream
@@ -11342,7 +11338,6 @@ qc-feu-sauvage	fever blister
 qc-feves-au-lard	pork and beans
 qc-feves-au-lard	beans
 qc-fromage-en-grains	curds
-qc-fromage-en-grains	curd cheese
 qc-garde-partagee	alternating custody
 qc-garrocher	to fling
 qc-garrocher	to hurl

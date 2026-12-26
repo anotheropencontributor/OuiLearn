@@ -191,7 +191,7 @@ people	qc-garde-partagee	# garde partagée
 people	fr-garde-alternee	# garde alternée
 people	qc-fee-des-dents	# fée des dents
 people	fr-petite-souris	# petite souris
-people	sans-abrisme	# sans-abrisme
+people	fr-sans-abrisme	# sans-abrisme
 people	qc-itinerance	# itinérance
 people	qc-tomber-dans-l-oeil	# tomber dans l'œil (à qqn)
 daily	lx-dejeuner-verb	# déjeuner
@@ -421,7 +421,7 @@ town	lx-peripherie-noun	# périphérie
 town	qc-feu-de-circulation	# feu de circulation
 town	fr-feu-tricolore	# feu tricolore
 town	qc-borne-fontaine	# borne-fontaine
-town	bouche-d-incendie	# bouche d'incendie
+town	borne-d-incendie	# borne d'incendie
 town	qc-vidangeur	# vidangeur
 town	nid-de-poule	# nid-de-poule
 shopping	lx-boite-noun	# boîte
@@ -716,7 +716,7 @@ leisure	qc-tic-tac-toe	# tic-tac-toe
 leisure	qc-roche-papier-ciseaux	# roche-papier-ciseaux
 leisure	fr-pierre-feuille-ciseaux	# pierre-feuille-ciseaux
 leisure	qc-souque-a-la-corde	# souque à la corde
-leisure	tir-a-la-corde	# tir à la corde
+leisure	fr-tir-a-la-corde	# tir à la corde
 leisure	qc-tir-au-poignet	# tir au poignet
 leisure	qc-carre-de-sable	# carré de sable
 leisure	bac-a-sable	# bac à sable
@@ -1419,7 +1419,7 @@ housing	detecteur-de-fumee	# détecteur de fumée
 housing	qc-debarrer	# débarrer
 housing	patere	# patère
 housing	qc-papier-de-toilette	# papier de toilette
-housing	papier-toilette	# papier toilette
+housing	fr-papier-toilette	# papier toilette
 housing	qc-papier-sable	# papier sablé
 housing	papier-de-verre	# papier de verre
 housing	batisse	# bâtisse

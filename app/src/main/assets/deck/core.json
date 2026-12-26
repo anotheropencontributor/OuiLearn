@@ -45848,7 +45848,8 @@
     {
      "term": "papier toilette",
      "gender": "m",
-     "card": "papier-toilette"
+     "region": "fr",
+     "card": "fr-papier-toilette"
     }
    ],
    "synonyms": [
@@ -45864,6 +45865,7 @@
      "region": "qc"
     }
    ],
+   "notes": "Papier hygiénique is the more formal word.",
    "accept": [
     "toilet roll",
     "loo roll",
@@ -45872,12 +45874,13 @@
    ]
   },
   {
-   "id": "papier-toilette",
+   "id": "fr-papier-toilette",
    "type": "word",
    "level": "B1",
    "term": "papier toilette",
    "pos": "nom",
    "gender": "m",
+   "region": "fr",
    "en": [
     "toilet paper"
    ],
@@ -45898,10 +45901,11 @@
    "examples": [
     {
      "fr": "Il n'y a plus de papier toilette.",
-     "en": "There's no toilet paper left."
+     "en": "There's no toilet paper left.",
+     "region": "fr"
     }
    ],
-   "notes": "Informal in France: PQ.",
+   "notes": "Papier hygiénique is the more formal word.",
    "accept": [
     "toilet roll",
     "loo roll",
@@ -46127,8 +46131,7 @@
    "notes": "The soft loaf with hardly any crust. Plural: des pains de mie.",
    "accept": [
     "sliced loaf",
-    "sandwich loaf",
-    "white bread"
+    "sandwich loaf"
    ]
   },
   {
@@ -46389,7 +46392,7 @@
      "region": "qc"
     }
    ],
-   "notes": "In France, a jujube is only the fruit of the jujube tree.",
+   "notes": "In France, a jujube is the fruit of the jujube tree.",
    "accept": [
     "gummy",
     "jelly sweet",
@@ -46410,7 +46413,8 @@
    "synonyms": [
     {
      "term": "glace à l'eau",
-     "gender": "f"
+     "gender": "f",
+     "region": "fr"
     },
     {
      "term": "sucette glacée",
@@ -46508,8 +46512,7 @@
    ],
    "notes": "The cheese on a poutine. Fresh curds squeak when you bite them.",
    "accept": [
-    "curds",
-    "curd cheese"
+    "curds"
    ]
   },
   {
@@ -46629,7 +46632,7 @@
      "region": "qc"
     }
    ],
-   "notes": "The usual word in Québec kitchens, although dictionaries prefer levure chimique."
+   "notes": "The usual word in Québec, and an accepted one, though some dictionaries prefer levure chimique."
   },
   {
    "id": "levure-chimique",
@@ -46794,7 +46797,7 @@
      "region": "fr"
     }
    ],
-   "notes": "From avoir la dalle, to be starving.",
+   "notes": "Dalle is slang for hunger, as in avoir la dalle, to be starving.",
    "accept": [
     "bite to eat"
    ]
@@ -47072,7 +47075,7 @@
    "gender": "m",
    "region": "qc",
    "en": [
-    "plaster (UK), sticking plaster (UK), band-aid (US)"
+    "plaster (UK), sticking plaster (UK), Band-Aid (US)"
    ],
    "variants": [
     {
@@ -47132,6 +47135,7 @@
      "region": "qc"
     }
    ],
+   "notes": "Nutritionniste is a protected title in Québec too, for members of the same professional order.",
    "accept": [
     "dietician",
     "nutritionist"
@@ -47367,6 +47371,7 @@
      "region": "qc"
     }
    ],
+   "notes": "Agrafer is said in Québec too, and is the standard word.",
    "accept": [
     "to staple together"
    ]
@@ -47509,7 +47514,8 @@
    "synonyms": [
     {
      "term": "bal de promo",
-     "gender": "m"
+     "gender": "m",
+     "region": "fr"
     }
    ],
    "examples": [
@@ -47641,8 +47647,8 @@
    ],
    "examples": [
     {
-     "fr": "Le mercredi, les enfants vont au centre aéré.",
-     "en": "On Wednesdays, the children go to the holiday club.",
+     "fr": "Pendant les vacances, les enfants vont au centre aéré.",
+     "en": "In the holidays, the children go to a holiday club.",
      "region": "fr"
     }
    ],
@@ -47992,7 +47998,7 @@
      "region": "qc"
     }
    ],
-   "notes": "The federal scheme. In everyday French, people also say être sur le chômage.",
+   "notes": "The federal scheme. In everyday Québec speech, people also say être sur le chômage, for être au chômage.",
    "accept": [
     "unemployment insurance",
     "unemployment benefits"
@@ -48020,7 +48026,7 @@
    "examples": [
     {
      "fr": "Les salariés ont droit à l'assurance chômage.",
-     "en": "Employees are entitled to unemployment benefit.",
+     "en": "Employees are covered by unemployment insurance.",
      "region": "fr"
     }
    ],
@@ -48031,7 +48037,7 @@
   {
    "id": "fr-rsa",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "RSA",
    "pos": "nom",
    "gender": "m",
@@ -48049,8 +48055,8 @@
    ],
    "examples": [
     {
-     "fr": "Il touche le RSA depuis qu'il a perdu son emploi.",
-     "en": "He has been getting income support since he lost his job.",
+     "fr": "Il touche le RSA depuis qu'il n'a plus droit au chômage.",
+     "en": "He has been getting income support since his unemployment benefit ran out.",
      "region": "fr"
     }
    ],
@@ -48082,8 +48088,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle reçoit de l'aide sociale depuis qu'elle a perdu son logement.",
-     "en": "She has been on social assistance since she lost her flat.",
+     "fr": "Elle reçoit de l'aide sociale depuis qu'elle a dû arrêter de travailler.",
+     "en": "She has been on social assistance since she had to stop working.",
      "region": "qc"
     }
    ],
@@ -48226,7 +48232,7 @@
      "region": "fr"
     }
    ],
-   "notes": "Often just le code. Plural: des codes secrets.",
+   "notes": "Often just le code. A secret code is un code secret in both regions. Plural: des codes secrets.",
    "accept": [
     "PIN number",
     "PIN code"
@@ -48291,7 +48297,7 @@
      "region": "fr"
     }
    ],
-   "notes": "In both regions, composter is also to compost.",
+   "notes": "Many train tickets no longer need it. In both regions, composter is also to compost.",
    "accept": [
     "to punch",
     "to compost"
@@ -48597,9 +48603,9 @@
    ],
    "variants": [
     {
-     "term": "bouche d'incendie",
+     "term": "borne d'incendie",
      "gender": "f",
-     "card": "bouche-d-incendie"
+     "card": "borne-d-incendie"
     }
    ],
    "examples": [
@@ -48615,10 +48621,10 @@
    ]
   },
   {
-   "id": "bouche-d-incendie",
+   "id": "borne-d-incendie",
    "type": "word",
    "level": "B2",
-   "term": "bouche d'incendie",
+   "term": "borne d'incendie",
    "pos": "nom",
    "gender": "f",
    "en": [
@@ -48634,17 +48640,18 @@
    ],
    "synonyms": [
     {
-     "term": "borne d'incendie",
-     "gender": "f"
+     "term": "bouche d'incendie",
+     "gender": "f",
+     "note": "Strictly, one set into the ground."
     }
    ],
    "examples": [
     {
-     "fr": "Les pompiers cherchent une bouche d'incendie.",
+     "fr": "Les pompiers cherchent une borne d'incendie.",
      "en": "The firefighters are looking for a fire hydrant."
     }
    ],
-   "notes": "Plural: des bouches d'incendie.",
+   "notes": "Plural: des bornes d'incendie.",
    "accept": [
     "hydrant"
    ]
@@ -48674,7 +48681,7 @@
      "region": "qc"
     }
    ],
-   "notes": "Plural: des haltes routières.",
+   "notes": "A general word in Québec, for une aire de service as well as une aire de repos. Plural: des haltes routières.",
    "accept": [
     "service area",
     "service station",
@@ -48705,11 +48712,7 @@
      "en": "There's a rest area in ten kilometres."
     }
    ],
-   "notes": "With petrol and food, it is une aire de service. Plural: des aires de repos.",
-   "accept": [
-    "motorway services",
-    "service area"
-   ]
+   "notes": "With petrol and food, it is une aire de service. Plural: des aires de repos."
   },
   {
    "id": "qc-coffre-a-gants",
@@ -48985,6 +48988,7 @@
      "term": "drive",
      "gender": "m",
      "region": "fr",
+     "note": "In the sense of a drive-through.",
      "card": "fr-drive"
     }
    ],
@@ -49012,14 +49016,6 @@
    "en": [
     "click and collect (picked up by car)",
     "drive-through"
-   ],
-   "variants": [
-    {
-     "term": "service au volant",
-     "gender": "m",
-     "region": "qc",
-     "card": "qc-service-au-volant"
-    }
    ],
    "examples": [
     {
@@ -49371,7 +49367,7 @@
      "region": "qc"
     }
    ],
-   "notes": "Plural: des bas-culottes."
+   "notes": "Some dictionaries prefer collant. Plural: des bas-culottes."
   },
   {
    "id": "chemise-de-nuit",
@@ -49427,6 +49423,7 @@
      "region": "qc"
     }
    ],
+   "notes": "À carreaux is the standard wording.",
    "feminine": [
     "carreautée"
    ],
@@ -49726,7 +49723,7 @@
      "region": "fr"
     }
    ],
-   "notes": "The recommended term is lettre d'information.",
+   "notes": "The official terms in France are infolettre and lettre d'information, but most people say newsletter.",
    "accept": [
     "email newsletter",
     "e-newsletter"
@@ -49757,6 +49754,7 @@
      "region": "qc"
     }
    ],
+   "notes": "The cloud itself is le nuage.",
    "accept": [
     "cloud"
    ]
@@ -49779,8 +49777,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce courriel est une tentative d'hameçonnage.",
-     "en": "This email is a phishing attempt."
+     "fr": "Ce message est une tentative d'hameçonnage.",
+     "en": "This message is a phishing attempt."
     }
    ],
    "notes": "From hameçon, a fish hook. Common in Québec, and the official word in France, where people mostly say phishing.",
@@ -49877,8 +49875,8 @@
    ],
    "examples": [
     {
-     "fr": "On regarde le journal télévisé pendant le dîner.",
-     "en": "We watch the news during dinner."
+     "fr": "On regarde le journal télévisé en mangeant.",
+     "en": "We watch the news while we eat."
     }
    ],
    "notes": "In France, often shortened to le JT. Plural: des journaux télévisés.",
@@ -50029,7 +50027,8 @@
     {
      "term": "tir à la corde",
      "gender": "m",
-     "card": "tir-a-la-corde"
+     "region": "fr",
+     "card": "fr-tir-a-la-corde"
     }
    ],
    "examples": [
@@ -50042,12 +50041,13 @@
    "notes": "From souquer, to pull hard on a rope."
   },
   {
-   "id": "tir-a-la-corde",
+   "id": "fr-tir-a-la-corde",
    "type": "word",
    "level": "C1",
    "term": "tir à la corde",
    "pos": "nom",
    "gender": "m",
+   "region": "fr",
    "en": [
     "tug of war"
    ],
@@ -50062,7 +50062,8 @@
    "examples": [
     {
      "fr": "Les deux classes se sont affrontées au tir à la corde.",
-     "en": "The two classes faced each other in a tug of war."
+     "en": "The two classes faced each other in a tug of war.",
+     "region": "fr"
     }
    ]
   },
@@ -50081,6 +50082,7 @@
     {
      "term": "bras de fer",
      "gender": "m",
+     "note": "In the sense of arm wrestling.",
      "card": "tp-bras-de-fer"
     }
    ],
@@ -50159,7 +50161,7 @@
    "en": [
     "after-work drinks, happy hour"
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "apéro",
      "gender": "m",
@@ -50174,7 +50176,7 @@
      "region": "qc"
     }
    ],
-   "notes": "From five to seven in the evening. In France, un cinq à sept is more often a lovers' meeting. The plural doesn't change: des cinq à sept.",
+   "notes": "From five to seven in the evening, whereas un apéro comes before a meal. In France, un cinq à sept is more often a lovers' meeting. The plural doesn't change: des cinq à sept.",
    "accept": [
     "after-work party",
     "drinks after work",
@@ -50203,7 +50205,7 @@
    "examples": [
     {
      "fr": "Ils sont conjoints de fait depuis dix ans.",
-     "en": "They have been living together for ten years.",
+     "en": "They have been common-law partners for ten years.",
      "region": "qc"
     }
    ],
@@ -50362,12 +50364,13 @@
    ]
   },
   {
-   "id": "sans-abrisme",
+   "id": "fr-sans-abrisme",
    "type": "word",
    "level": "C1",
    "term": "sans-abrisme",
    "pos": "nom",
    "gender": "m",
+   "region": "fr",
    "en": [
     "homelessness"
    ],
@@ -50382,7 +50385,8 @@
    "examples": [
     {
      "fr": "La ville veut lutter contre le sans-abrisme.",
-     "en": "The city wants to tackle homelessness."
+     "en": "The city wants to tackle homelessness.",
+     "region": "fr"
     }
    ]
   },
@@ -50401,7 +50405,8 @@
     {
      "term": "sans-abrisme",
      "gender": "m",
-     "card": "sans-abrisme"
+     "region": "fr",
+     "card": "fr-sans-abrisme"
     }
    ],
    "examples": [
@@ -50492,7 +50497,7 @@
      "region": "qc"
     }
    ],
-   "notes": "From an old way of saying cheval. The word goes back to the working-class districts of Montréal, and can be used proudly or as a criticism.",
+   "notes": "From a popular pronunciation of cheval, horse. The word goes back to the working-class districts of Montréal, and can be used proudly or as a criticism.",
    "accept": [
     "popular Québec French",
     "Québec slang",
@@ -51036,7 +51041,6 @@
    "accept": [
     "listen",
     "well",
-    "by the way",
     "well then"
    ]
   },
@@ -51125,7 +51129,7 @@
      "region": "qc"
     }
    ],
-   "notes": "A strong yes. It has nothing to do with putting anything anywhere.",
+   "notes": "A strong yes. Word for word: put some.",
    "uses": [
     "agree"
    ],
@@ -51284,7 +51288,7 @@
      "region": "qc"
     }
    ],
-   "notes": "From capoter, which can be to be thrilled as well as to panic.",
+   "notes": "From capoter, which can mean being thrilled as well as panicking.",
    "feminine": [
     "capotante"
    ],

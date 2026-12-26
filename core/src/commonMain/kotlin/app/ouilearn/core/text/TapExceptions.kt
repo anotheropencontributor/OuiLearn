@@ -49,6 +49,18 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "« rangée » is also a noun, a row. After « bien » it is the adjective: tidy, settled.",
     ),
     TapException(
+        "deux [rôties]", "qc-rotie", "Je mange deux rôties avec de la confiture.",
+        "With no determiner, « rôties » is read as the participle of « rôtir ». « Deux rôties » is two slices of toast in Québec, the noun.",
+    ),
+    TapException(
+        "une [distributrice]", "qc-distributrice", "Il y a une distributrice de boissons au fond du couloir.",
+        "« Distributrice » is read as the feminine of « distributeur ». « Une distributrice » is a vending machine in Québec.",
+    ),
+    TapException(
+        "autre [douillette]", "qc-douillette", "Prends une autre douillette, il fait froid cette nuit.",
+        "After « autre », « douillette » is read as the adjective « douillet » (cosy, soft). « Une autre douillette » is a duvet in Québec, the noun.",
+    ),
+    TapException(
         "[fondu] au noir", "lx-fondu-noun", "fondu au noir",
         "With no determiner, « fondu » is read as the participle of « fondre ». A « fondu au noir » is a fade to black, the noun.",
     ),

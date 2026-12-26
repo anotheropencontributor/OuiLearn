@@ -121,6 +121,7 @@ def drop_prefixed(forms, entries):
 # Plurals Lexique files as words of their own or under another word, or doesn't list, so they would not
 # open the card of their singular. « Porte-manteau » is the older spelling of « portemanteau », « plates-formes »
 # of « plateformes », « audio-visuelle » of « audiovisuelle »; « tierce » and « grande-duchesse » are feminines, « sévice » a singular.
+# « Flippant » is a card of its own besides the verb.
 PLURALS = {
     "adjudants-chefs": "lx-adjudant-chef-noun",
     "aigres-douces": "lx-aigre-doux-adj",
@@ -129,11 +130,14 @@ PLURALS = {
     "audio-visuelles": "lx-audiovisuel-adj",
     "balayeuses": "lx-balayeur-noun",
     "beaux-fils": "lx-beau-fils-noun",
+    "bornes-fontaines": "qc-borne-fontaine",
     "culs-de-sac": "lx-cul-de-sac-noun",
     "curricula": "lx-curriculum-noun",
+    "flippant": "flippant",
     "grande-duchesse": "lx-grand-duc-noun",
     "grandes-duchesses": "lx-grand-duc-noun",
     "hauts-de-forme": "lx-haut-de-forme-noun",
+    "nids-de-poule": "nid-de-poule",
     "petits-enfants": "lx-petit-enfant-noun",
     "petits-fils": "lx-petit-fils-noun",
     "pieds-de-biche": "lx-pied-de-biche-noun",

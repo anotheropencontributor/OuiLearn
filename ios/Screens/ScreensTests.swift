@@ -269,6 +269,49 @@ final class ScreensTests: XCTestCase {
         } else {
             XCTFail("the theme choices could not be reached")
         }
+
+        cardFromWordSheet()
+    }
+
+    /**
+     * A card of the learner's own, started from the sheet of a tapped word: the sheet has to be gone
+     * before the card's page can come up, and nothing else can open while one of them is stuck. The text
+     * is all one made-up word, so a tap anywhere in it finds one that has no card yet.
+     */
+    private func cardFromWordSheet() {
+        let learn = app.tabBars.buttons.element(boundBy: 1)
+        learn.tap()
+        sleep(1)
+        learn.tap()
+        sleep(2)
+        guard tap(labelStartingWith: "Reading"), tap(labelStartingWith: "Add a text"), tap(labelStartingWith: "The text") else {
+            XCTFail("no page to add a text")
+            return
+        }
+        app.typeText(Array(repeating: "blorptique", count: 40).joined(separator: " ") + ".")
+        sleep(1)
+        shoot("own-text")
+        press("Add to Reading")
+        let words = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS[c] %@", "blorptique blorptique blorptique blorptique blorptique blorptique blorptique blorptique blorptique"))
+        guard words.firstMatch.waitForExistence(timeout: 20),
+              let text = words.allElementsBoundByIndex.max(by: { $0.frame.height < $1.frame.height }) else {
+            XCTFail("the text of the learner's own doesn't show")
+            return
+        }
+        text.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
+        sleep(2)
+        shoot("word-sheet")
+        press("Make it my own card")
+        XCTAssertTrue(app.navigationBars["New card"].waitForExistence(timeout: 10), "the card's page takes the place of the word's sheet")
+        shoot("card-from-sheet")
+        app.navigationBars.buttons.firstMatch.tap()
+        sleep(2)
+        if button("Discard").exists { press("Discard") }
+        app.tabBars.buttons.element(boundBy: 0).tap()
+        sleep(2)
+        XCTAssertTrue(tap(labelStartingWith: "Study"), "Today still leads to a session")
+        XCTAssertTrue(app.navigationBars.buttons["More options"].waitForExistence(timeout: 10), "a session opens after the card")
     }
 
     /** The Today widget in each of its shapes, light and dark, on the page the app has for this test. */

@@ -182,6 +182,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - On Android, a text file can be shared to OuiLearn from another app. If a file is empty or can't be read, OuiLearn says so.
 - The **Look up** shortcut, and a word shared from another app, open the search also when Android had closed OuiLearn in the background. It used to open on the page it was on before.
 - The reminder leaves the notifications when you open OuiLearn.
+- On an iPhone or iPad, **Make it my own card** opens the card for a word you tapped in a text. It could stay closed, and then no session opened until you started OuiLearn again.
 - **Easier words** shows its word on a phone held sideways, with the four answers in one row. On some phones it closed the app. A study session keeps more of its height for the card there.
 - A text you are reading stays at its paragraph when you turn the phone or fold the device.
 - With **Keep the screen on while studying**, looking up a word from another app no longer keeps the screen on for longer than it should.

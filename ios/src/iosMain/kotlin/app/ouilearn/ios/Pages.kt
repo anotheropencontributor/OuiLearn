@@ -295,6 +295,8 @@ class Page internal constructor(
         override fun open(route: Any) {
             if (route.isLinkedPage && route == this@Page.route) return
             val host = pages.host ?: return
+            // SwiftUI can't show a task over a page that still shows a sheet, such as a word's.
+            if (isTaskRoute(route)) closePresented()
             if (route.isLinkedPage && linked == MOST_LINKED) {
                 host.replace(this@Page, Page(route, pages, linked, before))
             } else {
@@ -521,8 +523,11 @@ class Pages internal constructor(private val services: IosContainer) {
 
     val tabCount = tabRoutes.size
 
-    /** SF Symbols for the tabs, in order. */
-    val tabSymbols = listOf("sun.max", "book", "square.grid.2x2", "chart.line.uptrend.xyaxis", "gearshape")
+    /**
+     * SF Symbols for the tabs, in order. Browse has the magnifying glass here, not the grid of the other
+     * platforms: it is iOS's search tab, which iOS 26 shows apart from the others and without its name.
+     */
+    val tabSymbols = listOf("sun.max", "book", "magnifyingglass", "chart.line.uptrend.xyaxis", "gearshape")
 
     /** Index of the search tab, which iOS shows apart from the others. */
     val searchTab = tabRoutes.indexOf(BrowseRoute)

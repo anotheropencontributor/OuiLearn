@@ -31,8 +31,11 @@ import app.ouilearn.ui.platform.SpeechEnd
 import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class AndroidSpeaker(private val context: Context) : Speaker {
@@ -54,17 +57,27 @@ class AndroidSpeaker(private val context: Context) : Speaker {
     /** The normalized text currently being read aloud, or null when idle. */
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
 
+    private val _unread = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    override val unread: Flow<Unit> = _unread.asSharedFlow()
+
+    private val audio = context.getSystemService(AudioManager::class.java)
+
+    /** Lowers other apps' sound while a word is read. */
+    private val overOthers = soundRequest(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).build()
+    private val letOthersBack = Runnable { val _ = audio.abandonAudioFocusRequest(overOthers) }
+
     var available: Boolean = true
         private set
 
-    override fun speak(text: String, settings: Settings) {
-        val spoken = Speaker.speakable(text)
-        if (spoken.isBlank()) return
-        if (_speaking.value == spoken) {
+    override fun say(text: String, settings: Settings) {
+        if (text.isBlank()) return
+        if (_speaking.value == text) {
             stop()
             return
         }
-        begin(spoken, settings, null)
+        main.removeCallbacks(letOthersBack)
+        val _ = audio.requestAudioFocus(overOthers)
+        begin(text, settings, null)
     }
 
     override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd {
@@ -112,7 +125,11 @@ class AndroidSpeaker(private val context: Context) : Speaker {
                 engine.setLanguage(Locale.FRENCH) >= TextToSpeech.LANG_AVAILABLE
             currentLocale = locale
         }
-        if (end != null && !french) return finish(SpeechEnd.NoVoice)
+        if (!french) {
+            // Any other voice would read the French as its own language. One may be there by the next try.
+            currentLocale = null
+            return finish(SpeechEnd.NoVoice)
+        }
         engine.setSpeechRate(settings.speechRate)
         val parts = spokenParts(spoken, TextToSpeech.getMaxSpeechInputLength() - 1)
         // The last part tells how the whole of it ended.
@@ -140,7 +157,10 @@ class AndroidSpeaker(private val context: Context) : Speaker {
         ending = null
         activeUtteranceId = null
         _speaking.value = null
-        end?.complete(how)
+        // The next word often follows at once, and music would swell between the two.
+        main.removeCallbacks(letOthersBack)
+        main.postDelayed(letOthersBack, WORDS_APART_MS)
+        if (end != null) end.complete(how) else if (how == SpeechEnd.NoVoice) _unread.tryEmit(Unit)
     }
 
     override fun stop() {
@@ -230,6 +250,12 @@ internal fun spokenParts(text: String, most: Int): List<String> = buildList {
 
 private val SENTENCE_END = Regex("""[.!?…]([\s\u00A0\u202F]?»)?\s""")
 
+private const val WORDS_APART_MS = 1_000L
+
+private fun soundRequest(gain: Int) = AudioFocusRequest.Builder(gain).setAudioAttributes(
+    AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
+)
+
 /**
  * Holds other apps' audio back while a text is read aloud, until it is [release]d. A call, or
  * another app that starts to play, ends the reading ([onLost]), and so do headphones pulled out,
@@ -237,10 +263,7 @@ private val SENTENCE_END = Regex("""[.!?…]([\s\u00A0\u202F]?»)?\s""")
  */
 private class AudioHold(private val context: Context, private val onLost: () -> Unit) {
     private val audio = context.getSystemService(AudioManager::class.java)
-    private val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
-        .setAudioAttributes(
-            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
-        )
+    private val request = soundRequest(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
         .setOnAudioFocusChangeListener { change ->
             if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) onLost()
         }

@@ -264,17 +264,19 @@ class StatusNotifierTray private constructor(
         const val MENU_PATH = "/MenuBar"
         private const val PIXMAPS = "a(iiay)"
         private const val LAYOUT = "(ia{sv}av)"
+        private const val PANEL_WAIT_S = 10
 
         /**
          * Shows the icon, from [images] at the sizes the host may want; null where no tray host is
-         * running, or there is no session bus, and Java's own tray icon is used instead. [address]
-         * is for tests.
+         * running, or there is no session bus, and Java's own tray icon is used instead. While a desktop
+         * starts, the service that knows the icons can be there some seconds before the panel, so this
+         * waits for the panel a while: call it off the window's thread. [address] is for tests.
          */
         fun show(images: List<BufferedImage>, onActivate: () -> Unit, address: String? = null): StatusNotifierTray? {
             var connection: DBusConnection? = null
             return try {
                 connection = connect(address)
-                if (!hasHost(connection)) {
+                if (!watcherRuns(connection) || (0..PANEL_WAIT_S).none { second -> if (second > 0) Thread.sleep(1_000); panelShows(connection) }) {
                     connection.close()
                     return null
                 }
@@ -294,7 +296,7 @@ class StatusNotifierTray private constructor(
          * Flatpak, whatever extensions are on.
          */
         fun hostRuns(address: String? = null): Boolean = try {
-            connect(address).use(::hasHost)
+            connect(address).use { watcherRuns(it) && panelShows(it) }
         } catch (_: Exception) {
             false
         } catch (_: LinkageError) {
@@ -306,8 +308,16 @@ class StatusNotifierTray private constructor(
             return builder.withShared(false).build()
         }
 
-        private fun hasHost(connection: DBusConnection): Boolean =
+        private fun watcherRuns(connection: DBusConnection): Boolean =
             connection.getRemoteObject("org.freedesktop.DBus", "/org/freedesktop/DBus", DBus::class.java).NameHasOwner(WATCHER)
+
+        /** Whether the watcher has a panel that shows the icons. One that doesn't say counts as having one. */
+        private fun panelShows(connection: DBusConnection): Boolean {
+            val shows = runCatching {
+                connection.getRemoteObject(WATCHER, WATCHER_PATH, Properties::class.java).Get<Any>(WATCHER, "IsStatusNotifierHostRegistered")
+            }.getOrNull()
+            return (if (shows is Variant<*>) shows.value else shows) != false
+        }
 
         /** [image] as the host reads it: ARGB bytes, most significant first, with the transparency kept. */
         fun pixmap(image: BufferedImage): Pixmap {

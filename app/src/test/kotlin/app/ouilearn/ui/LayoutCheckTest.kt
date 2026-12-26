@@ -56,6 +56,7 @@ import app.ouilearn.ui.res.browse_find_by
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.conj_show_answer
 import app.ouilearn.ui.res.conj_tenses_title
+import app.ouilearn.ui.res.conj_type_instead
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.edit_gender_help
 import app.ouilearn.ui.res.edit_more
@@ -103,6 +104,8 @@ import app.ouilearn.ui.res.reading_show_english
 import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_edit
+import app.ouilearn.ui.res.routine_first_weeks
+import app.ouilearn.ui.res.routine_first_weeks_start
 import app.ouilearn.ui.res.routine_how_much
 import app.ouilearn.ui.res.routine_one_lesson
 import app.ouilearn.ui.res.routine_one_topic
@@ -158,6 +161,7 @@ import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -315,6 +319,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         }
         File(out, "report.txt").writeText(report)
         println(report)
+        // A step that stops leaves its pages undrawn, so an empty list of text problems would say nothing about them.
+        assertTrue("Steps that could not run:\n" + errors.joinToString("\n"), errors.isEmpty())
     }
 
     /** Setup: the French to learn, the level with its check, the first word, and the pace. */
@@ -401,6 +407,12 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             waitFor(Res.string.routine_ready_verbs)
             capture("routines")
             scrollCapture("routines", 1)
+            click(Res.string.routine_first_weeks)
+            waitFor(Res.string.routine_first_weeks_start)
+            capture("routine-weeks")
+            scrollCapture("routine-weeks", 1)
+            back()
+            waitFor(Res.string.routine_ready_verbs)
             click(Res.string.routine_ready_verbs)
             waitFor(Res.string.routine_use)
             capture("routine-preview")
@@ -461,7 +473,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         back()
     }
 
-    /** Conjugation: its first page, every choice behind Change, and the first question, which is typed by default. */
+    /** Conjugation: its first page, every choice behind Change, and the first question, chosen from three forms and then typed. */
     private fun conjugation() {
         click(Res.string.nav_phrasebook)
         click(Res.string.sayit_tab_practice)
@@ -476,6 +488,9 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         scrollCapture("conjugation-setup", 3)
         back()
         click(Res.string.trainer_start)
+        waitFor(Res.string.conj_type_instead)
+        capture("conjugation-choices")
+        click(Res.string.conj_type_instead)
         waitFor(Res.string.conj_show_answer)
         capture("conjugation-question")
     }
@@ -612,7 +627,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         scrollCapture("search", 3)
         compose.onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("relou")
         idle()
-        val result = hasText("relou") and hasClickAction() and !hasSetTextAction()
+        // Its card is headed « relou/reloue ».
+        val result = hasText("relou", substring = true) and hasClickAction() and !hasSetTextAction()
         compose.waitUntil(20_000) { compose.onAllNodes(result).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
         compose.onAllNodes(result).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()

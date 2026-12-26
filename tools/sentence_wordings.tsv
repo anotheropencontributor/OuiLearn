@@ -1,0 +1,112 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# Written for OuiLearn and licensed CC BY-SA 4.0, like the decks it goes into (docs/LICENSING.md).
+
+# The same thing said in other words, for sentence cards whose phrase no translate exercise of the
+# lesson asks for: build_sentences.py adds it to the card's other right answers. An exercise's own
+# accepted answers stay in the exercise, and other orders of the same words in the phrase's `accept`.
+# card id<TAB>other wording
+ls-a2-invite-avec-plaisir	Avec grand plaisir !
+ls-a2-invite-avec-plaisir	Volontiers !
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure est-ce que vous êtes arrivés ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure êtes-vous arrivés ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure vous êtes arrivés ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure est-ce que vous êtes arrivées ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure êtes-vous arrivées ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure vous êtes arrivées ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure est-ce que vous êtes arrivé ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure êtes-vous arrivé ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure vous êtes arrivé ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure est-ce que vous êtes arrivée ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure êtes-vous arrivée ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure vous êtes arrivée ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure est-ce que tu es arrivé ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure es-tu arrivé ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure tu es arrivé ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure est-ce que tu es arrivée ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure es-tu arrivée ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	À quelle heure tu es arrivée ?
+ls-b1-recommend-ca-parle-de-quoi	De quoi ça parle ?
+ls-b1-recommend-ca-parle-de-quoi	Ça raconte quoi ?
+ls-b1-recommend-ca-parle-de-quoi	De quoi parle-t-il ?
+ls-b1-recommend-ca-parle-de-quoi	De quoi parle-t-elle ?
+ls-b1-recommend-ca-parle-de-quoi	De quoi il s'agit ?
+ls-b1-recommend-ca-parle-de-quoi	Il s'agit de quoi ?
+ls-b1-recommend-ca-parle-de-quoi	De quoi est-ce que ça parle ?
+ls-b1-recommend-ca-parle-de-quoi	De quoi s'agit-il ?
+ls-b1-recommend-ca-parle-de-quoi	Ça traite de quoi ?
+ls-b1-recommend-ca-parle-de-quoi	Qu'est-ce que ça raconte ?
+ls-b1-recommend-ca-parle-de-quoi	De quoi ça traite ?
+ls-b1-recommend-ca-parle-de-quoi	De quoi est-ce qu'il s'agit ?
+ls-b1-recommend-ca-parle-de-quoi	Il parle de quoi ?
+ls-b1-recommend-ca-parle-de-quoi	Elle parle de quoi ?
+ls-b1-pronoun-order-je-vous-en-prie	De rien.
+ls-b1-pronoun-order-je-vous-en-prie	Il n'y a pas de quoi.
+ls-b1-pronoun-order-je-vous-en-prie	Pas de quoi.
+ls-b1-pronoun-order-je-vous-en-prie	Avec plaisir.
+ls-b1-pronoun-order-je-vous-en-prie	Ce n'est rien.
+ls-b1-numbers-les-prix-ont-augmente-de-cinq	Les prix ont augmenté de 5 %.
+ls-b1-numbers-les-prix-ont-augmente-de-cinq	Les prix ont augmenté de 5 pour cent.
+ls-b1-numbers-les-prix-ont-augmente-de-cinq	Les prix ont monté de cinq pour cent.
+ls-b1-numbers-les-prix-ont-augmente-de-cinq	Les prix ont monté de 5 %.
+ls-b1-numbers-les-prix-ont-augmente-de-cinq	Les prix ont monté de 5 pour cent.
+ls-b1-numbers-les-prix-ont-augmente-de-cinq	Les prix sont montés de cinq pour cent.
+ls-b1-numbers-les-prix-ont-augmente-de-cinq	Les prix sont montés de 5 %.
+ls-b1-numbers-les-prix-ont-augmente-de-cinq	Les prix sont montés de 5 pour cent.
+ls-c1-idioms-il-m-a-pose-un-lapin	Il m'a fait faux bond.
+ls-c1-subjunctive-quoi-que-tu-fasses-je-te	Quoi que vous fassiez, je vous soutiendrai.
+ls-c1-subjunctive-quoi-que-tu-fasses-je-te	Quoi que tu fasses, je te soutiens.
+ls-c1-subjunctive-quoi-que-tu-fasses-je-te	Quoi que vous fassiez, je vous soutiens.
+ls-c1-subjunctive-quoi-que-tu-fasses-je-te	Quoi que tu fasses, je vais te soutenir.
+ls-c1-subjunctive-quoi-que-tu-fasses-je-te	Quoi que vous fassiez, je vais vous soutenir.
+ls-c1-subjunctive-quoi-que-tu-fasses-je-te	Peu importe ce que tu fais, je te soutiendrai.
+ls-c1-subjunctive-quoi-que-tu-fasses-je-te	Peu importe ce que vous faites, je vous soutiendrai.
+ls-c1-presentation-je-vous-remercie-de-votre-attention	Merci de votre attention.
+ls-c1-presentation-je-vous-remercie-de-votre-attention	Merci pour votre attention.
+ls-c1-presentation-je-vous-remercie-de-votre-attention	Je vous remercie pour votre attention.
+ls-c1-irony-c-est-pas-faux	Ce n'est pas faux.
+ls-c1-irony-c-est-pas-faux	Pas faux.
+ls-c1-irony-c-est-pas-faux	T'as pas tort.
+ls-c1-irony-c-est-pas-faux	Tu n'as pas tort.
+ls-c1-irony-c-est-pas-faux	Vous n'avez pas tort.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a suscité une levée de boucliers.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a déclenché une levée de boucliers.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a entraîné une levée de boucliers.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a causé une levée de boucliers.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a provoqué une levée de boucliers.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a suscité une levée de boucliers.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a déclenché une levée de boucliers.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a entraîné une levée de boucliers.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a causé une levée de boucliers.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a provoqué un tollé.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a provoqué un tollé général.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a suscité un tollé.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a suscité un tollé général.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a déclenché un tollé.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a déclenché un tollé général.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a soulevé un tollé.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a soulevé un tollé général.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a causé un tollé.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le projet a causé un tollé général.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a provoqué un tollé.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a provoqué un tollé général.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a suscité un tollé.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a suscité un tollé général.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a déclenché un tollé.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a déclenché un tollé général.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a soulevé un tollé.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a soulevé un tollé général.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a causé un tollé.
+ls-c1-news-idioms-le-projet-a-provoque-une-levee	Le plan a causé un tollé général.
+ls-c2-figures-il-regnait-un-silence-assourdissant	Il y avait un silence assourdissant.
+ls-c2-figures-il-regnait-un-silence-assourdissant	Il y eut un silence assourdissant.
+ls-c2-figures-il-regnait-un-silence-assourdissant	Il y a eu un silence assourdissant.
+ls-c2-figures-il-regnait-un-silence-assourdissant	C'était un silence assourdissant.
+ls-c2-famous-lines-je-me-souviens	Je m'en souviens.
+ls-c2-famous-lines-je-me-souviens	Je me rappelle.
+ls-c2-literary-subjunctive-qui-l-eut-cru	Qui l'aurait cru ?
+ls-c2-literary-subjunctive-qui-l-eut-cru	Qui aurait cru ça ?
+ls-c2-literary-subjunctive-qui-l-eut-cru	Qui l'aurait pensé ?
+ls-a2-invite-tu-veux-venir-diner-samedi	Tu veux venir souper samedi ?
+ls-a2-invite-tu-veux-venir-diner-samedi	Vous voulez venir souper samedi ?

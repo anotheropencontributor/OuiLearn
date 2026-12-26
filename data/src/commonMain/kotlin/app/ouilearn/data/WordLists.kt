@@ -88,10 +88,13 @@ class WordLists internal constructor(
         }
     }
 
-    /** Takes [list] back. A card that was studied or changed since stays, and so does the note if it was written in. */
-    suspend fun undo(list: AddedList) {
+    /**
+     * Takes [list] back, and returns the ids of the cards that went. A card that was studied or changed
+     * since stays, and so does the note if it was written in.
+     */
+    suspend fun undo(list: AddedList): List<String> =
         saver.save {
-            db.writeTransaction {
+            val gone = db.writeTransaction {
                 val now = cards(list.after.map { it.entryId }.distinct())
                 val same = list.after.groupBy { it.entryId }.filter { (id, cards) -> now[id].orEmpty().toSet() == cards.toSet() }.keys
                 val rows = list.made.map { it.id }.chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }.associateBy { it.id }
@@ -103,10 +106,11 @@ class WordLists internal constructor(
                 }
                 db.cards().upsertAll(list.before.filter { it.entryId in same })
                 notes.putBack(list.note)
+                gone
             }
             kept.clear()
+            gone
         }
-    }
 
     private suspend fun cards(ids: Collection<String>): Map<String, List<CardEntity>> =
         ids.chunked(QUERY_CHUNK).flatMap { db.cards().forEntries(it) }.groupBy { it.entryId }

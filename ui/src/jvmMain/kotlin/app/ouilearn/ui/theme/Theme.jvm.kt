@@ -23,6 +23,14 @@ actual fun dynamicColorScheme(dark: Boolean): ColorScheme? = null
 @Composable
 actual fun systemAnimations(): Boolean = SystemAnimations.on
 
+/**
+ * Whether the desktop's own theme is dark, where the app reads it itself. Compose follows Windows and a
+ * Mac, but asks a Linux desktop only once, as the app starts.
+ */
+object SystemDarkTheme {
+    var on: Boolean? by mutableStateOf(null)
+}
+
 /** Whether the computer is set to show animations. The desktop app reads it, and they are on until it has. */
 object SystemAnimations {
     var on: Boolean by mutableStateOf(true)

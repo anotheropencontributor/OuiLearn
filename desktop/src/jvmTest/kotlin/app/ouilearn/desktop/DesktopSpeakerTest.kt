@@ -51,12 +51,12 @@ class DesktopSpeakerTest {
         val voice = script(
             """
             if [ "${'$'}1" = --cancel ]; then sleep 0.3; echo cancel >> "$log"; exit; fi
-            for text; do :; done
+            read -r text
             echo "${'$'}text" >> "$log"
             exec sleep 60
             """.trimIndent(),
         )
-        val speaker = DesktopSpeaker(SpeechEngine.SpeechDispatcher(voice.path))
+        val speaker = DesktopSpeaker({ SpeechEngine.SpeechDispatcher(voice.path) })
         try {
             speaker.speak("chat", Settings())
             waitFor { log.readLines() == listOf("chat") }
@@ -72,14 +72,14 @@ class DesktopSpeakerTest {
 
     @Test
     fun theSameWordTappedAgainStopsAndACommandThatFailsEndsTheReading() {
-        val speaker = DesktopSpeaker(SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 60").path))
+        val speaker = DesktopSpeaker({ SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 60").path) })
         speaker.speak("chat", Settings())
         // Even before the command has started.
         speaker.speak("chat", Settings())
         Thread.sleep(200)
         assertNull(speaker.speaking.value)
 
-        val failing = DesktopSpeaker(SpeechEngine.ESpeak(script("exit 3").path))
+        val failing = DesktopSpeaker({ SpeechEngine.ESpeak(script("exit 3").path) })
         assertEquals(SpeechEnd.NoVoice, runBlocking { failing.read(listOf("mot ".repeat(50_000)), Settings()) {} })
         assertNull(failing.speaking.value)
     }
@@ -87,14 +87,14 @@ class DesktopSpeakerTest {
     @Test
     fun aTextIsReadOnePartAfterTheOtherUntilAWordIsTapped() = runBlocking {
         val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
-        val speaker = DesktopSpeaker(SpeechEngine.ESpeak(script("cat >> \"$log\"; echo >> \"$log\"").path))
+        val speaker = DesktopSpeaker({ SpeechEngine.ESpeak(script("cat >> \"$log\"; echo >> \"$log\"").path) })
         val started = mutableListOf<Int>()
         assertEquals(SpeechEnd.Finished, speaker.read(listOf("un (deux)", "trois"), Settings()) { started += it })
         assertEquals(listOf(0, 1), started)
         // As written: a story keeps what stands in brackets.
         assertEquals(listOf("un (deux)", "trois"), log.readLines())
 
-        val slow = DesktopSpeaker(SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 60").path))
+        val slow = DesktopSpeaker({ SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 60").path) })
         val end = async(Dispatchers.Default) { slow.read(listOf("un", "deux"), Settings()) {} }
         waitFor { slow.speaking.value == "un" }
         slow.speak("chat", Settings())
@@ -109,13 +109,42 @@ class DesktopSpeakerTest {
 
     @Test
     fun aComputerWithoutAFrenchVoiceSaysSo() = runBlocking {
-        suspend fun end(engine: SpeechEngine?) = DesktopSpeaker(engine).read(listOf("un"), Settings()) {}
+        suspend fun end(engine: SpeechEngine?) = DesktopSpeaker({ engine }).read(listOf("un"), Settings()) {}
         assertEquals(SpeechEnd.NoVoice, end(null))
         assertEquals(SpeechEnd.NoVoice, end(SpeechEngine.Say(france = null, canada = null)))
         // What the Windows command says once it has looked.
         assertEquals(SpeechEnd.NoVoice, end(SpeechEngine.ESpeak(script("exit 3").path)))
         assertEquals(SpeechEnd.Failed, end(SpeechEngine.ESpeak(script("exit 1").path)))
         assertEquals(SpeechEnd.Failed, end(SpeechEngine.ESpeak("/nowhere/espeak-ng")))
+    }
+
+    /** Speech Dispatcher is there and its server isn't. */
+    @Test
+    fun eSpeakReadsWhereSpeechDispatcherCannot() = runBlocking {
+        val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
+        val espeak = SpeechEngine.ESpeak(script("cat >> \"$log\"; echo >> \"$log\"").path)
+        val dispatcher = script("echo tried >> \"$log\"; exit 1").path
+        val speaker = DesktopSpeaker({ SpeechEngine.SpeechDispatcher(dispatcher, espeak) })
+        assertEquals(SpeechEnd.Finished, speaker.read(listOf("un", "deux"), Settings()) {})
+        assertEquals(listOf("tried", "un", "deux"), log.readLines())
+        val alone = DesktopSpeaker({ SpeechEngine.SpeechDispatcher(dispatcher) })
+        assertEquals(SpeechEnd.Failed, alone.read(listOf("un"), Settings()) {})
+    }
+
+    /** The learner adds a voice as the page says, comes back, and tries again. */
+    @Test
+    fun aVoiceAddedWhileTheAppRunsIsFound() = runBlocking {
+        val voice = SpeechEngine.ESpeak(script("cat > /dev/null").path)
+        for (before in listOf(null, SpeechEngine.Say(france = null, canada = null))) {
+            var installed: SpeechEngine? = before
+            var looks = 0
+            val speaker = DesktopSpeaker({ installed.also { looks++ } })
+            assertEquals(SpeechEnd.NoVoice, speaker.read(listOf("un"), Settings()) {})
+            installed = voice
+            assertEquals(SpeechEnd.Finished, speaker.read(listOf("un", "deux"), Settings()) {})
+            // Once found, it isn't looked for with every word.
+            assertEquals(2, looks)
+        }
     }
 
     /** Stopped while the app still reads what the speech command prints. */
@@ -127,7 +156,7 @@ class DesktopSpeakerTest {
         val before = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { _, e -> thrown += e }
         try {
-            val speaker = DesktopSpeaker(SpeechEngine.ESpeak(voice.path))
+            val speaker = DesktopSpeaker({ SpeechEngine.ESpeak(voice.path) })
             repeat(200) {
                 speaker.speak("bonjour $it", Settings())
                 Thread.sleep(5)

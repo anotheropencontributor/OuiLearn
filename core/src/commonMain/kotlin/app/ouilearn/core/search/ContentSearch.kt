@@ -27,7 +27,7 @@ import app.ouilearn.core.text.VerbTense
 enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     Gender(true, "Le ou la", "Le or la", "genders", "genre", "masculine or feminine", "masculin ou féminin"),
     Conjugation(true, "Conjugaison", "Conjugation", "verbs", "verbes"),
-    Mistakes(true, "Erreurs fréquentes", "Common mistakes"),
+    Mistakes(true, "Erreurs fréquentes", "Common mistakes", "faux amis", "false friends", "words that sound alike", "homophones", "paronymes", "anglicismes", "calques"),
     Listening(true, "Écouter un texte", "Listen to a text", "listening", "écoute", "read aloud", "lire à voix haute", "audio"),
     Expressions(true, "Expressions", "Expressions and idioms", "idioms"),
     Constructions(true, "Constructions"),
@@ -41,7 +41,8 @@ enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     Grammar(false, "Grammaire", "Grammar"),
     Situations(false, "Situations"),
     Words(false, "Mots et expressions", "Words and expressions", "tous les mots", "all words", "word list", "liste de mots", "dictionary", "dictionnaire"),
-    ExpressionList(false, "Expressions", "Expressions", "locutions", "idioms", "proverbs", "proverbes", "sayings"),
+    ExpressionList(false, "Expressions", "Expressions", "locutions", "idioms"),
+    Proverbs(false, "Proverbes", "Proverbs", "sayings", "dictons"),
     MyCards(false, "Mes cartes", "My own cards", "my cards"),
     Notes(false, "Mes notes", "My notes", "notebook", "carnet", "cahier"),
     LookedUp(false, "Mots consultés", "Looked-up words", "recent words", "mots récents", "history", "historique"),

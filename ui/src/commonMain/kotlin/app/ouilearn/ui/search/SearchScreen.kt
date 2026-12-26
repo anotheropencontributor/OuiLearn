@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.search
 
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,6 +63,9 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -76,6 +80,7 @@ import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.notes.NoteSearch
@@ -91,7 +96,6 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
-import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.LookedUpRoute
 import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.browse.BrowseFilter
@@ -124,6 +128,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.genderLabel
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
@@ -187,7 +192,15 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** A word the search found: one of the deck's or the learner's own, or a grammar word, which has a page but no card. */
-data class WordHit(val id: String?, val term: String, val gender: Gender?, val meaning: String, val region: Region? = null) {
+data class WordHit(
+    val id: String?,
+    val term: String,
+    val gender: Gender?,
+    val meaning: String,
+    val region: Region? = null,
+    /** The word whose page has [term], when that is a sentence. */
+    val of: String? = null,
+) {
     /** Its page's name beside the results. */
     val inPane: String get() = if (id == null) grammarInPane(term) else wordInPane(id)
 }
@@ -203,6 +216,8 @@ data class SearchUi(
     val counts: PartCounts,
     /** An expression is a closer match than any word. */
     val expressionsFirst: Boolean,
+    /** The search is the name of a point of grammar, which comes before the constructions that need it. */
+    val pointsFirst: Boolean,
     val verb: VerbHit?,
     val content: ContentHits,
     val points: GrammarPoints,
@@ -247,7 +262,7 @@ class SearchViewModel(
 
     private suspend fun search(results: BrowseResults, library: Library, settings: Settings): SearchUi {
         val query = results.filter.query
-        if (!results.filter.searching) return SearchUi(query, emptyList(), emptyList(), PartCounts(), false, null, ContentHits(), library.points)
+        if (!results.filter.searching) return SearchUi(query, emptyList(), emptyList(), PartCounts(), expressionsFirst = false, pointsFirst = false, null, ContentHits(), library.points)
         val closest = results.items.filterNot { it.isExpression }.take(WORDS)
         val expressions = results.items.filter { it.isExpression }.take(WORDS)
         val entries = deck.getAll((closest + expressions).filterIsInstance<BrowseItem.Entry>().map { it.browseRow.row.id })
@@ -256,13 +271,22 @@ class SearchViewModel(
                 is BrowseItem.Entry -> {
                     val row = item.browseRow.row
                     val written = entries[row.id]?.let { Articles.withArticle(it) }
+                    // « j'ai soif » for "I'm thirsty", with the word whose page it is on beside its meaning.
+                    item.browseRow.said?.let { return WordHit(row.id, it, null, item.browseRow.gloss, row.regional(), of = row.term) }
                     WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, item.browseRow.gloss, row.regional())
                 }
                 is BrowseItem.Grammar -> WordHit(null, item.word.term, null, item.word.gloss)
                 is BrowseItem.VerbForm -> WordHit(item.entryId, item.form, null, item.gloss)
             }
-        val expressionsFirst = results.items.firstOrNull()?.isExpression == true
-        return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, expressionsFirst, verb(query, settings), library.search.search(query), library.points)
+        val nearest = results.items.firstOrNull()?.takeIf { it.isExpression }
+        val content = library.search.search(query)
+        // « subjonctif » is part of the name of fifty constructions, « il faut que + subjonctif ».
+        // So is it of the hint of a few small words: « sans que », "without (followed by the subjonctif, the subjunctive)".
+        val typed = BrowseSearch(query)
+        val onlyMentioned = nearest != null && !typed.isExactly(nearest.displayTerm) ||
+            (results.items.firstOrNull() as? BrowseItem.Grammar)?.word?.let { !typed.matchesText("${it.term} ${it.gloss.replace(HINT, " ")}") } == true
+        val pointsFirst = onlyMentioned && content.points.any { it.isNamed(query) }
+        return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, nearest != null, pointsFirst, verb(query, settings), content, library.points)
     }
 
     private suspend fun verb(query: String, settings: Settings): VerbHit? {
@@ -278,6 +302,15 @@ class SearchViewModel(
         const val WORDS = 5
 
         private val INFINITIVE_ENDINGS = listOf("er", "ir", "re")
+
+        /** What a meaning says in brackets about using the word. */
+        private val HINT = Regex("\\([^)]*\\)")
+
+        /** Whether its name, in either language, starts with all of [query]: « subjonctif » and « subjonctif présent ». */
+        private fun GrammarPoint.isNamed(query: String): Boolean {
+            val typed = BrowseSearch.normalize(query, strictAccents = false).trim()
+            return names.any { "${BrowseSearch.normalize(it, strictAccents = false)} ".startsWith("$typed ") }
+        }
     }
 }
 
@@ -318,6 +351,10 @@ fun SearchScreen(
     // What shows beside the results, as the kind and id of a link.
     var open by rememberSaveable { mutableStateOf<String?>(null) }
 
+    // Enter opens the first result: of what is typed, so it can wait a moment for the search.
+    var enter by remember { mutableStateOf<String?>(null) }
+    val firstResult = remember { FocusRequester() }
+
     val results: @Composable (Boolean) -> Unit = { beside ->
         fun show(kind: String, id: String, otherwise: (String) -> Unit) = if (beside) open = "$kind:$id" else otherwise(id)
         fun showWord(hit: WordHit) {
@@ -328,19 +365,42 @@ fun SearchScreen(
                 hit.id?.let(onOpenEntry) ?: onOpenGrammarWord(hit.term)
             }
         }
+        fun showPoint(id: String) = show(POINT, id, onOpenPoint)
+        fun showSituation(id: String) = show(SITUATION, id) { onOpenLink(AppLink(LinkKind.Situation, it, "")) }
+        val french = frenchUi()
+        LaunchedEffect(ui, enter) {
+            val found = ui?.takeIf { it.query == enter } ?: return@LaunchedEffect
+            enter = null
+            val hits = found.content
+            val words = if (found.expressionsFirst) found.expressions + found.words else found.words + found.expressions
+            when {
+                found.pointsFirst && hits.points.isNotEmpty() -> showPoint(hits.points.first().id)
+                words.isNotEmpty() -> showWord(words.first())
+                found.notes.isNotEmpty() -> onOpenNote(found.notes.first())
+                hits.points.isNotEmpty() -> showPoint(hits.points.first().id)
+                hits.lessons.isNotEmpty() -> hits.lessons.first().let { onOpenLink(AppLink(LinkKind.Lesson, it.id, it.title(french))) }
+                found.verb != null -> onOpenVerb(found.verb.infinitive)
+                hits.practice.isNotEmpty() -> hits.practice.first().open(onOpenLink, onOpenPlace)
+                hits.topics.isNotEmpty() -> hits.topics.first().let { onOpenLink(AppLink(LinkKind.Topic, it.id, it.title(french))) }
+                hits.situations.isNotEmpty() -> showSituation(hits.situations.first().id)
+                hits.texts.isNotEmpty() -> hits.texts.first().let { onOpenLink(AppLink(LinkKind.Reading, it.id, it.title)) }
+                hits.places.isNotEmpty() -> onOpenPlace(hits.places.first())
+            }
+        }
         Results(
             ui,
             typed = query,
             open = open.takeIf { beside },
             onWord = ::showWord,
-            onPoint = { show(POINT, it, onOpenPoint) },
-            onSituation = { id -> show(SITUATION, id) { onOpenLink(AppLink(LinkKind.Situation, it, "")) } },
+            onPoint = ::showPoint,
+            onSituation = ::showSituation,
             onOpenNote = onOpenNote,
             onOpenLink = onOpenLink,
             onOpenVerb = onOpenVerb,
             onOpenPlace = onOpenPlace,
             onAllWords = onAllWords,
             onAdd = onAdd,
+            modifier = Modifier.focusRequester(firstResult).focusGroup(),
         ) {
             // Anyone who opens the search sees these, so an unlisted word waits on the list's own page.
             val inSight = latest.filterNot { it.outOfSight }
@@ -411,9 +471,24 @@ fun SearchScreen(
                     title = {
                         SearchField(
                             query,
-                            { typed = it },
+                            {
+                                typed = it
+                                enter = null
+                            },
                             hint,
-                            Modifier.padding(end = Spacing.m).widthIn(max = ReadableWidth).fillMaxWidth().focusRequester(focus),
+                            Modifier
+                                .padding(end = Spacing.m)
+                                .widthIn(max = ReadableWidth)
+                                .fillMaxWidth()
+                                .focusRequester(focus)
+                                // A soft keyboard's search key only closes it, and is no key press.
+                                .onPreviewKeyEvent { event ->
+                                    event.isPlainPress() && when (event.key) {
+                                        Key.DirectionDown -> firstResult.requestFocus()
+                                        Key.Enter, Key.NumPadEnter -> query.isNotBlank().also { if (it) enter = query }
+                                        else -> false
+                                    }
+                                },
                             name = title,
                         )
                     },
@@ -452,6 +527,7 @@ private fun Results(
     onOpenPlace: (SearchPlace) -> Unit,
     onAllWords: (String, ListPart) -> Unit,
     onAdd: (String) -> Unit,
+    modifier: Modifier,
     /** What shows before anything is typed. */
     before: @Composable () -> Unit,
 ) {
@@ -477,7 +553,7 @@ private fun Results(
             showBusy = true
         }
     }
-    Column(Modifier.fillMaxSize()) {
+    Column(modifier.fillMaxSize()) {
         if (showBusy) {
             val loading = stringResource(Res.string.browse_loading)
             LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = Spacing.l).semantics { contentDescription = loading })
@@ -521,7 +597,7 @@ private fun Results(
                         PlaceRow(
                             part.icon,
                             fr(word.term),
-                            listOfNotNull(word.gender?.let { genderLabel(it) }, word.region?.let { regionLabel(it) }, en(word.meaning)).joinToString(" · "),
+                            listOfNotNull(word.of?.let { fr(it) }, word.gender?.let { genderLabel(it) }, word.region?.let { regionLabel(it) }, en(word.meaning)).joinToString(" · "),
                             { onWord(word) },
                             french = true,
                             open = open == word.inPane,
@@ -535,21 +611,30 @@ private fun Results(
                         }
                     }
                 }
-                fun words() = part(ListPart.Words, found.words, Res.plurals.search_all_words, first = !found.expressionsFirst)
-                fun expressions() = part(ListPart.Expressions, found.expressions, Res.plurals.search_all_expressions, first = found.expressionsFirst)
-                if (found.expressionsFirst) {
-                    expressions()
-                    words()
-                } else {
-                    words()
-                    expressions()
-                }
+                fun words() = part(ListPart.Words, found.words, Res.plurals.search_all_words, first = !found.expressionsFirst && !found.pointsFirst)
+                fun expressions() = part(ListPart.Expressions, found.expressions, Res.plurals.search_all_expressions, first = found.expressionsFirst && !found.pointsFirst)
                 val hits = found.content
                 fun <T> some(all: List<T>, name: String): List<T> = if (name in whole) all else all.take(SHOWN)
                 fun rest(size: Int, name: String) {
                     if (size > SHOWN && name !in whole) {
                         item(key = "all-$name") { SeeAll(stringResource(Res.string.search_show_all, size)) { whole += name } }
                     }
+                }
+                fun points() {
+                    if (hits.points.isEmpty()) return
+                    group(Res.string.grammar_title, first = found.pointsFirst)
+                    items(some(hits.points, "points"), key = { "p:${it.id}" }) { point ->
+                        PlaceRow(Icons.Outlined.Spellcheck, point.title(french), point.line(french), { onPoint(point.id) }, open = open == "$POINT:${point.id}")
+                    }
+                    rest(hits.points.size, "points")
+                }
+                if (found.pointsFirst) points()
+                if (found.expressionsFirst) {
+                    expressions()
+                    words()
+                } else {
+                    words()
+                    expressions()
                 }
                 if (found.notes.isNotEmpty()) {
                     group(Res.string.notes_title)
@@ -567,13 +652,7 @@ private fun Results(
                     }
                     rest(found.notes.size, "notes")
                 }
-                if (hits.points.isNotEmpty()) {
-                    group(Res.string.grammar_title)
-                    items(some(hits.points, "points"), key = { "p:${it.id}" }) { point ->
-                        PlaceRow(Icons.Outlined.Spellcheck, point.title(french), point.line(french), { onPoint(point.id) }, open = open == "$POINT:${point.id}")
-                    }
-                    rest(hits.points.size, "points")
-                }
+                if (!found.pointsFirst) points()
                 if (hits.lessons.isNotEmpty()) {
                     group(Res.string.sayit_tab_lessons)
                     items(some(hits.lessons, "lessons"), key = { "l:${it.id}" }) { lesson ->
@@ -601,14 +680,14 @@ private fun Results(
                                 Icons.Outlined.Translate,
                                 stringResource(Res.string.links_conjugation_tenses, tenseLabel(hit.tense)),
                                 tenseHelp(hit.tense),
-                                { onOpenLink(AppLink(LinkKind.Conjugation, Practice.tenseKey(listOf(hit.tense)), "")) },
+                                { hit.open(onOpenLink, onOpenPlace) },
                                 lines = 4,
                             )
                             is PracticeHit.Slip -> PlaceRow(
                                 Icons.Outlined.ErrorOutline,
                                 hit.mistake.shownTitle(),
                                 stringResource(Res.string.search_mistake_line, hit.mistake.level.name),
-                                { onOpenLink(AppLink(LinkKind.Mistake, hit.mistake.id, hit.mistake.title)) },
+                                { hit.open(onOpenLink, onOpenPlace) },
                             )
                         }
                     }
@@ -659,6 +738,12 @@ private val PracticeHit.key: String
         is PracticeHit.Tense -> tense.name
         is PracticeHit.Slip -> mistake.id
     }
+
+private fun PracticeHit.open(onOpenLink: (AppLink) -> Unit, onOpenPlace: (SearchPlace) -> Unit) = when (this) {
+    is PracticeHit.Trainer -> onOpenPlace(place)
+    is PracticeHit.Tense -> onOpenLink(AppLink(LinkKind.Conjugation, Practice.tenseKey(listOf(tense)), ""))
+    is PracticeHit.Slip -> onOpenLink(AppLink(LinkKind.Mistake, mistake.id, mistake.title))
+}
 
 /** How many of a group show before the rest are asked for. */
 private const val SHOWN = 5

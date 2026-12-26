@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -38,18 +39,29 @@ class MenuAction(val label: String, val onClick: () -> Unit)
 
 /**
  * On the desktop, a right-click on [content] opens a menu of [actions], as does the menu key or
- * Shift F10 while something in it has the keyboard focus. Elsewhere it is just [content]: on a
+ * Shift F10 while something in it has the keyboard focus, or wherever the focus is with [ofPage],
+ * for the one thing a page is about. Elsewhere it is just [content]: on a
  * phone or tablet the same actions are on the page the row opens.
  */
 @Composable
-expect fun RightClickMenu(actions: () -> List<MenuAction>, content: @Composable () -> Unit)
+expect fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean = false, content: @Composable () -> Unit)
+
+/** The menu key or Shift F10 pressed down, which open what a right-click does. */
+expect fun KeyEvent.isMenuPress(): Boolean
+
+/**
+ * False for what comes as a key without a keyboard: a phone's Back and volume buttons, a headset's, and
+ * what the keyboard on the screen sends.
+ */
+expect fun KeyEvent.isFromKeyboard(): Boolean
 
 /**
  * On the desktop, the text in [content] can be selected with the mouse and copied. With [parts],
  * [content] is a whole part of a page, with headings and buttons of its own (see [selectableTextStop]).
+ * A right-click offers to copy all of [copy], since a selection can't start on a word that opens its meaning.
  */
 @Composable
-expect fun SelectableText(parts: Boolean = false, content: @Composable () -> Unit)
+expect fun SelectableText(parts: Boolean = false, copy: String? = null, content: @Composable () -> Unit)
 
 /** On the desktop, a scrollbar to drag at the end of a scrolling area; nothing elsewhere. */
 @Composable

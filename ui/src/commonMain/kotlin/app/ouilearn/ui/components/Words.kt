@@ -65,7 +65,6 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -108,6 +107,7 @@ import app.ouilearn.ui.res.word_status_new
 import app.ouilearn.ui.res.word_status_queued
 import app.ouilearn.ui.res.word_unknown
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -169,7 +169,7 @@ class TextWords(
                     if (g.start > cursor) {
                         val gap = text.substring(cursor, g.start)
                         marker.tappable(gap).forEach { sub ->
-                            rest += sub.copy(start = sub.start + cursor, end = sub.end + cursor)
+                            rest += sub.copy(start = sub.start + cursor, end = sub.end + cursor, until = sub.until + cursor)
                         }
                     }
                     cursor = maxOf(cursor, g.end)
@@ -177,7 +177,7 @@ class TextWords(
                 if (cursor < w.end) {
                     val gap = text.substring(cursor, w.end)
                     marker.tappable(gap).forEach { sub ->
-                        rest += sub.copy(start = sub.start + cursor, end = sub.end + cursor)
+                        rest += sub.copy(start = sub.start + cursor, end = sub.end + cursor, until = sub.until + cursor)
                     }
                 }
             }
@@ -547,9 +547,12 @@ class WordTools(
         }
     }
 
-    fun speak(text: String) {
-        asked = Speaker.speakable(text)
-        scope.launch { speaker.speak(text, settingsRepo.current()) }
+    fun speak(text: String) = say(Speaker.speakable(text))
+
+    /** Reads [text] as it is written. */
+    fun say(text: String) {
+        asked = text
+        scope.launch { speaker.say(text, settingsRepo.current()) }
     }
 
     /** Stops the voice if it still reads what was asked for here, and leaves another page's alone. */
@@ -599,7 +602,7 @@ fun MarkedText(
 ) {
     val found = remember(text, words) { words?.find(text.text).orEmpty() }
     if (found.isEmpty()) {
-        Text(text, modifier, color = color, style = style)
+        Text(saidInFrench(text), modifier, color = color, style = style)
         return
     }
     val tap by rememberUpdatedState(onWord)
@@ -621,11 +624,8 @@ fun MarkedText(
     val underlined = remember(found) { found.filter { it.underline } }
     val lineColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
-    val region = LocalRegion.current
     val meaningOf = stringResource(Res.string.word_action_meaning)
-    val spoken = remember(text, region) {
-        AnnotatedString(text.text, SpanStyle(localeList = LocaleList(if (region == Region.Quebec) "fr-CA" else "fr-FR")))
-    }
+    val spoken = saidInFrench(text.text)
     val actions = remember(found, meaningOf) {
         found.sortedWith(compareBy({ !it.underline }, { it.word == null || it.word.grammar }, { it.word == null }, { it.start }))
             .distinctBy { it.tapped().id }
@@ -676,6 +676,7 @@ fun WordSheet(
     onSpeak: (String) -> Unit,
     onOpenEntry: ((String) -> Unit)?,
     onMakeOwn: ((String) -> Unit)?,
+    onOpenGrammar: ((String) -> Unit)? = null,
     onOpenOther: () -> Unit = {},
 ) {
     AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
@@ -700,7 +701,7 @@ fun WordSheet(
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        fr(ui.term),
+                        saidInFrench(fr(ui.term)),
                         style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                         modifier = Modifier.weight(1f),
                     )
@@ -731,7 +732,7 @@ fun WordSheet(
                 entry?.definition?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 entry?.examplesFor(region, includeOther = false)?.firstOrNull()?.let { ex ->
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(fr(ex.fr), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current))
+                        Text(saidInFrench(fr(ex.fr)), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current))
                         Text(en(ex.en), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -758,8 +759,10 @@ fun WordSheet(
                 if (canQuickAdd) {
                     Button(onClick = onLearn, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.word_add)) }
                 }
-                if (ui.id != null && onOpenEntry != null) {
-                    OutlinedButton(onClick = { onOpenEntry(ui.id) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                // A small word has no card, but a page with the lessons and the rules about it.
+                val open = if (ui.id != null) onOpenEntry?.let { go -> { go(ui.id) } } else if (ui.status == WordStatus.Grammar) onOpenGrammar?.let { go -> { go(ui.term) } } else null
+                if (open != null) {
+                    OutlinedButton(onClick = open, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Text(stringResource(Res.string.word_open))
                     }
                 }
@@ -779,7 +782,7 @@ private fun OtherReading(word: MarkWord, onOpen: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(stringResource(Res.string.word_also_be), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onOpen),
+            Modifier.fillMaxWidth().bleed(Spacing.s).heightIn(min = 48.dp).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onOpen).padding(horizontal = Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -821,7 +824,14 @@ private fun WordSheetUi.lookedUp(): LookedUp? = when {
  * The sheet for [tools], shown while a word is open. The word joins those looked up, if it is [recorded].
  */
 @Composable
-fun WordSheetHost(tools: WordTools, sheet: WordSheetUi?, onOpenEntry: ((String) -> Unit)?, onMakeOwn: ((String) -> Unit)?, recorded: Boolean = true) {
+fun WordSheetHost(
+    tools: WordTools,
+    sheet: WordSheetUi?,
+    onOpenEntry: ((String) -> Unit)?,
+    onMakeOwn: ((String) -> Unit)?,
+    onOpenGrammar: ((String) -> Unit)?,
+    recorded: Boolean = true,
+) {
     if (recorded) RecordLookUp(sheet?.lookedUp())
     val open = sheet ?: return
     WordSheet(
@@ -832,6 +842,7 @@ fun WordSheetHost(tools: WordTools, sheet: WordSheetUi?, onOpenEntry: ((String) 
         onSpeak = tools::speak,
         onOpenEntry = onOpenEntry?.let { go -> { id: String -> tools.close(); go(id) } },
         onMakeOwn = onMakeOwn?.let { go -> { term: String -> tools.close(); go(term) } },
+        onOpenGrammar = onOpenGrammar?.let { go -> { term: String -> tools.close(); go(term) } },
         onOpenOther = tools::openOther,
     )
 }

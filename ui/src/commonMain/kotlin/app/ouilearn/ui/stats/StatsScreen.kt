@@ -172,6 +172,7 @@ fun StatsScreen(
     onOpenWords: (WordsRoute) -> Unit,
     onEditRoutine: () -> Unit,
     onAddStep: () -> Unit,
+    onFirstWeeks: () -> Unit,
     onOpenStep: (RoutineStep) -> Unit,
     onOpenPart: (ProgressPart) -> Unit,
     onPractise: (List<String>) -> Unit,
@@ -190,7 +191,7 @@ fun StatsScreen(
         val arrives = Modifier.entrance(rememberEntrance(1))
         when {
             r == null -> Unit
-            r.routine.enabled -> RoutinePanel(r, o, goals, onOpenStep, onAddStep, onEditRoutine, arrives)
+            r.routine.enabled -> RoutinePanel(r, o, goals, onOpenStep, onAddStep, onFirstWeeks.takeIf { o.isNew }, onEditRoutine, arrives)
             else -> WeekPanel(o, arrives)
         }
     }

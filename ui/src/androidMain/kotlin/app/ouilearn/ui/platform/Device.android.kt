@@ -18,7 +18,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Vibrator
 import android.provider.Settings
+import android.view.View
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -38,6 +40,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import app.ouilearn.ui.findActivity
+import java.util.WeakHashMap
 
 @Composable
 actual fun appVersion(): String {
@@ -84,36 +87,52 @@ fun canNotify(context: Context): Boolean {
 private fun canAsk(context: Context): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
     context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
 
+private const val ASKED = "asked"
+
 @Composable
 actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit): NotificationPermission {
     val context = LocalContext.current
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission(), onResult)
     val answer by rememberUpdatedState(onResult)
     return remember(context, launcher) {
+        // Of this installation alone: Android's backup leaves the file out.
+        val asked = context.getSharedPreferences("notifications", Context.MODE_PRIVATE)
         object : NotificationPermission {
             override fun needsAsking(): Boolean = !canNotify(context)
 
+            override fun neverAsked(): Boolean = canAsk(context) && !asked.getBoolean(ASKED, false)
+
             override fun ask() {
-                if (canAsk(context)) launcher.launch(Manifest.permission.POST_NOTIFICATIONS) else answer(canNotify(context))
+                if (canAsk(context)) {
+                    asked.edit().putBoolean(ASKED, true).apply()
+                    launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                    answer(canNotify(context))
+                }
             }
         }
     }
 }
 
 // Every screen shares the activity's view, and while one page slides over another both are there: the
-// screen is let go when the last page that keeps it awake has left, not when the first one does.
-private var screenKeepers = 0
+// screen is let go when the last page that keeps it awake has left, not when the first one does. A word
+// looked up from another app opens a window of its own, which is counted by itself.
+private val screenKeepers = WeakHashMap<View, Int>()
 
 @Composable
 actual fun KeepScreenOn(on: Boolean) {
     val view = LocalView.current
     DisposableEffect(view, on) {
         if (on) {
-            screenKeepers++
+            screenKeepers[view] = (screenKeepers[view] ?: 0) + 1
             view.keepScreenOn = true
         }
         onDispose {
-            if (on && --screenKeepers == 0) view.keepScreenOn = false
+            if (on) {
+                val left = (screenKeepers[view] ?: 1) - 1
+                screenKeepers[view] = left
+                if (left == 0) view.keepScreenOn = false
+            }
         }
     }
 }
@@ -141,6 +160,12 @@ actual fun hasHardwareKeyboard(): Boolean {
 }
 
 actual fun commandIsMeta(): Boolean = false
+
+@Composable
+actual fun deviceVibrates(): Boolean {
+    val context = LocalContext.current
+    return remember(context) { context.getSystemService(Vibrator::class.java)?.hasVibrator() == true }
+}
 
 actual fun pointsWithMouse(): Boolean = false
 

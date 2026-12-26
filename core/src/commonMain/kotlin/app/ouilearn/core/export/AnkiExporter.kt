@@ -16,6 +16,7 @@ import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.text.Punctuation
+import app.ouilearn.core.text.withLineEnds
 
 /**
  * Writes a tab-separated file that Anki's "Import File" dialog reads directly
@@ -37,7 +38,8 @@ object AnkiExporter {
         // After the headers, which Anki and ListFile look for first.
         appendLine(CREDIT)
         for (entry in entries) {
-            append(clean(front(entry))).append('\t')
+            // Anki takes a line that starts with # for a comment, and a card of the learner's own can be a hashtag.
+            append(clean(front(entry)).let { if (it.startsWith('#')) "&#35;" + it.drop(1) else it }).append('\t')
             append(clean(escape(entry.meanings(showExplicit).joinToString("; ")))).append('\t')
             append(clean(details(entry))).append('\t')
             appendLine(clean(tags(entry, topics[entry.id].orEmpty())))
@@ -99,5 +101,6 @@ object AnkiExporter {
     private fun escape(text: String) =
         text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
 
-    private fun clean(text: String) = text.replace('\t', ' ').replace('\r', ' ').replace('\n', ' ')
+    /** On one line, without the ends of lines that Word, PDFs, and web pages use either: a list read back takes them for one. */
+    private fun clean(text: String) = withLineEnds(text).replace('\n', ' ').replace('\t', ' ')
 }

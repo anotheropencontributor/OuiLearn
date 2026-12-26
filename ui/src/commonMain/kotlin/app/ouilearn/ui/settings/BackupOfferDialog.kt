@@ -47,11 +47,11 @@ fun BackupOfferDialog(offer: BackupOffer) {
     val container = appContainer()
     val picker = rememberBackupFolderPicker(
         previous = { container.settingsState.value?.autoBackupFolder.orEmpty() },
-        onPicked = { folder ->
+        onPicked = { folder, lost ->
             offer.answer()
             // On the app's scope, so the first backup finishes after the dialog has gone.
             container.scope.launch {
-                container.settings.update { it.copy(autoBackup = true, autoBackupFolder = folder) }
+                container.settings.update { it.withAutoBackupIn(folder, lost) }
                 container.autoBackupNow()
             }
         },

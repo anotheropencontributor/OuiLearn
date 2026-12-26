@@ -15,6 +15,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.copyLog
+import app.ouilearn.data.db.wipeDeleted
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -43,10 +44,11 @@ import kotlinx.coroutines.withTimeoutOrNull
  * (start-up, restore, reset). Each platform opens the files where it keeps them and passes them in.
  *
  * The database is opened and read as this is made. If that fails, the database is closed again and
- * making it throws; see [openUnlessFull].
+ * making it throws; see [openData].
  *
  * @param store opens the named preference store ("triage", "last_activity" and so on).
  * @param beforeLoad runs before progress is first read, for a platform that moves older files in.
+ * @param databaseFile the file of [database], which is checked here if damage showed the last time.
  * @param log reports a start-up step that failed; the step is tried again on the next start.
  */
 class AppData(
@@ -58,6 +60,7 @@ class AppData(
     store: (name: String) -> KeyValueStore,
     private val log: (message: String, error: Throwable) -> Unit,
     beforeLoad: suspend () -> Unit = {},
+    private val databaseFile: DatabaseFile? = null,
 ) : DataServices {
     override val beta = isBeta(versionName)
     override val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -93,6 +96,7 @@ class AppData(
         // first frame and the routine never sees an empty day that then fills up.
         try {
             runBlockingIo {
+                databaseFile?.check(database)
                 beforeLoad()
                 progress.load()
                 // Before any page reads the settings, or a restore made in setup would ask for everything again.
@@ -116,6 +120,7 @@ class AppData(
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY), today)
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
+    override val told = Told(store(TOLD))
 
     init {
         if (restoreFinished) forgetPlaces()
@@ -142,6 +147,9 @@ class AppData(
     /** Copies progress to words that have had a card of their own since 2.0.0; see [CardSplitter]. */
     private val splitter = CardSplitter(database, settings, progress, content::idChanges)
 
+    /** Puts the words asked for before 2.1.0 before those of a list; see [EarlierAsks]. */
+    private val earlierAsks = EarlierAsks(database, progress)
+
     /**
      * Moves progress to renamed IDs, then installs or updates the bundled decks. Either can fail
      * without keeping the app from opening; both run again on the next start. Progress moves first,
@@ -150,27 +158,21 @@ class AppData(
      * disk say, the learner studies the cards already there.
      */
     fun start(): Job = scope.launch {
+        tried("keep the backups of a lost database") { if (database.cards().count() == 0) settings.keepBackupsSoFar() }
         try {
             ids.update()
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             log("Could not move progress to renamed IDs", e)
         }
-        // An update brings the learner only the sentences it adds. One that was there before and isn't among
-        // the new cards was taken out of them, or its lesson passed while Sentences as cards was off.
-        var known = emptySet<String>()
-        val installed = try {
-            deck.installBundledDecks { id ->
-                if (id == DeckRepository.SENTENCES_DECK) {
-                    val renamed = content.idChanges().entries
-                    known = database.entries().idsInDeck(id).mapTo(HashSet(), renamed::current)
-                }
-            }
+        // Before the decks, which include some words with the priority this raises.
+        tried("put the words asked for first") { earlierAsks.run() }
+        try {
+            deck.installBundledDecks { id, before -> if (id == DeckRepository.SENTENCES_DECK) addNewLessonSentences(before) }
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             log("Could not install the decks", e)
             if (!hasCards()) return@launch
-            emptyList()
         }
         // The cards are split by the region in the settings, so a restore that still misses its own comes first.
         if (finishRestore()) settingsCameLate()
@@ -183,15 +185,16 @@ class AppData(
             if (e is CancellationException) throw e
             log("Could not refresh the search text of the learner's own cards", e)
         }
-        // Only when the sentences arrive or change, so that a start that brings nothing costs nothing.
-        if (DeckRepository.SENTENCES_DECK in installed) {
-            try {
-                addPassedLessonSentences(except = known)
-            } catch (e: Exception) {
-                if (e is CancellationException) throw e
-                log("Could not add the sentences of passed lessons", e)
-            }
-        }
+    }
+
+    /**
+     * Puts the sentences an update adds to passed lessons in the new cards. One that was there [before] and
+     * isn't among them was taken out by the learner, or its lesson passed while Sentences as cards was off.
+     */
+    private suspend fun addNewLessonSentences(before: Set<String>) {
+        if (!settings.current().lessonCards) return
+        val renamed = content.idChanges().entries
+        study.addLessonSentencesWithDeck(lessonProgress.passed, except = before.mapTo(HashSet(), renamed::current))
     }
 
     private suspend fun hasCards(): Boolean = try {
@@ -211,6 +214,7 @@ class AppData(
             // The backup is in by now, so a step that fails is left to the next start.
             // A backup from an older version can use IDs that have been renamed since.
             val moved = tried("move progress to renamed IDs") { ids.update() }
+            val raised = tried("put the words asked for first") { earlierAsks.run() }
             // One from before 2.0.0 has two words on one card.
             val split = tried("copy progress to the cards that were split") { splitter.run() }
             val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
@@ -218,7 +222,7 @@ class AppData(
             tried("work out the days the daily goal was met") { routine.catchUpDays() }
             // The learner's own cards are the backup's now.
             tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
-            moved && split && added
+            moved && raised && split && added
         }
     }
 
@@ -255,6 +259,7 @@ class AppData(
         triageHistory.clear()
         lastActivity.clear()
         readingPositions.clear()
+        told.clear()
     }
 
     /** A looked-up word whose card is gone can't be shown, so it couldn't be removed or cleared either. */
@@ -278,21 +283,23 @@ class AppData(
     /**
      * Puts the sentences of passed lessons in the new cards when Sentences as cards is on. Lessons
      * passed before an update that brought the setting, or in a restored backup, would otherwise
-     * never give theirs; sentences already there are left as they are, and so are those in [except].
+     * never give theirs; sentences already there are left as they are.
      */
-    suspend fun addPassedLessonSentences(except: Set<String> = emptySet()) {
-        if (settings.current().lessonCards) study.addLessonSentences(lessonProgress.passed, except)
+    suspend fun addPassedLessonSentences() {
+        if (settings.current().lessonCards) study.addLessonSentences(lessonProgress.passed)
     }
 
     /** Back to a fresh install; the platform then shows setup again. */
     override suspend fun resetEverything() = replacingData {
-        backups.reset()
+        routine.whileErasing { backups.reset() }
         forgetPlaces()
         conjugationSetup.clear()
         phraseSetup.clear()
         genderSetup.clear()
         waitingTexts.clear()
         lookUps.clear()
+        databaseFile?.deleteKept()
+        val _ = tried("wipe what was deleted") { database.wipeDeleted() }
     }
 
     override suspend fun retryUnsaved(): Boolean = writer.retry()
@@ -336,6 +343,7 @@ class AppData(
         const val LAST_ACTIVITY = "last_activity"
         const val READING_POSITIONS = "reading_positions"
         const val WAITING_TEXTS = "waiting_texts"
+        const val TOLD = "told"
         const val LOOKED_UP = "looked_up"
 
         private const val FINISH_WAIT_MILLIS = 3_000L

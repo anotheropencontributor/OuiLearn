@@ -21,6 +21,8 @@ internal class WordIndex(
     words: List<MarkWord>,
     private val forms: WordForms?,
     grammar: List<Pair<String, MarkWord>>,
+    /** Whether a word found nowhere is looked for as the 1990 reform writes it, or as it was written before. */
+    private val otherSpellings: Boolean = true,
 ) {
     private val index = HashMap<String, MutableList<MarkWord>>()
     /** In the order of `deck/grammar.json`, which puts « tu » before « te ». */
@@ -31,7 +33,10 @@ internal class WordIndex(
     /** How many words the longest expression has. */
     val longest: Int
 
-    /** The last words of the expressions, so a slice of text that ends in none of them is no expression. */
+    /**
+     * The last words of the expressions, also elided (« qu' ») or contracted (« du »), so a slice of text
+     * that ends in none of them is no expression.
+     */
     private val expressionEnds: Set<String>
 
     init {
@@ -46,8 +51,12 @@ internal class WordIndex(
         conjugate(general.sortedWith(BY_LEVEL) + regional.sortedWith(BY_LEVEL))
         longest = (index.keys + this.grammar.keys).maxOfOrNull { it.count { c -> c == ' ' } + 1 } ?: 1
         expressionEnds = HashSet<String>().apply {
-            for (key in index.keys) if (' ' in key) add(key.substringAfterLast(' '))
-            for (key in this@WordIndex.grammar.keys) if (' ' in key) add(key.substringAfterLast(' '))
+            for (key in index.keys + this@WordIndex.grammar.keys) {
+                val last = key.substringAfterLast(' ', "")
+                if (last.isEmpty() || !add(last)) continue
+                if (last.endsWith("e")) add(last.dropLast(1))
+                CONTRACTIONS.forEach { (contracted, plain) -> if (plain == last) add(contracted) }
+            }
         }
     }
 
@@ -71,6 +80,13 @@ internal class WordIndex(
         }
         val listed = forms?.ids.orEmpty()
         for (word in sorted) {
+            if (word.isNoun() && ' ' in word.term) {
+                // Without the article of a learner's own card: « le pneu d'hiver » is « pneus d'hiver » too.
+                for (term in dictionaryForms(word.term) + word.feminine) {
+                    if (!ARTICLE.containsMatchIn(term)) compoundForms(tokens(term).map { it.text }).forEach { put(it, word) }
+                }
+                continue
+            }
             // Lexique already lists the real forms of these, irregular ones included.
             if (word.id in listed) continue
             val tokens = tokens(word.term).map { it.text }
@@ -124,7 +140,7 @@ internal class WordIndex(
         val list = listed(text)
         workedOut(text, list).forEach { if (it !in list) list += it }
         // « weekend », « connaitre », « ognon » as the 1990 reform writes them, and « base-ball » for the card « baseball ».
-        if (list.isEmpty() && otherSpelling) {
+        if (list.isEmpty() && otherSpelling && otherSpellings) {
             for (spelling in ReformSpelling.spellings(text)) {
                 candidates(spelling, otherSpelling = false).takeIf { it.isNotEmpty() }?.let { return it }
             }
@@ -182,14 +198,13 @@ internal class WordIndex(
         return key.substring(0, space + 1) + base
     }
 
-    fun endsAnExpression(last: String): Boolean =
-        last in expressionEnds || "${last}e" in expressionEnds || CONTRACTIONS[last] in expressionEnds
+    fun endsAnExpression(last: String): Boolean = last in expressionEnds
 
     /** The infinitives [token] can be a form of, without [token] itself unless [includeSelf] is set. */
     fun verbLemmas(token: String, includeSelf: Boolean = false): List<String> =
         candidates(token)
             .filter { it.isVerb() }
-            .map { REFLEXIVE.replace(it.term.lowercase(), "").trim() }
+            .map { it.infinitive() }
             .filter { it.isNotEmpty() && (includeSelf || it != token) && ' ' !in it }
             .distinct()
 

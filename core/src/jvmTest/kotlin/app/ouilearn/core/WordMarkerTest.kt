@@ -246,7 +246,7 @@ class WordMarkerTest {
             val found = marker.tappable(text).firstOrNull { text.substring(it.start, it.end).trimEnd('\'', '’').equals(word, ignoreCase = true) }
             return found?.word?.id
         }
-        assertEquals("lx-pas-adv", id("Je ne sais pas.", "pas"))
+        assertEquals("lx-pas-adv", id("Je ne mange pas.", "pas"))
         assertEquals("lx-pas-noun", id("Il a fait un pas en avant.", "pas"))
         assertEquals("lx-etre-verb", id("Je suis ici.", "suis"))
         assertEquals("lx-aller-verb", id("Je suis allé au marché.", "suis allé"))
@@ -318,7 +318,7 @@ class WordMarkerTest {
         assertEquals("grammar:ne... que", id("Il n'allait que rarement en ville.", "que"))
         assertEquals("grammar:ne... guère", id("La vérité ne perce guère jusqu'aux hommes.", "guère"))
         assertEquals("grammar:ne... point", id("Il n'y a point de hasard.", "point"))
-        assertEquals("lx-avoir-verb", id("Il n'y a point de hasard.", "a"))
+        assertEquals("il-y-a", id("Il n'y a point de hasard.", "y a"))
         assertEquals("grammar:ne... plus", id("Je ne veux plus partir.", "ne"))
         assertEquals("lx-vouloir-verb", id("Je ne veux plus partir.", "veux"))
         // A negation that is an expression of its own stays one unit; any other verb keeps its own meaning.
@@ -522,7 +522,14 @@ class WordMarkerTest {
             "Elle vit à Paris avec une amie.", "Il vit à Lyon trois mois par an.", "Il vit à Paris depuis un an.", "Elle vit encore chez ses parents.",
             "Il vit ici le jour et travaille la nuit.", "Il vit en France la semaine.", "Tout flatteur vit aux dépens de celui qui l'écoute.",
             "Il vit seul à la campagne.", "Elle vit dans une maison où il y a un jardin.",
+            "Je sais où elle vit.", "Où vit ton frère ?", "La tortue vit longtemps.", "Elle vit avec une amie.", "Elle vit avec simplicité.",
+            "Elle vit avec passion chaque instant.", "Il vit avec courage sa maladie.",
         )) assertEquals("lx-vivre-verb", id(lives, "vit"), lives)
+        for (saw in listOf("Elle vit avec horreur que la porte était ouverte.", "Il vit avec surprise son frère entrer.", "Il vit très bien que tout était fini.")) {
+            assertEquals("lx-voir-verb", id(saw, "vit"), saw)
+        }
+        assertEquals("lx-avoir-verb", id("Il nie l'avoir vu.", "avoir"))
+        assertEquals("lx-drole-adj", id("C'est un drôle de truc.", "drôle"))
         assertEquals("lx-revoir-verb", id("Il revit son père à la gare.", "revit"))
         assertEquals("lx-suer-verb", id("Il sue à grosses gouttes.", "sue"))
     }
@@ -641,8 +648,8 @@ class WordMarkerTest {
         val marker = bundledMarker()
         fun id(text: String, word: String): String? =
             marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(word, ignoreCase = true) }?.word?.id
-        assertEquals("week-end", id("Bon week-end !", "week-end"))
-        assertEquals("fin-de-semaine", id("Bonne fin de semaine !", "fin de semaine"))
+        assertEquals("week-end", id("Le week-end, je dors.", "week-end"))
+        assertEquals("fin-de-semaine", id("En fin de semaine, je dors.", "fin de semaine"))
         assertEquals("cellulaire", id("J'ai oublié mon cell à la maison.", "cell"))
         // The 1990 reform's spelling, with no hyphen.
         assertEquals("week-end", id("Bon weekend !", "weekend"))
@@ -821,9 +828,37 @@ class WordMarkerTest {
             "se-servir-de" to "Servez-vous de vos mains.",
             "des-plus" to "Il s'est montré des plus aimables.",
             "se-rendre-compte" to "Vous vous rendez compte ?",
+            "le-fait-de" to "Le fait que Napoléon ait perdu change tout.",
+            "il-est-temps-de" to "Il est temps que Paul vienne.",
+            "ne-faire-que" to "Il n'a fait que pleurer.",
+            "finir-par" to "Tu vas finir par te faire mal.",
+            "faute-de" to "Le magasin a fermé faute de clients.",
+            "quelque-chose-de" to "Je n'ai rien vu, quelque chose d'ordinaire.",
+            "il-reste" to "Il restera deux places.",
+            "hors-de-question" to "C'est hors de question !",
+            "hors-de-question" to "Il était hors de question de partir.",
+            "pas-question-de" to "Pas question !",
+            "rien-a-faire" to "J'ai tout essayé, rien à faire.",
+            "ou-est" to "Dis-moi où est la gare.",
+            "plutot-que" to "Je prends le train plutôt que la voiture.",
+            "vu-que" to "On rentre, vu qu'il pleut.",
+            "fr-trop-bien" to "C'était trop bien !",
+            "attention-a" to "Fais bien attention à toi.",
+            "bonne-journee" to "Je vous souhaite une bonne journée.",
+            "etre-sur-de" to "Je suis très sûr de moi.",
+            "d-habitude" to "Comme d'habitude, il est en retard.",
+            "tout-le-temps" to "J'ai tout le temps faim.",
+            "on-y-va" to "Allez, on y va !",
+            "ca-suffit" to "Ça suffit comme ça !",
+            "tomber-amoureux" to "Elle est tombée amoureuse de lui.",
+            "tomber-malade" to "Ils sont tombés malades en vacances.",
+            "faire-confiance" to "Fais-moi confiance, tout ira bien.",
+            "coup-de-main" to "Donne-moi un coup de main.",
+            "se-calmer-le-pompon" to "Calmez-vous le pompon !",
+            "s-en-mordre-les-doigts" to "Elle s'en est mordu les doigts.",
         )
         val lookalikes = listOf(
-            "etre-a-infinitif" to listOf("Il doit être au bout de la rue.", "Elle veut être à Paris.", "Il doit être à Lyon pour travailler.", "C'est à toi.", "Il est à Alger.", "Je suis à 28 par heure.", "C'est à dire que je viens."),
+            "etre-a-infinitif" to listOf("Il doit être au bout de la rue.", "Elle veut être à Paris.", "Il doit être à Lyon pour travailler.", "C'est à toi.", "Il est à Alger.", "Je suis à 28 par heure.", "C'est à partir de lundi.", "C'est à partir d'ici que ça monte.", "C'est à dire que je viens."),
             "venir-a-infinitif" to listOf("Il faut venir au point de rendez-vous.", "Tu peux venir à midi.", "Il veut venir à Paris voir sa mère.", "Elle vient à Montréal."),
             "penser-a-infinitif" to listOf("Elle aime penser à Paul.", "Il faut penser au lendemain.", "Elle doit penser à Paul avant de partir."),
             "demander-de" to listOf("Je vais demander des nouvelles."),
@@ -840,7 +875,7 @@ class WordMarkerTest {
             "s-en-vouloir-de" to listOf("Elle m'en veut d'avoir oublié.", "Je t'en veux de m'avoir menti."),
             "se-servir-de" to listOf("Cette boîte me sert de table.", "Nous servons des repas chauds.", "Ce canapé nous sert de lit."),
             "se-demander-si" to listOf("Vous me demandez si c'est vrai."),
-            "il-reste" to listOf("Il reste calme.", "Il reste chez nous.", "Il reste le plus fort."),
+            "il-reste" to listOf("Il reste calme.", "Il reste chez nous.", "Il reste le plus fort.", "Il restera quinze jours chez nous.", "Il resta 4 semaines à Rome."),
             "il-faut-infinitif" to listOf("Il faut absolument que tu viennes."),
             "il-appartient-a" to listOf("Ce livre est vieux, il appartient à mon frère."),
             "le-fait-de" to listOf("C'est le fait du hasard.", "Elle le fait que pour l'argent."),
@@ -848,7 +883,7 @@ class WordMarkerTest {
             "sauf-a" to listOf("C'est ouvert tous les jours, sauf à Noël."),
             "avoir-tout-pour" to listOf("Il a tout pour lui."),
             "changer-de" to listOf("Il va changer des pneus.", "Je dois changer de la monnaie."),
-            "manquer-de-nom" to listOf("Il ne faut pas manquer des cours."),
+            "manquer-de-nom" to listOf("Il ne faut pas manquer des cours.", "Elle ne peut manquer de venir."),
             "quelque-chose-de" to listOf("Rapportez-moi quelque chose de vos voyages."),
             "si-seulement" to listOf("Je viendrai si seulement tu m'invites."),
             "en-avoir-pour" to listOf("J'en ai pour toi aussi.", "Il en a pour les enfants."),
@@ -858,18 +893,283 @@ class WordMarkerTest {
             "servir-de" to listOf("Je vais servir des fruits.", "Il sert de la soupe.", "Il sert d'abord les enfants."),
             "se-mettre-a" to listOf("Elle se met à l'aise."),
             "avoir-a-infinitif" to listOf("Il a à peine mangé."),
-            "tenir-a" to listOf("Il tient à la main un livre.", "Je le tiens à distance."),
+            "tenir-a" to listOf("Il tient à la main un livre.", "Je le tiens à distance.", "Il faut tenir à jour le registre."),
             "ne-pas-pouvoir-s-empecher" to listOf("Tu ne peux pas m'empêcher de partir."),
             "se-voir-infinitif" to listOf("Je suis content de te voir.", "Il me voit partir."),
             "se-faire-infinitif" to listOf("Il se fait tard.", "Ne me fais pas attendre."),
             "vouloir-que" to listOf("Ne veut-il que du pain ?"),
-            "ne-faire-que" to listOf("Ils ne sont faits que pour ça."),
+            "ne-faire-que" to listOf("Ils ne sont faits que pour ça.", "L'incendie n'a fait que des dégâts matériels.", "Tu ne fais que des bêtises."),
+            "faute-de" to listOf("C'est une faute de frappe.", "Il a fait une grosse faute d'orthographe."),
+            "de-peur-que" to listOf("Il y a eu plus de peur que de mal."),
+            "trouver-que" to listOf("Il se trouve que je le connais."),
+            "bien-que" to listOf("Il faut bien que je mange.", "C'est très bien que tu viennes.", "J'espère bien que tu viendras."),
+            "vivement" to listOf("Je souhaite vivement que tu viennes."),
+            "finir-par" to listOf("On va finir par un café."),
+            "en-etre-a" to listOf("Il en est au moins sûr.", "Il s'en fut à toute bride.", "Tout en étant à l'origine du projet, elle se tait."),
+            "il-y-a" to listOf("Il y a pensé toute la nuit.", "Il n'y a pas pensé.", "Il n'y a plus que nous."),
             "il-y-a-et" to listOf("Il y avait du monde."),
             "pas-question-de" to listOf("Ce n'est pas question de goût."),
             "s-attendre-a" to listOf("Attendez-vous à la gare ?"),
+            "rien-a-faire" to listOf("Tu n'auras presque rien à faire."),
+            "ou-est" to listOf("La ville où est la gare est grande."),
+            "plutot-que" to listOf("Je crois plutôt que tu as tort."),
+            "vu-que" to listOf("On n'a jamais vu qu'elle."),
+            "fr-trop-bien" to listOf("Elle est trop bien élevée."),
+            "attention-a" to listOf("Il dort sans prêter attention à ces bruits."),
+            "bonne-journee" to listOf("Ce fut une bonne journée."),
+            "bonne-nuit" to listOf("Après une bonne nuit, je suis frais."),
+            "etre-sur-de" to listOf("L'avion est très sûr.", "Les rues seraient plus sûres."),
+            "d-habitude" to listOf("C'est une question d'habitude.", "Il veut changer d'habitude."),
+            "tout-le-temps" to listOf("Il regrettait tout le temps perdu.", "Tu as tout le temps."),
+            "on-y-va" to listOf("On y va en voiture.", "Quand on y va, il pleut."),
+            "ca-suffit" to listOf("Ça suffit pour deux."),
         )
+        assertTrue(bundledMarker(topics = true).marks("Elle fait ses courses le samedi.").any { it.word.id == "tp-faire-les-courses" })
         for ((id, text) in used) assertTrue(marker.marks(text).any { it.word.id == id }, "$id isn't found in « $text »")
         for ((id, texts) in lookalikes) for (text in texts) assertTrue(marker.marks(text).none { it.word.id == id }, "$id is found in « $text »")
+    }
+
+    /** « pas », « plus », « très », and a few more words can stand inside an expression, and keep their own cards there. */
+    @Test
+    fun anExpressionIsReadAroundTheWordsInsideIt() {
+        val marker = bundledMarker()
+        fun opened(text: String) = marker.tappable(text).joinToString(" ") { "${text.substring(it.start, it.end)}=${it.word?.id}" }
+        fun assertOpens(text: String, expected: String) = assertTrue(expected in opened(text), "« $text »: ${opened(text)}")
+
+        assertOpens("Je n'ai pas besoin de toi.", "n'=grammar:ne ai=avoir-besoin-de pas=lx-pas-adv besoin de=avoir-besoin-de")
+        assertOpens("J'ai très envie de dormir.", "ai=avoir-envie-de très=lx-tres-adv envie de=avoir-envie-de")
+        assertOpens("Je n'ai plus besoin de rien.", "n'=grammar:ne... plus ai=avoir-besoin-de plus=grammar:ne... plus besoin de=avoir-besoin-de")
+        assertOpens("Il ne faut pas que tu partes.", "Il=il-faut-que ne=grammar:ne faut=il-faut-que pas=lx-pas-adv que=il-faut-que")
+        assertOpens("Je ne veux plus que tu viennes.", "ne=grammar:ne... plus veux=vouloir-que plus=grammar:ne... plus que=vouloir-que")
+        assertOpens("Il n'y a plus de lait.", "Il=il-y-a n'=grammar:ne... plus y a=il-y-a plus=grammar:ne... plus")
+        assertOpens("Il ne reste plus de pain.", "Il=il-reste ne=grammar:ne... plus reste=il-reste plus=grammar:ne... plus")
+        assertOpens("Je n'ai pas du tout envie de sortir.", "ai=avoir-envie-de pas=lx-pas-adv")
+        assertOpens("Je n'ai pas du tout envie de sortir.", "tout=pas-du-tout envie de=avoir-envie-de")
+        assertOpens("N'as-tu pas besoin d'aide ?", "as-tu=avoir-besoin-de pas=lx-pas-adv besoin d'=avoir-besoin-de")
+        assertOpens("Elle n'avait jamais eu très peur de lui.", "avait=avoir-peur-de jamais=lx-jamais-adv eu=avoir-peur-de très=lx-tres-adv peur de=avoir-peur-de")
+        assertOpens("Je ne me suis pas rendu compte de l'heure.", "me suis=se-rendre-compte pas=lx-pas-adv rendu compte de=se-rendre-compte")
+        assertOpens("Ce n'est pas à toi de décider.", "Ce=c-est-a-toi-de n'=grammar:ne est=c-est-a-toi-de pas=lx-pas-adv à toi de=c-est-a-toi-de")
+
+        // A trainer's gap takes the expression whole, with what stands inside it.
+        val mark = marker.marks("J'ai très envie d'un café.").single { it.word.id == "avoir-envie-de" }
+        assertEquals("ai très envie d", "J'ai très envie d'un café.".substring(mark.start, mark.end).trimEnd('\''))
+
+        // The same words, where leaving one out would make another phrase of them.
+        val apart = listOf(
+            "ne-faire-que" to "Je ne fais pas que travailler.",
+            "vouloir-que" to "Elle ne veut plus que dormir.",
+            "vouloir-que" to "Je ne veux pas que du pain.",
+            "il-faut-que" to "Il ne faut que deux heures.",
+            "il-faut-que" to "Il ne faut plus que deux jours.",
+            "il-reste" to "Il ne reste plus que toi.",
+            "il-reste" to "Il ne reste pas chez nous.",
+            "servir-de" to "Il ne sert pas de vin.",
+            "se-passer-de" to "Il ne se passe pas de jour sans qu'il appelle.",
+            "etre-a-infinitif" to "Elle n'est pas à Paris.",
+            "grammar:venir de" to "Il ne vient pas de Paris.",
+            "grammar:le long de" to "C'est l'os le plus long du corps.",
+        )
+        for ((id, text) in apart) assertTrue(marker.tappable(text).none { it.word?.id == id }, "$id is found in « $text »")
+        for (text in listOf("du tout", "du tout du tout", "pas", "il ne", "ne plus", "très très très")) marker.tappable(text)
+    }
+
+    /** Lines of everyday French where a rule of the finder applies, each beside one where the same words mean something else. */
+    @Test
+    fun everydayLinesOpenTheExpressionTheyMean() {
+        val marker = bundledMarker(topics = true)
+        fun opened(text: String) = marker.tappable(text).joinToString(" ", prefix = " ", postfix = " ") { "${text.substring(it.start, it.end)}=${it.word?.id}" }
+        val found = listOf(
+            "J'ai encore faim." to "ai=j-ai-faim encore=lx-encore-adv faim=j-ai-faim",
+            "Il est souvent en retard." to "est=etre-en-retard souvent=lx-souvent-adv en retard=etre-en-retard",
+            "Es-tu sûr ?" to "Es-tu sûr=etre-sur-de",
+            "Avez-vous faim ?" to "Avez-vous faim=j-ai-faim",
+            "A-t-elle raison ?" to "A-t-elle raison=avoir-raison",
+            "Tu m'en veux ?" to "m'=grammar:me en veux=en-vouloir-a",
+            "Il va m'en vouloir." to "m'=grammar:me en vouloir=en-vouloir-a",
+            "Je lui en ai voulu." to "lui=grammar:lui en ai voulu=en-vouloir-a",
+            "J'en veux à mon frère." to "en veux à=en-vouloir-a",
+            "Il me casse les pieds." to "casse les pieds=casser-les-pieds",
+            "Il s'en prend à son frère." to "s'en prend à=s-en-prendre-a",
+            "Elle m'a posé un lapin." to "a posé un lapin=poser-un-lapin",
+            "Il fait confiance à son frère." to "fait confiance à=faire-confiance",
+            "Je suis tombé amoureux de Paris." to "suis tombé amoureux de=tomber-amoureux",
+            "En ce qui me concerne, je reste." to "En ce qui me concerne=en-ce-qui-concerne",
+            "Il me faut du pain." to "Il me faut=il-faut-infinitif",
+            "Il te suffit de demander." to "Il te suffit de=il-suffit-de",
+            "Les arbres sont en fleurs." to "en fleurs=en-fleur",
+            "C'est perdre son temps." to "perdre son temps=perdre-son-temps",
+            "La page a été mise à jour." to "mise à jour=tp-mettre-a-jour",
+            "Il n'y a eu que trois survivants." to "n'=grammar:ne... que",
+            "Il a peur de nouveau." to "a peur=avoir-peur-de de nouveau=de-nouveau",
+            "T'es sûr ?" to "es sûr=etre-sur-de",
+            "Où est Paris ?" to "Où est=ou-est",
+            "Les villes ainsi que les villages." to "ainsi que=grammar:ainsi que",
+            "On rentre, vu qu'il pleut." to "vu qu'=vu-que",
+            "Le train plutôt que la voiture." to "plutôt que=plutot-que",
+            "Elle parle tout le temps de toi." to "tout le temps=tout-le-temps",
+            "Merci ! De rien." to "De rien=de-rien",
+            "À plus !" to "À plus=tp-a-plus",
+            "Tant qu'il pleut, je reste." to "Tant qu'=tant-que",
+            "Lâche pas !" to "Lâche pas=lache-pas",
+            "Pour finir, on a mangé un dessert." to "Pour finir=pour-finir",
+            "Au fait, tu viens ?" to "Au fait=au-fait",
+            "Au pire, on prendra un taxi." to "Au pire=au-pire",
+            "À la limite, je peux venir." to "À la limite=a-la-limite",
+            "Je suis brûlé." to "suis brûlé=tp-etre-brule",
+            "C'est chaud !" to "C'est chaud=tp-c-est-chaud",
+            "Bon appétit !" to "Bon appétit=bon-appetit",
+            "La page est régulièrement mise à jour." to "mise à jour=tp-mettre-a-jour",
+            "Les listes n'ont pas encore été mises à jour." to "mises à jour=tp-mettre-a-jour",
+            "Une fois mise à jour, la page s'ouvre." to "mise à jour=tp-mettre-a-jour",
+            "Il faut installer la dernière mise à jour." to "mise à jour=tp-mise-a-jour",
+            "Elle nous en veut encore." to "nous=grammar:nous en veut=en-vouloir-a",
+            "Ne nous en voulez pas." to "nous=grammar:nous en voulez=en-vouloir-a",
+            "Les voisins nous en veulent." to "nous=grammar:nous en veulent=en-vouloir-a",
+            "Je ne vous en veux pas." to "vous=grammar:vous en veux=en-vouloir-a",
+            "Tu ne peux pas m'en vouloir." to "m'=grammar:me en vouloir=en-vouloir-a",
+            "M'en veux-tu ?" to "M'=grammar:me en veux-tu=en-vouloir-a",
+            "À qui en veux-tu ?" to "en veux-tu=en-vouloir-a",
+            "Te rends-tu compte ?" to "Te rends-tu compte=se-rendre-compte",
+            "Vous rendez-vous compte de cela ?" to "Vous rendez-vous compte de=se-rendre-compte",
+            "S'en va-t-il ?" to "S'en va-t-il=s-en-aller",
+            "Où vous rendez-vous ?" to "rendez=lx-rendre-verb vous=grammar:vous",
+            "J'ai un rendez-vous." to "rendez-vous=lx-rendez-vous-noun",
+            "Y a-t-il du pain ?" to "Y a-t-il=il-y-a",
+            "De quoi s'agit-il ?" to "s'agit-il=il-s-agit-de",
+            "Il y a tellement de monde." to "Il y a=il-y-a tellement=lx-tellement-adv",
+            "On a tout le temps des problèmes." to "tout le temps=tout-le-temps",
+            "Je ne pars pas tant que ça dure." to "tant que=tant-que",
+            "Tant que ça te plaît, continue." to "Tant que=tant-que",
+            "Bon, à plus dans le bus." to "à plus=tp-a-plus",
+            "Lâche pas la patate !" to "Lâche pas=lache-pas",
+            "Es-tu brûlé ?" to "Es-tu brûlé=tp-etre-brule",
+            "Tu vas être brûlé." to "être brûlé=tp-etre-brule",
+            "Je ne sais pas où est Marie." to "où est=ou-est",
+            "Je tiens à mes amis." to "tiens à=tenir-a",
+            "J'ai beau essayer, rien ne marche." to "ai beau=avoir-beau",
+            "Ça me casse les pieds de devoir attendre." to "casse les pieds=casser-les-pieds",
+            "Il casse les pieds de tout le monde." to "casse les pieds=casser-les-pieds",
+            "Nous tenons à vous remercier." to "tenons à=tenir-a",
+            "Vous tenez à votre voiture." to "tenez à=tenir-a",
+            "Et vous, vous êtes sûr de venir ?" to "êtes sûr de=etre-sur-de",
+            "Nous, nous sommes brûlés ce soir." to "sommes brûlés=tp-etre-brule",
+            "Il y a de nouveau du bruit." to "de nouveau=de-nouveau",
+            "Je crois qu'il y a de nouveau un problème." to "de nouveau=de-nouveau",
+            "Personne ne vous en veut." to "vous=grammar:vous en veut=en-vouloir-a",
+            "Ceux qui nous en veulent sont jaloux." to "nous=grammar:nous en veulent=en-vouloir-a",
+            "Il ne faut pas m'en vouloir." to "m'=grammar:me en vouloir=en-vouloir-a",
+            "Je suis désolé. Arrête de m'en vouloir." to "m'=grammar:me en vouloir=en-vouloir-a",
+            "Ta sœur va t'en vouloir." to "t'=grammar:te en vouloir=en-vouloir-a",
+            "Comment ça va au fait ?" to "au fait=au-fait",
+            "On attendra au pire dix minutes." to "au pire=au-pire",
+            "Ça coûte au pire 20 euros." to "au pire=au-pire",
+            "Il y en a tout le temps." to "tout le temps=tout-le-temps",
+            "Tant que ça l'amuse, laisse-le faire." to "Tant que=tant-que",
+        )
+        for ((text, expected) in found) assertTrue(" $expected " in opened(text), "« $text »: ${opened(text)}")
+        val apart = listOf(
+            "beaucoup-de" to "Il a beaucoup plus de temps.",
+            "bien-que" to "Il est bien plus que ça.",
+            "autant-de-que" to "D'autant plus de travail que prévu.",
+            "il-y-a" to "Il n'y a eu que trois survivants.",
+            "etre-voue-a" to "Elle s'est vouée à son travail.",
+            "tp-etre-brule" to "Tu t'es brûlé.",
+            "tp-etre-brule" to "Le rôti est brûlé.",
+            "il-reste" to "Il restera pas plus de quatre jours.",
+            "en-etre-a" to "En été à Paris, il fait chaud.",
+            "tenir-a" to "Il faut s'en tenir à la loi.",
+            "ou-est" to "Où est né Victor Hugo ?",
+            "grammar:ainsi que" to "Ce n'est pas ainsi que ça marche.",
+            "vu-que" to "Avez-vous vu que la porte est ouverte ?",
+            "vu-que" to "À peine l'avait-il vu que la porte s'ouvrit.",
+            "plutot-que" to "C'est plutôt que j'ai peur.",
+            "tout-le-temps" to "Prends tout le temps de réfléchir.",
+            "de-rien" to "Elle ne se souvient de rien.",
+            "tp-a-plus" to "Il est à plus de cent mètres.",
+            "tant-que" to "En tant qu'ami, je te le dis.",
+            "tant-que" to "Pas tant que ça.",
+            "lache-pas" to "Il ne me lâche pas.",
+            "pour-finir" to "Il a une heure pour finir le livre.",
+            "pour-finir" to "Elle a travaillé comme une forcenée pour finir à temps.",
+            "au-fait" to "Il est au fait des dangers.",
+            "au-pire" to "Prépare-toi au pire.",
+            "a-la-limite" to "Il habite à la limite de la ville.",
+            "tp-c-est-chaud" to "Ne touche pas, c'est chaud !",
+            "bon-appetit" to "J'ai bon appétit.",
+            "de-suite" to "Et ainsi de suite.",
+            "en-vouloir-a" to "T'en veux un ?",
+            "en-vouloir-a" to "Du pain ? J'en veux.",
+            "en-vouloir-a" to "Je m'en veux.",
+            "en-vouloir-a" to "Je vais m'en vouloir.",
+            "en-vouloir-a" to "Il ne faut pas t'en vouloir.",
+            "grammar:ne... plus" to "Il ne faut pas plus de sel.",
+            "etre-voue-a" to "Nous nous sommes voués à cette tâche.",
+            "tp-etre-brule" to "Vous vous êtes brûlés ?",
+            "tp-etre-brule" to "Le document doit être brûlé.",
+            "en-vouloir-a" to "Nous n'en voulons pas.",
+            "en-vouloir-a" to "Vous en voulez ?",
+            "en-vouloir-a" to "En veux-tu encore ?",
+            "en-vouloir-a" to "T'en veux-tu ?",
+            "en-vouloir-a" to "Il a tort de s'en vouloir.",
+            "en-etre-a" to "Elle en fut à la fois inquiète et réjouie.",
+            "casser-les-pieds" to "Il a cassé les pieds de la chaise.",
+            "avoir-beau" to "On n'a jamais eu plus beau temps.",
+            "avoir-beau" to "Elle a beau jeu.",
+            "bien-que" to "Il n'y a bien que lui pour le croire.",
+            "de-nouveau" to "Rien de nouveau ?",
+            "grammar:ainsi que" to "Ce n'est qu'ainsi que tu réussiras.",
+            "grammar:ainsi que" to "C'est à peu près ainsi que tout a commencé.",
+            "vu-que" to "Il a très vite vu que c'était faux.",
+            "vu-que" to "Elle a tout de suite vu que ça n'allait pas.",
+            "tout-le-temps" to "Tu as tout le temps du monde.",
+            "tout-le-temps" to "Pendant tout le temps de la guerre, il s'est caché.",
+            "de-rien" to "Ils parlent de tout et de rien.",
+            "tp-a-plus" to "Il n'est pas prêt à plus.",
+            "tant-que" to "Tu l'aimes tant que ça ?",
+            "tant-que" to "J'en ai tant que je m'y perds.",
+            "tant-que" to "Tant que faire se peut.",
+            "au-fait" to "Venons-en au fait.",
+            "au-fait" to "Vous voilà au fait.",
+            "au-pire" to "Il est arrivé au pire moment.",
+            "au-pire" to "Il faut se préparer au pire et espérer.",
+            "tenir-a" to "Je tiens à votre disposition les documents.",
+            "tenir-a" to "Nous nous tenons à vos côtés.",
+            "tenir-a" to "Vous nous tenez à l'œil.",
+            "casser-les-pieds" to "Il a cassé les pieds du lit.",
+            "de-nouveau" to "Qu'est-ce qu'il y a de nouveau ?",
+            "de-nouveau" to "Qu'y a-t-il de nouveau ?",
+            "de-nouveau" to "Voilà ce qu'il y a de nouveau dans cette version.",
+            "de-nouveau" to "J'ai rencontré quelqu'un de nouveau.",
+            "en-vouloir-a" to "Certains d'entre nous en veulent plus.",
+            "en-vouloir-a" to "Vous allez vous en vouloir.",
+            "en-vouloir-a" to "Je n'arrête pas de m'en vouloir.",
+            "au-fait" to "Il faut en venir au fait.",
+            "au-pire" to "Il faut s'attendre au pire.",
+            "tout-le-temps" to "On a tout le temps.",
+            "tant-que" to "Tu travailles tant que ça en ce moment ?",
+            "tant-que" to "Ça coûte tant que ça maintenant ?",
+            "tant-que" to "Tu voyages tant que ça l'été ?",
+        )
+        val ids = listOf("core.json", "frequency.json", "topics.json").flatMap { DeckParser.parse(File(deckDir(), it).readText()).entries }.mapTo(HashSet()) { it.id }
+        for ((id, text) in apart) {
+            assertTrue(id in ids || id.startsWith("grammar:"), "no card is called $id")
+            assertTrue(marker.tappable(text).none { it.word?.id == id }, "$id is found in « $text »: ${opened(text)}")
+        }
+    }
+
+    /** The plurals and singulars of words of several words, but only of a card with no article: « le chat » is no expression. */
+    @Test
+    fun aNounOfSeveralWordsIsFoundInItsOtherForms() {
+        fun card(id: String, term: String) = MarkWord(id, term, id, Level.A2, "nom")
+        val marker = WordMarker(
+            listOf(card("pomme", "pomme de terre"), card("photo", "appareil photo"), card("reseau", "réseaux sociaux"), card("pneu", "pneu d'hiver"), card("chat", "le chat")),
+        )
+        fun marks(text: String) = marker.marks(text).map { text.substring(it.start, it.end) to it.word.id }
+        assertEquals(listOf("pommes de terre" to "pomme"), marks("des pommes de terre"))
+        assertEquals(listOf("appareils photo" to "photo"), marks("des appareils photo"))
+        assertEquals(listOf("réseau social" to "reseau"), marks("un réseau social"))
+        assertEquals(listOf("pneus d'hiver" to "pneu"), marks("des pneus d'hiver"))
+        assertEquals(listOf("chats" to "chat"), marks("les chats"))
     }
 
     /** The finder's rules name their card by its term, so a card that is reworded must not leave its rule behind. */
@@ -887,12 +1187,24 @@ class WordMarkerTest {
         val marker = bundledMarker()
         val phrases = listOf(
             "et si que de que ne le même ça fait un tel ", "le même ", "et si\u200b", "il reste 5 ", "avez-vous de ", "je ne peux pas m'empêcher de ",
+            "il ne faut pas plus ", "ai pas du tout très ", "n'ai plus besoin ",
         )
         marker.marks(phrases.joinToString("").repeat(20))
         for (phrase in phrases) {
             val text = phrase.repeat(100_000 / phrase.length)
             val took = measureTime { marker.marks(text) }
             assertTrue(took < 5.seconds, "« $phrase »: $took")
+        }
+    }
+
+    /** A pasted line with no spaces, only marks, or one word over and over is read in a moment too. */
+    @Test
+    fun oddTextsAreReadQuickly() {
+        val marker = bundledMarker()
+        for (part in listOf("ainsi", "i", "aussi-", "a-t-", "l'", "’", "…", ", ", "« » ", "\n", "😀", "e\u0301", "pas ", "plus ", "il vit très ", "à peine ", "en vouloir ")) {
+            val text = part.repeat(50_000 / part.length)
+            val took = measureTime { marker.tappable(text) }
+            assertTrue(took < 5.seconds, "« $part »: $took")
         }
     }
 
@@ -912,7 +1224,7 @@ class WordMarkerTest {
         assertEquals("lx-point-adv", id("Point du tout, Madame.", "point"))
         assertEquals("lx-point-adv", id("Je viens pour ne vous point ennuyer.", "point"))
         assertEquals("lx-point-noun", id("Passons au point suivant.", "point"))
-        assertEquals("lx-point-noun", id("Je comprends ton point de vue, à ce point.", "point", 1))
+        assertEquals("lx-point-noun", id("Je comprends ton point de vue, à ce point.", "point"))
         // « bien que » is « although » only where it starts a clause.
         assertTrue(marker.marks("Je sais bien que tu as raison.").none { it.word.id == "bien-que" })
         assertTrue(marker.marks("Il parle aussi bien que toi.").none { it.word.id == "bien-que" })
@@ -1075,6 +1387,89 @@ class WordMarkerTest {
         assertEquals("lx-tonner-verb", id("La calomnie éclate et tonne.", "tonne"))
         // « mi- » and « lèse- » are prefixes.
         assertEquals(null, id("Un crime de lèse-humanité.", "lèse"))
+        // « venir de » and « même si » only where they are the grammar point, « ne… plus » far from its « ne ».
+        assertEquals("grammar:venir de", id("Je viens de rentrer.", "viens de"))
+        assertEquals("lx-venir-verb", id("Ce mot vient d'une racine latine.", "vient"))
+        assertEquals("grammar:même si", id("Même s'il pleut, on sort.", "Même s'"))
+        assertEquals("lx-meme-adv", id("Il est parti sans savoir même s'il reviendrait.", "même"))
+        assertEquals("grammar:ainsi que", id("Les villes ainsi que les villages.", "ainsi que"))
+        assertEquals("lx-ainsi-adv", id("C'est ainsi que tout commence.", "ainsi"))
+        assertEquals("grammar:ne... plus", id("On n'a plus de lait et plus de pain.", "plus", 1))
+        assertEquals("grammar:ne... plus", id("Cela ne doit donc plus nous étonner.", "plus"))
+        // « fort », « haut », « bas », « droit »: how something is, or how it is done.
+        assertEquals("lx-fort-adj", id("Il est devenu trop fort.", "fort"))
+        assertEquals("lx-fort-adv", id("Il est fort tard.", "fort"))
+        assertEquals("lx-fort-adv", id("Parle plus fort !", "fort"))
+        assertEquals("lx-haut-adv", id("Elle parlait haut.", "haut"))
+        assertEquals("lx-bas-adv", id("Elle a parlé bas de peur qu'on ne l'entende.", "bas"))
+        assertEquals("lx-droit-adv", id("Il a marché droit vers le narrateur.", "droit"))
+        assertEquals("lx-inquiet-adj", id("Elle revenait inquiète de tout.", "inquiète"))
+        assertEquals("lx-inquieter-verb", id("Le bruit inquiète l'école.", "inquiète"))
+        assertEquals("lx-dejeuner-verb", id("Elle est partie déjeuner.", "déjeuner"))
+        assertEquals("lx-ecouter-verb", id("C'est celui qui l'écoute.", "écoute"))
+        assertEquals("lx-faute-noun", id("À qui la faute ?", "faute"))
+        assertEquals(null, id("Jean de La Fontaine a écrit des fables.", "Fontaine"))
+    }
+
+    @Test
+    fun aFormOfTwoVerbsOpensTheOneMeant() {
+        val marker = bundledMarker()
+        fun verb(text: String, form: String): String? = marker.tappable(text).first { it.text.endsWith(form) }.word?.id
+        for (text in listOf(
+            "Le film m'a plu.", "Ça ne m'a pas plu.", "Ce spectacle m'a énormément plu.", "Le film a plu à tout le monde.", "L'idée a plu.",
+            "Il nous a plu de venir.", "Ils se sont plu ici.", "Est-ce que ça t'a plu ?",
+        )) assertEquals("lx-plaire-verb", verb(text, "plu"), text)
+        for (text in listOf("Il a plu toute la nuit.", "Il a beaucoup plu cette semaine.", "Il n'a pas plu depuis un mois.", "A-t-il plu hier ?", "Il a plu à Québec.", "Il y a plu.")) {
+            assertEquals("lx-pleuvoir-verb", verb(text, "plu"), text)
+        }
+        assertEquals("lx-pleuvoir-verb", verb("Il plut toute la nuit.", "plut"))
+        assertEquals("lx-plaire-verb", verb("Il plut à tout le monde.", "plut"))
+        assertEquals("lx-fondre-verb", verb("La neige fondait au soleil.", "fondait"))
+        assertEquals("lx-fondre-verb", verb("Les glaces fondent vite.", "fondent"))
+        assertEquals("lx-fonder-verb", verb("Ils fondent une association.", "fondent"))
+        assertEquals("lx-fonder-verb", verb("Les espoirs se fondaient sur lui.", "fondaient"))
+        // After an auxiliary, the verb that has the form as its participle.
+        assertEquals("lx-taire-verb", verb("Elle s'est tue.", "tue"))
+        assertEquals("lx-meprendre-verb", verb("Elle s'est méprise sur lui.", "méprise"))
+        assertEquals("lx-teindre-verb", verb("Elle s'est teinte en blonde.", "teinte"))
+        assertEquals("lx-peindre-verb", verb("Il peignait des paysages.", "peignait"))
+        assertEquals("lx-voir-verb", verb("Ils virent un loup.", "virent"))
+    }
+
+    @Test
+    fun aWordTypedWithoutItsAccentOrLigatureIsFound() {
+        val marker = bundledMarker()
+        fun id(text: String, word: String): String? = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == word }?.word?.id
+        assertEquals("lx-soeur-noun", id("Ma soeur dort.", "soeur"))
+        assertEquals("lx-oeuf-noun", id("Des oeufs et du pain.", "oeufs"))
+        assertEquals("lx-ecole-noun", id("Ecole fermée.", "Ecole"))
+        assertEquals("lx-etat-noun", id("Pour l'Etat, tout va bien.", "Etat"))
+        assertEquals("ca-marche", id("Ca marche.", "Ca marche"))
+        assertEquals("a-demain", id("A demain !", "A demain"))
+        assertEquals("grammar:à", id("A Paris, on mange bien.", "A"))
+        assertEquals("grammar:à", id("A 8 heures, je pars.", "A"))
+        // « A mangé trop vite » leaves out its subject; an initial and a company's sales stay as they are.
+        assertEquals("lx-manger-verb", id("A mangé trop vite.", "A mangé"))
+        assertEquals(null, id("Le CA de la société.", "CA"))
+        assertEquals(null, id("Ô mon Dieu", "Ô"))
+        // Only at the start of a sentence, and only with a capital: a lower-case « a » is « avoir ».
+        assertEquals("lx-avoir-verb", id("Il a une ecole.", "a"))
+        assertEquals(null, id("Il a une ecole.", "ecole"))
+    }
+
+    @Test
+    fun aFeminineWrittenBesideItsWordIsOneWordWithIt() {
+        val marker = bundledMarker()
+        for (word in listOf("étudiant·e·s", "étudiant•e•s", "étudiant.e.s", "étudiant-e-s", "étudiant(e)s")) {
+            val text = "Les $word arrivent."
+            assertEquals(listOf("Les", word, "arrivent"), marker.tappable(text).map { text.substring(it.start, it.end) })
+            assertEquals("lx-etudiant-noun", marker.tappable(text)[1].word?.id, word)
+        }
+        assertEquals("grammar:tous", marker.tappable("Tou·te·s ensemble.").first().word?.id)
+        assertEquals("je-suis-desole", marker.tappable("Je suis désolé(e).").single().word?.id)
+        // A full stop without its space, and an order.
+        assertEquals(listOf("il", "est venu", "les", "autres"), marker.tappable("Il est venu.Les autres.").map { it.text })
+        assertEquals(listOf("prends", "les"), marker.tappable("Prends-les !").map { it.text })
     }
 
     @Test
@@ -1200,6 +1595,9 @@ class WordMarkerTest {
         assertTrue(asked.any { it.first == "elle" }, "$asked")
         val said = parts("leur a-t-il dit.")
         assertTrue(said.any { it.first == "a-t" && it.second == "lx-avoir-verb" }, "$said")
+        // A trainer's gap ends there too.
+        val gap = marker.marks("leur a-t-il dit.").single { it.word.id == "lx-avoir-verb" }
+        assertEquals("a-t", "leur a-t-il dit.".substring(gap.start, gap.end))
     }
 
     @Test
@@ -1225,7 +1623,7 @@ class WordMarkerTest {
             "rat-ville-champs-simple" to listOf("ont eu peur" to "avoir-peur-de", "Mieux vaut" to "mieux-vaut"),
             "chat-botte-simple" to listOf("Pendant ce temps" to "pendant-ce-temps"),
             "chevre-seguin-simple" to listOf("s'habituerait à" to "s-habituer-a", "au début" to "au-debut", "Rien à faire" to "rien-a-faire", "folle de joie" to "fou-de-joie", "Au lever du jour" to "au-lever-du-jour"),
-            "loup-agneau-simple" to listOf("à la recherche d'" to "a-la-recherche-de", "as dit du mal" to "dire-du-mal-de", "sans autre forme de procès" to "sans-autre-forme-de-proces", "La raison du plus fort est toujours la meilleure" to "raison-du-plus-fort"),
+            "loup-agneau-simple" to listOf("à la recherche d'" to "a-la-recherche-de", "as dit du mal de" to "dire-du-mal-de", "sans autre forme de procès" to "sans-autre-forme-de-proces", "La raison du plus fort est toujours la meilleure" to "raison-du-plus-fort"),
             "chene-roseau-simple" to listOf("a tenu bon" to "tenir-bon"),
             "cendrillon-simple" to listOf("en pleurs" to "en-pleurs"),
             "cigale-fourmi" to listOf("crier famine" to "crier-famine", "Nuit et jour" to "nuit-et-jour"),
@@ -1246,6 +1644,63 @@ class WordMarkerTest {
             phrases.filter { (phrase, card) -> phrase.trimEnd('\'') to card !in marks }.map { "$id: $it" }
         }
         assertTrue(missing.isEmpty(), "Not found as one phrase:\n${missing.joinToString("\n")}")
+    }
+
+    @Test
+    fun anEverydayPhraseOpensItsCardOnlyWhereItIsOne() {
+        val marker = bundledMarker()
+        fun opened(text: String) = marker.tappable(text).mapNotNull { it.word?.id }
+        val phrases = listOf(
+            Triple("je-ne-sais-pas", "Je ne sais pas comment faire.", "Je ne sais pas mentir."),
+            Triple("ne-quittez-pas", "Ne quittez pas, je vous la passe.", "Ne quittez pas la salle."),
+            Triple("ne-quittez-pas", "Ne quittez pas s'il vous plaît.", "Ne quittez pas s'il pleut."),
+            Triple("c-est-beau", "Non, c'est beau, j'ai fini.", "C'est beau, la neige, le soir !"),
+            Triple("c-est-beau", "OK, c'est beau.", "Oui, c'est beau, la mer."),
+            Triple("etre-dans-le-champ", "Tu es dans le champ.", "Les vaches sont dans le champ."),
+            Triple("etre-dans-le-champ", "Là, vous êtes vraiment dans le champ.", "Vous êtes dans le champ de la caméra."),
+            Triple("en-tant-que", "Je te parle en tant qu'ami.", "J'en ai tant que je m'y perds."),
+            Triple("d-ailleurs", "Elle vient, d'ailleurs.", "Pour qui vient d'ailleurs, c'est difficile."),
+            Triple("d-ailleurs", "Il vient d'ailleurs de partir.", "Ses parents venaient d'ailleurs."),
+            Triple("au-secours", "Au secours ! Il ne sait pas nager !", "Le chevalier vola au secours de la reine."),
+            Triple("comme-tu-veux", "Fais comme tu veux.", "Comme tu veux partir, partons."),
+            Triple("ca-me-va", "Samedi, ça me va.", "Ça me va droit au cœur."),
+            Triple("ca-ne-fait-rien", "Ça ne fait rien, j'en ai un autre.", "Ça ne fait rien contre la douleur."),
+            Triple("bien-se-passer", "Tout va bien se passer.", "On peut bien se passer de lui."),
+            Triple("se-faire-mal", "Il s'est fait mal au dos.", "Il s'est fait mal voir."),
+            Triple("bonne-soiree", "Passez une bonne soirée !", "J'ai passé une bonne soirée."),
+            Triple("bon-week-end", "Je te souhaite un bon week-end.", "Tu as eu un bon week-end ?"),
+            Triple("bonne-fin-de-semaine", "Bonne fin de semaine, à lundi !", "C'était une bonne fin de semaine."),
+            Triple("tiens-tenez", "Tiens, il neige !", "Tiens la porte, il neige !"),
+            Triple("tiens-tenez", "Ah, tenez ! Voilà vos clés.", "Vous tenez ? Je lâche."),
+            Triple("vas-y", "Allez, vas-y, raconte !", "Vas-y en train."),
+            Triple("vas-y", "— Je peux ? — Allez-y.", "Allez-y doucement."),
+            Triple("allo", "Allô ? C'est Marie.", "Ah ! C'est Marie."),
+            Triple("je-t-aime", "Je t'aime, papa.", "Je t'aime bien, mais on n'est qu'amis."),
+            Triple("ca-va", "Salut, ça va ?", "Ça va, merci."),
+            Triple("ca-va", "Tu es tout pâle. Ça va ?", "Ça va prendre combien de temps ?"),
+            Triple("et-toi", "Et toi, tu viens ?", "Il est assis entre elle et toi ?"),
+            Triple("et-toi", "Ça va bien, merci. Et vous ?", "Et vous partez déjà ?"),
+            Triple("toi-aussi", "Merci, vous aussi !", "Je l'ai fait pour vous aussi bien que pour moi."),
+            Triple("qu-est-ce-qu-il-y-a", "Qu'est-ce qu'il y a encore ?", "Qu'est-ce qu'il y a dans ce sac ?"),
+            Triple("qu-est-ce-qui-se-passe", "Qu'est-ce qui se passe ici ?", "Qu'est-ce qui se passe si je clique ?"),
+            Triple("qu-est-ce-que-c-est", "Qu'est-ce que c'est que ce bruit ?", "Qu'est-ce que c'est beau !"),
+            Triple("je-dois-y-aller", "Il est tard, je dois y aller.", "Je dois y aller en train."),
+            Triple("j-arrive", "Oui, j'arrive !", "Quand j'arrive, il dort."),
+            Triple("j-arrive", "J'arrive, ne partez pas !", "J'arrive à Lyon demain."),
+            Triple("j-arrive", "Je ferme la porte et j'arrive.", "J'arrive 5 minutes avant toi."),
+            Triple("depeche-toi", "Alors dépêchez-vous !", "Dépêche-toi de manger."),
+            Triple("tais-toi", "Tais-toi, j'écoute !", "Tais-toi une minute."),
+            Triple("asseyez-vous", "Entrez, asseyez-vous.", "Assieds-toi sur ce tabouret."),
+            Triple("bonnes-vacances", "Bonnes vacances à tous !", "On a passé de bonnes vacances."),
+            Triple("etre-allergique-a", "Mon frère est allergique aux chats.", "Mon frère est allergique."),
+        )
+        for ((card, meant, not) in phrases) {
+            assertTrue(card in opened(meant), "$meant doesn't open $card")
+            assertTrue(card !in opened(not), "$not opens $card")
+        }
+        // Looked up on its own, a word is the verb.
+        assertEquals(listOf("lx-tenir-verb"), opened("tiens"))
+        assertEquals("lx-tenir-verb", marker.singleWords("Tiens, il neige !").first().word?.id)
     }
 
     @Test
@@ -1304,28 +1759,28 @@ class WordMarkerTest {
         val properNouns = setOf(
             "agnella", "alluye", "alsace", "amérique", "angleterre", "angéline", "antoine", "aouda", "apollo", "aramis",
             "aristophane", "aristote", "arsène", "artagnan", "athos", "aubain", "avenant", "babylone", "baptiste", "bartholo", "basile",
-            "beaumanoir", "benali", "berlin", "billot", "blanquette", "bologne", "bombay", "bordeaux", "boston",
-            "bretagne", "brébeuf", "cabriole", "cadichon", "calcutta", "californie", "camille", "canada", "candide", "carabas", "cendrillon",
+            "beaumanoir", "benali", "berlin", "bertrand", "billot", "blanquette", "bologne", "bombay", "bordeaux", "boston",
+            "bouchard", "bretagne", "brébeuf", "cabriole", "cadichon", "calcutta", "californie", "camille", "canada", "candide", "carabas", "cendrillon",
             "chagny", "chapdelaine", "charles", "charmant", "chartres", "christine", "claire", "clam", "clèves", "colbert",
-            "combourg", "combray", "coulanges", "créquy", "cunégonde", "césar", "daaé", "descartes", "digne", "dijon", "dombes",
-            "dreyfus", "drôlette", "duguesclin", "eldorado", "emilie", "erik", "etienne", "europe", "f", "fanchon",
-            "fix", "florence", "florine", "fogg", "forestier", "france", "francisco", "franklin", "frantz", "français",
-            "françois", "félicité", "félix", "gabriel", "gabrielle", "galifron", "ganimard", "gatineau", "geffosses",
-            "georges", "gordon", "grenoble", "gringoire", "haddad", "hamel", "harfleur", "hauterive", "henri", "hong", "horace", "hugo",
+            "colin", "combourg", "combray", "coulanges", "créquy", "cunégonde", "césar", "daaé", "delmas", "descartes", "didier", "digne", "dijon", "dombes",
+            "dreyfus", "drôlette", "duguesclin", "eldorado", "emilie", "enzo", "erik", "etienne", "eugène", "europe", "f", "fanchon",
+            "fix", "florence", "florine", "fogg", "fontaine", "forestier", "france", "francisco", "franklin", "frantz", "français",
+            "françois", "félicité", "félix", "gabriel", "gabrielle", "gagnon", "galifron", "ganimard", "gaspé", "gaston", "gatineau", "geffosses",
+            "georges", "gilles", "gordon", "grenoble", "gringoire", "haddad", "hallier", "hamel", "harfleur", "hauterive", "henri", "hong", "horace", "hubert", "hugo",
             "ier", "ii", "iii", "inde", "inès", "ite", "iv", "ix", "jean", "jeanne", "jefferson", "jesrad", "joe",
-            "julien", "jupiter", "karim", "kong", "lac-saint-jean", "laigle", "latulipe", "lauzun", "laval", "lavaltrie",
-            "lefèvre", "lille", "locke", "loisel", "londres", "lorraine", "lou", "louis", "louise", "louvre", "lucas", "lupin", "lyon",
-            "léa", "léon", "léonie", "madrid", "maintenon", "malvina", "marc", "marchiennes", "maria", "marie",
-            "marseillaise", "martin", "mathilde", "maude", "maupassant", "mcgill", "melaine", "mercier", "micromégas", "mignone",
-            "missa", "mme", "moabdar", "montboissier", "montbrun", "montpensier", "montréal", "montsou", "morel", "myriel",
-            "méditerranée", "nadia", "nanterre", "nantes", "nelly", "new", "nicolas", "noémie", "o", "orléans", "oromase", "palais-royal", "pangloss",
+            "josiane", "josée", "julien", "jupiter", "karim", "kong", "lac-saint-jean", "laigle", "latulipe", "lauzun", "laval", "lavaltrie",
+            "lavoie", "lefèvre", "lemoine", "lille", "locke", "loisel", "londres", "lorraine", "lou", "louis", "louise", "louvre", "lucas", "lupin", "lyon",
+            "léa", "léon", "léonie", "madrid", "maillard", "maintenon", "malo", "malvina", "marc", "marchiennes", "maria", "marie",
+            "marseillaise", "martin", "martine", "mathilde", "maude", "maupassant", "mcgill", "melaine", "mercier", "micromégas", "mignone",
+            "mireille", "missa", "mme", "moabdar", "montboissier", "montbrun", "montpensier", "montréal", "montsou", "morel", "myriel",
+            "méditerranée", "nadia", "nadège", "nanterre", "nantes", "nelly", "new", "nicolas", "nora", "noémie", "o", "orléans", "oromase", "palais-royal", "pangloss",
             "paquette", "paris", "passepartout", "paty", "paul", "perrault", "perrette", "perrin", "phileas", "pierre", "pierrot",
             "pilou", "porthos", "proust", "provence", "péribonka", "quimper", "quint", "québec", "r", "rageuse", "ramponneau",
-            "raoul", "renart", "renaude", "retz", "rohan", "rome", "rose", "rosette", "roux", "rozaine",
-            "saint-laurent", "samira", "samuel", "san", "sarre", "saturne", "seguin", "seine", "sido", "simon", "sirius",
-            "socrate", "sophie", "soussio", "suède", "suez", "thomas", "toucques", "tours", "truitonne", "tréville", "underdown", "v",
-            "valjean", "vallière", "vi", "victor", "vii", "viii", "violette", "voltaire", "washington", "x", "xavier", "xi", "xiv", "xv",
-            "yasmine", "yokohama", "york", "zadig", "ève", "élodie", "élysées", "états-unis", "étienne",
+            "raoul", "renart", "renaude", "retz", "rohan", "rome", "rose", "rosette", "roussel", "roux", "rozaine",
+            "saint-laurent", "samira", "samuel", "san", "sandrine", "sarre", "saturne", "seguin", "seine", "sido", "simon", "sirius",
+            "socrate", "solène", "sophie", "soussio", "suède", "suez", "thierry", "thomas", "toucques", "tours", "truitonne", "tréville", "underdown", "v",
+            "valbrune", "valjean", "vallière", "vasselot", "vi", "victor", "vidal", "vii", "viii", "violette", "voltaire", "washington", "x", "xavier", "xi", "xiv", "xv",
+            "yasmine", "yokohama", "york", "zadig", "ève", "élodie", "élysées", "émile", "états-unis", "étienne",
         )
         val uncovered = mutableListOf<String>()
         val deadGloss = mutableListOf<String>()
@@ -1388,12 +1843,54 @@ class WordMarkerTest {
         val deckDir = deckDir()
         val words = (listOf("core.json", "frequency.json") + if (topics) listOf("topics.json") else emptyList()).flatMap { name ->
             DeckParser.parse(File(deckDir, name).readText()).entries.map {
-                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All)
+                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All, feminine = it.feminine)
             }
         }
         val forms = WordForms.parse(File(deckDir, "forms.json").readText())
         val grammar = GrammarWords.markWords(GrammarWords.parse(File(deckDir, "grammar.json").readText()))
         return WordMarker(words, forms, grammar, exceptions)
+    }
+
+    @Test
+    fun aNounOfSeveralWordsOpensItsCardAndEachWordAloneItsOwn() {
+        val marker = bundledMarker(topics = true)
+        fun opened(text: String) = marker.marks(text).associate { text.substring(it.start, it.end) to it.word.id }
+
+        val together = mapOf(
+            "Il épluche des pommes de terre." to ("pommes de terre" to "tp-pomme-de-terre"),
+            "J'ai des maux de tête." to ("maux de tête" to "tp-mal-de-tete"),
+            "Les animaux de compagnie sont interdits." to ("animaux de compagnie" to "tp-animal-de-compagnie"),
+            "Il y a deux centres commerciaux." to ("centres commerciaux" to "tp-centre-commercial"),
+            "Ils vendent des appareils photo." to ("appareils photo" to "tp-appareil-photo"),
+            "Elle porte des boucles d'oreilles." to ("boucles d'oreilles" to "tp-boucle-d-oreille"),
+            "Ce sont des femmes d'affaires." to ("femmes d'affaires" to "tp-homme-d-affaires"),
+            "Il a une petite amie." to ("petite amie" to "tp-petit-ami"),
+            "Mes grands-parents arrivent." to ("grands-parents" to "tp-grands-parents"),
+            "C'est un nouveau réseau social." to ("réseau social" to "tp-reseaux-sociaux"),
+            "Il reste un petit pois." to ("petit pois" to "tp-petits-pois"),
+            "La salle de bain est libre." to ("salle de bain" to "tp-salle-de-bains"),
+            "L'agence de voyage est fermée." to ("agence de voyage" to "tp-agence-de-voyages"),
+            "On va au centre d'achat." to ("centre d'achat" to "tp-centre-d-achats"),
+            "J'aime le beurre de cacahuètes." to ("beurre de cacahuètes" to "tp-beurre-de-cacahuete"),
+        )
+        for ((text, expected) in together) assertEquals(expected.second, opened(text)[expected.first], text)
+
+        val apart = opened("Une pomme est tombée par terre, dans la salle, sur le sac et la machine.")
+        assertEquals("lx-pomme-noun", apart["pomme"])
+        assertEquals("lx-salle-noun", apart["salle"])
+        assertEquals("lx-sac-noun", apart["sac"])
+        assertEquals("lx-machine-noun", apart["machine"])
+        assertTrue(marker.tappable("Je l'ai vu quelque part.").any { it.word?.id == "grammar:quelque part" })
+    }
+
+    @Test
+    fun everySeveralWordNounOpensFromItsPluralInItsNote() {
+        val marker = bundledMarker(topics = true)
+        val plural = Regex("Plural: des ([^.,]+)[.,]")
+        val entries = DeckParser.parse(File(deckDir(), "topics.json").readText()).entries.filter { ' ' in it.term && it.pos == "nom" }
+        val noted = entries.mapNotNull { entry -> plural.find(entry.notes.orEmpty())?.let { entry to it.groupValues[1] } }
+        assertTrue(noted.size > 40)
+        for ((entry, form) in noted) assertEquals(entry.id, marker.marks("Voici des $form.").last().word.id, form)
     }
 
     @Test

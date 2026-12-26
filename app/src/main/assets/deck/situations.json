@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "groups": [
   {
    "id": "politesse",
@@ -82,11 +82,19 @@
    "group": "politesse"
   },
   {
+   "id": "invite",
+   "title": "Inviting, accepting, and declining",
+   "prompt": "You suggest doing something together, or someone invites you.",
+   "title_fr": "Inviter, accepter, refuser",
+   "prompt_fr": "Vous proposez une sortie, ou quelqu’un vous invite.",
+   "group": "politesse"
+  },
+  {
    "id": "help",
-   "title": "When you don't understand",
-   "prompt": "You're lost, didn't catch something, or need someone to slow down.",
-   "title_fr": "Quand on ne comprend pas",
-   "prompt_fr": "Vous êtes perdu, n’avez pas saisi quelque chose ou voulez qu’on parle plus lentement.",
+   "title": "Asking for help",
+   "prompt": "You're lost, didn't catch something, or need a hand.",
+   "title_fr": "Demander de l’aide",
+   "prompt_fr": "Vous êtes perdu, quelque chose vous a échappé ou vous avez besoin d’un coup de main.",
    "group": "getting-by"
   },
   {
@@ -95,6 +103,22 @@
    "prompt": "You're in a café, a shop, or a restaurant.",
    "title_fr": "Commander et payer",
    "prompt_fr": "Vous êtes dans un café, une boutique ou un restaurant.",
+   "group": "getting-by"
+  },
+  {
+   "id": "phone",
+   "title": "On the phone",
+   "prompt": "You call someone, or someone calls you.",
+   "title_fr": "Au téléphone",
+   "prompt_fr": "Vous appelez quelqu’un, ou on vous appelle.",
+   "group": "getting-by"
+  },
+  {
+   "id": "unwell",
+   "title": "Being ill or hurt",
+   "prompt": "You don't feel well, something hurts, or someone you know is ill.",
+   "title_fr": "Être malade ou avoir mal",
+   "prompt_fr": "Vous ne vous sentez pas bien, vous avez mal quelque part, ou un proche est malade.",
    "group": "getting-by"
   },
   {

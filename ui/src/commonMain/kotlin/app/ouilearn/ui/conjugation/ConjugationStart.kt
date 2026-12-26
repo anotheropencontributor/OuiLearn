@@ -28,10 +28,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -68,6 +66,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.text.ConjugatedLine
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.data.Choosing
 import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
@@ -78,11 +77,13 @@ import app.ouilearn.ui.components.CheckRow
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ExampleTile
 import app.ouilearn.ui.components.ExampleTileGrid
+import app.ouilearn.ui.components.FrenchHeading
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.OptionRow
+import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.SetupPage
 import app.ouilearn.ui.components.SetupTitle
@@ -91,11 +92,13 @@ import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.answerStyle
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.components.tenseHelp
 import app.ouilearn.ui.components.tenseLabel
@@ -105,10 +108,13 @@ import app.ouilearn.ui.res.conj_all_tenses
 import app.ouilearn.ui.res.conj_all_tenses_line
 import app.ouilearn.ui.res.conj_answer_card
 import app.ouilearn.ui.res.conj_answer_card_help
+import app.ouilearn.ui.res.conj_answer_choose
+import app.ouilearn.ui.res.conj_answer_choose_help
 import app.ouilearn.ui.res.conj_answer_title
 import app.ouilearn.ui.res.conj_answer_typing
 import app.ouilearn.ui.res.conj_answer_typing_help
 import app.ouilearn.ui.res.conj_card_both_ways
+import app.ouilearn.ui.res.conj_card_choose
 import app.ouilearn.ui.res.conj_card_common
 import app.ouilearn.ui.res.conj_card_endless
 import app.ouilearn.ui.res.conj_card_every_tense
@@ -165,7 +171,8 @@ internal fun ConjugationStart(vm: ConjugationViewModel, padding: PaddingValues, 
     val level by vm.level.collectAsStateWithLifecycle()
     val verbs by vm.verbs.collectAsStateWithLifecycle()
     val written by vm.written.collectAsStateWithLifecycle()
-    val tenses = choices.tensesFor(level)
+    val beginning by vm.beginning.collectAsStateWithLifecycle()
+    val tenses = choices.tensesFor(level, beginning)
     val day = studyToday()
     var lookingUp by rememberSaveable { mutableStateOf(false) }
     // All 17 can be open here, and leave the verb's panel as it is.
@@ -183,7 +190,7 @@ internal fun ConjugationStart(vm: ConjugationViewModel, padding: PaddingValues, 
                 lines = listOfNotNull(if (choices.tensesPicked) null else tenseNames(tenses), detailLine(
                     if (choices.mode == ConjugationMode.Translate) directionName(choices.direction) else null,
                     stringResource(if (choices.commonVerbsFirst(level)) Res.string.conj_card_common else Res.string.conj_card_levels),
-                    stringResource(if (choices.typing) Res.string.conj_card_typed else Res.string.conj_card_flip),
+                    stringResource(if (!choices.typing) Res.string.conj_card_flip else if (vm.choosesFirst) Res.string.conj_card_choose else Res.string.conj_card_typed),
                     lengthName(vm.length),
                 )),
                 label = if (choices.tensesPicked) Res.string.trainer_last_choice else Res.string.trainer_at_level,
@@ -195,7 +202,7 @@ internal fun ConjugationStart(vm: ConjugationViewModel, padding: PaddingValues, 
                 problem = if (verbs?.isEmpty() == true) stringResource(Res.string.conj_no_verbs) else null,
             )
         },
-        choices = { layout -> SingleTenses(level, layout, allTenses, { allTenses = !allTenses }, enabled = !verbs.isNullOrEmpty()) { vm.start(setOf(it)) } },
+        choices = { layout -> SingleTenses(level, layout, allTenses, { allTenses = !allTenses }, enabled = verbs?.isEmpty() != true) { vm.start(setOf(it)) } },
         worth = { layout ->
             val columns = layout != TrainerLayout.One
             written?.let { verb ->
@@ -267,7 +274,7 @@ private fun SingleTenses(level: Level, layout: TrainerLayout, asked: Boolean, on
         columns = if (large) TENSES_ACROSS else if (columns || !wide) 2 else 3,
         minHeight = if (columns) 124.dp else 116.dp,
         last = if (!columns || large) null else { place ->
-            OutlinedCard(onClick = onAll, modifier = place.semantics { role = Role.Button }, shape = MaterialTheme.shapes.large, colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.background)) {
+            Panel(onAll, place.semantics { role = Role.Button }) {
                 Column(Modifier.weight(1f).padding(Spacing.l), verticalArrangement = Arrangement.Center) {
                     Text(more, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                     Text(stringResource(Res.string.conj_all_tenses_line), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -299,7 +306,7 @@ private fun VerbPanel(written: WrittenVerb, tense: VerbTense, second: VerbTense?
     NotePanel(
         french = {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m), itemVerticalAlignment = Alignment.CenterVertically) {
-                FrenchText(fr(verb.infinitive), MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), answered = true)
+                FrenchHeading(fr(verb.infinitive))
                 if (second != null) Text(meaning, style = MaterialTheme.typography.bodyMedium, color = quiet)
             }
         },
@@ -366,12 +373,12 @@ private fun FormLines(lines: List<Pair<AnnotatedString, String?>>, gap: Dp = 2.d
             lines.forEach { (fr, en) ->
                 if (beside) {
                     Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
-                        Text(fr, Modifier.weight(1f), style = french)
+                        Text(saidInFrench(fr), Modifier.weight(1f), style = french)
                         if (en != null) Text(en, style = english, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 } else {
                     Column(Modifier.semantics(mergeDescendants = true) {}) {
-                        Text(fr, style = french)
+                        Text(saidInFrench(fr), style = french)
                         if (en != null) Text(en, style = english, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -408,7 +415,7 @@ private fun VerbSheet(verbs: List<ConjugationVerb>, onDismiss: () -> Unit, onOpe
                 items(found, key = { it.id }) { verb ->
                     PressRow({ onOpen(verb.id) }, Modifier.padding(horizontal = Spacing.xs)) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(fr(verb.infinitive), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                            WholeText(saidInFrench(fr(verb.infinitive)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
                             Text(en(verb.gloss), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Chevron()
@@ -433,7 +440,8 @@ internal fun findVerbs(verbs: List<ConjugationVerb>, query: String): List<Conjug
 internal fun ConjugationSetupPage(vm: ConjugationViewModel) {
     val choices by vm.choices.collectAsStateWithLifecycle()
     val level by vm.level.collectAsStateWithLifecycle()
-    val tenses = choices.tensesFor(level)
+    val beginning by vm.beginning.collectAsStateWithLifecycle()
+    val tenses = choices.tensesFor(level, beginning)
     val verbs by vm.verbs.collectAsStateWithLifecycle()
     SetupPage(
         ready = !verbs.isNullOrEmpty(),
@@ -449,7 +457,7 @@ internal fun ConjugationSetupPage(vm: ConjugationViewModel) {
                 vm.update { it.copy(tenses = if (on) tenses + tense else tenses - tense, tensesPicked = true) }
             }
         }
-        if (choices.tensesPicked && tenses != ConjugationDrill.defaultTenses(level)) {
+        if (choices.tensesPicked && tenses != ConjugationDrill.defaultTenses(level, beginning)) {
             TextButton(
                 onClick = { vm.update { it.copy(tensesPicked = false) } },
                 modifier = Modifier.heightIn(min = 48.dp),
@@ -473,8 +481,11 @@ internal fun ConjugationSetupPage(vm: ConjugationViewModel) {
             }
         }
         SetupTitle(stringResource(Res.string.conj_answer_title))
-        OptionRow(stringResource(Res.string.conj_answer_typing), stringResource(Res.string.conj_answer_typing_help), choices.typing) {
-            vm.update { it.copy(typing = true) }
+        OptionRow(stringResource(Res.string.conj_answer_choose), stringResource(Res.string.conj_answer_choose_help), vm.choosesFirst) {
+            vm.update { it.copy(typing = true, choosing = Choosing.On) }
+        }
+        OptionRow(stringResource(Res.string.conj_answer_typing), stringResource(Res.string.conj_answer_typing_help), choices.typing && !vm.choosesFirst) {
+            vm.update { it.copy(typing = true, choosing = Choosing.Off) }
         }
         OptionRow(stringResource(Res.string.conj_answer_card), stringResource(Res.string.conj_answer_card_help), !choices.typing) {
             vm.update { it.copy(typing = false) }

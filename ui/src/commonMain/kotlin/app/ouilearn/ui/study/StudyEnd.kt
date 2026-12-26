@@ -54,16 +54,22 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.NextStep
+import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.Extra
+import app.ouilearn.data.Pitfall
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.SuggestedText
 import app.ouilearn.data.TodayProgress
+import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.EndButton
 import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndTitle
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.LookOut
 import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReviewItem
@@ -77,6 +83,8 @@ import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.springProgress
+import app.ouilearn.ui.components.studyToday
+import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
@@ -84,10 +92,13 @@ import app.ouilearn.ui.res.celebrate_goal
 import app.ouilearn.ui.res.celebrate_more
 import app.ouilearn.ui.res.celebrate_record
 import app.ouilearn.ui.res.celebrate_streak
+import app.ouilearn.ui.res.lesson_next_short
+import app.ouilearn.ui.res.section_mixed_up
 import app.ouilearn.ui.res.study_batch_done
 import app.ouilearn.ui.res.study_batch_rest
 import app.ouilearn.ui.res.study_done_body
 import app.ouilearn.ui.res.study_done_met
+import app.ouilearn.ui.res.study_done_mistake
 import app.ouilearn.ui.res.study_done_new
 import app.ouilearn.ui.res.study_done_reviews
 import app.ouilearn.ui.res.study_done_slipping
@@ -97,6 +108,7 @@ import app.ouilearn.ui.res.study_more_new
 import app.ouilearn.ui.res.study_more_new_note
 import app.ouilearn.ui.res.study_more_reviews
 import app.ouilearn.ui.res.study_more_reviews_note
+import app.ouilearn.ui.res.study_more_spread_note
 import app.ouilearn.ui.res.study_next_new
 import app.ouilearn.ui.res.study_next_reviews
 import app.ouilearn.ui.res.study_nothing_due
@@ -106,6 +118,7 @@ import app.ouilearn.ui.res.study_practise_slipped
 import app.ouilearn.ui.res.study_practise_slipped_note
 import app.ouilearn.ui.res.study_text_words
 import app.ouilearn.ui.res.study_wait_body
+import app.ouilearn.ui.res.study_wait_break
 import app.ouilearn.ui.res.study_wait_go
 import app.ouilearn.ui.res.study_wait_later
 import app.ouilearn.ui.res.study_wait_title
@@ -165,24 +178,47 @@ internal fun CelebrationBanner(c: Celebration, left: Int, onDismiss: () -> Unit,
 /**
  * What an end screen offers besides stopping: the rest of the day's cards when the session took
  * only a part ([next]), or cards past the day's limits ([extra]). Those join this session, unless
- * they belong in another one ([extraIn]). After a break it is the next [batch] instead.
+ * they belong in another one ([extraIn]). [spread] says that the reviews among them were left for another
+ * day by the learner's word. After a break it is the next [batch] instead.
  */
-internal data class Onward(val next: Pair<StudyMode, Int>? = null, val extra: Extra = Extra(), val extraIn: StudyMode? = null, val batch: Batch? = null)
+internal data class Onward(val next: Pair<StudyMode, Int>? = null, val extra: Extra = Extra(), val extraIn: StudyMode? = null, val batch: Batch? = null, val spread: Boolean = false)
 
-/** The next [cards] of a learner back from a break, and how many of the day's are [left] in all. */
+/** The next [cards] of the day's own, and how many of those are [left] in all: more than the next ones only after a break. */
 internal data class Batch(val cards: Int, val left: Int)
+
+/** Whether the app offers as many cards as the daily goal at a time, as after a break whose reviews aren't spread. */
+private val BackFromBreak?.inBatches: Boolean get() = this != null && spread == null
+
+/** Whether nothing of the day's own queue has been answered yet: at the end of a session of everything, a new study day has begun. */
+internal fun TodayProgress.untouched(mode: StudyMode): Boolean = mode == StudyMode.All && reviewedToday == 0 && dueReady + newAvailable > 0
+
+/**
+ * How many of the day's cards are there for a [mode] session that has done all of its own. That happens when
+ * the reviews held back are done and the paused new cards return, when a word marked **I know it** leaves
+ * its place to another, or when a new study day has begun since. After a break the day has its own rules,
+ * unless its reviews are spread.
+ * A session that waits for its cards in a learning step ([waiting]) shows those itself once they are ready.
+ */
+internal fun TodayProgress.restOfDay(mode: StudyMode, waiting: Boolean = false): Int = when {
+    back.inBatches || mode == StudyMode.ReviewsOnly -> 0
+    mode == StudyMode.NewOnly -> if (dueReady > 0) 0 else newAlone
+    else -> newAvailable + if (waiting) 0 else dueReady
+}
 
 /**
  * [inBatches] is for a session that began after a break. It goes on with all that is left once the break
- * is over. New cards studied alone meanwhile lead to such a session, and not to hundreds of reviews.
+ * is over, as does any other that has done its own cards while the day still has some. New cards studied
+ * alone after a break lead to such a session, and not to hundreds of reviews.
  */
-internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, inBatches: Boolean = false, dailyGoal: Int = 1): Onward {
+internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, inBatches: Boolean = false, dailyGoal: Int = 1, waiting: Boolean = false): Onward {
     val ready = today.dueReady + today.newAvailable
-    if (inBatches && ready > 0 && !noMore) {
-        val back = today.back != null
+    if ((inBatches || today.untouched(mode)) && ready > 0 && !noMore) {
+        val back = today.back.inBatches
         return Onward(batch = Batch(if (back) minOf(ready, dailyGoal.coerceAtLeast(1)) else ready, left = if (back) today.dueNow + today.reviewsHeld + today.newAvailable else ready))
     }
-    if (mode == StudyMode.NewOnly && today.back != null && today.dueReady > 0 && !noMore) {
+    val rest = today.restOfDay(mode, waiting)
+    if (rest > 0 && !noMore) return Onward(batch = Batch(rest, left = rest))
+    if (mode == StudyMode.NewOnly && today.back.inBatches && today.dueReady > 0 && !noMore) {
         return Onward(batch = Batch(minOf(ready, dailyGoal.coerceAtLeast(1)), today.dueNow + today.reviewsHeld + today.newAvailable), extraIn = StudyMode.All)
     }
     val next = when (mode) {
@@ -193,10 +229,11 @@ internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, 
     }
     if (next != null || noMore) return Onward(next)
     val here = today.more(mode)
-    if (!here.none) return Onward(extra = here)
+    val spread = today.back?.spread != null
+    if (!here.none) return Onward(extra = here, spread = spread)
     if (mode == StudyMode.ReviewsOnly) {
         val all = today.more(StudyMode.All)
-        if (!all.none) return Onward(extra = all, extraIn = StudyMode.All)
+        if (!all.none) return Onward(extra = all, extraIn = StudyMode.All, spread = spread)
     }
     return Onward()
 }
@@ -262,7 +299,15 @@ private fun onwardLinks(onward: Onward, onNext: (StudyMode) -> Unit, onMore: () 
 @Composable
 private fun OnwardNote(onward: Onward) {
     if (onward.extra.none) return
-    EndNote(stringResource(if (onward.extra.reviews > 0) Res.string.study_more_reviews_note else Res.string.study_more_new_note))
+    EndNote(
+        stringResource(
+            when {
+                onward.extra.reviews == 0 -> Res.string.study_more_new_note
+                onward.spread -> Res.string.study_more_spread_note
+                else -> Res.string.study_more_reviews_note
+            },
+        ),
+    )
 }
 
 @Composable
@@ -308,7 +353,7 @@ internal fun Waiting(
     ) {
         Box(Modifier.entrance(rememberEntrance(0))) {
             EndTitle(
-                stringResource(Res.string.study_wait_title),
+                stringResource(if (left > ALMOST_NONE) Res.string.study_wait_break else Res.string.study_wait_title),
                 pluralStringResource(Res.plurals.study_wait_body, left, left, "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"),
             )
         }
@@ -317,12 +362,18 @@ internal fun Waiting(
     }
 }
 
-/** What the session was about: the words met for the first time, then the ones that slipped. Each opens its page. */
+/** With more cards than this to come back, the day isn't « Almost done » yet. */
+private const val ALMOST_NONE = 5
+
+/**
+ * What the session was about: the words met for the first time, then the ones that slipped. Each opens its
+ * page. One that slipped and is often got wrong says how, with the way to the words or the mistake.
+ */
 @Composable
-internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit) {
+internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit, onOpenLink: (AppLink) -> Unit) {
     @Composable
     fun items(entries: List<Entry>) = entries.map {
-        ReviewItem(AnnotatedString(fr(it.headwordFor(state.settings))), it.en.take(PROMPT_GLOSSES).map { gloss -> en(gloss) }.joinToString("; "), onOpen = { onOpenEntry(it.id) })
+        ReviewItem(AnnotatedString(fr(it.headwordFor(state.settings))), it.en.take(PROMPT_GLOSSES).map { gloss -> en(gloss) }.joinToString("; "), onOpen = { onOpenEntry(it.id) }, lookOut = state.pitfalls[it.id]?.let { found -> lookOut(found, onOpenLink) })
     }
     Box(Modifier.entrance(rememberEntrance(2))) {
         WordBlock(
@@ -332,21 +383,44 @@ internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit) {
     }
 }
 
+@Composable
+private fun lookOut(pitfall: Pitfall, onOpen: (AppLink) -> Unit): LookOut = when (pitfall) {
+    is Pitfall.MixedUp -> LookOut(stringResource(Res.string.section_mixed_up), fr(pitfall.text), pitfall.others.map { AppLink(LinkKind.Word, it.id, it.term) }, onOpen)
+    is Pitfall.Common -> pitfall.mistake.let { LookOut(stringResource(Res.string.study_done_mistake), null, listOf(AppLink(LinkKind.Mistake, it.id, it.title, asWritten = it.verbatim)), onOpen) }
+}
+
 /**
- * A text to read next that uses some of the session's words. It comes in with the page or not at all, so
- * that nothing moves under a finger, and nothing stands here when no unread text at the learner's level fits.
+ * A text to read next that uses some of the session's words, or the next lesson for someone who has barely
+ * begun. It comes in with the page or not at all, so that nothing moves under a finger, and nothing stands
+ * here when no unread text at the learner's level fits.
  */
 @Composable
-internal fun TextToRead(state: StudyUiState, onOpenText: (String) -> Unit) {
+internal fun WhatNext(state: StudyUiState, onOpenText: (String) -> Unit, onOpenLesson: (String) -> Unit) {
     val container = appContainer()
     val totals by container.activityProgress.totals.collectAsStateWithLifecycle(null)
     val read = totals?.readingsDone
+    val level = state.settings.startLevel
+    val day = studyToday()
+    var lesson by remember { mutableStateOf<Lesson?>(null) }
     val found by produceState<SuggestedText?>(null, state.answeredWords, read == null) {
-        value = read?.let {
-            withContext(Dispatchers.Default) {
-                withTimeoutOrNull(TEXT_WAIT_MS) { container.deck.finder.textWith(state.answeredWords, state.settings.startLevel, it) }
-            }
+        if (read == null) return@produceState
+        val done = container.lessonProgress.finished().keys
+        if (NextStep.beginning(level, done.size + read.size)) {
+            lesson = NextStep.lesson(container.content.lessons().lessons, level, done) { 0f }
+            return@produceState
         }
+        value = withContext(Dispatchers.Default) {
+            withTimeoutOrNull(TEXT_WAIT_MS) { container.deck.finder.textWith(state.answeredWords, level, read, state.settings.region, day) }
+        }
+    }
+    lesson?.let {
+        PageRow(
+            requireNotNull(LinkKind.Lesson.routine?.activity?.icon),
+            fr(it.title(frenchUi())),
+            { onOpenLesson(it.id) },
+            Modifier.entrance(rememberEntrance(3)),
+            detail = stringResource(Res.string.lesson_next_short),
+        )
     }
     val suggested = found ?: return
     PageRow(

@@ -58,6 +58,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.data.LookUpsKept
 import app.ouilearn.data.StudyDay
 import app.ouilearn.ui.EntryRoute
+import app.ouilearn.ui.GrammarWordRoute
 import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
@@ -78,7 +79,11 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.genderLabel
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.linesToSize
+import app.ouilearn.ui.components.moving
+import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.rememberRowMotion
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
@@ -141,6 +146,7 @@ fun LookedUpScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, onMakeOwn: (String
             val hour = appContainer().settingsState.collectAsStateWithLifecycle().value?.dayStartHour ?: return@PageScaffold
             val days = remember(words, hour) { StudyDay(hour).let { day -> words.groupBy { day.date(it.at) } }.values }
             val list = rememberLazyListState()
+            val motion = rememberRowMotion()
             LazyScrollCueBox(list, MaterialTheme.colorScheme.background, Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize(), bottomInset = LocalTabBarClearance.current) {
                 LazyColumn(state = list, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = tabPageBottom(Spacing.xl))) {
                     item(key = "keep") { LookUpsKeptRow(keeping, trailing = { Chevron() }) { vm.keep(it) } }
@@ -157,7 +163,7 @@ fun LookedUpScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, onMakeOwn: (String
                     for (day in days) {
                         item(key = "day:${day.first().key}") { GroupHeading(noteDay(day.first().at), Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = Spacing.xs)) }
                         items(day, key = { it.key }) { row ->
-                            LookedUpWord(row, vm, open = beside && row.inPane == shown, Modifier.animateItem().padding(horizontal = Spacing.l - PLACE_INSET)) {
+                            LookedUpWord(row, vm, open = beside && row.inPane == shown, moving(motion).padding(horizontal = Spacing.l - PLACE_INSET)) {
                                 val name = row.inPane
                                 if (beside && wordPane != null && name != null) {
                                     wordPane.restart()
@@ -214,7 +220,7 @@ private const val LATEST = 5
 internal fun LookedUpSheet(vm: LookedUpViewModel, onOpen: (Any) -> Unit, onMakeOwn: (String) -> Unit) {
     val tools = vm.sheets.collectAsStateWithLifecycle().value ?: return
     val sheet by tools.sheet.collectAsStateWithLifecycle()
-    WordSheetHost(tools, sheet, onOpenEntry = { onOpen(EntryRoute(it)) }, onMakeOwn = onMakeOwn, recorded = false)
+    WordSheetHost(tools, sheet, onOpenEntry = { onOpen(EntryRoute(it)) }, onMakeOwn = onMakeOwn, onOpenGrammar = { onOpen(GrammarWordRoute(it)) }, recorded = false)
 }
 
 /** One word of the list: a press opens it, and two buttons add it to the learner's cards and take it off the list. */
@@ -232,14 +238,14 @@ private fun LookedUpWord(row: LookedUpRow, vm: LookedUpViewModel, open: Boolean,
             Modifier
                 .weight(1f)
                 .clip(MaterialTheme.shapes.medium)
-                .clickable(presses, LocalIndication.current, role = Role.Button, onClick = onClick)
+                .clickable(presses, LocalIndication.current, role = Role.Button, onClick = pressInList(open, onClick))
                 .semantics { if (open) selected = true }
                 .heightIn(min = 56.dp)
                 .padding(horizontal = PLACE_INSET, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
         ) {
             // Two buttons leave little room for a long word in large text on a small phone.
-            Text(term, style = ExampleStyle.copy(fontFamily = LocalCardFont.current).linesToSize(), autoSize = WholeWords(min = 10.sp, max = ExampleStyle.fontSize))
+            Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current).linesToSize(), autoSize = WholeWords(min = 10.sp, max = ExampleStyle.fontSize))
             Text(
                 listOfNotNull(row.gender?.let { genderLabel(it) }, row.region?.let { regionLabel(it) }, en(row.meaning)).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,

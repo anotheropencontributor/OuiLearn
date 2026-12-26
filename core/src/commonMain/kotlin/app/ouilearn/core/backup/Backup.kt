@@ -220,4 +220,10 @@ data class BackupActivity(
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val cardsSplit: Boolean = false,
+    /**
+     * Whether the words the learner asked for come before those of a list. False in every backup made
+     * before 2.1.0, which has one priority for both, so a restore puts them first then.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val asksRaised: Boolean = false,
 )

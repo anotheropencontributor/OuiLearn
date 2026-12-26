@@ -15,6 +15,10 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.notes.NoteWords
+import app.ouilearn.core.reading.GlossaryItem
+import app.ouilearn.core.reading.GlossedWords
+import app.ouilearn.core.reading.KnownWords
+import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.text.ExpressionWords
 import app.ouilearn.core.text.GrammarWords
@@ -22,9 +26,12 @@ import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.Phrase
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.DeckRepository.Companion.CUSTOM_PREFIX
+import app.ouilearn.data.DeckRepository.Companion.QUERY_CHUNK
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 
 /** Finds the words of running text, and the texts that use a word. */
@@ -47,9 +54,16 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     suspend fun wordMarker(): WordMarker = marker.get {
         val grammarJson = withContext(Dispatchers.IO) { content.grammarJson() }
         val forms = content.wordForms()
+        // Some twenty parts of speech for twenty thousand words, each kept once.
+        val kinds = HashMap<String, String>()
         val words = db.entries().markWords().mapNotNull { w ->
+            val pos = w.pos?.substringBefore('"')?.let { kinds.getOrPut(it) { it } }
             runCatching { Level.valueOf(w.level) }.getOrNull()?.let {
-                MarkWord(w.id, w.term, if (w.id.startsWith(CUSTOM_PREFIX)) w.gloss else Spelling.spell(w.gloss), it, POS.find(w.json)?.groupValues?.get(1), regional = w.region != Region.All.name)
+                MarkWord(
+                    w.id, w.term, if (w.id.startsWith(CUSTOM_PREFIX)) w.gloss else Spelling.spell(w.gloss), it, pos,
+                    regional = w.region != Region.All.name,
+                    feminine = w.feminineIn?.let(::feminines).orEmpty(),
+                )
             }
         }
         WordMarker(words, forms, GrammarWords.markWords(GrammarWords.parse(grammarJson)))
@@ -71,24 +85,38 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     }
 
     /**
-     * An unread text of [level] that uses at least [FEWEST_WORDS] of the words just studied, the one with the
-     * most of them, or null when none does. The words that most texts of the level have are no reason to read one.
+     * An unread text of [level] that uses at least [FEWEST_WORDS] of the words just studied, or null when none
+     * does. The two with the most of them take turns by the [day], so one that is left unread doesn't come
+     * back each time. A text about the other region than the learner's [region] has no turn while another has as
+     * many of the words. The words that most texts of the level have are no reason to read one.
      */
-    suspend fun textWith(words: Set<String>, level: Level, read: Set<String>): SuggestedText? {
+    suspend fun textWith(words: Set<String>, level: Level, read: Set<String>, region: Region, day: Long): SuggestedText? {
         if (words.size < FEWEST_WORDS) return null
         val texts = textsAt(level)
         val unread = texts.filter { it.id !in read }.ifEmpty { return null }
         val uses = levelUses(level)
         val ids = texts.mapTo(HashSet()) { it.id }
         val found = words.map { word -> uses.of(word).filter { it in ids } }.filter { it.size <= texts.size / 2 }.flatten().groupingBy { it }.eachCount()
-        val text = unread.maxBy { found[it.id] ?: 0 }
-        val count = found[text.id] ?: 0
-        return if (count < FEWEST_WORDS) null else SuggestedText(text, count)
+        val suited = unread.map { SuggestedText(it, found[it.id] ?: 0) }.filter { it.words >= FEWEST_WORDS }.sortedByDescending { it.words }
+        val (own, other) = suited.partition { ReadingLibrary.suits(it.text, region) }
+        val most = own.firstOrNull()?.words ?: 0
+        val best = suited.filter { it !in other || it.words > most }.take(2)
+        return best.getOrNull(day.mod(best.size.coerceAtLeast(1)))
     }
 
     /** Reads the texts that [textWith] chooses from ahead of time, unless the learner has read them all. */
     suspend fun prepareTexts(level: Level, read: Set<String>) {
         if (textsAt(level).any { it.id !in read }) levelUses(level)
+    }
+
+    /** Whether the [wordMarker] is there already, so that finding words takes no noticeable time. */
+    val ready: Boolean get() = marker.current() != null
+
+    /** How many of its words the learner knows, for each text of [level], by its ID. */
+    suspend fun knownIn(level: Level): Map<String, KnownWords> = withContext(Dispatchers.Default) {
+        val words = levelUses(level).inEach(textsAt(level).map { it.id })
+        val known = words.values.flatMapTo(HashSet()) { it }.chunked(QUERY_CHUNK).flatMapTo(HashSet()) { db.cards().knownAmong(it) }
+        words.mapValues { (_, ids) -> KnownWords(ids.count { it in known }, ids.size) }
     }
 
     private suspend fun textsAt(level: Level): List<ReadingText> = content.reading().texts.filter { it.level == level }
@@ -102,13 +130,19 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         return textUses.current() ?: levelUses.get(key = marker to level) { usesIn(marker, textsAt(level).inFrench()) }
     }
 
-    private fun List<ReadingText>.inFrench() = map { t -> t.id to t.paragraphs.map { it.fr } }
+    private fun List<ReadingText>.inFrench() = map { t -> Source(t.id, t.paragraphs.map { it.fr }, t.glossary) }
 
     /**
      * The lessons whose examples use each word, the same way as [textUses].
      */
     suspend fun lessonUses(): WordUses = uses(lessonUses) {
-        content.lessons().lessons.map { l -> l.id to l.examples.map { it.fr } }
+        content.lessons().lessons.map { l -> Source(l.id, l.examples.map { it.fr }) }
+    }
+
+    /** Looks through the texts and lessons ahead of time: right after a start it is most of the wait on the first word's page. */
+    suspend fun prepareUses() {
+        textUses()
+        lessonUses()
     }
 
     /** The expressions each word is in, and the words of each expression, with the [wordMarker]. */
@@ -119,27 +153,46 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         }
     }
 
-    private suspend fun uses(list: KeptLists.Kept<WordUses>, sources: suspend () -> List<Pair<String, List<String>>>): WordUses {
+    /** Every meaning of the entries with these [ids], by id. */
+    internal suspend fun meanings(ids: Collection<String>): Map<String, List<String>> =
+        ids.chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }.associate { it.id to decodeEntry(it.json).en }
+
+    private suspend fun uses(list: KeptLists.Kept<WordUses>, sources: suspend () -> List<Source>): WordUses {
         val marker = wordMarker()
         return list.get(key = marker) { usesIn(marker, sources()) }
     }
 
-    private fun usesIn(marker: WordMarker, sources: List<Pair<String, List<String>>>): WordUses {
+    /** The marker only reads what it was made with, so several texts are gone through side by side. */
+    private suspend fun usesIn(marker: WordMarker, sources: List<Source>): WordUses = withContext(readers) {
+        val found = sources.map { source ->
+            async { GlossedWords(source.glossary, marker).let { words -> source.lines.flatMap(words::of) } }
+        }.awaitAll()
+        // Only the words a glossary explains need their meanings read.
+        val explained = found.flatMapTo(HashSet()) { words -> words.mapNotNull { w -> w.word.word?.id.takeIf { w.item != null } } }
+        val meanings = meanings(explained)
         val out = HashMap<String, MutableList<String>>()
-        for ((sourceId, text) in sources) {
-            val ids = LinkedHashSet<String>()
-            for (line in text) marker.tappable(line).forEach { w -> w.word?.let { ids += it.id } }
-            for (id in ids) out.getOrPut(id) { ArrayList(2) } += sourceId
+        sources.forEachIndexed { i, source ->
+            for (id in found[i].mapNotNullTo(LinkedHashSet()) { w -> w.card { meanings[it].orEmpty() } }) out.getOrPut(id) { ArrayList(2) } += source.id
         }
-        return WordUses(out)
+        WordUses(out)
     }
+
+    /** What [usesIn] reads: a lesson's examples, or a text with its glossary. */
+    private class Source(val id: String, val lines: List<String>, val glossary: List<GlossaryItem> = emptyList())
 
     private companion object {
         /** One word in common is chance. */
         const val FEWEST_WORDS = 2
 
-        /** The part of speech in an entry's stored json, e.g. "pos":"n. m.". */
-        private val POS = Regex("\"pos\"\\s*:\\s*\"([^\"]*)\"")
+        /** Three at a time, so that a phone with four cores has one left for the page that is sliding in. */
+        private val readers = Dispatchers.Default.limitedParallelism(3)
+
+        /** The feminines in an entry's stored json, e.g. "feminine":["petite amie"]. */
+        private val FEMININE = Regex("\"feminine\"\\s*:\\s*\\[([^\\]]*)\\]")
+        private val QUOTED = Regex("\"([^\"]+)\"")
+
+        private fun feminines(json: String): List<String> =
+            FEMININE.find(json)?.let { list -> QUOTED.findAll(list.groupValues[1]).map { it.groupValues[1] }.toList() }.orEmpty()
     }
 }
 
@@ -149,4 +202,11 @@ data class SuggestedText(val text: ReadingText, val words: Int)
 /** The ids of the reading texts, or of the lessons, whose French uses each word, by word id, in content order. */
 class WordUses(private val byWord: Map<String, List<String>>) {
     fun of(wordId: String): List<String> = byWord[wordId].orEmpty()
+
+    /** The other way round: the ids of the words in each of [sources]. */
+    fun inEach(sources: Collection<String>): Map<String, List<String>> {
+        val out = sources.associateWith { ArrayList<String>() }
+        for ((word, uses) in byWord) for (id in uses) out[id]?.add(word)
+        return out
+    }
 }

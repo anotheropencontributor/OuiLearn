@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Fsrs
@@ -65,7 +66,8 @@ data class Extra(val reviews: Int = 0, val fresh: Int = 0) {
  * [onBreak] is true for a learner who is back from a break, until what waits is down to their daily goal
  * ([AfterBreak]); [away] until their first answer since. [fewNew] says that new cards would wait, and that
  * [a few][AfterBreak.few] a day come at the learner's word. [learning] is how many of [count] are in
- * their learning steps.
+ * their learning steps. [breakFrom] is the last answer before the break, and [spread] the reviews of a day
+ * while the learner has them spread ([Spread]).
  */
 data class Due(
     val count: Int,
@@ -75,17 +77,19 @@ data class Due(
     val away: Boolean = false,
     val learning: Int = 0,
     val fewNew: Boolean = false,
+    val breakFrom: Long? = null,
+    val spread: Int? = null,
 ) {
     /** Every card that waits, whatever the daily maximum lets through. */
     val waiting: Int get() = count + held
 
     /**
      * What the app offers at once, with [fresh] new cards to be had: all of it, or after a break as many
-     * cards as the daily [goal]. Today, the widget, and the reminder all show this number.
+     * cards as the daily [goal], unless its reviews are [spread]. Today, the widget, and the reminder all show this number.
      */
     fun offered(goal: Int, fresh: Int): Offered {
         val new = if (behind) 0 else if (fewNew) AfterBreak.few(fresh, goal) else fresh
-        return if (onBreak) AfterBreak.batch(learning, count - learning, new, goal, fewNew) else Offered(count, new)
+        return if (onBreak && spread == null) AfterBreak.batch(learning, count - learning, new, goal, fewNew) else Offered(count, new)
     }
 }
 
@@ -105,8 +109,11 @@ data class KnownLevel(val level: Level, val left: Int)
 
 /** Something the app suggests once, when the learner's progress calls for it. */
 sealed interface Offer {
-    /** Kept in [Settings.declinedOffers] when the learner says no, or has marked the words they know. Stored, so never change how one is written. */
+    /** Tells it from the others, and is kept in [Settings.declinedOffers]. Stored, so never change how one is written. */
     val key: String
+
+    /** What is kept there when the learner says no, or has marked the words they know. */
+    val answers: List<String> get() = listOf(key)
 
     data class HigherLevel(val next: NextLevel) : Offer {
         override val key get() = "level-${next.to.name}"
@@ -114,6 +121,16 @@ sealed interface Offer {
 
     data class KnownWords(val known: KnownLevel) : Offer {
         override val key get() = "known-${known.level.name}"
+    }
+
+    /** Cards the learner had started, paused by an update that gave them to the other region. Each is asked about once. */
+    data class PausedCards(val cards: List<PausedCard>) : Offer {
+        override val key get() = "paused"
+        override val answers get() = cards.map { answer(it.id) }
+
+        companion object {
+            fun answer(id: String) = "paused-$id"
+        }
     }
 }
 
@@ -126,10 +143,17 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     fun scheduler(settings: Settings): Fsrs {
         val retention = settings.desiredRetention.toDouble().coerceIn(0.7, 0.99)
         val day = StudyDay(settings.dayStartHour)
-        if (!settings.studyDayIntervals) return Fsrs(desiredRetention = retention, dueAfter = day::after)
         return Fsrs(
             desiredRetention = retention,
-            elapsedDays = { from, to -> (day.dayNumber(to) - day.dayNumber(from)).toDouble() },
+            elapsedDays = { from, to ->
+                when {
+                    // An answer from while the clock had lost its date is no older than the app. Taken for
+                    // years ago, a word just learned would look as if it had been remembered all that time.
+                    from < LookUps.CLOCK_LOST && to >= LookUps.CLOCK_LOST -> 1.0
+                    settings.studyDayIntervals -> (day.dayNumber(to) - day.dayNumber(from)).toDouble()
+                    else -> (to - from) / DAY_MILLIS
+                }
+            },
             dueAfter = day::after,
         )
     }
@@ -144,9 +168,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     /**
      * Today's cards in order, and which of them are easier words mixed in from below the learner's level.
-     * [onBreak] says that they are in the order for a learner back from a break ([Due.onBreak]).
+     * [inBatches] says that they are more than the app offers at once, for a learner back from a break ([Due.offered]).
      */
-    data class Session(val cards: List<CardEntity>, val easier: Set<String>, val onBreak: Boolean = false)
+    data class Session(val cards: List<CardEntity>, val easier: Set<String>, val inBatches: Boolean = false)
 
     suspend fun buildSession(
         settings: Settings,
@@ -163,10 +187,13 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val includeReviews = mode != StudyMode.NewOnly
         val includeNew = mode != StudyMode.ReviewsOnly
 
+        val due = if (topic == null) observeDue(settings, now).first() else null
+        val onBreak = due?.onBreak == true
+        val inBatches = onBreak && due.spread == null
         // Only reviews of graduated cards count against the limit, so the steps of today's new cards
         // and of forgotten cards never crowd out the reviews that are due.
         val reviewsLeft = if (!includeReviews) 0 else
-            (settings.maxReviewsPerDay - db.reviews().countGraduatedSince(dayStart, day.end(now))).coerceAtLeast(0) + extra.reviews.coerceAtLeast(0)
+            (mostReviews(settings, due?.spread) - db.reviews().countGraduatedSince(dayStart, day.end(now))).coerceAtLeast(0) + extra.reviews.coerceAtLeast(0)
         val learning = if (!includeReviews) emptyList() else db.cards().learning(scope, until = day.end(now), topic)
         val learningIds = learning.map { it.entryId }.toSet()
         // One direction of a word per day: « chat » just before "cat" would give the answer away.
@@ -174,8 +201,6 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         // keeps one of the directions that are due together. The other ones come up on a later day.
         // So the query reads up to one card per direction studied for each review left. After a break
         // it reads them all, since the likeliest to be remembered are picked from everything that waits.
-        val due = if (topic == null) observeDue(settings, now).first() else null
-        val onBreak = due?.onBreak == true
         val waiting = if (reviewsLeft == 0) emptyList() else db.cards().due(
             scope,
             until = day.end(now),
@@ -190,7 +215,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         }
         val busy = learningIds + reviews.map { it.entryId }
 
-        if (!includeNew) return Session(learning + reviews, emptySet(), onBreak)
+        if (!includeNew) return Session(learning + reviews, emptySet(), inBatches)
 
         val introduced = db.cards().introducedSince(dayStart, day.end(now))
         // A topic session is something the learner asked for, so it gets a few new cards even
@@ -207,32 +232,31 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val metLinks = links(met)
         // Easier words the learner hasn't sorted yet can take a few of today's new-card slots, so
         // they get checked a little at a time instead of in one long sorting session.
-        val easier = if (topic != null || newLeft == 0 || !settings.mixEasierWords) emptyList() else {
-            val slots = minOf(newLeft, (settings.easierPerDay - db.cards().introducedBelowSince(dayStart, day.end(now), settings.startLevel.name)).coerceAtLeast(0))
-            if (slots == 0) emptyList() else {
-                // More than the slots, for the words that wait for another day.
-                val ids = untriaged(settings, slots * 2)
-                if (ids.isEmpty()) emptyList() else {
-                    val byEntry = db.cards().forEntries(ids).groupBy { it.entryId }
-                    val cards = ids.mapNotNull { id ->
-                        // A word is never met first by ear.
-                        val cards = byEntry[id].orEmpty().filter { it.direction.name in directions && it.direction != Direction.Listening }
-                        cards.firstOrNull { it.direction == Direction.Recognition } ?: cards.firstOrNull()
-                    }
-                    apart(cards, met, metLinks).take(slots)
-                }
+        val easierBefore = if (topic != null || newLeft == 0 || !settings.mixEasierWords) 0 else
+            db.cards().introducedBelowSince(dayStart, day.end(now), settings.startLevel.name)
+        val today = day.dayNumber(now)
+        val slots = if (topic != null || !settings.mixEasierWords) 0 else
+            minOf(newLeft, (settings.mostEasier(introduced + newLeft, today) - easierBefore).coerceAtLeast(0))
+        // More than the slots, for the words that wait for another day.
+        val easierIds = if (slots == 0) emptyList() else untriaged(settings, slots * 2)
+        val easierCards = if (easierIds.isEmpty()) emptyList() else {
+            val byEntry = db.cards().forEntries(easierIds).groupBy { it.entryId }
+            easierIds.mapNotNull { id ->
+                // A word is never met first by ear.
+                val cards = byEntry[id].orEmpty().filter { it.direction.name in directions && it.direction != Direction.Listening }
+                cards.firstOrNull { it.direction == Direction.Recognition } ?: cards.firstOrNull()
             }
         }
-        val easierIds = easier.map { it.entryId }.toSet()
-        val freshLeft = newLeft - easier.size
+        val easierToday = minOf(slots, easierCards.size)
+        val freshLeft = newLeft - easierToday
         val random = settings.newCardOrder == NewCardOrder.Random
         // Yesterday's words come back in the other direction ahead of every word not met yet, so on
         // their own they would leave some days with hardly a new word. Each direction gets its turn.
         val takesTurns = scope.staggered
         // With fewer new cards than directions, a word not met yet opens some of the days instead, or the
         // hundreds of words that come back after moving up a level would take every one of them.
-        val unmetOpens = freshLeft < directions.size && day.dayNumber(now) % directions.size == 0L
-        val turnsForMet = if (unmetOpens) freshLeft - 1 else (freshLeft * (directions.size - 1) + directions.size - 1) / directions.size
+        fun unmetOpens(left: Int) = left < directions.size && today % directions.size == 0L
+        fun turnsForMet(left: Int) = if (unmetOpens(left)) (left - 1).coerceAtLeast(0) else (left * (directions.size - 1) + directions.size - 1) / directions.size
         var started: Map<String, Started>? = null
         suspend fun freshPart(only: String?, part: Int): List<CardEntity> {
             // A word can have a new card in every direction studied, and one that is busy in all but one.
@@ -254,15 +278,29 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             val unmet = if (allMet) read(scope.sentences, listOf(Direction.Recognition.name)) else emptyList()
             // The other way round, words already met can sit far behind a long list of words asked for, and
             // anywhere in a random order.
-            val metShort = takesTurns && rows.size >= limit && rows.count { it.direction != Direction.Recognition } < turnsForMet
+            val metShort = takesTurns && rows.size >= limit && rows.count { it.direction != Direction.Recognition } < turnsForMet(freshLeft)
             val met = if (metShort) read(sentences = false, directions - Direction.Recognition.name) else emptyList()
-            return (rows + words + unmet + met).filter { it.entryId !in easierIds && it.entryId !in busy }.distinctBy { it.entryId }
+            return (rows + words + unmet + met).filter { it.entryId !in busy }.distinctBy { it.entryId }
+        }
+        // The most frequent words are nearly all verbs and small words. A beginner's first forty have people,
+        // food, and places among them, and then the words go on by frequency.
+        suspend fun openingFirst(words: List<CardEntity>, only: String?): List<CardEntity> {
+            if (settings.startLevel != Level.A1 || Level.A1 !in settings.levels || EntryType.Word !in settings.types) return words
+            if (only != null || settings.topics.isNotEmpty() || FREQUENCY_DECK !in settings.decks) return words
+            val counts = started ?: startedByLevel().also { started = it }
+            if ((counts[Level.A1.name]?.words ?: 0) >= OPENING_WORDS.size) return words
+            val cards = db.cards().forEntries(OPENING_WORDS).filter {
+                it.state == CardState.New && it.flag == Flag.None && it.priority == 0 && it.entryId !in met && it.direction != Direction.Listening &&
+                    it.direction.name in directions && (!takesTurns || it.direction == Direction.Recognition)
+            }.sortedBy { OPENING_WORDS.indexOf(it.entryId) }
+            val ordinary = words.indexOfFirst { it.priority == 0 && !it.entryId.startsWith(DeckRepository.CUSTOM_PREFIX) }.let { if (it < 0) words.size else it }
+            return (words.take(ordinary) + cards + words.drop(ordinary)).distinctBy { it.entryId }
         }
         // In random order each level is shuffled as a whole. Otherwise the frequency words and the
         // expressions and idioms are read apart, each in its own order, and mixed level by level.
         suspend fun freshCards(only: String?): List<CardEntity> {
             if (random) return freshPart(only, PART_ALL)
-            val words = freshPart(only, PART_WORDS)
+            val words = openingFirst(freshPart(only, PART_WORDS), only)
             val phrases = freshPart(only, PART_PHRASES)
             if (words.isEmpty() || phrases.isEmpty()) return words + phrases
             val entries = db.entries().getAll((words + phrases).map { it.entryId }).associateBy { it.id }
@@ -286,50 +324,72 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
                 opening = { if (it == firstCards) OPENING_PHRASES else 0 },
             ) { counts[Level.entries.getOrNull(it % 10)?.name] ?: Started(0, 0) }
         }
+        val waitingNew = if (freshLeft == 0) emptyList() else freshCards(topic)
+        // Sentences from lessons and mistakes come with the words asked for, but take at most a third
+        // of the day's new cards, so a day of lessons doesn't stall the words for days after it. The
+        // rest wait their turn. They come off the top: in the turns below they would only use up those
+        // of the words not met yet, which sort behind them.
+        val sentenceIds = if (topic != null) emptySet() else
+            waitingNew.filter { it.priority > 0 }.map { it.entryId }.distinct()
+                .chunked(QUERY_CHUNK).flatMap { db.entries().sentencesAmong(it) }.toSet()
+        val queued = waitingNew.filter { it.entryId in sentenceIds }.distinctBy { it.entryId }
+        val sentences = if (queued.isEmpty()) emptyList() else {
+            val ofToday = sentenceShare(introduced - easierBefore + freshLeft, today, directions.size) - db.cards().introducedSentencesSince(dayStart, day.end(now))
+            queued.take(ofToday.coerceIn(0, freshLeft))
+        }
+        val wordsLeft = freshLeft - sentences.size
         fun inTurns(cards: List<CardEntity>): List<CardEntity> {
             if (!takesTurns) return cards
             val (unmet, met) = cards.partition { it.direction == Direction.Recognition }
-            return takeTurns(unmet, met, metForEach = directions.size - 1, unmetOpens)
+            return takeTurns(unmet, met, metForEach = directions.size - 1, unmetOpens(wordsLeft))
         }
-        val usual = if (freshLeft == 0) emptyList() else inTurns(freshCards(topic))
+        val usual = inTurns(waitingNew.filter { it.entryId !in sentenceIds })
         // Words the learner added on purpose come first, as the sheet that adds them says, ahead of
         // the topics they chose to start with. Those fill the rest of today's new cards before
         // anything else, taking turns so each gets a share. Once all their words have been started,
         // the usual order carries on.
-        // Sentences from lessons and mistakes come with the words asked for, but take at most a third
-        // of the day's new cards, so a day of lessons doesn't stall the words for days after it. The
-        // rest wait their turn.
-        val sentenceIds = if (topic != null) emptySet() else
-            usual.filter { it.priority > 0 }.map { it.entryId }.distinct()
-                .chunked(QUERY_CHUNK).flatMap { db.entries().sentencesAmong(it) }.toSet()
-        val sentenceShare = maxOf(1, freshLeft / SENTENCE_SHARE)
-        var sentencesTaken = 0
         // A word asked for comes back in its other direction in turn with new ones, like any other. Moving
         // up a level asks for hundreds of these at once, so they get their turns and no more.
+        val turns = turnsForMet(wordsLeft)
         var metTaken = 0
         val asked = if (topic != null) emptyList() else usual
             .filter { it.priority > 0 }
             .distinctBy { it.entryId }
-            .filter { !takesTurns || it.direction == Direction.Recognition || it.entryId in sentenceIds || metTaken++ < turnsForMet }
-            .filter { it.entryId !in sentenceIds || sentencesTaken++ < sentenceShare }
-            .take(freshLeft)
+            .filter { !takesTurns || it.direction == Direction.Recognition || metTaken++ < turns }
+            .take(wordsLeft)
         val askedIds = asked.map { it.entryId }.toSet()
-        val first = if (topic != null || freshLeft - asked.size <= 0) emptyList() else {
+        // An easier word gives way to the one asked for that says the same.
+        val easier = if (easierToday == 0) emptyList() else apart(easierCards, met + askedIds, metLinks + links(askedIds)).take(easierToday)
+        val easierNow = easier.map { it.entryId }.toSet()
+        val first = if (topic != null || wordsLeft - asked.size <= 0) emptyList() else {
             takeTurns(settings.firstTopics.filter { it in settings.topics }.sorted().map { inTurns(freshCards(it)) })
-                .filter { it.entryId !in askedIds }
+                .filter { it.entryId !in askedIds && it.entryId !in easierNow }
                 .distinctBy { it.entryId }
-                .take(freshLeft - asked.size)
+                .take(wordsLeft - asked.size)
         }
-        val held = sentenceIds - askedIds
-        val candidates = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }
+        val candidates = (asked + first + usual).filter { it.entryId !in easierNow }.distinctBy { it.entryId }
         val starting = asked.filter { !takesTurns || it.direction == Direction.Recognition }.map { it.entryId }.toSet()
         val startedToday = if (askedIds.isEmpty()) emptySet() else db.cards().askedForAndStartedSince(dayStart, day.end(now)).toSet()
-        val chosen = apart(candidates, met + easierIds, metLinks + links(easierIds), askedIds, starting, startedToday).take(freshLeft)
+        val chosen = apart(candidates, met + easierNow, metLinks + links(easierNow), askedIds, starting, startedToday).take(wordsLeft)
         // Those that come back go between the others, so a learner who stops halfway meets new words too.
-        val fresh = if (asked.any { it.direction != Direction.Recognition && it.entryId !in sentenceIds }) inTurns(chosen) else chosen
+        val words = if (asked.any { it.direction != Direction.Recognition }) inTurns(chosen) else chosen
+        // With no words left, as with a level finished, the day is filled with the sentences that wait.
+        val fresh = interleave(words, sentences + queued.drop(sentences.size).take(wordsLeft - words.size))
 
         val within = (settings.dailyGoal.coerceAtLeast(1) - learning.size).coerceAtLeast(0).takeIf { due?.fewNew == true && mode == StudyMode.All }
-        return Session(learning + AfterBreak.order(reviews, interleave(fresh, easier), within), easierIds, onBreak)
+        return Session(learning + AfterBreak.order(reviews, interleave(fresh, easier), within), easierNow, inBatches)
+    }
+
+    /**
+     * How many of [cards] new ones on study day [today] are sentences: one in [SENTENCE_SHARE] at most. With
+     * fewer cards than that, a sentence comes every few days, so someone who takes one a day gets words as well.
+     * Words not met yet open one day in as many as there are [directions]. With as many directions as the share,
+     * those would always be the days of a sentence, so it moves by a day each round.
+     */
+    private fun sentenceShare(cards: Int, today: Long, directions: Int): Int {
+        if (cards >= SENTENCE_SHARE) return cards / SENTENCE_SHARE
+        val day = if (directions == SENTENCE_SHARE) today + today / SENTENCE_SHARE else today
+        return if (day % SENTENCE_SHARE < cards) 1 else 0
     }
 
     /**
@@ -405,22 +465,35 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         observeReviewLoad(settings, now),
         observeReturn(settings, now),
     ) { learning, reviews, back ->
-        val onBreak = AfterBreak.holds(learning + reviews.shown + reviews.held, settings.dailyGoal, back.noted, back.away)
-        val wait = settings.pauseNewWhenBehind && reviews.held > 0 || onBreak && AfterBreak.newWait(settings, back.away)
+        // The words due and those done add up to the same all day. Once they fit in one day the spread is over, and the break with it.
+        val chosen = Spread.chosen(settings, back.from)
+        val spread = chosen?.takeIf { reviews.words + reviews.graduated > it }
+        val onBreak = if (chosen != null) spread != null else AfterBreak.holds(learning + reviews.words, settings.dailyGoal, back.noted, back.away)
+        val shown = minOf(reviews.words, (mostReviews(settings, spread) - reviews.graduated).coerceAtLeast(0))
+        val held = reviews.words - shown
+        val wait = spread != null || settings.pauseNewWhenBehind && held > 0 || onBreak && AfterBreak.newWait(settings, back.away)
         val asked = onBreak && AfterBreak.newWordsBack(settings, back.away)
         Due(
-            count = learning + reviews.shown,
-            held = reviews.held,
+            count = learning + shown,
+            held = held,
             behind = wait && !asked,
             fewNew = wait && asked,
             onBreak = onBreak,
             away = back.away,
             learning = learning,
+            breakFrom = back.from.takeIf { onBreak },
+            spread = spread,
         )
     }
 
-    /** Whether a learner is still [away], with no answer since a break, and whether a break that was [noted] is one. */
-    private data class Return(val away: Boolean, val noted: Boolean)
+    /** The most reviews of a day: the daily maximum, or the day's part of those that are [spread]. */
+    private fun mostReviews(settings: Settings, spread: Int?): Int = minOf(settings.maxReviewsPerDay, spread ?: Int.MAX_VALUE)
+
+    /**
+     * Whether a learner is still [away], with no answer since a break, and whether a break that was [noted]
+     * is one. [from] is the last answer before the break they are back from.
+     */
+    private data class Return(val away: Boolean, val noted: Boolean, val from: Long?)
 
     /**
      * Where the learner stands on the study day of [now]. A noted break counts once an answer has followed
@@ -431,7 +504,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val noted = settings.afterBreak
         return db.reviews().observeLast(before = day.end(now)).map { last ->
             val away = last != null && AfterBreak.away(day.dayNumber(now) - day.dayNumber(last))
-            Return(away, noted = noted != null && last != null && (away || last > noted))
+            val holds = noted != null && last != null && (away || last > noted)
+            Return(away, holds, from = if (away) last else noted.takeIf { holds })
         }.distinctUntilChanged()
     }
 
@@ -443,10 +517,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     @OptIn(ExperimentalCoroutinesApi::class)
     internal fun observeBreak(settings: Settings, now: Long): Flow<OnBreak?> =
         observeReturn(settings, now)
-            .flatMapLatest { if (it.away || it.noted) observeDue(settings, now).map { due -> if (due.onBreak) OnBreak(due.away) else null } else flowOf(null) }
+            .flatMapLatest { if (it.away || it.noted) observeDue(settings, now).map { due -> if (due.onBreak) OnBreak(due.away, due.spread != null) else null } else flowOf(null) }
             .distinctUntilChanged()
 
-    internal data class OnBreak(val away: Boolean)
+    internal data class OnBreak(val away: Boolean, val spread: Boolean)
 
     /** The study days since the first answer after the break that [settings] have noted, or null before it. */
     suspend fun daysBack(settings: Settings, now: Long = nowMillis()): Long? {
@@ -464,8 +538,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     /** The new cards of the study day of [now] ([AfterBreak.newPerDay]). */
     fun observeNewPerDay(settings: Settings, now: Long = nowMillis()): Flow<Int> =
-        if (!AfterBreak.newWait(settings, away = false)) flowOf(settings.newPerDay.coerceAtLeast(0))
-        else observeBreak(settings, now).map { AfterBreak.newPerDay(settings, onBreak = it != null, away = it?.away == true) }
+        if (settings.spreadPerDay == null && !AfterBreak.newWait(settings, away = false)) flowOf(settings.newPerDay.coerceAtLeast(0))
+        else observeBreak(settings, now).map { AfterBreak.newPerDay(settings, onBreak = it != null, away = it?.away == true, spread = it?.spread == true) }
 
     /**
      * How many words a session could start on the study day of [now], by the same rules as [buildSession],
@@ -494,10 +568,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      * has done the day's reviews can ask for them with [Extra.reviews].
      */
     fun observeReviewsHeld(settings: Settings, now: Long = nowMillis()): Flow<Int> =
-        observeReviewLoad(settings, now).map { it.held }
+        observeDue(settings, now).map { it.held }
 
-    /** The review words due today: those a session shows, and those past the daily maximum. */
-    private class ReviewLoad(val shown: Int, val held: Int)
+    /** The review [words] due today, and how many reviews of [graduated] cards the day has had. */
+    private class ReviewLoad(val words: Int, val graduated: Int)
 
     private fun observeReviewLoad(settings: Settings, now: Long): Flow<ReviewLoad> {
         val day = StudyDay(settings.dayStartHour)
@@ -505,10 +579,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         return combine(
             db.cards().observeDueWordCount(StudyScope(settings), until = day.end(now), dayStart = dayStart),
             db.reviews().observeGraduatedSince(dayStart, day.end(now)),
-        ) { words, graduated ->
-            val shown = minOf(words, (settings.maxReviewsPerDay - graduated).coerceAtLeast(0))
-            ReviewLoad(shown, held = words - shown)
-        }
+            ::ReviewLoad,
+        )
     }
 
     /**
@@ -562,10 +634,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /**
      * True when new cards are paused: [Settings.pauseNewWhenBehind] is on, and more review words are
      * due today than the daily review limit leaves room for, or the learner is back from a break and
-     * wants new words to wait ([Settings.newWaitAfterBreak]).
+     * wants new words to wait ([Settings.newWaitAfterBreak]). They wait too while reviews are spread ([Spread]).
      */
     fun observeBehind(settings: Settings, now: Long = nowMillis()): Flow<Boolean> =
-        if (!settings.pauseNewWhenBehind) flowOf(false) else observeDue(settings, now).map { it.behind }
+        if (!settings.pauseNewWhenBehind && settings.spreadPerDay == null) flowOf(false) else observeDue(settings, now).map { it.behind }
 
     /**
      * Waits until the answers given so far are saved. A session made before that would hold the same
@@ -601,20 +673,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     private suspend fun answer(card: CardEntity, rating: Rating, settings: Settings, durationMs: Long, now: Long): Undo {
         val result = scheduler(settings).review(card.memory(), rating, now, seed = seed(card))
-        var updated = card.withMemory(result.memory)
+        var updated = answered(card, result.memory, rating)
         // Only a card seen for the first time uses up one of today's new cards. A word sorted as
         // shaky or mastered was never introduced, and its later reviews are ordinary reviews.
         if (card.introducedAt == null && card.state == CardState.New) updated = updated.copy(introducedAt = now)
-        // A listening card made by an earlier version could carry its word's Not sure mark from the start.
-        if (card.state == CardState.New && updated.flag == Flag.Shaky) updated = updated.copy(flag = Flag.None)
-        if (updated.flag == Flag.Shaky && updated.state == CardState.Review && updated.stability >= SETTLED_STABILITY) {
-            updated = updated.copy(flag = Flag.None)
-        }
-        // A word marked as mastered that was just forgotten isn't mastered: it goes back to normal
-        // reviews, so turning off "Review mastered words" can't hide a word that needs work.
-        if (updated.flag == Flag.Mastered && rating == Rating.Again) {
-            updated = updated.copy(flag = Flag.None)
-        }
         // An easier word the learner didn't know after all is learned like any other: its other
         // direction, which would come after every harder word, follows in the next days.
         val gap = rating == Rating.Again && card.state == CardState.New && card.direction == Direction.Recognition && card.priority == 0 &&
@@ -724,7 +786,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
                         lapses = card.lapses,
                     ),
                 ).copy(flag = flag)
-                Flag.Shaky -> if (card.state == CardState.New || card.stability > SHAKY_STABILITY) {
+                // The word is heard once it has settled, so a listening card not started yet waits for that without a mark.
+                Flag.Shaky -> if (card.direction == Direction.Listening && card.state == CardState.New) {
+                    card.copy(flag = Flag.None)
+                } else if (card.state == CardState.New || card.stability > SHAKY_STABILITY) {
                     card.withMemory(
                         Memory(
                             state = CardState.Review,
@@ -763,24 +828,29 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /**
      * Moves the key sentences of passed lessons to the front of the new cards, so they are reviewed
      * in the one queue from then on. Sentences already started, flagged or asked for are left as
-     * they are, and so are an ignored one and those in [except], so calling it again changes nothing.
-     * Returns how many were added.
+     * they are, and so is an ignored one, so calling it again changes nothing. Returns how many were added.
      */
-    suspend fun addLessonSentences(lessons: Collection<String>, except: Set<String> = emptySet()): Int = addSentences(lessons, except).size
+    suspend fun addLessonSentences(lessons: Collection<String>): Int = saver.save { addSentences(lessons) }.size
+
+    /**
+     * [addLessonSentences] for the transaction that brings a deck, leaving out the sentences in [except].
+     * It doesn't go through [saver]: a save that waits for that transaction would hold it up for good.
+     */
+    internal suspend fun addLessonSentencesWithDeck(lessons: Collection<String>, except: Set<String>) {
+        addSentences(lessons, except)
+    }
 
     /** [addLessonSentences] for one lesson, and which of its sentences joined, for its end page to show. */
-    suspend fun joinLessonSentences(lesson: String): List<String> = addSentences(listOf(lesson))
+    suspend fun joinLessonSentences(lesson: String): List<String> = saver.save { addSentences(listOf(lesson)) }
 
     /** [addLessonSentences] for the right sentences of the Common mistakes the learner got wrong. */
-    suspend fun addMistakeSentences(mistakes: Collection<String>): Int = addSentences(mistakes.map { MISTAKE_TAG + it }).size
+    suspend fun addMistakeSentences(mistakes: Collection<String>): Int = saver.save { addSentences(mistakes.map { MISTAKE_TAG + it }) }.size
 
-    private suspend fun addSentences(sources: Collection<String>, except: Set<String> = emptySet()): List<String> = saver.save {
-        db.writeTransaction {
-            val ids = sources.flatMap { db.entries().sentencesOf(it) } - except
-            val fresh = ids.chunked(QUERY_CHUNK).flatMap { db.cards().untouchedAmong(it) }
-            for (id in fresh) db.cards().setPriority(id, ASKED)
-            fresh
-        }
+    private suspend fun addSentences(sources: Collection<String>, except: Set<String> = emptySet()): List<String> = db.writeTransaction {
+        val ids = sources.flatMap { db.entries().sentencesOf(it) } - except
+        val fresh = ids.chunked(QUERY_CHUNK).flatMap { db.cards().untouchedAmong(it) }
+        for (id in fresh) db.cards().setPriority(id, ASKED)
+        fresh
     }
 
     /** Gives every word a listening card where it has none, for when listening cards are turned on. */
@@ -901,6 +971,16 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         /** How many of the core deck's cards, phrases and numbers in turn, a new beginner meets before the first frequency word. */
         const val OPENING_PHRASES = 8
 
+        private const val FREQUENCY_DECK = "frequency"
+
+        /** The first words of a new beginner, after which they come by frequency. */
+        internal val OPENING_WORDS = listOf(
+            "etre-verb", "avoir-verb", "homme-noun", "femme-noun", "aller-verb", "maison-noun", "vouloir-verb", "eau-noun", "enfant-noun", "faire-verb",
+            "ami-noun", "pain-noun", "manger-verb", "cafe-noun", "boire-verb", "oui-adv", "non-adv", "famille-noun", "ville-noun", "pere-noun",
+            "mere-noun", "habiter-verb", "parler-verb", "travail-noun", "aimer-verb", "jour-noun", "voiture-noun", "venir-verb", "rue-noun", "ecole-noun",
+            "grand-adj", "petit-adj", "bon-adj", "aujourd-hui-adv", "demain-adv", "temps-noun", "heure-noun", "prendre-verb", "voir-verb", "chat-noun", "chien-noun",
+        ).map { "lx-$it" }
+
         /** The place in the mix of cards that are neither asked for nor the learner's own, before their level is added. */
         private const val ORDINARY_CARDS = 2100
 
@@ -917,12 +997,27 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         const val MISTAKE_TAG = "mistake:"
         private const val MAX_COUNTED_MS = 120_000L
         private const val QUERY_CHUNK = 500
+        private const val DAY_MILLIS = 86_400_000.0
 
         /** SQLite reads every row for a negative limit. */
         private const val NO_LIMIT = -1
 
         /** In the stored entry of a word that names another word's card. */
         private const val LINK = "\"card\":\""
+
+        /** [card] with the [memory] that [rating] left, and without a mark that the answer has settled. */
+        internal fun answered(card: CardEntity, memory: Memory, rating: Rating): CardEntity {
+            val updated = card.withMemory(memory)
+            val settled = when (updated.flag) {
+                // A listening card made by an earlier version could carry its word's Not sure mark from the start.
+                Flag.Shaky -> card.state == CardState.New || updated.state == CardState.Review && updated.stability >= SETTLED_STABILITY
+                // A word marked as mastered that was just forgotten isn't mastered: it goes back to normal
+                // reviews, so turning off "Review mastered words" can't hide a word that needs work.
+                Flag.Mastered -> rating == Rating.Again
+                else -> false
+            }
+            return if (settled) updated.copy(flag = Flag.None) else updated
+        }
 
         /**
          * Seeds the fuzz on a card's next interval, so the buttons show the same interval the card

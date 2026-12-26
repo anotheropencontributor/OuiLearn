@@ -13,6 +13,7 @@ package app.ouilearn
 
 import android.Manifest
 import android.app.Application
+import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.ComponentInfo
 import android.content.pm.PackageManager
@@ -22,6 +23,7 @@ import app.ouilearn.data.isBeta
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -57,6 +59,14 @@ class ManifestTest {
             "${context.packageName}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
         )
         assertEquals(expected, info.requestedPermissions.orEmpty().toSet())
+    }
+
+    /** A list of words often comes from a spreadsheet, and older versions of Android have another name for its type. */
+    @Test
+    fun textAndTablesCanBeShared() {
+        for (type in listOf("text/plain", "text/csv", "text/comma-separated-values", "text/tab-separated-values")) {
+            assertEquals(type, 1, context.packageManager.queryIntentActivities(Intent(Intent.ACTION_SEND).setType(type).setPackage(context.packageName), 0).size)
+        }
     }
 
     /**
@@ -140,5 +150,23 @@ class ManifestTest {
     private companion object {
         /** Configuration.SCREENLAYOUT_COMPAT_NEEDED, which Android doesn't publish. */
         const val COMPAT_NEEDED = 0x10000000
+    }
+
+    /** A page is drawn anew at another size without starting over. */
+    @Test
+    fun aTurnedOrFoldedDeviceKeepsTheActivity() {
+        val main = info.activities.orEmpty().single { it.name == "app.ouilearn.OuiLearnActivity" }
+        val size = ActivityInfo.CONFIG_ORIENTATION or ActivityInfo.CONFIG_SCREEN_SIZE or ActivityInfo.CONFIG_SMALLEST_SCREEN_SIZE or ActivityInfo.CONFIG_SCREEN_LAYOUT
+        assertEquals(size, main.configChanges and size)
+    }
+
+    /**
+     * On a phone, Android 12 and later keep an app out of a split screen when the least height it names is
+     * over 30% of the screen's, or the least width over half of it. No phone is tall enough for a useful one.
+     */
+    @Test
+    fun noLeastSizeKeepsTheAppOutOfASplitScreen() {
+        val main = info.activities.orEmpty().single { it.name == "app.ouilearn.OuiLearnActivity" }
+        assertTrue((main.windowLayout?.minHeight ?: 0) <= 0 && (main.windowLayout?.minWidth ?: 0) <= 0)
     }
 }

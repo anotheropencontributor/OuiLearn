@@ -29,6 +29,9 @@ object VerbSenses {
     private val LEADING = Regex("""^\(([^()]*)\)\s*""")
     private val OTHER_VERB = Regex("""^(se |s'|s’|être )""")
     private val REFLEXIVE = Regex("""^(se |s'|s’)""")
+
+    /** « (ne pas en démordre) to stick to one's guns »: the English is for the negative, so « il démord » means the opposite. */
+    private val NEGATED = Regex("""^ne pas """)
     private val VERB_MEANING = Regex("""^(to |can\b|must\b|not to )""", RegexOption.IGNORE_CASE)
     private val LABELS = setOf(
         "informal", "very informal", "slang", "coarse", "vulgar", "humorous", "literary", "formal", "old", "dated",
@@ -65,6 +68,9 @@ object VerbSenses {
         BRACKET.findAll(sense).map { unlabelled(it.groupValues[1]) }
             .firstOrNull { OTHER_VERB.containsMatchIn(it) && ':' !in it }
 
+    private fun isNegated(sense: String): Boolean =
+        LEADING.find(sense)?.let { NEGATED.containsMatchIn(unlabelled(it.groupValues[1])) } == true
+
     private fun isVerbMeaning(sense: String): Boolean = VERB_MEANING.containsMatchIn(sense.replace(BRACKET, "").trim())
 
     /**
@@ -72,14 +78,14 @@ object VerbSenses {
      * for dépêcher is the meaning of se dépêcher, and « je dépêche » doesn't mean "I hurry", so
      * senses marked as another verb are skipped; on the card for « se cabrer », « (se cabrer) to
      * rear up » is its own. A sense that isn't a verb in English is skipped too: « (doué) gifted »
-     * is the participle's meaning, and "I gifted" is not « je doue ». With a [region], wordings
-     * marked for the other one are left out. Null when no sense is left.
+     * is the participle's meaning, and "I gifted" is not « je doue ». So is one the card gives for « ne
+     * pas … ». With a [region], wordings marked for the other one are left out. Null when no sense is left.
      */
     fun gloss(senses: List<String>, infinitive: String, region: Region): String? {
         val reflexive = REFLEXIVE.containsMatchIn(infinitive.trim())
         return forRegion(senses, region).firstOrNull { sense ->
             val other = otherVerb(sense)
-            isVerbMeaning(sense) && (other == null || (reflexive && REFLEXIVE.containsMatchIn(other)))
+            isVerbMeaning(sense) && !isNegated(sense) && (other == null || (reflexive && REFLEXIVE.containsMatchIn(other)))
         }
     }
 

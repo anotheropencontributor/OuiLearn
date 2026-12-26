@@ -72,6 +72,7 @@ lx-artilleur-noun	artilleuse	# artilleur
 lx-artisan-noun	artisane	# artisan
 lx-aspirant-noun	aspirante	# aspirant
 lx-assaillant-noun	assaillante	# assaillant
+lx-assassin-noun	assassine	# assassin
 lx-assistant-noun	assistante	# assistant
 lx-associe-noun	associée	# associé
 lx-assureur-noun	assureuse,assureure	# assureur
@@ -84,6 +85,7 @@ lx-auteur-noun	autrice,auteure	# auteur
 lx-auto-stoppeur-noun	auto-stoppeuse	# auto-stoppeur
 lx-avaleur-noun	avaleuse	# avaleur
 lx-aventurier-noun	aventurière	# aventurier
+lx-avenu-adj	avenue	# avenu
 lx-aviateur-noun	aviatrice	# aviateur
 lx-avocat-noun	avocate	# avocat
 lx-badaud-noun	badaude	# badaud
@@ -116,10 +118,12 @@ lx-bienvenu-noun	bienvenue	# bienvenu
 lx-bigot-noun	bigote	# bigot
 lx-bijoutier-noun	bijoutière	# bijoutier
 lx-biker-noun	bikeuse	# biker
+lx-bis-adj	bise	# bis
 lx-blagueur-noun	blagueuse	# blagueur
 lx-blanchisseur-noun	blanchisseuse	# blanchisseur
 lx-blasphemateur-noun	blasphématrice	# blasphémateur
 lx-blogueur-noun	blogueuse	# blogueur
+lx-blondinet-noun	blondinette	# blondinet
 lx-bloqueur-noun	bloqueuse	# bloqueur
 lx-bohemien-noun	bohémienne	# bohémien
 lx-bonimenteur-noun	bonimenteuse	# bonimenteur
@@ -161,6 +165,7 @@ lx-casseur-noun	casseuse	# casseur
 lx-catcheur-noun	catcheuse	# catcheur
 lx-causeur-noun	causeuse	# causeur
 lx-cavalier-noun	cavalière	# cavalier
+lx-censeur-noun	censeure	# censeur
 lx-chameau-noun	chamelle	# chameau
 lx-champion-noun	championne	# champion
 lx-chancelier-noun	chancelière	# chancelier
@@ -174,6 +179,7 @@ lx-charretier-noun	charretière	# charretier
 lx-chasseur-noun	chasseuse	# chasseur
 lx-chatelain-noun	châtelaine	# châtelain
 lx-chauffeur-noun	chauffeuse	# chauffeur
+lx-chef-noun	cheffe	# chef
 lx-cheminot-noun	cheminote	# cheminot
 lx-chercheur-noun	chercheuse	# chercheur
 lx-cheri-noun	chérie	# chéri
@@ -292,6 +298,7 @@ lx-demandeur-noun	demandeuse,demanderesse	# demandeur
 lx-demarcheur-noun	démarcheuse	# démarcheur
 lx-demenageur-noun	déménageuse	# déménageur
 lx-demineur-noun	démineuse	# démineur
+lx-demon-noun	démone	# démon
 lx-denonciateur-noun	dénonciatrice	# dénonciateur
 lx-depute-noun	députée	# député
 lx-descendant-noun	descendante	# descendant
@@ -387,6 +394,7 @@ lx-faineant-noun	fainéante	# fainéant
 lx-faiseur-noun	faiseuse	# faiseur
 lx-fanfaron-noun	fanfaronne	# fanfaron
 lx-farceur-noun	farceuse	# farceur
+lx-faucheur-noun	faucheuse	# faucheur
 lx-fauteur-noun	fautrice	# fauteur
 lx-feignant-noun	feignante	# feignant
 lx-fermier-noun	fermière	# fermier
@@ -395,6 +403,7 @@ lx-fetard-noun	fêtarde	# fêtard
 lx-fiance-noun	fiancée	# fiancé
 lx-figurant-noun	figurante	# figurant
 lx-filleul-noun	filleule	# filleul
+lx-filou-noun	filoute	# filou
 lx-flambeur-noun	flambeuse	# flambeur
 lx-flemmard-noun	flemmarde	# flemmard
 lx-flingueur-noun	flingueuse	# flingueur
@@ -402,6 +411,7 @@ lx-fonceur-noun	fonceuse	# fonceur
 lx-fondateur-noun	fondatrice	# fondateur
 lx-footballeur-noun	footballeuse	# footballeur
 lx-forcene-noun	forcenée	# forcené
+lx-foreur-noun	foreuse	# foreur
 lx-forgeron-noun	forgeronne	# forgeron
 lx-formateur-noun	formatrice	# formateur
 lx-fornicateur-noun	fornicatrice	# fornicateur
@@ -438,6 +448,7 @@ lx-globuleux-adj	globuleuse	# globuleux
 lx-glouton-noun	gloutonne	# glouton
 lx-golfeur-noun	golfeuse	# golfeur
 lx-gondolier-noun	gondolière	# gondolier
+lx-gourou-noun	gouroue	# gourou
 lx-gouteur-noun	goûteuse	# goûteur
 lx-gouverneur-noun	gouverneure	# gouverneur
 lx-graveur-noun	graveuse	# graveur
@@ -572,6 +583,7 @@ lx-mediateur-noun	médiatrice	# médiateur
 lx-mendiant-noun	mendiante	# mendiant
 lx-meneur-noun	meneuse	# meneur
 lx-menteur-noun	menteuse	# menteur
+lx-mentor-noun	mentore	# mentor
 lx-menuisier-noun	menuisière	# menuisier
 lx-merdeux-noun	merdeuse	# merdeux
 lx-messager-noun	messagère	# messager
@@ -613,6 +625,7 @@ lx-neurochirurgien-noun	neurochirurgienne	# neurochirurgien
 lx-nietzscheen-adj	nietzschéenne	# nietzschéen
 lx-nigaud-noun	nigaude	# nigaud
 lx-noceur-noun	noceuse	# noceur
+lx-nouveau-ne-noun	nouveau-née	# nouveau-né
 lx-nouveau-noun	nouvelle	# nouveau
 lx-objecteur-noun	objectrice	# objecteur
 lx-obsede-noun	obsédée	# obsédé
@@ -665,6 +678,7 @@ lx-perturbateur-noun	perturbatrice	# perturbateur
 lx-pervers-noun	perverse	# pervers
 lx-pestifere-noun	pestiférée	# pestiféré
 lx-petit-noun	petite	# petit
+lx-pharaon-noun	pharaonne	# pharaon
 lx-pharmacien-noun	pharmacienne	# pharmacien
 lx-physicien-noun	physicienne	# physicien
 lx-pillard-noun	pillarde	# pillard
@@ -693,6 +707,7 @@ lx-pompier-noun	pompière	# pompier
 lx-porcher-noun	porchère	# porcher
 lx-porteur-noun	porteuse	# porteur
 lx-poseur-noun	poseuse	# poseur
+lx-possesseur-noun	possesseure	# possesseur
 lx-postier-noun	postière	# postier
 lx-postulant-noun	postulante	# postulant
 lx-potier-noun	potière	# potier
@@ -794,12 +809,14 @@ lx-saint-noun	sainte	# saint
 lx-sauteur-noun	sauteuse	# sauteur
 lx-sauvageon-noun	sauvageonne	# sauvageon
 lx-sauveteur-noun	sauveteuse	# sauveteur
+lx-sauveur-noun	sauveuse	# sauveur
 lx-savant-noun	savante	# savant
 lx-scelerat-noun	scélérate	# scélérat
 lx-scout-noun	scoute	# scout
 lx-seducteur-noun	séductrice	# séducteur
 lx-semeur-noun	semeuse	# semeur
 lx-senateur-noun	sénatrice	# sénateur
+lx-serf-noun	serve	# serf
 lx-sergent-noun	sergente	# sergent
 lx-serrurier-noun	serrurière	# serrurier
 lx-servant-noun	servante	# servant
@@ -902,8 +919,10 @@ lx-vacancier-noun	vacancière	# vacancier
 lx-vacher-noun	vachère	# vacher
 lx-vagabond-noun	vagabonde	# vagabond
 lx-vaincu-noun	vaincue	# vaincu
+lx-vainqueur-noun	vainqueure	# vainqueur
 lx-vantard-noun	vantarde	# vantard
 lx-vaurien-noun	vaurienne	# vaurien
+lx-vecteur-adj	vectrice	# vecteur
 lx-veinard-noun	veinarde	# veinard
 lx-vendeur-noun	vendeuse	# vendeur
 lx-vendu-noun	vendue	# vendu
@@ -930,6 +949,7 @@ lx-voyou-noun	voyoute	# voyou
 pecheur-sinner	pécheresse	# pécheur
 qc-dispendieux	dispendieuse	# dispendieux
 tp-abonne	abonnée	# abonné
+tp-chelou	cheloue	# chelou
 tp-cordonnier	cordonnière	# cordonnier
 tp-demandeur-d-asile	demandeuse d'asile	# demandeur d'asile
 tp-divorce-adj	divorcée	# divorcé
@@ -937,6 +957,7 @@ tp-electricien	électricienne	# électricien
 tp-emu	émue	# ému
 tp-ensoleille	ensoleillée	# ensoleillé
 tp-generaliste		# médecin généraliste
+tp-homme-d-affaires	femme d'affaires	# homme d'affaires
 tp-influenceur	influenceuse	# influenceur
 tp-informaticien	informaticienne	# informaticien
 tp-kinesitherapeute		# kinésithérapeute
@@ -952,6 +973,7 @@ tp-pluvieux	pluvieuse	# pluvieux
 tp-polyvalent	polyvalente	# polyvalent
 tp-premier-ministre	Première ministre	# Premier ministre
 tp-president-republique	présidente de la République	# président de la République
+tp-relou	reloue	# relou
 tp-retraite-personne	retraitée	# retraité
 tp-romancier	romancière	# romancier
 tp-salarie	salariée	# salarié

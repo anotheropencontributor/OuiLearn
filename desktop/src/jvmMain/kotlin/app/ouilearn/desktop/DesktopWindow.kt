@@ -28,10 +28,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -39,8 +39,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.awt.awtEventOrNull
-import androidx.compose.ui.graphics.painter.BitmapPainter
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyShortcut
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -49,6 +47,8 @@ import androidx.compose.ui.input.pointer.PointerKeyboardModifiers
 import androidx.compose.ui.input.pointer.isCtrlPressed
 import androidx.compose.ui.input.pointer.isMetaPressed
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -63,50 +63,69 @@ import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.isTraySupported
 import androidx.compose.ui.window.rememberWindowState
 import app.ouilearn.data.FileKeyValueStore
+import app.ouilearn.data.KeyValueStore
 import app.ouilearn.data.Settings
-import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LocalWindowTitle
+import app.ouilearn.ui.UnsavedPages
 import app.ouilearn.ui.components.AppShortcuts
-import app.ouilearn.ui.components.DeviceFullPage
+import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.Shortcut
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.platform.AutoBackupResult
+import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.autoBackupResult
+import app.ouilearn.ui.platform.deviceInDarkTheme
+import app.ouilearn.ui.theme.colorScheme
+import app.ouilearn.ui.theme.isDark
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
+import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
+import app.ouilearn.ui.res.action_discard
 import app.ouilearn.ui.res.auto_backup_failed
 import app.ouilearn.ui.res.auto_backup_kept
 import app.ouilearn.ui.res.auto_backup_now
 import app.ouilearn.ui.res.backup_exported
 import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.desktop_already_open
+import app.ouilearn.ui.res.desktop_already_open_mac
 import app.ouilearn.ui.res.desktop_close_to_tray
 import app.ouilearn.ui.res.desktop_menu_file
 import app.ouilearn.ui.res.desktop_menu_go
 import app.ouilearn.ui.res.desktop_menu_help
 import app.ouilearn.ui.res.desktop_menu_view
+import app.ouilearn.ui.res.desktop_menu_window
 import app.ouilearn.ui.res.desktop_open
 import app.ouilearn.ui.res.desktop_show_in_tray
 import app.ouilearn.ui.res.desktop_still_running
+import app.ouilearn.ui.res.desktop_unsaved
+import app.ouilearn.ui.res.edit_discard_title
 import app.ouilearn.ui.res.settings_replay_tour
 import app.ouilearn.ui.res.desktop_study_now
 import app.ouilearn.ui.res.desktop_quit
+import app.ouilearn.ui.res.desktop_zoom
 import app.ouilearn.ui.res.sidebar_search
 import java.awt.AWTEvent
 import java.awt.Desktop
-import java.awt.Dimension
 import java.awt.Frame
 import java.awt.GraphicsEnvironment
+import java.awt.KeyboardFocusManager
+import java.awt.MenuItem
+import java.awt.PopupMenu
 import java.awt.Rectangle
+import java.awt.Taskbar
 import java.awt.Toolkit
 import java.awt.Window as AwtWindow
 import java.awt.event.AWTEventListener
 import java.awt.event.KeyEvent
 import java.awt.event.MouseEvent
 import java.awt.event.MouseWheelEvent
+import java.awt.event.WindowAdapter
+import java.awt.event.WindowEvent
+import java.awt.image.BufferedImage
 import java.io.File
+import javax.imageio.ImageIO
 import javax.swing.SwingUtilities
 import kotlin.math.roundToInt
 import kotlin.math.sign
@@ -116,7 +135,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import app.ouilearn.ui.components.InterfaceLanguage
@@ -126,14 +144,14 @@ private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
 private val linux = System.getProperty("os.name").orEmpty().startsWith("Linux")
 private val gnome = linux && "GNOME" in System.getenv("XDG_CURRENT_DESKTOP").orEmpty()
 
+/** The place of Settings among the tabs. */
+private const val SETTINGS_TAB = 4
+
 /** How long a window takes to leave full screen or to be restored, in milliseconds. A Mac slides it back. */
 private val CHANGING_PLACEMENT = if (mac) 1000L else 300L
 
-/**
- * Tray icons are for Linux and Windows; macOS apps keep to the Dock. On Linux, Java knows only the
- * older kind of tray, so the kind OuiLearn's own icon uses is looked for as well.
- */
-private val trayAvailable = !mac && (isTraySupported || (linux && StatusNotifierTray.hostRuns()))
+/** How long to wait between looks for a Linux desktop's tray, which may still be starting itself. */
+private val TRAY_CHECKS_MS = listOf(0L, 2_000L, 4_000L, 8_000L, 16_000L, 32_000L, 64_000L)
 
 /**
  * OuiLearn's window: the shared screens under the system's own title bar, with a menu bar and the
@@ -143,15 +161,28 @@ private val trayAvailable = !mac && (isTraySupported || (linux && StatusNotifier
  */
 @Composable
 fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
-    var pending by remember { mutableStateOf<Launch?>(null) }
+    // A backup chosen in place of a damaged database is asked about in Settings.
+    var pending by remember { mutableStateOf<Launch?>(if (app.openedBackup.file != null) Launch.Page(SETTINGS_TAB) else null) }
     var visible by remember { mutableStateOf(true) }
-    var trayOn by remember { mutableStateOf(app.tray && trayAvailable) }
+    // Tray icons are for Linux and Windows; macOS apps keep to the Dock. On Linux, Java knows only the
+    // older kind of tray, so the kind OuiLearn's own icon uses is looked for as well. An app that opens as
+    // the learner logs in can be there before the panel, and without the icon it couldn't stay for its reminders.
+    var trayAvailable by remember { mutableStateOf(!mac && isTraySupported) }
+    var trayWanted by remember { mutableStateOf(app.tray) }
+    val trayOn by remember { derivedStateOf { trayWanted && trayAvailable } }
+    LaunchedEffect(Unit) {
+        if (!linux) return@LaunchedEffect
+        for (wait in TRAY_CHECKS_MS) {
+            delay(wait)
+            if (trayAvailable) break
+            trayAvailable = withContext(Dispatchers.IO) { StatusNotifierTray.hostRuns() }
+        }
+    }
     var closeToTray by remember { mutableStateOf(app.closeToTray) }
     var raise by remember { mutableStateOf(0) }
     var title by remember { mutableStateOf("OuiLearn") }
     val setTitle = remember { { page: String -> title = page } }
-    val icon = remember { appIcon() }
-    val place = remember { WindowPlace.read(app.prefs).fitted(screens()) }
+    val place = remember { openingPlace(app.prefs) }
     val state = rememberPlace(place)
     val scope = rememberCoroutineScope()
 
@@ -178,8 +209,21 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         }
     }
 
+    // Whether the learner is asked about what they were writing before the app closes.
+    var asksToClose by remember { mutableStateOf(false) }
+    val quitKey = remember { QuitKey() }
+
+    fun quit() {
+        if (UnsavedPages.any) {
+            show()
+            asksToClose = true
+        } else {
+            exitApplication()
+        }
+    }
+
     fun close() {
-        if (trayOn && closeToTray) hideToTray() else exitApplication()
+        if (trayOn && closeToTray) hideToTray() else quit()
     }
 
     // Counted so the screens can show the new size each time it changes from the menu, a key or a zoom.
@@ -210,13 +254,27 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         if (!Desktop.isDesktopSupported()) return@LaunchedEffect
         val desktop = Desktop.getDesktop()
         if (desktop.isSupported(Desktop.Action.APP_ABOUT)) desktop.setAboutHandler { open(Launch.About) }
-        if (desktop.isSupported(Desktop.Action.APP_PREFERENCES)) desktop.setPreferencesHandler { open(Launch.Page(4)) }
+        if (desktop.isSupported(Desktop.Action.APP_PREFERENCES)) desktop.setPreferencesHandler { open(Launch.Page(SETTINGS_TAB)) }
         if (desktop.isSupported(Desktop.Action.APP_QUIT_HANDLER)) {
-            // Not answered: macOS waits for the app to end, and cancelQuit would call off the log-out,
-            // restart or shutdown that asked for it.
-            desktop.setQuitHandler { _, _ -> exitApplication() }
+            // Only the key is answered with a question. Otherwise macOS waits for the app to end, and
+            // cancelQuit would call off the log-out, restart or shutdown that asked for it. Quit in the
+            // menu and in the Dock can't be told from those.
+            desktop.setQuitHandler { _, response ->
+                if (quitKey.asked() && UnsavedPages.any) {
+                    response.cancelQuit()
+                    quit()
+                } else {
+                    exitApplication()
+                }
+            }
         }
     }
+
+    // Java's menus take their colours as they are made, so these come before the window.
+    val settings by app.container.settingsState.collectAsState()
+    val systemDark = deviceInDarkTheme()
+    val colours = remember(settings, systemDark) { (settings ?: Settings()).let { colorScheme(it, isDark(it, systemDark), dynamic = null) } }
+    if (!mac) remember(colours) { MenuLook.apply(colours, LinuxScale.rest) }
 
     // The menus and the tray's menu change language with the screens.
     InterfaceLanguage(app.languages.shown) {
@@ -228,20 +286,22 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                     TrayEntry(stringResource(Res.string.desktop_study_now)) { open(Launch.Study) },
                     TrayEntry(stringResource(Res.string.sidebar_search)) { open(Launch.Find) },
                     TrayEntry(null),
-                    TrayEntry(stringResource(Res.string.desktop_quit), ::exitApplication),
+                    TrayEntry(stringResource(Res.string.desktop_quit), ::quit),
                 ),
                 onOpen = ::show,
             )
         }
+
+        if (mac) DockMenu(onStudy = { open(Launch.Study) }, onSearch = { open(Launch.Find) })
 
         Window(
             onCloseRequest = ::close,
             state = state,
             visible = visible,
             title = title,
-            icon = icon,
         ) {
-            LaunchedEffect(Unit) { window.minimumSize = Dimension(WindowPlace.MIN_WIDTH, WindowPlace.MIN_HEIGHT) }
+            WindowIcon()
+            LaunchedEffect(Unit) { window.minimumSize = WindowPlace.smallest(screens(), LinuxScale.rest) }
             LaunchedEffect(visible, raise) {
                 if (!visible) return@LaunchedEffect
                 window.toFront()
@@ -253,6 +313,9 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 state.placement = was
                 hidden = null
             }
+            if (!mac) {
+                LaunchedEffect(colours) { window.jMenuBar?.let(SwingUtilities::updateComponentTreeUI) }
+            }
             // The mouse's back button goes back, as in a browser.
             DisposableEffect(window) {
                 val listener = AWTEventListener { event ->
@@ -262,6 +325,20 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 }
                 Toolkit.getDefaultToolkit().addAWTEventListener(listener, AWTEvent.MOUSE_EVENT_MASK)
                 onDispose { Toolkit.getDefaultToolkit().removeAWTEventListener(listener) }
+            }
+            DisposableEffect(window) {
+                val keys = WindowKeys(linux, mac, quitKey, ::textSize)
+                val manager = KeyboardFocusManager.getCurrentKeyboardFocusManager()
+                manager.addKeyEventDispatcher(keys)
+                onDispose { manager.removeKeyEventDispatcher(keys) }
+            }
+            // Back from the computer's settings, the app asks at once what may have changed there.
+            DisposableEffect(window) {
+                val listener = object : WindowAdapter() {
+                    override fun windowActivated(event: WindowEvent) = app.cameToFront()
+                }
+                window.addWindowListener(listener)
+                onDispose { window.removeWindowListener(listener) }
             }
             // A trackpad's pinch, which a Mac gives to the window and not to Compose.
             if (mac) {
@@ -284,15 +361,16 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 val opened = OpenedWindow(place).takeIf { linux }
                 snapshotFlow { Triple(state.placement, state.position, state.size) }.collectLatest {
                     delay(500)
-                    if (opened?.putRight(state, place) != true) savePlace(app, state)
+                    if (opened?.putRight(state, place) != true && !state.widened()) savePlace(app, state)
                 }
             }
             AppMenu(
                 app = app,
                 state = state,
+                trayAvailable = trayAvailable,
                 trayOn = trayOn,
                 onTray = { on ->
-                    trayOn = on
+                    trayWanted = on
                     app.tray = on
                 },
                 closeToTray = closeToTray,
@@ -304,16 +382,40 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 onTextSize = ::textSize,
                 onBack = { backAsEsc(window) },
                 onClose = ::close,
-                onQuit = ::exitApplication,
+                onQuit = ::quit,
             )
-            CompositionLocalProvider(LocalWindowTitle provides setTitle) {
-                Box(Modifier.fillMaxSize().scrollZoom(::textSize)) {
-                    Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges)
+            CompositionLocalProvider(LocalWindowTitle provides setTitle, LocalOpenedBackup provides app.openedBackup) {
+                AtFullScale {
+                    Box(Modifier.fillMaxSize().scrollZoom(::textSize)) {
+                        Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges) {
+                            if (asksToClose) CloseQuestion(onClose = ::exitApplication, onCancel = { asksToClose = false })
+                        }
+                    }
                 }
             }
         }
     }
 }
+
+/** Draws [content] as big as the desktop asks for, where Java alone draws it smaller ([LinuxScale]). */
+@Composable
+private fun AtFullScale(content: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    val rest = LinuxScale.rest
+    if (rest == 1f) content() else CompositionLocalProvider(LocalDensity provides Density(density.density * rest, density.fontScale), content = content)
+}
+
+/** Asks before the app closes with something on a page that isn't saved, as the page itself does before it is left. */
+@Composable
+internal fun CloseQuestion(onClose: () -> Unit, onCancel: () -> Unit) = ConfirmDialog(
+    title = stringResource(Res.string.edit_discard_title),
+    text = stringResource(Res.string.desktop_unsaved),
+    confirm = stringResource(Res.string.action_discard),
+    cancel = stringResource(Res.string.action_cancel),
+    onConfirm = onClose,
+    onCancel = onCancel,
+    destructive = true,
+)
 
 /** A window's state at [place]. */
 @Composable
@@ -336,10 +438,22 @@ private fun OpenedWindow.putRight(state: WindowState, place: WindowPlace): Boole
     return true
 }
 
+/**
+ * Widens a window that was drawn in to less than a phone's width, where the last tab no longer fits; false
+ * when it is wide enough. Java hands Windows the smallest size in the screen's own dots, so at 200% a
+ * window can be made half as wide as it was told.
+ */
+private fun WindowState.widened(): Boolean {
+    if (placement != WindowPlacement.Floating || size.width >= WindowPlace.PHONE_WIDTH.dp) return false
+    size = size.copy(width = WindowPlace.PHONE_WIDTH.dp)
+    return true
+}
+
 @Composable
 private fun FrameWindowScope.AppMenu(
     app: DesktopApp,
     state: WindowState,
+    trayAvailable: Boolean,
     trayOn: Boolean,
     onTray: (Boolean) -> Unit,
     closeToTray: Boolean,
@@ -437,6 +551,17 @@ private fun FrameWindowScope.AppMenu(
             Separator()
             Item(ShortcutAction.Search) { open(Launch.Find) }
         }
+        // Java gives a Mac's menu bar no Window menu, which Mac apps have even with a single window.
+        if (mac) {
+            Menu(stringResource(Res.string.desktop_menu_window)) {
+                Item(ShortcutAction.Minimize) { state.isMinimized = true }
+                Item(
+                    stringResource(Res.string.desktop_zoom),
+                    enabled = state.placement != WindowPlacement.Fullscreen,
+                    onClick = { state.placement = if (state.placement == WindowPlacement.Maximized) WindowPlacement.Floating else WindowPlacement.Maximized },
+                )
+            }
+        }
         val help = stringResource(Res.string.desktop_menu_help)
         Menu(help, mnemonic = keys.next(help)) {
             Item(ShortcutAction.Shortcuts) { open(Launch.Shortcuts) }
@@ -471,9 +596,9 @@ private fun MenuScope.Item(action: ShortcutAction, onClick: () -> Unit) {
     Item(stringResource(shortcut.label), shortcut = shortcut.menuKey(), onClick = onClick)
 }
 
-/** Shown where the app would be while the disk is too full to open the learner's data, until [onOpened]. */
+/** Shown where the app would be while there is a [StartProblem], until [onOpened]. */
 @Composable
-fun ApplicationScope.FullDiskWindow(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
+fun ApplicationScope.StartProblemWindow(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
     val prefs = remember { FileKeyValueStore(File(start.folder, "desktop.json").path) }
     var raise by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
@@ -482,36 +607,15 @@ fun ApplicationScope.FullDiskWindow(start: DesktopStart, onOpened: (DesktopApp) 
             delay(500)
         }
     }
-    val state = rememberPlace(remember { WindowPlace.read(prefs).fitted(screens()) })
-    Window(onCloseRequest = ::exitApplication, state = state, title = "OuiLearn", icon = remember { appIcon() }) {
-        LaunchedEffect(Unit) { window.minimumSize = Dimension(WindowPlace.MIN_WIDTH, WindowPlace.MIN_HEIGHT) }
+    val state = rememberPlace(remember { openingPlace(prefs) })
+    Window(onCloseRequest = ::exitApplication, state = state, title = "OuiLearn") {
+        WindowIcon()
+        LaunchedEffect(Unit) { window.minimumSize = WindowPlace.smallest(screens(), LinuxScale.rest) }
         LaunchedEffect(raise) {
             state.isMinimized = false
             window.toFront()
         }
-        FullDiskPage(start, onOpened)
-    }
-}
-
-/** What [FullDiskWindow] shows, in the learner's language and look as far as they can be read. */
-@Composable
-fun FullDiskPage(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
-    val settings by produceState<Settings?>(null) { value = SettingsRepository(start.settingsStore).currentOrDefaults() }
-    val s = settings ?: return
-    InterfaceLanguage(start.languages.shown) {
-        AppLook(s) {
-            DeviceFullPage(
-                settings = s,
-                computer = true,
-                // Elsewhere the learner's folder stays when the app goes.
-                warnOfUninstalling = start.storeCopy,
-                retry = {
-                    val app = withContext(Dispatchers.IO) { start.open() }
-                    if (app != null) onOpened(app)
-                    app != null
-                },
-            )
-        }
+        AtFullScale { StartProblemPage(start, onOpened) }
     }
 }
 
@@ -520,16 +624,18 @@ fun FullDiskPage(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
 fun ApplicationScope.AlreadyOpenWindow() {
     Window(
         onCloseRequest = ::exitApplication,
-        state = rememberWindowState(size = DpSize(460.dp, 200.dp), position = WindowPosition(Alignment.Center)),
+        state = rememberWindowState(size = DpSize(460.dp, 200.dp) * LinuxScale.rest, position = WindowPosition(Alignment.Center)),
         title = "OuiLearn",
-        icon = remember { appIcon() },
         resizable = false,
     ) {
-        MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
-            Surface(Modifier.fillMaxSize()) {
-                Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                    Text(stringResource(Res.string.desktop_already_open), style = MaterialTheme.typography.bodyLarge)
-                    Button(onClick = ::exitApplication) { Text(stringResource(Res.string.action_close)) }
+        WindowIcon()
+        AtFullScale {
+            MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+                Surface(Modifier.fillMaxSize()) {
+                    Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                        Text(stringResource(if (mac) Res.string.desktop_already_open_mac else Res.string.desktop_already_open), style = MaterialTheme.typography.bodyLarge)
+                        Button(onClick = ::exitApplication) { Text(stringResource(Res.string.action_close)) }
+                    }
                 }
             }
         }
@@ -636,7 +742,7 @@ private class Mnemonics {
 private fun savePlace(app: DesktopApp, state: WindowState) {
     when (state.placement) {
         WindowPlacement.Maximized -> {
-            val place = WindowPlace.read(app.prefs)
+            val place = WindowPlace.read(app.prefs, LinuxScale.rest)
             val covered = state.position.takeIf { it.isSpecified }?.let { Rectangle(it.x.dps(), it.y.dps(), state.size.width.dps(), state.size.height.dps()) }
             (if (covered == null) place else place.onScreenOf(covered, screens())).copy(maximized = true).save(app.prefs)
         }
@@ -657,16 +763,46 @@ private fun savePlace(app: DesktopApp, state: WindowState) {
 
 private fun Dp.dps() = value.roundToInt()
 
-/** The screens there are, the main one first. */
+/** Where the window opens: where it was, on the screens there are now. */
+private fun openingPlace(prefs: KeyValueStore) = WindowPlace.read(prefs, LinuxScale.rest).fitted(screens(), LinuxScale.rest)
+
+/** The screens there are, the main one first, each without its taskbar or its Dock. */
 private fun screens(): List<Rectangle> = try {
     val all = GraphicsEnvironment.getLocalGraphicsEnvironment()
-    all.screenDevices.sortedBy { it != all.defaultScreenDevice }.map { it.defaultConfiguration.bounds }
+    all.screenDevices.sortedBy { it != all.defaultScreenDevice }.map { screen ->
+        val whole = screen.defaultConfiguration.bounds
+        val bars = Toolkit.getDefaultToolkit().getScreenInsets(screen.defaultConfiguration)
+        WindowPlace.usable(whole, bars)
+    }
 } catch (_: Exception) {
     emptyList()
 }
 
-/** The window's icon (tools/make_desktop_icons.py). */
-private fun appIcon(): Painter {
-    val bytes = DesktopApp::class.java.getResourceAsStream("/ouilearn.png")!!.use { it.readBytes() }
-    return BitmapPainter(bytes.decodeToImageBitmap())
+/** The sizes of the window's icon (tools/make_desktop_icons.py), so that no small one is a big one scaled down. */
+internal fun windowIcons(): List<BufferedImage> =
+    trayImages() + DesktopApp::class.java.getResourceAsStream("/ouilearn.png")!!.use { ImageIO.read(it) }
+
+/**
+ * The icon in the title bar, on the taskbar, and among the open windows. A Mac takes the app's from its
+ * package, and with one here it would show a minimised window as that icon instead of as a small picture.
+ */
+@Composable
+private fun FrameWindowScope.WindowIcon() {
+    if (!mac) remember(window) { window.iconImages = windowIcons() }
+}
+
+/** The app's own items in the menu of its icon in a Mac's Dock, which the tray's menu has on Linux and Windows. */
+@Composable
+private fun DockMenu(onStudy: () -> Unit, onSearch: () -> Unit) {
+    val study = stringResource(Res.string.desktop_study_now)
+    val search = stringResource(Res.string.sidebar_search)
+    LaunchedEffect(study, search) {
+        if (!Taskbar.isTaskbarSupported()) return@LaunchedEffect
+        val dock = Taskbar.getTaskbar()
+        if (!dock.isSupported(Taskbar.Feature.MENU)) return@LaunchedEffect
+        dock.menu = PopupMenu().apply {
+            add(MenuItem(study).apply { addActionListener { onStudy() } })
+            add(MenuItem(search).apply { addActionListener { onSearch() } })
+        }
+    }
 }

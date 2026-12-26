@@ -48,6 +48,7 @@ import platform.Foundation.NSDate
 import platform.Foundation.dateWithTimeIntervalSince1970
 import platform.UserNotifications.UNCalendarNotificationTrigger
 import platform.UserNotifications.UNMutableNotificationContent
+import platform.UserNotifications.UNNotification
 import platform.UserNotifications.UNNotificationRequest
 import platform.UserNotifications.UNNotificationSound
 import platform.UserNotifications.UNUserNotificationCenter
@@ -84,6 +85,8 @@ class IosReminders(private val container: IosContainer) {
     }
 
     private suspend fun hand(center: UNUserNotificationCenter) {
+        // Those of the days before say what no longer holds once the app is open.
+        clearShown(center)
         val wanted = plan(container.settings.current())
         // A reminder with the name of one already waiting takes its place.
         wanted.forEach { center.addNotificationRequest(it, withCompletionHandler = null) }
@@ -102,7 +105,7 @@ class IosReminders(private val container: IosContainer) {
         return ReminderSchedule.slots(now, ReminderSchedule.times(settings), settings.dayStartHour).mapNotNull { slot ->
             val says = if (slot.today) ReminderSchedule.saysNow(settings, today, progress) else {
                 val due = dueByDay.getOrPut(slot.day) { container.study.observeDue(settings, slot.at).first() }
-                val fresh = AfterBreak.newPerDay(settings, due.onBreak, due.away)
+                val fresh = AfterBreak.newPerDay(settings, due.onBreak, due.away, spread = due.spread != null)
                 ReminderSchedule.says(slot, settings, today, progress, ReminderSchedule.cardsLater(settings, progress, due), fresh)
             }
             if (says == null) return@mapNotNull null
@@ -134,6 +137,13 @@ class IosReminders(private val container: IosContainer) {
     private suspend fun waiting(center: UNUserNotificationCenter): List<String> = suspendCancellableCoroutine { continuation ->
         center.getPendingNotificationRequestsWithCompletionHandler { requests ->
             continuation.resume(requests.orEmpty().filterIsInstance<UNNotificationRequest>().map { it.identifier })
+        }
+    }
+
+    private fun clearShown(center: UNUserNotificationCenter) {
+        center.getDeliveredNotificationsWithCompletionHandler { shown ->
+            val ours = shown.orEmpty().filterIsInstance<UNNotification>().map { it.request.identifier }.filter { it.startsWith(PREFIX) }
+            if (ours.isNotEmpty()) center.removeDeliveredNotificationsWithIdentifiers(ours)
         }
     }
 

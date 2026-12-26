@@ -37,7 +37,6 @@ import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.LanguageSettings
 import app.ouilearn.ui.appLanguageLabel
 import app.ouilearn.ui.components.ReminderTimesRow
-import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.interfaceLocale
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.oneDecimal
@@ -51,6 +50,7 @@ import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.platform.is24HourClock
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.percent
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.rememberTimeFormatter
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.answer_flip
@@ -68,6 +68,8 @@ import app.ouilearn.ui.res.settings_daily_goal
 import app.ouilearn.ui.res.settings_day_start
 import app.ouilearn.ui.res.settings_decks
 import app.ouilearn.ui.res.settings_directions
+import app.ouilearn.ui.res.settings_easier_follows
+import app.ouilearn.ui.res.settings_easier_own
 import app.ouilearn.ui.res.settings_easier_per_day
 import app.ouilearn.ui.res.settings_english
 import app.ouilearn.ui.res.settings_english_help
@@ -109,9 +111,6 @@ import app.ouilearn.ui.res.settings_phrase_every_help
 import app.ouilearn.ui.res.settings_phrase_every_value
 import app.ouilearn.ui.res.settings_region_primary
 import app.ouilearn.ui.res.settings_reminder_enabled
-import app.ouilearn.ui.res.settings_reminder_help
-import app.ouilearn.ui.res.settings_reminder_help_ahead
-import app.ouilearn.ui.res.settings_reminder_help_open
 import app.ouilearn.ui.res.settings_reminder_time
 import app.ouilearn.ui.res.settings_reminders
 import app.ouilearn.ui.res.settings_retention
@@ -147,6 +146,7 @@ import app.ouilearn.ui.res.settings_swipe
 import app.ouilearn.ui.res.settings_swipe_help
 import app.ouilearn.ui.res.settings_test_sound
 import app.ouilearn.ui.res.settings_test_voice
+import app.ouilearn.ui.res.settings_test_voice_help
 import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_topics_summary
@@ -222,19 +222,23 @@ internal fun GeneralFolder(
         stringResource(Res.string.settings_strict_accents_search_help),
     )
     LookUpsKeptRow(s.lookUpsKept) { v -> vm.update { it.copy(lookUpsKept = v) } }
-    SwitchRow(
-        stringResource(Res.string.settings_swipe),
-        s.swipeGestures,
-        { v -> vm.update { it.copy(swipeGestures = v) } },
-        stringResource(Res.string.settings_swipe_help),
-    )
-    SwitchRow(
-        stringResource(Res.string.settings_keep_screen_on),
-        s.keepScreenOn,
-        { v -> vm.update { it.copy(keepScreenOn = v) } },
-        stringResource(Res.string.settings_keep_screen_on_help),
-    )
+    // A mouse doesn't swipe, and a computer goes by its own power settings.
+    if (!pointsWithMouse()) {
+        SwitchRow(
+            stringResource(Res.string.settings_swipe),
+            s.swipeGestures,
+            { v -> vm.update { it.copy(swipeGestures = v) } },
+            stringResource(Res.string.settings_swipe_help),
+        )
+        SwitchRow(
+            stringResource(Res.string.settings_keep_screen_on),
+            s.keepScreenOn,
+            { v -> vm.update { it.copy(keepScreenOn = v) } },
+            stringResource(Res.string.settings_keep_screen_on_help),
+        )
+    }
     SectionHeader(stringResource(Res.string.settings_reminders))
+    val routine = s.routine.enabled
     SwitchRow(
         stringResource(Res.string.settings_reminder_enabled),
         s.remindersEnabled,
@@ -245,13 +249,7 @@ internal fun GeneralFolder(
                 vm.update { it.copy(remindersEnabled = v) }
             }
         },
-        stringResource(
-            when {
-                appContainer().remindersNeedApp -> Res.string.settings_reminder_help_open
-                appContainer().remindersSetAhead -> Res.string.settings_reminder_help_ahead
-                else -> Res.string.settings_reminder_help
-            },
-        ),
+        reminderHelp(routine),
     )
     if (s.remindersEnabled) RemindersOff(notificationPermission, systemSettings)
     if (s.remindersEnabled && visible(stringResource(Res.string.settings_reminder_time))) {
@@ -338,7 +336,7 @@ internal fun StudyFolder(
     )
     SectionHeader(stringResource(Res.string.settings_limits))
     SliderRow(stringResource(Res.string.settings_new_per_day), s.newPerDay.toFloat(), 0f..60f, 59, { "${it.roundToInt()}" }) { v ->
-        vm.update { it.copy(newPerDay = v.roundToInt()) }
+        vm.update { it.withNewPerDay(v.roundToInt()) }
     }
     SliderRow(stringResource(Res.string.settings_daily_goal), s.dailyGoal.toFloat(), 5f..200f, 38, { "${it.roundToInt()}" }) { v ->
         vm.update { it.copy(dailyGoal = v.roundToInt()) }
@@ -414,9 +412,14 @@ internal fun ContentFolder(
             stringResource(Res.string.settings_mix_easier_help),
         )
         if (s.mixEasierWords) {
-            SliderRow(stringResource(Res.string.settings_easier_per_day), s.easierPerDay.toFloat(), 1f..20f, 18, { "${it.roundToInt()}" }) { v ->
-                vm.update { it.copy(easierPerDay = v.roundToInt()) }
-            }
+            SliderRow(
+                stringResource(Res.string.settings_easier_per_day),
+                s.easierShown.toFloat(),
+                1f..20f,
+                18,
+                { "${it.roundToInt()}" },
+                summary = stringResource(if (s.easierFollowsPace == true) Res.string.settings_easier_follows else Res.string.settings_easier_own),
+            ) { v -> vm.update { it.withEasierPerDay(v.roundToInt()) } }
         }
     }
     LevelsRow(stringResource(Res.string.settings_levels), s.levels) { v ->
@@ -541,9 +544,14 @@ internal fun PronunciationFolder(
     SliderRow(stringResource(Res.string.settings_speech_rate), s.speechRate, 0.5f..1.5f, 9, { oneDecimal(it.toDouble(), french) + "×" }) { v ->
         vm.update { it.copy(speechRate = (v * 10).roundToInt() / 10f) }
     }
-    ActionRow(stringResource(Res.string.settings_test_voice)) { vm.testVoice() }
-    ActionRow(stringResource(Res.string.settings_tts_system), stringResource(Res.string.settings_tts_system_help)) {
-        if (!system.openSpeechSettings()) vm.showMessage(SettingsMessage.VoiceUnavailable)
+    ActionRow(
+        stringResource(Res.string.settings_test_voice),
+        if (pointsWithMouse()) stringResource(Res.string.settings_test_voice_help) else null,
+    ) { vm.testVoice() }
+    if (system.hasSpeechSettings) {
+        ActionRow(stringResource(Res.string.settings_tts_system), stringResource(Res.string.settings_tts_system_help)) {
+            if (!system.openSpeechSettings()) vm.showMessage(SettingsMessage.VoiceUnavailable)
+        }
     }
     SwitchRow(
         stringResource(Res.string.settings_sounds),
@@ -552,7 +560,7 @@ internal fun PronunciationFolder(
             vm.update { it.copy(soundEffects = v) }
             if (v) vm.previewSound(s.soundVolume)
         },
-        stringResource(Res.string.settings_sounds_help),
+        stringResource(pointerWording(Res.string.settings_sounds_help)),
     )
     if (s.soundEffects) {
         SliderRow(stringResource(Res.string.settings_sound_volume), s.soundVolume, 0.1f..1f, 8, { percent(it.toDouble()) }) { v ->

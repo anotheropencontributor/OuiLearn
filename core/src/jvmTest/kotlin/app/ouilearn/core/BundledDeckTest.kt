@@ -27,6 +27,8 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.english.EnglishSpelling
+import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
@@ -64,11 +66,11 @@ class BundledDeckTest {
 
     /**
      * Sentence cards' other forms: with the other "you" (tools/sentence_address.tsv), said by or
-     * to a woman (tools/sentence_gender.tsv), and with figures or times said another way
-     * (tools/sentence_numbers.tsv).
+     * to a woman (tools/sentence_gender.tsv), with figures or times said another way
+     * (tools/sentence_numbers.tsv), and in other words (tools/sentence_wordings.tsv).
      */
     private val otherForms: Map<String, List<String>> =
-        listOf("tools/sentence_address.tsv", "tools/sentence_gender.tsv", "tools/sentence_numbers.tsv")
+        listOf("tools/sentence_address.tsv", "tools/sentence_gender.tsv", "tools/sentence_numbers.tsv", "tools/sentence_wordings.tsv")
             .flatMap { File(dir.parentFile.parentFile.parentFile.parentFile.parentFile, it).readLines() }
             .filter { it.isNotBlank() && !it.startsWith("#") }
             .map { it.split('\t') }
@@ -163,7 +165,7 @@ class BundledDeckTest {
         assertTrue(unlisted.any { it.term == "putain" } && unlisted.any { it.id == "lx-a-noun" }, "The unlisted marks are missing")
         val ids = unlisted.map { it.id }.toSet()
         decks.flatMap { it.topics }.forEach { t -> t.entries.filter { it in ids }.forEach { fail("Topic ${t.id} lists the unlisted $it") } }
-        val homographs = setOf("a", "baiser", "cochon", "monté")
+        val homographs = setOf("a", "baiser", "cochon")
         val swearing = unlisted.filter { it.type != EntryType.Sentence }.map { it.term.lowercase() }.filter { it !in homographs && ' ' !in it }.toSet()
         val word = Regex("[a-zàâäçéèêëîïôöùûüÿœæ]+")
         for (e in all.filter { !it.unlisted }) {
@@ -350,7 +352,7 @@ class BundledDeckTest {
         assertEquals("se-rendre-compte", opened("lx-realiser-verb")["se rendre compte"])
         assertNull(opened("lx-chaussure-noun")["pompe"], "its card is a pump")
         assertEquals("lx-trouver-verb", opened("lx-etre-verb")["se trouver"])
-        assertNull(opened("lx-gourer-verb")["se planter"], "the card of planter doesn't teach it")
+        assertEquals("lx-planter-verb", opened("lx-gourer-verb")["se planter"])
     }
 
     /** The list is for words the rules would open. One whose word has gone, or that opens nothing anyway, leaves it. */
@@ -434,7 +436,12 @@ class BundledDeckTest {
             "tp-faire-des-heures-sup: faire des heures supplémentaires", "tp-faire-du-stop: faire de l'auto-stop",
             "tp-bande-dessinee: BD",
         )
-        val regional = setOf("char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande")
+        val regional = setOf(
+            "char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande",
+            "s-en-mordre-les-doigts: s'en mordre les pouces",
+            // The card for « poêle » is the frying pan, « la poêle ».
+            "cuisiniere: poêle",
+        )
         val found = written.flatMap { e -> e.variants.filter { it.card == null }.map { "${e.id}: ${it.term}" } }.toSet()
         assertEquals(same + regional, found)
     }
@@ -457,7 +464,7 @@ class BundledDeckTest {
     fun namesAreTheOnlyNounsShownWithLeOrLa() {
         val names = all.filter { Articles.isName(it.term) && Articles.takesDefinite(it) && it.gender != null }.map { it.id }.toSet()
         assertEquals(
-            setOf("tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3"),
+            setOf("tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3", "tp-moyen-age"),
             names,
             "A new noun starting with a capital or a number is shown with le, la or l'; add it here if it is a name",
         )
@@ -530,6 +537,7 @@ class BundledDeckTest {
                 "tp-chambre-des-communes" to "la Chambre des communes",
                 "tp-premier-ministre" to "le Premier ministre / la Première ministre",
                 "tp-49-3" to "le 49.3",
+                "tp-moyen-age" to "le Moyen Âge",
                 "tp-president-republique" to "le président de la République / la présidente de la République",
                 "tp-la-gauche" to "la gauche (politique)",
                 "tp-la-droite" to "la droite (politique)",
@@ -712,7 +720,9 @@ class BundledDeckTest {
                 .flatMap { listOf(it.answer) + it.accept }
             // And the sentence with the other "you" or the other gender, where the English doesn't say.
             val other = otherForms[e.id].orEmpty()
-            assertEquals((accepted + other).filter { it != e.term }.toSet(), e.synonyms.map { it.term }.toSet(), "${e.id}: synonyms out of date")
+            // And the other right orders of its own words.
+            val orders = lesson.phrases.first { it.fr == e.term }.accept
+            assertEquals((accepted + other + orders).filter { it != e.term }.toSet(), e.synonyms.map { it.term }.toSet(), "${e.id}: synonyms out of date")
         }
         assertTrue(all.filter { it.type == EntryType.Sentence }.all { it in cards }, "Sentences belong in sentences.json")
     }
@@ -726,7 +736,7 @@ class BundledDeckTest {
         val cafe = all.first { it.id == "ls-a1-cafe-vous-avez-des-croissants" }
         assertEquals(Verdict.Wrong, checker.checkFrench("Tu as des croissants ?", cafe, Region.France).verdict)
         val cards = all.map { it.id }.toSet()
-        assertTrue(otherForms.keys.all { it in cards }, "tools/sentence_address.tsv, sentence_gender.tsv, or sentence_numbers.tsv names cards that don't exist")
+        assertTrue(otherForms.keys.all { it in cards }, "A file of other forms (tools/sentence_*.tsv) names cards that don't exist")
     }
 
     @Test
@@ -970,6 +980,26 @@ class BundledDeckTest {
         val changed = fields.filter { plainCharacters(it) != it.replace('’', '\'').replace('\u00A0', ' ').replace('\u202F', ' ') }
         assertTrue(changed.isEmpty(), "written with characters plainCharacters changes: ${changed.take(10)}")
     }
+
+    /**
+     * A meaning names the French it belongs to: "(« capitaliser sur ») to capitalise on". Written like an
+     * English word, that French would be respelt with the rest, « capitalizer sur », unless « » keep it.
+     */
+    @Test
+    fun frenchNamedInAMeaningKeepsItsSpelling() {
+        val changed = all.flatMap { entry ->
+            val word = entry.term.substringAfterLast(' ').substringAfterLast('\'').take(4)
+            entry.en.flatMap { meaning ->
+                val labels = LEADING_LABEL.findAll(meaning) + NAMED_BEFORE_COLON.findAll(meaning)
+                labels.map { it.groupValues[1] }.filter { it.contains(word, ignoreCase = true) }.flatMap { label ->
+                    EnglishVariant.entries.map { label to EnglishSpelling.convert(label, it) }
+                }
+            }.filter { (label, respelt) -> label != respelt }.map { "${entry.id}: ${it.first} becomes ${it.second}" }
+        }
+        assertTrue(changed.isEmpty(), "put « » around the French: $changed")
+    }
 }
 
+private val LEADING_LABEL = Regex("^\\(([^()]*)\\)")
+private val NAMED_BEFORE_COLON = Regex("\\(([^():]*):")
 private const val MISTAKE = "mistake:"

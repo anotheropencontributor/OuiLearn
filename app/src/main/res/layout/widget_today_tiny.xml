@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The smallest widget: the cards left, or a check mark once they are done. Filled in by TodayWidget. -->
+<!--
+  The smallest widget, down to a single cell: the cards left, or a check mark once they are done, as large
+  as fits on one line. Filled in by TodayWidget.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -8,25 +11,41 @@
     android:clipToOutline="true"
     android:gravity="center"
     android:orientation="vertical"
-    android:paddingHorizontal="8dp"
+    android:paddingHorizontal="6dp"
     android:paddingVertical="4dp">
 
     <TextView
         android:id="@+id/widget_count"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:autoSizeMaxTextSize="28sp"
+        android:autoSizeMinTextSize="12dp"
+        android:autoSizeTextType="uniform"
+        android:fontFamily="serif"
+        android:gravity="center"
         android:includeFontPadding="false"
+        android:maxLines="1"
         android:textColor="@color/widget_accent"
         android:textSize="28sp"
         android:textStyle="bold" />
 
+    <ImageView
+        android:id="@+id/widget_done_mark"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/widget_done"
+        android:visibility="gone" />
+
     <TextView
         android:id="@+id/widget_count_label"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
+        android:layout_height="match_parent"
+        android:autoSizeMaxTextSize="14sp"
+        android:autoSizeMinTextSize="7dp"
+        android:autoSizeTextType="uniform"
         android:gravity="center"
-        android:maxLines="2"
+        android:maxLines="1"
         android:textColor="@color/widget_text"
         android:textSize="12sp"
         android:visibility="gone" />

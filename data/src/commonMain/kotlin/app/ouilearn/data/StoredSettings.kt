@@ -76,6 +76,8 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("review_mastered", { reviewMastered }) { copy(reviewMastered = it) },
     flag("mix_easier_words", { mixEasierWords }) { copy(mixEasierWords = it) },
     number("easier_per_day", { easierPerDay }) { copy(easierPerDay = it) },
+    // Unset for someone from before it existed, until they change their pace.
+    flag("easier_follows_pace", { easierFollowsPace }) { copy(easierFollowsPace = it) },
     flag("study_day_intervals", { studyDayIntervals }) { copy(studyDayIntervals = it) },
     flag("pause_new_when_behind", { pauseNewWhenBehind }) { copy(pauseNewWhenBehind = it) },
     flag("topic_practice_counts", { topicPracticeCounts }) { copy(topicPracticeCounts = it) },
@@ -146,6 +148,8 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     StoredSetting(longPreferencesKey("after_break"), String::toLongOrNull, { afterBreak }) { copy(afterBreak = it) },
     StoredSetting(longPreferencesKey("new_words_back"), String::toLongOrNull, { newWordsBack }) { copy(newWordsBack = it) },
     StoredSetting(longPreferencesKey("new_words_later"), String::toLongOrNull, { newWordsLater }) { copy(newWordsLater = it) },
+    StoredSetting(longPreferencesKey("spread_after"), String::toLongOrNull, { spreadAfter }) { copy(spreadAfter = it) },
+    StoredSetting(intPreferencesKey("spread_per_day"), String::toIntOrNull, { spreadPerDay }) { copy(spreadPerDay = it) },
     flag("notes_tile_offered", { notesTileOffered }) { copy(notesTileOffered = it) },
 )
 
@@ -153,6 +157,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
 internal val DEVICE_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("auto_backup", { autoBackup }) { copy(autoBackup = it) },
     text("auto_backup_folder", { autoBackupFolder }) { copy(autoBackupFolder = it) },
+    text("auto_backup_tag", { autoBackupTag }) { copy(autoBackupTag = it) },
     StoredSetting(longPreferencesKey("last_auto_backup"), String::toLongOrNull, { lastAutoBackup }) { copy(lastAutoBackup = it) },
     // Left out of backups like the list itself: a restore must not begin keeping what someone chose not to keep here.
     choice("look_ups_kept", { lookUpsKept }) { copy(lookUpsKept = it) },

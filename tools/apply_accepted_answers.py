@@ -60,9 +60,11 @@ def problems(entries: dict[str, dict], listed: dict[str, list[str]]) -> list[str
                 found.append(f"tools/accepted_answers.tsv: {entry_id} already shows « {answer} »")
             if answers.count(answer) > 1:
                 found.append(f"tools/accepted_answers.tsv: {entry_id} has « {answer} » twice")
-            if "/" in answer or " or " in answer:
+            # In a phrase both are part of the answer: "a while ago", "come rain or shine".
+            phrase = entry["type"] != "word"
+            if "/" in answer or (" or " in answer and not phrase and not answer.endswith(" or so")):
                 found.append(f"tools/accepted_answers.tsv: {entry_id} « {answer} » is two answers; give each its own row")
-            if answer.lower().startswith(("a ", "an ", "the ")):
+            if not phrase and answer.lower().startswith(("a ", "an ", "the ")):
                 found.append(f"tools/accepted_answers.tsv: {entry_id} « {answer} » starts with an article")
             if entry.get("pos") == "verbe" and not answer.startswith("to "):
                 found.append(f"tools/accepted_answers.tsv: {entry_id} « {answer} » is a verb's answer without \"to\"")

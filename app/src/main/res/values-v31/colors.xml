@@ -7,4 +7,12 @@
     <color name="launcher_wallpaper_accent">@android:color/system_accent1_500</color>
     <color name="launcher_wallpaper_accent_last">@android:color/system_accent1_700</color>
     <color name="launcher_wallpaper_halo">@android:color/system_accent1_100</color>
+    <!-- The home-screen widget in the wallpaper's colours, as the app itself takes them. -->
+    <color name="widget_wallpaper_background">@android:color/system_neutral1_10</color>
+    <color name="widget_wallpaper_text">@android:color/system_neutral1_900</color>
+    <color name="widget_wallpaper_text_secondary">@android:color/system_neutral2_700</color>
+    <color name="widget_wallpaper_accent">@android:color/system_accent1_600</color>
+    <color name="widget_wallpaper_on_accent">@android:color/system_accent1_0</color>
+    <color name="widget_wallpaper_track">@android:color/system_neutral1_100</color>
+    <color name="widget_wallpaper_background_black">@android:color/system_neutral1_10</color>
 </resources>

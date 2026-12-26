@@ -28,11 +28,12 @@ expect fun rememberOpenDocument(onResult: (file: String?) -> Unit): Launcher<Lis
 
 /**
  * Picks a folder for automatic backups and keeps the right to write there after the app restarts,
- * giving back the right to [previous] (the folder before, or ""). [onFailed] runs when the system
- * won't let the app keep it.
+ * giving back the right to [previous] (the folder before, or ""). [onPicked] is also told whether the
+ * app had lost that right for the folder, or never had it. [onFailed] runs when the system won't let the app keep it.
  */
 @Composable
-expect fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder: String) -> Unit, onFailed: () -> Unit): Launcher<Unit>
+expect fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder: String, lost: Boolean) -> Unit, onFailed: () -> Unit): Launcher<Unit>
 
 /** A short, readable name for a folder the picker returned, such as "Documents/OuiLearn". */
+@Composable
 expect fun folderLabel(folder: String): String

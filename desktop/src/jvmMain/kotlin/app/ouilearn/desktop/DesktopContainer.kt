@@ -20,8 +20,10 @@ import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.data.AppData
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.DatabaseFile
 import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.OwnDriver
 import app.ouilearn.ui.platform.AppServices
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -82,17 +84,29 @@ class DesktopContainer private constructor(
 
         private fun store(folder: File, name: String) = FileKeyValueStore(File(folder, "$name.json").path)
 
-        private fun openData(folder: File, versionName: String, settingsStore: DataStore<Preferences>) = AppData(
-            database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(File(folder, OuiDatabase.NAME).absolutePath))
-                .setDriver(OuiDatabase.limitWal(BundledSQLiteDriver()))
-                .setQueryCoroutineContext(Dispatchers.IO)
-                .build(),
-            settingsStore = settingsStore,
-            assets = ClasspathAssets,
-            files = PathFiles,
-            versionName = versionName,
-            store = { name -> store(folder, name) },
-            log = { message, error -> System.err.println("OuiLearn: ${message.replaceFirstChar { it.lowercase() }}: $error") },
-        )
+        /** The database in [folder] as a file. One set aside stays beside it, where the learner can find it. */
+        fun databaseFile(folder: File) = DatabaseFile(File(folder, OuiDatabase.NAME).absolutePath, folder.absolutePath)
+
+        private fun openData(folder: File, versionName: String, settingsStore: DataStore<Preferences>, file: DatabaseFile = databaseFile(folder)): AppData {
+            val driver = OwnDriver(BundledSQLiteDriver(), file::suspect)
+            return try {
+                AppData(
+                    database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(File(folder, OuiDatabase.NAME).absolutePath))
+                        .setDriver(driver)
+                        .setQueryCoroutineContext(Dispatchers.IO)
+                        .build(),
+                    settingsStore = settingsStore,
+                    assets = ClasspathAssets,
+                    files = PathFiles,
+                    versionName = versionName,
+                    store = { name -> store(folder, name) },
+                    log = { message, error -> System.err.println("OuiLearn: ${message.replaceFirstChar { it.lowercase() }}: $error") },
+                    databaseFile = file,
+                )
+            } catch (e: Exception) {
+                driver.closeLeft()
+                throw e
+            }
+        }
     }
 }

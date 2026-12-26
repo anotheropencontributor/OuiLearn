@@ -62,6 +62,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.timeOfDay
@@ -203,7 +204,7 @@ private fun ColumnScope.AboutNote(editor: NoteEditor, about: About, onOpen: (Any
                     about.words.forEach { (id, term) ->
                         AssistChip(
                             onClick = { onOpen(EntryRoute(id)) },
-                            label = { Text(fr(term), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 6.dp)) },
+                            label = { Text(saidInFrench(fr(term)), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 6.dp)) },
                         )
                     }
                     // At the end of the last line that has room for it.

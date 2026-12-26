@@ -57,8 +57,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.Entry
@@ -66,14 +69,17 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.notes.noteFirstLine
+import app.ouilearn.core.progress.IdTable
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.ParticipleWords
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.GenderHistory
 import app.ouilearn.data.LookUps
 import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.NoteChange
 import app.ouilearn.data.NotePage
+import app.ouilearn.data.SameCards
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
@@ -105,6 +111,7 @@ import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.familyLinks
@@ -131,6 +138,7 @@ import app.ouilearn.ui.res.entry_also_verb_form
 import app.ouilearn.ui.res.entry_delete_body
 import app.ouilearn.ui.res.entry_delete_title
 import app.ouilearn.ui.res.entry_deleted
+import app.ouilearn.ui.res.entry_joined
 import app.ouilearn.ui.res.entry_participle_adjective
 import app.ouilearn.ui.res.entry_participle_adjective_noun
 import app.ouilearn.ui.res.entry_participle_from_verb
@@ -154,6 +162,7 @@ import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -163,6 +172,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -175,7 +185,7 @@ data class WordNotes(val from: List<FreeNoteEntity> = emptyList(), val beside: L
     val isEmpty: Boolean get() = from.isEmpty() && beside.isEmpty()
 }
 
-data class EntryUi(val entry: Entry?, val cards: List<CardEntity>, val settings: Settings, val note: String?, val lastReview: Long? = null)
+data class EntryUi(val entry: Entry?, val cards: List<CardEntity>, val settings: Settings, val note: String?, val lastReview: Long? = null, val same: SameCards? = null)
 
 /**
  * A card made from a verb's present participle but spelled differently from it, or the verb it is
@@ -193,6 +203,7 @@ class EntryViewModel(
     private val speaker: Speaker,
     private val study: StudyRepository,
     private val lookUps: LookUps,
+    private val genders: GenderHistory,
     private val id: String,
 ) : ViewModel() {
     val state: StateFlow<EntryUi?> = combine(
@@ -202,6 +213,8 @@ class EntryViewModel(
         deck.observeNote(id),
         study.observeLastReview(id),
     ) { entry, cards, settings, note, last -> EntryUi(entry, cards, settings, note, last) }
+        // Looking for the other card can take a moment, and the page doesn't wait for it.
+        .combine(deck.observeSame(id).onStart { emit(null) }) { ui, same -> ui.copy(same = same) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val custom = id.startsWith(DeckRepository.CUSTOM_PREFIX)
@@ -221,7 +234,16 @@ class EntryViewModel(
     /** The infinitive Conjugation asks this verb as, « se réfugier » for réfugier, or null when it doesn't. */
     val askedAs: StateFlow<String?> = _askedAs.asStateFlow()
 
-    private var deleted = false
+    var deleted = false
+        private set
+
+    /** The deck's card that this one has just become part of, until its page takes this one's place. */
+    var joinedInto: String? = null
+        private set
+
+    fun leftForJoined() {
+        joinedInto = null
+    }
 
     init {
         viewModelScope.launch {
@@ -249,7 +271,10 @@ class EntryViewModel(
                 val expressions = deck.finder.expressionWords()
                 val using = expressions.using(id)
                 val phrases = deck.getAll(using)
-                val lessons = Lessons.practising(id, content.lessons().lessons)
+                val all = content.lessons().lessons
+                // A card made from a small word keeps what the word's own page says about it.
+                val small = if (custom) marker.allGrammarWords().firstOrNull { it.term == entry.term }?.term else null
+                val lessons = if (small != null) all.filter { small in it.teaches } else Lessons.practising(id, all)
                 EntryPlaces(
                     meetings = meetings.await(),
                     situations = situations,
@@ -258,7 +283,7 @@ class EntryViewModel(
                     points = if (lessons.isEmpty()) emptyList() else content.grammarPoints().let { points -> lessons.mapNotNull { points.of(it.id) }.distinct() },
                     phrases = using.mapNotNull { phrases[it] },
                     words = expressions.of(id),
-                    mistakes = content.mistakes().mistakes.filter { id in it.words },
+                    mistakes = content.mistakes().mistakes.filter { id in it.words || small != null && small in it.grammarWords },
                 )
             }
             _askedAs.value = if (!isVerb) null else {
@@ -288,7 +313,10 @@ class EntryViewModel(
     /** Puts the word at the front of the new cards. */
     fun learn() = viewModelScope.launch { study.prioritise(id) }
 
-    fun exclude() = viewModelScope.launch { study.unprioritise(id) }
+    fun exclude() = viewModelScope.launch {
+        study.unprioritise(id)
+        deck.paused.pausedByLearner(only = id)
+    }
 
     fun flag(flag: Flag) = viewModelScope.launch {
         study.setFlag(id, flag, settingsRepo.current())
@@ -336,6 +364,33 @@ class EntryViewModel(
         then {
             deck.own.undelete(card)
             lookUps.putBack(lookedUp)
+            deleted = false
+        }
+    }
+
+    /** Makes one card of this word's two (see [SameCards]), and tells [then] how to make them two again. */
+    fun join(cards: SameCards, then: (undo: suspend () -> Unit) -> Unit) = viewModelScope.launch {
+        val own = cards.own.id
+        val into = cards.deck.id
+        if (id == own) joinedInto = into
+        // Leaving the page meanwhile may cost neither the Undo nor what else is kept about the word.
+        withContext(NonCancellable) {
+            val joined = deck.joiner.join(cards)
+            if (joined == null) {
+                joinedInto = null
+                return@withContext
+            }
+            val missed = genders.missed()
+            val moved = genders.move(own, into)
+            val lookedUp = lookUps.current.value.orEmpty().filter { it.kind == LookedUpKind.Card && it.word == own || it.word == into }
+            lookUps.rename(IdTable(renamed = mapOf(own to into)))
+            then {
+                joinedInto = null
+                deck.joiner.undo(joined)
+                if (moved && genders.move(into, own) && into in missed) genders.record(into, correct = false)
+                if (lookedUp.none { it.word == into }) lookUps.removeCards(listOf(into))
+                lookUps.putBack(lookedUp)
+            }
         }
     }
 
@@ -358,6 +413,8 @@ fun EntryScreen(
     onOpenNote: (Any) -> Unit = {},
     /** Opens the setting that shows explicit meanings. */
     onExplicitSetting: () -> Unit = {},
+    /** Opens another card's page in the place of this one, once the two are joined. */
+    onReplace: (id: String) -> Unit = {},
     onNoteFocusChanged: (Boolean) -> Unit = {},
     inPane: Boolean = false,
     /** Beside a list, the way back to the word shown there before this one. */
@@ -365,9 +422,9 @@ fun EntryScreen(
 ) {
     if (inPane) {
         // Beside the Browse list the word has the pane to itself, in one column.
-        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onExplicitSetting, onNoteFocusChanged, inPane = true, onPaneBack)
+        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onExplicitSetting, onReplace, onNoteFocusChanged, inPane = true, onPaneBack)
     } else {
-        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onExplicitSetting, onNoteFocusChanged, inPane = false, barBack = onBack) }
+        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onExplicitSetting, onReplace, onNoteFocusChanged, inPane = false, barBack = onBack) }
     }
 }
 
@@ -382,11 +439,12 @@ private fun EntryPage(
     onOpenText: (id: String, paragraph: Int) -> Unit,
     onOpenNote: (Any) -> Unit,
     onExplicitSetting: () -> Unit,
+    onReplace: (id: String) -> Unit,
     onNoteFocusChanged: (Boolean) -> Unit,
     inPane: Boolean,
     barBack: (() -> Unit)?,
 ) {
-    val vm = appViewModel(key = id) { EntryViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, it.lookUps, id) }
+    val vm = appViewModel(key = id) { EntryViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, it.lookUps, it.genderHistory, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
     val places by vm.places.collectAsStateWithLifecycle()
     val verbHomographs by vm.verbHomographs.collectAsStateWithLifecycle()
@@ -399,6 +457,16 @@ private fun EntryPage(
     val feedback = rememberFeedback()
     val openNotes = LocalOpenNotes.current
 
+    // A card of one's own can be deleted from a page opened after this one, and going back to it would show nothing.
+    val gone = vm.custom && ui?.let { it.entry == null } == true
+    val inFront by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    LaunchedEffect(gone, inFront) {
+        if (!gone || vm.deleted || inFront != Lifecycle.State.RESUMED) return@LaunchedEffect
+        val into = vm.joinedInto ?: return@LaunchedEffect onBack()
+        vm.leftForJoined()
+        onReplace(into)
+    }
+
     if (!inPane) ComeInWith(ready = ui != null)
     PageScaffold(
         topBar = {
@@ -406,7 +474,7 @@ private fun EntryPage(
                 "",
                 actions = {
                     LeaveLinksButton()
-                    WriteNoteButton(NotePage(NoteLinkKind.Entry, id))
+                    if (!gone) WriteNoteButton(NotePage(NoteLinkKind.Entry, id))
                     OverviewButton()
                     if (!vm.custom) {
                         if (reportButtonsOn()) {
@@ -419,7 +487,7 @@ private fun EntryPage(
                             }
                         }
                     }
-                    if (vm.custom) {
+                    if (vm.custom && !gone) {
                         BarButton(stringResource(Res.string.action_edit), "pencil", onClick = { onEdit(EditRoute(id)) }) {
                             Tip(stringResource(Res.string.action_edit)) {
                                 IconButton(onClick = { onEdit(EditRoute(id)) }) {
@@ -470,12 +538,18 @@ private fun EntryPage(
                     val narrow = !overviewShown(beside)
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom)
+                            Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom, titlesPage = true)
                             EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true, onExplicitSetting = onExplicitSetting)
                         }
                     }
                     EntryStanding(state, entry, own = vm.custom, onAdd = { vm.learn() }, onMark = { vm.flag(it) })
                     EntryLeftOut(state, entry, onLearn = { vm.learn() }, onExclude = { vm.exclude() })
+                    val focus = LocalFocusManager.current
+                    EntrySame(state, own = vm.custom) { cards ->
+                        // A note that is being written is saved first, so that it goes along.
+                        focus.clearFocus()
+                        vm.join(cards) { undo -> openNotes?.say(Res.string.entry_joined, undo) }
+                    }
                     var writing by rememberSaveable { mutableStateOf(false) }
                     // It stands above the note, so it waits while one is being written: « Done » would move away from the finger.
                     var placed by remember { mutableStateOf(places != null) }
@@ -502,16 +576,26 @@ private fun EntryPage(
                             onOpenEntry = { id, term -> onOpenLink(AppLink(LinkKind.Word, id, term)) },
                         )
                     }
-                    ready?.let {
-                        val bare = vm.custom && entry.examples.isEmpty()
-                        EntryPhrases(it, state.settings, onOpenLink)
-                        // With a mouse, the text of the page can be selected and copied.
-                        SelectableText(parts = true) {
-                            EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(EditRoute(id, sentence = true)) }) else null)
+                    val bare = vm.custom && entry.examples.isEmpty()
+                    val met = ready != null && (ready.hasPhrases(state.settings) || ready.hasMeetings || bare)
+                    val meetings: @Composable () -> Unit = {
+                        ready?.let {
+                            EntryPhrases(it, state.settings, onOpenLink)
+                            // With a mouse, the text of the page can be selected and copied.
+                            SelectableText(parts = true) {
+                                EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(EditRoute(id, sentence = true)) }) else null)
+                            }
                         }
                     }
                     if (narrow) {
-                        EntryRows(state, vm, noted, writing, onWriting = { writing = it }, onNoteFocusChanged, onReset = { confirmReset = true })
+                        // A finger may be on its way to one of the rows, so what comes in above them moves them down
+                        // instead of being there at once.
+                        Column {
+                            Unfold(met) { Column(Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) { meetings() } }
+                            EntryRows(state, vm, noted, writing, onWriting = { writing = it }, onNoteFocusChanged, onReset = { confirmReset = true })
+                        }
+                    } else if (met) {
+                        meetings()
                     }
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {

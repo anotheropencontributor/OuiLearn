@@ -8,12 +8,12 @@ from model import lesson, section, gap, reply, build, translate
 LESSONS = [
     lesson(
         "c2-nuance", "Argue with nuance", "Nuancer une argumentation",
-        "Concede, qualify and conclude like a careful writer: force est de constater, il n'en demeure pas moins, quand bien même.",
+        "Concede, qualify, and conclude like a careful writer: force est de constater, il n'en demeure pas moins, quand bien même.",
         "Concéder, nuancer et conclure dans un français soigné : force est de constater, il n'en demeure pas moins, quand bien même.",
-        "These phrases belong to careful writing and formal speech: essays, editorials, speeches. In conversation most of them sound stiff. "
-        "« Force est de constater que » says the facts leave no choice, and « il n'en demeure pas moins que » keeps your point "
-        "after a concession. Watch the verb that follows the others. « Quand bien même » (even if) takes the conditional, unlike « "
-        "même si ». « Si tant est que » (if indeed) and « pour peu que » (if … at all) take the subjunctive.",
+        "These phrases belong to careful writing and formal speech: essays, editorials, speeches. In conversation most of them sound stiff. « Force "
+        "est de constater que » says the facts leave no choice, and « il n'en demeure pas moins que » keeps your point after a concession. Watch the "
+        "verb that follows the others. « Quand bien même » (even if) takes the conditionnel (would do), unlike « même si ». « Si tant est que » (if "
+        "indeed) and « pour peu que » (if … at all) take the subjonctif (subjunctive).",
         "constater demeurer #force-est-de-constater #n-en-demeure-pas-moins #si-tant-est-que #quand-bien-meme #toujours-est-il #tant-s-en-faut",
         [
             ("Force est de constater que la réforme n'a pas atteint ses objectifs.", "One has to admit that the reform hasn't met its goals."),
@@ -32,19 +32,20 @@ LESSONS = [
         [
             gap("Quand bien même il ___, je ne changerais pas d'avis.", "Even if he insisted, I wouldn't change my mind.",
                 ["insisterait", "insiste", "insistait"], "insisterait",
-                "« Quand bien même » takes the conditional, unlike « même si », which takes the imperfect here."),
+                "« Quand bien même » takes the conditionnel, unlike « même si », which takes the imparfait (past, as in 'if he came') here."),
             gap("Nous accepterons, si tant est que les conditions ___ respectées.", "We'll accept, assuming the conditions are actually met.",
-                ["soient", "sont", "seront"], "soient", "« Si tant est que » takes the subjunctive."),
-            gap("___ de constater que les chiffres sont en baisse.", "One has to admit that the figures are falling.",
-                ["Force est", "Il faut", "On doit"], "Force est",
-                "The set phrase is « force est de constater que ». « Il faut » and « on doit » take the infinitive without « de »: « il faut constater ». « Il convient de » fits the grammar, but it only says that something is worth noting."),
+                ["soient", "sont", "seront"], "soient", "« Si tant est que » takes the subjonctif."),
+            gap("Pour ___ qu'il fasse beau, la plage sera bondée.", "If the weather's even halfway decent, the beach will be packed.",
+                ["peu", "tant", "moins"], "peu",
+                "« Pour peu que » sets a small condition and takes the subjonctif. « Tant » and « moins » don't go between « pour » and « que » "
+                "here."),
             gap("Il pleuvait ; ___ est-il que le match a eu lieu.", "It was raining; the fact remains that the match went ahead.",
                 ["toujours", "encore", "aussi"], "toujours", "« Toujours est-il que » means the fact remains that."),
             reply("Ce candidat n'a aucune expérience.", "This candidate has no experience.",
-                  ["Certes, il n'en demeure pas moins qu'il apprend vite.", "Certes, tant s'en faut, il apprend vite.",
+                  ["Certes, il n'en demeure pas moins qu'il apprend vite.", "Certes, tant s'en faut, il apprend vite et travaille bien.",
                    "Certes, quand bien même il apprend vite."],
                   "Certes, il n'en demeure pas moins qu'il apprend vite.", "True, but the fact remains that he learns fast.",
-                  "« Tant s'en faut » means far from it, which makes no sense here, and « quand bien même » needs the conditional and a main clause."),
+                  "« Tant s'en faut » means far from it, which makes no sense here, and « quand bien même » needs the conditionnel and a main clause."),
             build("Force est de constater que nous avons échoué.", "One has to admit that we have failed.", extra=["faut"],
                 why="« Force est de » has no subject and no article. « Faut » would need « il », and no « de »."),
             build("Le résultat n'est pas parfait, tant s'en faut.", "The result is far from perfect.", extra=["loin"],
@@ -54,7 +55,7 @@ LESSONS = [
                               "Même s'il présentait ses excuses, rien ne changerait.", "Quand bien même il s'excuserait, cela ne changerait rien.",
                               "Quand bien même il s'excuserait, ça ne changerait rien.", "Même s'il s'excusait, cela ne changerait rien.",
                               "Même s'il s'excusait, ça ne changerait rien."],
-                why="« Quand bien même » takes the conditional in both halves. With « même si », the first verb is in the "
+                why="« Quand bien même » takes the conditionnel in both halves. With « même si », the first verb is in the "
                     "imparfait: « même s'il s'excusait »."),
         ],
         more=[
@@ -70,9 +71,9 @@ LESSONS = [
                          "No doubt he has made an effort. The fact remains that the work is unfinished."),
                     ]),
             section("Conditions with a doubt", "Des conditions qui laissent un doute",
-                    "« Si tant est que » (assuming that, if indeed) and « pour peu que » (if … at all, as long as) take the subjunctive and suggest the "
-                    "condition is unlikely or small. « À supposer que » also takes the subjunctive. « Quand bien même » (even if) takes the "
-                    "conditional, and so does the clause that follows.",
+                    "« Si tant est que » (assuming that, if indeed) and « pour peu que » (if … at all, as long as) take the subjonctif and suggest the "
+                    "condition is unlikely or small. « À supposer que » also takes the subjonctif. « Quand bien même » (even if) takes the "
+                    "conditionnel, and so does the clause that follows.",
                     [
                         ("Pour peu qu'il fasse beau, la plage sera bondée.", "If the weather is at all nice, the beach will be packed."),
                         ("À supposer que le train parte à l'heure, nous arriverons à midi.", "Assuming the train leaves on time, we'll arrive at noon."),
@@ -83,7 +84,7 @@ LESSONS = [
     ),
     lesson(
         "c2-press", "Read the press", "Lire la presse",
-        "Decode headlines, the names that stand for institutions and the ways the press avoids repeating itself.",
+        "Decode headlines, the names that stand for institutions, and the ways the press avoids repeating itself.",
         "Décoder les titres, les noms qui désignent les institutions et les formules qui évitent les répétitions.",
         "French headlines drop verbs and articles: « Grève à la SNCF : trafic perturbé ». Places stand for the people who work there: "
         "« l'Élysée » is the President's office, « Matignon » the Prime Minister's, « Bercy » the Finance Ministry, « le Quai d'Orsay » the "
@@ -132,10 +133,11 @@ LESSONS = [
             section("Headlines without verbs", "Les titres sans verbe",
                     "Headlines turn verbs into nouns and drop articles: « Hausse des prix de l'énergie » (energy prices rise), « Accord trouvé à "
                     "Bruxelles » (agreement reached in Brussels). A colon often separates the event from its consequence. When a verb does "
-                    "appear, it is often in the present, even for yesterday's news.",
+                    "appear, it is often in the présent (present tense), even for yesterday's news.",
                     [
                         ("Hausse des prix de l'énergie.", "Energy prices rise."),
-                        ("Accord trouvé à Bruxelles après dix heures de discussions.", "Agreement reached in Brussels after ten hours of talks."),
+                        ("Accord trouvé à Bruxelles après dix heures de discussions.", "Agreement reached in Brussels after ten hours of talks.",
+                         ["Accord trouvé après dix heures de discussions à Bruxelles."]),
                         ("Le gouvernement recule sur la réforme.", "The government backs down on the reform."),
                         ("Tempête sur la côte atlantique : des milliers de maisons sans électricité.", "Storm on the Atlantic coast: thousands of homes without power."),
                     ]),
@@ -154,11 +156,11 @@ LESSONS = [
     ),
     lesson(
         "c2-legal", "Read a contract and the law", "Lire un contrat et la loi",
-        "Understand the set phrases of contracts, terms and conditions and legal texts.",
+        "Understand the set phrases of contracts, terms and conditions, and legal texts.",
         "Comprendre les formules figées des contrats, des conditions générales et des textes de loi.",
         "Legal French repeats itself on purpose, so that nothing is left open. « Le présent contrat » means this contract; « ci-après "
         "dénommé » (hereinafter called) gives a party a short name; « sous réserve de » (subject to) and « sauf stipulation contraire » "
-        "(unless otherwise agreed) limit a rule; « nonobstant » (notwithstanding) sets one aside. Laws use the present tense to give orders: "
+        "(unless otherwise agreed) limit a rule; « nonobstant » (notwithstanding) sets one aside. Laws use the présent (present tense) to give orders: "
         "« le locataire paie le loyer » means the tenant must pay the rent.",
         "contrat clause partie:nom locataire loyer préjudice tribunal résilier #le-cas-echeant #nonobstant",
         [
@@ -188,13 +190,16 @@ LESSONS = [
             gap("Le locataire doit, le cas ___, remettre les clés à l'agence.", "The tenant must, where applicable, return the keys to the agency.",
                 ["échéant", "échu", "éventuel"], "échéant", "« Échéant » is the present participle of « échoir », a rare verb: to fall due, or to happen."),
             reply("« Nul n'est censé ignorer la loi. » Qu'est-ce que ça veut dire ?", "'Nul n'est censé ignorer la loi.' What does it mean?",
-                  ["On ne peut pas se défendre en disant qu'on ne connaissait pas la loi.", "Personne ne connaît vraiment la loi.", "Il est interdit de lire la loi."],
-                  "On ne peut pas se défendre en disant qu'on ne connaissait pas la loi.", "You can't defend yourself by saying you didn't know the law.",
-                  "It's the principle that ignorance of the law is no excuse: everyone is presumed to know it."),
+                  ["Ne pas connaître la loi n'est pas une excuse.", "Personne ne connaît vraiment toutes les lois.",
+                   "Chacun est obligé d'étudier la loi."], "Ne pas connaître la loi n'est pas une excuse.",
+                  "Not knowing the law is no excuse.",
+                  "It's the principle that ignorance of the law is no excuse: everyone is presumed to know it. Nobody has to study it, and the "
+                  "saying doesn't claim that anyone knows it all."),
             build("Le présent contrat prend effet à la date de sa signature.", "This contract takes effect on the date it is signed.", extra=["actuel"],
                 why="« Le présent contrat » is this very contract. « Actuel » would mean the current one."),
-            build("Nul n'est censé ignorer la loi.", "Ignorance of the law is no excuse.", extra=["sensé"],
-                why="« Censé » (supposed to) and « sensé » (sensible) sound the same. « Nul » takes « ne » alone."),
+            build("Le locataire est tenu d'assurer le logement.", "The tenant is required to insure the home.",
+                  extra=["doit"],
+                  why="« Être tenu de » is to be required to. « Doit » says the same, but without « est » and without « de »."),
             translate("Unless otherwise agreed, the rent is due on the first of the month.", "Sauf stipulation contraire, le loyer est payable le premier du mois.",
                       accept=["Sauf stipulation contraire, le loyer est dû le premier du mois.", "Sauf stipulation contraire, le loyer est payable le 1er du mois.",
                               "Sauf stipulation contraire, le loyer est dû le 1er du mois.",
@@ -216,15 +221,16 @@ LESSONS = [
                     [
                         ("À défaut de paiement dans un délai de trente jours, le contrat sera résilié.", "Failing payment within thirty days, the contract will be terminated."),
                         ("En cas de litige, le tribunal de Lyon est seul compétent.", "In the event of a dispute, only the Lyon court has jurisdiction."),
-                        ("Le préavis prend effet à compter de la réception de la lettre.", "The notice period starts from receipt of the letter."),
+                        ("Le préavis court à compter de la réception de la lettre.", "The notice period runs from receipt of the letter."),
                         ("La garantie s'applique sous réserve d'une utilisation normale.", "The warranty applies subject to normal use."),
                     ]),
-            section("The present that gives orders", "Le présent qui oblige",
-                    "A law or a contract rarely says « doit ». The present tense is enough to set an obligation: « l'employeur informe le "
+            section("The présent that gives orders", "Le présent qui oblige",
+                    "A law or a contract rarely says « doit ». The présent is enough to set an obligation: « l'employeur informe le "
                     "salarié » means the employer must inform the employee. « Est tenu de » (is required to) and « il appartient à » (it is "
                     "for… to) say the same more explicitly.",
                     [
-                        ("Le vendeur remet à l'acheteur une copie de l'acte.", "The seller gives the buyer a copy of the deed."),
+                        ("Le vendeur remet à l'acheteur une copie de l'acte.", "The seller must give the buyer a copy of the deed.",
+                         ["Le vendeur remet une copie de l'acte à l'acheteur."]),
                         ("Le locataire est tenu d'assurer le logement.", "The tenant is required to insure the property."),
                         ("Il appartient au demandeur de prouver le préjudice.", "It is for the claimant to prove the damage."),
                     ]),
@@ -232,7 +238,7 @@ LESSONS = [
     ),
     lesson(
         "c2-figures", "Use figures of speech", "Les figures de style",
-        "Recognise and use euphemism, hyperbole, litotes and oxymoron.",
+        "Recognise and use euphemism, hyperbole, litotes, and oxymoron.",
         "Reconnaître et employer l'euphémisme, l'hyperbole, la litote et l'oxymore.",
         "A figure of speech says more, less, or something other than what you mean. French speakers learn the names at school. "
         "Euphemism softens (« il nous a quittés » for he died). Hyperbole exaggerates (« je meurs de faim »). Litotes says less to "
@@ -259,8 +265,9 @@ LESSONS = [
             gap("« Je suis mort de fatigue », c'est ___.", "Which figure of speech is 'I'm dead tired'?", ["une hyperbole", "une litote", "un euphémisme"], "une hyperbole",
                 "It exaggerates: you're very tired, not dead.",
                 accept=["une exagération"]),
-            gap("« Ce n'est pas mauvais » pour dire « c'est très bon », c'est ___.", "Which figure of speech says 'it's not bad' for 'it's very good'?",
-                ["une litote", "une hyperbole", "un oxymore"], "une litote", "Saying less to mean more is litotes."),
+            gap("« Il n'est pas idiot » pour dire « il est très intelligent », c'est ___.",
+                "Which figure of speech says 'he isn't stupid' for 'he's very clever'?", ["une litote", "une hyperbole", "un oxymore"], "une litote",
+                "Saying less to mean more is litotes."),
             gap("« Un silence ___ » est un oxymore.", "'A deafening silence' is an oxymoron.", ["assourdissant", "pesant", "total"], "assourdissant",
                 "An oxymoron joins opposites: silence and a noise that deafens. « Un silence pesant » or « total » is a plain description."),
             reply("Tu as aimé le dessert ? Réponds par une litote.", "Did you like the dessert? Answer with litotes.",
@@ -273,9 +280,9 @@ LESSONS = [
             build("Va, je ne te hais point.", "Go, I do not hate you.", extra=["aime"],
                 why="Litotes denies the opposite, so the verb is « haïr ». With « ne… point », an older « ne… pas », « aime » would "
                     "say that she doesn't love him."),
-            translate("There was a deafening silence.", "Il y avait un silence assourdissant.",
-                      accept=["Il régnait un silence assourdissant.", "Il y eut un silence assourdissant.", "Il y a eu un silence assourdissant.", "C'était un silence assourdissant."],
-                why="« Assourdissant » is deafening, the last thing silence can be."),
+            translate("I waited for centuries. (exaggerate as in the English)", "J'ai attendu des siècles.",
+                      accept=["J'ai attendu pendant des siècles."],
+                      why="« Des siècles » is hyperbole: nobody waits that long."),
         ],
         more=[
             section("Softening: euphemism", "Adoucir : l'euphémisme",
@@ -284,7 +291,8 @@ LESSONS = [
                     [
                         ("L'entreprise annonce un plan social.", "The company announces job cuts."),
                         ("Elle a disparu à l'âge de 90 ans.", "She died at the age of 90."),
-                        ("Il est demandeur d'emploi depuis six mois.", "He's been out of work for six months."),
+                        ("Il est demandeur d'emploi depuis six mois.", "He's been out of work for six months.",
+                         ["Il est depuis six mois demandeur d'emploi."]),
                         ("La mairie organise des activités pour le troisième âge.", "The town hall organises activities for older people.", "« Le troisième âge », the third age, softens « les vieux »."),
                     ]),
             section("Saying more or saying less", "Exagérer ou dire moins",
@@ -303,9 +311,9 @@ LESSONS = [
         "c2-famous-lines", "Catch famous lines", "Reconnaître les citations célèbres",
         "Recognise the quotations French speakers drop into conversation and headlines, and the twists they give them.",
         "Reconnaître les citations que l'on glisse dans la conversation et les titres, et la façon dont on les détourne.",
-        "Some lines from history, literature and philosophy are so well known that French speakers quote them half-way, or twist them for "
-        "a joke or a headline. You don't need to have read the whole work, but you need to catch the reference: a headline such as « Paris "
-        "vaut bien une grève » only works if you know « Paris vaut bien une messe ».",
+        "Some lines from history, literature, and philosophy are so well known that French speakers quote them half-way, or twist them for a joke or "
+        "a headline. You don't need to have read the whole work, but you need to catch the reference: a headline such as « Paris vaut bien une grève "
+        "» only works if you know « Paris vaut bien une messe ».",
         "citation allusion déluge messe enfer jardin raison souvenir",
         [
             ("Paris vaut bien une messe.", "Paris is well worth a Mass.", "Attributed to Henri IV, who became a Catholic to be accepted as king. Said of a sacrifice worth making."),
@@ -340,7 +348,7 @@ LESSONS = [
                     "thing; « savoir » is for facts and skills."),
             build("Après nous, le déluge.", "After us, the flood.", extra=["pluie"],
                 why="« Le déluge » is the biblical Flood, so no ordinary rain will do."),
-            translate("I remember.", "Je me souviens.", accept=["Je m'en souviens.", "Je me rappelle."],
+            translate("I remember. (Québec's motto)", "Je me souviens.",
                       why="Québec's motto: « Je me souviens »."),
         ],
         more=[
@@ -376,7 +384,8 @@ LESSONS = [
         [
             ("La conjoncture économique est difficile.", "The economic situation is difficult."),
             ("Ce ne sont que des conjectures.", "Those are only guesses."),
-            ("Un éminent spécialiste a été consulté.", "A distinguished specialist was consulted."),
+            ("Un éminent spécialiste a été consulté.", "A distinguished specialist was consulted.",
+             ["Un spécialiste éminent a été consulté."]),
             ("Le départ du train est imminent.", "The train is about to leave."),
             ("Le crime a été perpétré la nuit dernière.", "The crime was committed last night."),
             ("Ces fêtes perpétuent une vieille tradition.", "These festivals keep an old tradition alive."),
@@ -396,12 +405,12 @@ LESSONS = [
                 "« Imminent » means about to happen; « éminent » means distinguished.",
                 accept=["proche"]),
             gap("Le vol a été ___ en plein jour.", "The theft was committed in broad daylight.", ["perpétré", "perpétué", "prodigué"], "perpétré",
-                "« Perpétrer » is to commit a crime; « perpétuer » is to keep something alive.",
+                "« Perpétrer » is to commit a crime; « perpétuer » is to keep something alive, and « prodiguer » to give generously (care, advice).",
                 accept=["commis"]),
             gap("Il a exprimé son désaccord, ___ sa colère.", "He expressed his disagreement, and even his anger.", ["voire", "voire même", "même voire"], "voire",
                 "« Voire » already means 'and even'. Usage guides advise against adding « même » in careful writing.",
                 accept=["et même"]),
-            reply("Pourquoi tu as barré « à l'avance » dans ma phrase ?", "Why did you cross out 'à l'avance' in my sentence?",
+            reply("Pourquoi tu as barré « à l'avance » dans « prévoir à l'avance » ?", "Why did you cross out 'à l'avance' in 'prévoir à l'avance'?",
                   ["Parce que « prévoir » veut déjà dire « voir avant ».", "Parce que « prévoir » ne s'écrit pas comme ça.", "Parce qu'il faut dire « en avance »."],
                   "Parce que « prévoir » veut déjà dire « voir avant ».", "Because 'prévoir' already means 'to see ahead'.",
                   "« Prévoir à l'avance » is a pleonasm: the prefix pré- already says before."),
@@ -411,7 +420,7 @@ LESSONS = [
                 why="« Éminent » goes with a person; « imminent » with an event about to happen."),
             translate("These are only guesses.", "Ce ne sont que des conjectures.",
                       accept=["Ce ne sont que des suppositions.", "Ce sont seulement des conjectures.", "Ce ne sont que des hypothèses.",
-                              "Ce sont seulement des suppositions."],
+                              "Ce sont seulement des suppositions.", "Ce ne sont que des supputations."],
                 why="« Ne… que » means only. « Une conjecture » is a guess; « la conjoncture » is the economic situation."),
         ],
         more=[
@@ -420,7 +429,8 @@ LESSONS = [
                     "(accepting); « infester » (to overrun, of pests) and « infecter » (to infect); « prodigue » (wasteful, as in l'enfant "
                     "prodigue) and « prodige » (a prodigy); « effraction » (breaking in) and « infraction » (an offence).",
                     [
-                        ("Le mot est pris ici dans son acception juridique.", "The word is used here in its legal sense."),
+                        ("Le mot est pris ici dans son acception juridique.", "The word is used here in its legal sense.",
+                         ["Le mot est ici pris dans son acception juridique."]),
                         ("La cave est infestée de rats.", "The cellar is overrun with rats."),
                         ("Le voleur est entré par effraction.", "The thief broke in."),
                         ("C'est un jeune prodige du piano.", "He's a young piano prodigy."),
@@ -456,7 +466,8 @@ LESSONS = [
             ("Hélène", "Finalement, vous avez vendu la maison de famille ?", "So, did you sell the family house in the end?"),
             ("Antoine", "Oui, de guerre lasse. Mon frère avait maille à partir avec tous les voisins.", "Yes, we gave in. My brother was at odds with all the neighbours."),
             ("Hélène", "Et votre sœur, qu'en pense-t-elle ?", "And what does your sister think of it?"),
-            ("Antoine", "Elle nous en veut : nous avions choisi l'acheteur à son insu.", "She's angry with us: we'd chosen the buyer without her knowledge."),
+            ("Antoine", "Elle nous en veut : nous avions choisi l'acheteur à son insu.", "She's angry with us: we'd chosen the buyer without her knowledge.",
+             ["Elle nous en veut : nous avions choisi à son insu l'acheteur."]),
             ("Hélène", "Aïe. Il va falloir faire amende honorable.", "Ouch. You'll have to admit you were wrong."),
         ],
         [
@@ -474,8 +485,11 @@ LESSONS = [
                   ["Je n'y ai pas voix au chapitre.", "Je n'y ai pas maille à partir.", "Je n'y fais pas amende honorable."], "Je n'y ai pas voix au chapitre.",
                   "I have no say in it.", "« Avoir maille à partir avec quelqu'un » is to be at odds with them, and « faire amende honorable » is to admit that you were wrong."),
             reply("Tu as quitté cet appartement humide pour un autre, encore pire ?", "You left that damp flat for another one that's even worse?",
-                  ["Oui, je suis tombé de Charybde en Scylla.", "Oui, j'ai fait amende honorable.", "Oui, j'y ai voix au chapitre."], "Oui, je suis tombé de Charybde en Scylla.",
-                  "Yes, out of the frying pan into the fire.", "Charybdis and Scylla were two sea monsters: whoever escaped one met the other."),
+                  ["Oui, je suis tombé de Charybde en Scylla.", "Oui, j'ai fait amende honorable auprès du propriétaire.",
+                   "Oui, j'y ai voix au chapitre."], "Oui, je suis tombé de Charybde en Scylla.",
+                  "Yes, out of the frying pan into the fire.", "Charybdis and Scylla were two sea monsters: whoever escaped one met the other. « "
+                                                               "Faire amende honorable » is to apologise, and « avoir voix au chapitre » is to have "
+                                                               "a say."),
             build("Il a tout organisé à l'insu de ses parents.", "He organised everything without his parents' knowledge.", extra=["inconnu"],
                   why="« Insu » holds the « su » of « savoir »: his parents didn't know. « Inconnu » is unknown, or a stranger."),
             build("Le ministre fait fi des critiques.", "The minister brushes the criticism aside.", extra=["fin"],
@@ -506,7 +520,7 @@ LESSONS = [
     ),
     lesson(
         "c2-older-french", "Read older French", "Lire le français d'autrefois",
-        "Read texts from the 16th to the 18th century: old spellings, old words and old negations.",
+        "Read texts from the 16th to the 18th century: old spellings, old words, and old negations.",
         "Lire des textes du XVIe au XVIIIe siècle : graphies, mots et négations d'autrefois.",
         "Before the 19th century, French was spelt differently. The most common difference is « -oit » for today's « -ait »: « il étoit » "
         "is « il était », « françois » is « français ». The Académie française adopted « -ait » in its dictionary of 1835. Many editions keep "
@@ -516,7 +530,7 @@ LESSONS = [
             ("Il étoit tard quand ils arrivèrent.", "It was late when they arrived (old spelling).", "Old spelling of « il était »."),
             ("Les François aiment la conversation.", "The French love conversation (old spelling).", "« François » was the old spelling of « Français »."),
             ("Je ne l'ai point vu.", "I haven't seen him at all.", "« Ne… point », a stronger « ne… pas », is now literary or regional."),
-            ("Jadis, il y avait ici une forêt.", "Long ago there was a forest here."),
+            ("Jadis, il y avait ici une forêt.", "Long ago there was a forest here.", ["Jadis, il y avait une forêt ici."]),
             ("Il y a moult façons de le dire.", "There are many ways of saying it.", "« Moult », an old word for many, is used today as a joke."),
             ("Je n'y vois goutte.", "I can't see a thing.", "« Ne… goutte », an old negation, survives in this phrase."),
         ],
@@ -531,23 +545,27 @@ LESSONS = [
         [
             gap("« Il ___ tard » est l'ancienne orthographe de « il était tard ».", "The old spelling of 'il était tard' (it was late).",
                 ["étoit", "étais", "étoient"], "étoit",
-                "The imperfect ending -ait was written -oit: il étoit. « Étoient » is the old form of « étaient ».",
+                "In the imparfait (past, a scene or a habit), the ending -ait was written -oit: il étoit. « Étoient » is the old form of « étaient ».",
                 accept=["estoit"]),
             gap("Je ne l'ai ___ vu de la journée.", "I haven't seen him at all today. (older French)", ["point", "goutte", "moult"], "point",
-                "« Ne… point » is an old, stronger « ne… pas ». « Goutte » as a negation survives only in a few set phrases, such as « n'y voir goutte »."),
+                "« Ne… point » is an old, stronger « ne… pas ». « Goutte » as a negation survives only in a few set phrases, such as « n'y voir "
+                "goutte ». « Moult » means many."),
             gap("« ___ » veut dire « il y a longtemps ».", "The word that means 'long ago'.", ["Jadis", "Moult", "Point"], "Jadis",
                 "« Jadis » is long ago. « Naguère » strictly means not long ago, though many use it like « jadis ».",
                 accept=["Autrefois"]),
             reply("Dans une tragédie classique, « je suis étonné » veut dire « je suis surpris » ?", "In a classical tragedy, does 'je suis étonné' mean 'I'm surprised'?",
-                  ["Plus que ça : frappé, comme par la foudre.", "Oui, exactement comme aujourd'hui.", "Non, ça veut dire « je m'ennuie »."],
+                  ["Plus que ça : frappé, comme par la foudre.", "Oui, exactement comme dans la langue d'aujourd'hui.",
+                   "Non, ça veut dire « je m'ennuie »."],
                   "Plus que ça : frappé, comme par la foudre.", "More than that: struck, as if by lightning.",
                   "In classical French « étonner » kept its strong old sense, from the Latin for thunder."),
             build("Jadis, une forêt couvrait la vallée.", "Long ago a forest covered the valley.", extra=["moult"],
                 why="« Jadis » is long ago. « Moult » means many, and would need a plural noun."),
             build("Je n'y vois goutte.", "I can't see a thing.", extra=["moult"],
                 why="« Goutte » (drop) does the job of « pas »: you can't see a drop."),
-            translate("Once upon a time there was a king.", "Il était une fois un roi.", accept=["Il y avait une fois un roi."],
-                      why="Today it's « il était »; older editions print « il étoit »."),
+            translate("They had left before dawn. (old spelling)", "Ils étoient partis avant l'aube.",
+                      accept=["Elles étoient parties avant l'aube.", "Ils étoient partis avant le lever du jour.",
+                              "Elles étoient parties avant le lever du jour."],
+                      why="The old ending is « -oient » for « ils » and « elles »: « étoient » is « étaient »."),
         ],
         more=[
             section("Old spellings", "Les graphies anciennes",

@@ -52,4 +52,12 @@ class SystemMotionTest {
         assertFalse(SystemMotion.read(false, "Windows 11", "", false, slow, noPortal))
         assertTrue(SystemMotion.read(true, "Mac OS X", "", false, slow, noPortal))
     }
+
+    @Test
+    fun onlyAMacIsAskedForVoiceOver() {
+        assertTrue(voiceOverRuns(false, "Mac OS X") { "812\n" })
+        assertFalse(voiceOverRuns(true, "Mac OS X") { null })
+        assertTrue(voiceOverRuns(true, "Mac OS X") { throw IOException("pgrep didn't answer in time") })
+        assertFalse(voiceOverRuns(false, "Windows 11") { error("not asked") })
+    }
 }

@@ -37,11 +37,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.ComposeUIViewController
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelStore
@@ -70,23 +71,20 @@ import app.ouilearn.ui.RouteScreen
 import app.ouilearn.ui.RoutineGetRoute
 import app.ouilearn.ui.SearchRoute
 import app.ouilearn.ui.SettingsRoute
-import app.ouilearn.ui.WordListRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
 import app.ouilearn.ui.TodayRoute
+import app.ouilearn.ui.WordListRoute
 import app.ouilearn.ui.WordsRoute
-import app.ouilearn.ui.isLinkedPage
-import app.ouilearn.ui.linkedPlace
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.BarSearch
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.KeyHandlers
 import app.ouilearn.ui.components.LocalKeyHandlers
-import app.ouilearn.ui.components.LocalPageKeys
-import app.ouilearn.ui.components.PageKeys
-import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalNativeAlerts
+import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalNativeSheets
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.LocalShowShortcuts
 import app.ouilearn.ui.components.LocalTabReselect
@@ -94,13 +92,15 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NativeBar
 import app.ouilearn.ui.components.NativeBarButton
 import app.ouilearn.ui.components.PageColumn
+import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.ShortcutSheet
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
 import app.ouilearn.ui.components.textSizePinch
+import app.ouilearn.ui.isLinkedPage
 import app.ouilearn.ui.isTaskRoute
-import app.ouilearn.ui.receivedRoute
+import app.ouilearn.ui.linkedPlace
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.pageMaxWidth
@@ -108,22 +108,24 @@ import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.OpenedBackup
 import app.ouilearn.ui.platform.hasHardwareKeyboard
+import app.ouilearn.ui.receivedRoute
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.desktop_menu_go
-import app.ouilearn.ui.res.shortcut_gender_long
-import app.ouilearn.ui.res.shortcut_lookup_long
-import app.ouilearn.ui.res.shortcut_study_long
 import app.ouilearn.ui.res.nav_browse
 import app.ouilearn.ui.res.nav_phrasebook
 import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.nav_settings
 import app.ouilearn.ui.res.nav_today
+import app.ouilearn.ui.res.shortcut_gender_long
+import app.ouilearn.ui.res.shortcut_lookup_long
+import app.ouilearn.ui.res.shortcut_study_long
 import app.ouilearn.ui.routine.RoutineCelebration
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.OuiLearnTheme
 import app.ouilearn.ui.tutorial.TutorialDialog
+import app.ouilearn.ui.tutorial.tourPageAbout
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -293,6 +295,8 @@ class Page internal constructor(
         override fun open(route: Any) {
             if (route.isLinkedPage && route == this@Page.route) return
             val host = pages.host ?: return
+            // SwiftUI can't show a task over a page that still shows a sheet, such as a word's.
+            if (isTaskRoute(route)) closePresented()
             if (route.isLinkedPage && linked == MOST_LINKED) {
                 host.replace(this@Page, Page(route, pages, linked, before))
             } else {
@@ -519,7 +523,10 @@ class Pages internal constructor(private val services: IosContainer) {
 
     val tabCount = tabRoutes.size
 
-    /** SF Symbols for the tabs, in order. */
+    /**
+     * SF Symbols for the tabs, in order. Browse has the magnifying glass here, not the grid of the other
+     * platforms: it is iOS's search tab, which iOS 26 shows apart from the others and without its name.
+     */
     val tabSymbols = listOf("sun.max", "book", "magnifyingglass", "chart.line.uptrend.xyaxis", "gearshape")
 
     /** Index of the search tab, which iOS shows apart from the others. */
@@ -586,12 +593,15 @@ class Pages internal constructor(private val services: IosContainer) {
         val host = host ?: return
         val front = host.front() ?: return
         if (action == ShortcutAction.Search) {
-            openSearch(host, front)
+            // It would open under the tour's card.
+            if (!touring) openSearch(host, front)
             return
         }
         val tab = MENU_ACTIONS.indexOf(action) - 1
         if (tab !in tabRoutes.indices || cardFirst(front)) return
         front.closePresented()
+        // The tour's card goes along to the tab asked for.
+        if (touring) tourPage.intValue = tourPageAbout(tab, tourPage.intValue, tabBarOrder)
         host.showTab(tab)
     }
 
@@ -725,6 +735,10 @@ class Pages internal constructor(private val services: IosContainer) {
     /** Setup is on the page after the first word, when the app already counts as set up. The tour waits for it too. */
     private var setupShows by mutableStateOf(false)
 
+    /** Whether the tour stands over the pages, and the page of it that shows. */
+    private var touring = false
+    private val tourPage = mutableIntStateOf(0)
+
     /**
      * What opens by itself over Today, [page]: what was shared before setup was done, and then once, for
      * someone who knew the app before 2.0.0, what has moved. Both wait until they come to Today themselves.
@@ -787,6 +801,10 @@ class Pages internal constructor(private val services: IosContainer) {
             var toured by remember { mutableStateOf(false) }
             LaunchedEffect(settings.tutorialSeen) { if (settings.tutorialSeen) toured = false }
             val tour = !toured && settings.onboarded && settings.movedSeen && !movedShows && !setupShows && !settings.tutorialSeen && waiting.isEmpty() && !sharedShows
+            LaunchedEffect(tour) {
+                touring = tour
+                if (!tour) tourPage.intValue = 0
+            }
             LaunchedEffect(tour, shortcutsShown) { onOverlayTouches?.invoke(tour || shortcutsShown) }
             if (shortcutsShown) ShortcutSheet(onDismiss = { shortcutsShown = false })
             if (tour) {
@@ -799,6 +817,7 @@ class Pages internal constructor(private val services: IosContainer) {
                     onShowTab = { host?.showTab(it) },
                     tabOrder = tabBarOrder,
                     swipesBetweenTabs = false,
+                    at = tourPage,
                 )
             }
         }
@@ -868,8 +887,7 @@ class Pages internal constructor(private val services: IosContainer) {
                         LocalOpenedBackup provides openedBackup,
                         LocalOpenNotes provides openNotes,
                     ) {
-                        val width = pageMaxWidth(page.route, wide)
-                        if (width == null) Route(page) else PageColumn(width) { Route(page) }
+                        PageColumn(pageMaxWidth(page.route, wide) ?: Dp.Unspecified) { Route(page) }
                     }
                     TextSizePopup(pinch.changes, settings.uiTextScale, pinch.step)
                 }

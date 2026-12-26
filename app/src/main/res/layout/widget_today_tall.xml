@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   The widget three rows high or more: the app's name and the streak at the top, the cards left with how
-  many are reviews and how many are new, then the daily goal and a full-width Study button at the bottom.
-  Filled in by TodayWidget.
+  many are reviews and how many are new, then the daily goal and the Study button. Filled in by TodayWidget.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
@@ -11,7 +10,9 @@
     android:background="@drawable/widget_background"
     android:clipToOutline="true"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingHorizontal="16dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -53,10 +54,19 @@
             android:id="@+id/widget_count"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="serif"
             android:includeFontPadding="false"
             android:textColor="@color/widget_accent"
             android:textSize="44sp"
             android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/widget_done_mark"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/widget_done"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/widget_count_label"
@@ -84,28 +94,40 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
         android:layout_height="6dp"
+        android:layout_marginTop="6dp"
         android:max="100"
-        android:progressBackgroundTint="@color/widget_track"
-        android:progressTint="@color/widget_accent" />
+        android:progressDrawable="@drawable/widget_goal_bar" />
 
-    <TextView
-        android:id="@+id/widget_goal_text"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textColor="@color/widget_text_secondary"
-        android:textSize="13sp" />
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <Button
-        android:id="@+id/widget_study"
-        android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="12dp"
-        android:background="@drawable/widget_button"
-        android:text="@string/shortcut_study"
-        android:textAllCaps="false"
-        android:textColor="@color/widget_on_accent"
-        android:textSize="15sp" />
+        <TextView
+            android:id="@+id/widget_goal_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginVertical="6dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/widget_study"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/widget_button"
+            android:minWidth="72dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="0dp"
+            android:text="@string/shortcut_study"
+            android:textAllCaps="false"
+            android:textColor="@color/widget_on_accent"
+            android:textSize="14sp" />
+    </LinearLayout>
 </LinearLayout>

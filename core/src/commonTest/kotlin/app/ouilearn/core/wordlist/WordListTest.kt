@@ -190,6 +190,9 @@ class WordListTest {
     @Test
     fun columnsOfNumbersAndGendersAreNotWords() {
         fun file(text: String) = assertIs<ListFile.Read>(ListFile.read(text.encodeToByteArray(), "a.csv"))
+        // Rows that start with # are no comments, wherever they stand.
+        assertEquals("gare\tstation\nquai\tplatform", file("#1,gare,station\n#2,quai,platform").text)
+        assertEquals("gare\tstation", file("# My list, week 3\n#tags:unit 1\n#1,gare,station").text.lines().last())
         assertEquals(ListFile.Read("gare\tstation\tnf\ntrain\ttrain\tnm"), file("gare;nf;station\ntrain;nm;train"))
         assertEquals("gare\tstation\ntrain\ttrain", file("1;gare;station\n2;train;train").text)
         assertEquals("gare\tstation", file("gare;station;transport").text)
@@ -212,5 +215,15 @@ class WordListTest {
         // Written on in the field, the result must stay as it is typed.
         for (typed in listOf("French\tEnglish\ngare\t", "French\tEnglish\tn", "gare\t\"stat", read.text)) assertFalse(ListFile.isTable(typed), typed)
         assertEquals(listOf(listOf("gare", "station")), sides("Mot;Traduction\ngare;station"))
+    }
+
+    /** Working the separator out again for each of these lines took minutes. */
+    @Test
+    fun aListAfterThousandsOfCommentsIsReadAtOnce() {
+        for (comment in listOf("#", "# une note", "#note", "#a, b")) {
+            val text = (comment + "\n").repeat(30_000) + "chat;cat\n#jesuis;a hashtag\n".repeat(20_000)
+            assertEquals(40_000, assertIs<ListFile.Read>(ListFile.table(text)).text.lines().size, comment)
+        }
+        assertEquals(ListFile.Empty, ListFile.table("#\n".repeat(200_000)))
     }
 }

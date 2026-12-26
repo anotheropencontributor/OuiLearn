@@ -11,11 +11,6 @@
 
 package app.ouilearn.ui.settings
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -23,13 +18,19 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.NavigationDrawerItem
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import app.ouilearn.data.FewerNew
 import app.ouilearn.data.Settings
 import app.ouilearn.data.backupPrefix
+import app.ouilearn.ui.components.ChangingContent
+import app.ouilearn.ui.components.FocusComesBack
+import app.ouilearn.ui.components.ListPane
+import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PagePane
+import app.ouilearn.ui.components.PlaceDivider
+import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.followsTabs
-import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.ReadableWidth
@@ -62,7 +63,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarDuration
@@ -114,7 +114,14 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.keepsFocus
+import app.ouilearn.ui.components.leavesFocus
+import app.ouilearn.ui.components.pointerWording
+import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.rememberKeptFocus
+import app.ouilearn.ui.components.rememberPanes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.feedback.rememberFeedback
@@ -136,7 +143,6 @@ import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.rememberLanguageSettings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
-import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.anki_exported
 import app.ouilearn.ui.res.auto_backup_failed
@@ -144,8 +150,6 @@ import app.ouilearn.ui.res.auto_backup_kept
 import app.ouilearn.ui.res.autoplay_never
 import app.ouilearn.ui.res.autoplay_reveal
 import app.ouilearn.ui.res.autoplay_shown
-import app.ouilearn.ui.res.backup_confirm_body
-import app.ouilearn.ui.res.backup_confirm_title
 import app.ouilearn.ui.res.backup_exported
 import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.listen_busy
@@ -154,7 +158,6 @@ import app.ouilearn.ui.res.restore_not_saved
 import app.ouilearn.ui.res.backup_failed
 import app.ouilearn.ui.res.backup_imported
 import app.ouilearn.ui.res.backup_imported_notes_kept
-import app.ouilearn.ui.res.backup_replace
 import app.ouilearn.ui.res.backup_unreadable
 import app.ouilearn.ui.res.backup_unsupported
 import app.ouilearn.ui.res.direction_en_fr
@@ -211,7 +214,7 @@ import app.ouilearn.ui.res.theme_system_dark
 import app.ouilearn.ui.res.theme_system_light
 import app.ouilearn.ui.res.voice_follow_region
 import app.ouilearn.ui.theme.LocalAnimationSpeed
-import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.Spacing
 import kotlin.time.Instant
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
@@ -231,6 +234,9 @@ internal fun settingsViewModel(): SettingsViewModel = appViewModel { c ->
         addPassedLessonSentences = { c.study.addLessonSentences(c.lessonProgress.passed) },
         addListeningCards = { c.study.addListeningCards() },
         levelChanged = c.study::levelChanged,
+        regionPaused = { c.deck.paused.pausedByLearner() },
+        newLowered = { FewerNew.lowered(c.settings, c.study) },
+        handOver = c.files::handOver,
     )
 }
 
@@ -305,7 +311,7 @@ fun SettingsScreen(
     val importLauncher = rememberOpenDocument { uri ->
         uri?.let(vm::pickedImport)
     }
-    // A backup opened from outside the app, where the system offers that, is asked about like a picked one.
+    // A backup opened from outside the app, or chosen in place of a damaged database, is asked about like a picked one.
     val opened = LocalOpenedBackup.current
     LaunchedEffect(opened.file) {
         val file = opened.file ?: return@LaunchedEffect
@@ -356,7 +362,6 @@ fun SettingsScreen(
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
-    val animate = LocalAnimations.current
     val speed = LocalAnimationSpeed.current
 
     val searchField: @Composable () -> Unit = searchField@{
@@ -443,6 +448,7 @@ fun SettingsScreen(
         val s = settings ?: return@PageScaffold
         if (twoPane) {
             val selected = openFolder ?: SettingsFolder.General
+            val panes = rememberPanes(split = true)
             Row(
                 Modifier
                     .padding(padding)
@@ -450,80 +456,78 @@ fun SettingsScreen(
                     .fillMaxSize(),
             ) {
                 val listScroll = rememberScrollState()
-                ScrollCueBox(
-                    state = listScroll,
-                    fadeColor = MaterialTheme.colorScheme.background,
-                    modifier = Modifier.width(FOLDER_LIST_WIDTH).fillMaxHeight(),
-                ) {
-                    Column(
-                        Modifier
-                            .fillMaxSize()
-                            .verticalScroll(listScroll)
-                            .selectableGroup()
-                            .padding(bottom = 24.dp),
-                    ) {
-                        searchField()
-                        SettingsFolder.entries.forEach { folder ->
-                            FolderItem(folder, selected = trimmedQuery.isEmpty() && folder == selected) {
-                                query = ""
-                                openName = folder.name.takeUnless { folder == SettingsFolder.General }
-                            }
-                            if (folder == SettingsFolder.General) RoutineItem(onRoutine)
-                        }
-                    }
-                }
-                // Searching shows the matching rows of every folder in place of the open one.
-                AnimatedContent(
-                    targetState = if (trimmedQuery.isEmpty()) selected else null,
-                    transitionSpec = {
-                        if (animate) {
-                            sideStep(forward = (targetState?.ordinal ?: -1) > (initialState?.ordinal ?: -1), speed)
-                        } else {
-                            EnterTransition.None togetherWith ExitTransition.None
-                        }
-                    },
-                    label = "settings folder",
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                ) { shown ->
-                    val match = SearchMatch()
-                    val nav = SettingsNav(trimmedQuery, shown, match)
-                    val scroll = rememberScrollState()
-                    app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
+                ListPane(panes, split = true, Modifier.width(FOLDER_LIST_WIDTH).fillMaxHeight()) {
                     ScrollCueBox(
-                        state = scroll,
+                        state = listScroll,
                         fadeColor = MaterialTheme.colorScheme.background,
-                        bottomInset = app.ouilearn.ui.components.LocalTabBarClearance.current,
                         modifier = Modifier.fillMaxSize(),
                     ) {
                         Column(
                             Modifier
                                 .fillMaxSize()
-                                .imePadding()
-                                .verticalScroll(scroll)
-                                .padding(bottom = app.ouilearn.ui.components.tabPageBottom(24.dp)),
+                                .verticalScroll(listScroll)
+                                .selectableGroup()
+                                .padding(bottom = 24.dp),
                         ) {
-                            if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-                            if (shown != null) {
-                                Text(
-                                    stringResource(shown.title),
-                                    style = MaterialTheme.typography.titleLarge,
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).semantics { heading() },
-                                )
+                            searchField()
+                            SettingsFolder.entries.forEach { folder ->
+                                FolderItem(folder, selected = trimmedQuery.isEmpty() && folder == selected) {
+                                    query = ""
+                                    openName = folder.name.takeUnless { folder == SettingsFolder.General }
+                                }
+                                if (folder == SettingsFolder.General) RoutineItem(onRoutine)
                             }
-                            folders(nav, s)
+                        }
+                    }
+                }
+                PagePane(panes, Modifier.weight(1f).fillMaxHeight()) {
+                    // Searching shows the matching rows of every folder in place of the open one.
+                    ChangingContent(
+                        if (trimmedQuery.isEmpty()) selected else null,
+                        label = "settings folder",
+                        change = { sideStep(forward = (targetState?.ordinal ?: -1) > (initialState?.ordinal ?: -1), speed) },
+                        modifier = Modifier.fillMaxSize(),
+                    ) { shown ->
+                        val match = SearchMatch()
+                        val nav = SettingsNav(trimmedQuery, shown, match)
+                        val scroll = rememberScrollState()
+                        app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
+                        ScrollCueBox(
+                            state = scroll,
+                            fadeColor = MaterialTheme.colorScheme.background,
+                            bottomInset = app.ouilearn.ui.components.LocalTabBarClearance.current,
+                            modifier = Modifier.fillMaxSize(),
+                        ) {
+                            Column(
+                                Modifier
+                                    .fillMaxSize()
+                                    .imePadding()
+                                    .verticalScroll(scroll)
+                                    .padding(bottom = app.ouilearn.ui.components.tabPageBottom(24.dp)),
+                            ) {
+                                if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                                if (shown != null) {
+                                    Text(
+                                        stringResource(shown.title),
+                                        style = MaterialTheme.typography.titleLarge,
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).semantics { heading() },
+                                    )
+                                }
+                                folders(nav, s)
+                            }
                         }
                     }
                 }
             }
             return@PageScaffold
         }
+        val kept = rememberKeptFocus()
+        val leave = leavesFocus(kept)
         // A folder slides in from the side and back out, like the app's other screens.
-        AnimatedContent(
-            targetState = openFolder,
-            transitionSpec = {
-                if (animate) sideStep(forward = targetState != null, speed) else EnterTransition.None togetherWith ExitTransition.None
-            },
+        ChangingContent(
+            openFolder,
             label = "settings folder",
+            change = { sideStep(forward = targetState != null, speed) },
             modifier = Modifier
                 .padding(padding)
                 .consumeWindowInsets(padding)
@@ -533,12 +537,13 @@ fun SettingsScreen(
             val nav = SettingsNav(trimmedQuery, shown, match)
             val scroll = rememberScrollState()
             app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
+            if (shown == null) FocusComesBack(kept)
             ScrollCueBox(
                 state = scroll,
                 fadeColor = MaterialTheme.colorScheme.background,
                 showScrollbar = false,
                 bottomInset = app.ouilearn.ui.components.LocalTabBarClearance.current,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().then(if (shown == null) Modifier.keepsFocus(kept) else Modifier),
             ) {
                 Column(
                     Modifier
@@ -550,20 +555,14 @@ fun SettingsScreen(
                     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                     if (shown == null) searchField()
                     if (nav.query.isEmpty() && shown == null) {
-                        SettingsFolder.entries.forEach { folder ->
-                            ListItem(
-                                leadingContent = { Icon(folder.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-                                content = { Text(stringResource(folder.title)) },
-                                supportingContent = { Text(stringResource(folder.summary)) },
-                                modifier = Modifier.clickable(role = Role.Button) { openName = folder.name },
-                            )
-                            if (folder == SettingsFolder.General) {
-                                ListItem(
-                                    leadingContent = { Icon(Icons.Outlined.EventRepeat, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-                                    content = { Text(stringResource(Res.string.settings_routine)) },
-                                    supportingContent = { Text(stringResource(Res.string.settings_routine_summary)) },
-                                    modifier = Modifier.clickable(role = Role.Button, onClick = onRoutine),
-                                )
+                        Column(Modifier.padding(horizontal = Spacing.l - PLACE_INSET)) {
+                            SettingsFolder.entries.forEach { folder ->
+                                if (folder != SettingsFolder.entries.first()) PlaceDivider()
+                                PlaceRow(folder.icon, stringResource(folder.title), stringResource(pointerWording(folder.summary)), { leave { openName = folder.name } })
+                                if (folder == SettingsFolder.General) {
+                                    PlaceDivider()
+                                    PlaceRow(Icons.Outlined.EventRepeat, stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
+                                }
                             }
                         }
                     }
@@ -654,15 +653,7 @@ fun SettingsScreen(
             onDismiss = vm::dismissPrompt,
             onConfirm = { vm.confirmPassword(p.uri, it) },
         )
-        is BackupPrompt.ConfirmImport -> ConfirmDialog(
-            title = stringResource(Res.string.backup_confirm_title),
-            text = stringResource(Res.string.backup_confirm_body),
-            confirm = stringResource(Res.string.backup_replace),
-            cancel = stringResource(Res.string.action_cancel),
-            onConfirm = { vm.import(p.uri, p.password) },
-            onCancel = vm::dismissPrompt,
-            destructive = true,
-        )
+        is BackupPrompt.ConfirmImport -> ConfirmRestore(onConfirm = { vm.import(p.uri, p.password) }, onCancel = vm::dismissPrompt)
         null -> Unit
     }
 }
@@ -704,7 +695,7 @@ private fun FolderItem(folder: SettingsFolder, selected: Boolean, onClick: () ->
         label = { Text(stringResource(folder.title)) },
         icon = { Icon(folder.icon, contentDescription = null) },
         selected = selected,
-        onClick = onClick,
+        onClick = pressInList(selected, onClick),
         modifier = Modifier.padding(horizontal = 12.dp),
     )
 }
@@ -819,7 +810,7 @@ internal fun AppearancePreviewCard(settings: app.ouilearn.data.Settings) {
             ) {
                 Text(
                     // As a card shows the noun, with or without un or une (Settings, Study).
-                    app.ouilearn.ui.components.fr(if (settings.showArticles) "une maison" else "maison"),
+                    saidInFrench(app.ouilearn.ui.components.fr(if (settings.showArticles) "une maison" else "maison")),
                     style = headStyle.copy(
                         fontFamily = cardFont,
                         fontSize = headStyle.fontSize * settings.cardTextScale,
@@ -834,7 +825,7 @@ internal fun AppearancePreviewCard(settings: app.ouilearn.data.Settings) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                app.ouilearn.ui.components.fr("Notre maison est près de la gare."),
+                saidInFrench(app.ouilearn.ui.components.fr("Notre maison est près de la gare.")),
                 style = exampleStyle.copy(
                     fontFamily = cardFont,
                     fontSize = exampleStyle.fontSize * settings.cardTextScale,

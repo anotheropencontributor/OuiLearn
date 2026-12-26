@@ -12,7 +12,7 @@
         <item quantity="one">Practice this one</item>
         <item quantity="other">Practice these %1$d</item>
     </plurals>
-    <string name="about_summary">Licenses, sources, and credits</string>
+    <string name="about_summary">Licenses, sources, credits, and privacy</string>
     <string name="about_licensing">Which license covers what</string>
     <string name="about_credit_sounds">Sound effects, synthesized for OuiLearn by tools/make_sounds.py</string>
     <string name="setup_look">The theme and the English spelling follow your device. Change them, and the colors, in Settings.</string>
@@ -26,13 +26,12 @@
     </plurals>
     <string name="topics_intro">Open one to see its words, practice them, or put them first.</string>
     <string name="topics_study">Practice</string>
-    <string name="settings_topic_practice_counts_help">Turned off, practicing a topic is free practice: your answers don’t change when words come back, your daily goal, or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
     <plurals name="study_practise_slipped">
         <item quantity="one">Practice this one</item>
         <item quantity="other">Practice these %1$d</item>
     </plurals>
     <string name="settings_folder_appearance">Theme, colors, text size, fonts, and tabs</string>
-    <string name="settings_folder_about">Feedback, the tour, what has moved, licenses, and credits</string>
+    <string name="settings_folder_about">What’s new, feedback, the tour, what has moved, licenses, and credits</string>
     <string name="settings_colours">Colors</string>
     <string name="grammar_practise">Practice this point</string>
     <string name="info_practice_body">Questions on one thing at a time: genders, verb endings, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. When you have finished a lesson with something to practice, that comes first.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
@@ -40,27 +39,29 @@
     <string name="lesson_more">Practice again with new sentences</string>
     <string name="lesson_practise_step">Practice: %1$s</string>
     <string name="lesson_practise_tense">Practice the %1$s</string>
-    <string name="lesson_again">Practice again</string>
     <plurals name="lesson_start">
         <item quantity="one">Practice (%1$d question)</item>
         <item quantity="other">Practice (%1$d questions)</item>
     </plurals>
     <string name="links_practise">Practice it</string>
-    <string name="info_lessons_body">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The next one is chosen for your level and the words you already know, but every lesson is open. Tap a word in an example to see what it means and add it to your new cards. “Practice it”, after the questions, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
-    <string name="info_mistakes_body">Mistakes English speakers often make in French, each explained with wrong and right examples, then drilled. Lessons that touch on a mistake link to it, and where it helps, “Practice it” opens Conjugation in the tenses concerned or Le or la.</string>
-    <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practice it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Stories in Reading link to Arts and culture.</string>
+    <string name="info_lessons_body">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The next one is chosen for your level and the words you know, but every lesson is open. Tap a word in an example to see what it means and add it to your cards. After the questions, “Practice it” leads to exercises on the same point.</string>
+    <string name="info_mistakes_body">Mistakes English speakers often make in French, each explained with wrong and right examples, then drilled. Lessons that touch on a mistake link to it, and where it helps, “Practice it” opens Conjugation in the right tenses, or “Le or la?”.</string>
+    <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practice it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Its page also has the lessons and the texts on it.</string>
     <string name="conj_mode_title">What to practice</string>
     <string name="conj_start">Start practicing</string>
+    <string name="info_conj_body">Practice verb forms in the tenses you pick, with the most common verbs at your levels. While a tense or a verb is new to you, you can choose between three forms before you type them. A wrong answer is explained when the trainer can tell why. When you translate, any meaning on the verb’s card counts. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="conj_one_tense">Or practice one tense</string>
     <string name="routine_kind_situations">Situation phrases practiced</string>
     <string name="routine_kind_topic">Topic words practiced</string>
     <string name="routine_all_tenses_detail">Every tense you practice counts</string>
     <string name="routine_about_topic">The topic’s words count in Study and when you practice the topic on its own.</string>
-    <string name="phrase_practise_missed">Practice these again</string>
-    <string name="info_expressions_body">Practice with the set phrases and idioms in your cards, at the levels you pick. Under Change, you can also pick one family, such as animals or feelings. A round asks what a phrase means, how to say something in French, or which phrase fills the gap in an example. Expressions include idioms, whose meaning isn’t in their words (poser un lapin, to stand someone up). Phrases you miss come back at the end of the round, and the results list them so you can practice them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
-    <string name="info_constructions_body">Constructions are sentence patterns with a slot to fill, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Under Change, you can also pick one family, such as comparing or making things happen. Gaps you type train the forms they need. Phrases you miss come back at the end of the round, and the results list them so you can practice them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="phrase_practise_missed">Practice what you missed</string>
+    <string name="info_expressions_body">Practice the idioms and set phrases in your cards: what they mean, how to say them, and where they fit. An idiom’s meaning isn’t in its words (poser un lapin, to stand someone up). Change lets you pick one family, such as animals or feelings. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_constructions_body">Constructions are patterns you complete, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Typing the gaps practices the forms they need. Change lets you pick one family, such as comparing. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="desktop_minimize">Minimize</string>
     <string name="tour_settings_body_click">Change your level, pace, colors, sounds, and reminders, back up your progress, or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
-    <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The next one is chosen for your level and the words you already know, but every lesson is open. Click a word in an example to see what it means and add it to your new cards. “Practice it”, after the questions, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
+    <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The next one is chosen for your level and the words you know, but every lesson is open. Click a word in an example to see what it means and add it to your cards. After the questions, “Practice it” leads to exercises on the same point.</string>
+    <string name="start_newer_body">A newer version of OuiLearn has opened your progress in %1$s, and this version can’t read it anymore. Nothing has been deleted.</string>
     <string name="family_setup_help">Practice one family alone. Your choice lasts for this visit, and the trainer then goes back to all of them.</string>
     <string name="family_weather">Weather, nature, and colors</string>
 </resources>

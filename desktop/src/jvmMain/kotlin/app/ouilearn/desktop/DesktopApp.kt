@@ -49,14 +49,20 @@ import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.rememberTextSizeStep
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.platform.OpenedBackup
 import app.ouilearn.ui.platform.SystemClock
+import app.ouilearn.ui.platform.SystemScreenReader
+import app.ouilearn.ui.platform.deviceInDarkTheme
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.OuiLearnTheme
 import app.ouilearn.ui.theme.SystemAnimations
+import app.ouilearn.ui.theme.SystemDarkTheme
 import java.io.File
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Everything the desktop app keeps while it runs, around the shared [DesktopContainer]. */
 class DesktopApp(
@@ -69,6 +75,9 @@ class DesktopApp(
     private val systemMotion: () -> Boolean = { SystemMotion.read(last = SystemAnimations.on) },
 ) {
     val container = DesktopContainer(folder, version, storeCopy, settingsStore)
+
+    /** The backup chosen in place of a damaged database, until Settings or setup asks about it. */
+    val openedBackup = OpenedBackup()
 
     /** The desktop's own choices, which backups leave out: the window's place and the tray. */
     val prefs = FileKeyValueStore(File(folder, "desktop.json").path)
@@ -85,19 +94,33 @@ class DesktopApp(
                 delay(TIME_ZONE_CHECK_MS)
             }
         }
+        SystemQuestion.onPortalChange = ::askAgain
+        container.scope.launch(Dispatchers.IO) { deleteOldLibraries() }
         container.scope.launch(Dispatchers.IO) {
+            // Animations, the times on screen, and light or dark follow the system's switches, also when they
+            // change while the app runs. Each question starts a program, so it is asked when the learner comes
+            // back to the window, where the answer shows, and otherwise seldom. A Linux desktop with a portal
+            // tells at once. The portal comes last: one that hangs takes 20 seconds to give up on.
             while (true) {
                 SystemAnimations.on = systemMotion()
-                delay(MOTION_CHECK_MS)
-            }
-        }
-        container.scope.launch(Dispatchers.IO) {
-            // Times on screen follow the system's 12- or 24-hour switch, also when it changes while the app runs.
-            while (true) {
                 SystemClock.twentyFourHour = SystemClockFormat.read(last = SystemClock.twentyFourHour)
-                delay(CLOCK_FORMAT_CHECK_MS)
+                SystemScreenReader.on = voiceOverRuns(last = SystemScreenReader.on)
+                SystemDarkTheme.on = SystemColors.dark(last = SystemDarkTheme.on)
+                val _ = withTimeoutOrNull(SYSTEM_CHECK_MS) { front.receive() }
             }
         }
+    }
+
+    private val front = Channel<Unit>(Channel.CONFLATED)
+
+    private fun askAgain() {
+        val _ = front.trySend(Unit)
+    }
+
+    /** The learner has come back to the window, perhaps from the computer's settings, or by a reminder. */
+    fun cameToFront() {
+        askAgain()
+        notifier.clearReminder()
     }
 
     /** The tray icon, on unless turned off. Minimising the window then hides it there. */
@@ -120,8 +143,7 @@ class DesktopApp(
         const val KEY_CLOSE_TO_TRAY = "close_to_tray"
         const val KEY_TOLD_TRAY = "told_about_tray"
         const val TIME_ZONE_CHECK_MS = 60_000L
-        const val CLOCK_FORMAT_CHECK_MS = 600_000L
-        const val MOTION_CHECK_MS = 60_000L
+        const val SYSTEM_CHECK_MS = 600_000L
     }
 }
 
@@ -130,7 +152,7 @@ class DesktopApp(
  * they are; a new English spelling starts them afresh with new view models, as Android does.
  */
 @Composable
-fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0) {
+fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0, over: @Composable () -> Unit = {}) {
     var fresh by remember { mutableIntStateOf(0) }
     DisposableEffect(app.languages) {
         app.languages.onChange = { restart -> if (restart) fresh++ }
@@ -144,7 +166,7 @@ fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textS
         saved.SaveableStateProvider(fresh) {
             CompositionLocalProvider(LocalViewModelStoreOwner provides owner, LocalDesktopLanguage provides app.languages) {
                 InterfaceLanguage(app.languages.shown) {
-                    AppScreens(app.container, launch, onLaunchHandled, textSizeChanges)
+                    AppScreens(app.container, launch, onLaunchHandled, textSizeChanges, over)
                 }
             }
         }
@@ -154,9 +176,10 @@ fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textS
 /**
  * The screens in the app's theme, as the Android activity shows them. Each time [textSizeChanges]
  * goes up, a popup over them names the App text size and its new value, with buttons to change it.
+ * [over] stands over both, in the same theme.
  */
 @Composable
-fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0) {
+fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0, over: @Composable () -> Unit = {}) {
     val settings by services.settingsState.collectAsState()
     val s = settings ?: return
     AppLook(s) {
@@ -164,6 +187,7 @@ fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Un
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                 OuiLearnNavHost(onboarded = s.onboarded, hapticsOn = s.haptics, launch = launch, onLaunchHandled = onLaunchHandled)
                 TextSizePopup(textSizeChanges, s.uiTextScale, rememberTextSizeStep())
+                over()
             }
         }
     }
@@ -172,7 +196,7 @@ fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Un
 /** The app's theme for [settings], with right-click menus and scrollbars in its colours, light or dark, instead of Swing's grey. */
 @Composable
 fun AppLook(settings: Settings, content: @Composable () -> Unit) {
-    OuiLearnTheme(settings) {
+    OuiLearnTheme(settings, deviceInDarkTheme()) {
         val colors = MaterialTheme.colorScheme
         val menus = remember(colors) {
             DefaultContextMenuRepresentation(

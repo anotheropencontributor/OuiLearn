@@ -23,9 +23,11 @@ import app.ouilearn.core.conjugation.TranslationDirection
 import app.ouilearn.core.conjugation.VerbMeanings
 import app.ouilearn.core.conjugation.VerbSenses
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.OtherAuxiliary
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbTense
 import java.io.File
@@ -85,6 +87,10 @@ class ConjugationDrillTest {
         assertEquals(ConjugationResult.Correct, ConjugationDrill.check(stream, "il ruissèlera", strictAccents = true))
         val call = question("appeler", "to call", VerbTense.Present, 0)
         assertEquals(ConjugationResult.Wrong, ConjugationDrill.check(call, "j'appèle", strictAccents = true))
+        // « jeûne » keeps its circumflex, to stay apart from « jeune »; the forms nothing looks like lose it.
+        assertEquals(ConjugationResult.Correct, ConjugationDrill.check(question("jeûner", "to fast", VerbTense.Present, 3), "nous jeunons", strictAccents = true))
+        assertEquals(ConjugationResult.Wrong, ConjugationDrill.check(question("jeûner", "to fast", VerbTense.Present, 0), "je jeune"))
+        assertEquals(ConjugationResult.Correct, ConjugationDrill.check(question("arguer", "to argue", VerbTense.Present, 3), "nous argüons", strictAccents = true))
         val sit = question("asseoir", "to seat", VerbTense.FuturProche, 0)
         assertEquals(ConjugationResult.Correct, ConjugationDrill.check(sit, sit.french.replace("asseoir", "assoir"), strictAccents = true))
     }
@@ -112,6 +118,19 @@ class ConjugationDrillTest {
         assertEquals(ConjugationResult.Correct, check(il, "on aime"))
         val ils = question("finir", "to finish", VerbTense.Present, 5)
         assertEquals(ConjugationResult.Correct, check(ils, "elles finissent"))
+    }
+
+    @Test
+    fun aParticipleAgreesOnlyWhereSeIsTheObject() {
+        val coltiner = question("se coltiner", "to get stuck with", VerbTense.PasseCompose, 2)
+        assertEquals(ConjugationResult.Correct, check(coltiner, "elle s'est coltiné"))
+        assertEquals(ConjugationResult.Wrong, check(coltiner, "elle s'est coltinée"))
+        val demander = question("se demander", "to wonder", VerbTense.PasseCompose, 5)
+        assertEquals(ConjugationResult.Correct, check(demander, "elles se sont demandé"))
+        assertEquals(ConjugationResult.Wrong, check(demander, "elles se sont demandées"))
+        val mouvoir = question("se mouvoir", "to move", VerbTense.PasseCompose, 5)
+        assertEquals(ConjugationResult.Correct, ConjugationDrill.check(mouvoir, "elles se sont mues", strictAccents = true))
+        assertEquals(ConjugationResult.Correct, ConjugationDrill.check(mouvoir, "ils se sont mus", strictAccents = true))
     }
 
     @Test
@@ -198,6 +217,8 @@ class ConjugationDrillTest {
         val subj = question("parler", "to speak", VerbTense.Subjonctif, 4, inEnglish = true)
         assertEquals(ConjugationResult.Correct, check(subj, "that you speak"))
         assertEquals(ConjugationResult.Correct, check(subj, "you speak"))
+        // As the drill itself shows it.
+        assertEquals(ConjugationResult.Correct, check(subj, "(that) you speak"))
         val imp = question("parler", "to speak", VerbTense.Imperatif, 1, inEnglish = true)
         assertEquals(ConjugationResult.Correct, check(imp, "let's speak!"))
         assertEquals(ConjugationResult.Correct, check(imp, "let us speak"))
@@ -247,6 +268,8 @@ class ConjugationDrillTest {
         assertTrue(VerbTense.Present in ConjugationDrill.defaultTenses(Level.A1))
         assertFalse(VerbTense.Present in ConjugationDrill.defaultTenses(Level.B2))
         assertTrue(VerbTense.PasseSimple in ConjugationDrill.defaultTenses(Level.C1))
+        assertEquals(setOf(VerbTense.Present), ConjugationDrill.defaultTenses(Level.A1, beginning = true))
+        assertEquals(ConjugationDrill.defaultTenses(Level.A2), ConjugationDrill.defaultTenses(Level.A2, beginning = true))
     }
 
     @Test
@@ -400,6 +423,26 @@ class ConjugationDrillTest {
         assertEquals(listOf("to cram (a bag)", "to blow the whistle for", "to stuff oneself with"), wordings.filter { it.narrowed }.map { it.english })
     }
 
+    @Test
+    fun aMeaningGivenForTheNegativeIsNotAsked() {
+        // « il en démord » is the opposite of "he sticks to his guns".
+        assertEquals(null, ConjugationVerb.glossFor(listOf("(ne pas en démordre) to stick to one's guns"), "démordre"))
+        assertEquals("to load (dice)", ConjugationVerb.glossFor(listOf("(ne pas piper mot) to not say a word", "to load (dice)"), "piper"))
+        // The bracket after the English only shows a use.
+        assertEquals("to compromise (ne pas transiger sur)", ConjugationVerb.glossFor(listOf("to compromise (ne pas transiger sur)"), "transiger"))
+    }
+
+    @Test
+    fun importerAsToMatterIsAskedOfThingsAlone() {
+        fun persons(gloss: String): Set<Int> {
+            val drill = ConjugationDrill(listOf(ConjugationVerb("i", "importer", gloss)), setOf(VerbTense.Present, VerbTense.Imperatif), ConjugationMode.Conjugate)
+            val random = Random(3)
+            return (1..80).mapNotNull { drill.next(random) }.filter { it.tense == VerbTense.Present }.map { it.person }.toSet()
+        }
+        assertEquals(setOf(2, 5), persons("to matter"))
+        assertEquals((0..5).toSet(), persons("to import"))
+    }
+
     /** The drill's only question about [infinitive] in [tense], with the meanings of [cards]. */
     private fun asked(infinitive: String, tense: VerbTense, person: Int, toEnglish: Boolean, cards: Map<String, List<String>>): ConjugationQuestion {
         val meanings = VerbMeanings(cards.flatMap { (verb, senses) -> VerbSenses.wordings(senses, verb, Region.France) })
@@ -540,6 +583,10 @@ class ConjugationDrillTest {
             assertEquals(ConjugationResult.Correct, check(disparaitre, typed), typed)
         }
         assertEquals(ConjugationResult.Wrong, check(question("grandir", "to grow", VerbTense.PasseCompose, 0), "je suis grandi"))
+        for ((verb, typed) in listOf(
+            "demeurer" to "elle est demeurée", "demeurer" to "elle a demeuré", "déchoir" to "il a déchu", "déchoir" to "il est déchu",
+            "surgir" to "il a surgi", "surgir" to "elle est surgie", "résulter" to "il a résulté", "résulter" to "il est résulté",
+        )) assertEquals(ConjugationResult.Correct, check(question(verb, "to do", VerbTense.PasseCompose, 2), typed), typed)
         // « nous sommes convenus de partir » is "we agreed"; "it suited" is only « il a convenu ».
         assertEquals(ConjugationResult.Wrong, check(question("convenir", "to suit", VerbTense.PasseCompose, 2), "il est convenu"))
         assertEquals(ConjugationResult.Correct, check(question("vouloir", "to want", VerbTense.Imperatif, 2), "voulez"))
@@ -571,6 +618,13 @@ class ConjugationDrillTest {
         assertEquals(ConjugationResult.Correct, check(question("payer", "to pay", VerbTense.FuturSimple, 0), "je payerai"))
         assertEquals(ConjugationResult.Correct, check(question("essayer", "to try", VerbTense.Present, 2), "elle essaye"))
         assertEquals(ConjugationResult.Wrong, check(question("payer", "to pay", VerbTense.Present, 3), "nous paions"))
+        // The second spelling can start with an accented vowel.
+        assertEquals(ConjugationResult.Correct, check(question("égayer", "to cheer up", VerbTense.Present, 0), "j'égaye"))
+        assertEquals(ConjugationResult.Correct, check(question("étayer", "to prop up", VerbTense.Subjonctif, 0), "que j'étaye"))
+        for (typed in listOf("elle a dissous", "elle a dissout")) {
+            assertEquals(ConjugationResult.Correct, check(question("dissoudre", "to dissolve", VerbTense.PasseCompose, 2), typed), typed)
+        }
+        assertEquals(ConjugationResult.Correct, check(question("choir", "to fall", VerbTense.FuturSimple, 2), "elle cherra"))
         // « asseoir » has two conjugations.
         assertEquals(ConjugationResult.Correct, check(question("asseoir", "to seat", VerbTense.Present, 0), "j'assois"))
         assertEquals(ConjugationResult.Correct, check(question("asseoir", "to seat", VerbTense.Present, 0), "j'assieds"))
@@ -627,8 +681,10 @@ class ConjugationDrillTest {
         assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Etre), slip("se lever", VerbTense.PasseCompose, 0, "je m'ai levé"))
         assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Avoir), slip("manger", VerbTense.PasseCompose, 0, "je suis mangé"))
         // Avoir is right for these with a direct object, and the feedback says so.
-        assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Etre, withObject = true), slip("monter", VerbTense.PasseCompose, 0, "j'ai monté"))
-        assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Etre, withObject = true), slip("sortir", VerbTense.PlusQueParfait, 5, "ils avaient sorti"))
+        assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Etre, OtherAuxiliary.WithObject), slip("monter", VerbTense.PasseCompose, 0, "j'ai monté"))
+        assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Etre, OtherAuxiliary.WithObject), slip("sortir", VerbTense.PlusQueParfait, 5, "ils avaient sorti"))
+        // The drill asks « repasser » as "to iron"; être is for passing by again.
+        assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Avoir, OtherAuxiliary.Movement), slip("repasser", VerbTense.PasseCompose, 0, "je suis repassé"))
         assertEquals(ConjugationSlip.OtherSubject(listOf("nous")), slip("manger", VerbTense.Present, 4, "mangeons"))
         assertEquals(ConjugationSlip.OtherSubject(listOf("je", "il / elle / on / iel")), slip("manger", VerbTense.Present, 1, "mange"))
         assertEquals(ConjugationSlip.OtherSubject(listOf("vous")), slip("manger", VerbTense.Subjonctif, 3, "que vous mangiez"))
@@ -730,6 +786,25 @@ class ConjugationDrillTest {
         assertEquals(null, ConjugationSession.restore(ConjugationDrill(few.take(1), setOf(VerbTense.PasseCompose), ConjugationMode.Conjugate), listOf("0,0,1,5", "true|gone|Present|0|false", "", "", "", "")))
     }
 
+    /** What a round missed can be a round of its own: just those questions, in their order, and what is missed again comes back. */
+    @Test
+    fun aRoundOfWhatWasMissedAsksJustThat() {
+        val drill = ConjugationDrill(few, setOf(VerbTense.Present), ConjugationMode.Conjugate)
+        val given = listOf("parler|Present|0|false", "venir|Present|2|false", "finir|Present|1|false").map { assertNotNull(drill.question(it)) }
+        var session = ConjugationSession(drill, given = given)
+        assertEquals(3, session.length)
+        session.record(session.next()!!, correct = false)
+        assertEquals(given[1], session.next()?.question)
+        session = assertNotNull(ConjugationSession.restore(drill, session.saved()))
+        session.record(session.current!!, correct = true)
+        val rest = generateSequence { session.next()?.also { session.record(it, correct = true) } }.toList()
+        assertEquals(listOf(given[2] to true, given[0] to false), rest.map { it.question to it.firstTry })
+        assertEquals(2, session.right)
+        assertTrue(session.complete)
+        // Without one of its verbs, it isn't that round any more.
+        assertEquals(null, ConjugationSession.restore(ConjugationDrill(few.take(1), setOf(VerbTense.Present), ConjugationMode.Conjugate), session.saved()))
+    }
+
     /** One tense and three verbs make eighteen questions, so a round of ten has no need to ask one twice. */
     @Test
     fun aRoundAsksNoQuestionTwice() {
@@ -783,5 +858,52 @@ class ConjugationDrillTest {
             val keys = generateSequence { session.next()?.also { session.record(it, correct = true) } }.map { it.question.key }.toList()
             assertEquals(forms, keys.toSet().size, "$verb: $keys")
         }
+    }
+
+    /** Every verb of the decks, every tense and person: one of the three forms is right, and the others are forms the verb has. */
+    @Test
+    fun theFormsToChooseFromHoldOneRightAnswer() {
+        val verbs = listOf("core", "frequency").flatMap { DeckParser.parse(File("../app/src/main/assets/deck/$it.json").readText()).entries }
+            .filter { it.type == EntryType.Word && it.pos.orEmpty().startsWith("verbe") }
+            .mapNotNull { ConjugationVerb.of(it.id, it.en, it.term, it.level) }
+        assertTrue(verbs.size > 1_000)
+        val random = Random(4)
+        var without = 0
+        for (verb in verbs.distinctBy { it.infinitive }) {
+            val table = FrenchConjugator.conjugate(verb.infinitive) ?: continue
+            val real = table.tenses.values.flatten().mapTo(HashSet()) { it.form }
+            for (drill in listOf(setOf(VerbTense.Present), VerbTense.entries.toSet()).map { ConjugationDrill(listOf(verb), it, ConjugationMode.Conjugate) }) {
+                repeat(12) {
+                    val q = drill.next(random) ?: return@repeat
+                    val options = drill.options(q, random) ?: return@repeat without++.let { }
+                    assertEquals(3, options.distinct().size, "${q.key} $options")
+                    assertEquals(1, options.count { ConjugationDrill.check(q, it) != ConjugationResult.Wrong }, "${q.key} $options")
+                    assertTrue(real.containsAll(options), "${q.key} $options")
+                }
+            }
+        }
+        assertTrue(without < 20, "$without questions had no forms to choose from")
+    }
+
+    @Test
+    fun theWrongFormsAreOnesALearnerMixesUp() {
+        fun wrong(infinitive: String, practised: Set<VerbTense>, tense: VerbTense, person: Int): Set<String> {
+            val verb = ConjugationVerb("v", infinitive, "to do")
+            val drill = ConjugationDrill(listOf(verb), practised, ConjugationMode.Conjugate)
+            val q = drill.question("v|${tense.name}|$person|false")!!
+            val right = FrenchConjugator.conjugate(infinitive)!!.tenses.getValue(tense)[person].form
+            return (0 until 40).flatMap { drill.options(q, Random(it))!! }.toSet() - right
+        }
+        val present = setOf(VerbTense.Present)
+        // Nothing but the present while that is all they practise.
+        assertEquals(setOf("manges", "mangez", "mangent"), wrong("manger", present, VerbTense.Present, 0))
+        assertEquals(setOf("mangeais"), wrong("manger", present + VerbTense.Imparfait, VerbTense.Present, 0) - setOf("manges", "mangez", "mangent"))
+        assertTrue(wrong("parler", present, VerbTense.FuturSimple, 0).containsAll(setOf("parlerais", "vais parler", "parleras")))
+        // The conditionnel waits until they practise it, when there is a tense they have met.
+        assertEquals(setOf("vais parler", "parleras", "parlera", "parlerez"), wrong("parler", present + VerbTense.FuturProche, VerbTense.FuturSimple, 0))
+        // « il parle » is right in both, so the present isn't offered as wrong.
+        assertFalse("parle" in wrong("parler", present, VerbTense.Subjonctif, 2))
+        assertEquals(setOf("fallait", "faille"), wrong("falloir", present, VerbTense.Present, 0))
+        assertEquals(setOf("mangeons", "mangez", "manges"), wrong("manger", present, VerbTense.Imperatif, 0))
     }
 }

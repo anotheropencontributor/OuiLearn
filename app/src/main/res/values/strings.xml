@@ -41,13 +41,20 @@
         <item quantity="other">%1$d-day streak</item>
     </plurals>
     <string name="today_goal_met">Daily goal reached</string>
-    <string name="widget_breakdown">To review: %1$d · New cards: %2$d</string>
+    <string name="today_nothing_title">Nothing to review today</string>
+    <plurals name="today_tomorrow">
+        <item quantity="one">%1$d card tomorrow</item>
+        <item quantity="other">%1$d cards tomorrow</item>
+    </plurals>
+    <string name="widget_breakdown">To review: %1$d · New cards: %2$d</string>
     <string name="widget_description">Cards left today, your daily goal, and your streak</string>
     <string name="widget_done">All done for today</string>
-    <string name="widget_goal">Today: %1$d of %2$d</string>
+    <string name="widget_goal">Today: %1$d of %2$d</string>
     <string name="widget_name">Today’s cards</string>
-    <string name="widget_preview_goal">Today: 12 of 30 · 5-day streak</string>
+    <string name="widget_open">Open</string>
+    <string name="widget_preview_goal">Today: 12 of 30</string>
     <string name="widget_setup">Open OuiLearn to set it up</string>
     <string name="widget_to_study">left to study today</string>
     <string name="widget_to_study_short">left to study</string>
+    <string name="widget_waiting">Open OuiLearn to see today’s cards</string>
 </resources>

@@ -12,8 +12,6 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -46,8 +44,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -56,7 +56,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -76,6 +75,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.unit.offset
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.data.RailSide
 import app.ouilearn.ui.notes.LocalNoteBeside
@@ -83,10 +84,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.overview_show
 import app.ouilearn.ui.res.round_answered
 import app.ouilearn.ui.res.round_right
-import app.ouilearn.ui.theme.LocalAnimationSpeed
-import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.theme.screenSpring
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 
@@ -109,9 +107,6 @@ private val OVERVIEW_GAP = 4.dp
 /** Where most pages start their text under the top bar, so the panel's top edge lines up with it. */
 private val OVERVIEW_TOP = 8.dp
 
-/** Closer than this to open or shut, the panel is there: under half a pixel of its way. */
-private const val OPEN_THRESHOLD = 0.001f
-
 /**
  * The frame of a page that is read, such as a text or a lesson. On a wide layout with room for both,
  * the page grows to [textWidth] and an overview beside it, and [page] is told so; elsewhere it keeps
@@ -123,7 +118,7 @@ private const val OPEN_THRESHOLD = 0.001f
  * the panel with what room is left, so neither is squeezed for the other.
  *
  * A page of short things, such as phrases or cards, is [paired]: a large window gives it room for two
- * of them side by side, and the page asks [pairedColumns] how many to put there.
+ * of them side by side, and [LocalPairedColumns] tells the page how many to put there.
  *
  * The [OverviewButton] in the page's top bar sets the panel aside: the frame closes to the text,
  * which comes to the middle, and the page asks [overviewShown] for what to keep at its end. That
@@ -133,27 +128,40 @@ private const val OPEN_THRESHOLD = 0.001f
 fun OverviewFrame(textWidth: Dp = ReadableWidth, overview: Boolean = true, paired: Boolean = false, page: @Composable (beside: Boolean) -> Unit) {
     var shown by rememberSaveable { mutableStateOf(true) }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        // A note beside the page has the overview's room.
-        val beside = overview && !LocalNoteBeside.current && LocalWideLayout.current && maxWidth >= OverviewPageWidth
+        // A note beside the page has the overview's room. The panel slides out as the note comes in, and back
+        // as it goes, so all of it is worked out from the width the page has without one.
+        val note = LocalNoteBeside.current
+        val width = note?.whole ?: maxWidth
+        val fits = overview && LocalWideLayout.current && width >= OverviewPageWidth
+        val leaves = fits && note?.open == true
+        val beside = fits && !leaves
         val scale = readingScale()
-        val left = maxWidth - OVERVIEW_WIDTH - OVERVIEW_EDGE - OVERVIEW_GAP
+        val left = width - OVERVIEW_WIDTH - OVERVIEW_EDGE - OVERVIEW_GAP
         val text = if (paired && left >= PAIRED_FROM * scale) minOf(left, PAIRED_WIDTH * scale) else textWidth * scale
-        val panel = (maxWidth - text - OVERVIEW_EDGE - OVERVIEW_GAP).coerceIn(OVERVIEW_WIDTH, OVERVIEW_WIDTH * scale)
-        val open = animateFloatAsState(
-            if (beside && shown) 1f else 0f,
-            if (LocalAnimations.current) screenSpring(LocalAnimationSpeed.current, OPEN_THRESHOLD) else snap(),
-            label = "overview open",
-        )
-        val switch = if (beside) remember(shown, panel) { OverviewSwitch(shown, panel, open) { shown = !shown } } else null
-        CompositionLocalProvider(LocalOverviewSwitch provides switch) {
-            PageColumn(if (switch != null) text + switch.room else ReadableWidth, bar = if (switch != null) text + switch.full else ReadableWidth) { page(beside) }
+        val panel = (width - text - OVERVIEW_EDGE - OVERVIEW_GAP).coerceIn(OVERVIEW_WIDTH, OVERVIEW_WIDTH * scale)
+        val open = openness(beside && shown, "overview open")
+        val gone by remember(open) { derivedStateOf { open.value == 0f } }
+        // From the note's coming to its panel's being back, the page moves between its width beside each.
+        var yields by remember { mutableStateOf(false) }
+        val back = beside && (!shown || open.value == 1f)
+        SideEffect { if (leaves) yields = true else if (back) yields = false }
+        val switch = if (beside || leaves && !gone) remember(shown, leaves, panel, open) { OverviewSwitch(shown && !leaves, panel, open, leaves = leaves) { shown = !shown } } else null
+        // The text keeps its width while the panel or a note slides, so the columns do too.
+        val columns = if (beside && paired && text >= PAIRED_FROM * scale) 2 else 1
+        CompositionLocalProvider(LocalOverviewSwitch provides switch, LocalPairedColumns provides columns) {
+            val moving = leaves || yields && !back
+            val column = when {
+                switch == null -> ReadableWidth
+                moving -> lerp(ReadableWidth, text + switch.full, open.value)
+                else -> text + switch.room
+            }
+            PageColumn(column, bar = if (switch == null || moving) column else text + switch.full) { page(beside) }
         }
     }
 }
 
-/** How many short things stand side by side in a [paired][OverviewFrame] page that is this [width]. */
-@Composable
-fun pairedColumns(width: Dp): Int = if (LocalWideLayout.current && width >= PAIRED_FROM * readingScale()) 2 else 1
+/** How many short things stand side by side in a [paired][OverviewFrame] page. */
+val LocalPairedColumns = compositionLocalOf { 1 }
 
 /** Between two of them, wide enough for the speaker of the first not to seem the second's. */
 val PairedGap = 28.dp
@@ -183,12 +191,8 @@ fun CentredOverviewFrame(columnWidth: Dp, overview: Boolean = true, page: @Compo
         val column = if (beside) minOf(wanted, spared) else wanted
         val margin = (maxWidth - column) / 2
         val panel = (margin - OVERVIEW_EDGE - OVERVIEW_GAP).coerceAtMost(OVERVIEW_WIDTH * scale)
-        val open = animateFloatAsState(
-            if (beside) 1f else 0f,
-            if (LocalAnimations.current) screenSpring(LocalAnimationSpeed.current, OPEN_THRESHOLD) else snap(),
-            label = "overview open",
-        )
-        val switch = if (beside) remember(panel) { OverviewSwitch(shown = true, panel, open, corner = true) {} } else null
+        val open = openness(beside, "overview open")
+        val switch = if (beside) remember(panel, open) { OverviewSwitch(shown = true, panel, open, corner = true) {} } else null
         val centred = if (LocalWideLayout.current && margin > 0.dp) column else Dp.Unspecified
         CompositionLocalProvider(LocalOverviewSwitch provides switch, LocalCentredColumn provides centred) {
             page(beside, centred)
@@ -280,6 +284,8 @@ class OverviewSwitch(
     private val open: State<Float>,
     /** The panel stands in the page's far bottom corner, beside a column in the middle of it, instead of at the top on the tabs' side. */
     val corner: Boolean = false,
+    /** The panel is on its way out for a note beside the page, which has already taken its place. */
+    val leaves: Boolean = false,
     val toggle: () -> Unit,
 ) {
     /** The whole room the panel takes beside the text when it is open, its margins included. */
@@ -315,7 +321,7 @@ fun overviewShown(beside: Boolean): Boolean = beside && LocalOverviewSwitch.curr
 fun OverviewButton(leading: Boolean = false) {
     val switch = LocalOverviewSwitch.current ?: return
     // A panel in the page's corner is small and has no button in the bar.
-    if (switch.corner) return
+    if (switch.corner || switch.leaves) return
     val overPanel = overviewAtStart() && LocalNativeBar.current == null
     if (leading != overPanel) return
     val label = stringResource(Res.string.overview_show)
@@ -345,9 +351,16 @@ private fun overviewAtStart(): Boolean {
 }
 
 /** Leaves the room [Overview] takes beside the text while [beside] is set and the panel is showing. */
-fun Modifier.overviewRoom(beside: Boolean): Modifier = if (!beside) this else composed {
-    val room = LocalOverviewSwitch.current?.room ?: 0.dp
-    if (overviewAtStart()) padding(start = room) else padding(end = room)
+@Composable
+fun Modifier.overviewRoom(beside: Boolean): Modifier {
+    val switch = LocalOverviewSwitch.current ?: return this
+    if (!beside && !switch.leaves) return this
+    val atStart = overviewAtStart()
+    return layout { measurable, constraints ->
+        val room = switch.room.roundToPx()
+        val text = measurable.measure(constraints.offset(horizontal = -room))
+        layout(text.width + room, text.height) { text.placeRelative(if (atStart) room else 0, 0) }
+    }
 }
 
 /**
@@ -387,7 +400,7 @@ fun Overview(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val switch = LocalOverviewSwitch.current
-    if (!beside || switch == null) return
+    if (switch == null || !beside && !switch.leaves) return
     // Set aside, it stays until it has slid out of the page.
     if (switch.away) return
     if (switch.corner) HoldsPageCorner()

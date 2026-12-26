@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,9 +55,9 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.frenchUi
@@ -70,7 +70,7 @@ import app.ouilearn.ui.res.grammar_practise
 import app.ouilearn.ui.res.grammar_practise_few
 import app.ouilearn.ui.res.grammar_practise_note
 import app.ouilearn.ui.res.lessons_done
-import app.ouilearn.ui.res.links_practise
+import app.ouilearn.ui.res.links_more_practice
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.mistakes_words
 import app.ouilearn.ui.res.sayit_tab_lessons
@@ -114,7 +114,7 @@ class GrammarPointViewModel(content: ContentRepository, lessonProgress: LessonPr
             lessons = lessons,
             before = before.mapNotNull(library::get),
             mistakes = content.mistakes().mistakes.filter { it.id in point.mistakes },
-            practice = practice(point, lessons),
+            practice = practiceOn(point, lessons),
             quotes = point.texts.mapNotNull { quote -> texts[quote.id]?.let { quote to it } },
             words = point.lessons.flatMap { library[it]?.teaches.orEmpty() }.distinct(),
             also = (point.also - before).mapNotNull(library::get),
@@ -122,18 +122,18 @@ class GrammarPointViewModel(content: ContentRepository, lessonProgress: LessonPr
             questions = content.questionsOn(point).size,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+}
 
-    /** The point's own tenses, and what else its lessons practise. A lesson's topics are about its words, not its grammar. */
-    private fun practice(point: GrammarPoint, lessons: List<Lesson>): Practice {
-        val all = lessons.map { it.practice }
-        return Practice(
-            tenses = point.tenses,
-            gender = all.any { it.gender },
-            expressions = all.flatMap { it.expressions }.distinct(),
-            constructions = all.flatMap { it.constructions }.distinct(),
-            linking = all.flatMap { it.linking }.distinct(),
-        )
-    }
+/** The [point]'s own tenses, and what else its [lessons] practise. A lesson's topics are about its words, not its grammar. */
+internal fun practiceOn(point: GrammarPoint, lessons: List<Lesson>): Practice {
+    val all = lessons.map { it.practice }
+    return Practice(
+        tenses = point.tenses,
+        gender = all.any { it.gender },
+        expressions = all.flatMap { it.expressions }.distinct(),
+        constructions = all.flatMap { it.constructions }.distinct(),
+        linking = all.flatMap { it.linking }.distinct(),
+    )
 }
 
 /**
@@ -175,7 +175,7 @@ fun GrammarPointScreen(
                     }
                 }
                 PractisePoint(shown.questions, onPractise)
-                RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(shown.practice, emptyList(), french), onOpenLink)
+                RelatedLinks(stringResource(Res.string.links_more_practice), practiceLinks(shown.practice), onOpenLink)
                 RelatedLinks(stringResource(Res.string.mistakes_words), shown.words.map { AppLink(LinkKind.GrammarWord, it, it) }, onOpenLink)
                 if (shown.quotes.isNotEmpty()) {
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
@@ -195,7 +195,7 @@ private fun PractisePoint(questions: Int, onPractise: () -> Unit) {
     val enough = questions >= PointPractice.FEWEST
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         if (enough) {
-            FilledTonalButton(onClick = onPractise, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Button(onClick = onPractise, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(Res.string.grammar_practise), textAlign = TextAlign.Center)
             }
         }
@@ -252,7 +252,7 @@ private fun LessonRows(title: String, lessons: List<Lesson>, done: Set<String>, 
 private fun Quote(quote: GrammarQuote, text: ReadingText, onOpen: () -> Unit) {
     Panel(onOpen, Modifier.fillMaxWidth()) {
         Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(fr(quote.shown(text.paragraphs[quote.paragraph].fr)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+            Text(saidInFrench(fr(quote.shown(text.paragraphs[quote.paragraph].fr))), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
             Text(
                 listOf(text.level.name, fr(text.title), fr(text.author)).filter { it.isNotBlank() }.joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,

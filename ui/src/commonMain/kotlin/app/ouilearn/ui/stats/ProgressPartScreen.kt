@@ -181,7 +181,7 @@ internal fun ForecastCard(o: Overview) {
         title = stringResource(Res.string.stats_forecast),
         values = o.forecast,
         labels = forecastDates.map(shortDate),
-        color = MaterialTheme.colorScheme.tertiary,
+        color = comingFill(),
         startLabel = stringResource(Res.string.nav_today),
         midLabel = forecastDates.getOrNull(forecastDates.size / 2)?.let(shortDate).orEmpty(),
         endLabel = forecastDates.lastOrNull()?.let(shortDate) ?: stringResource(Res.string.stats_in_14_days),
@@ -217,11 +217,11 @@ private fun RewardsPanel(vm: StatsViewModel, reviews: Int, modifier: Modifier = 
     Panel(onClick = { showRewards = true }, modifier = modifier.fillMaxWidth()) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(Res.string.stats_rewards_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                Text(stringResource(Res.string.stats_rewards_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(
                     pluralStringResource(Res.plurals.lessons_points, points, grouped(points)) + " · " +
                         pluralStringResource(Res.plurals.lessons_stars_total, stars, grouped(stars)),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.bodyLarge,
                 )
                 Text(stringResource(Res.string.stats_rewards_breakdown), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

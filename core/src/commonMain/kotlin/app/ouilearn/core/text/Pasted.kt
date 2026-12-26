@@ -64,9 +64,10 @@ internal fun unquoted(line: String): String = line.replace(QUOTE, "").trim()
 
 /**
  * [text] without what can't be seen and changes how the rest is shown or found: control characters,
- * marks of direction, and zero-width spaces. The joiner that holds an emoji together stays. What only
+ * marks of direction, and zero-width spaces, but for one that stands between two words. The joiner that holds an emoji together stays. What only
  * looks like French letters in a PDF is written with them, since no word with « e » and an accent apart,
- * or with « ﬁ » as one sign, is found in the decks.
+ * or with « ﬁ » as one sign, is found in the decks. An accent or a prime typed for an apostrophe
+ * becomes one.
  */
 fun plainLine(text: String): String {
     val whole = if (text.any { it.category == CharCategory.NON_SPACING_MARK }) composeAccents(text) else text
@@ -74,6 +75,10 @@ fun plainLine(text: String): String {
     for ((i, c) in whole.withIndex()) {
         when {
             c == '\t' -> out.append(' ')
+            // « l´école », « l`école », « lʼécole »: the keyboard's other apostrophes.
+            c in APOSTROPHE_LIKE && betweenLetters(whole, i) -> out.append('’')
+            // Some pages put a zero-width space between two words in place of a space.
+            c == '\u200B' && betweenLetters(whole, i) -> out.append(' ')
             c == '\u2010' || c == '\u2011' -> out.append('-')
             c in LIGATURES -> out.append(LIGATURES.getValue(c))
             c.isISOControl() || c in UNSEEN -> {}
@@ -83,12 +88,17 @@ fun plainLine(text: String): String {
             else -> out.append(c)
         }
     }
-    return out.toString().trim()
+    // A run of spaces is seen as one, and thousands would make each look at the text slow.
+    return out.filterIndexed { i, c -> !(c.isWhitespace() && i > 0 && out[i - 1].isWhitespace()) }.toString().trim()
 }
+
+private fun betweenLetters(text: String, at: Int): Boolean =
+    text.getOrNull(at - 1)?.isLetter() == true && text.getOrNull(at + 1)?.isLetter() == true
 
 private const val END = ":end"
 private const val MOST_MARKS = 40
 private const val MARKS = "> \t\n\u000B\u000C\r"
 private val LINE_END = Regex("""(?:\r\n|\n)\u000C?|[\r\u000B\u000C\u0085\u2028\u2029]""")
 private val QUOTE = Regex("^>[>\\s]*")
+private val APOSTROPHE_LIKE = setOf('´', '`', '‘', '‛', '′', 'ʹ', 'ʼ', 'ˈ', '＇')
 private val UNSEEN = setOf('\u200B', '\u200E', '\u200F', '\u2060', '\uFEFF', '\u00AD', '\u061C') + ('\u202A'..'\u202E') + ('\u2066'..'\u2069')

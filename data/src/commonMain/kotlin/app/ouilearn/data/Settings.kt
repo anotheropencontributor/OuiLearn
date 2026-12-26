@@ -74,7 +74,13 @@ data class Settings(
     val reviewMastered: Boolean = true,
     /** Let a few unsorted easier words take some of each day's new-card slots. */
     val mixEasierWords: Boolean = true,
-    val easierPerDay: Int = 5,
+    val easierPerDay: Int = EASIER_AT_FIRST,
+    /**
+     * Whether easier words also take no more than about a third of the day's new cards, however few those are
+     * ([mostEasier]). On for new learners, and false once a learner has set [easierPerDay] themselves. Null for
+     * anyone who studied before it existed: their days stay as they were until they change [newPerDay].
+     */
+    val easierFollowsPace: Boolean? = true,
     /** Count the time between reviews in study days, as Anki does, rather than by the clock. */
     val studyDayIntervals: Boolean = true,
     /** No new cards on a day when more reviews are due than the daily review limit leaves room for. */
@@ -94,6 +100,10 @@ data class Settings(
     val newWordsBack: Long? = null,
     /** When the learner last let new words wait during a break, by a "not yet" or by choosing the wait. */
     val newWordsLater: Long? = null,
+    /** The break after which the learner has said whether to spread the reviews that waited ([Spread]), as [afterBreak] has it. */
+    val spreadAfter: Long? = null,
+    /** The reviews of a day while they are spread after the break of [spreadAfter], or null when the learner said no. */
+    val spreadPerDay: Int? = null,
     /** Practising a topic grades its cards as usual. Turned off, topic practice is a free run that changes no progress. */
     val topicPracticeCounts: Boolean = true,
     /**
@@ -157,7 +167,7 @@ data class Settings(
     val markHardWords: Boolean = true,
     /** Focused topics whose words come before any other new card until they have all been started. Always among [topics]. */
     val firstTopics: Set<String> = emptySet(),
-    /** Offers of the next level, or to mark an easier level as known, already answered, so each is made once. */
+    /** The offers already answered, such as the next level, the plan for the first weeks, or fewer new cards, so each is made once. */
     val declinedOffers: Set<String> = emptySet(),
     val autoplay: Autoplay = Autoplay.WhenShown,
     val voiceAccent: VoiceAccent = VoiceAccent.FollowRegion,
@@ -193,6 +203,8 @@ data class Settings(
     val autoBackup: Boolean = false,
     val autoBackupFolder: String = "",
     val lastAutoBackup: Long = 0L,
+    /** What sets this device's automatic backups apart from another's in the same folder: a part of their names. Made with the first one. */
+    val autoBackupTag: String = "",
     /** How long the words looked up stay in their list on this device (see [LookUps]). */
     val lookUpsKept: LookUpsKept = LookUpsKept.Week,
     /** Backups without a password are gzipped, which versions before 1.1.0 can't restore. */
@@ -220,6 +232,29 @@ data class Settings(
     val genderAdvancedExceptionsOn: Boolean
         get() = genderAdvancedExceptions ?: (startLevel >= Level.C1)
 
+    /** How many of the [places] for new cards on the study day numbered [day] easier words can take. */
+    fun mostEasier(places: Int, day: Long): Int = minOf(
+        easierPerDay,
+        // A third over any three days, so that it holds for two cards a day too. Otherwise a third is left at
+        // least, or someone with three new cards a day would never see a word of their own level. A single card
+        // is always of their level.
+        if (easierFollowsPace == true && places > 1) (places + day.mod(3)) / 3 else places - (places + 2) / 3,
+    )
+
+    /** [easierPerDay] as Settings shows it: with [easierFollowsPace], no more than a day has room for. */
+    val easierShown: Int
+        get() = if (easierFollowsPace == true) minOf(easierPerDay, maxOf(1, (newPerDay + 1) / 3)) else easierPerDay
+
+    /**
+     * Another number of new cards a day. Easier words follow it from then on, unless the learner has set how
+     * many. Someone from before [easierFollowsPace] did when they have another number than the app started with.
+     */
+    fun withNewPerDay(count: Int): Settings =
+        if (count == newPerDay) this else copy(newPerDay = count, easierFollowsPace = easierFollowsPace ?: (easierPerDay == EASIER_AT_FIRST))
+
+    /** The learner's own number of easier words a day, which another pace leaves as it is. */
+    fun withEasierPerDay(count: Int): Settings = if (count == easierShown) this else copy(easierPerDay = count, easierFollowsPace = false)
+
     val regionsToStudy: List<Region>
         get() = if (studyOtherRegion) Region.entries else listOf(Region.All, region)
 
@@ -230,12 +265,56 @@ data class Settings(
     fun excludes(entryRegion: String, priority: Int = 0): Boolean =
         priority <= 0 && regionsToStudy.none { it.name == entryRegion }
 
+    /**
+     * These settings with every one that only changes how the app looks, sounds, and is held at its
+     * default. Nothing about cards or progress goes by those, so whatever counts them follows this
+     * ([SettingsRepository.counted]) and isn't worked out again for another colour. A setting left out
+     * here costs time; one that a count goes by must never be here.
+     */
+    fun counted(): Settings = copy(
+        reportButtons = DEFAULTS.reportButtons,
+        wideLayout = DEFAULTS.wideLayout,
+        railSide = DEFAULTS.railSide,
+        hideTabsOnScroll = DEFAULTS.hideTabsOnScroll,
+        smallTabs = DEFAULTS.smallTabs,
+        keyHints = DEFAULTS.keyHints,
+        tabsFollowTextSize = DEFAULTS.tabsFollowTextSize,
+        studyOverviewFolded = DEFAULTS.studyOverviewFolded,
+        autoplay = DEFAULTS.autoplay,
+        voiceAccent = DEFAULTS.voiceAccent,
+        speechRate = DEFAULTS.speechRate,
+        cardTextScale = DEFAULTS.cardTextScale,
+        theme = DEFAULTS.theme,
+        dynamicColor = DEFAULTS.dynamicColor,
+        palette = DEFAULTS.palette,
+        pureBlack = DEFAULTS.pureBlack,
+        highContrast = DEFAULTS.highContrast,
+        uiTextScale = DEFAULTS.uiTextScale,
+        cardFont = DEFAULTS.cardFont,
+        animations = DEFAULTS.animations,
+        animationSpeed = DEFAULTS.animationSpeed,
+        celebrations = DEFAULTS.celebrations,
+        haptics = DEFAULTS.haptics,
+        soundEffects = DEFAULTS.soundEffects,
+        soundVolume = DEFAULTS.soundVolume,
+        swipeGestures = DEFAULTS.swipeGestures,
+        keepScreenOn = DEFAULTS.keepScreenOn,
+    )
+
     /** Sets one or more daily reminder times (minutes from midnight), keeping [reminderMinutes] in sync. */
     fun withReminderTimes(times: List<Int>): Settings {
         val clean = times.map { it.coerceIn(0, 24 * 60 - 1) }.distinct().sorted().take(5)
             .ifEmpty { listOf(reminderMinutes.coerceIn(0, 24 * 60 - 1)) }
         return copy(reminderTimes = clean, reminderMinutes = clean.first())
     }
+
+    /**
+     * Turns automatic backups on, into [folder]. Another folder gets a new tag. So does the same one when
+     * the app had [lost] the right to write there: Android copies the settings to a new phone but not that
+     * right, and the old phone may go on saving into the folder under the tag they share.
+     */
+    fun withAutoBackupIn(folder: String, lost: Boolean = false): Settings =
+        copy(autoBackup = true, autoBackupFolder = folder, autoBackupTag = if (folder == autoBackupFolder && !lost) autoBackupTag else "")
 
     /**
      * The same settings with focused topics, chosen decks, and what the routine names under their
@@ -264,6 +343,7 @@ data class Settings(
             newPerDay = newPerDay.coerceIn(0, 1_000),
             maxReviewsPerDay = maxReviewsPerDay.coerceIn(0, 10_000),
             dailyGoal = dailyGoal.coerceIn(1, 10_000),
+            spreadPerDay = spreadPerDay?.coerceIn(1, 10_000),
             routine = routine.sanitized(),
             savedRoutines = savedRoutines.map { it.sanitized().plan() }.filter { it.items.isNotEmpty() }.take(Routine.MAX_SAVED),
             desiredRetention = desiredRetention.clamp(0.7f, 0.99f, d.desiredRetention),
@@ -285,5 +365,10 @@ data class Settings(
     private companion object {
         /** More than there are tiles, with room for those of a newer version. */
         const val MOST_TILES = 40
+
+        /** The number of easier words a day before the learner sets one. */
+        const val EASIER_AT_FIRST = 5
+
+        val DEFAULTS = Settings()
     }
 }

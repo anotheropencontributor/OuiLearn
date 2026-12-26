@@ -16,15 +16,29 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
 
-// Phones and tablets keep touch's ways: actions on a row's page, a long press to select text, and the
-// thin scroll cue in place of a scrollbar.
+// Phones and tablets keep touch's ways: actions on a row's page, a tap on a word for its meaning, and
+// the thin scroll cue in place of a scrollbar. Text can't be selected there.
 
 @Composable
-actual fun RightClickMenu(actions: () -> List<MenuAction>, content: @Composable () -> Unit) = content()
+actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, content: @Composable () -> Unit) = content()
+
+actual fun KeyEvent.isMenuPress(): Boolean =
+    type == KeyEventType.KeyDown && (key == Key.Menu || (key == Key.F10 && isShiftPressed))
+
+actual fun KeyEvent.isFromKeyboard(): Boolean =
+    key !in PHONE_BUTTONS && nativeKeyEvent.flags and android.view.KeyEvent.FLAG_SOFT_KEYBOARD == 0
+
+private val PHONE_BUTTONS = setOf(Key.Back, Key.VolumeUp, Key.VolumeDown, Key.VolumeMute, Key.HeadsetHook, Key.MediaPlayPause, Key.MediaPlay, Key.MediaPause)
 
 @Composable
-actual fun SelectableText(parts: Boolean, content: @Composable () -> Unit) = content()
+actual fun SelectableText(parts: Boolean, copy: String?, content: @Composable () -> Unit) = content()
 
 @Composable
 internal actual fun BoxScope.Scrollbar(state: ScrollState) = Unit

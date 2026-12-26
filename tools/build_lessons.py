@@ -10,7 +10,8 @@
 
 """Build app/src/main/assets/deck/lessons.json from the lessons in tools/lessons/.
 
-Each level has its own file (a1.py … c2.py). A lesson's `words` name the deck entries it
+The lessons are written in a1.py … c2.py and grammar.py; order.py says which level each is in and in
+what order they come. A lesson's `words` name the deck entries it
 practises, by term as in build_topics.py (add :nom, :verbe… to pick a part of speech, or #id).
 They are resolved to ids here, so the app can tell how many of them a learner already knows
 and offer to add the rest to their new cards. Only the core and frequency decks are used,
@@ -28,7 +29,6 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lessons"))
 import a1, a2, b1, b2, c1, c2, grammar  # noqa: E402
 
-LEVELS = (("A1", a1), ("A2", a2), ("B1", b1), ("B2", b2), ("C1", c1), ("C2", c2))
 GAP = "___"
 
 
@@ -53,6 +53,12 @@ def resolve(word, by_term, by_id):
     return found[0]["id"] if found else None
 
 
+def reorders(sentence, other):
+    """Whether other is another order of the words of sentence."""
+    words, others = (s.rstrip(" ?!.…").split() for s in (sentence, other))
+    return words != others and sorted(words) == sorted(others)
+
+
 def check(lesson, problems):
     lid = lesson["id"]
     for ex in lesson["exercises"]:
@@ -69,8 +75,17 @@ def check(lesson, problems):
         for other in ex.get("accept", []):
             if kind == "gap" and other in ex["choices"]:
                 problems.append(f"{lid}: « {other} » is a choice, so it can't be accepted too: {ex['fr']}")
-            if kind == "build" and sorted(other.rstrip(" ?!.…").split()) != sorted(ex["answer"].rstrip(" ?!.…").split()):
+            if kind == "build" and not reorders(ex["answer"], other):
                 problems.append(f"{lid}: another order must have the same words as « {ex['answer']} »: « {other} »")
+    orders = {}
+    for line in [*lesson["phrases"], *(e for s in lesson["sections"] for e in s["examples"]), *lesson["dialogue"]]:
+        accept = line.get("accept", [])
+        for other in accept:
+            if not reorders(line["fr"], other):
+                problems.append(f"{lid}: another order must have the same words as « {line['fr']} »: « {other} »")
+        # Practise again asks for a line once, however often the lesson shows it.
+        if orders.setdefault(line["fr"], accept) != accept:
+            problems.append(f"{lid}: « {line['fr']} » is there twice, with different orders")
     for text in json.dumps(lesson, ensure_ascii=False).split('"'):
         if "  " in text or " ," in text:
             problems.append(f"{lid}: odd spacing in « {text} »")
@@ -122,22 +137,24 @@ def practice(lid, phrase_cards, topic_ids, grammar_terms, problems):
     return out, list(teaches)
 
 
-def library(level, module, before, problems):
-    """A level's lessons in library order: its own, then the grammar lessons, except those order.py places."""
-    lessons = list(module.LESSONS)
-    for lesson in grammar.LESSONS[level]:
-        target = before.get(lesson["id"])
-        at = next((i for i, l in enumerate(lessons) if l["id"] == target), None) if target else len(lessons)
-        if at is None:
-            problems.append(f"lessons/order.py: {lesson['id']} goes before '{target}', which is not a lesson of {level}")
-            at = len(lessons)
-        lessons.insert(at, lesson)
-    return lessons
+def library(course, problems):
+    """Every lesson with its level, in the order of order.py's COURSE."""
+    written = {}
+    for lesson in [x for module in (a1, a2, b1, b2, c1, c2) for x in module.LESSONS] + [x for level in grammar.LESSONS.values() for x in level]:
+        if lesson["id"] in written:
+            problems.append(f"duplicate lesson id {lesson['id']}")
+        written[lesson["id"]] = lesson
+    placed = [(lid, level) for level, ids in course.items() for lid in ids]
+    ids = [lid for lid, _ in placed]
+    problems += [f"lessons/order.py: COURSE has '{lid}', which no file has" for lid in ids if lid not in written]
+    problems += [f"lessons/order.py: COURSE has {lid} more than once" for lid in sorted({i for i in ids if ids.count(i) > 1})]
+    problems += [f"{lid}: missing from COURSE in lessons/order.py" for lid in written if lid not in ids]
+    return [dict(written[lid], level=level) for lid, level in placed if lid in written]
 
 
 def main(version):
     from lessons import practice as p
-    from lessons.order import AFTER, BEFORE
+    from lessons.order import AFTER, COURSE
     from lessons.related import FAMILIES, RELATED
     situation_ids = {x["id"] for x in json.loads((DECK_DIR / "situations.json").read_text(encoding="utf-8"))["situations"]}
     mistake_ids = {x["id"] for x in json.loads((DECK_DIR / "mistakes.json").read_text(encoding="utf-8"))["mistakes"]}
@@ -154,47 +171,39 @@ def main(version):
             for tag in e.get("tags", []):
                 families.setdefault(tag, set()).add(e["id"])
     lessons, problems, seen = [], [], set()
-    for level, module in LEVELS:
-        for lesson in library(level, module, BEFORE, problems):
-            lesson = dict(lesson, level=level)
-            if lesson["id"] in seen:
-                problems.append(f"duplicate lesson id {lesson['id']}")
-            seen.add(lesson["id"])
-            ids = []
-            for word in lesson["words"].split():
-                found = resolve(word, by_term, by_id)
-                if found is None:
-                    problems.append(f"{lesson['id']}: '{word}' is not in the core or frequency deck")
-                elif found not in ids:
-                    ids.append(found)
-            lesson["words"] = ids
-            situations, mistakes = RELATED.get(lesson["id"], ([], []))
-            if lesson["id"] not in RELATED:
-                problems.append(f"{lesson['id']}: missing from lessons/related.py")
-            for sid in situations:
-                if sid not in situation_ids:
-                    problems.append(f"{lesson['id']}: unknown situation '{sid}'")
-            for mid in mistakes:
-                if mid not in mistake_ids:
-                    problems.append(f"{lesson['id']}: unknown mistake '{mid}'")
-            lesson["situations"], lesson["mistakes"] = list(situations), list(mistakes)
-            lesson["families"] = list(FAMILIES.get(lesson["id"], []))
-            lesson["after"] = list(AFTER.get(lesson["id"], []))
-            for before in lesson["after"]:
-                if before not in seen or before == lesson["id"]:
-                    problems.append(f"{lesson['id']}: '{before}' must be a lesson earlier in the library")
-            lesson["practice"], lesson["teaches"] = practice(lesson["id"], phrase_cards, topic_ids, grammar_terms, problems)
-            taught = set(lesson["words"]) | {card for cards in lesson["practice"].values() if isinstance(cards, list) for card in cards}
-            for family in lesson["families"]:
-                if len(taught & families.get(family, set())) < MIN_OF_FAMILY:
-                    problems.append(f"{lesson['id']}: teaches fewer than {MIN_OF_FAMILY} of the family '{family}'")
-            check(lesson, problems)
-            lessons.append(lesson)
-    grammar_ids = {l["id"] for level in grammar.LESSONS.values() for l in level}
-    for lid in BEFORE:
-        if lid in seen and lid not in grammar_ids:
-            problems.append(f"lessons/order.py: BEFORE only places grammar lessons, and {lid} is not one")
-    for name, table in (("order.py", {**AFTER, **BEFORE}), ("related.py", FAMILIES), ("practice.py", {**p.TENSES, **p.PHRASES, **p.TOPICS, **p.TEACHES, **dict.fromkeys(p.GENDER)})):
+    for lesson in library(COURSE, problems):
+        seen.add(lesson["id"])
+        ids = []
+        for word in lesson["words"].split():
+            found = resolve(word, by_term, by_id)
+            if found is None:
+                problems.append(f"{lesson['id']}: '{word}' is not in the core or frequency deck")
+            elif found not in ids:
+                ids.append(found)
+        lesson["words"] = ids
+        situations, mistakes = RELATED.get(lesson["id"], ([], []))
+        if lesson["id"] not in RELATED:
+            problems.append(f"{lesson['id']}: missing from lessons/related.py")
+        for sid in situations:
+            if sid not in situation_ids:
+                problems.append(f"{lesson['id']}: unknown situation '{sid}'")
+        for mid in mistakes:
+            if mid not in mistake_ids:
+                problems.append(f"{lesson['id']}: unknown mistake '{mid}'")
+        lesson["situations"], lesson["mistakes"] = list(situations), list(mistakes)
+        lesson["families"] = list(FAMILIES.get(lesson["id"], []))
+        lesson["after"] = list(AFTER.get(lesson["id"], []))
+        for before in lesson["after"]:
+            if before not in seen or before == lesson["id"]:
+                problems.append(f"{lesson['id']}: '{before}' must be a lesson earlier in the library")
+        lesson["practice"], lesson["teaches"] = practice(lesson["id"], phrase_cards, topic_ids, grammar_terms, problems)
+        taught = set(lesson["words"]) | {card for cards in lesson["practice"].values() if isinstance(cards, list) for card in cards}
+        for family in lesson["families"]:
+            if len(taught & families.get(family, set())) < MIN_OF_FAMILY:
+                problems.append(f"{lesson['id']}: teaches fewer than {MIN_OF_FAMILY} of the family '{family}'")
+        check(lesson, problems)
+        lessons.append(lesson)
+    for name, table in (("order.py", AFTER), ("related.py", FAMILIES), ("practice.py", {**p.TENSES, **p.PHRASES, **p.TOPICS, **p.TEACHES, **dict.fromkeys(p.GENDER)})):
         for lid in table:
             if lid not in seen:
                 problems.append(f"lessons/{name}: unknown lesson '{lid}'")

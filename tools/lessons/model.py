@@ -20,7 +20,7 @@ def lesson(id, title, title_fr, goal, goal_fr, tip, words, phrases, dialogue, ex
         "tip": tip,
         "words": words,
         "phrases": [_line(p) for p in phrases],
-        "dialogue": [{"speaker": s, "fr": fr, "en": en} for s, fr, en in dialogue],
+        "dialogue": [{"speaker": speaker, **_line(line)} for speaker, *line in dialogue],
         "sections": list(more),
         "exercises": exercises,
     }
@@ -41,9 +41,11 @@ def extend(lessons, extra):
 
 
 def _line(p):
-    out = {"fr": p[0], "en": p[1]}
-    if len(p) > 2:
-        out["note"] = p[2]
+    """French, English, then a note or a list of the other right orders of the French words, or both."""
+    fr, en, *rest = p
+    out = {"fr": fr, "en": en}
+    for extra in rest:
+        out["note" if isinstance(extra, str) else "accept"] = extra
     return out
 
 

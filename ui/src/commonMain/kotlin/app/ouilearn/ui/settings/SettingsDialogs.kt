@@ -13,6 +13,7 @@ package app.ouilearn.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -42,13 +43,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.answerField
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.backup_choose_file
+import app.ouilearn.ui.res.backup_confirm_body
+import app.ouilearn.ui.res.backup_confirm_title
 import app.ouilearn.ui.res.backup_encrypt
 import app.ouilearn.ui.res.backup_encrypt_help
 import app.ouilearn.ui.res.backup_export
@@ -57,17 +62,20 @@ import app.ouilearn.ui.res.backup_password_mismatch
 import app.ouilearn.ui.res.backup_password_repeat
 import app.ouilearn.ui.res.backup_password_short
 import app.ouilearn.ui.res.backup_password_title
+import app.ouilearn.ui.res.backup_replace
 import app.ouilearn.ui.res.backup_wrong_password
 import app.ouilearn.ui.res.reset_backup_first
 import app.ouilearn.ui.res.reset_confirm
 import app.ouilearn.ui.res.reset_confirm_body
 import app.ouilearn.ui.res.reset_confirm_title
 import app.ouilearn.ui.res.reset_understand
+import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit) {
-    var encrypt by remember { mutableStateOf(false) }
+    // Kept when the device is turned, or the backup would be saved without a password after all.
+    var encrypt by rememberSaveable { mutableStateOf(false) }
     // Plain remember, not rememberSaveable, so a password never goes into the saved state.
     val password = remember { TextFieldState() }
     val repeat = remember { TextFieldState() }
@@ -83,7 +91,7 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
             val cueScroll = androidx.compose.foundation.rememberScrollState()
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
                 Column(Modifier.verticalScroll(cueScroll), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SwitchRow(stringResource(Res.string.backup_encrypt), encrypt, { encrypt = it }, stringResource(Res.string.backup_encrypt_help))
+                    SwitchRow(stringResource(Res.string.backup_encrypt), encrypt, { encrypt = it }, stringResource(Res.string.backup_encrypt_help), padding = PaddingValues(vertical = Spacing.s))
                     if (encrypt) {
                         OutlinedSecureTextField(
                             password,
@@ -133,8 +141,10 @@ internal fun ResetDialog(onDismiss: () -> Unit, onBackUpFirst: () -> Unit, onCon
                     Row(
                         Modifier
                             .fillMaxWidth()
+                            .bleed(Spacing.s)
                             .heightIn(min = 48.dp)
-                            .toggleable(understood, role = Role.Checkbox) { understood = it },
+                            .toggleable(understood, role = Role.Checkbox) { understood = it }
+                            .padding(horizontal = Spacing.s),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Checkbox(checked = understood, onCheckedChange = null)
@@ -181,3 +191,15 @@ internal fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (C
 
 /** The typed password as characters, without making a String of it. */
 private fun TextFieldState.chars(): CharArray = CharArray(text.length) { text[it] }
+
+/** Asks before a backup takes the place of the progress here. */
+@Composable
+internal fun ConfirmRestore(onConfirm: () -> Unit, onCancel: () -> Unit) = ConfirmDialog(
+    title = stringResource(Res.string.backup_confirm_title),
+    text = stringResource(Res.string.backup_confirm_body),
+    confirm = stringResource(Res.string.backup_replace),
+    cancel = stringResource(Res.string.action_cancel),
+    onConfirm = onConfirm,
+    onCancel = onCancel,
+    destructive = true,
+)

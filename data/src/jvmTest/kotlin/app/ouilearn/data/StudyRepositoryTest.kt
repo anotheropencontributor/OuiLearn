@@ -13,6 +13,7 @@ package app.ouilearn.data
 
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -158,7 +159,7 @@ class StudyRepositoryTest {
 
         repo.setFlag("ls-a2-time-3", Flag.Ignored, plenty)
         assertEquals(2, repo.addLessonSentences(listOf("a2-time")))
-        assertEquals(setOf("ls-a2-time-1", "ls-a2-time-2"), repo.buildQueue(plenty).take(2).map { it.entryId }.toSet())
+        assertEquals(setOf("ls-a2-time-1", "ls-a2-time-2"), repo.buildQueue(plenty).map { it.entryId }.filter { it.startsWith("ls-") }.toSet())
         // Once started, a sentence is a card in the queue but never a word of its level.
         makeReview("ls-a2-time-1", Direction.Recognition, noon - day)
         assertEquals(20, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
@@ -188,6 +189,164 @@ class StudyRepositoryTest {
         assertEquals("a third of the day's new cards", 3, queue.count { it.startsWith("ls-") })
         assertTrue("the word asked for still comes", "h1" in queue)
         assertTrue("and so do ordinary words", queue.count { it.startsWith("f") } >= 3)
+    }
+
+    /** From the second day on, words come back in their other direction, and share what the sentences leave. */
+    @Test
+    fun wordsKeepComingEveryDayWhileLessonSentencesWait() = runBlocking {
+        installFrequency(words("f", Level.A2, 200))
+        val sentences = (1..90).map {
+            Entry(
+                id = "ls-a2-time-$it", type = EntryType.Sentence, level = Level.A2, term = "Phrase $it.", en = listOf("Sentence $it."),
+                tags = listOf("a2-time"), unlisted = true,
+            )
+        }
+        DeckInstaller(db).install(Deck(id = "sentences", version = 1, name = "Sentences", license = "CC BY-SA 4.0", entries = sentences))
+        repo.addLessonSentences(listOf("a2-time"))
+
+        for ((perDay, words) in mapOf(15 to 5, 8 to 2, 2 to 0, 1 to 0)) {
+            db.cards().upsertAll(db.cards().all().map { CardEntity(it.entryId, it.direction, priority = it.priority) })
+            val days = (1..12).map { n ->
+                val now = noon + n * day
+                val new = repo.buildQueue(settings.copy(newPerDay = perDay), now = now).filter { it.state == CardState.New }
+                db.cards().upsertAll(new.map { it.copy(state = CardState.Review, introducedAt = now, lastReview = now, due = now + 60 * day, reps = 1, stability = 60.0, difficulty = 5.0) })
+                assertEquals(perDay, new.size)
+                new
+            }
+            val firstMet = days.map { new -> new.count { !it.entryId.startsWith("ls-") && it.direction == Direction.Recognition } }
+            assertTrue("$perDay a day: $firstMet", firstMet.all { it >= words })
+            assertTrue("$perDay a day: $firstMet", firstMet.sum() >= perDay * 12 / 4)
+            val share = if (perDay >= 3) perDay / 3 * 12 else perDay * 12 / 3
+            assertEquals("a third of them are sentences", share, days.sumOf { new -> new.count { it.entryId.startsWith("ls-") } })
+        }
+    }
+
+    /** With listening cards there are three directions, and a word not met yet has its turn every third day. So has a sentence. */
+    @Test
+    fun aSentenceNeverTakesEveryTurnOfTheNewWords() = runBlocking {
+        installFrequency(words("f", Level.A2, 100))
+        val sentences = (1..40).map {
+            Entry(id = "ls-$it", type = EntryType.Sentence, level = Level.A2, term = "Phrase $it.", en = listOf("Sentence $it."), tags = listOf("a2-time"), unlisted = true)
+        }
+        DeckInstaller(db).install(Deck(id = "sentences", version = 1, name = "Sentences", license = "CC BY-SA 4.0", entries = sentences))
+        repo.addLessonSentences(listOf("a2-time"))
+        repo.addListeningCards()
+        // Words met before, with their other directions still to come.
+        for (n in 1..40) startYesterday("f$n")
+
+        for (perDay in 1..2) {
+            val three = settings.copy(newPerDay = perDay, listeningCards = true)
+            val started = (1..18).flatMap { n ->
+                val now = noon + (18 * perDay + n) * day
+                val new = repo.buildQueue(three, now = now).filter { it.state == CardState.New }
+                db.cards().upsertAll(new.map { it.copy(state = CardState.Review, introducedAt = now, lastReview = now, due = now + 60 * day, reps = 1, stability = 60.0, difficulty = 5.0) })
+                new
+            }
+            val (asSentence, asWord) = started.partition { it.entryId.startsWith("ls-") }
+            assertEquals("$perDay a day", 6 * perDay, asSentence.size)
+            assertTrue("$perDay a day", asWord.count { it.direction == Direction.Recognition } >= 3)
+        }
+    }
+
+    /** The share is for the words' sake: once there are none, sentences fill the day that Today promises. */
+    @Test
+    fun sentencesFillADayThatHasNoWordsLeft() = runBlocking {
+        val sentences = (1..30).map {
+            Entry(id = "ls-$it", type = EntryType.Sentence, level = Level.A2, term = "Phrase $it.", en = listOf("Sentence $it."), tags = listOf("a2-time"), unlisted = true)
+        }
+        DeckInstaller(db).install(Deck(id = "sentences", version = 1, name = "Sentences", license = "CC BY-SA 4.0", entries = sentences))
+        repo.addLessonSentences(listOf("a2-time"))
+        val b2 = settings.copy(newPerDay = 9, levels = setOf(Level.B2), startLevel = Level.B2, mixEasierWords = false)
+        assertEquals(9, repo.buildQueue(b2, now = noon).size)
+        repo.prioritise("w1")
+        assertEquals(setOf("w1"), repo.buildQueue(b2, now = noon).map { it.entryId }.filter { it.startsWith("w") }.toSet())
+        assertEquals(9, repo.buildQueue(b2, now = noon).size)
+    }
+
+    /** A session left halfway and opened again doesn't start the day's share of sentences once more. */
+    @Test
+    fun theShareOfSentencesIsTheDaysAndNotTheSessions() = runBlocking {
+        val sentences = (1..40).map {
+            Entry(id = "ls-$it", type = EntryType.Sentence, level = Level.A2, term = "Phrase $it.", en = listOf("Sentence $it."), tags = listOf("a2-time"), unlisted = true)
+        }
+        DeckInstaller(db).install(Deck(id = "sentences", version = 1, name = "Sentences", license = "CC BY-SA 4.0", entries = sentences))
+        repo.addLessonSentences(listOf("a2-time"))
+        val nine = settings.copy(newPerDay = 9)
+        var started = 0
+        repeat(9) {
+            val next = repo.buildQueue(nine, now = noon).filter { it.state == CardState.New }.maxBy { it.entryId.startsWith("ls-") }
+            if (next.entryId.startsWith("ls-")) started++
+            db.cards().upsert(next.copy(state = CardState.Review, introducedAt = noon, lastReview = noon, due = noon + 9 * day, reps = 1))
+        }
+        assertEquals(3, started)
+    }
+
+    /** « être », « homme », « maison », and not only the most frequent words, which are nearly all verbs. */
+    @Test
+    fun aBeginnersFirstWordsHaveThingsToPictureAmongThem() = runBlocking {
+        val opening = StudyRepository.OPENING_WORDS
+        // Far down by frequency, as « pain » is.
+        installFrequency(
+            words("f", Level.A1, 300) + opening.mapIndexed { n, id -> Entry(id = id, type = EntryType.Word, level = Level.A1, term = id, en = listOf(id), rank = 1_000 - n) },
+        )
+        val a1 = settings.copy(newPerDay = 20)
+        val first = repo.buildQueue(a1, now = noon).map { it.entryId }
+        assertEquals(opening.take(first.size), first)
+        assertTrue("no level above", repo.buildQueue(a1.copy(startLevel = Level.B1, mixEasierWords = false), now = noon).none { it.entryId in opening })
+        assertTrue("nor a learner's own order", repo.buildQueue(a1.copy(newCardOrder = NewCardOrder.Random), now = noon).map { it.entryId } != first)
+
+        // Someone who has met as many words already goes on by frequency.
+        for (n in 1..opening.size) startYesterday("f$n")
+        val later = repo.buildQueue(a1, now = noon + day).filter { it.state == CardState.New && it.direction == Direction.Recognition }
+        assertTrue(later.isNotEmpty() && later.none { it.entryId in opening })
+    }
+
+    /** By their ids in the deck, and for everyone who starts at A1, whichever French they learn. */
+    @Test
+    fun theOpeningWordsAreInTheDeck() = runBlocking {
+        val deck = DeckParser.parse(SourceAssets().read("deck/frequency.json")).entries.associateBy { it.id }
+        val opening = StudyRepository.OPENING_WORDS
+        assertEquals(opening.distinct(), opening)
+        for (id in opening) {
+            val entry = deck.getValue(id)
+            assertEquals(id, listOf(Level.A1, EntryType.Word, Region.All, false), listOf(entry.level, entry.type, entry.region, entry.unlisted))
+        }
+    }
+
+    /** Five easier words a day is the usual number, and some learners take three new cards. */
+    @Test
+    fun easierWordsLeaveRoomForTheLearnersLevel() = runBlocking {
+        installFrequency(words("e", Level.A1, 40) + words("c", Level.B2, 40))
+        val b2 = settings.copy(startLevel = Level.B2, mixEasierWords = true, easierPerDay = 5)
+        suspend fun check(easier: Int, s: Settings, now: Long) {
+            val session = repo.buildSession(s, now = now)
+            assertEquals("${s.newPerDay} a day", listOf(easier, s.newPerDay - easier), listOf(session.easier.size, session.cards.count { it.entryId.startsWith("c") }))
+        }
+        // Someone from before easier words followed the pace, or who set the number themselves.
+        for ((perDay, easier) in mapOf(1 to 0, 2 to 1, 3 to 2, 8 to 5, 15 to 5)) {
+            check(easier, b2.copy(newPerDay = perDay, easierFollowsPace = null), noon)
+            check(easier, b2.copy(newPerDay = perDay, easierFollowsPace = false), noon)
+        }
+        // A third, over three days where a day doesn't divide.
+        for ((perDay, easier) in mapOf(1 to 0, 2 to 2, 3 to 3, 8 to 8, 15 to 15, 30 to 15)) {
+            val s = b2.copy(newPerDay = perDay)
+            val three = (0..2).map { s.mostEasier(perDay, StudyDay(s.dayStartHour).dayNumber(noon + it * 86_400_000L)) }
+            assertEquals("$perDay a day", easier, three.sum())
+            three.forEachIndexed { n, share -> check(share, s, noon + n * 86_400_000L) }
+        }
+    }
+
+    @Test
+    fun anEasierWordWaitsForTheOneAskedForThatSaysTheSame() = runBlocking {
+        val easy = listOf("week-end", "jour").mapIndexed { n, id -> Entry(id = id, type = EntryType.Word, level = Level.B1, term = id, en = listOf(id), rank = 10 - n) }
+        val asked = Entry(id = "fin", type = EntryType.Word, level = Level.B2, term = "fin", en = listOf("fin"), rank = 1, variants = listOf(Alternative("week-end", card = "week-end")))
+        installFrequency(easy + asked + words("c", Level.B2, 10))
+        val b2 = settings.copy(startLevel = Level.B2, levels = setOf(Level.B2), mixEasierWords = true, easierPerDay = 1)
+        assertEquals(setOf("week-end"), repo.buildSession(b2, now = noon).easier)
+        repo.prioritise("fin")
+        val session = repo.buildSession(b2, now = noon)
+        assertEquals(setOf("jour"), session.easier)
+        assertTrue(session.cards.any { it.entryId == "fin" })
     }
 
     @Test
@@ -235,6 +394,12 @@ class StudyRepositoryTest {
         val learner = settings.copy(levels = setOf(Level.A1, Level.A2, Level.B1), region = Region.France, studyOtherRegion = false)
         val fresh = repo.buildSession(learner, topic = "health", now = noon).cards.filter { it.state == CardState.New }
         assertEquals(setOf("h1", "h2", "w1"), fresh.map { it.entryId }.toSet())
+
+        // One asked for comes in its topic too, whatever its region or level.
+        repo.prioritise("h3")
+        repo.prioritise("h5")
+        val asked = repo.buildSession(learner, topic = "health", now = noon).cards.filter { it.state == CardState.New }
+        assertEquals(setOf("h3", "h5", "h1", "h2", "w1"), asked.map { it.entryId }.toSet())
     }
 
     @Test
@@ -728,6 +893,23 @@ class StudyRepositoryTest {
         assertEquals(20, freshCount(on, now = noon))
     }
 
+    /** Sorted with listening cards on: a word nobody has seen isn't asked by ear in the next three days. */
+    @Test
+    fun sortingAsNotSureLeavesTheListeningCardForLater() = runBlocking {
+        val on = settings.copy(directions = StudyDirections.FrenchToEnglish, listeningCards = true)
+        repo.addListeningCards()
+        repo.setFlag("w1", Flag.Shaky, on, now = noon)
+        assertEquals(CardState.Review, card("w1", Direction.Recognition).state)
+        assertEquals(CardEntity("w1", Direction.Listening), card("w1", Direction.Listening))
+        assertTrue((1..4).none { n -> repo.buildQueue(on, now = noon + n * day).any { it.entryId == "w1" && it.direction == Direction.Listening } })
+        assertEquals(listOf("w1"), repo.undoSort(listOf("w1"), Sort.Unsure))
+
+        // One that is being studied is marked like the others.
+        db.cards().upsert(card("w2", Direction.Listening).copy(state = CardState.Review, stability = 30.0, difficulty = 5.0, due = noon + 9 * day, lastReview = noon - day, reps = 3))
+        repo.setFlag("w2", Flag.Shaky, on, now = noon)
+        assertEquals(Flag.Shaky, card("w2", Direction.Listening).flag)
+    }
+
     @Test
     fun aListeningCardLeftMarkedAsNotSureStillComes() = runBlocking {
         val on = settings.copy(newPerDay = 30, directions = StudyDirections.FrenchToEnglish, listeningCards = true)
@@ -819,7 +1001,14 @@ class StudyRepositoryTest {
             stateBefore = before, intervalMinutes = 10, durationMs = 1_000,
         )
         // w1: three misses; w2: two; w3: one; w4: two but long ago; w5: two but set aside;
-        // w6: "Again" twice while still a new word, which is learning it, not forgetting it.
+        // w6: "Again" twice while still a new word, which is learning it, not forgetting it. A lesson's sentence is no word.
+        DeckInstaller(db).install(
+            Deck(
+                id = "sentences", version = 1, name = "Sentences", license = "CC BY-SA 4.0",
+                entries = listOf(Entry(id = "ls-1", type = EntryType.Sentence, level = Level.A2, term = "Phrase.", en = listOf("Sentence."), tags = listOf("a2-time"))),
+            ),
+        )
+        repeat(4) { db.reviews().insert(miss("ls-1", now - 60_000)) }
         listOf("w1", "w1", "w1", "w2", "w2", "w3", "w5", "w5").forEach { db.reviews().insert(miss(it, now - 60_000)) }
         db.reviews().insert(miss("w6", now - 60_000, CardState.New))
         db.reviews().insert(miss("w6", now - 50_000, CardState.Learning))
@@ -1151,5 +1340,41 @@ class StudyRepositoryTest {
 
         store.update { it.copy(pauseNewWhenBehind = true) }
         assertEquals(0, StatsRepository(db, store).today().first().newBeyond)
+    }
+
+    /** The empty battery of a device that then starts in 2020. */
+    @Test
+    fun aWordLearnedWhileTheClockHadLostItsDateIsNoOldWord() = runBlocking {
+        val word = db.cards().forEntry("w1").first { it.direction == Direction.Recognition }
+        for (byDay in listOf(true, false)) {
+            val scheduler = repo.scheduler(settings.copy(studyDayIntervals = byDay))
+            fun learned(at: Long) = listOf(0L, 600_000L).fold(word.memory()) { memory, later -> scheduler.review(memory, Rating.Good, at + later, fuzz = false).memory }
+            val inOrder = scheduler.review(learned(noon - day - 600_000), Rating.Good, noon, fuzz = false).memory
+            val lost = scheduler.review(learned(noon - 2_250 * day), Rating.Good, noon, fuzz = false).memory
+            assertEquals(inOrder.stability, lost.stability, 0.05)
+        }
+    }
+
+    /** The sentences of an A2 lesson are no easier words, so they don't use up the places of these. */
+    @Test
+    fun easierWordsComeAsOftenInSeveralSittings() = runBlocking {
+        installFrequency(words("f", Level.B1, 60))
+        val sentences = (1..20).map {
+            Entry(id = "ls-$it", type = EntryType.Sentence, level = Level.A2, term = "Phrase $it.", en = listOf("Sentence $it."), tags = listOf("a2-time"), unlisted = true)
+        }
+        DeckInstaller(db).install(Deck(id = "sentences", version = 1, name = "Sentences", license = "CC BY-SA 4.0", entries = sentences))
+        repo.addLessonSentences(listOf("a2-time"))
+        val b1 = settings.copy(startLevel = Level.B1, levels = setOf(Level.B1), newPerDay = 9, mixEasierWords = true, easierPerDay = 5, easierFollowsPace = false)
+        val atOnce = repo.buildQueue(b1, now = noon).map { it.entryId }
+        assertEquals(5, atOnce.count { it.startsWith("w") })
+        val sat = ArrayList<String>()
+        repeat(9) {
+            // The sentences first, which is where the count went wrong.
+            val next = repo.buildQueue(b1, now = noon).filter { it.state == CardState.New }.maxBy { it.entryId.startsWith("ls-") }
+            sat += next.entryId
+            db.cards().upsert(next.copy(state = CardState.Review, introducedAt = noon, lastReview = noon, due = noon + 9 * day, reps = 1))
+        }
+        fun kinds(ids: List<String>) = ids.groupingBy { it.first() }.eachCount()
+        assertEquals(kinds(atOnce), kinds(sat))
     }
 }

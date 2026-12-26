@@ -35,6 +35,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -46,6 +47,7 @@ import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.data.NotePage
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.LocalPairedColumns
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MoreButton
 import app.ouilearn.ui.components.Overview
@@ -58,12 +60,13 @@ import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
-import app.ouilearn.ui.components.pairedColumns
 import app.ouilearn.ui.components.readWhole
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.WriteNoteButton
+import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.situation_progress
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -148,7 +151,10 @@ data class SituationUi(
     val untouched: Set<String> = emptySet(),
     /** For each expression, the cards of the other ways to say it, by what they are. */
     val beside: Map<String, Map<String, String>> = emptyMap(),
-)
+) {
+    /** Whether What would you say? asks it. */
+    val asked: Boolean get() = entries.size >= PractiseViewModel.LEAST
+}
 
 class SituationViewModel(
     private val content: ContentRepository,
@@ -222,9 +228,11 @@ fun SituationScreen(
     onOpenEntry: (String) -> Unit,
     onOpenLesson: (String) -> Unit = {},
     onMakeOwn: (String) -> Unit = {},
+    onOpenGrammar: (String) -> Unit = {},
+    onPractise: () -> Unit = {},
     onOpenNote: (Any) -> Unit = {},
 ) {
-    OverviewFrame(paired = true) { beside -> SituationPage(id, beside, onBack, onOpenEntry, onOpenLesson, onMakeOwn, onOpenNote) }
+    OverviewFrame(paired = true) { beside -> SituationPage(id, beside, onBack, onOpenEntry, onOpenLesson, onMakeOwn, onOpenGrammar, onPractise, onOpenNote) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -236,6 +244,8 @@ private fun SituationPage(
     onOpenEntry: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
     onMakeOwn: (String) -> Unit,
+    onOpenGrammar: (String) -> Unit,
+    onPractise: () -> Unit,
     onOpenNote: (Any) -> Unit,
 ) {
     val vm = appViewModel(key = id) { SituationViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, id) }
@@ -247,7 +257,7 @@ private fun SituationPage(
         vm.refresh()
         onPauseOrDispose {}
     }
-    WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn)
+    WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn, onOpenGrammar = onOpenGrammar)
 
     if (onBack != null) ComeInWith(ready = ui != null)
     PageScaffold(
@@ -271,7 +281,7 @@ private fun SituationPage(
         OverviewBox(Modifier.padding(padding)) {
             LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
                 BoxWithConstraints {
-                    val columns = pairedColumns(maxWidth)
+                    val columns = LocalPairedColumns.current
                     LazyColumn(
                         Modifier.fillMaxSize(), state = cueList,
                         // Beside the overview the first card starts level with it.
@@ -294,6 +304,7 @@ private fun SituationPage(
                                 }
                             }
                         }
+                        if (s.asked && !beside) item(key = "practise") { PractiseButton(onPractise) }
                         if (columns == 1) {
                             items(s.entries, key = { it.id }) { entry -> ExpressionCard(entry, s, vm, marks, onOpenEntry, Modifier.fillMaxWidth()) }
                         } else {
@@ -318,7 +329,7 @@ private fun SituationPage(
                     }
                 }
             }
-            Overview(beside) { SituationOverview(s, french, onLearnAll = vm::learnAll, onOpenLesson = onOpenLesson) }
+            Overview(beside) { SituationOverview(s, french, onLearnAll = vm::learnAll, onPractise = onPractise, onOpenLesson = onOpenLesson) }
         }
     }
 }
@@ -340,7 +351,7 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
                 modifier = Modifier.weight(1f).padding(top = 12.dp),
             ) {
                 // Tags describe the word shown, which may be the learner's regional variant.
-                Text(fr(entry.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.flowItem(width?.minus(16.dp + 4.dp + 48.dp)))
+                Text(saidInFrench(fr(entry.term)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.flowItem(width?.minus(16.dp + 4.dp + 48.dp)))
                 if (entry.level >= s.settings.startLevel && marks?.underline == true && entry.id in s.untouched) {
                     Tag(entry.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
                 }
@@ -417,7 +428,7 @@ private fun Modifier.flowItem(room: Dp?): Modifier = if (room == null) this else
  * in the learner's cards with the way to add the rest, and the lessons that teach it.
  */
 @Composable
-private fun SituationOverview(s: SituationUi, french: Boolean, onLearnAll: () -> Unit, onOpenLesson: (String) -> Unit) {
+private fun SituationOverview(s: SituationUi, french: Boolean, onLearnAll: () -> Unit, onPractise: () -> Unit, onOpenLesson: (String) -> Unit) {
     Text(fr(s.situation.prompt(french)), style = MaterialTheme.typography.bodyLarge)
     val toAdd = (s.untouched - s.queued).size
     val total = s.entries.size
@@ -429,10 +440,19 @@ private fun SituationOverview(s: SituationUi, french: Boolean, onLearnAll: () ->
                     Text(pluralStringResource(Res.plurals.situation_add_all, toAdd, toAdd), textAlign = TextAlign.Center)
                 }
             }
+            if (s.asked) PractiseButton(onPractise)
         }
     }
     if (s.lessons.isNotEmpty()) {
         RelatedLinks(stringResource(Res.string.links_lessons), s.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, { onOpenLesson(it.id) })
+    }
+}
+
+/** Asks this situation first in What would you say? */
+@Composable
+private fun PractiseButton(onPractise: () -> Unit) {
+    Button(onClick = onPractise, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        Text(stringResource(Res.string.practice_situations), textAlign = TextAlign.Center)
     }
 }
 

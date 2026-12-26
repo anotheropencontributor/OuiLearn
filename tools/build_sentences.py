@@ -18,9 +18,11 @@ reviewed in the one FSRS queue like any other card. The first tag says where a c
 lesson id, or "mistake:" and the mistake id.
 
 A key phrase that is also the answer of one of its lesson's translate exercises takes that
-exercise's accepted answers as synonyms, so a typed card counts them too, and so do the forms in
-tools/sentence_address.tsv (the other "you"), tools/sentence_gender.tsv (said by or to a woman), and
-tools/sentence_numbers.tsv (figures and times said another way). A row of tools/accepted_answers.tsv
+exercise's accepted answers as synonyms, so a typed card counts them too, and so do the other orders
+of its words that the lesson accepts, and the forms in
+tools/sentence_address.tsv (the other "you"), tools/sentence_gender.tsv (said by or to a woman),
+tools/sentence_numbers.tsv (figures and times said another way), and tools/sentence_wordings.tsv (the
+same thing in other words, where no exercise asks for the phrase). A row of tools/accepted_answers.tsv
 gives a card another English translation it takes without showing it.
 A mistake's card has the wrong version in its note, after the example's own note, if it has one,
 or else the mistake's summary.
@@ -43,9 +45,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 OUT = DECK_DIR / "sentences.json"
 # The same sentence with the other "you" (tu or vous), where the English doesn't say which is meant,
-# said by or to a woman, where it doesn't say who speaks or is spoken to, and with its figures or
-# time said another way.
-OTHER_FORMS = (ROOT / "tools/sentence_address.tsv", ROOT / "tools/sentence_gender.tsv", ROOT / "tools/sentence_numbers.tsv")
+# said by or to a woman, where it doesn't say who speaks or is spoken to, with its figures or time
+# said another way, and in other words.
+OTHER_FORMS = (ROOT / "tools/sentence_address.tsv", ROOT / "tools/sentence_gender.tsv", ROOT / "tools/sentence_numbers.tsv",
+               ROOT / "tools/sentence_wordings.tsv")
 SLUG_WORDS = 6
 # The lessons whose phrases belong to one region or register, so the card says so.
 REGION = {"b1-quebec": "qc", "b2-quebec-speech": "qc", "c1-slang": "fr"}
@@ -71,7 +74,28 @@ PHRASE_REGISTER = {"ls-b1-quebec-on-va-magasiner-samedi": None, "ls-b1-quebec-bo
                    "ls-b2-work-money-idioms-ce-mois-ci-on-doit-se": "familier",
                    "ls-c1-news-idioms-on-l-accuse-d-avoir-retourne": "familier",
                    "ls-c1-number-idioms-on-se-voit-tous-les-trente": "familier",
-                   "ls-c1-news-idioms-le-maire-a-voulu-remettre-les": "familier"}
+                   "ls-c1-news-idioms-le-maire-a-voulu-remettre-les": "familier",
+                   "ls-b1-coup-c-est-dur-mais-je-tiens": "familier",
+                   "ls-b2-sound-native-le-golf-ce-n-est-pas": "familier",
+                   "ls-b2-body-idioms-j-ai-pris-mon-courage-a": "familier",
+                   "ls-c1-number-idioms-je-n-ai-fait-ni-une": "familier",
+                   "ls-a1-messages-je-peux-pas-ce-soir": "familier",
+                   "ls-b2-react-c-est-pas-vrai": "familier",
+                   "ls-b2-anecdote-je-te-raconte-pas-la-tete": "familier",
+                   "ls-b2-anecdote-il-m-est-arrive-un-truc": "familier",
+                   "ls-b2-sound-native-ce-matin-j-ai-la-peche": "familier",
+                   "ls-b2-sound-native-on-va-au-cine-ce-soir": "familier",
+                   "ls-c1-irony-c-est-pas-faux": "familier",
+                   "ls-c1-irony-c-est-pas-gagne": "familier",
+                   "ls-c1-register-tu-me-reponds-hein": "familier",
+                   "ls-c1-register-on-se-grouille-on-va-rater": "familier",
+                   "ls-c1-register-j-ai-pas-un-rond": "familier",
+                   "ls-c1-register-je-vous-saurais-gre-de-bien": "soutenu",
+                   "ls-c1-register-il-est-decede-l-an-dernier": "soutenu"}
+# Phrases built on a word of one region, in lessons that are for both.
+PHRASE_REGION = {"ls-a2-celebrations-bonne-fete-julie": "qc",
+                 "ls-b2-casual-on-bosse-demain": "fr", "ls-b2-casual-il-est-sympa-ton-pote": "fr",
+                 "ls-b2-sound-native-ce-matin-j-ai-la-peche": "fr"}
 
 
 def slug(text):
@@ -89,7 +113,7 @@ def unique(base, seen):
 
 
 def other_forms():
-    """Card id to the card's other forms: the other "you", the other gender, then figures said another way (OTHER_FORMS)."""
+    """Card id to the card's other forms: the other "you", the other gender, figures said another way, then other wordings (OTHER_FORMS)."""
     out = {}
     for path in OTHER_FORMS:
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -135,9 +159,11 @@ def entries():
             register = PHRASE_REGISTER.get(eid, REGISTER.get(lid))
             if register:
                 entry["register"] = register
-            if lid in REGION:
-                entry["region"] = REGION[lid]
+            region = PHRASE_REGION.get(eid, REGION.get(lid))
+            if region:
+                entry["region"] = region
             others = [a for a in accepted.get(phrase["fr"], []) if a != phrase["fr"]]
+            others += [a for a in phrase.get("accept", []) if a not in others]
             if others:
                 entry["synonyms"] = [{"term": a} for a in others]
             if phrase.get("note"):

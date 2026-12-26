@@ -11,9 +11,6 @@
 
 package app.ouilearn.ui.study
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
@@ -61,6 +58,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -89,8 +87,10 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
+import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
@@ -105,6 +105,7 @@ import app.ouilearn.ui.components.OverviewPlace
 import app.ouilearn.ui.components.OverviewProgress
 import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.PassingNote
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.Unfold
@@ -113,12 +114,15 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isCommandPress
+import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.lowWindow
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.entry.ReportDialog
 import app.ouilearn.ui.entry.reportButtonsOn
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.platform.KeepScreenOn
+import app.ouilearn.ui.wordlist.isOwn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_more
@@ -166,6 +170,8 @@ fun StudyScreen(
     onClose: () -> Unit,
     onOpenEntry: (String) -> Unit,
     onOpenText: (String) -> Unit = {},
+    onOpenLesson: (String) -> Unit = {},
+    onOpenLink: (AppLink) -> Unit = {},
     /** Opens another session in this one's place; true to start it with the next batch past the day's limits. */
     onStudyMode: (app.ouilearn.data.StudyMode, Boolean) -> Unit = { _, _ -> },
     /** Words to practise freely, joined by commas, instead of the day's cards. */
@@ -188,7 +194,7 @@ fun StudyScreen(
     // A card has the session's overview beside it. The end of a session and the wait for a
     // learning step are pages of their own, with nothing to put there.
     CentredOverviewFrame(FocusWidth, overview = !state.finished && state.waitingUntil == null) { beside, column ->
-        StudyPage(vm, topic, mode, beside, column, onClose, onOpenEntry, onOpenText, onStudyMode)
+        StudyPage(vm, topic, mode, beside, column, onClose, onOpenEntry, onOpenText, onOpenLesson, onOpenLink, onStudyMode)
     }
 }
 
@@ -203,6 +209,8 @@ private fun StudyPage(
     onClose: () -> Unit,
     onOpenEntry: (String) -> Unit,
     onOpenText: (String) -> Unit,
+    onOpenLesson: (String) -> Unit,
+    onOpenLink: (AppLink) -> Unit,
     onStudyMode: (StudyMode, Boolean) -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -222,8 +230,11 @@ private fun StudyPage(
 
     // Reviews only or new cards only, switched at the top of a session that has both.
     val container = app.ouilearn.ui.components.appContainer()
-    val todayCounts by remember { container.stats.today() }.collectAsStateWithLifecycle(null)
+    // Back from another page, the counts last seen stand there at once. Without them the end of a session
+    // was shorter for a moment, and its list lost its place.
+    val todayCounts by remember { container.stats.today() }.collectAsStateWithLifecycle(vm.countsSeen)
     val counts = todayCounts
+    SideEffect { vm.countsSeen = counts }
     val both = counts != null && counts.dueNow > 0 && counts.newAlone > 0
     // Once on screen the switch stays for the session. Going away when the last review was answered,
     // it moved the card and its buttons.
@@ -244,8 +255,8 @@ private fun StudyPage(
     // How far through the session: answered cards out of answered plus those left.
     val showCard = !state.finished && !state.loading && state.waitingUntil == null
     val done = state.reviewed.toFloat() / (state.reviewed + state.remaining).coerceAtLeast(1)
-    // A phone has one line above the card, with the switch in its menu.
-    val slim = !LocalWideLayout.current
+    // A phone has one line above the card, with the switch in its menu. On its side too, where a second line would take the answer's room.
+    val slim = !LocalWideLayout.current || (lowWindow() && !beside)
 
     PageScaffold(
         topBar = { Column {
@@ -267,8 +278,9 @@ private fun StudyPage(
             }
             val title = titleWith(panel)
             // On a narrow screen the bar keeps to how far the session is, Undo and the menu, which has the rest.
-            val fewButtons = !LocalWideLayout.current
-            val reports = reportButtonsOn()
+            val fewButtons = slim
+            // Nobody else can correct a card of the learner's own, and its word is theirs to share.
+            val reports = reportButtonsOn() && state.entry?.isOwn != true
             // While an answer waits to be saved, on a full device say, nothing here can change it.
             val canUndo = state.canUndo && !state.saving
             val actions: @Composable RowScope.() -> Unit = {
@@ -379,19 +391,12 @@ private fun StudyPage(
                 TopAppBar(
                     title = {
                         if (slim) {
-                            if (showCard) SessionLine(done, title)
+                            if (showCard) SessionLine(done, state.remaining, title)
                             return@TopAppBar
                         }
                         // The page's name and the count of cards change places as the overview opens and folds.
                         val effects = MaterialTheme.motionScheme
-                        AnimatedContent(
-                            targetState = panel,
-                            transitionSpec = {
-                                if (animate) fadeIn(effects.defaultEffectsSpec()) togetherWith fadeOut(effects.fastEffectsSpec())
-                                else EnterTransition.None togetherWith ExitTransition.None
-                            },
-                            label = "study title",
-                        ) { whole ->
+                        ChangingContent(panel, label = "study title", change = { fadeIn(effects.defaultEffectsSpec()) togetherWith fadeOut(effects.fastEffectsSpec()) }) { whole ->
                             // A smaller style than a screen title: the bar also holds four buttons, and at
                             // large text a title-sized count broke mid-word.
                             val text = titleWith(whole)
@@ -418,7 +423,11 @@ private fun StudyPage(
             }
         } },
     ) { padding ->
-        val today = todayCounts
+        // Until the page's counts change again, those made after the last answer are the newer ones. Without
+        // them the last card would be offered once more for a moment.
+        val counted = state.counted
+        val whenCounted = remember(counted) { todayCounts }
+        val today = if (counted != null && todayCounts === whenCounted) counted else todayCounts
         // The Scaffold's padding already clears the navigation bar, which the buttons' own padding then leaves alone.
         OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding)) {
             // Without the overview's room, a hairline under the bar shows how far the session is. It runs
@@ -438,7 +447,7 @@ private fun StudyPage(
                 // What the end of the day's cards offers: the rest of them in another session, or a few past
                 // the day's limits. Topic sessions and chosen words end as they are.
                 val plain = vm.ofTheDay
-                val onward = if (plain && today != null) onwardFrom(mode, today, state.noMore, state.batch, state.settings.dailyGoal) else Onward()
+                val onward = if (plain && today != null && counted != null) onwardFrom(mode, today, state.noMore, state.batch, state.settings.dailyGoal, waiting = !state.finished) else Onward()
                 val onMore: () -> Unit = {
                     val elsewhere = onward.extraIn
                     if (elsewhere != null) onStudyMode(elsewhere, true) else vm.more()
@@ -467,8 +476,8 @@ private fun StudyPage(
                             slipped = state.slippedWords.size,
                             onPractise = vm::practiseSlipped,
                             words = {
-                                SessionWords(state, onOpenEntry)
-                                TextToRead(state, onOpenText)
+                                SessionWords(state, onOpenEntry, onOpenLink)
+                                WhatNext(state, onOpenText, onOpenLesson)
                             },
                         )
                     }
@@ -482,28 +491,25 @@ private fun StudyPage(
                         onNext = { onStudyMode(it, false) },
                         onMore = onMore,
                         onClose = onClose,
-                        words = { SessionWords(state, onOpenEntry) },
+                        words = { SessionWords(state, onOpenEntry, onOpenLink) },
                     )
-                    else -> StudyCardMenu(state, vm, onOpenEntry) { CardView(state, vm, afloat = column.isSpecified, underSwitch = switchShown && !panel && !slim, onFoot = { footLine = it }) }
+                    else -> StudyCardMenu(state, vm, onOpenEntry) { CardView(state, vm, afloat = column.isSpecified, underSwitch = switchShown && !panel && !slim, onOpenEntry = onOpenEntry, onFoot = { footLine = it }) }
                 }
+                // An end screen says the goal is reached in its own panel, and a banner would sit on its heading.
+                val onEnd = goalDay != null && !state.loading && (state.finished || state.waitingUntil != null)
                 state.celebration?.let { c ->
                     val haptics = rememberHaptics(state.settings.haptics)
                     LaunchedEffect(c) { haptics.confirm() }
                     if (state.settings.celebrations) Confetti(trigger = c)
-                    // An end screen says the goal is reached in its own panel, and a banner would sit on its heading.
-                    if (goalDay != null && !state.loading && (state.finished || state.waitingUntil != null)) {
+                    if (onEnd) {
                         LaunchedEffect(c) {
                             delay(4_000)
                             vm.dismissCelebration()
                         }
-                    } else {
-                        CelebrationBanner(
-                            c,
-                            left = if (state.card != null) state.remaining else 0,
-                            onDismiss = vm::dismissCelebration,
-                            modifier = Modifier.align(Alignment.TopCenter),
-                        )
                     }
+                }
+                PassingNote(state.celebration.takeIf { !onEnd }, Modifier.align(Alignment.TopCenter)) { c ->
+                    CelebrationBanner(c, left = if (state.card != null) state.remaining else 0, onDismiss = vm::dismissCelebration)
                 }
             }
             if (showCard) {
@@ -557,9 +563,9 @@ private fun MenuCheck(label: String, on: Boolean, onToggle: () -> Unit) {
     )
 }
 
-/** How far the session is, in the top bar of a narrow page: a bar and how many cards are [left]. */
+/** How far the session is, in the top bar of a narrow page: a bar and how many cards are [left]. With large text the number stands alone, since the bar has no room for a second line. */
 @Composable
-private fun SessionLine(done: Float, left: String) {
+private fun SessionLine(done: Float, left: Int, words: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         LinearProgressIndicator(
             progress = springProgress(done),
@@ -567,7 +573,13 @@ private fun SessionLine(done: Float, left: String) {
             trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
             drawStopIndicator = {},
         )
-        Text(left, style = MaterialTheme.typography.labelLarge, maxLines = 2, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            if (largeText()) grouped(left) else words,
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 2,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.semantics { contentDescription = words },
+        )
     }
 }
 

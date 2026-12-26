@@ -23,6 +23,8 @@ ls-a1-verbs-je-suis-pret-et-toi	Je suis prêt, et vous ?
 ls-a1-verbs-qu-est-ce-que-vous-faites	Qu'est-ce que tu fais dimanche ?
 ls-a1-understand-vous-pouvez-repeter-s-il-vous	Tu peux répéter, s'il te plaît ?
 ls-a1-understand-vous-pouvez-parler-plus-lentement	Tu peux parler plus lentement ?
+ls-a1-silent-letters-excusez-moi-vous-etes-marc	Excuse-moi, tu es Marc ?
+ls-a1-nasal-vowels-vous-avez-une-minute	Tu as une minute ?
 ls-a1-free-time-qu-est-ce-que-tu-fais	Qu'est-ce que vous faites le week-end ?
 ls-a1-messages-tu-es-ou	Vous êtes où ?
 ls-a1-articles-tu-veux-du-pain	Vous voulez du pain ?
@@ -40,8 +42,13 @@ ls-a1-imperative-prends-ton-manteau-il-fait-froid	Prenez votre manteau, il fait 
 ls-a1-imperative-tournez-a-gauche-apres-la-poste	Tourne à gauche après la poste.
 ls-a1-imperative-regarde-il-neige	Regardez, il neige !
 ls-a1-imperative-ne-touche-pas-c-est-chaud	Ne touchez pas, c'est chaud !
+ls-a1-moi-toi-tu-viens-avec-moi	Vous venez avec moi ?
+ls-a1-moi-toi-on-mange-chez-toi-ou-chez	On mange chez vous ou chez moi ?
+ls-a1-ir-re-verbs-vous-prenez-du-sucre	Tu prends du sucre ?
+ls-a1-ir-re-verbs-qu-est-ce-que-tu-dis	Qu'est-ce que vous dites ?
 ls-a2-weekend-qu-est-ce-que-tu-as	Qu'est-ce que vous avez fait ce week-end ?
 ls-a2-went-tu-es-sortie-hier-soir	Vous êtes sortie hier soir ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	Tu es arrivé à quelle heure ?
 ls-a2-routine-tu-te-leves-tot-le-week	Vous vous levez tôt le week-end ?
 ls-a2-invite-ca-te-dit-d-aller-au	Ça vous dit d'aller au cinéma ce soir ?
 ls-a2-invite-tu-veux-venir-diner-samedi	Vous voulez venir dîner samedi ?
@@ -64,6 +71,13 @@ ls-a2-possessives-vous-avez-votre-billet	Tu as ton billet ?
 ls-a2-obligation-tu-n-es-pas-oblige-de	Vous n'êtes pas obligé de venir.
 ls-a2-obligation-tu-n-es-pas-oblige-de	Vous n'êtes pas obligés de venir.
 ls-a2-how-long-tu-habites-ici-depuis-quand	Vous habitez ici depuis quand ?
+ls-a2-savoir-connaitre-tu-sais-conduire	Vous savez conduire ?
+ls-a2-savoir-connaitre-je-sais-que-tu-as-raison	Je sais que vous avez raison.
+ls-a2-savoir-connaitre-vous-savez-si-le-magasin-est	Tu sais si le magasin est ouvert ?
+ls-a2-adverbs-tu-conduis-trop-vite	Vous conduisez trop vite !
+ls-a2-adverbs-ferme-la-porte-doucement	Fermez la porte doucement !
+ls-a2-adverbs-ferme-la-porte-doucement	Fermez doucement la porte !
+ls-a2-verbs-a-de-n-oublie-pas-d-acheter-du	N'oubliez pas d'acheter du pain !
 ls-b1-opinion-je-pense-que-tu-as-raison	Je crois que vous avez raison.
 ls-b1-opinion-je-pense-que-tu-as-raison	Je trouve que vous avez raison.
 ls-b1-opinion-qu-est-ce-que-tu-en	Qu'est-ce que vous en pensez ?
@@ -101,6 +115,9 @@ ls-b1-indirect-questions-tu-sais-ou-il-habite	Vous savez où il habite ?
 ls-b1-indirect-questions-dis-moi-ce-que-tu-veux	Dites-moi ce que vous voulez.
 ls-b1-indirect-questions-pouvez-vous-me-dire-a-quelle	Peux-tu me dire à quelle heure part le train ?
 ls-b1-plus-que-parfait-tu-avais-fini-tes-devoirs	Vous aviez fini vos devoirs ?
+ls-b1-indefinites-j-ai-quelque-chose-d-important	J'ai quelque chose d'important à vous dire.
+ls-b1-lequel-celui-prends-celle-qui-te-plait	Prenez celle qui vous plaît.
+ls-b1-lequel-celui-prends-celle-qui-te-plait	Prenez celui qui vous plaît.
 ls-b2-doubt-il-n-est-pas-necessaire-que	Il n'est pas nécessaire que vous veniez.
 ls-b2-regrets-tu-aurais-pu-me-prevenir	Vous auriez pu me prévenir !
 ls-b2-react-tu-plaisantes	Vous rigolez ?

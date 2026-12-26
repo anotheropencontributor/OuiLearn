@@ -54,9 +54,17 @@ interface EntryDao {
 
     /**
      * Every entry, the learner's own cards included, light: what the app needs to find words in a text.
-     * Le or la ending rules made into cards (« -ence ») aren't words, so they are left out.
+     * Le or la ending rules made into cards (« -ence ») aren't words, so they are left out. Of the json, only
+     * the part of speech is read, and all of it for the few terms of several words with a feminine: the examples
+     * and the rest are several times the size of what is needed.
      */
-    @Query("SELECT id, term, gloss, level, region, json FROM entries WHERE NOT (custom = 1 AND term LIKE '-%') AND type != 'Sentence'")
+    @Query(
+        """
+        SELECT id, term, gloss, level, region, CASE WHEN instr(json, '"pos":"') > 0 THEN substr(json, instr(json, '"pos":"') + 7, $POS_LENGTH) END AS pos,
+            CASE WHEN instr(term, ' ') > 0 AND instr(json, '"feminine":') > 0 THEN json END AS feminineIn
+        FROM entries WHERE NOT (custom = 1 AND term LIKE '-%') AND type != 'Sentence'
+        """,
+    )
     suspend fun markWords(): List<MarkRow>
 
     /** Expressions, constructions, and linking words, the easiest first, without the crude ones no list shows. */
@@ -180,6 +188,9 @@ interface EntryDao {
     fun observeRows(): Flow<List<EntryRow>>
 }
 
+/** More than the longest part of speech of the decks. */
+private const val POS_LENGTH = 60
+
 /** True for a card that answers took past its first steps, forgotten since or not. */
 private const val PAST_STEPS = "(state IN ('Review', 'Relearning') AND reps > 0)"
 
@@ -206,6 +217,14 @@ private const val SUMMED_CARDS = """
 private const val CARD_SUMMARY = "$SUMMED_CARDS GROUP BY entryId"
 
 /**
+ * True for a card that says more of its word than that it is new. For a question about the words a
+ * learner has met or marked, summing up only these cards gives the same answer as summing up all of
+ * them, and is much quicker, as most of the cards are new. Only the numbers of new and of all cards come
+ * out lower, by as many each, so they can be compared but not shown.
+ */
+private const val SAYS_MORE = "(state != 'New' OR flag != 'None' OR priority > 0)"
+
+/**
  * The one rule for a word the learner knows, over a [CARD_SUMMARY] called `a` (docs/STUDYING.md): it
  * is marked I know it ([MARKED]), or one of its cards is past its first steps ([LEARNED]). Forgetting
  * a card doesn't undo that, and a word marked Not sure or Ignored isn't known. Browse's list says the
@@ -227,7 +246,8 @@ private const val UNLISTED = """e.json LIKE '%"unlisted":true%'"""
 /**
  * The priority of a card the learner asked for, higher than that of one that came with a whole list
  * ([app.ouilearn.data.WordLists]), so that a word added while a long list is being learned doesn't wait
- * for its end. Until 2.1.0 there was only [LISTED], and any number above 0 means asked for.
+ * for its end. Until 2.1.0 there was only [LISTED] ([app.ouilearn.data.EarlierAsks]), and any number
+ * above 0 means asked for.
  */
 const val ASKED = 2
 const val LISTED = 1
@@ -236,6 +256,14 @@ const val LISTED = 1
 const val PART_ALL = 0
 const val PART_PHRASES = 1
 const val PART_WORDS = 2
+
+/** Where [CardDao.fresh] looks for new cards when it isn't given a topic. */
+const val AMONG_LEVELS = 0
+const val AMONG_HAND_WRITTEN = 1
+const val AMONG_MET = 2
+
+/** True for a card that has been answered or sorted. The index on the state only helps when the states are named. */
+private const val MET = "state IN ('Learning', 'Review', 'Relearning')"
 
 /**
  * True when card `c` has no mark that keeps a new card back. A listening card that an earlier version
@@ -294,7 +322,12 @@ interface CardDao {
     suspend fun deleteAll()
 
     /** The words answered from [since] up to, but not at, [until]: the study day so far, say. */
-    @Query("SELECT DISTINCT entryId FROM cards WHERE (introducedAt >= :since AND introducedAt < :until) OR (lastReview >= :since AND lastReview < :until)")
+    @Query(
+        """
+        SELECT entryId FROM cards WHERE introducedAt >= :since AND introducedAt < :until
+        UNION SELECT entryId FROM cards WHERE $MET AND lastReview >= :since AND lastReview < :until
+        """,
+    )
     suspend fun metSince(since: Long, until: Long): List<String>
 
     /** Of the words the learner asked for, those first met from [since] up to, but not at, [until]. */
@@ -326,6 +359,38 @@ interface CardDao {
      */
     @Query("UPDATE cards SET priority = MAX(priority, :priority), flag = CASE WHEN flag = 'Ignored' THEN 'None' ELSE flag END WHERE entryId = :entryId")
     suspend fun prioritise(entryId: String, priority: Int = ASKED)
+
+    /**
+     * Puts every word asked for before those of a list; see [app.ouilearn.data.EarlierAsks]. The cards that
+     * [keepOtherDirections] put first weren't asked for, and only their Production card has the priority.
+     */
+    @Query(
+        """
+        UPDATE cards SET priority = $ASKED WHERE priority = $LISTED
+            AND entryId NOT IN (SELECT entryId FROM cards WHERE direction = 'Recognition' AND priority = 0)
+        """
+    )
+    suspend fun raiseListed()
+
+    /**
+     * Includes those of [ids] that the learner has started, as if they had asked for them. An ignored word stays out.
+     */
+    @Query(
+        """
+        UPDATE cards SET priority = $LISTED WHERE priority = 0
+            AND entryId IN (SELECT entryId FROM cards WHERE entryId IN (:ids) GROUP BY entryId HAVING MAX(state != 'New') = 1 AND MAX(flag = 'Ignored') = 0)
+        """
+    )
+    suspend fun keepIncluded(ids: List<String>)
+
+    /** Of [ids], those the learner has started that wait only because their region isn't one of [regions]. */
+    @Query(
+        """
+        SELECT entryId FROM cards JOIN entries ON entries.id = entryId WHERE entryId IN (:ids) AND region NOT IN (:regions)
+            GROUP BY entryId HAVING MAX(state != 'New') = 1 AND MAX(flag = 'Ignored') = 0 AND MAX(priority) = 0
+        """
+    )
+    suspend fun pausedAmong(ids: List<String>, regions: List<String>): List<String>
 
     /** Of [ids], the entries whose cards are all still new, unflagged and not asked for. */
     @Query(
@@ -559,16 +624,32 @@ interface CardDao {
      * With a [topic], the topic's words are picked out first: the CASE below asks the same again,
      * but SQLite can only start from the topic's list when it is said on its own, and otherwise goes
      * through every new card.
+     *
+     * Without one, [among] says which words are picked out first in the same way, so that the thousands of
+     * others are neither looked up nor sorted: those of the levels [near], with the learner's own cards and
+     * what they asked for at any level ([AMONG_LEVELS]), the few that aren't in the frequency deck
+     * ([AMONG_HAND_WRITTEN]), or those with a card started ([AMONG_MET]).
+     * A word asked for in one direction only brings its others along, so the levels are asked again below:
+     * a card of a later level mustn't count towards the [limit] of an earlier one.
+     *
+     * The plus before the state keeps SQLite off its index, which leads to nearly every card there is.
      */
     @Query(
         """
         SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
-        WHERE c.state = 'New' AND $FRESH_FLAG AND c.direction IN (:directions)
-            AND (:topic IS NULL OR c.entryId IN (SELECT entryId FROM entry_topics WHERE topic = :topic))
+        WHERE +c.state = 'New' AND $FRESH_FLAG AND c.direction IN (:directions)
+            AND c.entryId IN (
+                SELECT entryId FROM entry_topics WHERE topic = :topic
+                UNION ALL SELECT id FROM entries WHERE :topic IS NULL AND :among = $AMONG_LEVELS AND level IN (:near)
+                UNION ALL SELECT id FROM entries WHERE :topic IS NULL AND :among = $AMONG_LEVELS AND id GLOB 'user-*'
+                UNION ALL SELECT entryId FROM cards WHERE :topic IS NULL AND :among = $AMONG_LEVELS AND priority > 0
+                UNION ALL SELECT id FROM entries WHERE :topic IS NULL AND :among = $AMONG_HAND_WRITTEN AND id NOT GLOB 'lx-*'
+                UNION ALL SELECT entryId FROM cards WHERE :topic IS NULL AND :among = $AMONG_MET AND $MET)
+            AND (:topic IS NOT NULL OR :among != $AMONG_LEVELS OR c.priority > 0 OR e.custom OR e.level IN (:near))
             AND CASE WHEN :topic IS NULL THEN c.priority > 0 OR (e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions)
                     AND e.deck IN (:decks) AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
                     AND NOT ($UNLISTED))
-                ELSE e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions) AND NOT ($UNLISTED)
+                ELSE (c.priority > 0 OR (e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions) AND NOT ($UNLISTED)))
                     AND EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic) END
             AND (c.direction = 'Recognition' OR (NOT :staggered AND c.direction != 'Listening') OR EXISTS (
                 SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != 'Listening'
@@ -576,7 +657,7 @@ interface CardDao {
                     AND (c.direction != 'Listening' OR s.flag = 'None')
                     AND s.state != 'New' AND NOT (COALESCE(s.introducedAt, s.lastReview) >= :dayStart AND COALESCE(s.introducedAt, s.lastReview) < :dayEnd)))
             AND NOT EXISTS (
-                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
+                SELECT 1 FROM cards s WHERE s.entryId = e.id AND s.direction != c.direction
                     AND ((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd) OR (s.lastReview >= :dayStart AND s.lastReview < :dayEnd)))
             AND (:part = $PART_ALL OR (:part = $PART_PHRASES) = (e.deck = 'core'))
             AND (:sentences OR e.type != 'Sentence')
@@ -599,6 +680,8 @@ interface CardDao {
         topics: List<String>,
         topic: String?,
         startLevel: String,
+        among: Int,
+        near: List<String>,
         staggered: Boolean,
         dayStart: Long,
         dayEnd: Long,
@@ -677,8 +760,12 @@ interface CardDao {
     @Query("SELECT COUNT(*) FROM cards WHERE introducedAt >= :since AND introducedAt < :until")
     suspend fun introducedSince(since: Long, until: Long): Int
 
+    @Query("SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId WHERE c.introducedAt >= :since AND c.introducedAt < :until AND e.type = 'Sentence'")
+    suspend fun introducedSentencesSince(since: Long, until: Long): Int
+
+    /** Words and expressions below a level. A lesson's sentence is no easier word, whatever its level. */
     @Query(
-        "SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId WHERE c.introducedAt >= :since AND c.introducedAt < :until AND e.level < :below",
+        "SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId WHERE c.introducedAt >= :since AND c.introducedAt < :until AND e.level < :below AND e.type != 'Sentence'",
     )
     suspend fun introducedBelowSince(since: Long, until: Long, below: String): Int
 
@@ -695,8 +782,19 @@ interface CardDao {
     )
     fun observeUpcoming(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Long>>
 
-    @Query("SELECT state, flag, stability FROM cards")
-    fun observeMaturity(): Flow<List<CardMaturity>>
+    /**
+     * How many cards there are of each kind, by state, mark, and whether they are [settled] or more
+     * stable. Most are new without a mark. Those are counted on their own, since grouping sorts every
+     * card it is given, and by going through the table, which is quicker here than the index by state.
+     */
+    @Query(
+        """
+        SELECT state, flag, stability >= :settled AS settled, COUNT(*) AS cards FROM cards
+        WHERE state != 'New' OR flag != 'None' GROUP BY state, flag, stability >= :settled
+        UNION ALL SELECT 'New', 'None', 0, COUNT(*) FROM cards NOT INDEXED WHERE state = 'New' AND flag = 'None'
+        """
+    )
+    fun observeMaturity(settled: Double): Flow<List<CardMaturity>>
 
     /**
      * The words of each level for Progress: those of the learner's lists, and any other they have
@@ -707,7 +805,7 @@ interface CardDao {
         SELECT e.level AS level, COUNT(*) AS total, COALESCE(SUM($LEARNED), 0) AS learned, COALESCE(SUM($MARKED), 0) AS marked,
             COALESCE(SUM(a.flagRank = 0 AND a.learnedCards = 0 AND a.newCards < a.totalCards), 0) AS learning,
             COALESCE(SUM(a.flagRank = 1), 0) AS unsure
-        FROM entries e LEFT JOIN ($CARD_SUMMARY) a ON a.entryId = e.id
+        FROM entries e LEFT JOIN ($SUMMED_CARDS WHERE $SAYS_MORE GROUP BY entryId) a ON a.entryId = e.id
         WHERE e.type != 'Sentence' AND NOT (e.custom = 1 AND e.term LIKE '-%')
             AND ((e.region IN (:regions) AND e.deck != 'topics' AND NOT ($UNLISTED)) OR a.newCards < a.totalCards OR a.flagRank = 2 OR a.priority > 0)
         GROUP BY e.level
@@ -729,7 +827,9 @@ interface CardDao {
         FROM (
             SELECT a.flagRank, a.learnedCards, a.newCards, a.totalCards, e.custom,
                 e.type != 'Sentence' AND NOT (e.custom = 1 AND e.term LIKE '-%') AS word
-            FROM entries e JOIN ($CARD_SUMMARY) a ON a.entryId = e.id
+            FROM entries e JOIN (
+                $SUMMED_CARDS WHERE $SAYS_MORE OR entryId IN (SELECT id FROM entries WHERE custom = 1) GROUP BY entryId
+            ) a ON a.entryId = e.id
             WHERE a.newCards < a.totalCards OR a.flagRank > 0 OR e.custom = 1
         ) w
         """
@@ -791,7 +891,7 @@ interface CardDao {
     suspend fun levelStarted(level: String, regions: List<String>): LevelCount
 }
 
-data class CardMaturity(val state: String, val flag: String, val stability: Double)
+data class CardMaturity(val state: String, val flag: String, val settled: Boolean, val cards: Int)
 
 @Dao
 interface ReviewDao {
@@ -823,6 +923,13 @@ interface ReviewDao {
     /** Files every review of [from] under [to], when an entry's ID changes. */
     @Query("UPDATE reviews SET entryId = :to WHERE entryId = :from")
     suspend fun move(from: String, to: String)
+
+    /** Files the review of [from] made at [reviewedAt] under [to]. */
+    @Query("UPDATE reviews SET entryId = :to WHERE entryId = :from AND direction = :direction AND reviewedAt = :reviewedAt")
+    suspend fun moveOne(from: String, to: String, direction: Direction, reviewedAt: Long)
+
+    @Query("SELECT * FROM reviews WHERE entryId = :entryId ORDER BY reviewedAt")
+    suspend fun of(entryId: String): List<ReviewEntity>
 
     /** Reviews of cards that had graduated, which is what the daily review limit counts, from [since] up to, but not at, [until]. */
     @Query("SELECT COUNT(*) FROM reviews WHERE reviewedAt >= :since AND reviewedAt < :until AND stateBefore = 'Review'")
@@ -935,7 +1042,7 @@ interface ReviewDao {
         """
         SELECT e.id AS id, e.term AS term, e.gloss AS gloss, COUNT(*) AS misses
         FROM reviews r JOIN entries e ON e.id = r.entryId
-        WHERE r.reviewedAt >= :since AND r.rating = 1 AND r.stateBefore = 'Review'
+        WHERE r.reviewedAt >= :since AND r.rating = 1 AND r.stateBefore = 'Review' AND e.type != 'Sentence'
             AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = r.entryId AND c.flag = 'Ignored')
             AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR EXISTS (SELECT 1 FROM cards c WHERE c.entryId = r.entryId AND c.priority > 0))
         GROUP BY e.id

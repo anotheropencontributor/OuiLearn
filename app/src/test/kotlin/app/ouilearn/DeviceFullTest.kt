@@ -32,6 +32,7 @@ import androidx.work.testing.TestListenableWorkerBuilder
 import androidx.work.testing.WorkManagerTestInitHelper
 import app.ouilearn.data.AutoBackupWorker
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.settingsStore
 import app.ouilearn.reminders.RealignWorker
 import app.ouilearn.reminders.ReminderWorker
@@ -75,7 +76,12 @@ class DeviceFullTest {
     fun saysSoAndOpensOnceThereIsRoom() {
         ActivityScenario.launch(OuiLearnActivity::class.java).use {
             compose.waitUntil(10_000) { shows("Your device is full") }
-            assertTrue(shows("Nothing is lost."))
+            // A new learner has nothing to lose yet.
+            assertTrue(shows("free space to get started."))
+            assertTrue(!shows("Don’t uninstall OuiLearn"))
+            assertTrue(app.getDatabasePath(OuiDatabase.NAME).run { parentFile!!.mkdirs(); createNewFile() })
+            it.recreate()
+            compose.waitUntil(10_000) { shows("Nothing is lost.") }
             assertTrue(shows("Don’t uninstall OuiLearn"))
             compose.onNodeWithText("Try again").assertHeightIsAtLeast(48.dp).performClick()
             compose.waitUntil(10_000) { shows("There still isn’t enough space.") }

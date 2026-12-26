@@ -26,12 +26,15 @@ import app.ouilearn.core.text.SoundsLike
 import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Pitfall
 import app.ouilearn.data.SessionCards
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
+import app.ouilearn.data.StudyDay
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.TodayProgress
 import app.ouilearn.data.TypedWord
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
@@ -71,6 +74,8 @@ data class StudyUiState(
     val finished: Boolean = false,
     /** Only learning cards are left and the next one isn't due yet: when it is, in epoch ms. */
     val waitingUntil: Long? = null,
+    /** While no card is left to show: the day as it stands after the last answer. The page's own counts can be a moment behind. */
+    val counted: TodayProgress? = null,
     val celebration: Celebration? = null,
     val cardToken: Long = 0,
     /** The card is an easier word mixed in from below the learner's level, to check they know it. */
@@ -89,6 +94,8 @@ data class StudyUiState(
     val metWords: List<Entry> = emptyList(),
     /** And the ones already known that were answered Again. */
     val slippedWords: List<Entry> = emptyList(),
+    /** What to look out for with some of [slippedWords], by their ids. */
+    val pitfalls: Map<String, Pitfall> = emptyMap(),
     /** Set with [metWords]: how many cards were answered, where [reviewed] counts each time one was. */
     val cardsDone: Int = 0,
     /** Set with [metWords]: the ids of every word answered. */
@@ -134,9 +141,13 @@ class StudyViewModel(
     private val _state = MutableStateFlow(StudyUiState())
     val state: StateFlow<StudyUiState> = _state.asStateFlow()
 
+    /** The day's counts as the page last showed them. */
+    internal var countsSeen: TodayProgress? = null
+
     private var cards = SessionCards()
     private val entries = mutableMapOf<String, Entry>()
     private val notes = mutableMapOf<String, String>()
+    private val foundPitfalls = mutableMapOf<String, Pitfall>()
     private val easierIds = mutableSetOf<String>()
 
     /** The session's words that had never been studied when it took them in. */
@@ -169,15 +180,14 @@ class StudyViewModel(
     private var bestBefore = 0
     private var waitJob: Job? = null
     private var watchJob: Job? = null
+    private var countJob: Job? = null
 
     init {
         viewModelScope.launch {
             deckReady.first { it }
             repo.settle()
             val today = stats.today().first()
-            goalPending = !today.streak.goalMetToday
-            reviewedBefore = today.reviewedToday
-            bestBefore = today.streak.best
+            countFrom(today)
             val settings = settingsRepo.current()
             practice = words.isNotEmpty() || topic != null && (practiceChoice ?: !settings.topicPracticeCounts)
             _state.update { it.copy(settings = settings, practice = practice) }
@@ -189,13 +199,14 @@ class StudyViewModel(
             } else {
                 val session = repo.buildSession(settings, topic, mode)
                 easierIds += session.easier
-                val batch = session.onBreak && !whole && topic == null && mode == StudyMode.All
+                val batch = session.inBatches && !whole && topic == null && mode == StudyMode.All
                 _state.update { it.copy(batch = batch) }
                 if (batch) session.cards.take(settings.dailyGoal) else session.cards
             }
             admit(first)
             if (startWithMore && !cards.hasReady(nowMillis())) admit(nextBatch())
             showNext()
+            if (settings.answerMode == AnswerMode.Type) deck.answers.prepare()
         }
         viewModelScope.launch {
             settingsRepo.settings.collect { s -> _state.update { it.copy(settings = s) } }
@@ -222,24 +233,41 @@ class StudyViewModel(
 
     /**
      * The next cards: after a break as many as the daily goal again, or all that is left once the break is
-     * over. Otherwise those past the day's limits, from the same queue in the same order: reviews the daily
-     * maximum held back, or else a few new cards. Empty when the day has nothing more to give.
+     * over, and otherwise the day's own while there are any ([restOfDay]). Then those past the day's limits,
+     * from the same queue in the same order: reviews the daily maximum held back, or else a few new cards.
+     * Empty when the day has nothing more to give.
      */
     private suspend fun nextBatch(): List<CardEntity> {
         if (practice || topic != null) return emptyList()
-        if (_state.value.batch) {
+        val today = stats.today().first()
+        // Fewer answers than the session has counted: a new study day has begun.
+        if (today.untouched(mode) || today.reviewedToday < reviewedBefore + _state.value.reviewed) countFrom(today)
+        if (_state.value.batch || today.untouched(mode)) {
             val settings = settingsRepo.current()
             val session = repo.buildSession(settings)
             easierIds += session.easier
-            _state.update { it.copy(batch = session.onBreak) }
+            _state.update { it.copy(batch = session.inBatches) }
             val next = cards.newTo(session.cards)
-            if (next.isNotEmpty()) return if (session.onBreak) next.take(settings.dailyGoal) else next
+            if (next.isNotEmpty()) return if (session.inBatches) next.take(settings.dailyGoal) else next
         }
-        val extra = stats.today().first().more(mode)
+        if (today.restOfDay(mode) > 0) {
+            val session = repo.buildSession(settingsRepo.current(), mode = mode)
+            easierIds += session.easier
+            val next = cards.newTo(session.cards)
+            if (next.isNotEmpty()) return next
+        }
+        val extra = today.more(mode)
         if (extra.none) return emptyList()
         val session = repo.buildSession(_state.value.settings, mode = mode, extra = extra)
         easierIds += session.easier
         return session.cards
+    }
+
+    /** Starts the count towards the goal of [today], which can be a later day than the one the session began on. */
+    private fun countFrom(today: TodayProgress) {
+        goalPending = !today.streak.goalMetToday
+        reviewedBefore = today.reviewedToday - _state.value.reviewed
+        bestBefore = today.streak.best
     }
 
     /**
@@ -279,7 +307,10 @@ class StudyViewModel(
     fun setTyping(on: Boolean) {
         val mode = if (on) AnswerMode.Type else AnswerMode.Flip
         _state.update { it.copy(settings = it.settings.copy(answerMode = mode), typed = "") }
-        viewModelScope.launch { settingsRepo.update { it.copy(answerMode = mode) } }
+        viewModelScope.launch {
+            settingsRepo.update { it.copy(answerMode = mode) }
+            if (on) deck.answers.prepare()
+        }
     }
 
     /** Folds the overview beside the card down to the day's goal or opens it again, for this session and the next. */
@@ -313,18 +344,21 @@ class StudyViewModel(
                 // Dictation asks for the article only when it was heard.
                 requireArticle = s.settings.genderWhenTyping && (card.direction != Direction.Listening || s.settings.showArticles),
                 formsOf = deck.answers.readingsOf(s.typed),
+                isEnglishWord = if (card.direction == Direction.Recognition) deck.answers.isEnglishWord() else { _ -> false },
+                genderOf = if (card.direction == Direction.Production) deck.answers.gendersIn(s.typed) else { _ -> null },
             )
             val result = when (card.direction) {
-                Direction.Production -> checker.checkFrench(
-                    s.typed, entry, s.settings.region, deck.answers.sameMeaning(entry), deck.answers.mixedUp(entry),
-                )
+                Direction.Production -> {
+                    val same = deck.answers.sameMeaning(entry, s.typed)
+                    checker.checkFrench(s.typed, entry, s.settings.region, same, deck.answers.mixedUp(entry, s.typed, same))
+                }
                 // Typing a listening card is dictation: what was heard, not another word that means the
                 // same. A word that sounds the same was heard right.
                 Direction.Listening -> checker.checkHeard(
                     s.typed, entry, s.settings.region, s.soundsLike?.all.orEmpty(),
                     ruledOut = homophones?.of(entry.id)?.bare.orEmpty(),
                 )
-                Direction.Recognition -> checker.checkEnglish(s.typed, entry)
+                Direction.Recognition -> checker.checkEnglish(s.typed, entry, deck.answers.opposites(entry))
             }
             val another = when (result.verdict) {
                 Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound, Verdict.Close, Verdict.Wrong -> true
@@ -357,6 +391,7 @@ class StudyViewModel(
         busy {
             val (updated, undo) = repo.grade(card, rating, s.settings, nowMillis() - shownAt)
             cards.answered(updated, rating, undo)
+            if (rating == Rating.Again) lookOut(s.entry)
             _state.update { it.copy(reviewed = it.reviewed + 1) }
             checkGoal()
             showNext()
@@ -369,14 +404,26 @@ class StudyViewModel(
         if (word != null && topic != null && countsForTopic && word !in practised) onPractised(topic, 1)
         if (word != null) practised += word
         cards.practised(rating)
+        if (rating == Rating.Again) lookOut(_state.value.entry)
         _state.update { it.copy(reviewed = it.reviewed + 1) }
         showNext()
+    }
+
+    /** Finds the pitfall of a word just missed while the session goes on, so the end has it at once. */
+    private fun lookOut(entry: Entry?) {
+        if (entry == null || entry.id in foundPitfalls) return
+        viewModelScope.launch {
+            foundPitfalls[entry.id] = deck.answers.pitfall(entry) ?: return@launch
+            _state.update { if (it.slippedWords.isEmpty()) it else it.withWords() }
+        }
     }
 
     /** What the session was about, for the page it ends or waits on. */
     private fun StudyUiState.withWords(): StudyUiState {
         val (met, slipped) = cards.words(newWords)
-        return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get), cardsDone = cards.answered, answeredWords = cards.answeredWords)
+        // « savoir » and « connaître » both missed say it once.
+        val told = slipped.mapNotNull { id -> foundPitfalls[id]?.let { id to it } }.distinctBy { (_, it) -> if (it is Pitfall.MixedUp) it.text else it }.toMap()
+        return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get), pitfalls = told, cardsDone = cards.answered, answeredWords = cards.answeredWords)
     }
 
     private suspend fun checkGoal() {
@@ -501,8 +548,15 @@ class StudyViewModel(
     }
 
     /** No card on screen: the session waits, or is over. */
-    private fun pause(change: (StudyUiState) -> StudyUiState) = _state.update {
-        change(it).copy(loading = false, card = null, entry = null, canUndo = cards.canUndo, remaining = cards.left).withWords()
+    private fun pause(change: (StudyUiState) -> StudyUiState) {
+        countJob?.cancel()
+        _state.update {
+            change(it).copy(loading = false, card = null, entry = null, canUndo = cards.canUndo, remaining = cards.left, counted = null).withWords()
+        }
+        if (ofTheDay) countJob = viewModelScope.launch {
+            val today = stats.today().first()
+            _state.update { it.copy(counted = today) }
+        }
     }
 
     /**
@@ -518,6 +572,7 @@ class StudyViewModel(
     private fun show(card: CardEntity) {
         val entry = entries[card.entryId] ?: return showNext()
         waitJob?.cancel()
+        countJob?.cancel()
         val settings = _state.value.settings
         shownAt = nowMillis()
         val token = ++cardCounter
@@ -526,6 +581,7 @@ class StudyViewModel(
                 loading = false,
                 finished = false,
                 waitingUntil = null,
+                counted = null,
                 card = card,
                 entry = entry,
                 note = notes[card.entryId],
@@ -583,11 +639,13 @@ class StudyViewModel(
         val notReviewed = latest != null && latest.flag == Flag.Mastered && !settings.reviewMastered && !practice
         if (latest == null || entry == null || flaggedOut || latest.flag == Flag.Ignored || notReviewed) {
             cards.remove(id, forget = latest == null || entry == null || latest.flag != Flag.Shaky)
-            showNext()
+            val into = if (latest == null || entry == null) deck.joiner.joinedInto(id) else null
+            if (into != null) goOnWith(into, shown.direction) else showNext()
             return
         }
-        // Answered in another session since this one read it, such as a topic's session opened from the word's page.
-        if (!practice && latest.reps > shown.reps) {
+        // Answered in another session since this one read it, such as a topic's session opened from the word's
+        // page. A review that is still due wasn't: it holds the answers to the learner's own card, just joined.
+        if (!practice && latest.reps > shown.reps && !(latest.state == CardState.Review && dueToday(latest))) {
             cards.answeredElsewhere(latest)
             showNext()
             return
@@ -607,6 +665,15 @@ class StudyViewModel(
             )
         }
     }
+
+    /** The learner's own card on screen was joined into the deck's card [id], which has its turn later in the session. */
+    private fun goOnWith(id: String, direction: Direction) = busy {
+        val card = repo.observeCards(id).first().firstOrNull { it.direction == direction }
+        if (card != null && card.flag != Flag.Ignored && (practice || dueToday(card))) admit(listOf(card))
+        showNext()
+    }
+
+    private fun dueToday(card: CardEntity) = card.due < StudyDay(_state.value.settings.dayStartHour).end(nowMillis())
 
     override fun onCleared() {
         speaker.stop()

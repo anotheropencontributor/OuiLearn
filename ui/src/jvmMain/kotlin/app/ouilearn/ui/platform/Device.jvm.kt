@@ -14,7 +14,10 @@ package app.ouilearn.ui.platform
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.window.DialogProperties
@@ -24,6 +27,7 @@ import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import app.ouilearn.ui.components.interfaceLocale
+import app.ouilearn.ui.theme.SystemDarkTheme
 import java.util.TimeZone
 
 // The desktop has no notification permission and no settings screens to open; these keep the shared
@@ -32,7 +36,8 @@ import java.util.TimeZone
 @Composable
 actual fun appVersion(): String = System.getProperty("ouilearn.version") ?: "dev"
 
-actual fun systemName(): String = "${System.getProperty("os.name")} ${System.getProperty("os.version")}"
+// Java still has the Mac's old name, Mac OS X.
+actual fun systemName(): String = "${System.getProperty("os.name").replace("Mac OS X", "macOS")} ${System.getProperty("os.version")}"
 
 @Composable
 actual fun rememberSystemSettings(): SystemSettings = remember {
@@ -71,6 +76,9 @@ actual fun hasHardwareKeyboard(): Boolean = true
 
 actual fun commandIsMeta(): Boolean = System.getProperty("os.name").orEmpty().startsWith("Mac")
 
+@Composable
+actual fun deviceVibrates(): Boolean = false
+
 actual fun pointsWithMouse(): Boolean = true
 
 actual fun hearsStatesOnly(): Boolean = true
@@ -78,13 +86,18 @@ actual fun hearsStatesOnly(): Boolean = true
 actual fun bundlesSkia(): Boolean = true
 
 @Composable
-actual fun screenReaderOn(): Boolean = false
+actual fun screenReaderOn(): Boolean = SystemScreenReader.on
+
+/** Whether a screen reader is known to run. The desktop app asks a Mac, and it is no until it has. */
+object SystemScreenReader {
+    var on: Boolean by mutableStateOf(false)
+}
 
 @Composable
 actual fun tooltipIsInTheWay(): Boolean = false
 
 @Composable
-actual fun deviceInDarkTheme(): Boolean = isSystemInDarkTheme()
+actual fun deviceInDarkTheme(): Boolean = SystemDarkTheme.on ?: isSystemInDarkTheme()
 
 actual fun fullWindowDialog(): DialogProperties = DialogProperties(usePlatformDefaultWidth = false)
 

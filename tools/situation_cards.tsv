@@ -39,7 +39,7 @@ annoyance	tp-avoir-le-seum	# avoir le seum
 annoyance	en-avoir-par-dessus-la-tete	# en avoir par-dessus la tête
 annoyance	il-ne-faut-pas-pousser	# il ne faut pas pousser (mémé dans les orties)
 annoyance	la-goutte-d-eau	# la goutte d'eau qui fait déborder le vase
-annoyance	etre-sur-le-gros-nerf	# être sur le gros nerf
+feelings	etre-sur-le-gros-nerf	# être sur le gros nerf
 annoyance	etre-a-bout	# être à bout
 feelings	avoir-hate-de	# avoir hâte (de)
 feelings	avoir-la-banane	# avoir la banane
@@ -48,6 +48,7 @@ feelings	avoir-le-moral	# avoir le moral
 feelings	broyer-du-noir	# broyer du noir
 feelings	fou-de-joie	# fou de joie / folle de joie
 feelings	coup-de-blues	# un coup de blues
+feelings	papillons-dans-l-estomac	# avoir des papillons dans l'estomac
 difficulty	tp-avoir-de-la-misere	# avoir de la misère à
 difficulty	tp-fin-du-mois	# avoir du mal à boucler les fins de mois
 difficulty	pain-sur-la-planche	# avoir du pain sur la planche
@@ -56,19 +57,41 @@ difficulty	pas-de-la-tarte	# ce n'est pas de la tarte
 difficulty	ne-pas-etre-sorti-de-l-auberge	# ne pas être sorti de l'auberge
 difficulty	ne-pas-etre-sorti-du-bois	# ne pas être sorti du bois
 difficulty	dans-de-beaux-draps	# être dans de beaux draps
+difficulty	de-la-broue-dans-le-toupet	# avoir de la broue dans le toupet
 difficulty	tp-etre-debordee	# être débordé(e)
 difficulty	etre-sous-l-eau	# être sous l'eau
 encourage	c-est-parti	# c'est parti !
 encourage	tenir-bon	# tenir bon
 encourage	tenir-le-coup	# tenir le coup
 encourage	valoir-la-peine	# valoir la peine
+reassure	en-faire-tout-un-fromage	# en faire tout un fromage
 reassure	pas-de-probleme	# pas de problème
 advise	garder-la-tete-froide	# garder la tête froide
 advise	mieux-vaut	# mieux vaut
 advise	prendre-du-recul	# prendre du recul
 reproach	en-faire-tout-un-fromage	# en faire tout un fromage
+reproach	en-faire-tout-un-plat	# en faire tout un plat
 reproach	faire-la-sourde-oreille	# faire la sourde oreille
 reproach	mettre-son-grain-de-sel	# mettre son grain de sel
 reproach	occupe-toi-de-tes-oignons	# occupe-toi de tes oignons
 reproach	tourner-autour-du-pot	# tourner autour du pot
 promise	faire-de-son-mieux	# faire de son mieux
+invite	ca-te-dit	# ça te dit ?
+invite	et-si-imparfait	# et si + imparfait
+invite	pourquoi-ne-pas	# pourquoi ne pas + infinitif
+invite	avoir-envie-de	# avoir envie de
+invite	d-accord	# d'accord
+invite	ca-marche	# ça marche
+invite	lx-volontiers-adv	# volontiers
+phone	coup-de-fil	# passer un coup de fil (à qqn)
+phone	excusez-moi-de-vous-deranger	# excusez-moi de vous déranger / excuse-moi de te déranger
+phone	pouvez-vous-repeter	# pouvez-vous répéter, s'il vous plaît ?
+unwell	tp-avoir-mal-a	# avoir mal à…
+unwell	tp-se-sentir-mal	# ne pas se sentir bien
+unwell	tp-attraper-froid	# attraper froid
+unwell	tomber-malade	# tomber malade
+unwell	tp-se-casser	# se casser (le bras, la jambe…)
+unwell	tp-prendre-rendez-vous	# prendre rendez-vous
+unwell	pas-dans-son-assiette	# ne pas être dans son assiette
+unwell	malade-comme-un-chien	# malade comme un chien
+unwell	fievre-de-cheval	# une fièvre de cheval

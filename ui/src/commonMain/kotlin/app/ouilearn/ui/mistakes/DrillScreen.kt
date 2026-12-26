@@ -38,6 +38,7 @@ import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.practice.Round
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.Trainer
+import app.ouilearn.ui.components.AlsoRight
 import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -87,7 +88,6 @@ import app.ouilearn.ui.res.lesson_translate_prompt
 import app.ouilearn.ui.res.mistake_rule
 import app.ouilearn.ui.res.mistake_rule_lesson
 import app.ouilearn.ui.res.mistakes_accent
-import app.ouilearn.ui.res.mistakes_also
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_mix_title
@@ -155,7 +155,10 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
             val question = turns.current
             if (question == null) {
                 settings?.let { EndSound(it) }
-                val missed = turns.missed.map { missedSentence(drills[it].first, drills[it].second, given[it], putRight = it in turns.putRight) }
+                val missed = turns.missed.map { at ->
+                    val (mistake, drill) = drills[at]
+                    missedSentence(mistake, drill, given[at], putRight = at in turns.putRight, onRule = if (mistakeId == null) ({ onOpenMistake(mistake.id) }) else null)
+                }
                 Finished(turns.right, turns.size, missed, onListen = { text -> settings?.let { container.speaker.speak(text, it) } }, onAgain = { round++ }, onDone = onBack)
             } else {
                 val (mistake, drill) = drills[question]
@@ -251,7 +254,7 @@ internal fun DrillCard(
                 Lessons.GAP in drill.prompt -> stringResource(Res.string.lesson_gap_prompt)
                 else -> null
             },
-            length = prompt.length,
+            asked = prompt,
             tags = if (!repeat) null else {
                 { Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer) }
             },
@@ -267,6 +270,7 @@ internal fun DrillCard(
                     answered = result != null,
                     right = result != null && choice == drill.answer,
                     wrong = result != null && choice != drill.answer && choice == picked,
+                    french = !drill.answerInEnglish,
                 ) { answer(choice) }
             }
         } else {
@@ -302,15 +306,14 @@ private fun Feedback(
         ),
         links = listOfNotNull(overrule),
         rule = rule.takeIf { result == DrillResult.Wrong },
+        asked = result == DrillResult.Wrong && picked.isNullOrBlank(),
     ) {
         // The whole sentence right above the reason, and its words can be tapped there.
         val style = ExampleStyle.copy(fontFamily = LocalCardFont.current)
         if (drill.answerInEnglish) Text(en(drill.answer), style = style) else FrenchText(wholeAnswer(drill, show), style, answered = true)
-        if (!drill.isChoice && drill.accept.isNotEmpty()) {
-            Text(stringResource(Res.string.mistakes_also, drill.accept.map { show(it) }.joinToString(" · ")), style = MaterialTheme.typography.bodySmall)
-        }
         // Every bundled drill explains itself; the mistake's summary covers any that doesn't.
         Text(show(drill.why ?: mistake.summary), style = MaterialTheme.typography.bodyMedium)
+        if (!drill.isChoice) AlsoRight(drill.accept.map { show(it) })
         if (result == DrillResult.Wrong && !drill.isChoice && !picked.isNullOrBlank()) {
             Text(stringResource(Res.string.mistakes_you_answered, show(picked)), style = MaterialTheme.typography.bodySmall)
         }
@@ -327,7 +330,7 @@ private fun wholeAnswer(drill: Drill, show: @Composable (String) -> String): Ann
 
 /** A missed drill for the end page. One that asks what a French sentence means shows that sentence, not the English that was right. */
 @Composable
-internal fun missedSentence(mistake: Mistake, drill: Drill, given: String?, putRight: Boolean): MissedSentence {
+internal fun missedSentence(mistake: Mistake, drill: Drill, given: String?, putRight: Boolean, onRule: (() -> Unit)? = null): MissedSentence {
     val show: @Composable (String) -> String = { if (mistake.verbatim) it else fr(it) }
     val why = show(drill.why ?: mistake.summary)
     val asked = if (drill.answerInEnglish) QUOTED.find(drill.prompt)?.groupValues?.get(1) else null
@@ -343,6 +346,7 @@ internal fun missedSentence(mistake: Mistake, drill: Drill, given: String?, putR
         answered = given?.let { show(it) },
         putRight = putRight,
         page = NotePage(NoteLinkKind.Mistake, mistake.id),
+        onRule = onRule,
     )
 }
 

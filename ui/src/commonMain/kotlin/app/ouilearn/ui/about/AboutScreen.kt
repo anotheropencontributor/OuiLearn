@@ -26,7 +26,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.LinkAnnotation
@@ -87,6 +89,20 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val SOURCE_URL = "https://github.com/anotheropencontributor/OuiLearn"
+
+/** What changed in [version], on the page of its release. A build that was never released, such as a test build, gets the list of them all. */
+internal fun releaseNotes(version: String): String =
+    "$SOURCE_URL/releases" + if (RELEASED.matches(version)) "/tag/v$version" else ""
+
+private val RELEASED = Regex("""\d+\.\d+\.\d+(-beta\.\d+)?""")
+
+/** Opens a page in the browser. Without one, nothing happens. */
+@Composable
+internal fun rememberLinkOpener(): (String) -> Unit {
+    val uriHandler = LocalUriHandler.current
+    return remember(uriHandler) { { url -> val _ = runCatching { uriHandler.openUri(url) } } }
+}
+
 private const val TEACHER_URL = "$SOURCE_URL/blob/main/docs/TEACHERS.md"
 private const val LICENSING_URL = "$SOURCE_URL/blob/main/docs/LICENSING.md"
 
@@ -174,8 +190,7 @@ fun AboutScreen(onBack: () -> Unit) {
     ) { padding ->
         val cueScroll = rememberScrollState()
         ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
-            val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-            val openUrl: (String) -> Unit = { url -> val _ = runCatching { uriHandler.openUri(url) } }
+            val openUrl = rememberLinkOpener()
             FlowColumns(
                 minWidth = COLUMN_WIDTH,
                 modifier = Modifier.fillMaxSize().verticalScroll(cueScroll).padding(horizontal = Spacing.l, vertical = 20.dp),

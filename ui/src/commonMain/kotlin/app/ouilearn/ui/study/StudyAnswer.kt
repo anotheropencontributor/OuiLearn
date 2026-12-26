@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -52,14 +53,18 @@ import app.ouilearn.data.TypedWord
 import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.VerdictIcon
+import app.ouilearn.ui.components.WithoutWordsOffered
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.AnswerInView
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.verdictContainer
 import app.ouilearn.ui.components.verdictInk
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.study_check
@@ -81,60 +86,72 @@ import app.ouilearn.ui.res.verdict_wrong_accents
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun TypedAnswer(state: StudyUiState, vm: StudyViewModel) {
+internal fun TypedAnswer(state: StudyUiState, vm: StudyViewModel, inView: AnswerInView) {
     val production = state.card?.direction == Direction.Production
     // Typing a listening card means writing down the French that was heard.
     val french = production || state.card?.direction == Direction.Listening
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     // Each new card puts the cursor in the answer field, so the keyboard is ready without a tap.
     val focus = remember { FocusRequester() }
-    LaunchedEffect(state.card?.entryId, state.card?.direction, state.cardToken) {
-        val _ = runCatching { focus.requestFocus() }
+    // The menu that turns typing on still has the window as the field comes in, and Android opens the
+    // keyboard only for the window in front.
+    val inFront = LocalWindowInfo.current.isWindowFocused
+    var ready by remember(state.card?.entryId, state.card?.direction, state.cardToken) { mutableStateOf(false) }
+    LaunchedEffect(state.card?.entryId, state.card?.direction, state.cardToken, inFront) {
+        if (ready) return@LaunchedEffect
+        val focused = runCatching { focus.requestFocus() }.isSuccess
+        if (inFront && focused) {
+            ready = true
+            keyboard?.show()
+        }
     }
     // Kept with its cursor, so an accent button types at the cursor and the next letter goes after it.
     var field by remember(state.card?.entryId, state.card?.direction, state.cardToken) {
         mutableStateOf(TextFieldValue(state.typed, TextRange(state.typed.length)))
     }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedTextField(
-            value = field,
-            onValueChange = {
-                field = it
-                vm.onTyped(it.text)
-            },
-            modifier = Modifier.fillMaxWidth().focusRequester(focus),
-            singleLine = true,
-            label = {
-                Text(
-                    stringResource(
-                        when {
-                            production -> Res.string.study_type_french
-                            french -> Res.string.study_type_heard
-                            else -> Res.string.study_type_english
-                        },
-                    ),
-                )
-            },
-            keyboardOptions = KeyboardOptions(
-                capitalization = KeyboardCapitalization.None,
-                autoCorrectEnabled = false,
-                imeAction = ImeAction.Done,
-                hintLocales = LocaleList(if (!french) "en" else if (state.settings.region == Region.Quebec) "fr-CA" else "fr-FR"),
-            ),
-            keyboardActions = KeyboardActions(onDone = {
-                keyboard?.hide()
-                vm.check()
-            }),
-        )
+        WithoutWordsOffered {
+            OutlinedTextField(
+                value = field,
+                onValueChange = {
+                    field = it
+                    vm.onTyped(it.text)
+                },
+                modifier = Modifier.fillMaxWidth().focusRequester(focus).then(inView.field()).keepsScrollArrowOff(),
+                singleLine = true,
+                label = {
+                    Text(
+                        stringResource(
+                            when {
+                                production -> Res.string.study_type_french
+                                french -> Res.string.study_type_heard
+                                else -> Res.string.study_type_english
+                            },
+                        ),
+                    )
+                },
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.None,
+                    autoCorrectEnabled = false,
+                    imeAction = ImeAction.Done,
+                    hintLocales = LocaleList(if (!french) "en" else if (state.settings.region == Region.Quebec) "fr-CA" else "fr-FR"),
+                ),
+                keyboardActions = KeyboardActions(onDone = {
+                    keyboard?.hide()
+                    vm.check()
+                }),
+            )
+        }
         if (french) {
             app.ouilearn.ui.components.FrenchAccentBar(
                 onInsert = { accent ->
                     field = app.ouilearn.ui.components.insertAccent(field, accent)
                     vm.onTyped(field.text)
                 },
+                wrap = pointsWithMouse(),
             )
         }
-        SideBySideOrStacked(Modifier.fillMaxWidth(), trail = true) {
+        SideBySideOrStacked(Modifier.fillMaxWidth().then(inView.end()).keepsScrollArrowOff(), trail = true) {
             TextButton(onClick = {
                 keyboard?.hide()
                 vm.reveal()

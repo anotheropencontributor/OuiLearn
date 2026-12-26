@@ -57,5 +57,24 @@ class KeepScreenOnTest {
         assertFalse(view.keepScreenOn)
     }
 
+    /** A word looked up from another app opens a window of its own over the one that is waiting. */
+    @Test
+    fun eachWindowLetsItsOwnScreenGo() {
+        val waiting = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        waiting.setContent { KeepScreenOn(true) }
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        var reading by mutableStateOf(true)
+        lateinit var view: View
+        activity.setContent {
+            view = LocalView.current
+            if (reading) KeepScreenOn(true)
+        }
+        settle()
+        assertTrue(view.keepScreenOn)
+        reading = false
+        settle()
+        assertFalse(view.keepScreenOn)
+    }
+
     private fun settle() = shadowOf(Looper.getMainLooper()).idleFor(200, TimeUnit.MILLISECONDS)
 }

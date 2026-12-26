@@ -38,10 +38,11 @@
         <!-- A new interface language is applied in place (OuiLearnActivity.onConfigurationChanged),
              so the screens change their words where they are instead of starting again. The first
              change away from the device's language also clears a flag in Android's screen layout,
-             so that is here too. -->
+             so that is here too. The same goes for a new size, when the device is turned or folded or
+             a window is dragged: the cursor and the keyboard stay where the learner is writing. -->
         <activity
             android:name=".OuiLearnActivity"
-            android:configChanges="locale|layoutDirection|screenLayout"
+            android:configChanges="locale|layoutDirection|screenLayout|orientation|screenSize|smallestScreenSize"
             android:exported="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize">
@@ -51,11 +52,15 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-            <!-- Sharing a word or phrase to OuiLearn looks it up. A text file is read as if its text were shared. -->
+            <!-- Sharing a word or phrase to OuiLearn looks it up. A text file is read as if its text were shared.
+                 A list from a spreadsheet is a CSV file, which older versions of Android call the second name. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
+                <data android:mimeType="text/csv" />
+                <data android:mimeType="text/comma-separated-values" />
+                <data android:mimeType="text/tab-separated-values" />
             </intent-filter>
         </activity>
 
@@ -139,7 +144,13 @@
             <intent-filter>
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />
+                <!-- WorkManager brings the permission for it. -->
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
+        <receiver
+            android:name=".reminders.ReminderAlarmReceiver"
+            android:exported="false" />
     </application>
 </manifest>

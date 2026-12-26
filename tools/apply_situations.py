@@ -8,8 +8,8 @@
 # Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
 # the GPL allows.
 
-"""Adds the situations listed in tools/situation_cards.tsv to the « uses » of the cards of the core and
-topics decks. A situation a card's own row names stays. build_decks.py runs it after the scripts that
+"""Adds the situations listed in tools/situation_cards.tsv to the « uses » of the cards of the core,
+topics, and frequency decks. A situation a card's own row names stays. build_decks.py runs it after the scripts that
 write those rows.
 """
 import json
@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 LIST = Path(__file__).resolve().parent / "situation_cards.tsv"
-DECKS = ("core", "topics")
+DECKS = ("core", "topics", "frequency")
 
 
 def read_list() -> dict[str, list[str]]:
@@ -55,7 +55,7 @@ def main() -> None:
         print(f"{name}.json: {changed} entries changed")
     missing = wanted.keys() - found
     if missing:
-        raise SystemExit(f"Not in the core or topics deck: {', '.join(sorted(missing))}")
+        raise SystemExit(f"In no deck: {', '.join(sorted(missing))}")
 
 
 if __name__ == "__main__":

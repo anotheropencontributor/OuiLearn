@@ -72,16 +72,13 @@ import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.components.CHOSEN_OUTLINE
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.NextKeyHint
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.linesToSize
 import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.key_enter
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.first
-import org.jetbrains.compose.resources.stringResource
 
 /** From this width a page of setup has two columns: what it is about, and its choices with the button. */
 private val TWO_COLUMNS = 840.dp
@@ -256,7 +253,7 @@ internal fun SetupLabel(text: String, modifier: Modifier = Modifier) {
 internal fun MainButton(label: String, enabled: Boolean, onClick: () -> Unit) {
     Button(onClick = onClick, shapes = pressShapes(), enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
         Text(label, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
-        ShortcutHint(stringResource(Res.string.key_enter), Modifier.padding(start = Spacing.m), color = LocalContentColor.current.copy(alpha = 0.75f))
+        NextKeyHint(Modifier.padding(start = Spacing.m))
     }
 }
 

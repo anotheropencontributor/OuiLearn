@@ -75,7 +75,7 @@ class DesktopReminders(private val container: DesktopContainer, private val noti
             is Says.Due -> getPluralString(Res.plurals.reminder_due, says.cards, says.cards)
             is Says.Goal -> getPluralString(Res.plurals.reminder_goal, says.left, says.left)
         }
-        notifier.show(getString(Res.string.reminder_title), text)
+        notifier.show(getString(Res.string.reminder_title), text, reminder = true)
     }
 
     companion object {

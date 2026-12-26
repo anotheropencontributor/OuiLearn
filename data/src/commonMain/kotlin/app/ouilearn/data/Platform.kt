@@ -37,7 +37,7 @@ internal expect fun firstDayOfWeek(): DayOfWeek
 /** Runs [block] on the I/O threads and waits for it, for the few reads the app needs before its first frame. */
 internal expect fun <T> runBlockingIo(block: suspend CoroutineScope.() -> T): T
 
-/** The text of the file at [path], or null if there is none or it can't be read. */
+/** The text of the file at [path], or null if there is none. Throws if it is there and can't be read. */
 internal expect fun readTextFile(path: String): String?
 
 /**
@@ -45,3 +45,15 @@ internal expect fun readTextFile(path: String): String?
  * leaves half a file. Creates the folder if needed. Throws if it can't be written.
  */
 internal expect fun writeTextFile(path: String, text: String)
+
+/** The size of the file at [path] in bytes, or null if there is none. */
+internal expect fun fileSize(path: String): Long?
+
+/** Gives the file at [from] the path [to], in a folder of the same storage. Returns whether it worked. */
+internal expect fun moveFile(from: String, to: String): Boolean
+
+/** Deletes the file at [path], if there is one. */
+internal expect fun deleteFile(path: String)
+
+/** The names of the files in [folder]. */
+internal expect fun filesIn(folder: String): List<String>

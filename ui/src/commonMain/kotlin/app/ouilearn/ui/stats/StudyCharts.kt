@@ -70,6 +70,7 @@ import app.ouilearn.ui.res.status_learning
 import app.ouilearn.ui.res.status_mastered
 import app.ouilearn.ui.res.status_new
 import app.ouilearn.ui.res.status_shaky
+import app.ouilearn.ui.theme.LocalHighContrast
 import app.ouilearn.ui.theme.Spacing
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.pluralStringResource
@@ -292,14 +293,19 @@ private fun maturityColor(m: Maturity): Color {
     val scheme = MaterialTheme.colorScheme
     return when (m) {
         Maturity.New -> scheme.outlineVariant
-        Maturity.Learning -> scheme.tertiary
-        Maturity.Young -> scheme.secondary
+        // The colour deepens as a word settles.
+        Maturity.Learning -> scheme.primary.copy(alpha = 0.5f)
+        Maturity.Young -> comingFill()
         Maturity.Mature -> scheme.primary
         Maturity.Shaky -> scheme.error
-        Maturity.Mastered -> scheme.inversePrimary
+        Maturity.Mastered -> scheme.onPrimaryContainer
         Maturity.Ignored -> scheme.onSurfaceVariant.copy(alpha = 0.35f)
     }
 }
+
+/** Paler than the full colour: words on their way, and reviews still to come. */
+@Composable
+internal fun comingFill(): Color = MaterialTheme.colorScheme.primary.copy(alpha = if (LocalHighContrast.current) 0.85f else 0.75f)
 
 @Composable
 private fun maturityLabel(m: Maturity) = stringResource(

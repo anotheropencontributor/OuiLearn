@@ -18,8 +18,10 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -35,7 +37,14 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
 
     // Every read and write goes through Settings.sanitized, so a value from an older version, a
     // damaged file or a slider bug can't reach the scheduler or the layout out of range.
-    val settings: Flow<Settings> = store.data.map(::read)
+    val settings: Flow<Settings> = store.data.map(::lastRead)
+
+    /**
+     * The settings that counts of cards and progress go by ([Settings.counted]), and a new value only
+     * when one of those changes. The start and the end of a restore bring one too, as the cards are
+     * replaced in between.
+     */
+    val counted: Flow<Settings> = store.data.map { lastRead(it).counted() to (RESTORING in it) }.distinctUntilChanged().map { it.first }
 
     suspend fun current(): Settings = settings.first()
 
@@ -65,6 +74,29 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
         } catch (e: Exception) {
             if (!ProgressWriter.isStorageFailure(e)) throw e
         }
+    }
+
+    /**
+     * The tag in the names of this device's automatic backups, made when it is first asked for. It is
+     * empty when a full device can't keep a new one: one made at each backup would leave a file a day behind.
+     */
+    suspend fun autoBackupTag(): String {
+        try {
+            // Files without a tag can only be this device's own if it has made a backup before.
+            record { if (it.autoBackupTag.isEmpty()) it.copy(autoBackupTag = AutoBackupSchedule.newTag(alone = it.lastAutoBackup == 0L)) else it }
+        } catch (e: Exception) {
+            if (!ProgressWriter.isStorageFailure(e)) throw e
+        }
+        return current().autoBackupTag
+    }
+
+    /**
+     * With no cards in a database that had its decks before, the learner's progress is gone from it: the
+     * file was damaged, or deleted. The automatic backups made from it are then all that is left, so the
+     * next ones get a new tag and none of those is replaced or deleted.
+     */
+    internal suspend fun keepBackupsSoFar() = record {
+        if (it.deckVersions.isEmpty()) it else it.copy(autoBackupTag = AutoBackupSchedule.newTag(alone = true))
     }
 
     private suspend fun edit(transform: (Settings) -> Settings) {
@@ -128,6 +160,15 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
         update { Settings(deckVersions = it.deckVersions) }
     }
 
+    /** What was read last, and what from. The store hands the same object to everyone who follows it, and each would read all of it again. */
+    @Volatile
+    private var last: Pair<Preferences, Settings>? = null
+
+    private fun lastRead(stored: Preferences): Settings {
+        last?.let { (from, settings) -> if (from === stored) return settings }
+        return read(stored).also { last = stored to it }
+    }
+
     private fun read(stored: Preferences): Settings =
         ALL.fold(startingFrom(setUp = stored[ONBOARDED] == true)) { settings, setting -> setting.read(stored, settings) }.sanitized()
 
@@ -141,13 +182,15 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
      * The settings before anything stored is read. Typing the article is on for a new learner, and off for
      * someone who [setUp] the app before that setting existed, so they keep typing as they did. In the same
      * way Today's page for the first days is only for someone who started with it, and the page about what
-     * moved in 2.0.0 for someone who didn't. Whether new words wait after a break is asked rather than decided.
+     * moved in 2.0.0 for someone who didn't. Whether new words wait after a break is asked rather than decided,
+     * and the easier words mixed in follow the pace once someone who had the app changes it.
      */
     private fun startingFrom(setUp: Boolean) = Settings(
         genderWhenTyping = !setUp,
         firstDays = !setUp,
         movedSeen = !setUp,
         newWaitAfterBreak = if (setUp) null else true,
+        easierFollowsPace = if (setUp) null else true,
     )
 
     @Serializable

@@ -11,21 +11,24 @@
 
 package app.ouilearn.data
 
-import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.AlternativeCards
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
-import app.ouilearn.core.deck.Register
+import app.ouilearn.core.deck.SameWord
+import app.ouilearn.core.deck.TypedNoun
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.TopicCount
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.withContext
 
 /**
@@ -51,6 +54,8 @@ class DeckRepository(
     val notes = Notes(db, saver, content::idChanges)
     val own = OwnCards(db, settings, saver, kept, notes)
     val lists = WordLists(db, settings, saver, kept, own, notes)
+    val joiner = CardJoiner(db, settings, saver, kept, notes)
+    val paused = PausedCards(db, settings, saver, this)
     val search = SearchTexts(db, kept)
 
     fun observe(id: String): Flow<Entry?> = db.entries().observe(id).map { it?.let { e -> decodeEntry(e.json) } }
@@ -106,16 +111,45 @@ class DeckRepository(
     suspend fun namedBeside(entry: Entry): Map<String, String> {
         val named = entry.synonyms + entry.antonyms
         if (named.isEmpty()) return emptyMap()
-        val ids = spellings.get {
-            db.entries().glosses().filterNot { it.id.startsWith(CUSTOM_PREFIX) }
-                .flatMap { word -> AlternativeCards.keys(word.term).map { it to word.id } }
-                .groupBy({ it.first }, { it.second })
-        }
+        val ids = bundledSpellings()
         val found = named.associateWith { alt -> AlternativeCards.lookups(alt).flatMap { ids[it].orEmpty() }.distinct() }
         val cards = getAll(found.values.flatten().distinct())
         return withContext(Dispatchers.Default) {
             found.mapNotNull { (alt, ids) -> AlternativeCards.cardFor(alt, entry, ids.mapNotNull(cards::get))?.let { alt.term to it } }.toMap()
         }
+    }
+
+    /** The bundled cards by each spelling they can be found by. */
+    private suspend fun bundledSpellings(): Map<String, List<String>> = spellings.get {
+        db.entries().glosses().filterNot { it.id.startsWith(CUSTOM_PREFIX) }
+            .flatMap { word -> AlternativeCards.keys(word.term).map { it to word.id } }
+            .groupBy({ it.first }, { it.second })
+    }
+
+    /**
+     * The learner's own card and the deck's that say the same (see [SameWord]), where one of them is [id].
+     * Null when there is no such pair. Followed as cards are made, changed, and deleted.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun observeSame(id: String): Flow<SameCards?> = kept.changes.mapLatest { sameCards(id) }.distinctUntilChanged()
+
+    internal suspend fun sameCards(id: String): SameCards? = withContext(Dispatchers.Default) {
+        if (id.startsWith(CUSTOM_PREFIX)) return@withContext get(id)?.let { own -> deckCardFor(own)?.let { SameCards(own, it) } }
+        val card = get(id) ?: return@withContext null
+        val keys = AlternativeCards.keys(card.term)
+        db.entries().customByPrefix().filter { row -> SameWord.spellings(row.term).any(keys::contains) }
+            .map { decodeEntry(it.json) }
+            .firstOrNull { deckCardFor(it)?.id == id }?.let { SameCards(it, card) }
+    }
+
+    private suspend fun deckCardFor(own: Entry): Entry? {
+        val spellings = SameWord.lookups(own)
+        if (spellings.isEmpty()) return null
+        // Nearly always the card is there under the very word. Only « se rendre compte de / que » needs the longer way.
+        val exact = (spellings + TypedNoun.read(own.term).word).chunked(QUERY_CHUNK).flatMap { db.entries().withTerms(it) }
+        SameWord.cardFor(own, exact.filterNot { it.custom }.map { decodeEntry(it.json) })?.let { return it }
+        val ids = bundledSpellings()
+        return SameWord.cardFor(own, getAll(spellings.flatMap { ids[it].orEmpty() }.distinct()).values)
     }
 
     fun observeNote(id: String): Flow<String?> = db.notes().observe(id)
@@ -148,9 +182,11 @@ class DeckRepository(
 
     /**
      * Installs the bundled decks that are new or have a newer version, and returns their IDs.
-     * [beforeUpdate] gets the ID of each deck that is there already, while its old version still is.
+     * [finish] gets the ID of each and the entries it had before, none when its version isn't known, as
+     * after a restore that was cut short. It runs in the transaction that saves the deck, so what it does
+     * is never missing when the app is closed halfway.
      */
-    suspend fun installBundledDecks(beforeUpdate: suspend (deck: String) -> Unit = {}): List<String> = withContext(Dispatchers.IO) {
+    suspend fun installBundledDecks(finish: suspend (deck: String, before: Set<String>) -> Unit = { _, _ -> }): List<String> = withContext(Dispatchers.IO) {
         val index = content.bundledDecks()
         // Settings and the database are stored apart, so a restore or a cleared database can leave
         // version numbers behind with no cards. An empty database always gets the decks again.
@@ -158,8 +194,9 @@ class DeckRepository(
         val updated = ArrayList<String>()
         for (file in index) {
             if ((installed[file.id] ?: 0) >= file.version) continue
-            if (file.id in installed) beforeUpdate(file.id)
-            installer.install(DeckParser.parse(content.deckJson(file)))
+            installer.install(DeckParser.parse(content.deckJson(file)), regions = settings.current().regionsToStudy.map { it.name }) { before ->
+                finish(file.id, if (file.id in installed) before else emptySet())
+            }
             invalidateCaches()
             // Before the version, so that closing the app in between leaves no word without its listening card.
             if (settings.current().listeningCards) db.cards().addListeningCards()
@@ -171,6 +208,12 @@ class DeckRepository(
 
     /** Forgets what was worked out from the cards, after a restore or a reset replaced them. */
     fun invalidateCaches() = kept.clear()
+
+    /**
+     * Emits again each time a card is made, edited, or deleted, or a deck is updated: lists read once, such
+     * as [shownTerms], then have to be read again.
+     */
+    val cardChanges: Flow<Long> get() = kept.changes
 
     /** Drops every piece of content converted to the old English spelling, after the learner picked another. */
     fun spellingChanged() {

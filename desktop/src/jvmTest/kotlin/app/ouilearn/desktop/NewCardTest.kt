@@ -28,6 +28,7 @@ import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -44,6 +45,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.ui.Launch
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -67,6 +69,21 @@ class NewCardTest {
             assertEquals("girouette", card.term)
             assertEquals(Gender.Feminine, card.gender)
             assertEquals(listOf("weathervane"), card.en)
+        }
+    }
+
+    /** The key at the end of the French goes on to the English, and there a new line is a new meaning. */
+    @Test
+    fun aNewLineSeparatesMeanings() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Add a card")
+            type("French", "un chien")
+            onNode(hasSetTextAction() and hasText("French")).performImeAction()
+            waitForIdle()
+            onNode(hasSetTextAction() and isFocused()).performTextInput("dog\nhound; mutt\n")
+            save()
+            assertEquals(listOf("dog", "hound", "mutt"), own(app).single().en)
         }
     }
 
@@ -117,6 +134,24 @@ class NewCardTest {
             waitFor(alone)
             type("Example sentence (French)", "La girouette tourne.")
             waitUntil(timeoutMillis = 30_000) { !shows(alone) }
+        }
+    }
+
+    /** A report is a public issue on GitHub, and nobody else can correct this card. */
+    @Test
+    fun aSessionOffersNoReportOfACardOfOnesOwn() {
+        for (width in listOf(412, 1440)) for (own in listOf(true, false)) withApp { app ->
+            runBlocking {
+                val id = if (own) app.container.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "monsecret", en = listOf("my secret"))) else "lx-chien-noun"
+                app.container.study.prioritise(id)
+            }
+            runDesktopComposeUiTest(width = width, height = 915) {
+                setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
+                waitFor("Show answer")
+                assertEquals(own, shows("monsecret"))
+                if (width == 412) click("More options")
+                assertEquals(!own, shows("Report a problem with this card"), "width $width, own $own")
+            }
         }
     }
 

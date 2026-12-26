@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "license": "CC BY-SA 4.0",
  "endings": [
   {
@@ -29,6 +29,12 @@
      "gender": "m",
      "en": "million",
      "fr": "mille fois mille"
+    },
+    {
+     "term": "billion",
+     "gender": "m",
+     "en": "trillion",
+     "fr": "mille milliards"
     },
     {
      "term": "pion",
@@ -274,6 +280,13 @@
      "en": "grace (before a meal)",
      "fr": "prière dite avant le repas",
      "level": "C2"
+    },
+    {
+     "term": "décolleté",
+     "gender": "m",
+     "en": "low neckline",
+     "fr": "encolure qui découvre la gorge",
+     "level": "C1"
     },
     {
      "term": "doigté",
@@ -2012,7 +2025,7 @@
     {
      "term": "paroi",
      "gender": "f",
-     "en": "wall (of a cave, tube or organ)",
+     "en": "wall (of a cave, tube, or organ)",
      "fr": "surface qui ferme un espace, comme un mur",
      "level": "C1"
     }
@@ -2345,7 +2358,7 @@
     "chargeur"
    ],
    "note": {
-    "en": "Jobs and machines in -eur are masculine (le chargeur, l’ascenseur), like the nouns in -teur. Qualities and feelings are feminine (la peur, la douleur), except le bonheur, le malheur and l’honneur.",
+    "en": "Jobs and machines in -eur are masculine (le chargeur, l’ascenseur), like the nouns in -teur. Qualities and feelings are feminine (la peur, la douleur), except le bonheur, le malheur, and l’honneur.",
     "fr": "Les noms de métiers et de machines en -eur sont masculins (le chargeur, l’ascenseur), comme les noms en -teur. Les noms de qualités et de sentiments sont féminins (la peur, la douleur), sauf le bonheur, le malheur et l’honneur."
    },
    "exceptions": [
@@ -2595,7 +2608,7 @@
      "term": "liqueur",
      "gender": "f",
      "en": "liqueur; soft drink (Québec)",
-     "fr": "boisson sucrée à l’alcool",
+     "fr": "boisson sucrée à l’alcool, ou boisson gazeuse au Québec",
      "level": "C1"
     },
     {

@@ -154,6 +154,10 @@ class DeckRepositoryTest {
             // Opposites can share an English word.
             assertEquals(emptySet<String>(), alsoRight("suivre"))
             assertEquals("only the other card lists it", emptySet<String>(), alsoRight("la"))
+            suspend fun opposites(id: String) = repo.answers.opposites(words.first { it.id == id }).map { it.id }
+            assertEquals(listOf("mener"), opposites("suivre"))
+            assertEquals(listOf("la"), opposites("ci"))
+            assertEquals(emptyList<String>(), opposites("la"))
             // "kind" the adjective and "kind" the noun.
             assertEquals(setOf("aimable"), alsoRight("gentil"))
             assertEquals(emptySet<String>(), alsoRight("genre"))
@@ -207,6 +211,13 @@ class DeckRepositoryTest {
             val time = repo.answers.typedWord("le temps", fois)!!
             assertEquals("temps" to listOf("time", "weather"), time.term to time.meanings)
             assertTrue(time.difference!!.contains("trois fois"))
+            // The words it is taken for, then a mistake about it, and nothing for most words.
+            val mixed = repo.answers.pitfall(fois) as Pitfall.MixedUp
+            assertTrue("trois fois" in mixed.text)
+            assertEquals(listOf("lx-temps-noun"), mixed.others.map { it.id })
+            assertEquals("rester", (repo.answers.pitfall(word("lx-rester-verb", "rester", "to stay", pos = "verbe")) as Pitfall.Common).mistake.id)
+            assertEquals("chez", (repo.answers.pitfall(word("user-1", "chez", "at the home of", pos = "préposition")) as Pitfall.Common).mistake.id)
+            assertEquals(null, repo.answers.pitfall(word("lx-poisson-noun", "poisson", "fish")))
             // Both « bien » are good; the one learners mix up with « bon » is the adverb.
             assertEquals(listOf("well"), repo.answers.typedWord("bien", bon)!!.meanings)
             // « se rappeler » is right for « se souvenir », though « rappeler » is to call back.
@@ -343,6 +354,78 @@ class DeckRepositoryTest {
         assertEquals(emptySet<String>(), cards.keys.map { it.first }.filter { it == "foutoir" || it == "maison" }.toSet())
     }
 
+    /** What the brackets of a meaning say tells two words with the same English apart, and the typed word's own card counts too. */
+    @Test
+    fun theBracketsOfAMeaningTellWordsApart() = runBlocking {
+        fun noun(term: String, vararg en: String, synonyms: List<String> = emptyList()) =
+            Entry(id = "lx-$term", type = EntryType.Word, level = Level.A1, term = term, en = en.toList(), pos = "nom", gender = Gender.Masculine, synonyms = synonyms.map { Alternative(it) })
+        val spring = noun("printemps", "spring (season)")
+        val coil = noun("ressort", "spring (coil)", "resilience")
+        val laboratory = noun("laboratoire", "laboratory")
+        val beam = noun("faisceau", "beam (of light)")
+        val shop = noun("magasin", "shop")
+        val jack = noun("cric", "jack (for lifting a car)")
+        val buddy = noun("chum", "buddy").copy(variants = listOf(Alternative("copain", card = "lx-copain")))
+        val words = listOf(
+            spring, coil, laboratory, beam, shop,
+            noun("source", "source", "spring"), noun("poutre", "beam, girder"), noun("labo", "lab, laboratory", synonyms = listOf("laboratoire")),
+            jack, noun("valet", "jack (in cards)"), noun("commerce", "trade", "shop, store"), noun("addition", "the bill, please"), noun("merci", "please"),
+            buddy, noun("copain", "friend, boyfriend", synonyms = listOf("chum")), noun("épicerie", "grocery", "shop"),
+            noun("perdant", "loose"), Entry(id = "lx-perdre", type = EntryType.Word, level = Level.A1, term = "perdre", en = listOf("to lose"), pos = "verbe"),
+        )
+        val fresh = memoryDatabase()
+        try {
+            DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
+            val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+            suspend fun check(typed: String, card: Entry) =
+                AnswerChecker(formsOf = repo.answers.readingsOf(typed)).checkFrench(typed, card, Region.France, repo.answers.sameMeaning(card, typed), repo.answers.mixedUp(card, typed)).verdict
+            assertEquals(Verdict.Wrong, check("le ressort", spring))
+            assertEquals(Verdict.Wrong, check("le printemps", coil))
+            assertEquals("a card isn't a car", Verdict.Wrong, check("le valet", jack))
+            assertEquals("the card for « poutre » doesn't say which beam", Verdict.Close, check("la poutre", beam))
+            // Only the later meaning of « commerce » is a shop, and only « labo » lists the other word.
+            assertEquals(Verdict.SameEnglish, check("le commerce", shop))
+            assertEquals(Verdict.SameEnglish, check("le labo", laboratory))
+            assertEquals("without its accent too", Verdict.SameEnglish, check("une epicerie", shop))
+            assertEquals("the card lists it", Verdict.Alternative, check("un copain", buddy))
+            assertEquals("only the please is shared", emptyList<String>(), repo.answers.sameMeaning(words.first { it.term == "addition" }, "merci"))
+            val isWord = repo.answers.isEnglishWord()
+            assertTrue(isWord("trade") && !isWord("resilience"))
+            assertTrue("a verb is typed with its to", isWord("loose") && isWord("to lose") && !isWord("to loose"))
+        } finally {
+            fresh.close()
+        }
+    }
+
+    /** « Les clés sont-ils là ? » has the wrong pronoun, which only the noun's card can tell. */
+    @Test
+    fun aPronounInAQuestionTakesTheGenderOfItsNoun() = runBlocking {
+        val fresh = memoryDatabase()
+        try {
+            val decks = ContentRepository(SourceAssets())
+            // forms.json names the entries by these ids.
+            fun noun(id: String, term: String, gender: Gender) =
+                Entry(id = id, type = EntryType.Word, level = Level.A1, term = term, en = listOf("?"), gender = gender)
+            val nouns = listOf(
+                noun("lx-cle-noun", "clé", Gender.Feminine),
+                noun("lx-enfant-noun", "enfant", Gender.Both),
+                noun("lx-petit-noun", "petit", Gender.Masculine),
+                noun("lx-avion-noun", "avion", Gender.Masculine),
+            ) + Entry(id = "lx-petit-adj", type = EntryType.Word, level = Level.A1, term = "petit", en = listOf("small"), pos = "adjectif")
+            DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = nouns))
+            val answers = DeckRepository(fresh, SettingsRepository(testSettingsStore()), decks).answers
+            suspend fun check(typed: String, term: String) = AnswerChecker(genderOf = answers.gendersIn(typed))
+                .checkFrench(typed, Entry(id = "s", type = EntryType.Sentence, level = Level.A1, term = term, en = listOf("?")), Region.France).verdict
+            assertEquals(Verdict.Correct, check("Où mes clés sont-elles ?", "Où sont mes clés ?"))
+            assertEquals(Verdict.Wrong, check("Où mes clés sont-ils ?", "Où sont mes clés ?"))
+            assertEquals(Verdict.Correct, check("Où mes petites clés sont-elles ?", "Où sont mes petites clés ?"))
+            assertEquals(Verdict.Wrong, check("L'avion est-elle parti ?", "L'avion est parti ?"))
+            assertEquals("a noun of both genders", Verdict.Correct, check("Mes enfants dorment-ils ?", "Mes enfants dorment ?"))
+        } finally {
+            fresh.close()
+        }
+    }
+
     /** With the words of the real decks, which share English that no test would think of. */
     @Test
     fun anOppositeIsWrongOnBothCards() = runBlocking {
@@ -361,7 +444,7 @@ class DeckRepositoryTest {
             assertTrue("${pairs.size}", pairs.size > 1_000)
             val wrong = pairs.mapNotNull { (typed, card) ->
                 val checker = AnswerChecker(formsOf = repo.answers.readingsOf(typed))
-                val verdict = checker.checkFrench(typed, card, Region.France, repo.answers.sameMeaning(card), repo.answers.mixedUp(card)).verdict
+                val verdict = checker.checkFrench(typed, card, Region.France, repo.answers.sameMeaning(card, typed), repo.answers.mixedUp(card, typed)).verdict
                 "${card.id}: « $typed » is $verdict".takeIf { verdict != Verdict.Wrong }
             }
             assertEquals(emptyList<String>(), wrong)
@@ -519,6 +602,17 @@ class DeckRepositoryTest {
             }
         }
         assertTrue(checked > 20_000)
+    }
+
+    /** The finder reads one field from the middle of each stored entry: it must be the entry's own, for every one there is. */
+    @Test
+    fun theWordFinderReadsThePartOfSpeechAsStored() = runBlocking {
+        val shipped = ContentRepository(SourceAssets()).bundledDecks().flatMap { DeckParser.parse(SourceAssets().read("deck/${it.file}")).entries }
+        val own = Entry(id = "own", type = EntryType.Word, level = Level.A1, term = "dire", en = listOf("he said \"pos\":\"x\""), pos = "n. m.")
+        val entries = shipped.distinctBy { it.pos } + own + own.copy(id = "none", pos = null)
+        db.entries().upsert(entries.map { it.toEntity("core", custom = false, now = 0) })
+        val read = db.entries().markWords().associate { it.id to it.pos?.substringBefore('"') }
+        for (e in entries) if (e.type != EntryType.Sentence) assertEquals(e.id, e.pos, read[e.id])
     }
 
     @Test

@@ -28,12 +28,14 @@ import app.ouilearn.core.routine.SharedRoutine
 import app.ouilearn.core.routine.goalProgress
 import app.ouilearn.data.ArrivingCourse
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.FewerNew
 import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.LessonProgress
 import app.ouilearn.data.Maturity
 import app.ouilearn.data.Overview
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.data.Settings
+import app.ouilearn.data.firstWeeks
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.res.Res
@@ -116,7 +118,10 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
         val by = stepper(step.kind)
         when (step.kind) {
             RoutineKind.Reviews -> update { it.copy(dailyGoal = by.next(it.dailyGoal, up)) }
-            RoutineKind.NewWords -> update { it.copy(newPerDay = by.next(it.newPerDay, up)) }
+            RoutineKind.NewWords -> data.scope.launch {
+                data.settings.update { it.withNewPerDay(by.next(it.newPerDay, up)) }
+                if (!up) FewerNew.lowered(data.settings, data.study)
+            }
             else -> item(step) { it.copy(target = by.next(it.target, up)) }
         }
     }
@@ -185,6 +190,9 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
         val before = data.routines.use(plan, plan.items.filter { it.again }.mapTo(HashSet()) { it.step }) ?: return null
         return { data.routines.undo(before) }
     }
+
+    /** The plan for the first two weeks from [today] on, called [name], with what each week is [about]. */
+    suspend fun firstWeeks(today: Long, name: String, about: List<String>): Course = withContext(Dispatchers.Default) { data.firstWeeks(today, name, about) }
 
     /** Keeps [course] with the [texts] it came with, in place of the one [onto], and uses the week [number] of it. */
     fun useSent(course: Course, texts: Map<String, OwnText>, onto: String?, number: Int, notes: OpenNotes?) {

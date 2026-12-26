@@ -41,6 +41,18 @@ enum class VerbForm { InfinitifPasse, ParticipePresent, ParticipePasseCompose, G
 
 enum class VerbAuxiliary { Avoir, Etre }
 
+/** When a verb takes the auxiliary its table doesn't show. */
+enum class OtherAuxiliary {
+    /** « il est disparu » for « il a disparu »: either one, at any time. */
+    Either,
+
+    /** « j'ai monté les valises », though « je suis monté ». */
+    WithObject,
+
+    /** « je suis repassé par là », though « j'ai repassé ma chemise ». */
+    Movement,
+}
+
 /**
  * One person in a conjugation table.
  * [spoken] is the natural French phrase to read aloud (e.g. « j’ai », « il a », « nous nous sommes levés »).
@@ -66,6 +78,7 @@ data class VerbConjugation(
     val tenses: Map<VerbTense, List<ConjugatedLine>>,
     /** Whether compound tenses with être agree the participle with the subject (not « ils se sont plu »). */
     val participleAgrees: Boolean = auxiliary == VerbAuxiliary.Etre,
+    val otherAuxiliary: OtherAuxiliary? = null,
 )
 
 /**
@@ -114,18 +127,19 @@ object FrenchConjugator {
         "partir", "passer", "rentrer", "rester", "retourner", "revenir", "sortir", "tomber",
         "venir", "apparaître", "parvenir", "intervenir", "repartir", "redevenir", "ressortir",
         "retomber", "décéder", "redescendre", "remonter", "survenir", "advenir", "provenir",
-        "renaître", "échoir", "éclore",
+        "renaître", "échoir", "éclore", "demeurer",
     )
 
     /**
      * Verbs that dictionaries conjugate with either auxiliary, some with a shade of meaning: « il est
      * apparu », « il a apparu »; « elle a disparu », « elle est disparue »; « elle est demeurée »,
-     * « elle a demeuré ». The table shows the usual one. « convenir » isn't here: it takes être only
-     * for "to agree", and the drill asks it as "to suit".
+     * « elle a demeuré » (to live somewhere, or dated); « il a déchu », « il est déchu ». The table
+     * shows the usual one. « convenir » isn't here: it takes être only for "to agree", and the drill
+     * asks it as "to suit".
      */
     private val EITHER_AUXILIARY = setOf(
         "apparaître", "réapparaître", "paraître", "reparaître", "disparaître", "accourir", "demeurer",
-        "éclore", "trépasser", "ressusciter", "déménager",
+        "éclore", "trépasser", "ressusciter", "déménager", "choir", "déchoir", "résulter", "surgir",
     )
 
     /**
@@ -139,11 +153,17 @@ object FrenchConjugator {
     )
 
     /**
+     * The other way round: « j'ai repassé ma chemise », as the table has it, but « je suis repassé chez
+     * elle ». The drill asks for "to iron", so there être is wrong, and the feedback says when it is right.
+     */
+    private val ETRE_FOR_MOVEMENT = setOf("repasser")
+
+    /**
      * Verbs used only for things and events, so only with il, elle, ils and elles: « il en résulte »,
      * « il advint que », « la dette échoit », « les fleurs éclosent », « cela vous sied ». Their tables
      * leave the other persons and the imperative blank.
      */
-    private val THIRD_PERSON_ONLY = setOf("advenir", "résulter", "incomber", "urger", "échoir", "éclore", "seoir", "ensuivre")
+    private val THIRD_PERSON_ONLY = setOf("advenir", "résulter", "incomber", "urger", "boumer", "échoir", "éclore", "seoir", "ensuivre")
 
     /** Verbs only used with se, whatever the card writes: « il s'ensuit que ». */
     private val ALWAYS_REFLEXIVE = setOf("ensuivre")
@@ -151,12 +171,17 @@ object FrenchConjugator {
     private val NO_COMPOUND_TENSES = setOf("renaître")
 
     /**
-     * Reflexive verbs whose se is an indirect object (plaire à soi), so the participle never agrees:
-     * « elles se sont plu », « ils se sont succédé », « elle s'est approprié la chambre ».
+     * Reflexive verbs whose se is an indirect object (plaire à soi), so the participle doesn't agree with
+     * the subject: « elles se sont plu », « ils se sont succédé », « elle s'est approprié la chambre »,
+     * « elle s'est coltiné la vaisselle », « ils se sont demandé pourquoi ». Verbs whose se can be either,
+     * such as « s'écrire » and « s'offrir », aren't here.
      */
     private val INVARIABLE_REFLEXIVE = setOf(
         "plaire", "complaire", "déplaire", "rire", "sourire", "nuire", "succéder", "ressembler",
         "suffire", "mentir", "parler", "téléphoner", "approprier", "remémorer",
+        "coltiner", "fader", "farcir", "taper", "permettre", "procurer", "rappeler", "imaginer", "figurer",
+        "arroger", "adjuger", "demander", "promettre", "jurer", "concilier", "adjoindre", "réapproprier",
+        "octroyer", "reprocher", "pardonner", "répondre", "survivre", "convenir",
     )
 
     /**
@@ -217,12 +242,20 @@ object FrenchConjugator {
         Regex("assey") to "assoy",
     )
     private val ASSEOIR = setOf("asseoir", "rasseoir")
+
+    /** « il choira », « il cherra »: grammars give these verbs a future in -oir- and an older one in -err-. */
+    private val CHOIR = setOf("choir", "déchoir", "échoir")
     private val VOULOIR_IMPERATIVE = listOf("veux", "voulons", "voulez")
     private val ALLER_PRES = listOf("vais", "vas", "va", "allons", "allez", "vont")
     private val VENIR_PRES = listOf("viens", "viens", "vient", "venons", "venez", "viennent")
 
-    /** Whether [infinitive] takes avoir with a direct object: « je suis monté », but « j'ai monté les valises ». */
-    fun takesAvoirWithObject(infinitive: String): Boolean = baseOf(infinitive) in AVOIR_WITH_OBJECT
+    /** When [infinitive] takes the auxiliary its table doesn't show, or null for a verb with only one. */
+    fun otherAuxiliary(infinitive: String): OtherAuxiliary? = when (infinitive.trim()) {
+        in EITHER_AUXILIARY -> OtherAuxiliary.Either
+        in AVOIR_WITH_OBJECT -> OtherAuxiliary.WithObject
+        in ETRE_FOR_MOVEMENT -> OtherAuxiliary.Movement
+        else -> null
+    }
 
     /**
      * Whether the compound tenses of [infinitive] are out of use: the Académie says « rené » and the
@@ -238,7 +271,8 @@ object FrenchConjugator {
     /**
      * The other correct ways to write the line for [person] in [tense], each written like the line's
      * own form (« me paye », « assois-toi »): the second spelling of verbs in -ayer, the second
-     * conjugation of asseoir, « je puis » and « voulez » for « veuillez ».
+     * conjugation of asseoir, « je puis », « voulez » for « veuillez », « il cherra » for « il choira »,
+     * and « il a dissout », as the 1990 reform writes the participle to match « dissoute ».
      */
     fun alternatives(infinitive: String, tense: VerbTense, person: Int): List<String> {
         val table = conjugate(infinitive) ?: return emptyList()
@@ -251,11 +285,18 @@ object FrenchConjugator {
             out += form.replaceFirst(stem.dropLast(1) + "ie", stem + "e")
         }
         if (base in ASSEOIR) out += ASSEOIR_IN_OI.fold(form) { text, (pattern, to) -> pattern.replace(text, to) }
+        if (base in CHOIR && (tense == VerbTense.FuturSimple || tense == VerbTense.Conditionnel)) out += olderFuture(form)
         if (base == "pouvoir" && tense == VerbTense.Present && person == 0) out += form.replace("peux", "puis")
         // « ne m'en veux pas », « ne m'en voulez pas » (TLFi).
         if (base == "vouloir" && tense == VerbTense.Imperatif) VOULOIR_IMPERATIVE.getOrNull(person)?.let { out += it }
+        if (table.pastParticiple.endsWith("ous") && !table.reflexive && form.endsWith(" " + table.pastParticiple)) {
+            out += form.dropLast(1) + "t"
+        }
         return out.filter { it != form }.distinct()
     }
+
+    /** « choira » to « cherra », « décherrait » for « déchoirait ». */
+    private fun olderFuture(form: String): String = form.replace("choir", "cherr")
 
     /**
      * Every one-word form of [infinitive] that a text can use: the simple tenses, both participles with
@@ -282,21 +323,29 @@ object FrenchConjugator {
             forms += forms.map { it.replaceFirst(stem.dropLast(1) + "ie", stem + "e") }
         }
         if (base in ASSEOIR) forms += forms.map { form -> ASSEOIR_IN_OI.fold(form) { text, (pattern, to) -> pattern.replace(text, to) } }
+        if (base in CHOIR) forms += (raw.futur + raw.conditionnel).map(::olderFuture)
         if (base == "pouvoir") forms += "puis"
+        // « l'empire florissait »: only for what thrives, never for flowers.
+        if (base == "fleurir") forms += listOf("florissait", "florissaient")
         forms.remove("")
         return forms
     }
 
     /**
-     * The feminine and plurals of a past participle: « finie, finies, finis ». « dû », « crû » and « mû »
-     * lose their accent when they agree (« due », « crus »), and « absous » and « dissous » end in -oute.
+     * A past participle as it agrees: masculine, feminine, masculine plural, feminine plural. « dû »,
+     * « crû » and « mû » keep their accent only in the first (« due », « crus »), and « absous » and
+     * « dissous » end in -oute.
      */
-    private fun agreements(participle: String): List<String> {
-        if (participle.endsWith("ous")) return listOf(participle.dropLast(1) + "te", participle.dropLast(1) + "tes")
-        val agreeing = if (participle.endsWith("û")) participle.dropLast(1) + "u" else participle
-        val plural = if (agreeing.endsWith("s") || agreeing.endsWith("x")) emptyList() else listOf("${agreeing}s")
-        return listOf("${agreeing}e", "${agreeing}es") + plural
+    fun agreedParticiples(participle: String): List<String> {
+        val stem = participle.removeSuffix("û").let { if (it.length < participle.length) it + "u" else it }
+        val feminine = if (stem.endsWith("ous")) stem.dropLast(1) + "te" else "${stem}e"
+        val plural = if (stem.endsWith("s") || stem.endsWith("x")) stem else "${stem}s"
+        return listOf(participle, feminine, plural, "${feminine}s")
     }
+
+    /** Every spelling of a participle's agreements, with « absout » and « absouts » as the 1990 reform writes them. */
+    private fun agreements(participle: String): List<String> =
+        agreedParticiples(participle) + if (participle.endsWith("ous")) listOf("t", "ts").map { participle.dropLast(1) + it } else emptyList()
 
     /**
      * « que je parlasse, qu'il parlât, qu'ils parlassent »: every verb makes it from its passé simple,
@@ -393,6 +442,7 @@ object FrenchConjugator {
             otherForms = otherForms(raw, base, reflexive, aux),
             tenses = tenses,
             participleAgrees = aux == VerbAuxiliary.Etre && !(reflexive && base in INVARIABLE_REFLEXIVE),
+            otherAuxiliary = if (reflexive) null else otherAuxiliary(base),
         )
     }
 
@@ -515,7 +565,7 @@ object FrenchConjugator {
             return listOf(ConjugatedLine(p, "$auxForm $pp", "$p $auxForm $pp"))
         }
         val agrees = aux == VerbAuxiliary.Etre && !(reflexive && base in INVARIABLE_REFLEXIVE)
-        val pluralPp = if (agrees && !pp.endsWith("s") && !pp.endsWith("x")) "${pp}s" else pp
+        val pluralPp = if (agrees) agreedParticiples(pp)[2] else pp
         val subjects = if (subjunctive) {
             listOf("que je", "que tu", "qu’il / elle / on / iel", "que nous", "que vous", "qu’ils / elles / iels")
         } else {
@@ -718,6 +768,18 @@ object FrenchConjugator {
             presentParticiple = "neigeant",
             impersonal = true,
         )
+        "venter" -> RawForms(
+            present = listOf("vente"),
+            imparfait = listOf("ventait"),
+            futur = listOf("ventera"),
+            conditionnel = listOf("venterait"),
+            subjonctif = listOf("vente"),
+            passeSimple = listOf("venta"),
+            imperatif = null,
+            pastParticiple = "venté",
+            presentParticiple = "ventant",
+            impersonal = true,
+        )
         "boire", "reboire" -> {
             val p = v.removeSuffix("boire")
             build(
@@ -806,6 +868,18 @@ object FrenchConjugator {
             passeSimple = emptyList(),
             imperatif = listOf("fris", "", ""),
             pastParticiple = "frit",
+            presentParticiple = "",
+        )
+        // Only the singular of the present and the compound tenses: « il a forfait à l'honneur ».
+        "forfaire" -> RawForms(
+            present = listOf("forfais", "forfais", "forfait", "", "", ""),
+            imparfait = emptyList(),
+            futur = emptyList(),
+            conditionnel = emptyList(),
+            subjonctif = emptyList(),
+            passeSimple = emptyList(),
+            imperatif = listOf("forfais", "", ""),
+            pastParticiple = "forfait",
             presentParticiple = "",
         )
         "choir" -> RawForms(

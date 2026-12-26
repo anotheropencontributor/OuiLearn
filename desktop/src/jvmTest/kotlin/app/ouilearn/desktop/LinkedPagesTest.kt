@@ -19,8 +19,10 @@ import androidx.compose.runtime.saveable.SaveableStateRegistry
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.SemanticsNodeInteractionCollection
 import androidx.compose.ui.test.click
@@ -42,6 +44,13 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Example
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.AnswerMode
+import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.MOST_LINKED
 import app.ouilearn.ui.platform.commandIsMeta
@@ -131,6 +140,48 @@ class LinkedPagesTest {
         assertFalse(shows(LEAVE))
     }
 
+    /** A card of one's own opened twice in a row and deleted on the second page: the first one has nothing left to show. */
+    @Test
+    fun aDeletedCardsOtherPagesCloseOnTheWayBack() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        fun card(term: String, meaning: String, example: String) =
+            Entry(id = "", type = EntryType.Word, level = Level.A1, term = term, en = listOf(meaning), examples = listOf(Example(example, "An example.")))
+        val ids = runBlocking {
+            listOf(card("zibouille", "first of my own", "Zabouille !"), card("zabouille", "second of my own", "Zibouille !")).map { app.container.deck.own.save(it) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            fun follow(example: String, meaning: String) {
+                val sentence = onAllNodes(hasText(example, substring = true)).onLast()
+                openWordAt(sentence, 0.2f)
+                click("Open the word")
+                waitFor(meaning)
+            }
+            setContent { Screens(app, launch = Launch.LookUp("zibouille"), onLaunchHandled = {}) }
+            click("zibouille")
+            waitFor("Edit")
+            follow("Zabouille", "second of my own")
+            follow("Zibouille", "first of my own")
+            click("Delete")
+            waitFor("Delete this card?")
+            clickLast("Delete")
+            waitFor("second of my own")
+            assertEquals(null, runBlocking { app.container.deck.get(ids.first()) })
+            click("Back")
+            // The list, and not the empty page before it.
+            waitUntil("the list", timeoutMillis = 30_000) { !shows("second of my own") && !shows("Edit") && onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
+    /** « subjonctif » is in the names of many constructions, and whoever types it wants the lesson's point first. */
+    @Test
+    fun aPointOfGrammarComesBeforeTheConstructionsNamedAfterIt() = opened {
+        command(Key.K)
+        onAllNodes(hasSetTextAction()).onFirst().performTextInput("subjonctif")
+        waitFor("Subjonctif présent")
+        waitForIdle()
+        val top = { text: String -> onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().minOf { it.boundsInRoot.top } }
+        assertTrue(top("Subjonctif présent") < top("+ subjonctif"), "the point is under the constructions")
+    }
+
     /** A tab keeps its row while another tab is open. */
     @Test
     fun aRowWaitsInItsTab() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
@@ -196,6 +247,113 @@ class LinkedPagesTest {
             click(LEAVE)
             waitFor(GRADE)
             waitFor(meaning(1))
+        }
+    }
+
+    /** The end of a session stands where it was left, read down to its last note, once a link of it has been followed. */
+    @Test
+    fun aNoteUnderAMissedWordLeadsBackToItsPlace() = withDesktopApp({ pastSetup(it).copy(firstDays = false, newPerDay = 0) }) { app ->
+        runBlocking {
+            val cards = app.container.data.database.cards()
+            for (word in listOf("lx-rendre-verb", "lx-nombre-noun", "lx-billet-noun", "lx-savoir-verb")) {
+                val card = cards.forEntry(word).first { it.direction == Direction.Recognition }
+                cards.upsert(card.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
+            }
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
+            repeat(4) {
+                click("Show answer")
+                val again = hasContentDescription("Again", substring = true) and hasClickAction()
+                waitUntil("the grades", timeoutMillis = 30_000) { onAllNodes(again).fetchSemanticsNodes().isNotEmpty() }
+                onAllNodes(again).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+                waitForIdle()
+            }
+            // The foot of the page comes with the day's counts.
+            waitFor("Stop for now")
+            waitFor("retourner")
+            waitForIdle()
+            val page = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)
+            fun place() = onAllNodes(page).onFirst().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+            onAllNodes(page).onFirst().performSemanticsAction(SemanticsActions.ScrollBy) { val _ = it(0f, 9_000f) }
+            waitForIdle()
+            val left = place()
+            assertTrue(left > 0)
+            onAllNodes(hasText("retourner") and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            waitFor("Add to my cards")
+            click("Back")
+            waitFor("Stop for now")
+            waitForIdle()
+            assertEquals(left, place())
+        }
+    }
+
+    /** The other words of a card open once it is answered. What was typed, its verdict, and the place on the page wait. */
+    @Test
+    fun anAnsweredCardOpensItsOtherWords() = withDesktopApp({ pastSetup(it).copy(firstDays = false, answerMode = AnswerMode.Type) }) { app ->
+        runBlocking { app.container.study.prioritise("lx-difficile-adj") }
+        runDesktopComposeUiTest(width = 360, height = 640) {
+            fun place() = onAllNodes(hasText("facile")).onFirst().fetchSemanticsNode().boundsInRoot.top
+            setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
+            waitFor("difficile")
+            assertFalse(shows("facile"))
+            onAllNodes(hasSetTextAction()).onFirst().performTextInput("difficult")
+            click("Check")
+            waitFor(GRADE)
+            waitUntil("the opposite opens", timeoutMillis = 30_000) { onAllNodes(hasText("facile") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+            onAllNodes(hasText("facile")).onFirst().performScrollTo()
+            waitForIdle()
+            val before = place()
+            circle(2..2)
+            assertFalse(shows(GRADE))
+            click("Back")
+            waitFor(GRADE)
+            waitFor("Correct")
+            waitForIdle()
+            assertEquals(before, place(), 1f)
+            click(GRADE)
+            waitUntil("the next card", timeoutMillis = 30_000) { !shows(GRADE) }
+            val answered = runBlocking { app.container.study.cards("lx-difficile-adj") }.filter { it.reps > 0 }
+            assertEquals(listOf(Direction.Recognition to 1), answered.map { it.direction to it.reps })
+        }
+    }
+
+    /** Keys and a second tap while the other word slides in, and keys on its page, grade nothing. Back is the same card. */
+    @Test
+    fun nothingPressedOnTheOtherWordsPageGradesTheCard() {
+        for (width in listOf(360, 1440)) withDesktopApp({ pastSetup(it).copy(firstDays = false, animations = true) }) { app ->
+            runBlocking { app.container.study.prioritise("lx-difficile-adj") }
+            fun answered() = runBlocking { app.container.study.cards("lx-difficile-adj") }.sumOf { it.reps }
+            runDesktopComposeUiTest(width = width, height = 800) {
+                fun press(key: Key) = onRoot().performKeyInput { pressKey(key) }
+                setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
+                waitFor("difficile")
+                waitForIdle()
+                press(Key.Spacebar)
+                waitFor(GRADE)
+                val other = hasText("facile") and hasClickAction()
+                waitUntil("the opposite opens", timeoutMillis = 30_000) { onAllNodes(other).fetchSemanticsNodes().isNotEmpty() }
+                onAllNodes(other).onFirst().performScrollTo()
+                mainClock.autoAdvance = false
+                onAllNodes(other).onFirst().performTouchInput { click() }
+                // The other word slides in, with the card still beside it.
+                waitUntil("both pages", timeoutMillis = 30_000) { mainClock.advanceTimeByFrame(); shows(meaning(2)) && shows(GRADE) }
+                press(Key.Three)
+                onAllNodes(other).onFirst().performTouchInput { click() }
+                mainClock.advanceTimeByFrame()
+                press(Key.Enter)
+                mainClock.autoAdvance = true
+                waitFor(meaning(2))
+                waitForIdle()
+                listOf(Key.One, Key.Two, Key.Three, Key.Four, Key.Enter, Key.Spacebar).forEach(::press)
+                waitForIdle()
+                assertEquals(0, answered())
+                click("Back")
+                waitFor(GRADE)
+                assertTrue(shows("difficile"))
+                press(Key.Three)
+                waitUntil("the answer is saved", timeoutMillis = 30_000) { answered() == 1 }
+            }
         }
     }
 
@@ -268,7 +426,9 @@ class LinkedPagesTest {
     /** Opens the pages numbered [pages]: the odd ones are *difficile*, from the list first, the even ones *facile*. */
     private fun DesktopComposeUiTest.circle(pages: IntRange) = pages.forEach {
         val name = if (it % 2 == 1) "difficile" else "facile"
-        // Beside a list, the word's own row there has the same name.
+        // Beside a list, the word's own row there has the same name, and the page's link comes a moment after the page.
+        val inList = if (name == "difficile" && shows(LIST)) 1 else 0
+        if (it > 1) waitUntil("the link to $name", timeoutMillis = 30_000) { onAllNodes(button(name)).fetchSemanticsNodes().size > inList }
         if (it > 1) clickLast(name) else click(name)
         waitFor(meaning(it))
     }
@@ -321,8 +481,10 @@ class LinkedPagesTest {
 
     private fun DesktopComposeUiTest.clickLast(name: String) = click(name) { onLast() }
 
+    private fun button(name: String) = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
+
     private fun DesktopComposeUiTest.click(name: String, which: SemanticsNodeInteractionCollection.() -> SemanticsNodeInteraction = { onFirst() }) {
-        val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
+        val button = button(name)
         waitUntil(name, timeoutMillis = 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
         val _ = runCatching { onAllNodes(button).which().performScrollTo() }
         onAllNodes(button).which().performSemanticsAction(SemanticsActions.OnClick)

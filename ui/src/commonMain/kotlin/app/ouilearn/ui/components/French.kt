@@ -12,7 +12,12 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.intl.LocaleList
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.Punctuation
@@ -26,6 +31,27 @@ val LocalRegion = staticCompositionLocalOf { Region.France }
  */
 @Composable
 fun fr(text: String): String = Punctuation.display(text, LocalRegion.current)
+
+/** The language tag of this variety of French. */
+val Region.frenchTag: String get() = if (this == Region.Quebec) "fr-CA" else "fr-FR"
+
+/**
+ * [text], which is French and nothing else, marked as such: a screen reader then reads it with a French
+ * voice in an English app too. Phones and tablets hear the mark, a computer's screen readers don't.
+ */
+@Composable
+fun saidInFrench(text: AnnotatedString): AnnotatedString {
+    val tag = LocalRegion.current.frenchTag
+    return remember(text, tag) {
+        buildAnnotatedString {
+            append(text)
+            addStyle(SpanStyle(localeList = LocaleList(tag)), 0, text.length)
+        }
+    }
+}
+
+@Composable
+fun saidInFrench(text: String): AnnotatedString = saidInFrench(remember(text) { AnnotatedString(text) })
 
 /**
  * English deck text as a screen shows it, with the apostrophes and quotation marks the interface's

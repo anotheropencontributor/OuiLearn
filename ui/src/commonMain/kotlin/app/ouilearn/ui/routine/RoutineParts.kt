@@ -11,10 +11,8 @@
 
 package app.ouilearn.ui.routine
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -59,6 +57,7 @@ import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ReminderTimeDialog
 import app.ouilearn.ui.components.ReminderTimesRow
@@ -88,6 +87,7 @@ import app.ouilearn.ui.res.routine_reminders
 import app.ouilearn.ui.res.routine_remove
 import app.ouilearn.ui.res.settings_reminder_enabled
 import app.ouilearn.ui.settings.RemindersOff
+import app.ouilearn.ui.settings.reminderHelp
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -162,25 +162,22 @@ private fun Goals(routine: Routine, vm: RoutineViewModel) {
 internal fun Amount(label: String, line: String?, value: Int, by: Stepper, onNudge: (up: Boolean) -> Unit) {
     val less = "${stringResource(Res.string.action_decrease)}, $label"
     val more = "${stringResource(Res.string.action_increase)}, $label"
-    FlowRow(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-        itemVerticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.padding(end = Spacing.m)) {
-            Text(label, style = MaterialTheme.typography.titleMedium)
-            if (line != null) Quiet(line)
-        }
+    val buttons = @Composable {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TonalIconButton(onClick = { onNudge(false) }, enabled = value > by.min) { Icon(Icons.Outlined.Remove, contentDescription = less) }
             Text(
                 grouped(value),
                 style = MaterialTheme.typography.headlineSmall,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.widthIn(min = 64.dp).padding(horizontal = Spacing.s).semantics { liveRegion = LiveRegionMode.Polite },
+                modifier = Modifier.widthIn(min = 84.dp).padding(horizontal = Spacing.s).semantics { liveRegion = LiveRegionMode.Polite },
             )
             TonalIconButton(onClick = { onNudge(true) }, enabled = value < by.max) { Icon(Icons.Outlined.Add, contentDescription = more) }
+        }
+    }
+    EndOrUnder(end = buttons, modifier = Modifier.fillMaxWidth()) {
+        Column {
+            Text(label, style = MaterialTheme.typography.titleMedium)
+            if (line != null) Quiet(line)
         }
     }
 }
@@ -199,7 +196,7 @@ private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostSt
             scope.launch { if (snackbar.showSnackbar(denied, openSettings, duration = saidFor) == SnackbarResult.ActionPerformed) system.openNotificationSettings() }
         }
     }
-    SwitchRow(stringResource(Res.string.settings_reminder_enabled), s.remindersEnabled) { on ->
+    SwitchRow(stringResource(Res.string.settings_reminder_enabled), s.remindersEnabled, line = reminderHelp(s.routine.enabled)) { on ->
         if (on && permission.needsAsking()) permission.ask() else vm.update { it.copy(remindersEnabled = on) }
     }
     if (s.remindersEnabled) {

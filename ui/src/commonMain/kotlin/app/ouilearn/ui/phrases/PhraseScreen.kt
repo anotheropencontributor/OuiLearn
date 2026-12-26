@@ -33,9 +33,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -78,14 +78,14 @@ import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.CheckRow
-import app.ouilearn.ui.components.EndButton
-import app.ouilearn.ui.components.EndLinks
+import app.ouilearn.ui.components.EndChoices
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FamilyChip
 import app.ouilearn.ui.components.FamilyChoice
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FrenchHeading
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeepRound
@@ -127,6 +127,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rewardsItem
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.setupItem
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.entry.addGrammarWord
@@ -136,7 +137,6 @@ import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.conj_again_badge
@@ -163,7 +163,6 @@ import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_also_right
-import app.ouilearn.ui.res.phrase_another_round
 import app.ouilearn.ui.res.phrase_blank
 import app.ouilearn.ui.res.phrase_card_constructions
 import app.ouilearn.ui.res.phrase_card_every
@@ -171,9 +170,9 @@ import app.ouilearn.ui.res.phrase_card_expressions
 import app.ouilearn.ui.res.phrase_card_linking
 import app.ouilearn.ui.res.phrase_card_typed
 import app.ouilearn.ui.res.phrase_choice_gloss
+import app.ouilearn.ui.res.phrase_choice_yours
 import app.ouilearn.ui.res.phrase_comes_back
 import app.ouilearn.ui.res.phrase_constructions_title
-import app.ouilearn.ui.res.phrase_count
 import app.ouilearn.ui.res.phrase_day_another_construction
 import app.ouilearn.ui.res.phrase_day_another_expression
 import app.ouilearn.ui.res.phrase_day_another_linking
@@ -205,7 +204,6 @@ import app.ouilearn.ui.res.phrase_loading
 import app.ouilearn.ui.res.phrase_not_enough
 import app.ouilearn.ui.res.phrase_one_kind
 import app.ouilearn.ui.res.phrase_other_choices
-import app.ouilearn.ui.res.phrase_practise_missed
 import app.ouilearn.ui.res.phrase_q_function
 import app.ouilearn.ui.res.phrase_q_gap
 import app.ouilearn.ui.res.phrase_q_gap_type
@@ -235,6 +233,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import org.jetbrains.compose.resources.PluralStringResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -315,6 +314,8 @@ class PhraseViewModel(
     /** Every phrase this trainer has for the learner's region, at every level; null while loading. */
     val items: StateFlow<List<PhraseItem>?> = _items.asStateFlow()
     private var itemsRegion: Region? = null
+    /** The kind of question pressed before the phrases were there, which starts once they are. */
+    private var pressed: PhraseExercise? = null
 
     private val _own = MutableStateFlow<Set<String>>(emptySet())
     /** The small words, by id, that the learner has made a card for. The decks have none for them. */
@@ -357,6 +358,8 @@ class PhraseViewModel(
             deckReady.first { it }
             _items.value = deck.trainers.phraseItems(kind, settings.region)
             kept?.let(::goOn)
+            pressed?.takeIf { !_started.value && it in askable() }?.let(::start)
+            pressed = null
             ownCards.withLock { readOwn() }
         }
     }
@@ -377,23 +380,25 @@ class PhraseViewModel(
     fun pool(all: List<PhraseItem>, choices: PhraseChoices): PhrasePool =
         PhrasePool(all, choices.levelsFor(_level.value, all.map { it.level }.toSet()), family.value)
 
-    /** How many questions a round starts with, 0 when nothing can be asked. A family can have fewer phrases than a round has questions. */
+    /** How many questions a round starts with, 0 when nothing can be asked. A level or a family can have fewer phrases than a round has questions. */
     fun questionCount(all: List<PhraseItem>, choices: PhraseChoices): Int {
         val pool = pool(all, choices)
-        val drill = pool.drill(choices.exercises, choices.typeGaps)
-        if (pool.asked == null) return if (drill.isEmpty) 0 else choices.roundSize
-        return drill.askable(pool.asked, atMost = choices.roundSize)
+        return pool.drill(choices.exercises, choices.typeGaps).askable(pool.asked, atMost = choices.roundSize)
     }
 
-    /** Every kind of question that can be asked of the phrases picked, in the order they are listed. */
+    /** Every kind of question that can fill a round of its own from the phrases picked, in the order they are listed. */
     fun askable(): List<PhraseExercise> {
         val c = choices()
         val pool = pool(_items.value.orEmpty(), c)
-        return PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }.filter { pool.drill(setOf(it), c.typeGaps).askable(pool.asked, atMost = 1) > 0 }
+        return PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }
+            .filter { pool.drill(setOf(it), c.typeGaps).askable(pool.asked, atMost = PhraseDrill.LEAST_OF_ONE_KIND) == PhraseDrill.LEAST_OF_ONE_KIND }
     }
 
     /** A round of the trainer's choices, or of one kind of question ([exercise]) with the rest of them, which leaves them as they are. */
-    fun start(exercise: PhraseExercise? = null) = begin(newPlan().let { if (exercise == null) it else it.copy(exercises = setOf(exercise), own = false) })
+    fun start(exercise: PhraseExercise? = null) {
+        if (_items.value == null) pressed = exercise
+        begin(newPlan().let { if (exercise == null) it else it.copy(exercises = setOf(exercise), own = false) })
+    }
 
     /**
      * A round with [ids] asked first, for a lesson's "Practise it" link. They join the learner's
@@ -669,6 +674,13 @@ internal val PhraseKind.title: StringResource
         PhraseKind.LinkingWords -> Res.string.phrase_linking_title
     }
 
+private val PhraseKind.counted: PluralStringResource
+    get() = when (this) {
+        PhraseKind.Expressions -> Res.plurals.phrase_card_expressions
+        PhraseKind.Constructions -> Res.plurals.phrase_card_constructions
+        PhraseKind.LinkingWords -> Res.plurals.phrase_card_linking
+    }
+
 private val PhraseKind.info: FeatureInfo
     get() = when (this) {
         PhraseKind.Expressions -> FeatureInfo.Expressions
@@ -719,11 +731,7 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
         card = {
             TrainerCard(
                 title = pluralStringResource(
-                    when (kind) {
-                        PhraseKind.Expressions -> Res.plurals.phrase_card_expressions
-                        PhraseKind.Constructions -> Res.plurals.phrase_card_constructions
-                        PhraseKind.LinkingWords -> Res.plurals.phrase_card_linking
-                    },
+                    kind.counted,
                     questionCount, questionCount,
                 ),
                 lines = listOf(detailLine(
@@ -820,7 +828,7 @@ private fun PhrasePanel(item: PhraseItem, settings: Settings) {
     val example = item.examples.first { it.hasGap }
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     NotePanel(
-        french = { FrenchText(fr(item.term), MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), answered = true) },
+        french = { FrenchHeading(fr(item.term)) },
         onListen = { container.speaker.speak("${item.term}. ${example.fr}", settings) },
         pin = { PinButton(item.term, listOf(en(item.meaning), fr(example.fr), en(example.en)).joinToString("\n"), NotePage(NoteLinkKind.Entry, item.id)) },
     ) {
@@ -900,7 +908,7 @@ private fun Setup(vm: PhraseViewModel, kind: PhraseKind, onFamily: (PhraseFamily
         Level.entries.filter { it in byLevel }.forEach { l ->
             val checked = l in levels
             val count = byLevel[l] ?: 0
-            CheckRow(l.name, pluralStringResource(Res.plurals.phrase_count, count, grouped(count)), checked, enabled = !checked || levels.size > 1) { on ->
+            CheckRow(l.name, pluralStringResource(kind.counted, count, grouped(count)), checked, enabled = !checked || levels.size > 1) { on ->
                 vm.update { it.copy(levels = if (on) levels + l else levels - l, levelsPicked = true) }
             }
         }
@@ -991,11 +999,13 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpen: (PhraseIte
         } else {
             q.choices.forEachIndexed { index, choice ->
                 val right = answer != null && choice in q.right
-                AnswerChoice(choiceText(q, choice), index, answered = answer != null, right = right, wrong = answer != null && !right && choice == answer?.given) { submit(choice) }
+                AnswerChoice(choiceText(q, choice), index, answered = answer != null, right = right, wrong = answer != null && !right && choice == answer?.given, french = q.answersInFrench) { submit(choice) }
             }
         }
     }
 }
+
+private val PhraseQuestion.answersInFrench get() = exercise == PhraseExercise.InFrench || exercise == PhraseExercise.Gap
 
 @Composable
 private fun choiceText(q: PhraseQuestion, choice: String): String = when (q.exercise) {
@@ -1026,7 +1036,7 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
                 PhraseExercise.Function -> Res.string.phrase_q_function
             },
         ),
-        length = shown.length,
+        asked = shown,
         onListen = if (gap || q.exercise == PhraseExercise.InFrench) null else { { onSpeak(q.item.term) } },
         tags = {
             Tag(q.item.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
@@ -1048,8 +1058,8 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
             gap && answered -> FrenchText(highlighted(example!!), style, answered = true)
             gap -> {
                 // Read aloud with a pause for the gap rather than the underscores.
-                val spoken = withBlank(example!!, " … ")
-                Text(shown, style = style, modifier = Modifier.semantics { contentDescription = spoken })
+                val spoken = saidInFrench(withBlank(example!!, " … "))
+                Text(shown, style = style, modifier = Modifier.clearAndSetSemantics { text = spoken })
             }
             q.exercise == PhraseExercise.InFrench -> Text(shown, style = style)
             else -> FrenchText(shown, style, answered)
@@ -1118,6 +1128,7 @@ private fun Feedback(
         next = next,
         onListen = onListen,
         links = listOfNotNull(add, countRight, showOthers, open),
+        asked = !good && answer.given.isBlank(),
     ) {
         if (q.typed && answer.result == PhraseResult.AlsoRight) {
             Text(stringResource(Res.string.phrase_sentence_used, fr(q.example?.missing.orEmpty())), style = MaterialTheme.typography.bodySmall)
@@ -1129,7 +1140,7 @@ private fun Feedback(
                 Text(q.item.functions.sortedBy { it.ordinal }.map { functionLabel(it.name) }.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
             }
         }
-        picked.forEach { ChoiceGloss(q, it) }
+        picked.forEach { YourChoice(q, it) }
         q.item.note?.let { Text(fr(it), style = MaterialTheme.typography.bodySmall) }
         // A gap's sentence is whole again in the question above.
         q.example?.takeIf { q.exercise != PhraseExercise.Gap }?.let { ex ->
@@ -1147,6 +1158,18 @@ private fun Feedback(
         }
         if (!good && firstTry) Text(stringResource(Res.string.phrase_comes_back), style = MaterialTheme.typography.bodySmall)
     }
+}
+
+/** The wrong [choice] the learner made, with what it is, so it doesn't read as one more meaning of the right phrase. */
+@Composable
+private fun YourChoice(q: PhraseQuestion, choice: String) {
+    val gloss = q.glosses.getValue(choice)
+    val line = when (q.exercise) {
+        PhraseExercise.Meaning -> stringResource(Res.string.phrase_choice_yours, en(choice), fr(gloss))
+        PhraseExercise.Function -> stringResource(Res.string.phrase_choice_yours, functionLabel(choice), fr(gloss))
+        else -> stringResource(Res.string.phrase_choice_yours, fr(choice), en(gloss))
+    }
+    Text(line, style = MaterialTheme.typography.bodySmall)
 }
 
 /** What a wrong [choice] is: the phrase it means, or what it means itself. */
@@ -1168,17 +1191,7 @@ private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Setti
     val own by vm.own.collectAsStateWithLifecycle()
     EndSound(settings)
     EndPage(
-        foot = {
-            val another = stringResource(Res.string.phrase_another_round)
-            val done = stringResource(Res.string.action_done) to onDone
-            if (results.missed.isEmpty()) {
-                EndButton(another, vm::again)
-                EndLinks(done)
-            } else {
-                EndButton(stringResource(Res.string.phrase_practise_missed), vm::practiseMissed)
-                EndLinks(another to vm::again, done)
-            }
-        },
+        foot = { EndChoices(if (results.missed.isEmpty()) null else ({ vm.practiseMissed() }), { vm.again() }, onDone) },
     ) {
         EndScore(results.right, results.total, stringResource(if (results.missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
         ReviewList(

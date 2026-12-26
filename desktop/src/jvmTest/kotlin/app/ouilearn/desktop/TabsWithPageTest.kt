@@ -69,6 +69,32 @@ class TabsWithPageTest {
         }
     }
 
+    /** On a laptop-wide window the sidebar opens as the page beside it leaves, and the page used to jump under it first. */
+    @Test
+    fun aPageKeepsItsPlaceAsTheSidebarOpens() = withDesktopApp({ pastSetup(it).copy(animations = true, firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            val tile = (hasText("Le or la?") or hasContentDescription("Le or la?")) and hasClickAction()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(tile).fetchSemanticsNodes().isNotEmpty() }
+            onNode(tile).performClick()
+            val back = hasContentDescription("Back")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(back).fetchSemanticsNodes().isNotEmpty() }
+            waitForIdle()
+            val place = onNode(back).getBoundsInRoot().left
+
+            mainClock.autoAdvance = false
+            onNode(back).performClick()
+            var last = place
+            repeat(8) { frame ->
+                mainClock.advanceTimeByFrame()
+                val left = onNode(back).getBoundsInRoot().left
+                assertTrue(left >= last, "the page went back from $last to $left in frame $frame")
+                last = left
+            }
+            assertTrue(last > place, "it is on its way out")
+        }
+    }
+
     /** A wide window has no floating tabs. Made narrower on a page, it must not show them leave. */
     @Test
     fun aWindowMadeNarrowOnAPageShowsNoTabs() = withDesktopApp({ pastSetup(it).copy(animations = true, firstDays = false) }) { app ->

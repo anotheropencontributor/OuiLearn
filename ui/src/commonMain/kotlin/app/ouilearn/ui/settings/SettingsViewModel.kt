@@ -16,6 +16,7 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.deck.Level
 import app.ouilearn.data.BackupManager
+import app.ouilearn.data.HandedOver
 import app.ouilearn.data.RestoreNotSavedException
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
@@ -82,6 +83,12 @@ class SettingsViewModel(
     private val addListeningCards: suspend () -> Unit = {},
     /** Keeps the words already started going when the learner's level changes. */
     private val levelChanged: suspend (from: Level, to: Level) -> Unit = { _, _ -> },
+    /** Notes that the learner chose to pause the cards of a region. */
+    private val regionPaused: suspend () -> Unit = {},
+    /** Notes that the learner chose fewer new cards a day. */
+    private val newLowered: suspend () -> Unit = {},
+    /** Brings an export that is written to the place the learner picks for it, where that comes last. */
+    private val handOver: suspend (String) -> HandedOver = { HandedOver.Saved },
 ) : ViewModel() {
     val settings: StateFlow<Settings?> = settingsRepo.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -114,10 +121,12 @@ class SettingsViewModel(
     /** A setting and the cards it changes are saved together, even if Settings closes meanwhile. */
     fun update(transform: (Settings) -> Settings) = viewModelScope.launch {
         withContext(NonCancellable) {
-            val before = settingsRepo.current().startLevel
+            val before = settingsRepo.current()
             settingsRepo.update(transform)
-            val now = settingsRepo.current().startLevel
-            if (now != before) levelChanged(before, now)
+            val now = settingsRepo.current()
+            if (now.startLevel != before.startLevel) levelChanged(before.startLevel, now.startLevel)
+            if (!now.regionsToStudy.containsAll(before.regionsToStudy)) regionPaused()
+            if (now.newPerDay < before.newPerDay) newLowered()
         }
     }
 
@@ -141,8 +150,8 @@ class SettingsViewModel(
     }
 
     /** Saves the chosen folder, then writes a first backup into it, so the learner sees it works. */
-    fun setAutoBackupFolder(uri: String) {
-        val chosen = { s: Settings -> s.copy(autoBackup = true, autoBackupFolder = uri) }
+    fun setAutoBackupFolder(uri: String, lost: Boolean) {
+        val chosen = { s: Settings -> s.withAutoBackupIn(uri, lost) }
         val started = runBusy {
             _message.value = try {
                 // Saved first: the backup reads the folder from settings.
@@ -225,13 +234,13 @@ class SettingsViewModel(
             return
         }
         // Once started, the export wipes the password itself.
-        intoPickedFile(dropped = { password?.fill(' ') }) {
+        intoPickedFile(uri, dropped = { password?.fill(' ') }) {
             if (backups.export(uri, password)) SettingsMessage.BackupExported else SettingsMessage.BackupIncomplete
         }
     }
 
     fun exportAnki(uri: String) {
-        intoPickedFile {
+        intoPickedFile(uri) {
             backups.exportAnki(uri, onlyStarted = false)
             SettingsMessage.AnkiExported
         }
@@ -242,13 +251,13 @@ class SettingsViewModel(
      * restore is still running the write waits for it, where dropping it would leave an empty file
      * and say nothing.
      */
-    private fun intoPickedFile(dropped: () -> Unit = {}, block: suspend () -> SettingsMessage) {
-        if (work(block)) return
+    private fun intoPickedFile(uri: String, dropped: () -> Unit = {}, block: suspend () -> SettingsMessage) {
+        if (writeOut(uri, block)) return
         viewModelScope.launch {
             var started = false
             try {
                 _busy.first { !it }
-                started = work(block)
+                started = writeOut(uri, block)
             } finally {
                 if (!started) dropped()
             }
@@ -297,14 +306,26 @@ class SettingsViewModel(
         if (!started) password?.fill(' ')
     }
 
-    /** Runs [block] unless another backup, restore or reset is still going. Returns false if it didn't start. */
-    private fun work(block: suspend () -> SettingsMessage): Boolean = runBusy {
-        _message.value = try {
+    /**
+     * Writes [uri] with [block] unless another backup, restore or reset is still going, and says so once
+     * the file is where the learner wants it. Returns false if it didn't start.
+     */
+    private fun writeOut(uri: String, block: suspend () -> SettingsMessage): Boolean = runBusy {
+        val written = try {
             block()
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
-            SettingsMessage.BackupFailed
+        } catch (_: Exception) {
+            _message.value = SettingsMessage.BackupFailed
+            return@runBusy
+        }
+        // On its own: the system's sheet can stay open for long, and nothing has to wait for it.
+        viewModelScope.launch {
+            _message.value = when (handOver(uri)) {
+                HandedOver.Saved -> written
+                HandedOver.Cancelled -> return@launch
+                HandedOver.Failed -> SettingsMessage.BackupFailed
+            }
         }
     }
 

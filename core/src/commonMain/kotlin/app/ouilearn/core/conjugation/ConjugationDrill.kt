@@ -21,6 +21,7 @@ import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.EnglishVerbGloss
 import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.OtherAuxiliary
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbConjugation
 import app.ouilearn.core.text.VerbTense
@@ -93,10 +94,11 @@ enum class ConjugationResult { Correct, AccentSlip, Wrong }
 /** What a wrong French answer got wrong, where the drill can tell. Shown under the answer. */
 sealed interface ConjugationSlip {
     /**
-     * The verb takes the other auxiliary: « j'ai allé » for « je suis allé ». [withObject] is true
-     * for a verb of movement, which takes avoir with a direct object (« j'ai monté les valises »).
+     * The verb takes the other auxiliary: « j'ai allé » for « je suis allé ». [otherwise] says when the
+     * one given is right: with an object (« j'ai monté les valises »), or for a movement (« je suis
+     * repassé », though "to iron" takes avoir).
      */
-    data class Auxiliary(val needed: VerbAuxiliary, val withObject: Boolean = false) : ConjugationSlip
+    data class Auxiliary(val needed: VerbAuxiliary, val otherwise: OtherAuxiliary? = null) : ConjugationSlip
 
     /** The form belongs to other subjects in the tense asked: « mangeons » for « vous … ». */
     data class OtherSubject(val subjects: List<String>) : ConjugationSlip
@@ -187,7 +189,7 @@ class ConjugationDrill(
     /** The tenses ticked that [verb] has. */
     private fun tensesOf(verb: ConjugationVerb, table: VerbConjugation): List<VerbTense> {
         // « advenir » and « résulter » have no je, tu, nous or vous, and no imperative.
-        val thirdOnly = FrenchConjugator.thirdPersonOnly(verb.infinitive)
+        val thirdOnly = thirdPersonOnly(verb)
         // « je suis rené » is hardly used any more.
         val noCompound = FrenchConjugator.compoundTensesUnused(verb.infinitive)
         return tenses.filter {
@@ -197,7 +199,21 @@ class ConjugationDrill(
 
     /** The lines of a tense with [size] of them that [verb] is asked in. */
     private fun personsOf(verb: ConjugationVerb, size: Int): List<Int> =
-        if (size == 6 && FrenchConjugator.thirdPersonOnly(verb.infinitive)) THIRD_PERSONS else (0 until size).toList()
+        if (size == 6 && thirdPersonOnly(verb)) THIRD_PERSONS else (0 until size).toList()
+
+    /** « peu importe », « ces détails importent »: importer has every person only as "to import". */
+    private fun thirdPersonOnly(verb: ConjugationVerb): Boolean =
+        FrenchConjugator.thirdPersonOnly(verb.infinitive) || THINGS_ONLY[verb.infinitive]?.let { verb.gloss.startsWith(it) } == true
+
+    /**
+     * Three forms to choose from for a [question] of this drill that is answered in French, the right one among
+     * them, or null when its verb has too few others.
+     */
+    fun options(question: ConjugationQuestion, random: Random): List<String>? {
+        if (question.answerInEnglish) return null
+        val verb = pool.firstOrNull { it.id == question.verbId } ?: return null
+        return ConjugationOptions.of(question, tenses.toSet(), thirdPersonOnly(verb), random)
+    }
 
     /** The question kept as [saved] ([ConjugationQuestion.saved]), or null when its verb isn't among this drill's any more. */
     fun question(saved: String): ConjugationQuestion? {
@@ -243,9 +259,10 @@ class ConjugationDrill(
         /**
          * The tenses ticked at first for a learner at [level]: what that level is working on, not
          * what it already knows, so B2 starts past the present. The learner can tick any others.
+         * [beginning] is for someone who hasn't seen a verb's forms yet, and starts A1 with the present.
          */
-        fun defaultTenses(level: Level): Set<VerbTense> = when (level) {
-            Level.A1 -> setOf(VerbTense.Present, VerbTense.PasseCompose, VerbTense.FuturProche)
+        fun defaultTenses(level: Level, beginning: Boolean = false): Set<VerbTense> = when (level) {
+            Level.A1 -> if (beginning) setOf(VerbTense.Present) else setOf(VerbTense.Present, VerbTense.FuturProche, VerbTense.PasseRecent)
             Level.A2 -> setOf(
                 VerbTense.Present, VerbTense.PasseCompose, VerbTense.Imparfait, VerbTense.FuturProche,
                 VerbTense.FuturSimple, VerbTense.PasseRecent, VerbTense.Imperatif,
@@ -267,7 +284,8 @@ class ConjugationDrill(
         /** How many of them go to a verb not asked lately, and to a question not asked at all, before any will do. */
         private const val TRIES_FOR_ANOTHER_VERB = 30
         private const val TRIES_FOR_NEW = 50
-        private val THIRD_PERSONS = listOf(2, 5)
+        internal val THIRD_PERSONS = listOf(2, 5)
+        private val THINGS_ONLY = mapOf("importer" to "to matter")
 
         /** With common verbs first: how often a question uses one of the most frequent verbs. */
         const val COMMON_EVERY = 5
@@ -281,7 +299,8 @@ class ConjugationDrill(
         /** Common verbs first is on by default for learners whose level is at most this one. */
         val COMMON_BY_DEFAULT_UP_TO = Level.B1
         private val SPACES = Regex("\\s+")
-        private val END_MARKS = Regex("[!?.]")
+        /** The marks at the end, and the brackets of "(that) I go", which the drill itself shows. */
+        private val LEFT_OUT = Regex("[!?.()]")
         private val SUBJUNCTIVE = setOf(
             VerbTense.Subjonctif, VerbTense.SubjonctifPasse, VerbTense.SubjonctifImparfait, VerbTense.SubjonctifPlusQueParfait,
         )
@@ -367,8 +386,8 @@ class ConjugationDrill(
             val impersonal = isImpersonal(table)
             val agrees = question.tense in COMPOUND && table.participleAgrees && !impersonal
             val pp = table.pastParticiple
-            val masculinePlural = if (pp.endsWith("s") || pp.endsWith("x")) pp else pp + "s"
-            val forms = listOf(pp, pp + "e", masculinePlural, pp + "es")
+            val forms = FrenchConjugator.agreedParticiples(pp)
+            val (_, feminine, masculinePlural, femininePlural) = forms
             val (singular, plural) = forms.take(2) to forms.drop(2)
             val head = if (agrees) line.form.substringBeforeLast(' ') else line.form
 
@@ -383,7 +402,7 @@ class ConjugationDrill(
                 1 -> listOf("tu" to withParticiples(singular))
                 2 -> listOf(
                     "il" to withParticiples(listOf(pp)),
-                    "elle" to withParticiples(listOf(pp + "e")),
+                    "elle" to withParticiples(listOf(feminine)),
                     "on" to withParticiples(forms),
                     "iel" to withParticiples(singular),
                 )
@@ -391,7 +410,7 @@ class ConjugationDrill(
                 4 -> listOf("vous" to withParticiples(forms))
                 else -> listOf(
                     "ils" to withParticiples(listOf(masculinePlural)),
-                    "elles" to withParticiples(listOf(pp + "es")),
+                    "elles" to withParticiples(listOf(femininePlural)),
                     "iels" to withParticiples(plural),
                 )
             }
@@ -410,7 +429,8 @@ class ConjugationDrill(
             }.distinct()
         }
 
-        private const val VOWELS = "aeiouy"
+        // With its accents: « j'égaye » and « j'étaye » are the second spellings of égayer and étayer.
+        private const val VOWELS = "aeiouyéèê"
 
         /**
          * What the wrong French answer [typed] got wrong, or null when the drill can't tell: the other
@@ -436,7 +456,7 @@ class ConjugationDrill(
                 val participle = AnswerChecker.normalize(table.pastParticiple, accents = false)
                 val wrong = if (table.auxiliary == VerbAuxiliary.Etre) "avoir" else "être"
                 if (words.last().startsWith(participle) && words.dropLast(1).any { it in auxiliaryForms(wrong, question.tense) }) {
-                    return ConjugationSlip.Auxiliary(table.auxiliary, withObject = FrenchConjugator.takesAvoirWithObject(question.infinitive))
+                    return ConjugationSlip.Auxiliary(table.auxiliary, FrenchConjugator.otherAuxiliary(question.infinitive))
                 }
             }
             val subjects = lines.indices.filter { it != question.person && fits(question.tense, it) }
@@ -448,7 +468,7 @@ class ConjugationDrill(
         }
 
         /** The line of [tense] for the subject of line [person] in [asked]: the imperative has only tu, nous and vous. */
-        private fun samePerson(asked: VerbTense, person: Int, tense: VerbTense, size: Int): Int? = when {
+        internal fun samePerson(asked: VerbTense, person: Int, tense: VerbTense, size: Int): Int? = when {
             size == 1 || (asked == VerbTense.Imperatif) == (tense == VerbTense.Imperatif) -> person
             tense == VerbTense.Imperatif -> IMPERATIVE_PERSONS.indexOf(person).takeIf { it >= 0 }
             else -> IMPERATIVE_PERSONS.getOrNull(person)
@@ -539,7 +559,7 @@ class ConjugationDrill(
          * herself", and "yourself" or "yourselves" for « vous ».
          */
         private fun englishReadings(text: String, question: ConjugationQuestion): Set<String> {
-            val words = AnswerChecker.normalize(text, accents = false).replace(END_MARKS, "").replace(SPACES, " ").trim()
+            val words = AnswerChecker.normalize(text, accents = false).replace(LEFT_OUT, "").replace(SPACES, " ").trim()
             val vous = if (question.tense == VerbTense.Imperatif) 2 else 4
             val same = if (question.person == vous) YOURSELVES else if (question.person == 2) THEMSELVES else emptyMap()
             return EnglishSpelling.spelledOut(words).mapTo(mutableSetOf()) { reading ->
@@ -559,15 +579,19 @@ data class SessionQuestion(val question: ConjugationQuestion, val firstTry: Bool
 /**
  * The run of one practice session: questions answered wrong come back a few questions later, once,
  * and a verb is not asked twice in a row. With a [length], that many different questions are asked,
- * and those still to come back are asked before the end. Without one it never ends.
+ * and those still to come back are asked before the end. Without one it never ends. With questions
+ * [given], the round is those, in their order.
  *
  * [saved] keeps it as text while the app is closed, and [restore] goes on from there.
  */
 class ConjugationSession(
     private val drill: ConjugationDrill,
     private val random: Random = Random.Default,
-    private val length: Int? = null,
+    length: Int? = null,
+    val given: List<ConjugationQuestion> = emptyList(),
 ) {
+    val length: Int? = if (given.isEmpty()) length else given.size
+
     /** Questions answered, those that came back included. */
     var answered = 0
         private set
@@ -602,6 +626,7 @@ class ConjugationSession(
                 SessionQuestion(waiting.second, firstTry = false)
             }
             complete -> null
+            given.isNotEmpty() -> SessionQuestion(given[asked], firstTry = true)
             else -> drill.next(random, recentVerbs.toSet(), askedKeys)?.let { SessionQuestion(it, firstTry = true) }
         }
         current?.takeIf { it.firstTry }?.let {
@@ -641,6 +666,7 @@ class ConjugationSession(
         misses.joinToString("\n") { it.saved },
         recentVerbs.joinToString("\n"),
         askedKeys.joinToString("\n"),
+        given.joinToString("\n") { it.saved },
     )
 
     companion object {
@@ -649,10 +675,14 @@ class ConjugationSession(
 
         /** The session [saved] kept, or null when [drill] can't ask its question any more. */
         fun restore(drill: ConjugationDrill, saved: List<String>, random: Random = Random.Default): ConjugationSession? {
-            if (saved.size != 6) return null
+            // A round kept by a version before 2.1.0 has no list of given questions.
+            if (saved.size !in 6..7) return null
             val counts = saved[0].split(',').mapNotNull { it.toIntOrNull() }.takeIf { it.size == 4 } ?: return null
             fun lines(text: String) = text.split('\n').filter { it.isNotEmpty() }
-            return ConjugationSession(drill, random, counts[3].takeIf { it > 0 }).apply {
+            val asGiven = lines(saved.getOrElse(6) { "" })
+            val given = asGiven.mapNotNull(drill::question)
+            if (given.size != asGiven.size) return null
+            return ConjugationSession(drill, random, counts[3].takeIf { it > 0 }, given).apply {
                 answered = counts[0]
                 right = counts[1]
                 asked = counts[2]

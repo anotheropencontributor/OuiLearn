@@ -44,6 +44,12 @@ interface NotificationPermission {
     /** True once it is known that the system shows none of the app's reminders. */
     fun isOff(): Boolean = needsAsking()
 
+    /**
+     * True when the app has never asked on this device, as after a restored backup that has reminders
+     * on. Only asking can turn them on then: iOS lists no notifications for such an app in its settings.
+     */
+    fun neverAsked(): Boolean = false
+
     /** Asks, or says no at once where only the system's settings can allow it. The answer goes to the callback given to [rememberNotificationPermission]. */
     fun ask()
 }
@@ -51,7 +57,7 @@ interface NotificationPermission {
 @Composable
 expect fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit): NotificationPermission
 
-/** Keeps the screen awake while [on] and this is shown, for reading and study sessions. */
+/** Keeps the screen awake while [on] and this is shown. A computer goes by its own power settings. */
 @Composable
 expect fun KeepScreenOn(on: Boolean)
 
@@ -76,6 +82,10 @@ expect fun hasHardwareKeyboard(): Boolean
 
 /** True where shortcuts use Cmd rather than Ctrl, as on a Mac. */
 expect fun commandIsMeta(): Boolean
+
+/** Whether the device can vibrate. Computers, iPads, and many tablets can't. */
+@Composable
+expect fun deviceVibrates(): Boolean
 
 /** True where people point with a mouse rather than a finger, so the help says click, not tap. */
 expect fun pointsWithMouse(): Boolean

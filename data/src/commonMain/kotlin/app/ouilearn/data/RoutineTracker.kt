@@ -36,6 +36,8 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.LocalDate
 import kotlin.concurrent.Volatile
 
@@ -101,7 +103,7 @@ class RoutineTracker(
     /** A study day whose routine has just been finished. */
     val completed: SharedFlow<Long> = _completed.asSharedFlow()
 
-    val today: StateFlow<RoutineToday?> = settings.settings.flatMapLatest { s ->
+    val today: StateFlow<RoutineToday?> = settings.counted.flatMapLatest { s ->
         if (!s.onboarded) flowOf(null).also { inUse = null } else studyDays(s.dayStartHour, clock, looks).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
@@ -208,29 +210,37 @@ class RoutineTracker(
     /** What [today] last said, to tell a routine that was just finished from one that was just changed. */
     private var last: RoutineToday? = null
 
+    /** Held while a day is recorded, so that [whileErasing] has none of it going on. */
+    private val recording = Mutex()
+
     init {
         today.onEach { t ->
-            if (t != null) {
-                // One review after the trip is enough: which of the others were the day's own can't be told
-                // for sure, and a day too many is better than one lost.
-                val met = metAt?.let { if (it.moved && t.studiedSince(last)) it.copy(moved = false) else it }
-                metAt = met
-                if (met != null && met.takenBackBy(t)) {
-                    metAt = null
-                    activity.forgetGoalMet(met.day)
-                }
-                if (t.goalMet && activity.recordGoalMet(t.today)) metAt = Met(t.today, t.start, t.goal, moved = t.movedFrom(last))
+            recording.withLock { note(t) }
+            if (t != null) doneAgain(t)
+        }.launchIn(scope)
+    }
+
+    /** Records what [t] says of its day, unless it was seen before a reset and comes in after it. */
+    private suspend fun note(t: RoutineToday?) {
+        if (t != null && settings.currentOrDefaults().onboarded) {
+            // One review after the trip is enough: which of the others were the day's own can't be told
+            // for sure, and a day too many is better than one lost.
+            val met = metAt?.let { if (it.moved && t.studiedSince(last)) it.copy(moved = false) else it }
+            metAt = met
+            if (met != null && met.takenBackBy(t)) {
+                metAt = null
+                activity.forgetGoalMet(met.day)
             }
-            if (t != null && t.status.complete && t.today !in t.doneDays) {
+            if (t.goalMet && activity.recordGoalMet(t.today)) metAt = Met(t.today, t.start, t.goal, moved = t.movedFrom(last))
+            if (t.status.complete && t.today !in t.doneDays) {
                 activity.recordRoutineDone(t.today)
                 // Changing the routine to one whose steps are done already finishes the day, and is no
                 // moment to celebrate.
                 val before = last
                 if (before == null || before.today != t.today || before.routine.asksTheSameAs(t.routine)) _completed.tryEmit(t.today)
             }
-            last = t
-            if (t != null) doneAgain(t)
-        }.launchIn(scope)
+        }
+        last = t
     }
 
     /**
@@ -267,6 +277,15 @@ class RoutineTracker(
     fun beforeRestore() {
         metAt = null
         inUse = null
+    }
+
+    /**
+     * Runs a reset, [erase]. The day it erases can still be on its way here as finished, and would be
+     * the first day of a streak nobody has begun.
+     */
+    suspend fun whileErasing(erase: suspend () -> Unit) = recording.withLock {
+        beforeRestore()
+        erase()
     }
 
     /**

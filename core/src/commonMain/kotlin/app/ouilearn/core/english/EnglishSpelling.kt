@@ -45,7 +45,8 @@ enum class EnglishVariant {
  *
  * Only spelling changes in text that is shown. Words that differ between countries (*flat* and
  * *apartment*) stay as written, since many have other meanings, and are only accepted in answers.
- * A time gets the point or the colon the variant writes ("7.30 p.m." or "7:30 p.m.").
+ * A time gets the point or the colon the variant writes ("7.30 p.m." or "7:30 p.m."), and *any more*
+ * is one word outside the UK.
  * French inside « » is left alone, and so is a word right after a French article (*le centre*).
  */
 object EnglishSpelling {
@@ -76,7 +77,8 @@ object EnglishSpelling {
             out.append(if (target == null || afterFrenchWord(text, match.range.first)) token else matchCase(token, target))
         }
         out.append(text, last, text.length)
-        return if (variant == EnglishVariant.UK) out.toString() else CLOCK.replace(out, "$1:$2")
+        if (variant == EnglishVariant.UK) return out.toString()
+        return ANY_LONGER.replace(CLOCK.replace(out, "$1:$2"), "$1more")
     }
 
     fun convert(entry: Entry, variant: EnglishVariant): Entry = entry.copy(
@@ -109,10 +111,13 @@ object EnglishSpelling {
      */
     fun otherReading(text: String): String = TOKEN.replace(text) { m -> ALSO_WRITTEN[m.value] ?: m.value }
 
-    /** One spelling for every variant, used to compare answers: American, word by word, in lower case. */
+    /**
+     * One spelling for every variant, used to compare answers: American, word by word, in lower case.
+     * British *any more* is one word in American English, so both are read as *anymore*.
+     */
     fun canonical(text: String): String = TOKEN.replace(text.lowercase()) { m ->
         table[m.value]?.targets?.get(EnglishVariant.US) ?: m.value
-    }
+    }.replace(ANY_MORE, "anymore")
 
     /**
      * Whether a typed answer and an accepted one are the same English, already normalised (lower
@@ -147,7 +152,19 @@ object EnglishSpelling {
         return readings
     }
 
-    private fun stripLead(text: String): String = LEADING.replace(text, "").trim()
+    /** [text], in lower case, without the article or "to" it starts with. */
+    internal fun stripLead(text: String): String = LEADING.replace(text, "").trim()
+
+    /**
+     * [text], in lower case, with every regional word inside it written one way, so that "to go to the
+     * movies" and "to go to the cinema" compare alike. A word that is the whole of [text] is left to
+     * [sameAnswer], which knows the ones with other meanings.
+     */
+    internal fun sameRegion(text: String): String {
+        val whole = stripLead(text)
+        if (' ' !in whole || whole in WORD_GROUPS) return text
+        return REGIONAL.replace(text) { m -> GROUP_NAMES.getValue(m.groupValues[1]) + m.groupValues[2] }
+    }
 
     private fun afterFrenchWord(text: String, start: Int): Boolean {
         val before = text.substring(maxOf(0, start - 8), start)
@@ -169,13 +186,20 @@ object EnglishSpelling {
         for ((word, spelling) in table) spelling.targets.values.forEach { if (it !in table && it != word) out.getOrPut(it) { word } }
         out
     }
-    private val TOKEN = Regex("[A-Za-z]+|«|»")
+    /** Accented letters belong to the word, or « s'évaporer » would hold an English *vapor*. */
+    private val TOKEN = Regex("[A-Za-zÀ-ÖØ-öø-ÿœ]+|«|»")
+    private val ANY_MORE = Regex("""\bany more\b""")
+
+    /** *Any more* in the sense of "any longer", the only one the app's texts use outside a comparison. */
+    private val ANY_LONGER = Regex("""\b([Aa]ny) more\b(?! than\b)""")
     private val CONTRACTIONS = listOf(
         "won't" to "will not", "can't" to "cannot", "n't" to " not", "let's" to "let us",
         "i'm" to "i am", "'re" to " are", "'ll" to " will", "'ve" to " have",
     )
     private val TWO_WAY_CONTRACTIONS = listOf("'s" to listOf(" is", " has"), "'d" to listOf(" would", " had"))
-    private val LEADING = Regex("^(the|a|an|to|some) ")
+
+    /** The word an answer may start with or not. "A little" and "a few" are not "little" and "few", as « un peu » isn't « peu ». */
+    private val LEADING = Regex("^(the|an?(?! (?:little|few)$)|to|some) ")
     private val FRENCH_BEFORE = Regex("(?:\\b(?:le|la|les|du|des|de|un|une|au|aux|cette|mon|ton|ta|sa|se)\\s+|\\b[ldsLDS]['’])$")
 
     // Words for the same thing that differ between countries. Starred words have other meanings.
@@ -213,7 +237,7 @@ object EnglishSpelling {
         "highway*|motorway|freeway",
         "windshield|windscreen",
         "stove*|cooker",
-        "drugstore|pharmacy|chemist*",
+        "drugstore|drug store|pharmacy|chemist*",
         "schedule*|timetable",
         "résumé|resume*|cv",
         "toque|tuque|beanie|woolly hat|winter hat",
@@ -247,22 +271,72 @@ object EnglishSpelling {
         "principal*|headteacher|head teacher|headmaster",
         "mom|mum*|mommy|mummy*",
         "dad|daddy",
+        "mr|mister",
+        "mail|post*",
+        "sweetcorn|corn*",
+        "rental|hire*",
+        "until|till*",
+        "while|whilst",
+        "ok|okay",
+        "all right|alright",
+        "photo|photograph",
+        "phone|telephone",
+        "exam|examination*",
+        "ad|advert|advertisement",
+        "television|tv|telly",
+        "child|kid*",
+        "children|kids",
+        "goodbye|bye|bye-bye",
+        "hello|hi",
+        "motorbike|motorcycle",
+        "movie theater|movie theatre|cinema",
+        "roundabout*|traffic circle|rotary*",
+        "hairdresser|hair stylist|hairstylist",
+        "zip|zipper",
+        "toward|towards",
+        "forward|forwards",
+        "backward|backwards",
+        "afterward|afterwards",
+        "upward|upwards",
+        "downward|downwards",
+        "racket|racquet",
+        "adviser|advisor",
+        "store*|shop*",
+        "bicycle|bike*",
+        "plane*|airplane",
     )
+
+    /**
+     * The first words of the [GROUPS] that are left alone inside a longer answer, where they mean
+     * something else: "gas cooker", "to fall asleep", "post office", and a "bathroom" that isn't a toilet.
+     */
+    private val ALONE_ONLY = setOf("gas*", "fall*", "mail", "restroom", "faucet", "soda", "subway", "eraser", "band-aid", "vest*")
+
     private val WORD_GROUPS: Map<String, Int>
     private val AMBIGUOUS: Set<String>
+
+    /** The words [sameRegion] changes, each with the one it is written as. */
+    private val GROUP_NAMES: Map<String, String>
+    private val REGIONAL: Regex
 
     init {
         val groups = mutableMapOf<String, Int>()
         val ambiguous = mutableSetOf<String>()
+        val names = mutableMapOf<String, String>()
         GROUPS.forEachIndexed { i, line ->
-            line.split('|').forEach { raw ->
+            val words = line.split('|')
+            val name = canonical(words.first().removeSuffix("*"))
+            words.forEach { raw ->
                 val word = canonical(raw.removeSuffix("*"))
                 groups[word] = i
                 if (raw.endsWith("*")) ambiguous += word
+                if (words.first() !in ALONE_ONLY) names[word] = name
             }
         }
         WORD_GROUPS = groups
         AMBIGUOUS = ambiguous
+        GROUP_NAMES = names
+        REGIONAL = Regex(names.keys.sortedByDescending { it.length }.joinToString("|", "\\b(", ")(s?)\\b") { Regex.escape(it) })
     }
 
     private fun buildTable(): Map<String, Spelling> {
@@ -433,7 +507,7 @@ object EnglishSpelling {
         same("hemorrhoid", "hemorrhoid", "haemorrhoid"); same("hemorrhoids", "hemorrhoids", "haemorrhoids")
         same("hemoglobin", "hemoglobin", "haemoglobin"); same("hematocrit", "hematocrit", "haematocrit")
         same("hemophilia", "hemophilia", "haemophilia"); same("hemophiliac", "hemophiliac", "haemophiliac")
-        same("leukemia", "leukemia", "leukaemia"); same("leukocyte", "leukocyte", "leucocyte")
+        same("leukemia", "leukemia", "leukaemia"); same("leukocyte", "leukocyte", "leucocyte"); same("leukocytes", "leukocytes", "leucocytes")
         same("septicemia", "septicemia", "septicaemia"); same("glycemia", "glycemia", "glycaemia")
         same("hypoglycemia", "hypoglycemia", "hypoglycaemia"); same("hyperglycemia", "hyperglycemia", "hyperglycaemia")
         same("ischemia", "ischemia", "ischaemia"); same("ischemic", "ischemic", "ischaemic")
@@ -450,6 +524,7 @@ object EnglishSpelling {
         same("hematoma", "hematoma", "haematoma")
         same("encyclopedia", "encyclopedia", "encyclopaedia")
         same("paleontology", "paleontology", "palaeontology"); same("paleontologist", "paleontologist", "palaeontologist")
+        same("paleontologists", "paleontologists", "palaeontologists")
         same("cesium", "cesium", "caesium"); same("ruble", "ruble", "rouble"); same("rubles", "rubles", "roubles")
         same("mom", "mom", "mum"); same("moms", "moms", "mums")
         same("pajama", "pyjama", "pyjama")

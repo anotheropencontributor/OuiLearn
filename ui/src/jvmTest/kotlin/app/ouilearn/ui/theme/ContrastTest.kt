@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.luminance
 import app.ouilearn.data.Palette
 import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
+import app.ouilearn.ui.study.againContainer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -57,6 +58,7 @@ class ContrastTest {
             Triple("error", s.error, s.background),
             Triple("error in a panel", s.error, s.surfaceContainerLow),
             Triple("red button", s.onErrorContainer, s.errorContainer),
+            Triple("Again", s.onErrorContainer, s.againContainer),
         )
     }
 

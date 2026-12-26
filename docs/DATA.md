@@ -2,6 +2,19 @@
 
 This page describes what OuiLearn stores about a learner, where it lives, what form it takes in backups, and the rules that keep updates from losing any of it. Android, the desktop, and the iPhone and iPad app all read and write the same data (see [PORTING.md](PORTING.md)).
 
+## Contents
+
+- [What an update must keep](#what-an-update-must-keep)
+- [Where it is stored](#where-it-is-stored)
+- [Desktop](#desktop)
+- [iPhone and iPad](#iphone-and-ipad)
+- [IDs](#ids)
+- [Notes](#notes)
+- [Stored names](#stored-names)
+- [The backup file](#the-backup-file)
+- [Changing the database](#changing-the-database)
+- [Tests](#tests)
+
 ## What an update must keep
 
 No update may lose anything a learner has done. For every release:
@@ -31,15 +44,21 @@ The tests that enforce this are listed at the end of the page.
 | The study days on which the daily goal was met, for the streak, and the last day they are complete for (`goal_checked`) | `goal_days`, `activity_counts` tables | `activity.goalDays`, `activity.goalDaysThrough` (from 1.0.1) | Yes, from 1.0.1 |
 | The study days on which the routine asked for nothing, and the last day they are complete for (`rest_checked`) | `rest_days`, `activity_counts` tables | `activity.restDays`, `activity.restDaysThrough` (from 2.0.0) | Yes, from 2.0.0 |
 | Whether progress has been copied to the cards that were split in 2.0.0 (`cards_split`) | `activity_counts` table | `activity.cardsSplit` (from 2.0.0) | Yes, from 2.0.0 |
+| Whether the words asked for before 2.1.0 come before those of a list (`asks_raised`) | `activity_counts` table | `activity.asksRaised` (from 2.1.0) | Yes, from 2.1.0 |
 | When the last restore began (`restored`, from 2.1.0), which tells the next start whether a restore that was cut short had replaced the cards | `activity_counts` table | No | No |
-| Conjugation practice choices: exercise, direction, answer style, tenses, whether the tenses were picked by hand or follow the level (`tenses_picked`), common verbs first (`common_verbs`, unset until the learner chooses), and the questions in a round (`length`, from 2.0.0: 10, 20, or 0 for no end) | `conjugation_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.11 |
+| Conjugation practice choices: exercise, direction, answer style, tenses, whether the tenses were picked by hand or follow the level (`tenses_picked`), more of the common verbs (`common_verbs`, unset until the learner chooses), the questions in a round (`length`, from 2.0.0: 10, 20, or 0 for no end), whether forms are chosen before they are typed (`choosing`, from 2.1.0: `on`, `off`, or `beginner` for a new learner who hasn't chosen, unset until the first round), and the right answers in each tense, up to 20 (`right_by_tense`, from 2.1.0) | `conjugation_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.11 |
 | Phrase trainer choices, one set per trainer with keys starting `Expressions_`, `Constructions_`, or `LinkingWords_`: questions (`_exercises`), typed gaps (`_type_gaps`), levels (`_levels`), whether the levels were picked by hand (`_levels_picked`), round size (`_round`), and whether the questions and the typed gaps were picked by hand (`_exercises_picked`, `_type_gaps_picked`, from 1.0.0-rc.18; without them, saved questions that differ from the old defaults, or typed gaps turned on, count as picked) | `phrase_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.17 |
 | What Le or la practises (`practice`: `Infinite`, `Round`, or `Endings`) | `gender_practice.xml` (SharedPreferences) | No | Yes, from 2.0.0 |
 | Sorting history, for Undo | `triage.xml` (SharedPreferences) | No | No |
 | Where the learner stopped in each text they started, only the long reads before 2.0.0 (`positions`: « id page:paragraph », both from 0); a text read to its end is dropped, and positions follow renamed text IDs from `ids.json`. From 2.0.0, also the day each was last left (`days`: « id epoch-day »), which earlier versions ignore | `reading_positions.xml` (SharedPreferences) | No | No, from 1.0.0-rc.18 |
 | What was shared from other apps before setup was done (`texts`, from 2.0.0: a JSON list of up to five, each with its `kind`, `Message`, `Note`, or `LookUp`, and its `text`); each is dropped once it opens | `waiting_texts.xml` (SharedPreferences) | No | No |
+| What the app has said once on this device, from 2.1.0: that the backup folder has to be chosen again (`backup_folder`, the folder) and that reminders aren't allowed (`reminders`); a restore starts it afresh | `told.xml` (SharedPreferences) | No | No |
+| The date and time of the last reminder it dealt with (`last`, from 2.1.0) | `reminders.xml` (SharedPreferences) | No | No |
+| Whether Android has asked to allow notifications (`asked`, from 2.1.0) | `notifications.xml` (SharedPreferences) | No | No |
 | The words looked up lately, the last one first (`words`, from 2.1.0: a JSON list, each with its `kind`, `Card`, `Grammar`, or `Glossary`, its `word`, a card's id or the term, a glossary word's `gloss`, and `at`, when it was opened, in milliseconds). How long they stay is the setting `look_ups_kept` (`None`, `Week`, or `UntilCleared`) | `looked_up.xml` (SharedPreferences) | No | No |
 | Interface language | Android's own setting from Android 13, `app_language.xml` before | No | No |
+
+### Earlier versions of the database
 
 Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were kept in `lessons.xml`, `gender.xml`, and `activity_progress.xml` (SharedPreferences). From 1.0.0-rc.12 (database version 4), `ProgressMove` copies them into the database on the first start, in one transaction. It sets `moved_to_database` in each file, so it never copies them again. The files are kept as they were, with their Android backup rules.
 
@@ -47,20 +66,30 @@ Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were k
 
 2.0.0 (database version 7) adds `rest_days` and the five tables for notes, all empty, `doneAt` in `lesson_records` and `readings_done`, and `markedAt` in `lesson_marks`. These dates stay empty for what was finished or marked before, since nothing says when that was.
 
-The bundled entries and topic links are not learner data and are never backed up as such. They are rebuilt from the decks in the APK. The sorting history only lets the learner undo their last 50 sorts on this phone, so a restore clears it. Places in texts are only a bookmark on this device, so a restore or a reset clears them too. Device-only settings stay out of backup files: the installed deck versions, the automatic backup toggle, the automatic backup folder, the time of the last automatic backup, and how long looked-up words are kept.
+### What stays out of backup files
 
-The list of looked-up words is about this device and is no progress, so a restore leaves it alone. Only a word whose card is gone leaves the list, after a restore and at each start. A restore leaves its setting alone too: a backup from before the learner chose to keep no list would otherwise start one again. A reset clears both.
+- The bundled entries and topic links, which aren't learner data and are rebuilt from the decks in the app.
+- Cards that are new, unflagged, and without a priority, since that is how every card starts.
+- The sorting history, which only lets the learner undo their last 50 sorts on this device. A restore clears it.
+- Places in texts, a bookmark on this device. A restore or a reset clears them.
+- The list of looked-up words, which is about this device and is no progress. A restore leaves it alone, except that a word whose card is gone leaves the list, then and at each start. A restore leaves its setting alone too. Otherwise a backup made before the learner turned the list off would turn it on again. A reset clears both.
+- Settings about the device: the installed deck versions, the automatic backup toggle, its folder, the tag in its file names, the time of the last automatic backup, and how long looked-up words are kept.
 
-Cards that are new, unflagged, and without a priority are left out of backups, since that is how every card starts.
+### Android's device backup
 
-Android's device backup leaves an app out once its files pass 25 MB, and it doesn't tell the learner. The database file holds the decks as well as the progress. It takes about 17 MB after install (about 20 MB with listening cards on), plus about 105 bytes for each review, so it passes the limit at 60,000 to 85,000 reviews. At the default 15 new cards a day, that is about a year and a half of daily study.
+Android's device backup leaves an app out once its files pass 25 MB, and it doesn't tell the learner. The database file holds the decks as well as the progress. It takes about 17.6 MB after install (about 20.3 MB with listening cards on), plus about 105 bytes for each review, so it passes the limit at about 45,000 to 70,000 reviews. At the default 15 new cards a day, that is a little over a year of daily study.
 
 `DeviceBackupAgent` (app) makes the backup in one of two ways:
 
 - While the files fit the limit Android gives it, they go as they are, by the rules in `backup_rules.xml` and `data_extraction_rules.xml`. A transfer to a new phone has no limit, so it always goes this way.
 - Once they don't, `PackedDatabase` puts a compressed copy of the database without its indexes in `files/cloud_backup/ouilearn.zip`, and that goes in the database's place. About 800,000 reviews fit. The restore unpacks the copy, builds the indexes again, and puts the database where it belongs. If that fails, on a full disk for example, the app tries again when it next starts, before it opens the database. What was studied meanwhile is then set aside in `before_restore.db`, added to the restored history (`addProgressFrom`), and only then deleted. A card studied in both keeps the restored schedule, and all its reviews.
 
-`PackedDatabase` works on a copy of the file and never opens the learner's own database, because Android deletes one it finds damaged. A copy whose checksum is wrong is deleted, and the database that is there stays. Backups made by earlier versions still restore, since the rules still include the database itself. Android doesn't restore a backup made by a newer version of the app than the one installed. Because the app has an agent, Android neither clears its data nor closes it before a restore, so the agent writes the restored database beside the old one, as `incoming.db`, and puts it in place once all of it is there. The rules name each file and not its folder. A restore takes files from a folder only once the folder exists, and a packed backup sends files alone.
+A few things to know before changing it:
+
+- `PackedDatabase` works on a copy of the file and never opens the learner's own database, because Android deletes one it finds damaged. A copy whose checksum is wrong is deleted, and the database that is there stays.
+- Backups made by earlier versions still restore, since the rules still include the database itself. Android doesn't restore a backup made by a newer version of the app than the one installed.
+- Because the app has an agent, Android neither clears its data nor closes it before a restore. So the agent writes the restored database beside the old one, as `incoming.db`, and puts it in place once all of it is there.
+- The rules name each file and not its folder. A restore takes files from a folder only once the folder exists, and a packed backup sends files alone.
 
 The app's own backup files have no such limit, because they hold progress only.
 
@@ -78,13 +107,43 @@ A failure of any other kind is a fault in the app. It isn't kept, and it shows a
 
 ### When there is no room to open the database
 
-Opening the database needs some free space: about 32 KB for the file SQLite shares its log through, and about 200 KB when an update has to change the tables. The update from a version before 1.1.0 needs about 20 MB, because it copies the table of the words. `AppData` opens and reads it as it is made. When that fails, it closes the database again and throws, and `openUnlessFull` tells a full device from any other failure. Any other failure still stops the app. SQLite reports a full disk as such only while the first of those files fits. Below that it reports an input or output error, and when an update runs out of room halfway, the failed rollback after it. Both count as a full device when less than 10 MB is free.
+Opening the database needs some free space: about 32 KB for the file SQLite shares its log through, and about 200 KB when an update has to change the tables. The update from a version before 1.1.0 needs about 20 MB, because it copies the table of the words.
+
+`AppData` opens and reads it as it is made. When that fails, it closes the database again and throws, and `openData` tells a full device and a [damaged database](#when-the-database-is-damaged) from any other failure. On computers, a page also says when the data folder can't be used or a newer version has changed the database. Any other failure still stops the app. SQLite reports a full disk as such only while the first of those files fits. Below that it reports an input or output error, and when an update runs out of room halfway, the failed rollback after it. Both count as a full device when less than 10 MB is free.
 
 `DeviceFullPage` then takes the place of the app. An update that couldn't finish has changed nothing, so the page can say that nothing is lost. It tries again when the learner presses **Try again** and each time they come back to it. The same files then open, and the start goes on as usual, with the word, link, or shortcut the app was opened for. The 20 MB the page asks for (`SPACE_NEEDED_MB`) also leaves room for an update of the decks, which takes up to about 16 MB while it runs.
 
+A first start writes all the decks, which takes about 34 MB. With less than 40 MB free (`FIRST_SPACE_NEEDED_MB`), `openData` opens nothing and the page asks for that much. An update of the decks that runs out of room leaves the old ones whole, and each start tries again.
+
 - On Android, `OuiLearnApp.opened` is null until the data is open. Reminders, automatic backups, and the widget call `openAgain`, which tries once more, and leave their turn to the next one when there is still no room. WorkManager keeps a database of its own, and would stop the app when that can't open, so `OuiLearnApp` gives it a configuration that lets a full device pass. It can also delete that database. The reminders and the backup are scheduled again as soon as the data opens.
-- On computers, SQLite's library is unpacked into the temporary folder first. Java never tries that again after a failure, so `DesktopStart` checks that there is room for it. It opens the data once, however often it is asked: a click on **Try again** that also brings the window to the front asks twice. The page warns against uninstalling only in the Microsoft Store copy, where Windows deletes the progress with the app.
-- On iOS, `OuiLearnApp.whenOpen` holds back what needs the data, and `fullDevicePage` is the page.
+- On computers, SQLite's library is unpacked into the temporary folder first. Java never tries that again after a failure, so `DesktopStart` checks that there is room for it. Where the temporary folder runs no programs, the library goes into the data folder instead. It opens the data once, however often it is asked: a click on **Try again** that also brings the window to the front asks twice. The page warns against uninstalling only in the Microsoft Store copy, where Windows deletes the progress with the app.
+- On iOS, `OuiLearnApp.whenOpen` holds back what needs the data, and `notOpenPage` is the page.
+
+### When the database is damaged
+
+A failing disk or a copy that was cut short can leave `ouilearn.db` in a state SQLite can't read. It then reports a damaged file or one that is no database (codes 11 and 26, `isDamaged`). A file that is locked, can't be opened, or has no room to work in is never taken for a damaged one, since the same file may work again a moment later. On the desktop and iOS, SQLite waits up to three seconds for a file that another program holds, such as one that makes backups.
+
+`DamagedPage` takes the place of the app and says that nothing has been deleted. It names the folder of the automatic backups, if there is one, and offers three ways on:
+
+- **Choose a backup** makes a new database and opens Settings, which asks about the backup as it always does.
+- **Try again** opens the same file once more.
+- **Start without a backup** asks first, and then makes a new database.
+
+The damaged file stays where it is until the learner picks the first or the last of these. Nothing is moved by a start alone, so starts that fail again and again leave no copies behind. `DatabaseFile.setAside` then moves the database and its log to `ouilearn-damaged-<date>.db`, or `ouilearn-damaged-<date>-2.db` for a second one that day. It is beside the database on the desktop, in the folder for files that aren't backed up on Android, and in `device` on iOS. The name it is going to is noted in `damage-moving` first, and the log goes before the database. If the app is closed between the two, the next start finishes the move before it opens anything, so a database never opens without the last changes in its log. If nothing had moved yet, because another program held the file for example, the app looks at the file again and asks again. A note that can't be read keeps nobody out: the log that has gone ahead then gives the name, and without one nothing had moved. If the note is still there after the move, the database in the old place is the new one, and stays. Only **Reset OuiLearn** deletes the files set aside.
+
+Damage deeper in the file shows only when that part is read, which can be weeks after the start. SQLite's error is then noted in `damage-seen` (`DatabaseFile.suspect`), and the next start has SQLite read the whole file before anything else does (`DatabaseFile.check`). If the file is whole after all, the note goes and the app opens.
+
+- The check is `PRAGMA integrity_check`. The quicker `quick_check` doesn't compare the indexes with their tables, so an index that leads to rows that aren't there would pass, and the app would open and fail at the same place each time. A year of study takes about a tenth of a second to check.
+- An index that doesn't fit its table is made again with `REINDEX`, since everything in it is in the table too. That happens only when the check has found every page sound. An index whose own pages are damaged isn't repaired: SQLite would first give those pages back as free ones, and could then write over good data.
+- SQLite lists a page that it couldn't read among the faults. That can be the drive and not the file, so the app opens and the next start checks again. A page that can't be read at two starts in a row counts as damage.
+
+- Android's own SQLite deletes a damaged database and starts an empty one. `KeepingDamaged` in `AndroidDatabase.kt` takes that over and leaves the file alone. Reminders, automatic backups, and the widget wait, as they do on a full device.
+- On the desktop and iOS, `OwnDriver` looks at a file as it opens it, and closes it again when it is damaged, since Windows doesn't move a file that is open. When Room fails a step later, it leaves its connection open, so the desktop closes that one too (`closeLeft`).
+- Automatic backups from before the damage stay. A database with no cards beside settings that know the decks is a new one after a loss, so the device takes a new tag at that start (`SettingsRepository.keepBackupsSoFar`), and its new backups delete none of the old ones.
+
+A database that a newer version has changed isn't damaged either. `OwnDriver` compares its `user_version` with the one the app knows and throws `NewerDatabaseException`. On a computer, a page then asks the learner to install the newest version. Phones don't install an older version over a newer one.
+
+A settings file that can't be read starts with the defaults, so the app opens on setup. When the database has any progress, the first page says that the cards and progress are still there, and restoring a backup from it asks first.
 
 ## Desktop
 
@@ -104,13 +163,15 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 | --- | --- |
 | The database, with the same tables and migrations as on Android | `ouilearn.db` |
 | Settings | `settings.preferences_pb`, the same DataStore file as on Android |
-| Sorting history, the lesson opened last with what was picked on Today instead, the choices in Conjugation, Le or la, and the phrase trainers, places in texts, what was shared before setup, and the words looked up | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `phrase_practice.json`, `reading_positions.json`, `waiting_texts.json`, `looked_up.json`, with the same keys as the Android preferences files |
+| Sorting history, the lesson opened last with what was picked on Today instead and how many words of each text a beginner knows (from 2.1.0), the choices in Conjugation, Le or la, and the phrase trainers, places in texts, what was shared before setup, what has been said once, and the words looked up | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `phrase_practice.json`, `reading_positions.json`, `waiting_texts.json`, `told.json`, `looked_up.json`, with the same keys as the Android preferences files |
 | Interface language (`tag`, empty for the system's), English spelling (`english`) and whether it has been set up (`set_up`) | `app_language.json` |
 | Window size and place (`window_x`, `window_y`, `window_width`, `window_height`, `window_maximized`), the tray icon (`tray`, on when unset), whether closing the window keeps the app in the tray (`close_to_tray`) and whether the tray notice has been shown (`told_about_tray`) | `desktop.json` |
 | Microsoft Store copy only: whether the one-time offer of daily backups was answered (`answered`); a reset removes it | `backup_offer.json` |
 | Held while the app is open, so a second copy doesn't open the same data | `.lock` |
+| SQLite's library, only where the temporary folder runs no programs | `libsqliteJni.so`, `sqliteJni.dll`, or `libsqliteJni.dylib` |
+| A damaged database that was set aside, and the notes that go with it ([above](#when-the-database-is-damaged)) | `ouilearn-damaged-<date>.db`, `damage-seen`, `damage-moving` |
 
-The small `.json` files are read once and rewritten whole on every change (`FileKeyValueStore`). A file that can't be read starts empty. A change that can't be written, on a full disk for instance, stays in memory and goes out with the next write. Neither case stops the screen that asked.
+The small `.json` files are read once and rewritten whole on every change (`FileKeyValueStore`). A damaged file starts empty. One that is there and can't be read, as while another program holds it, is left as it is until the next start, and what changes meanwhile is lost when the app closes. A change that can't be written, on a full disk for instance, stays in memory and goes out with the next write. None of these stops the screen that asked.
 
 Backups are the same files on both, so a backup from a phone restores on a computer and the other way round. As on Android, what only matters on one computer (the language, the window, and the sorting history) stays out of backups. Reset puts the language and spelling back to following the computer, as on Android, and leaves the window alone.
 
@@ -167,11 +228,14 @@ A split (one card becoming two) is a rename to the closer of the two, plus a new
  "decks": { "renamed": {}, "retired": [] },
  "readings": { "renamed": {}, "retired": [] },
  "points": { "renamed": {}, "retired": [] },
- "split": { "fin-de-semaine": { "fr": "week-end" } }
+ "split": { "fin-de-semaine": { "fr": "week-end" } },
+ "regional": ["lx-canoe-noun"]
 }
 ```
 
 Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later `b` to `c`); the app follows them to the end. `IdChanges` in core reads the file.
+
+`regional` lists the cards that were for both regions when they shipped and that an update gave to one of them. Add a card's ID there when you give a shipped word a region. `PausedCards` in `data` looks for the ones a learner had started and that paused, and Today asks about them. Its answer is kept as `paused-<id>` in the setting `declined_offers`, so each card is asked about once. Older versions keep these names and don't use them. An ID stays on the list for good, because an old backup can bring its card back.
 
 ### What happens to moved progress
 
@@ -182,6 +246,8 @@ Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later
 - Notes: as when a backup is restored, below. Two that differ are joined, the current card's first.
 - Lesson scores: the better of the two best runs, the runs of both added up, the later last run, and the earlier date of finishing. When one of the two was finished on a day nobody knows, before 2.0.0, there is no date.
 - Passages read: the earlier date, in the same way.
+
+When a learner joins a card of their own with the deck's (`CardJoiner`), the cards merge in the same way, except for three things. The times seen and forgotten are added up, and the word stays in study whatever its region. Of two studied cards the one with the higher stability goes on, and the reviews of the other made since are graded on it again: a word known for months isn't new because the deck's card for it was met today. Where the last change was a mark (**Not sure** or **I know it**), the card changed last goes on. Nothing new is stored: the deck's card, its reviews, and its note are ordinary rows, in the database, in backups, and for older versions. The learner's entry is deleted, as with **Delete**. An older backup that still has it brings it back beside the joined card, and its page offers to join them again.
 
 ### Cards split by region
 
@@ -243,7 +309,7 @@ The week in use is in the `routine` setting like any routine, with `course` (the
 
 ### The learner's own texts
 
-A text the learner adds to Reading is a free note of the kind `Text`, so it needed no new table and no new version of the backup. Everything above holds for it. `OwnTexts` (data) reads and writes them. My notes, its count, and the search of notes leave them out, as they do routines in weeks, but the message after a restore or **Take notes from a backup** counts them with the notes.
+A text the learner adds to Reading is a free note of the kind `Text`, so it needed no new table and no new version of the backup. Everything above holds for it. `OwnTexts` (data) reads and writes them. My notes, its count, and the search of notes leave them out, as they do routines in weeks, but the message after a restore or **Get notes from a backup** counts them with the notes.
 
 The note's title is the title of the text. Its text has a line for the English title, the level, and the source, where there are any, and then the paragraphs:
 
@@ -265,7 +331,9 @@ The ID of the note (`note-…`) is also what marks the text as read, keeps the p
 
 ### Restoring, and taking only the notes
 
-The settings are in another file than the cards, so a restore puts the backup's settings beside the learner's first (`restoring`), then replaces the cards in one transaction that also stores the time the restore began (`restored`), and then takes the settings. If the app is closed in between, the next start compares the two times before any page reads the settings (`SettingsRepository.finishRestore`). When they are the same, the cards are in and the settings are taken. Otherwise the cards never changed, and the settings stay too. If there is no room for the settings then, the app tries again until there is, and what the learner changes meanwhile is saved after them. A device with no room for the restore keeps everything as it was, and the message says so (`RestoreNotSavedException`).
+The settings are in another file than the cards, so a restore puts the backup's settings beside the learner's first (`restoring`), then replaces the cards in one transaction that also stores the time the restore began (`restored`), and then takes the settings.
+
+If the app is closed in between, the next start compares the two times before any page reads the settings (`SettingsRepository.finishRestore`). When they are the same, the cards are in and the settings are taken. Otherwise the cards never changed, and the settings stay too. If there is no room for the settings then, the app tries again until there is, and what the learner changes meanwhile is saved after them. A device with no room for the restore keeps everything as it was, and the message says so (`RestoreNotSavedException`).
 
 A restore replaces all progress except notes. Notes that the backup doesn't have stay, and the message after it says how many. Notes deleted since the backup come back. The learner's own cards that the backup doesn't have go, as before, and a note on one of them becomes a free note under the card's word. If a later restore brings the card back with that note, the free one goes again, unless something was added to it.
 
@@ -290,7 +358,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Setting choices | The names of the enums in `Settings.kt`, such as `FrenchToEnglish` |
 | Tiles on Today (the `today_tiles` setting, backups) | From 2.0.0, the names of `TodayTile`, such as `LinkingWords`, in the learner's order |
 | Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
-| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); `rest_checked` and `cards_split` (from 2.0.0); and `restored` (from 2.1.0) |
+| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); `rest_checked` and `cards_split` (from 2.0.0); and `restored` and `asks_raised` (from 2.1.0) |
 | Codes of shared routines | `OuiLearn-routine:1:` and `:end`, the letter for each `RoutineKind`, and the order of the fields (`RoutineCode`). `RoutineCodeTest` pins them |
 | Routines in weeks (`free_notes.text`, backups, and shared messages) | `OuiLearn-routine:2:` and `:end` around a message, and the words before and between the strokes: `course`, `week`, `every day`, `from`, `Mon` to `Sun`, `again`, `my text`, and the word for each `RoutineKind` (`CourseForm`). It also reads `semaine`, the French names of days, `tous les jours`, and `chaque jour`. `CourseFormTest` pins them |
 | The learner's own texts (`free_notes.text`, backups, and shared messages) | `OuiLearn-text:1:` and `:end` around a message, and the words before the strokes: `title`, `title in English`, `level`, `from`, `fr`, and `en` (`OwnTextForm`). `OwnTextFormTest` pins them |
@@ -302,11 +370,29 @@ To rename one anyway, keep reading the old name, and convert stored rows with a 
 
 The card type `Idiom` is still read. From 1.0.0-rc.17, idioms are filed with expressions, and a `types` setting with either `Expression` or `Idiom` gets both. So a learner who had either one on keeps getting idioms.
 
-Settings go into backups under their DataStore keys (`new_per_day`, `region`, `levels`), as text: `true` or `false`, numbers in decimal, choices by name, and sets separated by commas (`levels` is `A1,A2,B1`). A new setting adds a key, and a key is never renamed or reused. A setting that is taken out keeps its key in `SettingsRepository.RETIRED`, which removes it from the store and so from new backups. An old backup that still has it is read without it. So far that is `advanced_settings`, the switch that hid rarely needed settings until 0.4.0. `restoring` (from 2.1.0) is in the same store but isn't a setting: it holds a backup's settings while a restore runs, and never goes into backups. `BackupManagerTest.settingNamesInBackupsNeverChange` pins both lists. The routine (`routine`, from 1.0.0-rc.12) is one key whose text is JSON: its days, items, goals, and switches. Unknown fields are ignored. From 1.0.0-rc.17, so are items and goals of a kind the version doesn't know, and the rest of the routine is kept. 1.0.0-rc.15 and earlier give the default routine instead, so restoring a 1.0.0-rc.17 backup there resets a routine that has a trainer in it. A damaged value falls back to the default routine. The routines saved in **My routines** (`saved_routines`, from 2.0.0) are a JSON list of up to 20, each with only its name, days, and items. How each trainer's last round went (`trainer_results`, from 2.0.0) is one key too: `Conjugation=8/10@20444` is 8 out of 10 on that study day (days since 1970), and `;` separates the trainers. What can't be read is left out. A restore also checks every number (`Settings.sanitized`), so a damaged file can't set a value the app can't use, such as a day that starts at hour 30.
+### Settings
+
+Settings go into backups under their DataStore keys (`new_per_day`, `region`, `levels`), as text: `true` or `false`, numbers in decimal, choices by name, and sets separated by commas (`levels` is `A1,A2,B1`).
+
+A new setting adds a key, and a key is never renamed or reused. `BackupManagerTest.settingNamesInBackupsNeverChange` pins the keys. A setting that is taken out keeps its key in `SettingsRepository.RETIRED`, which removes it from the store and so from new backups. An old backup that still has it is read without it. So far that is `advanced_settings`, the switch that hid rarely needed settings until 0.4.0. `restoring` (from 2.1.0) is in the same store but isn't a setting: it holds a backup's settings while a restore runs, and never goes into backups.
+
+Three keys hold more than one value:
+
+| Key | Since | Holds |
+| --- | --- | --- |
+| `routine` | 1.0.0-rc.12 | The routine as JSON: its days, items, goals, and switches. Unknown fields are ignored, and so, from 1.0.0-rc.17, are items and goals of a kind the version doesn't know. 1.0.0-rc.15 and earlier give the default routine instead, so restoring a 1.0.0-rc.17 backup there resets a routine that has a trainer in it. A damaged value falls back to the default routine |
+| `saved_routines` | 2.0.0 | The routines of **My routines**, a JSON list of up to 20, each with only its name, days, and items |
+| `trainer_results` | 2.0.0 | How each trainer's last round went. `Conjugation=8/10@20444` is 8 out of 10 on that study day (days since 1970), and `;` separates the trainers. What can't be read is left out |
+
+A restore also checks every number (`Settings.sanitized`), so a damaged file can't set a value the app can't use, such as a day that starts at hour 30.
 
 ## The backup file
 
-**Export backup** writes `ouilearn-<date>.ouilearn`, and automatic backups write `ouilearn-auto-<date>.ouilearn`. A beta writes `ouilearn-beta-<date>.ouilearn` and `ouilearn-beta-auto-<date>.ouilearn`. Automatic backups delete and replace only files that start the way their own do.
+`Backup.kt` in core defines the file, and `BackupFile` reads and writes the JSON on every platform.
+
+**Export backup** writes `ouilearn-<date>.ouilearn`, and automatic backups write `ouilearn-<tag>-auto-<date>.ouilearn`. A beta writes `ouilearn-beta-<date>.ouilearn` and `ouilearn-beta-<tag>-auto-<date>.ouilearn`.
+
+The tag is four letters and digits that a device picks when it first saves into a folder (`Settings.autoBackupTag`, key `auto_backup_tag`), so devices that save into the same synced folder keep their own files. Automatic backups delete and replace only files with their own tag, and the newest seven of those stay. A tag that starts with a digit belongs to a device that lost its database or its settings. It never counts files without a tag as its own. Up to 2.0.1 the names were `ouilearn-auto-<date>.ouilearn`. Files with such a name from before the device's first one with a tag count as its own until it has seven new ones, and go as those come. Later ones come from a device that still has an older version and are left alone. A device gets a new tag when it is reset, when another folder is chosen, when Android no longer lets it write to the folder, as on a new phone set up from the old one, and after a [damaged database](#when-the-database-is-damaged) was set aside. The files with its earlier tag then stay until someone deletes them. The tag stands before `auto` because older versions delete every file that starts with `ouilearn-auto-`.
 
 - Without a password, the file is UTF-8 JSON, gzipped (`BackupFile.isGzipped`: the bytes `1F 8B` first). That is about an eighth of the size for a long history. With a password, the JSON is compressed and encrypted, as described below.
 - Readers from 1.1.0 take the JSON both gzipped and plain. Versions before 1.1.0 refuse a gzipped file, either as not a backup or as one made by a newer version.
@@ -316,9 +402,15 @@ Settings go into backups under their DataStore keys (`new_per_day`, `region`, `l
 - A byte-order mark in front of the JSON, which some text editors add when they save a file again, is skipped.
 - A file is told from a backup by its first bytes (`BackupFile.looksLikeBackup`) before any more of it is read, and anything else is refused as not a backup. A gzipped file passes that test whatever it holds, so it is checked again once its first bytes are unpacked (`BackupFile.looksLikeJson`), before the rest of it is.
 - An export that has been asked for is finished even when the screen that asked closes, so the chosen file is never left empty.
-- On the desktop, every backup and export is written beside its place under another name and moved there once it is whole (`PathFiles`). So saving over an older backup on a full disk leaves the older one as it was.
+- On the desktop, every backup and export is written beside its place under another name and moved there once it is whole (`PathFiles`). So saving over an older backup on a full disk leaves the older one as it was. The bytes are on the disk before the file is moved, so a power cut can't leave an empty file under the name of a backup.
 
-An automatic backup is written under a temporary name first, and the day's earlier one is only deleted once the new one is complete. The app may hold no progress, as after a reset or a new install: no card studied or marked, no note of either kind, no card of the learner's own, no lesson score, and no practice count (`BackupManager.hasProgress`). It then writes no automatic backup into a folder that already has one. An empty backup there would replace the day's earlier file and push the oldest of the seven out. A folder with no automatic backup still gets a first one. `Backup.kt` in core defines it, and `BackupFile` reads and writes the JSON on every platform.
+### Automatic backups
+
+An automatic backup is written under a temporary name first, and the day's earlier one is only deleted once the new one is complete.
+
+The app may hold no progress, as after a reset or a new install: no card studied or marked, no note of either kind, no card of the learner's own, no lesson score, and no practice count (`BackupManager.hasProgress`). It then writes no automatic backup into a folder that already has one. An empty backup there would replace the day's earlier file and push the oldest of the seven out. A folder with no automatic backup still gets a first one.
+
+### What the file holds
 
 | Field | Type | Since | Holds |
 | --- | --- | --- | --- |
@@ -352,7 +444,7 @@ A **card** has these fields:
 - `due`, `lastReview`, and `introducedAt`, which are times. The last two are left out until the card is first studied.
 - `reps` and `lapses`, which are counts
 - `flag`
-- `priority`: 0, or more when the learner asked for the word: 1 when it came with a list, 2 when it was added by itself. Before 2.1.0 both were 1
+- `priority`: 0, or more when the learner asked for the word: 1 when it came with a list, 2 when it was added by itself. Moving up a level also gives 1 to the English to French card of each word started. Before 2.1.0 all of these were 1, and `EarlierAsks` turns those of the words asked for into 2, once
 
 A **review** has `entryId`, `direction`, `reviewedAt`, `rating`, `stateBefore` (the card's state just before it), `intervalMinutes` (the interval it gave), and `durationMs` (how long the answer took).
 
@@ -382,6 +474,7 @@ The **activity** object has these fields:
 - `restDaysThrough`, from 2.0.0: the last day that the `restDays` list is complete for
 - `readingDates`, from 2.0.0: when each passage in `readingsDone` was marked read, where that is known
 - `cardsSplit`, from 2.0.0: true once progress has been copied to the cards that were split by region. A backup without it is from before the split, so the copy runs after the restore.
+- `asksRaised`, from 2.1.0: true once the words asked for have the priority 2. A backup without it has 1 for them, so `EarlierAsks` runs after the restore.
 
 `goalDays` and `goalDaysThrough` are left out until the app has gone through its reviews once. A backup without `goalDays` has them worked out from its reviews after the restore, with the restored daily goal, as earlier versions did for every day. Counts below zero are read as zero. A backup made before 1.0.0-rc.11 has no `activity`, and restoring it leaves the counts on the phone as they are; before that version a restore set them to zero.
 
@@ -424,6 +517,8 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `IdRegistryTest` (core) | Every ID is recorded, every ID that left is renamed or retired, none comes back, renames lead to content that exists |
 | `IdUpdaterTest` (app) | Progress moves from renamed IDs, chains included, and merges as above |
 | `CardSplitTest` (core), `CardSplitterTest` (data) | What was learnt on a card that showed two words is on both cards after the update or the restore of an older backup, once, and nothing the learner had is changed |
+| `SameWordTest` (core), `JoinedCardsTest` (data), `TwoCardsPagesTest` (desktop) | Only cards that say the same are offered to be joined, joining keeps every review, note, and mark, and Undo brings both back, with what was done since |
+| `PausedCardsTest` (data) | Today asks once about started cards that an update paused, never about those the learner paused, and keeping them leaves their schedule as it was |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `NoteMergeTest` (core) | Every row of the table for notes, and three devices that write and restore in any order: none loses a text, and none has one twice |
 | `NoteDraftsTest` (data) | What is typed while a save fails, or just before the note closes, is saved, and two editors of one note agree |
@@ -440,6 +535,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `ProgressJoinTest` (data) | Two histories become one, and adding one twice changes nothing |
 | `FullDiskTest`, `ProgressWriterTest` (data) | On a full disk, answers, marks, notes, own cards, and settings wait and are saved once, in order, a restore that fails loses nothing, and a backup says when it lacks the latest changes |
 | `DeviceFullTest` (data and app), `DeviceFullPageTest` (desktop) | A start with no room says so, loses nothing, and opens the same files once there is some. Reminders, backups, and the widget wait for that too |
+| `DatabaseFileTest` (data), `DamagedDatabaseTest` (app), `StartProblemTest` (desktop) | A damaged database stays until the learner chooses, is set aside whole, and doesn't cost the backups made before. One that is locked, badly connected, or from a newer version isn't taken for damaged, and an index that doesn't fit its table is made again |
 | `StudyFlowTest` (ui), `UnsavedNoticeTest` (desktop) | A study session waits for its answer to be saved, and the notice says what happened until it is |
 | `ProgressMoveTest` (app) | Lesson scores, missed genders, and practice counts from the preferences files arrive whole in the database, once |
 | `StoredNamesTest` (core and data) | The stored names above |

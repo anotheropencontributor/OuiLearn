@@ -21,10 +21,26 @@ import kotlin.test.assertTrue
 class SpeechEngineTest {
     @Test
     fun speechDispatcherNeverTakesTheTextForAnOption() {
-        val command = SpeechEngine.SpeechDispatcher("/usr/bin/spd-say").command("-ence", VoiceAccent.France, 1.5f)
-        assertEquals(listOf("--", "-ence"), command.takeLast(2))
+        val engine = SpeechEngine.SpeechDispatcher("/usr/bin/spd-say")
+        val command = engine.command("-ence", VoiceAccent.France, 1.5f)
+        assertTrue("-ence" !in command)
+        // One line, since it reads each line on its own.
+        assertEquals("Un texte de deux lignes.\n", engine.input("Un texte\nde deux lignes."))
+        // It cuts a line of more than 16 KB, so a very long text has shorter ones, between words.
+        val long = "été ".repeat(6_000).trim()
+        val lines = engine.input(long).trimEnd().lines()
+        assertTrue(lines.size > 1 && lines.all { it.toByteArray().size < 16_000 })
+        assertEquals(long, lines.joinToString(" "))
         assertEquals("50", command[command.indexOf("--rate") + 1])
         assertEquals("fr", command[command.indexOf("--language") + 1])
+    }
+
+    /** 0.8 as a Float is a little more than it says, and cut off it would be one step too fast. */
+    @Test
+    fun aSpeedIsTheNearestOneTheVoiceHas() {
+        for ((rate, speed) in listOf(0.5f to -5, 0.6f to -4, 0.8f to -2, 1f to 0, 1.5f to 5)) {
+            assertTrue("\$s.Rate = $speed;" in SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.France, rate).last(), "$rate")
+        }
     }
 
     @Test
@@ -62,11 +78,33 @@ class SpeechEngineTest {
         assertEquals("Eddy (French (France))", SpeechEngine.voiceFor(robotic, "fr_FR"))
     }
 
+    /** A Mac set to French, which has its own words for some of the names. */
+    @Test
+    fun aRoboticVoiceIsKnownByItsBracketsToo() {
+        val list = """
+            Grand-mère (Français (France)) fr_FR    # Bonjour, je m’appelle Grand-mère.
+            Thomas              fr_FR    # Bonjour, je m’appelle Thomas.
+        """.trimIndent()
+        assertEquals("Thomas", SpeechEngine.voiceFor(list, "fr_FR"))
+    }
+
+    @Test
+    fun aMacsBetterVoiceComesFirst() {
+        fun best(vararg names: String) = SpeechEngine.voiceFor(names.joinToString("\n") { "$it fr_CA    # Bonjour." }, "fr_CA")
+        assertEquals("Chantal (Enhanced)", best("Amélie", "Chantal (Enhanced)", "Eddy (French (Canada))"))
+        assertEquals("Amélie (Premium)", best("Amélie", "Amélie (Enhanced)", "Amélie (Premium)"))
+        assertEquals("Amélie (de qualité)", best("Amélie", "Amélie (de qualité)"))
+    }
+
     @Test
     fun windowsAsksForTheAccentsCulture() {
         val script = SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.Quebec, 0.5f).last()
         assertTrue("'fr-CA'" in script)
         assertTrue("Rate = -5" in script)
+        assertTrue("-ne 'C0C'" in script)
+        assertTrue("-ne '40C'" in SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.France, 1f).last())
+        // It is one line of PowerShell, whose own quotes would end where Java's begin.
+        assertTrue('\n' !in script && '"' !in script)
     }
 
     @Test

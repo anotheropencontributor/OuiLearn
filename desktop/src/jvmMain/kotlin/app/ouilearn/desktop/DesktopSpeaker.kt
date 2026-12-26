@@ -20,15 +20,20 @@ import java.io.File
 import java.io.IOException
 import java.io.OutputStream
 import java.util.concurrent.TimeUnit
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Reads French aloud with the computer's own voices, through the system's speech command: Speech
@@ -36,11 +41,16 @@ import kotlinx.coroutines.launch
  * the Windows speech API through PowerShell. Each text is one short process, stopped when another
  * starts or the screen asks.
  */
-class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : Speaker {
+class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find() }) : Speaker {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _speaking = MutableStateFlow<String?>(null)
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
+    private val _unread = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    override val unread: Flow<Unit> = _unread.asSharedFlow()
     private var process: Process? = null
+
+    @Volatile
+    private var engine: SpeechEngine? = null
 
     /** The text asked for last, from when it is asked for until it has been read or stopped. */
     private var asked: Request? = null
@@ -52,21 +62,22 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
     private class Request(val text: String, val end: CompletableDeferred<SpeechEnd>? = null)
 
     @Synchronized
-    override fun speak(text: String, settings: Settings) {
-        val spoken = Speaker.speakable(text)
-        if (spoken.isBlank()) return
-        if (asked?.text == spoken) return stop()
+    override fun say(text: String, settings: Settings) {
+        if (text.isBlank()) return
+        if (asked?.text == text) return stop()
         stop()
-        begin(engine ?: return, Request(spoken), settings)
+        begin(Request(text), settings)
     }
 
     override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd {
         stop()
-        val voice = engine?.takeIf { it.french } ?: return SpeechEnd.NoVoice
+        if (withContext(Dispatchers.IO) { voice() }?.french != true) return SpeechEnd.NoVoice
         texts.forEachIndexed { i, text ->
             onStart(i)
             val end = CompletableDeferred<SpeechEnd>()
-            begin(voice, Request(text, end), settings)
+            // A word asked for since the last paragraph ended is read instead of this one.
+            val free = synchronized(this) { (asked == null).also { if (it) begin(Request(text, end), settings) } }
+            if (!free) return SpeechEnd.Stopped
             try {
                 val how = end.await()
                 if (how != SpeechEnd.Finished) return how
@@ -78,15 +89,24 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
         return SpeechEnd.Finished
     }
 
+    /** The computer's speech command, looked for again until there is one with a French voice, as the learner may have added it since. */
+    private fun voice(): SpeechEngine? = engine?.takeIf { it.french } ?: find().also { engine = it }
+
     @Synchronized
-    private fun begin(voice: SpeechEngine, request: Request, settings: Settings) {
+    private fun begin(request: Request, settings: Settings) {
         asked = request
-        val command = voice.command(request.text, accent(settings), settings.speechRate)
-        // Off the screen's thread: starting a command and handing it a long paragraph can take a moment.
-        scope.launch { run(request, command, voice.input(request.text)) }
+        // Off the screen's thread: finding or starting a command and handing it a long paragraph can take a moment.
+        scope.launch {
+            when (val voice = voice()) {
+                null -> finished(request, NO_FRENCH_VOICE)
+                else -> run(request, voice, settings)
+            }
+        }
     }
 
-    private fun run(request: Request, command: List<String>, input: String?) {
+    private fun run(request: Request, voice: SpeechEngine, settings: Settings) {
+        val command = voice.command(request.text, accent(settings), settings.speechRate)
+        val input = voice.input(request.text)
         // Speech Dispatcher's cancel silences whatever it is reading when it arrives, so the next
         // text starts once the cancel is through, or the cancel could take that one instead.
         val before = synchronized(this) { silencing }
@@ -114,7 +134,18 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
             started.inputStream.use { it.transferTo(OutputStream.nullOutputStream()) }
         } catch (_: IOException) {
         }
-        finished(request, started.waitFor())
+        val exit = started.waitFor()
+        val other = voice.otherwise
+        if (exit == 0 || other == null || !replace(request, other)) return finished(request, exit)
+        run(request, other, settings)
+    }
+
+    /** Goes over to [other] from now on, unless [request] was stopped, which also ends its command early. */
+    @Synchronized
+    private fun replace(request: Request, other: SpeechEngine): Boolean {
+        if (asked !== request) return false
+        engine = other
+        return true
     }
 
     @Synchronized
@@ -142,7 +173,11 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
             NO_FRENCH_VOICE -> SpeechEnd.NoVoice
             else -> SpeechEnd.Failed
         }
-        request.end?.complete(how)
+        if (request.end == null) {
+            if (how == SpeechEnd.NoVoice) _unread.tryEmit(Unit)
+        } else {
+            request.end.complete(how)
+        }
     }
 
     private fun accent(settings: Settings): VoiceAccent = when (settings.voiceAccent) {
@@ -158,6 +193,9 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
 /** What the Windows command exits with when no French voice is installed. */
 private const val NO_FRENCH_VOICE = 3
 
+/** Tells SpVoice that the text isn't XML, also when it begins with « < » (SVSFIsNotXML). */
+private const val PLAIN_TEXT = 16
+
 /** A speech command and how to call it; [command] never puts the text where it could be read as an option. */
 sealed class SpeechEngine {
     /** The command line that reads [text] in [accent] at [rate] (1 is normal speed). */
@@ -172,12 +210,26 @@ sealed class SpeechEngine {
     /** A command that silences speech already handed to a service, which stopping the process doesn't. */
     open fun stopCommand(): List<String>? = null
 
-    /** Speech Dispatcher, which KDE and GNOME both use; it picks the French voice of its own engine. */
-    data class SpeechDispatcher(val path: String) : SpeechEngine() {
+    /** The command to use instead when this one can't read at all. */
+    open val otherwise: SpeechEngine? = null
+
+    /**
+     * Speech Dispatcher, which KDE and GNOME both use; it picks the French voice of its own engine. It can be
+     * installed without starting, and then eSpeak NG reads if it is there ([otherwise]).
+     */
+    data class SpeechDispatcher(val path: String, override val otherwise: ESpeak? = null) : SpeechEngine() {
         override fun command(text: String, accent: VoiceAccent, rate: Float) =
-            listOf(path, "--wait", "--language", "fr", "--rate", (((rate - 1f) * 100).toInt().coerceIn(-100, 100)).toString(), "--", text)
+            listOf(path, "--pipe-mode", "--wait", "--language", "fr", "--rate", (((rate - 1f) * 100).roundToInt().coerceIn(-100, 100)).toString())
+
+        // It reads each line on its own, and among arguments a computer without a locale would lose the accents.
+        // A line of more than 16 KB would be cut anywhere, also inside a letter, so a very long text gets lines.
+        override fun input(text: String) = text.replace('\n', ' ').replace(LONG_LINE) { it.value.dropLast(1) + "\n" } + "\n"
 
         override fun stopCommand() = listOf(path, "--cancel")
+
+        private companion object {
+            val LONG_LINE = Regex("""[^\n]{4000}[^\n ]{0,1000} """)
+        }
     }
 
     /** eSpeak NG, robotic but available everywhere it is installed; it has no Canadian French voice. */
@@ -200,19 +252,36 @@ sealed class SpeechEngine {
         override fun input(text: String) = text
     }
 
-    /** The Windows speech API, with the first voice for the accent's culture, or any French one. */
+    /**
+     * The Windows speech API, with the first voice for the accent's culture, or any French one. Windows
+     * keeps two lists of voices and System.Speech reads only the older, which has none for Québec, so
+     * the newer list (OneCore) is asked where the older one has no voice for the accent.
+     */
     data object WindowsSpeech : SpeechEngine() {
         override fun command(text: String, accent: VoiceAccent, rate: Float): List<String> {
-            val culture = if (accent == VoiceAccent.Quebec) "fr-CA" else "fr-FR"
-            // System.Speech's rate runs from -10 to 10, 0 being normal.
-            val speed = ((rate - 1f) * 10).toInt().coerceIn(-10, 10)
-            val script = "[Console]::InputEncoding = [Text.Encoding]::UTF8; " +
-                "Add-Type -AssemblyName System.Speech; " +
-                "\$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; " +
-                "\$v = \$s.GetInstalledVoices() | ForEach-Object { \$_.VoiceInfo } | Where-Object { \$_.Culture.Name -like 'fr-*' } | " +
-                "Sort-Object { \$_.Culture.Name -ne '$culture' } | Select-Object -First 1; " +
-                "if (-not \$v) { exit $NO_FRENCH_VOICE }; \$s.SelectVoice(\$v.Name); \$s.Rate = $speed; \$s.Speak([Console]::In.ReadToEnd())"
-            return listOf("powershell", "-NoProfile", "-NonInteractive", "-Command", script)
+            val (culture, code) = if (accent == VoiceAccent.Quebec) "fr-CA" to "C0C" else "fr-FR" to "40C"
+            // Both rates run from -10 to 10, 0 being normal.
+            val speed = ((rate - 1f) * 10).roundToInt().coerceIn(-10, 10)
+            val script = $$"""
+                [Console]::InputEncoding = [Text.Encoding]::UTF8;
+                $text = [Console]::In.ReadToEnd();
+                Add-Type -AssemblyName System.Speech;
+                $s = New-Object System.Speech.Synthesis.SpeechSynthesizer;
+                $old = $s.GetInstalledVoices() | ForEach-Object { $_.VoiceInfo } | Where-Object { $_.Culture.Name -like 'fr-*' } |
+                Sort-Object { $_.Culture.Name -ne '$$culture' } | Select-Object -First 1;
+                if (-not $old -or $old.Culture.Name -ne '$$culture') { try {
+                $list = New-Object -ComObject SAPI.SpObjectTokenCategory;
+                $list.SetId('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech_OneCore\Voices', $false);
+                $new = $list.EnumerateTokens() | Where-Object { $_.GetAttribute('Language') -like '*0C' } |
+                Sort-Object { $_.GetAttribute('Language') -ne '$$code' } | Select-Object -First 1;
+                if ($new -and (-not $old -or $new.GetAttribute('Language') -eq '$$code')) {
+                $v = New-Object -ComObject SAPI.SpVoice; $v.Voice = $new; $v.Rate = $$speed;
+                [void]$v.Speak($text, $$PLAIN_TEXT); exit 0 }
+                } catch { } };
+                if (-not $old) { exit $$NO_FRENCH_VOICE };
+                $s.SelectVoice($old.Name); $s.Rate = $$speed; $s.Speak($text)
+            """.trimIndent().replace('\n', ' ')
+            return listOf(windowsProgram("WindowsPowerShell/v1.0/powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script)
         }
 
         override fun input(text: String) = text
@@ -227,27 +296,39 @@ sealed class SpeechEngine {
         ): SpeechEngine? = when {
             os.startsWith("Windows") -> WindowsSpeech
             os.startsWith("Mac") -> macVoices().let { list -> Say(voiceFor(list, "fr_FR"), voiceFor(list, "fr_CA")) }
-            else -> onPath("spd-say")?.let(::SpeechDispatcher)
-                ?: (onPath("espeak-ng") ?: onPath("espeak"))?.let(::ESpeak)
+            else -> {
+                val espeak = (onPath("espeak-ng") ?: onPath("espeak"))?.let(::ESpeak)
+                onPath("spd-say")?.let { SpeechDispatcher(it, espeak) } ?: espeak
+            }
         }
 
         /**
-         * The first voice in `say -v ?`'s list for [locale] that isn't one of [ELOQUENCE], or the first
-         * of those. Each line is a name, a locale, then "#" and a sample.
+         * The best voice in `say -v ?`'s list for [locale]: one the learner downloaded in a better quality,
+         * then any other natural one, and a robotic one only where there is nothing else. Each line is a
+         * name, a locale, then "#" and a sample.
          */
-        fun voiceFor(list: String, locale: String): String? {
-            val names = list.lineSequence()
-                .map { it.substringBefore('#').trimEnd() }
-                .filter { it.endsWith(" $locale") }
-                .map { it.removeSuffix(locale).trim() }
-                .toList()
-            return names.firstOrNull { it.substringBefore(" (") !in ELOQUENCE } ?: names.firstOrNull()
-        }
+        fun voiceFor(list: String, locale: String): String? = list.lineSequence()
+            .map { it.substringBefore('#').trimEnd() }
+            .filter { it.endsWith(" $locale") }
+            .map { it.removeSuffix(locale).trim() }
+            .toList()
+            .minByOrNull { name ->
+                val quality = name.substringAfterLast(" (", "").lowercase()
+                when {
+                    robotic(name) -> 3
+                    quality.startsWith("premium") -> 0
+                    quality.startsWith("enhanced") || "qualité" in quality -> 1
+                    else -> 2
+                }
+            }
 
         /**
-         * The old robotic voices every Mac has since macOS 13, listed as "Eddy (French (France))".
-         * The list is in alphabetical order, so they come before Thomas.
+         * The old robotic voices every Mac has since macOS 13, listed as "Eddy (French (France))". The list is
+         * in alphabetical order, so they come before Thomas. A Mac may translate a name such as Grandma, but
+         * only these have the language and the country in brackets.
          */
+        private fun robotic(name: String) = name.endsWith("))") || name.substringBefore(" (") in ELOQUENCE
+
         private val ELOQUENCE = setOf("Eddy", "Flo", "Grandma", "Grandpa", "Jacques", "Reed", "Rocko", "Sandy", "Shelley")
 
         private fun onPath(name: String): String? = System.getenv("PATH").orEmpty().split(File.pathSeparatorChar)

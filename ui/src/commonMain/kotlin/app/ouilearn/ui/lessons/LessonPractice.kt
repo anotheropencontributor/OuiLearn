@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +41,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.Choices
@@ -50,6 +55,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.AlsoRight
 import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -57,9 +63,11 @@ import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.RoundOverview
+import app.ouilearn.ui.components.RuleLink
 import app.ouilearn.ui.components.ShowAnswer
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TypedAnswer
@@ -71,6 +79,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_count_right
@@ -82,7 +91,6 @@ import app.ouilearn.ui.res.lesson_reply_prompt
 import app.ouilearn.ui.res.lesson_streak
 import app.ouilearn.ui.res.lesson_translate_prompt
 import app.ouilearn.ui.res.mistakes_accent
-import app.ouilearn.ui.res.mistakes_also
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_type_here
@@ -125,6 +133,9 @@ internal fun PractisePage(
     }
 }
 
+/** The Check button, among the positions of the words. */
+private const val CHECK = -1
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ExerciseCard(
@@ -138,6 +149,7 @@ internal fun ExerciseCard(
     onOverruled: () -> Unit,
     onNext: () -> Unit,
     onSpeak: (String) -> Unit,
+    rule: RuleLink? = null,
 ) {
     var result by rememberSaveable(key) { mutableStateOf<DrillResult?>(null) }
     var picked by rememberSaveable(key) { mutableStateOf<String?>(null) }
@@ -171,7 +183,7 @@ internal fun ExerciseCard(
         feedback = {
             result?.let { r ->
                 Feedback(
-                    r, exercise, picked, typedGap, comesBack = !repeat, onSpeak = onSpeak, onNext = onNext,
+                    r, exercise, picked, typedGap, comesBack = !repeat, rule = rule, onSpeak = onSpeak, onNext = onNext,
                     onCountRight = {
                         result = DrillResult.Correct
                         onOverruled()
@@ -197,7 +209,7 @@ internal fun ExerciseCard(
                     ExerciseType.Translate -> Res.string.lesson_translate_prompt
                 },
             ),
-            length = shown.length,
+            asked = shown,
             onListen = if (exercise.type == ExerciseType.Reply) { { onSpeak(exercise.line.orEmpty()) } } else null,
             tags = if (!repeat && !rewarded) null else {
                 {
@@ -230,11 +242,22 @@ internal fun ExerciseCard(
             }
             ExerciseType.Build -> {
                 val ending = Lessons.ending(exercise.answer)
+                // With the keyboard, a word that goes up into the sentence takes the focus along, and Tab
+                // would start again from the top of the page. It goes on to the word beside it instead.
+                val keys = LocalPageKeys.current
+                val focus = remember(key) { FocusRequester() }
+                var goTo by remember(key) { mutableStateOf<Int?>(null) }
+                fun change(to: List<Int>, next: Int) {
+                    goTo = next.takeIf { keys?.byKeys == true }
+                    chosen = to.joinToString(",")
+                }
+                LaunchedEffect(key, chosen) { if (goTo != null && result == null) { val _ = runCatching { focus.requestFocus() } } }
+                fun Modifier.nextStop(stop: Int) = if (goTo == stop) focusRequester(focus) else this
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                     shape = MaterialTheme.shapes.medium,
                     border = panelOutline(),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 68.dp),
                 ) {
                     FlowRow(
                         Modifier.padding(10.dp),
@@ -250,8 +273,9 @@ internal fun ExerciseCard(
                             )
                         }
                         chosenIdx.forEachIndexed { pos, i ->
-                            WordTile(fr(tiles[i]), enabled = result == null) {
-                                chosen = chosenIdx.filterIndexed { p, _ -> p != pos }.joinToString(",")
+                            WordTile(fr(tiles[i]), enabled = result == null, Modifier.nextStop(i)) {
+                                val left = chosenIdx.filterIndexed { p, _ -> p != pos }
+                                change(left, left.getOrNull(pos) ?: left.lastOrNull() ?: i)
                             }
                         }
                         if (chosenIdx.isNotEmpty() && ending.isNotEmpty()) {
@@ -262,11 +286,16 @@ internal fun ExerciseCard(
                 if (result == null) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         tiles.forEachIndexed { i, tile ->
-                            if (i !in chosenIdx) WordTile(fr(tile), enabled = true) { chosen = (chosenIdx + i).joinToString(",") }
+                            // A chosen tile leaves its place empty, so the others stay under the finger.
+                            val taken = i in chosenIdx
+                            WordTile(fr(tile), enabled = !taken, modifier = if (taken) Modifier.alpha(0f).clearAndSetSemantics {} else Modifier.nextStop(i)) {
+                                val left = tiles.indices - chosenIdx.toSet() - i
+                                change(chosenIdx + i, left.firstOrNull { it > i } ?: left.lastOrNull() ?: CHECK)
+                            }
                         }
                     }
                     EqualButtons(Modifier.fillMaxWidth(), spacing = 12.dp) {
-                        OutlinedButton(onClick = { chosen = "" }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.heightIn(min = 52.dp)) {
+                        OutlinedButton(onClick = { change(emptyList(), 0) }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.heightIn(min = 52.dp)) {
                             Text(stringResource(Res.string.lesson_build_clear))
                         }
                         Button(
@@ -276,7 +305,7 @@ internal fun ExerciseCard(
                             },
                             shapes = pressShapes(),
                             enabled = chosenIdx.isNotEmpty(),
-                            modifier = Modifier.heightIn(min = 52.dp),
+                            modifier = Modifier.heightIn(min = 52.dp).nextStop(CHECK),
                         ) { Text(stringResource(Res.string.study_check)) }
                     }
                 }
@@ -292,14 +321,15 @@ internal fun ExerciseCard(
 }
 
 @Composable
-private fun WordTile(text: String, enabled: Boolean, onClick: () -> Unit) {
+private fun WordTile(text: String, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
+        modifier = modifier,
         enabled = enabled,
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
         shapes = pressShapes(MaterialTheme.shapes.small),
     ) {
-        Text(text, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
+        Text(saidInFrench(text), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
     }
 }
 
@@ -325,6 +355,7 @@ private fun Feedback(
     picked: String?,
     typed: Boolean,
     comesBack: Boolean,
+    rule: RuleLink?,
     onSpeak: (String) -> Unit,
     onNext: () -> Unit,
     onCountRight: () -> Unit,
@@ -345,15 +376,15 @@ private fun Feedback(
         ),
         onListen = { onSpeak(exercise.sentence) },
         links = listOfNotNull(overrule),
+        rule = rule,
+        asked = !good && picked.isNullOrBlank(),
     ) {
         if (exercise.type != ExerciseType.Gap || result != DrillResult.Correct) {
             FrenchText(fr(if (exercise.type == ExerciseType.Gap) exercise.answer else exercise.sentence), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
         }
         if (exercise.type == ExerciseType.Reply) Text(en(exercise.en), style = MaterialTheme.typography.bodySmall)
-        if ((typed || !exercise.isChoice) && exercise.accept.isNotEmpty()) {
-            Text(stringResource(Res.string.mistakes_also, exercise.accept.map { fr(it) }.joinToString(" · ")), style = MaterialTheme.typography.bodySmall)
-        }
         exercise.why?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium) }
+        if (typed || !exercise.isChoice) AlsoRight(exercise.accept.map { fr(it) })
         if (!good && !picked.isNullOrBlank() && (typed || !exercise.isChoice)) {
             Text(stringResource(Res.string.mistakes_you_answered, fr(picked)), style = MaterialTheme.typography.bodySmall)
         }

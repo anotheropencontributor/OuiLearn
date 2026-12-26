@@ -3,4 +3,12 @@
     <style name="Theme.OuiLearn" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
     </style>
+
+    <!-- The window at the start alone, from Android 12, for someone who chose the light or the dark theme in Settings. -->
+    <style name="Theme.OuiLearn.StartLight">
+        <item name="android:windowBackground">@color/window_background_light</item>
+    </style>
+    <style name="Theme.OuiLearn.StartDark">
+        <item name="android:windowBackground">@color/window_background_dark</item>
+    </style>
 </resources>

@@ -66,9 +66,10 @@ data class Course(
 }
 
 /**
- * One week of a [Course]: its [number], the Monday it starts on as an epoch day, what it is [about], and
- * its steps. Each step that repeats says its days. A lesson or text has the day of the week it is asked
- * for from, or none for the start of the week. A week without steps is a week off.
+ * One week of a [Course]: its [number], the day it starts on as an epoch day, what it is [about], and its
+ * steps. It starts on a Monday in a routine that someone writes, and on any day in [FirstWeeks]. Each step
+ * that repeats says its days. A lesson or text has the day of the week it is asked for from, or none for the
+ * start of the week. A week without steps is a week off.
  */
 data class CourseWeek(val number: Int, val start: Long? = null, val about: String? = null, val items: List<RoutineItem> = emptyList()) {
     /** The steps as a routine called [name], for the pages that show and change one. */
@@ -85,10 +86,27 @@ data class CourseWeek(val number: Int, val start: Long? = null, val about: Strin
     fun toUse(name: String?, course: String): Routine {
         val dated = routine(name)
         return dated.copy(
-            items = dated.items.map { item -> if (item.kind.named && start != null) item.copy(from = item.days?.singleOrNull()?.let { start + it - 1 }) else item },
+            items = dated.items.map { item -> if (item.kind.named && start != null) item.copy(from = item.days?.singleOrNull()?.let { dayIn(start, it) }) else item },
             course = course,
             week = number,
         )
+    }
+
+    /** The [isoDay] of the week that begins on [start]. */
+    private fun dayIn(start: Long, isoDay: Int): Long = start + (isoDay - Routine.isoDayOf(start) + 7) % 7
+
+    /**
+     * This week as a message says it, which knows no start but a Monday. One that starts on another day goes
+     * without its date. The lessons keep their days between them, but come in their order from Monday on, and so
+     * do the texts: whoever gets it would otherwise begin with the third lesson.
+     */
+    internal fun toSend(): CourseWeek {
+        if (start == null || Routine.isoDayOf(start) == 1) return this
+        val days = items.filter { it.kind.named }.groupBy { it.kind }.values.flatMap { same ->
+            val dated = same.filter { it.days != null }.sortedBy { dayIn(start, it.days!!.single()) }
+            dated.zip(dated.map { it.days!!.single() }.sorted()) { item, day -> item.step to setOf(day) }
+        }.toMap()
+        return copy(start = null, items = items.map { item -> days[item.step]?.let { item.copy(days = it) } ?: item })
     }
 
     /**

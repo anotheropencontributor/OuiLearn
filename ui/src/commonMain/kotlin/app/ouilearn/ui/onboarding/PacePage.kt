@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.spokenInterval
 import app.ouilearn.ui.platform.timeOfDay
 import app.ouilearn.ui.res.Res
@@ -43,6 +44,7 @@ import app.ouilearn.ui.res.setup_done_later
 import app.ouilearn.ui.res.setup_done_soon
 import app.ouilearn.ui.res.setup_go
 import app.ouilearn.ui.res.setup_pace
+import app.ouilearn.ui.res.setup_pace_line
 import app.ouilearn.ui.res.setup_remind
 import app.ouilearn.ui.res.setup_remind_at
 import app.ouilearn.ui.res.setup_remind_open
@@ -83,10 +85,11 @@ internal fun PacePage(
                 Pace.Intense -> stringResource(Res.string.pace_intense) to stringResource(Res.string.pace_intense_summary)
             }
         }
+        Text(stringResource(Res.string.setup_pace_line), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = Spacing.s))
         SetupGap()
         val at = timeOfDay(Settings().reminderMinutes)
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 56.dp).toggleable(remind, role = Role.Switch, onValueChange = onRemind).padding(vertical = Spacing.s),
+            Modifier.fillMaxWidth().bleed(Spacing.s).heightIn(min = 56.dp).toggleable(remind, role = Role.Switch, onValueChange = onRemind).padding(Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {

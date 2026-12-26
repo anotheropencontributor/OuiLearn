@@ -14,6 +14,7 @@ package app.ouilearn.ui.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -45,6 +46,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -54,13 +56,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -76,17 +87,29 @@ import app.ouilearn.core.text.plainCharacters
 import app.ouilearn.core.text.stripAccents
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.LevelFilter
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
 import app.ouilearn.ui.components.WholeWords
+import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.linesToSize
 import app.ouilearn.ui.components.smallestLabel
 import app.ouilearn.ui.platform.NotificationPermission
 import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_allow_notifications
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.reminder_permission_denied
+import app.ouilearn.ui.res.settings_reminder_help
+import app.ouilearn.ui.res.settings_reminder_help_ahead
+import app.ouilearn.ui.res.settings_reminder_help_open
+import app.ouilearn.ui.res.settings_reminder_routine
+import app.ouilearn.ui.res.settings_reminder_routine_ahead
+import app.ouilearn.ui.res.settings_reminder_routine_open
+import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 /** Tracks whether any setting matched the current search pass without triggering an extra frame. */
@@ -150,11 +173,13 @@ fun SectionHeader(text: String) {
     )
 }
 
+/** [padding] is for a dialog, whose text stands at its edge already. */
 @Composable
-fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, summary: String? = null, enabled: Boolean = true, modifier: Modifier = Modifier) {
+fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, summary: String? = null, enabled: Boolean = true, modifier: Modifier = Modifier, padding: PaddingValues = ListItemDefaults.ContentPadding) {
     if (!visible(title, summary)) return
     ListItem(
         content = { Text(title) },
+        contentPadding = padding,
         colors = RowColors,
         supportingContent = summary?.let { { Text(it) } },
         trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
@@ -179,17 +204,37 @@ private fun ActionRow(title: String, summary: String?, padding: PaddingValues, o
     )
 }
 
-/** Under a reminder that is on, when the system shows none of the app's: they can be turned off there, or taken back, at any time. */
+/** When the daily reminder comes, on this device and with or without a [routine]. */
 @Composable
-internal fun RemindersOff(permission: NotificationPermission, system: SystemSettings, padding: PaddingValues = ListItemDefaults.ContentPadding) {
+internal fun reminderHelp(routine: Boolean): String = stringResource(
+    when {
+        appContainer().remindersNeedApp -> if (routine) Res.string.settings_reminder_routine_open else Res.string.settings_reminder_help_open
+        appContainer().remindersSetAhead -> if (routine) Res.string.settings_reminder_routine_ahead else Res.string.settings_reminder_help_ahead
+        else -> if (routine) Res.string.settings_reminder_routine else Res.string.settings_reminder_help
+    },
+)
+
+/** [NotificationPermission.isOff], asked again each time the learner comes back to the page. */
+@Composable
+internal fun NotificationPermission.isOffNow(): Boolean {
     var seen by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) {
         seen++
         onPauseOrDispose {}
     }
-    val off = key(seen) { permission.isOff() }
-    if (off) {
-        ActionRow(stringResource(Res.string.reminder_permission_denied), stringResource(Res.string.action_open_settings), padding) { system.openNotificationSettings() }
+    return key(seen) { isOff() }
+}
+
+/** Under a reminder that is on, when the system shows none of the app's: they can be turned off there, or taken back, at any time. */
+@Composable
+internal fun RemindersOff(permission: NotificationPermission, system: SystemSettings, padding: PaddingValues = ListItemDefaults.ContentPadding) {
+    if (permission.isOffNow()) {
+        val ask = permission.neverAsked()
+        ActionRow(
+            stringResource(Res.string.reminder_permission_denied),
+            stringResource(if (ask) Res.string.action_allow_notifications else Res.string.action_open_settings),
+            padding,
+        ) { if (ask) permission.ask() else system.openNotificationSettings() }
     }
 }
 
@@ -220,10 +265,28 @@ fun <T> ChoiceRow(
             title = { Text(title) },
             text = {
                 val cueScroll = androidx.compose.foundation.rememberScrollState()
+                val focus = LocalFocusManager.current
+                val chosen = remember { FocusRequester() }
+                val byKeys = LocalPageKeys.current?.byKeys == true
+                LaunchedEffect(Unit) {
+                    if (!byKeys) return@LaunchedEffect
+                    withFrameNanos {}
+                    val _ = runCatching { chosen.requestFocus() }
+                }
                 ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
                     Column(
                         Modifier
                             .verticalScroll(cueScroll)
+                            // A choice closes the dialog, so the arrows only move the focus.
+                            .onKeyEvent { event ->
+                                event.isPlainPress() && when (event.key) {
+                                    Key.DirectionDown -> focus.moveFocus(FocusDirection.Down)
+                                    Key.DirectionUp -> focus.moveFocus(FocusDirection.Up)
+                                    else -> false
+                                }
+                            }
+                            .focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Down) cancelFocusChange() } }
+                            .focusGroup()
                             .selectableGroup(),
                     ) {
                         help?.let {
@@ -239,11 +302,14 @@ fun <T> ChoiceRow(
                                 Modifier
                                     .fillMaxWidth()
                                     .heightIn(min = 48.dp)
+                                    .then(if (option == value) Modifier.focusRequester(chosen) else Modifier)
+                                    .bleed(Spacing.s)
+                                    .clip(MaterialTheme.shapes.medium)
                                     .selectable(selected = option == value, role = Role.RadioButton) {
                                         open = false
                                         onChange(option)
                                     }
-                                    .padding(vertical = 8.dp),
+                                    .padding(Spacing.s),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 RadioButton(selected = option == value, onClick = null)

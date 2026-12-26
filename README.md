@@ -2,34 +2,46 @@
 
 OuiLearn is a free app for English speakers learning French, from beginner to advanced (CEFR levels A1–C2).
 
-Each word you learn becomes a flashcard that comes back just before you'd forget it (spaced repetition, using the same [FSRS](https://github.com/open-spaced-repetition) algorithm as Anki). There are also 130+ texts to read, 100+ lessons, and several kinds of practice. Tap any word in them to look it up and add it to your cards.
+Each word you learn becomes a flashcard that comes back just before you'd forget it (spaced repetition, using the same [FSRS](https://github.com/open-spaced-repetition) algorithm as Anki). There are also texts to read, lessons, and several kinds of practice, and a tap on any word in them looks it up.
 
 OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your progress from one device to another, and you can export your cards to Anki (a popular open-source flashcard app). The app works offline, with no account, ads, or tracking. The code is free software (GPL v3).
 
 ## Features
 
-- About 20,000 words, most common first. Each card has translations, examples, synonyms, opposites, and a formality label (register). Hand-written cards cover expressions, idioms, constructions such as *avoir beau* and *quitte à*, and linking words.
-- Studying. Go French to English, English to French, or both. Flip the card and grade yourself, or type the answer and have gender and accents checked. Mark any card **I know it**, **Not sure**, or **Ignored**. Optional listening cards play a word or sentence you've met. You say what it means, or type what you hear.
-- France and Québec French. Your region's words come first. A word of the other region has a card of its own with a label, and you choose whether to study it. French is read aloud in a France or Québec voice where the device has one. The app itself is in English, French, or Québec French.
-- Starting at your level. Setup asks for your level, or suggests one after a quick check of up to 18 words, and teaches you a first word right away. Above A1, **Easier words** goes through the easier words one by one or as a list, so you only learn the ones you don't know. Once you've started most of a level's words, the app offers the next level.
-- 130+ texts to read, from A1 to C2. Early levels have everyday notes and messages, and famous stories retold in simple French, from La Fontaine and Perrault to Québec legends and Verne. From B2 most texts are originals, with authors such as Molière, Baudelaire, Maupassant, Colette, Proust, and Émile Nelligan. There is philosophy, politics, and law too, from France, Québec, and Canada, by writers such as Voltaire, Olympe de Gouges, and George Sand. Every text can be read aloud, and has the English on request, a glossary of harder words, a background note, and questions. Long stories are read a page at a time and reopen where you stopped. You can add texts of your own and send them to someone.
-- 100+ lessons, from A1 to C2. Most teach you to say something: order at a café, talk about last weekend, disagree politely. Nearly 30 teach a grammar point. Each has key phrases with audio, examples, a short conversation, and four kinds of exercise, with every answer explained. A lesson you pass leads on to practice on the same point, such as Conjugation in its tenses or a trainer starting with its expressions. Lessons are suggested by your level and the words you already know, and all of them are open from the start.
-- Grammar and search. Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts. One search finds words, expressions, lessons, grammar, situations, and texts, in French or English.
-- One-tap look-up. Tap a word in a lesson, text, or situation to see its meaning, gender, and formality, and add it to your cards. On Android you can also select or share a French word in another app, such as a browser or an e-book, to look it up. If a word isn't in the decks, you can make a card of your own for it.
-- Word pages. A synonym or an opposite that has a card of its own opens it, and one button takes you back to where you started. The page also leads to the expressions, common mistakes, lessons, and texts that go with the word. The words you looked up lately stay in a list for a week. Some ordinary words also have a vulgar or sexual meaning, which shows only once you turn on **Show explicit meanings** in Settings.
-- My notes. Write a note beside a lesson, a text, or a word, such as a rule from class or a sentence you heard. The French words in it can be looked up and added to your cards.
-- Word lists. Paste the vocabulary for a class, or open it as a file, and turn it into cards. A word OuiLearn has a card for gets that card, and you see what each line gives before it is added.
-- More practice. Conjugation drills the tenses you pick, and trainers drill expressions, constructions, and linking words. Expressions are sorted into families, such as animals, feelings, or work and money, and you can practise one family at a time. **Le or la?** teaches the endings that give away a noun's gender. Each of the 100+ common mistakes English speakers make is explained and drilled. **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. A lesson or a round ends with what you missed and the right answers.
-- 25 topics, from shopping, health, and work to arts and culture, slang, and texting. Focus on a topic to bring its words into your new cards, or practise it on its own.
-- A plan for each day. Today shows your cards, about how long they take, and one lesson, text, or exercise to do next. A daily limit keeps reviews manageable, and you can always add a few more words when you're done. If you come back after a break, it starts you with a small number of cards.
-- Routines. Plan flashcards, a tense, a topic, a lesson, or a text for the days you choose, with rest days. Keep several routines and change between them, or make one with several weeks. You can also send one to someone as a message. They can look at it before they use it.
-- Progress. See how many words you know at each level, practise the ones you keep forgetting, and set long-term goals. There are streaks, a study calendar, reminders, and on Android a home-screen widget. You can make a picture of your week, month, or year to share.
-- Privacy and backups. OuiLearn has no internet permission. Updates never reset your progress. Export a backup, with an optional password (AES-256-GCM), or have one saved daily to a folder you choose. Cards can be exported to Anki.
-- Appearance. There are light, dark, and pure black themes, in your wallpaper's colours (on Android) or one of nine colour sets. You can change the text size, font, and contrast, and slow down or turn off animations. English meanings can use US, Canadian, or UK spelling.
-- Large screens. Tablets and desktop windows get wide layouts, with an overview beside texts, lessons, and word pages, and a small panel in the corner while you study or practise. You can pinch, or hold Ctrl (⌘ on a Mac) and scroll, to change the text size from any page.
-- Accessibility. The app works with TalkBack, VoiceOver, and Windows screen readers (through the Java Access Bridge), but not with Linux ones. With a keyboard, every answer has its own key. [ACCESSIBILITY.md](ACCESSIBILITY.md) lists what is supported and the known limits.
+### Words and expressions
 
-[docs/DESIGN.md](docs/DESIGN.md) describes each of these in full. If you teach French, [Using OuiLearn with a teacher](docs/TEACHERS.md) says what the app can add to a class, how to plan a routine for a whole course, and what to send your students.
+- The decks hold about 20,000 words, the most common first. Each card has translations, examples, synonyms, opposites, and a formality label (register). Hand-written cards cover expressions, idioms, linking words, and constructions such as *avoir beau* and *quitte à*.
+- Study French to English, English to French, or both. Flip the card and grade yourself, or type the answer and have its gender and accents checked. Optional listening cards play a word or sentence you've met, and you say what it means or type what you hear.
+- Your region's French comes first. A word that only France or only Québec uses has a card of its own with a label, and you decide whether to study the other region's. French is read aloud in a France or Québec voice where the device has one.
+- Tap a word in any lesson, text, or situation to see its meaning, gender, and formality, and to add it to your cards. On Android you can also look up a word you select or share in another app, such as a browser or an e-book. If the decks don't have it, make a card of your own.
+- A word's page leads to its synonyms and opposites, and to the expressions, common mistakes, lessons, and texts that go with it. The words you looked up stay in a list for a week.
+- Some ordinary words also have a vulgar or sexual meaning. It shows only if you turn on **Show explicit meanings** in Settings.
+- Paste the vocabulary for a class, or open it as a file, and turn it into cards. You see what each line gives before anything is added.
+
+### Reading, lessons, and practice
+
+- There are 150+ texts to read. The early ones are everyday notes and messages, and famous stories retold in simple French, from La Fontaine and Perrault to Québec legends and Verne. From B2 most are originals, by authors such as Molière, Baudelaire, Colette, Proust, and Émile Nelligan, with some philosophy, politics, and law. Each has the English on request, a glossary, a background note, and questions, and can be read aloud. You can add texts of your own.
+- Most of the 140+ lessons teach you to say something: order at a café, talk about last weekend, disagree politely. About 50 teach a point of grammar or how French sounds. Each has key phrases with audio, examples, a short conversation, and exercises with every answer explained. All of them are open from the start, and the app suggests one that fits your level.
+- Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts. One search finds words, lessons, grammar, situations, and texts, in French or English.
+- Conjugation drills the tenses you pick. Other trainers drill expressions, constructions, and linking words. You can practise one family of expressions at a time, such as animals or feelings. **Le or la?** teaches the endings that give away a noun's gender. The 100+ common mistakes English speakers make are each explained and drilled.
+- **Situations** teaches ways to thank someone, disagree, or change the subject, from formal to casual. The 25 topics run from shopping, health, and work to slang and texting. Focus on one to bring its words into your new cards.
+- Write a note beside a lesson, a text, or a word, such as a rule from class or a sentence you heard.
+
+### Your plan and progress
+
+- Setup asks for your level, or suggests one after a quick check of up to 18 words. Above A1, **Easier words** lets you sort the words below your level, so you only learn the ones you don't know.
+- Today shows your cards, about how long they take, and one lesson, text, or exercise to do next. A daily limit keeps reviews manageable, and after a break you start again with a small number of cards.
+- Plan flashcards, a tense, a topic, a lesson, or a text for the days you choose, with rest days. If you are new, a ready-made routine adds a little practice to your first two weeks. A routine can last several weeks, and you can send it to someone as a message.
+- See how many words you know at each level, practise the ones you keep forgetting, and set long-term goals. There are streaks, a study calendar, reminders, and a home-screen widget on Android.
+
+### Your data, and how the app looks
+
+- OuiLearn has no internet permission. Updates never reset your progress. You can export a backup, with a password if you like (AES-256-GCM), or have one saved every day to a folder you choose.
+- The app itself is in English, French, or Québec French, and its English can use UK, US, or Canadian spelling. There are light, dark, and pure black themes and nine colour sets, or your wallpaper's colours on Android. Text size, font, contrast, and animations can all be changed.
+- Tablets and desktop windows get wide layouts, with an overview beside texts, lessons, and word pages.
+- The app works with TalkBack, VoiceOver, and NVDA or JAWS on Windows (through the Java Access Bridge), but not with Narrator or Linux screen readers. With a keyboard, every answer has its own key. [ACCESSIBILITY.md](ACCESSIBILITY.md) lists what is supported and the known limits.
+
+If you teach French, [Using OuiLearn with a teacher](docs/TEACHERS.md) says what the app can add to a class, how to plan a routine for a whole course, and what to send your students.
 
 ## Installing
 
@@ -83,28 +95,40 @@ To move to another phone or to a computer, use **Settings → Backups and data �
 
 ## Documentation
 
-- [CHANGELOG.md](CHANGELOG.md): what changed in each version
-- [docs/TEACHERS.md](docs/TEACHERS.md): the guide for teachers, from finding a grammar point to routines made from a course outline
-- [docs/STUDENTS.md](docs/STUDENTS.md): one page for teachers to send to their students
-- [docs/DESIGN.md](docs/DESIGN.md): what the app is for, what each part of it does, and why
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): a map of the code, with the modules, the database, CI, and releases
-- [docs/STUDYING.md](docs/STUDYING.md): how a study session is put together
-- [docs/FEATURES.md](docs/FEATURES.md): how each screen and feature works in the code
-- [docs/CONTENT.md](docs/CONTENT.md): card format, how the decks are generated, shipping content updates, and sending corrections
-- [docs/DATA.md](docs/DATA.md): what the app stores about you, the backup format, and the rules that keep updates from losing progress
-- [docs/LICENSING.md](docs/LICENSING.md): which licence covers what, where the content comes from, and how to credit it
-- [docs/INSTALL.md](docs/INSTALL.md) ([en français](docs/INSTALL.fr.md)): installing, updating, and removing OuiLearn on Android, Windows, macOS, and Linux, and the warnings for unsigned apps
-- [docs/DESKTOP.md](docs/DESKTOP.md): the desktop app on Linux, Windows, and macOS, where it keeps your progress, and how it differs from the phone
-- [docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md): the Windows package for the Microsoft Store, what Partner Center asks for, and how each release reaches the Store
-- [docs/IOS.md](docs/IOS.md): the iPhone and iPad app, how it is built, and how it differs from Android
-- [docs/PORTING.md](docs/PORTING.md): how the code is shared between platforms, and what each platform adds
-- [MAINTAINING.md](MAINTAINING.md): releases, signing keys, interface strings, and dependency and data updates
-- [docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md): what the Google Play listing needs and where it is in the repository
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to report bugs, suggest changes, and send pull requests
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): community standards and how to report unacceptable behaviour
-- [ACCESSIBILITY.md](ACCESSIBILITY.md): screen reader, visual, motion, and input support, and how to report accessibility issues
-- [SECURITY.md](SECURITY.md): how to report a security problem privately
-- [PRIVACY.md](PRIVACY.md): the privacy policy
+For learners and teachers:
+
+| Page | What it covers |
+| --- | --- |
+| [docs/INSTALL.md](docs/INSTALL.md) ([en français](docs/INSTALL.fr.md)) | Installing, updating, and removing the app on each system |
+| [docs/TEACHERS.md](docs/TEACHERS.md) | Using OuiLearn with a class, from finding a grammar point to a routine for a whole course |
+| [docs/STUDENTS.md](docs/STUDENTS.md) | One page for teachers to send to their students |
+| [ACCESSIBILITY.md](ACCESSIBILITY.md) | Screen readers, text size, motion, and keyboards |
+| [PRIVACY.md](PRIVACY.md) | The privacy policy |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
+
+How the app works:
+
+| Page | What it covers |
+| --- | --- |
+| [docs/DESIGN.md](docs/DESIGN.md) | What each part of the app does, and why it is that way |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | A map of the code: modules, database, tests, and CI |
+| [docs/FEATURES.md](docs/FEATURES.md) | How each screen and feature works in the code |
+| [docs/STUDYING.md](docs/STUDYING.md) | How a study session is put together |
+| [docs/CONTENT.md](docs/CONTENT.md) | The card format, how the decks are built, and how to change them |
+| [docs/DATA.md](docs/DATA.md) | What the app stores about a learner, the backup format, and the rules that keep progress safe |
+| [docs/PORTING.md](docs/PORTING.md) | How the platforms share code, and what each one adds |
+| [docs/DESKTOP.md](docs/DESKTOP.md), [docs/IOS.md](docs/IOS.md) | The desktop app, and the iPhone and iPad app |
+
+Contributing and maintaining:
+
+| Page | What it covers |
+| --- | --- |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Reporting bugs, suggesting changes, and sending pull requests |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | How people are expected to behave here |
+| [SECURITY.md](SECURITY.md) | Reporting a security problem privately |
+| [MAINTAINING.md](MAINTAINING.md) | Releases, signing keys, interface strings, dependencies, and data updates |
+| [docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md), [docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md) | The store listings |
+| [docs/LICENSING.md](docs/LICENSING.md) | Which licence covers what, and how to give credit |
 
 ## Licences and credits
 

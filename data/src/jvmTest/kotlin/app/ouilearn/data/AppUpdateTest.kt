@@ -13,6 +13,7 @@ package app.ouilearn.data
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
@@ -25,8 +26,10 @@ import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.LISTED
 import app.ouilearn.data.db.OuiDatabase
 import java.io.File
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -82,7 +85,28 @@ class AppUpdateTest {
 
     /** « C'est combien ? » is studied, one sentence of the same lesson waits its turn, one was taken out, and one is new. */
     @Test
-    fun aSentenceTakenOutOfTheNewCardsStaysOut() = runBlocking {
+    fun aSentenceTakenOutOfTheNewCardsStaysOut() = sentences()
+
+    /** The new sentence joins however far an update came that was cut short: the deck saved but not its version, or both. */
+    @Test
+    fun aNewSentenceJoinsAfterAnUpdateCutShort() {
+        for (saved in listOf(false, true)) sentences { file, settings, newer ->
+            val closing = object : DataStore<Preferences> by settings {
+                override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences {
+                    val last = "${DeckRepository.SENTENCES_DECK}=999" in transform(settings.data.first())[stringPreferencesKey("deck_versions")].orEmpty()
+                    if (last && !saved) error("closed")
+                    return settings.updateData(transform).also { if (last) error("closed") }
+                }
+            }
+            val app = open(file, closing, newer) {}
+            app.start().join()
+            assertEquals(saved, app.settings.current().deckVersions[DeckRepository.SENTENCES_DECK] == 999)
+            app.quit()
+            app.database.close()
+        }
+    }
+
+    private fun sentences(cutShort: suspend (File, DataStore<Preferences>, AssetLoader) -> Unit = { _, _, _ -> }) = runBlocking {
         val studied = "ls-a1-numbers-c-est-combien"
         val (waiting, takenOut, added) = today.values.filter { it.id != studied && it.type == EntryType.Sentence && it.tags.first() == "a1-numbers" }.map { it.id }
         val file = saved("2.0.1") {
@@ -98,11 +122,13 @@ class AppUpdateTest {
             source.read(path).let { if (path == "deck/index.json") it.replace(Regex("(\"sentences\\.json\",\\s*\"version\": )\\d+"), "$1999") else it }
         }
         val settings = settings("2.0.1")
+        cutShort(file, settings, newer)
         start(file, settings, newer)
         assertEquals(999, SettingsRepository(settings).current().deckVersions[DeckRepository.SENTENCES_DECK])
         val after = read(file)
         fun Tables.sentence(id: String) = table("cards").filter { it[0] == id }
-        for (id in listOf(studied, waiting, takenOut)) assertEquals(id, before.sentence(id), after.sentence(id))
+        for (id in listOf(studied, waiting, takenOut)) assertEquals(id, before.sentence(id).map(::asked), after.sentence(id))
+        assertEquals("a sentence waiting is one the learner asked for", List(2) { "$ASKED" }, after.sentence(waiting).map { it.last() })
         assertEquals("the lesson was passed, so a new one joins", List(2) { "$ASKED" }, after.sentence(added).map { it.last() })
     }
 
@@ -124,10 +150,7 @@ class AppUpdateTest {
     /** Opens the app on [file], as after an update or on another day, and closes it again. */
     private suspend fun start(file: File, settings: DataStore<Preferences>, assets: AssetLoader = SourceAssets(), use: suspend (AppData) -> Unit = {}) {
         val errors = mutableListOf<String>()
-        val app = AppData(
-            fileDatabase(file), settings, assets, PathFiles, "test",
-            store = { name -> FileKeyValueStore(File(file.parentFile, "$name.json").path) }, log = { message, _ -> errors += message },
-        )
+        val app = open(file, settings, assets) { errors += it }
         app.start().join()
         assertTrue(app.deckReady.value)
         use(app)
@@ -136,14 +159,19 @@ class AppUpdateTest {
         assertEquals(emptyList<String>(), errors)
     }
 
+    private fun open(file: File, settings: DataStore<Preferences>, assets: AssetLoader, log: (String) -> Unit) = AppData(
+        fileDatabase(file), settings, assets, PathFiles, "test",
+        store = { name -> FileKeyValueStore(File(file.parentFile, "$name.json").path) }, log = { message, _ -> log(message) },
+    )
+
     private fun update(version: String, more: (before: Tables, after: Tables) -> Unit) = runBlocking {
         val file = saved(version)
         val before = read(file)
         val settings = settings(version)
         start(file, settings)
         val after = read(file)
-        // Every card as it was, and everything the learner answered and wrote.
-        assertEquals(emptySet<Any>(), before.table("cards").filter { it[0] !in splitTo }.toSet() - after.table("cards").toSet())
+        // Every card as it was, but for the place of those asked for, and everything the learner answered and wrote.
+        assertEquals(emptySet<Any>(), before.table("cards").filter { it[0] !in splitTo }.map(::asked).toSet() - after.table("cards").toSet())
         assertEquals(before.table("reviews"), after.table("reviews"))
         for (table in listOf("notes", "goal_days", "routine_days", "gender_missed")) {
             assertTrue(table, after.table(table).containsAll(before.table(table)))
@@ -173,6 +201,9 @@ class AppUpdateTest {
             assertTrue(next.due > card.due)
         }
     }
+
+    /** A card's row as the update leaves it: one the learner asked for comes before a list's. */
+    private fun asked(card: List<String?>) = if (card.last() == "$LISTED") card.dropLast(1) + "$ASKED" else card
 
     /** The rows of each table, as text. */
     private class Tables(private val rows: Map<String, List<List<String?>>>) {

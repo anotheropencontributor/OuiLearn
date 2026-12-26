@@ -18,7 +18,7 @@ OuiLearn
 │   │   ├── expressions, constructions, linking words, and situations
 │   │   ├── topics and the cards only they have
 │   │   ├── common mistakes, noun endings, easily confused words, and grammar words
-│   │   ├── reading: retold stories, everyday texts, translations, notes, and questions
+│   │   ├── reading: retold stories, texts written for OuiLearn, translations, notes, and questions
 │   │   └── the word list: many of the examples, and some meanings, synonyms, and opposites
 │   └── CC0 1.0 (public domain)
 │       └── the sound effects
@@ -47,7 +47,7 @@ The GPL covers everything in the repository that this page, NOTICE.md, or the fi
 
 CC BY-SA 4.0 lets you copy, print, change, and sell the content. You have to name the source, link to the licence, say whether you changed anything, and share your version under the same licence. These lines are enough, and you don't need to look up a card's source to use them.
 
-For lessons, expressions, topics, common mistakes, retold or everyday texts, and translations:
+For lessons, expressions, topics, common mistakes, retold texts, texts written for OuiLearn, and translations:
 
 > From OuiLearn (https://github.com/anotheropencontributor/OuiLearn) by Adil Amarsi and contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
 
@@ -79,7 +79,7 @@ The decks are in `app/src/main/assets/deck`. All of them are under CC BY-SA 4.0,
 | `lessons.json`, `points.json` | Written for OuiLearn |
 | `sentences.json` | Sentences from the lessons and the common mistakes |
 | `mistakes.json`, `differences.json`, `gender.json`, `grammar.json`, `situations.json` | Written for OuiLearn |
-| `reading.json` | Original texts by others, and retold and everyday texts written for OuiLearn. The translations, notes, and questions are OuiLearn's, except the English of the Canadian Charter, which is the law's own |
+| `reading.json` | Original texts by others, and texts retold or written for OuiLearn. The translations, notes, and questions are OuiLearn's, except the English of the Canadian Charter, which is the law's own |
 | `frequency.json` | The word list, adapted from Lexique and Wiktionary, with OuiLearn's corrections and additions |
 | `vocabulary_check.json` | Words chosen from `frequency.json` |
 | `forms.json`, `homophones.json` | Adapted from Lexique |

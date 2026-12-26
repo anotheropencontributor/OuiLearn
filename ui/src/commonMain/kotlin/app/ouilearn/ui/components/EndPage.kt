@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -41,7 +42,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -71,14 +71,18 @@ import app.ouilearn.data.Settings
 import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.asked_for_answer
 import app.ouilearn.ui.res.gender_add_to_fsrs
 import app.ouilearn.ui.res.gender_in_fsrs
 import app.ouilearn.ui.res.missed_one
 import app.ouilearn.ui.res.missed_put_right
 import app.ouilearn.ui.res.missed_several
+import app.ouilearn.ui.res.mistake_rule
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.next_for_you
+import app.ouilearn.ui.res.phrase_another_round
+import app.ouilearn.ui.res.phrase_practise_missed
 import app.ouilearn.ui.res.review_show_more
 import app.ouilearn.ui.res.round_score
 import app.ouilearn.ui.theme.ExampleStyle
@@ -129,10 +133,11 @@ private const val MOST_FOOT = 0.5f
 
 /** What an [EndPage] offers first: the page's one filled button. */
 @Composable
-fun EndButton(label: String, onClick: () -> Unit) {
-    Button(onClick = onClick, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff()) {
-        Text(label, textAlign = TextAlign.Center)
-    }
+fun EndButton(label: String, onClick: () -> Unit) = EndButton(onClick) { Text(label, textAlign = TextAlign.Center) }
+
+@Composable
+internal fun EndButton(onClick: () -> Unit, content: @Composable RowScope.() -> Unit) {
+    Button(onClick = onClick, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(), content = content)
 }
 
 /** The other ways on from an [EndPage], paler than its [EndButton] and side by side where they fit. */
@@ -144,6 +149,20 @@ fun EndLinks(vararg links: Pair<String, () -> Unit>) {
                 Text(label, textAlign = TextAlign.Center)
             }
         }
+    }
+}
+
+/** The ways on from a round: [onMissed], what the learner missed, comes first where there is something, and else [onAgain], another round. */
+@Composable
+fun EndChoices(onMissed: (() -> Unit)?, onAgain: () -> Unit, onDone: () -> Unit) {
+    val another = stringResource(Res.string.phrase_another_round)
+    val done = stringResource(Res.string.action_done) to onDone
+    if (onMissed == null) {
+        EndButton(another, onAgain)
+        EndLinks(done)
+    } else {
+        EndButton(stringResource(Res.string.phrase_practise_missed), onMissed)
+        EndLinks(another to onAgain, done)
     }
 }
 
@@ -208,6 +227,8 @@ class MissedSentence(
     val putRight: Boolean = false,
     /** The page the sentence is kept from in My notes; null where it can't be. */
     val page: NotePage? = null,
+    /** Opens the page that explains it; null on a round about that page alone. */
+    val onRule: (() -> Unit)? = null,
 )
 
 /** [sentences] on a yellow panel each, those put right after the others. */
@@ -227,6 +248,9 @@ fun MissedSentences(sentences: List<MissedSentence>, onListen: (String) -> Unit)
                     Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                     Text(stringResource(Res.string.missed_put_right), style = MaterialTheme.typography.bodySmall)
                 }
+            }
+            missed.onRule?.let { open ->
+                TextButton(onClick = open, contentPadding = PaddingValues(0.dp), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.mistake_rule)) }
             }
         }
     }
@@ -253,14 +277,18 @@ fun NextForYou(line: String, title: String, about: String?) {
 
 /**
  * One thing to look at again: the French, what it means or why it is right, and the way to its own
- * page if it has one. [end] is what else the row offers.
+ * page if it has one. [end] is what else the row offers, and [lookOut] a pitfall to know about.
  */
 class ReviewItem(
     val french: AnnotatedString,
     val detail: String?,
     val onOpen: (() -> Unit)? = null,
     val end: (@Composable RowScope.() -> Unit)? = null,
+    val lookOut: LookOut? = null,
 )
+
+/** What is often got wrong with a word: its [title], a [text] that says it all or null, and the [links] to its pages. */
+class LookOut(val title: String, val text: String?, val links: List<AppLink>, val onOpen: (AppLink) -> Unit)
 
 /** How many rows a [ReviewList] shows until asked for the rest, so the buttons under it stay in reach. */
 private const val REVIEW_SHOWN = 3
@@ -296,18 +324,16 @@ private fun ReviewRow(item: ReviewItem) {
     Row(
         Modifier
             .fillMaxWidth()
-            .then(if (open != null) Modifier.clickable(presses, ripple(), role = Role.Button, onClick = open) else Modifier)
+            .then(if (open != null) Modifier.clickable(presses, LocalIndication.current, role = Role.Button, onClick = open) else Modifier)
             .heightIn(min = 48.dp)
             .padding(horizontal = Spacing.l, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(item.french, style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current))
-            item.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        }
-        item.end?.let {
-            Spacer(Modifier.width(Spacing.s))
-            it()
+        EndOrUnder(end = { item.end?.let { Row(content = it) } }, modifier = Modifier.weight(1f), gap = Spacing.s) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(saidInFrench(item.french), style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current))
+                item.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
         }
         if (open != null) {
             Spacer(Modifier.width(Spacing.s))
@@ -335,6 +361,7 @@ fun WordBlock(vararg groups: Pair<String, List<ReviewItem>>) {
                 some.forEachIndexed { i, item ->
                     if (i > 0) HorizontalDivider(Modifier.padding(horizontal = Spacing.l))
                     WordRow(item)
+                    item.lookOut?.let { WordPitfall(it) }
                 }
                 if (some.size < items.size) {
                     TextButton(onClick = { all = true }, modifier = Modifier.padding(horizontal = Spacing.xs).heightIn(min = 48.dp)) {
@@ -349,7 +376,7 @@ fun WordBlock(vararg groups: Pair<String, List<ReviewItem>>) {
 @Composable
 private fun WordRow(item: ReviewItem) {
     val open = item.onOpen
-    val french = @Composable { Text(item.french, style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current)) }
+    val french = @Composable { Text(saidInFrench(item.french), style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current)) }
     val modifier = Modifier
         .fillMaxWidth()
         .then(if (open != null) Modifier.clickable(role = Role.Button, onClick = open) else Modifier)
@@ -364,6 +391,16 @@ private fun WordRow(item: ReviewItem) {
             meaning = { Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End) },
             modifier = modifier,
         )
+    }
+}
+
+/** Under the word it is about, and plain, since it is there to read and not to put right. */
+@Composable
+private fun WordPitfall(about: LookOut) {
+    Column(Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(about.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        about.text?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        LinkChips(about.links, about.onOpen)
     }
 }
 

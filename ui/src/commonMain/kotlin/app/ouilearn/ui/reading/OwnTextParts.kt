@@ -32,6 +32,7 @@ import app.ouilearn.ui.components.ShownError
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.own_error_end
 import app.ouilearn.ui.res.own_error_english
@@ -68,7 +69,7 @@ internal fun ownMeta(text: ReadingText, more: Boolean = false, english: Boolean 
 internal fun OwnTextHead(text: ReadingText, english: Boolean = false) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
-            fr(text.title),
+            saidInFrench(fr(text.title)),
             style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
             modifier = Modifier.semantics { heading() },
         )
@@ -82,9 +83,9 @@ internal fun LazyListScope.ownTextPreview(text: OwnText) {
     val reading = text.asReading("")
     item(key = "head") { SelectableText { OwnTextHead(reading, english = true) } }
     itemsIndexed(text.paragraphs, key = { i, _ -> i }) { _, paragraph ->
-        SelectableText {
+        SelectableText(copy = fr(paragraph.fr)) {
             Column(Modifier.padding(top = Spacing.xs), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(fr(paragraph.fr), style = readerStyle())
+                Text(saidInFrench(fr(paragraph.fr)), style = readerStyle())
                 paragraph.en?.let { Text(en(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         }

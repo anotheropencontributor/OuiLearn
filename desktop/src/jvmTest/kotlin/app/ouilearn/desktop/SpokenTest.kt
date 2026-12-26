@@ -21,6 +21,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -53,11 +56,16 @@ import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.withKeyDown
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Region
+import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.EndOrUnder
+import app.ouilearn.ui.components.LocalRegion
+import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.readAs
@@ -186,6 +194,29 @@ class SpokenTest {
         val row = onNodeWithText("Saying hello").fetchSemanticsNode()
         assertEquals(listOf("Saying hello", "8 expressions"), row.config[SemanticsProperties.Text].map { it.text })
         assertEquals(null, row.config.getOrNull(SemanticsProperties.ContentDescription))
+    }
+
+    /** In an English app a phone's screen reader speaks French only where the text says that it is. */
+    @Test
+    fun frenchIsMarkedForScreenReaders() = runComposeUiTest {
+        var region by mutableStateOf(Region.France)
+        setContent {
+            CompositionLocalProvider(LocalRegion provides region) {
+                Column {
+                    AnswerChoice("la maison", 0, answered = false, right = false, wrong = false) {}
+                    AnswerChoice("the house", 1, answered = false, right = false, wrong = false, french = false) {}
+                    MarkedText("Elle rentre à la maison.", words = null, style = TextStyle.Default, onWord = {})
+                }
+            }
+        }
+        fun language(text: String) = onNodeWithText(text).fetchSemanticsNode().config[SemanticsProperties.Text]
+            .firstNotNullOfOrNull { part -> part.spanStyles.firstNotNullOfOrNull { it.item.localeList } }?.first()?.toLanguageTag()
+        assertEquals("fr-FR", language("la maison"))
+        assertEquals("fr-FR", language("Elle rentre à la maison."))
+        assertEquals(null, language("the house"))
+        region = Region.Quebec
+        waitForIdle()
+        assertEquals("fr-CA", language("Elle rentre à la maison."))
     }
 
     @Test

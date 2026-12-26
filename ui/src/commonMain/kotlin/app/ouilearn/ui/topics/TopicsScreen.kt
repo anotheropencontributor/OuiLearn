@@ -69,6 +69,7 @@ import app.ouilearn.ui.components.TileGrid
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.frenchUi
@@ -212,7 +213,7 @@ private fun TopicRow(topic: Topic, count: TopicCount?, bars: Boolean, inFocus: B
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.medium)
             .then(if (open) Modifier.background(colors.secondaryContainer) else Modifier)
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(role = Role.Button, onClick = pressInList(open, onClick))
             .semantics { if (open) selected = true }
             .padding(horizontal = PLACE_INSET, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
@@ -241,7 +242,7 @@ internal val TopicCount.progress: Float?
 @Composable
 private fun startedShort(count: TopicCount): String =
     if (count.started == 0) pluralStringResource(Res.plurals.topics_word_count, count.total, grouped(count.total))
-    else stringResource(Res.string.topics_started_of, grouped(count.started), grouped(count.total))
+    else pluralStringResource(Res.plurals.topics_started_of, count.started, grouped(count.started), grouped(count.total))
 
 @Composable
 internal fun startedInWords(count: TopicCount): String =

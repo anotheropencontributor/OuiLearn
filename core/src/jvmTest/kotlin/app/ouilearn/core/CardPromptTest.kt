@@ -54,7 +54,7 @@ class CardPromptTest {
     @Test
     fun bracketsWithoutTheWordStay() {
         assertEquals(listOf("dollar (in Québec, the Canadian dollar)"), asked("dollar", "nom"))
-        assertEquals(listOf("to undermine, to wear down", "to mine (to lay mines in)"), asked("miner", "verbe"))
+        assertEquals(listOf("to wedge, to steady", "to stall (an engine)"), asked("caler", "verbe"))
         assertEquals(listOf("to injure, to wound", "to hurt (someone's feelings)"), asked("blesser", "verbe"))
     }
 

@@ -11,6 +11,8 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -28,6 +30,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.ui.platform.AppServices
+import app.ouilearn.ui.theme.LocalCardFont
 
 /** What opens the words of a page's French. [tools] is null until the first sentence that can be tapped calls [need]. */
 @Stable
@@ -53,12 +56,12 @@ private class PageWordsViewModel(private val services: AppServices) : ViewModel(
 
 /** Lets the words of every [FrenchText] in [content] be tapped, and shows the sheet that opens. */
 @Composable
-fun TapWords(onOpenEntry: (String) -> Unit, onMakeOwn: (String) -> Unit, content: @Composable () -> Unit) {
+fun TapWords(onOpenEntry: (String) -> Unit, onMakeOwn: (String) -> Unit, onOpenGrammar: (String) -> Unit, content: @Composable () -> Unit) {
     val words = appViewModel(key = "page-words") { PageWordsViewModel(it) }
     CompositionLocalProvider(LocalPageWords provides words, content = content)
     val tools = words.tools ?: return
     val sheet by tools.sheet.collectAsStateWithLifecycle()
-    WordSheetHost(tools, sheet, onOpenEntry, onMakeOwn)
+    WordSheetHost(tools, sheet, onOpenEntry, onMakeOwn, onOpenGrammar)
 }
 
 /** The same with [tools] that the page has already, and whose sheet it shows itself. */
@@ -90,3 +93,10 @@ fun FrenchText(text: AnnotatedString, style: TextStyle, answered: Boolean, modif
 @Composable
 fun FrenchText(text: String, style: TextStyle, answered: Boolean, modifier: Modifier = Modifier, color: Color = Color.Unspecified) =
     FrenchText(remember(text) { AnnotatedString(text) }, style, answered, modifier, color)
+
+/** The word or phrase a panel is about, a little smaller where its longest word would break at a large text size. */
+@Composable
+fun FrenchHeading(text: String) = BoxWithConstraints {
+    val style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current)
+    FrenchText(text, style.keepingWhole(longestWord(listOf(text), style), maxWidth), answered = true)
+}

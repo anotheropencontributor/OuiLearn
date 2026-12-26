@@ -17,18 +17,22 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.reading.KnownWords
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.ActivityTotals
 import app.ouilearn.data.CardPace
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.FewerNew
+import app.ouilearn.data.FirstWeeksOffer
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Offer
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyDay
 import app.ouilearn.data.TodayProgress
+import app.ouilearn.data.offersFirstWeeks
 import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.browse.slippingWords
 import app.ouilearn.ui.components.Offers
@@ -37,6 +41,7 @@ import app.ouilearn.ui.lessons.LessonsUi
 import app.ouilearn.ui.notes.NoteLine
 import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.platform.nowMillis
+import app.ouilearn.ui.reading.countKnownInTexts
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -86,6 +91,8 @@ data class StepsUi(
     val chosen: LastActivity?,
     val offer: Offer?,
     val day: Long,
+    /** How many words of each text at a beginner's level they know, by its ID. */
+    val known: Map<String, KnownWords> = emptyMap(),
 )
 
 /** What the tiles say under their names. */
@@ -117,12 +124,25 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     private val settings = data.settings.settings
     private val lessons = LessonLibrary(data.content, data.deck, data.deckReady, data.lessonProgress, data.settings, viewModelScope)
 
-    val offers = Offers(data.deckReady, data.settings, data.study, viewModelScope)
+    val offers = Offers(data.deckReady, data.settings, data.study, viewModelScope, data.deck.paused)
+
+    /** Whether to ask now about a plan for the first weeks. */
+    val offersPlan: StateFlow<Boolean> = data.offersFirstWeeks().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun answerPlan() {
+        data.scope.launch { data.settings.update(FirstWeeksOffer::answered) }
+    }
+
+    /** Whether to change to [perDay] new cards a day, or keep the number for null ([FewerNew]). */
+    fun answerFewerNew(perDay: Int?) {
+        data.scope.launch { data.settings.update { FewerNew.choose(it, perDay) } }
+    }
 
     /** Words studied since the last visit change which lesson fits best, and what the app has to offer. */
     fun refresh() {
         lessons.refresh()
         offers.refresh()
+        viewModelScope.launch { data.countKnownInTexts() }
     }
 
     /** The study day's number, and the next one's as soon as it starts. */
@@ -158,6 +178,12 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         StudyUi(settings, today, pace, tomorrow, first, loading = !ready && settings.deckVersions.isEmpty())
     }.shared()
 
+    /** The lower number of new cards a day to offer now, or null. What Today asks under Next for you comes first. */
+    val fewerNew: StateFlow<Int?> = study.map { it?.today?.fewerNew }.distinctUntilChanged().flatMapLatest { fewer ->
+        if (fewer == null) flowOf(null)
+        else settings.map { s -> fewer.takeIf { data.deck.paused.offer() == null && data.study.offer(s) == null } }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
     val steps: StateFlow<StepsUi?> = combine(
         combine(lessons.state, data.lessonProgress.finishedFlow(), ::Pair),
         combine(
@@ -169,9 +195,9 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             ::Pair,
         ),
         combine(data.activityProgress.totals, data.readingPositions.current, ::Pair),
-        combine(data.lastActivity.lesson, data.lastActivity.chosen, ::Pair),
+        combine(data.lastActivity.lesson, data.lastActivity.chosen, data.lastActivity.knownInTexts, ::Triple),
         combine(day, offers.current, ::Pair),
-    ) { (lessons, finished), (texts, own), (totals, positions), (_, chosen), (day, offer) ->
+    ) { (lessons, finished), (texts, own), (totals, positions), (_, chosen, known), (day, offer) ->
         lessons?.let {
             val unfinished = data.readingPositions.unfinished(totals.readingsDone)
             val left = data.lastActivity.leftLesson()
@@ -179,7 +205,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             StepsUi(
                 it, finished, texts, own, totals, positions, unfinished,
                 left?.id, textIsLater = left != null && textDay != null && textDay > left.day,
-                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day,
+                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known,
             )
         }
     }.shared()
@@ -200,7 +226,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             untriaged = untriaged,
             topics = topics.filter { it.id in settings.topics },
             phraseLevels = PhraseKind.entries.associateWith { phrases.getValue(it).levelsFor(settings.startLevel, available.getValue(it)) },
-            tenses = TileTenses.of(settings.startLevel, conjugation, data.content.lessons().lessons, finished),
+            tenses = TileTenses.of(settings.startLevel, conjugation, data.content.lessons().lessons, finished, data.activityProgress.totals.value.conjugationRight),
             note = notes.firstOrNull(),
         )
     }.shared()

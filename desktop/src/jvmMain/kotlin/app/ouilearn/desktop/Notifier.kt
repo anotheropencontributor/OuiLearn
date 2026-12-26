@@ -14,6 +14,7 @@ package app.ouilearn.desktop
 import java.awt.SystemTray
 import java.awt.TrayIcon
 import java.awt.image.BufferedImage
+import java.io.File
 import javax.imageio.ImageIO
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -52,17 +53,23 @@ class Notifier(private val os: String = System.getProperty("os.name").orEmpty())
     }
     private val bus by connection
 
-    fun show(title: String, text: String) {
+    /** Shows [text] under [title]. A [reminder] takes the place of the one before it. */
+    fun show(title: String, text: String, reminder: Boolean = false) {
         if (windows) {
             viaTray?.let { return it(title, text) }
             if (SystemTray.isSupported()) balloon(title, text)
             return
         }
         scope.launch {
-            if (bus?.show(title, text, getString(Res.string.desktop_open)) == true) return@launch
+            if (bus?.show(title, text, getString(Res.string.desktop_open), reminder) == true) return@launch
             val command = command(os, title, text) ?: return@launch
             val _ = runCatching { ProcessBuilder(command).redirectErrorStream(true).start().waitFor() }
         }
+    }
+
+    /** Takes a Linux desktop's last reminder away, once the learner has come to the app. */
+    fun clearReminder() {
+        if (connection.isInitialized()) scope.launch { bus?.clearReminder() }
     }
 
     private fun balloon(title: String, text: String) {
@@ -90,8 +97,18 @@ class Notifier(private val os: String = System.getProperty("os.name").orEmpty())
     }
 
     companion object {
-        /** The app's ID, the same as on Android; the Linux packages name its icon after it. */
+        /** The app's ID, the same as on Android; the Flatpak names its icon and its menu entry after it. */
         const val APP_ID = "io.github.anotheropencontributor.ouilearn"
+
+        /**
+         * The icon and the menu entry a Linux desktop knows the app by. The .deb and the .rpm keep theirs in the
+         * folder they install, under the names jpackage gives them; [launcher] is where they started the app from.
+         */
+        fun linuxNames(launcher: String? = System.getProperty("jpackage.app-path")): Pair<String, String> {
+            val icon = launcher?.let { File(it).parentFile?.resolveSibling("lib/OuiLearn.png") }
+            val entry = icon?.resolveSibling("ouilearn-OuiLearn.desktop")
+            return if (icon != null && entry != null && icon.isFile && entry.isFile) icon.path to entry.nameWithoutExtension else APP_ID to APP_ID
+        }
 
         /** The command that shows the notification on [os], or null where a tray balloon does it. */
         fun command(os: String, title: String, text: String): List<String>? = when {
@@ -109,7 +126,7 @@ class Notifier(private val os: String = System.getProperty("os.name").orEmpty())
                 "--dest", "org.freedesktop.Notifications",
                 "--object-path", "/org/freedesktop/Notifications",
                 "--method", "org.freedesktop.Notifications.Notify",
-                variant("OuiLearn"), "0", variant(APP_ID), variant(title), variant(text), "[]", "{}", "-1",
+                variant("OuiLearn"), "0", variant(linuxNames().first), variant(title), variant(text), "[]", "{}", "-1",
             )
         }
 

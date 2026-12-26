@@ -22,14 +22,17 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.data.Settings
 import app.ouilearn.data.VoiceAccent
 import app.ouilearn.ui.platform.SpeechEnd
+import java.time.Duration
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -203,6 +206,42 @@ class AndroidSpeakerTest {
         val again = reading("Un.")
         settle()
         assertEquals(SpeechEnd.Finished, again.getCompleted())
+    }
+
+    /** An English voice would read « pain » as the English word. */
+    @Test
+    fun aWordStaysUnreadWithoutAFrenchVoiceAndThePageHearsOfIt() {
+        var unread = 0
+        val listening = CoroutineScope(Dispatchers.Unconfined).launch { speaker.unread.collect { unread++ } }
+        ShadowTextToSpeech.reset()
+        ShadowTextToSpeech.addLanguageAvailability(Locale.US)
+        speaker.speak("pain", Settings())
+        settle()
+        assertEquals(emptyList<String>(), said)
+        assertNull(speaker.speaking.value)
+        assertEquals(1, unread)
+        // It has been installed since.
+        ShadowTextToSpeech.addLanguageAvailability(Locale.FRANCE)
+        speaker.speak("pain", Settings())
+        settle()
+        assertEquals(listOf("pain") to 1, said to unread)
+        listening.cancel()
+    }
+
+    @Test
+    fun musicIsLoweredForAWordAndUntilTheLastOfSeveral() {
+        reading = true
+        speaker.speak("bonjour", Settings())
+        settle()
+        assertEquals(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK, audio.lastAudioFocusRequest.durationHint)
+        tells { onDone(it) }
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
+        speaker.speak("demain", Settings())
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(3))
+        assertNull("still low while the second is read", audio.lastAbandonedAudioFocusRequest)
+        tells { onDone(it) }
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+        assertNotNull(audio.lastAbandonedAudioFocusRequest)
     }
 
     @Test

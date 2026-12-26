@@ -24,4 +24,21 @@ interface DocumentFiles<F> {
 
     /** Replaces what [file] holds with [bytes]. Throws if it can't be written. */
     fun write(file: F, bytes: ByteArray)
+
+    /**
+     * What a file just written still needs before it is where the learner wants it. Nothing where the
+     * place is picked before the file is written, as on Android and a computer. iOS asks for it now,
+     * and answers once its sheet closes.
+     */
+    suspend fun handOver(file: F): HandedOver = HandedOver.Saved
+}
+
+enum class HandedOver {
+    Saved,
+
+    /** The learner closed the sheet without picking a place, so nothing was kept. */
+    Cancelled,
+
+    /** The sheet couldn't be shown. */
+    Failed,
 }

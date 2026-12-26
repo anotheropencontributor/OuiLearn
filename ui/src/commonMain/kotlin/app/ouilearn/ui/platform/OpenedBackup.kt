@@ -18,7 +18,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 
 /**
  * A backup file the system handed the app to open, as iOS does for a `.ouilearn` file tapped in
- * Files or Mail. Settings takes it from here and asks before restoring it, as for a file picked
+ * Files or Mail, or one the learner chose to go on with after the database was damaged. Settings takes it from here and asks before restoring it, as for a file picked
  * there, and setup starts from it.
  */
 class OpenedBackup {

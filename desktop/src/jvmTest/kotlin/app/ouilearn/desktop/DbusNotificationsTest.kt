@@ -37,6 +37,10 @@ class DbusNotificationsTest {
         var actions: List<String> = emptyList()
         var hints: Map<String, Variant<*>> = emptyMap()
         var summary = ""
+        var body = ""
+        var replaced = -1L
+        val closed = mutableListOf<Long>()
+        var capabilities = listOf("actions", "body")
 
         override fun Notify(
             appName: String,
@@ -49,10 +53,18 @@ class DbusNotificationsTest {
             expireTimeout: Int,
         ): UInt32 {
             this.summary = summary
+            this.body = body
+            replaced = replacesId.toLong()
             this.actions = actions
             this.hints = hints
             return UInt32(++nextId)
         }
+
+        override fun CloseNotification(id: UInt32) {
+            closed += id.toLong()
+        }
+
+        override fun GetCapabilities(): List<String> = capabilities
 
         override fun getObjectPath(): String = DbusNotifications.OBJECT_PATH
     }
@@ -104,6 +116,40 @@ class DbusNotificationsTest {
             click(fake.nextId + 100)
             click(fake.nextId, action = "other")
             assertFalse(opened.await(1, TimeUnit.SECONDS))
+        }
+    }
+
+    @Test
+    fun aReminderTakesThePlaceOfTheLastOneAndGoesWithIt() {
+        DbusNotifications.connect({}, address)!!.use {
+            it.clearReminder()
+            it.show("Time for French", "", "Open OuiLearn", reminder = true)
+            assertEquals(0L, fake.replaced)
+            val first = fake.nextId
+            it.show("OuiLearn", "Backup saved", "Open OuiLearn")
+            assertEquals(0L, fake.replaced)
+            assertEquals(emptyList(), fake.closed)
+            it.show("Time for French", "", "Open OuiLearn", reminder = true)
+            // Plasma shows a replacement only in the list of past ones, so it is a new one.
+            assertEquals(0L, fake.replaced)
+            assertEquals(listOf(first), fake.closed)
+            it.clearReminder()
+            it.clearReminder()
+            assertEquals(listOf(first, fake.nextId), fake.closed)
+        }
+    }
+
+    @Test
+    fun aServiceThatReadsMarkupGetsItsSignsWritten() {
+        val text = "Mum & me <3"
+        DbusNotifications.connect({}, address)!!.use {
+            it.show("OuiLearn", text, "Open OuiLearn")
+            assertEquals(text, fake.body)
+        }
+        fake.capabilities = listOf("body", "body-markup")
+        DbusNotifications.connect({}, address)!!.use {
+            it.show("OuiLearn", text, "Open OuiLearn")
+            assertEquals("Mum &amp; me &lt;3", fake.body)
         }
     }
 

@@ -29,11 +29,7 @@ internal actual fun firstDayOfWeek(): DayOfWeek = DayOfWeek(WeekFields.of(Locale
 
 internal actual fun <T> runBlockingIo(block: suspend CoroutineScope.() -> T): T = runBlocking(Dispatchers.IO, block)
 
-internal actual fun readTextFile(path: String): String? = try {
-    File(path).takeIf { it.isFile }?.readText()
-} catch (_: IOException) {
-    null
-}
+internal actual fun readTextFile(path: String): String? = File(path).takeIf { it.isFile }?.readText()
 
 internal actual fun writeTextFile(path: String, text: String) {
     val file = File(path)
@@ -46,3 +42,18 @@ internal actual fun writeTextFile(path: String, text: String) {
         Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
     }
 }
+
+internal actual fun fileSize(path: String): Long? = File(path).takeIf { it.isFile }?.length()
+
+internal actual fun moveFile(from: String, to: String): Boolean = try {
+    Files.move(File(from).toPath(), File(to).toPath())
+    true
+} catch (_: IOException) {
+    false
+}
+
+internal actual fun deleteFile(path: String) {
+    File(path).delete()
+}
+
+internal actual fun filesIn(folder: String): List<String> = File(folder).list().orEmpty().toList()

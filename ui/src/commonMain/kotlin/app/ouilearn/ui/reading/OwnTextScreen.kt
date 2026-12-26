@@ -12,13 +12,14 @@
 package app.ouilearn.ui.reading
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -32,6 +33,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -53,13 +55,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -100,12 +108,16 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.errorsAsText
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_discard
@@ -144,6 +156,7 @@ import app.ouilearn.ui.routine.PaleButton
 import app.ouilearn.ui.routine.Quiet
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
+import kotlin.math.roundToInt
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -327,7 +340,7 @@ fun OwnTextScreen(id: String?, received: Boolean, onClose: () -> Unit, onDone: (
         }
     }
     BackHandler(enabled = resumed && (asks || (result && !received)), onBack = close)
-    AskBeforeLeaving(enabled = asks && resumed) { discard = true }
+    AskBeforeLeaving(asks, inFront = resumed) { discard = true }
     if (result) PageColumn(ReadableWidth) { ReceivedPage(vm, close, onDone) } else FormPage(vm, id, close, onDone, onRoutine)
     if (discard) {
         ConfirmDialog(
@@ -345,17 +358,17 @@ fun OwnTextScreen(id: String?, received: Boolean, onClose: () -> Unit, onDone: (
     }
 }
 
-/** The bar of a page that is closed rather than left. */
+/** The bar of a page that is closed rather than left. On its second step, [back] goes to the first. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun CloseBar(title: String, onClose: () -> Unit) {
+internal fun CloseBar(title: String, onClose: () -> Unit, back: Boolean = false) {
     ScreenBar(title, {}, onClose) { actions ->
         TopAppBar(
             title = { BarTitle(title) },
             actions = actions,
             navigationIcon = {
-                val close = stringResource(Res.string.action_close)
-                Tip(close) { IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, contentDescription = close) } }
+                val close = stringResource(if (back) Res.string.action_back else Res.string.action_close)
+                Tip(close) { IconButton(onClick = onClose) { Icon(if (back) Icons.AutoMirrored.Outlined.ArrowBack else Icons.Outlined.Close, contentDescription = close) } }
             },
         )
     }
@@ -369,41 +382,96 @@ private fun FormPage(vm: OwnTextViewModel, id: String?, onClose: () -> Unit, onD
             PageScaffold(topBar = { CloseBar(stringResource(if (id == null) Res.string.own_add else Res.string.own_change), onClose) }) { padding ->
                 if (!vm.ready) return@PageScaffold
                 val modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()
-                if (columns) {
-                    Row(modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-                        // A screen reader reads one column to its end before the other.
-                        val scroll = rememberScrollState()
-                        ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true }) {
-                            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(top = Spacing.s, bottom = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-                                Fields(vm, lines = WIDE_LINES)
-                            }
-                        }
-                        Beside(vm, id, onDone, onRoutine, Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true })
-                    }
-                } else {
-                    val scroll = rememberScrollState()
-                    Column(modifier) {
-                        ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
+                FormPageLayout(
+                    modifier,
+                    columns,
+                    foot = {
+                        FormButton(vm, id, Modifier.fillMaxWidth(), onDone, onRoutine)
+                        if (id == null) Quiet(stringResource(Res.string.own_stays), align = TextAlign.Center)
+                    },
+                    beside = { Beside(vm, id, onDone, onRoutine, Modifier.padding(bottom = Spacing.l).fillMaxSize()) },
+                ) { Fields(vm, lines = if (columns) WIDE_LINES else NARROW_LINES) }
+            }
+        }
+    }
+}
+
+/**
+ * The [fields] of a form. In two [columns] they scroll [beside] the other one, and have [share] of its
+ * width. A narrow page has a [foot] under them, which comes after them in what scrolls where it would
+ * leave them no room. The fields keep their place in the composition through all of it: a device turned
+ * or folded, or a keyboard that makes the page low, takes neither the cursor nor the keyboard away.
+ */
+@Composable
+internal fun FormPageLayout(
+    modifier: Modifier,
+    columns: Boolean,
+    foot: @Composable ColumnScope.() -> Unit,
+    beside: @Composable () -> Unit,
+    share: Float = 1f,
+    fields: @Composable ColumnScope.() -> Unit,
+) {
+    val scroll = rememberScrollState()
+    BoxWithConstraints(modifier) {
+        val stays = !columns && footStays()
+        Layout(
+            content = {
+                // A screen reader reads one column to its end before the other.
+                Box(Modifier.semantics { isTraversalGroup = columns }) {
+                    ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize()) {
+                        Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
                             Column(
-                                Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
+                                // Beside the other column the scrollbar stands in the room between the two.
+                                Modifier.fillMaxWidth().padding(
+                                    start = Spacing.l,
+                                    end = if (columns) Spacing.xl - Spacing.s else Spacing.l,
+                                    top = Spacing.s,
+                                    bottom = if (columns) Spacing.l else if (stays) Spacing.xl else Spacing.s,
+                                ),
                                 verticalArrangement = Arrangement.spacedBy(Spacing.l),
-                            ) { Fields(vm, lines = NARROW_LINES) }
-                        }
-                        Foot {
-                            FormButton(vm, id, Modifier.fillMaxWidth(), onDone, onRoutine)
-                            if (id == null) Quiet(stringResource(Res.string.own_stays), align = TextAlign.Center)
+                                content = fields,
+                            )
+                            if (!columns && !stays) Foot(stays = false, content = foot)
                         }
                     }
+                }
+                Box(Modifier.semantics { isTraversalGroup = columns }) {
+                    if (columns) Box(Modifier.padding(end = Spacing.l)) { beside() } else if (stays) Foot(content = foot)
+                }
+            },
+        ) { (form, other), constraints ->
+            val width = constraints.maxWidth
+            val height = constraints.maxHeight
+            if (columns) {
+                val edge = Spacing.l.roundToPx()
+                val between = Spacing.xl.roundToPx()
+                val left = edge + between + ((width - edge * 2 - between) * share / (share + 1)).roundToInt()
+                val first = form.measure(Constraints.fixed(left - Spacing.s.roundToPx(), height))
+                val second = other.measure(Constraints.fixed(width - left, height))
+                layout(width, height) {
+                    first.placeRelative(0, 0)
+                    second.placeRelative(left, 0)
+                }
+            } else {
+                val under = other.measure(Constraints(minWidth = width, maxWidth = width, maxHeight = height))
+                val first = form.measure(Constraints.fixed(width, height - under.height))
+                layout(width, height) {
+                    first.placeRelative(0, 0)
+                    under.placeRelative(0, first.height)
                 }
             }
         }
     }
 }
 
-/** What stands at the foot of the page, under what scrolls. */
+/** Whether the page is tall enough for its foot to stay in view, which it isn't with the keyboard up at a large text size. */
 @Composable
-internal fun Foot(side: Dp = Spacing.l, content: @Composable ColumnScope.() -> Unit) = Column(
-    Modifier.fillMaxWidth().padding(horizontal = side, vertical = Spacing.m),
+internal fun BoxWithConstraintsScope.footStays(): Boolean = maxHeight / LocalDensity.current.fontScale >= LOW_PAGE
+
+/** What stands at the foot of the page, under what scrolls, or as the end of that where it doesn't [stay][stays]. */
+@Composable
+internal fun Foot(side: Dp = Spacing.l, stays: Boolean = true, content: @Composable ColumnScope.() -> Unit) = Column(
+    (if (stays) Modifier.pageFoot() else Modifier).fillMaxWidth().padding(horizontal = side, vertical = Spacing.m),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(Spacing.s),
     content = content,
@@ -443,8 +511,16 @@ private fun FormButton(vm: OwnTextViewModel, id: String?, modifier: Modifier, on
 
 @Composable
 private fun Fields(vm: OwnTextViewModel, lines: Int) {
-    val french = KeyboardOptions(hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"))
+    val french = KeyboardOptions(autoCorrectEnabled = false, hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"))
     val long = vm.tooLong
+    // With a keyboard, an empty field is there to be written or pasted into straight away.
+    val field = remember { FocusRequester() }
+    val keyboard = hasHardwareKeyboard()
+    LaunchedEffect(Unit) {
+        if (!keyboard || vm.field.isNotEmpty()) return@LaunchedEffect
+        withFrameNanos {}
+        val _ = runCatching { field.requestFocus() }
+    }
     OutlinedTextField(
         value = vm.field,
         onValueChange = vm::write,
@@ -463,7 +539,7 @@ private fun Fields(vm: OwnTextViewModel, lines: Int) {
         keyboardOptions = french,
         minLines = lines,
         maxLines = lines + 2,
-        modifier = Modifier.fillMaxWidth().tabLeavesField(),
+        modifier = Modifier.focusRequester(field).fillMaxWidth().tabLeavesField(),
     )
     val found = vm.titleFound
     OutlinedTextField(
@@ -563,7 +639,7 @@ private fun ColumnScope.Result(
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                     if (text != null && !panel) {
                         Column {
-                            Text(fr(text.title), style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current), modifier = Modifier.semantics { heading() })
+                            Text(saidInFrench(fr(text.title)), style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current), modifier = Modifier.semantics { heading() })
                             Quiet(pluralStringResource(Res.plurals.own_paragraphs, text.paragraphs.size, text.paragraphs.size))
                         }
                     }
@@ -650,4 +726,7 @@ private fun AddButtons(vm: OwnTextViewModel, text: OwnText, panel: Boolean, onDo
 
 private val WIDEST = 1_200.dp
 private const val NARROW_LINES = 10
+
+/** A page lower than this, at the usual text size, keeps nothing at its foot: the keyboard leaves about 300 dp of a phone. */
+private val LOW_PAGE = 260.dp
 private const val WIDE_LINES = 16

@@ -29,8 +29,8 @@ OuiLearn is a free app for English speakers learning French, from beginner to ad
 | Page | What is there |
 | --- | --- |
 | Today | The cards to review, the student's routine, and practice |
-| Learn | 100+ short lessons, 130+ texts to read, and practice for verbs, genders, listening, and expressions |
-| Browse | The dictionary, 25 topics, and more than 60 points of grammar |
+| Learn | 140+ short lessons, 150+ texts to read, and practice for verbs, genders, listening, and expressions |
+| Browse | The dictionary, 25 topics, and more than 70 points of grammar |
 | Progress | Words known, days studied, and finished lessons and texts |
 | Settings | The language of the app, the French to learn, reminders, and accessibility |
 
@@ -187,7 +187,7 @@ le guichet = ticket office
 rater le train = to miss the train
 ```
 
-A column of French and one of English copied from a spreadsheet work too, and so does a CSV file. A list can have up to 500 words.
+Two columns copied from a spreadsheet, French and then English, work too, and so does a CSV file. A list can have up to 500 words.
 
 In Browse, students choose **Add a card**, then **Make cards from a list**, and paste the message. Most words have a card in OuiLearn already, with a gender and examples, and the student gets that one. The others become cards of their own, with your English. The words come before other new words, at the number of new cards a day each student has set.
 
@@ -201,7 +201,7 @@ Nothing does. OuiLearn has no server, so you can't see who used a routine or whe
 
 **Share my progress**, at the top of Progress, makes a picture of words learned and finished lessons and texts. It has no level, score, or streak, and the student chooses what is on it. Don't ask for it as proof of homework. A lesson can be marked as done and a text as read without studying either.
 
-Students can write notes beside a lesson, a text, or a word, and find them all in **My notes**. A word that isn't in the app can become a card of their own. There is no way to send a set of cards to a whole class. A backup can't do it, because restoring one replaces the student's progress.
+Students can write notes beside a lesson, a text, or a word, and find them all in **My notes**. A word that isn't in the app can become a card of their own. To give the whole class the same cards, send [a list of words](#sending-a-list-of-words). Don't send your own backup, since restoring one replaces the student's progress.
 
 ## Accessibility
 
@@ -209,11 +209,11 @@ Students can write notes beside a lesson, a text, or a word, and find them all i
 - **Higher contrast** and a dark theme are in Settings, and animations can be turned off.
 - No exercise has a time limit.
 - With a keyboard, every answer to choose from has its own key, and Tab reaches every button and link on a page.
-- The app works with TalkBack on Android. VoiceOver on a Mac reads the pages, and so do screen readers on Windows once the Java Access Bridge is turned on. On a computer they don't say by themselves whether an answer was right, but the answer is there to read.
+- The app works with TalkBack on Android. VoiceOver on a Mac reads the pages, and so do NVDA and JAWS on Windows ([how to set them up](../ACCESSIBILITY.md#known-limitations)). On a computer they don't say by themselves whether an answer was right, but the answer is there to read.
 
 ![One lesson on a phone, four times: as it comes, with the largest text, with higher contrast, and in the dark theme](images/guides/lesson-four-ways.png)
 
-Screen readers on Linux, such as Orca, don't see the app at all. [ACCESSIBILITY.md](../ACCESSIBILITY.md) has the full list of what works and what doesn't yet.
+Screen readers on Linux, such as Orca, don't see the app at all. [ACCESSIBILITY.md](../ACCESSIBILITY.md) has the full list of what works and what doesn't.
 
 ## Using the content in class
 

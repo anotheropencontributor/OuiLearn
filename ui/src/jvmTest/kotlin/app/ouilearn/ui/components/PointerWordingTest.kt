@@ -41,8 +41,8 @@ class PointerWordingTest {
         val describes = setOf("about_content_body")
         // The tour's last page tells phone users to swipe between tabs.
         val swiping = setOf("tour_settings_body")
-        // Where to add a voice differs between a computer and a phone.
-        val devices = setOf("listen_no_voice_help")
+        // Where to add a voice, the silent mode, and swiping differ between a computer and a phone.
+        val devices = setOf("listen_no_voice_help", "settings_sounds_help", "settings_folder_general")
         val tap = Regex("""(?:\b|(?<=\\n))[Tt]ap\b""")
         val tapping = strings("values").filter { (name, text) ->
             name !in describes && !name.endsWith("_click") && tap.containsMatchIn(text)

@@ -68,6 +68,51 @@ class InflectionsTest {
         assertNull(of("ami", "nom"))
         assertNull(of("prince", "nom"))
         assertNull(of("chien", "nom"))
+        // Nor when the feminine isn't a simple -e: « consœurs » are no « confrères ».
+        assertNull(of("confrère", "nom"))
+        assertNull(of("torero", "nom"))
+    }
+
+    @Test
+    fun aPluralThatTheEndingHidesIsShown() {
+        for ((term, plural) in listOf(
+            "banal" to "banals", "fatal" to "fatals", "natal" to "natals", "naval" to "navals", "régional" to "régionaux",
+            "festival" to "festivals", "carnaval" to "carnavals", "pneu" to "pneus", "bleu" to "bleus", "landau" to "landaus",
+        )) {
+            val pos = if (term to "adjectif" in entries) "adjectif" else "nom"
+            assertEquals(listOf(plural), of(term, pos)?.plural, term)
+        }
+        assertEquals(listOf("finals", "finaux"), of("final", "adjectif")?.plural)
+        // The regular -x is shown too.
+        assertEquals(listOf("jeux"), of("jeu", "nom")?.plural)
+        for ((term, plural) in listOf("arc-en-ciel" to "arcs-en-ciel", "chauve-souris" to "chauves-souris", "couvre-feu" to "couvre-feux")) {
+            assertEquals(listOf(plural), of(term, "nom")?.plural, term)
+        }
+    }
+
+    @Test
+    fun aCompoundWithTwoPluralsShowsBoth() {
+        for ((term, plurals) in listOf(
+            "nouveau-né" to listOf("nouveau-nés", "nouveaux-nés"), "grand-mère" to listOf("grand-mères", "grands-mères"),
+            // Unchanged, or with the x of the 1990 spelling.
+            "chauffe-eau" to listOf("chauffe-eau", "chauffe-eaux"), "pare-feu" to listOf("pare-feu", "pare-feux"),
+        )) assertEquals(plurals, of(term, "nom")?.plural, term)
+        assertEquals(listOf("yeux"), of("œil", "nom")?.plural)
+    }
+
+    @Test
+    fun aCompoundThatNeverChangesSaysSo() {
+        for (term in listOf("pot-au-feu", "tête-à-tête", "hors-d'œuvre", "rez-de-chaussée")) {
+            assertEquals(Inflection(invariable = true), of(term, "nom"), term)
+        }
+    }
+
+    @Test
+    fun anAdjectiveThatNeverChangesSaysSo() {
+        for (term in listOf("marron", "orange", "super", "arrière", "nature")) assertEquals(Inflection(invariable = true), of(term, "adjectif"), term)
+        assertNull(of("rose", "adjectif"))
+        // « une montre suisse »; « une Suissesse » is a woman.
+        assertNull(of("suisse", "adjectif"))
     }
 
     @Test
@@ -85,7 +130,8 @@ class InflectionsTest {
     fun everyShownFormIsAFormOfTheWord() {
         entries.values.forEach { entry ->
             val inflection = Inflections.of(entry, forms.of(entry.id)) ?: return@forEach
-            val listed = forms.of(entry.id).toSet()
+            // A plural can also be the word unchanged: « des chauffe-eau ».
+            val listed = forms.of(entry.id).toSet() + entry.term
             (inflection.feminine + inflection.plural).forEach {
                 assertTrue(it in listed, "${entry.term}: $it")
             }

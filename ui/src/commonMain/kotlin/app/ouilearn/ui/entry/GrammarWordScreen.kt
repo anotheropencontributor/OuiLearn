@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -24,7 +23,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -42,8 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -54,12 +51,14 @@ import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.LeaveLinksButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
@@ -80,17 +79,14 @@ import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
-import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.grammar_word_open_card
 import app.ouilearn.ui.res.grammar_word_tag
 import app.ouilearn.ui.res.links_taught_in
-import app.ouilearn.ui.res.links_where_used
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.report_title_word
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.res.word_grammar
-import app.ouilearn.ui.theme.LocalCardFont
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -106,8 +102,9 @@ data class GrammarWordUi(
     /** The points of grammar those lessons teach. */
     val points: List<GrammarPoint> = emptyList(),
     val mistakes: List<Mistake> = emptyList(),
-    /** Other lessons, and texts, that use it. */
-    val links: List<EntryLink> = emptyList(),
+    /** Where it is met, null until that is known. */
+    val places: EntryPlaces? = null,
+    val settings: Settings = Settings(),
     /** The learner's own card for this word, once they added one. */
     val ownCardId: String? = null,
 )
@@ -141,19 +138,14 @@ class GrammarWordViewModel(
             val word = marker.allGrammarWords().firstOrNull { it.term == term } ?: return@launch
             _state.value = GrammarWordUi(word, ownCardId = deck.own.idForTerm(term))
             val lessons = content.lessons().lessons
-            val reading = content.reading().texts
             val taught = lessons.filter { term in it.teaches }
-            val usedInLessons = deck.finder.lessonUses().of(word.id).toSet()
-            val usedInTexts = deck.finder.textUses().of(word.id).toSet()
-            val inLessons = lessons.filter { it !in taught && it.id in usedInLessons }
-            val inTexts = reading.filter { it.id in usedInTexts }
-            val links = inLessons.take(6).map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) } +
-                inTexts.take(6).map { EntryLink(LinkKind.Reading, it.id, it.title, it.title) }
+            val settings = settingsRepo.current()
+            val meetings = deck.finder.sentences.of(word.id, settings.startLevel)
             val grammar = content.grammarPoints()
             val points = taught.mapNotNull { grammar.of(it.id) }.distinct()
             val mistakes = content.mistakes().mistakes.filter { term in it.grammarWords }
             _state.update { ui ->
-                ui?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, points = points, mistakes = mistakes, links = links)
+                ui?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, points = points, mistakes = mistakes, places = EntryPlaces(meetings, situations = emptyList()), settings = settings)
             }
         }
     }
@@ -202,6 +194,7 @@ fun GrammarWordScreen(
     onBack: (() -> Unit)?,
     onOpenEntry: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit = {},
+    onOpenText: (id: String, paragraph: Int) -> Unit = { _, _ -> },
 ) {
     val vm = appViewModel(key = "grammar:$term") { GrammarWordViewModel(it.content, it.deck, it.deckReady, it.settings, it.speaker, it.study, term) }
     val ui by vm.state.collectAsStateWithLifecycle()
@@ -253,24 +246,14 @@ fun GrammarWordScreen(
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        fr(word.term),
-                        style = MaterialTheme.typography.displaySmall.copy(fontFamily = LocalCardFont.current),
-                        modifier = Modifier.weight(1f).semantics { heading() },
-                    )
-                    Tip(stringResource(Res.string.action_listen)) {
-                        IconButton(onClick = { vm.speak(word.term) }) {
-                            Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
-                        }
+                val colors = MaterialTheme.colorScheme
+                Headword(word.term, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), titlesPage = true) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Tag(stringResource(Res.string.grammar_word_tag), colors.secondaryContainer, colors.onSecondaryContainer)
+                        Tag(word.level.name, colors.surfaceContainerHighest, colors.onSurfaceVariant)
                     }
                 }
-                val colors = MaterialTheme.colorScheme
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Tag(word.level.name, colors.primaryContainer, colors.onPrimaryContainer)
-                    Tag(stringResource(Res.string.grammar_word_tag), colors.secondaryContainer, colors.onSecondaryContainer)
-                }
-                if (word.gloss.isNotBlank()) Text(en(word.gloss), style = MaterialTheme.typography.titleMedium)
+                if (word.gloss.isNotBlank()) Text(en(word.gloss), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
                 // A note is English with French in it, so it is spaced as French is.
                 word.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) }
                 val own = state.ownCardId
@@ -286,7 +269,7 @@ fun GrammarWordScreen(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) { Text(stringResource(Res.string.grammar_word_open_card)) }
                 }
-                if (state.taught.isNotEmpty() || state.mistakes.isNotEmpty() || state.links.isNotEmpty()) HorizontalDivider()
+                if (state.taught.isNotEmpty() || state.mistakes.isNotEmpty() || state.places?.meetings?.sources?.isNotEmpty() == true) HorizontalDivider()
                 RelatedLinks(
                     stringResource(Res.string.links_taught_in),
                     state.taught.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) },
@@ -298,13 +281,7 @@ fun GrammarWordScreen(
                     state.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) },
                     onOpenLink,
                 )
-                if (state.links.isNotEmpty()) {
-                    RelatedLinks(
-                        stringResource(Res.string.links_where_used),
-                        state.links.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) },
-                        onOpenLink,
-                    )
-                }
+                state.places?.let { EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = null) }
             }
         }
     }

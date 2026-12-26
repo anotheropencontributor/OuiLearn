@@ -32,6 +32,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.theme.LocalAnimations
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -66,7 +72,7 @@ import platform.UIKit.popoverPresentationController
  * doesn't also tap the row.
  */
 @Composable
-actual fun RightClickMenu(actions: () -> List<MenuAction>, content: @Composable () -> Unit) {
+actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, content: @Composable () -> Unit) {
     val controller = LocalUIViewController.current
     val latest by rememberUpdatedState(actions)
     val cancel = stringResource(Res.string.action_cancel)
@@ -113,8 +119,13 @@ private fun showMenu(controller: UIViewController, actions: List<MenuAction>, ca
     front.presentViewController(sheet, animated = true, completion = null)
 }
 
+actual fun KeyEvent.isMenuPress(): Boolean =
+    type == KeyEventType.KeyDown && key == Key.F10 && isShiftPressed
+
+actual fun KeyEvent.isFromKeyboard(): Boolean = true
+
 @Composable
-actual fun SelectableText(parts: Boolean, content: @Composable () -> Unit) = content()
+actual fun SelectableText(parts: Boolean, copy: String?, content: @Composable () -> Unit) = content()
 
 /** Where the visible part of a scrolling area sits, as fractions of the whole: start and length. */
 private class Thumb(val start: Float, val length: Float)

@@ -25,8 +25,8 @@ import org.junit.Test
 class StoredNamesTest {
     @Test
     fun preferenceStores() = assertEquals(
-        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "waiting_texts", "looked_up"),
-        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.WAITING_TEXTS, AppData.LOOKED_UP),
+        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "waiting_texts", "told", "looked_up"),
+        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.WAITING_TEXTS, AppData.TOLD, AppData.LOOKED_UP),
     )
 
     @Test
@@ -52,10 +52,11 @@ class StoredNamesTest {
 
     @Test
     fun lastActivityKeys() = assertEquals(
-        listOf("kind", "target", "day", "chosen_kind", "chosen_target", "chosen_day"),
+        listOf("kind", "target", "day", "chosen_kind", "chosen_target", "chosen_day", "known_in_texts"),
         listOf(
             LastActivityStore.KEY_KIND, LastActivityStore.KEY_TARGET, LastActivityStore.KEY_DAY,
             LastActivityStore.KEY_CHOSEN_KIND, LastActivityStore.KEY_CHOSEN_TARGET, LastActivityStore.KEY_CHOSEN_DAY,
+            LastActivityStore.KEY_KNOWN,
         ),
     )
 
@@ -103,6 +104,7 @@ class StoredNamesTest {
         assertEquals("goal_checked", ActivityProgress.GOAL_CHECKED)
         assertEquals("rest_checked", ActivityProgress.REST_CHECKED)
         assertEquals("cards_split", ActivityProgress.CARDS_SPLIT)
+        assertEquals("asks_raised", ActivityProgress.ASKS_RAISED)
         assertEquals("restored", ActivityProgress.RESTORED)
     }
 

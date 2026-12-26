@@ -11,7 +11,6 @@
 
 package app.ouilearn.ui.tutorial
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -24,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -41,9 +41,12 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.coerceIn
+import app.ouilearn.ui.components.ChangingContent
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.commandKey
 import app.ouilearn.ui.platform.pointsWithMouse
@@ -51,9 +54,6 @@ import app.ouilearn.ui.res.tour_keys_body
 import app.ouilearn.ui.res.tour_keys_title
 import app.ouilearn.ui.theme.animSpring
 import kotlin.math.roundToInt
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -153,9 +153,16 @@ private val tourPages = listOf(
     Page(Res.string.tour_settings_title, Res.string.tour_settings_body, tabIndex = 4, tabLabel = Res.string.nav_settings),
 ) + if (pointsWithMouse()) listOf(Page(Res.string.tour_keys_title, Res.string.tour_keys_body, tabIndex = -1, tabLabel = null)) else emptyList()
 
+private val TAB_ORDER = listOf(0, 1, 2, 3, 4)
+
+/** The pages from left to right along the tab bar, wherever a platform puts each tab. */
+private fun pagesAlong(tabOrder: List<Int>) = tourPages.sortedBy { if (it.tabIndex < 0) tabOrder.size else tabOrder.indexOf(it.tabIndex) }
+
 /** The page of the tour about the tab at [index], for a learner on page [from] who opens that tab: the same one if it is about it. */
-internal fun tourPageAbout(index: Int, from: Int): Int =
-    if (tourPages.getOrNull(from)?.tabIndex == index) from else tourPages.indexOfFirst { it.tabIndex == index }.coerceAtLeast(0)
+fun tourPageAbout(index: Int, from: Int, tabOrder: List<Int> = TAB_ORDER): Int {
+    val pages = pagesAlong(tabOrder)
+    return if (pages.getOrNull(from)?.tabIndex == index) from else pages.indexOfFirst { it.tabIndex == index }.coerceAtLeast(0)
+}
 
 /** How many pages the tour has, so Settings can say it without a number written into a string. */
 internal val TOUR_PAGES: Int get() = tourPages.size
@@ -217,14 +224,11 @@ fun TutorialDialog(
     onShowTab: (Int) -> Unit = {},
     tabAt: (Int) -> Rect? = { null },
     sidebarRight: Boolean = false,
-    tabOrder: List<Int> = listOf(0, 1, 2, 3, 4),
+    tabOrder: List<Int> = TAB_ORDER,
     swipesBetweenTabs: Boolean = true,
     at: MutableIntState = rememberSaveable { mutableIntStateOf(0) },
 ) {
-    // The tour goes left to right along the tab bar, wherever a platform puts each tab.
-    val pages = remember(tabOrder) {
-        tourPages.sortedBy { if (it.tabIndex < 0) tabOrder.size else tabOrder.indexOf(it.tabIndex) }
-    }
+    val pages = remember(tabOrder) { pagesAlong(tabOrder) }
     var page by at
     val animate = LocalAnimations.current
     val speed = LocalAnimationSpeed.current
@@ -260,7 +264,17 @@ fun TutorialDialog(
         // Android the arrows keep moving between its buttons, and TalkBack reads it as before.
         val keys = pointsWithMouse()
         val focus = remember { FocusRequester() }
-        if (keys) androidx.compose.runtime.LaunchedEffect(Unit) { val _ = runCatching { focus.requestFocus() } }
+        val pageKeys = LocalPageKeys.current
+        // Open from the start, the tour is there before the window has the keyboard, and has to ask again
+        // then. It also asks again when the button that had the focus goes, as Back does on the first page.
+        val active = LocalWindowInfo.current.isWindowFocused
+        var taken by remember { mutableStateOf(false) }
+        if (keys && !taken) {
+            androidx.compose.runtime.LaunchedEffect(active) {
+                val _ = runCatching { focus.requestFocus() }
+                taken = active
+            }
+        }
         val card: @Composable (Modifier, Dp) -> Unit = { cardModifier, textMax ->
             Surface(
                 shape = MaterialTheme.shapes.extraLarge,
@@ -275,8 +289,12 @@ fun TutorialDialog(
                         .then(
                             if (keys) {
                                 Modifier
+                                    .then(pageKeys?.watch ?: Modifier)
+                                    .onFocusChanged { if (!it.hasFocus) taken = false }
                                     .onKeyEvent { event ->
                                         if (event.type != KeyEventType.KeyDown || event.isAltPressed || event.isCtrlPressed || event.isMetaPressed) return@onKeyEvent false
+                                        // The Enter that opened the tour, or turned the last page, can still be down.
+                                        if (pageKeys?.repeats == true) return@onKeyEvent true
                                         when (event.key) {
                                             Key.DirectionRight, Key.Enter, Key.NumPadEnter -> { next(); true }
                                             Key.DirectionLeft -> { if (page > 0) page--; true }
@@ -308,13 +326,7 @@ fun TutorialDialog(
                         )
                     }
                     Spacer(Modifier.heightIn(min = 10.dp))
-                    AnimatedContent(
-                        targetState = page,
-                        transitionSpec = {
-                            if (animate) sideStep(targetState > initialState, speed) else EnterTransition.None togetherWith ExitTransition.None
-                        },
-                        label = "tour",
-                    ) { p ->
+                    ChangingContent(page, label = "tour", change = { sideStep(targetState > initialState, speed) }) { p ->
                         val scroll = rememberScrollState()
                         app.ouilearn.ui.components.ScrollCueBox(
                             state = scroll,

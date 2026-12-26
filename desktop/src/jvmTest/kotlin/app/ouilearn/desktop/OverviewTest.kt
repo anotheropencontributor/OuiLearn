@@ -203,6 +203,18 @@ class OverviewTest {
             // As short as a phone on its side: the button stands on the page with the 12 dp the shaded
             // bar gave it, not with a taller page's 32 dp.
             assertEquals(420f - 12f, bounds(answer).bottom, 2f)
+            // One line above the card says how far the session is, as on a phone held upright.
+            waitFor(" left", substring = true)
+            onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun aWindowWithoutRoomForThePanelHasAProgressLineAcrossThePage() = withApp { app ->
+        runDesktopComposeUiTest(width = 900, height = 500) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Study", substring = true)
+            waitFor(answer)
             // With no room for the panel, the hairline under the top bar shows how far the session is,
             // across the page and not only the card's 640 dp column.
             val bars = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).fetchSemanticsNodes()
@@ -302,13 +314,14 @@ class OverviewTest {
             val mode = bounds("Or start one of these")
             assertTrue(mode.left - back.left > 100f, "Back is at the page's edge: $back, the column starts near ${mode.left}")
             // The wheel scrolls the page from the empty side beside the column, as from the column itself.
-            onRoot().performMouseInput {
-                moveTo(Offset(1400f, 500f))
-                scroll(3f)
+            // It is turned again for as long as the page is still taking in what it shows.
+            waitUntil("the page scrolled from its side", timeoutMillis = 30_000) {
+                onRoot().performMouseInput {
+                    moveTo(Offset(1400f, 500f))
+                    scroll(3f)
+                }
+                bounds("Or start one of these").top < mode.top
             }
-            waitForIdle()
-            val scrolled = bounds("Or start one of these")
-            assertTrue(scrolled.top < mode.top, "the page scrolled from its side: ${mode.top} to ${scrolled.top}")
         }
     }
 

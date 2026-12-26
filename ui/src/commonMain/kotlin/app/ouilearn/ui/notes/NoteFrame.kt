@@ -11,8 +11,6 @@
 
 package app.ouilearn.ui.notes
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
@@ -22,11 +20,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.absolutePadding
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -62,14 +62,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.data.NotePage
@@ -84,6 +88,7 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.OverviewPageWidth
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.openness
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.tabletScreen
@@ -95,10 +100,7 @@ import app.ouilearn.ui.res.note_expand
 import app.ouilearn.ui.res.note_label
 import app.ouilearn.ui.res.notes_new
 import app.ouilearn.ui.theme.LocalAccents
-import app.ouilearn.ui.theme.LocalAnimationSpeed
-import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.theme.screenSpring
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -135,14 +137,23 @@ class NoteFrameState internal constructor(val place: NotePlace, internal val nav
 
 private val LocalNoteFrame = compositionLocalOf<NoteFrameState?> { null }
 
-/** True while a note stands beside the page, in the place the page's overview has at other times. */
-val LocalNoteBeside = compositionLocalOf { false }
+/**
+ * A page that can have a note beside it, in the room its overview has at other times: whether the note is
+ * [open], and how wide the page is without it ([whole]).
+ */
+class NoteBeside(val open: Boolean, val whole: Dp)
+
+/** Null where a note has no place beside the page. */
+val LocalNoteBeside = compositionLocalOf<NoteBeside?> { null }
 
 /** The least room a page to read keeps beside a note, at the usual text size. */
 val READING_LEAST = 540.dp
 private val NOTE_WIDTH = 368.dp
 private val NOTE_GAP = 20.dp
 private val TALL = 760.dp
+
+/** A note over the lower half keeps at least this much, however little the keyboard leaves. */
+private val NOTE_LEAST = 240.dp
 
 /**
  * [content], a page that can have a note, with the note that is open beside it or over its lower half,
@@ -171,23 +182,33 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
         // The panel keeps what it held while it slides away.
         var held by remember { mutableStateOf(editor) }
         if (editor != null) held = editor
-        val way = animateFloatAsState(
-            if (shown) 1f else 0f,
-            if (LocalAnimations.current) screenSpring(LocalAnimationSpeed.current, 0.001f) else snap(),
-            label = "note open",
-        )
+        val way = openness(shown, "note open")
         val onRight = appContainer().settingsState.collectAsStateWithLifecycle().value?.railSide != RailSide.Right
         val width = NOTE_WIDTH * scale
-        var part by remember { mutableFloatStateOf(HALF) }
-        val height = maxHeight * part
-        val taken = (if (place == NotePlace.Below) height else width + NOTE_GAP) * way.value.coerceIn(0f, 1f)
-        val room = when {
-            place == NotePlace.OwnPage -> Modifier
-            place == NotePlace.Below -> Modifier.padding(bottom = taken)
-            onRight -> Modifier.absolutePadding(right = taken)
-            else -> Modifier.absolutePadding(left = taken)
+        // A device folded while the note is being written has no room for it here, and it goes on as a page.
+        var writing by remember { mutableStateOf(false) }
+        val wasWriting = remember(place) { writing }
+        LaunchedEffect(place) {
+            val note = open.beside?.takeIf { wasWriting } ?: return@LaunchedEffect
+            // Beside the page and under it, the note has a field of its own, so the cursor goes along.
+            if (place == NotePlace.OwnPage) goOnAsPage(note, open, nav, write = true) else note.wantsFocus = true
         }
-        CompositionLocalProvider(LocalNoteFrame provides state, LocalNoteBeside provides (shown && place == NotePlace.Beside)) {
+        var part by remember { mutableFloatStateOf(HALF) }
+        // The page and the note share what the keyboard leaves, so that both can still be read.
+        val keyboard = if (shown && place == NotePlace.Below) WindowInsets.ime.asPaddingValues().calculateBottomPadding() else 0.dp
+        val free = (maxHeight - keyboard).coerceAtLeast(0.dp)
+        val height = (free * part).coerceAtLeast(minOf(NOTE_LEAST, free))
+        // Read while the page is laid out, so that nothing else is worked out again as the note slides.
+        val leaves = Modifier.layout { measurable, constraints ->
+            val full = if (place == NotePlace.OwnPage) 0.dp else if (place == NotePlace.Below) height else width + NOTE_GAP
+            val taken = (full * way.value.coerceIn(0f, 1f) + keyboard).roundToPx()
+            val page = measurable.measure(if (place == NotePlace.Below) constraints.offset(vertical = -taken) else constraints.offset(horizontal = -taken))
+            layout(constraints.maxWidth, constraints.maxHeight) { page.place(if (place == NotePlace.Beside && !onRight) taken else 0, 0) }
+        }
+        val room = if (shown && place == NotePlace.Below) leaves.consumeWindowInsets(WindowInsets.ime) else leaves
+        val whole = maxWidth
+        val beside = remember(shown, place, whole) { NoteBeside(shown, whole).takeIf { place == NotePlace.Beside } }
+        CompositionLocalProvider(LocalNoteFrame provides state, LocalNoteBeside provides beside) {
             Box(Modifier.fillMaxSize().then(room)) { content() }
         }
         val note = held ?: return@BoxWithConstraints
@@ -199,7 +220,7 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
         }.semantics {
             isTraversalGroup = true
             traversalIndex = 1f
-        }
+        }.onFocusChanged { writing = it.hasFocus }
         if (place == NotePlace.Beside) {
             Surface(
                 color = LocalAccents.current.note,
@@ -216,7 +237,6 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
                     .fillMaxHeight(),
             ) { OpenNote(note, open, nav) }
         } else {
-            val tall = maxHeight
             Surface(
                 color = LocalAccents.current.note,
                 contentColor = MaterialTheme.colorScheme.onSurface,
@@ -225,7 +245,7 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
                 modifier = Modifier.align(Alignment.BottomCenter).then(slides).fillMaxWidth().imePadding().height(height),
             ) {
                 Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars)) {
-                    Handle(tall, part, onPart = { part = it }) {
+                    Handle(free, part, onPart = { part = it }) {
                         part = when {
                             part > MIDDLE_TO_TOP -> MOST
                             part < CLOSES -> HALF.also { open.closeBeside() }
@@ -258,6 +278,12 @@ private fun Handle(tall: Dp, part: Float, onPart: (Float) -> Unit, onLetGo: () -
     }
 }
 
+/** Opens the note [editor] has beside a page on a page of its own instead, with the cursor in its text to [write] on. */
+private fun goOnAsPage(editor: NoteEditor, open: OpenNotes, nav: Navigator, write: Boolean = false) {
+    open.closeBeside(elsewhere = true)
+    nav.open(NoteRoute(editor.id, editor.note.title.takeIf { editor.note.createdAt == null }, editor.page?.kind?.name, editor.page?.id, write))
+}
+
 /** The note beside a page or over its lower half. */
 @Composable
 private fun OpenNote(editor: NoteEditor, open: OpenNotes, nav: Navigator) {
@@ -270,10 +296,7 @@ private fun OpenNote(editor: NoteEditor, open: OpenNotes, nav: Navigator) {
         buttons = {
             val expand = stringResource(Res.string.note_expand)
             Tip(expand) {
-                IconButton(onClick = {
-                    open.closeBeside(elsewhere = true)
-                    nav.open(NoteRoute(editor.id, editor.note.title.takeIf { editor.note.createdAt == null }, editor.page?.kind?.name, editor.page?.id))
-                }) { Icon(Icons.Outlined.OpenInFull, contentDescription = expand) }
+                IconButton(onClick = { goOnAsPage(editor, open, nav) }) { Icon(Icons.Outlined.OpenInFull, contentDescription = expand) }
             }
             val close = stringResource(Res.string.action_close)
             Tip(close) { IconButton(onClick = { open.closeBeside() }) { Icon(Icons.Outlined.Close, contentDescription = close) } }

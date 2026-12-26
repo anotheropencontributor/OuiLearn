@@ -37,11 +37,17 @@ class WordMarker(
     exceptions: List<TapException> = TAP_EXCEPTIONS,
     /** Whether a name spelled like a word ([isName]) is left without a meaning. A text's glossary explains such names itself. */
     private val skipNames: Boolean = true,
+    /** Off for a text's glossary, which spells its words as the text does: looking for other spellings takes most of the time there. */
+    otherSpellings: Boolean = true,
 ) {
-    private val words = WordIndex(words, forms, grammar)
+    private val words = WordIndex(words, forms, grammar, otherSpellings)
     private val expressions = Expressions(this.words)
     private val senses = WordSenses(this.words, exceptions)
+    private val pasted = PastedWords(this.words)
     private val lookup = WordLookup(this.words) { find(it) }
+
+    /** The spellings of the grammar words by their letters alone. */
+    private val grammarLetters by lazy { this.words.grammar.entries.groupBy { BrowseSearch.letters(BrowseSearch.normalize(it.key, strictAccents = false)) } }
 
     /**
      * Builds the search indexes now rather than at the first letter typed, for a screen that is about
@@ -62,11 +68,21 @@ class WordMarker(
     fun allGrammarWords(): List<MarkWord> =
         words.grammar.values.distinctBy { it.id }
 
+    /** The grammar words [search] names but for an apostrophe or a hyphen: « jusqua » for « jusqu'à », a form of « jusque ». */
+    fun grammarWordsLike(search: BrowseSearch): List<MarkWord> =
+        search.phraseLetters.flatMap { grammarLetters[BrowseSearch.normalize(it, strictAccents = false)].orEmpty() }
+            .filter { search.sameLetters(it.key) }.map { it.value }.distinctBy { it.id }
+
     /** Deck words found in [text] for which [keep] is true, in order, without overlaps. Grammar words are left out. */
-    fun marks(text: String, keep: (MarkWord) -> Boolean = { true }): List<WordMark> =
-        find(text).mapNotNull { w ->
-            w.word?.takeIf { !it.grammar && keep(it) }?.let { WordMark(w.start, w.end, it) }
+    fun marks(text: String, keep: (MarkWord) -> Boolean = { true }): List<WordMark> {
+        val out = ArrayList<WordMark>()
+        for (w in find(text)) {
+            val word = w.word ?: continue
+            if (word.grammar || !keep(word) || out.lastOrNull()?.let { w.start < it.end } == true) continue
+            out += WordMark(w.start, w.until, word)
         }
+        return out
+    }
 
     /**
      * Resolves a search or external Look up query (a conjugated verb like « a », « suis », « faisait »,
@@ -103,7 +119,8 @@ class WordMarker(
      */
     fun tappable(text: String): List<TextWord> = find(text).map { w ->
         val end = if (w.end < text.length && text[w.end] in APOSTROPHES && w.text.substringAfterLast(' ') in ELIDED) w.end + 1 else w.end
-        if (end == w.end) w else w.copy(end = end)
+        val until = if (w.until > w.end && text.getOrNull(w.until)?.let { it in APOSTROPHES } == true) w.until + 1 else maxOf(end, w.until)
+        if (end == w.end && until == w.until) w else w.copy(end = end, until = until)
     }
 
     /**
@@ -114,28 +131,13 @@ class WordMarker(
 
     /** With [whole], an expression is one word. */
     private fun find(text: String, whole: Boolean = true): List<TextWord> {
-        val tokens = tokens(text)
+        val tokens = pasted.read(text, tokens(text))
         val out = ArrayList<TextWord>(tokens.size)
         var i = 0
         while (i < tokens.size) {
             val expression = if (whole) expressions.expressionAt(text, tokens, i) else null
             if (expression != null) {
-                val (n, word) = expression
-                if (word.id in SPLIT_NEGATIONS && n >= 3) {
-                    // « n'allait que »: n' and que are the negation, and the verb between them keeps
-                    // its own meaning, so each can be tapped on its own.
-                    out += TextWord(tokens[i].start, tokens[i].end, tokens[i].text, word)
-                    for (j in i + 1 until i + n - 1) {
-                        val t = tokens[j]
-                        val part = t.text == "plus" && j == i + n - 2 && word.id == GrammarWords.PREFIX + "ne... plus que"
-                        out += TextWord(t.start, t.end, t.text, if (part) word else senses.pick(text, tokens, j))
-                    }
-                    val last = tokens[i + n - 1]
-                    out += TextWord(last.start, last.end, last.text, word)
-                } else {
-                    out += TextWord(tokens[i].start, tokens[i + n - 1].end, tokens.subList(i, i + n).joinToString(" ") { it.text }, word)
-                }
-                i += n
+                i += add(out, text, tokens, i, expression)
                 continue
             }
             val token = tokens[i]
@@ -159,7 +161,9 @@ class WordMarker(
                 i++
                 continue
             }
-            val word = senses.pick(text, tokens, i)?.let { senses.withoutNames(text, token, it) }
+            // « Où vous rendez-vous ? » asks where someone goes. « Un rendez-vous » is one word.
+            val goes = token.text == "rendez-vous" && i > 0 && tokens[i - 1].text == "vous" && joinable(text, tokens, i - 1, 2)
+            val word = if (goes) null else senses.pick(text, tokens, i)?.let { senses.withoutNames(text, token, it) }
             if (word != null || '-' !in token.text) {
                 out += TextWord(token.start, token.end, token.text, word, word?.let { senses.other(text, tokens, i, it) })
             } else {
@@ -178,7 +182,7 @@ class WordMarker(
                     val parts = token.text.split('-')
                     for ((p, part) in parts.withIndex()) {
                         if (part == "t" && out.size > first) {
-                            out[out.lastIndex] = out.last().copy(end = at + 1)
+                            out[out.lastIndex] = out.last().copy(end = at + 1, until = at + 1)
                         } else if (part.isNotEmpty()) {
                             val meaning = when {
                                 // « à mi-chemin », « lèse-majesté »: a prefix (half, an offence against), not the note E or « léser ».
@@ -201,7 +205,66 @@ class WordMarker(
         return out
     }
 
+    /** Adds the parts of [found], an expression that starts at token [i], and returns how many tokens it took. */
+    private fun add(out: MutableList<TextWord>, text: String, tokens: List<Token>, i: Int, found: Expressions.Found): Int {
+        if (found.inside.isNotEmpty()) return addAround(out, text, tokens, i, found)
+        if (found.word.id in SPLIT_NEGATIONS && found.length >= 3) return addNegation(out, text, tokens, i, found)
+        out += TextWord(tokens[i].start, tokens[i + found.length - 1].end, tokens.subList(i, i + found.length).joinToString(" ") { it.text }, found.word)
+        return found.length
+    }
+
+    /**
+     * « n'allait que »: n' and que are the negation, and the verb between them keeps its own meaning, so
+     * each can be tapped on its own. In « n'ai plus besoin de » the verb is « avoir besoin de », around « plus ».
+     */
+    private fun addNegation(out: MutableList<TextWord>, text: String, tokens: List<Token>, i: Int, found: Expressions.Found): Int {
+        val word = found.word
+        val last = i + found.length - 1
+        for (j in i + 1 until last) {
+            val around = expressions.expressionAround(text, tokens, j) ?: continue
+            val second = around.inside.firstOrNull { it in last - 1..last } ?: continue
+            val negation = expressions.negation(tokens[second].text) ?: continue
+            out += TextWord(tokens[i].start, tokens[i].end, tokens[i].text, negation)
+            for (k in i + 1 until j) out += TextWord(tokens[k].start, tokens[k].end, tokens[k].text, senses.pick(text, tokens, k))
+            return j - i + addAround(out, text, tokens, j, around, negation)
+        }
+        out += TextWord(tokens[i].start, tokens[i].end, tokens[i].text, word)
+        for (j in i + 1 until last) {
+            val t = tokens[j]
+            val part = t.text == "plus" && j == last - 1 && word.id == GrammarWords.PREFIX + "ne... plus que"
+            out += TextWord(t.start, t.end, t.text, if (part) word else senses.pick(text, tokens, j))
+        }
+        out += TextWord(tokens[last].start, tokens[last].end, tokens[last].text, word)
+        return found.length
+    }
+
+    /** « ai pas besoin de »: « ai » and « besoin de » open the expression, and « pas » its own card. [before] is the negation « ne » began. */
+    private fun addAround(out: MutableList<TextWord>, text: String, tokens: List<Token>, i: Int, found: Expressions.Found, before: MarkWord? = null): Int {
+        val end = i + found.length
+        val until = tokens[(i until end).last { it !in found.inside }].end
+        // « Il ne faut pas plus de sel » has no « ne… plus ».
+        val negation = before ?: if (tokens[i + 1].text in NE && i + 1 in found.inside && found.inside.none { tokens[it].text == "pas" }) found.inside.firstNotNullOfOrNull { expressions.negation(tokens[it].text) } else null
+        var j = i
+        while (j < end) {
+            val from = j
+            if (j !in found.inside) {
+                while (j < end && j !in found.inside) j++
+                val last = tokens[j - 1]
+                out += TextWord(
+                    tokens[from].start, last.end, tokens.subList(from, j).joinToString(" ") { it.text }, found.word,
+                    until = if (from == i) until else last.end,
+                )
+                continue
+            }
+            val t = tokens[j++]
+            val half = negation != null && (t.text in NE || expressions.negation(t.text) == negation)
+            out += TextWord(t.start, t.end, t.text, if (half) negation else senses.pick(text, tokens, from))
+        }
+        return found.length
+    }
+
     private companion object {
+        private val NE = setOf("ne", "n")
         private const val APOSTROPHES = "'’"
         /** Letters French only writes before an apostrophe as words (« m' », « l' », « s' »). */
         private val LONE_LETTERS = setOf("m", "l", "s", "t", "d", "n", "j", "c")
@@ -214,11 +277,12 @@ class WordMarker(
         private val NAMES = setOf(
             "paris", "bordeaux", "boston", "tours", "digne", "claire", "marc", "martin", "marie", "jean", "jeanne",
             "julien", "pierre", "rose", "roux", "forestier", "billot", "félicité", "passepartout", "états-unis", "lac-saint-jean", "palais-royal",
-            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "japon", "baptiste", "cana", "suez",
+            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "japon", "baptiste", "cana", "suez", "fontaine",
         )
         private val SPLIT_NEGATIONS = setOf(
             GrammarWords.PREFIX + "ne... que",
             GrammarWords.PREFIX + "ne... plus",
+            "ne-plus",
             GrammarWords.PREFIX + "ne... guère",
             GrammarWords.PREFIX + "ne... point",
             GrammarWords.PREFIX + "ne... plus que",

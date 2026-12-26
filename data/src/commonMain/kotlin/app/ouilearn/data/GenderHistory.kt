@@ -38,11 +38,17 @@ class GenderHistory(private val db: OuiDatabase, private val writer: ProgressWri
 
     fun missed(): Set<String> = locked(this) { missed.toSet() }
 
-    fun record(id: String, correct: Boolean): Unit = locked(this) {
-        if (id.isBlank()) return@locked
-        val answer = { ids: List<String> -> if (correct) ids - id else (ids - id + id).takeLast(MAX) }
+    fun record(id: String, correct: Boolean) {
+        if (id.isNotBlank()) change { ids -> if (correct) ids - id else (ids - id + id).takeLast(MAX) }
+    }
+
+    /** Files a miss of the word [from] under [to], once their two cards are one. False when there is none. */
+    fun move(from: String, to: String): Boolean = change { ids -> if (from in ids) ids.map { if (it == from) to else it }.distinct() else ids }
+
+    /** False when it changes nothing. */
+    private fun change(answer: (List<String>) -> List<String>): Boolean = locked(this) {
         val next = answer(missed)
-        if (next == missed) return@locked
+        if (next == missed) return@locked false
         missed = next
         unsaved += answer
         writer.write("gender") {
@@ -50,6 +56,7 @@ class GenderHistory(private val db: OuiDatabase, private val writer: ProgressWri
             db.progress().replaceGenderMissed(now.toRows())
             locked(this) { unsaved.subList(0, changes).clear() }
         }
+        true
     }
 
     /** Clears the list in the database only; call it through [Progress.replacing]. */

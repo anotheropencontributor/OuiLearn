@@ -27,6 +27,64 @@ class BrowseSearchTest {
     }
 
     @Test
+    fun aHyphenAndASpaceAreTheSame() {
+        assertEquals(0, BrowseSearch("rendez vous").rank("rendez-vous | appointment"))
+        assertEquals(1, BrowseSearch("un petit déjeuner").rank("petit-dejeuner | breakfast"))
+        // Further down a card, it isn't taken for another form.
+        assertEquals(BrowseSearch.OTHER_FORM + 1, BrowseSearch("un petit déjeuner").rank("dejeuner | lunch | petit-dejeuner"))
+        assertEquals(1, BrowseSearch("mother in law").rank("belle-mere | mother-in-law"))
+        assertEquals(1, BrowseSearch("living-room").rank("salon | living room"))
+        assertEquals(2, BrowseSearch("show off").meaningMatch("show-off"), "the verb comes first")
+        assertEquals(1, BrowseSearch("show off").meaningMatch("to show off"))
+        assertTrue(BrowseSearch("rendez vous").phrases.any { it in BrowseSearch.names("rendez-vous") })
+        assertTrue(BrowseSearch("rendez vous").isExactly("rendez-vous"))
+        assertFalse(BrowseSearch("rendez vous").matches("rendre | to give back"))
+    }
+
+    @Test
+    fun aNameIsKnownByItsLetters() {
+        assertTrue(BrowseSearch("jusqua").sameLetters("jusqu'à"))
+        assertTrue(BrowseSearch("jusquà", strictAccents = true).sameLetters("jusqu'à"))
+        assertFalse(BrowseSearch("jusqua", strictAccents = true).sameLetters("jusqu'à"))
+        assertFalse(BrowseSearch("").sameLetters("…"))
+        assertFalse(BrowseSearch("…").sameLetters("…"))
+    }
+
+    @Test
+    fun anEnglishNounIsFoundWithItsArticle() {
+        assertEquals(1, BrowseSearch("a book").rank("livre | book"))
+        assertEquals(1, BrowseSearch("the cat").rank("chat | (male) cat, tomcat"))
+        assertEquals(1, BrowseSearch("an onion").rank("oignon | onion"))
+        assertEquals(1, BrowseSearch("the color").rank("couleur | colour"))
+        assertEquals(1, BrowseSearch("the children").rank("enfant | child"))
+        assertTrue(BrowseSearch("a book").isWhole("livre | book"))
+        assertEquals(1, BrowseSearch("a book").meaningMatch("book"))
+        assertEquals(1, BrowseSearch("an interview").meaningMatch("interview"))
+        assertEquals(2, BrowseSearch("an interview").meaningMatch("to interview"), "the verb comes after the noun")
+        // Only a whole meaning, and never the French.
+        assertFalse(BrowseSearch("a book").matches("reserver | to book ahead"))
+        assertFalse(BrowseSearch("a chat").matches("chat | cat"))
+        assertFalse(BrowseSearch("à book").matches("livre | book"))
+    }
+
+    @Test
+    fun toBeIsLeftOutOfAMeaning() {
+        assertEquals(1, BrowseSearch("thirsty").rank("avoir soif | to be thirsty"))
+        assertEquals(1, BrowseSearch("be thirsty").rank("avoir soif | to be thirsty"))
+        assertEquals(1, BrowseSearch("thirsty").meaningMatch("to be thirsty"))
+    }
+
+    /** A page pasted by mistake is one long query, and each of its spellings would have to be worked out. */
+    @Test
+    fun aPastedPageIsSearchedForOnlyAsItIs() {
+        val page = "le chien d'un ami/une amie, week-end color ".repeat(200)
+        val search = BrowseSearch(page)
+        assertEquals(emptySet(), search.phrases)
+        assertFalse(search.matches("chien | dog"))
+        assertTrue(search.matches("x | " + BrowseSearch.normalize(page, strictAccents = false)))
+    }
+
+    @Test
     fun anEnglishPluralFindsItsSingular() {
         val loup = "loup | louve | wolf"
         assertTrue(BrowseSearch("wolves").matches(loup))
@@ -145,8 +203,8 @@ class BrowseSearchTest {
     fun aMeaningAmongOthersInAFieldIsAWholeMatch() {
         val search = BrowseSearch("pasta")
         assertEquals(1, search.rank(pate))
-        assertEquals(3, search.rank(pastis))
-        assertEquals(4, search.rank(nouille))
+        assertEquals(4, search.rank(pastis))
+        assertEquals(5, search.rank(nouille))
         assertEquals(listOf(pate, pastis, nouille), listOf(nouille, pastis, pate).sortedBy { search.rank(it) })
         assertEquals(1, BrowseSearch("Noodles").rank(pate))
         assertEquals(1, BrowseSearch("cat").rank("chat | cat (feline) | cat, tom, tomcat"))
@@ -159,7 +217,7 @@ class BrowseSearchTest {
         assertEquals(1, BrowseSearch("run").rank(courir))
         assertEquals(1, BrowseSearch("to run").rank(courir))
         assertEquals(1, BrowseSearch("ocean").rank("mer | sea | the ocean"))
-        assertEquals(3, BrowseSearch("runn").rank("courir | to runner"))
+        assertEquals(4, BrowseSearch("runn").rank("courir | to runner"))
     }
 
     /** Without accents « à sec » reads "a sec": read without "a", it is no meaning "sec". */
@@ -167,7 +225,7 @@ class BrowseSearchTest {
     fun aFrenchPhraseWithAIsNotAnEnglishMeaningWithA() {
         val fauche = "fauche | broke, skint | a sec | sans le sou"
         assertEquals(1, BrowseSearch("sec").rank(fauche))
-        assertEquals(4, BrowseSearch("sec").rank(fauche, leadA = false))
+        assertEquals(5, BrowseSearch("sec").rank(fauche, leadA = false))
         assertEquals(1, BrowseSearch("cat").rank("chat | a cat"))
         assertEquals(1, BrowseSearch("ocean").rank("mer | sea | the ocean", leadA = false))
     }
@@ -176,21 +234,21 @@ class BrowseSearchTest {
     fun aWordStartingWithTheQueryComesAfterAWholeMeaning() {
         val seance = "seance | session"
         val mer = "mer | sea (large body of water) | the ocean"
-        assertEquals(2, BrowseSearch("sea").rank("seance | session"))
+        assertEquals(3, BrowseSearch("sea").rank("seance | session"))
         assertEquals(listOf(mer, seance), listOf(seance, mer).sortedBy { BrowseSearch("sea").rank(it) })
     }
 
     @Test
     fun theTermIsNotSplitAtACommaButIsFreedOfItsBrackets() {
-        assertEquals(2, BrowseSearch("l'addition").rank("l'addition, s'il vous plait | the bill, please"))
+        assertEquals(3, BrowseSearch("l'addition").rank("l'addition, s'il vous plait | the bill, please"))
         assertEquals(0, BrowseSearch("avoir la flemme").rank("avoir la flemme (de + infinitif) | can't be bothered"))
         assertEquals(0, BrowseSearch("je t'en prie").rank("je vous en prie / je t'en prie | you're welcome"))
     }
 
     @Test
     fun aMatchInsideAWordComesLast() {
-        assertEquals(4, BrowseSearch("pasta").rank("penne | penne (pasta)"))
-        assertEquals(5, BrowseSearch("asta").rank(pate))
+        assertEquals(5, BrowseSearch("pasta").rank("penne | penne (pasta)"))
+        assertEquals(6, BrowseSearch("asta").rank(pate))
     }
 
     @Test

@@ -14,6 +14,9 @@ package app.ouilearn.data
 import android.content.Context
 import android.util.Log
 import androidx.room.Room
+import androidx.sqlite.db.SupportSQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteOpenHelper
+import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import app.ouilearn.data.db.OuiDatabase
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -22,13 +25,47 @@ import kotlin.coroutines.cancellation.CancellationException
  * earlier version, through Android's own SQLite. A database that a cloud restore brought back
  * packed is put in place first.
  */
-fun openDatabase(context: Context): OuiDatabase {
+fun openDatabase(context: Context, file: DatabaseFile): OuiDatabase {
     PackedDatabase(context).beforeOpening()
-    return open(context, OuiDatabase.NAME)
+    return open(context, OuiDatabase.NAME, file::suspect)
 }
 
-private fun open(context: Context, name: String): OuiDatabase =
-    OuiDatabase.configure(Room.databaseBuilder(context, OuiDatabase::class.java, name)).build()
+/** The database as a file. One set aside goes where Android's backups leave it out: it would take the room of the new one. */
+fun databaseFile(context: Context) =
+    DatabaseFile(context.getDatabasePath(OuiDatabase.NAME).path, context.noBackupFilesDir.path)
+
+private fun open(context: Context, name: String, onDamage: () -> Unit = {}): OuiDatabase =
+    OuiDatabase.configure(Room.databaseBuilder(context, OuiDatabase::class.java, name))
+        .openHelperFactory(KeepingDamaged(onDamage))
+        .build()
+
+/**
+ * Android's own SQLite, except that it leaves a damaged database where it is. By itself it deletes the
+ * file, with everything the learner did, and starts an empty one without a word. Here [onDamage] is
+ * told, and the error goes to whoever was reading.
+ */
+private class KeepingDamaged(private val onDamage: () -> Unit) : SupportSQLiteOpenHelper.Factory {
+    private val framework = FrameworkSQLiteOpenHelperFactory()
+
+    override fun create(configuration: SupportSQLiteOpenHelper.Configuration): SupportSQLiteOpenHelper = framework.create(
+        SupportSQLiteOpenHelper.Configuration(
+            configuration.context,
+            configuration.name,
+            Callback(configuration.callback),
+            configuration.useNoBackupDirectory,
+            configuration.allowDataLossOnRecovery,
+        ),
+    )
+
+    private inner class Callback(private val room: SupportSQLiteOpenHelper.Callback) : SupportSQLiteOpenHelper.Callback(room.version) {
+        override fun onConfigure(db: SupportSQLiteDatabase) = room.onConfigure(db)
+        override fun onCreate(db: SupportSQLiteDatabase) = room.onCreate(db)
+        override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) = room.onUpgrade(db, oldVersion, newVersion)
+        override fun onDowngrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) = room.onDowngrade(db, oldVersion, newVersion)
+        override fun onOpen(db: SupportSQLiteDatabase) = room.onOpen(db)
+        override fun onCorruption(db: SupportSQLiteDatabase) = onDamage()
+    }
+}
 
 /**
  * Adds what the learner studied before a late restore could be unpacked to the restored [database].

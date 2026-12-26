@@ -14,10 +14,19 @@
         android:id="@+id/widget_count"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="serif"
         android:includeFontPadding="false"
         android:textColor="@color/widget_accent"
         android:textSize="32sp"
         android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/widget_done_mark"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/widget_done"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/widget_count_label"
@@ -36,6 +45,5 @@
         android:layout_height="6dp"
         android:layout_marginTop="10dp"
         android:max="100"
-        android:progressBackgroundTint="@color/widget_track"
-        android:progressTint="@color/widget_accent" />
+        android:progressDrawable="@drawable/widget_goal_bar" />
 </LinearLayout>

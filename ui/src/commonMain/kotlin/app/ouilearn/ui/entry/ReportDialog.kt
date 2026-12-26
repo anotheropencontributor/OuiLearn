@@ -43,11 +43,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.data.DeckRepository
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
@@ -55,9 +57,9 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.report_comment
 import app.ouilearn.ui.res.report_github_account
-import app.ouilearn.ui.res.report_privacy
 import app.ouilearn.ui.res.report_send
 import app.ouilearn.ui.res.report_title
+import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -68,7 +70,7 @@ fun ReportDialog(
     title: StringResource = Res.string.report_title,
     problems: List<CardProblem> = CardProblem.forCards,
 ) {
-    var problem by rememberSaveable { mutableStateOf(problems.first()) }
+    var problem by rememberSaveable { mutableStateOf<CardProblem?>(null) }
     var comment by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -84,9 +86,10 @@ fun ReportDialog(
                             Row(
                                 Modifier
                                     .fillMaxWidth()
+                                    .bleed(Spacing.s)
                                     .heightIn(min = 48.dp)
                                     .selectable(selected = p == problem, role = Role.RadioButton) { problem = p }
-                                    .padding(vertical = 6.dp),
+                                    .padding(horizontal = Spacing.s, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 RadioButton(selected = p == problem, onClick = null)
@@ -100,22 +103,18 @@ fun ReportDialog(
                         label = { Text(stringResource(Res.string.report_comment)) },
                         minLines = 2,
                     )
-                    Text(
-                        stringResource(Res.string.report_privacy),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onSend(problem, comment) }) { Text(stringResource(Res.string.report_send)) } },
+        confirmButton = { TextButton(onClick = { problem?.let { onSend(it, comment) } }, enabled = problem != null) { Text(stringResource(Res.string.report_send)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) } },
     )
 }
 
 /**
  * Said before anything else in a report dialog: reports are GitHub issues, and GitHub only takes them
- * from a signed-in account, so someone without one knows before leaving the app.
+ * from a signed-in account, so someone without one knows before leaving the app. It says too that
+ * nothing is sent yet, where a phone shows it without scrolling.
  */
 @Composable
 fun GitHubAccountNote() {
@@ -170,7 +169,10 @@ fun ReportButton(
     }
 }
 
-/** The same as an entry of a page's ⋮ menu, or null while **Report buttons** is off. It shows the dialog itself. */
+/**
+ * The same as an entry of a page's ⋮ menu, or null while **Report buttons** is off. It shows the dialog itself.
+ * A card of the learner's own has none, as a report is public and nobody else can correct the card. **Le or la?** asks for those too.
+ */
 @Composable
 fun reportItem(
     kind: String,
@@ -179,7 +181,7 @@ fun reportItem(
     dialogTitle: StringResource,
     problems: List<CardProblem> = CardProblem.forTexts,
 ): MenuItem? {
-    if (!reportButtonsOn()) return null
+    if (!reportButtonsOn() || id.startsWith(DeckRepository.CUSTOM_PREFIX)) return null
     val feedback = rememberFeedback()
     var open by rememberSaveable { mutableStateOf(false) }
     if (open) {

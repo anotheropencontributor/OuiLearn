@@ -62,6 +62,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerType
@@ -99,6 +100,7 @@ import app.ouilearn.ui.components.TileInRow
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.inWords
+import app.ouilearn.ui.components.isMenuPress
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pressShapes
@@ -143,11 +145,12 @@ import org.jetbrains.compose.resources.stringResource
 data class TileTenses(val tenses: Set<VerbTense>, val fromLesson: Boolean, val level: Level? = null) {
     companion object {
         /** The learner's own tenses if they ticked any, then those of the last lesson that taught some, then the ones for their level. */
-        fun of(level: Level, choices: ConjugationChoices, lessons: List<Lesson>, finished: Map<String, Long>): TileTenses {
+        fun of(level: Level, choices: ConjugationChoices, lessons: List<Lesson>, finished: Map<String, Long>, right: Int): TileTenses {
             val taught = lessons.filter { it.id in finished && it.practice.verbTenses.isNotEmpty() }
                 .asReversed().maxByOrNull { finished.getValue(it.id) }
-            return if (taught == null || choices.tensesPicked) TileTenses(choices.tensesFor(level), fromLesson = false, level = level.takeIf { !choices.tensesPicked })
-            else TileTenses(taught.practice.verbTenses.toSet(), fromLesson = true)
+            if (taught != null && !choices.tensesPicked) return TileTenses(taught.practice.verbTenses.toSet(), fromLesson = true)
+            val beginning = ConjugationChoices.beginsVerbs(lessons, finished.keys, right)
+            return TileTenses(choices.tensesFor(level, beginning), fromLesson = false, level = level.takeIf { !choices.tensesPicked })
         }
     }
 }
@@ -555,6 +558,7 @@ private fun BoardTile(
                 this.shape = shape
             }
             .hoverable(hover)
+            .onKeyEvent { event -> event.isMenuPress().also { if (it) menu = true } }
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) {

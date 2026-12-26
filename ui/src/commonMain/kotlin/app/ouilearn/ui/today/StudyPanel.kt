@@ -69,6 +69,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.Settings
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.ui.browse.SlippingWord
@@ -76,11 +77,13 @@ import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.WordAndMeaning
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_slipping
@@ -136,6 +139,9 @@ import app.ouilearn.ui.res.today_paused_title
 import app.ouilearn.ui.res.today_ready
 import app.ouilearn.ui.res.today_review_more
 import app.ouilearn.ui.res.today_review_more_short
+import app.ouilearn.ui.res.today_spread_left
+import app.ouilearn.ui.res.today_spread_new
+import app.ouilearn.ui.res.today_spread_stop
 import app.ouilearn.ui.res.today_steps_later
 import app.ouilearn.ui.res.today_steps_line
 import app.ouilearn.ui.res.today_steps_note
@@ -173,10 +179,13 @@ enum class StudyState {
     /** Cards are ready for a learner back from a break: as many as the daily goal, or all of them. */
     AfterBreak,
 
+    /** Cards are ready for a learner who has the reviews of a break spread over several days: the day's part of them. */
+    Spread,
+
     /** Reviews are ready, and new cards wait because there are more than the daily maximum. */
     Paused,
 
-    /** The reviews of the day are done and the daily maximum holds back more. */
+    /** The reviews of the day are done, and the daily maximum or a spread holds back more. */
     MaxReached,
 
     /** Nothing is ready, but cards in their first steps come back today. */
@@ -192,6 +201,7 @@ fun studyState(ui: StudyUi): StudyState {
     return when {
         ui.loading -> StudyState.Loading
         today.dueReady + today.newAvailable > 0 -> when {
+            today.back?.spread != null -> StudyState.Spread
             today.back != null -> StudyState.AfterBreak
             today.newPaused -> StudyState.Paused
             today.streak.goalMetToday -> StudyState.GoalReached
@@ -223,11 +233,13 @@ class StudyActions(
     val changeLimits: () -> Unit,
     /** Settings, at what to study. */
     val chooseWords: () -> Unit,
+    /** Has all the reviews of a break ready again at once. */
+    val stopSpread: (BackFromBreak) -> Unit,
 )
 
 /** What the study panel's main button starts from the keyboard with Enter, or null while there is nothing to study. */
 internal fun StudyActions.onEnter(state: StudyState): (() -> Unit)? = when (state) {
-    StudyState.FirstWords, StudyState.Ready, StudyState.GoalReached, StudyState.AfterBreak, StudyState.Paused -> study
+    StudyState.FirstWords, StudyState.Ready, StudyState.GoalReached, StudyState.AfterBreak, StudyState.Spread, StudyState.Paused -> study
     else -> null
 }
 
@@ -274,6 +286,7 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                 StudyState.Ready -> Heading(pluralStringResource(Res.plurals.today_ready, total, grouped(total)), readyLine(ui))
                 StudyState.GoalReached -> Heading(stringResource(Res.string.today_goal_title), pluralStringResource(Res.plurals.today_left, total, grouped(total)))
                 StudyState.AfterBreak -> Heading(backTitle(today), backLine(today))
+                StudyState.Spread -> Heading(pluralStringResource(Res.plurals.today_ready, total, grouped(total)), spreadLine(today))
                 StudyState.Paused -> {
                     val most = ui.settings.maxReviewsPerDay
                     Heading(
@@ -283,7 +296,8 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                 }
                 StudyState.MaxReached -> {
                     val most = ui.settings.maxReviewsPerDay
-                    Heading(
+                    if (today.back?.spread != null) Heading(stringResource(Res.string.today_done_title), spreadLine(today))
+                    else Heading(
                         if (most > 0) pluralStringResource(Res.plurals.today_max_title, most, grouped(most)) else stringResource(Res.string.today_done_title),
                         stringResource(Res.string.today_max_line) + " " + pluralStringResource(Res.plurals.today_held, held, grouped(held)),
                     )
@@ -310,18 +324,31 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                 StudyState.AfterBreak -> backNote(ui)?.let { Note(it) }
                 StudyState.StepsLeft -> if (!tight && !today.more().none) Note(stringResource(Res.string.today_steps_note))
                 StudyState.MaxReached -> if (today.waiting > 0) Note(pluralStringResource(Res.plurals.today_steps_waiting, today.waiting, today.waiting))
-                StudyState.Paused -> TextButton(
-                    onClick = actions.changeLimits,
-                    shapes = pressShapes(),
-                    contentPadding = PaddingValues(horizontal = Spacing.s),
-                    // The words stand level with the rest of the panel, and the press shows around them.
-                    modifier = Modifier.padding(top = Spacing.xs).offset(x = -Spacing.s).heightIn(min = 48.dp),
-                    colors = ButtonDefaults.textButtonColors(contentColor = colors.primary),
-                ) { Text(stringResource(Res.string.today_change)) }
+                StudyState.Paused -> PanelLink(stringResource(Res.string.today_change), actions.changeLimits)
                 else -> Unit
             }
+            today.back?.takeIf { it.spread != null }?.let { back -> PanelLink(stringResource(Res.string.today_spread_stop)) { actions.stopSpread(back) } }
         }
     }
+}
+
+/** A choice about the day's cards, under everything else in the panel. */
+@Composable
+private fun PanelLink(label: String, onClick: () -> Unit) = TextButton(
+    onClick = onClick,
+    shapes = pressShapes(),
+    contentPadding = PaddingValues(horizontal = Spacing.s),
+    // The words stand level with the rest of the panel, and the press shows around them.
+    modifier = Modifier.padding(top = Spacing.xs).offset(x = -Spacing.s).heightIn(min = 48.dp),
+    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primary),
+) { Text(label) }
+
+/** The reviews that a spread keeps for other days, about how many days they take, and that new words wait as long, unless a few are back already. */
+@Composable
+private fun spreadLine(today: TodayProgress): String {
+    val days = today.back?.spread?.days ?: 0
+    val left = pluralStringResource(Res.plurals.today_spread_left, days, days, grouped(today.reviewsHeld))
+    return if (today.newPaused) left + " " + stringResource(Res.string.today_spread_new) else left
 }
 
 /** New cards to study alone: how [many], and whether they are [more] than the day has. */
@@ -339,7 +366,7 @@ internal fun newCards(state: StudyState, today: TodayProgress): NewCards? = when
     else -> null
 }
 
-private val WITH_NEW = setOf(StudyState.Ready, StudyState.GoalReached, StudyState.AfterBreak, StudyState.Paused, StudyState.MaxReached)
+private val WITH_NEW = setOf(StudyState.Ready, StudyState.GoalReached, StudyState.AfterBreak, StudyState.Spread, StudyState.Paused, StudyState.MaxReached)
 
 @Composable
 private fun NewButton(cards: NewCards, actions: StudyActions, modifier: Modifier = Modifier) {
@@ -680,7 +707,7 @@ private fun WordRows(words: List<SlippingWord>, onOpen: (String) -> Unit, modifi
 @Composable
 private fun WordRow(word: SlippingWord, onOpen: (String) -> Unit, modifier: Modifier) {
     WordAndMeaning(
-        word = { Text(fr(word.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = Spacing.xs)) },
+        word = { Text(saidInFrench(fr(word.term)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = Spacing.xs)) },
         meaning = {
             Text(
                 en(word.meaning),
@@ -690,7 +717,7 @@ private fun WordRow(word: SlippingWord, onOpen: (String) -> Unit, modifier: Modi
                 modifier = Modifier.padding(vertical = Spacing.xs),
             )
         },
-        modifier = modifier.fillMaxWidth().clickable(role = Role.Button) { onOpen(word.id) }.heightIn(min = 48.dp),
+        modifier = modifier.fillMaxWidth().bleed(Spacing.s).clickable(role = Role.Button) { onOpen(word.id) }.heightIn(min = 48.dp).padding(horizontal = Spacing.s),
     )
 }
 

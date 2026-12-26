@@ -12,10 +12,12 @@
 package app.ouilearn.data
 
 import kotlin.concurrent.Volatile
-import kotlin.concurrent.atomics.AtomicLong
-import kotlin.concurrent.atomics.plusAssign
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -25,14 +27,17 @@ import kotlinx.coroutines.withContext
  * phone, so a screen that opens again finds it ready.
  */
 internal class KeptLists {
-    private val changes = AtomicLong(0)
+    private val _changes = MutableStateFlow(0L)
+
+    /** How often the cards have changed, for a page that stays open and reads its lists again. */
+    val changes: StateFlow<Long> = _changes.asStateFlow()
     private val lists = ArrayList<Kept<*>>()
 
     fun <T : Any> list(): Kept<T> = Kept<T>().also { lists += it }
 
     /** Forgets every list, once a change to the cards is saved. One being worked out meanwhile is never read from here. */
     fun clear() {
-        changes += 1L
+        _changes.update { it + 1 }
         lists.forEach { it.clear() }
     }
 
@@ -44,7 +49,7 @@ internal class KeptLists {
         private val lock = Mutex()
 
         /** The list if it is there already, whatever it was made for. */
-        fun current(): T? = held?.takeIf { it.asOf == changes.load() }?.value
+        fun current(): T? = held?.takeIf { it.asOf == changes.value }?.value
 
         /**
          * The list for [key], worked out by [make] in [context] if it isn't kept. Screens that open together
@@ -55,8 +60,8 @@ internal class KeptLists {
         suspend fun get(key: Any? = null, context: CoroutineContext = Dispatchers.Default, make: suspend () -> T): T =
             find(key) ?: lock.withLock {
                 find(key) ?: withContext(context) {
-                    val asOf = changes.load()
-                    make().also { if (asOf == changes.load()) held = Held(it, key, asOf) }
+                    val asOf = changes.value
+                    make().also { if (asOf == changes.value) held = Held(it, key, asOf) }
                 }
             }
 
@@ -64,6 +69,6 @@ internal class KeptLists {
             held = null
         }
 
-        private fun find(key: Any?): T? = held?.takeIf { it.key == key && it.asOf == changes.load() }?.value
+        private fun find(key: Any?): T? = held?.takeIf { it.key == key && it.asOf == changes.value }?.value
     }
 }

@@ -26,7 +26,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -70,7 +69,6 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.isNextKey
-import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.reportItem
@@ -82,6 +80,7 @@ import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practise_hint
+import app.ouilearn.ui.res.practise_hint_browse
 import app.ouilearn.ui.res.practise_next
 import app.ouilearn.ui.res.practise_question
 import app.ouilearn.ui.res.practise_register_formal
@@ -118,6 +117,7 @@ class PractiseViewModel(
     private val deckReady: StateFlow<Boolean>,
     private val settingsRepo: SettingsRepository,
     private val speaker: Speaker,
+    private val first: String? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow<Drill?>(null)
     val state: StateFlow<Drill?> = _state.asStateFlow()
@@ -132,15 +132,19 @@ class PractiseViewModel(
                 .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
             pool = content.situations()
                 .associateWith { s -> entries.filter { s.id in it.uses } }
-                .filterValues { it.size >= 2 }
-            next()
+                .filterValues { it.size >= LEAST }
+            ask(pool.entries.firstOrNull { it.key.id == first } ?: return@launch next())
         }
     }
 
     fun next() {
         // A different situation each time, when there is more than one.
         val previous = _state.value?.situation
-        val (situation, entries) = pool.entries.filter { it.key != previous }.randomOrNull() ?: pool.entries.randomOrNull() ?: return
+        ask(pool.entries.filter { it.key != previous }.randomOrNull() ?: pool.entries.randomOrNull() ?: return)
+    }
+
+    private fun ask(asked: Map.Entry<Situation, List<Entry>>) {
+        val (situation, entries) = asked
         val registers = entries.map { it.register }.distinct()
         val register = registers.random()
         _state.value = Drill(
@@ -165,12 +169,17 @@ class PractiseViewModel(
     override fun onCleared() {
         speaker.stop()
     }
+
+    companion object {
+        /** The fewest expressions a situation needs, so that there is a choice of how to say it. */
+        const val LEAST = 2
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun PractiseScreen(onBack: () -> Unit) {
-    val vm = appViewModel { PractiseViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.settings, it.speaker) }
+fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
+    val vm = appViewModel { PractiseViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.settings, it.speaker, situation) }
     val drill by vm.state.collectAsStateWithLifecycle()
     // Nothing here is lost on leaving, so a swipe to the right goes back; once the answers show, a
     // swipe to the left brings another situation.
@@ -196,7 +205,7 @@ fun PractiseScreen(onBack: () -> Unit) {
                 val prompt = fr(d.situation.prompt(frenchUi()))
                 Ask(
                     line = fr(d.situation.title(frenchUi())),
-                    length = prompt.length,
+                    asked = prompt,
                     under = {
                         Text(
                             stringResource(
@@ -246,16 +255,17 @@ fun PractiseScreen(onBack: () -> Unit) {
                             }
                         }
                     }
-                    FilledTonalButton(onClick = vm::next, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    Button(onClick = vm::next, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                         Text(stringResource(Res.string.practise_next))
                         NextKeyHint(Modifier.padding(start = 10.dp))
                     }
                 }
                 Text(
-                    stringResource(Res.string.practise_hint),
+                    stringResource(if (d.revealed) Res.string.practise_hint_browse else Res.string.practise_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Start,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }

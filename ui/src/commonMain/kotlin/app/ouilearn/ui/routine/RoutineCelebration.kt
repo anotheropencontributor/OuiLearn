@@ -42,6 +42,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.ui.components.Confetti
+import app.ouilearn.ui.components.PassingNote
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.platform.DayNameStyle
@@ -108,37 +109,39 @@ fun RoutineCelebration() {
         container.lookAtClock()
         onPauseOrDispose {}
     }
-    val day = shown ?: return
+    val day = shown
     LaunchedEffect(day) {
+        if (day == null) return@LaunchedEffect
         haptics.confirm()
         delay(CELEBRATION_MS)
         shown = null
     }
     Box(Modifier.fillMaxSize()) {
-        Confetti(trigger = "routine-$day", modifier = Modifier.fillMaxSize())
-        Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.primaryContainer,
-            tonalElevation = 6.dp,
-            shadowElevation = 6.dp,
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .statusBarsPadding()
-                .padding(top = 16.dp)
-                .semantics { liveRegion = LiveRegionMode.Polite },
+        if (day != null) Confetti(trigger = "routine-$day", modifier = Modifier.fillMaxSize())
+        PassingNote(day, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 16.dp)) { RoutineDone() }
+    }
+}
+
+@Composable
+private fun RoutineDone() {
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.primaryContainer,
+        tonalElevation = 6.dp,
+        shadowElevation = 6.dp,
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+    ) {
+        Row(
+            Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(
-                Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(Icons.Outlined.Celebration, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
-                Text(
-                    stringResource(Res.string.routine_celebrate),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-            }
+            Icon(Icons.Outlined.Celebration, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+            Text(
+                stringResource(Res.string.routine_celebrate),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
         }
     }
 }

@@ -15,17 +15,26 @@ import app.ouilearn.core.conjugation.ConjugationDrill
 import app.ouilearn.core.conjugation.ConjugationMode
 import app.ouilearn.core.conjugation.TranslationDirection
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.text.VerbTense
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
+ * Whether new forms are chosen before they are typed. [Beginner] is for someone who started here as a new
+ * learner and hasn't picked: they choose up to A2, and type from B1. [stored] is never changed.
+ */
+enum class Choosing(internal val stored: String) { On("on"), Off("off"), Beginner("beginner") }
+
+/**
  * How the learner last set up Conjugation practice: [typing] false means flip cards. Until they tick
  * or untick a tense ([tensesPicked]), the tenses follow their level: see [tensesFor]. [commonVerbs]
  * is null until the learner turns common verbs first on or off themselves; until then it also follows
  * their level (see [commonVerbsFirst]). [length] is how many questions a round has, [KEEP_GOING] for
- * one without an end, and null until the first round (see [lengthFor]).
+ * one without an end, and null until the first round (see [lengthFor]). [choosing] is whether new forms
+ * are chosen from three before they are typed, and null until then too (see [choosesFirst]).
  */
 data class ConjugationChoices(
     val mode: ConjugationMode = ConjugationMode.Conjugate,
@@ -35,8 +44,10 @@ data class ConjugationChoices(
     val tensesPicked: Boolean = false,
     val commonVerbs: Boolean? = null,
     val length: Int? = null,
+    val choosing: Choosing? = null,
 ) {
-    fun tensesFor(level: Level): Set<VerbTense> = if (tensesPicked) tenses else ConjugationDrill.defaultTenses(level)
+    /** [beginning] is as in [beginsVerbs]. */
+    fun tensesFor(level: Level, beginning: Boolean): Set<VerbTense> = if (tensesPicked) tenses else ConjugationDrill.defaultTenses(level, beginning)
 
     /** Whether common verbs come first for a learner at [level]: their own choice, or on up to B1. */
     fun commonVerbsFirst(level: Level): Boolean = commonVerbs ?: (level <= ConjugationDrill.COMMON_BY_DEFAULT_UP_TO)
@@ -47,9 +58,42 @@ data class ConjugationChoices(
      */
     fun lengthFor(practised: Boolean): Int = length ?: if (practised) KEEP_GOING else LENGTHS.first()
 
+    /** [choosing] before it is saved: anyone who had [practised] before it existed goes on typing. */
+    fun choosingFor(practised: Boolean): Choosing = choosing ?: if (practised) Choosing.Off else Choosing.Beginner
+
+    /** Whether a new form is chosen from three before it is typed, for a learner at [level]. */
+    fun choosesFirst(practised: Boolean, level: Level): Boolean = typing && when (choosingFor(practised)) {
+        Choosing.On -> true
+        Choosing.Off -> false
+        Choosing.Beginner -> level <= CHOOSING_BY_DEFAULT_UP_TO
+    }
+
     companion object {
+        val CHOOSING_BY_DEFAULT_UP_TO = Level.A2
+
+        /**
+         * Whether a form is still new enough to choose rather than type, after so many answers [right] in its
+         * tense. First every form of the tense is, then only those of verbs the learner hasn't [started] a card of.
+         */
+        fun isNew(right: Int, started: Boolean): Boolean = right < TENSE_IS_NEW || right < MOST_COUNTED && !started
+
+        /** One round's worth of right answers. */
+        private const val TENSE_IS_NEW = 10
+
+        /** Two rounds' worth. Nothing is counted after that. */
+        internal const val MOST_COUNTED = 20
+
         const val KEEP_GOING = 0
         val LENGTHS = listOf(10, 20, KEEP_GOING)
+
+        /**
+         * Whether the learner has yet to meet the forms of a verb: the lesson on the present isn't among those
+         * [done], and fewer than [SOME_ROUNDS] answers here were [right].
+         */
+        fun beginsVerbs(lessons: List<Lesson>, done: Set<String>, right: Int): Boolean =
+            right < SOME_ROUNDS && Lessons.teaching(VerbTense.Present, lessons)?.let { it.id !in done } == true
+
+        private const val SOME_ROUNDS = 30
     }
 }
 
@@ -75,9 +119,28 @@ class ConjugationSetup(private val prefs: KeyValueStore) {
                 else -> putString(KEY_COMMON_VERBS, if (next.commonVerbs) ON else OFF)
             }
             putString(KEY_LENGTH, next.length?.toString())
+            putString(KEY_CHOOSING, next.choosing?.stored)
         }
         _choices.value = next
     }
+
+    /**
+     * How many French answers in [tense] were right on the first try since the learner began with choosing, up to
+     * [ConjugationChoices.MOST_COUNTED]. It only says when to stop helping, and nothing about what they know.
+     */
+    fun rightIn(tense: VerbTense): Int = locked(this) { counted()[tense.name] ?: 0 }
+
+    fun countRight(tense: VerbTense): Unit = locked(this) {
+        val all = counted()
+        val right = all[tense.name] ?: 0
+        if (right >= ConjugationChoices.MOST_COUNTED) return@locked
+        val next = all + (tense.name to right + 1)
+        prefs.edit { putString(KEY_RIGHT, next.entries.joinToString(",") { "${it.key}=${it.value}" }) }
+    }
+
+    private fun counted(): Map<String, Int> = prefs.string(KEY_RIGHT).orEmpty().split(',').mapNotNull { one ->
+        one.substringAfter('=', "").toIntOrNull()?.let { one.substringBefore('=') to it }
+    }.toMap()
 
     /** Whether the learner has ever set anything up here, or started a round. */
     val isTouched: Boolean get() = prefs.string(KEY_MODE) != null
@@ -106,6 +169,7 @@ class ConjugationSetup(private val prefs: KeyValueStore) {
                 else -> null
             },
             length = prefs.string(KEY_LENGTH)?.toIntOrNull()?.takeIf { it in ConjugationChoices.LENGTHS },
+            choosing = prefs.string(KEY_CHOOSING)?.let { stored -> Choosing.entries.firstOrNull { it.stored == stored } },
         )
     }
 
@@ -117,6 +181,8 @@ class ConjugationSetup(private val prefs: KeyValueStore) {
         const val KEY_TENSES_PICKED = "tenses_picked"
         const val KEY_COMMON_VERBS = "common_verbs"
         const val KEY_LENGTH = "length"
+        const val KEY_CHOOSING = "choosing"
+        const val KEY_RIGHT = "right_by_tense"
         const val ON = "on"
         const val OFF = "off"
     }

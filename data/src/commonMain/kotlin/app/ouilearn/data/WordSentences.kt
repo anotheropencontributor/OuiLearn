@@ -12,8 +12,9 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.reading.GlossaryItem
+import app.ouilearn.core.reading.GlossedWords
 import app.ouilearn.core.text.SentencePairs
-import app.ouilearn.core.text.WordMarker
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -47,11 +48,12 @@ class WordSentences internal constructor(private val finder: WordFinder, private
         val lessons = content.lessons().lessons.filter { it.id in lessonIds || wordId in it.words }
         val texts = content.reading().texts.filter { it.id in textIds }
 
+        val meanings = finder.meanings(listOf(wordId))
         val fromLessons = lessons.map { l ->
-            Place(SentenceSource(true, l.id, l.title, l.titleFr, l.level)) { l.examples.asSequence().map { Found(SentencePairs.Pair(it.fr, it.en)) } }
+            Place(SentenceSource(true, l.id, l.title, l.titleFr, l.level), emptyList()) { l.examples.asSequence().map { Found(SentencePairs.Pair(it.fr, it.en)) } }
         }
         val fromTexts = texts.map { t ->
-            Place(SentenceSource(false, t.id, t.title, null, t.level)) {
+            Place(SentenceSource(false, t.id, t.title, null, t.level), t.glossary) {
                 t.paragraphs.asSequence().flatMapIndexed { i, p -> SentencePairs.of(p.fr, p.en).map { Found(it, i) } }
             }
         }
@@ -59,7 +61,7 @@ class WordSentences internal constructor(private val finder: WordFinder, private
         val sentences = ArrayList<WordSentence>(SENTENCES)
         for (place in places) {
             if (sentences.size == SENTENCES) break
-            place.sentence(wordId, marker, known = sentences.map { it.fr })?.let { sentences += it }
+            place.sentence(wordId, GlossedWords(place.glossary, marker), meanings, known = sentences.map { it.fr })?.let { sentences += it }
         }
         val shown = sentences.map { it.source }.toSet()
         WordMeetings(
@@ -81,18 +83,19 @@ class WordSentences internal constructor(private val finder: WordFinder, private
     /** A sentence of a lesson or a text, with the text's [paragraph] it is in. */
     private class Found(val pair: SentencePairs.Pair, val paragraph: Int? = null)
 
-    private class Place(val source: SentenceSource, val found: () -> Sequence<Found>) {
+    private class Place(val source: SentenceSource, val glossary: List<GlossaryItem>, val found: () -> Sequence<Found>) {
         /**
          * The sentence here that shows the word best, close to [GOOD_LENGTH] letters: long enough to
          * say something, short enough to read at a glance. One where the word could be read as
-         * another word as well is left out.
+         * another word as well is left out, and so is one where the text's glossary explains another word.
          */
-        fun sentence(wordId: String, marker: WordMarker, known: List<String>): WordSentence? = found()
+        fun sentence(wordId: String, words: GlossedWords, meanings: Map<String, List<String>>, known: List<String>): WordSentence? = found()
             .filter { it.pair.fr.length in MIN_LENGTH..MAX_LENGTH && it.pair.fr !in known }
             .mapNotNull { found ->
                 val pair = found.pair
-                val word = marker.tappable(pair.fr).firstOrNull { it.word?.id == wordId && it.other == null } ?: return@mapNotNull null
-                WordSentence(pair.fr, pair.en, word.start, word.end, source, found.paragraph)
+                val word = words.of(pair.fr)
+                    .firstOrNull { w -> w.card { meanings[it].orEmpty() } == wordId && (w.word.other == null || w.item?.card == wordId) }?.word ?: return@mapNotNull null
+                WordSentence(pair.fr, pair.en, word.start, word.until, source, found.paragraph)
             }
             .minByOrNull { abs(it.fr.length - GOOD_LENGTH) }
     }

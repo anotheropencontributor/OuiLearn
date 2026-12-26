@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,6 +44,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.OtherAuxiliary
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbConjugation
 import app.ouilearn.core.text.VerbForm
@@ -52,6 +55,9 @@ import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.conjugation_aux_either
+import app.ouilearn.ui.res.conjugation_aux_movement
+import app.ouilearn.ui.res.conjugation_aux_object
 import app.ouilearn.ui.res.conjugation_hide
 import app.ouilearn.ui.res.conjugation_no_compound_tenses
 import app.ouilearn.ui.res.conjugation_other_forms
@@ -123,6 +129,19 @@ import app.ouilearn.ui.theme.LocalCardFont
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
+/** When the verb takes the auxiliary its table doesn't show, in a sentence, or null for a verb with only one. */
+@Composable
+private fun otherAuxiliaryNote(conjugation: VerbConjugation): String? = when (conjugation.otherAuxiliary) {
+    null -> null
+    OtherAuxiliary.WithObject -> stringResource(Res.string.conjugation_aux_object, conjugation.pastParticiple)
+    OtherAuxiliary.Movement -> stringResource(Res.string.conjugation_aux_movement, conjugation.pastParticiple)
+    OtherAuxiliary.Either -> remember(conjugation.infinitive) {
+        FrenchConjugator.withOtherAuxiliary(conjugation.infinitive)?.tenses?.get(VerbTense.PasseCompose)?.get(THIRD_PERSON)?.spoken
+    }?.let { stringResource(Res.string.conjugation_aux_either, if (conjugation.auxiliary == VerbAuxiliary.Etre) "avoir" else "être", it) }
+}
+
+private const val THIRD_PERSON = 2
+
 /**
  * Expandable verb conjugation card for [EntryScreen]. Shows the auxiliary and past participle at a
  * glance, and expands to its tenses and moods with audio playback for each person, then the forms
@@ -184,6 +203,9 @@ fun ConjugationSection(
                         .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
+                    otherAuxiliaryNote(conjugation)?.let {
+                        Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     Row(
                         Modifier
                             .fillMaxWidth()
@@ -235,10 +257,10 @@ fun ConjugationSection(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             WordAndMeaning(
-                                word = { Text(fr(line.pronoun), style = personStyle, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                word = { Text(saidInFrench(fr(line.pronoun)), style = personStyle, color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                 meaning = {
                                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                        Text(fr(line.form), style = formStyle)
+                                        Text(saidInFrench(fr(line.form)), style = formStyle)
                                         if (translation != null) {
                                             Text(
                                                 en(translation),
@@ -292,7 +314,7 @@ fun ConjugationSection(
                                     word = { Text(verbFormLabel(form), style = personStyle, color = MaterialTheme.colorScheme.onSurfaceVariant) },
                                     meaning = {
                                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                            Text(fr(french), style = formStyle)
+                                            Text(saidInFrench(fr(french)), style = formStyle)
                                             if (english != null) {
                                                 Text(
                                                     en(english),

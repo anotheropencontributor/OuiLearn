@@ -83,6 +83,7 @@ class EnglishSpellingTest {
         assertEquals("« le centre » means the center", us("« le centre » means the centre"))
         assertEquals("near le centre commercial", us("near le centre commercial"))
         assertEquals("une civilisation", us("une civilisation"))
+        assertEquals("(s'évaporer) to evaporate", uk("(s'évaporer) to evaporate"))
     }
 
     @Test
@@ -106,6 +107,35 @@ class EnglishSpellingTest {
         assertFalse(EnglishSpelling.sameAnswer("elevator", "lift"))
         assertFalse(EnglishSpelling.sameAnswer("autumn", "fall"))
         assertFalse(EnglishSpelling.sameAnswer("colour", "flavor"))
+    }
+
+    @Test
+    fun britishWordsForMailCornAndHireAreRightAnswers() {
+        listOf("post" to "mail", "corn" to "sweetcorn", "hire" to "rental", "mister" to "mr", "mr" to "mister").forEach { (typed, accepted) ->
+            assertTrue(EnglishSpelling.sameAnswer(typed, accepted), "$typed for $accepted")
+        }
+        // A post is also a stake, a corn also grows on a foot, and to hire is also to take on staff.
+        listOf("mail" to "post", "sweetcorn" to "corn", "rental" to "hire").forEach { (typed, accepted) ->
+            assertFalse(EnglishSpelling.sameAnswer(typed, accepted), "$typed for $accepted")
+        }
+    }
+
+    @Test
+    fun anyMoreIsOneWordOrTwo() {
+        assertTrue(EnglishSpelling.sameAnswer("i'm not hungry anymore", "i'm not hungry any more"))
+        assertTrue(EnglishSpelling.sameAnswer("not any more", "not anymore"))
+        assertFalse(EnglishSpelling.sameAnswer("any moreover", "anymoreover"))
+    }
+
+    @Test
+    fun anyMoreIsShownAsOneWordOutsideTheUk() {
+        val text = "I'm not hungry any more."
+        assertEquals(text, EnglishSpelling.convert(text, EnglishVariant.UK))
+        assertEquals("I'm not hungry anymore.", EnglishSpelling.convert(text, EnglishVariant.US))
+        assertEquals("I'm not hungry anymore.", EnglishSpelling.convert(text, EnglishVariant.Canada))
+        // A comparison keeps two words.
+        val comparison = "I don't like it any more than you do."
+        assertEquals(comparison, EnglishSpelling.convert(comparison, EnglishVariant.US))
     }
 
     @Test
@@ -233,7 +263,7 @@ class EnglishSpellingTest {
 
         /** The French ones are quoted in a note without « ». */
         val ALWAYS_S = """
-            advertise advertised advertises advertising advisable advise advised advises advising anise appraise
+            advertise advertised advertisers advertises advertising advisable advise advised advises advising anise appraise
             arise arises arising assises braise braised bruise bruised chastise circumcise circumcised comprise
             comprised comprises compromise compromised compromising concise cruise cruising demise despise despised
             despises devise devised devises devising disable disguise disguised disguises disguising enterprise
@@ -244,8 +274,8 @@ class EnglishSpellingTest {
             revising rise rises rising sunrise supervise supervised supervises supervising surmise surprise surprised
             surprises surprising televise televised tortoise treatise turquoise uncompromising unwise uprising vise
             wise
-            aise chaise contredise crise emprise française françoise gourmandises grise insoumise marseillaise
-            mauvaise mise mises mouise prise prises reprise reprises siamoises signalisation églises
+            aise bêtises chaise contredise crise crises emprise française françoise gourmandises grise insoumise marseillaise
+            mauvaise mise mises mouise prise prises reprise reprises siamoises signalisation valise églises
         """.trim().split(Regex("\\s+")).toSet()
     }
 }

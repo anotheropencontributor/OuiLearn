@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
@@ -283,6 +284,8 @@ class TodayTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             waitFor("Good to see you again")
             assertTrue(shows("Study all 16") && shows("10 of the 16 cards are new."))
+            click("Keep them together")
+            waitFor("Should new words wait?")
             click("Yes, wait")
             waitUntil(timeoutMillis = 30_000) { !shows("Should new words wait?") }
             assertEquals(true, runBlocking { app.container.settings.current().newWaitAfterBreak })
@@ -301,6 +304,43 @@ class TodayTest {
             click("Done")
             waitFor("4 cards are left")
             assertTrue(shows("You’ve done 2 today."))
+        }
+    }
+
+    /** The day's part and what is left for later, and back to all of them, which can be taken back. */
+    @Test
+    fun aLongBreakCanBeSpreadOverSeveralDays() = withApp({ it.copy(firstDays = false, dailyGoal = 2, newPerDay = 10) }) { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            val longAgo = nowMillis() - 60 * 86_400_000L
+            app.container.study.buildQueue(settings, now = longAgo).take(8).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Spread out the reviews?")
+            assertTrue(shows("8 are waiting. If you spread them out, you get up to 5 a day for about 4 days", substring = true))
+            click("Spread them out")
+            waitFor("5 cards are ready")
+            assertTrue(shows("Still to come: 3, over about 2 days. New words come back after that."))
+            assertFalse(shows("Spread out the reviews?"))
+            val spread = runBlocking { app.container.settings.current() }
+            click("Stop spreading them out")
+            waitFor("Good to see you again")
+            assertTrue(shows("Study all 8") && !shows("Spread out the reviews?"))
+            click("Undo")
+            waitFor("5 cards are ready")
+            assertEquals(spread, runBlocking { app.container.settings.current() })
+            onNode(named("Study") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+            repeat(5) {
+                click("Show answer")
+                waitFor("Easy", substring = true)
+                onAllNodes(named("Easy", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+                waitForIdle()
+            }
+            waitFor("These reviews were left for another day. Doing some now leaves fewer for later.")
+            click("Done")
+            waitFor("Done for today")
+            assertTrue(shows("Still to come: 3, over about 2 days. New words come back after that."))
         }
     }
 
@@ -724,7 +764,7 @@ class TodayTest {
         runBlocking {
             val settings = app.container.settings.current()
             val longAgo = nowMillis() - 60 * 86_400_000L
-            app.container.study.buildQueue(settings, now = longAgo).take(6).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
+            app.container.study.buildQueue(settings, now = longAgo).take(5).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
         }
         runDesktopComposeUiTest(width = 1280, height = 800) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
@@ -805,6 +845,33 @@ class TodayTest {
         waitFor(text)
         onAllNodes(named(text) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
+    }
+
+    /** A beginner's next text is the one they know most of, the same on both pages, and each says how much that is. */
+    @Test
+    fun todayAndReadingSuggestTheTextABeginnerKnowsMostOf() = withDesktopApp({ pastSetup(it).copy(startLevel = Level.A1, firstDays = false) }, day = TEXT_DAY) { app ->
+        val container = app.container
+        val (title, known) = runBlocking {
+            val texts = container.content.reading().texts.filter { it.level == Level.A1 }
+            // One from further down the list, which wouldn't have its turn for weeks.
+            val text = texts.last { it.kind == ReadingKind.Retold }
+            val words = container.deck.finder.textUses().inEach(listOf(text.id)).getValue(text.id)
+            for (word in words.take(words.size / 2)) container.study.mark(word, Flag.Mastered, container.settings.current())
+            texts.filter { it != text }.take(3).forEach { container.activityProgress.markReading(it.id, true) }
+            text.title to container.deck.finder.knownIn(Level.A1).getValue(text.id)
+        }
+        assertTrue(known.known >= 10, "$known")
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            // A phone of this height has no line to spare for it, so it stands beside the panel's name.
+            waitFor("Next for you · You already know ${known.known} words in it")
+            assertTrue(shows(title))
+            assertEquals(0f, scrollRoom())
+            click("Learn")
+            click("Reading")
+            waitFor("You already know ${known.known} words in it, so it comes next.")
+            assertTrue(shows("Next at your level") && shows(title))
+        }
     }
 
     /**

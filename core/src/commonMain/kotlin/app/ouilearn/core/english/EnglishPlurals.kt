@@ -25,10 +25,18 @@ object EnglishPlurals {
         return found.map { text.substring(0, start) + it }
     }
 
+    /** Whether [word] ends in what takes "es" and not "s": "boxes" is of "box", and "interes" isn't of "inter". */
+    internal fun takesEs(word: String): Boolean = ES_AFTER.any { word.endsWith(it) }
+
+    /** Whether [word] is a plural no rule makes, as "leaves" and "lives" are. */
+    fun isIrregular(word: String): Boolean = word in IRREGULAR
+
+    private val ES_AFTER = listOf("s", "x", "z", "o", "ch", "sh")
+
     private fun regular(word: String): List<String> = when {
         word.length < 4 || !word.endsWith("s") || word.endsWith("ss") || word.endsWith("us") || word.endsWith("is") -> emptyList()
         word.endsWith("ies") -> listOf(word.dropLast(3) + "y", word.dropLast(1))
-        word.endsWith("es") -> listOf(word.dropLast(1), word.dropLast(2))
+        word.endsWith("es") -> listOfNotNull(word.dropLast(1), word.dropLast(2).takeIf(::takesEs))
         else -> listOf(word.dropLast(1))
     }
 

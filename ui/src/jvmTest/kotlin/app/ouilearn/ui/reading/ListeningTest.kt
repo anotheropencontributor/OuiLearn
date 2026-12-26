@@ -47,7 +47,7 @@ class ListeningTest {
         val speeds = mutableListOf<Float>()
         private var end = CompletableDeferred<SpeechEnd>()
 
-        override fun speak(text: String, settings: Settings) = Unit
+        override fun say(text: String, settings: Settings) = Unit
 
         override fun stop() = Unit
 
@@ -175,6 +175,21 @@ class ListeningTest {
         voice.says("deux")
         voice.ends(SpeechEnd.Failed)
         shows { it == ListeningUi(1, playing = false) }
+        // Pressing Next doesn't forget that it could read.
+        listening.play(2)
+        voice.says("trois")
+        voice.ends(SpeechEnd.Failed)
+        shows { it == ListeningUi(2, playing = false) }
+        listening.close()
+        listening.start(text, from = 0)
+        voice.says("un")
+        voice.ends(SpeechEnd.Failed)
+        shows { it?.quiet == true }
         Unit
+    }
+
+    @Test
+    fun aParagraphIsReadAsItIsWritten() {
+        assertEquals("Un café (ou un thé) au +33 6, puis on verra…", Speaker.paragraph("[…] Un café (ou un thé) au +33 6, puis on verra…"))
     }
 }

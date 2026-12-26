@@ -62,6 +62,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -96,6 +97,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
@@ -117,6 +119,7 @@ import app.ouilearn.ui.res.pick_search
 import app.ouilearn.ui.res.pick_select_all
 import app.ouilearn.ui.res.pick_selected
 import app.ouilearn.ui.res.pick_title
+import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.NonCancellable
@@ -426,11 +429,11 @@ private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onO
         ) {
         Spacer(Modifier.width(4.dp))
         Column(Modifier.weight(1f)) {
-            Text(term, style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
-            Text(meaning, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+            Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+            Text(meaning, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.width(8.dp))
-        Text(word.level, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 8.dp))
+        Text(word.level, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 8.dp))
         }
     }
 }

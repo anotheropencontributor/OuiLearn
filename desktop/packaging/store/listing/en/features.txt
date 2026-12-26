@@ -1,20 +1,20 @@
-Spaced-repetition flashcards (FSRS), from beginner to advanced (A1–C2)
-About 20,000 words, most common first, with English translations, examples, synonyms, opposites, and formality labels
-A page for each point of grammar, and one search for words, expressions, lessons, grammar, and texts
-130+ texts to read, from everyday messages to Molière, Hugo, and Proust, with questions, and room for texts of your own
-100+ lessons with key phrases, a conversation, and exercises
-A list of what you missed, with the right answers, at the end of each round
-100+ common mistakes English speakers make, explained and drilled
-Click any word in a lesson or text to look it up and add it to your cards
-Notes beside any lesson, text, or word, and cards made from a list of words, such as the vocabulary for a class
-France and Québec French, with your region’s words first
-Conjugation in the tenses you choose, and trainers for expressions, constructions, and linking words
-“Le or la?”: the endings that show a noun’s gender
-Flip the card or type your answer, with gender and accents checked
-A key for every answer, shortcuts for every page, and right-click menus
-Routines with a tense, topic, lesson, or text for each day, the same every week or different, to keep and send to others
-Your words known at each level, with goals, streaks, and a study calendar
-Works offline: no account, no ads, and no tracking
-Password-protected backups, daily automatic backups, and Anki export
-Interface in English, French, or Québec French
-Light, dark, and pure black themes in nine colour sets
+Flashcards that come back just before you’d forget them (spaced repetition with FSRS)
+About 20,000 words, most common first, nearly all with an example sentence
+800+ expressions sorted into families such as food, animals, and feelings
+The French of France or of Québec, with your region’s words first
+140+ lessons, from ordering at a café to reading a contract, with every answer explained
+150+ texts with questions, from a note on the fridge to Molière, Hugo, and Proust
+Texts read aloud, one paragraph at a time, and more slowly if you like
+Click any word in a lesson or a text to see what it means and add it to your cards
+Synonyms and opposites that open with a click
+A page for each point of grammar, with its lessons, exercises, and common mistakes
+Practice on verb tenses, expressions, and the endings that show a noun’s gender
+100+ mistakes English speakers make, explained and practised
+A word list from class turned into cards, which you see before they are added
+Texts of your own, and notes beside any lesson, text, or word
+Typed answers checked for gender and accents, or cards to flip
+A routine for the days you choose, with a ready-made plan for your first two weeks
+A key for every answer, and shortcuts for every page
+Backups with an optional password, daily if you like, and export to Anki
+An interface in English, French, or Québec French, with light, dark, and pure black themes
+Works offline, with no account, ads, or tracking

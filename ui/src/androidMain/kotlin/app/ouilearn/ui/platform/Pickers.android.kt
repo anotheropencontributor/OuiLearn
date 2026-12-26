@@ -49,11 +49,12 @@ actual fun rememberOpenDocument(onResult: (file: String?) -> Unit): Launcher<Lis
 }
 
 @Composable
-actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder: String) -> Unit, onFailed: () -> Unit): Launcher<Unit> {
+actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder: String, lost: Boolean) -> Unit, onFailed: () -> Unit): Launcher<Unit> {
     val context = LocalContext.current
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) {
             val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            val held = context.contentResolver.persistedUriPermissions.any { it.uri == uri && it.isWritePermission }
             try {
                 context.contentResolver.takePersistableUriPermission(uri, flags)
                 // Android keeps a limited number of these grants per app: give back the old folder's.
@@ -61,7 +62,7 @@ actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder:
                 if (before.isNotEmpty() && before != uri.toString()) {
                     val _ = runCatching { context.contentResolver.releasePersistableUriPermission(Uri.parse(before), flags) }
                 }
-                onPicked(uri.toString())
+                onPicked(uri.toString(), !held)
             } catch (_: SecurityException) {
                 onFailed()
             }
@@ -73,6 +74,7 @@ actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder:
     }
 }
 
+@Composable
 actual fun folderLabel(folder: String): String {
     if (folder.isEmpty()) return ""
     return try {

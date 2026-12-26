@@ -63,7 +63,9 @@ class MarkUndoTest {
             for (flag in listOf(Flag.Mastered, Flag.Shaky, Flag.Ignored)) {
                 db.cards().upsertAll(before)
                 val undo = repo.mark("w1", flag, settings, now = 10_000)
-                assertTrue("$flag on $name", cards().all { it.flag == flag })
+                // Not sure leaves a word nobody has heard yet to be heard once it has settled.
+                val marked = cards().filter { flag != Flag.Shaky || it.direction != Direction.Listening }
+                assertTrue("$flag on $name", marked.all { it.flag == flag })
                 assertTrue(repo.undoMark(undo))
                 assertEquals("$flag on $name", before, cards())
             }

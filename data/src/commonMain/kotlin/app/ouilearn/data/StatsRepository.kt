@@ -71,8 +71,10 @@ data class TodayProgress(
     val newNoneLeft: Boolean = false,
     /** What the app offers a learner who is back from a break, or null for everyone else. */
     val back: BackFromBreak? = null,
+    /** The lower number of new cards a day to offer now, or null when there is nothing to ask ([FewerNew]). */
+    val fewerNew: Int? = null,
 ) {
-    /** What the first button, the widget, and the reminder offer: the day's cards, or after a break the first of them. */
+    /** What the first button, the widget, and the reminder offer: the day's cards, or after a break the first of them unless they are spread. */
     val offered: Offered get() = back?.offered ?: Offered(dueNow, newAvailable)
 
     /** The cards to review that a session would show at once. */
@@ -108,15 +110,21 @@ data class BackFromBreak(
     val askNewWait: Boolean,
     /** Whether new words should come back is to be asked: they have waited for [AfterBreak.ASK_DAYS]. */
     val askNewBack: Boolean = false,
-    /** The reviews still to do, those the daily maximum holds back included. */
+    /** The reviews still to do, those held back included. */
     val left: Int = 0,
+    /** The last answer before the break, which the answer to [askSpread] is kept with. */
+    val from: Long = 0,
+    /** Whether to spread the reviews is still to be asked, and how they would be. */
+    val askSpread: Spread? = null,
+    /** The reviews are spread: the most a day has, and about how many more days the ones held back take. */
+    val spread: Spread? = null,
 ) {
     /** The first study day after the break. */
     val firstDay: Boolean get() = lastStudied != null && AfterBreak.away(lastStudied.daysAgo.toLong())
 }
 
 /** The review side of [TodayProgress], read together. [lastStudied] is read only after a break. */
-private data class DueToday(val cards: Due, val steps: StepsWaiting, val lastStudied: StudiedDay?, val askNewBack: Boolean)
+private data class DueToday(val cards: Due, val steps: StepsWaiting, val lastStudied: StudiedDay?, val askNewBack: Boolean, val fewerNew: Boolean)
 
 /**
  * The new side of [TodayProgress]: the words that a session of new cards [alone] could start today, those
@@ -144,6 +152,13 @@ data class Overview(
 ) {
     /** Every word the learner knows, whatever its level. */
     val wordsKnown: Int get() = levels.sumOf { it.known }
+
+    /** Whether the learner is still finding their way, by the study days in [calendar]. */
+    val isNew: Boolean get() = calendar.count { it.second > 0 } < NEW_DAYS
+
+    private companion object {
+        const val NEW_DAYS = 30
+    }
 }
 
 /** A word that became known by study on the study day [day]. */
@@ -167,15 +182,17 @@ class StatsRepository(
         val day = StudyDay(s.dayStartHour)
         val dayStart = day.start(now)
         val scope = StudyScope(s)
+        // Past the day's allowance and one batch of extra cards, the number of new cards changes nothing here.
+        val enough = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW
         combine(
             db.reviews().observeCountSince(dayStart, day.end(now)),
             combine(study.observeDue(s, now), study.observeStepsWaiting(s, now)) { cards, steps ->
-                DueToday(cards, steps, if (cards.onBreak) study.lastStudied(s, now) else null, asksForNewWords(s, cards, now))
+                val fewerNew = FewerNew.applies(s, cards) && FewerNew.isSteady(db.reviews(), day, now)
+                DueToday(cards, steps, if (cards.onBreak) study.lastStudied(s, now) else null, asksForNewWords(s, cards, now), fewerNew)
             },
             combine(
-                // Past the day's allowance and one batch of extra cards, the number changes nothing here.
-                study.observeFreshCount(s, now, limit = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW, besideReviews = false),
-                study.observeFreshCount(s, now, limit = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW, besideReviews = true),
+                study.observeFreshCount(s, now, limit = enough, besideReviews = false),
+                study.observeFreshCount(s, now, limit = enough, besideReviews = true),
                 db.cards().observeAnyFresh(scope),
             ) { alone, beside, left -> Fresh(alone, beside, left > 0) },
             db.cards().observeIntroducedSince(dayStart, day.end(now)),
@@ -183,7 +200,10 @@ class StatsRepository(
         ) { reviewed, due, (alone, beside, anyLeft), introduced, history ->
             val behind = due.cards.behind
             // A word whose review the daily maximum holds back isn't in the session, so its new card can be.
-            val fresh = maxOf(beside, alone - due.cards.count)
+            // The session's reviews come off all there are, which the first number stops short of.
+            val counted = if (due.cards.held > 0 && alone == enough && beside < enough)
+                study.observeFreshCount(s, now, limit = enough + due.cards.count, besideReviews = false).first() else alone
+            val fresh = maxOf(beside, counted - due.cards.count)
             val all = minOf(alone, (s.newPerDay - introduced).coerceAtLeast(0))
             val perDay = if (due.cards.fewNew) AfterBreak.few(s.newPerDay, s.dailyGoal) else s.newPerDay
             val available = if (behind) 0 else minOf(fresh, (perDay - introduced).coerceAtLeast(0))
@@ -210,7 +230,12 @@ class StatsRepository(
                     askNewWait = s.pauseNewWhenBehind && s.newWaitAfterBreak == null && available > 0 && !behind && !AfterBreak.newWordsBack(s, due.cards.away),
                     askNewBack = due.askNewBack && all > 0,
                     left = due.cards.count + due.cards.held,
+                    from = due.cards.breakFrom ?: 0,
+                    askSpread = if (s.spreadAfter == due.cards.breakFrom) null else Spread.offer(due.cards.waiting - due.cards.learning, s.dailyGoal, s.maxReviewsPerDay),
+                    spread = due.cards.spread?.let { Spread(it, Spread.days(due.cards.held, it)) },
                 ),
+                // Someone who opens the app wants to study first, and a question about too many reviews can wait until some are done.
+                fewerNew = if (due.fewerNew && reviewed > 0 && anyLeft) FewerNew.of(s.newPerDay) else null,
             )
         }
     }
@@ -253,6 +278,12 @@ class StatsRepository(
         flow { emit(studiedDays().count { it < today }) }
     }.distinctUntilChanged()
 
+    /** Whether the learner has no answer that is [days] old, which is quick to say however many there are. */
+    suspend fun isNew(days: Int): Boolean {
+        val day = StudyDay(settings.current().dayStartHour)
+        return db.reviews().firstAfter(0)?.let { day.dayNumber(nowMillis()) - day.dayNumber(it) < days } != false
+    }
+
     fun overview(): Flow<Overview> = withDay { s, now ->
         val day = StudyDay(s.dayStartHour)
         val today = day.date(now)
@@ -261,7 +292,7 @@ class StatsRepository(
         combine(
             observeGoalHistory(),
             db.cards().observeUpcoming(scope, until = day.startOf(today.plus(FORECAST_DAYS, DateTimeUnit.DAY))),
-            db.cards().observeMaturity(),
+            db.cards().observeMaturity(StudyRepository.SETTLED_STABILITY),
             db.reviews().observeMatureReviews(monthAgo),
             db.reviews().observeMaturePasses(monthAgo),
         ) { history, upcoming, cards, matureReviews, passes ->
@@ -283,7 +314,7 @@ class StatsRepository(
                 minutesStudied = days.sumOf { it.millis } / 60_000,
                 totalReviews = days.sumOf { it.count },
                 retention = if (matureReviews >= 10) passes.toDouble() / matureReviews else null,
-                counts = cards.groupingBy { classify(it.state, it.flag, it.stability) }.eachCount(),
+                counts = cards.filter { it.cards > 0 }.groupingBy { classify(it.state, it.flag, it.settled) }.fold(0) { sum, kind -> sum + kind.cards },
                 streak = streak(met, today),
                 calendar = calendar,
                 goalDays = calendar.mapNotNullTo(HashSet()) { (date, _) -> date.takeIf { it.toEpochDays() in met } },
@@ -350,10 +381,10 @@ class StatsRepository(
     }
 
     /**
-     * Re-runs [block] when settings change and again when a new study day starts, so an open screen
+     * Re-runs [block] when a setting it can go by changes and again when a new study day starts, so an open screen
      * doesn't show yesterday. [block] can go through years of reviews, so it stays off the main thread.
      */
-    private fun <T> withDay(block: (Settings, Long) -> Flow<T>): Flow<T> = settings.settings.flatMapLatest { s ->
+    private fun <T> withDay(block: (Settings, Long) -> Flow<T>): Flow<T> = settings.counted.flatMapLatest { s ->
         flow {
             // Both, for the date line, as in [studyDays].
             fun dayOf(time: Long) = StudyDay(s.dayStartHour).let { it.dayNumber(time) to it.start(time) }
@@ -376,13 +407,13 @@ class StatsRepository(
         }.flatMapLatest { now -> block(s, now).flowOn(context) }
     }
 
-    private fun classify(state: String, flag: String, stability: Double) = when {
+    private fun classify(state: String, flag: String, settled: Boolean) = when {
         flag == "Ignored" -> Maturity.Ignored
         flag == "Mastered" -> Maturity.Mastered
         flag == "Shaky" -> Maturity.Shaky
         state == "New" -> Maturity.New
         state == "Learning" || state == "Relearning" -> Maturity.Learning
-        stability >= StudyRepository.SETTLED_STABILITY -> Maturity.Mature
+        settled -> Maturity.Mature
         else -> Maturity.Young
     }
 

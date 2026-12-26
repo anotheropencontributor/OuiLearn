@@ -14,9 +14,15 @@ package app.ouilearn
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.graphics.drawable.ColorDrawable
+import android.media.AudioManager
+import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.provider.Settings as AndroidSettings
+import android.view.View
+import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -28,6 +34,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -39,12 +46,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.ThemeMode
 import app.ouilearn.data.settingsStore
 import app.ouilearn.reminders.Reminders
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.applyDefault
+import app.ouilearn.ui.components.DamagedPage
 import app.ouilearn.ui.components.DeviceFullPage
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.OuiLearnNavHost
@@ -52,6 +61,7 @@ import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.followPhone
 import app.ouilearn.ui.now
 import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.startAfresh
 import app.ouilearn.ui.theme.OuiLearnTheme
 import app.ouilearn.ui.theme.colorScheme
@@ -82,6 +92,8 @@ class OuiLearnActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // Android 8 would change the ringer, and the voice can't be turned up before it speaks.
+        volumeControlStream = AudioManager.STREAM_MUSIC
         // After a rotation the request was already handled, unless it was still waiting for room, and
         // reopening from Recents repeats the intent that first opened the app; only a fresh start
         // carries a new request.
@@ -98,14 +110,40 @@ class OuiLearnActivity : ComponentActivity() {
             paintWindow(colorScheme(it, dark, this).background)
             colourBars(dark)
         }
+        if (app.opened.value?.settingsState?.value == null) waitForSettings()
         setContent {
             val opened by app.opened.collectAsStateWithLifecycle()
             val container = opened
-            if (container != null) Pages(container) else DeviceFull()
+            if (container != null) Pages(container) else NotOpen()
         }
     }
 
     private val app get() = application as OuiLearnApp
+
+    /** Leaves the starting window up for the moment the settings take to read, where an empty page would show. */
+    private fun waitForSettings() {
+        val content = findViewById<View>(android.R.id.content)
+        val latest = SystemClock.uptimeMillis() + LONGEST_WAIT_MS
+        content.viewTreeObserver.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
+            override fun onPreDraw(): Boolean {
+                if (app.opened.value?.settingsState?.value == null && SystemClock.uptimeMillis() < latest) return false
+                content.viewTreeObserver.removeOnPreDrawListener(this)
+                return true
+            }
+        })
+    }
+
+    /** The window Android shows at the next start, before the app can read its settings, has the page's own light or dark. */
+    private fun keepStartWindow(theme: ThemeMode) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        splashScreen.setSplashScreenTheme(
+            when (theme) {
+                ThemeMode.System -> Resources.ID_NULL
+                ThemeMode.Light -> R.style.Theme_OuiLearn_StartLight
+                ThemeMode.Dark -> R.style.Theme_OuiLearn_StartDark
+            },
+        )
+    }
 
     private fun spellingChanged() {
         app.opened.value?.deck?.spellingChanged()
@@ -122,7 +160,8 @@ class OuiLearnActivity : ComponentActivity() {
                 paintWindow(background)
                 colourBars(dark)
             }
-            CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides container) {
+            LaunchedEffect(s.theme) { keepStartWindow(s.theme) }
+            CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides container, LocalOpenedBackup provides app.openedBackup) {
                 // Screens fade through this while they change, so it must be the theme's colour.
                 Box(Modifier.fillMaxSize().background(background)) {
                     val pending by launch.collectAsStateWithLifecycle()
@@ -140,9 +179,9 @@ class OuiLearnActivity : ComponentActivity() {
         }
     }
 
-    /** What shows instead while there is no room to open the learner's data. A request the app was opened with waits. */
+    /** What shows instead while the learner's data can't be opened. A request the app was opened with waits. */
     @Composable
-    private fun DeviceFull() {
+    private fun NotOpen() {
         val settings by produceState<Settings?>(null) { value = SettingsRepository(settingsStore).currentOrDefaults() }
         val s = settings ?: return
         val storage = remember { Intent(AndroidSettings.ACTION_INTERNAL_STORAGE_SETTINGS).takeIf { it.resolveActivity(packageManager) != null } }
@@ -154,17 +193,31 @@ class OuiLearnActivity : ComponentActivity() {
                 colourBars(dark)
             }
             val tag by language.collectAsStateWithLifecycle()
+            val damaged by app.damaged.collectAsStateWithLifecycle()
             InterfaceLanguage(tag) {
-                DeviceFullPage(
-                    settings = s,
-                    computer = false,
-                    warnOfUninstalling = true,
-                    retry = { app.openAgain() != null },
-                    // Some phones keep the page to themselves even though they name it.
-                    openStorageSettings = storage?.let { { val _ = runCatching { startActivity(it) } } },
-                )
+                if (damaged) {
+                    DamagedPage(s, retry = { app.openAgain() != null }, replace = ::goOnWith)
+                } else {
+                    DeviceFullPage(
+                        settings = s,
+                        computer = false,
+                        warnOfUninstalling = true,
+                        retry = { app.openAgain() != null },
+                        first = remember { app.isFirstStart() },
+                        // Some phones keep the page to themselves even though they name it.
+                        openStorageSettings = storage?.let { { val _ = runCatching { startActivity(it) } } },
+                    )
+                }
             }
         }
+    }
+
+    /** Opens a new database in place of the damaged one. Settings asks about the [backup] chosen for it, or setup if that isn't done. */
+    private suspend fun goOnWith(backup: String?): Boolean {
+        app.openedBackup.file = backup
+        if (backup != null) launch.value = Launch.Page(SETTINGS_TAB)
+        // Moved, but without room for a new one: the page for a full device says so, and keeps the backup.
+        return app.openWithoutDamaged() != null || !app.damaged.value
     }
 
     /**
@@ -220,8 +273,18 @@ class OuiLearnActivity : ComponentActivity() {
         )
     }
 
+    override fun onStart() {
+        super.onStart()
+        // Today says what is left. Looking up a word over another app doesn't show it, and leaves the reminder.
+        if (isTaskRoot) {
+            Reminders.clear(this)
+            (application as OuiLearnApp).shown = this
+        }
+    }
+
     override fun onStop() {
         super.onStop()
+        (application as OuiLearnApp).run { if (shown === this@OuiLearnActivity) shown = null }
         // Leaving the app is when the home screen shows again: bring the widget up to date.
         TodayWidget.refresh(this)
     }
@@ -241,8 +304,7 @@ class OuiLearnActivity : ComponentActivity() {
             return
         }
         reading = lifecycleScope.launch {
-            // One that can't be read leaves the app as its icon opens it.
-            withContext(Dispatchers.IO) { Launch.fromFile(contentResolver, file) }?.let { launch.value = it }
+            launch.value = withContext(Dispatchers.IO) { Launch.fromFile(contentResolver, file) }
         }
     }
 
@@ -254,6 +316,10 @@ class OuiLearnActivity : ComponentActivity() {
     private companion object {
         /** Whether the request the activity was opened with still waits for the learner's data, or for the file in it. */
         const val WAITING = "waiting_for_room"
+        const val LONGEST_WAIT_MS = 1_500L
+
+        /** The place of Settings among the tabs. */
+        const val SETTINGS_TAB = 4
 
         /** What [enableEdgeToEdge] puts behind the navigation buttons by itself, before Android 10. */
         val LIGHT_SCRIM = Color(0xE6FFFFFF).toArgb()

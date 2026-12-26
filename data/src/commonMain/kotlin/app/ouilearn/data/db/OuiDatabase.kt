@@ -17,9 +17,6 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
 import androidx.room.migration.Migration
-import androidx.sqlite.SQLiteConnection
-import androidx.sqlite.SQLiteDriver
-import androidx.sqlite.execSQL
 
 /**
  * Progress lives in this database, so it must never be rebuilt from scratch: every version bump
@@ -80,19 +77,6 @@ abstract class OuiDatabase : RoomDatabase() {
         /** The settings every copy of the database is built with, whatever the platform. */
         fun configure(builder: RoomDatabase.Builder<OuiDatabase>): RoomDatabase.Builder<OuiDatabase> =
             builder.addMigrations(*MIGRATIONS)
-
-        /**
-         * [driver], setting [WAL_LIMIT_BYTES] on every connection it opens, for the platforms that open
-         * the database with the bundled SQLite. The limit belongs to each connection, and the writer is
-         * the one that shrinks the log; Room's open callback only sees the first connection it opens,
-         * which is a reader when the app's first query is a read.
-         */
-        fun limitWal(driver: SQLiteDriver): SQLiteDriver = WalLimitDriver(driver)
-    }
-
-    private class WalLimitDriver(private val driver: SQLiteDriver) : SQLiteDriver by driver {
-        override fun open(fileName: String): SQLiteConnection =
-            driver.open(fileName).also { it.execSQL("PRAGMA journal_size_limit = $WAL_LIMIT_BYTES") }
     }
 }
 

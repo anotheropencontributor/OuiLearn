@@ -11,6 +11,8 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -18,15 +20,26 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.test.withKeyDown
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Gender
+import app.ouilearn.data.LookedUp
+import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.WordPlace
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.UnsavedPages
+import app.ouilearn.ui.platform.LocalOpenDialog
+import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -79,11 +92,17 @@ class WordListPagesTest {
             click("Add 7 cards")
             waitFor("List added")
             assertEquals(mapOf("salle d’embarquement" to Gender.Feminine, "tapis volant" to Gender.Masculine, "zorglub" to Gender.Feminine), app.own.associate { it.term to it.gender })
-            // It opens as the note that keeps it, under a name of its own.
-            waitFor("Word list")
+            // It opens as the note that keeps it, under a name of its own. The name is read from the data: InPlace now
+            // and then takes the note in while the page is composed, and its field stays empty (see openNote).
+            waitFor { !shows("Cards from a list") }
+            assertEquals("Word list", app.notes.single().title)
             assertEquals(LIST.trim(), app.notes.single().text)
+            // Two of its words looked up from there: a new card, which goes with the list, and one that stays.
+            val zorglub = app.own.single { it.term == "zorglub" }.id
+            runBlocking { listOf("lx-billet-noun", zorglub).forEach { app.container.lookUps.record(LookedUp(LookedUpKind.Card, it)).join() } }
             click("Undo")
             waitFor { app.own.isEmpty() && app.notes.isEmpty() }
+            waitFor { app.container.lookUps.current.value?.map { it.word } == listOf("lx-billet-noun") }
             waitFor("Add a card")
             assertEquals(WordPlace.Among, runBlocking { app.container.deck.lists.places(listOf("lx-billet-noun")) }.values.single())
         }
@@ -116,11 +135,65 @@ class WordListPagesTest {
             waitFor("Keep this text in My notes?")
             click("Make cards")
             waitFor("Cards OuiLearn has · 2")
-            click("Close")
+            // The second step goes back to the first, and says so.
+            assertFalse(shows("Close"))
+            click("Back")
             waitFor("Cards from a list")
             click("Check the list")
             click("Add 2 cards")
             waitFor { app.notes.size == 1 }
+        }
+    }
+
+    /** With a keyboard the list can be written or pasted at once, and a file that takes its place can be undone. */
+    @Test
+    fun aFileInPlaceOfAListCanBeUndone() = withApp { app ->
+        val file = Files.createTempFile("mots", ".txt").toFile().apply { writeText("une valise = suitcase\n") }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { CompositionLocalProvider(LocalOpenDialog provides { file.absolutePath }) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            openList()
+            onNode(hasSetTextAction() and isFocused()).performTextInput("la gare = station")
+            click("Open a file instead")
+            waitFor("List replaced")
+            waitFor("une valise = suitcase")
+            click("Undo")
+            waitFor("la gare = station")
+            assertFalse(shows("une valise = suitcase"))
+        }
+    }
+
+    /** Closing the app asks about a list also while another tab shows. */
+    @Test
+    fun aListLeftInAnotherTabIsStillUnsaved() = withApp { app ->
+        runDesktopComposeUiTest(width = 1400, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            openList()
+            assertFalse(UnsavedPages.any)
+            paste("la gare = station")
+            waitFor { UnsavedPages.any }
+            onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Four) } }
+            waitFor { !shows("Cards from a list") }
+            assertTrue(UnsavedPages.any)
+            onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Three) } }
+            waitFor("Cards from a list")
+            click("Close")
+            click("Discard")
+            waitFor("Add a card")
+            waitFor { !UnsavedPages.any }
+        }
+    }
+
+    @Test
+    fun aListThatGivesNothingNewLeadsBackToIt() = withApp { app ->
+        runBlocking { app.container.study.prioritise("lx-billet-noun") }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            openList()
+            paste("un billet")
+            click("Check the list")
+            waitFor("Nothing changes for")
+            click("Back to the list")
+            waitFor("Check the list")
         }
     }
 
@@ -156,7 +229,7 @@ class WordListPagesTest {
             un billet = ticket
             un quai = platform
             frais
-            un guichet = ticket window
+            un guichet = peephole
             une salle d’embarquement = departure lounge
             zorglub = thing
             un tapis volant

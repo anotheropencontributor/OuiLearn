@@ -12,14 +12,20 @@
 package app.ouilearn.ios
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.window.ComposeUIViewController
 import app.ouilearn.core.backup.AesGcm
 import app.ouilearn.core.backup.BackupCrypto
+import app.ouilearn.data.Opening
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
-import app.ouilearn.data.openUnlessFull
+import app.ouilearn.data.openData
+import app.ouilearn.data.replace
 import app.ouilearn.ui.IosLanguage
+import app.ouilearn.ui.components.DamagedPage
 import app.ouilearn.ui.components.DeviceFullPage
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.platform.appFolder
@@ -43,12 +49,14 @@ interface BackupCipher {
 
 /**
  * The app as Swift sees it: started once, then asked for its pages. On a device too full to open the
- * learner's data there are none yet: [fullDevicePage] shows until there is room, and [whenOpen] waits.
+ * learner's data, or with a damaged database, there are none yet: [notOpenPage] shows, and [whenOpen] waits.
  */
 object OuiLearnApp {
     private var container: IosContainer? = null
     private val settingsStore by lazy { IosContainer.settingsStore() }
+    private val file by lazy { IosContainer.databaseFile() }
     private val waiting = mutableListOf<() -> Unit>()
+    private var damaged by mutableStateOf(false)
 
     /** Reads the kept language and opens the learner's data; call once, before anything else. */
     fun start(cipher: BackupCipher) {
@@ -58,25 +66,52 @@ object OuiLearnApp {
         open()
     }
 
-    /** Opens the learner's data and lets what waited for it go on. False when the device is too full. */
-    private fun open(): Boolean {
-        if (container != null) return true
-        container = openUnlessFull(::freeSpace) { IosContainer(settingsStore) }?.also { it.start() } ?: return false
+    /** Opens the learner's data and lets what waited for it go on. False when that can't be done. */
+    private fun open(): Boolean = container != null || take(tryOpening())
+
+    private fun tryOpening(): Opening<IosContainer> = openData(file, ::freeSpace) { IosContainer(settingsStore, file) }
+
+    private fun take(result: Opening<IosContainer>): Boolean {
+        if (result !is Opening.Opened) {
+            damaged = result == Opening.Damaged
+            return false
+        }
+        container = result.data.also { it.start() }
         waiting.toList().also { waiting.clear() }.forEach { it() }
         return true
     }
+
+    /** Sets a damaged database aside, as the learner asked, and opens a new one. Settings or setup asks about the [backup] chosen for it. */
+    private fun openWithoutDamaged(backup: String?): Boolean {
+        if (container != null) return true
+        // The backup waits like one opened from Files, also while there is no room for a new database.
+        if (backup != null) whenOpen {
+            chosen?.let(pages::openBackup)
+            chosen = null
+        }
+        chosen = backup
+        return take(file.replace(::freeSpace, ::tryOpening)) || !damaged
+    }
+
+    private var chosen: String? = null
 
     /** Runs [work] once the learner's data is open, which is at once on nearly every start. */
     fun whenOpen(work: () -> Unit) {
         if (container != null) work() else waiting += work
     }
 
-    /** The page that says the device is full and tries again. What waits in [whenOpen] runs once that works. */
-    fun fullDevicePage(): UIViewController = ComposeUIViewController {
+    /** The page that says why the learner's data can't be opened, and leads on. What waits in [whenOpen] runs once it can. */
+    fun notOpenPage(): UIViewController = ComposeUIViewController {
         val settings by produceState<Settings?>(null) { value = SettingsRepository(settingsStore).currentOrDefaults() }
         settings?.let { s ->
             InterfaceLanguage(IosLanguage.shown) {
-                OuiLearnTheme(s) { DeviceFullPage(s, computer = false, warnOfUninstalling = true, retry = { open() }) }
+                OuiLearnTheme(s) {
+                    if (damaged) {
+                        DamagedPage(s, retry = { open() }, replace = { openWithoutDamaged(it) })
+                    } else {
+                        DeviceFullPage(s, computer = false, warnOfUninstalling = true, retry = { open() }, first = remember { file.isMissing })
+                    }
+                }
             }
         }
     }

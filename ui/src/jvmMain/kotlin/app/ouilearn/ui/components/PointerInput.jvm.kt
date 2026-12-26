@@ -12,6 +12,7 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.foundation.ContextMenuArea
+import androidx.compose.foundation.ContextMenuDataProvider
 import androidx.compose.foundation.ContextMenuItem
 import androidx.compose.foundation.ContextMenuState
 import androidx.compose.foundation.ScrollState
@@ -28,12 +29,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
@@ -41,31 +44,46 @@ import androidx.compose.ui.input.key.nativeKeyCode
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.platform.setText
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.word_copy_french
 import java.awt.event.KeyEvent as AwtKeyEvent
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
-actual fun RightClickMenu(actions: () -> List<MenuAction>, content: @Composable () -> Unit) {
+actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, content: @Composable () -> Unit) {
     val state = remember { ContextMenuState() }
     var size by remember { mutableStateOf(IntSize.Zero) }
+    val open: (KeyEvent) -> Boolean = { event ->
+        event.isMenuPress().also {
+            // From the keyboard the menu opens near the start of the row, where its text begins.
+            if (it) state.status = ContextMenuState.Status.Open(Rect(Offset(48f, size.height / 2f), 0f))
+        }
+    }
+    KeyHandler(enabled = ofPage, onKey = open)
     ContextMenuArea(items = { actions().map { ContextMenuItem(it.label, it.onClick) } }, state = state) {
-        Box(
-            Modifier
-                .onSizeChanged { size = it }
-                .onKeyEvent { event ->
-                    val menuKey = event.key.nativeKeyCode == AwtKeyEvent.VK_CONTEXT_MENU || (event.key == Key.F10 && event.isShiftPressed)
-                    if (event.type != KeyEventType.KeyDown || !menuKey) return@onKeyEvent false
-                    // From the keyboard the menu opens near the start of the row, where its text begins.
-                    state.status = ContextMenuState.Status.Open(Rect(Offset(48f, size.height / 2f), 0f))
-                    true
-                },
-        ) { content() }
+        Box(Modifier.onSizeChanged { size = it }.onKeyEvent(open)) { content() }
     }
 }
 
+actual fun KeyEvent.isMenuPress(): Boolean =
+    type == KeyEventType.KeyDown && (key.nativeKeyCode == AwtKeyEvent.VK_CONTEXT_MENU || (key == Key.F10 && isShiftPressed))
+
+actual fun KeyEvent.isFromKeyboard(): Boolean = true
+
 @Composable
-actual fun SelectableText(parts: Boolean, content: @Composable () -> Unit) = SelectionContainer(Modifier.selectableTextStop(parts), content = content)
+actual fun SelectableText(parts: Boolean, copy: String?, content: @Composable () -> Unit) {
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
+    val label = stringResource(Res.string.word_copy_french)
+    val all = if (copy == null) emptyList() else listOf(ContextMenuItem(label) { scope.launch { val _ = clipboard.setText(copy) } })
+    // The selection's own menu shows these too, under its Copy.
+    ContextMenuDataProvider({ all }) { SelectionContainer(Modifier.selectableTextStop(parts), content = content) }
+}
 
 private val ScrollbarModifier = Modifier.fillMaxHeight().padding(vertical = 4.dp, horizontal = 2.dp)
 

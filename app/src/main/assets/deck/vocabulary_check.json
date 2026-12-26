@@ -1,5 +1,5 @@
 {
- "version": 15,
+ "version": 16,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -177,8 +177,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-mouchoir-noun",
-   "term": "mouchoir",
+   "id": "lx-horaire-noun",
+   "term": "horaire",
    "level": "A2"
   },
   {
@@ -227,13 +227,13 @@
    "level": "B1"
   },
   {
-   "id": "lx-conscient-adj",
-   "term": "conscient",
+   "id": "lx-ressortir-verb",
+   "term": "ressortir",
    "level": "B1"
   },
   {
-   "id": "lx-repandre-verb",
-   "term": "répandre",
+   "id": "lx-harceler-verb",
+   "term": "harceler",
    "level": "B1"
   },
   {
@@ -242,8 +242,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-soudain-adv",
-   "term": "soudain",
+   "id": "lx-plaie-noun",
+   "term": "plaie",
    "level": "B1"
   },
   {
@@ -282,23 +282,23 @@
    "level": "B1"
   },
   {
-   "id": "lx-phoque-noun",
-   "term": "phoque",
+   "id": "lx-tablier-noun",
+   "term": "tablier",
    "level": "B1"
   },
   {
-   "id": "lx-expres-adv",
-   "term": "exprès",
+   "id": "lx-moineau-noun",
+   "term": "moineau",
    "level": "B1"
   },
   {
-   "id": "lx-largeur-noun",
-   "term": "largeur",
+   "id": "lx-bijoutier-noun",
+   "term": "bijoutier",
    "level": "B1"
   },
   {
-   "id": "lx-enneige-adj",
-   "term": "enneigé",
+   "id": "lx-tiret-noun",
+   "term": "tiret",
    "level": "B1"
   },
   {
@@ -307,8 +307,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-braquer-verb",
-   "term": "braquer",
+   "id": "lx-menotte-noun",
+   "term": "menotte",
    "level": "B2"
   },
   {
@@ -322,8 +322,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-affamer-verb",
-   "term": "affamer",
+   "id": "lx-afficher-verb",
+   "term": "afficher",
    "level": "B2"
   },
   {
@@ -337,8 +337,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-morsure-noun",
-   "term": "morsure",
+   "id": "lx-fouetter-verb",
+   "term": "fouetter",
    "level": "B2"
   },
   {
@@ -347,13 +347,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-sondage-noun",
-   "term": "sondage",
+   "id": "lx-necessiter-verb",
+   "term": "nécessiter",
    "level": "B2"
   },
   {
-   "id": "lx-berger-noun",
-   "term": "berger",
+   "id": "lx-coque-noun",
+   "term": "coque",
    "level": "B2"
   },
   {
@@ -362,8 +362,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-appui-noun",
-   "term": "appui",
+   "id": "lx-berceau-noun",
+   "term": "berceau",
    "level": "B2"
   },
   {
@@ -372,8 +372,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-poussin-noun",
-   "term": "poussin",
+   "id": "lx-eveque-noun",
+   "term": "évêque",
    "level": "B2"
   },
   {
@@ -427,18 +427,18 @@
    "level": "C1"
   },
   {
-   "id": "lx-piratage-noun",
-   "term": "piratage",
+   "id": "lx-assignation-noun",
+   "term": "assignation",
    "level": "C1"
   },
   {
-   "id": "lx-oeuvrer-verb",
-   "term": "œuvrer",
+   "id": "lx-harceleur-noun",
+   "term": "harceleur",
    "level": "C1"
   },
   {
-   "id": "lx-eclaire-adj",
-   "term": "éclairé",
+   "id": "lx-delier-verb",
+   "term": "délier",
    "level": "C1"
   },
   {
@@ -447,28 +447,28 @@
    "level": "C1"
   },
   {
-   "id": "lx-limace-noun",
-   "term": "limace",
+   "id": "lx-loulou-noun",
+   "term": "loulou",
    "level": "C1"
   },
   {
-   "id": "lx-fougueux-adj",
-   "term": "fougueux",
+   "id": "lx-avancement-noun",
+   "term": "avancement",
    "level": "C1"
   },
   {
-   "id": "lx-divertissant-adj",
-   "term": "divertissant",
+   "id": "lx-eclore-verb",
+   "term": "éclore",
    "level": "C1"
   },
   {
-   "id": "lx-gravure-noun",
-   "term": "gravure",
+   "id": "lx-retenu-adj",
+   "term": "retenu",
    "level": "C1"
   },
   {
-   "id": "lx-paperasserie-noun",
-   "term": "paperasserie",
+   "id": "lx-enoncer-verb",
+   "term": "énoncer",
    "level": "C1"
   },
   {
@@ -477,8 +477,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-eveil-noun",
-   "term": "éveil",
+   "id": "lx-grossierete-noun",
+   "term": "grossièreté",
    "level": "C1"
   },
   {
@@ -492,8 +492,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-meconnaissable-adj",
-   "term": "méconnaissable",
+   "id": "lx-vieillissement-noun",
+   "term": "vieillissement",
    "level": "C1"
   },
   {
@@ -537,8 +537,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-huee-noun",
-   "term": "huée",
+   "id": "lx-novateur-adj",
+   "term": "novateur",
    "level": "C2"
   },
   {
@@ -562,13 +562,13 @@
    "level": "C2"
   },
   {
-   "id": "lx-telepherique-noun",
-   "term": "téléphérique",
+   "id": "lx-narquois-adj",
+   "term": "narquois",
    "level": "C2"
   },
   {
-   "id": "lx-reveche-adj",
-   "term": "revêche",
+   "id": "lx-rapatriement-noun",
+   "term": "rapatriement",
    "level": "C2"
   },
   {
@@ -592,8 +592,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-debouillir-verb",
-   "term": "débouillir",
+   "id": "lx-decrochage-noun",
+   "term": "décrochage",
    "level": "C2"
   },
   {

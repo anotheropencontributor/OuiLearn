@@ -1,42 +1,47 @@
-<p>OuiLearn is a French course for English speakers, from beginner to advanced (CEFR levels A1–C2). It works on its own or alongside a class. Each word you learn becomes a flashcard that comes back just before you’d forget it (spaced repetition, using the same FSRS algorithm as Anki). There are also texts, lessons, and practice at every level.</p>
+<p>OuiLearn teaches French to English speakers, from beginner to advanced (CEFR levels A1–C2). Use it on its own or with a class.</p>
 
-<p>Setup asks for your level and teaches you a first word. If you know some French, a short vocabulary check suggests your level, and you can sort the easier words quickly. Each day, OuiLearn shows your cards, about how long they take, and one lesson, text, or exercise to do next. After a break, it starts you with fewer cards.</p>
+<p>Each word you learn becomes a flashcard. It comes back just before you’d forget it, and the wait grows each time you remember it (spaced repetition, using the same FSRS algorithm as Anki). Each day you see how many cards are ready, about how long they take, and one lesson, text, or exercise to do next. After a week or more away, you start again with a day’s worth of cards, not the whole pile.</p>
 
-<p><b>Lessons, reading, and grammar</b></p>
+<p><b>Words and expressions</b></p>
 <ul>
-<li>100+ lessons from A1 to C2, on things to say and on grammar, with key phrases, examples, a conversation, and exercises. Each round ends with what you missed</li>
-<li>130+ texts with questions, which can be read aloud. Everyday texts and retold stories come first, then originals from B2 (Molière, Hugo, George Sand, Colette…) and philosophy and law from France, Québec, and Canada. You can add texts of your own</li>
-<li>A page for each point of grammar, and one search for words, lessons, grammar, and texts</li>
-<li>Conjugation practice in the tenses you pick, and trainers for expressions, constructions, and linking words</li>
-<li>100+ common mistakes English speakers make (<i>je suis 20 ans</i>, <i>actuellement</i>…), and “Le or la?”, which teaches the endings that show a noun’s gender</li>
-<li>Ways to thank someone, disagree, or change the subject, from formal to casual</li>
+<li>About 20,000 words, most common first. Nearly every one has a translated example sentence, and many have synonyms and opposites that open with a tap</li>
+<li>800+ expressions, such as <i>tomber dans les pommes</i> (to faint, literally “to fall in the apples”), sorted into families such as food, animals, and feelings</li>
+<li>Sentence patterns such as <i>il vaut mieux</i> (it’s better to), and linking words such as <i>pourtant</i> (and yet)</li>
+<li>The French of France or of Québec, as you choose. Your region’s words come first, and words from the other region are marked</li>
+<li>25 topics, from shopping and health to slang and texting</li>
 </ul>
 
-<p><b>Flashcards and notes</b></p>
+<p><b>Lessons and reading</b></p>
 <ul>
-<li>Tap any word in a lesson or text to see its meaning, gender, and formality (register), and add it to your cards. You can also select or share a word in another app to look it up</li>
-<li>About 20,000 words, most common first, with synonyms and opposites to tap, plus expressions, constructions (<i>avoir beau</i>, <i>quitte à</i>…), and linking words</li>
-<li>25 topics, from shopping and the weather to arts and culture, current slang (<i>avoir le seum</i>), and texting</li>
-<li>France and Québec French. Words from your region come first, and the other region’s words are labelled</li>
-<li>French to English, English to French, or both, plus optional listening cards. Flip the card or type your answer, with gender and accents checked</li>
-<li>Write notes beside a lesson, text, or word, and turn their words, or a list from class, into cards</li>
+<li>140+ lessons. Most start from something you’ll want to say: order at a café, tell a story, disagree politely. Others explain grammar or expressions. Each has examples, a conversation, and exercises, and every answer is explained</li>
+<li>150+ texts with questions, which can be read aloud. Early ones are everyday notes and stories retold in simple French. From level B2, most are originals, by authors such as Molière, Hugo, George Sand, and Colette</li>
+<li>Tap any word in a lesson or a text to see what it means, whether it is masculine or feminine, and how formal it is. One more tap adds it to your cards. In another app, select or share a French word to look it up</li>
+<li>A page for each point of grammar, with its lessons, exercises, and common mistakes</li>
+<li>Practice on verb tenses, expressions, the gender of nouns, and 100+ mistakes English speakers make, such as <i>je suis 20 ans</i> for “I’m 20”</li>
 </ul>
 
-<p><b>Your routine and progress</b></p>
+<p><b>For your class, or your own plan</b></p>
 <ul>
-<li>Plan flashcards, a verb tense, a topic, a lesson, or a text for the days you choose</li>
-<li>Keep several routines, make one that changes each week, or send one to someone as a message</li>
-<li>See how many words you know at each level, and practise the ones that keep slipping</li>
-<li>Make a picture of your week, month, or year in French to share</li>
+<li>Paste the word list your teacher gave you, and turn it into cards. You see every card before it is added</li>
+<li>Add texts of your own, such as song lyrics or a message, to look up their words and hear them read aloud</li>
+<li>Write notes beside a lesson, a text, or a word</li>
+<li>Make a routine: a tense on Monday, a text on Thursday, a day off on Sunday. It can change each week, and be sent to someone. New learners can follow a two-week plan</li>
+</ul>
+
+<p><b>Studying</b></p>
+<ul>
+<li>French to English, English to French, or both. Flip the card, or type the answer and have gender and accents checked. Listening cards are optional</li>
+<li>See how many words you know at each level, and go over the ones that keep slipping</li>
+<li>Reminders, streaks, a home-screen widget, dark themes, and a wide layout for tablets</li>
 </ul>
 
 <p><b>Your data</b></p>
 <ul>
-<li>No internet permission, no ads, and no tracking</li>
-<li>Updates never reset your progress. Export a backup, with an optional password (AES-256 encryption), or back up daily to a folder you choose</li>
-<li>Export your cards to Anki, another flashcard app</li>
+<li>No internet permission. The app works offline, with no account, ads, or tracking</li>
+<li>Updates keep your progress. You can save a backup, with a password if you like, and restore it on another phone or a computer</li>
+<li>Your cards can be exported to Anki, another flashcard app</li>
 </ul>
 
-<p>The app is in English, French, or Québec French, with US, Canadian, or UK spelling for the English. You can change the colours, contrast, text size, font, animations, and sounds. There are also reminders, streaks, a home-screen widget, and a wide layout for tablets.</p>
+<p>The app itself is in English (US, Canadian, or UK spelling), French, or Québec French. Texts are read aloud by the French voice on your device.</p>
 
-<p>Cards, lessons, translations, and the simple retellings are under CC BY-SA 4.0. The original texts in Reading are in the public domain, except the French Constitution (Licence Ouverte 2.0) and the Canadian Charter, reproduced as the law allows. The word list is adapted from Lexique 4.15 and Wiktionary (via Kaikki.org). OuiLearn is free software (GPL v3). To send a correction, use “Report a problem with this card” in the app. Suggestions are welcome on GitHub.</p>
+<p>OuiLearn is free software (GPL v3). Cards, lessons, translations, and the simple retellings are under CC BY-SA 4.0. The word list is adapted from Lexique 4.15 and Wiktionary (via Kaikki.org). The original texts are in the public domain, except the French Constitution (Licence Ouverte 2.0) and the Canadian Charter, reproduced as the law allows. If you find a mistake, tap “Report a problem with this card”.</p>

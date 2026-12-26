@@ -48,6 +48,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -69,7 +70,7 @@ class BrowseSortTest {
     private object NoSpeech : Speaker {
         override val speaking: StateFlow<String?> = MutableStateFlow(null)
 
-        override fun speak(text: String, settings: Settings) = Unit
+        override fun say(text: String, settings: Settings) = Unit
 
         override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
 
@@ -118,7 +119,7 @@ class BrowseSortTest {
             Entry(id = "g6", type = EntryType.Word, level = Level.B2, term = "trusque", en = listOf("very")),
             Entry(id = "g7", type = EntryType.Expression, level = Level.B2, term = "zutalou", en = listOf("come on there, no way")),
             Entry(id = "e1", type = EntryType.Expression, level = Level.A1, term = "faire zigou", en = listOf("to zigou"), tags = listOf(PhraseFamily.Animals.tag, PhraseFamily.Feelings.tag)),
-            Entry(id = "e2", type = EntryType.Construction, level = Level.B1, term = "zigou de + infinitif", en = listOf("zigou to")),
+            Entry(id = "e2", type = EntryType.Construction, level = Level.B1, term = "zigou de + infinitif", en = listOf("zigou to"), tags = listOf(PhraseFamily.MustAndShould.tag)),
             Entry(id = "e3", type = EntryType.Connector, level = Level.B1, term = "zigou donc", en = listOf("zigou then")),
             Entry(id = "e5", type = EntryType.Expression, level = Level.B1, term = "zagou ma foi", en = listOf("zagou indeed"), tags = listOf(PhraseFamily.Feelings.tag)),
             Entry(id = "a1", type = EntryType.Word, level = Level.C2, term = "vrazon", en = listOf("microanimal")),
@@ -132,6 +133,14 @@ class BrowseSortTest {
             Entry(id = "x4", type = EntryType.Word, level = Level.B1, term = "vrimpe", en = listOf("rise")),
             Entry(id = "x5", type = EntryType.Word, level = Level.B1, term = "vrimpé", en = listOf("snorbled", "vrumble"), unlisted = true),
             Entry(id = "x7", type = EntryType.Word, level = Level.B1, term = "vrumblé", en = listOf("murky")),
+            Entry(id = "f1", type = EntryType.Word, level = Level.C1, term = "trobuyer", en = listOf("to buy"), pos = "verbe"),
+            Entry(id = "f2", type = EntryType.Word, level = Level.A1, term = "tropiler", en = listOf("to take", "to buy"), pos = "verbe"),
+            Entry(id = "f3", type = EntryType.Word, level = Level.A1, term = "troboute", en = listOf("boughten bread")),
+            Entry(id = "lx-soif-noun", type = EntryType.Word, level = Level.A1, term = "soif", en = listOf("thirst"), pos = "nom"),
+            Entry(id = "f4", type = EntryType.Word, level = Level.A1, term = "tromour", en = listOf("love")),
+            Entry(id = "f5", type = EntryType.Sentence, level = Level.A1, term = "Tu trozailles ?", en = listOf("What’s your trozail?")),
+            Entry(id = "f6", type = EntryType.Word, level = Level.A1, term = "trovoir", en = listOf("to own", "to be (a certain age)"), pos = "verbe"),
+            Entry(id = "f7", type = EntryType.Word, level = Level.C1, term = "amtrozi", en = listOf("companion")),
             Entry(id = "x6", type = EntryType.Word, level = Level.B1, term = "vrômpe", en = listOf("glorbled"), unlisted = true),
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
@@ -193,6 +202,35 @@ class BrowseSortTest {
         assertEquals("zorpanter", shownTerms { it.startsWith("zor") }.first())
     }
 
+    /** "Bought" is « acheter » before « prendre », which can also be "to buy", and before a word that only starts like it. */
+    @Test
+    fun anotherEnglishFormFindsTheWord() = browse {
+        query("bought")
+        assertEquals(listOf("trobuyer", "tropiler", "troboute"), shownTerms { it.startsWith("tro") })
+    }
+
+    /** "Am" may be the start of a word, so it comes before a verb that is only "to be" further down. */
+    @Test
+    fun aShortFormLeadsToTheWordsItStarts() = browse {
+        query("am")
+        assertEquals("amtrozi", shownTerms { it == "amtrozi" || it == "trovoir" }.first())
+    }
+
+    /** « J'ai soif » is no card of its own: the page of « soif » has it, and its row says so. */
+    @Test
+    fun aWholeSayingFindsTheSentence() = browse {
+        query("I'm thirsty")
+        val first = items().first() as BrowseItem.Entry
+        assertEquals("soif" to "j'ai soif", first.browseRow.row.term to first.browseRow.said)
+        query("thirst")
+        assertTrue(items().all { (it as? BrowseItem.Entry)?.browseRow?.said == null })
+        // A sentence of a lesson is listed only for the whole of it, in these words or others.
+        query("what is your trozail")
+        assertEquals("Tu trozailles ?", items().first().displayTerm)
+        query("what is your")
+        assertTrue(items().none { it.displayTerm == "Tu trozailles ?" })
+    }
+
     @Test
     fun theAccentsTypedPickTheWord() = browse {
         query("plâté")
@@ -236,10 +274,10 @@ class BrowseSortTest {
 
         assertEquals(emptyMap<FamilyChoice, Int>(), listed().families)
         part(ListPart.Expressions)
-        assertEquals(mapOf(animals to 1, feelings to 2), listed().families)
+        assertEquals(mapOf(animals to 1, feelings to 2, FamilyChoice(PhraseFamily.MustAndShould) to 1), listed().families)
         family(feelings)
         assertEquals(setOf("e1", "e5"), listed().ids())
-        assertEquals(mapOf(animals to 1, feelings to 2), listed().families)
+        assertEquals(mapOf(animals to 1, feelings to 2, FamilyChoice(PhraseFamily.MustAndShould) to 1), listed().families)
         assertTrue(filter.value.narrowed)
         level(Level.A1)
         assertEquals(setOf("e1"), listed().ids())
@@ -258,6 +296,16 @@ class BrowseSortTest {
         family(animals)
         clearFilters()
         assertNull(filter.value.family)
+    }
+
+    /** The grammar words among the constructions, such as « ne… que », are in no family. */
+    @Test
+    fun aFamilyOfConstructionsHasOnlyItsCards() = browse {
+        part(ListPart.Expressions)
+        kind(EntryType.Construction)
+        assertTrue(items().any { it is BrowseItem.Grammar })
+        family(FamilyChoice(PhraseFamily.MustAndShould))
+        assertEquals(listOf("e2"), items().map { it.key })
     }
 
     /** A learner's own expressions have no family, and the filter still leads to them. */
@@ -418,6 +466,54 @@ class BrowseSortTest {
         assertNull(filter.value.sort)
         query("brimbal")
         assertEquals(BrowseSort.BestMatch, filter.value.shownSort)
+    }
+
+    /** The words of the learner's level come as they promise, most common first, and stay on their level. */
+    @Test
+    fun theWordsOfALevelKeepTheirLevelAndTheirOrder() = runBlocking(Dispatchers.Main) {
+        val start = wordsStart(WordsRoute(byLevel = true), Settings(startLevel = Level.C1))!!
+        val vm = main.model(BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, StudyRepository(db), start))
+        assertEquals(0, vm.filter.value.activeCount)
+        assertFalse(vm.filter.value.canReset)
+        vm.query("hormu")
+        assertEquals(BrowseSort.BestMatch, vm.filter.value.shownSort)
+        vm.query("")
+        assertEquals(BrowseSort.Common, vm.filter.value.shownSort)
+        vm.status(Status.New)
+        assertEquals(1, vm.filter.value.activeCount)
+        vm.clearFilters()
+        assertEquals(start, vm.filter.value)
+        vm.clearFilters(everyLevel = true)
+        assertEquals(emptySet<Level>(), vm.filter.value.levels)
+    }
+
+    /** « rendez vous » for « rendez-vous », « aujourdhui » for « aujourd'hui », and the row says nothing about a form. */
+    @Test
+    fun aWordIsFoundWithoutItsHyphenOrItsApostrophe() = browse {
+        for (term in listOf("vronde-zou", "vrujourd'hui")) this@BrowseSortTest.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = term, en = listOf(term.reversed())))
+        for ((typed, term) in listOf(
+            "vronde zou" to "vronde-zou", "vrondezou" to "vronde-zou",
+            "vrujourdhui" to "vrujourd'hui", "vrujourd hui" to "vrujourd'hui", "vrujourd’hui" to "vrujourd'hui",
+        )) {
+            query(typed)
+            val row = withTimeout(20_000) {
+                results.filterNotNull().first { it.filter == filter.value && it.items.isNotEmpty() }
+            }.items.first() as BrowseItem.Entry
+            assertEquals(typed, term, row.browseRow.row.term)
+            assertNull(typed, row.browseRow.matchedForm)
+        }
+        query("jusqua")
+        assertEquals("jusque", items().first().displayTerm)
+    }
+
+    /** The forms of a card made while the list is open: « vrazonnerons » finds the new « vrazonner ». */
+    @Test
+    fun anOwnCardMadeWhileTheListIsOpenIsFoundByItsForms() = browse {
+        query("vrazonnerons")
+        assertEquals(emptyList<BrowseItem>(), items())
+        this@BrowseSortTest.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "vrazonner", en = listOf("to microanimate"), pos = "verbe"))
+        val found = withTimeout(20_000) { results.filterNotNull().first { it.items.isNotEmpty() } }
+        assertEquals(listOf("vrazonner"), found.items.map { it.displayTerm })
     }
 
     @Test

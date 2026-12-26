@@ -45,6 +45,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -73,6 +74,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -81,8 +83,10 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_more
 import app.ouilearn.ui.res.action_next
+import app.ouilearn.ui.res.mistakes_also
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
+import app.ouilearn.ui.res.verdict_shown
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
@@ -124,7 +128,7 @@ fun QuestionPage(
             ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
                 Box(Modifier.fillMaxSize().verticalScroll(scroll)) {
                     Column(
-                        Modifier.fillMaxWidth().entrance(rememberArrival(key), rise = 16.dp).onGloballyPositioned { page = it }.padding(QUESTION_PADDING),
+                        Modifier.fillMaxWidth().entrance(rememberArrival(key), rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }.padding(QUESTION_PADDING),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         CompositionLocalProvider(
@@ -138,7 +142,7 @@ fun QuestionPage(
                     }
                 }
             }
-            if (answered) Box(Modifier.heightIn(max = most)) { feedback() }
+            if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { feedback() }
         }
     }
 }
@@ -171,11 +175,11 @@ private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, place:
  * shown until then, unless [keys] is off.
  */
 @Composable
-fun AnswerChoice(text: String, index: Int, answered: Boolean, right: Boolean, wrong: Boolean, keys: Boolean = true, onClick: () -> Unit) {
+fun AnswerChoice(text: String, index: Int, answered: Boolean, right: Boolean, wrong: Boolean, keys: Boolean = true, french: Boolean = true, onClick: () -> Unit) {
     AnswerButton(onClick, answered, right, wrong, Modifier.fillMaxWidth().heightIn(min = 52.dp).rightAnswer(right)) {
         // The mark takes the key's place. The key does nothing any more, so the other choices lose theirs.
         if (right || wrong) AnswerMark(right) else if (keys && !answered) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
-        Text(text, Modifier.weight(1f))
+        WholeText(if (french) saidInFrench(text) else remember(text) { AnnotatedString(text) }, LocalTextStyle.current, Modifier.weight(1f))
     }
 }
 
@@ -213,7 +217,8 @@ private const val LINK_TINT = 0.16f
  * What a question says once it is answered, at the foot of its [QuestionPage]: whether the answer
  * was [good], with a tick or a cross and the [title] in words, the right answer and the reason in
  * [content], a few [links], and Next. When there is more than fits, the text scrolls and Next stays.
- * [rule] leads to the page that explains the question. [onListen] reads the French aloud.
+ * [rule] leads to the page that explains the question. [onListen] reads the French aloud. With [asked],
+ * the learner asked for the answer rather than gave a wrong one, so there is no cross.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -226,6 +231,7 @@ fun AnswerPanel(
     links: List<AnswerLink> = emptyList(),
     rule: RuleLink? = null,
     tags: (@Composable () -> Unit)? = null,
+    asked: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -244,7 +250,7 @@ fun AnswerPanel(
         // The end margin is each part's own, so that the scroll bar stands in it and not over the words.
         Column(Modifier.padding(start = Spacing.l, top = Spacing.l, bottom = Spacing.l)) {
             Row(Modifier.padding(end = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
-                VerdictTitle(good, title, tags, Modifier.weight(1f).heightIn(min = 40.dp))
+                VerdictTitle(good.takeUnless { asked }, if (asked) stringResource(Res.string.verdict_shown) else title, tags, Modifier.weight(1f).heightIn(min = 40.dp))
                 if (onListen != null) {
                     val listen = stringResource(Res.string.action_listen)
                     Tip(listen) { IconButton(onClick = onListen) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = listen) } }
@@ -296,22 +302,32 @@ fun VerdictIcon(good: Boolean) {
     )
 }
 
-/** Right or Not quite, with its tick or cross, announced when it comes in. [tags] follow it, on a line of their own at large text sizes. */
+/** Right or Not quite, with its tick or cross, announced when it comes in. Nothing was answered when [good] is null. [tags] follow it, on a line of their own at large text sizes. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun VerdictTitle(good: Boolean, title: String, tags: (@Composable () -> Unit)? = null, modifier: Modifier = Modifier) {
+fun VerdictTitle(good: Boolean?, title: String, tags: (@Composable () -> Unit)? = null, modifier: Modifier = Modifier) {
     Row(modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {
-        VerdictIcon(good)
-        Spacer(Modifier.width(10.dp))
+        if (good != null) {
+            VerdictIcon(good)
+            Spacer(Modifier.width(10.dp))
+        }
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(title, style = MaterialTheme.typography.titleLarge)
+            WholeText(title, MaterialTheme.typography.titleLarge)
             tags?.invoke()
         }
     }
+}
+
+/** Other right answers under the reason for this one. Two are enough to show that there are others. */
+@Composable
+fun AlsoRight(answers: List<String>) {
+    if (answers.isEmpty()) return
+    val shown = answers.take(2).joinToString(" / ") { it.removeSuffix(".") }
+    Text(stringResource(Res.string.mistakes_also, shown), style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable
@@ -395,18 +411,19 @@ private const val HEADWORD_LETTERS = 20
 /**
  * What a question asks, in the middle of the page: a small [line] such as "What does it mean?" with
  * its [tags] over it, and under it the word or sentence, large, which [content] draws in the style it
- * is given. [length] is how many letters that has. [onListen] reads it aloud.
+ * is given, small enough for the longest word of [asked]. [onListen] reads it aloud.
  */
 @Composable
 fun Ask(
     line: String?,
-    length: Int,
+    asked: String,
     onListen: (() -> Unit)? = null,
     tags: (@Composable () -> Unit)? = null,
     under: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable (TextStyle) -> Unit,
 ) {
-    val style = (if (length <= HEADWORD_LETTERS) MaterialTheme.typography.displaySmall.copy(fontSize = 34.sp, lineHeight = 40.sp) else MaterialTheme.typography.headlineSmall)
+    val sentence = asked.length > HEADWORD_LETTERS
+    val full = (if (sentence) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.displaySmall.copy(fontSize = 34.sp, lineHeight = 40.sp))
         .copy(fontFamily = LocalCardFont.current, textAlign = TextAlign.Center)
     Column(
         Modifier.fillMaxWidth().padding(vertical = Spacing.m),
@@ -417,13 +434,18 @@ fun Ask(
         if (line != null) {
             Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            // As wide as the speaker at the other end, so the words stay in the middle.
-            if (onListen != null && length > HEADWORD_LETTERS) Spacer(Modifier.width(LISTEN_WIDTH))
-            Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) { content(style) }
-            if (onListen != null) {
-                val listen = stringResource(Res.string.action_listen)
-                Tip(listen) { IconButton(onClick = onListen) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = listen) } }
+        BoxWithConstraints(contentAlignment = Alignment.Center) {
+            val longest = longestWord(listOf(asked), full)
+            val room = if (onListen == null) maxWidth else maxWidth - LISTEN_WIDTH
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // As wide as the speaker at the other end, so the words stay in the middle where they can.
+                val centred = onListen != null && sentence && longest <= room - LISTEN_WIDTH
+                if (centred) Spacer(Modifier.width(LISTEN_WIDTH))
+                Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) { content(full.keepingWhole(longest, room)) }
+                if (onListen != null) {
+                    val listen = stringResource(Res.string.action_listen)
+                    Tip(listen) { IconButton(onClick = onListen) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = listen) } }
+                }
             }
         }
         under?.invoke(this)

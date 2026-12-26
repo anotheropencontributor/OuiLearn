@@ -48,7 +48,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         return true
     }
 
-    /** A reminder was tapped: Today is what it opens, and nothing else may come up over it. */
+    /** A reminder was tapped: the app opens where it was left, or on Today after a new start, and nothing else may come up over it. */
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
@@ -63,8 +63,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         configurationForConnecting session: UISceneSession,
         options: UIScene.ConnectionOptions
     ) -> UISceneConfiguration {
-        // An action that starts the app comes here; one chosen while the app runs comes to the delegate below.
-        if let action = options.shortcutItem { Links.run(action) }
         let configuration = UISceneConfiguration(name: nil, sessionRole: session.role)
         configuration.delegateClass = SceneDelegate.self
         return configuration
@@ -72,6 +70,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 }
 
 final class SceneDelegate: NSObject, UIWindowSceneDelegate {
+    /** An action that starts the app, or has iOS make its scene anew. SwiftUI still makes the window. */
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        if let action = options.shortcutItem { Links.run(action) }
+    }
+
+    /** One chosen while the app runs. */
     func windowScene(
         _ scene: UIWindowScene,
         performActionFor action: UIApplicationShortcutItem,

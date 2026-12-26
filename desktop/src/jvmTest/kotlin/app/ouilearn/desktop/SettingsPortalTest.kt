@@ -11,18 +11,24 @@
 
 package app.ouilearn.desktop
 
+import java.io.IOException
+import java.util.concurrent.Semaphore
+import java.util.concurrent.TimeUnit
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.freedesktop.dbus.annotations.DBusInterfaceName
 import org.freedesktop.dbus.bin.EmbeddedDBusDaemon
 import org.freedesktop.dbus.connections.impl.DBusConnection
 import org.freedesktop.dbus.connections.transports.TransportBuilder
 import org.freedesktop.dbus.exceptions.DBusExecutionException
 import org.freedesktop.dbus.interfaces.DBusInterface
+import org.freedesktop.dbus.types.UInt32
 import org.freedesktop.dbus.types.Variant
 import org.junit.Assume.assumeFalse
 
@@ -81,6 +87,39 @@ class SettingsPortalTest {
             assertEquals("12h", it.setting("org.gnome.desktop.interface", "clock-format"))
             assertNull(it.setting("org.gnome.desktop.interface", "no-such-key"))
         }
+    }
+
+    /** Light and dark come as a number, and a change of them at once. */
+    @Test
+    fun hearsOfAChangedTheme() {
+        val portal = object : PortalSettings {
+            override fun ReadOne(namespace: String, key: String): Variant<*> = Variant(UInt32(1))
+
+            override fun Read(namespace: String, key: String): Variant<*> = Variant(Variant(UInt32(1)))
+
+            override fun getObjectPath(): String = SettingsPortal.OBJECT_PATH
+        }
+        service.exportObject(SettingsPortal.OBJECT_PATH, portal)
+        val changes = Semaphore(0)
+        fun change(namespace: String) = service.sendMessage(PortalSettings.SettingChanged(SettingsPortal.OBJECT_PATH, namespace, "color-scheme", Variant(UInt32(2))))
+        SettingsPortal.connect(address) { changes.release() }.use {
+            assertEquals("1", it.setting("org.freedesktop.appearance", "color-scheme"))
+            change("org.kde.kdeglobals.WM")
+            change("org.freedesktop.appearance")
+            assertTrue(changes.tryAcquire(5, TimeUnit.SECONDS))
+            assertFalse(changes.tryAcquire(300, TimeUnit.MILLISECONDS))
+        }
+    }
+
+    @Test
+    fun onlyALinuxDesktopIsAskedForItsTheme() {
+        fun dark(answer: String?, os: String = "Linux", last: Boolean? = null) = SystemColors.dark(last, os) { _, _ -> answer }
+        assertEquals(true, dark("1"))
+        assertEquals(false, dark("0"))
+        assertEquals(false, dark("2", last = true))
+        assertNull(dark(null))
+        assertNull(dark("1", os = "Windows 11"))
+        assertEquals(true, SystemColors.dark(true, "Linux") { _, _ -> throw IOException("no bus") })
     }
 
     @Test

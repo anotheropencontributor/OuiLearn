@@ -19,6 +19,7 @@ import app.ouilearn.data.BackupManager
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.DocumentFiles
+import app.ouilearn.data.HandedOver
 import app.ouilearn.data.Progress
 import app.ouilearn.data.RestoreNotSavedException
 import app.ouilearn.data.Settings
@@ -64,6 +65,9 @@ class SettingsExportTest {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val folderBackup = CompletableDeferred<AutoBackupResult>()
 
+    /** What becomes of an export once it is written: its place is picked before, but on iOS after. */
+    private var handOver: suspend () -> HandedOver = { HandedOver.Saved }
+
     private object NoSounds : Sounds {
         override fun play(sound: Sound, settings: Settings) = Unit
 
@@ -73,7 +77,7 @@ class SettingsExportTest {
     private object NoSpeech : Speaker {
         override val speaking: StateFlow<String?> = MutableStateFlow(null)
 
-        override fun speak(text: String, settings: Settings) = Unit
+        override fun say(text: String, settings: Settings) = Unit
 
         override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
 
@@ -113,6 +117,7 @@ class SettingsExportTest {
                 3
             },
             resetAll = {},
+            handOver = { handOver() },
         ))
     }
 
@@ -192,5 +197,25 @@ class SettingsExportTest {
         vm.export(file.path, expectEncrypted = true)
         assertEquals(SettingsMessage.BackupFailed, vm.message.value)
         assertFalse(file.exists())
+    }
+
+    /** iOS asks for the place once the file is written, and an export nobody kept isn't called saved. */
+    @Test
+    fun anExportIsSavedOnlyOnceItHasAPlace() = runBlocking(Dispatchers.Main) {
+        val said = mapOf(HandedOver.Saved to SettingsMessage.BackupExported, HandedOver.Cancelled to null, HandedOver.Failed to SettingsMessage.BackupFailed)
+        for ((how, message) in said) {
+            val place = CompletableDeferred<HandedOver>()
+            var asked = false
+            handOver = { asked = true; place.await() }
+            vm.export(File(folder, "$how.ouilearn").path)
+            withTimeout(30_000) { while (!asked) delay(20) }
+            assertNull(vm.message.value)
+            // The sheet can stay open for long, and nothing else has to wait for it.
+            withTimeout(30_000) { vm.busy.first { !it } }
+            place.complete(how)
+            delay(100)
+            assertEquals(message, vm.message.value)
+            vm.messageShown()
+        }
     }
 }

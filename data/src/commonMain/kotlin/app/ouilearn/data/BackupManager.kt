@@ -117,14 +117,19 @@ class BackupManager<F>(
      * The automatic backups ask, so an app that was just reset or installed again never replaces
      * the backups of real progress in its folder with empty ones.
      */
-    suspend fun hasProgress(): Boolean = withContext(Dispatchers.IO) {
+    suspend fun hasProgress(): Boolean {
         deckReady.first { it }
+        return hasProgressSoFar()
+    }
+
+    /** The same while an update of the decks can still be going on, as on the first page of setup. */
+    suspend fun hasProgressSoFar(): Boolean = withContext(Dispatchers.IO) {
         progress.lessons.export().isNotEmpty() ||
             progress.lessons.exportMarks().isNotEmpty() ||
             progress.gender.missed().isNotEmpty() ||
             // The days the goal was met come from reviews, which the cards below already answer for, and
-            // a rest day is one on which nothing was asked. The split of shared cards says nothing about the learner.
-            progress.activity.export().copy(goalDays = null, goalDaysThrough = null, restDays = null, restDaysThrough = null, cardsSplit = false) != BackupActivity() ||
+            // a rest day is one on which nothing was asked. What was done once to the cards says nothing about the learner.
+            progress.activity.export().copy(goalDays = null, goalDaysThrough = null, restDays = null, restDaysThrough = null, cardsSplit = false, asksRaised = false) != BackupActivity() ||
             // Nearly every studied card answers the first, cheap question; the second also finds cards only marked.
             db.cards().introducedSince(0, Long.MAX_VALUE) > 0 ||
             db.cards().touched().isNotEmpty() ||

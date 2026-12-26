@@ -120,6 +120,13 @@ class TodayCountsTest {
         val held = StudyRepository(db).buildSession(settings.current()).cards
         assertEquals(40, held.count { it.state == CardState.New })
         assertEquals(40, stats.today().first().newAvailable)
+
+        // With few new cards a day, the count has to go past the reviews that the session does hold.
+        settings.update { it.copy(newPerDay = 15) }
+        val few = StudyRepository(db).buildSession(settings.current()).cards
+        assertEquals(15, few.count { it.state == CardState.New })
+        val some = stats.today().first()
+        assertEquals(listOf(15, StudyRepository.MORE_NEW), listOf(some.newAvailable, some.newBeyond))
     }
 
     /**

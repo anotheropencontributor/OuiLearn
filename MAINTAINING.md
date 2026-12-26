@@ -1,38 +1,69 @@
 # Maintaining OuiLearn
 
-Checklists for each release and for regular upkeep: dependencies every few months, the Android SDK once a year, and the word data every year or two.
+How to release OuiLearn and keep it in shape: dependencies every few months, the Android SDK once a year, and the word data every year or two.
+
+- [Every release](#every-release), [betas](#betas), and [signing keys](#signing-keys)
+- [Interface strings](#interface-strings) and [adding a language](#adding-an-interface-language)
+- [What CI checks](#what-else-ci-checks), [dependencies](#every-few-months-dependencies), and [the Android SDK](#once-a-year-android-sdk)
+- [Word data](#every-year-or-two-word-data) and [content corrections](#content-corrections)
+- [App icon](#app-icon), [interface icons](#interface-icons), and [source file notices](#source-file-notices)
+- [F-Droid](#f-droid)
+- [Which document covers what](#documentation)
 
 ## Every release
 
-1. CI is green on `main`. It runs:
-   - the repository checks
-   - the `core` tests: the scheduler, answer checking, backups from every version, every bundled deck, and every content ID
-   - the `data` tests: deck updates and restores keep progress
-   - the `ui` and `desktop` tests
-   - the app's unit tests: every database migration keeps progress, progress follows renamed IDs, and the layout check
-   - debug and release builds, and lint
-2. Progress carries forward: no update may lose anything a learner has done ([docs/DATA.md](docs/DATA.md)). Before tagging, check:
+Before the pull request is merged:
+
+1. Bump the version in `app/build.gradle.kts`. `versionCode` goes up by one, and `versionName` follows [semantic versioning](https://semver.org/). A release of fixes only raises the last number (1.0.1), and one with new features or content raises the middle one (1.1.0). The desktop and iOS apps take both from this file. A version with a suffix, such as 1.0.0-rc.1, is published as a pre-release, and one with `-beta` in it keeps apart from the installed app ([Betas](#betas)).
+2. Check that no update can lose anything a learner has done ([docs/DATA.md](docs/DATA.md)):
    - `python3 tools/update_ids.py` reports nothing: every id that left the content is renamed or retired in `deck/ids.json`.
    - A database change has its migration and committed schema, and `MigrationTest` covers it.
    - A new backup field has a default, and a backup made by this version is in `core/src/jvmTest/resources/backups` with a test that reads it.
    - No stored name, setting key, or backup field was renamed (`StoredNamesTest` and `BackupFormatTest` fail if one was).
-3. Bump the version in `app/build.gradle.kts`. `versionCode` goes up by one, and `versionName` follows [semantic versioning](https://semver.org/). A release of fixes only raises the last number (1.0.1), and one with new features or content raises the middle one (1.1.0). A version with a suffix, such as 1.0.0-rc.1, is published as a pre-release, and one with `-beta` in it keeps apart from the installed app ([Betas](#betas)). The desktop packages take both from this file.
-4. Write the changelog: the full list in `CHANGELOG.md`, and a short version in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and `fr-FR/changelogs/<versionCode>.txt` (plain sentences, under 500 characters, since F-Droid shows it to users). `python3 tools/check_store_text.py`, which CI also runs, checks this limit, the limits of the titles and descriptions, the Microsoft Store listing in `desktop/packaging/store/listing/`, and the no-break spaces of the French text.
-5. Update the store text in `fastlane/metadata/android/en-US/` and `fr-FR/` if features changed. The Microsoft Store listing is in `desktop/packaging/store/listing/`.
-6. Release from the Actions tab. Open Actions › Release › Run workflow, keep `main` as the branch, type the version from `app/build.gradle.kts` (such as `1.0.1`), and run it. Pushing a tag `v<version>` runs the same workflow on the tagged commit. Publishing the draft makes its tag, which starts the workflow once more. That run sees the release is out and ends after its first job, without building anything.
-   - It checks that the version matches `versionName` and has a `CHANGELOG.md` entry, and that `versionCode` is above the last published release's, if there is one. It also checks that no release under the tag `v<version>` is published, and that an existing tag of that name is on the commit it builds.
-   - Then it waits for CI to pass on that commit, so it can be started as soon as the pull request is merged. It stops if CI fails there, has no run on it after five minutes, or is still running after an hour.
-   - It builds, from that commit and at the same time, the signed APK and Google Play bundle, the desktop packages, and the unsigned iPhone and iPad app. The release builds the `.ipa` alone and runs no tests. CI already runs on each pull request and on each push to `main`, and the iOS tests run on those that change what the iOS app is built from. The iOS layout check runs on `main` only, after the merge, and so does the iOS package when the iOS app or the build files change. Look at their results before you publish the draft.
-   - It saves a draft release titled `OuiLearn v<version>`, marked as a pre-release when the version has a suffix. The draft has the APK, the Linux `.flatpak`, `.deb`, and `.rpm`, the Windows `.msi` and portable `.zip`, and the macOS `.dmg`, each named `OuiLearn-<system>-<tag>` and with its `.sha256`. The Google Play `.aab`, the Microsoft Store `.msix`, and the unsigned iOS `.ipa` start with `StoreUpload-`, so they come after the downloads. A pre-release goes to no store, so its draft leaves those three out.
-   - It attaches the install guide. `tools/build_install_guide.py` makes `docs/INSTALL.md` and `docs/INSTALL.fr.md` into single web pages (`OuiLearn-Install-Guide-en-<tag>.html` and `-fr-`), and the `vX.Y.Z` of the example file names becomes the tag. Python-Markdown is pinned by hash in `tools/install_guide_requirements.txt`.
-   - It attests every file: GitHub keeps a signed record that this workflow built it from that commit, which `gh attestation verify` checks ([docs/INSTALL.md](docs/INSTALL.md#checking-who-made-it)).
-   - The notes have three parts, each under its own heading. `Downloads` is a table of what to install on each device, with the Microsoft Store for Windows, then the files, phone and installers first, and a link to the install guide. The table sets the order because GitHub lists the files by name. `What's new in <tag>` (such as `v1.0.1`) is the version's `CHANGELOG.md` entry, its sections one heading level down. `Pull requests since <previous tag>` is GitHub's list of pull requests merged since the last published release. A version without a suffix lists them since the last one without a suffix. The notes of a pre-release start by saying that it is for testing, with a link to the last finished version, and leave out the Microsoft Store. The first release published in the repository has no earlier one to compare with, so its notes stop after the changelog entry.
-   - If anything fails to build, no draft is saved or changed. Running it again for the same version replaces the draft's files and keeps its notes.
+3. Write the changelog: the full list in `CHANGELOG.md`, and a short version in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and `fr-FR/changelogs/<versionCode>.txt`. The short one is in plain sentences, under 500 characters. F-Droid and the stores show it.
+4. If features changed, update the store text in `fastlane/metadata/android/en-US/` and `fr-FR/`, and the Microsoft Store listing in `desktop/packaging/store/listing/`. `python3 tools/check_store_text.py`, which CI also runs, checks the stores' length limits and the no-break spaces of the French.
+5. If an installer, a system's warning, or a data folder changed, update `docs/INSTALL.md` and `docs/INSTALL.fr.md` together.
+6. Try the packages. For the desktop, run **Desktop packages** from the Actions tab on the release's branch, install one of them over the previous version, and check your progress is still there. To try the minified Android build, take CI's `ouilearn-release-unsigned` artifact and sign it with a throwaway key, or install it with `adb install` on an emulator.
 
-   Read the draft under Releases, edit the notes if you like, and publish it. The tag is made on the built commit when you publish. For a version without a suffix, leave **Set as the latest release** ticked, so the Releases page and its `releases/latest` link lead to it. Immutable releases are enabled in this repository. A published release and its tag can't be changed, a deleted release's tag name can't be used again, and a release takes no files once it is published. Never publish one before its files are attached.
-7. Stores: where the app is listed, upload the release's `StoreUpload-OuiLearn-GooglePlay-<tag>.aab` to Google Play with the same release notes ([docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md)). Upload `StoreUpload-OuiLearn-MicrosoftStore-<tag>.msix` to the Microsoft Store in the same way ([docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md)).
-8. Install the release APK over the previous one on a real phone and check your progress is still there. To try the minified build before tagging, take CI's `ouilearn-release-unsigned` artifact and sign it with a throwaway key, or install it with `adb install` on an emulator.
-9. Desktop packages: the Release workflow builds and attaches them, with their version taken from `app/build.gradle.kts`. Before a release, run **Desktop packages** from the Actions tab on the release's branch, install one of its packages over the previous one, and check your progress is still there. The release notes link [docs/INSTALL.md](docs/INSTALL.md) on their own. When an installer, a system's warning, or a data folder changes, update `docs/INSTALL.md` and `docs/INSTALL.fr.md` together.
+After the merge:
+
+1. Open Actions › Release › Run workflow, keep `main` as the branch, type the version from `app/build.gradle.kts` (such as `1.0.1`), and run it. It waits for CI by itself. Pushing a tag `v<version>` runs the same workflow on the tagged commit.
+2. Look at `main`'s own runs too. The iOS layout check and the iOS package run only there, after the merge.
+3. Read the draft under Releases, edit the notes if you like, and install its APK over the previous version on a real phone to check your progress is still there.
+4. Publish the draft. For a version without a suffix, leave **Set as the latest release** ticked, so the Releases page and its `releases/latest` link lead to it. Releases are immutable here: a published release and its tag can't be changed, its files can't be added to, and a deleted release's tag name can't be used again. So never publish one before its files are attached.
+5. Upload `StoreUpload-OuiLearn-GooglePlay-<tag>.aab` to Google Play ([docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md)) and `StoreUpload-OuiLearn-MicrosoftStore-<tag>.msix` to the Microsoft Store ([docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md)), each with the short changelog as its release notes.
+
+### What the Release workflow does
+
+It first checks that:
+
+- the version matches `versionName` and has a `CHANGELOG.md` entry
+- `versionCode` is above the last published release's
+- no release under the tag `v<version>` is published
+- an existing tag of that name is on the commit it builds
+
+Then it waits for CI to pass on that commit. It stops if CI fails there, has no run on it after five minutes, or is still running after an hour.
+
+From that commit it builds the APK and the Google Play bundle, the desktop packages, and the unsigned iPhone and iPad app, all at the same time. The `sign` job signs the Android files. If anything fails, no draft is saved or changed. Running it again for the same version replaces the draft's files and keeps its notes.
+
+The draft is titled `OuiLearn v<version>`, and marked as a pre-release when the version has a suffix. It holds:
+
+| File | Name |
+| --- | --- |
+| Android APK | `OuiLearn-Android-<tag>.apk` |
+| Linux packages | `OuiLearn-Linux-<tag>.flatpak`, `-amd64.deb`, and `-x86_64.rpm` |
+| Windows installer and portable copy | `OuiLearn-Windows-<tag>.msi` and `OuiLearn-Windows-portable-<tag>.zip` |
+| macOS | `OuiLearn-macOS-<tag>-arm64.dmg` |
+| Google Play, Microsoft Store, and App Store files | `StoreUpload-OuiLearn-GooglePlay-<tag>.aab`, `StoreUpload-OuiLearn-MicrosoftStore-<tag>.msix`, and `StoreUpload-OuiLearn-iOS-<tag>.ipa` |
+| Install guide, in English and French | `OuiLearn-Install-Guide-en-<tag>.html` and `-fr-` |
+
+- Each file but the guides has a `.sha256` beside it. GitHub lists a release's files by name, so `StoreUpload-` puts the store files after the downloads. A pre-release goes to no store, so its draft leaves those three out.
+- The guides are `docs/INSTALL.md` and `docs/INSTALL.fr.md` as single web pages, made by `tools/build_install_guide.py`. The `vX.Y.Z` of the example file names becomes the tag.
+- GitHub keeps a signed record that this workflow built each file from that commit, which `gh attestation verify` checks ([docs/INSTALL.md](docs/INSTALL.md#checking-who-made-it)).
+
+The notes have three headed parts: a table of what to install on each device, the version's `CHANGELOG.md` entry, and GitHub's list of the pull requests merged since the last published release. A version without a suffix lists them since the last one without a suffix. The notes of a pre-release start by saying that it is for testing, and leave out the Microsoft Store.
+
+Publishing the draft makes its tag, which starts the workflow once more. That run sees the release is out and ends after its first job.
 
 ### Betas
 
@@ -54,12 +85,12 @@ A beta, such as 2.0.0-beta.1, is for changes that the last finished version can'
 
 ### Signing keys
 
-- The keystore and its passwords live only in the repository secrets (`RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`) and in your own offline backup. In the Release workflow only the `sign` job gets them. It checks out no code and runs only `apksigner` and `jarsigner`, so no test, library, or Gradle plugin can read them.
-- Keep two offline copies of `release.jks` and its passwords (for example a password manager and an encrypted USB stick). If the key is lost, existing users cannot update; they would have to uninstall and lose progress unless they exported a backup first.
+- The keystore and its passwords live only in the repository secrets (`RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`) and in your own offline backup. In the Release workflow only the `sign` job gets them. It checks out no code and runs only the Android SDK's and the JDK's own tools, so no test, library, or Gradle plugin can read them.
+- Keep two offline copies of `release.jks` and its passwords, for example in a password manager and on an encrypted USB stick. If the key is lost, nobody can update: they would have to uninstall, and lose their progress unless they exported a backup first.
 - The `sign` job stops if the APK's certificate isn't the one earlier releases have. Its SHA-256 is in `release.yml`, `docs/INSTALL.md`, and `docs/INSTALL.fr.md`. `keytool -list -v -keystore release.jks` shows it for your own copy, with colons.
 - `--alignment-preserved true` stays in the `apksigner` command. Without it `apksigner` moves files inside the APK, and the signature no longer fits F-Droid's own build. To check a change to that job, copy the signature of a signed APK onto the unsigned one with [apksigcopier](https://github.com/obfusk/apksigcopier) and run `apksigner verify` on the result.
 - Never commit `release.jks` or `keystore.properties`; both are in `.gitignore`.
-- If the key leaks, generate a new one, rotate the secrets, and tell users in the release notes. Android will not accept an update signed with a different key, so everyone has to reinstall.
+- If the key leaks, generate a new one, rotate the secrets, and tell users in the release notes. Android doesn't accept an update signed with a different key, so everyone has to reinstall.
 
 ## Interface strings
 
@@ -71,7 +102,7 @@ The interface strings are Compose Multiplatform resources in `ui/src/commonMain/
   - A spelling the converter misses goes in the table in `core/english/EnglishSpelling.kt`.
 - French (`values-fr/strings.xml`) needs every string; `tools/check_repo.py` fails on a missing one. Use a non-breaking space before `: ; ? !` and inside « », and ’ for apostrophes.
 - Québec French (`values-fr-rCA`) is generated by `python3 tools/build_quebec_strings.py`. It drops the space before `? ! ;` and swaps France words for Québec ones (week-end → fin de semaine, e-mail → courriel).
-  - It holds only the strings those change, about fifty. Every other string comes from `values-fr`, and `tools/build_android_strings.py` and `tools/build_ios_strings.py` fill the Android and iOS copies from `values-fr` as well.
+  - It holds only the strings those change, about sixty. Every other string comes from `values-fr`, and `tools/build_android_strings.py` and `tools/build_ios_strings.py` fill the Android and iOS copies from `values-fr` as well.
   - Add new swaps to the list at the top of the script. CI fails while the file is out of date.
 - Android's copies: when the app's own Android code (notifications, shortcuts, the widget) or its resource files use a string, run `python3 tools/build_android_strings.py` to copy it into `app/src/main/res`. CI fails while the copies are out of date. Never edit the strings in `app/src/main/res` by hand.
 - iOS's copies: iOS reads the names of the Shortcuts actions, their spoken phrases, and the backup file type's name from `ios/App/<language>.lproj`. It reads the Today widget's name and description from `ios/Widget/<language>.lproj`. After changing one of those strings, or naming a string in the Swift code, run `python3 tools/build_ios_strings.py`. CI fails while the copies are out of date. iOS has one English for them, so the script refuses a string whose American or Canadian spelling differs.
@@ -79,17 +110,19 @@ The interface strings are Compose Multiplatform resources in `ui/src/commonMain/
 
 ## What else CI checks
 
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#builds-and-ci) lists what each workflow runs. Some of it needs a word more:
+
 - Licences: every library in the release APK and in the desktop packages must be under a licence compatible with GPL v3 (`tools/check_licenses.py`). The bundled decks must stay CC BY-SA 4.0, and every source file of ours must start with its copyright and licence notice (`tools/license_headers.py --check`). If a library is flagged, read its licence before adding it. Record a manual decision in `tools/license_overrides.tsv` only when the POM is missing or unclear. The App Store permission is written twice, at the end of `LICENSE` (which the desktop packages include) and in `APP-STORE-PERMISSION.md`, and `tools/check_repo.py` checks that the two match.
 - Permissions: `ManifestTest` reads the manifest as Android gets it, merged with every library's. It fails if the app asks for a permission that [PRIVACY.md](PRIVACY.md) doesn't list, `INTERNET` above all. It also fails if a library adds a component that other apps can start without a system permission. `tools/check_repo.py` checks the app's own manifest for `INTERNET` before the build.
-- Layout: `LayoutCheckTest` draws the main screens in English, French, and Québec French, on a phone at two text sizes and on tablets held both ways, some in the dark theme. Its report lists text cut short with an ellipsis or broken mid-word. The report is printed in the CI log, and kept with the screenshots as the `layout-check` artifact.
-- Code scanning: CodeQL (`.github/workflows/codeql.yml`) reads the workflows on each pull request and each push to `main`, and once a week. Its alerts are under the Security tab, in Code scanning. It doesn't read the Kotlin code yet: CodeQL supports Kotlin up to 2.4, and the build uses 2.5. Once a CodeQL release supports the build's Kotlin version, adding `java-kotlin` to the workflow's languages needs a build step that compiles the modules. CodeQL reads Kotlin while the compiler runs, and it only sees a compiler that runs inside Gradle (`-Pkotlin.compiler.execution.strategy=in-process`), not in the Kotlin daemon.
+- Layout: `LayoutCheckTest` draws the main screens, and its report lists text cut short with an ellipsis or broken mid-word. It fails if a step can't run, since the pages after it aren't drawn. The report is printed in the CI log, and kept with the screenshots as the `layout-check` artifact.
+- Code scanning: CodeQL's alerts are under the Security tab, in Code scanning. It doesn't read the Kotlin code, because it supports Kotlin up to 2.4 and the build uses 2.5. Once a CodeQL release supports the build's Kotlin version, adding `java-kotlin` to the workflow's languages needs a build step that compiles the modules. CodeQL reads Kotlin while the compiler runs, and it only sees a compiler that runs inside Gradle (`-Pkotlin.compiler.execution.strategy=in-process`), not in the Kotlin daemon.
 - First-install time: the log prints how long a first install spends reading and parsing the bundled decks, writing them to the database, and parsing `forms.json` (`FirstInstallTimingTest`). The times come from the build machine, so compare them between builds rather than reading them as a phone's.
 
 ## Every few months: dependencies
 
-Dependabot (`.github/dependabot.yml`) opens grouped pull requests each month for Gradle libraries, GitHub Actions, and Python-Markdown. A new version waits a week first, in which a harmful one is mostly found. Security updates come at once. Merge them when CI is green.
+Dependabot (`.github/dependabot.yml`) opens pull requests each month for the Gradle libraries, GitHub Actions, and Python-Markdown, which `tools/install_guide_requirements.txt` pins by hash. A new version waits a week first, because a harmful one is usually found by then. Security updates come at once. Merge them when CI is green.
 
-The workflows name each action by its full commit, with the version in a comment beside it (`actions/checkout@3d3c… # v7.0.1`), so a tag that is moved later cannot change what runs. Dependabot updates the commit and the comment together. An action added by hand is written the same way.
+The workflows name each action by its full commit, with the version in a comment beside it (`actions/checkout@3d3c… # v7.0.1`), so a tag that is moved later cannot change what runs. Write an action added by hand the same way. Dependabot updates the commit and the comment together.
 
 Some things Dependabot does not handle well:
 
@@ -119,21 +152,19 @@ Google Play requires a recent `targetSdk`, and F-Droid users expect it too.
 
 ## Every year or two: word data
 
-The frequency deck comes from two sources.
+The frequency deck is built from Lexique and English Wiktionary. Many of the synonyms and opposites in `tools/own_alternatives.tsv` were chosen from French Wiktionary, but no build reads it.
 
 ### Lexique
 
-- What: frequencies, lemmas, and genders for about 190,000 French word forms, from a corpus of subtitles. Made by Boris New, Christophe Pallier, and colleagues.
-- Where: [lexique.org](http://www.lexique.org), in `Lexique415.zip`. The file used is `Lexique4.15.txt` (tab-separated).
-- Licence: CC BY-SA 4.0. Cite the paper listed in `NOTICE.md`.
-- Check for a new version roughly once a year.
+Lexique gives the frequencies, lemmas, and genders of about 190,000 French word forms, from a corpus of film subtitles. It was made by Boris New, Christophe Pallier, and colleagues, and is under CC BY-SA 4.0. `NOTICE.md` lists the paper to cite.
+
+Download `Lexique415.zip` from [lexique.org](http://www.lexique.org). The file used is `Lexique4.15.txt` (tab-separated). Look for a new version about once a year.
 
 ### Kaikki.org (Wiktionary)
 
-- What: English Wiktionary's French entries as one JSON object per line, extracted by wiktextract. Gives glosses, examples, synonyms, register and region tags, and the headword line used for genders.
-- Where: [kaikki.org/dictionary/French](https://kaikki.org/dictionary/French/), file `kaikki.org-dictionary-French.jsonl` (around 600 MB). It is rebuilt from Wiktionary every few weeks, so any download is fresh.
-- Licence: CC BY-SA 4.0 and GFDL (from Wiktionary). Cite Tatu Ylonen's LREC 2022 paper, as in `NOTICE.md`.
-- Refresh once a year, since Wiktionary's glosses and examples keep improving.
+Kaikki.org has English Wiktionary's French entries as one JSON object per line, extracted by wiktextract. They give the glosses, examples, synonyms, register and region tags, and the headword line used for genders. The licence is Wiktionary's, CC BY-SA 4.0 and GFDL. Cite Tatu Ylonen's LREC 2022 paper, as in `NOTICE.md`.
+
+Download `kaikki.org-dictionary-French.jsonl` (around 600 MB) from [kaikki.org/dictionary/French](https://kaikki.org/dictionary/French/). It is rebuilt from Wiktionary every few weeks. Read it again about once a year, since Wiktionary's glosses and examples keep improving.
 
 ### Adding words or rebuilding the deck
 
@@ -147,7 +178,7 @@ python3 tools/build_decks.py --lexique Lexique4.15.txt --kaikki kaikki.org-dicti
 
 The script raises the version of each file that differs from the last commit, in `index.json` as well, so run it before you commit. It ends by recording new ids and listing the reviewed values that differ.
 
-`build_forms.py` builds `forms.json` from the Lexique file and `tools/forms_kept.tsv` alone, and with the file of the last build it changes nothing but the forms of new cards. With a newer Lexique, go through what the lock reports and add a row to `tools/forms_kept.tsv` for each reading that should stay as it was. A verb form Lexique stops listing is still read, since the app conjugates the verbs of the decks itself (`docs/CONTENT.md`, forms.json).
+`build_forms.py` builds `forms.json` from the Lexique file and `tools/forms_kept.tsv` alone, and with the file of the last build it changes nothing but the forms of new cards. With a newer Lexique, go through what the lock reports and add a row to `tools/forms_kept.tsv` for each reading that should stay as it was. A verb form Lexique stops listing is still read, since the app conjugates the verbs of the decks itself ([docs/CONTENT.md](docs/CONTENT.md#formsjson)).
 
 Then run `./gradlew :core:jvmTest` and go through what the script listed (`python3 tools/lock_deck.py` lists the values again). The data files are large, so don't commit them. Commit only the generated decks.
 
@@ -184,19 +215,31 @@ The same goes for any deliberate change to a card, such as a new row in `frequen
 Card reports arrive as GitHub issues with the **content** label. For each:
 
 1. Check the claim against a dictionary (Le Robert, Larousse, Usito for Québec, Wiktionnaire).
-2. Fix it where the card comes from:
-   - `core.json`, or `tools/idioms/data.py` for a card written there
-   - `tools/idioms/families.tsv` for the families an expression is listed under, and `construction_groups.tsv` beside it for a construction
-   - `tools/topics/data.py`
-   - `mistakes.json`
-   - `tools/frequency_fixes.tsv`
+2. Fix it where it comes from:
+
+   | What is wrong | Where to fix it |
+   | --- | --- |
+   | An expression, a construction, or a linking word | `core.json`, or `tools/idioms/data.py` for a card written there |
+   | The families one is listed under | `tools/idioms/families.tsv`, or `construction_groups.tsv` beside it for a construction |
+   | A word from the list | A table in [Hand fixes and the lock](#hand-fixes-and-the-lock) |
+   | A topic's card, or the words a topic lists | `tools/topics/data.py` and `tools/topics/words.tsv` |
+   | A lesson, or a point of grammar | `tools/lessons/` |
+   | A reading text, its glossary, or its questions | `tools/reading/` |
+   | A common mistake, a noun ending, a situation, or the difference between two words | `mistakes.json`, `gender.json`, `situations.json`, or `differences.json` |
+
 3. Build the decks and accept the change, as in [docs/CONTENT.md](docs/CONTENT.md#shipping-a-content-update).
 
-To check the translations of the hand-written content in bulk, run `python3 tools/export_translation_check.py OUT_DIR` (it needs `pip install reportlab`). It writes a French-only and an English-only PDF with matching ids. They hold the card terms and examples, topic and situation names, Common mistakes examples, the le or la exceptions, and the interface text. Run each through a translator and compare by id. `--lessons OUT_DIR VERSION` exports only the lessons. `--quebec OUT_DIR` exports everything specific to Québec French, for a check with a French (Canada) translator: Québec cards and the Québec forms of other cards, the Québec lesson, notes about Québec, and the interface wording that differs. `gender.json`, `mistakes.json`, and `differences.json` are edited directly, core cards in `core.json` (the idiom families in `tools/idioms/data.py`), and topic cards in `tools/topics/data.py`.
+To check the hand-written translations in bulk, `tools/export_translation_check.py` writes a French-only and an English-only PDF with matching ids. Run each through a translator and compare by id. It needs `pip install reportlab`.
+
+| Command | What it exports |
+| --- | --- |
+| `python3 tools/export_translation_check.py OUT_DIR` | Card terms and examples, topic and situation names, the examples of Common mistakes, the le or la exceptions, and the interface text |
+| `--lessons OUT_DIR [VERSION]` | The lessons only |
+| `--quebec OUT_DIR` | What is specific to Québec French, for a French (Canada) translator: Québec cards and forms, the Québec lesson, notes about Québec, and the interface wording that differs |
 
 ## Adding an interface language
 
-The interface text lives in Compose Multiplatform resources in `ui/src/commonMain/composeResources`, so a new language needs no code beyond one line. Taking Spanish as the example:
+The interface text lives in Compose Multiplatform resources in `ui/src/commonMain/composeResources`, so a new language needs little code. Taking Spanish as the example:
 
 1. Copy `values/strings.xml` to `values-es/strings.xml` in that folder and translate it. Leave out the strings marked `translatable="false"` (language, library, and licence names). Then run `python3 tools/build_android_strings.py` for the Spanish copies of the strings Android shows. Lint fails the build on any of those left out; add the folder to the checks at the top of `check_strings` in `tools/check_repo.py` so CI lists the rest.
 2. Add the language to `AppLanguage` in `ui/AppLanguage.kt`: its tag (`"es"`) and a label string with its own name (`Español`, `translatable="false"` in `values/strings.xml`). Setup and Settings list every entry, and a phone set to Spanish from any country picks it.
@@ -263,7 +306,8 @@ The repository carries what F-Droid reads: the fastlane metadata, which it shows
 The release build is reproducible, so F-Droid can publish the APK signed with the release key when its own build is byte-identical. That takes:
 
 - no timestamps, no VCS info, and no dependency metadata block
-- native libraries packaged unstripped, so that an installed NDK makes no difference
+- a Gradle wrapper pinned by its checksum
+- native libraries packaged unstripped (`packaging.jniLibs.keepDebugSymbols`), so that an installed NDK makes no difference
 - a keep rule in `app/proguard-rules.pro` for the one method R8 optimised differently from run to run
 
 Two matching builds don't prove much: that method differed in about one clean build in four. To check a change to the build or to R8, rerun `./gradlew :app:minifyReleaseWithR8 --rerun` ten times or more and compare `app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex`.

@@ -15,7 +15,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -102,13 +101,14 @@ import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FocusComesBack
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeepRound
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
-import app.ouilearn.ui.components.LocalOverviewSwitch
+import app.ouilearn.ui.components.LocalPairedColumns
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.MenuItem
@@ -147,11 +147,12 @@ import app.ouilearn.ui.components.filledIn
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.infoItem
+import app.ouilearn.ui.components.keepsFocus
 import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.leavesFocus
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
-import app.ouilearn.ui.components.pairedColumns
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.practiceLinks
@@ -160,6 +161,8 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.rememberKeptFocus
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.entry.reportItem
@@ -175,7 +178,6 @@ import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.conj_start
 import app.ouilearn.ui.res.grammar_builds_on
 import app.ouilearn.ui.res.grammar_title
-import app.ouilearn.ui.res.lesson_again
 import app.ouilearn.ui.res.lesson_dialogue
 import app.ouilearn.ui.res.lesson_done_before
 import app.ouilearn.ui.res.lesson_end_words
@@ -217,6 +219,7 @@ import app.ouilearn.ui.res.lessons_mark_not_done
 import app.ouilearn.ui.res.lessons_points
 import app.ouilearn.ui.res.links_go_further
 import app.ouilearn.ui.res.links_practise
+import app.ouilearn.ui.res.phrase_another_round
 import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.report_title_lesson
 import app.ouilearn.ui.routine.activity
@@ -238,6 +241,7 @@ fun LessonScreen(
     onOpenEntry: (String) -> Unit = {},
     onMakeOwn: (String) -> Unit = {},
     onOpenNote: (Any) -> Unit = {},
+    onStarted: () -> Unit = {},
 ) {
     val vm = appViewModel(key = "lesson-$id") { LessonViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.lessonProgress, it.scope, it.settings, it.sounds, it.speaker, it.study, id) }
     val stage = vm.state.collectAsStateWithLifecycle().value.stage
@@ -247,11 +251,11 @@ fun LessonScreen(
     // A panel set aside stays aside for the visit, the questions included.
     val read = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     if (stage == LessonStage.Practise) {
-        CentredOverviewFrame(FocusWidth) { _, _ -> LessonPage(vm, false, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote) }
+        CentredOverviewFrame(FocusWidth) { _, _ -> LessonPage(vm, false, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote, onStarted) }
     } else {
         read.SaveableStateProvider("read") {
             OverviewFrame(overview = stage == LessonStage.Learn, paired = true) { beside ->
-                LessonPage(vm, beside, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote)
+                LessonPage(vm, beside, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote, onStarted)
             }
         }
     }
@@ -267,18 +271,27 @@ private fun LessonPage(
     onOpenEntry: (String) -> Unit,
     onMakeOwn: (String) -> Unit,
     onOpenNote: (Any) -> Unit,
+    onStarted: () -> Unit,
 ) {
     val ui by vm.state.collectAsStateWithLifecycle()
     val marks by vm.words.marks.collectAsStateWithLifecycle()
     val sheet by vm.words.sheet.collectAsStateWithLifecycle()
     val lesson = ui.lesson
     val french = frenchUi()
+    val kept = rememberKeptFocus()
+    val leave = leavesFocus(kept)
+    val start = { more: Boolean ->
+        leave {
+            onStarted()
+            vm.start(more)
+        }
+    }
 
     androidx.lifecycle.compose.LifecycleResumeEffect(vm) {
         vm.refreshWords()
         onPauseOrDispose {}
     }
-    WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn)
+    WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn, onOpenGrammar = { onOpenLink(AppLink(LinkKind.GrammarWord, it, it)) })
     // Swiping right leaves the lesson while reading it or once it is finished, and swiping left on
     // the last page opens the next lesson. During the exercises only "next question" is a swipe,
     // so a stray swipe never throws away a round.
@@ -336,7 +349,7 @@ private fun LessonPage(
                 val info = infoItem(FeatureInfo.Lessons)
                 val finished = ui.stage == LessonStage.Finished
                 val offered = EndOffers.of(ui)
-                val again = if (finished && !offered.again) MenuItem(stringResource(Res.string.lesson_again), "arrow.clockwise") { vm.start(more = true) } else null
+                val again = if (finished && !offered.again) MenuItem(stringResource(Res.string.phrase_another_round), "arrow.clockwise") { start(true) } else null
                 val read = if (finished && !offered.read) MenuItem(stringResource(Res.string.lesson_review), "book") { vm.review() } else null
                 RoundBar(
                     title,
@@ -349,10 +362,12 @@ private fun LessonPage(
     ) { padding ->
         if (lesson == null) return@PageScaffold
         // The Scaffold's padding already clears the navigation bar, which the questions' keyboard padding then leaves alone.
-        OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding)) {
+        val reading = ui.stage == LessonStage.Learn
+        if (reading) FocusComesBack(kept)
+        OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding).then(if (reading) Modifier.keepsFocus(kept) else Modifier)) {
             when (ui.stage) {
                 LessonStage.Learn -> LearnPage(
-                    lesson, ui, french, beside, vm::speak, onStart = vm::start, onLearnWords = vm::learnWords,
+                    lesson, ui, french, beside, vm::speak, onStart = start, onLearnWords = vm::learnWords,
                     marks = marks, onWord = vm.words::open, onWordChip = vm.words::openEntry, onOpenLink = onOpenLink,
                     onPlayConversation = vm::playConversation, onOpenNote = onOpenNote,
                 )
@@ -363,7 +378,7 @@ private fun LessonPage(
                     ui,
                     french,
                     onNext = { ui.next?.let { onOpenLesson(it.id) } },
-                    onAgain = { vm.start(more = true) },
+                    onAgain = { start(true) },
                     onReview = vm::review,
                     onLearnWords = vm::learnWords,
                     onOpenLink = onOpenLink,
@@ -394,9 +409,8 @@ private fun LearnPage(
 ) {
     val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
     val panel = overviewShown(beside)
-    BoxWithConstraints {
-        // The page keeps its width while the overview opens and closes, so the columns do too.
-        val columns = pairedColumns(maxWidth - (if (beside) LocalOverviewSwitch.current?.room ?: 0.dp else 0.dp))
+    Box {
+        val columns = LocalPairedColumns.current
         val parts = lessonParts(lesson, ui, french, beside, columns)
         LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
             val readable = Modifier.widthIn(max = ReadableWidth * readingScale())
@@ -485,8 +499,8 @@ private fun LearnPage(
                         Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             SectionTitle(stringResource(Res.string.lesson_words))
                             val known = ui.words.count { it.known }
-                            // The overview has it beside its bar.
-                            if (known > 0 && !panel) {
+                            // The overview has it beside its bar. With every word known, the last line says so.
+                            if (known in 1..<ui.words.size && !panel) {
                                 Text(
                                     pluralStringResource(Res.plurals.lessons_known_words, known, known, ui.words.size),
                                     style = MaterialTheme.typography.labelLarge,
@@ -498,7 +512,7 @@ private fun LearnPage(
                                 ui.words.forEach { w ->
                                     AssistChip(
                                         onClick = { onWordChip(w.id) },
-                                        label = { Text(fr(w.term), modifier = Modifier.padding(vertical = 6.dp)) },
+                                        label = { Text(saidInFrench(fr(w.term)), modifier = Modifier.padding(vertical = 6.dp)) },
                                         leadingIcon = if (w.started) {
                                             {
                                                 // The tick alone says nothing to a screen reader.
@@ -510,7 +524,7 @@ private fun LearnPage(
                                     )
                                 }
                             }
-                            Text(stringResource(Res.string.lesson_words_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (known < ui.words.size) Text(stringResource(Res.string.lesson_words_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             WordsButton(ui, onLearnWords)
                         }
                     }
@@ -554,20 +568,27 @@ private fun LearnPage(
     }
 }
 
+private const val FEW_LINKS = 2
+
 private fun hasLinks(ui: LessonUi): Boolean =
     ui.situations.isNotEmpty() || ui.mistakes.isNotEmpty() || ui.readings.isNotEmpty() || (ui.lesson != null && (ui.lesson.practice != Practice() || ui.lesson.families.isNotEmpty()))
 
-/** Where else the lesson leads: what goes with it to read, and the trainers for its grammar and words, but [without] the one its own button opens. */
+/**
+ * Where else the lesson leads: what goes with it to read, and the trainers for its grammar and words, but
+ * [without] the one its own button opens. Someone at their first lessons gets a [few], or the page is all choices.
+ */
 @Composable
-private fun LessonLinks(ui: LessonUi, french: Boolean, onOpenLink: (AppLink) -> Unit, modifier: Modifier = Modifier, without: AppLink? = null) {
-    val further = ui.situations.map { AppLink(LinkKind.Situation, it.id, it.title(french)) } +
+private fun LessonLinks(ui: LessonUi, french: Boolean, onOpenLink: (AppLink) -> Unit, modifier: Modifier = Modifier, without: AppLink? = null, few: Boolean = false) {
+    val all = ui.situations.map { AppLink(LinkKind.Situation, it.id, it.title(french)) } +
         ui.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.title, asWritten = it.verbatim) } +
         ui.readings.map { AppLink(LinkKind.Reading, it.id, it.title) } +
-        familyLinks(ui.lesson?.families.orEmpty())
+        familyLinks(ui.lesson?.families.orEmpty()) +
+        ui.topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) }
+    val further = if (few) all.take(FEW_LINKS) else all
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         RelatedLinks(stringResource(Res.string.links_go_further), further, onOpenLink)
-        ui.lesson?.practice?.takeIf { it != Practice() }?.let {
-            val links = practiceLinks(it, ui.topics, french).filterNot { link -> link.kind == without?.kind }
+        ui.lesson?.practice?.takeIf { it != Practice() && (!few || further.isEmpty()) }?.let {
+            val links = practiceLinks(it).filterNot { link -> link.kind == without?.kind }
             RelatedLinks(stringResource(Res.string.links_practise), links, onOpenLink)
         }
     }
@@ -684,7 +705,7 @@ private fun SectionTitle(text: String) {
 private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMarks?, onWord: (MarkWord) -> Unit, showEnglish: Boolean) {
     Row(verticalAlignment = Alignment.Top) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            SelectableText { MarkedText(fr(line.fr), marks, ExampleStyle.copy(fontFamily = LocalCardFont.current), onWord) }
+            SelectableText(copy = fr(line.fr)) { MarkedText(fr(line.fr), marks, ExampleStyle.copy(fontFamily = LocalCardFont.current), onWord) }
             var revealed by rememberSaveable(line.fr) { mutableStateOf(false) }
             if (showEnglish || revealed) {
                 SelectableText { Text(en(line.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -751,12 +772,12 @@ private fun FinishedPage(
                 else -> Res.string.lesson_not_done_yet
             },
         ),
-        if (!rewards) null else if (ui.newBest) points + " · " + stringResource(Res.string.lesson_new_best) else points,
+        if (!rewards || score.points == 0) null else if (ui.newBest) points + " · " + stringResource(Res.string.lesson_new_best) else points,
     )
     Box(Modifier.fillMaxSize()) {
         EndPage(
             foot = {
-                val again = stringResource(Res.string.lesson_again) to onAgain
+                val again = stringResource(Res.string.phrase_another_round) to onAgain
                 val done = stringResource(Res.string.action_done) to onDone
                 val nextLesson = stringResource(Res.string.lesson_next_short) to onNext
                 when {
@@ -808,7 +829,7 @@ private fun FinishedPage(
                 val point = ui.nextPoint?.name(french)?.replaceFirstChar(Char::lowercase)
                 NextForYou(detailLine(stringResource(Res.string.lesson_kind), next.level.name, point?.let { fr(it) }), fr(next.title(french)), fr(next.goal(french)))
             }
-            if (hasLinks(ui)) LessonLinks(ui, french, onOpenLink, Modifier.padding(top = Spacing.m), step)
+            if (hasLinks(ui)) LessonLinks(ui, french, onOpenLink, Modifier.padding(top = Spacing.m), step, few = ui.beginning)
         }
         if (rewards && ui.settings.celebrations) Confetti(trigger = ui.roundId, modifier = Modifier.fillMaxSize())
     }
@@ -886,11 +907,12 @@ private fun LessonWords(ui: LessonUi, onLearnWords: () -> Unit) {
 
 /** A missed exercise's finished sentence, with the reason for the answer or, without one, its meaning. */
 @Composable
-internal fun missedSentence(exercise: Exercise, given: String?, putRight: Boolean, page: NotePage?): MissedSentence = MissedSentence(
+internal fun missedSentence(exercise: Exercise, given: String?, putRight: Boolean, page: NotePage?, onRule: (() -> Unit)? = null): MissedSentence = MissedSentence(
     french = if (exercise.type == ExerciseType.Gap) filledIn(exercise.fr.orEmpty(), Lessons.GAP, exercise.answer) else AnnotatedString(fr(exercise.sentence), answerStyle()),
     spoken = exercise.sentence,
     reason = exercise.why?.let { fr(it) } ?: en(exercise.en),
     answered = given?.let { fr(it) },
     putRight = putRight,
     page = page,
+    onRule = onRule,
 )

@@ -47,6 +47,11 @@ data class IdChanges(
      * word's card (`CardSplitter` in data). The table is closed: a new pair has two cards from the start.
      */
     val split: Map<String, Map<Region, String>> = emptyMap(),
+    /**
+     * Cards for every learner that an update gave to one region, sorted. Someone who had started one and
+     * doesn't study that region's cards may find it paused, and is asked about it (`PausedCards` in data).
+     */
+    val regional: List<String> = emptyList(),
 ) {
     /** Each split card and the card that has the word a learner in [region] saw on it. */
     fun splitFor(region: Region): Map<String, String> =

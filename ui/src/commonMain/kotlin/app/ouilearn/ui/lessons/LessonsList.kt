@@ -90,19 +90,23 @@ import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PanelButtons
+import app.ouilearn.ui.components.RowMotion
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchDoor
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.unfolds
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.learn_search
+import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.lesson_stars
 import app.ouilearn.ui.res.lessons_done
 import app.ouilearn.ui.res.lessons_hide_done
@@ -222,6 +226,8 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
     val listState = rememberLazyListState()
     ScrollToTopOnReselect(listState)
     val wide = LocalWideLayout.current
+    // Finished lessons fold out, and another level's come in, as the texts of Reading do.
+    val motion = rememberRowMotion()
     LazyScrollCueBox(
         state = listState,
         fadeColor = MaterialTheme.colorScheme.background,
@@ -237,20 +243,20 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                 contentPadding = contentPadding,
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP),
             ) {
-                item(key = "search") { SearchDoor(stringResource(Res.string.learn_search), onSearch) }
+                item(key = "search") { SearchDoor(stringResource(Res.string.browse_home_search), onSearch) }
                 item(key = "levels") { LevelChips(level, onPick = { picked = it.name }, maxWidth = Dp.Infinity) }
                 // Only the level matters here; what to do about easier words is Today's.
-                (offer as? Offer.HigherLevel)?.let { item(key = "offer") { OfferRow(it, vm.offers, onShowWords = {}) } }
-                item(key = "progress") { LevelProgressLine(level, done.size, atLevel.size) }
+                (offer as? Offer.HigherLevel)?.let { item(key = "offer") { OfferRow(it, vm.offers) } }
+                item(key = "progress") { LevelProgressLine(level, done.size, atLevel.size, moving(motion)) }
                 // With the whole level done, its lessons are all there is to show.
                 if (done.isNotEmpty() && open.isNotEmpty()) {
-                    item(key = "done") { DoneFold(done.size, doneShown) { doneShown = !doneShown } }
+                    item(key = "done") { DoneFold(done.size, doneShown, moving(motion)) { doneShown = !doneShown } }
                 }
-                if (doneShown || open.isEmpty()) cards(done, columns) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
+                if (doneShown || open.isEmpty()) cards(done, columns, motion) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
                 if (next != null && next.level == level) {
-                    item(key = "next") { NextLesson(next, data, french, onOpen) }
+                    item(key = "next") { NextLesson(next, data, french, moving(motion), onOpen) }
                 }
-                cards(open.filter { it != next }, columns) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
+                cards(open.filter { it != next }, columns, motion) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
             }
         }
     }
@@ -261,9 +267,9 @@ private val LESSON_MIN_WIDTH = 300.dp
 private val CARD_GAP = 12.dp
 
 /** Cards side by side, those of a row as tall as the tallest, which a lazy grid can't do. */
-private fun LazyListScope.cards(lessons: List<Lesson>, columns: Int, card: @Composable (Lesson, Modifier) -> Unit) {
+private fun LazyListScope.cards(lessons: List<Lesson>, columns: Int, motion: RowMotion?, card: @Composable (Lesson, Modifier) -> Unit) {
     items(lessons.chunked(columns), key = { it.first().id }) { row ->
-        Row(if (columns > 1) Modifier.height(IntrinsicSize.Min) else Modifier, horizontalArrangement = Arrangement.spacedBy(CARD_GAP)) {
+        Row(if (columns > 1) moving(motion).height(IntrinsicSize.Min) else moving(motion), horizontalArrangement = Arrangement.spacedBy(CARD_GAP)) {
             row.forEach { card(it, Modifier.weight(1f).fillMaxHeight()) }
             repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
         }
@@ -272,8 +278,8 @@ private fun LazyListScope.cards(lessons: List<Lesson>, columns: Int, card: @Comp
 
 /** What the level stands for, and how many of its lessons are done. */
 @Composable
-private fun LevelProgressLine(level: Level, done: Int, total: Int) {
-    Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+private fun LevelProgressLine(level: Level, done: Int, total: Int, modifier: Modifier) {
+    Column(modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         EndOrUnder(
             end = {
                 Text(
@@ -297,9 +303,9 @@ private fun LevelProgressLine(level: Level, done: Int, total: Int) {
 
 /** The level's finished lessons in one line, which opens and folds them away again. */
 @Composable
-private fun DoneFold(count: Int, open: Boolean, onToggle: () -> Unit) {
+private fun DoneFold(count: Int, open: Boolean, modifier: Modifier, onToggle: () -> Unit) {
     Row(
-        Modifier
+        modifier
             .bleed(PLACE_INSET)
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.medium)
@@ -322,16 +328,16 @@ private fun DoneFold(count: Int, open: Boolean, onToggle: () -> Unit) {
 
 /** The lesson to do next, as Today suggests it. */
 @Composable
-private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, onOpen: (String) -> Unit) {
+private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, modifier: Modifier, onOpen: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Surface(color = colors.secondaryContainer, contentColor = colors.onSecondaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline()) {
+    Surface(color = colors.primaryContainer, contentColor = colors.onPrimaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
         Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(Res.string.lessons_next), style = MaterialTheme.typography.labelLarge)
             Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyLarge)
             data.points.of(lesson.id)?.let { PointTag(it, french, colors.surface, colors.onSurface) }
             PanelButtons(Modifier.padding(top = Spacing.s)) {
-                Button(onClick = { onOpen(lesson.id) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
+                Button(onClick = { onOpen(lesson.id) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff()) {
                     Text(stringResource(Res.string.lessons_start_next), textAlign = TextAlign.Center)
                 }
             }

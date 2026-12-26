@@ -29,10 +29,12 @@ import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.PointPractice
 import app.ouilearn.core.lessons.PointQuestion
+import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.practice.Round
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.NotePage
+import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndButton
@@ -48,6 +50,7 @@ import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.RuleLink
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.practiceStep
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
@@ -82,13 +85,16 @@ internal suspend fun ContentRepository.questionsOn(point: GrammarPoint): List<Po
  * nothing: a lesson's stars are for its own run, and the cards are for study.
  */
 @Composable
-fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) -> Unit) {
+fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) -> Unit, onOpenLesson: (String) -> Unit, onOpenLink: (AppLink) -> Unit) {
     val container = appContainer()
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
     val point by produceState<GrammarPoint?>(null, id) {
         value = container.content.run { grammarPoints().point(idChanges().points.current(id)) }
     }
     val all by produceState(emptyList<PointQuestion>(), point) { value = point?.let { container.content.questionsOn(it) }.orEmpty() }
+    val practice by produceState<Practice?>(null, point) {
+        value = point?.let { of -> practiceOn(of, container.content.lessons().lessons.filter { it.id in of.lessons }) }
+    }
     QuietAfterwards()
     var round by rememberSaveable { mutableIntStateOf(0) }
     val seed by rememberSaveable(round) { mutableIntStateOf(Random.nextInt()) }
@@ -130,12 +136,14 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
                 val missed = turns.missed.map { missed ->
                     val putRight = missed in turns.putRight
                     when (val question = questions[missed]) {
-                        is PointQuestion.OfMistake -> missedSentence(question.mistake, question.drill, given[missed], putRight)
-                        is PointQuestion.OfLesson -> missedSentence(question.exercise, given[missed], putRight, NotePage(NoteLinkKind.Lesson, question.lesson.id))
+                        is PointQuestion.OfMistake -> missedSentence(question.mistake, question.drill, given[missed], putRight) { onOpenMistake(question.mistake.id) }
+                        is PointQuestion.OfLesson -> missedSentence(question.exercise, given[missed], putRight, NotePage(NoteLinkKind.Lesson, question.lesson.id)) { onOpenLesson(question.lesson.id) }
                     }
                 }
                 val sofar = (asked.lines() + questions.map { it.key }).filter { it.isNotEmpty() }
                 val more = remember(all, sofar) { PointPractice.round(all, sofar.toSet(), Random(seed)).isNotEmpty() }
+                // The point's trainer goes on where its questions end.
+                val step = practice?.let { practiceStep(it) }
                 EndPage(
                     foot = {
                         if (more) {
@@ -143,6 +151,9 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
                                 asked = sofar.joinToString("\n")
                                 round++
                             }
+                            EndLinks(stringResource(Res.string.action_done) to onBack)
+                        } else if (step != null) {
+                            EndButton(step.label) { onOpenLink(step) }
                             EndLinks(stringResource(Res.string.action_done) to onBack)
                         } else {
                             EndButton(stringResource(Res.string.action_done), onBack)
@@ -191,6 +202,7 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
                     streak = 0,
                     repeat = turns.isRepeat,
                     typedGap = Lessons.typesGap(question.exercise, question.lesson.level, chosen.lessonTypedGaps),
+                    rule = RuleLink(stringResource(Res.string.mistake_rule), stringResource(Res.string.round_comes_back_here)) { onOpenLesson(question.lesson.id) },
                     onAnswered = answered,
                     onOverruled = overruled,
                     onNext = next,

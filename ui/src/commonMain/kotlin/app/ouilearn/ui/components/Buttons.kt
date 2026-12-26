@@ -70,6 +70,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalHighContrast
 
@@ -178,10 +179,10 @@ class ConnectedChoice(val label: String, val icon: ImageVector, val count: Int? 
  * chosen one fills, widens, rounds into a pill and shows its icon. On a wide screen the group keeps
  * to a phone's width rather than stretching. Every name is drawn at one size that fits the narrowest
  * a button ever gets, so no name is smaller than another or changes size when chosen. A count sits
- * on its own line under its name, so it never makes the names smaller. With [everyIcon] each button
- * shows its icon, as long as that leaves every name its full size. Buttons that are [counted] keep the
- * line of their count while it isn't known yet. [role] is what a screen
- * reader calls each button: tabs for sections, radio buttons for a mode.
+ * on its own line under its name, so it never makes the names smaller, and the counts share one size
+ * too. With [everyIcon] each button shows its icon, as long as that leaves every name its full size.
+ * Buttons that are [counted] keep the line of their count while it isn't known yet. [role] is what a
+ * screen reader calls each button: tabs for sections, radio buttons for a mode.
  */
 @Composable
 fun ConnectedChoices(
@@ -208,11 +209,17 @@ fun ConnectedChoices(
         val besideIcon = choiceNameRoom(maxWidth, choices.size)
         // On a small phone with large text a long name needs the icon's room as well.
         val chosenIcon = allIcons || labelsFit(names, besideIcon, style)
+        val room = if (chosenIcon) besideIcon else (maxWidth - ButtonGroupDefaults.ConnectedSpaceBetween * (choices.size - 1)) / choices.size - CHOICE_PADDING * 2 - 1.dp
         val nameSize = when {
             allIcons -> style.fontSize
-            chosenIcon -> sharedLabelSize(names, besideIcon, style)
-            else -> sharedLabelSize(names, (maxWidth - ButtonGroupDefaults.ConnectedSpaceBetween * (choices.size - 1)) / choices.size - CHOICE_PADDING * 2 - 1.dp, style, min = smallestLabel() * 0.8f)
+            chosenIcon -> sharedLabelSize(names, room, style)
+            else -> sharedLabelSize(names, room, style, min = smallestLabel() * 0.8f)
         }
+        // One size for the counts too, and never larger than the names over them: 13,482 broke inside the number.
+        val countStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal)
+        val countRoom = if (allIcons) iconNameRoom(maxWidth, choices.size) else choiceNameRoom(maxWidth, choices.size)
+        val fitting = sharedLabelSize(choices.mapNotNull { choice -> choice.count?.let { grouped(it) } }, countRoom, countStyle, min = smallestLabel())
+        val countSize = minOf(fitting.value, nameSize.value).sp
         val chosenWidth = if (allIcons) CHOSEN_WIDTH_ICONS else if (chosenIcon) CHOSEN_WIDTH else 1f
         Row(
             horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
@@ -263,7 +270,7 @@ fun ConnectedChoices(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(choice.label, fontSize = nameSize, textAlign = TextAlign.Center, maxLines = 2)
                         if (counted) {
-                            Text(choice.count?.let { grouped(it) }.orEmpty(), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal))
+                            Text(choice.count?.let { grouped(it) }.orEmpty(), style = countStyle, fontSize = countSize, maxLines = 1, softWrap = false)
                         }
                     }
                 }

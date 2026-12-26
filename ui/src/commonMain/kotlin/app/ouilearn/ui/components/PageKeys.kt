@@ -23,13 +23,20 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -37,10 +44,15 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+
+/** The longest a system waits before a held key repeats, and a little more. */
+private val LONGEST_REPEAT = 1200.milliseconds
 
 /** Where Page Up, Page Down, Home and End take a page. */
 enum class PageMove { Down, Up, Top, End }
@@ -143,6 +155,57 @@ class PageKeys {
      */
     var dispatch: (KeyEvent) -> Boolean = { false }
 
+    /** Whether a key was pressed last, and not the mouse or the screen. Only then is the focus worth moving. */
+    var byKeys by mutableStateOf(false)
+        private set
+
+    /** Whether nothing on the page has the focus, so that the app's root holds it. */
+    var idle = false
+        internal set
+
+    /** Whether the last key pressed was Tab. */
+    internal var tabbed = false
+        private set
+
+    /**
+     * Whether Back or Esc is down. Android first tries to move the focus out of what has it, and would
+     * take the app's root for a place to go: the press was spent on that, and only the next one went back.
+     */
+    internal var leaves = false
+
+    /** Goes up with every press, so that what waits a moment can tell whether the learner went on meanwhile. */
+    internal var presses = 0
+        private set
+
+    /**
+     * Whether the last key is Enter or Space, still held down. The press that checks an answer must not
+     * go on to the next question as well. A release can be missed, when the window loses the keyboard,
+     * so a press after a pause is a new one.
+     */
+    internal var repeats = false
+        private set
+    private var held: Key? = null
+    private var heldAt = TimeSource.Monotonic.markNow()
+
+    /** Notes each key before anything uses it. */
+    val watch: Modifier = Modifier.onPreviewKeyEvent { event ->
+        if (event.key == Key.Enter || event.key == Key.NumPadEnter || event.key == Key.Spacebar) {
+            val down = event.type == KeyEventType.KeyDown
+            repeats = down && event.key == held && heldAt.elapsedNow() < LONGEST_REPEAT
+            held = event.key.takeIf { down }
+            heldAt = TimeSource.Monotonic.markNow()
+        } else {
+            repeats = false
+        }
+        leaves = event.type == KeyEventType.KeyDown && (event.key == Key.Back || event.key == Key.Escape)
+        if (event.type == KeyEventType.KeyDown) {
+            presses++
+            tabbed = event.key == Key.Tab
+            if (event.isFromKeyboard()) byKeys = true
+        }
+        false
+    }
+
     internal fun add(area: PageKeyArea) { areas.add(area) }
 
     internal fun remove(area: PageKeyArea) {
@@ -164,6 +227,8 @@ class PageKeys {
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
                     if (event.type != PointerEventType.Press) continue
+                    byKeys = false
+                    presses++
                     val at = event.changes.firstOrNull()?.position ?: continue
                     val inWindow = root?.takeIf { it.isAttached }?.localToWindow(at) ?: continue
                     chosen = innermost(shown().filter { (_, b) -> b.contains(inWindow) })

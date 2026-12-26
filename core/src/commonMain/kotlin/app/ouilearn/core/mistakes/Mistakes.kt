@@ -79,6 +79,9 @@ object Mistakes {
     fun check(drill: Drill, input: String, strictAccents: Boolean = false): DrillResult {
         val options = listOf(drill.answer) + drill.accept
         val given = AnswerChecker.tidy(input)
+        AnswerChecker.withCapitalAccent(given, options)?.takeUnless { strictAccents }?.let { accented ->
+            return check(drill, accented).let { if (it == DrillResult.Correct) DrillResult.AccentSlip else it }
+        }
         val strict = clean(given, accents = true)
         if (options.any { ReformSpelling.same(strict, clean(it, accents = true)) }) return DrillResult.Correct
         val loose = clean(given, accents = false)

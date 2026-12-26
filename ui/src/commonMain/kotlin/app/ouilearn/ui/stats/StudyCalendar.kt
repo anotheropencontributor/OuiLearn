@@ -34,6 +34,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -206,7 +207,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                         .height(48.dp)
                                         .clip(CircleShape)
                                         .then(
-                                            if (!isFuture) Modifier.clickable(role = Role.Button) {
+                                            if (!isFuture) Modifier.clickable(null, ripple(focusRingShape = CircleShape), role = Role.Button) {
                                                 selectedDate = if (selectedDate == date) null else date
                                             } else Modifier,
                                         )

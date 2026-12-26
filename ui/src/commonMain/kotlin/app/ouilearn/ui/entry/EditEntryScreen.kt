@@ -18,14 +18,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -34,6 +35,7 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Button
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -52,14 +54,19 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.core.deck.Articles
@@ -79,6 +86,7 @@ import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.FoldRow
 import app.ouilearn.ui.components.FrenchAccentBar
 import app.ouilearn.ui.components.LevelChips
+import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageRow
@@ -93,11 +101,15 @@ import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.insertAccent
+import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.registerLabel
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.components.typeLabel
+import app.ouilearn.ui.platform.pointsWithMouse
+import app.ouilearn.ui.reading.Foot
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_discard
@@ -223,7 +235,8 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
     }
 
     val dirty = loaded && snapshot() != baseline
-    val valid = term.isNotBlank() && english.split(';').any { it.isNotBlank() }
+    val meanings = meaningsIn(english)
+    val valid = term.isNotBlank() && meanings.isNotEmpty()
     // A second tap while the first save is still running would add the same new card twice.
     var saving by remember { mutableStateOf(false) }
     val handleClose: () -> Unit = {
@@ -232,9 +245,10 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
     val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     app.ouilearn.ui.platform.BackHandler(enabled = dirty && resumed) { confirmDiscard = true }
-    AskBeforeLeaving(enabled = dirty && resumed) { confirmDiscard = true }
+    AskBeforeLeaving(dirty, inFront = resumed) { confirmDiscard = true }
 
     val frenchHint = KeyboardOptions(
+        autoCorrectEnabled = false,
         hintLocales = androidx.compose.ui.text.intl.LocaleList(if (region == Region.Quebec) "fr-CA" else "fr-FR"),
     )
 
@@ -246,7 +260,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
             type = type,
             level = level,
             term = if (asNoun) noun.word else term.trim(),
-            en = english.split(';').map { it.trim() }.filter { it.isNotEmpty() },
+            en = meanings,
             gender = if (asNoun) noun.copy(plural = plural).keeps(gender) else null,
             register = register,
             region = usedIn,
@@ -255,36 +269,41 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
         )
     }
 
+    val saveLabel = stringResource(Res.string.action_save)
+    val save: () -> Unit = {
+        saving = true
+        scope.launch {
+            try {
+                val previous = original?.let { container.deck.get(it) }
+                val entry = filledIn(previous ?: Entry(id = "", type = type, level = level, term = "", en = emptyList())).let {
+                    it.copy(id = original.orEmpty(), tags = (it.tags + "custom").distinct())
+                }
+                // A new card goes to the front of the learner's next session, also when the
+                // page closes while it is being saved.
+                val savedId = withContext(NonCancellable) {
+                    container.deck.own.save(entry).also { if (original == null) container.study.prioritise(it) }
+                }
+                // Still saving as far as the button goes: a tap while the page slides away would add the card again.
+                onDone(savedId)
+            } catch (e: Throwable) {
+                saving = false
+                throw e
+            }
+        }
+    }
+    // A phone has it at the foot, in reach of the thumb, as the pages for a text and for a list do.
+    val atFoot = !LocalWideLayout.current && LocalNativeBar.current == null
+
     PageScaffold(
         topBar = {
             val title = stringResource(if (id == null) Res.string.edit_new_title else Res.string.edit_title)
-            val saveLabel = stringResource(Res.string.action_save)
-            val save: () -> Unit = {
-                saving = true
-                scope.launch {
-                    try {
-                        val previous = original?.let { container.deck.get(it) }
-                        val entry = filledIn(previous ?: Entry(id = "", type = type, level = level, term = "", en = emptyList())).let {
-                            it.copy(id = original.orEmpty(), tags = (it.tags + "custom").distinct())
-                        }
-                        // A new card goes to the front of the learner's next session, also when the
-                        // page closes while it is being saved.
-                        val savedId = withContext(NonCancellable) {
-                            container.deck.own.save(entry).also { if (original == null) container.study.prioritise(it) }
-                        }
-                        // Still saving as far as the button goes: a tap while the page slides away would add the card again.
-                        onDone(savedId)
-                    } catch (e: Throwable) {
-                        saving = false
-                        throw e
-                    }
-                }
-            }
             ScreenBar(
                 title,
                 actions = {
-                    BarButton(saveLabel, "", onClick = save, enabled = valid && !saving) {
-                        TextButton(enabled = valid && !saving, onClick = save) { Text(saveLabel) }
+                    if (!atFoot) {
+                        BarButton(saveLabel, "", onClick = save, enabled = valid && !saving) {
+                            TextButton(enabled = valid && !saving, onClick = save) { Text(saveLabel) }
+                        }
                     }
                 },
                 onBack = handleClose,
@@ -309,6 +328,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
         val frenchFocus = remember { FocusRequester() }
         val englishFocus = remember { FocusRequester() }
         val exampleFocus = remember { FocusRequester() }
+        val translationFocus = remember { FocusRequester() }
         // The cursor goes to what is missing as the page opens. An open card shows itself first.
         var focused by rememberSaveable { mutableStateOf(false) }
         LaunchedEffect(Unit) {
@@ -331,7 +351,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                 if (!columns && (exampleFr.isNotBlank() || exampleEn.isNotBlank() || notes.isNotBlank())) details = true
             }
             val needed: @Composable ColumnScope.() -> Unit = {
-                FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus), singleLine = true) {
+                FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus).focusProperties { next = englishFocus }, onNext = { englishFocus.requestFocus() }) {
                     termField = it
                     typeTerm(it.text)
                 }
@@ -379,56 +399,63 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                 Choices(stringResource(Res.string.edit_region)) {
                     Region.entries.forEach { r -> ChoiceChip(usedIn == r, { usedIn = r }, { Text(regionLabel(r)) }) }
                 }
-                FrenchField(exampleField, Res.string.edit_example_fr, frenchHint, Modifier.focusRequester(exampleFocus).tabLeavesField()) {
+                FrenchField(exampleField, Res.string.edit_example_fr, frenchHint, Modifier.focusRequester(exampleFocus).focusProperties { next = translationFocus }.tabLeavesField()) {
                     exampleField = it
                     exampleFr = it.text
                 }
                 // A card shows an example by its French, so a translation alone has nowhere to go.
                 val alone = exampleEn.isNotBlank() && exampleFr.isBlank()
                 OutlinedTextField(
-                    exampleEn, { exampleEn = it }, Modifier.fillMaxWidth().tabLeavesField(),
+                    exampleEn, { exampleEn = it }, Modifier.fillMaxWidth().focusRequester(translationFocus).tabLeavesField(),
                     label = { Text(stringResource(Res.string.edit_example_en)) },
                     supportingText = if (alone) ({ Text(stringResource(Res.string.edit_example_alone), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }) else null,
                 )
                 OutlinedTextField(notes, { notes = it }, Modifier.fillMaxWidth().tabLeavesField(), label = { Text(stringResource(Res.string.edit_notes)) })
             }
-            ScrollCueBox(cueScroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize()) {
-                Box(Modifier.fillMaxSize().verticalScroll(cueScroll), contentAlignment = Alignment.TopCenter) {
-                    if (columns) {
-                        Row(
-                            Modifier.widthIn(max = TwoColumnsMaxWidth * readingScale()).fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l),
-                            horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
+            // Over the keyboard of a small phone it goes to the end of the form, or it would cover the English.
+            val footStays = maxHeight / LocalDensity.current.fontScale >= FORM_AND_FOOT
+            val foot: @Composable () -> Unit = {
+                Button(save, shapes = pressShapes(), enabled = valid && !saving, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).keepsScrollArrowOff()) { Text(saveLabel) }
+            }
+            Column(Modifier.fillMaxSize()) {
+                ScrollCueBox(cueScroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
+                    Box(Modifier.fillMaxSize().verticalScroll(cueScroll), contentAlignment = Alignment.TopCenter) {
+                        // What is typed in the first column keeps its place when the window changes its width, and the cursor with it.
+                        TwoOrOne(
+                            columns,
+                            if (columns) Modifier.widthIn(max = TwoColumnsMaxWidth * readingScale()).fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l)
+                            else Modifier.widthIn(max = ReadableWidth * readingScale()).fillMaxWidth().padding(Spacing.l),
                         ) {
                             // A screen reader reads one column to its end before the other.
-                            Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                            Column(Modifier.semantics { isTraversalGroup = columns }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                                 needed()
-                                list()
+                                if (columns) list()
                             }
-                            Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) { more() }
-                        }
-                    } else {
-                        Column(
-                            Modifier.widthIn(max = ReadableWidth * readingScale()).fillMaxWidth().padding(Spacing.l),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.m),
-                        ) {
-                            needed()
-                            val filled = listOfNotNull(
-                                typeLabel(type),
-                                level.name,
-                                registerLabel(register).takeIf { register != Register.Neutral },
-                                regionLabel(usedIn).takeIf { usedIn != Region.All },
-                            )
-                            FoldRow(
-                                Icons.Outlined.Tune,
-                                stringResource(Res.string.edit_more),
-                                open = details,
-                                onToggle = { details = !details },
-                                detail = filled.joinToString(" · ").takeIf { !details },
-                            ) { more() }
-                            list()
+                            Column(Modifier.semantics { isTraversalGroup = columns }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                                if (columns) {
+                                    more()
+                                    return@Column
+                                }
+                                val filled = listOfNotNull(
+                                    typeLabel(type),
+                                    level.name,
+                                    registerLabel(register).takeIf { register != Register.Neutral },
+                                    regionLabel(usedIn).takeIf { usedIn != Region.All },
+                                )
+                                FoldRow(
+                                    Icons.Outlined.Tune,
+                                    stringResource(Res.string.edit_more),
+                                    open = details,
+                                    onToggle = { details = !details },
+                                    detail = filled.joinToString(" · ").takeIf { !details },
+                                ) { more() }
+                                list()
+                                if (atFoot && !footStays) foot()
+                            }
                         }
                     }
                 }
+                if (atFoot && footStays) Foot { foot() }
             }
         }
     }
@@ -449,14 +476,36 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
     }
 }
 
-/** A field for French, with the accents to tap under it. */
+/** Two parts of a form, side by side in [columns] or one under the other. */
+@Composable
+private fun TwoOrOne(columns: Boolean, modifier: Modifier, parts: @Composable () -> Unit) = Layout(parts, modifier) { (first, second), constraints ->
+    val gap = (if (columns) Spacing.xl else Spacing.m).roundToPx()
+    val width = if (columns) (constraints.maxWidth - gap) / 2 else constraints.maxWidth
+    val left = first.measure(Constraints.fixedWidth(width))
+    val right = second.measure(Constraints.fixedWidth(width))
+    layout(constraints.maxWidth, if (columns) maxOf(left.height, right.height) else left.height + gap + right.height) {
+        left.placeRelative(0, 0)
+        if (columns) right.placeRelative(width + gap, 0) else right.placeRelative(0, left.height + gap)
+    }
+}
+
+/** The French with its accents, the English, and Save under them. */
+private val FORM_AND_FOOT = 320.dp
+
+/** The meanings written in the English field: one after each semicolon, or on each line. */
+internal fun meaningsIn(english: String): List<String> = english.split(';', '\n').map { it.trim() }.filter { it.isNotEmpty() }
+
+/**
+ * A field for French, with the accents to tap under it. Tab goes past them to the English, and Shift Tab
+ * from there comes back to them. With [onNext] it has one line, and the keyboard's key goes on from it.
+ */
 @Composable
 private fun FrenchField(
     value: TextFieldValue,
     label: StringResource,
     keyboard: KeyboardOptions,
     modifier: Modifier,
-    singleLine: Boolean = false,
+    onNext: (() -> Unit)? = null,
     onChange: (TextFieldValue) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
@@ -465,10 +514,11 @@ private fun FrenchField(
             onChange,
             modifier.fillMaxWidth(),
             label = { Text(stringResource(label)) },
-            singleLine = singleLine,
-            keyboardOptions = keyboard,
+            singleLine = onNext != null,
+            keyboardOptions = if (onNext != null) keyboard.copy(imeAction = ImeAction.Next) else keyboard,
+            keyboardActions = KeyboardActions(onNext = { onNext?.invoke() }),
         )
-        FrenchAccentBar(onInsert = { onChange(insertAccent(value, it)) }, wrap = LocalWideLayout.current)
+        FrenchAccentBar(onInsert = { onChange(insertAccent(value, it)) }, wrap = pointsWithMouse() || LocalWideLayout.current)
     }
 }
 

@@ -136,6 +136,16 @@ class IdRegistryTest {
         assertEquals(changes.split.keys, changes.split.keys.filter { it in known.getValue("entry") }.toSet())
     }
 
+    /** A learner is asked about these by name, so each has to be a card that belongs to a region or did. */
+    @Test
+    fun cardsThatBecameRegionalAreStillThere() {
+        val regional = changes.regional
+        assertEquals(regional.sorted().distinct(), regional)
+        val gone = regional.map(changes.entries::current).filter { it !in current.getValue("entry") }
+        assertTrue(gone.isEmpty(), "ids.json calls these regional, and they aren't in the content: $gone")
+        assertTrue(regional.none { it in changes.split }, "A split card pauses because the learner knows its other word")
+    }
+
     @Test
     fun wordFormsPointAtEntriesThatExist() {
         val forms = WordForms.parse(File(deckDir, "forms.json").readText())

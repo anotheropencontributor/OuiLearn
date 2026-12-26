@@ -11,9 +11,13 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
@@ -24,6 +28,7 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.requestFocus
+import app.ouilearn.core.conjugation.ConjugationMode
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
@@ -33,18 +38,26 @@ import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.VerbTense
+import app.ouilearn.data.DeckRepository
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.Choosing
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
+import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.gender.GenderDrillScreen
 import app.ouilearn.ui.gender.GenderScreen
 import app.ouilearn.ui.mistakes.DrillScreen
 import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.reading.ReadingScreen
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.report_title_question
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -78,7 +91,7 @@ class PracticeRoundsTest : RoundTests() {
                 press(if (masculine) "Masculine" else "Feminine")
                 waitForIdle()
                 assertTrue(shows(if (wrong) "Not quite" else "Right"), "$place $term ${texts()}")
-                assertEquals(wrong && !again, shows("This one will come back later in the round."))
+                assertEquals(wrong && !again, shows("This one comes back later."))
                 if (!again && wrong) missed += question.id
                 if (!again && !wrong) right++
                 asked += question.id
@@ -102,9 +115,47 @@ class PracticeRoundsTest : RoundTests() {
             assertEquals(17, right)
             assertEquals(17, container.activityProgress.totals.value.genderRight)
             assertTrue(shows("Look at these again"))
+            // The three missed are a round of their own, which leaves the result of the whole one alone.
+            press("Practise what you missed")
+            waitUntil(timeoutMillis = 30_000) { shows("1 of 3") }
+            val terms = missed.map { id -> genders.entries.first { (_, all) -> all.any { it.id == id } }.key }
+            repeat(3) {
+                assertTrue(texts().any { it in terms }, "${texts()}")
+                val term = texts().first { it in terms }
+                val question = genders.getValue(term).first { it.id in missed }
+                press(if (question.gender == NounGender.Masculine) "Masculine" else "Feminine")
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
+            assertTrue(shows("3 out of 3") && !shows("Practise what you missed"), "${texts()}")
             press("Another round")
             waitUntil(timeoutMillis = 30_000) { shows("1 of 20") }
         }
+    }
+
+    /** The page forgot it once it was left, and pressed again the button put its first text back over the learner's. */
+    @Test
+    fun anEndingAmongMyCardsStaysAsItWasChanged() {
+        val ending = runBlocking { container.content.genderFile().endings }.first()
+        val id = DeckRepository.endingRuleId(ending.ending)
+        runBlocking {
+            container.deck.own.save(Entry(id = id, type = EntryType.Expression, term = "-${ending.ending}", en = listOf("in my own words"), level = Level.A2))
+            container.study.prioritise(id)
+        }
+        play({ GenderDrillScreen(onBack = {}, infinite = true, endingsMode = true) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("Masculine") }
+            while ("-${ending.ending}" !in texts()) {
+                press("Masculine")
+                press("Next")
+                waitForIdle()
+            }
+            press("Masculine")
+            waitForIdle()
+            assertTrue(shows("In my cards"))
+            assertFalse(shows("Add this ending to my cards"))
+        }
+        assertEquals(listOf("in my own words"), runBlocking { container.deck.get(id) }?.en)
     }
 
     @Test
@@ -134,6 +185,15 @@ class PracticeRoundsTest : RoundTests() {
             assertTrue(shows("${endings.size - 2} out of ${endings.size}"))
             assertTrue(shows(asked.first()))
             assertTrue(shows(asked.last()))
+            press("Practise what you missed")
+            waitForIdle()
+            assertTrue(shows("1 of 2") && texts().any { it == asked.first() || it == asked.last() }, "${texts()}")
+            repeat(2) {
+                press("Masculine")
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
             press("Another round")
             waitForIdle()
             assertTrue(shows("1 of ${endings.size}"))
@@ -285,6 +345,25 @@ class PracticeRoundsTest : RoundTests() {
         }
     }
 
+    /** Le or la asks for the learner's own nouns too, and a report is a public issue. */
+    @Test
+    fun aQuestionOnACardOfOnesOwnHasNoReport() {
+        val own = runBlocking {
+            container.deck.own.save(Entry(id = "", type = EntryType.Word, term = "ornithorynque", en = listOf("platypus"), level = Level.A1, gender = Gender.Masculine))
+            container.deck.trainers.allGenderWords(container.settings.current()).single { it.term == "ornithorynque" }
+        }
+        play({
+            Row {
+                ReportButton("Le or la question", own.term, own.id, Res.string.report_title_question)
+                ReportButton("Le or la question", "chien", "lx-chien-noun", Res.string.report_title_question)
+            }
+        }) {
+            fun reports() = onAllNodes(hasContentDescription("Report a problem with this question")).fetchSemanticsNodes().size
+            waitUntil(timeoutMillis = 30_000) { reports() > 0 }
+            assertEquals(1, reports())
+        }
+    }
+
     @Test
     fun aNounRoundIsTheSameAfterANewCardAndStartsAgainAtOtherLevels() {
         val terms = runBlocking {
@@ -316,13 +395,13 @@ class PracticeRoundsTest : RoundTests() {
     }
 
     @Test
-    fun aConjugationRoundSurvivesTheAppBeingClosedAndShowAnswerEarnsNothing() = play({ ConjugationScreen(onBack = {}) }) {
+    fun aConjugationRoundSurvivesTheAppBeingClosedAndShowAnswerEarnsNothing() = typing({ ConjugationScreen(onBack = {}) }) {
         waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
         press("Start")
         waitUntil(timeoutMillis = 30_000) { shows("1 of 10") }
         press("Show answer")
         waitForIdle()
-        assertTrue(shows("Not quite"))
+        assertTrue(shows("Here’s the answer") && !shows("Not quite"))
         assertEquals(0, container.activityProgress.totals.value.conjugationRight)
         // The link to the lesson shows once the lessons are read, which can be after the answer.
         val link = "See the lesson on this tense"
@@ -348,11 +427,20 @@ class PracticeRoundsTest : RoundTests() {
         fun saved() = runBlocking { container.settings.current().trainerResults }[Trainer.Conjugation]
         waitUntil(timeoutMillis = 30_000) { saved() != null }
         assertEquals(10, saved()?.asked)
+        // What was missed is asked again on its own, also after the app was closed, and then a round is a new one.
+        press("Practise what you missed")
+        waitUntil(timeoutMillis = 30_000) { shows("1 of 10") }
+        press("Show answer")
+        waitForIdle()
+        press("Next")
+        waitForIdle()
+        leaveAndComeBack(closed = true)
+        waitUntil(timeoutMillis = 30_000) { shows("2 of 11") }
     }
 
     /** The link goes once it's used, and Enter stays with Next instead of opening the word's page from the link beside it. */
     @Test
-    fun countingAnAnswerAsRightLeavesEnterToNext() = play({ ConjugationScreen(onBack = {}) }) {
+    fun countingAnAnswerAsRightLeavesEnterToNext() = typing({ ConjugationScreen(onBack = {}) }) {
         waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
         press("Start")
         waitUntil(timeoutMillis = 30_000) { shows("1 of 10") }
@@ -369,7 +457,7 @@ class PracticeRoundsTest : RoundTests() {
 
     /** A verb opened from the search is the only one asked, also after the app was closed, and leaves the learner's own result alone. */
     @Test
-    fun aRoundWithOneVerbAsksOnlyThatVerb() = play({ ConjugationScreen(onBack = {}, verb = "finir") }) {
+    fun aRoundWithOneVerbAsksOnlyThatVerb() = pastThePresent({ ConjugationScreen(onBack = {}, verb = "finir") }) {
         waitUntil(timeoutMillis = 60_000) { shows("1 of 10") }
         assertTrue(shows("finir"), "${texts()}")
         leaveAndComeBack(closed = true)
@@ -391,7 +479,79 @@ class PracticeRoundsTest : RoundTests() {
 
     /** « falloir » has one form in each of an A1 learner's three tenses, so the round has three questions, and not the same ones over again. */
     @Test
-    fun aRoundWithOneVerbIsNoLongerThanTheVerbHasForms() = play({ ConjugationScreen(onBack = {}, verb = "falloir") }) {
+    fun aRoundWithOneVerbIsNoLongerThanTheVerbHasForms() = pastThePresent({ ConjugationScreen(onBack = {}, verb = "falloir") }) {
         waitUntil(timeoutMillis = 60_000) { shows("1 of 3") }
+    }
+
+    /** Before the lesson on the present, a round asks for that alone: « finir » has six forms in it. */
+    @Test
+    fun aBeginnersRoundAsksForThePresent() = play({ ConjugationScreen(onBack = {}, verb = "finir") }) {
+        waitUntil(timeoutMillis = 60_000) { shows("1 of 6") }
+    }
+
+    /** A beginner picks from three forms, by a tap or by number, until they ask to type. */
+    @Test
+    fun aBeginnerChoosesAFormAndCanTypeInstead() = play({ ConjugationScreen(onBack = {}, verb = "finir") }) {
+        waitUntil(timeoutMillis = 60_000) { shows("1 of 6") }
+        val table = FrenchConjugator.conjugate("finir")!!.tenses.getValue(VerbTense.Present)
+        val forms = table.map { it.form }.toSet()
+        fun offered() = texts().filter { it in forms }
+        fun right() = texts().first { it.endsWith(" …") }.removeSuffix(" …").let { subject -> table.first { plain(it.pronoun) == subject }.form }
+        assertEquals(3, offered().size, "${texts()}")
+        assertTrue(right() in offered() && !shows("Show answer"), "${texts()}")
+        press(right())
+        waitForIdle()
+        assertTrue(shows("Right"))
+        press("Next")
+        waitForIdle()
+        assertEquals(1, container.activityProgress.totals.value.conjugationRight)
+
+        // A wrong one is explained, and can't be counted as right. The round is the same once the app comes back.
+        val before = offered()
+        leaveAndComeBack(closed = true)
+        waitUntil(timeoutMillis = 30_000) { shows("2 of 6") }
+        assertEquals(before, offered())
+        val wrong = offered().first { it != right() }
+        press(wrong)
+        waitForIdle()
+        assertTrue(shows("Not quite") && texts().any { it.startsWith("That form goes with ") } && !shows("Count it as right"), "${texts()}")
+        press("Next")
+        waitForIdle()
+
+        press("Type the answers instead")
+        waitForIdle()
+        assertTrue(shows("Type the French") && shows("Show answer"), "${texts()}")
+        press("Show answer")
+        waitForIdle()
+        press("Next")
+        waitForIdle()
+        assertTrue(shows("Type the French"), "for the rest of the round")
+    }
+
+    /** What a form means in English doesn't show that the learner can find it, so it isn't a step towards typing it. */
+    @Test
+    fun answersInEnglishDontEndTheChoosing() {
+        container.conjugationSetup.update { it.copy(mode = ConjugationMode.Translate, length = 10, choosing = Choosing.Beginner) }
+        play({ ConjugationScreen(onBack = {}, verb = "finir") }) {
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 6") }
+            onNode(hasSetTextAction()).performTextInput("finish")
+            press("Check")
+            waitForIdle()
+            if (shows("Count it as right")) press("Count it as right")
+            waitForIdle()
+            assertEquals(1, container.activityProgress.totals.value.conjugationRight)
+            assertEquals(0, container.conjugationSetup.rightIn(VerbTense.Present))
+        }
+    }
+
+    /** As someone who has practised before, or chose to type. */
+    private fun typing(page: @Composable () -> Unit, test: DesktopComposeUiTest.() -> Unit) {
+        container.conjugationSetup.update { it.copy(length = 10, choosing = Choosing.Off) }
+        play(page, test = test)
+    }
+
+    private fun pastThePresent(page: @Composable () -> Unit, test: DesktopComposeUiTest.() -> Unit) {
+        container.lessonProgress.mark("a1-verbs", true)
+        typing(page, test)
     }
 }

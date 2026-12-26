@@ -52,11 +52,13 @@ import platform.UIKit.UIAccessibilityVoiceOverStatusDidChangeNotification
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenNotificationSettingsURLString
 import platform.UIKit.UIDevice
+import platform.UIKit.UIUserInterfaceIdiomPhone
 import platform.UIKit.UIUserInterfaceStyle
 import platform.UserNotifications.UNAuthorizationOptionAlert
 import platform.UserNotifications.UNAuthorizationOptionSound
 import platform.UserNotifications.UNAuthorizationStatusAuthorized
 import platform.UserNotifications.UNAuthorizationStatusEphemeral
+import platform.UserNotifications.UNAuthorizationStatusNotDetermined
 import platform.UserNotifications.UNAuthorizationStatusProvisional
 import platform.UserNotifications.UNUserNotificationCenter
 import platform.darwin.dispatch_async
@@ -86,6 +88,7 @@ actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit):
     // screen opens and each time the learner comes back to it, and kept.
     var allowed by remember { mutableStateOf(false) }
     var known by remember { mutableStateOf(false) }
+    var asked by remember { mutableStateOf(true) }
     LifecycleResumeEffect(Unit) {
         UNUserNotificationCenter.currentNotificationCenter().getNotificationSettingsWithCompletionHandler { settings ->
             val status = settings?.authorizationStatus
@@ -94,6 +97,7 @@ actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit):
             dispatch_async(dispatch_get_main_queue()) {
                 allowed = ok
                 known = true
+                asked = status != UNAuthorizationStatusNotDetermined
             }
         }
         onPauseOrDispose { }
@@ -104,12 +108,15 @@ actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit):
 
             override fun isOff(): Boolean = known && !allowed
 
+            override fun neverAsked(): Boolean = !asked
+
             override fun ask() {
                 UNUserNotificationCenter.currentNotificationCenter().requestAuthorizationWithOptions(
                     UNAuthorizationOptionAlert or UNAuthorizationOptionSound,
                 ) { granted, _ ->
                     dispatch_async(dispatch_get_main_queue()) {
                         allowed = granted
+                        asked = true
                         result(granted)
                     }
                 }
@@ -154,6 +161,9 @@ actual fun hasHardwareKeyboard(): Boolean =
 
 // iPad keyboards have Command, which the shortcuts use as a Mac does.
 actual fun commandIsMeta(): Boolean = true
+
+@Composable
+actual fun deviceVibrates(): Boolean = UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPhone
 
 actual fun pointsWithMouse(): Boolean = false
 

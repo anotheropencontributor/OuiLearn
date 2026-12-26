@@ -37,7 +37,6 @@ import app.ouilearn.ui.res.feedback_bug_title_hint
 import app.ouilearn.ui.res.feedback_feature
 import app.ouilearn.ui.res.feedback_feature_body_hint
 import app.ouilearn.ui.res.feedback_feature_title_hint
-import app.ouilearn.ui.res.report_privacy
 import app.ouilearn.ui.res.report_send
 import org.jetbrains.compose.resources.stringResource
 
@@ -80,11 +79,6 @@ fun FeedbackDialog(
                         label = {
                             Text(stringResource(if (featureRequest) Res.string.feedback_feature_body_hint else Res.string.feedback_bug_body_hint))
                         },
-                    )
-                    Text(
-                        stringResource(Res.string.report_privacy),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }

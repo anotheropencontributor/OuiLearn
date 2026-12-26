@@ -687,12 +687,15 @@ class BackupManagerTest {
             "small_tabs", "trainer_results", "today_tiles", "first_days", "moved_seen", "new_wait_after_break", "notes_tile_offered",
             "saved_routines",
             // 2.1.0
-            "show_explicit_meanings",
+            "show_explicit_meanings", "easier_follows_pace",
         )
         assertEquals(names, settings.export().keys)
         // 2.0.0, and only there after a break.
         settings.update { it.copy(afterBreak = 1, newWordsBack = 1, newWordsLater = 1) }
         assertEquals(names + setOf("after_break", "new_words_back", "new_words_later"), settings.export().keys)
+        // 2.1.0, and only there after a break with a question about it.
+        settings.update { it.copy(spreadAfter = 1, spreadPerDay = 30) }
+        assertEquals(names + setOf("after_break", "new_words_back", "new_words_later", "spread_after", "spread_per_day"), settings.export().keys)
         assertTrue(SettingsRepository.RETIRED.none { it in names })
     }
 

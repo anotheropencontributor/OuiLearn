@@ -47,6 +47,15 @@ class AnkiExporterTest {
         assertEquals(ListFile.Read("chat\tcat"), ListFile.read(text.encodeToByteArray(), "words.txt"))
     }
 
+    /** Anki takes a line that starts with # for a comment. */
+    @Test
+    fun aCardThatStartsWithAHashIsNotLeftOut() {
+        val own = Entry("user-1", EntryType.Expression, Level.A2, "#jesuis", listOf("a hashtag"))
+        val text = AnkiExporter.export(listOf(own))
+        assertTrue(notes(text).single().startsWith("&#35;jesuis\t"), text)
+        assertEquals(ListFile.Read("#jesuis\ta hashtag"), ListFile.read(text.encodeToByteArray(), "words.txt"))
+    }
+
     @Test
     fun explicitMeaningsGoOutOnlyWhenTheyAreShown() {
         val word = Entry("lx-mot", EntryType.Word, Level.B1, "mot", listOf("thing"), explicit = listOf("(vulgar) other thing"))
@@ -63,5 +72,16 @@ class AnkiExporterTest {
         assertEquals("ouilearn word B1 argent topic::money topic::slang", first[3])
         assertEquals("", second[2])
         assertEquals("ouilearn word A1", second[3])
+    }
+
+    /** The lines of a text pasted from Word, Pages, or a web page into the notes of a card. */
+    @Test
+    fun everyKindOfLineEndStaysInItsCard() {
+        for (end in listOf("\n", "\r\n", "\r", "\u000B", "\u000C", "\u0085", "\u2028", "\u2029")) {
+            val own = Entry("user-1", EntryType.Word, Level.A1, "chat", listOf("cat"), notes = "le mien${end}et le tien")
+            val text = AnkiExporter.export(listOf(own))
+            assertTrue("le mien et le tien" in notes(text).single(), text)
+            assertEquals(ListFile.Read("chat\tcat", leftOut = 1), ListFile.read(text.encodeToByteArray(), "words.txt"))
+        }
     }
 }

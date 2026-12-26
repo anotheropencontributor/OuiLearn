@@ -91,7 +91,7 @@ class ProgressTest {
             assertTrue(shows("A1, $KNOWN of ", substring = true) && shows(", 1 being learned", substring = true))
             click("Calendar and reviews")
             waitFor("Study calendar")
-            waitFor("Best streak")
+            waitFor("Best goal streak")
             click("Back")
             click("Lessons and reading")
             waitFor("Stars and points")

@@ -32,6 +32,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -209,5 +210,23 @@ class RoutineStepsTest {
 
     private companion object {
         const val DAY = 86_400_000L
+    }
+
+    /** The answers and days go before the settings do. In between, the routine still looks finished and its day not yet recorded. */
+    @Test
+    fun aResetLeavesNoFinishedDayBehind() = runBlocking {
+        use(RoutineItem(RoutineKind.LeOuLa, 1))
+        val tracker = tracker()
+        progress.activity.recordGenderRight()
+        withTimeout(10_000) { progress.activity.routineDays.first { it.isNotEmpty() } }
+        tracker.whileErasing {
+            progress.replacing(all = true) { progress.activity.clear() }
+            progress.activity.recordGenderRight()
+            delay(300)
+            settings.reset()
+        }
+        withTimeout(10_000) { tracker.today.first { it == null } }
+        delay(200)
+        assertEquals(emptySet<Long>(), progress.activity.routineDays.value)
     }
 }

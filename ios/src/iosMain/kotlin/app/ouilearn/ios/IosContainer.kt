@@ -21,14 +21,16 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.data.AppData
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.DatabaseFile
 import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.OwnDriver
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.IosDocumentFiles
 import app.ouilearn.ui.platform.LauncherIcons
 import app.ouilearn.ui.platform.appFolder
-import app.ouilearn.ui.platform.deviceFolder
 import app.ouilearn.ui.platform.appVersionName
+import app.ouilearn.ui.platform.deviceFolder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -44,6 +46,9 @@ import platform.Foundation.stringWithContentsOfFile
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationDidEnterBackgroundNotification
 import platform.UIKit.UIApplicationWillEnterForegroundNotification
+import platform.UIKit.UIBackgroundTaskInvalid
+import platform.darwin.dispatch_async
+import platform.darwin.dispatch_get_main_queue
 
 /**
  * iOS's [AppServices]: the same data as on Android and the desktop ([AppData]), in the app's
@@ -51,7 +56,7 @@ import platform.UIKit.UIApplicationWillEnterForegroundNotification
  * Application Support is in the device's iCloud or computer backup, like Android's app data.
  */
 class IosContainer private constructor(val data: AppData) : AppServices, DataServices by data {
-    constructor(settingsStore: DataStore<Preferences>) : this(openData(settingsStore))
+    constructor(settingsStore: DataStore<Preferences>, databaseFile: DatabaseFile) : this(openData(settingsStore, databaseFile))
 
     override val speaker = IosSpeaker()
     override val sounds = IosSounds()
@@ -86,13 +91,20 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
             scope.launch { work() }
         }
         events.addObserverForName(UIApplicationDidEnterBackgroundNotification, null, NSOperationQueue.mainQueue) { _ ->
+            // Ended once, on the main thread: by the work, or by iOS when the time runs out, which would
+            // otherwise end the app.
             val app = UIApplication.sharedApplication
-            val task = app.beginBackgroundTaskWithName(name, expirationHandler = null)
+            var task = UIBackgroundTaskInvalid
+            val end = {
+                if (task != UIBackgroundTaskInvalid) app.endBackgroundTask(task)
+                task = UIBackgroundTaskInvalid
+            }
+            task = app.beginBackgroundTaskWithName(name, expirationHandler = end)
             scope.launch {
                 try {
                     work()
                 } finally {
-                    app.endBackgroundTask(task)
+                    dispatch_async(dispatch_get_main_queue(), end)
                 }
             }
         }
@@ -113,9 +125,12 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
             produceFile = { "$appFolder/settings.preferences_pb".toPath() },
         )
 
-        private fun openData(settingsStore: DataStore<Preferences>) = AppData(
+        /** The database as a file. One set aside goes where the device's backups leave it out. */
+        fun databaseFile() = DatabaseFile("$appFolder/${OuiDatabase.NAME}", deviceFolder)
+
+        private fun openData(settingsStore: DataStore<Preferences>, databaseFile: DatabaseFile) = AppData(
             database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>("$appFolder/${OuiDatabase.NAME}"))
-                .setDriver(OuiDatabase.limitWal(BundledSQLiteDriver()))
+                .setDriver(OwnDriver(BundledSQLiteDriver(), databaseFile::suspect))
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .build(),
             settingsStore = settingsStore,
@@ -124,6 +139,7 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
             versionName = appVersionName(),
             store = { name -> FileKeyValueStore("${if (name == AppData.LOOKED_UP) deviceFolder else appFolder}/$name.json") },
             log = { message, error -> println("OuiLearn: $message: $error") },
+            databaseFile = databaseFile,
         )
     }
 }

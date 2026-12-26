@@ -157,6 +157,80 @@ def check_strings(errors: list[tuple[str, str]]) -> None:
                     errors.append(("Québec typography", f"{label}/strings.xml:{key}[{qty}] has space before ? ! ; (Québec French omits it)"))
 
 
+# A synonym whose label is meant to differ from the one on its own card, and why.
+OTHER_LABELS: dict[tuple[str, str], str] = {
+    ("bonjour", "allô"): "a greeting between friends in Québec; everyone says it on the phone",
+    ("cuisiniere", "poêle"): "Québec's word for the appliance; the card is the frying pan",
+    ("lx-parking-noun", "stationnement"): "the act of parking has no region, the place is Québec's word",
+    ("salut", "allô"): "a greeting between friends in Québec; everyone says it on the phone",
+    ("stationnement", "parking"): "France's word beside Québec's, though Québec's media use it",
+    ("tp-emploi-du-temps", "horaire"): "in France an horaire is for trains and shops, not for school",
+    ("tp-pret-immobilier", "hypothèque"): "in France it is the charge on the home, not the loan",
+}
+WORD_CLASSES = ("nom", "adjectif", "verbe", "adverbe")
+MARKS = {"informal": {"familier", "populaire"}, "slang": {"familier", "populaire"}, "vulgar": {"vulgaire"},
+         "literary": {"littéraire"}, "formal": {"soutenu"}, "France": {"fr"}, "Québec": {"qc"}}
+
+
+def check_alternative_labels(entries: dict[str, dict], errors: list[tuple[str, str]]) -> None:
+    """A synonym, opposite, or variant has the register and region of its own card. Where that card has none,
+    one of its meanings may say it instead: « stop » is « (France, informal) hitchhiking »."""
+    app_code = (ROOT / "core/src/commonMain/kotlin/app/ouilearn/core/deck/AlternativeCards.kt").read_text(encoding="utf-8")
+    other_senses = {(entry_id, term) for entry_id, terms in re.findall(r'"([\w-]+)" to setOf\((.*?)\)', app_code)
+                    for term in re.findall(r'"([^"]+)"', terms)}
+    listed = [e for e in entries.values() if e.get("type") != "sentence" and not e.get("unlisted")]
+    by_term: dict[str, list[dict]] = {}
+    for entry in listed:
+        by_term.setdefault(entry["term"].lower(), []).append(entry)
+
+    def labels(item: dict) -> dict[str, str]:
+        found = {"register": item.get("register"), "region": item.get("region")}
+        return {k: v for k, v in found.items() if v not in (None, "courant", "all")}
+
+    def agree(entry: dict, alternative: dict, card: dict) -> bool:
+        wanted, own = labels(alternative), labels(card)
+        in_meanings = {mark for gloss in card["en"] + card.get("explicit", []) for note in re.findall(r"\(([^)]*)\)", gloss)
+                       for word, marks in MARKS.items() if re.search(rf"\b{word}\b", note) for mark in marks}
+        # Québec's « chandail » calls « pull » France's word, though « pull » has no label: Québec's media use it.
+        if entry.get("region") == "qc" and wanted.get("region") == "fr":
+            in_meanings.add("fr")
+        return all(wanted.get(k) == own.get(k) or (k not in own and wanted[k] in in_meanings) for k in wanted.keys() | own.keys())
+
+    used = set()
+    for entry in listed:
+        for field in ("synonyms", "antonyms", "variants"):
+            for alternative in entry.get(field, []):
+                key = (entry["id"], alternative["term"])
+                if key in other_senses:
+                    continue
+                cards = [c for c in by_term.get(alternative["term"].lower(), []) if c["id"] != entry["id"]]
+                if entry.get("pos") in WORD_CLASSES:
+                    cards = [c for c in cards if c.get("pos") == entry["pos"] or c.get("pos") not in WORD_CLASSES]
+                if alternative.get("card"):
+                    cards = [c for c in cards if c["id"] == alternative["card"]]
+                if not cards or any(agree(entry, alternative, card) for card in cards):
+                    continue
+                if key in OTHER_LABELS:
+                    used.add(key)
+                    continue
+                shown = [", ".join(labels(x).values()) or "no label" for x in (alternative, cards[0])]
+                errors.append(("Labels", f"{entry['id']}: « {alternative['term']} » has {shown[0]}, but {cards[0]['id']} has {shown[1]}"))
+    for entry_id, term in sorted(OTHER_LABELS.keys() - used):
+        errors.append(("Labels", f"check_repo.py OTHER_LABELS: ({entry_id}, « {term} ») is no longer needed"))
+
+
+BRACKETS = re.compile(r"\([^()]*\)")
+VERB_START = re.compile(r"(not )?to\b|(can|could|may|must|shall|should|will)\b", re.IGNORECASE)
+
+
+def bare_verbs(entry: dict, gloss: str) -> list[str]:
+    """What a verb's meaning lists without "to": "end" and "complete" in "to finish, end, complete"."""
+    wordings = [w.strip() for w in re.split("[,;]", BRACKETS.sub("", gloss))]
+    if not (entry.get("pos") or "").startswith("verb") or not wordings[0].startswith(("to ", "not to ")):
+        return []
+    return [w for w in wordings if w and not VERB_START.match(w)]
+
+
 def check_decks(errors: list[tuple[str, str]]) -> None:
     index = json.loads((DECK_DIR / "index.json").read_text(encoding="utf-8"))
     all_entries: dict[str, dict] = {}
@@ -174,6 +248,8 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
             for gloss in entry.get("en", []):
                 if "—" in gloss:
                     errors.append(("English style", f"{meta['file']}:{entry['id']} English gloss contains an em dash (—)"))
+                for part in bare_verbs(entry, gloss):
+                    errors.append(("Verb meanings", f"{meta['file']}:{entry['id']} « {gloss} » needs \"to\" before \"{part}\", or Conjugation practice refuses it"))
             note = entry.get("note") or ""
             if "—" in note:
                 errors.append(("English style", f"{meta['file']}:{entry['id']} note contains an em dash (—)"))
@@ -199,6 +275,8 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
         for g in text.get("glossary", []):
             if "—" in (g.get("en") or ""):
                 errors.append(("English style", f"reading.json:{tid} glossary « {g['term']} » contains an em dash (—)"))
+
+    check_alternative_labels(all_entries, errors)
 
     # The meanings in frequency_fixes.tsv and the builder's label exceptions must be in frequency.json.
     sys.path.insert(0, str(ROOT / "tools"))

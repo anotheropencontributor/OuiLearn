@@ -14,6 +14,8 @@ package app.ouilearn.desktop
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.DocumentFiles
 import java.io.File
+import java.io.FileOutputStream
+import java.io.SyncFailedException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
@@ -40,15 +42,25 @@ object PathFiles : DocumentFiles<String> {
         folder?.mkdirs()
         // A folder that takes no new file, or a link standing for a file elsewhere, is written straight through.
         if (folder == null || !Files.isWritable(folder.toPath()) || Files.isSymbolicLink(target.toPath())) {
-            target.writeBytes(bytes)
+            target.writeToDisk(bytes)
             return
         }
         val partial = File(folder, target.name + PARTIAL)
         try {
-            partial.writeBytes(bytes)
+            partial.writeToDisk(bytes)
             Files.move(partial.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING)
         } finally {
             partial.delete()
+        }
+    }
+
+    /** Waits until the bytes are on the disk itself: the oldest backup goes once a new one is there, and the power can go at any time. */
+    private fun File.writeToDisk(bytes: ByteArray) = FileOutputStream(this).use { out ->
+        out.write(bytes)
+        try {
+            out.fd.sync()
+        } catch (_: SyncFailedException) {
+            // Some folders on a network can't say. The file is written all the same.
         }
     }
 }

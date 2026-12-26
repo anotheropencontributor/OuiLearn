@@ -53,7 +53,7 @@ class SystemClockFormatTest {
         SystemClockFormat.read(null, "Linux", "ubuntu:GNOME", false, run, portal)
         // KDE's clock follows the region, and GNOME's setting there would only be its default.
         assertNull(SystemClockFormat.read(null, "Linux", "KDE", false, run, portal))
-        assertEquals(listOf("reg", "defaults", "defaults", "gsettings"), asked.map { it.first() })
+        assertEquals(listOf(windowsProgram("reg.exe"), "defaults", "defaults", "gsettings"), asked.map { it.first() })
         assertEquals(true, SystemClockFormat.read(null, "Linux", "GNOME", false, { "'24h'" }, portal))
     }
 

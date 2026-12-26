@@ -1,0 +1,104 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn
+
+import android.content.Intent
+import android.view.KeyEvent
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.performTouchInput
+import androidx.test.core.app.ActivityScenario
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.settingsStore
+import java.util.Locale
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Android's Back comes as a key. One press leaves a page used by touch, wherever the cursor is, and isn't taken for a keyboard's way back to a list. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], qualifiers = "en-rGB-w1280dp-h800dp-land-xhdpi", application = FreshApp::class)
+class BackKeyTest {
+    @get:Rule
+    val compose = createEmptyComposeRule()
+
+    init {
+        Locale.setDefault(Locale.UK)
+    }
+
+    @Test
+    fun backLeavesMyNotesFromInsideANote() = inApp { scenario ->
+        tap("Browse")
+        tap("My notes")
+        tap("New note")
+        val text = hasSetTextAction() and !hasContentDescription("Title")
+        write(text)
+        // Some keyboards on the screen send their Delete as a key.
+        scenario.press(KeyEvent.KEYCODE_DEL, KeyEvent.FLAG_SOFT_KEYBOARD)
+        scenario.press(KeyEvent.KEYCODE_BACK)
+        waitUntil { compose.onAllNodes(text).fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test
+    @Config(qualifiers = "en-rGB-w412dp-h915dp-port-xhdpi")
+    fun onePressLeavesTheSearchOnAPhone() = inApp { scenario ->
+        tap("Browse")
+        tap("Search words, lessons, and texts")
+        write(hasSetTextAction())
+        scenario.press(KeyEvent.KEYCODE_BACK)
+        waitUntil { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty() }
+    }
+
+    private fun inApp(test: (ActivityScenario<OuiLearnActivity>) -> Unit) {
+        val app = RuntimeEnvironment.getApplication()
+        runBlocking { SettingsRepository(app.settingsStore).update { it.copy(onboarded = true, tutorialSeen = true, movedSeen = true, animations = false, firstDays = false) } }
+        ActivityScenario.launch<OuiLearnActivity>(Intent(app, OuiLearnActivity::class.java)).use(test)
+    }
+
+    /** Puts the cursor into [field] with a finger. */
+    private fun write(field: SemanticsMatcher) {
+        waitUntil { compose.onAllNodes(field).fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodes(field).onLast().performTouchInput { click() }
+        waitUntil { compose.onAllNodes(field and isFocused()).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    /** One press of a key, on which the finger stays for a moment. */
+    private fun ActivityScenario<OuiLearnActivity>.press(key: Int, flags: Int = 0) {
+        for (action in listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP)) {
+            onActivity { it.dispatchKeyEvent(KeyEvent(0, 0, action, key, 0, 0, 0, 0, flags)) }
+            compose.waitForIdle()
+        }
+    }
+
+    private fun waitUntil(met: () -> Boolean) = compose.waitUntil(30_000, met)
+
+    private fun tap(name: String) {
+        val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
+        waitUntil { compose.onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodes(button).onFirst().performTouchInput { click() }
+        compose.waitForIdle()
+    }
+}

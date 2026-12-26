@@ -295,6 +295,13 @@ class PhraseDrillTest {
         assertEquals(setOf(Level.B1), PhraseDrill.defaultLevels(Level.C2, setOf(Level.A1, Level.B1)))
     }
 
+    /** A group inside a larger one says nothing new, and hides which of the two to change. */
+    @Test
+    fun noGroupOfPhrasesStandsInsideAnother() {
+        val groups = Interchangeable.groups.map { it.toSet() }
+        assertEquals(emptyList(), groups.filterIndexed { i, group -> groups.indices.any { it != i && groups[it].containsAll(group) } })
+    }
+
     @Test
     fun phrasesThatCanStandInForEachOtherAreNeverEachOthersWrongChoice() {
         val pools = listOf(Region.France, Region.Quebec).flatMap { region -> PhraseKind.entries.flatMap { items(it, region) } }
@@ -321,9 +328,15 @@ class PhraseDrillTest {
             Triple(PhraseKind.Expressions, "se faire des cheveux blancs", "se faire du souci"),
             Triple(PhraseKind.Expressions, "bon gré mal gré", "à contrecœur"),
             Triple(PhraseKind.Constructions, "il faut que + subjonctif", "avoir à + infinitif"),
+            Triple(PhraseKind.Constructions, "avoir tout pour + infinitif", "avoir de quoi + infinitif"),
+            Triple(PhraseKind.Constructions, "de là à + infinitif", "(ne…) pas pour autant"),
         )
         for ((kind, a, b) in pairs) {
             assertTrue(PhraseDrill.clashes(item(kind, Region.France, a), item(kind, Region.France, b)), "$a and $b")
+        }
+        // « Prends un parapluie, ___ » takes both of these in Québec.
+        for ((a, b) in listOf("il pleut des cordes" to "il mouille", "d'accord" to "c'est correct")) {
+            assertTrue(PhraseDrill.clashes(item(PhraseKind.Expressions, Region.Quebec, a), item(PhraseKind.Expressions, Region.Quebec, b)), "$a and $b")
         }
         // Neighbours of one phrase are not each other's: « sinon » can still be wrong for « d'ailleurs ».
         assertFalse(PhraseDrill.clashes(item(PhraseKind.LinkingWords, Region.France, "sinon"), item(PhraseKind.LinkingWords, Region.France, "d'ailleurs")))
@@ -465,7 +478,8 @@ class PhraseDrillTest {
         val france = items(PhraseKind.Expressions, Region.France)
         // The person of « à qqn » is a pronoun before the verb, so the gap stops at the verb.
         assertEquals(listOf("en veux", "en veux"), gaps(france, "en-vouloir-a"))
-        assertEquals(listOf("t'en prends"), gaps(france, "s-en-prendre-a"))
+        // « Ne t'en prends pas à moi »: with the person after it, the « à » is part of the phrase.
+        assertEquals(listOf("t'en prends pas à"), gaps(france, "s-en-prendre-a"))
         assertEquals(listOf("tirer les vers du nez"), gaps(france, "tirer-les-vers-du-nez"))
         // « tu / vous » is in most sentences without being the phrase.
         assertTrue(france.filter { it.term == "tu / vous" }.all { item -> item.examples.none { it.hasGap } })
@@ -517,6 +531,9 @@ class PhraseDrillTest {
         assertFalse("je veux" in alsoRight(PhraseKind.Expressions, Region.France, "je-voudrais", "Je voudrais une baguette, s'il vous plaît."))
         assertEquals(setOf("plein de", "des tonnes de"), alsoRight(PhraseKind.Expressions, Region.France, "un-max-de", "T'inquiète, on a un max de temps."))
         assertEquals(emptySet(), alsoRight(PhraseKind.Expressions, Region.Quebec, "en-masse", "Inquiète-toi pas, on a du temps en masse."))
+        // « Arrête de se tâter » needs « te ».
+        assertEquals(emptySet(), alsoRight(PhraseKind.Expressions, Region.Quebec, "niaiser-avec-la-puck", "Arrête de niaiser avec la puck et décide-toi !"))
+        assertEquals(setOf("chercher la petite bête"), alsoRight(PhraseKind.Expressions, Region.Quebec, "couper-les-cheveux-en-quatre", "Arrête de couper les cheveux en quatre, ton texte est très bon."))
         // Québec's « anyway » is not offered to France as another right answer, and still is to Québec.
         val sentence = "De toute façon, il est trop tard."
         assertEquals(setOf("en tout cas", "quoi qu'il en soit", "de toute manière"), alsoRight(PhraseKind.LinkingWords, Region.France, "de-toute-facon", sentence))
@@ -561,5 +578,15 @@ class PhraseDrillTest {
         for (typed in listOf("mets le doigt dans l‘œil", "mets le doigt dans lʼœil", "mets le doigt dans l' œil", "mets le doigt dans l'\u0153il", "mets\u00A0le\u2009doigt dans l'œil")) {
             assertEquals(PhraseResult.Correct, PhraseDrill.check(q, typed), "for « $typed »")
         }
+    }
+
+    @Test
+    fun aTypedGapThatOpensTheSentenceTakesACapitalAWithoutItsAccent() {
+        val item = PhraseItem("avis", "à mon avis", listOf("in my opinion"), Level.A2)
+        val example = PhraseExample.at("À mon avis, tu as raison.", "In my opinion, you're right.", 0, 10)
+        val q = PhraseQuestion(item, PhraseExercise.Gap, example, emptyList(), setOf(example.missing))
+        assertEquals(PhraseResult.AccentSlip, PhraseDrill.check(q, "A mon avis"))
+        assertEquals(PhraseResult.Wrong, PhraseDrill.check(q, "a mon avis"))
+        assertEquals(PhraseResult.Wrong, PhraseDrill.check(q, "A mon avis", strictAccents = true))
     }
 }

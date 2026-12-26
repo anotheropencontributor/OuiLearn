@@ -20,9 +20,10 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
@@ -38,6 +39,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Search
@@ -55,6 +58,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.AbsoluteAlignment
@@ -62,6 +66,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.focus.onFocusChanged
@@ -76,6 +81,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
@@ -88,6 +95,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.ouilearn.data.RailSide
 import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.FocusComesBack
 import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ShortcutAction
@@ -104,13 +112,16 @@ import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
+import app.ouilearn.ui.components.keepsFocus
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.sideStepIn
 import app.ouilearn.ui.components.sideStepOut
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.components.textSizePinch
 import app.ouilearn.ui.notes.KeepTextDialog
 import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.notes.NotReadDialog
 import app.ouilearn.ui.notes.rememberOpenNotes
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.rememberCloseApp
@@ -140,7 +151,7 @@ private inline fun <reified T : Any> NavGraphBuilder.screen(
     composable<T> { back ->
         val beside = LocalSidebarPadding.current
         Box(Modifier.fillMaxSize().padding(beside).consumeWindowInsets(beside)) {
-            if (fullWidth) content(back) else PageColumn(width) { content(back) }
+            PageColumn(if (fullWidth) Dp.Unspecified else width) { content(back) }
         }
     }
 }
@@ -169,7 +180,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             else -> TodayRoute
         }
     }
-    var openedAtStart by remember { mutableStateOf(start is LookUpRoute) }
+    // When Android closed the app, the pages from before come back in place of the start page.
+    var hasPages by rememberSaveable { mutableStateOf(false) }
+    var openedAtStart by remember { mutableStateOf(start is LookUpRoute && !hasPages) }
+    LaunchedEffect(Unit) { hasPages = true }
     var learnTab by rememberSaveable { mutableIntStateOf(0) }
     var settingsResetTick by rememberSaveable { mutableIntStateOf(0) }
     var settingsFolder by rememberSaveable { mutableStateOf<String?>(null) }
@@ -245,8 +259,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     // The open sidebar is as much wider as its names are bigger, so they fit beside their shortcuts.
     val tabsFollow = layoutSettings?.tabsFollowTextSize != false
     val sidebarWidth = SIDEBAR_WIDTH * tabsTextScale(tabsFollow).coerceIn(1f, SIDEBAR_WIDEST)
+    // The same while the sidebar opens again, so a page on its way out keeps its place.
     val sidebarPadding = when {
-        !sidebarFolded -> PaddingValues()
+        !sidebarShown -> PaddingValues()
         railRight -> PaddingValues.Absolute(right = SIDEBAR_FOLDED)
         else -> PaddingValues.Absolute(left = SIDEBAR_FOLDED)
     }
@@ -321,7 +336,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
     }
     val touring = onboarded && !leavingSetup && !toured && tabPage >= 0 && layoutSettings?.tutorialSeen == false && layoutSettings.movedSeen &&
-        openNotes.shared == null && !opensWaiting
+        openNotes.shared == null && openNotes.notRead == null && !opensWaiting
 
     // By a shortcut, which on the desktop comes through the window's menu, or by the menu itself.
     fun askForTab(index: Int) {
@@ -352,9 +367,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         SideEffect { setWindowTitle(title) }
     }
     // The root takes the keyboard focus whenever nothing else has it, so keys reach the screen shown.
-    LaunchedEffect(rootHasFocus) {
-        if (!rootHasFocus) { val _ = runCatching { rootFocus.requestFocus() } }
+    fun rootTakesFocus() {
+        pageKeys.leaves = false
+        val _ = runCatching { rootFocus.requestFocus() }
     }
+    LaunchedEffect(rootHasFocus) { if (!rootHasFocus) rootTakesFocus() }
 
     fun navigatorFor(back: NavBackStackEntry, here: Any, leave: (() -> Boolean)? = null) = object : Navigator {
         override fun open(route: Any) = nav.push(back, here, route)
@@ -413,7 +430,76 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         val navigator = remember(back) {
             navigatorFor(back, route, leave = closeApp?.let { close -> { if (nav.previousBackStackEntry == null) { close(); true } else nav.pop(back) } })
         }
-        RouteScreen(route, navigator, tabState(), swipe = { enabled, content -> SwipeBack(nav, back, enabled, content) })
+        GivesFocusBack(pageKeys, wanted = { tabIndex(nav.currentDestination) < 0 }) {
+            RouteScreen(route, navigator, tabState(), swipe = { enabled, content -> SwipeBack(nav, back, enabled, content) })
+        }
+    }
+
+    // The same list of pages for as long as the layout is the same. NavHost takes another one for a new
+    // graph and builds every page in it again, and this function runs on each change of page. What
+    // changes meanwhile is read as a page composes.
+    val shown by rememberUpdatedState(page)
+    val frame by rememberUpdatedState(tabFrame)
+    val pages: NavGraphBuilder.() -> Unit = remember(nav, wide) {
+        {
+            // Setup never has the sidebar beside it, not even as it leaves.
+            composable<OnboardingRoute> { back -> shown(OnboardingRoute, back) }
+            screen<MovedRoute>(fullWidth = true) { back -> shown(back.toRoute<MovedRoute>(), back) }
+            composable<TodayRoute> { back -> TabBox(frame, reselectTicks[0]) { shown(TodayRoute, back) } }
+            screen<GenderRoute>(fullWidth = true) { back -> shown(GenderRoute, back) }
+            screen<ConjugationRoute>(fullWidth = true) { back -> shown(back.toRoute<ConjugationRoute>(), back) }
+            screen<PhraseRoute>(fullWidth = true) { back -> shown(back.toRoute<PhraseRoute>(), back) }
+            screen<GenderDrillRoute>(fullWidth = true) { back -> shown(back.toRoute<GenderDrillRoute>(), back) }
+            screen<MistakesRoute>(width = LargePageWidth) { back -> shown(MistakesRoute, back) }
+            screen<MistakeRoute>(fullWidth = true) { back -> shown(back.toRoute<MistakeRoute>(), back) }
+            screen<DrillRoute>(fullWidth = true) { back -> shown(back.toRoute<DrillRoute>(), back) }
+            screen<PointPracticeRoute>(fullWidth = true) { back -> shown(back.toRoute<PointPracticeRoute>(), back) }
+            screen<TriageRoute>(fullWidth = true) { back -> shown(TriageRoute, back) }
+            // Browse and its pages keep the whole width: with room, what is open stands beside the list.
+            composable<BrowseRoute> { back -> TabBox(frame, reselectTicks[2]) { shown(BrowseRoute, back) } }
+            composable<SearchRoute> { back -> TabBox(frame, 0) { shown(SearchRoute, back) } }
+            composable<WordsRoute> { back -> TabBox(frame, 0) { shown(back.toRoute<WordsRoute>(), back) } }
+            composable<GrammarRoute> { back -> TabBox(frame, 0) { shown(GrammarRoute, back) } }
+            composable<SituationsRoute> { back -> TabBox(frame, 0) { shown(SituationsRoute, back) } }
+            composable<TopicsRoute> { back -> TabBox(frame, 0) { shown(TopicsRoute, back) } }
+            composable<NotesRoute> { back -> TabBox(frame, 0) { shown(NotesRoute, back) } }
+            composable<LookedUpRoute> { back -> TabBox(frame, 0) { shown(LookedUpRoute, back) } }
+            screen<NoteRoute> { back -> shown(back.toRoute<NoteRoute>(), back) }
+            screen<TopicRoute>(width = LargePageWidth) { back -> shown(back.toRoute<TopicRoute>(), back) }
+            screen<GrammarPointRoute> { back -> shown(back.toRoute<GrammarPointRoute>(), back) }
+            screen<LookUpRoute>(fullWidth = wide) { back -> shown(back.toRoute<LookUpRoute>(), back) }
+            composable<PhrasebookRoute> { back -> TabBox(frame, reselectTicks[1], LargePageWidth) { shown(PhrasebookRoute, back) } }
+            screen<ListenRoute>(fullWidth = wide) { back -> shown(ListenRoute, back) }
+            screen<ReadingRoute>(fullWidth = true) { back -> shown(back.toRoute<ReadingRoute>(), back) }
+            screen<LessonRoute>(fullWidth = true) { back -> shown(back.toRoute<LessonRoute>(), back) }
+            screen<PickWordsRoute>(width = LargePageWidth) { back -> shown(back.toRoute<PickWordsRoute>(), back) }
+            screen<SituationRoute>(fullWidth = true) { back -> shown(back.toRoute<SituationRoute>(), back) }
+            screen<PractiseRoute>(fullWidth = true) { back -> shown(back.toRoute<PractiseRoute>(), back) }
+            composable<ProgressRoute> { back -> TabBox(frame, reselectTicks[3]) { shown(ProgressRoute, back) } }
+            screen<ProgressPartRoute>(fullWidth = true) { back -> shown(back.toRoute<ProgressPartRoute>(), back) }
+            screen<ShareProgressRoute>(fullWidth = true) { back -> shown(ShareProgressRoute, back) }
+            composable<SettingsRoute> { back -> TabBox(frame, reselectTicks[4]) { shown(SettingsRoute, back) } }
+            screen<CardSettingsRoute> { back -> shown(CardSettingsRoute, back) }
+            screen<AboutRoute>(width = LargePageWidth) { back -> shown(AboutRoute, back) }
+            screen<RoutineRoute>(fullWidth = wide) { back -> shown(RoutineRoute, back) }
+            screen<RoutineStepRoute>(fullWidth = wide) { back -> shown(back.toRoute<RoutineStepRoute>(), back) }
+            screen<RoutineAddRoute>(width = LargePageWidth) { back -> shown(back.toRoute<RoutineAddRoute>(), back) }
+            screen<CourseRoute>(fullWidth = wide) { back -> shown(back.toRoute<CourseRoute>(), back) }
+            screen<CourseWeekRoute>(fullWidth = wide) { back -> shown(back.toRoute<CourseWeekRoute>(), back) }
+            screen<ShareCourseRoute> { back -> shown(back.toRoute<ShareCourseRoute>(), back) }
+            screen<RoutinePartRoute> { back -> shown(back.toRoute<RoutinePartRoute>(), back) }
+            screen<RoutineShareRoute> { back -> shown(RoutineShareRoute, back) }
+            screen<RoutineGetRoute>(fullWidth = wide) { back -> shown(back.toRoute<RoutineGetRoute>(), back) }
+            screen<RoutinesRoute> { back -> shown(RoutinesRoute, back) }
+            screen<FirstWeeksRoute>(fullWidth = wide) { back -> shown(FirstWeeksRoute, back) }
+            screen<StudyRoute>(fullWidth = true) { back -> shown(back.toRoute<StudyRoute>(), back) }
+            screen<EntryRoute>(fullWidth = true) { back -> shown(back.toRoute<EntryRoute>(), back) }
+            screen<GrammarWordRoute> { back -> shown(back.toRoute<GrammarWordRoute>(), back) }
+            screen<EditRoute>(fullWidth = wide) { back -> shown(back.toRoute<EditRoute>(), back) }
+            screen<OwnTextRoute>(fullWidth = wide) { back -> shown(back.toRoute<OwnTextRoute>(), back) }
+            screen<WordListRoute>(fullWidth = wide) { back -> shown(back.toRoute<WordListRoute>(), back) }
+            screen<ShareTextRoute> { back -> shown(back.toRoute<ShareTextRoute>(), back) }
+        }
     }
 
     // Keep NavHost full-height and pad only the 5 tab screens above the NavigationBar so sub-screens
@@ -436,11 +522,20 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))
                 .then(pinch.modifier)
                 .then(swipeTabs)
+                .then(pageKeys.watch)
                 .then(commandKeys)
                 .then(pageKeys.modifier)
-                .onKeyEvent { pageKeys.dispatch(it) }
-                .onFocusChanged { rootHasFocus = it.hasFocus }
+                .onKeyEvent { pageKeys.repeats || pageKeys.dispatch(it) }
+                .onFocusChanged {
+                    rootHasFocus = it.hasFocus
+                    pageKeys.idle = it.isFocused
+                    // A field lets go of the focus while the Enter that checked its answer is still down. The
+                    // root takes it at once, or that Enter's release goes unseen, and a quick second Enter too.
+                    // Tab is on its way from one end of the page to the other, and gets there by itself.
+                    if (!it.hasFocus && pageKeys.byKeys && !pageKeys.tabbed) rootTakesFocus()
+                }
                 .focusRequester(rootFocus)
+                .focusProperties { canFocus = !pageKeys.leaves }
                 .focusTarget(),
         ) {
             NavHost(
@@ -482,63 +577,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         else -> slideOutHorizontally(screenSpring(speed, IntOffset.VisibilityThreshold)) { it }
                     }
                 },
-            ) {
-                screen<OnboardingRoute>(fullWidth = true) { back -> page(OnboardingRoute, back) }
-                screen<MovedRoute>(fullWidth = true) { back -> page(back.toRoute<MovedRoute>(), back) }
-                composable<TodayRoute> { back -> TabBox(tabFrame, reselectTicks[0]) { page(TodayRoute, back) } }
-                screen<GenderRoute>(fullWidth = true) { back -> page(GenderRoute, back) }
-                screen<ConjugationRoute>(fullWidth = true) { back -> page(back.toRoute<ConjugationRoute>(), back) }
-                screen<PhraseRoute>(fullWidth = true) { back -> page(back.toRoute<PhraseRoute>(), back) }
-                screen<GenderDrillRoute>(fullWidth = true) { back -> page(back.toRoute<GenderDrillRoute>(), back) }
-                screen<MistakesRoute>(width = LargePageWidth) { back -> page(MistakesRoute, back) }
-                screen<MistakeRoute>(fullWidth = true) { back -> page(back.toRoute<MistakeRoute>(), back) }
-                screen<DrillRoute>(fullWidth = true) { back -> page(back.toRoute<DrillRoute>(), back) }
-                screen<PointPracticeRoute>(fullWidth = true) { back -> page(back.toRoute<PointPracticeRoute>(), back) }
-                screen<TriageRoute>(fullWidth = true) { back -> page(TriageRoute, back) }
-                // Browse and its pages keep the whole width: with room, what is open stands beside the list.
-                composable<BrowseRoute> { back -> TabBox(tabFrame, reselectTicks[2]) { page(BrowseRoute, back) } }
-                composable<SearchRoute> { back -> TabBox(tabFrame, 0) { page(SearchRoute, back) } }
-                composable<WordsRoute> { back -> TabBox(tabFrame, 0) { page(back.toRoute<WordsRoute>(), back) } }
-                composable<GrammarRoute> { back -> TabBox(tabFrame, 0) { page(GrammarRoute, back) } }
-                composable<SituationsRoute> { back -> TabBox(tabFrame, 0) { page(SituationsRoute, back) } }
-                composable<TopicsRoute> { back -> TabBox(tabFrame, 0) { page(TopicsRoute, back) } }
-                composable<NotesRoute> { back -> TabBox(tabFrame, 0) { page(NotesRoute, back) } }
-                composable<LookedUpRoute> { back -> TabBox(tabFrame, 0) { page(LookedUpRoute, back) } }
-                screen<NoteRoute> { back -> page(back.toRoute<NoteRoute>(), back) }
-                screen<TopicRoute>(width = LargePageWidth) { back -> page(back.toRoute<TopicRoute>(), back) }
-                screen<GrammarPointRoute> { back -> page(back.toRoute<GrammarPointRoute>(), back) }
-                screen<LookUpRoute>(fullWidth = wide) { back -> page(back.toRoute<LookUpRoute>(), back) }
-                composable<PhrasebookRoute> { back -> TabBox(tabFrame, reselectTicks[1], LargePageWidth) { page(PhrasebookRoute, back) } }
-                screen<ListenRoute>(fullWidth = wide) { back -> page(ListenRoute, back) }
-                screen<ReadingRoute>(fullWidth = true) { back -> page(back.toRoute<ReadingRoute>(), back) }
-                screen<LessonRoute>(fullWidth = true) { back -> page(back.toRoute<LessonRoute>(), back) }
-                screen<PickWordsRoute>(width = LargePageWidth) { back -> page(back.toRoute<PickWordsRoute>(), back) }
-                screen<SituationRoute>(fullWidth = true) { back -> page(back.toRoute<SituationRoute>(), back) }
-                screen<PractiseRoute>(fullWidth = true) { back -> page(PractiseRoute, back) }
-                composable<ProgressRoute> { back -> TabBox(tabFrame, reselectTicks[3]) { page(ProgressRoute, back) } }
-                screen<ProgressPartRoute>(fullWidth = true) { back -> page(back.toRoute<ProgressPartRoute>(), back) }
-                screen<ShareProgressRoute>(fullWidth = true) { back -> page(ShareProgressRoute, back) }
-                composable<SettingsRoute> { back -> TabBox(tabFrame, reselectTicks[4]) { page(SettingsRoute, back) } }
-                screen<CardSettingsRoute> { back -> page(CardSettingsRoute, back) }
-                screen<AboutRoute>(width = LargePageWidth) { back -> page(AboutRoute, back) }
-                screen<RoutineRoute>(fullWidth = wide) { back -> page(RoutineRoute, back) }
-                screen<RoutineStepRoute>(fullWidth = wide) { back -> page(back.toRoute<RoutineStepRoute>(), back) }
-                screen<RoutineAddRoute>(width = LargePageWidth) { back -> page(back.toRoute<RoutineAddRoute>(), back) }
-                screen<CourseRoute>(fullWidth = wide) { back -> page(back.toRoute<CourseRoute>(), back) }
-                screen<CourseWeekRoute>(fullWidth = wide) { back -> page(back.toRoute<CourseWeekRoute>(), back) }
-                screen<ShareCourseRoute> { back -> page(back.toRoute<ShareCourseRoute>(), back) }
-                screen<RoutinePartRoute> { back -> page(back.toRoute<RoutinePartRoute>(), back) }
-                screen<RoutineShareRoute> { back -> page(RoutineShareRoute, back) }
-                screen<RoutineGetRoute>(fullWidth = wide) { back -> page(back.toRoute<RoutineGetRoute>(), back) }
-                screen<RoutinesRoute> { back -> page(RoutinesRoute, back) }
-                screen<StudyRoute>(fullWidth = true) { back -> page(back.toRoute<StudyRoute>(), back) }
-                screen<EntryRoute>(fullWidth = true) { back -> page(back.toRoute<EntryRoute>(), back) }
-                screen<GrammarWordRoute> { back -> page(back.toRoute<GrammarWordRoute>(), back) }
-                screen<EditRoute>(fullWidth = wide) { back -> page(back.toRoute<EditRoute>(), back) }
-                screen<OwnTextRoute>(fullWidth = wide) { back -> page(back.toRoute<OwnTextRoute>(), back) }
-                screen<WordListRoute>(fullWidth = wide) { back -> page(back.toRoute<WordListRoute>(), back) }
-                screen<ShareTextRoute> { back -> page(back.toRoute<ShareTextRoute>(), back) }
-            }
+                builder = pages,
+            )
 
             // The tabs keep the device's text size once the learner has asked for that: see TabsTextSize.
             if (sidebarShown) {
@@ -575,17 +615,22 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                             ),
                             modifier = Modifier.fillMaxHeight().onSizeChanged { barSize = it },
                         ) {
-                            Spacer(Modifier.weight(1f))
-                            tabs.forEachIndexed { i, tab ->
-                                val selected = i == lastTab
-                                NavigationRailItem(
-                                    selected = selected,
-                                    onClick = { goToTab(tab) },
-                                    icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
-                                    label = { TabLabel(tab) },
-                                )
+                            // scroll-cue: the five tabs fit but in the lowest of windows, where the last one is cut in the middle and says so itself.
+                            Column(
+                                Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                tabs.forEachIndexed { i, tab ->
+                                    val selected = i == lastTab
+                                    NavigationRailItem(
+                                        selected = selected,
+                                        onClick = { goToTab(tab) },
+                                        icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
+                                        label = { TabLabel(tab) },
+                                    )
+                                }
                             }
-                            Spacer(Modifier.weight(1f))
                         }
                     }
                 }
@@ -611,6 +656,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             // The tour and the offer of backups below wait for its answer, and for what was shared before setup.
             KeepTextDialog(openNotes, onCards = { nav.navigate(WordListRoute(received = true)) }) { nav.navigate(NoteRoute(it)) }
+            NotReadDialog(openNotes)
             // Confetti over whatever screen is open, the moment the day's routine is done.
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
@@ -634,9 +680,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             }
             // Once setup is done, a copy whose progress goes when it is uninstalled offers
             // daily backups, once: nothing can warn at the moment it is uninstalled.
+            val nothingAsked = onboarded && !leavingSetup && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true &&
+                openNotes.shared == null && openNotes.notRead == null && !opensWaiting
+            StartNotices(liveSettings, nothingAsked, openNotes)
             container.backupOffer?.let { offer ->
                 val answered by offer.answered.collectAsStateWithLifecycle()
-                if (onboarded && !leavingSetup && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered && openNotes.shared == null && !opensWaiting) {
+                if (nothingAsked && !answered) {
                     app.ouilearn.ui.settings.BackupOfferDialog(offer)
                 }
             }
@@ -682,6 +731,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 // The question stands over the page that is open.
                 if (onToday()) cameForToday = true
             }
+            is Launch.NotRead -> {
+                openNotes.notRead = request
+                if (onToday()) cameForToday = true
+            }
         }
     }
 
@@ -692,7 +745,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         if (openedAtStart) {
             // Already open: it was the first screen.
             openedAtStart = false
-        } else if (onboarded && nav.currentDestination?.hasRoute<OnboardingRoute>() != true) {
+        } else if (request is Launch.NotRead || (onboarded && nav.currentDestination?.hasRoute<OnboardingRoute>() != true)) {
             follow(request)
         } else {
             request.waiting()?.let(container.waitingTexts::add)
@@ -725,6 +778,19 @@ private fun SwipeBack(nav: NavController, entry: NavBackStackEntry, enabled: Boo
             if (systemBack != null) systemBack() else nav.popBackStack()
         },
     ) { content() }
+}
+
+/**
+ * A page left with the keyboard has the focus on the same row or button again when the learner comes
+ * back to it, and Tab goes on from there. [wanted] says no to a change of tab, which starts afresh.
+ */
+@Composable
+private fun GivesFocusBack(keys: PageKeys, wanted: () -> Boolean, content: @Composable () -> Unit) {
+    val kept = rememberKeptFocus()
+    val shouldKeep by rememberUpdatedState(wanted)
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { if (keys.byKeys && shouldKeep()) kept.keep() else kept.forget() }
+    FocusComesBack(kept, keys)
+    Box(Modifier.keepsFocus(kept)) { content() }
 }
 
 /**

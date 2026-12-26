@@ -13,6 +13,7 @@ package app.ouilearn.data
 
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.IdTable
+import app.ouilearn.core.reading.KnownWords
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -62,6 +63,18 @@ class LastActivityTest {
         store.rename(IdChanges(lessons = IdTable(renamed = mapOf("a1-old" to "a1-new"))))
         assertEquals("a1-new", open().current.value?.targetId)
         assertEquals(TodayChoice(LastActivity(ActivityKind.Lesson, "a1-new"), 20_000), open().chosen.value)
+    }
+
+    @Test
+    fun theWordsKnownInTextsAreThereAtTheNextStart() {
+        val known = mapOf("fable" to KnownWords(30, 80), "conte" to KnownWords(0, 60))
+        open().keepKnownInTexts(known)
+        assertEquals(known, open().knownInTexts.value)
+        // A line that makes no sense is passed over.
+        FileKeyValueStore(file).edit { putStringSet(LastActivityStore.KEY_KNOWN, setOf("fable 30 80", "conte 9 0", "ode 9 8", "note", "mot x y")) }
+        assertEquals(mapOf("fable" to KnownWords(30, 80)), open().knownInTexts.value)
+        open().clear()
+        assertEquals(emptyMap<String, KnownWords>(), open().knownInTexts.value)
     }
 
     @Test

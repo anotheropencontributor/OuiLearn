@@ -29,6 +29,8 @@ MIN_PHRASES = 3
 
 TENSES = {
     "a1-verbs": ["Present"],
+    "a1-modals": ["Present"],
+    "a1-ir-re-verbs": ["Present"],
     "a1-imperative": ["Imperatif"],
     "a2-weekend": ["PasseCompose"],
     "a2-went": ["PasseCompose"],
@@ -56,7 +58,7 @@ TENSES = {
     "c1-subjunctive": ["Subjonctif"],
 }
 
-GENDER = ["a1-articles", "a1-adjectives", "a1-au-du", "a2-possessives", "c1-possessive-pronouns"]
+GENDER = ["a1-articles", "a1-adjectives", "a1-au-du", "a1-ce-cette", "a2-possessives", "c1-possessive-pronouns"]
 
 PHRASES = {
     "a1-time": ["et quart", "et demie", "moins le quart", "à quelle heure ?", "être à l'heure"],
@@ -68,13 +70,18 @@ PHRASES = {
     "a2-celebrations": ["joyeux anniversaire !", "félicitations !", "bonne chance !", "bon courage !", "bon voyage !", "bon appétit !"],
     "a2-obligation": ["avoir besoin de", "tu devrais + infinitif", "avoir à + infinitif", "ce n'est pas la peine de + infinitif",
                       "il faut + infinitif / nom", "être obligé de + infinitif"],
+    "a2-verbs-a-de": ["commencer à + infinitif", "apprendre à + infinitif", "réussir à + infinitif", "continuer à / de + infinitif",
+                      "aider (qqn) à + infinitif", "essayer de + infinitif", "oublier de + infinitif", "décider de + infinitif",
+                      "finir de + infinitif", "arrêter de + infinitif", "demander (à qqn) de + infinitif"],
     "a2-negation": ["ne… jamais", "ne… rien", "ne… personne", "ne… pas encore"],
+    "a2-tout": ["tous les jours", "tout le temps", "pas du tout", "tout à l'heure"],
     "a2-compare": ["plus… que", "moins… que", "aussi… que", "autant de… que", "le plus / le moins + adjectif", "le même… que"],
     "b1-agree": ["je suis d'accord (avec toi)", "tout à fait", "ça dépend", "vous n'avez pas tort, mais…"],
     "b1-opinion": ["à mon avis", "je suis d'accord (avec toi)", "ça dépend", "pas forcément", "tout à fait",
                    "trouver que + indicatif", "il me semble que", "avoir l'impression de + infinitif / que + indicatif"],
     "b1-feelings": ["être content de + infinitif / que + subjonctif", "avoir peur (de)", "rendre + adjectif"],
     "b1-complain": ["ça m'énerve", "en avoir marre (de)", "c'est dommage", "ce n'est pas grave", "c'est n'importe quoi"],
+    "b1-indefinites": ["quelque chose de + adjectif", "ne… aucun / aucune", "ne… ni… ni…", "ne… personne"],
     "b1-y-en": ["avoir besoin de", "avoir envie de", "avoir peur (de)", "tenir à + infinitif / nom", "s'habituer à"],
     "b1-email": ["merci infiniment", "je vous en prie / je t'en prie", "je vous tiendrai au courant"],
     "b1-advice": ["tu devrais + infinitif", "à ta place, je + conditionnel", "il vaut mieux + infinitif / que + subjonctif"],
@@ -162,6 +169,7 @@ TOPICS = {
     "a1-counting": ["dates"],
     "a1-family": ["people"],
     "a1-numbers": ["dates", "money"],
+    "a1-nasal-vowels": ["people"],
     "a1-likes": ["leisure", "food"],
     "a1-au-du": ["town"],
     "a1-cafe": ["food"],
@@ -212,12 +220,18 @@ TEACHES = {
     "a1-articles": ["le", "la", "l'", "les", "un", "une", "des"],
     "a1-au-du": ["au", "aux", "du", "des"],
     "a1-questions": ["est-ce que", "qu'est-ce que", "quel", "quand", "où"],
+    "a1-ce-cette": ["ce", "cet", "cette", "ces", "ça"],
+    "a1-moi-toi": ["moi", "toi", "lui", "elle", "nous", "vous", "eux", "elles", "chez"],
     "a2-object-pronouns": ["le", "la", "les", "lui", "leur", "me", "te"],
     "a2-relatives": ["qui", "que", "où"],
     "a2-possessives": ["mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs"],
     "a2-negation": ["ne", "rien", "personne", "ne... plus", "ne... que"],
+    "a2-tout": ["tout", "tous", "toute", "tout le monde"],
     "a2-how-long": ["depuis", "pendant", "dans"],
     "a2-plans": ["venir de"],
+    "a2-verbs-a-de": ["à", "de"],
+    "b1-indefinites": ["quelque", "plusieurs", "certains", "chaque", "chacun", "aucun", "ni", "quelqu'un", "quelque chose"],
+    "b1-lequel-celui": ["lequel", "celui"],
     "b1-y-en": ["y", "en"],
     "b1-pronoun-order": ["y", "en", "lui", "leur"],
     "b1-cest-il-est": ["ce"],

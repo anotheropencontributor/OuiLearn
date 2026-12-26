@@ -14,6 +14,7 @@ package app.ouilearn.desktop
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -92,6 +93,20 @@ class FamiliesTest {
             click("Back")
             waitFor("Constructions: Comparing")
             assertTrue(shows("Compare things"))
+        }
+    }
+
+    /** Its lessons can be read before its cards are, and must not push the count out of sight. */
+    @Test
+    fun aFamilyOpenedFromAPageStartsAtItsCount() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        runBlocking { app.container.content.lessons() }
+        runDesktopComposeUiTest(width = 1440, height = 810) {
+            setContent { Screens(app, launch = Launch.LookUp("appeler un chat un chat"), onLaunchHandled = {}) }
+            click("appeler un chat un chat")
+            click("Expressions: Animals")
+            waitFor("Lessons on this")
+            waitFor("avaler des couleuvres")
+            onNode(hasText("Practice") and hasClickAction()).assertIsDisplayed()
         }
     }
 

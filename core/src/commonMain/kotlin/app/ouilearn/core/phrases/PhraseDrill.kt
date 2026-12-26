@@ -423,6 +423,9 @@ class PhraseDrill(
         /** Questions in a round. */
         val ROUND_SIZES = listOf(10, 20)
 
+        /** The fewest questions worth a round of their own, when a round asks one kind only. */
+        const val LEAST_OF_ONE_KIND = 5
+
         /**
          * The levels ticked at first for a learner at [level]: theirs and the one below, so a B2
          * learner isn't asked « bonjour ». A level with nothing to ask at is skipped for the nearest
@@ -478,6 +481,9 @@ class PhraseDrill(
             if (!question.typed) return if (input in question.right) PhraseResult.Correct else PhraseResult.Wrong
             if (input.isBlank()) return PhraseResult.Wrong
             val answer = AnswerChecker.tidy(input)
+            AnswerChecker.withCapitalAccent(answer, question.right + question.alsoRight)?.takeUnless { strictAccents }?.let { accented ->
+                return check(question, accented).let { if (it == PhraseResult.Correct) PhraseResult.AccentSlip else it }
+            }
             fun clean(s: String, accents: Boolean) = AnswerChecker.normalize(s, accents).trimEnd('\'').trim()
             fun forms(written: Set<String>, term: (String) -> String) = written.flatMap { listOfNotNull(it, unelided(it, term(it))) }
             val right = forms(question.right) { question.item.term }
@@ -542,11 +548,10 @@ class PhraseDrill(
             "C'était bien. Quoique… un peu long." to setOf("bien que + subjonctif"),
             // « beaucoup » needs « de » before a noun, and only « en masse » goes after it.
             "Inquiète-toi pas, on a du temps en masse." to setOf("beaucoup", "plein de", "des tonnes de"),
-            // The sentence is about boredom, not bad luck.
-            // « beaucoup » is already in the thanks.
-            "Merci beaucoup !" to setOf("merci beaucoup", "merci bien", "merci infiniment"),
             "Merci infiniment pour votre aide." to setOf("c'est super gentil"),
-            "Merci, bonne journée !" to setOf("bonne soirée", "bon après-midi"),
+            "Merci, bonne journée !" to setOf("bon après-midi"),
+            // The sentence has its « était » already.
+            "Ce film était trop bien !" to setOf("c'est trop bien"),
             // Someone called « madame » isn't greeted with « salut ».
             "Bonjour madame, comment allez-vous ?" to setOf("salut"),
             // An invitation to come in, not an answer to thanks, and « entrez » is for vous.
@@ -577,6 +582,9 @@ class PhraseDrill(
             "Il s'agit de ne pas se tromper." to setOf("il est question de", "ça parle de"),
             "Quitte à y aller, autant y aller ensemble." to setOf("au risque de + infinitif"),
             "Dès lors, il n'a plus jamais menti." to setOf("par conséquent"),
+            // They need « te » or « t' » after « arrête de ».
+            "Arrête de niaiser avec la puck et décide-toi !" to setOf("se tâter"),
+            "Arrête de couper les cheveux en quatre, ton texte est très bon." to setOf("s'enfarger dans les fleurs du tapis"),
         )
 
         /** Cards for two phrases that mean the same, so either fills the gap. */

@@ -12,6 +12,7 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +25,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -54,7 +54,7 @@ fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> 
 fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, open: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val presses = remember { MutableInteractionSource() }
     Card(
-        onClick = onClick,
+        onClick = pressInList(open, onClick),
         modifier = modifier.semantics {
             role = Role.Button
             if (open) selected = true
@@ -80,7 +80,7 @@ fun PressRow(onClick: () -> Unit, modifier: Modifier = Modifier, minHeight: Dp =
     Row(
         modifier
             .fillMaxWidth()
-            .clickable(presses, ripple(), role = Role.Button, onClick = onClick)
+            .clickable(presses, LocalIndication.current, role = Role.Button, onClick = onClick)
             .heightIn(min = minHeight)
             .padding(horizontal = Spacing.l, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,

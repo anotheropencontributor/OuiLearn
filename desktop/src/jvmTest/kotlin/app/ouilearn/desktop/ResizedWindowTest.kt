@@ -1,0 +1,201 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.WindowInfo
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.routine.Course
+import app.ouilearn.core.routine.CourseWeek
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.data.Settings
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+
+/** A window that changes its size with a page open, as a phone turned, a device folded, or a window dragged does. */
+@OptIn(ExperimentalTestApi::class)
+class ResizedWindowTest {
+    /** The pages change what stands where at 600 and at 840 dp, and what is typed stays through both. */
+    @Test
+    fun aFormBeingWrittenStaysThroughEveryWidth() = window { _, resize ->
+        val forms = listOf(
+            Triple("French", listOf("Browse", "Add a card"), listOf("Cancel", "Discard")),
+            Triple("Your list", listOf("Add a card", "Make cards from a list"), listOf("Close", "Discard")),
+            Triple("The text", listOf("Learn", "Reading", "Add a text"), emptyList()),
+        )
+        for ((field, way, back) in forms) {
+            resize(700, 900)
+            way.forEach { click(it) }
+            val named = hasSetTextAction() and hasText(field)
+            waitUntil(field, 30_000) { onAllNodes(named).fetchSemanticsNodes().isNotEmpty() }
+            onNode(named).performClick()
+            onNode(named).performTextInput("chat")
+            for (width in listOf(610, 590, 412, 700, 1000, 1280, 800, 412)) {
+                resize(width, 900)
+                assertEquals("chat", onNode(hasSetTextAction() and isFocused()).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text, "$field at $width")
+            }
+            back.forEach { click(it) }
+        }
+    }
+
+    /** On a phone on its side the word is what the page is for, and all four answers are in reach. */
+    @Test
+    fun easierWordsShowTheirWordOnAPhoneOnItsSide() = window({ it.copy(startLevel = Level.B1) }) { _, resize ->
+        resize(412, 915)
+        click("Settings")
+        click("What you study")
+        click("Easier words")
+        waitFor("I know it")
+        for (height in listOf(345, 350, 355, 360, 365, 370, 375, 411)) {
+            resize(780, height)
+            // The word is the first text of the page: what explains the page comes under it here.
+            val word = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)).onFirst().fetchSemanticsNode()
+            assertTrue(word.size.height > 40 && word.boundsInRoot.height == word.size.height.toFloat(), "the word doesn’t show whole in $height")
+            for (answer in listOf("I know it", "Learn it")) {
+                val at = onAllNodes(hasText(answer, substring = true) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+                assertTrue(at.height >= 48f && at.bottom <= height, "$answer is at $at in $height")
+            }
+        }
+    }
+
+    /** With no room for a note beside the page any more, the one being written goes on as a page of its own. */
+    @Test
+    fun aNoteBeingWrittenGoesOnWhenTheWindowNarrows() = window { app, resize ->
+        resize(1280, 800)
+        click("Learn")
+        click("Introduce yourself")
+        click("Note")
+        waitFor("New note")
+        onNode(isFocused() and hasSetTextAction()).performTextInput("je m’appelle")
+        resize(412, 600)
+        waitUntil("the note on its page", 30_000) { onAllNodes(hasSetTextAction() and hasText("je m’appelle") and isFocused()).fetchSemanticsNodes().isNotEmpty() }
+        onNode(isFocused() and hasSetTextAction()).performTextInput(" Anne")
+        waitUntil("the note saved", 30_000) { runBlocking { app.container.deck.notes.observeFree().first() }.singleOrNull()?.text?.length == "je m’appelle Anne".length }
+    }
+
+    /** Beside the page and over its lower half the note has a field of its own, and the cursor goes from one to the other. */
+    @Test
+    fun aNoteBeingWrittenKeepsItsCursorOnATabletThatIsTurned() = window { _, resize ->
+        resize(1280, 800)
+        click("Learn")
+        click("Introduce yourself")
+        click("Note")
+        waitFor("New note")
+        onNode(isFocused() and hasSetTextAction()).performTextInput("je m’appelle")
+        for ((width, height) in listOf(800 to 1280, 1280 to 800)) {
+            resize(width, height)
+            waitUntil("the cursor at $width", 30_000) { onAllNodes(hasSetTextAction() and hasText("je m’appelle") and isFocused()).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
+    @Test
+    fun aNameBeingTypedStaysWhenAPhoneIsTurned() = window({ it.copy(savedRoutines = listOf(Routine(name = "Mornings", items = listOf(RoutineItem(RoutineKind.LeOuLa, 5))))) }) { app, resize ->
+        val week = CourseWeek(1, items = listOf(RoutineItem(RoutineKind.LeOuLa, 5)))
+        runBlocking { app.container.courses.keep(Course(name = "Class", weeks = listOf(week, week.copy(number = 2)))) }
+        fun turnWhileTyping(name: String) {
+            onNode(hasSetTextAction() and isFocused()).performTextReplacement(name)
+            for ((width, height) in listOf(915 to 412, 412 to 915)) {
+                resize(width, height)
+                assertEquals(name, onNode(hasSetTextAction()).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text, "at $width")
+            }
+            click("Save")
+        }
+        resize(412, 915)
+        listOf("Settings", "Routine", "Change", "More for Mornings", "Rename").forEach { click(it) }
+        turnWhileTyping("Evenings")
+        waitFor("Evenings")
+        listOf("More for Class", "Rename").forEach { click(it) }
+        turnWhileTyping("French class")
+        listOf("French class", "More options", "Rename").forEach { click(it) }
+        turnWhileTyping("My class")
+        waitFor("My class")
+    }
+
+    @Test
+    fun aLowWindowReachesEveryTab() = window { _, resize ->
+        resize(1000, 300)
+        click("Settings")
+        waitFor("Appearance")
+        click("Learn")
+        waitFor("Reading")
+    }
+
+    private fun window(change: (Settings) -> Settings = { it }, test: DesktopComposeUiTest.(DesktopApp, (Int, Int) -> Unit) -> Unit) =
+        withDesktopApp({ change(pastSetup(it).copy(firstDays = false)) }) { app ->
+            var size by mutableStateOf(DpSize(1280.dp, 915.dp))
+            val info = object : WindowInfo {
+                override val isWindowFocused = true
+                override val containerSize get() = IntSize(size.width.value.toInt(), size.height.value.toInt())
+                override val containerDpSize get() = size
+            }
+            runDesktopComposeUiTest(width = 1280, height = 915) {
+                setContent {
+                    CompositionLocalProvider(LocalWindowInfo provides info) {
+                        Box(Modifier.size(size)) { Screens(app, launch = null, onLaunchHandled = {}) }
+                    }
+                }
+                test(app) { width, height ->
+                    size = DpSize(width.dp, height.dp)
+                    waitForIdle()
+                }
+            }
+        }
+
+    private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(text, 30_000) {
+        onAllNodes(hasText(text, substring = true) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    private fun DesktopComposeUiTest.click(name: String) {
+        val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
+        fun shown() = onAllNodes(button).fetchSemanticsNodes().isNotEmpty()
+        waitUntil(name, 30_000) {
+            if (!shown()) { val _ = runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) } }
+            shown()
+        }
+        val _ = runCatching { onAllNodes(button).onFirst().performScrollTo() }
+        onAllNodes(button).onFirst().performClick()
+        waitForIdle()
+    }
+}

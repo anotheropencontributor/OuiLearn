@@ -139,6 +139,7 @@ class SettingsRepositoryTest {
             reviewMastered = false,
             mixEasierWords = false,
             easierPerDay = 9,
+            easierFollowsPace = false,
             studyDayIntervals = false,
             pauseNewWhenBehind = false,
             topicPracticeCounts = false,
@@ -164,6 +165,8 @@ class SettingsRepositoryTest {
             afterBreak = 1_766_000_000_000,
             newWordsBack = 1_766_000_000_000,
             newWordsLater = 1_767_000_000_000,
+            spreadAfter = 1_766_000_000_000,
+            spreadPerDay = 40,
             notesTileOffered = true,
             keyHints = false,
             tabsFollowTextSize = false,
@@ -208,7 +211,7 @@ class SettingsRepositoryTest {
             .filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) }
             .associate { it.isAccessible = true; it.name to it.get(s) }
         // These stay with the device, so a backup leaves them out.
-        val device = setOf("deckVersions", "autoBackup", "autoBackupFolder", "lastAutoBackup", "lookUpsKept")
+        val device = setOf("deckVersions", "autoBackup", "autoBackupFolder", "autoBackupTag", "lastAutoBackup", "lookUpsKept")
         val same = fields(defaults).filter { (name, value) -> name !in device && fields(changed)[name] == value }
         assertEquals("Change these settings above as well", emptySet<String>(), same.keys)
 
@@ -243,7 +246,31 @@ class SettingsRepositoryTest {
         // And from someone who hasn't been told what moved since.
         assertEquals(false, read.movedSeen)
         assertEquals("asked, not decided", null, read.newWaitAfterBreak)
+        assertEquals("their days stay as they were", null, read.easierFollowsPace)
         settings.reset()
+    }
+
+    /** Someone who had the app keeps their easier words until they change their pace, and a number they set stays theirs. */
+    @Test
+    fun easierWordsFollowThePaceOnceItIsChanged() = runBlocking {
+        settings.import(mapOf("new_per_day" to "8", "easier_per_day" to "5"))
+        assertEquals(5, settings.current().easierShown)
+        settings.update { it.copy(dailyGoal = 40).withNewPerDay(8) }
+        assertEquals("the same pace", null, settings.current().easierFollowsPace)
+        settings.update { it.withNewPerDay(9) }
+        assertEquals(listOf(true, 5, 3), settings.current().let { listOf(it.easierFollowsPace, it.easierPerDay, it.easierShown) })
+        settings.update { it.withNewPerDay(30) }
+        assertEquals("never more than they had", 5, settings.current().easierShown)
+        settings.update { it.withEasierPerDay(12).withNewPerDay(20) }
+        assertEquals(listOf(false, 12), settings.current().let { listOf(it.easierFollowsPace, it.easierShown) })
+        // A number they set before this existed is theirs too, and a slider let go where it was sets none.
+        settings.import(mapOf("new_per_day" to "15", "easier_per_day" to "9"))
+        settings.update { it.withEasierPerDay(9) }
+        assertEquals(null, settings.current().easierFollowsPace)
+        settings.update { it.withNewPerDay(20) }
+        assertEquals(listOf(false, 9), settings.current().let { listOf(it.easierFollowsPace, it.easierShown) })
+        settings.reset()
+        assertEquals("a new learner", true, settings.current().easierFollowsPace)
     }
 
     @Test

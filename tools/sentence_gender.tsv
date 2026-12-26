@@ -13,6 +13,8 @@
 # women)"), and a "you" nobody knows (« Qui que vous soyez, vous êtes le bienvenu », or « les
 # bienvenus » for several). Where « on » or « nous » means a group the speaker is in, women say the
 # feminine, set phrases included (« On n'est pas sorties de l'auberge »).
+# « Celui » and « lequel » stand for a thing the English doesn't name, so those cards take the other
+# gender too (« Celle-là est trop chère »).
 # card id<TAB>other form
 ls-a1-introduce-je-suis-anglais-je-viens-de	Je suis anglaise. Je viens de Londres.
 ls-a1-verbs-je-suis-pret-et-toi	Je suis prête, et toi ?
@@ -21,6 +23,10 @@ ls-a1-messages-je-suis-en-retard-desole	Je suis en retard, désolée !
 ls-a2-went-je-suis-alle-a-rome-l	Je suis allée à Rome l'été dernier.
 ls-a2-went-nous-sommes-restes-a-la-maison	Nous sommes restées à la maison.
 ls-a2-went-je-suis-tombe-dans-l-escalier	Je suis tombée dans l'escalier.
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	Vous êtes arrivées à quelle heure ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	Vous êtes arrivé à quelle heure ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	Vous êtes arrivée à quelle heure ?
+ls-a2-liaison-vous-etes-arrives-a-quelle-heure	Tu es arrivée à quelle heure ?
 ls-a2-invite-bonne-idee-je-suis-partant	Bonne idée, je suis partante.
 ls-a2-invite-desole-je-ne-peux-pas-je	Désolée, je ne peux pas, je travaille.
 ls-a2-describe-people-tu-as-l-air-fatigue	Tu as l'air fatiguée.
@@ -42,6 +48,10 @@ ls-b1-feelings-je-suis-decu-qu-elle-ne	Je suis déçue qu'elle ne vienne pas.
 ls-b1-feelings-je-suis-fier-de-toi	Je suis fière de toi.
 ls-b1-feelings-je-suis-fier-de-toi	Je suis fière de vous.
 ls-b1-plus-que-parfait-quand-je-suis-arrive-le-film	Quand je suis arrivée, le film avait déjà commencé.
+ls-b1-lequel-celui-celui-la-est-trop-cher	Celle-là est trop chère.
+ls-b1-lequel-celui-lequel-des-deux-est-le-moins	Laquelle des deux est la moins chère ?
+ls-b1-lequel-celui-c-est-celui-de-mon-frere	C'est celle de mon frère.
+ls-b1-lequel-celui-prends-celle-qui-te-plait	Prends celui qui te plaît.
 ls-b2-regrets-si-j-avais-su-je-serais	Si j'avais su, je serais venue plus tôt.
 ls-b2-react-oh-mince-je-suis-desole	Oh mince, je suis désolée.
 ls-b2-negotiate-je-suis-pret-a-baisser-le	Je suis prête à baisser le prix de dix pour cent.

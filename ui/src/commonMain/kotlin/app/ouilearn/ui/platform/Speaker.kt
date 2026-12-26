@@ -13,7 +13,9 @@ package app.ouilearn.ui.platform
 
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.data.Settings
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.emptyFlow
 
 /** How a text read aloud came to its end. */
 enum class SpeechEnd {
@@ -38,13 +40,19 @@ interface Speaker {
     /** The normalized text currently being read aloud, or null when idle. */
     val speaking: StateFlow<String?>
 
-    /** Reads [text] in the accent and at the speed [settings] ask for; the same text again stops it. */
-    fun speak(text: String, settings: Settings)
+    /** Tells each time a word from [speak] or [say] stays unread for want of a French voice, which [read] returns instead. */
+    val unread: Flow<Unit> get() = emptyFlow()
+
+    /** Reads [text], a word or a sentence as a card writes it; the same text again stops it. */
+    fun speak(text: String, settings: Settings) = say(speakable(text), settings)
+
+    /** Reads [text] as it is written, in the accent and at the speed [settings] ask for; the same text again stops it. */
+    fun say(text: String, settings: Settings)
 
     /**
      * Reads [texts] as they are written, one after the other, and returns how that ended. [onStart]
      * gives the index of each as its turn comes. Other audio is held back for the whole of it.
-     * Cancelling the caller stops the reading, and so do [speak] and [stop], as [SpeechEnd.Stopped].
+     * Cancelling the caller stops the reading, and so do [speak], [say], and [stop], as [SpeechEnd.Stopped].
      */
     suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd
 
@@ -53,5 +61,11 @@ interface Speaker {
     companion object {
         /** [text] as it is read aloud, which is also what a dictation is checked against. */
         fun speakable(text: String): String = Punctuation.spoken(text)
+
+        /** A paragraph of a text as it is read aloud: as it is written, brackets included. */
+        fun paragraph(text: String): String = text.replace(CUT, "").trim()
+
+        /** Where a passage is left out, which a voice would spell out or say as « points de suspension ». */
+        private val CUT = Regex("\\s*+\\[…]")
     }
 }

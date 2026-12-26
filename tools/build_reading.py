@@ -16,8 +16,8 @@ Originals are public-domain or openly licensed texts as published: literature in
 tools/reading/originals.py and originals_more.py, philosophy, ethics and law in ideas.py, long
 texts read a page at a time in long_reads.py, and texts of every kind by women writers in
 originals_women.py. Retellings (retold.py, retold_more.py, retold_women.py) are simple versions
-written for OuiLearn after public-domain stories; written texts (written.py) are everyday
-texts written for OuiLearn. Every text carries its author, work, year and licence, and the app
+written for OuiLearn after public-domain stories; written texts (written.py, written_more.py) are
+everyday and press texts and stories written for OuiLearn. Every text carries its author, work, year and licence, and the app
 shows them with the text. A text's questions sit with it under "questions", or, for the first
 texts, in tools/reading/questions.py. tools/reading/glossary_cards.py names the card a glossary
 word opens where the reader can't tell it from the meanings, and glossary_forms.py how the text
@@ -54,10 +54,11 @@ from glossary_cards import GLOSSARY_CARDS  # noqa: E402
 from glossary_forms import GLOSSARY_FORMS  # noqa: E402
 from topics import TOPICS  # noqa: E402
 from written import WRITTEN  # noqa: E402
+from written_more import MORE_WRITTEN  # noqa: E402
 
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
-FORMS = ["fable", "tale", "story", "novel", "poem", "song", "play", "letter", "speech", "essay", "law", "everyday"]
+FORMS = ["fable", "tale", "story", "novel", "poem", "song", "play", "letter", "speech", "essay", "law", "press", "everyday"]
 THEMES = ["literature", "ideas", "rights", "everyday"]
 LICENCES = ["public-domain", "canada-federal-law", "licence-ouverte-2.0"]
 REGIONS = ["fr", "qc"]
@@ -90,7 +91,7 @@ def main(version):
     sources = (
         ("retold", RETOLD + MORE_RETOLD + WOMEN_RETOLD),
         ("original", ORIGINALS + MORE_ORIGINALS + IDEAS + LONG_READS + WOMEN_ORIGINALS),
-        ("written", WRITTEN),
+        ("written", WRITTEN + MORE_WRITTEN),
     )
     for kind, source in sources:
         for t in source:

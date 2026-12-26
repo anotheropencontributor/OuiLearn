@@ -86,4 +86,35 @@ class FileKeyValueStoreTest {
         assertEquals("1", again.string("a"))
         assertEquals("2", again.string("b"))
     }
+
+    /** Another program can hold a file on a computer, and what uses a store writes back what it read as the app started. */
+    @Test
+    fun aFileThatCantBeReadIsNeverWrittenOver() {
+        ReadingPositions(FileKeyValueStore(file.path)).apply {
+            save("la-valise", ReadingPosition(1, 4))
+            save("le-train", ReadingPosition(0, 2))
+        }
+        var held = true
+        val store = FileKeyValueStore(file.path) { path -> if (held) error("held") else File(path).readText() }
+        val positions = ReadingPositions(store)
+        positions.save("la-lettre", ReadingPosition(2, 1))
+        assertEquals(ReadingPosition(2, 1), positions.of("la-lettre"))
+
+        held = false
+        positions.save("la-lettre", ReadingPosition(2, 5))
+        positions.forget("la-lettre")
+        val again = ReadingPositions(FileKeyValueStore(file.path))
+        assertEquals(setOf("la-valise", "le-train"), again.current.value.keys)
+        assertEquals(ReadingPosition(1, 4), again.of("la-valise"))
+    }
+
+    @Test
+    fun aResetEmptiesAFileThatCouldntBeRead() {
+        FileKeyValueStore(file.path).edit { putString("a", "1") }
+        val store = FileKeyValueStore(file.path) { error("held") }
+        store.edit { clear() }
+        store.edit { putString("b", "2") }
+        val again = FileKeyValueStore(file.path)
+        assertEquals(listOf(null, "2"), listOf("a", "b").map(again::string))
+    }
 }

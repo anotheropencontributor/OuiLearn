@@ -29,11 +29,22 @@ internal actual fun firstDayOfWeek(): DayOfWeek = DayOfWeek(WeekFields.of(Locale
 
 internal actual fun <T> runBlockingIo(block: suspend CoroutineScope.() -> T): T = runBlocking(Dispatchers.IO, block)
 
-internal actual fun readTextFile(path: String): String? = try {
-    File(path).takeIf { it.isFile }?.readText()
-} catch (_: IOException) {
-    null
+// A virus scanner or a backup program can hold a file for a moment.
+internal actual fun readTextFile(path: String): String? {
+    val file = File(path)
+    repeat(TRIES) {
+        if (!file.isFile) return null
+        try {
+            return file.readText()
+        } catch (_: IOException) {
+            Thread.sleep(BETWEEN_TRIES_MS)
+        }
+    }
+    return file.readText()
 }
+
+private const val TRIES = 4
+private const val BETWEEN_TRIES_MS = 25L
 
 internal actual fun writeTextFile(path: String, text: String) {
     val file = File(path)
@@ -46,3 +57,18 @@ internal actual fun writeTextFile(path: String, text: String) {
         Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
     }
 }
+
+internal actual fun fileSize(path: String): Long? = File(path).takeIf { it.isFile }?.length()
+
+internal actual fun moveFile(from: String, to: String): Boolean = try {
+    Files.move(File(from).toPath(), File(to).toPath())
+    true
+} catch (_: IOException) {
+    false
+}
+
+internal actual fun deleteFile(path: String) {
+    File(path).delete()
+}
+
+internal actual fun filesIn(folder: String): List<String> = File(folder).list().orEmpty().toList()

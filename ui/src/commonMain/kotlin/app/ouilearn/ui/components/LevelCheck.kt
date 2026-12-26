@@ -37,7 +37,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
 import app.ouilearn.ui.res.Res
@@ -57,6 +56,8 @@ import app.ouilearn.ui.res.selfcheck_start_here
 import app.ouilearn.ui.res.selfcheck_step_prompt
 import app.ouilearn.ui.res.selfcheck_title
 import app.ouilearn.ui.res.selfcheck_too_easy
+import app.ouilearn.ui.theme.ExampleStyle
+import app.ouilearn.ui.theme.LocalCardFont
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -154,9 +155,8 @@ private fun LevelCheckStepper(onResult: (Level) -> Unit, onRestart: () -> Unit =
         ) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    fr(sample.sampleFrench),
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontStyle = FontStyle.Italic,
+                    saidInFrench(fr(sample.sampleFrench)),
+                    style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
                 )
                 Text(
                     stringResource(sample.canDo),

@@ -28,7 +28,7 @@ object SystemMotion {
         portal: (namespace: String, key: String) -> String? = SystemQuestion::portal,
     ): Boolean = try {
         when {
-            os.startsWith("Windows") -> windows(run(listOf("reg", "query", "HKCU\\Control Panel\\Desktop", "/v", "UserPreferencesMask")))
+            os.startsWith("Windows") -> windows(run(listOf(windowsProgram("reg.exe"), "query", "HKCU\\Control Panel\\Desktop", "/v", "UserPreferencesMask")))
             os.startsWith("Mac") -> run(listOf("defaults", "read", "com.apple.universalaccess", "reduceMotion"))?.trim() != "1"
             !desktop.split(':').any { it.equals("GNOME", ignoreCase = true) } -> true
             flatpak -> portal("org.gnome.desktop.interface", "enable-animations")?.trim() != "false"

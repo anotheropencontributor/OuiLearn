@@ -45,6 +45,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -72,6 +73,7 @@ import app.ouilearn.ui.res.explicit_open_setting
 import app.ouilearn.ui.res.forms_also_written
 import app.ouilearn.ui.res.forms_before_vowel
 import app.ouilearn.ui.res.forms_feminine
+import app.ouilearn.ui.res.forms_invariable
 import app.ouilearn.ui.res.forms_past
 import app.ouilearn.ui.res.forms_plural
 import app.ouilearn.ui.res.section_examples
@@ -87,11 +89,17 @@ import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.SentenceStyle
 import org.jetbrains.compose.resources.stringResource
 
+/** The word as large as it fits, with what reads it aloud and its tags. Where it [titlesPage], a screen reader can go to it as a heading. */
 @Composable
-fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false) {
-    val term = entry.headwordFor(settings)
+fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false, titlesPage: Boolean = false) =
+    Headword(entry.headwordFor(settings), settings, onSpeak, modifier, if (entry.type == EntryType.Sentence) SentenceStyle else HeadwordStyle, titlesPage) {
+        EntryTags(entry, settings, centered = true, own = own)
+    }
+
+/** The same for a [term] without a card, with its own [tags]. */
+@Composable
+fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, base: TextStyle = HeadwordStyle, titlesPage: Boolean = false, tags: @Composable () -> Unit) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        val base = if (entry.type == EntryType.Sentence) SentenceStyle else HeadwordStyle
         val full = base.copy(
             fontFamily = LocalCardFont.current,
             fontSize = base.fontSize * settings.cardTextScale,
@@ -125,12 +133,12 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
                 // The word itself in the middle, not the word and its button, where there is room for that.
                 if (oneLine + with(density) { SPEAK_BUTTON.toPx() } <= room) Spacer(Modifier.width(SPEAK_BUTTON))
                 Text(
-                    text = shown,
+                    text = saidInFrench(shown),
                     style = style,
                     maxLines = if (single) 1 else Int.MAX_VALUE,
                     softWrap = !single,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.weight(1f, fill = false),
+                    modifier = Modifier.weight(1f, fill = false).then(if (titlesPage) Modifier.semantics { heading() } else Modifier),
                 )
                 Tip(stringResource(Res.string.action_listen)) {
                     IconButton(onClick = { onSpeak(term) }) {
@@ -139,7 +147,7 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
                 }
             }
         }
-        EntryTags(entry, settings, centered = true, own = own)
+        tags()
     }
 }
 
@@ -190,11 +198,10 @@ fun EntryDetails(
     differences: Boolean = true,
     /** Whether to show the forms that can't be guessed, which go with the meaning. */
     forms: Boolean = true,
-    /**
-     * Opens the card of another word named here, from the word's own page, which also names the regional
-     * words that point to it. Null on a study card: opening a page there would leave the session.
-     */
+    /** Opens the card of another word named here. */
     onOpenEntry: ((id: String, term: String) -> Unit)? = null,
+    /** Whether this is the word's own page, which also names the regional words that point to it and links the ones it is mixed up with. */
+    ownPage: Boolean = onOpenEntry != null,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (forms || meanings.isNotEmpty()) EntryMeaning(entry, settings, Modifier.fillMaxWidth(), meanings, centred)
@@ -213,7 +220,7 @@ fun EntryDetails(
         val opposites = entry.antonyms.filter(::shown)
         // « avoir la flemme » names « ne pas avoir le goût de »: on the page of « avoir le goût de » it is an opposite.
         val named = entry.variants + entry.synonyms + entry.antonyms
-        val beside = (if (onOpenEntry != null) regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
+        val beside = (if (ownPage) regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
         // A synonym that only names the word gives way to the line that opens its card.
         val besideTerms = beside.mapTo(HashSet()) { it.word.term }
         val cards = if (onOpenEntry != null) namedCards(entry) else emptyMap()
@@ -253,7 +260,7 @@ fun EntryDetails(
             }
         }
 
-        if (differences) DifferencesSection(entry, onOpenEntry)
+        if (differences) DifferencesSection(entry, onOpenEntry.takeIf { ownPage })
     }
 }
 
@@ -315,12 +322,18 @@ fun EntryMeaning(
     ) {
         val align = if (centred) TextAlign.Center else TextAlign.Start
         if (meanings.isNotEmpty()) Text(meanings.joinToString("; ") { en(it) }, style = MaterialTheme.typography.titleLarge, textAlign = align)
-        if (settings.showExplicit) {
-            ExplicitMeanings(entry.explicit, align)
-        } else if (entry.explicitWarning) {
-            ExplicitWarning(entry.explicitRegion, align, onExplicitSetting)
-        }
+        ExplicitPart(entry, settings, align, onExplicitSetting)
         FormsLine(entry, settings, align)
+    }
+}
+
+/** The explicit meanings of [entry] where the learner wants them, or else the notice of a word that needs one. */
+@Composable
+internal fun ExplicitPart(entry: Entry, settings: Settings, align: TextAlign, onOpenSetting: (() -> Unit)? = null) {
+    if (settings.showExplicit) {
+        ExplicitMeanings(entry.explicit, align)
+    } else if (entry.explicitWarning) {
+        ExplicitWarning(entry.explicitRegion, align, onOpenSetting)
     }
 }
 
@@ -410,6 +423,7 @@ private fun FormsLine(entry: Entry, settings: Settings, align: TextAlign) {
         if (forms != null) {
             // A card with its feminine in the headword (« vieux/vieille ») doesn't repeat it here.
             if (forms.feminine.isNotEmpty() && entry.feminine.isEmpty()) add(stringResource(Res.string.forms_feminine, forms.feminine.joinToString(", ")))
+            if (forms.invariable) add(stringResource(Res.string.forms_invariable))
             if (forms.plural.isNotEmpty()) add(stringResource(Res.string.forms_plural, forms.plural.joinToString(", ")))
             forms.beforeVowel?.let { add(stringResource(Res.string.forms_before_vowel, it)) }
             forms.pastTense?.let { add(stringResource(Res.string.forms_past, it)) }
@@ -460,9 +474,10 @@ private fun AlternativeLine(
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    fr(alt.term),
+                    saidInFrench(fr(alt.term)),
                     style = ExampleStyle.copy(
                         fontFamily = LocalCardFont.current,
                         fontSize = ExampleStyle.fontSize * settings.cardTextScale,

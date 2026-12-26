@@ -18,6 +18,7 @@ import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.toRoute
+import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
 import app.ouilearn.ui.res.browse_all_words
@@ -56,7 +57,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Set by a desktop window to show the page's name in its title bar ("Browse – OuiLearn"); null on
+ * Set by a desktop window to show the page's name in its title bar ("Browse – OuiLearn", or "Browse" on a Mac); null on
  * Android, where the system shows no title.
  */
 val LocalWindowTitle = staticCompositionLocalOf<((String) -> Unit)?> { null }
@@ -81,7 +82,8 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<PractiseRoute>() -> Res.string.practice_situations
         destination.hasRoute<RoutineRoute>() || destination.hasRoute<RoutineStepRoute>() || destination.hasRoute<RoutineAddRoute>() ||
             destination.hasRoute<CourseRoute>() || destination.hasRoute<CourseWeekRoute>() || destination.hasRoute<ShareCourseRoute>() ||
-            destination.hasRoute<RoutinePartRoute>() || destination.hasRoute<RoutineShareRoute>() || destination.hasRoute<RoutineGetRoute>() || destination.hasRoute<RoutinesRoute>() -> Res.string.routine_screen_title
+            destination.hasRoute<RoutinePartRoute>() || destination.hasRoute<RoutineShareRoute>() || destination.hasRoute<RoutineGetRoute>() || destination.hasRoute<RoutinesRoute>() ||
+            destination.hasRoute<FirstWeeksRoute>() -> Res.string.routine_screen_title
         destination.hasRoute<ProgressPartRoute>() -> Res.string.nav_progress
         destination.hasRoute<CardSettingsRoute>() -> Res.string.settings_cards
         destination.hasRoute<ShareProgressRoute>() -> Res.string.share_title
@@ -95,8 +97,13 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<LookedUpRoute>() -> Res.string.looked_up_title
         else -> null
     }
-    return if (page == null) "OuiLearn" else stringResource(Res.string.window_title, stringResource(page))
+    return if (page == null) "OuiLearn" else titled(page)
 }
+
+/** The title of a window on [page]. A Mac shows the app's name in its menu bar, and titles leave it out there. */
+@Composable
+private fun titled(page: StringResource): String =
+    if (commandIsMeta()) stringResource(page) else stringResource(Res.string.window_title, stringResource(page))
 
 /** The page name for a phrase screen or a card being edited, which their routes' arguments decide. */
 @Composable
@@ -114,5 +121,5 @@ internal fun argumentTitle(entry: NavBackStackEntry?): String? {
         destination.hasRoute<EditRoute>() -> if (entry.toRoute<EditRoute>().id == null) Res.string.edit_new_title else Res.string.edit_title
         else -> return null
     }
-    return stringResource(Res.string.window_title, stringResource(page))
+    return titled(page)
 }

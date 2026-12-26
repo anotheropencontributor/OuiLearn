@@ -13,9 +13,10 @@
 A full rebuild needs the Lexique and Wiktionary downloads. This applies only the parts kept in the
 repository: the meanings in tools/frequency_fixes.tsv, the builder's register and region exceptions
 (NO_REGISTER, REGISTER_FIXES, NO_REGION, FRANCE_ONLY, QUEBEC_ONLY), the genders in EITHER_GENDER and
-USUAL_GENDER, the spellings in SPELLINGS, the notes in PLURAL_NOTES and WARNING_NOTES and those on
-cards spelled like a grammar word, and its synonym rules. Ids, levels and everything else stay. build_decks.py runs it once the
-levels, unlisted marks and feminines are in, since the synonym rules read them.
+USUAL_GENDER, the spellings in SPELLINGS, the notes in PLURAL_NOTES, WARNING_NOTES, and CARD_NOTES and
+those on cards spelled like a grammar word, and its synonym rules. Ids, levels and everything else stay.
+build_decks.py runs it once the levels, unlisted marks and feminines are in, since the synonym rules read
+them.
 
 On A1 to B2 cards a one-word synonym stays only when it is a listed card of its own or a form of
 this card (« amie » on « ami », which has no card of its own), and slang
@@ -198,7 +199,7 @@ def differences(entries):
         current = entry.get("notes", "")
         notes = current if note and note in current else HOMOGRAPH_NOTE.sub("", current).strip()
         # A note from these tables is all the card says, but for a grammar word's: it takes the place of an older one.
-        own_note = builder.PLURAL_NOTES.get(key[0]) or builder.WARNING_NOTES.get(key[0])
+        own_note = builder.CARD_NOTES.get(key) or builder.PLURAL_NOTES.get(key[0]) or builder.WARNING_NOTES.get(key[0])
         if own_note and own_note not in notes:
             notes = own_note
         if key[0] in builder.EITHER_GENDER:

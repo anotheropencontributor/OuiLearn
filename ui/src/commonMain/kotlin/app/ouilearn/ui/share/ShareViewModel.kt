@@ -16,6 +16,7 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.DocumentFiles
+import app.ouilearn.data.HandedOver
 import app.ouilearn.data.LearnedWord
 import app.ouilearn.data.ProgressHistory
 import app.ouilearn.data.SettingsRepository
@@ -140,14 +141,14 @@ class ShareViewModel(
         s.copy(content = now.copy(shown = cards, keep = keep, seasons = now.seasons && other == slot))
     }
 
-    /** Writes [png] to [file]. False when it couldn't. */
-    suspend fun save(file: String, png: ByteArray): Boolean = withContext(Dispatchers.IO) {
+    /** Writes [png] to [file], and says whether it is where the learner wants it. */
+    suspend fun save(file: String, png: ByteArray): HandedOver = withContext(Dispatchers.IO) {
         try {
             files.write(file, png)
-            true
+            files.handOver(file)
         } catch (e: Exception) {
             if (e is CancellationException) throw e
-            false
+            HandedOver.Failed
         }
     }
 

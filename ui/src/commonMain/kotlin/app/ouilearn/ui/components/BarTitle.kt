@@ -58,6 +58,8 @@ private class OneLineFirst(private val min: TextUnit, private val max: TextUnit)
         val whole = sizes + generateSequence(min.value - STEP) { it - STEP }.takeWhile { it >= min.value * WHOLE_WORDS }
         whole.firstOrNull { size -> performLayout(constraints, text, size.sp).let { !it.hasVisualOverflow && !it.splitsWord(text.text) } }?.let { return it.sp }
         sizes.firstOrNull { size -> !performLayout(constraints, text, size.sp).hasVisualOverflow }?.let { return it.sp }
+        // Too long at any size, it ends in an ellipsis, but still breaks no word before that.
+        whole.firstOrNull { size -> !performLayout(constraints, text, size.sp).splitsWord(text.text) }?.let { return it.sp }
         return min
     }
 

@@ -22,6 +22,7 @@ import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.LISTED
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
@@ -84,6 +85,27 @@ class DeckInstallerTest {
         assertEquals(2, db.cards().forEntry("added").size)
         assertTrue(db.cards().forEntry("added").all { it.state == CardState.New })
         assertEquals(2, db.reviews().all().size)
+    }
+
+    /** A word the learner has begun goes on when an update says it belongs to the region they don't study. */
+    @Test
+    fun aStartedWordStaysWhenItsRegionChanges() = runBlocking {
+        val france = listOf(Region.All, Region.France).map { it.name }
+        fun entries(region: Region) = listOf("started", "new", "ignored").map { entry(it).copy(region = region) }.toTypedArray()
+        installer.install(deck(1, *entries(Region.All)), regions = france)
+        study("started")
+        study("ignored")
+        db.cards().upsertAll(db.cards().forEntry("ignored").map { it.copy(flag = Flag.Ignored) })
+        val before = db.cards().forEntry("started")
+
+        installer.install(deck(2, *entries(Region.Quebec)), regions = france)
+        assertEquals(before.map { it.copy(priority = LISTED) }, db.cards().forEntry("started"))
+        for (id in listOf("new", "ignored")) assertTrue(id, db.cards().forEntry(id).all { it.priority == 0 })
+
+        // One already of the other region when it was begun was asked for or paused then, and stays so.
+        study("new")
+        installer.install(deck(3, *entries(Region.Quebec)), regions = france)
+        assertTrue(db.cards().forEntry("new").all { it.priority == 0 })
     }
 
     @Test

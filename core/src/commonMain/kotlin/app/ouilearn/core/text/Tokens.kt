@@ -34,6 +34,12 @@ internal fun joinable(text: String, tokens: List<Token>, i: Int, n: Int): Boolea
     return true
 }
 
+/** Whether a number in figures comes next in [text]: « il reste 3 places ». */
+internal fun digitFollows(text: String, from: Int): Boolean {
+    for (c in from until text.length) if (!text[c].isWhitespace()) return text[c].isDigit()
+    return false
+}
+
 /** Whether the word at [start] opens the text, a line, a sentence, a quotation or a line of dialogue. */
 internal fun startsSentence(text: String, start: Int): Boolean {
     var i = start - 1

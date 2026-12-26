@@ -13,7 +13,7 @@ import OuiLearnKit
 import SwiftUI
 import UIKit
 
-/** The app, or the page that says the device is too full to open it. */
+/** The app, or the page that says why it can't open. */
 struct ShellView: View {
     @EnvironmentObject private var shell: Shell
 
@@ -21,14 +21,14 @@ struct ShellView: View {
         if shell.opened {
             FrameView()
         } else {
-            FullDeviceController().ignoresSafeArea()
+            NotOpenController().ignoresSafeArea()
         }
     }
 }
 
-/** The shared page for a full device. It goes once the learner's data is open. */
-private struct FullDeviceController: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> UIViewController { OuiLearnApp.shared.fullDevicePage() }
+/** The shared page for a full device or a damaged database. It goes once the learner's data is open. */
+private struct NotOpenController: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> UIViewController { OuiLearnApp.shared.notOpenPage() }
 
     func updateUIViewController(_ controller: UIViewController, context: Context) {}
 }
@@ -135,7 +135,7 @@ struct PageScreen: View {
 
     private var page: some View {
         // Inside the safe area: the shared screens leave room for the bars only from the insets they are given.
-        PageController(item: item)
+        PageController(item: item, closes: place == .task || ownBack || (place == .root && item.hasBack))
             .background {
                 // Behind the bars and under the screen: its own colour, or that of the panel at its foot.
                 GeometryReader { space in
@@ -216,14 +216,17 @@ private struct BarButtonView: View {
  */
 private struct PageController: UIViewControllerRepresentable {
     let item: PageItem
+    /** Whether the bar has the app's own button to go back or close. */
+    let closes: Bool
 
     func makeUIViewController(context: Context) -> PageHolder { PageHolder(item) }
 
-    func updateUIViewController(_ holder: PageHolder, context: Context) {}
+    func updateUIViewController(_ holder: PageHolder, context: Context) { holder.closes = closes }
 }
 
 final class PageHolder: UIViewController {
     private let item: PageItem
+    var closes = false
 
     init(_ item: PageItem) {
         self.item = item
@@ -259,6 +262,13 @@ final class PageHolder: UIViewController {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         Keys.shared.toFront()
+    }
+
+    /** VoiceOver's two-finger scrub does what the app's own button in the bar does; the system's needs no help. */
+    override func accessibilityPerformEscape() -> Bool {
+        guard closes else { return super.accessibilityPerformEscape() }
+        item.page.goBack()
+        return true
     }
 
     private func adopt() {
@@ -321,8 +331,9 @@ final class OverlayWindow: UIWindow {
     private var touches = false
 
     static func show(_ pages: Pages) {
-        guard shown == nil,
-              let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first
+        // The window goes with its scene, which iOS can take away while the app runs on.
+        if let scene = shown?.windowScene, UIApplication.shared.connectedScenes.contains(scene) { return }
+        guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first
         else { return }
         let window = OverlayWindow(windowScene: scene)
         window.windowLevel = .normal + 1

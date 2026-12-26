@@ -67,6 +67,12 @@ class ListMatcherTest {
         assertEquals(actor.id, one("acteur, actrice = actor").id)
         assertEquals(actor.id, one("une actrice = actress").id)
         assertEquals("beau", one("beau, belle = beautiful").term)
+        // As the export for Anki writes them.
+        assertEquals("tp-demandeur-d-asile", one("demandeur d’asile / demandeuse d’asile = asylum seeker").id)
+        val president = one("président de la République = president of France")
+        assertEquals(president.id, one("président de la République / présidente de la République = president of France").id)
+        // Two cards beside each other aren't one word.
+        assertFalse(match("demandeur d’asile / demandeur d’emploi") is ListMatch.One)
     }
 
     @Test
@@ -78,7 +84,7 @@ class ListMatcherTest {
 
     @Test
     fun anotherMeaningIsPointedOut() {
-        assertTrue(assertIs<ListMatch.One>(match("un guichet = ticket window")).differs)
+        assertTrue(assertIs<ListMatch.One>(match("un guichet = peephole")).differs)
         assertTrue(assertIs<ListMatch.One>(match("une valise = potato")).differs)
         assertFalse(assertIs<ListMatch.One>(match("une valise = suitcase, bag")).differs)
     }

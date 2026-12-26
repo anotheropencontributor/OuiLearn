@@ -12,6 +12,7 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
@@ -29,6 +30,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
@@ -62,7 +64,7 @@ class LearnAndBrowseTest {
             click(hint)
             search("object pronouns")
             click("Direct object pronouns")
-            click("Use le, la and les")
+            click("Use le, la, and les")
             click("Back")
             waitFor("In the texts")
             click("Back")
@@ -113,7 +115,7 @@ class LearnAndBrowseTest {
             setContent { CompositionLocalProvider(LocalNativeBar provides bar) { Screens(app, launch = null, onLaunchHandled = {}) } }
             click("Learn")
             assertEquals(0, asked)
-            click("Search OuiLearn")
+            click("Search words, lessons, and texts")
             waitUntil(timeoutMillis = 30_000) { asked == 1 && typeIn != null }
             runOnIdle { typeIn?.invoke("object pronouns") }
             click("Direct object pronouns")
@@ -284,7 +286,7 @@ class LearnAndBrowseTest {
             waitFor("Open one to see its words")
             click("Health and medicine", substring = true)
             waitFor("Count as reviews")
-            click("Put in focus")
+            click("Focus on this")
             waitFor("How should its words come into your new cards?")
             click("This topic first", substring = true)
             waitUntil(timeoutMillis = 30_000) { "health" in runBlocking { app.container.settings.current() }.topics }
@@ -390,7 +392,8 @@ class LearnAndBrowseTest {
             if (!shown()) { val _ = runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) } }
             shown()
         }
-        onAllNodes(button).onFirst().performClick()
+        // A touch would land on the tab bar where a row lies behind it.
+        onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
 

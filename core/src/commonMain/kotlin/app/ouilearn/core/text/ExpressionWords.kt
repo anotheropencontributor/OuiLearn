@@ -67,7 +67,6 @@ class ExpressionWords(marker: WordMarker, phrases: List<Phrase>) {
         internal val MISREAD: Map<String, Map<String, String?>> = mapOf(
             "quitte-a" to mapOf("lx-quitter-verb" to "lx-quitte-adj"),
             "etre-en-passe-de" to mapOf("passe-pass" to null),
-            "etre-en-droit-de" to mapOf("lx-droit-adj" to "lx-droit-noun"),
             "etre-a-meme-de" to mapOf("lx-meme-adv" to null),
             "fort-de" to mapOf("lx-fort-adv" to "lx-fort-adj"),
             "se-faire-fort-de" to mapOf("lx-fort-adv" to "lx-fort-adj"),

@@ -53,8 +53,8 @@ import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -63,7 +63,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -71,27 +73,35 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.CardPrompt
 import app.ouilearn.core.answer.Verdict
@@ -108,23 +118,26 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.FootOfPage
 import app.ouilearn.ui.components.Headword
+import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.rememberAnswerInView
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LocalShowShortcuts
 import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.RegisterTag
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.PosTag
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.cornerOverview
 import app.ouilearn.ui.components.formatInterval
 import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.replacingAlpha
 import app.ouilearn.ui.components.spokenInterval
 import app.ouilearn.ui.components.tabletScreen
 import app.ouilearn.ui.components.rememberHaptics
@@ -203,12 +216,13 @@ internal fun StudyCardMenu(state: StudyUiState, vm: StudyViewModel, onOpenEntry:
                 }
             }
         },
+        ofPage = true,
         content = content,
     )
 }
 
 @Composable
-internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, underSwitch: Boolean, onFoot: (Float?) -> Unit) {
+internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, underSwitch: Boolean, onOpenEntry: (String) -> Unit, onFoot: (Float?) -> Unit) {
     val entry = state.entry ?: return
     val card = state.card ?: return
     val settings = state.settings
@@ -266,7 +280,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                 .weight(1f)
                 .fillMaxWidth()
                 .graphicsLayer {
-                    alpha = enter.value.coerceIn(0f, 1f)
+                    alpha = replacingAlpha(enter.value)
                     translationX = (1f - enter.value) * 32.dp.toPx()
                 },
         ) {
@@ -297,6 +311,8 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                     )
                     Spacer(Modifier.height(8.dp))
                 }
+                val inView = rememberAnswerInView(state.cardToken) { scroll.viewportSize }
+                Spacer(inView.question())
                 when (card.direction) {
                     Direction.Recognition -> Headword(entry, settings, vm::speak)
                     Direction.Production -> ProductionPrompt(entry, settings, state.revealed)
@@ -310,48 +326,56 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                         pos = entry.pos,
                     )
                 }
-                Spacer(Modifier.height(24.dp))
+                // Over the keyboard of a phone on its side, less room between them keeps the word in sight with the field.
+                val low by with(LocalDensity.current) { remember(this) { derivedStateOf { scroll.viewportSize > 0 && scroll.viewportSize.toDp() < LOW_CARD } } }
+                Spacer(Modifier.height(if (state.asksTyping && low) 4.dp else 24.dp))
 
                 if (state.asksTyping && !state.revealed) {
-                    TypedAnswer(state, vm)
+                    TypedAnswer(state, vm, inView)
                 }
 
                 var answerAt by remember { mutableFloatStateOf(0f) }
-                AnimatedVisibility(
-                    visible = state.revealed,
-                    modifier = Modifier.onPlaced { answerAt = it.positionInParent().y },
-                    enter = if (animate) fadeIn(motion.defaultEffectsSpec()) + expandVertically(screenSpring(speed, IntSize.VisibilityThreshold)) else EnterTransition.None,
-                    exit = ExitTransition.None,
-                ) {
-                    // A long question fills a phone on its side, or any phone with large text, and its
-                    // answer would open below the edge of the page.
-                    val head = with(LocalDensity.current) { ANSWER_HEAD.toPx() }
-                    LaunchedEffect(transition.isRunning) {
-                        val least = (answerAt + head - scroll.viewportSize).roundToInt()
-                        if (transition.isRunning || scroll.value >= least) return@LaunchedEffect
-                        if (animate) scroll.animateScrollTo(least) else scroll.scrollTo(least)
-                    }
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        state.answer?.let {
-                            val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry) else it.matched
-                            VerdictBanner(it.verdict, matched, state.typed, sentence = entry.term.takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
+                // One for each card: an answer still opening as its card is graded would show the next one's.
+                key(state.cardToken) {
+                    AnimatedVisibility(
+                        visible = state.revealed,
+                        modifier = Modifier.onPlaced { answerAt = it.positionInParent().y },
+                        enter = if (animate) fadeIn(motion.defaultEffectsSpec()) + expandVertically(screenSpring(speed, IntSize.VisibilityThreshold), expandFrom = Alignment.Top) else EnterTransition.None,
+                        exit = ExitTransition.None,
+                    ) {
+                        // A long question fills a phone on its side, or any phone with large text, and its
+                        // answer would open below the edge of the page.
+                        val head = with(LocalDensity.current) { ANSWER_HEAD.toPx() }
+                        LaunchedEffect(transition.isRunning) {
+                            val least = (answerAt + head - scroll.viewportSize).roundToInt()
+                            if (transition.isRunning || scroll.value >= least) return@LaunchedEffect
+                            if (animate) scroll.animateScrollTo(least) else scroll.scrollTo(least)
                         }
-                        if (card.direction == Direction.Production) {
-                            Headword(entry, settings, vm::speak)
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            state.answer?.let {
+                                val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry) else it.matched
+                                VerdictBanner(it.verdict, matched, state.typed, sentence = entry.term.takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
+                            }
+                            if (card.direction == Direction.Production) {
+                                Headword(entry, settings, vm::speak)
+                                Spacer(Modifier.height(16.dp))
+                            }
+                            EntryDetails(
+                                entry, settings, vm::speak, Modifier.fillMaxWidth(),
+                                note = state.note,
+                                // The card asked with the first ones.
+                                meanings = if (card.direction == Direction.Production) entry.en.drop(PROMPT_GLOSSES) else entry.en,
+                                centred = true,
+                                // The answer above already said it.
+                                differences = state.typedWord?.difference == null,
+                                // Only here, below the answer. The view model keeps the card while the other word is open.
+                                onOpenEntry = { id, _ -> onOpenEntry(id) },
+                                ownPage = false,
+                            )
+                            val notes = LocalOpenNotes.current
+                            NoteButton(state.note, entry.id) { text -> vm.saveNote(text) { undo -> notes?.say(Res.string.note_deleted, undo) } }
                             Spacer(Modifier.height(16.dp))
                         }
-                        EntryDetails(
-                            entry, settings, vm::speak, Modifier.fillMaxWidth(),
-                            note = state.note,
-                            // The card asked with the first ones.
-                            meanings = if (card.direction == Direction.Production) entry.en.drop(PROMPT_GLOSSES) else entry.en,
-                            centred = true,
-                            // The answer above already said it.
-                            differences = state.typedWord?.difference == null,
-                        )
-                        val notes = LocalOpenNotes.current
-                        NoteButton(state.note, entry.id) { text -> vm.saveNote(text) { undo -> notes?.say(Res.string.note_deleted, undo) } }
-                        Spacer(Modifier.height(16.dp))
                     }
                 }
             }
@@ -359,19 +383,17 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
 
         if (state.revealed || !state.asksTyping) {
             val buttons: @Composable () -> Unit = {
-                if (!state.revealed) {
-                    Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                        Text(stringResource(Res.string.study_show_answer))
-                        ShortcutHint(
-                            stringResource(Res.string.key_space),
-                            Modifier.padding(start = 12.dp),
-                            color = LocalContentColor.current.copy(alpha = 0.75f),
-                        )
-                    }
-                } else {
-                    RatingBar(state) { rating ->
-                        haptics.answer(rating != Rating.Again)
-                        vm.grade(rating)
+                Box(Modifier.pageFoot()) {
+                    if (!state.revealed) {
+                        Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                            Text(stringResource(Res.string.study_show_answer))
+                            KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 12.dp))
+                        }
+                    } else {
+                        RatingBar(state) { rating ->
+                            haptics.answer(rating != Rating.Again)
+                            vm.grade(rating)
+                        }
                     }
                 }
             }
@@ -426,7 +448,15 @@ private fun CardLead(state: StudyUiState, scroll: ScrollState, least: Dp) {
     LaunchedEffect(target) {
         if (state.revealed || state.asksTyping) lead.animateTo(target, spec) else lead.snapTo(target)
     }
-    Spacer(Modifier.height(lead.value))
+    val moves = LocalAnimations.current
+    // The height is read as the page is laid out, so nothing is composed again on each frame of the movement.
+    // The effect runs after a frame is drawn, so without a movement the new place is taken here.
+    Spacer(
+        Modifier.layout { _, room ->
+            val height = (if (moves) lead.value else target).roundToPx()
+            layout(room.minWidth, room.constrainHeight(height)) {}
+        },
+    )
 }
 
 /**
@@ -442,7 +472,8 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
         Text(stringResource(if (note == null) Res.string.study_add_note else Res.string.study_edit_note))
     }
     if (open) {
-        var draft by rememberSaveable(entryId) { mutableStateOf(note.orEmpty()) }
+        var typed by rememberSaveable(entryId, stateSaver = TextFieldValue.Saver) { mutableStateOf(note.orEmpty().let { TextFieldValue(it, TextRange(it.length)) }) }
+        val draft = typed.text
         var tooLong by remember { mutableStateOf(false) }
         val focus = remember { FocusRequester() }
         LaunchedEffect(Unit) { val _ = runCatching { focus.requestFocus() } }
@@ -451,17 +482,17 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
             title = { Text(stringResource(Res.string.section_my_note)) },
             text = {
                 OutlinedTextField(
-                    value = draft,
+                    value = typed,
                     onValueChange = {
-                        if (it == draft) return@OutlinedTextField
-                        tooLong = it.length > NoteLimits.TEXT && it.length > draft.length
-                        if (!tooLong) draft = it
+                        val longer = it.text.length > NoteLimits.TEXT && it.text.length > draft.length
+                        if (it.text != draft) tooLong = longer
+                        if (!longer) typed = it
                     },
                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
                     supportingText = if (tooLong) ({ NoteTooLong() }) else null,
                     placeholder = { Text(stringResource(Res.string.note_hint)) },
                     minLines = 3,
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false),
                 )
             },
             confirmButton = {
@@ -589,11 +620,33 @@ private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean
     }
 }
 
+/**
+ * False for the length of a double tap after this comes onto the page. The ratings take the place of
+ * **Show answer**, where the second tap of a double one would grade a card before its answer is read.
+ */
+@Composable
+private fun rememberSettled(): () -> Boolean {
+    var settled by remember { mutableStateOf(false) }
+    val doubleTap = LocalViewConfiguration.current.doubleTapTimeoutMillis
+    LaunchedEffect(Unit) {
+        // Counted in frames, so a test that waits for the page to come to rest waits for this too.
+        val start = withFrameMillis { it }
+        var now = start
+        while (now - start < doubleTap) now = withFrameMillis { it }
+        settled = true
+    }
+    return { settled }
+}
+
+/** A card with less height than this has the keyboard under it on a phone on its side, or a very low window. */
+private val LOW_CARD = 200.dp
+
 /** How many meanings an English to French card asks with. */
 internal const val PROMPT_GLOSSES = 2
 
 @Composable
 internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
+    val settled = rememberSettled()
     val suggested = when (state.answer?.verdict) {
         null -> null
         Verdict.Correct, Verdict.SameSound -> Rating.Good
@@ -640,15 +693,12 @@ internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                         val colors = if (main) {
                             ButtonDefaults.buttonColors()
                         } else if (rating == Rating.Again) {
-                            ButtonDefaults.filledTonalButtonColors(
-                                containerColor = MaterialTheme.colorScheme.errorContainer,
-                                contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                            )
+                            ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.againContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer)
                         } else {
                             ButtonDefaults.filledTonalButtonColors()
                         }
                         Button(
-                            onClick = { onRate(rating) },
+                            onClick = { if (settled()) onRate(rating) },
                             enabled = !state.saving,
                             shapes = pressShapes(),
                             colors = colors,
@@ -680,6 +730,12 @@ internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
         }
     }
 }
+
+/** In the dark, the full red of an error would be the strongest thing on the page after every card, so it is mixed with the page's own grey. */
+internal val ColorScheme.againContainer: Color
+    get() = if (surface.luminance() > 0.5f) errorContainer else errorContainer.copy(alpha = AGAIN_IN_THE_DARK).compositeOver(surfaceContainerHigh)
+
+private const val AGAIN_IN_THE_DARK = 0.45f
 
 private val RATING_GAP = 8.dp
 

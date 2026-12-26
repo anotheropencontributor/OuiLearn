@@ -33,6 +33,9 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.key_cmd
@@ -60,16 +63,30 @@ val LocalKeyHandlers = staticCompositionLocalOf<KeyHandlers?> { null }
 /** True while a physical keyboard is attached and the keyboard hints setting is on: buttons then show the keys that work for them. */
 val LocalShowShortcuts = staticCompositionLocalOf { false }
 
-/** Listens for keys while this is shown and [enabled]; [onKey] returns true for a key it used. */
+/**
+ * Listens for keys while this is shown and [enabled]; [onKey] returns true for a key it used. A page that
+ * is sliding away for the next one no longer does: a 3 pressed then would grade a card already left.
+ */
 @Composable
 fun KeyHandler(enabled: Boolean = true, onKey: (KeyEvent) -> Boolean) {
     val handlers = LocalKeyHandlers.current ?: return
     val current by rememberUpdatedState(onKey)
-    DisposableEffect(handlers, enabled) {
+    val page = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(handlers, enabled, page) {
         if (!enabled) return@DisposableEffect onDispose {}
-        val handler: (KeyEvent) -> Boolean = { current(it) }
+        // Told by the pause, since a page sliding in isn't resumed yet either, and its keys work already.
+        var left = false
+        val watch = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) left = true
+            if (event == Lifecycle.Event.ON_RESUME) left = false
+        }
+        val handler: (KeyEvent) -> Boolean = { !left && current(it) }
+        page.addObserver(watch)
         handlers.add(handler)
-        onDispose { handlers.remove(handler) }
+        onDispose {
+            handlers.remove(handler)
+            page.removeObserver(watch)
+        }
     }
 }
 
@@ -107,5 +124,13 @@ fun ShortcutHint(
     color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 ) {
     if (!LocalShowShortcuts.current) return
-    Text(keys, style = MaterialTheme.typography.labelMedium, color = color, modifier = modifier)
+    Text(keys, style = MaterialTheme.typography.labelMedium, color = color, modifier = Modifier.goneWithoutRoom().then(modifier))
+}
+
+/** A button's tooltip, with its key beside it while a keyboard is attached. */
+@Composable
+fun withKeys(label: String, action: ShortcutAction): String {
+    if (!LocalShowShortcuts.current) return label
+    val keys = AppShortcuts[action].keys.map { keyLabel(it) }
+    return if (keys.isEmpty()) label else "$label (${keys.joinToString(", ")})"
 }

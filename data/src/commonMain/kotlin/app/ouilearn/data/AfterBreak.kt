@@ -52,11 +52,14 @@ object AfterBreak {
     fun newWait(settings: Settings, away: Boolean): Boolean =
         settings.pauseNewWhenBehind && settings.newWaitAfterBreak ?: newWordsBack(settings, away)
 
-    /** The new cards of a study day, fewer or none while they wait after a break. The daily maximum's pause isn't counted. */
-    fun newPerDay(settings: Settings, onBreak: Boolean, away: Boolean): Int {
+    /**
+     * The new cards of a study day, fewer or none while they wait after a break. They always do while the
+     * reviews are [spread]. The daily maximum's pause isn't counted.
+     */
+    fun newPerDay(settings: Settings, onBreak: Boolean, away: Boolean, spread: Boolean): Int {
         val usual = settings.newPerDay.coerceAtLeast(0)
         return when {
-            !onBreak || !newWait(settings, away) -> usual
+            !onBreak || !spread && !newWait(settings, away) -> usual
             newWordsBack(settings, away) -> few(usual, settings.dailyGoal)
             else -> 0
         }

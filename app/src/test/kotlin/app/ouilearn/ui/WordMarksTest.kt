@@ -73,7 +73,7 @@ class WordMarksTest {
             }
         }
         assertTrue(found.any { it.surface == "point" && it.word?.id == "glossary:point" })
-        assertTrue(found.any { it.surface == "a" && it.word?.id == "lx-avoir-verb" })
+        assertTrue(found.any { it.surface == "y a" && it.word?.id == "il-y-a" })
     }
 
     /** « Repartit » shows the glossary's « repartir » (to reply), not the card for leaving again. */

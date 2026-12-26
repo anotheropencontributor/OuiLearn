@@ -113,6 +113,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.frenchUi
@@ -176,7 +177,7 @@ internal fun genderFile(): GenderFile? {
     return file
 }
 
-internal suspend fun addEndingRuleToFsrs(container: AppServices, rule: EndingRule): String {
+internal suspend fun addEndingRuleToFsrs(container: AppServices, rule: EndingRule) {
     val genderLabel = if (rule.gender == NounGender.Masculine) "masculine" else "feminine"
     val strengthLabel = if (rule.strength == Strength.Always) "almost always" else "usually"
     val examples = rule.examples.take(3).joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) }
@@ -195,8 +196,10 @@ internal suspend fun addEndingRuleToFsrs(container: AppServices, rule: EndingRul
         gender = if (rule.gender == NounGender.Masculine) Gender.Masculine else Gender.Feminine,
         notes = listOfNotNull(rule.note?.en, exceptions).joinToString(" ").ifEmpty { null },
     )
-    return withContext(NonCancellable) {
-        container.deck.own.save(entry).also { container.study.prioritise(it) }
+    withContext(NonCancellable) {
+        // A card that is there may have been changed since, so it stays as it is.
+        if (container.deck.get(entry.id) == null) container.deck.own.save(entry)
+        container.study.prioritise(entry.id)
     }
 }
 
@@ -334,7 +337,7 @@ fun GenderScreen(
 
     val selectedRule = file?.endings?.firstOrNull { it.ending == browsingEnding }
     if (selectedRule != null) {
-        val ruleAdded = selectedRule.ending in addedRuleSet
+        val ruleAdded = selectedRule.ending in addedRuleSet || DeckRepository.endingRuleId(selectedRule.ending) in inQueue
         AppSheet(onDismissRequest = { browsingEnding = null }) {
             EndingBrowseSheet(
                 rule = selectedRule,
@@ -398,7 +401,7 @@ private fun EndingPanel(rule: EndingRule, settings: Settings) {
     NotePanel(
         french = {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m), itemVerticalAlignment = Alignment.CenterVertically) {
-                Text("-${rule.ending}", style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current))
+                Text(saidInFrench("-${rule.ending}"), style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current))
                 Text(
                     stringResource(
                         when {
@@ -429,14 +432,18 @@ private val TEXT_WIDTH = 440.dp
 private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) -> Unit) {
     val french = frenchUi()
     val columns = layout != TrainerLayout.One
-    val across = if (layout == TrainerLayout.Large) 2 else 1
+    val across = when (layout) {
+        TrainerLayout.One -> 1
+        TrainerLayout.Two -> 2
+        TrainerLayout.Large -> 4
+    }
     // All of them at once would hold the page up as it slides in, so they wait for that and then come a
     // few in each frame, from the top. Back on the page they are all there, or it would lose its place.
     var shown by rememberSaveable { mutableIntStateOf(0) }
     val rules = remember(file) { file.endings.groupBy { it.gender } }
     val feminine = rules[NounGender.Feminine].orEmpty()
     val masculine = rules[NounGender.Masculine].orEmpty()
-    val rows = if (columns) 2 * maxOf(feminine.size, masculine.size) else feminine.size + masculine.size
+    val rows = feminine.size + masculine.size
     val slidIn = slidIn()
     LaunchedEffect(slidIn) {
         while (slidIn && shown < rows + file.doubles.size) {
@@ -446,12 +453,14 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) 
         if (slidIn) shown = Int.MAX_VALUE
     }
     @Composable
-    fun Rules(title: StringResource, rules: List<EndingRule>, modifier: Modifier = Modifier) {
-        Column(modifier.readWhole(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    fun Rules(title: StringResource, rules: List<EndingRule>) {
+        Column(Modifier.readWhole(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Section(stringResource(title))
             rules.chunked(across).forEach { row ->
                 if (across == 1) {
-                    RuleRow(row.single(), Modifier.fillMaxWidth(), onClick = { onBrowse(row.single().ending) })
+                    // Not the list, which is a new one each time and would make every row again as more come in.
+                    val rule = row.single()
+                    RuleRow(rule, Modifier.fillMaxWidth(), onClick = { onBrowse(rule.ending) })
                     return@forEach
                 }
                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -463,15 +472,8 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) 
     }
     Column(Modifier.padding(top = Spacing.xl).widthIn(max = if (columns) Dp.Unspecified else ReadableWidth * readingScale()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(Res.string.gender_intro), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.widthIn(max = ReadableWidth * readingScale()))
-        if (columns) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-                Rules(Res.string.gender_feminine_endings, feminine.take(shown / 2), Modifier.weight(1f))
-                Rules(Res.string.gender_masculine_endings, masculine.take(shown / 2), Modifier.weight(1f))
-            }
-        } else {
-            Rules(Res.string.gender_feminine_endings, feminine.take(shown))
-            if (shown > feminine.size) Rules(Res.string.gender_masculine_endings, masculine.take(shown - feminine.size))
-        }
+        Rules(Res.string.gender_feminine_endings, feminine.take(shown))
+        if (shown > feminine.size) Rules(Res.string.gender_masculine_endings, masculine.take(shown - feminine.size))
         if (shown < rows) return@Column
 
         FlowColumns(minWidth = TEXT_WIDTH, most = 3, gap = Spacing.xxl, spacing = 12.dp) {
@@ -517,7 +519,7 @@ private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("-${rule.ending}", style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), fontWeight = FontWeight.Medium)
+                    Text(saidInFrench("-${rule.ending}"), style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), fontWeight = FontWeight.Medium)
                     Text(
                         stringResource(if (rule.strength == Strength.Always) Res.string.gender_always else Res.string.gender_usually),
                         style = MaterialTheme.typography.labelLarge,
@@ -569,7 +571,7 @@ private fun EndingBrowseSheet(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
-                            "-${rule.ending}",
+                            saidInFrench("-${rule.ending}"),
                             style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                         )
                         Tag(
@@ -651,7 +653,7 @@ private fun EndingBrowseSheet(
 private fun NounToAdd(noun: String, meaning: String, queued: Boolean, onAdd: () -> Unit) {
     EndOrUnder(end = { QueueButton(queued, onAdd) }) {
         Column {
-            Text(noun)
+            Text(saidInFrench(noun))
             if (meaning.isNotBlank()) {
                 Text(
                     meaning,

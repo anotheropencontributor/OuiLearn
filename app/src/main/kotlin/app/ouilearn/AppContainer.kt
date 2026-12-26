@@ -12,6 +12,7 @@
 package app.ouilearn
 
 import android.content.Context
+import android.content.Intent
 import android.util.Log
 import app.ouilearn.data.AndroidAssets
 import app.ouilearn.data.AndroidDocumentFiles
@@ -22,14 +23,18 @@ import app.ouilearn.data.DataServices
 import app.ouilearn.data.ProgressMove
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.addEarlierProgress
+import app.ouilearn.data.databaseFile
 import app.ouilearn.data.openDatabase
 import app.ouilearn.data.settingsStore
 import app.ouilearn.sound.AndroidSounds
 import app.ouilearn.speech.AndroidSpeaker
 import app.ouilearn.ui.platform.AppServices
+import java.io.File
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Android's [AppServices]: the learner's data in the app's private files, kept in [data] as on every
@@ -59,15 +64,31 @@ class AppContainer private constructor(
 
     override val launcherIcons = AndroidLauncherIcons(context)
 
+    override suspend fun resetEverything() {
+        data.resetEverything()
+        withContext(Dispatchers.IO) {
+            // What lies outside the data: the last picture shared, and the way into the backup folder.
+            File(context.cacheDir, "shared").deleteRecursively()
+            for (grant in context.contentResolver.persistedUriPermissions.toList()) {
+                val flags = (if (grant.isReadPermission) Intent.FLAG_GRANT_READ_URI_PERMISSION else 0) or
+                    (if (grant.isWritePermission) Intent.FLAG_GRANT_WRITE_URI_PERMISSION else 0)
+                context.contentResolver.releasePersistableUriPermission(grant.uri, flags)
+            }
+        }
+    }
+
     /** Writes today's automatic backup now; false when the folder can't be written to. */
     override suspend fun autoBackupNow(): Boolean = AutoBackup.run(context, this)
+
+    override suspend fun backupFolderLost(): Boolean = AutoBackup.folderLost(context, settings.current())
 
     /** Serializes backups against restore and reset so a backup never reads a half-replaced database. */
     suspend fun <T> withDataLock(block: suspend () -> T): T = data.withDataLock(block)
 
     private companion object {
         fun openData(context: Context): AppData {
-            val database = openDatabase(context)
+            val file = databaseFile(context)
+            val database = openDatabase(context, file)
             return AppData(
                 database = database,
                 settingsStore = context.settingsStore,
@@ -81,6 +102,7 @@ class AppContainer private constructor(
                     ProgressMove(context, database).run()
                     addEarlierProgress(context, database, SettingsRepository(context.settingsStore))
                 },
+                databaseFile = file,
             )
         }
 

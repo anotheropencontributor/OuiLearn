@@ -21,12 +21,14 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.utf16CodePoint
 import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_undo
 import app.ouilearn.ui.res.desktop_close_window
 import app.ouilearn.ui.res.desktop_full_screen
+import app.ouilearn.ui.res.desktop_minimize
 import app.ouilearn.ui.res.desktop_quit
 import app.ouilearn.ui.res.desktop_study_now
 import app.ouilearn.ui.res.desktop_text_bigger
@@ -59,6 +61,7 @@ import app.ouilearn.ui.res.shortcuts_anywhere
 import app.ouilearn.ui.res.shortcuts_browse
 import app.ouilearn.ui.res.shortcuts_next_question
 import app.ouilearn.ui.res.shortcuts_next_word
+import app.ouilearn.ui.res.shortcuts_other_side
 import app.ouilearn.ui.res.shortcuts_pick_answer
 import app.ouilearn.ui.res.shortcuts_practice
 import app.ouilearn.ui.res.shortcuts_previous_word
@@ -82,8 +85,8 @@ import org.jetbrains.compose.resources.stringResource
 /** What a shortcut does. The menu bar, the key handling and the list of shortcuts all name it the same way. */
 enum class ShortcutAction {
     StudyNow, Search, Today, Learn, Browse, Progress, Settings, Back, Shortcuts, StartCards,
-    TextBigger, TextSmaller, TextDefault, FullScreen, CloseWindow, Quit,
-    ShowAnswer, Again, Hard, Good, Easy, Undo, PickAnswer, NextQuestion, NextWord, PreviousWord,
+    TextBigger, TextSmaller, TextDefault, FullScreen, Minimize, CloseWindow, Quit,
+    ShowAnswer, Again, Hard, Good, Easy, Undo, PickAnswer, NextQuestion, NextWord, PreviousWord, OtherSide,
     NextPage, PreviousPage, ReadOn, ReadBack, Listen, ScreenDown, ScreenUp, ToTop, ToEnd,
 }
 
@@ -110,15 +113,20 @@ class KeyCombo(
      * through with the command key, where some layouts need it for the key itself.
      */
     fun matches(event: KeyEvent): Boolean {
-        if (event.type != KeyEventType.KeyDown || event.key != key || event.isAltPressed != alt) return false
+        if (event.type != KeyEventType.KeyDown || event.isAltPressed != alt) return false
         val ctrl = event.isCtrlPressed
         val meta = event.isMetaPressed
+        // « / » is Shift and 3 on a Québec keyboard, and Shift and : on a French one, so it counts by what it writes.
+        val slash = command && event.utf16CodePoint == '/'.code
+        val same = if (key == Key.Slash) slash || event.key == key else !slash && event.key == key
+        if (!same) return false
         return when {
             command && control -> ctrl && meta
             command && commandIsMeta() -> meta && !ctrl
             command -> ctrl || meta
             control -> ctrl && !meta && !event.isShiftPressed
-            else -> !ctrl && !meta && !event.isShiftPressed
+            // On a French keyboard the number row writes its digits with Shift.
+            else -> !ctrl && !meta && (!event.isShiftPressed || event.utf16CodePoint.let { it in '1'.code..'9'.code && it == name.first().code })
         }
     }
 }
@@ -169,7 +177,7 @@ object AppShortcuts {
                     ),
                     desktopOnly = true,
                 ),
-                // F1 too, for keyboards where / needs Shift.
+                // F1 too, for keyboards that have no / at all.
                 Shortcut(ShortcutAction.Shortcuts, Res.string.shortcuts_title, listOf(cmd(Key.Slash, "/"), KeyCombo(Key.F1, "F1", mac = false))),
             ),
         ),
@@ -202,6 +210,7 @@ object AppShortcuts {
             listOf(
                 Shortcut(ShortcutAction.NextWord, Res.string.shortcuts_next_word, listOf(plain(Key.DirectionDown, "↓"))),
                 Shortcut(ShortcutAction.PreviousWord, Res.string.shortcuts_previous_word, listOf(plain(Key.DirectionUp, "↑"))),
+                Shortcut(ShortcutAction.OtherSide, Res.string.shortcuts_other_side, listOf(plain(Key.F6, "F6"))),
             ),
         ),
         // Home and End go to the top and the end of the page, as in a web browser, and so do
@@ -241,6 +250,8 @@ object AppShortcuts {
                     listOf(KeyCombo(Key.F11, "F11", mac = false), KeyCombo(Key.F, "F", command = true, control = true, mac = true)),
                     desktopOnly = true,
                 ),
+                // Elsewhere the system has its own keys for it, and no menu of ours names it.
+                Shortcut(ShortcutAction.Minimize, Res.string.desktop_minimize, listOf(cmd(Key.M, "M").macOnly()), desktopOnly = true),
                 Shortcut(ShortcutAction.CloseWindow, Res.string.desktop_close_window, listOf(cmd(Key.W, "W")), desktopOnly = true),
                 Shortcut(ShortcutAction.Quit, Res.string.desktop_quit, listOf(cmd(Key.Q, "Q")), desktopOnly = true),
             ),
@@ -251,9 +262,9 @@ object AppShortcuts {
 
     operator fun get(action: ShortcutAction): Shortcut = all.first { it.action == action }
 
-    /** The groups to list: on Android, without the desktop's window and menu shortcuts. */
+    /** The groups to list: those with a key on this computer, and on Android without the desktop's window and menu shortcuts. */
     fun shown(desktop: Boolean): List<ShortcutGroup> =
-        groups.map { g -> ShortcutGroup(g.title, g.shortcuts.filter { desktop || !it.desktopOnly }) }.filter { it.shortcuts.isNotEmpty() }
+        groups.map { g -> ShortcutGroup(g.title, g.shortcuts.filter { it.keys.isNotEmpty() && (desktop || !it.desktopOnly) }) }.filter { it.shortcuts.isNotEmpty() }
 
     /** The shortcut among [actions] that [event] presses, if any. */
     fun match(event: KeyEvent, actions: Collection<ShortcutAction>): ShortcutAction? =

@@ -117,7 +117,9 @@ def msix_assets():
     """The files AppxManifest.xml names, at the sizes and in the names Windows looks up.
 
     Square44x44Logo is the Start menu list, taskbar and Settings icon; the targetsize files are drawn
-    for each size, and the altform-unplated ones tell Windows to show them without a coloured plate.
+    for each size, and the altform ones tell Windows to show them without a coloured plate,
+    -unplated on a dark taskbar and -lightunplated on a light one. The sizes are those of Microsoft's list
+    (App icon construction), so no icon is stretched at any scale of the screen.
     Square150x150Logo is the Start tile, which leaves space around the icon. StoreLogo is the
     package's own logo, shown by the installer and in Settings.
     """
@@ -129,10 +131,11 @@ def msix_assets():
         bubble(44 * scale // 100).save(assets / f"Square44x44Logo.scale-{scale}.png")
         padded(150 * scale // 100, 0.6).save(assets / f"Square150x150Logo.scale-{scale}.png")
         padded(50 * scale // 100, 0.9).save(assets / f"StoreLogo.scale-{scale}.png")
-    for size in (16, 24, 32, 48, 256):
+    for size in (16, 20, 24, 30, 32, 36, 40, 48, 60, 64, 72, 80, 96, 256):
         image = bubble(size)
         image.save(assets / f"Square44x44Logo.targetsize-{size}.png")
         image.save(assets / f"Square44x44Logo.targetsize-{size}_altform-unplated.png")
+        image.save(assets / f"Square44x44Logo.targetsize-{size}_altform-lightunplated.png")
 
 
 def ios_svg(ground, line, accent, last, halo):

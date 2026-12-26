@@ -130,8 +130,11 @@ class WordListViewModel(private val data: DataServices, received: String?) : Vie
         fileProblem = null
     }
 
-    /** Puts the list of the picked [file] in the field, under the file's name if the list has none. */
-    fun open(file: String) {
+    /**
+     * Puts the list of the picked [file] in the field, under the file's name if the list has none. Where
+     * another list was there, [onReplaced] gets what brings it back.
+     */
+    fun open(file: String, onReplaced: (undo: () -> Unit) -> Unit = {}) {
         viewModelScope.launch {
             var called = ""
             val read = try {
@@ -146,7 +149,9 @@ class WordListViewModel(private val data: DataServices, received: String?) : Vie
             }
             fileProblem = when (read) {
                 is ListFile.Read -> {
+                    val before = listOf(typed, name, shown.toString(), turned.toString(), columns.toString())
                     write(read.text)
+                    if (before[0].isNotBlank() && before[0] != typed) onReplaced { putBack(before) }
                     columns = read.leftOut
                     if (name.isBlank()) name = called.substringBeforeLast('.').take(NoteLimits.TITLE)
                     null
@@ -238,14 +243,19 @@ class WordListViewModel(private val data: DataServices, received: String?) : Vie
     internal fun restore(kept: List<String>) {
         // The window was only turned, and all of it is still here.
         if (kept.size < 5 || typed.isNotEmpty()) return
+        putBack(kept)
+        kept.drop(5).chunked(5).filter { it.size == 5 }.forEach { (key, pick, english, gender, ticked) ->
+            answers[key] = ListAnswer(pick.ifEmpty { null }, english, Gender.entries.firstOrNull { it.name == gender }, ticked.toBooleanStrictOrNull())
+        }
+    }
+
+    private fun putBack(kept: List<String>) {
         typed = kept[0]
         name = kept[1]
         shown = kept[2].toBoolean()
         turned = kept[3].toBoolean()
         columns = kept[4].toIntOrNull() ?: 0
-        kept.drop(5).chunked(5).filter { it.size == 5 }.forEach { (key, pick, english, gender, ticked) ->
-            answers[key] = ListAnswer(pick.ifEmpty { null }, english, Gender.entries.firstOrNull { it.name == gender }, ticked.toBooleanStrictOrNull())
-        }
+        fileProblem = null
     }
 
     companion object {

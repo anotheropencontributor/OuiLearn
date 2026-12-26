@@ -12,8 +12,11 @@
 package app.ouilearn.desktop
 
 import app.ouilearn.data.KeyValueStore
+import java.awt.Dimension
+import java.awt.Insets
 import java.awt.Rectangle
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 /**
  * Where the window was and how big, in the screen's units (dp), kept between runs. [x] and [y] are
@@ -21,19 +24,20 @@ import kotlin.math.abs
  */
 data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int, val maximized: Boolean) {
     /**
-     * This place made to fit the [screens] there are now: at least the minimum size, no bigger than
-     * the largest screen, and centred again when its title bar wouldn't be on any of them (a monitor
+     * This place made to fit the usable part of the [screens] there are now: at least [smallest], no
+     * bigger than the largest screen, and centred again when its title bar wouldn't be on any of them (a monitor
      * unplugged since, say), so the window can always be grabbed. A window that opens centred leaves
      * some of the screen around it, so that a maximised one is seen to get smaller when it is restored.
      */
-    fun fitted(screens: List<Rectangle>): WindowPlace {
+    fun fitted(screens: List<Rectangle>, scale: Float = 1f): WindowPlace {
         val largest = screens.maxByOrNull { it.width.toLong() * it.height }
-        val w = width.coerceAtMost(largest?.width ?: width).coerceAtLeast(MIN_WIDTH)
-        val h = height.coerceAtMost(largest?.height ?: height).coerceAtLeast(MIN_HEIGHT)
-        if (x == null || y == null) return centred(w, h, largest)
+        val least = smallest(screens, scale)
+        val w = width.coerceAtMost(largest?.width ?: width).coerceAtLeast(least.width)
+        val h = height.coerceAtMost(largest?.height ?: height).coerceAtLeast(least.height)
+        if (x == null || y == null) return centred(w, h, largest, least)
         val titleBar = Rectangle(x + GRAB, y, (w - 2 * GRAB).coerceAtLeast(1), TITLE_BAR)
         val reachable = screens.any { it.intersects(titleBar) }
-        return if (reachable) copy(width = w, height = h) else centred(w, h, largest)
+        return if (reachable) copy(width = w, height = h) else centred(w, h, largest, least)
     }
 
     /**
@@ -53,11 +57,11 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
         return copy(x = now.x + fromLeft.coerceIn(0, right), y = now.y + fromTop.coerceIn(0, down))
     }
 
-    private fun centred(width: Int, height: Int, screen: Rectangle?) = WindowPlace(
+    private fun centred(width: Int, height: Int, screen: Rectangle?, least: Dimension) = WindowPlace(
         null,
         null,
-        width.coerceAtMost(screen?.run { this.width * CENTRED_TENTHS / 10 } ?: width).coerceAtLeast(MIN_WIDTH),
-        height.coerceAtMost(screen?.run { this.height * CENTRED_TENTHS / 10 } ?: height).coerceAtLeast(MIN_HEIGHT),
+        width.coerceAtMost(screen?.run { this.width * CENTRED_TENTHS / 10 } ?: width).coerceAtLeast(least.width),
+        height.coerceAtMost(screen?.run { this.height * CENTRED_TENTHS / 10 } ?: height).coerceAtLeast(least.height),
         maximized,
     )
 
@@ -72,9 +76,34 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
     }
 
     companion object {
-        /** The smallest window, wide enough that the desktop always has the side rail rather than a phone's tab bar. */
-        const val MIN_WIDTH = 760
-        const val MIN_HEIGHT = 560
+        /**
+         * The smallest window, narrow enough to stand beside another on a laptop. Below 600 it has a phone's
+         * tab bar at the bottom.
+         */
+        const val MIN_WIDTH = 500
+        const val MIN_HEIGHT = 480
+
+        /** A phone's width. Even half of a very small screen is no narrower. */
+        const val PHONE_WIDTH = 360
+
+        /** The smallest window on these [screens], where the app draws itself [scale] times as big: no wider than half of any, and never taller. */
+        fun smallest(screens: List<Rectangle>, scale: Float = 1f): Dimension {
+            val half = screens.minOfOrNull { it.width / 2 } ?: Int.MAX_VALUE
+            val tall = screens.minOfOrNull { it.height } ?: Int.MAX_VALUE
+            return Dimension(
+                (MIN_WIDTH * scale).roundToInt().coerceAtMost(half).coerceAtLeast((PHONE_WIDTH * scale).roundToInt()),
+                (MIN_HEIGHT * scale).roundToInt().coerceAtMost(tall),
+            )
+        }
+
+        /**
+         * [screen] without its [bars]. Some of Linux's window managers name a wrong room for windows, down to
+         * none at all, so one that leaves less than half of the screen isn't believed.
+         */
+        fun usable(screen: Rectangle, bars: Insets): Rectangle {
+            val left = Rectangle(screen.x + bars.left, screen.y + bars.top, screen.width - bars.left - bars.right, screen.height - bars.top - bars.bottom)
+            return if (left.width * 2 < screen.width || left.height * 2 < screen.height) screen else left
+        }
 
         /** The first start fills the screen, and this is the size the window is restored to. */
         val DEFAULT = WindowPlace(null, null, 1280, 820, true)
@@ -88,11 +117,11 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
         private const val KEY_HEIGHT = "window_height"
         private const val KEY_MAXIMIZED = "window_maximized"
 
-        fun read(store: KeyValueStore): WindowPlace = WindowPlace(
+        fun read(store: KeyValueStore, scale: Float = 1f): WindowPlace = WindowPlace(
             x = store.string(KEY_X)?.toIntOrNull(),
             y = store.string(KEY_Y)?.toIntOrNull(),
-            width = store.string(KEY_WIDTH)?.toIntOrNull() ?: DEFAULT.width,
-            height = store.string(KEY_HEIGHT)?.toIntOrNull() ?: DEFAULT.height,
+            width = store.string(KEY_WIDTH)?.toIntOrNull() ?: (DEFAULT.width * scale).roundToInt(),
+            height = store.string(KEY_HEIGHT)?.toIntOrNull() ?: (DEFAULT.height * scale).roundToInt(),
             maximized = store.boolean(KEY_MAXIMIZED, DEFAULT.maximized),
         )
     }

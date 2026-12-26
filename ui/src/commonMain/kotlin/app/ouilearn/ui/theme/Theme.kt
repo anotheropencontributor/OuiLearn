@@ -11,11 +11,15 @@
 
 package app.ouilearn.ui.theme
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalRippleThemeConfiguration
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RippleDefaults
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -25,10 +29,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import app.ouilearn.data.CardFont
 import app.ouilearn.data.Palette
 import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
+import kotlin.math.roundToInt
 
 private val ClassicLight = lightColorScheme(
     primary = Color(0xFF34569A),
@@ -134,9 +141,32 @@ expect fun dynamicColorScheme(dark: Boolean): ColorScheme?
 @Composable
 expect fun systemAnimations(): Boolean
 
+/**
+ * This density with text [scale] times as large. From Android 14, large text grows less than small
+ * text when the phone's own text size is raised, along a curve picked by [Density.fontScale]. Text goes
+ * through the phone's curve first, so a heading grows here as much as the words under it.
+ */
+internal fun Density.withTextScale(scale: Float): Density = if (scale == 1f) this else TextScaledDensity(this, scale)
+
+private data class TextScaledDensity(private val device: Density, private val scale: Float) : Density by device {
+    override val fontScale get() = device.fontScale * scale
+
+    override fun TextUnit.toDp(): Dp = with(device) { toDp() * scale }
+
+    override fun TextUnit.toPx(): Float = with(device) { toPx() * scale }
+
+    override fun TextUnit.roundToPx(): Int = toPx().roundToInt()
+
+    override fun Dp.toSp(): TextUnit = with(device) { (this@toSp / scale).toSp() }
+
+    override fun Float.toSp(): TextUnit = with(device) { (this@toSp / scale).toSp() }
+
+    override fun Int.toSp(): TextUnit = toFloat().toSp()
+}
+
 @Composable
-fun OuiLearnTheme(settings: Settings, content: @Composable () -> Unit) {
-    val dark = isDark(settings, isSystemInDarkTheme())
+fun OuiLearnTheme(settings: Settings, systemDark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    val dark = isDark(settings, systemDark)
     val scheme = colorScheme(settings, dark, dynamicColorScheme(dark))
 
     val density = LocalDensity.current
@@ -145,7 +175,7 @@ fun OuiLearnTheme(settings: Settings, content: @Composable () -> Unit) {
         LocalAnimations provides animations,
         LocalAnimationSpeed provides settings.animationSpeed.factor,
         LocalSwipeGestures provides settings.swipeGestures,
-        LocalDensity provides Density(density.density, density.fontScale * settings.uiTextScale),
+        LocalDensity provides remember(density, settings.uiTextScale) { density.withTextScale(settings.uiTextScale) },
         LocalAppTextScale provides settings.uiTextScale,
         LocalHighContrast provides settings.highContrast,
         LocalAccents provides remember(scheme) { accentsFor(scheme) },
@@ -156,8 +186,14 @@ fun OuiLearnTheme(settings: Settings, content: @Composable () -> Unit) {
             motionScheme = ouiLearnMotionScheme(animations, settings.animationSpeed.factor),
             typography = ouiLearnTypography(),
             shapes = OuiLearnShapes,
-            content = content,
-        )
+        ) {
+            // The keyboard's focus gets a ring, since Material's usual tint is hard to see. Rows have rounded corners.
+            CompositionLocalProvider(
+                LocalRippleThemeConfiguration provides RippleDefaults.InsetFocusRingThemeConfiguration,
+                LocalIndication provides ripple(focusRingShape = OuiLearnShapes.medium),
+                content = content,
+            )
+        }
     }
 }
 

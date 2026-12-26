@@ -37,7 +37,7 @@ class BreakTracker(
 ) {
     init {
         scope.launch {
-            settings.settings.flatMapLatest { s ->
+            settings.counted.flatMapLatest { s ->
                 if (!s.onboarded) emptyFlow() else studyDays(s.dayStartHour, clock, looks).flatMapLatest { (_, start) -> study.observeBreak(s, start).map { Standing(s, start, it) } }
             }.collectLatest(::note)
         }
@@ -77,7 +77,7 @@ class BreakTracker(
                 }
                 unnoted = breakFrom.takeIf { noted == null }
                 // Settings changed since, by a restore for one, are read again and bring the answer for them.
-                if (breakFrom != noted) settings.record { if (it == read) it.copy(afterBreak = breakFrom, newWordsBack = null, newWordsLater = null) else it }
+                if (breakFrom != noted) settings.record { if (it.counted() == read) it.after(breakFrom) else it }
                 else again = null
                 return
             } catch (e: Exception) {
@@ -86,6 +86,18 @@ class BreakTracker(
             }
             delay(RETRY_MS)
         }
+    }
+
+    /** What was chosen for the last break goes with it. A spread can be chosen before the first answer after this one. */
+    private fun Settings.after(breakFrom: Long?): Settings {
+        val chosen = breakFrom != null && spreadAfter == breakFrom
+        return copy(
+            afterBreak = breakFrom,
+            newWordsBack = null,
+            newWordsLater = null,
+            spreadAfter = spreadAfter.takeIf { chosen },
+            spreadPerDay = spreadPerDay.takeIf { chosen },
+        )
     }
 
     private companion object {

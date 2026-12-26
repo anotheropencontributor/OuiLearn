@@ -36,13 +36,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Insights
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.WbSunny
+import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
@@ -56,6 +59,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -64,12 +68,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -88,8 +96,11 @@ import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.LocalTabScrollRoom
 import app.ouilearn.ui.components.TabScrollRoom
+import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.TipPlace
 import app.ouilearn.ui.components.commandKey
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.withKeys
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.nav_browse
 import app.ouilearn.ui.res.nav_phrasebook
@@ -123,7 +134,7 @@ internal fun inBrowse(destination: NavDestination): Boolean =
 internal val tabs = listOf(
     Tab(TodayRoute, Res.string.nav_today, Icons.Outlined.WbSunny, Icons.Filled.WbSunny) { it.hasRoute<TodayRoute>() },
     Tab(PhrasebookRoute, Res.string.nav_phrasebook, OpenBook, Icons.AutoMirrored.Filled.MenuBook) { it.hasRoute<PhrasebookRoute>() },
-    Tab(BrowseRoute, Res.string.nav_browse, Icons.Outlined.Search, Icons.Filled.Search) { it.hasRoute<BrowseRoute>() },
+    Tab(BrowseRoute, Res.string.nav_browse, Icons.Outlined.GridView, Icons.Filled.GridView) { it.hasRoute<BrowseRoute>() },
     Tab(ProgressRoute, Res.string.nav_progress, Icons.Outlined.Insights, Icons.Filled.Insights) { it.hasRoute<ProgressRoute>() },
     Tab(SettingsRoute, Res.string.nav_settings, Icons.Outlined.Settings, Icons.Filled.Settings) { it.hasRoute<SettingsRoute>() },
 )
@@ -218,6 +229,9 @@ private class FoldedBefore(var folded: Boolean)
 /** The sidebar folded to its icons, beside a screen that isn't one of the five pages. */
 internal val SIDEBAR_FOLDED = 80.dp
 
+/** How far open the sidebar is when its names begin to show. */
+private const val NAMES_FROM = 0.4f
+
 /**
  * The tabs on a wide window: a search field at the top, the five pages with their names and keys,
  * and the day's progress at the foot, where it stays in sight from every page. [folded] keeps only
@@ -242,17 +256,27 @@ internal fun Sidebar(
     val last = remember { FoldedBefore(folded) }
     val slides = LocalAnimations.current && last.folded != folded
     SideEffect { last.folded = folded }
-    val width by animateDpAsState(
+    val width = animateDpAsState(
         if (folded) SIDEBAR_FOLDED else openWidth,
         animationSpec = if (slides) screenSpring(LocalAnimationSpeed.current, Dp.VisibilityThreshold) else snap(),
         label = "sidebar",
     )
-    // Names show once there is room for them, so they never squeeze while the sidebar opens.
-    val open = !folded && width > openWidth - 48.dp
+    // The names stay laid out while the sidebar folds and opens. Its edge cuts them, and they fade before it gets to the icons.
+    val open by remember { derivedStateOf { width.value > SIDEBAR_FOLDED + 1.dp } }
+    val names = Modifier.graphicsLayer {
+        val way = (width.value - SIDEBAR_FOLDED) / (openWidth - SIDEBAR_FOLDED)
+        alpha = ((way - NAMES_FROM) / (1f - NAMES_FROM)).coerceIn(0f, 1f)
+    }
     val shown = tabShown(destination)
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = modifier.width(width).fillMaxHeight(),
+        modifier = modifier
+            // Read while it is laid out, so the bar isn't composed again for every step of the way.
+            .layout { measurable, constraints ->
+                val bar = measurable.measure(constraints.copy(minWidth = width.value.roundToPx(), maxWidth = width.value.roundToPx()))
+                layout(bar.width, bar.height) { bar.place(0, 0) }
+            }
+            .fillMaxHeight(),
     ) {
         Column(
             Modifier
@@ -263,57 +287,64 @@ internal fun Sidebar(
                 )
                 .padding(12.dp),
         ) {
-            Surface(
-                onClick = onSearch,
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                val search = stringResource(Res.string.sidebar_search)
-                Row(Modifier.padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        Icons.Outlined.Search,
-                        contentDescription = if (open) null else search,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    if (open) {
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            search,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Clip,
-                            softWrap = false,
-                            modifier = Modifier.weight(1f).padding(end = 4.dp),
+            val search = stringResource(Res.string.sidebar_search)
+            FoldedTip(if (open) null else withKeys(search, ShortcutAction.Search), right) {
+                Surface(
+                    onClick = onSearch,
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { role = Role.Button },
+                ) {
+                    Row(Modifier.padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            Icons.Outlined.Search,
+                            contentDescription = if (open) null else search,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp),
                         )
-                        ShortcutHint(commandKey("K"))
+                        if (open) {
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                search,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Clip,
+                                softWrap = false,
+                                modifier = Modifier.weight(1f).padding(end = 4.dp).then(names),
+                            )
+                            Box(names) { ShortcutHint(commandKey("K")) }
+                        }
                     }
                 }
             }
             Spacer(Modifier.height(16.dp))
-            tabs.forEachIndexed { i, tab ->
-                val label = stringResource(tab.label)
-                val selected = i == shown
-                if (open) {
-                    NavigationDrawerItem(
-                        label = { Text(label, maxLines = 1, overflow = TextOverflow.Clip, softWrap = false) },
-                        icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
-                        badge = { ShortcutHint(commandKey("${i + 1}")) },
-                        selected = selected,
-                        onClick = { onTab(tab) },
-                        modifier = Modifier.onGloballyPositioned { onTabPlaced(i, it.boundsInWindow()) },
-                    )
-                } else {
-                    // The icon sits where it does in the open sidebar, so folding moves nothing but the names.
-                    Surface(
-                        onClick = { onTab(tab) },
-                        shape = MaterialTheme.shapes.extraLarge,
-                        color = if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
-                        modifier = Modifier.size(56.dp).semantics { this.selected = selected },
-                    ) {
-                        Box(contentAlignment = Alignment.Center) { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = label) }
+            Column(Modifier.selectableGroup()) {
+                tabs.forEachIndexed { i, tab ->
+                    val label = stringResource(tab.label)
+                    val selected = i == shown
+                    if (open) {
+                        NavigationDrawerItem(
+                            label = { Text(label, maxLines = 1, overflow = TextOverflow.Clip, softWrap = false, modifier = names) },
+                            icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
+                            badge = { Box(names) { ShortcutHint(commandKey("${i + 1}")) } },
+                            selected = selected,
+                            onClick = { onTab(tab) },
+                            modifier = Modifier.onGloballyPositioned { onTabPlaced(i, it.boundsInWindow()) },
+                        )
+                    } else {
+                        // The icon sits where it does in the open sidebar, so folding moves nothing but the names.
+                        FoldedTip(withKeys(label, NAV_SHORTCUTS[i + 1]), right) {
+                            Surface(
+                                selected = selected,
+                                onClick = { onTab(tab) },
+                                shape = MaterialTheme.shapes.extraLarge,
+                                color = if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
+                                modifier = Modifier.size(56.dp).semantics { role = Role.Tab },
+                            ) {
+                                Box(contentAlignment = Alignment.Center) { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = label) }
+                            }
+                        }
                     }
                 }
             }
@@ -324,7 +355,8 @@ internal fun Sidebar(
             if (open && t != null && s != null && shown != TAB_TODAY) {
                 val goal = s.dailyGoal.coerceAtLeast(1)
                 Column(
-                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    // As wide as in the open sidebar, so no line breaks anew on the way.
+                    Modifier.wrapContentWidth(Alignment.Start, unbounded = true).width(openWidth - 24.dp).then(names).padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
@@ -350,4 +382,10 @@ internal fun Sidebar(
             }
         }
     }
+}
+
+/** The name of a folded sidebar's icon, on the side of the page. Nothing where the name shows already. */
+@Composable
+private fun FoldedTip(label: String?, right: Boolean, content: @Composable () -> Unit) {
+    if (label == null) content() else Tip(label, if (right) TipPlace.Left else TipPlace.Right, content)
 }

@@ -202,6 +202,14 @@ object OwnTextForm {
                     open = true
                     english = given.isNotEmpty()
                 }
+                given != null && last != null && open && english && apart && ENGLISH_LINE.matches(lines[i - 1]) ->
+                    last.second.append('\n').append(given)
+                // The line above another English one is the French it goes under.
+                given != null && last != null && open && english && apart -> {
+                    last.second.setLength(last.second.length - lines[i - 1].length - 1)
+                    out += StringBuilder(lines[i - 1]) to StringBuilder(given)
+                    english = given.isNotEmpty()
+                }
                 open && last != null && english && apart -> last.second.append('\n').append(line)
                 open && last != null && !english && joined && goesOn(lines[i - 1], line) -> last.first.append(' ').append(line)
                 open && last != null && !english && apart -> last.first.append('\n').append(line)

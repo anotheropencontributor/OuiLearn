@@ -17,8 +17,11 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -58,6 +61,10 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -155,7 +162,7 @@ fun ScrollCueBox(
                 val pad = 4.dp.toPx()
                 val trackHeight = (size.height - pad * 2).coerceAtLeast(1f)
                 val visibleFraction = size.height / (size.height + maxScroll)
-                val thumbHeight = (trackHeight * visibleFraction).coerceIn(24.dp.toPx(), trackHeight)
+                val thumbHeight = (trackHeight * visibleFraction).coerceIn(minOf(24.dp.toPx(), trackHeight), trackHeight)
                 val scrollFraction = state.value.toFloat() / maxScroll
                 val thumbTop = pad + (trackHeight - thumbHeight) * scrollFraction
                 drawRoundRect(
@@ -197,10 +204,48 @@ fun ScrollCueBox(
 }
 
 /**
+ * Brings what the Tab key goes to out from under the fades of a list, and not only just into it, where it
+ * was the palest thing there. A press gives focus too, and then the list has to stay where it is: moved
+ * from under the finger or the mouse, what was pressed never gets its click.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+private class ClearOfFades(private val usual: BringIntoViewSpec, private val above: Float, private val below: Float) : BringIntoViewSpec {
+    var pressed = false
+
+    override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
+        // What is as tall as the list has no room to give.
+        if (pressed || containerSize - size < above + below) return usual.calculateScrollDistance(offset, size, containerSize)
+        return usual.calculateScrollDistance(offset - above, size + above + below, containerSize)
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun rememberClearOfFades(bottomInset: Dp): ClearOfFades {
+    val usual = LocalBringIntoViewSpec.current
+    val density = LocalDensity.current
+    return remember(usual, density, bottomInset) {
+        with(density) { ClearOfFades(usual, FADE_ROOM.toPx(), (FADE_ROOM + bottomInset).toPx()) }
+    }
+}
+
+private fun Modifier.watchesPresses(clear: ClearOfFades) = pointerInput(clear) {
+    awaitPointerEventScope {
+        while (true) if (awaitPointerEvent(PointerEventPass.Initial).type == PointerEventType.Press) clear.pressed = true
+    }
+}.onPreviewKeyEvent {
+    clear.pressed = false
+    false
+}
+
+private val FADE_ROOM = 40.dp
+
+/**
  * Wraps a [LazyColumn] with a soft bottom fade and tappable downward chevron whenever meaningful
  * content remains below the fold (ignoring tiny trailing padding). With a mouse it has a scrollbar
  * to drag instead of the chevron.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun LazyScrollCueBox(
     state: LazyListState,
@@ -236,8 +281,9 @@ fun LazyScrollCueBox(
     val bar = rememberScrollBarShown(state) { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
     val onPage = rememberPageList(state, bar) { Scrollbar(state) }
     val keys = rememberPageKeyArea(state)
-    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
-        CompositionLocalProvider(LocalKeptClear provides kept) { content() }
+    val clear = rememberClearOfFades(bottomInset)
+    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys).watchesPresses(clear).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
+        CompositionLocalProvider(LocalKeptClear provides kept, LocalBringIntoViewSpec provides clear) { content() }
         TopScrollFade(scrolled, fadeColor)
         if (mouse && onPage?.showsOwnBar != false) ShownScrollBar(bar) { Scrollbar(state) }
         BottomScrollFade(
@@ -280,6 +326,7 @@ private fun roomLeft(total: Int, lastIndex: Int?, lastEnd: Int?, afterPadding: I
 }
 
 /** [LazyScrollCueBox] for a [LazyVerticalGrid]. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun LazyGridScrollCueBox(
     state: LazyGridState,
@@ -314,8 +361,9 @@ fun LazyGridScrollCueBox(
     val bar = rememberScrollBarShown(state) { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
     val onPage = rememberPageList(state, bar) { Scrollbar(state) }
     val keys = rememberPageKeyArea(state)
-    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
-        CompositionLocalProvider(LocalKeptClear provides kept) { content() }
+    val clear = rememberClearOfFades(bottomInset)
+    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys).watchesPresses(clear).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
+        CompositionLocalProvider(LocalKeptClear provides kept, LocalBringIntoViewSpec provides clear) { content() }
         TopScrollFade(scrolled, fadeColor)
         if (mouse && onPage?.showsOwnBar != false) ShownScrollBar(bar) { Scrollbar(state) }
         BottomScrollFade(

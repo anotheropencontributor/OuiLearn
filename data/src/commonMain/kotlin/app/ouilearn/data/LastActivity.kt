@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.progress.IdChanges
+import app.ouilearn.core.reading.KnownWords
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -42,6 +43,21 @@ class LastActivityStore(private val prefs: KeyValueStore, private val today: () 
 
     /** The lesson in [current], with its day. [leftLesson] says whether it is still offered. */
     val lesson: StateFlow<LeftLesson?> = _lesson.asStateFlow()
+
+    private val _knownInTexts = MutableStateFlow(readKnown())
+
+    /**
+     * How many words of each text at their level the learner knew when it was last counted. Counting takes the
+     * word finder, which isn't there yet as the app opens, and Today would change its suggestion under the
+     * learner's finger.
+     */
+    val knownInTexts: StateFlow<Map<String, KnownWords>> = _knownInTexts.asStateFlow()
+
+    fun keepKnownInTexts(known: Map<String, KnownWords>) {
+        if (known == _knownInTexts.value) return
+        prefs.edit { putStringSet(KEY_KNOWN, known.mapTo(HashSet()) { (id, k) -> "$id ${k.known} ${k.words}" }) }
+        _knownInTexts.value = known
+    }
 
     /** The lesson opened last, for as many days as a text left halfway is offered. */
     fun leftLesson(): LeftLesson? {
@@ -119,7 +135,14 @@ class LastActivityStore(private val prefs: KeyValueStore, private val today: () 
         _current.value = null
         _lesson.value = null
         _chosen.value = null
+        _knownInTexts.value = emptyMap()
     }
+
+    private fun readKnown(): Map<String, KnownWords> = prefs.stringSet(KEY_KNOWN).orEmpty().mapNotNull { raw ->
+        val (id, known, words) = raw.split(' ').takeIf { it.size == 3 } ?: return@mapNotNull null
+        val of = words.toIntOrNull()?.takeIf { it > 0 } ?: return@mapNotNull null
+        known.toIntOrNull()?.takeIf { it in 0..of }?.let { id to KnownWords(it, of) }
+    }.toMap()
 
     private fun read(): LastActivity? = activity(KEY_KIND, KEY_TARGET)
 
@@ -145,5 +168,6 @@ class LastActivityStore(private val prefs: KeyValueStore, private val today: () 
         const val KEY_CHOSEN_KIND = "chosen_kind"
         const val KEY_CHOSEN_TARGET = "chosen_target"
         const val KEY_CHOSEN_DAY = "chosen_day"
+        const val KEY_KNOWN = "known_in_texts"
     }
 }

@@ -14,6 +14,7 @@ package app.ouilearn.core.search
 import app.ouilearn.core.deck.Situation
 import app.ouilearn.core.english.EnglishInflections
 import app.ouilearn.core.english.EnglishPlurals
+import app.ouilearn.core.english.EnglishSayings
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.core.text.BrowseSearch
@@ -43,6 +44,14 @@ class SituationSearch(private val situations: List<Situation>) {
         // No line is as long, and someone who pastes a page isn't looking for one.
         if (query.length > LONGEST) return emptyList()
         val typed = telling(query)
+        val found = holding(typed)
+        // "Walk into th" is on its way to "the", and what "walk" found stays until then.
+        val passing = typed.size > 1 && PASSED_OVER.any { it.startsWith(typed.last()) }
+        return if (found.isEmpty() && passing) holding(typed.dropLast(1)) else found
+    }
+
+    /** The situations whose line has every word of [typed], in either language. */
+    private fun holding(typed: List<String>): List<Situation> {
         if (typed.isEmpty()) return emptyList()
         // The last word may still be on its way, which its length or the words before it make up for.
         val start = typed.last().takeIf { it.length > 4 || typed.size > 1 }
@@ -62,9 +71,9 @@ class SituationSearch(private val situations: List<Situation>) {
         private val NOT_A_WORD = Regex("[^\\p{L}\\p{N}]+")
 
         private fun telling(text: String): List<String> =
-            BrowseSearch.normalize(text, strictAccents = false).split(NOT_A_WORD).filter(::isTelling).distinct()
+            EnglishSayings.opened(BrowseSearch.normalize(text, strictAccents = false)).split(NOT_A_WORD).filter(::isTelling).distinct()
 
-        private fun isTelling(word: String): Boolean = word.length > 1 && word !in ContentSearch.SMALL_WORDS && word !in LINE_WORDS
+        private fun isTelling(word: String): Boolean = word.length > 1 && word !in PASSED_OVER
 
         /** [word] with what it may be a form of, in every spelling: "walking" with "walk", "guests" with "guest", "apologize" with "apologise". */
         private fun inEnglish(word: String): Set<String> {
@@ -78,21 +87,20 @@ class SituationSearch(private val situations: List<Situation>) {
 
         private val INFINITIVE_ENDINGS = listOf("er", "ir", "re")
 
-        /** The words of the lines that tell no situation from another, besides [ContentSearch.SMALL_WORDS], without accents. */
-        private val LINE_WORDS = setOf(
-            "about", "again", "against", "also", "am", "an", "another", "asks", "at", "back", "be", "before", "bring", "but",
-            "coming", "did", "didn", "do", "does", "doing", "don", "down", "either", "else", "fact", "feel", "find", "fully",
-            "genuinely", "get", "getting", "give", "giving", "good", "happen", "happened", "hard", "have", "having", "if", "just",
-            "know", "later", "let", "made", "make", "my", "need", "not", "often", "only", "other", "place", "point", "re", "said",
-            "say", "saying", "says", "second", "see", "set", "shares", "side", "so", "someone", "something", "tell", "tells",
-            "then", "this", "time", "together", "top", "two", "unless", "ve", "want", "way", "well", "when", "why", "will", "would",
-            "wrong",
-            "aller", "arrive", "arriver", "au", "aussi", "autre", "avant", "avez", "avoir", "bien", "bonne", "ca", "ceci", "cela",
-            "chose", "coup", "demande", "demander", "deux", "dire", "dit", "dites", "donner", "donnez", "dont", "egal", "etes",
-            "etre", "faire", "fait", "faut", "font", "force", "il", "je", "lui", "mais", "mettre", "moins", "mon",
-            "montrer", "ne", "non", "parle", "parler", "part", "plus", "pourquoi", "proposez", "qu", "quand", "quelqu", "quelque",
-            "quoi", "reagir", "savoir", "seconde", "sentez", "seulement", "si", "suis", "suite", "tard", "temps", "tout", "trouver",
-            "voulez", "vrai", "vraiment", "vue",
+        /** The words that tell no situation from another, without accents: those most lines hold, and everyday ones that one line happens to have. */
+        private val PASSED_OVER = ContentSearch.SMALL_WORDS + setOf(
+            "about", "again", "against", "also", "am", "an", "another", "asks", "at", "back", "be", "before", "being", "bring", "but",
+            "cannot", "coming", "did", "do", "does", "doing", "down", "either", "else", "fact", "find", "friend", "fully", "genuinely",
+            "get", "getting", "give", "giving", "good", "happen", "happened", "hard", "have", "having", "if", "just", "know", "later",
+            "let", "made", "make", "my", "need", "not", "often", "only", "other", "place", "point", "putting", "said", "say", "saying",
+            "says", "second", "see", "set", "shares", "side", "so", "someone", "something", "tell", "telling", "tells", "then", "thing",
+            "this", "time", "together", "top", "two", "unless", "want", "way", "well", "when", "why", "will", "would", "wrong",
+            "ai", "aller", "ami", "arrive", "arriver", "au", "aussi", "autre", "avant", "avez", "avoir", "avons", "besoin", "bien",
+            "bonne", "ca", "ceci", "cela", "chose", "coup", "demande", "demander", "deux", "dire", "dit", "dites", "donner", "donnez",
+            "dont", "egal", "etes", "etre", "faire", "fait", "faut", "font", "force", "il", "je", "laquelle", "lui", "mais", "mettre",
+            "moins", "mon", "montrer", "ne", "non", "ont", "parle", "parler", "part", "plus", "pourquoi", "proposez", "qu", "quand",
+            "quelqu", "quelque", "quoi", "reagir", "savoir", "seconde", "sentez", "seulement", "si", "sommes", "sont", "souvent", "suis",
+            "suite", "tard", "temps", "tout", "trouver", "voulez", "vrai", "vraiment", "vue",
         )
     }
 }

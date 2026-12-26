@@ -127,21 +127,24 @@ class ContentSearchTest {
         for ((query, id) in listOf(
             "walk into a shop" to "greet", "walking into a sh" to "greet", "entrer dans une boutique" to "greet", "répondre au téléphone" to "greet",
             "at the restaurant" to "order", "Au restaurant" to "order", "I'm lost" to "help", "je suis perdu" to "help", "say sorry" to "apologise",
-            "how to apologize" to "apologise", "having guests" to "welcome", "telling stories" to "sequence", "raconter une histoire" to "sequence",
+            "how to apologize" to "apologise", "im lost" to "help", "j’ai mal" to "unwell", "I don’t feel well" to "unwell", "having guests" to "welcome", "telling stories" to "sequence", "raconter une histoire" to "sequence",
         )) assertEquals(id, situationsFor(query).firstOrNull(), query)
         // Its name counts for more than another's line.
         assertEquals(listOf("greet", "order"), situationsFor("shop"))
         assertEquals("good-news", situationsFor("good news").first())
         assertEquals("phone", situationsFor("phone").first())
+        // What was found stays on the page while the next word is typed.
+        for (line in listOf("walk into the shop", "entrer dans une boutique")) for (typed in line.indexOf(' ') + 1..line.length)
+            assertContains(situationsFor(line.take(typed)), "greet", line.take(typed))
         for (s in situations) assertContains(situationsFor(s.promptFr!!), s.id, s.promptFr)
         // "Someone asks what you would do" and the like have no word that tells them from the others.
-        assertEquals(listOf("advise", "condition", "contrast", "purpose", "reproach"), situations.filter { it.id !in situationsFor(it.prompt) }.map { it.id }.sorted())
+        assertEquals(listOf("advise", "condition", "contrast", "purpose", "reproach", "surprise"), situations.filter { it.id !in situationsFor(it.prompt) }.map { it.id }.sorted())
     }
 
     /** Someone who types these looks for the word, and most lines have one of them. */
     @Test
     fun wordsThatSayNothingAloneBringNoSituation() {
-        for (query in listOf("want", "to want", "something", "again", "vouloir", "quelque chose", "what time is it", "how are you", "I want to go", "car", "bien"))
+        for (query in listOf("want", "to want", "something", "again", "vouloir", "quelque chose", "what time is it", "how are you", "I want to go", "car", "bien", "friend", "ami", "souvent", "besoin", "a thing", "j’ai", "bee"))
             assertEquals(emptyList(), search.search(query).situations, query)
     }
 

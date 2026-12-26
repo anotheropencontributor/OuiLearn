@@ -6,11 +6,24 @@
 
 # The feminine shown on core and topic cards, which apply_feminines.py takes from forms.json. Written by tools/lock_deck.py --update; don't edit by hand.
 # key	term	feminine
+flippant	flippant	flippante
+fr-auto-entrepreneur	auto-entrepreneur	auto-entrepreneuse
+fr-dieteticien	diététicien	diététicienne
+malaisant	malaisant	malaisante
 meilleur-better	meilleur	meilleure
 pecheur-sinner	pécheur	pécheresse
+qc-achalande	achalandé	achalandée
+qc-achalant	achalant	achalante
 qc-agent-de-bord	agent de bord	agente de bord
+qc-capotant	capotant	capotante
+qc-carreaute	carreauté	carreautée
+qc-conjoint-de-fait	conjoint de fait	conjointe de fait
 qc-dispendieux	dispendieux	dispendieuse
+qc-epeurant	épeurant	épeurante
 qc-gossant	gossant	gossante
+qc-prepose-aux-beneficiaires	préposé aux bénéficiaires	préposée aux bénéficiaires
+qc-travailleur-autonome	travailleur autonome	travailleuse autonome
+qc-vidangeur	vidangeur	vidangeuse
 tp-abonne	abonné	abonnée
 tp-chelou	chelou	cheloue
 tp-cordonnier	cordonnier	cordonnière
@@ -44,4 +57,5 @@ tp-soulage	soulagé	soulagée
 tp-style	stylé	stylée
 tp-supporter	supporter	supportrice
 tp-vegan	végan	végane
+travailleur-independant	travailleur indépendant	travailleuse indépendante
 un-one	un	une

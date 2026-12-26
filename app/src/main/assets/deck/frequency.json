@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 58,
+ "version": 59,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -536,6 +536,13 @@
    "accept": [
     "over here",
     "right here"
+   ],
+   "synonyms": [
+    {
+     "term": "icitte",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -1149,6 +1156,11 @@
     },
     {
      "term": "actuellement"
+    },
+    {
+     "term": "astheure",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -3408,6 +3420,11 @@
     {
      "term": "machin",
      "register": "familier"
+    },
+    {
+     "term": "cossin",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -8473,6 +8490,11 @@
     {
      "term": "super",
      "register": "familier"
+    },
+    {
+     "term": "capotant",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "accept": [
@@ -9394,6 +9416,11 @@
    "synonyms": [
     {
      "term": "lancer"
+    },
+    {
+     "term": "garrocher",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -10049,6 +10076,11 @@
     },
     {
      "term": "aimable"
+    },
+    {
+     "term": "smatte",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "antonyms": [
@@ -17659,6 +17691,11 @@
     },
     {
      "term": "projeter"
+    },
+    {
+     "term": "garrocher",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -33973,6 +34010,12 @@
     "edifice",
     "building industry",
     "construction"
+   ],
+   "synonyms": [
+    {
+     "term": "bâtisse",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -55214,6 +55257,14 @@
    "synonyms": [
     {
      "term": "terrifiant"
+    },
+    {
+     "term": "épeurant",
+     "region": "qc"
+    },
+    {
+     "term": "flippant",
+     "register": "familier"
     }
    ],
    "antonyms": [
@@ -58887,6 +58938,13 @@
    ],
    "accept": [
     "fumes"
+   ],
+   "synonyms": [
+    {
+     "term": "boucane",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -64980,6 +65038,12 @@
      "fr": "Je prends deux toasts avec de la confiture.",
      "en": "I'll have two pieces of toast with jam."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "rôtie",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -65979,6 +66043,12 @@
    "antonyms": [
     {
      "term": "soirée"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "avant-midi",
+     "region": "qc"
     }
    ]
   },
@@ -72264,6 +72334,9 @@
    "synonyms": [
     {
      "term": "embarrassant"
+    },
+    {
+     "term": "malaisant"
     }
    ],
    "accept": [
@@ -73626,6 +73699,12 @@
     "(slang, les noix) testicles",
     "nuts",
     "balls"
+   ],
+   "synonyms": [
+    {
+     "term": "noix de Grenoble",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -78343,6 +78422,13 @@
     {
      "fr": "Tes bottes sont pleines de boue.",
      "en": "Your boots are covered in mud."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bouette",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -83805,6 +83891,11 @@
    "synonyms": [
     {
      "term": "endommager"
+    },
+    {
+     "term": "maganer",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "antonyms": [
@@ -89448,6 +89539,9 @@
    "synonyms": [
     {
      "term": "gênant"
+    },
+    {
+     "term": "malaisant"
     }
    ],
    "examples": [
@@ -92906,6 +93000,10 @@
     {
      "term": "guichet automatique",
      "region": "qc"
+    },
+    {
+     "term": "distributrice",
+     "region": "qc"
     }
    ],
    "accept": [
@@ -94814,6 +94912,11 @@
    "synonyms": [
     {
      "term": "contravention"
+    },
+    {
+     "term": "PV",
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "examples": [
@@ -99563,6 +99666,12 @@
     {
      "fr": "Elle fait du shopping avec ses amies.",
      "en": "She goes shopping with her friends."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "magasinage",
+     "region": "qc"
     }
    ]
   },
@@ -109154,6 +109263,13 @@
    "accept": [
     "mash",
     "mashed potato"
+   ],
+   "synonyms": [
+    {
+     "term": "patates pilées",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -115194,6 +115310,13 @@
     {
      "fr": "Je me suis fait une bosse au front.",
      "en": "I've got a bump on my forehead."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "poque",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -126389,6 +126512,14 @@
    ],
    "accept": [
     "to trip over"
+   ],
+   "synonyms": [
+    {
+     "term": "s'enfarger",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-s-enfarger"
+    }
    ]
   },
   {
@@ -148697,6 +148828,13 @@
      "fr": "Une drôle de bestiole marche sur le mur.",
      "en": "A funny little creature is walking on the wall."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "bibitte",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -150281,6 +150419,12 @@
      "en": "She put a sticker on her computer.",
      "region": "qc"
     }
+   ],
+   "synonyms": [
+    {
+     "term": "bas-culotte",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -150591,6 +150735,12 @@
     "SMS",
     "SMS message",
     "text message"
+   ],
+   "synonyms": [
+    {
+     "term": "message texte",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -154481,6 +154631,11 @@
    "synonyms": [
     {
      "term": "démodé"
+    },
+    {
+     "term": "quétaine",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "antonyms": [
@@ -161523,6 +161678,10 @@
    "synonyms": [
     {
      "term": "tombée de la nuit"
+    },
+    {
+     "term": "brunante",
+     "region": "qc"
     }
    ],
    "antonyms": [
@@ -164296,6 +164455,11 @@
    "synonyms": [
     {
      "term": "énervant"
+    },
+    {
+     "term": "achalant",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -186848,6 +187012,12 @@
    ],
    "accept": [
     "heater"
+   ],
+   "synonyms": [
+    {
+     "term": "calorifère",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -189071,6 +189241,13 @@
     {
      "fr": "Déverrouille la porte, s'il te plaît.",
      "en": "Unlock the door, please."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "débarrer",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -200727,6 +200904,11 @@
    "synonyms": [
     {
      "term": "amende"
+    },
+    {
+     "term": "PV",
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "examples": [
@@ -209116,6 +209298,12 @@
     "dish towel",
     "dishcloth",
     "kitchen towel"
+   ],
+   "synonyms": [
+    {
+     "term": "linge à vaisselle",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -209387,6 +209575,12 @@
     {
      "fr": "Ma grand-mère ne rate jamais son feuilleton.",
      "en": "My grandmother never misses her soap opera."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "téléroman",
+     "region": "qc"
     }
    ]
   },
@@ -212491,6 +212685,13 @@
     {
      "fr": "Les éboueurs passent le mardi.",
      "en": "The dustmen come on Tuesdays."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "vidangeur",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -232436,6 +232637,12 @@
    "accept": [
     "comforter",
     "pigtails"
+   ],
+   "synonyms": [
+    {
+     "term": "douillette",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -234232,6 +234439,10 @@
    "synonyms": [
     {
      "term": "laverie"
+    },
+    {
+     "term": "salle de lavage",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -234505,6 +234716,12 @@
      "fr": "Laisse sécher le glaçage avant de couper le gâteau.",
      "en": "Let the icing set before you cut the cake."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "crémage",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -234631,6 +234848,14 @@
     {
      "fr": "Tu m'as fait sursauter !",
      "en": "You made me jump!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire le saut",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-faire-le-saut"
     }
    ]
   },
@@ -236328,6 +236553,12 @@
     {
      "fr": "Ce morpion m'a encore volé mes bonbons !",
      "en": "That brat has stolen my sweets again!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tic-tac-toe",
+     "region": "qc"
     }
    ]
   },
@@ -239192,6 +239423,10 @@
    "synonyms": [
     {
      "term": "conjoint"
+    },
+    {
+     "term": "conjoint de fait",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -243291,6 +243526,13 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "synonyms": [
+    {
+     "term": "cossin",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -249797,6 +250039,11 @@
     },
     {
      "term": "collation"
+    },
+    {
+     "term": "casse-dalle",
+     "register": "familier",
+     "region": "fr"
     }
    ]
   },
@@ -274905,6 +275152,12 @@
      "fr": "Le chien a vidé sa gamelle.",
      "en": "The dog has emptied its bowl."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "boîte à lunch",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -289995,6 +290248,12 @@
      "fr": "C'est un café très fréquenté.",
      "en": "It's a very popular café."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "achalandé",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -295398,6 +295657,12 @@
     {
      "fr": "Agrafez les deux feuilles ensemble.",
      "en": "Staple the two sheets together."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "brocher",
+     "region": "qc"
     }
    ]
   },
@@ -305886,6 +306151,13 @@
      "fr": "Son vieux tacot tombe en panne tous les mois.",
      "en": "His old banger breaks down every month."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "bazou",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -307290,6 +307562,12 @@
     {
      "fr": "L'aide-soignante aide les patients à se laver.",
      "en": "The nursing assistant helps the patients to wash."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "préposé aux bénéficiaires",
+     "region": "qc"
     }
    ]
   },
@@ -318746,6 +319024,13 @@
      "fr": "C'est une classe turbulente, mais attachante.",
      "en": "It's an unruly but endearing class."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "malcommode",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -321753,6 +322038,11 @@
     {
      "term": "papotage",
      "register": "familier"
+    },
+    {
+     "term": "jasette",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "examples": [
@@ -332050,6 +332340,10 @@
    "synonyms": [
     {
      "term": "pansement"
+    },
+    {
+     "term": "diachylon",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -348976,6 +349270,13 @@
     {
      "fr": "Il collectionne les cartes postales kitsch.",
      "en": "He collects kitsch postcards."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "quétaine",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -405386,6 +405687,12 @@
      "fr": "Ma grand-mère marche avec un déambulateur.",
      "en": "My grandmother walks with a walking frame."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "marchette",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -408085,6 +408392,12 @@
     {
      "fr": "J'ai pris du paracétamol pour mon mal de tête.",
      "en": "I took some paracetamol for my headache."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "acétaminophène",
+     "region": "qc"
     }
    ]
   },
@@ -435686,6 +435999,12 @@
      "fr": "Il y a toujours une grande affluence le samedi matin.",
      "en": "There's always a large crowd on Saturday mornings."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "achalandage",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -453998,6 +454317,12 @@
     {
      "fr": "Accroche ton manteau au portemanteau.",
      "en": "Hang your coat on the coat rack."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "patère",
+     "region": "qc"
     }
    ]
   },

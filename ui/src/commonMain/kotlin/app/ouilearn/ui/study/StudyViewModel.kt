@@ -26,6 +26,7 @@ import app.ouilearn.core.text.SoundsLike
 import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Pitfall
 import app.ouilearn.data.SessionCards
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
@@ -90,6 +91,8 @@ data class StudyUiState(
     val metWords: List<Entry> = emptyList(),
     /** And the ones already known that were answered Again. */
     val slippedWords: List<Entry> = emptyList(),
+    /** What to look out for with some of [slippedWords], by their ids. */
+    val pitfalls: Map<String, Pitfall> = emptyMap(),
     /** Set with [metWords]: how many cards were answered, where [reviewed] counts each time one was. */
     val cardsDone: Int = 0,
     /** Set with [metWords]: the ids of every word answered. */
@@ -138,6 +141,7 @@ class StudyViewModel(
     private var cards = SessionCards()
     private val entries = mutableMapOf<String, Entry>()
     private val notes = mutableMapOf<String, String>()
+    private val foundPitfalls = mutableMapOf<String, Pitfall>()
     private val easierIds = mutableSetOf<String>()
 
     /** The session's words that had never been studied when it took them in. */
@@ -373,6 +377,7 @@ class StudyViewModel(
         busy {
             val (updated, undo) = repo.grade(card, rating, s.settings, nowMillis() - shownAt)
             cards.answered(updated, rating, undo)
+            if (rating == Rating.Again) lookOut(s.entry)
             _state.update { it.copy(reviewed = it.reviewed + 1) }
             checkGoal()
             showNext()
@@ -385,14 +390,26 @@ class StudyViewModel(
         if (word != null && topic != null && countsForTopic && word !in practised) onPractised(topic, 1)
         if (word != null) practised += word
         cards.practised(rating)
+        if (rating == Rating.Again) lookOut(_state.value.entry)
         _state.update { it.copy(reviewed = it.reviewed + 1) }
         showNext()
+    }
+
+    /** Finds the pitfall of a word just missed while the session goes on, so the end has it at once. */
+    private fun lookOut(entry: Entry?) {
+        if (entry == null || entry.id in foundPitfalls) return
+        viewModelScope.launch {
+            foundPitfalls[entry.id] = deck.answers.pitfall(entry) ?: return@launch
+            _state.update { if (it.slippedWords.isEmpty()) it else it.withWords() }
+        }
     }
 
     /** What the session was about, for the page it ends or waits on. */
     private fun StudyUiState.withWords(): StudyUiState {
         val (met, slipped) = cards.words(newWords)
-        return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get), cardsDone = cards.answered, answeredWords = cards.answeredWords)
+        // « savoir » and « connaître » both missed say it once.
+        val told = slipped.mapNotNull { id -> foundPitfalls[id]?.let { id to it } }.distinctBy { (_, it) -> if (it is Pitfall.MixedUp) it.text else it }.toMap()
+        return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get), pitfalls = told, cardsDone = cards.answered, answeredWords = cards.answeredWords)
     }
 
     private suspend fun checkGoal() {

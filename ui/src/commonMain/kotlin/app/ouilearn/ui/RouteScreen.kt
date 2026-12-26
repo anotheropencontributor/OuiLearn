@@ -734,6 +734,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                 onOpenEntry = { nav.open(EntryRoute(it)) },
                 onOpenText = { nav.open(ReadingRoute(it)) },
                 onOpenLesson = { nav.open(LessonRoute(it)) },
+                onOpenLink = openLink,
                 // The next session takes this one's place, so Close still goes back where it started. A kind
                 // of card picked in the menu is all of them, and going on after a break is as many as the goal.
                 onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more, whole = !more)) },

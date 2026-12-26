@@ -29,6 +29,7 @@ import app.ouilearn.data.DeckInstaller
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Extra
 import app.ouilearn.data.Offered
+import app.ouilearn.data.Pitfall
 import app.ouilearn.data.Saver
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
@@ -99,7 +100,12 @@ class StudyFlowTest {
     }
 
     private object NoAssets : AssetLoader {
-        override fun read(path: String): String = error("not used: $path")
+        override fun read(path: String): String = when (path) {
+            ContentRepository.DIFFERENCES_ASSET -> """{"differences":[{"words":["w11","w12"],"text":"One is eleven, the other twelve."}]}"""
+            ContentRepository.MISTAKES_ASSET ->
+                """{"version":1,"categories":[],"mistakes":[{"id":"ten","category":"c","level":"A1","title":"Ten","summary":"","explanation":"","words":["w10","w12"]}]}"""
+            else -> error("not used: $path")
+        }
     }
 
     @Before
@@ -301,6 +307,23 @@ class StudyFlowTest {
         assertTrue(end.finished)
         assertEquals(waiting.metWords, end.metWords)
         assertEquals(waiting.slippedWords, end.slippedWords)
+    }
+
+    /** A missed word says what it is taken for or often got wrong, once for two words that say the same, and a known one nothing. */
+    @Test
+    fun aMissedWordSaysWhatToLookOutFor() = runBlocking(Dispatchers.Main) {
+        settings.update { it.copy(newPerDay = 0) }
+        for (id in listOf("w9", "w10", "w11", "w12")) {
+            val old = db.cards().forEntry(id).first { it.direction == Direction.Recognition }
+            db.cards().upsert(old.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
+        }
+        val vm = open()
+        while (vm.state.value.card != null) vm.answer(Rating.Again)
+        val end = vm.settled { it.pitfalls.size == 2 }
+        assertEquals(setOf("w9", "w10", "w11", "w12"), end.slippedWords.map { it.id }.toSet())
+        assertEquals("ten", (end.pitfalls["w10"] as Pitfall.Common).mistake.id)
+        val first = end.slippedWords.first { it.id == "w11" || it.id == "w12" }.id
+        assertEquals(setOf("w11", "w12") - first, (end.pitfalls.getValue(first) as Pitfall.MixedUp).others.map { it.id }.toSet())
     }
 
     @Test

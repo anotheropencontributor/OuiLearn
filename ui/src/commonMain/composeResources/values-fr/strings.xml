@@ -1385,6 +1385,7 @@
     <string name="study_new_other">Nouveau</string>
     <string name="study_done_met">Nouveau dans cette séance</string>
     <string name="study_done_slipping">Oubliés cette fois</string>
+    <string name="study_done_mistake">Une erreur fréquente</string>
     <plurals name="study_practise_slipped">
         <item quantity="one">S’entraîner sur ce mot</item>
         <item quantity="many">S’entraîner sur ces %1$d mots</item>

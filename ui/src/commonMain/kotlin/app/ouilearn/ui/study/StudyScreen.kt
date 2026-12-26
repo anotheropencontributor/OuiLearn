@@ -89,6 +89,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.Confetti
@@ -169,6 +170,7 @@ fun StudyScreen(
     onOpenEntry: (String) -> Unit,
     onOpenText: (String) -> Unit = {},
     onOpenLesson: (String) -> Unit = {},
+    onOpenLink: (AppLink) -> Unit = {},
     /** Opens another session in this one's place; true to start it with the next batch past the day's limits. */
     onStudyMode: (app.ouilearn.data.StudyMode, Boolean) -> Unit = { _, _ -> },
     /** Words to practise freely, joined by commas, instead of the day's cards. */
@@ -191,7 +193,7 @@ fun StudyScreen(
     // A card has the session's overview beside it. The end of a session and the wait for a
     // learning step are pages of their own, with nothing to put there.
     CentredOverviewFrame(FocusWidth, overview = !state.finished && state.waitingUntil == null) { beside, column ->
-        StudyPage(vm, topic, mode, beside, column, onClose, onOpenEntry, onOpenText, onOpenLesson, onStudyMode)
+        StudyPage(vm, topic, mode, beside, column, onClose, onOpenEntry, onOpenText, onOpenLesson, onOpenLink, onStudyMode)
     }
 }
 
@@ -207,6 +209,7 @@ private fun StudyPage(
     onOpenEntry: (String) -> Unit,
     onOpenText: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
+    onOpenLink: (AppLink) -> Unit,
     onStudyMode: (StudyMode, Boolean) -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -472,7 +475,7 @@ private fun StudyPage(
                             slipped = state.slippedWords.size,
                             onPractise = vm::practiseSlipped,
                             words = {
-                                SessionWords(state, onOpenEntry)
+                                SessionWords(state, onOpenEntry, onOpenLink)
                                 WhatNext(state, onOpenText, onOpenLesson)
                             },
                         )
@@ -487,7 +490,7 @@ private fun StudyPage(
                         onNext = { onStudyMode(it, false) },
                         onMore = onMore,
                         onClose = onClose,
-                        words = { SessionWords(state, onOpenEntry) },
+                        words = { SessionWords(state, onOpenEntry, onOpenLink) },
                     )
                     else -> StudyCardMenu(state, vm, onOpenEntry) { CardView(state, vm, afloat = column.isSpecified, underSwitch = switchShown && !panel && !slim, onFoot = { footLine = it }) }
                 }

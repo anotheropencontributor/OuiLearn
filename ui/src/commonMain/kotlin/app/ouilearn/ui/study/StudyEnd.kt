@@ -58,15 +58,18 @@ import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.NextStep
 import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.Extra
+import app.ouilearn.data.Pitfall
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.SuggestedText
 import app.ouilearn.data.TodayProgress
+import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.EndButton
 import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndTitle
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.LookOut
 import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReviewItem
@@ -90,10 +93,12 @@ import app.ouilearn.ui.res.celebrate_more
 import app.ouilearn.ui.res.celebrate_record
 import app.ouilearn.ui.res.celebrate_streak
 import app.ouilearn.ui.res.lesson_next_short
+import app.ouilearn.ui.res.section_mixed_up
 import app.ouilearn.ui.res.study_batch_done
 import app.ouilearn.ui.res.study_batch_rest
 import app.ouilearn.ui.res.study_done_body
 import app.ouilearn.ui.res.study_done_met
+import app.ouilearn.ui.res.study_done_mistake
 import app.ouilearn.ui.res.study_done_new
 import app.ouilearn.ui.res.study_done_reviews
 import app.ouilearn.ui.res.study_done_slipping
@@ -345,12 +350,15 @@ internal fun Waiting(
 /** With more cards than this to come back, the day isn't « Almost done » yet. */
 private const val ALMOST_NONE = 5
 
-/** What the session was about: the words met for the first time, then the ones that slipped. Each opens its page. */
+/**
+ * What the session was about: the words met for the first time, then the ones that slipped. Each opens its
+ * page. One that slipped and is often got wrong says how, with the way to the words or the mistake.
+ */
 @Composable
-internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit) {
+internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit, onOpenLink: (AppLink) -> Unit) {
     @Composable
     fun items(entries: List<Entry>) = entries.map {
-        ReviewItem(AnnotatedString(fr(it.headwordFor(state.settings))), it.en.take(PROMPT_GLOSSES).map { gloss -> en(gloss) }.joinToString("; "), onOpen = { onOpenEntry(it.id) })
+        ReviewItem(AnnotatedString(fr(it.headwordFor(state.settings))), it.en.take(PROMPT_GLOSSES).map { gloss -> en(gloss) }.joinToString("; "), onOpen = { onOpenEntry(it.id) }, lookOut = state.pitfalls[it.id]?.let { found -> lookOut(found, onOpenLink) })
     }
     Box(Modifier.entrance(rememberEntrance(2))) {
         WordBlock(
@@ -358,6 +366,12 @@ internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit) {
             stringResource(Res.string.study_done_slipping) to items(state.slippedWords),
         )
     }
+}
+
+@Composable
+private fun lookOut(pitfall: Pitfall, onOpen: (AppLink) -> Unit): LookOut = when (pitfall) {
+    is Pitfall.MixedUp -> LookOut(stringResource(Res.string.section_mixed_up), fr(pitfall.text), pitfall.others.map { AppLink(LinkKind.Word, it.id, it.term) }, onOpen)
+    is Pitfall.Common -> pitfall.mistake.let { LookOut(stringResource(Res.string.study_done_mistake), null, listOf(AppLink(LinkKind.Mistake, it.id, it.title, asWritten = it.verbatim)), onOpen) }
 }
 
 /**

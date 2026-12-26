@@ -259,14 +259,18 @@ fun NextForYou(line: String, title: String, about: String?) {
 
 /**
  * One thing to look at again: the French, what it means or why it is right, and the way to its own
- * page if it has one. [end] is what else the row offers.
+ * page if it has one. [end] is what else the row offers, and [lookOut] a pitfall to know about.
  */
 class ReviewItem(
     val french: AnnotatedString,
     val detail: String?,
     val onOpen: (() -> Unit)? = null,
     val end: (@Composable RowScope.() -> Unit)? = null,
+    val lookOut: LookOut? = null,
 )
+
+/** What is often got wrong with a word: its [title], a [text] that says it all or null, and the [links] to its pages. */
+class LookOut(val title: String, val text: String?, val links: List<AppLink>, val onOpen: (AppLink) -> Unit)
 
 /** How many rows a [ReviewList] shows until asked for the rest, so the buttons under it stay in reach. */
 private const val REVIEW_SHOWN = 3
@@ -341,6 +345,7 @@ fun WordBlock(vararg groups: Pair<String, List<ReviewItem>>) {
                 some.forEachIndexed { i, item ->
                     if (i > 0) HorizontalDivider(Modifier.padding(horizontal = Spacing.l))
                     WordRow(item)
+                    item.lookOut?.let { WordPitfall(it) }
                 }
                 if (some.size < items.size) {
                     TextButton(onClick = { all = true }, modifier = Modifier.padding(horizontal = Spacing.xs).heightIn(min = 48.dp)) {
@@ -370,6 +375,16 @@ private fun WordRow(item: ReviewItem) {
             meaning = { Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End) },
             modifier = modifier,
         )
+    }
+}
+
+/** Under the word it is about, and plain, since it is there to read and not to put right. */
+@Composable
+private fun WordPitfall(about: LookOut) {
+    Column(Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(about.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        about.text?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        LinkChips(about.links, about.onOpen)
     }
 }
 

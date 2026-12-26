@@ -19,6 +19,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.english.EnglishSpelling
+import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.Inflection
 import app.ouilearn.core.text.Inflections
@@ -35,6 +36,14 @@ import kotlinx.coroutines.withContext
  * apart when learners often mix them up.
  */
 data class TypedWord(val term: String, val meanings: List<String>, val difference: String?)
+
+/** What learners often get wrong with a word, for the end of a session that missed it. */
+sealed interface Pitfall {
+    /** The word is easily taken for [others], and [text] tells them apart. */
+    data class MixedUp(val text: String, val others: List<Entry>) : Pitfall
+
+    data class Common(val mistake: Mistake) : Pitfall
+}
 
 /** What a learner's typed answer can be, besides the card's own word: another word with its meaning, a form, or a word like it. */
 class AnswerWords internal constructor(private val db: OuiDatabase, private val content: ContentRepository, kept: KeptLists) {
@@ -162,6 +171,17 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         if (found.isEmpty()) return emptyList()
         val cards = db.entries().getAll(found.flatMap { it.words }.distinct() - entry.id).associate { it.id to decodeEntry(it.json) }
         return found.map { difference -> difference.text to difference.words.mapNotNull(cards::get) }
+    }
+
+    /**
+     * The one thing to say about [entry] once it was missed, or null for most words. A word it is taken
+     * for comes first, since a card asks for the meaning. Of several mistakes it is the one about the
+     * fewest words, which says the most about this one.
+     */
+    suspend fun pitfall(entry: Entry): Pitfall? {
+        differences(entry).firstOrNull { it.second.isNotEmpty() }?.let { (text, others) -> return Pitfall.MixedUp(text, others) }
+        val own = entry.id.startsWith(CUSTOM_PREFIX)
+        return content.mistakes().mistakes.filter { entry.id in it.words || own && entry.term in it.grammarWords }.minByOrNull { it.words.size }?.let(Pitfall::Common)
     }
 
     /**

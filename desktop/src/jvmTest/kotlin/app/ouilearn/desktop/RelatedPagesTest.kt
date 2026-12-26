@@ -31,6 +31,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.PointPractice
 import app.ouilearn.core.lessons.PointQuestion
 import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.GrammarWordRoute
 import app.ouilearn.ui.LessonRoute
@@ -308,6 +309,33 @@ class RelatedPagesTest : RoundTests() {
             waitUntil(line, timeoutMillis = 30_000) { texts().any { it.startsWith(line) } }
             onAllNodesWithText(line, substring = true).onFirst().performScrollTo().performClick()
             assertTrue(text != null)
+        }
+    }
+
+    /** What is often got wrong with a missed word stands under it, and leads to the other word or to the mistake. */
+    @Test
+    fun aMissedWordLeadsToWhatIsOftenGotWrong() {
+        // Known before, so that missing them is slipping and not meeting them.
+        val words = listOf("lx-rester-verb", "lx-savoir-verb", "lx-chaise-noun")
+        runBlocking { words.forEach { container.study.setFlag(it, Flag.Shaky, container.settings.current()) } }
+        play({ StudyScreen(topic = null, onClose = {}, onOpenEntry = {}, onOpenLink = { opened += it }, words = words.joinToString(",")) }) {
+            repeat(40) {
+                waitUntil(timeoutMillis = 30_000) { shows("Show answer") || shows("Missed this time") }
+                if (shows("Missed this time")) return@repeat
+                press("Show answer")
+                waitForIdle()
+                val first = it < words.size
+                onAllNodes(hasContentDescription(if (first) "Again" else "Easy", substring = true)).onFirst().performClick()
+                waitForIdle()
+            }
+            waitFor("Easily mixed up")
+            assertEquals(1, texts().count { it == "Easily mixed up" })
+            assertEquals(1, texts().count { it == "A common mistake" })
+            for (link in listOf("connaître", "Rester = to stay")) {
+                onAllNodesWithText(link).onFirst().performScrollTo()
+                press(link)
+            }
+            assertEquals(listOf(LinkKind.Word to "lx-connaitre-verb", LinkKind.Mistake to "rester"), opened.map { it.kind to it.id })
         }
     }
 }

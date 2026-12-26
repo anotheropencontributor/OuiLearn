@@ -72,6 +72,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### Studying and practice
 
 - At the end of a study session, OuiLearn can suggest a text at your level that uses some of the words you've just studied.
+- When you miss a word that is easily mixed up with another, the end of the session says what tells them apart and leads to the other word. If there is a common mistake about the word instead, it leads to that.
 - An answer is wrong when it is a word the card lists as its opposite, even one only a letter or two away, such as « décélérer » for « accélérer ». The English meaning of the opposite is wrong too, such as "normal" for « anormal ». It used to count as almost right.
 - When you mix up two words such as « poivre » and « poivron », the answer says what tells them apart. It now does so for 27 more groups of words.
 - Many more right answers count when you type them. About 10,000 English answers are new, most of them for expressions and grammar constructions, along with American words and words written together or apart. In French, a question is right with « est-ce que », with the verb first, or in its spoken order, and so is « s'il te plaît » for « s'il vous plaît ». Times such as 8:30 and numbers such as 1000 are accepted too.

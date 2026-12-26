@@ -211,6 +211,13 @@ class DeckRepositoryTest {
             val time = repo.answers.typedWord("le temps", fois)!!
             assertEquals("temps" to listOf("time", "weather"), time.term to time.meanings)
             assertTrue(time.difference!!.contains("trois fois"))
+            // The words it is taken for, then a mistake about it, and nothing for most words.
+            val mixed = repo.answers.pitfall(fois) as Pitfall.MixedUp
+            assertTrue("trois fois" in mixed.text)
+            assertEquals(listOf("lx-temps-noun"), mixed.others.map { it.id })
+            assertEquals("rester", (repo.answers.pitfall(word("lx-rester-verb", "rester", "to stay", pos = "verbe")) as Pitfall.Common).mistake.id)
+            assertEquals("chez", (repo.answers.pitfall(word("user-1", "chez", "at the home of", pos = "préposition")) as Pitfall.Common).mistake.id)
+            assertEquals(null, repo.answers.pitfall(word("lx-poisson-noun", "poisson", "fish")))
             // Both « bien » are good; the one learners mix up with « bon » is the adverb.
             assertEquals(listOf("well"), repo.answers.typedWord("bien", bon)!!.meanings)
             // « se rappeler » is right for « se souvenir », though « rappeler » is to call back.

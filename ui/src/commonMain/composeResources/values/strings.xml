@@ -1372,6 +1372,7 @@
     <string name="study_new_other">New</string>
     <string name="study_done_met">New in this session</string>
     <string name="study_done_slipping">Missed this time</string>
+    <string name="study_done_mistake">A common mistake</string>
     <plurals name="study_practise_slipped">
         <item quantity="one">Practise this one</item>
         <item quantity="other">Practise these %1$d</item>

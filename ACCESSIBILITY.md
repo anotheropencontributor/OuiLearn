@@ -25,7 +25,8 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 ### Motion, vibration, and sound
 
 - **Animations** (Settings, Motion and vibration) turns motion off, and **Animation speed** slows it down or speeds it up. Both apply to the app's own motion and to Material's switches, sheets, and tab indicator.
-- On a phone the tabs float at the bottom and slide away while you scroll down, and so do a long read's page controls on any screen. Turning off **Hide tabs while scrolling** (Settings, Appearance) keeps both in place. They never hide while TalkBack is on or a keyboard is attached. The page number tells TalkBack the new page as it turns, and it lists the pages. With a keyboard, the left and right arrow keys turn pages. Page Down and Page Up read on through a page first and turn it at its end or its top.
+- Reduced motion on a computer turns animations off too: **Animation effects** on Windows, **Reduce motion** on a Mac, and GNOME's own setting. OuiLearn looks when it starts and once a minute. It doesn't know the setting of other Linux desktops.
+- On a phone the tabs float at the bottom and slide away while you scroll down, and so do a long read's page controls on any screen. Turning off **Hide tabs while scrolling** (Settings, Appearance) keeps both in place. They never hide while TalkBack is on or a keyboard is attached.
 - Confetti (**Celebrations**), **Vibration**, and **Sound effects** can each be turned off. Sound effects also have their own volume.
 - Sideways swipes between tabs, out of a screen, and on to the next question can be turned off with **Swipe gestures**. Every swipe has a button that does the same.
 - The practice tiles on Today can be moved without dragging. On a phone or tablet, the screen reader lists **Move earlier**, **Move later**, and **Take off Today** among a tile's actions, by the tile's name. With a keyboard, press **Edit**, then Enter on a tile for the same three. The tiles don't shake while animations are off.
@@ -40,10 +41,16 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - The rating buttons in Study say in words when the card comes back, rather than the "3 d" they show, and the one a typed answer suggests is announced as suggested, not only coloured.
 - A level's bar on Progress is read as its numbers, such as "A2, 177 of 1,654, 1 being learned". The picture of progress to share is read as the words on it, and each word on it is a button.
 - The charts and the study calendar each have a short spoken summary, and each day of the calendar is a button read with its date and its reviews. Axis ticks and legends are hidden from TalkBack.
-- On a wide screen, a screen reader reaches the overview panel where a narrow page shows the same things. For a text, a lesson, or a situation, that is after the top bar and before the text. For a word or a common mistake, the panel (the note, progress, practice, and links) comes after the page. The panel's list of pages or sections says which one is open, and the button that hides and shows the panel says whether it is on. While studying, the session's panel comes after the top bar and before the card. Its three choices are radio buttons that say which one is chosen, as they are in the session's menu on a phone, and the arrow that folds the panel says whether it is folded. In a trainer or a lesson's questions, the round's panel comes after the top bar and before the question, where a phone has its status line. The empty sides of a page that scroll it with a wheel or a drag add nothing for a screen reader, which scrolls the list itself.
+- On a wide screen, a screen reader reaches the panel beside a page where a narrow page shows the same things:
+  - for a text, a lesson, or a situation, after the top bar and before the text
+  - for a word or a common mistake, after the page
+  - while studying, in a trainer, or in a lesson's questions, after the top bar and before the card or the question
+
+  The panel's list of pages or sections says which one is open, and the buttons that hide or fold a panel say whether it is showing. The empty sides of a page that scroll it with a wheel or a drag add nothing for a screen reader.
+- In a long read, the page number tells TalkBack the new page as it turns, and it lists the pages.
 - Controls are at least 48 × 48 dp. The days of the study calendar are 48 dp high and share the width of the page.
 - In a drill, the right choice has a tick and a wrong one a cross, and both are read out. The panel with the answer is announced when it opens.
-- In My notes, the line with the word at the cursor isn't announced as the cursor moves, so it never talks over typing. It stands after the text, with **Add to my cards** beside it. A note beside a page comes after the page, Tab leaves its text for the line under it, Esc leaves it for the page, and Undo after deleting one waits as long as a screen reader is on.
+- In My notes, the line with the word at the cursor isn't announced as the cursor moves, so it never talks over typing. It stands after the text, with **Add to my cards** beside it. A note beside a page comes after the page. Undo after deleting a note waits as long as a screen reader is on.
 - The notice that a change isn't saved yet is announced when it appears, and again once everything is saved.
 
 ### Speech and typing
@@ -52,8 +59,17 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - Text-to-speech uses the device's own engine, which usually works offline once a French voice is installed, with a France or Québec **Accent**, a **Speed** from 0.5× to 1.5×, and **Play automatically** set to **When the French appears**, **After showing the answer**, or **Never**.
 - **Listen** reads a whole text aloud, one paragraph at a time, with the current one highlighted and marked as selected. With a keyboard, L starts it from anywhere on the page and pauses it, the focus starts on **Pause**, and Esc closes the controls.
 - Cards are answered by flipping (**Flip and grade myself**) or by typing (**Type the answer**). The typing screens in Study, Lessons, Conjugation, the phrase trainers, and Common mistakes have a scrollable bar of French accents (`é è ê à â ç ù û ô î ï ë œ`), and so do My notes, with « and » added, and the screen for writing your own cards. The typing screens hide the soft keyboard once the answer is checked. **Strict accents** is off by default.
-- On the desktop, every menu opens with Alt and its first letter (File, View, Go, Help). The pages have shortcuts: Ctrl 1 to Ctrl 5, Ctrl K or Ctrl F to search, and Ctrl comma for Settings (Cmd on a Mac). Esc and Alt Left go back (Cmd [ on a Mac). Text size has Ctrl + and Ctrl − as well as the setting. Page Up and Page Down scroll a page by a screen, and Home and End go to its top and its end (also Ctrl Home and Ctrl End, or Cmd ↑ and Cmd ↓ on a Mac or an iPad). They scroll the list that has the focus or was clicked last, or else the page's main list. Ctrl / or F1 lists every shortcut, and a screen reader reads each one as one line. A word's right-click menu also opens with Shift F10 or the menu key. On Today, Enter starts the cards. Setup takes Enter for its main button, and the tour turns with the arrow keys.
-- With a keyboard, on Android, an iPhone or iPad, or the desktop, the number keys 1 to 4 pick the choices in Le or la, the trainers, lessons, Reading's questions, Common mistakes, and Easier words. They also answer the first card in setup. Enter or Space goes on to the next question. In Conjugation, Space shows the answer, and 1 or 2 says whether you knew it. While a keyboard is attached, each button shows its key in a small box, unless **Show keyboard hints** is off in Settings › Appearance. Screen readers skip the box, since the button already says what it does. After a typed answer the text field lets go of the focus, so Enter goes straight on. Icon-only buttons show their name on hover or a long press.
+
+### Keyboard
+
+[DESKTOP.md](docs/DESKTOP.md#menus-and-keys) has every shortcut, and Ctrl / or F1 (⌘/ on a Mac or an iPad) lists them in the app, each read as one line by a screen reader.
+
+- Tab reaches every button and link on a page. On the desktop, every menu opens with Alt and its first letter (File, View, Go, Help), and a word's right-click menu also opens with Shift F10 or the menu key.
+- Page Up and Page Down scroll a page by a screen, and Home and End go to its top and its end (also Ctrl Home and Ctrl End, or Cmd ↑ and Cmd ↓ on a Mac or an iPad). They scroll the list that has the focus or was clicked last, or else the page's main list. In a long read, the left and right arrow keys turn pages, and Page Down and Page Up read on through a page first.
+- The number keys 1 to 4 pick the choices in Le or la, the trainers, lessons, Reading's questions, Common mistakes, Easier words, and the first card in setup. Enter or Space goes on to the next question. In Conjugation, Space shows the answer, and 1 or 2 says whether you knew it.
+- While a keyboard is attached, each button shows its key in a small box, unless **Show keyboard hints** is off in Settings, Appearance. Screen readers skip the box, since the button already says what it does.
+- After a typed answer the text field lets go of the focus, so Enter goes straight on. In a note beside a page, Tab leaves the text for the line under it, and Esc leaves it for the page.
+- Icon-only buttons show their name on hover or a long press.
 
 ### iPhone and iPad
 
@@ -61,14 +77,13 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - Reduce Motion in iOS's accessibility settings turns the app's animations off, as the **Animations** setting does.
 - VoiceOver reads the screens through Compose Multiplatform, with the same names, roles, headings, and live regions as TalkBack gets, in the three languages. The navigation bar, the tabs, a sheet's close button, and the alerts are iOS's own controls. The tabs show their names under their icons.
 - While VoiceOver or Switch Control runs, icon buttons have no tooltip. The tooltip's wrapper would add one more stop, with no name, before each button.
-- With a keyboard, ⌘1 to ⌘5 go to the five pages, ⌘K or ⌘F to search, and ⌘comma to Settings. ⌘/ lists every shortcut, and an iPad shows them in its menu bar. Space, Enter, and the number keys work as on the desktop, and act on the page or sheet in front.
+- An iPad shows the keyboard shortcuts in its menu bar. Keys act on the page or sheet in front.
 - Speech uses the best French voice installed in iOS for the chosen accent, offline.
 
 ## Known limitations
 
 - Speech depends on the text-to-speech engine installed on the device, so voice quality and whether a Québec voice exists vary from phone to phone.
 - On the desktop, screen reader support comes from Compose Multiplatform. VoiceOver works on macOS, and Windows screen readers need the Java Access Bridge. Linux screen readers such as Orca don't see the app.
-- Reduced motion on the computer turns the app's animations off, as the **Animations** setting does: **Animation effects** on Windows, **Reduce motion** on a Mac, and GNOME's own setting for animations. OuiLearn looks when it starts and once a minute. It doesn't know the setting of other Linux desktops.
 - A computer's own settings for text size and contrast don't reach the app. Those in OuiLearn's Settings do the same.
 - What Compose Multiplatform doesn't pass on to a computer's screen reader:
   - announcements, so whether an answer was right is on the page to read but isn't said by itself

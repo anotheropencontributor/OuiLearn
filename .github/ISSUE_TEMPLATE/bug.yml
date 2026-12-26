@@ -16,7 +16,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: App version, and Android version or desktop system
+      label: App version, and your system (Android 15, Windows 11, Fedora…)
       description: The app version is under Settings → Help and about → About OuiLearn
   - type: checkboxes
     id: contact

@@ -187,7 +187,7 @@ le guichet = ticket office
 rater le train = to miss the train
 ```
 
-A column of French and one of English copied from a spreadsheet work too, and so does a CSV file. A list can have up to 500 words.
+Two columns copied from a spreadsheet, French and then English, work too, and so does a CSV file. A list can have up to 500 words.
 
 In Browse, students choose **Add a card**, then **Make cards from a list**, and paste the message. Most words have a card in OuiLearn already, with a gender and examples, and the student gets that one. The others become cards of their own, with your English. The words come before other new words, at the number of new cards a day each student has set.
 
@@ -201,7 +201,7 @@ Nothing does. OuiLearn has no server, so you can't see who used a routine or whe
 
 **Share my progress**, at the top of Progress, makes a picture of words learned and finished lessons and texts. It has no level, score, or streak, and the student chooses what is on it. Don't ask for it as proof of homework. A lesson can be marked as done and a text as read without studying either.
 
-Students can write notes beside a lesson, a text, or a word, and find them all in **My notes**. A word that isn't in the app can become a card of their own. There is no way to send a set of cards to a whole class. A backup can't do it, because restoring one replaces the student's progress.
+Students can write notes beside a lesson, a text, or a word, and find them all in **My notes**. A word that isn't in the app can become a card of their own. Don't send a class your own backup to share cards, since restoring one replaces the student's progress. [A list of words](#sending-a-list-of-words) does it.
 
 ## Accessibility
 
@@ -213,7 +213,7 @@ Students can write notes beside a lesson, a text, or a word, and find them all i
 
 ![One lesson on a phone, four times: as it comes, with the largest text, with higher contrast, and in the dark theme](images/guides/lesson-four-ways.png)
 
-Screen readers on Linux, such as Orca, don't see the app at all. [ACCESSIBILITY.md](../ACCESSIBILITY.md) has the full list of what works and what doesn't yet.
+Screen readers on Linux, such as Orca, don't see the app at all. [ACCESSIBILITY.md](../ACCESSIBILITY.md) has the full list of what works and what doesn't.
 
 ## Using the content in class
 

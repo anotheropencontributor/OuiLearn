@@ -1,12 +1,10 @@
 # Installer OuiLearn
 
-OuiLearn est gratuit et fonctionne sans connexion. Chaque version se trouve sur la [page des versions](https://github.com/anotheropencontributor/OuiLearn/releases), de la plus récente à la plus ancienne, et celle à installer porte la mention **Latest**. Sous **Assets**, en bas de chaque version, il y a un fichier par système. Pour les utilisateurs avancés, un fichier `.sha256` placé à côté de chacun sert à vérifier le téléchargement.
+OuiLearn est gratuit et fonctionne sans connexion. Chaque version se trouve sur la [page des versions](https://github.com/anotheropencontributor/OuiLearn/releases), de la plus récente à la plus ancienne, et celle à installer porte la mention **Latest**. Sous **Assets**, en bas de chaque version, il y a un fichier par système, accompagné d’un fichier `.sha256` qui sert à vérifier le téléchargement.
 
 Ce guide existe aussi [en anglais](INSTALL.md).
 
 ## Que faut-il installer ?
-
-Choisissez selon votre appareil :
 
 | Votre appareil | À installer |
 | --- | --- |
@@ -29,11 +27,11 @@ Les Mac à processeur Intel ne sont pas pris en charge.
 
 ## Pourquoi votre système vous avertit
 
-Windows et macOS préviennent avant d’ouvrir une application qui n’est pas signée avec un certificat de Microsoft ou d’Apple. Ces certificats sont payants chaque année, et OuiLearn n’en a pas encore. Sans certificat, le système ne peut pas savoir qui a fait l’application et vous demande de confirmer. L’avertissement ne signifie pas que le fichier pose problème. La copie du Microsoft Store est signée par Microsoft, et Windows l’installe donc sans avertissement. Android demande une seule fois l’autorisation d’installer des applications venues d’ailleurs que d’une boutique, et Flatpak comme les paquets Linux s’installent sans avertissement.
+Windows et macOS préviennent avant d’ouvrir une application qui n’est pas signée avec un certificat de Microsoft ou d’Apple. Ces certificats sont payants chaque année, et OuiLearn n’en a pas. Sans certificat, le système ne peut pas savoir qui a fait l’application et vous demande de confirmer. L’avertissement ne signifie pas que le fichier pose problème. La copie du Microsoft Store est signée par Microsoft, et Windows l’installe donc sans avertissement. Android demande une seule fois l’autorisation d’installer des applications venues d’ailleurs que d’une boutique, et Flatpak comme les paquets Linux s’installent sans avertissement.
 
 Chaque fichier est construit à partir du code source public par GitHub Actions, dans le [workflow de publication](../.github/workflows/release.yml), sans aucune retouche à la main. OuiLearn n’a pas d’accès à Internet, pas de publicité et aucun pistage ([politique de confidentialité](../PRIVACY.md), en anglais).
 
-> Vous pouvez vérifier un fichier avec le `.sha256` placé à côté, pour vous assurer qu’il a été téléchargé en entier. C’est facultatif : l’installation n’en a pas besoin. La rubrique [Vérifier le téléchargement](#vérifier-le-téléchargement-facultatif), à la fin de ce guide, explique comment faire.
+La rubrique [Vérifier le téléchargement](#vérifier-le-téléchargement-facultatif), à la fin de ce guide, explique comment vous assurer qu’un fichier est arrivé entier. Vous pouvez vous en passer.
 
 ## Android
 
@@ -48,11 +46,17 @@ OuiLearn s’ouvre alors sur la configuration, qui vous demande votre langue et 
 
 Pour retirer cette autorisation au navigateur ou à l’application Fichiers, désactivez-la dans **Paramètres**, **Applis**, **Accès spéciaux des applis**, **Installation d’applis inconnues** ([aide de Google](https://support.google.com/pixelphone/answer/7391672?hl=fr)). Les noms des menus varient un peu selon le fabricant du téléphone.
 
-Mettre à jour : téléchargez le nouveau fichier `.apk` et installez-le de la même façon. Il remplace l’application et garde votre progression. Android n’installe une mise à jour que si elle est signée avec la même clé que l’application déjà installée ; une copie de OuiLearn venue d’ailleurs peut donc refuser de se mettre à jour. Dans ce cas, exportez une sauvegarde (voir plus bas), désinstallez, installez la nouvelle copie et restaurez la sauvegarde.
+### Mettre à jour
+
+Téléchargez le nouveau fichier `.apk` et installez-le de la même façon. Il remplace l’application et garde votre progression. Android n’installe une mise à jour que si elle est signée avec la même clé que l’application déjà installée ; une copie de OuiLearn venue d’ailleurs peut donc refuser de se mettre à jour. Dans ce cas, [exportez une sauvegarde](#transférer-votre-progression), désinstallez, installez la nouvelle copie et restaurez la sauvegarde.
+
+### Où se trouve votre progression
 
 Votre progression est conservée dans l’application, où les autres applications ne peuvent pas la lire. La désinstallation l’efface : exportez d’abord une sauvegarde.
 
-Désinstaller : appuyez longuement sur l’icône de OuiLearn et choisissez **Désinstaller**, ou allez dans **Paramètres**, **Applis**, **OuiLearn**, **Désinstaller**.
+### Désinstaller
+
+Appuyez longuement sur l’icône de OuiLearn et choisissez **Désinstaller**, ou allez dans **Paramètres**, **Applis**, **OuiLearn**, **Désinstaller**.
 
 Google prévoit d’exiger que les applications installées hors d’une boutique viennent d’un développeur enregistré, d’abord dans quelques pays, puis partout à partir de 2027 ([FAQ de Google](https://developer.android.com/developer-verification/guides/faq), en anglais). Si votre téléphone indique que OuiLearn vient d’un développeur non validé, l’[aide de Google](https://support.google.com/android/answer/17588095?hl=fr) décrit le réglage, à faire une seule fois, qui l’autorise.
 
@@ -72,9 +76,13 @@ La première fois, winget vous demande d’accepter les conditions du Microsoft 
 
 La copie du Store a sa propre progression, distincte de celle d’une copie installée avec le `.msi` ou de la version portable en `.zip` : les deux ne partagent ni cartes ni historique. Pour passer de l’une à l’autre, exportez une sauvegarde dans la copie que vous utilisiez et restaurez-la dans l’autre ([Transférer votre progression](#transférer-votre-progression)).
 
+#### Où se trouve votre progression
+
 Sa progression se trouve dans `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, et désinstaller la copie du Store la supprime. Après la configuration, la copie du Store propose une fois d’activer les sauvegardes automatiques, qui enregistrent une copie chaque jour dans le dossier de votre choix ; elles se trouvent aussi dans **Réglages**, **Sauvegardes et données**. Exportez une sauvegarde avant de désinstaller.
 
-Désinstaller : faites un clic droit sur OuiLearn dans le menu Démarrer et choisissez **Désinstaller**, ou passez par **Paramètres**, **Applications**, **Applications installées**.
+#### Désinstaller
+
+Faites un clic droit sur OuiLearn dans le menu Démarrer et choisissez **Désinstaller**, ou passez par **Paramètres**, **Applications**, **Applications installées**.
 
 ### Depuis le fichier téléchargé
 
@@ -88,13 +96,21 @@ Désinstaller : faites un clic droit sur OuiLearn dans le menu Démarrer et cho
 
 Si Windows indique que l’application a été bloquée sans proposer **Exécuter quand même**, c’est que Smart App Control est activé. Il bloque toute application non signée et ne permet aucune exception pour une seule application ([FAQ de Microsoft](https://support.microsoft.com/fr-fr/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). Il se désactive dans l’application Sécurité Windows, à la rubrique du contrôle des applications et du navigateur ; c’est à vous de décider, car cela concerne toutes les applications.
 
-Sans installation : décompressez `OuiLearn-Windows-portable-vX.Y.Z.zip` où vous voulez, par exemple sur une clé USB, et ouvrez `OuiLearn.exe` dans le dossier `OuiLearn`. SmartScreen demande une fois confirmation de la même façon. Cette copie garde sa progression dans un dossier `data` à côté de `OuiLearn.exe`, séparé de celui d’une copie installée. Pour la mettre à jour, quittez OuiLearn et copiez le dossier `data` entier dans le nouveau dossier `OuiLearn`.
+#### La version portable
 
-Mettre à jour : téléchargez le nouveau fichier `.msi` et ouvrez-le. Il remplace la version installée et garde votre progression. SmartScreen peut redemander confirmation.
+Décompressez `OuiLearn-Windows-portable-vX.Y.Z.zip` où vous voulez, par exemple sur une clé USB, et ouvrez `OuiLearn.exe` dans le dossier `OuiLearn`. SmartScreen demande une fois confirmation de la même façon. Cette copie garde sa progression dans un dossier `data` à côté de `OuiLearn.exe`, séparé de celui d’une copie installée. Pour la mettre à jour, quittez OuiLearn et copiez le dossier `data` entier dans le nouveau dossier `OuiLearn`.
+
+#### Mettre à jour
+
+Téléchargez le nouveau fichier `.msi` et ouvrez-le. Il remplace la version installée et garde votre progression. SmartScreen peut redemander confirmation.
+
+#### Où se trouve votre progression
 
 Votre progression se trouve dans `%APPDATA%\OuiLearn`. Tapez ce chemin dans la barre d’adresse de l’Explorateur de fichiers pour l’ouvrir.
 
-Désinstaller : dans **Paramètres**, **Applications**, **Applications installées**, choisissez **⋯** à côté de OuiLearn, puis **Désinstaller** (sous Windows 10 : **Applications et fonctionnalités**, OuiLearn, **Désinstaller**). Votre progression reste dans `%APPDATA%\OuiLearn` tant que vous ne supprimez pas ce dossier.
+#### Désinstaller
+
+Dans **Paramètres**, **Applications**, **Applications installées**, choisissez **⋯** à côté de OuiLearn, puis **Désinstaller** (sous Windows 10 : **Applications et fonctionnalités**, OuiLearn, **Désinstaller**). Votre progression reste dans `%APPDATA%\OuiLearn` tant que vous ne supprimez pas ce dossier.
 
 ## macOS
 
@@ -107,11 +123,17 @@ OuiLearn s’ouvre alors, et s’ouvrira ensuite comme n’importe quelle autre 
 
 Si macOS indique que OuiLearn « est endommagé et ne peut pas être ouvert », le téléchargement est abîmé : téléchargez-le à nouveau. Pour vous assurer que la nouvelle copie est entière, voyez [Vérifier le téléchargement](#vérifier-le-téléchargement-facultatif).
 
-Mettre à jour : ouvrez le nouveau fichier `.dmg`, faites glisser OuiLearn sur Applications et choisissez **Remplacer**. Votre progression est conservée. macOS peut redemander confirmation de la même façon.
+### Mettre à jour
+
+Ouvrez le nouveau fichier `.dmg`, faites glisser OuiLearn sur Applications et choisissez **Remplacer**. Votre progression est conservée. macOS peut redemander confirmation de la même façon.
+
+### Où se trouve votre progression
 
 Votre progression se trouve dans `~/Library/Application Support/OuiLearn`. Dans le Finder, choisissez **Aller**, **Aller au dossier** et collez ce chemin pour l’ouvrir.
 
-Désinstaller : faites glisser OuiLearn depuis Applications vers la Corbeille. Votre progression reste tant que vous ne supprimez pas le dossier ci-dessus.
+### Désinstaller
+
+Faites glisser OuiLearn depuis Applications vers la Corbeille. Votre progression reste tant que vous ne supprimez pas le dossier ci-dessus.
 
 ## Linux
 
@@ -130,11 +152,17 @@ Remplacez ce nom par celui du fichier téléchargé.
 
 Sur beaucoup de bureaux, ouvrir le fichier `.flatpak` lance plutôt la logithèque, qui propose de l’installer. OuiLearn apparaît ensuite dans le menu des applications, ou se lance avec `flatpak run io.github.anotheropencontributor.ouilearn`.
 
-Mettre à jour : installez le nouveau fichier `.flatpak` avec la même commande. Il remplace l’ancienne version et garde votre progression. `flatpak update` ne trouve pas les nouvelles versions, car le fichier n’est relié à aucun dépôt.
+#### Mettre à jour
+
+Installez le nouveau fichier `.flatpak` avec la même commande. Il remplace l’ancienne version et garde votre progression. `flatpak update` ne trouve pas les nouvelles versions, car le fichier n’est relié à aucun dépôt.
+
+#### Où se trouve votre progression
 
 Votre progression se trouve dans `~/.var/app/io.github.anotheropencontributor.ouilearn/data/ouilearn`.
 
-Désinstaller : `flatpak uninstall --user io.github.anotheropencontributor.ouilearn` retire l’application et garde votre progression ; ajoutez `--delete-data` pour effacer aussi votre progression.
+#### Désinstaller
+
+`flatpak uninstall --user io.github.anotheropencontributor.ouilearn` retire l’application et garde votre progression ; ajoutez `--delete-data` pour effacer aussi votre progression.
 
 ### Paquets Debian, Ubuntu et Fedora
 
@@ -145,13 +173,19 @@ sudo apt install ./OuiLearn-Linux-*-amd64.deb     # Debian, Ubuntu, Linux Mint
 sudo dnf install ./OuiLearn-Linux-*-x86_64.rpm    # Fedora
 ```
 
-Mettre à jour : il n’y a pas de dépôt apt ou dnf ; installez donc le nouveau fichier avec la même commande. Votre progression est conservée.
+#### Mettre à jour
 
-Une mise à jour du `.rpm` vers la version 1.1.0 ou une version antérieure retirait OuiLearn du menu des applications. Cette commande l’y remet : `sudo xdg-desktop-menu install /opt/ouilearn/lib/ouilearn-OuiLearn.desktop`. Sous KDE Plasma, `kbuildsycoca6` l’affiche ensuite aussitôt.
+Il n’y a pas de dépôt apt ou dnf ; installez donc le nouveau fichier avec la même commande. Votre progression est conservée.
+
+Sous Fedora, une mise à jour vers la version 1.1.0 ou une version antérieure retirait OuiLearn du menu des applications. Cette commande l’y remet : `sudo xdg-desktop-menu install /opt/ouilearn/lib/ouilearn-OuiLearn.desktop`. Sous KDE Plasma, `kbuildsycoca6` l’affiche ensuite aussitôt.
+
+#### Où se trouve votre progression
 
 Votre progression se trouve dans `~/.local/share/ouilearn`.
 
-Désinstaller : `sudo apt remove ouilearn` ou `sudo dnf remove ouilearn`. Votre progression reste tant que vous ne supprimez pas le dossier ci-dessus.
+#### Désinstaller
+
+`sudo apt remove ouilearn` ou `sudo dnf remove ouilearn`. Votre progression reste tant que vous ne supprimez pas le dossier ci-dessus.
 
 ## Transférer votre progression
 
@@ -173,7 +207,7 @@ Si une page indique qu’il n’y a plus de place sur votre appareil ou que votr
 
 ## Vérifier le téléchargement (facultatif)
 
-Cette étape n’est pas nécessaire pour installer OuiLearn. Elle demande de taper une commande dans un terminal et confirme qu’un fichier est arrivé entier, ce qui aide quand une installation échoue ou qu’un fichier semble abîmé.
+Cette étape n’est pas nécessaire pour installer OuiLearn. Elle est utile quand une installation échoue ou qu’un fichier semble abîmé, et ne demande qu’une commande dans un terminal.
 
 Chaque fichier a un fichier `.sha256` qui contient sa somme de contrôle. Téléchargez les deux dans le même dossier, puis comparez-les :
 

@@ -1,12 +1,10 @@
 # Installing OuiLearn
 
-OuiLearn is free and works offline. Every version is on the [Releases page](https://github.com/anotheropencontributor/OuiLearn/releases), newest first, and the one to install is marked **Latest**. Under **Assets** at the bottom of a release there is one file for each system. For technical users, there is a `.sha256` file beside each one for checking the download.
+OuiLearn is free and works offline. Every version is on the [Releases page](https://github.com/anotheropencontributor/OuiLearn/releases), newest first, and the one to install is marked **Latest**. Under **Assets** at the bottom of a release there is a file for each system, with a `.sha256` file beside it for checking the download.
 
 This guide is also [in French](INSTALL.fr.md).
 
 ## What to install
-
-Pick the one for your device:
 
 | Your device | What to install |
 | --- | --- |
@@ -29,11 +27,11 @@ Macs with an Intel processor aren’t supported.
 
 ## Why your system warns you
 
-Windows and macOS warn before opening an app that isn’t signed with a certificate from Microsoft or Apple. Those certificates are paid for every year, and OuiLearn doesn’t have one yet. Without one the system can’t tell who made the app, so it asks you to confirm. The warning doesn’t mean anything is wrong with the file. The Microsoft Store’s copy is signed by Microsoft, so Windows installs it without a warning. Android asks once for permission to install apps from outside an app store. Flatpak and the Linux packages install without a warning.
+Windows and macOS warn before opening an app that isn’t signed with a certificate from Microsoft or Apple. Those certificates are paid for every year, and OuiLearn doesn’t have one. Without one the system can’t tell who made the app, so it asks you to confirm. The warning doesn’t mean anything is wrong with the file. The Microsoft Store’s copy is signed by Microsoft, so Windows installs it without a warning. Android asks once for permission to install apps from outside an app store. Flatpak and the Linux packages install without a warning.
 
 GitHub Actions builds every file from the public source code in the [Release workflow](../.github/workflows/release.yml), and nobody changes the files by hand afterwards. OuiLearn has no internet permission, no ads, and no tracking ([privacy policy](../PRIVACY.md)).
 
-> You can check a file against the `.sha256` beside it, to be sure it downloaded whole. This is optional, and installing doesn’t need it. [Checking the download](#checking-the-download-optional), at the end of this guide, shows how.
+[Checking the download](#checking-the-download-optional), at the end of this guide, shows how to make sure a file arrived whole. You can skip it.
 
 ## Android
 
@@ -48,11 +46,17 @@ OuiLearn then opens on setup, which asks for your language and your level, teach
 
 To stop the browser or Files app installing other apps, turn the permission off again in **Settings**, **Apps**, **Special app access**, **Install unknown apps** ([Google’s help page](https://support.google.com/pixelphone/answer/7391672)). The menu names differ a little between phone makers.
 
-Updating: download the newer `.apk` and install it the same way. It replaces the app and keeps your progress. Android only installs an update signed with the same key as the installed app, so a copy from another source may refuse to update. If it does, export a backup (see below), uninstall, install the new copy, and restore the backup.
+### Updating
+
+Download the newer `.apk` and install it the same way. It replaces the app and keeps your progress. Android only installs an update signed with the same key as the installed app, so a copy from another source may refuse to update. If it does, [export a backup](#moving-your-progress), uninstall, install the new copy, and restore the backup.
+
+### Where your progress is
 
 Your progress is kept inside the app, where other apps can’t read it. Uninstalling deletes it, so export a backup first.
 
-Uninstalling: press and hold the OuiLearn icon and choose **Uninstall**, or go to **Settings**, **Apps**, **OuiLearn**, **Uninstall**.
+### Uninstalling
+
+Press and hold the OuiLearn icon and choose **Uninstall**, or go to **Settings**, **Apps**, **OuiLearn**, **Uninstall**.
 
 Google plans to require apps installed from outside an app store to come from a registered developer, in some countries first and everywhere from 2027 ([Google’s FAQ](https://developer.android.com/developer-verification/guides/faq)). If your phone says OuiLearn is from an unverified developer, [Google’s help page](https://support.google.com/android/answer/17588095) describes the one-time setting that allows it.
 
@@ -72,9 +76,13 @@ The first time, winget asks you to accept the Microsoft Store’s terms.
 
 The Store copy keeps its progress apart from a copy installed from the `.msi` or the portable `.zip`: the two don’t share cards or history. To carry your progress over, export a backup in the copy you used and restore it in the other ([Moving your progress](#moving-your-progress)).
 
+#### Where your progress is
+
 Its progress is in `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and uninstalling the Store copy deletes it. After setup, the Store copy offers once to turn on automatic backups. These save a copy every day to a folder you choose, and you can also turn them on in **Settings**, **Backups and data**. Export a backup before you uninstall.
 
-Uninstalling: right-click OuiLearn in the Start menu and choose **Uninstall**, or go to **Settings**, **Apps**, **Installed apps**.
+#### Uninstalling
+
+Right-click OuiLearn in the Start menu and choose **Uninstall**, or go to **Settings**, **Apps**, **Installed apps**.
 
 ### From the downloaded file
 
@@ -88,13 +96,21 @@ When OuiLearn opens for the first time, it starts setup. **I have a backup** bri
 
 If Windows says the app was blocked and offers no **Run anyway**, Smart App Control is on. It blocks every unsigned app and has no exception for one app ([Microsoft’s FAQ](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). You can turn it off in **Windows Security**, **App & browser control**, **Smart App Control settings**. That setting affects every app, so it is your call.
 
-Without installing: unzip `OuiLearn-Windows-portable-vX.Y.Z.zip` anywhere, such as a USB stick, and open `OuiLearn.exe` in the `OuiLearn` folder. SmartScreen asks once in the same way. This copy keeps its progress in a `data` folder next to `OuiLearn.exe`, separate from an installed copy. To update it, quit OuiLearn and copy the whole `data` folder into the newer `OuiLearn` folder.
+#### The portable version
 
-Updating: download the newer `.msi` and open it. It replaces the installed version and keeps your progress. SmartScreen may ask again.
+Unzip `OuiLearn-Windows-portable-vX.Y.Z.zip` anywhere, such as a USB stick, and open `OuiLearn.exe` in the `OuiLearn` folder. SmartScreen asks once in the same way. This copy keeps its progress in a `data` folder next to `OuiLearn.exe`, separate from an installed copy. To update it, quit OuiLearn and copy the whole `data` folder into the newer `OuiLearn` folder.
+
+#### Updating
+
+Download the newer `.msi` and open it. It replaces the installed version and keeps your progress. SmartScreen may ask again.
+
+#### Where your progress is
 
 Your progress is in `%APPDATA%\OuiLearn`. Type that into the address bar of File Explorer to open it.
 
-Uninstalling: in **Settings**, **Apps**, **Installed apps**, choose **⋯** beside OuiLearn, then **Uninstall** (on Windows 10, **Apps & features**, OuiLearn, **Uninstall**). Your progress stays in `%APPDATA%\OuiLearn` until you delete that folder.
+#### Uninstalling
+
+In **Settings**, **Apps**, **Installed apps**, choose **⋯** beside OuiLearn, then **Uninstall** (on Windows 10, **Apps & features**, OuiLearn, **Uninstall**). Your progress stays in `%APPDATA%\OuiLearn` until you delete that folder.
 
 ## macOS
 
@@ -107,11 +123,17 @@ OuiLearn then opens, and from then on it opens like any other app. Apple describ
 
 If macOS says OuiLearn “is damaged and can’t be opened”, the download is broken: download it again. To be sure the new copy is whole, see [Checking the download](#checking-the-download-optional).
 
-Updating: open the newer `.dmg`, drag OuiLearn onto Applications, and choose **Replace**. Your progress is kept. macOS may ask again in the same way.
+### Updating
+
+Open the newer `.dmg`, drag OuiLearn onto Applications, and choose **Replace**. Your progress is kept. macOS may ask again in the same way.
+
+### Where your progress is
 
 Your progress is in `~/Library/Application Support/OuiLearn`. In Finder, choose **Go**, **Go to Folder**, and paste that path to open it.
 
-Uninstalling: drag OuiLearn from Applications to the Bin. Your progress stays until you delete the folder above.
+### Uninstalling
+
+Drag OuiLearn from Applications to the Bin. Your progress stays until you delete the folder above.
 
 ## Linux
 
@@ -130,11 +152,17 @@ Use the name of the file you downloaded.
 
 On many desktops, opening the `.flatpak` file opens the software centre instead, which offers to install it. OuiLearn then appears in the applications menu, or runs with `flatpak run io.github.anotheropencontributor.ouilearn`.
 
-Updating: install the newer `.flatpak` file with the same command. It replaces the older version and keeps your progress. `flatpak update` doesn’t find new versions, because the file isn’t linked to a repository.
+#### Updating
+
+Install the newer `.flatpak` file with the same command. It replaces the older version and keeps your progress. `flatpak update` doesn’t find new versions, because the file isn’t linked to a repository.
+
+#### Where your progress is
 
 Your progress is in `~/.var/app/io.github.anotheropencontributor.ouilearn/data/ouilearn`.
 
-Uninstalling: `flatpak uninstall --user io.github.anotheropencontributor.ouilearn` removes the app and keeps your progress. Add `--delete-data` to remove your progress too.
+#### Uninstalling
+
+`flatpak uninstall --user io.github.anotheropencontributor.ouilearn` removes the app and keeps your progress. Add `--delete-data` to remove your progress too.
 
 ### Debian, Ubuntu, and Fedora packages
 
@@ -145,13 +173,19 @@ sudo apt install ./OuiLearn-Linux-*-amd64.deb     # Debian, Ubuntu, Linux Mint
 sudo dnf install ./OuiLearn-Linux-*-x86_64.rpm    # Fedora
 ```
 
-Updating: there is no apt or dnf repository, so install the newer file with the same command. Your progress is kept.
+#### Updating
 
-Updating the `.rpm` to 1.1.0 or an earlier version took OuiLearn out of the applications menu. This command puts it back: `sudo xdg-desktop-menu install /opt/ouilearn/lib/ouilearn-OuiLearn.desktop`. On KDE Plasma, `kbuildsycoca6` then shows it straight away.
+There is no apt or dnf repository, so install the newer file with the same command. Your progress is kept.
+
+On Fedora, an update to 1.1.0 or an earlier version took OuiLearn out of the applications menu. This command puts it back: `sudo xdg-desktop-menu install /opt/ouilearn/lib/ouilearn-OuiLearn.desktop`. On KDE Plasma, `kbuildsycoca6` then shows it straight away.
+
+#### Where your progress is
 
 Your progress is in `~/.local/share/ouilearn`.
 
-Uninstalling: `sudo apt remove ouilearn` or `sudo dnf remove ouilearn`. Your progress stays until you delete the folder above.
+#### Uninstalling
+
+`sudo apt remove ouilearn` or `sudo dnf remove ouilearn`. Your progress stays until you delete the folder above.
 
 ## Moving your progress
 
@@ -173,7 +207,7 @@ If a page says that your device or your disk is full, OuiLearn doesn’t have th
 
 ## Checking the download (optional)
 
-You don’t need this step to install OuiLearn. It confirms that a file arrived whole, which helps when an install fails or a file seems broken. You type one command in a terminal.
+You don’t need this to install OuiLearn. It helps when an install fails or a file seems broken, and takes one command in a terminal.
 
 Each file has a `.sha256` file holding its checksum. Download both into the same folder, then compare them:
 

@@ -1,8 +1,8 @@
 # Google Play
 
-This page lists what Google Play asks for, where each item is in the repository, and what the app answers on Play's forms. The repository holds the store text, the graphics, the privacy policy, and the signed app bundle.
+What Google Play asks for, where each item is, and what the app answers on Play's forms.
 
-## What the repository provides
+## What Play asks for
 
 | Play Console asks for | Where it is |
 | --- | --- |

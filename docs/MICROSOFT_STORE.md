@@ -1,6 +1,6 @@
 # Microsoft Store
 
-This page describes how the Windows app is packaged for the Microsoft Store, what Partner Center asks for, and where each item is in the repository. The Store takes an MSIX package, signs it with Microsoft's certificate, and keeps it up to date on each computer. So Store installs show no SmartScreen warning.
+How the Windows app is packaged for the Microsoft Store, what Partner Center asks for, and where each item is. The Store takes an MSIX package, signs it with Microsoft's certificate, and keeps it up to date on each computer, so Store installs show no SmartScreen warning.
 
 OuiLearn is on the Store at [apps.microsoft.com/detail/9NLR0GPDM2P5](https://apps.microsoft.com/detail/9NLR0GPDM2P5), for Windows 10 version 1809 and later. winget installs the same copy from the Store's source with `winget install 9NLR0GPDM2P5 --source msstore`. The README's badge is Microsoft's own image, linked from `get.microsoft.com` rather than copied into the repository. The dark version shows on light pages and the light version on dark ones. Microsoft's [badge guidance](https://learn.microsoft.com/windows/apps/publish/microsoft-store-app-badge) asks that it not be recoloured or altered.
 
@@ -14,9 +14,13 @@ Each GitHub release carries `StoreUpload-OuiLearn-MicrosoftStore-<tag>.msix` wit
 
 The package itself is unsigned. Windows doesn't install an unsigned package from the file, so it is only for uploading. People on Windows install the `.msi`, the portable `.zip`, or the Store's copy.
 
-Version: the Store takes four numbers, the first not 0 and the last 0. Each upload must be higher than the last. The package keeps the version's first two numbers and carries the `versionCode` in the third: 1.0.0 (versionCode 22) is 1.0.22.0, 1.1.0 (24) is 1.1.24.0, and 1.2.0 (25) is 1.2.25.0.
+### Version
 
-Identity: `msixIdentity` in `desktop/build.gradle.kts` holds the package name, publisher, and publisher display name. Partner Center only takes a package whose identity matches the one it gives the app under **Product management › Product identity**:
+The Store takes four numbers, the first not 0 and the last 0, and each upload must be higher than the one before. The package keeps the version's first two numbers and carries the `versionCode` in the third: 1.2.0 (versionCode 25) is 1.2.25.0, and 2.1.0 (30) is 2.1.30.0.
+
+### Identity
+
+`msixIdentity` in `desktop/build.gradle.kts` holds the package name, publisher, and publisher display name. Partner Center only takes a package whose identity matches the one it gives the app under **Product management › Product identity**:
 
 | Field | Value |
 | --- | --- |
@@ -26,11 +30,15 @@ Identity: `msixIdentity` in `desktop/build.gradle.kts` holds the package name, p
 
 Windows makes the package family name, `OuiLearn.OuiLearn_efbhvh75cr4ta`, from the name and publisher. The **Desktop packages** workflow checks that the test install gets that name, so a changed identity fails before it reaches the Store. The Store ID is `9NLR0GPDM2P5`.
 
-Progress: the Store copy keeps its progress apart from an installed `.msi` copy, in `%APPDATA%\OuiLearn-Store` as the app sees it. Windows keeps that folder inside the package, at `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and deletes it when the app is uninstalled, without running anything from the app at that moment. So once setup and the tour are done, the Store copy offers daily automatic backups, once, and Settings says that uninstalling deletes its progress. [DESKTOP.md](DESKTOP.md) has the details.
+### Where progress is kept
 
-Capability: the package asks for `runFullTrust`, which every desktop app packaged this way needs. OuiLearn uses it to read and write its own files and the backups the user chooses. It is a restricted capability, so Partner Center asks why it is used when the package is uploaded.
+The Store copy keeps its progress apart from an installed `.msi` copy, in `%APPDATA%\OuiLearn-Store` as the app sees it. Windows keeps that folder inside the package, at `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and deletes it when the app is uninstalled, without running anything from the app at that moment. So once setup and the tour are done, the Store copy offers daily automatic backups, once, and Settings says that uninstalling deletes its progress. [DESKTOP.md](DESKTOP.md) has the details.
 
-## What the repository provides
+### Capability
+
+The package asks for `runFullTrust`, which every desktop app packaged this way needs. OuiLearn uses it to read and write its own files and the backups the user chooses. It is a restricted capability, so Partner Center asks why it is used when the package is uploaded.
+
+## What Partner Center asks for
 
 | Partner Center asks for | Where it is |
 | --- | --- |
@@ -43,7 +51,13 @@ Capability: the package asks for `runFullTrust`, which every desktop app package
 | 2:3 poster art, 1440 × 2160, and 1:1 box art, 2160 × 2160 | `ms-poster-1440x2160.png` and `ms-box-2160x2160.png` in the same folder, drawn by the same script. Both are optional |
 | Privacy policy URL | `https://github.com/anotheropencontributor/OuiLearn/blob/main/PRIVACY.md` |
 
-The package declares English and French, with no region, and Partner Center asks for a listing in each. Each listing has its own folder: `en` and `fr`. The description names the variants the app supports instead: its interface in English, French, or Québec French; US, Canadian, or UK spelling for the English; and the French of France or of Québec to learn. The French listing is read in France, Canada, and elsewhere, so it uses France's spacing and words that both regions use (*application*, *achats*), and its keywords name both FLE and *français langue seconde*. The text describes the desktop app, with its keyboard shortcuts, right-click menus, and tray icon, and leaves out what only Android has, such as the home-screen widget and look-up from other apps. `tools/check_store_text.py`, which CI runs, checks each field against the Store's limits. Screenshots are not in the repository. Partner Center lists the sizes it takes.
+The package declares English and French, with no region, and Partner Center asks for a listing in each. Their folders are `en` and `fr`.
+
+The description names the variants the app supports instead: its interface in English, French, or Québec French; US, Canadian, or UK spelling for the English; and the French of France or of Québec to learn.
+
+The French listing is read in France, Canada, and elsewhere, so it uses France's spacing and words that both regions use (*application*, *achats*), and its keywords name both FLE and *français langue seconde*.
+
+The text describes the desktop app, with its keyboard shortcuts, right-click menus, and tray icon, and leaves out what only Android has, such as the home-screen widget and look-up from other apps. `tools/check_store_text.py`, which CI runs, checks each field against the Store's limits. Screenshots are not in the repository. Partner Center lists the sizes it takes.
 
 ## What the app answers
 

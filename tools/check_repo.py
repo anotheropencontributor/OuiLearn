@@ -523,6 +523,17 @@ def check_settings_and_docs(errors: list[tuple[str, str]]) -> None:
     elif " ".join(quoted[quoted.index(heading):].split()) != " ".join(licence[licence.index(heading):].split()):
         errors.append(("App Store permission", "the permission at the end of LICENSE differs from APP-STORE-PERMISSION.md"))
 
+    # 4. The iOS UI tests find what they tap by its label, and only run on a Mac, long after a string was reworded.
+    shown: list[str] = []
+    for path in (ROOT / "ui/src/commonMain/composeResources").glob("values*/strings.xml"):
+        strings, plurals = parse_strings(path)
+        shown += [text for text, _ in strings.values()] + [text for forms in plurals.values() for text in forms.values()]
+    screens = (ROOT / "ios/Screens/ScreensTests.swift").read_text(encoding="utf-8")
+    for m in re.finditer(r'(press\(|button\(|labelStartingWith: |navigationBars\[)"([^"\\]+)"', screens):
+        whole = m.group(1) != "labelStartingWith: "
+        if not any(text == m.group(2) if whole else text.startswith(m.group(2)) for text in shown):
+            errors.append(("iOS tests", f"ScreensTests.swift looks for “{m.group(2)}”, which no string says"))
+
 
 def check_architecture_and_compose(errors: list[tuple[str, str]]) -> None:
     # 1. The commonMain source sets of core, data and ui must stay platform-free.

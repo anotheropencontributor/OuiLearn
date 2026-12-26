@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 19,
+ "version": 20,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1091,6 +1091,12 @@
      "term": "J'habite un appartement."
     },
     {
+     "term": "J'habite en appartement."
+    },
+    {
+     "term": "Je vis en appartement."
+    },
+    {
      "term": "Je vis dans un appartement."
     }
    ],
@@ -1898,6 +1904,9 @@
     },
     {
      "term": "Quand le magasin ouvre-t-il ?"
+    },
+    {
+     "term": "À quelle heure le magasin ouvre-t-il ?"
     },
     {
      "term": "À quelle heure ouvre le magasin ?"
@@ -4580,6 +4589,12 @@
     },
     {
      "term": "J'ai rencontré ma femme à 20 ans."
+    },
+    {
+     "term": "Quand j'avais vingt ans, j'ai rencontré ma femme."
+    },
+    {
+     "term": "Quand j'avais 20 ans, j'ai rencontré ma femme."
     }
    ],
    "tags": [
@@ -4750,6 +4765,9 @@
    "synonyms": [
     {
      "term": "Je suis pas d'accord."
+    },
+    {
+     "term": "Ce n'est pas mon avis."
     }
    ],
    "tags": [
@@ -5082,7 +5100,7 @@
    "level": "B1",
    "term": "Ce n'est pas ce que j'avais commandé.",
    "en": [
-    "That's not what I'd ordered."
+    "That's not what I ordered."
    ],
    "synonyms": [
     {
@@ -5090,6 +5108,9 @@
     },
     {
      "term": "C'est pas ce que j'ai commandé."
+    },
+    {
+     "term": "C'est pas ce que j'avais commandé."
     }
    ],
    "tags": [
@@ -5203,6 +5224,12 @@
     },
     {
      "term": "Quels sont tes atouts ?"
+    },
+    {
+     "term": "Quelles sont vos qualités ?"
+    },
+    {
+     "term": "Quelles sont tes qualités ?"
     }
    ],
    "tags": [
@@ -5569,6 +5596,18 @@
     },
     {
      "term": "Si j'avais du temps, j'apprendrais à jouer du piano."
+    },
+    {
+     "term": "J'apprendrais le piano si j'avais le temps."
+    },
+    {
+     "term": "J'apprendrais le piano si j'avais du temps."
+    },
+    {
+     "term": "J'apprendrais à jouer du piano si j'avais le temps."
+    },
+    {
+     "term": "J'apprendrais à jouer du piano si j'avais du temps."
     }
    ],
    "tags": [
@@ -5826,6 +5865,24 @@
     },
     {
      "term": "Je suis pas du tout fâchée."
+    },
+    {
+     "term": "Je ne suis pas en colère du tout."
+    },
+    {
+     "term": "Je suis pas en colère du tout."
+    },
+    {
+     "term": "Je ne suis pas du tout en colère."
+    },
+    {
+     "term": "Je suis pas du tout en colère."
+    },
+    {
+     "term": "Je ne suis pas en colère pantoute."
+    },
+    {
+     "term": "Je suis pas en colère pantoute."
     }
    ],
    "tags": [
@@ -5941,6 +5998,9 @@
     },
     {
      "term": "Cordialement"
+    },
+    {
+     "term": "Bien à vous,"
     }
    ],
    "tags": [
@@ -6260,6 +6320,9 @@
     },
     {
      "term": "De quoi s'agit-il ?"
+    },
+    {
+     "term": "Ça traite de quoi ?"
     }
    ],
    "tags": [
@@ -6431,6 +6494,18 @@
     },
     {
      "term": "Les prix ont monté de 5 %."
+    },
+    {
+     "term": "Les prix ont monté de 5 pour cent."
+    },
+    {
+     "term": "Les prix sont montés de cinq pour cent."
+    },
+    {
+     "term": "Les prix sont montés de 5 %."
+    },
+    {
+     "term": "Les prix sont montés de 5 pour cent."
     }
    ],
    "tags": [
@@ -6797,6 +6872,9 @@
    "synonyms": [
     {
      "term": "Nous n'avions jamais vu la mer."
+    },
+    {
+     "term": "On avait jamais vu la mer."
     }
    ],
    "tags": [
@@ -7130,6 +7208,11 @@
    "en": [
     "She told me she was ill."
    ],
+   "synonyms": [
+    {
+     "term": "Elle m'a dit être malade."
+    }
+   ],
    "tags": [
     "b2-reported"
    ],
@@ -7254,9 +7337,9 @@
    "id": "ls-b2-concession-il-est-riche-et-pourtant-il",
    "type": "sentence",
    "level": "B2",
-   "term": "Il est riche, et pourtant il n'est pas heureux.",
+   "term": "Il est riche, et pourtant il compte chaque centime.",
    "en": [
-    "He's rich, and yet he's not happy."
+    "He's rich, and yet he counts every penny."
    ],
    "tags": [
     "b2-concession"
@@ -7433,6 +7516,12 @@
     },
     {
      "term": "Qui s'occupe de ça ?"
+    },
+    {
+     "term": "Qui est-ce qui s'en charge ?"
+    },
+    {
+     "term": "Qui se charge de ça ?"
     }
    ],
    "tags": [
@@ -7496,9 +7585,9 @@
    "id": "ls-b2-hedge-c-est-un-peu-complique-en",
    "type": "sentence",
    "level": "B2",
-   "term": "C'est un peu compliqué, en quelque sorte.",
+   "term": "C'est un peu compliqué, en fait.",
    "en": [
-    "It's a bit complicated, in a way."
+    "It's a bit complicated, actually."
    ],
    "tags": [
     "b2-hedge"
@@ -7534,6 +7623,12 @@
     },
     {
      "term": "C'est pas fameux."
+    },
+    {
+     "term": "Ce n'est pas top."
+    },
+    {
+     "term": "C'est pas top."
     }
    ],
    "tags": [
@@ -7573,12 +7668,15 @@
    "level": "B2",
    "term": "C'est demain que je pars.",
    "en": [
-    "It's tomorrow that I'm leaving."
+    "It's tomorrow I'm leaving."
    ],
    "tags": [
     "c1-emphasis"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "It's tomorrow that I'm leaving."
+   ]
   },
   {
    "id": "ls-c1-emphasis-ce-qui-m-enerve-c-est",
@@ -7620,7 +7718,7 @@
    "level": "B2",
    "term": "Le chocolat, j'adore ça.",
    "en": [
-    "Chocolate, I love it."
+    "Chocolate? I love it."
    ],
    "tags": [
     "c1-emphasis"
@@ -7708,6 +7806,12 @@
     },
     {
      "term": "C'est quoi, ce machin ?"
+    },
+    {
+     "term": "Qu'est-ce que c'est que ce machin ?"
+    },
+    {
+     "term": "C'est quoi, cette chose ?"
     }
    ],
    "tags": [
@@ -8106,6 +8210,11 @@
    "term": "Il m'a posé un lapin.",
    "en": [
     "He stood me up."
+   ],
+   "synonyms": [
+    {
+     "term": "Il m'a fait faux bond."
+    }
    ],
    "tags": [
     "c1-idioms"
@@ -8559,7 +8668,7 @@
      "term": "Voilà l'outil dont vous avez besoin."
     }
    ],
-   "notes": "Avoir besoin de, so dont.",
+   "notes": "« Avoir besoin de », so « dont ».",
    "tags": [
     "b2-dont-lequel"
    ],
@@ -8604,7 +8713,7 @@
    "en": [
     "It's a project I really care about."
    ],
-   "notes": "Tenir à, so auquel.",
+   "notes": "« Tenir à », so « auquel ».",
    "tags": [
     "b2-dont-lequel"
    ],
@@ -8766,7 +8875,7 @@
    "en": [
     "My wallet was stolen."
    ],
-   "notes": "With voler, donner, dire and other verbs with à, English passives like I was told become on: « on m'a dit ».",
+   "notes": "The person you tell something to or steal something from can't be the subject of a French passive. Use « on »: « on m'a dit » (I was told).",
    "tags": [
     "b2-passive"
    ],
@@ -8951,7 +9060,7 @@
    "en": [
     "She had her hair cut."
    ],
-   "notes": "Fait doesn't agree when an infinitive follows.",
+   "notes": "« Fait » doesn't agree when an infinitive follows.",
    "tags": [
     "b2-faire-faire"
    ],
@@ -9379,6 +9488,36 @@
     },
     {
      "term": "Je suis fauchée."
+    },
+    {
+     "term": "J'ai pas une thune."
+    },
+    {
+     "term": "J'ai plus une thune."
+    },
+    {
+     "term": "Je suis à sec."
+    },
+    {
+     "term": "J'ai pas une cenne."
+    },
+    {
+     "term": "J'ai plus une cenne."
+    },
+    {
+     "term": "J'ai pas un sou."
+    },
+    {
+     "term": "J'ai pas de fric."
+    },
+    {
+     "term": "J'ai plus de fric."
+    },
+    {
+     "term": "J'ai plus un sou."
+    },
+    {
+     "term": "Je n'ai plus un rond."
     }
    ],
    "notes": "Familier for « je n'ai pas d'argent ».",
@@ -9475,6 +9614,15 @@
     },
     {
      "term": "Les enjeux sont élevés."
+    },
+    {
+     "term": "Les enjeux sont de taille."
+    },
+    {
+     "term": "Les enjeux sont considérables."
+    },
+    {
+     "term": "L'enjeu est considérable."
     }
    ],
    "tags": [
@@ -9643,6 +9791,12 @@
     },
     {
      "term": "C'est pas tout à fait ce à quoi je m'attendais."
+    },
+    {
+     "term": "Ce n'est pas exactement ce à quoi je m'attendais."
+    },
+    {
+     "term": "Ce n'est pas vraiment ce que j'attendais."
     }
    ],
    "tags": [
@@ -9690,6 +9844,15 @@
     },
     {
      "term": "Pas faux."
+    },
+    {
+     "term": "T'as pas tort."
+    },
+    {
+     "term": "Tu n'as pas tort."
+    },
+    {
+     "term": "Vous n'avez pas tort."
     }
    ],
    "tags": [
@@ -9748,7 +9911,7 @@
    "level": "C1",
    "term": "Il n'est pas très doué, hein.",
    "en": [
-    "He's not exactly talented, is he."
+    "He's not exactly talented, is he?"
    ],
    "tags": [
     "c1-irony"
@@ -9944,13 +10107,28 @@
      "term": "Ça me soûle."
     },
     {
+     "term": "Ça me soule."
+    },
+    {
      "term": "Ça me gonfle."
+    },
+    {
+     "term": "Ça me gave."
     },
     {
      "term": "Ça me rend dingue."
     },
     {
      "term": "Ça me prend la tête."
+    },
+    {
+     "term": "Ça me tape sur les nerfs."
+    },
+    {
+     "term": "Ça me tape sur le système."
+    },
+    {
+     "term": "Ça me casse les pieds."
     }
    ],
    "notes": "Casual, all ages.",
@@ -10014,6 +10192,24 @@
    "synonyms": [
     {
      "term": "Quoi que vous fassiez, je vous soutiendrai."
+    },
+    {
+     "term": "Quoi que tu fasses, je te soutiens."
+    },
+    {
+     "term": "Quoi que vous fassiez, je vous soutiens."
+    },
+    {
+     "term": "Quoi que tu fasses, je vais te soutenir."
+    },
+    {
+     "term": "Quoi que vous fassiez, je vais vous soutenir."
+    },
+    {
+     "term": "Peu importe ce que tu fais, je te soutiendrai."
+    },
+    {
+     "term": "Peu importe ce que vous faites, je vous soutiendrai."
     }
    ],
    "tags": [
@@ -10064,7 +10260,7 @@
    "id": "ls-c1-essay-on-peut-se-demander-dans-quelle",
    "type": "sentence",
    "level": "C1",
-   "term": "On peut se demander dans quelle mesure le progrès technique rend plus libre.",
+   "term": "On peut se demander dans quelle mesure le progrès technique nous rend plus libres.",
    "en": [
     "One may ask to what extent technical progress makes us freer."
    ],
@@ -10384,6 +10580,12 @@
     },
     {
      "term": "Étant donné les circonstances, la réunion est remise."
+    },
+    {
+     "term": "Étant données les circonstances, la réunion est reportée."
+    },
+    {
+     "term": "Étant donné les circonstances, la réunion est repoussée."
     }
    ],
    "tags": [
@@ -10601,6 +10803,30 @@
     },
     {
      "term": "Sauf stipulation contraire, le loyer est dû le 1er du mois."
+    },
+    {
+     "term": "Sauf accord contraire, le loyer est payable le premier du mois."
+    },
+    {
+     "term": "Sauf accord contraire, le loyer est payable le 1er du mois."
+    },
+    {
+     "term": "Sauf accord contraire, le loyer est dû le premier du mois."
+    },
+    {
+     "term": "Sauf accord contraire, le loyer est dû le 1er du mois."
+    },
+    {
+     "term": "Sauf convention contraire, le loyer est payable le premier du mois."
+    },
+    {
+     "term": "Sauf convention contraire, le loyer est payable le 1er du mois."
+    },
+    {
+     "term": "Sauf convention contraire, le loyer est dû le premier du mois."
+    },
+    {
+     "term": "Sauf convention contraire, le loyer est dû le 1er du mois."
     }
    ],
    "tags": [
@@ -10721,6 +10947,9 @@
     },
     {
      "term": "Il y eut un silence assourdissant."
+    },
+    {
+     "term": "Il y a eu un silence assourdissant."
     },
     {
      "term": "C'était un silence assourdissant."
@@ -12596,7 +12825,7 @@
    "en": [
     "That's all I need."
    ],
-   "notes": "With a verb built with de, what is ce dont. Not « C'est tout ce que j'ai besoin. »",
+   "notes": "With a verb built with de, 'what' is ce dont. Not « C'est tout ce que j'ai besoin. »",
    "tags": [
     "mistake:ce-dont"
    ],
@@ -12615,7 +12844,7 @@
      "term": "Ce dont je parle, c'est de votre avenir."
     }
    ],
-   "notes": "With a verb built with de, what is ce dont. Not « Ce que je parle, c'est de ton avenir. »",
+   "notes": "With a verb built with de, 'what' is ce dont. Not « Ce que je parle, c'est de ton avenir. »",
    "tags": [
     "mistake:ce-dont"
    ],
@@ -12634,7 +12863,7 @@
      "term": "Le livre dont je vous ai parlé est sorti."
     }
    ],
-   "notes": "With a verb built with de, what is ce dont. Not « Le livre que je t'ai parlé est sorti. »",
+   "notes": "With a verb built with de, 'what' is ce dont. Not « Le livre que je t'ai parlé est sorti. »",
    "tags": [
     "mistake:ce-dont"
    ],
@@ -13435,7 +13664,7 @@
    "level": "A2",
    "term": "Du café et un croissant.",
    "en": [
-    "A coffee and a croissant."
+    "Some coffee and a croissant."
    ],
    "notes": "Et is and, est is is. Not « Du café est un croissant. »",
    "tags": [
@@ -14282,7 +14511,7 @@
    "level": "C1",
    "term": "Il faut pallier le manque de personnel.",
    "en": [
-    "The staff shortage has to be made up for."
+    "We have to make up for the staff shortage."
    ],
    "notes": "Pallier takes a direct object. Not « Il faut pallier au manque de personnel. »",
    "tags": [

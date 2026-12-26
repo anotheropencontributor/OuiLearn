@@ -245,7 +245,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
 - `a1-market` | Shop at the market | Ask for quantities of food and pay.
 - `a1-verbs` | Essential verbs in the present | Conjugate être, avoir, aller, faire and regular -er verbs in the present.
-- `a2-plans` | Talk about your plans | Say what you're going to do with the near future.
+- `a2-plans` | Talk about your plans | Say what you're going to do, with aller and an infinitive.
 - `a1-understand` | When you don't understand | Ask people to repeat, slow down, spell or explain a word.
 - `a1-free-time` | Talk about your free time | Say what you do in your free time and how often.
 - `a1-messages` | Send short messages | Write short texts to say you're late and to fix a time and a place.
@@ -283,11 +283,11 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 
 ### B1 lessons
 
-- `b1-story` | Tell a story | Combine the imparfait and the passé composé in a story.
+- `b1-story` | Tell a story | Set the scene with the imparfait, then say what happened with the passé composé.
 - `b1-opinion` | Give your opinion | Say what you think and ask others for their view.
 - `b1-agree` | Agree and disagree | Agree, disagree and partly agree without sounding rude.
 - `b2-cause` | Cause and consequence | Explain why things happen and what follows.
-- `b1-advice` | Give advice | Suggest what someone should do with the conditional.
+- `b1-advice` | Give advice | Use the conditional to suggest what someone should do.
 - `b1-complain` | Make a complaint | Explain a problem firmly and politely and ask for a solution.
 - `b1-interview` | Job interview | Present your experience and strengths in an interview.
 - `b1-subjunctive` | First steps with the subjunctive | Use the subjunctive after il faut que, je veux que, pour que and avant que.
@@ -309,14 +309,14 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 
 ### B2 lessons
 
-- `b2-doubt` | Wishes, doubts and necessity | Use the subjunctive after wanting, doubting and needing.
+- `b2-doubt` | Wishes, doubts, and necessity | Use the subjunctive after wanting, doubting, and needing.
 - `b2-debate` | Build an argument | Structure a point of view with connectors.
 - `b2-regrets` | Regrets and reproaches | Talk about what you should have done with the past conditional.
 - `b2-reported` | Report what someone said | Use reported speech and shift the tenses.
 - `b2-concession` | Concede a point | Say 'although' and 'even so' in several ways.
-- `b2-negotiate` | Negotiate | Make offers, set conditions and reach a compromise.
-- `b2-meetings` | Take part in a meeting | Open, follow and contribute to a work meeting.
-- `b2-hedge` | Soften what you say | Hedge, soften and avoid sounding blunt.
+- `b2-negotiate` | Negotiate | Make offers, set conditions, and reach a compromise.
+- `b2-meetings` | Take part in a meeting | Open a work meeting, follow it, and have your say.
+- `b2-hedge` | Soften what you say | Hedge, soften, and avoid sounding blunt.
 - `c1-emphasis` | Add emphasis | Highlight what matters with cleft sentences and dislocation.
 - `b2-casual` | Speak casually | Understand and use relaxed everyday spoken French.
 - `b2-anecdote` | Tell an anecdote | Tell a short, lively story that keeps people listening.
@@ -324,18 +324,18 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b2-animal-idioms` | Animal idioms | Understand and use the animal idioms French speakers use in everyday conversation.
 - `b2-sound-native` | Sound like a native | Drop the textbook phrasing and use the set phrases people actually say.
 - `c1-idioms` | Everyday idioms | Understand and use idioms that native speakers use daily.
-- `b2-news` | Follow and discuss the news | Understand how the news reports facts, rumours and sources, and talk about it.
+- `b2-news` | Follow and discuss the news | Understand how the news reports facts, rumours, and sources, and talk about it.
 - `c1-nominal` | Write in a formal style | Turn verbs into nouns for concise, formal writing.
-- `b2-formal-letter` | Write a cover letter and a formal letter | Open, structure and close a formal letter, such as a job application.
-- `b2-quebec-speech` | Understand spoken Québec French | Follow casual Québec conversation: questions with tu, là, pis, faque and everyday familiar words.
-- `b2-dont-lequel` | Use dont and lequel | Link ideas with dont, lequel and its forms.
-- `c1-possessive-pronouns` | Say mine and yours in a debate | Compare views and things with le mien, le vôtre and celui de.
+- `b2-formal-letter` | Write a cover letter and a formal letter | Open, structure, and close a formal letter, such as a job application.
+- `b2-quebec-speech` | Understand spoken Québec French | Follow casual Québec conversation: questions with tu, là, pis, faque, and everyday familiar words.
+- `b2-dont-lequel` | Use dont and lequel | Link ideas with dont, lequel, and its forms.
+- `c1-possessive-pronouns` | Say mine and yours in a debate | Compare views and things with le mien, le vôtre, and celui de.
 - `b2-passive` | Use the passive | Use the passive, and the everyday ways French avoids it.
 - `b2-futur-anterieur` | Say what will have happened | Say what will be done by a point in the future, and guess about the past.
 - `b2-faire-faire` | Have something done | Say you have something done, or make someone do something.
-- `b2-subjunctive-past` | The past subjunctive | Use the past subjunctive for something already done, after feelings, doubts and bien que.
+- `b2-subjunctive-past` | The past subjunctive | Use the past subjunctive for something already done, after feelings, doubts, and bien que.
 - `b2-agreement` | Past participle agreement with avoir | Make a participle agree when its direct object comes before avoir.
-- `b2-purpose` | Saying why: purpose | Say what you do something for, with pour, afin de, de peur de, de façon à and en vue de.
+- `b2-purpose` | Saying why: purpose | Say what you do something for, with pour, afin de, de peur de, de façon à, and en vue de.
 
 ### C1 lessons
 
@@ -381,10 +381,13 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `chien-fromage-simple` | Le chien et le fromage | Marie de France, retold | 90
 - `cigale-fourmi-simple` | La cigale et la fourmi | Jean de La Fontaine, retold | 90
 - `soleil-mariage-simple` | Le soleil veut se marier | Marie de France, retold | 90
-- `poule-oeufs-or-simple` | La poule aux œufs d'or | Jean de La Fontaine, retold | 100
 - `lion-rat-simple` | Le lion et le rat | Jean de La Fontaine, retold | 100
+- `poule-oeufs-or-simple` | La poule aux œufs d'or | Jean de La Fontaine, retold | 100
 - `renard-bouc-simple` | Le renard et le bouc | Jean de La Fontaine, retold | 110
+- `ardoise-du-cafe` | Le menu du Café de la Gare | OuiLearn | 110 | France | goes with food
 - `poupee-cire-simple` | La poupée de cire | Comtesse de Ségur, retold | 110
+- `semaine-centre-sportif` | La semaine au centre sportif | OuiLearn | 120 | France | goes with leisure
+- `chemin-de-la-maison` | Pour venir chez nous | OuiLearn | 120 | Québec | goes with town
 
 ### A2 texts
 
@@ -398,44 +401,51 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `meunier-ane-simple` | Le meunier, son fils et l'âne | Jean de La Fontaine, retold | 130
 - `renart-anguilles-simple` | Renart et les anguilles | Anonyme, retold | 140
 - `petits-poissons-simple` | Les petits poissons | Comtesse de Ségur, retold | 160
-- `belle-cheveux-or-simple` | La Belle aux cheveux d'or | Madame d'Aulnoy, retold | 170
 - `souhaits-ridicules-simple` | Les souhaits ridicules | Charles Perrault, retold | 170
 - `cadichon-simple` | Cadichon au marché | Comtesse de Ségur, retold | 170
-- `belle-bois-dormant-simple` | La Belle au bois dormant | Charles Perrault, retold | 180
+- `hugo-est-malade` | Hugo est malade | OuiLearn | 180 | France | goes with health
+- `chandail-trop-petit` | Le chandail trop petit | OuiLearn | 190 | Québec | goes with shopping, money
+- `belle-bois-dormant-simple` | La Belle au bois dormant | Charles Perrault, retold | 190
+- `belle-cheveux-or-simple` | La Belle aux cheveux d'or | Madame d'Aulnoy, retold | 190
 - `chaperon-rouge-simple` | Le Petit Chaperon rouge | Charles Perrault, retold | 200
+- `train-en-retard` | Le train de 17 h 52 | OuiLearn | 200 | France | goes with travel, texting
+- `appartement-a-visiter` | Un appartement à visiter | OuiLearn | 210 | France | goes with housing
 - `prince-desir-simple` | Le Prince Désir | Jeanne-Marie Leprince de Beaumont, retold | 210
 
 ### B1 texts
 
-- `loup-agneau-simple` | Le loup et l'agneau | Jean de La Fontaine, retold | 130
+- `loup-agneau-simple` | Le loup et l'agneau | Jean de La Fontaine, retold | 140
 - `chene-roseau-simple` | Le chêne et le roseau | Jean de La Fontaine, retold | 150
 - `cite-des-dames-simple` | La Cité des dames | Christine de Pizan, retold | 160 | goes with politics
 - `voitures-centre-ville` | Faut-il interdire les voitures en centre-ville ? | OuiLearn | 160 | France
 - `loup-chien-simple` | Le loup et le chien | Jean de La Fontaine, retold | 200
-- `chat-botte-simple` | Le Chat botté | Charles Perrault, retold | 200
 - `chevre-seguin-simple` | La chèvre de monsieur Seguin | Alphonse Daudet, retold | 200
 - `premier-juillet` | Le 1er juillet, jour du déménagement | OuiLearn | 200 | Québec
-- `bisclavret-simple` | Bisclavret | Marie de France, retold | 200
-- `oiseau-bleu-simple` | L'Oiseau bleu | Madame d'Aulnoy, retold | 220
+- `bisclavret-simple` | Bisclavret | Marie de France, retold | 210
+- `chat-botte-simple` | Le Chat botté | Charles Perrault, retold | 220
 - `eveque-chandeliers-simple` | Les chandeliers de l'évêque | Victor Hugo, retold | 220
 - `ourson-simple` | Ourson | Comtesse de Ségur, retold | 220
 - `rose-latulipe-simple` | Rose Latulipe | Philippe Aubert de Gaspé fils, retold | 230 | Québec
+- `lettre-candidature` | Une lettre de candidature | OuiLearn | 230 | France | goes with work
+- `affiche-poubelles` | L'affiche du local à poubelles | OuiLearn | 240 | France | goes with environment, housing
 - `cendrillon-simple` | Cendrillon | Charles Perrault, retold | 240
-- `fees-simple` | Les fées | Charles Perrault, retold | 250
+- `oiseau-bleu-simple` | L'Oiseau bleu | Madame d'Aulnoy, retold | 250
 - `tour-du-monde-simple` | Le Tour du monde en quatre-vingts jours | Jules Verne, retold | 260
-- `belle-bete-simple` | La Belle et la Bête | Jeanne-Marie Leprince de Beaumont, retold | 260
+- `fees-simple` | Les fées | Charles Perrault, retold | 260
 - `chasse-galerie-simple` | La chasse-galerie | Honoré Beaugrand, retold | 260 | Québec
+- `belle-bete-simple` | La Belle et la Bête | Jeanne-Marie Leprince de Beaumont, retold | 270
+- `semaine-sans-cellulaire` | Une semaine sans cellulaire | OuiLearn | 300 | Québec | goes with tech, daily
 - `au-clair-de-la-lune` | Au clair de la lune | Chanson populaire | 70 | France
 - `sophie-poupee` | La poupée de cire | Comtesse de Ségur | 120 | France
 - `a-la-claire-fontaine` | À la claire fontaine | Chanson populaire | 220 | Québec
 
 ### B2 texts
 
-- `lupin-arrestation-simple` | L'arrestation d'Arsène Lupin | Maurice Leblanc, retold | 270
 - `micromegas-simple` | Micromégas | Voltaire, retold | 270
-- `parure-simple` | La parure | Guy de Maupassant, retold | 270
 - `trois-mousquetaires-simple` | Trois duels pour un seul jour | Alexandre Dumas, retold | 280
-- `fantome-opera-simple` | Le Fantôme de l'Opéra | Gaston Leroux, retold | 290
+- `lupin-arrestation-simple` | L'arrestation d'Arsène Lupin | Maurice Leblanc, retold | 270
+- `parure-simple` | La parure | Guy de Maupassant, retold | 290
+- `fantome-opera-simple` | Le Fantôme de l'Opéra | Gaston Leroux, retold | 300
 - `derniere-classe-simple` | La dernière classe | Alphonse Daudet, retold | 380
 - `chanson-d-automne` | Chanson d'automne | Paul Verlaine | 50
 - `roses-de-saadi` | Les Roses de Saadi | Marceline Desbordes-Valmore | 80

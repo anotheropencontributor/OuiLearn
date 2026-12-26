@@ -376,10 +376,10 @@ class StatsRepository(
     }
 
     /**
-     * Re-runs [block] when settings change and again when a new study day starts, so an open screen
+     * Re-runs [block] when a setting it can go by changes and again when a new study day starts, so an open screen
      * doesn't show yesterday. [block] can go through years of reviews, so it stays off the main thread.
      */
-    private fun <T> withDay(block: (Settings, Long) -> Flow<T>): Flow<T> = settings.settings.flatMapLatest { s ->
+    private fun <T> withDay(block: (Settings, Long) -> Flow<T>): Flow<T> = settings.counted.flatMapLatest { s ->
         flow {
             // Both, for the date line, as in [studyDays].
             fun dayOf(time: Long) = StudyDay(s.dayStartHour).let { it.dayNumber(time) to it.start(time) }

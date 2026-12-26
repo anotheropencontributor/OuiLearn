@@ -265,6 +265,42 @@ data class Settings(
     fun excludes(entryRegion: String, priority: Int = 0): Boolean =
         priority <= 0 && regionsToStudy.none { it.name == entryRegion }
 
+    /**
+     * These settings with every one that only changes how the app looks, sounds, and is held at its
+     * default. Nothing about cards or progress goes by those, so whatever counts them follows this
+     * ([SettingsRepository.counted]) and isn't worked out again for another colour. A setting left out
+     * here costs time; one that a count goes by must never be here.
+     */
+    fun counted(): Settings = copy(
+        reportButtons = DEFAULTS.reportButtons,
+        wideLayout = DEFAULTS.wideLayout,
+        railSide = DEFAULTS.railSide,
+        hideTabsOnScroll = DEFAULTS.hideTabsOnScroll,
+        smallTabs = DEFAULTS.smallTabs,
+        keyHints = DEFAULTS.keyHints,
+        tabsFollowTextSize = DEFAULTS.tabsFollowTextSize,
+        studyOverviewFolded = DEFAULTS.studyOverviewFolded,
+        autoplay = DEFAULTS.autoplay,
+        voiceAccent = DEFAULTS.voiceAccent,
+        speechRate = DEFAULTS.speechRate,
+        cardTextScale = DEFAULTS.cardTextScale,
+        theme = DEFAULTS.theme,
+        dynamicColor = DEFAULTS.dynamicColor,
+        palette = DEFAULTS.palette,
+        pureBlack = DEFAULTS.pureBlack,
+        highContrast = DEFAULTS.highContrast,
+        uiTextScale = DEFAULTS.uiTextScale,
+        cardFont = DEFAULTS.cardFont,
+        animations = DEFAULTS.animations,
+        animationSpeed = DEFAULTS.animationSpeed,
+        celebrations = DEFAULTS.celebrations,
+        haptics = DEFAULTS.haptics,
+        soundEffects = DEFAULTS.soundEffects,
+        soundVolume = DEFAULTS.soundVolume,
+        swipeGestures = DEFAULTS.swipeGestures,
+        keepScreenOn = DEFAULTS.keepScreenOn,
+    )
+
     /** Sets one or more daily reminder times (minutes from midnight), keeping [reminderMinutes] in sync. */
     fun withReminderTimes(times: List<Int>): Settings {
         val clean = times.map { it.coerceIn(0, 24 * 60 - 1) }.distinct().sorted().take(5)
@@ -332,5 +368,7 @@ data class Settings(
 
         /** The number of easier words a day before the learner sets one. */
         const val EASIER_AT_FIRST = 5
+
+        val DEFAULTS = Settings()
     }
 }

@@ -101,7 +101,7 @@ class RoutineTracker(
     /** A study day whose routine has just been finished. */
     val completed: SharedFlow<Long> = _completed.asSharedFlow()
 
-    val today: StateFlow<RoutineToday?> = settings.settings.flatMapLatest { s ->
+    val today: StateFlow<RoutineToday?> = settings.counted.flatMapLatest { s ->
         if (!s.onboarded) flowOf(null).also { inUse = null } else studyDays(s.dayStartHour, clock, looks).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 

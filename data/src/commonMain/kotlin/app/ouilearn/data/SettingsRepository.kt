@@ -18,8 +18,10 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -35,7 +37,14 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
 
     // Every read and write goes through Settings.sanitized, so a value from an older version, a
     // damaged file or a slider bug can't reach the scheduler or the layout out of range.
-    val settings: Flow<Settings> = store.data.map(::read)
+    val settings: Flow<Settings> = store.data.map(::lastRead)
+
+    /**
+     * The settings that counts of cards and progress go by ([Settings.counted]), and a new value only
+     * when one of those changes. The start and the end of a restore bring one too, as the cards are
+     * replaced in between.
+     */
+    val counted: Flow<Settings> = store.data.map { lastRead(it).counted() to (RESTORING in it) }.distinctUntilChanged().map { it.first }
 
     suspend fun current(): Settings = settings.first()
 
@@ -139,6 +148,15 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     /** Back to a fresh install: setup runs again. Deck versions stay, since the decks are still installed. */
     suspend fun reset() {
         update { Settings(deckVersions = it.deckVersions) }
+    }
+
+    /** What was read last, and what from. The store hands the same object to everyone who follows it, and each would read all of it again. */
+    @Volatile
+    private var last: Pair<Preferences, Settings>? = null
+
+    private fun lastRead(stored: Preferences): Settings {
+        last?.let { (from, settings) -> if (from === stored) return settings }
+        return read(stored).also { last = stored to it }
     }
 
     private fun read(stored: Preferences): Settings =

@@ -933,7 +933,11 @@ private fun ReadingPage(
                 }
                 Unfold(if (under) halfTaken else heard != null && !book) {
                     if (under && line != null) {
-                        Box(Modifier.belowFold(line)) { HalfPanel(Modifier.fillMaxSize().padding(start = 12.dp, end = 12.dp, bottom = 12.dp), otherHalf) }
+                        Box(Modifier.belowFold(line)) { HalfPanel(Modifier.fillMaxSize().padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
+                                // As wide as the text above it.
+                                Box(contentAlignment = Alignment.TopCenter) { Box(Modifier.widthIn(max = READER_WIDTH * readingScale()).fillMaxSize()) { otherHalf() } }
+                            }
+                        }
                         return@Unfold
                     }
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {

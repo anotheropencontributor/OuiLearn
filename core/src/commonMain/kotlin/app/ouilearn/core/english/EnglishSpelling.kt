@@ -544,6 +544,7 @@ object EnglishSpelling {
         oneWay("draught", "draft", "draft"); oneWay("draughts", "drafts", "drafts")
         oneWay("draughtsman", "draftsman", "draftsman"); oneWay("updraught", "updraft", "updraft")
         oneWay("licence", "license"); oneWay("licences", "licenses")
+        oneWay("spelt", "spelled", "spelled") // "Spelled" is right in Britain too.
         oneWay("practise", "practice"); oneWay("practised", "practiced"); oneWay("practising", "practicing"); oneWay("practises", "practices")
         return t
     }

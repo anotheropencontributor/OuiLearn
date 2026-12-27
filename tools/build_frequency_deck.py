@@ -433,7 +433,7 @@ CAPITALISED = {"noël": "Noël", "das": "DAS"}
 # (« chaîne », « boîte »). Typed answers take both.
 RESPELLED = {"traine": "traîne", "boitier": "boîtier"}
 SPELLINGS = CAPITALISED | RESPELLED
-# Nouns that name what their card teaches first in the plural: « des vacances », « des lunettes ». The card has
+# Nouns that name what their card teaches first in the plural: « les vacances », « des lunettes ». The card has
 # the plural as its title, and its other meanings say where the singular is used: « (une vacance) vacancy ».
 # A noun whose singular is ordinary French in the same sense keeps it (« un déchet », « une instruction »).
 FEMININE_PLURAL_TITLES = {

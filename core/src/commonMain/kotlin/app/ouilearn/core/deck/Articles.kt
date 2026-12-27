@@ -58,12 +58,14 @@ object Articles {
     /**
      * A name, or a noun French uses with le, la or les: there is one président de la République, one
      * political left, and « aller aux urgences » or « faire les soldes » are never with un or des.
+     * So is a plural that is mostly met as one known thing, « aller aux toilettes », « pendant les vacances »,
+     * though « des vacances de rêve » is right too. « Des lunettes » and « des gens » are as usual as with les.
      * So are the points of the compass, languages (« l'anglais », where « un anglais » is an Englishman),
      * and a noun whose card teaches it only in a phrase with le, la or les: « battre la chamade »,
      * « rentrer au bercail », « à l'insu de ».
      */
     fun takesDefinite(entry: Entry): Boolean =
-        isNoun(entry) && !takesNone(entry) && entry.id !in COMMON_WITH_A_CAPITAL && (isName(entry.term) || entry.id in DEFINITE_ONLY)
+        isNoun(entry) && !takesNone(entry) && entry.id !in COMMON_WITH_A_CAPITAL && (isName(entry.term) || entry.id in MAINLY_DEFINITE)
 
     /**
      * A noun French uses with no article: « en août », « il est minuit », « virer à tribord », « jouer à
@@ -79,7 +81,7 @@ object Articles {
     // « un Noël en famille », « un joyeux Noël »: a capital, but un like any other noun.
     private val COMMON_WITH_A_CAPITAL = setOf("lx-noel-noun")
 
-    private val DEFINITE_ONLY = setOf(
+    private val MAINLY_DEFINITE = setOf(
         "tp-president-republique",
         "tp-la-gauche",
         "tp-la-droite",
@@ -96,15 +98,39 @@ object Articles {
         "lx-nord-est-noun", "lx-nord-ouest-noun", "lx-sud-est-noun", "lx-sud-ouest-noun",
         "lx-occident-noun", "ponant",
         "petite-reine",
+        "wc",
+        "fr-grandes-vacances",
+        "tp-maths",
+        "decombres",
+        "tp-legislatives",
+        "tp-droits-de-l-homme",
+        "droits-humains",
+        "qc-droits-de-la-personne",
+        "tp-reseaux-sociaux",
+        "arts-plastiques",
+        "ressources-humaines",
+        "pompes-funebres",
+        "premiers-soins",
+        "fr-premiers-secours",
+        "fetes-de-fin-d-annee",
         "lx-aboutissant-noun",
+        "lx-abysse-noun",
+        "lx-affres-noun",
+        "lx-annales-noun",
+        "lx-arcane-noun",
         "lx-auspice-noun",
+        "lx-babine-noun",
         "lx-beaux-arts-noun",
         "lx-bercail-noun",
+        "lx-catacombe-noun",
         "lx-centuple-noun",
         "lx-chamade-noun",
+        "lx-chiotte-noun",
         "lx-confins-noun",
+        "lx-coulisse-noun",
         "lx-dam-noun",
         "lx-depens-noun",
+        "lx-embrun-noun",
         "lx-envi-noun",
         "lx-environ-noun",
         "lx-etouffee-noun",
@@ -112,18 +138,29 @@ object Articles {
         "lx-gent-noun",
         "lx-haute-noun",
         "lx-insu-noun",
+        "lx-intemperie-noun",
         "lx-jacques-noun",
         "lx-limbe-noun",
         "lx-marechaussee-noun",
+        "lx-meninge-noun",
         "lx-normale-noun",
+        "lx-oubliette-noun",
         "lx-parage-noun",
+        "lx-premices-noun",
         "lx-presente-noun",
         "lx-quadruple-noun",
         "lx-rancart-noun",
         "lx-reel-noun",
         "lx-rescousse-noun",
+        "lx-rudiment-noun",
         "lx-sauvette-noun",
         "lx-sortir-noun",
+        "lx-tenebres-noun",
+        "lx-toilette-noun",
+        "lx-tourtereau-noun",
+        "lx-vacance-noun",
+        "lx-vepres-noun",
+        "lx-water-noun",
         "lx-albanais-noun", "lx-anglais-noun", "lx-apache-noun", "lx-arabe-noun", "lx-bengali-noun", "lx-cantonais-noun",
         "lx-catalan-noun", "lx-cherokee-noun", "lx-espagnol-noun", "lx-flamand-noun", "lx-gaelique-noun", "lx-gallo-noun",
         "lx-gaulois-noun", "lx-haitien-noun", "lx-hebreu-noun", "lx-hindi-noun", "lx-klingon-noun", "lx-latin-noun",

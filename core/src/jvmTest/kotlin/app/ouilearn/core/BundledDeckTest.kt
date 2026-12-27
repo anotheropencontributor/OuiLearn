@@ -358,13 +358,13 @@ class BundledDeckTest {
         assertEquals(asUsual.toSet(), singular.toSet(), "Add these to a list of PLURAL_TITLES in tools/build_frequency_deck.py")
     }
 
-    /** « Une vacance » opens « vacances », whose gender the card says, since « des » doesn't. */
+    /** « Une vacance » opens « vacances », whose gender the card says, since « les » and « des » don't. */
     @Test
     fun aPluralTitleKeepsItsGenderAndItsSingular() {
         val forms = WordForms.parse(File(dir, "forms.json").readText())
         val titles = mapOf(
-            "vacance" to ("des vacances" to Gender.FemininePlural), "lunette" to ("des lunettes" to Gender.FemininePlural),
-            "toilette" to ("des toilettes" to Gender.FemininePlural), "épinard" to ("des épinards" to Gender.MasculinePlural),
+            "vacance" to ("les vacances" to Gender.FemininePlural), "lunette" to ("des lunettes" to Gender.FemininePlural),
+            "toilette" to ("les toilettes" to Gender.FemininePlural), "épinard" to ("des épinards" to Gender.MasculinePlural),
             "pectoral" to ("des pectoraux" to Gender.MasculinePlural), "environ" to ("les environs" to Gender.MasculinePlural),
         )
         for ((singular, title) in titles) {
@@ -747,6 +747,41 @@ class BundledDeckTest {
                 "lx-occident-noun" to "l'occident",
                 "ponant" to "le ponant",
                 "petite-reine" to "la petite reine",
+                "lx-toilette-noun" to "les toilettes",
+                "lx-vacance-noun" to "les vacances",
+                "lx-coulisse-noun" to "les coulisses",
+                "lx-babine-noun" to "les babines",
+                "lx-meninge-noun" to "les méninges",
+                "lx-arcane-noun" to "les arcanes",
+                "lx-catacombe-noun" to "les catacombes",
+                "lx-water-noun" to "les waters",
+                "lx-chiotte-noun" to "les chiottes",
+                "lx-oubliette-noun" to "les oubliettes",
+                "lx-tourtereau-noun" to "les tourtereaux",
+                "lx-rudiment-noun" to "les rudiments",
+                "lx-embrun-noun" to "les embruns",
+                "lx-intemperie-noun" to "les intempéries",
+                "lx-abysse-noun" to "les abysses",
+                "wc" to "les WC",
+                "fr-grandes-vacances" to "les grandes vacances",
+                "tp-maths" to "les maths",
+                "lx-tenebres-noun" to "les ténèbres",
+                "lx-annales-noun" to "les annales",
+                "lx-affres-noun" to "les affres",
+                "lx-premices-noun" to "les prémices",
+                "lx-vepres-noun" to "les vêpres",
+                "decombres" to "les décombres",
+                "tp-legislatives" to "les législatives",
+                "tp-droits-de-l-homme" to "les droits de l'homme",
+                "droits-humains" to "les droits humains",
+                "qc-droits-de-la-personne" to "les droits de la personne",
+                "tp-reseaux-sociaux" to "les réseaux sociaux",
+                "arts-plastiques" to "les arts plastiques",
+                "ressources-humaines" to "les ressources humaines",
+                "pompes-funebres" to "les pompes funèbres",
+                "premiers-soins" to "les premiers soins",
+                "fr-premiers-secours" to "les premiers secours",
+                "fetes-de-fin-d-annee" to "les fêtes de fin d'année",
                 "lx-aboutissant-noun" to "les aboutissants",
                 "lx-auspice-noun" to "les auspices",
                 "lx-beaux-arts-noun" to "les beaux-arts",

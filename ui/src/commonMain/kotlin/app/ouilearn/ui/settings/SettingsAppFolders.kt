@@ -28,6 +28,7 @@ import app.ouilearn.data.AutoBackupSchedule
 import app.ouilearn.data.CardFont
 import app.ouilearn.data.Palette
 import app.ouilearn.data.RailSide
+import app.ouilearn.data.RateOffer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.about.releaseNotes
@@ -431,7 +432,10 @@ internal fun AboutFolder(
             Store.GooglePlay -> Res.string.settings_rate_google
             Store.MicrosoftStore -> Res.string.settings_rate_microsoft
         }
-        ActionRow(stringResource(Res.string.settings_rate), stringResource(where), listing::rate)
+        ActionRow(stringResource(Res.string.settings_rate), stringResource(where)) {
+            vm.update(RateOffer::answered)
+            listing.rate()
+        }
     }
     ActionRow(stringResource(Res.string.settings_replay_tour), pluralStringResource(Res.plurals.settings_replay_tour_summary, TOUR_PAGES, TOUR_PAGES)) {
         vm.update { it.copy(tutorialSeen = false) }

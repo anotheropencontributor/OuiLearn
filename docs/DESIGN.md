@@ -6,7 +6,7 @@ This page says what OuiLearn is for, how each part of it behaves, and why. [FEAT
 | --- | --- |
 | Studying | [Scheduling](#scheduling), [daily limits](#daily-limits-and-extra-cards), [after a break](#after-a-break), [marks](#cards-marked-i-know-it-or-not-sure), [directions](#card-directions), [levels](#levels), [answer checking](#answer-checking) |
 | Cards | [Where the content comes from](#where-the-content-comes-from), [homograph genders](#homograph-genders), [regional forms](#regional-forms), [explicit meanings](#explicit-meanings), [making a card](#making-a-card), [cards from a list](#cards-from-a-list), [personal notes](#personal-notes) |
-| Pages | [Today](#today), [topics](#topic-focus), [the trainers](#a-trainers-first-page), [lessons](#lessons), [reading](#reading), [tapping a word](#tapping-a-word-and-the-underline), [finding something](#finding-something), [progress](#progress-and-the-picture-to-share), [routines](#sharing-a-routine), [the first two weeks](#a-plan-for-the-first-two-weeks), [setup](#setup-and-the-tour) |
+| Pages | [Today](#today), [topics](#topic-focus), [the trainers](#a-trainers-first-page), [lessons](#lessons), [reading](#reading), [tapping a word](#tapping-a-word-and-the-underline), [finding something](#finding-something), [progress](#progress-and-the-picture-to-share), [routines](#sharing-a-routine), [the first two weeks](#a-plan-for-the-first-two-weeks), [setup](#setup-and-the-tour), [rating the app](#rating-the-app) |
 | Look and movement | [Appearance](#appearance), [tabs and motion](#tabs-and-motion), [wide screens and keyboards](#wide-screens-and-keyboards), [moving between screens](#moving-between-screens-vibration-and-sound) |
 | Underneath | [No server](#no-server), [backups](#backups), [updates and progress](#updates-and-progress), [every platform](#one-program-on-every-platform), [reproducible builds](#reproducible-builds) |
 
@@ -386,6 +386,10 @@ A tour of six pages follows the tabs in order: Today (with how to grade), Learn,
 ### After an update that moves things
 
 People who used the app before 2.0.0 see a page once, **A few things have moved**, the first time they open Today themselves. It names what changed place, with a button to each. It also says that Progress counts words known, which can be fewer than before, gives both numbers when they differ, and says that nothing was removed. Someone who opened the app from the reminder, the widget, a shortcut, or a shared word gets what they opened it for first, and the page waits. It can be read again in Settings, under **Help and about**.
+
+### Rating the app
+
+A copy from Google Play or the Microsoft Store can be rated there, and a learner who has had a week with the app is told so once. It is a card above the list in Settings and not a question over a page, because nothing should come between a learner and their cards. The card doesn't ask whether they like the app. It says where a rating can be left, and closing it is as good an answer as opening the store. The row under **Help and about** stays for later.
 
 ### Answer checking
 

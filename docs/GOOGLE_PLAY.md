@@ -37,7 +37,7 @@ The listing's category is Education, the app is free, and the contact address is
 
 ## Ratings
 
-**Rate OuiLearn**, under **Settings → Help and about**, opens the app's page on Google Play. Only a copy that Google Play installed or last updated has the row ([FEATURES.md](FEATURES.md#feedback)). The app never asks for a rating by itself and offers nothing for one. Play's [policy on ratings](https://support.google.com/googleplay/android-developer/answer/9898684) forbids incentives and deceptive pop-ups, and its [guide to in-app reviews](https://developer.android.com/guide/playcore/in-app-review) says that a button should lead to the store.
+**Rate OuiLearn**, under **Settings → Help and about**, opens the app's page on Google Play. Only a copy that Google Play installed or last updated has the row ([FEATURES.md](FEATURES.md#feedback)). After a week with the app, a card above the list in Settings says the same once and can be closed. Nothing opens by itself, nothing is offered for a rating, and nobody is asked what they think of the app first. Play's [policy on ratings](https://support.google.com/googleplay/android-developer/answer/9898684) forbids incentives and deceptive pop-ups, and its [guide to in-app reviews](https://developer.android.com/guide/playcore/in-app-review) says that a button should lead to the store.
 
 ## Each release
 

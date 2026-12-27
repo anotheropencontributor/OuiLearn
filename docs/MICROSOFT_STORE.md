@@ -36,7 +36,7 @@ The Store copy keeps its progress apart from an installed `.msi` copy, in `%APPD
 
 ### Ratings
 
-**Rate OuiLearn**, under **Settings → Help and about**, opens the Store where a review is written, with the [address Microsoft gives for it](https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-store-app). Only the Store copy has the row ([FEATURES.md](FEATURES.md#feedback)). The [Store policies](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies) forbid manipulating ratings and don't limit asking for one. Microsoft's [page on asking](https://learn.microsoft.com/en-us/windows/uwp/monetize/request-ratings-and-reviews) wants everyone sent to the Store, whatever rating they have in mind, and feedback to the developer kept apart from it.
+**Rate OuiLearn**, under **Settings → Help and about**, opens the Store where a review is written, with the [address Microsoft gives for it](https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-store-app). Only the Store copy has the row, and the card that points to it once, above the list in Settings ([FEATURES.md](FEATURES.md#feedback)). The [Store policies](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies) forbid manipulating ratings and don't limit asking for one. Microsoft's [page on asking](https://learn.microsoft.com/en-us/windows/uwp/monetize/request-ratings-and-reviews) wants everyone sent to the Store, whatever rating they have in mind, and feedback to the developer kept apart from it.
 
 ### Capability
 

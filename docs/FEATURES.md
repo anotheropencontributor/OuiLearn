@@ -925,6 +925,8 @@ Builds pre-filled GitHub issue URLs. The app itself sends nothing. Issue titles 
 - On a computer, only the Microsoft Store copy has it (`MicrosoftStoreListing.kt`). It opens the Store where a review is written.
 - The iPhone and iPad app doesn't have it.
 
+`RateCard` says so once above the list in Settings, to someone whose copy has the row. `RateOffer` says when: seven study days after the first answer, with study on another day since. Closing the card, opening the store from it, and the row itself all count as the answer, kept as `rate` in `Settings.declinedOffers`. That set is in backups, so nobody who restores one is asked again.
+
 ## Around the app
 
 ### Speech

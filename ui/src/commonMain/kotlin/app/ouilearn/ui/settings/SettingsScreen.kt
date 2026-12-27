@@ -25,11 +25,14 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.FewerNew
+import app.ouilearn.data.RateOffer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.backupPrefix
+import app.ouilearn.data.offersRating
 import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.FocusComesBack
 import app.ouilearn.ui.components.ListPane
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PagePane
@@ -40,6 +43,7 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.ReadableWidth
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -86,6 +90,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.ImeAction
@@ -115,6 +121,7 @@ import app.ouilearn.ui.components.SearchHint
 import app.ouilearn.ui.components.SearchInBar
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.grouped
@@ -220,6 +227,7 @@ import app.ouilearn.ui.res.voice_follow_region
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.Spacing
 import kotlin.time.Instant
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -241,6 +249,7 @@ internal fun settingsViewModel(): SettingsViewModel = appViewModel { c ->
         regionPaused = { c.deck.paused.pausedByLearner() },
         newLowered = { FewerNew.lowered(c.settings, c.study) },
         handOver = c.files::handOver,
+        offersRating = if (c.storeListing == null) flowOf(false) else c.offersRating(),
     )
 }
 
@@ -261,6 +270,7 @@ fun SettingsScreen(
 ) {
     val vm = settingsViewModel()
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val offersRating by vm.offersRating.collectAsStateWithLifecycle()
     val message by vm.message.collectAsStateWithLifecycle()
     val notesKept by vm.notesKept.collectAsStateWithLifecycle()
     val prompt by vm.prompt.collectAsStateWithLifecycle()
@@ -390,6 +400,18 @@ fun SettingsScreen(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         )
     }
+    val firstFolder = remember { FocusRequester() }
+    val keys = LocalPageKeys.current
+    val rateCard: @Composable ColumnScope.() -> Unit = {
+        container.storeListing?.let { listing ->
+            val answer = {
+                vm.update(RateOffer::answered)
+                // The button that was pressed goes with the card.
+                if (keys?.byKeys == true) firstFolder.requestFocus()
+            }
+            Unfold(offersRating == true && trimmedQuery.isEmpty()) { RateCard(listing.store, onRate = { answer(); listing.rate() }, onClose = answer) }
+        }
+    }
     // The open folder's rows, or every row that matches while searching.
     val folders: @Composable (SettingsNav, Settings) -> Unit = { nav, s ->
         Folder(SettingsFolder.General, nav) { GeneralFolder(languages, deck, s, vm, notificationPermission, system, editingReminderIndexState, englishState, languageState) }
@@ -451,6 +473,8 @@ fun SettingsScreen(
         snackbarHost = { MessageHost(snackbar, Modifier.padding(bottom = app.ouilearn.ui.components.LocalTabBarClearance.current).followsTabs()) },
     ) { padding ->
         val s = settings ?: return@PageScaffold
+        // The card comes with the list, and not a moment later above what is about to be pressed.
+        if (offersRating == null) return@PageScaffold
         if (twoPane) {
             val selected = openFolder ?: SettingsFolder.General
             val panes = rememberPanes(split = true)
@@ -475,8 +499,10 @@ fun SettingsScreen(
                                 .padding(bottom = 24.dp),
                         ) {
                             searchField()
+                            rateCard()
                             SettingsFolder.entries.forEach { folder ->
-                                FolderItem(folder, selected = trimmedQuery.isEmpty() && folder == selected) {
+                                val first = if (folder == SettingsFolder.entries.first()) Modifier.focusRequester(firstFolder) else Modifier
+                                FolderItem(folder, selected = trimmedQuery.isEmpty() && folder == selected, first) {
                                     query = ""
                                     openName = folder.name.takeUnless { folder == SettingsFolder.General }
                                 }
@@ -559,11 +585,13 @@ fun SettingsScreen(
                 ) {
                     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                     if (shown == null) searchField()
+                    if (shown == null) rateCard()
                     if (nav.query.isEmpty() && shown == null) {
                         Column(Modifier.padding(horizontal = Spacing.l - PLACE_INSET)) {
                             SettingsFolder.entries.forEach { folder ->
                                 if (folder != SettingsFolder.entries.first()) PlaceDivider()
-                                PlaceRow(folder.icon, stringResource(folder.title), stringResource(pointerWording(folder.summary)), { leave { openName = folder.name } })
+                                val first = if (folder == SettingsFolder.entries.first()) Modifier.focusRequester(firstFolder) else Modifier
+                                PlaceRow(folder.icon, stringResource(folder.title), stringResource(pointerWording(folder.summary)), { leave { openName = folder.name } }, first)
                                 if (folder == SettingsFolder.General) {
                                     PlaceDivider()
                                     PlaceRow(Icons.Outlined.EventRepeat, stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
@@ -706,13 +734,13 @@ private val FOLDER_LIST_WIDTH = 320.dp
 
 /** A folder in the list beside the open one, marked while it is open. */
 @Composable
-private fun FolderItem(folder: SettingsFolder, selected: Boolean, onClick: () -> Unit) {
+private fun FolderItem(folder: SettingsFolder, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     NavigationDrawerItem(
         label = { Text(stringResource(folder.title)) },
         icon = { Icon(folder.icon, contentDescription = null) },
         selected = selected,
         onClick = pressInList(selected, onClick),
-        modifier = Modifier.padding(horizontal = 12.dp),
+        modifier = modifier.padding(horizontal = 12.dp),
     )
 }
 

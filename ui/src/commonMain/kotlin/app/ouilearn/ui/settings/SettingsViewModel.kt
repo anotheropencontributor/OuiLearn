@@ -26,11 +26,13 @@ import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -89,8 +91,13 @@ class SettingsViewModel(
     private val newLowered: suspend () -> Unit = {},
     /** Brings an export that is written to the place the learner picks for it, where that comes last. */
     private val handOver: suspend (String) -> HandedOver = { HandedOver.Saved },
+    offersRating: Flow<Boolean> = flowOf(false),
 ) : ViewModel() {
     val settings: StateFlow<Settings?> = settingsRepo.settings
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Whether the card about rating the app is there, or null until that is known. */
+    val offersRating: StateFlow<Boolean?> = offersRating
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private val _message = MutableStateFlow<SettingsMessage?>(null)

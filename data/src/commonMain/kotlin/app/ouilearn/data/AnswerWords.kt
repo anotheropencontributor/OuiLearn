@@ -64,13 +64,13 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         val index = index()
         val kind = kindOf(entry)
         val opposites = namedOpposites()[entry.term].orEmpty() + entry.antonyms.map { it.term }
-        val own = EnglishMeaning.of(entry)
+        val own = EnglishMeaning.of(entry) + singularMeanings(entry)
         val shared = own.flatMap { meaning ->
             index.byMeaning[meaning.word].orEmpty().filter { sameKind(kind, it.kind) && meaning.matches(it.meaning) }.map { it.term }
         }
-        val singular = inTheSingular(typed)
+        val singular = inTheSingular(typed).filter { (_, card) -> card.id != entry.id }
         val typedToo = (cardsOf(typed) + singular.map { it.second }).filter { it.id != entry.id && sameKind(kind, kindOf(it)) }.filter { other ->
-            val theirs = other.en.filterNot { EnglishMeaning.isOfPhrase(it, other.term) }.flatMap(EnglishMeaning::of)
+            val theirs = other.en.filterNot { EnglishMeaning.isOfPhrase(it, other.term) }.flatMap(EnglishMeaning::of) + singularMeanings(other)
             if (other.synonyms.any { it.term == entry.term }) {
                 (own + entry.accept.flatMap(EnglishMeaning::of)).any { meaning -> theirs.any { meaning.matches(it) || meaning.mayMatch(it) } }
             } else {
@@ -92,6 +92,13 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
     private suspend fun namedOpposites(): Map<String, Set<String>> = oppositeOf.get {
         db.entries().withOpposites().map { DeckParser.decodeEntry(it.json) }
             .flatMap { card -> card.antonyms.map { it.term to card.term } }.groupBy({ it.first }, { it.second }).mapValues { it.value.toSet() }
+    }
+
+    /** "Sweet", which the card « sucreries », "sweets", takes as well: « bonbon » is a sweet. */
+    private fun singularMeanings(entry: Entry): List<EnglishMeaning> {
+        if (entry.gender?.plural != true) return emptyList()
+        val plurals = EnglishMeaning.of(entry).mapTo(HashSet()) { it.word }
+        return entry.accept.flatMap(EnglishMeaning::of).filter { "${it.word}s" in plurals }
     }
 
     private fun mayMean(other: Entry, entry: Entry): Boolean {

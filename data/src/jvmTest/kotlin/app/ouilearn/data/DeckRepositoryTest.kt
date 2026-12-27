@@ -262,7 +262,9 @@ class DeckRepositoryTest {
         val glasses = noun("lx-lunette-noun", "lunettes", "glasses", "(une lunette) telescope", gender = Gender.FemininePlural)
         val fresh = memoryDatabase()
         try {
-            val words = listOf(waste, scope, glasses, noun("lx-ordure-noun", "ordures", "rubbish", gender = Gender.FemininePlural))
+            val sweet = noun("lx-bonbon-noun", "bonbon", "sweet", gender = Gender.Masculine)
+            val sweets = noun("lx-sucrerie-noun", "sucreries", "sweets", gender = Gender.FemininePlural).copy(accept = listOf("sweet"))
+            val words = listOf(waste, scope, glasses, sweet, sweets, noun("lx-ordure-noun", "ordures", "rubbish", gender = Gender.FemininePlural))
             DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
             val answers = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets())).answers
             suspend fun check(typed: String, card: Entry) =
@@ -272,6 +274,12 @@ class DeckRepositoryTest {
             assertEquals(Verdict.SameEnglish, check("une lunette", scope))
             assertEquals(Verdict.Wrong, check("des lunettes", scope))
             assertEquals(Verdict.Correct, check("les lunettes", glasses))
+            // The card's own singular isn't another word with its meaning.
+            assertEquals(Verdict.Close, check("sucrerie", sweets))
+            assertEquals(Verdict.Close, check("lunette", glasses))
+            assertEquals(Verdict.Close, check("un lunette", glasses))
+            assertEquals(Verdict.SameEnglish, check("une sucrerie", sweet))
+            assertEquals(Verdict.SameEnglish, check("un bonbon", sweets))
             assertEquals("lunettes", answers.typedWord("une lunette", waste)!!.term)
         } finally {
             fresh.close()

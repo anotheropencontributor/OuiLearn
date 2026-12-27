@@ -707,6 +707,7 @@ class AnswerCheckerTest {
         for (typed in listOf("la toilette", "toilette", "les toilettes")) assertEquals(Verdict.Correct, check(typed, toilet, Region.Quebec), typed)
         assertEquals(Verdict.WrongGender, check("le toilette", toilet, Region.Quebec))
         assertEquals(Verdict.Alternative, check("la toilette", toilet))
+        assertEquals(Verdict.WrongGender, check("un toilette", toilet))
     }
 
     @Test

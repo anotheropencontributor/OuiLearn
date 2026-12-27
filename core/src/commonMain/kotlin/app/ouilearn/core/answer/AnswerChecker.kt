@@ -165,6 +165,10 @@ class AnswerChecker(
             }
         }
         val bodies = readings.flatMap { bodiesOf(it.second, entry) }.distinct()
+        // « Un toilette » is no better in France than in Québec, where « une toilette » is the card's own word.
+        entry.variants.filter { it.card == null && it.gender != null }.firstOrNull { variant ->
+            readings.any { (article, body) -> article != null && !articleMatches(article, variant.gender!!) && compare(body, variant.term, keepArticle = false)?.verdict == Verdict.Correct }
+        }?.let { return AnswerResult(Verdict.WrongGender, it.term) }
         others.firstOrNull { (_, terms) ->
             terms.any { other ->
                 bodies.any { val v = compare(it, other, keepArticle = false)?.verdict; v == Verdict.Correct || v == Verdict.CorrectWithAccentSlip }

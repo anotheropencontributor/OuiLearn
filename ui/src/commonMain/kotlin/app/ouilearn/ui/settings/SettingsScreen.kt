@@ -33,6 +33,7 @@ import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.FocusComesBack
 import app.ouilearn.ui.components.ListPane
 import app.ouilearn.ui.components.LocalPageKeys
+import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PagePane
@@ -117,6 +118,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReminderTimeDialog
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchHint
 import app.ouilearn.ui.components.SearchInBar
 import app.ouilearn.ui.components.Swipe
@@ -135,6 +137,7 @@ import app.ouilearn.ui.components.rememberPanes
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
+import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.within
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.platform.BackHandler
@@ -381,27 +384,7 @@ fun SettingsScreen(
     val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
     val speed = LocalAnimationSpeed.current
 
-    val searchField: @Composable () -> Unit = searchField@{
-        // iOS puts the search field in its navigation bar.
-        if (SearchInBar(query, stringResource(Res.string.settings_search)) { query = it }) return@searchField
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it.within(query) },
-            placeholder = { SearchHint(stringResource(Res.string.settings_search)) },
-            leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-            trailingIcon = if (query.isEmpty()) null else ({
-                Tip(stringResource(Res.string.settings_search_clear)) {
-                    IconButton(onClick = { query = "" }) {
-                        Icon(Icons.Outlined.Clear, contentDescription = stringResource(Res.string.settings_search_clear))
-                    }
-                }
-            }),
-            singleLine = true,
-            shape = MaterialTheme.shapes.medium,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        )
-    }
+    val searchField: @Composable () -> Unit = { SettingsSearchField(query) { query = it } }
     val firstFolder = remember { FocusRequester() }
     val keys = LocalPageKeys.current
     val rateCard: @Composable ColumnScope.() -> Unit = {
@@ -472,7 +455,7 @@ fun SettingsScreen(
                 )
             }
         },
-        snackbarHost = { MessageHost(snackbar, Modifier.padding(bottom = app.ouilearn.ui.components.LocalTabBarClearance.current).followsTabs()) },
+        snackbarHost = { MessageHost(snackbar, Modifier.padding(bottom = LocalTabBarClearance.current).followsTabs()) },
     ) { padding ->
         val s = settings ?: return@PageScaffold
         // The card comes with the list, and not a moment later above what is about to be pressed.
@@ -523,31 +506,15 @@ fun SettingsScreen(
                     ) { shown ->
                         val match = SearchMatch()
                         val nav = SettingsNav(trimmedQuery, shown, match)
-                        val scroll = rememberFolderScroll(shown, folderAt)
-                        app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
-                        ScrollCueBox(
-                            state = scroll,
-                            fadeColor = MaterialTheme.colorScheme.background,
-                            bottomInset = app.ouilearn.ui.components.LocalTabBarClearance.current,
-                            modifier = Modifier.fillMaxSize(),
-                        ) {
-                            Column(
-                                Modifier
-                                    .fillMaxSize()
-                                    .imePadding()
-                                    .verticalScroll(scroll)
-                                    .padding(bottom = app.ouilearn.ui.components.tabPageBottom(24.dp)),
-                            ) {
-                                if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-                                if (shown != null) {
-                                    Text(
-                                        stringResource(shown.title),
-                                        style = MaterialTheme.typography.titleLarge,
-                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).semantics { heading() },
-                                    )
-                                }
-                                folders(nav, s)
+                        SettingsPage(rememberFolderScroll(shown, folderAt), busy) {
+                            if (shown != null) {
+                                Text(
+                                    stringResource(shown.title),
+                                    style = MaterialTheme.typography.titleLarge,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).semantics { heading() },
+                                )
                             }
+                            folders(nav, s)
                         }
                     }
                 }
@@ -568,41 +535,12 @@ fun SettingsScreen(
         ) { shown ->
             val match = SearchMatch()
             val nav = SettingsNav(trimmedQuery, shown, match)
-            val scroll = rememberFolderScroll(shown, folderAt)
-            app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
             if (shown == null) FocusComesBack(kept)
-            ScrollCueBox(
-                state = scroll,
-                fadeColor = MaterialTheme.colorScheme.background,
-                showScrollbar = false,
-                bottomInset = app.ouilearn.ui.components.LocalTabBarClearance.current,
-                modifier = Modifier.fillMaxSize().then(if (shown == null) Modifier.keepsFocus(kept) else Modifier),
-            ) {
-                Column(
-                    Modifier
-                        .fillMaxSize()
-                        .imePadding()
-                        .verticalScroll(scroll)
-                        .padding(bottom = app.ouilearn.ui.components.tabPageBottom(24.dp)),
-                ) {
-                    if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-                    if (shown == null) searchField()
-                    if (shown == null) rateCard()
-                    if (nav.query.isEmpty() && shown == null) {
-                        Column(Modifier.padding(horizontal = Spacing.l - PLACE_INSET)) {
-                            SettingsFolder.entries.forEach { folder ->
-                                if (folder != SettingsFolder.entries.first()) PlaceDivider()
-                                val first = if (folder == SettingsFolder.entries.first()) Modifier.focusRequester(firstFolder) else Modifier
-                                PlaceRow(folder.icon, stringResource(folder.title), stringResource(pointerWording(folder.summary)), { leave { openName = folder.name } }, first)
-                                if (folder == SettingsFolder.General) {
-                                    PlaceDivider()
-                                    PlaceRow(Icons.Outlined.EventRepeat, stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
-                                }
-                            }
-                        }
-                    }
-                    folders(nav, s)
-                }
+            SettingsPage(rememberFolderScroll(shown, folderAt), busy, if (shown == null) Modifier.keepsFocus(kept) else Modifier, showScrollbar = false) {
+                if (shown == null) searchField()
+                if (shown == null) rateCard()
+                if (nav.query.isEmpty() && shown == null) FolderRows(firstFolder, onOpen = { folder -> leave { openName = folder.name } }, onRoutine)
+                folders(nav, s)
             }
         }
     }
@@ -733,6 +671,69 @@ internal class SettingsNav(val query: String, val open: SettingsFolder?, val mat
 private val TWO_PANE_WIDTH = 840.dp
 private val TWO_PANE_MAX_WIDTH = 1360.dp
 private val FOLDER_LIST_WIDTH = 320.dp
+
+@Composable
+private fun SettingsSearchField(query: String, onQuery: (String) -> Unit) {
+    // iOS puts the search field in its navigation bar.
+    if (SearchInBar(query, stringResource(Res.string.settings_search), onQuery)) return
+    OutlinedTextField(
+        value = query,
+        onValueChange = { onQuery(it.within(query)) },
+        placeholder = { SearchHint(stringResource(Res.string.settings_search)) },
+        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+        trailingIcon = if (query.isEmpty()) null else ({
+            Tip(stringResource(Res.string.settings_search_clear)) {
+                IconButton(onClick = { onQuery("") }) {
+                    Icon(Icons.Outlined.Clear, contentDescription = stringResource(Res.string.settings_search_clear))
+                }
+            }
+        }),
+        singleLine = true,
+        shape = MaterialTheme.shapes.medium,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+    )
+}
+
+/** A page of settings that scrolls: the list of folders, an open one, or what a search found. */
+@Composable
+private fun SettingsPage(scroll: ScrollState, busy: Boolean, modifier: Modifier = Modifier, showScrollbar: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
+    ScrollToTopOnReselect(scroll)
+    ScrollCueBox(
+        state = scroll,
+        fadeColor = MaterialTheme.colorScheme.background,
+        showScrollbar = showScrollbar,
+        bottomInset = LocalTabBarClearance.current,
+        modifier = Modifier.fillMaxSize().then(modifier),
+    ) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .imePadding()
+                .verticalScroll(scroll)
+                .padding(bottom = tabPageBottom(24.dp)),
+        ) {
+            if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            content()
+        }
+    }
+}
+
+/** The folders as a list of their own, on a page too narrow to show the open one beside them. */
+@Composable
+private fun FolderRows(first: FocusRequester, onOpen: (SettingsFolder) -> Unit, onRoutine: () -> Unit) {
+    Column(Modifier.padding(horizontal = Spacing.l - PLACE_INSET)) {
+        SettingsFolder.entries.forEach { folder ->
+            if (folder != SettingsFolder.entries.first()) PlaceDivider()
+            val focus = if (folder == SettingsFolder.entries.first()) Modifier.focusRequester(first) else Modifier
+            PlaceRow(folder.icon, stringResource(folder.title), stringResource(pointerWording(folder.summary)), { onOpen(folder) }, focus)
+            if (folder == SettingsFolder.General) {
+                PlaceDivider()
+                PlaceRow(Icons.Outlined.EventRepeat, stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
+            }
+        }
+    }
+}
 
 /** A folder in the list beside the open one, marked while it is open. */
 @Composable

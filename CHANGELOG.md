@@ -158,6 +158,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The panel that says what to do next has the same blue on every page. In dark mode, the button **Again** is a quieter red.
 - Study sessions, **Progress**, **Browse**, and **Le or la?** open faster, and pages change and scroll with fewer stutters. The first search after you open the app gives its results sooner.
 - With very large text, long words stay whole, also in short messages, and the button beside the words at the end of a round goes underneath them.
+- In your routine, the steps have square boxes and the days round ones, so you can tell them apart at a glance.
 - The tags of a card, such as New, its level, and Québec, stand together under the word, in the same order everywhere.
 - French words stand in the middle of the page, with the button that reads them aloud right after them and even gaps around them. **Easier words** shows the word on small phones with large text too.
 - Text in the middle of a page no longer leaves one word alone on its last line, and buttons at the end of rows line up with the edge of the page. The colour sets stand in even rows.

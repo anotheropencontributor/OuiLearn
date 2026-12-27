@@ -458,6 +458,8 @@ Yellow is the colour of what the learner keeps: notes, the sentences they missed
 
 Progress answers one question first: how many French words do I know? A word being learned already counts for something, so it shows on the bar in a paler colour. The words that keep slipping come next, with a way to practise them, since that is the one part of the page a learner can act on. Charts and the calendar interest some learners a lot and others not at all, so they have a page of their own.
 
+In the routine, a circle is a day and a square is a step. The week stands right above the steps of today, and with one shape for both, the days would look like more things to do.
+
 The app is a supplement to other ways of learning and doesn't assess anyone. So the picture a learner can share says what they did and never how well: new words, lessons, and texts, with no level, score, streak, or comparison. A quiet week shows the words the learner is keeping. The picture is the one decorated thing in the app, since it is meant for other people to look at. Nothing in the app suggests sharing it.
 
 ### Sharing a routine

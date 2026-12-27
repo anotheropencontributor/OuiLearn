@@ -29,6 +29,7 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.settingsStore
 import java.util.Locale
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,6 +71,19 @@ class BackKeyTest {
         write(hasSetTextAction())
         scenario.press(KeyEvent.KEYCODE_BACK)
         waitUntil { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty() }
+    }
+
+    /** Android itself does nothing with Esc on a page. It leads out here as on a computer, and never out of the app. */
+    @Test
+    fun escOnAKeyboardGoesBack() = inApp { scenario ->
+        tap("Browse")
+        tap("Search words, lessons, and texts")
+        write(hasSetTextAction())
+        // The first may only take the cursor out of the field.
+        repeat(2) { if (compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty()) scenario.press(KeyEvent.KEYCODE_ESCAPE) }
+        waitUntil { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty() }
+        repeat(3) { scenario.press(KeyEvent.KEYCODE_ESCAPE) }
+        scenario.onActivity { assertFalse(it.isFinishing) }
     }
 
     private fun inApp(test: (ActivityScenario<OuiLearnActivity>) -> Unit) {

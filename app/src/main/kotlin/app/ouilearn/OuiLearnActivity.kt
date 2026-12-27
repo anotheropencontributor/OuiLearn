@@ -21,6 +21,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.provider.Settings as AndroidSettings
+import android.view.KeyEvent
 import android.view.View
 import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
@@ -251,6 +252,18 @@ class OuiLearnActivity : ComponentActivity() {
         Shortcuts.publish(fresh)
         // The name the system's notification settings show for the reminders.
         Reminders.createChannel(fresh)
+    }
+
+    /**
+     * Esc goes back a page, as on a computer. Android sends it on as an ordinary key that nothing
+     * answers, except in a dialog or a menu. On the first page nothing is left to go back to, and it
+     * must not close the app.
+     */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        val esc = keyCode == KeyEvent.KEYCODE_ESCAPE && event.repeatCount == 0 && event.hasNoModifiers()
+        if (!esc || !onBackPressedDispatcher.hasEnabledCallbacks()) return super.onKeyDown(keyCode, event)
+        onBackPressedDispatcher.onBackPressed()
+        return true
     }
 
     private fun systemDark(): Boolean =

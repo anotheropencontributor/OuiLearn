@@ -1759,7 +1759,7 @@ lx-barque-noun	barque	nom	C1	f					small boat
 lx-barquette-noun	barquette	nom	C2	f					punnet, tray, tub (for food) | small boat | boat-shaped tartlet			
 lx-barracuda-noun	barracuda	nom	C1	m					barracuda			
 lx-barrage-noun	barrage	nom	B1	m					dam, barrage | barrier, roadblock | playoff			
-lx-barre-adj	barré	adjectif	C1		barrée				blocked, barred, crossed out | (informal) crazy, weird | (mal barré) off to a bad start | (Québec, informal) locked		ouvert	
+lx-barre-adj	barré	adjectif	C1		barrée				blocked, barred, crossed out | (informal) crazy, weird | (Québec, informal) locked		ouvert	
 lx-barre-noun	barre	nom	A2	f					bar | rod | helm, tiller			
 lx-barreau-noun	barreau	nom	B2	m					bar (of a cage, a window) | rung (of a ladder) | (le barreau) the Bar (the legal profession)			
 lx-barrer-verb	barrer	verbe	B1						to block, to bar | to cross out, to strike out | (France, informal, se barrer) to clear off, to leave | (Québec, informal) to lock	bloquer		
@@ -1901,7 +1901,7 @@ lx-belle-noun	belle	nom	C1	f					beauty, beautiful woman | decider, deciding gam
 lx-belliqueux-adj	belliqueux	adjectif	C2		belliqueuse				warlike, bellicose | aggressive, quarrelsome	agressif	pacifiste | pacifique	
 lx-belote-noun	belote	nom	C2	f					belote (card game)			
 lx-belvedere-noun	belvédère	nom	C2	m					belvedere, viewpoint			
-lx-bemol-noun	bémol	nom	C2	m					flat (in music) | (mettre un bémol) to tone it down, to add a reservation		dièse	
+lx-bemol-noun	bémol	nom	C2	m					flat (in music) | reservation, drawback (that dampens good news)		dièse	
 lx-benedicite-noun	bénédicité	nom	C2	m					grace (prayer before a meal)			
 lx-benediction-noun	bénédiction	nom	B2	f					blessing | benediction		malédiction	
 lx-benef-noun	bénef	nom	C2	m		familier			(informal) profit			
@@ -2348,7 +2348,7 @@ lx-bouquiner-verb	bouquiner	verbe	C2			familier	fr		(informal) to read	lire
 lx-bourbier-noun	bourbier	nom	C1	m					quagmire, mire			
 lx-bourbon-noun	bourbon	nom	C1	m					bourbon			
 lx-bourde-noun	bourde	nom	C1	f					blunder, howler	gaffe		
-lx-bourdon-noun	bourdon	nom	C1	m					bumblebee | (France, informal, avoir le bourdon) to feel down | great bell | drone (in music)			
+lx-bourdon-noun	bourdon	nom	C1	m					bumblebee | great bell | drone (in music)			
 lx-bourdonnement-noun	bourdonnement	nom	C1	m					buzz, buzzing | drone, hum, humming			
 lx-bourdonner-verb	bourdonner	verbe	C1						to buzz, to drone			
 lx-bourg-noun	bourg	nom	C2	m					market town, large village			
@@ -2870,7 +2870,7 @@ lx-capacite-noun	capacité	nom	B1	f					ability, capability, skill | capacity	ap
 lx-cape-noun	cape	nom	B2	f					cape			
 lx-capillaire-adj	capillaire	adjectif	C1						hair (lotion capillaire: hair lotion) | capillary			
 lx-capitaine-noun	capitaine	nom	B1	mf					captain			
-lx-capital-adj	capital	adjectif	B2		capitale				crucial, major | (peine capitale) capital punishment			
+lx-capital-adj	capital	adjectif	B2		capitale				crucial, major			
 lx-capital-noun	capital	nom	B2	m					capital (money and wealth)			
 lx-capitale-noun	capitale	nom	A2	f					capital, capital city | capital letter		minuscule	
 lx-capitaliser-verb	capitaliser	verbe	C2						to capitalise | to build up, to accumulate | (« capitaliser sur ») to capitalise on	tirer profit de		
@@ -3397,7 +3397,7 @@ lx-chichi-noun	chichi	nom	C1	m					(les chichis, informal) fuss, airs and graces
 lx-chien-noun	chien	nom	A1	mf	chienne				dog	clebs (register: familier) | cabot (register: familier)		« Une chienne » is a female dog; said of a woman, it is a vulgar insult.
 lx-chier-verb	chier	verbe	B2			vulgaire		yes	to shit, to defecate	déféquer		
 lx-chiffe-noun	chiffe	nom	C2	f					(chiffe molle) wet rag, drip | rag			
-lx-chiffon-noun	chiffon	nom	B2	m					rag, cloth, duster | (parler chiffons) to talk about clothes			
+lx-chiffon-noun	chiffon	nom	B2	m					rag, cloth, duster			
 lx-chiffonner-verb	chiffonner	verbe	C1						to crumple, to crease | (informal) to bother, to nag at			
 lx-chiffonnier-noun	chiffonnier	nom	C2	mf	chiffonnière				rag-and-bone man | (le) chiffonier (chest of drawers)			
 lx-chiffre-noun	chiffre	nom	A2	m					figure, number | digit | code, cipher			
@@ -4713,7 +4713,7 @@ lx-crediter-verb	créditer	verbe	C2						to credit (an account) | (créditer de)
 lx-credule-adj	crédule	adjectif	C1						gullible, credulous	naïf	méfiant	
 lx-credulite-noun	crédulité	nom	C2	f					credulity, gullibility	naïveté	méfiance	
 lx-creer-verb	créer	verbe	A2						to create		détruire	
-lx-cremaillere-noun	crémaillère	nom	C1	f					(pendre la crémaillère) to have a house-warming party | rack, rack-and-pinion | trammel (hook)			
+lx-cremaillere-noun	crémaillère	nom	C1	f					rack, rack-and-pinion | trammel (hook)			
 lx-cremation-noun	crémation	nom	C2	f					cremation	incinération		
 lx-crematorium-noun	crématorium	nom	C2	m					crematorium, crematory	crématoire		
 lx-creme-adj	crème	adjectif	C1						cream (colour)			
@@ -7330,7 +7330,7 @@ lx-etiqueter-verb	étiqueter	verbe	C1						to label
 lx-etiquette-noun	étiquette	nom	B1	f					label, tag | etiquette			
 lx-etirement-noun	étirement	nom	C2	m					stretch, stretching			
 lx-etirer-verb	étirer	verbe	B2						to stretch			
-lx-etoffe-noun	étoffe	nom	C1	f					fabric, material | (avoir l'étoffe de) to have the makings of	tissu		
+lx-etoffe-noun	étoffe	nom	C1	f					fabric, material	tissu		
 lx-etoffer-verb	étoffer	verbe	C2						to flesh out, to expand (a text, a team) | to fill out	enrichir | développer		
 lx-etoile-adj	étoilé	adjectif	C1		étoilée				starry | starred (chef, restaurant: with a Michelin star)			
 lx-etoile-noun	étoile	nom	A1	f					star			
@@ -8340,7 +8340,7 @@ lx-frappant-adj	frappant	adjectif	C1		frappante				striking, noticeable, remarka
 lx-frappe-adj	frappé	adjectif	C1		frappée				struck, hit | iced, chilled (drink) | (informal) crazy			
 lx-frappe-noun	frappe	nom	B1	f					strike, shot | typing | punch			
 lx-frapper-verb	frapper	verbe	B1						to hit, to strike, to bash | to knock (e.g. on a door) | to bang (to get attention)	cogner		
-lx-frappeur-noun	frappeur	nom	C2	mf	frappeuse				batter (in baseball) | (esprit frappeur) poltergeist			
+lx-frappeur-noun	frappeur	nom	C2	mf	frappeuse				batter (in baseball)			
 lx-fraser-verb	fraser	verbe	C2						to knead (dough) with the heel of the hand			
 lx-frasque-noun	frasque	nom	C2	f					escapade (usually plural)			
 lx-fraternel-adj	fraternel	adjectif	C1		fraternelle				brotherly, fraternal			
@@ -8578,7 +8578,7 @@ lx-gambader-verb	gambader	verbe	C2						to frolic, to gambol, to caper	folâtrer
 lx-gamberger-verb	gamberger	verbe	C2			populaire			to think hard, to mull things over	cogiter (register: familier) | réfléchir		
 lx-gambette-noun	gambette	nom	C2	f		familier			leg	jambe		
 lx-gambit-noun	gambit	nom	C2	m					gambit			
-lx-gamelle-noun	gamelle	nom	C1	f					(France) mess tin | (France) lunch box | pet bowl | (France, informal, prendre une gamelle) to fall flat on one's face	boîte à lunch (region: qc)		
+lx-gamelle-noun	gamelle	nom	C1	f					(France) mess tin | (France) lunch box | pet bowl	boîte à lunch (region: qc)		
 lx-gamin-adj	gamin	adjectif	B1		gamine	familier			mischievous, naughty	espiègle		
 lx-gamin-noun	gamin	nom	B1	mf	gamine	familier			kid	gosse (region: fr; register: familier) | kid (register: familier)		
 lx-gaminerie-noun	gaminerie	nom	C2	f					childish prank, childishness	enfantillage		
@@ -10646,7 +10646,7 @@ lx-jasmin-noun	jasmin	nom	C1	m					jasmine
 lx-jauge-noun	jauge	nom	C1	f					gauge | capacity (of a venue, a ship)			
 lx-jauger-verb	jauger	verbe	C2						to size up, to gauge | to measure the capacity of	évaluer		
 lx-jaunatre-adj	jaunâtre	adjectif	C2						yellowish			
-lx-jaune-adj	jaune	adjectif	A1						yellow | (un jaune d'œuf) egg yolk			
+lx-jaune-adj	jaune	adjectif	A1						yellow			
 lx-jaunir-verb	jaunir	verbe	C2						to turn yellow, to yellow			
 lx-jaunisse-noun	jaunisse	nom	C2	f					jaundice	ictère		
 lx-java-noun	java	nom	C2	f					java (dance) | (informal, faire la java) to party			
@@ -10952,7 +10952,7 @@ lx-langue-noun	langue	nom	A1	f					language | tongue
 lx-languette-noun	languette	nom	C2	f					tongue (of a shoe), tab, strip			
 lx-languir-verb	languir	verbe	C1						to languish, to pine | to flag (of a conversation) | (se languir de) to long for			
 lx-laniere-noun	lanière	nom	C2	f					strap, thong, strip	courroie		
-lx-lanterne-noun	lanterne	nom	C1	f					lantern | (lanterne rouge) the one in last place			
+lx-lanterne-noun	lanterne	nom	C1	f					lantern			
 lx-laper-verb	laper	verbe	C2						to lap (a liquid)			
 lx-lapider-verb	lapider	verbe	C1						to stone (to death) | to pillory			
 lx-lapin-noun	lapin	nom	A1	mf	lapine				rabbit			
@@ -12462,7 +12462,7 @@ lx-mousqueton-noun	mousqueton	nom	C2	m					carabiner (metal link with a gate)
 lx-moussaillon-noun	moussaillon	nom	C2	m		familier			cabin boy, ship's boy			
 lx-mousse-noun	mousse	nom	B2	f					foam, froth | mousse | moss | (Québec) fluff, dust bunny			« Un mousse » is a cabin boy, a boy who works on a ship.
 lx-mousseline-noun	mousseline	nom	C2	f					muslin | mousseline			
-lx-mousser-verb	mousser	verbe	C2						to foam, to froth, to lather | (se faire mousser) to blow one's own trumpet | to promote, to hype			
+lx-mousser-verb	mousser	verbe	C2						to foam, to froth, to lather | to promote, to hype			
 lx-mousseux-adj	mousseux	adjectif	C2		mousseuse				sparkling (wine) | foamy, frothy	pétillant		
 lx-mousson-noun	mousson	nom	C2	f					monsoon			
 lx-moustache-noun	moustache	nom	A2	f					moustache | whisker (of a cat)			
@@ -12843,7 +12843,7 @@ lx-notoriete-noun	notoriété	nom	C1	f					fame, renown | (de notoriété publiq
 lx-nouba-noun	nouba	nom	C2	f		familier	fr		(informal) party, bash (faire la nouba: to live it up)	fiesta (register: familier) | bringue (register: familier)		
 lx-nouer-verb	nouer	verbe	C1						to knot, to tie, to fasten | to tie up | to form, to strike up (a friendship)	attacher	dénouer	
 lx-noueux-adj	noueux	adjectif	C2		noueuse				gnarled, knotty			
-lx-nougat-noun	nougat	nom	C2	m					nougat | (c'est du nougat) piece of cake			
+lx-nougat-noun	nougat	nom	C2	m					nougat			
 lx-nouille-noun	nouille	nom	A2	f					noodle | (informal) idiot, dope			
 lx-nounou-noun	nounou	nom	B1	f		familier			nanny			
 lx-nounours-noun	nounours	nom	A2	m					teddy bear			
@@ -14117,7 +14117,7 @@ lx-pion-noun	pion	nom	B2	m					pawn | piece, counter | (France, informal) superv
 lx-pioncer-verb	pioncer	verbe	C1			familier	fr		(informal) to sleep, to kip			
 lx-pionnier-noun	pionnier	nom	C1	mf	pionnière				pioneer | precursor	précurseur		
 lx-pipe-noun	pipe	nom	B1	f					pipe (for smoking)			
-lx-pipeau-noun	pipeau	nom	C1	m					(France, informal, c'est du pipeau) it's nonsense, it's rubbish | pipe, reed pipe			
+lx-pipeau-noun	pipeau	nom	C1	m					pipe, reed pipe			
 lx-pipelet-noun	pipelet	nom	C2	mf	pipelette	familier			(informal) chatterbox, gossip | concierge			
 lx-pipeline-noun	pipeline	nom	C1	m					pipeline			
 lx-piper-verb	piper	verbe	B2						(ne pas piper mot) not to say a word | to load (dice), to rig			
@@ -14484,7 +14484,7 @@ lx-portee-noun	portée	nom	B1	f					reach, range | scope, significance | litter 
 lx-portefeuille-noun	portefeuille	nom	A2	m					wallet | folder | portfolio (investments)			
 lx-portemanteau-noun	portemanteau	nom	C2	m					coat rack, coat stand | coat hanger	patère (region: qc)		
 lx-porter-verb	porter	verbe	A1						to carry | to wear | to support, to bear			
-lx-porteur-adj	porteur	adjectif	B2		porteuse				promising, buoyant (of a market) | (mère porteuse) surrogate mother	prometteur		
+lx-porteur-adj	porteur	adjectif	B2		porteuse				promising, buoyant (of a market)	prometteur		
 lx-porteur-noun	porteur	nom	B2	mf	porteuse				carrier, bearer | porter			
 lx-portfolio-noun	portfolio	nom	C2	m					portfolio			
 lx-portier-noun	portier	nom	B2	m					doorman, porter | goalkeeper	gardien de but		
@@ -15458,7 +15458,7 @@ lx-ratatine-adj	ratatiné	adjectif	C2		ratatinée				shrivelled, wizened
 lx-ratatiner-verb	ratatiner	verbe	C2						to shrivel, to wrinkle | (informal) to flatten, to wreck | (se ratatiner) to shrivel up	flétrir		
 lx-rate-adj	raté	adjectif	B2		ratée				failed, botched | missed			
 lx-rate-noun	rate	nom	C1	f					spleen			
-lx-rateau-noun	râteau	nom	B1	m					rake | (informal, prendre un râteau) to get turned down			
+lx-rateau-noun	râteau	nom	B1	m					rake			
 lx-ratelier-noun	râtelier	nom	C2	m					rack (for hay, tools, weapons) | (informal) dentures	dentier		
 lx-rater-verb	rater	verbe	A2						to miss (a bus, a chance) | to fail, to mess up	louper (region: fr; register: familier)		
 lx-ratifier-verb	ratifier	verbe	C2						to ratify	approuver		
@@ -15472,7 +15472,7 @@ lx-rationnellement-adv	rationnellement	adverbe	C2						rationally | logically	lo
 lx-rationnement-noun	rationnement	nom	C2	m					rationing			
 lx-rationner-verb	rationner	verbe	C1						to ration			
 lx-ratisser-verb	ratisser	verbe	C1						to rake | to comb, to scour (an area)	passer au peigne fin		
-lx-raton-noun	raton	nom	C1	m					(raton laveur) raccoon | young rat			
+lx-raton-noun	raton	nom	C1	m					young rat | raccoon (short for raton laveur)			
 lx-rattacher-verb	rattacher	verbe	C1						to fasten again | to attach, to link, to connect (rattacher à)		détacher	
 lx-rattrapage-noun	rattrapage	nom	C1	m					catching up | (cours de rattrapage) remedial class | (examen de rattrapage) resit			
 lx-rattraper-verb	rattraper	verbe	B1						to catch up with | to catch, to recapture | to make up for | (se rattraper) to make up for it			
@@ -16631,7 +16631,7 @@ lx-rythmer-verb	rythmer	verbe	C2						to give rhythm to, to punctuate, to mark t
 lx-rythmique-adj	rythmique	adjectif	C2						rhythmic		arythmique	
 lx-sabbat-noun	sabbat	nom	C1	m					Sabbath | witches' sabbath			
 lx-sabbatique-adj	sabbatique	adjectif	C1						sabbatical (année sabbatique: gap year, sabbatical year)			
-lx-sable-adj	sablé	adjectif	C2		sablée				sanded | (pâte sablée) shortbread pastry			
+lx-sable-adj	sablé	adjectif	C2		sablée				shortbread (of pastry, a biscuit) | sanded			
 lx-sable-noun	sable	nom	A2	m					sand			
 lx-sabler-verb	sabler	verbe	C2						to sand, to grit | to sandblast			
 lx-sablier-noun	sablier	nom	C2	m					hourglass, egg timer			
@@ -17010,7 +17010,7 @@ lx-semi-remorque-noun	semi-remorque	nom	C2	m					articulated lorry (UK), semi-tr
 lx-seminaire-noun	séminaire	nom	B2	m					seminar | seminary			
 lx-seminal-adj	séminal	adjectif	C2		séminale				seminal			
 lx-seminariste-noun	séminariste	nom	C2	m					seminarian			
-lx-semonce-noun	semonce	nom	C2	f					reprimand | (coup de semonce) warning shot	réprimande	compliment	
+lx-semonce-noun	semonce	nom	C2	f					reprimand	réprimande	compliment	
 lx-semoule-noun	semoule	nom	C2	f					semolina			
 lx-senateur-noun	sénateur	nom	B2	mf	sénatrice				senator			
 lx-senatorial-adj	sénatorial	adjectif	C2		sénatoriale				senatorial			
@@ -18130,7 +18130,7 @@ lx-tampon-noun	tampon	nom	B2	m					rubber stamp (tool or mark) | pad (of cotton,
 lx-tamponnade-noun	tamponnade	nom	C2	f					tamponade (in medicine)			
 lx-tamponner-verb	tamponner	verbe	C1						to stamp (a document) | to dab, to swab | to bump into, to crash into (a car)			
 lx-tandem-noun	tandem	nom	C2	m					tandem (bicycle) | pair, duo (travailler en tandem)			
-lx-tangente-noun	tangente	nom	C2	f					tangent | (France, informal, prendre la tangente) to slip away			
+lx-tangente-noun	tangente	nom	C2	f					tangent			
 lx-tangible-adj	tangible	adjectif	C1						tangible	concret	intangible	
 lx-tango-noun	tango	nom	C1	m					tango (dance) | tango (music)			
 lx-tanguer-verb	tanguer	verbe	C2						to pitch (of a ship) | to sway, to reel, to spin			
@@ -18310,7 +18310,7 @@ lx-tenace-adj	tenace	adjectif	C1						stubborn, persistent, tenacious | lingerin
 lx-tenacite-noun	ténacité	nom	C1	f					tenacity	persévérance		
 lx-tenaille-noun	tenaille	nom	C2	f					pincers			
 lx-tenancier-noun	tenancier	nom	C2	mf	tenancière				keeper, manager (of a bar, hotel, gambling house)	gérant		
-lx-tenant-noun	tenant	nom	C2	mf	tenante				supporter, advocate | (tenant du titre) titleholder | (les tenants et les aboutissants) the ins and outs	partisan | défenseur	adversaire	
+lx-tenant-noun	tenant	nom	C2	mf	tenante				supporter, advocate | (tenant du titre) titleholder	partisan | défenseur	adversaire	
 lx-tendance-noun	tendance	nom	B1	f					tendency | trend | (c'est tendance) trendy, fashionable			
 lx-tendancieux-adj	tendancieux	adjectif	C2		tendancieuse				biased, slanted, tendentious	partial	objectif	
 lx-tendinite-noun	tendinite	nom	C2	f					tendinitis			
@@ -18898,7 +18898,7 @@ lx-trognon-noun	trognon	nom	C2	m					core (of an apple, of a pear)
 lx-troisieme-adj	troisième	adjectif	A1						third			
 lx-troisiemement-adv	troisièmement	adverbe	A2						thirdly			
 lx-troll-noun	troll	nom	C1	m					troll (mythical being) | troll (on the internet) | trolling, trolling post			
-lx-trombe-noun	trombe	nom	C2	f					(en trombe) like a whirlwind, at top speed | (trombe d'eau) downpour | waterspout	trombe marine		
+lx-trombe-noun	trombe	nom	C2	f					(trombe d'eau) downpour | waterspout	trombe marine		
 lx-trombone-noun	trombone	nom	B2	m					trombone | paper clip			
 lx-trompe-noun	trompe	nom	C1	f					trunk (of an elephant) | hunting horn | proboscis			
 lx-tromper-verb	tromper	verbe	B1						to deceive | to cheat on | (se tromper) to be wrong, to make a mistake	duper		

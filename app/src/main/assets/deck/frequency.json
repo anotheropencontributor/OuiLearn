@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 59,
+ "version": 60,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -62809,8 +62809,7 @@
    "level": "A1",
    "term": "jaune",
    "en": [
-    "yellow",
-    "(un jaune d'œuf) egg yolk"
+    "yellow"
    ],
    "pos": "adjectif",
    "rank": 2294,
@@ -113100,6 +113099,7 @@
     }
    ],
    "accept": [
+    "flashcard",
     "index card"
    ]
   },
@@ -119929,8 +119929,7 @@
    "level": "B2",
    "term": "capital",
    "en": [
-    "crucial, major",
-    "(peine capitale) capital punishment"
+    "crucial, major"
    ],
    "pos": "adjectif",
    "rank": 4560,
@@ -138067,8 +138066,7 @@
    "level": "B2",
    "term": "porteur",
    "en": [
-    "promising, buoyant (of a market)",
-    "(mère porteuse) surrogate mother"
+    "promising, buoyant (of a market)"
    ],
    "pos": "adjectif",
    "rank": 5298,
@@ -157833,8 +157831,7 @@
    "level": "B2",
    "term": "chiffon",
    "en": [
-    "rag, cloth, duster",
-    "(parler chiffons) to talk about clothes"
+    "rag, cloth, duster"
    ],
    "pos": "nom",
    "rank": 6101,
@@ -169082,8 +169079,8 @@
    "level": "C1",
    "term": "raton",
    "en": [
-    "(raton laveur) raccoon",
-    "young rat"
+    "young rat",
+    "raccoon (short for raton laveur)"
    ],
    "pos": "nom",
    "rank": 6553,
@@ -169093,8 +169090,8 @@
    ],
    "examples": [
     {
-     "fr": "Un raton laveur fouille dans nos poubelles.",
-     "en": "A raccoon is rummaging through our bins."
+     "fr": "Un raton est sorti de la cage.",
+     "en": "A young rat got out of the cage."
     }
    ]
   },
@@ -172088,8 +172085,7 @@
    "level": "C1",
    "term": "lanterne",
    "en": [
-    "lantern",
-    "(lanterne rouge) the one in last place"
+    "lantern"
    ],
    "pos": "nom",
    "rank": 6677,
@@ -188397,7 +188393,6 @@
    "en": [
     "blocked, barred, crossed out",
     "(informal) crazy, weird",
-    "(mal barré) off to a bad start",
     "(Québec, informal) locked"
    ],
    "pos": "adjectif",
@@ -200553,8 +200548,7 @@
    "level": "C1",
    "term": "étoffe",
    "en": [
-    "fabric, material",
-    "(avoir l'étoffe de) to have the makings of"
+    "fabric, material"
    ],
    "pos": "nom",
    "rank": 7816,
@@ -263968,7 +263962,6 @@
    "level": "C1",
    "term": "crémaillère",
    "en": [
-    "(pendre la crémaillère) to have a house-warming party",
     "rack, rack-and-pinion",
     "trammel (hook)"
    ],
@@ -263980,8 +263973,8 @@
    ],
    "examples": [
     {
-     "fr": "On pend la crémaillère samedi, tu viens ?",
-     "en": "We're having a house-warming party on Saturday, are you coming?"
+     "fr": "Un petit train à crémaillère monte jusqu'au sommet.",
+     "en": "A little rack-and-pinion train climbs to the summit."
     }
    ]
   },
@@ -264664,7 +264657,6 @@
    "level": "C1",
    "term": "pipeau",
    "en": [
-    "(France, informal, c'est du pipeau) it's nonsense, it's rubbish",
     "pipe, reed pipe"
    ],
    "pos": "nom",
@@ -264674,11 +264666,6 @@
     "fréquence"
    ],
    "examples": [
-    {
-     "fr": "Son histoire, c'est du pipeau !",
-     "en": "His story is rubbish!",
-     "region": "fr"
-    },
     {
      "fr": "Le berger jouait du pipeau.",
      "en": "The shepherd was playing a reed pipe."
@@ -275180,8 +275167,7 @@
    "en": [
     "(France) mess tin",
     "(France) lunch box",
-    "pet bowl",
-    "(France, informal, prendre une gamelle) to fall flat on one's face"
+    "pet bowl"
    ],
    "pos": "nom",
    "rank": 10958,
@@ -296298,8 +296284,7 @@
    "level": "B1",
    "term": "râteau",
    "en": [
-    "rake",
-    "(informal, prendre un râteau) to get turned down"
+    "rake"
    ],
    "pos": "nom",
    "rank": 11838,
@@ -297835,7 +297820,6 @@
    "term": "bourdon",
    "en": [
     "bumblebee",
-    "(France, informal, avoir le bourdon) to feel down",
     "great bell",
     "drone (in music)"
    ],
@@ -303492,7 +303476,6 @@
    "term": "mousser",
    "en": [
     "to foam, to froth, to lather",
-    "(se faire mousser) to blow one's own trumpet",
     "to promote, to hype"
    ],
    "pos": "verbe",
@@ -306959,7 +306942,7 @@
    "term": "bémol",
    "en": [
     "flat (in music)",
-    "(mettre un bémol) to tone it down, to add a reservation"
+    "reservation, drawback (that dampens good news)"
    ],
    "pos": "nom",
    "rank": 12298,
@@ -307958,7 +307941,6 @@
    "level": "C2",
    "term": "trombe",
    "en": [
-    "(en trombe) like a whirlwind, at top speed",
     "(trombe d'eau) downpour",
     "waterspout"
    ],
@@ -307975,8 +307957,8 @@
    ],
    "examples": [
     {
-     "fr": "La voiture a démarré en trombe.",
-     "en": "The car set off at top speed."
+     "fr": "Une trombe d'eau s'est abattue sur la ville.",
+     "en": "A downpour hit the town."
     }
    ]
   },
@@ -309425,8 +309407,7 @@
    "level": "C2",
    "term": "frappeur",
    "en": [
-    "batter (in baseball)",
-    "(esprit frappeur) poltergeist"
+    "batter (in baseball)"
    ],
    "pos": "nom",
    "rank": 12404,
@@ -358225,8 +358206,7 @@
    "term": "tenant",
    "en": [
     "supporter, advocate",
-    "(tenant du titre) titleholder",
-    "(les tenants et les aboutissants) the ins and outs"
+    "(tenant du titre) titleholder"
    ],
    "pos": "nom",
    "rank": 14436,
@@ -380351,8 +380331,7 @@
    "level": "C2",
    "term": "nougat",
    "en": [
-    "nougat",
-    "(c'est du nougat) piece of cake"
+    "nougat"
    ],
    "pos": "nom",
    "rank": 15366,
@@ -402462,8 +402441,7 @@
    "level": "C2",
    "term": "semonce",
    "en": [
-    "reprimand",
-    "(coup de semonce) warning shot"
+    "reprimand"
    ],
    "pos": "nom",
    "rank": 16308,
@@ -424748,8 +424726,7 @@
    "level": "C2",
    "term": "tangente",
    "en": [
-    "tangent",
-    "(France, informal, prendre la tangente) to slip away"
+    "tangent"
    ],
    "pos": "nom",
    "rank": 17247,
@@ -451505,8 +451482,8 @@
    "level": "C2",
    "term": "sablé",
    "en": [
-    "sanded",
-    "(pâte sablée) shortbread pastry"
+    "shortbread (of pastry, a biscuit)",
+    "sanded"
    ],
    "pos": "adjectif",
    "rank": 18409,
@@ -451518,8 +451495,8 @@
    ],
    "examples": [
     {
-     "fr": "Cette pâte sablée se casse facilement.",
-     "en": "This shortbread pastry breaks easily."
+     "fr": "On a fait des biscuits sablés au beurre.",
+     "en": "We made shortbread biscuits with butter."
     }
    ]
   },

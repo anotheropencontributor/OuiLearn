@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 38,
+ "version": 39,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -7536,6 +7536,41 @@
    ]
   },
   {
+   "id": "tp-deg",
+   "type": "word",
+   "level": "B2",
+   "term": "dég",
+   "en": [
+    "gutted, really disappointed",
+    "gross, disgusting"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Je suis trop dég, le concert est annulé.",
+     "en": "I'm so gutted, the concert's been cancelled.",
+     "region": "fr"
+    },
+    {
+     "fr": "Ne mange pas ça, c'est dég.",
+     "en": "Don't eat that, it's gross.",
+     "region": "fr"
+    }
+   ],
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "dégueu",
+     "register": "familier"
+    },
+    {
+     "term": "dégoûtant"
+    }
+   ],
+   "notes": "Short for « dégoûté » in the first sense and for « dégueulasse » in the second. Often written « deg » in messages."
+  },
+  {
    "id": "tp-style",
    "type": "word",
    "level": "B1",
@@ -8580,6 +8615,24 @@
    "register": "familier"
   },
   {
+   "id": "tp-pcq",
+   "type": "word",
+   "level": "A2",
+   "term": "pcq",
+   "en": [
+    "because"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "je viens pas pcq je suis malade",
+     "en": "I'm not coming because I'm ill"
+    }
+   ],
+   "definition": "parce que",
+   "register": "familier"
+  },
+  {
    "id": "tp-mtn",
    "type": "word",
    "level": "A2",
@@ -9530,6 +9583,32 @@
      "fr": "La pandémie a changé notre façon de travailler.",
      "en": "The pandemic changed the way we work."
     }
+   ]
+  },
+  {
+   "id": "tp-covid",
+   "type": "word",
+   "level": "B1",
+   "term": "COVID",
+   "en": [
+    "COVID, COVID-19"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai eu la COVID l'hiver dernier.",
+     "en": "I had COVID last winter."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "COVID-19"
+    }
+   ],
+   "notes": "In France you hear both « le Covid » and « la Covid ». In Québec it is feminine: « la COVID ».",
+   "accept": [
+    "coronavirus"
    ]
   },
   {
@@ -12673,7 +12752,8 @@
     "mal-de-ventre",
     "mal-de-dents",
     "mal-de-dos",
-    "se-brosser-les-dents"
+    "se-brosser-les-dents",
+    "mere-porteuse"
    ],
    "title_fr": "Santé et médecine",
    "summary_fr": "Le corps, symptômes et maladies, chez le médecin, pharmacie et hôpital."
@@ -13473,7 +13553,9 @@
     "mettre-la-table",
     "clou-de-girofle",
     "chausson-aux-pommes",
-    "pate-feuilletee"
+    "pate-feuilletee",
+    "pate-sablee",
+    "jaune-d-oeuf"
    ],
    "title_fr": "Cuisine et alimentation",
    "summary_fr": "Repas, courses, recettes et restaurants."
@@ -14136,7 +14218,8 @@
     "fr-pv",
     "huissier",
     "tutelle",
-    "casier-judiciaire"
+    "casier-judiciaire",
+    "peine-capitale"
    ],
    "title_fr": "Droit et démarches",
    "summary_fr": "Paperasse, droits, criminalité, tribunaux et démarches officielles."
@@ -14714,7 +14797,8 @@
     "flamant-rose",
     "poisson-rouge",
     "ours-polaire",
-    "etoile-de-mer"
+    "etoile-de-mer",
+    "raton-laveur"
    ],
    "title_fr": "Animaux",
    "summary_fr": "Animaux de compagnie, de la ferme et sauvages, oiseaux et insectes."
@@ -15491,6 +15575,7 @@
     "tp-relou",
     "tp-chelou",
     "tp-venere",
+    "tp-deg",
     "tp-style",
     "tp-chiller",
     "tp-ghoster",
@@ -15624,6 +15709,7 @@
     "tp-cc",
     "tp-dsl",
     "tp-pk",
+    "tp-pcq",
     "tp-mtn",
     "tp-jpp",
     "tp-jtm",
@@ -15719,6 +15805,7 @@
     "tp-deserts-medicaux",
     "tp-sante-mentale",
     "tp-pandemie",
+    "tp-covid",
     "tp-demandeur-d-asile",
     "tp-sans-papiers",
     "tp-integration",

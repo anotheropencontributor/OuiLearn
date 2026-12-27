@@ -521,10 +521,10 @@ class PracticeRoundsTest : RoundTests() {
         assertTrue(shows("finir"), "${texts()}")
     }
 
-    /** « falloir » has one form in each of an A1 learner's three tenses, so the round has three questions, and not the same ones over again. */
+    /** « falloir » has one form in each of two tenses of an A1 learner, and no passé récent, so the round has two questions, and not the same ones over again. */
     @Test
     fun aRoundWithOneVerbIsNoLongerThanTheVerbHasForms() = pastThePresent({ ConjugationScreen(onBack = {}, verb = "falloir") }) {
-        waitUntil(timeoutMillis = 60_000) { shows("1 of 3") }
+        waitUntil(timeoutMillis = 60_000) { shows("1 of 2") }
     }
 
     /** Before the lesson on the present, a round asks for that alone: « finir » has six forms in it. */

@@ -78175,6 +78175,4159 @@
     "hurrah for",
     "yay for"
    ]
+  },
+  {
+   "id": "fr-exo",
+   "type": "word",
+   "level": "B1",
+   "term": "exo",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "exercise (schoolwork)"
+   ],
+   "synonyms": [
+    {
+     "term": "exercice",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Tu as fini tes exos de maths ?",
+     "en": "Have you finished your maths exercises?",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for exercice."
+  },
+  {
+   "id": "spa",
+   "type": "word",
+   "level": "B1",
+   "term": "spa",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "spa",
+    "hot tub"
+   ],
+   "examples": [
+    {
+     "fr": "On a passé l'après-midi au spa.",
+     "en": "We spent the afternoon at the spa."
+    }
+   ]
+  },
+  {
+   "id": "scan",
+   "type": "word",
+   "level": "B1",
+   "term": "scan",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "scan (of a document)"
+   ],
+   "examples": [
+    {
+     "fr": "Envoyez-moi un scan de votre passeport.",
+     "en": "Send me a scan of your passport."
+    }
+   ],
+   "accept": [
+    "scanned copy"
+   ]
+  },
+  {
+   "id": "compte-a-rebours",
+   "type": "word",
+   "level": "B1",
+   "term": "compte à rebours",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "countdown"
+   ],
+   "examples": [
+    {
+     "fr": "Le compte à rebours a commencé.",
+     "en": "The countdown has begun."
+    }
+   ],
+   "notes": "Plural: des comptes à rebours."
+  },
+  {
+   "id": "deco",
+   "type": "word",
+   "level": "B1",
+   "term": "déco",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "en": [
+    "decor, decoration"
+   ],
+   "synonyms": [
+    {
+     "term": "décoration",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J'adore la déco de ton salon.",
+     "en": "I love the decor in your living room."
+    }
+   ],
+   "notes": "Short for décoration.",
+   "accept": [
+    "decorating"
+   ]
+  },
+  {
+   "id": "fr-baby-sitting",
+   "type": "word",
+   "level": "B1",
+   "term": "baby-sitting",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "babysitting"
+   ],
+   "variants": [
+    {
+     "term": "gardiennage",
+     "gender": "m",
+     "region": "qc",
+     "card": "lx-gardiennage-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle fait du baby-sitting le samedi soir.",
+     "en": "She babysits on Saturday evenings.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Faire du baby-sitting: to babysit.",
+   "accept": [
+    "childminding"
+   ]
+  },
+  {
+   "id": "manif",
+   "type": "word",
+   "level": "B1",
+   "term": "manif",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "en": [
+    "demo, protest"
+   ],
+   "synonyms": [
+    {
+     "term": "manifestation",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il y avait beaucoup de monde à la manif.",
+     "en": "There were lots of people at the demo."
+    }
+   ],
+   "notes": "Short for manifestation.",
+   "accept": [
+    "demonstration",
+    "protest march",
+    "march"
+   ]
+  },
+  {
+   "id": "sida",
+   "type": "word",
+   "level": "B1",
+   "term": "sida",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "AIDS"
+   ],
+   "examples": [
+    {
+     "fr": "La recherche contre le sida avance.",
+     "en": "AIDS research is making progress."
+    }
+   ],
+   "notes": "HIV is « le VIH »."
+  },
+  {
+   "id": "archives",
+   "type": "word",
+   "level": "B1",
+   "term": "archives",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "archives"
+   ],
+   "examples": [
+    {
+     "fr": "Les archives de la ville sont ouvertes au public.",
+     "en": "The city archives are open to the public."
+    }
+   ],
+   "accept": [
+    "archive",
+    "records"
+   ]
+  },
+  {
+   "id": "vintage",
+   "type": "word",
+   "level": "B1",
+   "term": "vintage",
+   "pos": "adjectif",
+   "en": [
+    "vintage"
+   ],
+   "examples": [
+    {
+     "fr": "Elle porte une veste vintage.",
+     "en": "She's wearing a vintage jacket."
+    }
+   ],
+   "notes": "It often stays the same in the plural: des robes vintage."
+  },
+  {
+   "id": "inspirant",
+   "type": "word",
+   "level": "B1",
+   "term": "inspirant",
+   "pos": "adjectif",
+   "en": [
+    "inspiring"
+   ],
+   "examples": [
+    {
+     "fr": "Son discours était très inspirant.",
+     "en": "His speech was very inspiring."
+    }
+   ],
+   "feminine": [
+    "inspirante"
+   ],
+   "accept": [
+    "inspirational"
+   ]
+  },
+  {
+   "id": "talk-show",
+   "type": "word",
+   "level": "B1",
+   "term": "talk-show",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "talk show"
+   ],
+   "examples": [
+    {
+     "fr": "L'actrice est l'invitée d'un talk-show ce soir.",
+     "en": "The actress is a guest on a talk show tonight."
+    }
+   ],
+   "notes": "Plural: des talk-shows.",
+   "accept": [
+    "chat show"
+   ]
+  },
+  {
+   "id": "migrant",
+   "type": "word",
+   "level": "B1",
+   "term": "migrant",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "migrant"
+   ],
+   "examples": [
+    {
+     "fr": "Des centaines de migrants sont arrivés cette semaine.",
+     "en": "Hundreds of migrants arrived this week."
+    }
+   ],
+   "feminine": [
+    "migrante"
+   ]
+  },
+  {
+   "id": "francophonie",
+   "type": "word",
+   "level": "B1",
+   "term": "francophonie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "French-speaking world"
+   ],
+   "examples": [
+    {
+     "fr": "Le Sénégal fait partie de la francophonie.",
+     "en": "Senegal is part of the French-speaking world."
+    }
+   ],
+   "notes": "With a capital, « la Francophonie » is the organisation of French-speaking countries.",
+   "accept": [
+    "French-speaking countries",
+    "French-speaking community",
+    "French-speaking communities"
+   ]
+  },
+  {
+   "id": "biodiversite",
+   "type": "word",
+   "level": "B1",
+   "term": "biodiversité",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "biodiversity"
+   ],
+   "examples": [
+    {
+     "fr": "Les haies protègent la biodiversité.",
+     "en": "Hedges protect biodiversity."
+    }
+   ],
+   "accept": [
+    "biological diversity"
+   ]
+  },
+  {
+   "id": "tutoriel",
+   "type": "word",
+   "level": "B1",
+   "term": "tutoriel",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "tutorial"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai appris à tricoter avec un tutoriel en ligne.",
+     "en": "I learned to knit with an online tutorial."
+    }
+   ],
+   "notes": "In conversation, often « un tuto ».",
+   "accept": [
+    "how-to video"
+   ]
+  },
+  {
+   "id": "psy",
+   "type": "word",
+   "level": "B1",
+   "term": "psy",
+   "pos": "nom",
+   "gender": "mf",
+   "register": "familier",
+   "en": [
+    "therapist, shrink"
+   ],
+   "synonyms": [
+    {
+     "term": "psychologue",
+     "gender": "mf"
+    },
+    {
+     "term": "psychiatre",
+     "gender": "mf"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle voit un psy une fois par semaine.",
+     "en": "She sees a therapist once a week."
+    }
+   ],
+   "notes": "Short for psychologue, psychiatre, or psychothérapeute.",
+   "accept": [
+    "psychologist",
+    "psychiatrist",
+    "counsellor"
+   ]
+  },
+  {
+   "id": "gastro",
+   "type": "word",
+   "level": "B1",
+   "term": "gastro",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "en": [
+    "stomach bug, stomach flu"
+   ],
+   "examples": [
+    {
+     "fr": "Toute la famille a attrapé la gastro.",
+     "en": "The whole family has caught a stomach bug."
+    }
+   ],
+   "notes": "Short for gastro-entérite.",
+   "accept": [
+    "gastroenteritis",
+    "tummy bug",
+    "gastric flu"
+   ]
+  },
+  {
+   "id": "osteopathe",
+   "type": "word",
+   "level": "B1",
+   "term": "ostéopathe",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "osteopath"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai rendez-vous chez l'ostéopathe pour mon dos.",
+     "en": "I have an appointment with the osteopath for my back."
+    }
+   ]
+  },
+  {
+   "id": "avc",
+   "type": "word",
+   "level": "B1",
+   "term": "AVC",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "stroke"
+   ],
+   "examples": [
+    {
+     "fr": "Il a fait un AVC l'an dernier.",
+     "en": "He had a stroke last year."
+    }
+   ],
+   "notes": "Short for accident vasculaire cérébral. The plural doesn't change: des AVC."
+  },
+  {
+   "id": "irm",
+   "type": "word",
+   "level": "B1",
+   "term": "IRM",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "MRI scan"
+   ],
+   "examples": [
+    {
+     "fr": "Le médecin a demandé une IRM du genou.",
+     "en": "The doctor asked for an MRI scan of the knee."
+    }
+   ],
+   "notes": "Short for imagerie par résonance magnétique. The plural doesn't change: des IRM.",
+   "accept": [
+    "MRI",
+    "magnetic resonance imaging"
+   ]
+  },
+  {
+   "id": "burn-out",
+   "type": "word",
+   "level": "B1",
+   "term": "burn-out",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "burnout"
+   ],
+   "examples": [
+    {
+     "fr": "Après son burn-out, elle a changé de métier.",
+     "en": "After her burnout, she changed careers."
+    }
+   ],
+   "notes": "Also « l'épuisement professionnel », the recommended term.",
+   "accept": [
+    "nervous exhaustion"
+   ]
+  },
+  {
+   "id": "litchi",
+   "type": "word",
+   "level": "B1",
+   "term": "litchi",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "lychee"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai acheté des litchis au marché.",
+     "en": "I bought some lychees at the market."
+    }
+   ],
+   "accept": [
+    "litchi"
+   ]
+  },
+  {
+   "id": "fromagerie",
+   "type": "word",
+   "level": "B1",
+   "term": "fromagerie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "cheese shop",
+    "cheese dairy"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une bonne fromagerie dans ma rue.",
+     "en": "There's a good cheese shop in my street."
+    }
+   ],
+   "accept": [
+    "cheesemonger",
+    "cheesemonger's",
+    "cheese factory"
+   ]
+  },
+  {
+   "id": "hlm",
+   "type": "word",
+   "level": "B1",
+   "term": "HLM",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "council flat (UK), public housing (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a grandi dans un HLM.",
+     "en": "She grew up in a council flat."
+    }
+   ],
+   "notes": "Short for habitation à loyer modéré in France and habitation à loyer modique in Québec. Some people say « une HLM ». The plural doesn't change: des HLM.",
+   "accept": [
+    "council housing",
+    "council estate",
+    "social housing",
+    "low-rent housing",
+    "public housing unit"
+   ]
+  },
+  {
+   "id": "digicode",
+   "type": "word",
+   "level": "B1",
+   "term": "digicode",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "door code, entry keypad"
+   ],
+   "examples": [
+    {
+     "fr": "Tu peux me donner le digicode de l'immeuble ?",
+     "en": "Can you give me the door code for the building?"
+    }
+   ],
+   "accept": [
+    "keypad",
+    "entry code",
+    "keypad lock"
+   ]
+  },
+  {
+   "id": "perceuse",
+   "type": "word",
+   "level": "B1",
+   "term": "perceuse",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "drill (tool)"
+   ],
+   "examples": [
+    {
+     "fr": "Tu peux me prêter ta perceuse ?",
+     "en": "Can you lend me your drill?"
+    }
+   ],
+   "accept": [
+    "electric drill",
+    "power drill"
+   ]
+  },
+  {
+   "id": "multiprise",
+   "type": "word",
+   "level": "B1",
+   "term": "multiprise",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "power strip, multi-socket extension lead"
+   ],
+   "examples": [
+    {
+     "fr": "Il me faut une multiprise pour mon bureau.",
+     "en": "I need a power strip for my desk."
+    }
+   ],
+   "accept": [
+    "extension lead",
+    "multi-plug adaptor",
+    "power bar",
+    "extension cord"
+   ]
+  },
+  {
+   "id": "fr-rer",
+   "type": "word",
+   "level": "B1",
+   "term": "RER",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "RER, express train network around Paris"
+   ],
+   "examples": [
+    {
+     "fr": "On prend le RER jusqu'à l'aéroport.",
+     "en": "We're taking the RER to the airport.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for réseau express régional.",
+   "accept": [
+    "regional express train",
+    "Paris suburban train",
+    "suburban train",
+    "commuter train"
+   ]
+  },
+  {
+   "id": "fr-vtc",
+   "type": "word",
+   "level": "B1",
+   "term": "VTC",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "private-hire car, ride-hailing car"
+   ],
+   "examples": [
+    {
+     "fr": "On a pris un VTC pour rentrer.",
+     "en": "We took a private-hire car home.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for voiture de transport avec chauffeur. It is booked ahead, unlike a taxi. The plural doesn't change: des VTC.",
+   "accept": [
+    "minicab",
+    "ride-hail car",
+    "car with a driver",
+    "private hire vehicle"
+   ]
+  },
+  {
+   "id": "telesiege",
+   "type": "word",
+   "level": "B1",
+   "term": "télésiège",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "chairlift"
+   ],
+   "examples": [
+    {
+     "fr": "Le télésiège est fermé à cause du vent.",
+     "en": "The chairlift is closed because of the wind."
+    }
+   ],
+   "accept": [
+    "ski lift"
+   ]
+  },
+  {
+   "id": "pdg",
+   "type": "word",
+   "level": "B1",
+   "term": "PDG",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "CEO, chief executive"
+   ],
+   "examples": [
+    {
+     "fr": "Le PDG a annoncé de bons résultats.",
+     "en": "The CEO announced good results."
+    }
+   ],
+   "notes": "Short for président-directeur général (présidente-directrice générale). The plural doesn't change: des PDG.",
+   "accept": [
+    "chairman and managing director",
+    "managing director",
+    "chief executive officer"
+   ]
+  },
+  {
+   "id": "start-up",
+   "type": "word",
+   "level": "B1",
+   "term": "start-up",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "start-up"
+   ],
+   "examples": [
+    {
+     "fr": "Il travaille dans une start-up.",
+     "en": "He works for a start-up."
+    }
+   ],
+   "notes": "The recommended French term is jeune pousse.",
+   "accept": [
+    "start-up company"
+   ]
+  },
+  {
+   "id": "parapente",
+   "type": "word",
+   "level": "B1",
+   "term": "parapente",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "paragliding",
+    "paraglider"
+   ],
+   "examples": [
+    {
+     "fr": "On a fait du parapente dans les Alpes.",
+     "en": "We went paragliding in the Alps."
+    }
+   ]
+  },
+  {
+   "id": "visioconference",
+   "type": "word",
+   "level": "B1",
+   "term": "visioconférence",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "video conference"
+   ],
+   "examples": [
+    {
+     "fr": "La réunion a lieu en visioconférence.",
+     "en": "The meeting is being held by video conference."
+    }
+   ],
+   "notes": "Also « une vidéoconférence ».",
+   "accept": [
+    "video call",
+    "videoconferencing",
+    "video meeting"
+   ]
+  },
+  {
+   "id": "visio",
+   "type": "word",
+   "level": "B1",
+   "term": "visio",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "en": [
+    "video call"
+   ],
+   "synonyms": [
+    {
+     "term": "visioconférence",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On fait une visio demain matin ?",
+     "en": "Shall we have a video call tomorrow morning?"
+    }
+   ],
+   "notes": "Short for visioconférence.",
+   "accept": [
+    "video conference",
+    "video meeting"
+   ]
+  },
+  {
+   "id": "arobase",
+   "type": "word",
+   "level": "B1",
+   "term": "arobase",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "at sign (@)"
+   ],
+   "examples": [
+    {
+     "fr": "Il manque l'arobase dans ton adresse.",
+     "en": "The at sign is missing from your address."
+    }
+   ],
+   "notes": "In Québec, also « un arobas » or « un a commercial ».",
+   "accept": [
+    "at symbol"
+   ]
+  },
+  {
+   "id": "qc-parcometre",
+   "type": "word",
+   "level": "B1",
+   "term": "parcomètre",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "parking meter"
+   ],
+   "variants": [
+    {
+     "term": "parcmètre",
+     "gender": "m",
+     "card": "lx-parcmetre-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le parcomètre n'accepte pas les cartes.",
+     "en": "The parking meter doesn't take cards.",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "deneigeuse",
+   "type": "word",
+   "level": "B1",
+   "term": "déneigeuse",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "snowplough (UK), snowplow (US)"
+   ],
+   "synonyms": [
+    {
+     "term": "chasse-neige",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La déneigeuse est passée cette nuit.",
+     "en": "The snowplough came through last night."
+    }
+   ],
+   "accept": [
+    "snow-clearing vehicle",
+    "snow blower"
+   ]
+  },
+  {
+   "id": "etendoir",
+   "type": "word",
+   "level": "B1",
+   "term": "étendoir",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "clothes airer (UK), drying rack (US)"
+   ],
+   "synonyms": [
+    {
+     "term": "séchoir",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mets les serviettes sur l'étendoir.",
+     "en": "Put the towels on the clothes airer."
+    }
+   ],
+   "accept": [
+    "clothes horse",
+    "clothes line",
+    "clothesline",
+    "airer"
+   ]
+  },
+  {
+   "id": "panache-boisson",
+   "type": "word",
+   "level": "B1",
+   "term": "panaché",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "shandy"
+   ],
+   "examples": [
+    {
+     "fr": "Un panaché, s'il vous plaît.",
+     "en": "A shandy, please."
+    }
+   ],
+   "notes": "Beer mixed with fizzy lemonade."
+  },
+  {
+   "id": "philo",
+   "type": "word",
+   "level": "B1",
+   "term": "philo",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "en": [
+    "philosophy"
+   ],
+   "synonyms": [
+    {
+     "term": "philosophie",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a philo à dix heures.",
+     "en": "We have philosophy at ten."
+    }
+   ],
+   "notes": "Short for philosophie.",
+   "accept": [
+    "philosophy class"
+   ]
+  },
+  {
+   "id": "trentieme",
+   "type": "word",
+   "level": "B1",
+   "term": "trentième",
+   "pos": "adjectif",
+   "en": [
+    "thirtieth"
+   ],
+   "examples": [
+    {
+     "fr": "C'est mon trentième jour sans sucre.",
+     "en": "It's my thirtieth day without sugar."
+    }
+   ],
+   "accept": [
+    "30th"
+   ]
+  },
+  {
+   "id": "quarantieme",
+   "type": "word",
+   "level": "B1",
+   "term": "quarantième",
+   "pos": "adjectif",
+   "en": [
+    "fortieth"
+   ],
+   "examples": [
+    {
+     "fr": "Il a fêté son quarantième anniversaire en famille.",
+     "en": "He celebrated his fortieth birthday with his family."
+    }
+   ],
+   "accept": [
+    "40th"
+   ]
+  },
+  {
+   "id": "cinquantieme",
+   "type": "word",
+   "level": "B1",
+   "term": "cinquantième",
+   "pos": "adjectif",
+   "en": [
+    "fiftieth"
+   ],
+   "examples": [
+    {
+     "fr": "C'est la cinquantième édition du festival.",
+     "en": "It's the fiftieth edition of the festival."
+    }
+   ],
+   "accept": [
+    "50th"
+   ]
+  },
+  {
+   "id": "toussaint",
+   "type": "word",
+   "level": "B1",
+   "term": "Toussaint",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "All Saints' Day (1 November)"
+   ],
+   "examples": [
+    {
+     "fr": "On va au cimetière à la Toussaint.",
+     "en": "We go to the cemetery on All Saints' Day."
+    }
+   ],
+   "notes": "A public holiday in France, when many people take flowers to family graves.",
+   "accept": [
+    "All Saints"
+   ]
+  },
+  {
+   "id": "saint-jean",
+   "type": "word",
+   "level": "B1",
+   "term": "Saint-Jean",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Saint John's Day (24 June)"
+   ],
+   "examples": [
+    {
+     "fr": "On allume un grand feu pour la Saint-Jean.",
+     "en": "We light a big bonfire for Saint John's Day."
+    }
+   ],
+   "notes": "In Québec, « la Saint-Jean-Baptiste » is the national holiday.",
+   "accept": [
+    "St John's Day",
+    "Midsummer Day",
+    "Midsummer"
+   ]
+  },
+  {
+   "id": "mardi-gras",
+   "type": "word",
+   "level": "B1",
+   "term": "Mardi gras",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Shrove Tuesday, Mardi Gras"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants se déguisent pour Mardi gras.",
+     "en": "The children dress up for Shrove Tuesday."
+    }
+   ],
+   "accept": [
+    "Pancake Day",
+    "Pancake Tuesday",
+    "Fat Tuesday"
+   ]
+  },
+  {
+   "id": "chandeleur",
+   "type": "word",
+   "level": "B1",
+   "term": "Chandeleur",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Candlemas (2 February)"
+   ],
+   "examples": [
+    {
+     "fr": "À la Chandeleur, on mange des crêpes.",
+     "en": "At Candlemas, we eat crêpes."
+    }
+   ],
+   "accept": [
+    "Candlemas Day"
+   ]
+  },
+  {
+   "id": "hanoukka",
+   "type": "word",
+   "level": "B1",
+   "term": "Hanoukka",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Hanukkah"
+   ],
+   "examples": [
+    {
+     "fr": "On allume une bougie chaque soir pendant Hanoukka.",
+     "en": "We light a candle every evening during Hanukkah."
+    }
+   ],
+   "notes": "Usually with no article: fêter Hanoukka.",
+   "accept": [
+    "Chanukah",
+    "Hannukah"
+   ]
+  },
+  {
+   "id": "aid",
+   "type": "word",
+   "level": "B1",
+   "term": "Aïd",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Eid"
+   ],
+   "examples": [
+    {
+     "fr": "Toute la famille se réunit pour l'Aïd.",
+     "en": "The whole family gets together for Eid."
+    }
+   ],
+   "notes": "« L'Aïd el-Fitr » marks the end of Ramadan, and « l'Aïd el-Kébir » is the feast of the sacrifice.",
+   "accept": [
+    "Eid al-Fitr",
+    "Eid al-Adha"
+   ]
+  },
+  {
+   "id": "qc-action-de-grace",
+   "type": "word",
+   "level": "B1",
+   "term": "Action de grâce",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "Thanksgiving"
+   ],
+   "examples": [
+    {
+     "fr": "On mange de la dinde à l'Action de grâce.",
+     "en": "We eat turkey at Thanksgiving.",
+     "region": "qc"
+    }
+   ],
+   "notes": "In Canada, it falls on the second Monday of October.",
+   "accept": [
+    "Thanksgiving Day"
+   ]
+  },
+  {
+   "id": "buche-de-noel",
+   "type": "word",
+   "level": "B1",
+   "term": "bûche de Noël",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Yule log (cake)"
+   ],
+   "examples": [
+    {
+     "fr": "Qui veut une part de bûche de Noël ?",
+     "en": "Who'd like a slice of Yule log?"
+    }
+   ],
+   "notes": "Plural: des bûches de Noël.",
+   "accept": [
+    "Christmas log",
+    "chocolate log"
+   ]
+  },
+  {
+   "id": "enfant-unique",
+   "type": "word",
+   "level": "B1",
+   "term": "enfant unique",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "only child"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis enfant unique.",
+     "en": "I'm an only child."
+    }
+   ],
+   "notes": "Plural: des enfants uniques."
+  },
+  {
+   "id": "famille-d-accueil",
+   "type": "word",
+   "level": "B1",
+   "term": "famille d'accueil",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "host family",
+    "foster family"
+   ],
+   "examples": [
+    {
+     "fr": "Ma famille d'accueil habite près de l'école.",
+     "en": "My host family lives near the school."
+    }
+   ],
+   "notes": "Plural: des familles d'accueil.",
+   "accept": [
+    "foster home"
+   ]
+  },
+  {
+   "id": "grain-de-beaute",
+   "type": "word",
+   "level": "B1",
+   "term": "grain de beauté",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "mole, beauty spot"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a un grain de beauté sur la joue.",
+     "en": "She has a mole on her cheek."
+    }
+   ],
+   "notes": "Plural: des grains de beauté.",
+   "accept": [
+    "beauty mark"
+   ]
+  },
+  {
+   "id": "mal-de-mer",
+   "type": "word",
+   "level": "B1",
+   "term": "mal de mer",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "seasickness"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai le mal de mer dès que le bateau bouge.",
+     "en": "I get seasick as soon as the boat moves."
+    }
+   ],
+   "notes": "Avoir le mal de mer: to be seasick.",
+   "accept": [
+    "motion sickness"
+   ]
+  },
+  {
+   "id": "appareil-dentaire",
+   "type": "word",
+   "level": "B1",
+   "term": "appareil dentaire",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "braces (on the teeth)"
+   ],
+   "examples": [
+    {
+     "fr": "Ma fille porte un appareil dentaire.",
+     "en": "My daughter wears braces."
+    }
+   ],
+   "notes": "Plural: des appareils dentaires.",
+   "accept": [
+    "brace",
+    "dental brace"
+   ]
+  },
+  {
+   "id": "assurance-maladie",
+   "type": "word",
+   "level": "B1",
+   "term": "assurance maladie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "health insurance"
+   ],
+   "examples": [
+    {
+     "fr": "L'assurance maladie rembourse une partie des frais.",
+     "en": "Health insurance refunds part of the costs."
+    }
+   ],
+   "notes": "Often the public scheme, in France as in Québec.",
+   "accept": [
+    "medical insurance",
+    "national health insurance",
+    "sickness insurance"
+   ]
+  },
+  {
+   "id": "trousse-de-secours",
+   "type": "word",
+   "level": "B1",
+   "term": "trousse de secours",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "first-aid kit"
+   ],
+   "synonyms": [
+    {
+     "term": "trousse de premiers soins",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La trousse de secours est dans la voiture.",
+     "en": "The first-aid kit is in the car."
+    }
+   ],
+   "notes": "Plural: des trousses de secours.",
+   "accept": [
+    "first aid box",
+    "medical kit"
+   ]
+  },
+  {
+   "id": "mode-de-vie",
+   "type": "word",
+   "level": "B1",
+   "term": "mode de vie",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "lifestyle, way of life"
+   ],
+   "examples": [
+    {
+     "fr": "Ils ont changé de mode de vie.",
+     "en": "They've changed their lifestyle."
+    }
+   ],
+   "notes": "Plural: des modes de vie.",
+   "accept": [
+    "way of living"
+   ]
+  },
+  {
+   "id": "chou-de-bruxelles",
+   "type": "word",
+   "level": "B1",
+   "term": "chou de Bruxelles",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Brussels sprout"
+   ],
+   "examples": [
+    {
+     "fr": "Mes enfants détestent les choux de Bruxelles.",
+     "en": "My children hate Brussels sprouts."
+    }
+   ],
+   "notes": "Plural: des choux de Bruxelles.",
+   "accept": [
+    "sprout",
+    "brussel sprout"
+   ]
+  },
+  {
+   "id": "fruit-de-la-passion",
+   "type": "word",
+   "level": "B1",
+   "term": "fruit de la passion",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "passion fruit"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai mis un fruit de la passion dans mon yaourt.",
+     "en": "I put a passion fruit in my yoghurt."
+    }
+   ],
+   "notes": "Plural: des fruits de la passion."
+  },
+  {
+   "id": "planche-a-decouper",
+   "type": "word",
+   "level": "B1",
+   "term": "planche à découper",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "chopping board (UK), cutting board (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Lave bien la planche à découper.",
+     "en": "Wash the chopping board well."
+    }
+   ],
+   "notes": "Plural: des planches à découper."
+  },
+  {
+   "id": "rouleau-a-patisserie",
+   "type": "word",
+   "level": "B1",
+   "term": "rouleau à pâtisserie",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "rolling pin"
+   ],
+   "variants": [
+    {
+     "term": "rouleau à pâte",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-rouleau-a-pate"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Étalez la pâte avec un rouleau à pâtisserie.",
+     "en": "Roll out the dough with a rolling pin."
+    }
+   ],
+   "notes": "Plural: des rouleaux à pâtisserie."
+  },
+  {
+   "id": "papier-d-aluminium",
+   "type": "word",
+   "level": "B1",
+   "term": "papier d'aluminium",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "aluminium foil (UK), aluminum foil (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Couvre le plat avec du papier d'aluminium.",
+     "en": "Cover the dish with foil."
+    }
+   ],
+   "notes": "In conversation, often « du papier alu ».",
+   "accept": [
+    "foil",
+    "tin foil",
+    "kitchen foil",
+    "tinfoil"
+   ]
+  },
+  {
+   "id": "film-alimentaire",
+   "type": "word",
+   "level": "B1",
+   "term": "film alimentaire",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "cling film (UK), plastic wrap (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Emballe le fromage dans du film alimentaire.",
+     "en": "Wrap the cheese in cling film."
+    }
+   ],
+   "notes": "In Québec, also « la pellicule plastique ».",
+   "accept": [
+    "food wrap",
+    "saran wrap"
+   ]
+  },
+  {
+   "id": "plaque-de-cuisson",
+   "type": "word",
+   "level": "B1",
+   "term": "plaque de cuisson",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "hob (UK), stovetop (US)",
+    "baking tray (UK), baking sheet (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Le café est encore sur la plaque de cuisson.",
+     "en": "The coffee is still on the hob."
+    }
+   ],
+   "notes": "Plural: des plaques de cuisson.",
+   "accept": [
+    "hotplate",
+    "cooktop",
+    "burner",
+    "cookie sheet",
+    "oven tray"
+   ]
+  },
+  {
+   "id": "fait-maison",
+   "type": "word",
+   "level": "B1",
+   "term": "fait maison",
+   "pos": "adjectif",
+   "en": [
+    "home-made"
+   ],
+   "examples": [
+    {
+     "fr": "Le gâteau est fait maison.",
+     "en": "The cake is home-made."
+    }
+   ],
+   "feminine": [
+    "faite maison"
+   ],
+   "accept": [
+    "made at home"
+   ]
+  },
+  {
+   "id": "petite-annonce",
+   "type": "word",
+   "level": "B1",
+   "term": "petite annonce",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "classified ad, small ad"
+   ],
+   "examples": [
+    {
+     "fr": "Il a trouvé son appartement par une petite annonce.",
+     "en": "He found his flat through a classified ad."
+    }
+   ],
+   "notes": "Plural: des petites annonces.",
+   "accept": [
+    "ad",
+    "advert",
+    "want ad"
+   ]
+  },
+  {
+   "id": "maison-individuelle",
+   "type": "word",
+   "level": "B1",
+   "term": "maison individuelle",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "detached house"
+   ],
+   "examples": [
+    {
+     "fr": "Ils cherchent une maison individuelle avec un jardin.",
+     "en": "They're looking for a detached house with a garden."
+    }
+   ],
+   "notes": "Plural: des maisons individuelles.",
+   "accept": [
+    "single-family home",
+    "single-family house"
+   ]
+  },
+  {
+   "id": "fr-tri-selectif",
+   "type": "word",
+   "level": "B1",
+   "term": "tri sélectif",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "sorting waste for recycling"
+   ],
+   "examples": [
+    {
+     "fr": "Dans notre immeuble, on fait le tri sélectif.",
+     "en": "In our building, we sort our waste for recycling.",
+     "region": "fr"
+    }
+   ],
+   "notes": "In Québec, recycling collection is « la collecte sélective ».",
+   "accept": [
+    "recycling",
+    "waste sorting",
+    "sorting of waste",
+    "waste separation"
+   ]
+  },
+  {
+   "id": "gare-routiere",
+   "type": "word",
+   "level": "B1",
+   "term": "gare routière",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "bus station, coach station"
+   ],
+   "examples": [
+    {
+     "fr": "Le car part de la gare routière.",
+     "en": "The coach leaves from the bus station."
+    }
+   ],
+   "notes": "Plural: des gares routières.",
+   "accept": [
+    "bus terminal",
+    "bus depot"
+   ]
+  },
+  {
+   "id": "roue-de-secours",
+   "type": "word",
+   "level": "B1",
+   "term": "roue de secours",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "spare wheel, spare tyre"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une roue de secours dans le coffre.",
+     "en": "There's a spare wheel in the boot."
+    }
+   ],
+   "notes": "Plural: des roues de secours.",
+   "accept": [
+    "spare"
+   ]
+  },
+  {
+   "id": "sens-interdit",
+   "type": "word",
+   "level": "B1",
+   "term": "sens interdit",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "no-entry sign",
+    "wrong way up a one-way street"
+   ],
+   "examples": [
+    {
+     "fr": "Il a pris un sens interdit.",
+     "en": "He went the wrong way up a one-way street."
+    }
+   ],
+   "notes": "Plural: des sens interdits.",
+   "accept": [
+    "no entry",
+    "one-way street",
+    "wrong way",
+    "no-entry street"
+   ]
+  },
+  {
+   "id": "borne-de-recharge",
+   "type": "word",
+   "level": "B1",
+   "term": "borne de recharge",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "charging point, charging station"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une borne de recharge près de la mairie.",
+     "en": "There's a charging point near the town hall."
+    }
+   ],
+   "notes": "Plural: des bornes de recharge.",
+   "accept": [
+    "charger",
+    "electric vehicle charging point",
+    "car charger"
+   ]
+  },
+  {
+   "id": "fr-chambre-d-hotes",
+   "type": "word",
+   "level": "B1",
+   "term": "chambre d'hôtes",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "bed and breakfast, B&B"
+   ],
+   "variants": [
+    {
+     "term": "gîte touristique",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-gite-touristique"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a dormi dans une chambre d'hôtes près de la plage.",
+     "en": "We stayed at a bed and breakfast near the beach.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Plural: des chambres d'hôtes. Also written chambre d'hôte.",
+   "accept": [
+    "guest house",
+    "guest room",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "demi-pension",
+   "type": "word",
+   "level": "B1",
+   "term": "demi-pension",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "half board"
+   ],
+   "antonyms": [
+    {
+     "term": "pension complète",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'hôtel propose la demi-pension.",
+     "en": "The hotel offers half board."
+    }
+   ],
+   "notes": "A room with breakfast and one main meal. For a pupil in France, « la demi-pension » is having lunch at school.",
+   "accept": [
+    "school lunches"
+   ]
+  },
+  {
+   "id": "pension-complete",
+   "type": "word",
+   "level": "B1",
+   "term": "pension complète",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "full board"
+   ],
+   "antonyms": [
+    {
+     "term": "demi-pension",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La semaine en pension complète coûte 600 euros.",
+     "en": "A week's full board costs 600 euros."
+    }
+   ]
+  },
+  {
+   "id": "agent-immobilier",
+   "type": "word",
+   "level": "B1",
+   "term": "agent immobilier",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "estate agent (UK), real estate agent (US)"
+   ],
+   "variants": [
+    {
+     "term": "courtier immobilier",
+     "gender": "mf",
+     "region": "qc",
+     "card": "qc-courtier-immobilier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'agent immobilier nous a fait visiter trois maisons.",
+     "en": "The estate agent showed us round three houses."
+    }
+   ],
+   "notes": "Plural: des agents immobiliers.",
+   "feminine": [
+    "agente immobilière"
+   ],
+   "accept": [
+    "letting agent"
+   ]
+  },
+  {
+   "id": "chef-d-entreprise",
+   "type": "word",
+   "level": "B1",
+   "term": "chef d'entreprise",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "business owner, company head"
+   ],
+   "examples": [
+    {
+     "fr": "Mon oncle est chef d'entreprise.",
+     "en": "My uncle runs his own company."
+    }
+   ],
+   "notes": "Plural: « des chefs d'entreprise ».",
+   "feminine": [
+    "cheffe d'entreprise"
+   ],
+   "accept": [
+    "entrepreneur",
+    "head of a company",
+    "company director",
+    "company manager",
+    "business manager"
+   ]
+  },
+  {
+   "id": "assistant-social",
+   "type": "word",
+   "level": "B1",
+   "term": "assistant social",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "social worker"
+   ],
+   "variants": [
+    {
+     "term": "travailleur social",
+     "gender": "mf",
+     "region": "qc",
+     "card": "qc-travailleur-social"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Un assistant social aide la famille.",
+     "en": "A social worker is helping the family."
+    }
+   ],
+   "notes": "Plural: des assistants sociaux.",
+   "feminine": [
+    "assistante sociale"
+   ],
+   "accept": [
+    "welfare worker"
+   ]
+  },
+  {
+   "id": "conges-payes",
+   "type": "word",
+   "level": "B1",
+   "term": "congés payés",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "paid holiday (UK), paid vacation (US)"
+   ],
+   "examples": [
+    {
+     "fr": "En France, les salariés ont cinq semaines de congés payés.",
+     "en": "In France, employees get five weeks' paid holiday."
+    }
+   ],
+   "accept": [
+    "paid leave",
+    "annual leave",
+    "holiday pay"
+   ]
+  },
+  {
+   "id": "conge-de-maternite",
+   "type": "word",
+   "level": "B1",
+   "term": "congé de maternité",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "maternity leave"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est en congé de maternité jusqu'en mai.",
+     "en": "She's on maternity leave until May."
+    }
+   ],
+   "notes": "Plural: des congés de maternité. In France, also « congé maternité »."
+  },
+  {
+   "id": "conge-parental",
+   "type": "word",
+   "level": "B1",
+   "term": "congé parental",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "parental leave"
+   ],
+   "examples": [
+    {
+     "fr": "Il prend un congé parental de six mois.",
+     "en": "He's taking six months' parental leave."
+    }
+   ],
+   "notes": "Plural: des congés parentaux."
+  },
+  {
+   "id": "ressources-humaines",
+   "type": "word",
+   "level": "B1",
+   "term": "ressources humaines",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "human resources, HR"
+   ],
+   "examples": [
+    {
+     "fr": "Envoyez votre CV aux ressources humaines.",
+     "en": "Send your CV to human resources."
+    }
+   ],
+   "notes": "Often shortened to « les RH ».",
+   "accept": [
+    "personnel department",
+    "HR department",
+    "personnel"
+   ]
+  },
+  {
+   "id": "service-apres-vente",
+   "type": "word",
+   "level": "B1",
+   "term": "service après-vente",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "after-sales service"
+   ],
+   "examples": [
+    {
+     "fr": "Le service après-vente a réparé mon four.",
+     "en": "The after-sales service repaired my oven."
+    }
+   ],
+   "notes": "Often shortened to « le SAV ».",
+   "accept": [
+    "customer service",
+    "after-sales department",
+    "customer support"
+   ]
+  },
+  {
+   "id": "periode-d-essai",
+   "type": "word",
+   "level": "B1",
+   "term": "période d'essai",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "trial period, probation period"
+   ],
+   "examples": [
+    {
+     "fr": "Ma période d'essai se termine vendredi.",
+     "en": "My probation period ends on Friday."
+    }
+   ],
+   "notes": "Plural: des périodes d'essai.",
+   "accept": [
+    "probation",
+    "trial",
+    "probationary period",
+    "free trial"
+   ]
+  },
+  {
+   "id": "education-physique",
+   "type": "word",
+   "level": "B1",
+   "term": "éducation physique",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "physical education, PE"
+   ],
+   "variants": [
+    {
+     "term": "EPS",
+     "gender": "f",
+     "region": "fr",
+     "card": "fr-eps"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a éducation physique le mardi.",
+     "en": "We have PE on Tuesdays."
+    }
+   ],
+   "accept": [
+    "gym",
+    "gym class",
+    "phys ed",
+    "PE class"
+   ]
+  },
+  {
+   "id": "fr-histoire-geo",
+   "type": "word",
+   "level": "B1",
+   "term": "histoire-géo",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "history and geography (school subject)"
+   ],
+   "examples": [
+    {
+     "fr": "On a une heure d'histoire-géo aujourd'hui.",
+     "en": "We have an hour of history and geography today.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for histoire-géographie. In France, one teacher teaches both.",
+   "accept": [
+    "history-geography",
+    "history and geography class"
+   ]
+  },
+  {
+   "id": "fr-eps",
+   "type": "word",
+   "level": "B1",
+   "term": "EPS",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "PE, physical education"
+   ],
+   "variants": [
+    {
+     "term": "éducation physique",
+     "gender": "f",
+     "card": "education-physique"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "N'oublie pas tes baskets pour l'EPS.",
+     "en": "Don't forget your trainers for PE.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for éducation physique et sportive, the subject's name at school.",
+   "accept": [
+    "gym",
+    "gym class",
+    "phys ed",
+    "PE class"
+   ]
+  },
+  {
+   "id": "maree-haute",
+   "type": "word",
+   "level": "B1",
+   "term": "marée haute",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "high tide"
+   ],
+   "antonyms": [
+    {
+     "term": "marée basse",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "À marée haute, la plage disparaît.",
+     "en": "At high tide, the beach disappears."
+    }
+   ],
+   "notes": "Plural: des marées hautes."
+  },
+  {
+   "id": "maree-basse",
+   "type": "word",
+   "level": "B1",
+   "term": "marée basse",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "low tide"
+   ],
+   "antonyms": [
+    {
+     "term": "marée haute",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On ramasse des coquillages à marée basse.",
+     "en": "We gather shellfish at low tide."
+    }
+   ],
+   "notes": "Plural: des marées basses."
+  },
+  {
+   "id": "changement-climatique",
+   "type": "word",
+   "level": "B1",
+   "term": "changement climatique",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "climate change"
+   ],
+   "examples": [
+    {
+     "fr": "Le changement climatique touche déjà nos montagnes.",
+     "en": "Climate change is already affecting our mountains."
+    }
+   ],
+   "notes": "Often plural: les changements climatiques.",
+   "accept": [
+    "climatic change"
+   ]
+  },
+  {
+   "id": "effet-de-serre",
+   "type": "word",
+   "level": "B1",
+   "term": "effet de serre",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "greenhouse effect"
+   ],
+   "examples": [
+    {
+     "fr": "L'effet de serre réchauffe la planète.",
+     "en": "The greenhouse effect is warming the planet."
+    }
+   ]
+  },
+  {
+   "id": "panneau-solaire",
+   "type": "word",
+   "level": "B1",
+   "term": "panneau solaire",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "solar panel"
+   ],
+   "examples": [
+    {
+     "fr": "Ils ont installé des panneaux solaires sur le toit.",
+     "en": "They've put solar panels on the roof."
+    }
+   ],
+   "notes": "Plural: des panneaux solaires."
+  },
+  {
+   "id": "vague-de-froid",
+   "type": "word",
+   "level": "B1",
+   "term": "vague de froid",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "cold snap, cold spell"
+   ],
+   "examples": [
+    {
+     "fr": "Une vague de froid arrive demain.",
+     "en": "A cold snap is on the way tomorrow."
+    }
+   ],
+   "notes": "Plural: des vagues de froid.",
+   "accept": [
+    "cold wave"
+   ]
+  },
+  {
+   "id": "flamant-rose",
+   "type": "word",
+   "level": "B1",
+   "term": "flamant rose",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "flamingo"
+   ],
+   "examples": [
+    {
+     "fr": "On a vu des flamants roses au bord de l'étang.",
+     "en": "We saw flamingos at the edge of the lagoon."
+    }
+   ],
+   "notes": "Plural: des flamants roses.",
+   "accept": [
+    "pink flamingo",
+    "greater flamingo"
+   ]
+  },
+  {
+   "id": "arts-martiaux",
+   "type": "word",
+   "level": "B1",
+   "term": "arts martiaux",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "martial arts"
+   ],
+   "examples": [
+    {
+     "fr": "Elle fait des arts martiaux depuis l'enfance.",
+     "en": "She's done martial arts since she was a child."
+    }
+   ],
+   "accept": [
+    "martial art"
+   ]
+  },
+  {
+   "id": "tir-a-l-arc",
+   "type": "word",
+   "level": "B1",
+   "term": "tir à l'arc",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "archery"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai essayé le tir à l'arc pendant les vacances.",
+     "en": "I tried archery on holiday."
+    }
+   ]
+  },
+  {
+   "id": "saut-a-l-elastique",
+   "type": "word",
+   "level": "B1",
+   "term": "saut à l'élastique",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "bungee jumping",
+    "bungee jump"
+   ],
+   "examples": [
+    {
+     "fr": "Elle rêve de faire un saut à l'élastique.",
+     "en": "She dreams of doing a bungee jump."
+    }
+   ],
+   "notes": "Plural: des sauts à l'élastique."
+  },
+  {
+   "id": "coupe-du-monde",
+   "type": "word",
+   "level": "B1",
+   "term": "Coupe du monde",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "World Cup"
+   ],
+   "examples": [
+    {
+     "fr": "On a regardé la finale de la Coupe du monde chez des amis.",
+     "en": "We watched the World Cup final at some friends' place."
+    }
+   ],
+   "notes": "Plural: des Coupes du monde."
+  },
+  {
+   "id": "jeux-olympiques",
+   "type": "word",
+   "level": "B1",
+   "term": "Jeux olympiques",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "Olympic Games, Olympics"
+   ],
+   "examples": [
+    {
+     "fr": "Les Jeux olympiques ont lieu tous les quatre ans.",
+     "en": "The Olympic Games take place every four years."
+    }
+   ],
+   "notes": "Often shortened to « les JO »."
+  },
+  {
+   "id": "roman-policier",
+   "type": "word",
+   "level": "B1",
+   "term": "roman policier",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "detective novel, crime novel"
+   ],
+   "synonyms": [
+    {
+     "term": "polar",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle lit un roman policier par semaine.",
+     "en": "She reads a detective novel a week."
+    }
+   ],
+   "notes": "Plural: des romans policiers.",
+   "accept": [
+    "whodunnit",
+    "crime fiction",
+    "detective story"
+   ]
+  },
+  {
+   "id": "comedie-musicale",
+   "type": "word",
+   "level": "B1",
+   "term": "comédie musicale",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "musical"
+   ],
+   "examples": [
+    {
+     "fr": "On va voir une comédie musicale samedi.",
+     "en": "We're going to see a musical on Saturday."
+    }
+   ],
+   "notes": "Plural: des comédies musicales.",
+   "accept": [
+    "musical comedy"
+   ]
+  },
+  {
+   "id": "jeu-televise",
+   "type": "word",
+   "level": "B1",
+   "term": "jeu télévisé",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "game show, quiz show"
+   ],
+   "examples": [
+    {
+     "fr": "Il a gagné une voiture à un jeu télévisé.",
+     "en": "He won a car on a game show."
+    }
+   ],
+   "notes": "Plural: des jeux télévisés.",
+   "accept": [
+    "TV game show",
+    "televised game"
+   ]
+  },
+  {
+   "id": "disque-dur",
+   "type": "word",
+   "level": "B1",
+   "term": "disque dur",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "hard drive, hard disk"
+   ],
+   "examples": [
+    {
+     "fr": "Mon disque dur est plein.",
+     "en": "My hard drive is full."
+    }
+   ],
+   "notes": "Plural: des disques durs.",
+   "accept": [
+    "hard disk drive"
+   ]
+  },
+  {
+   "id": "fr-boite-mail",
+   "type": "word",
+   "level": "B1",
+   "term": "boîte mail",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "inbox, email account"
+   ],
+   "variants": [
+    {
+     "term": "boîte de courriel",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-boite-de-courriel"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je vérifie ma boîte mail tous les matins.",
+     "en": "I check my inbox every morning.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Plural: des boîtes mail.",
+   "accept": [
+    "mailbox",
+    "email inbox",
+    "email"
+   ]
+  },
+  {
+   "id": "copier-coller",
+   "type": "word",
+   "level": "B1",
+   "term": "copier-coller",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "copy and paste"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai fait un copier-coller de ton message.",
+     "en": "I copied and pasted your message."
+    }
+   ],
+   "notes": "Faire un copier-coller: to copy and paste.",
+   "accept": [
+    "copy-paste",
+    "copying and pasting"
+   ]
+  },
+  {
+   "id": "intelligence-artificielle",
+   "type": "word",
+   "level": "B1",
+   "term": "intelligence artificielle",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "artificial intelligence, AI"
+   ],
+   "examples": [
+    {
+     "fr": "L'intelligence artificielle progresse vite.",
+     "en": "Artificial intelligence is progressing quickly."
+    }
+   ],
+   "notes": "Often shortened to « l'IA »."
+  },
+  {
+   "id": "mode-avion",
+   "type": "word",
+   "level": "B1",
+   "term": "mode avion",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "flight mode, airplane mode"
+   ],
+   "examples": [
+    {
+     "fr": "J'active le mode avion avant le décollage.",
+     "en": "I turn on flight mode before take-off."
+    }
+   ]
+  },
+  {
+   "id": "capture-d-ecran",
+   "type": "word",
+   "level": "B1",
+   "term": "capture d'écran",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "screenshot"
+   ],
+   "examples": [
+    {
+     "fr": "Envoie-moi une capture d'écran du message.",
+     "en": "Send me a screenshot of the message."
+    }
+   ],
+   "notes": "Plural: des captures d'écran.",
+   "accept": [
+    "screen capture",
+    "screen grab",
+    "screengrab"
+   ]
+  },
+  {
+   "id": "colore",
+   "type": "word",
+   "level": "B1",
+   "term": "coloré",
+   "pos": "adjectif",
+   "en": [
+    "colourful"
+   ],
+   "examples": [
+    {
+     "fr": "Elle porte toujours des vêtements colorés.",
+     "en": "She always wears colourful clothes."
+    }
+   ],
+   "feminine": [
+    "colorée"
+   ],
+   "accept": [
+    "coloured",
+    "brightly coloured"
+   ]
+  },
+  {
+   "id": "via",
+   "type": "word",
+   "level": "B1",
+   "term": "via",
+   "pos": "préposition",
+   "en": [
+    "via, by way of",
+    "through, by means of"
+   ],
+   "examples": [
+    {
+     "fr": "Le train va à Genève via Lyon.",
+     "en": "The train goes to Geneva via Lyon."
+    }
+   ]
+  },
+  {
+   "id": "senegalais",
+   "type": "word",
+   "level": "B1",
+   "term": "sénégalais",
+   "pos": "adjectif",
+   "en": [
+    "Senegalese"
+   ],
+   "examples": [
+    {
+     "fr": "Elle m'a donné une recette sénégalaise.",
+     "en": "She gave me a Senegalese recipe."
+    }
+   ],
+   "feminine": [
+    "sénégalaise"
+   ],
+   "accept": [
+    "from Senegal"
+   ]
+  },
+  {
+   "id": "ivoirien",
+   "type": "word",
+   "level": "B1",
+   "term": "ivoirien",
+   "pos": "adjectif",
+   "en": [
+    "Ivorian, from Côte d'Ivoire"
+   ],
+   "examples": [
+    {
+     "fr": "Mon collègue est ivoirien.",
+     "en": "My colleague is Ivorian."
+    }
+   ],
+   "feminine": [
+    "ivoirienne"
+   ],
+   "accept": [
+    "from the Ivory Coast",
+    "from Ivory Coast"
+   ]
+  },
+  {
+   "id": "camerounais",
+   "type": "word",
+   "level": "B1",
+   "term": "camerounais",
+   "pos": "adjectif",
+   "en": [
+    "Cameroonian"
+   ],
+   "examples": [
+    {
+     "fr": "J'écoute souvent ce chanteur camerounais.",
+     "en": "I often listen to this Cameroonian singer."
+    }
+   ],
+   "feminine": [
+    "camerounaise"
+   ],
+   "accept": [
+    "from Cameroon"
+   ]
+  },
+  {
+   "id": "congolais",
+   "type": "word",
+   "level": "B1",
+   "term": "congolais",
+   "pos": "adjectif",
+   "en": [
+    "Congolese"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai vu un film congolais hier soir.",
+     "en": "I saw a Congolese film last night."
+    }
+   ],
+   "feminine": [
+    "congolaise"
+   ],
+   "accept": [
+    "from the Congo",
+    "from Congo"
+   ]
+  },
+  {
+   "id": "malien",
+   "type": "word",
+   "level": "B1",
+   "term": "malien",
+   "pos": "adjectif",
+   "en": [
+    "Malian"
+   ],
+   "examples": [
+    {
+     "fr": "J'adore la musique malienne.",
+     "en": "I love Malian music."
+    }
+   ],
+   "feminine": [
+    "malienne"
+   ],
+   "accept": [
+    "from Mali"
+   ]
+  },
+  {
+   "id": "luxembourgeois",
+   "type": "word",
+   "level": "B1",
+   "term": "luxembourgeois",
+   "pos": "adjectif",
+   "en": [
+    "Luxembourgish, from Luxembourg",
+    "(le luxembourgeois) the Luxembourgish language"
+   ],
+   "examples": [
+    {
+     "fr": "Elle travaille dans une banque luxembourgeoise.",
+     "en": "She works at a Luxembourg bank."
+    }
+   ],
+   "feminine": [
+    "luxembourgeoise"
+   ],
+   "accept": [
+    "Luxembourger",
+    "Luxembourg"
+   ]
+  },
+  {
+   "id": "corse",
+   "type": "word",
+   "level": "B1",
+   "term": "corse",
+   "pos": "adjectif",
+   "en": [
+    "Corsican, from Corsica",
+    "(le corse) the Corsican language"
+   ],
+   "examples": [
+    {
+     "fr": "On a goûté des fromages corses.",
+     "en": "We tried some Corsican cheeses."
+    }
+   ]
+  },
+  {
+   "id": "montrealais",
+   "type": "word",
+   "level": "B1",
+   "term": "montréalais",
+   "pos": "adjectif",
+   "en": [
+    "from Montréal"
+   ],
+   "examples": [
+    {
+     "fr": "C'est un groupe montréalais.",
+     "en": "They're a band from Montréal."
+    }
+   ],
+   "feminine": [
+    "montréalaise"
+   ],
+   "accept": [
+    "Montrealer",
+    "Montreal"
+   ]
+  },
+  {
+   "id": "neo-zelandais",
+   "type": "word",
+   "level": "B1",
+   "term": "néo-zélandais",
+   "pos": "adjectif",
+   "en": [
+    "New Zealand, from New Zealand"
+   ],
+   "examples": [
+    {
+     "fr": "On a bu un vin néo-zélandais.",
+     "en": "We drank a New Zealand wine."
+    }
+   ],
+   "feminine": [
+    "néo-zélandaise"
+   ],
+   "accept": [
+    "New Zealander",
+    "Kiwi"
+   ]
+  },
+  {
+   "id": "qc-rouleau-a-pate",
+   "type": "word",
+   "level": "B1",
+   "term": "rouleau à pâte",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "rolling pin"
+   ],
+   "variants": [
+    {
+     "term": "rouleau à pâtisserie",
+     "gender": "m",
+     "card": "rouleau-a-patisserie"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Où est le rouleau à pâte ?",
+     "en": "Where's the rolling pin?",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des rouleaux à pâte."
+  },
+  {
+   "id": "qc-gite-touristique",
+   "type": "word",
+   "level": "B1",
+   "term": "gîte touristique",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "bed and breakfast, B&B"
+   ],
+   "variants": [
+    {
+     "term": "chambre d'hôtes",
+     "gender": "f",
+     "region": "fr",
+     "card": "fr-chambre-d-hotes"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a réservé un gîte touristique en Gaspésie.",
+     "en": "We've booked a bed and breakfast in the Gaspé.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des gîtes touristiques.",
+   "accept": [
+    "guest house",
+    "guesthouse"
+   ]
+  },
+  {
+   "id": "qc-travailleur-social",
+   "type": "word",
+   "level": "B1",
+   "term": "travailleur social",
+   "pos": "nom",
+   "gender": "mf",
+   "region": "qc",
+   "en": [
+    "social worker"
+   ],
+   "variants": [
+    {
+     "term": "assistant social",
+     "gender": "mf",
+     "card": "assistant-social"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Un travailleur social suit la famille depuis un an.",
+     "en": "A social worker has been supporting the family for a year.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des travailleurs sociaux. In France, « un travailleur social » is anyone who works in social care.",
+   "feminine": [
+    "travailleuse sociale"
+   ]
+  },
+  {
+   "id": "trousse-de-premiers-soins",
+   "type": "word",
+   "level": "B1",
+   "term": "trousse de premiers soins",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "first-aid kit"
+   ],
+   "synonyms": [
+    {
+     "term": "trousse de secours",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une trousse de premiers soins à l'accueil.",
+     "en": "There's a first-aid kit at reception."
+    }
+   ],
+   "notes": "Plural: des trousses de premiers soins.",
+   "accept": [
+    "first aid box",
+    "medical kit"
+   ]
+  },
+  {
+   "id": "qc-boite-de-courriel",
+   "type": "word",
+   "level": "B1",
+   "term": "boîte de courriel",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "inbox, email account"
+   ],
+   "variants": [
+    {
+     "term": "boîte mail",
+     "gender": "f",
+     "region": "fr",
+     "card": "fr-boite-mail"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ma boîte de courriel est pleine.",
+     "en": "My inbox is full.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des boîtes de courriel.",
+   "accept": [
+    "mailbox",
+    "email inbox",
+    "email"
+   ]
+  },
+  {
+   "id": "qc-courtier-immobilier",
+   "type": "word",
+   "level": "B1",
+   "term": "courtier immobilier",
+   "pos": "nom",
+   "gender": "mf",
+   "region": "qc",
+   "en": [
+    "real estate agent, real estate broker"
+   ],
+   "variants": [
+    {
+     "term": "agent immobilier",
+     "gender": "mf",
+     "card": "agent-immobilier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Notre courtier immobilier a vendu la maison en une semaine.",
+     "en": "Our real estate agent sold the house in a week.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des courtiers immobiliers.",
+   "feminine": [
+    "courtière immobilière"
+   ],
+   "accept": [
+    "property broker"
+   ]
+  },
+  {
+   "id": "ivrogne",
+   "type": "word",
+   "level": "B2",
+   "term": "ivrogne",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "drunk, drunkard"
+   ],
+   "examples": [
+    {
+     "fr": "Un ivrogne dormait sur un banc.",
+     "en": "A drunk was asleep on a bench."
+    }
+   ],
+   "notes": "The feminine ivrognesse is dated.",
+   "accept": [
+    "alcoholic"
+   ]
+  },
+  {
+   "id": "sorcellerie",
+   "type": "word",
+   "level": "B2",
+   "term": "sorcellerie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "witchcraft, sorcery"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a été accusée de sorcellerie.",
+     "en": "She was accused of witchcraft."
+    }
+   ],
+   "accept": [
+    "magic",
+    "wizardry"
+   ]
+  },
+  {
+   "id": "clochard",
+   "type": "word",
+   "level": "B2",
+   "term": "clochard",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "tramp (UK), bum (US)"
+   ],
+   "synonyms": [
+    {
+     "term": "vagabond",
+     "gender": "mf"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Un clochard dort sous le pont.",
+     "en": "A tramp sleeps under the bridge."
+    }
+   ],
+   "notes": "It can sound contemptuous. « Un sans-abri » is neutral.",
+   "feminine": [
+    "clocharde"
+   ],
+   "accept": [
+    "homeless person",
+    "down-and-out",
+    "hobo"
+   ]
+  },
+  {
+   "id": "represailles",
+   "type": "word",
+   "level": "C1",
+   "term": "représailles",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "reprisals, retaliation"
+   ],
+   "examples": [
+    {
+     "fr": "Il s'est tu par peur des représailles.",
+     "en": "He kept quiet for fear of reprisals."
+    }
+   ],
+   "accept": [
+    "reprisal",
+    "revenge"
+   ]
+  },
+  {
+   "id": "huissier",
+   "type": "word",
+   "level": "C1",
+   "term": "huissier",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "bailiff",
+    "usher (in an official building)"
+   ],
+   "examples": [
+    {
+     "fr": "L'huissier est venu saisir les meubles.",
+     "en": "The bailiff came to seize the furniture."
+    }
+   ],
+   "notes": "In full, « huissier de justice ». In France, the bailiff's official title has been commissaire de justice since 2022.",
+   "feminine": [
+    "huissière"
+   ],
+   "accept": [
+    "process server",
+    "court officer"
+   ]
+  },
+  {
+   "id": "lieue",
+   "type": "word",
+   "level": "C1",
+   "term": "lieue",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "league (old measure of about 4 km)"
+   ],
+   "examples": [
+    {
+     "fr": "Le village le plus proche était à deux lieues.",
+     "en": "The nearest village was two leagues away."
+    }
+   ],
+   "notes": "Être à mille lieues de: to be a thousand miles from."
+  },
+  {
+   "id": "experimentation",
+   "type": "word",
+   "level": "B2",
+   "term": "expérimentation",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "experimentation, testing",
+    "trial (of a method or measure)"
+   ],
+   "examples": [
+    {
+     "fr": "L'expérimentation animale fait débat.",
+     "en": "Animal testing is controversial."
+    }
+   ],
+   "accept": [
+    "experiment"
+   ]
+  },
+  {
+   "id": "offensant",
+   "type": "word",
+   "level": "B2",
+   "term": "offensant",
+   "pos": "adjectif",
+   "en": [
+    "offensive, insulting"
+   ],
+   "synonyms": [
+    {
+     "term": "blessant"
+    },
+    {
+     "term": "insultant"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ses propos étaient offensants.",
+     "en": "His remarks were offensive."
+    }
+   ],
+   "feminine": [
+    "offensante"
+   ],
+   "accept": [
+    "hurtful"
+   ]
+  },
+  {
+   "id": "chauffard",
+   "type": "word",
+   "level": "B2",
+   "term": "chauffard",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "reckless driver"
+   ],
+   "examples": [
+    {
+     "fr": "Un chauffard a grillé le feu rouge.",
+     "en": "A reckless driver ran the red light."
+    }
+   ],
+   "notes": "Also a driver who flees after an accident.",
+   "feminine": [
+    "chauffarde"
+   ],
+   "accept": [
+    "dangerous driver",
+    "road hog",
+    "hit-and-run driver",
+    "bad driver"
+   ]
+  },
+  {
+   "id": "robotique",
+   "type": "word",
+   "level": "B2",
+   "term": "robotique",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "robotics"
+   ],
+   "examples": [
+    {
+     "fr": "Elle étudie la robotique à l'université.",
+     "en": "She's studying robotics at university."
+    }
+   ],
+   "accept": [
+    "robotic"
+   ]
+  },
+  {
+   "id": "tutelle",
+   "type": "word",
+   "level": "C1",
+   "term": "tutelle",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "guardianship",
+    "supervision, control (by an authority)"
+   ],
+   "examples": [
+    {
+     "fr": "Le juge a placé la vieille dame sous tutelle.",
+     "en": "The judge placed the old lady under guardianship."
+    }
+   ],
+   "accept": [
+    "trusteeship",
+    "tutelage"
+   ]
+  },
+  {
+   "id": "nullement",
+   "type": "word",
+   "level": "C1",
+   "term": "nullement",
+   "pos": "adverbe",
+   "en": [
+    "not at all, in no way"
+   ],
+   "synonyms": [
+    {
+     "term": "aucunement"
+    },
+    {
+     "term": "pas du tout",
+     "card": "pas-du-tout"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je ne suis nullement surpris.",
+     "en": "I'm not at all surprised."
+    }
+   ],
+   "accept": [
+    "by no means",
+    "not in the least"
+   ]
+  },
+  {
+   "id": "deprime",
+   "type": "word",
+   "level": "B2",
+   "term": "déprime",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "en": [
+    "low mood, feeling down"
+   ],
+   "synonyms": [
+    {
+     "term": "blues",
+     "gender": "m"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La déprime de l'hiver finit toujours par passer.",
+     "en": "The winter blues always pass in the end."
+    }
+   ],
+   "notes": "Milder than « une dépression ». Avoir un coup de déprime: to feel low for a while.",
+   "accept": [
+    "depression",
+    "blues",
+    "gloom"
+   ]
+  },
+  {
+   "id": "infiltrer",
+   "type": "word",
+   "level": "B2",
+   "term": "infiltrer",
+   "pos": "verbe",
+   "en": [
+    "to infiltrate"
+   ],
+   "examples": [
+    {
+     "fr": "Un policier a infiltré le réseau.",
+     "en": "A police officer infiltrated the network."
+    }
+   ],
+   "notes": "S'infiltrer: to seep in, to get in unnoticed.",
+   "accept": [
+    "to penetrate",
+    "to seep into",
+    "to go undercover in"
+   ]
+  },
+  {
+   "id": "laicite",
+   "type": "word",
+   "level": "B2",
+   "term": "laïcité",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "secularism"
+   ],
+   "examples": [
+    {
+     "fr": "La laïcité garantit la liberté de religion.",
+     "en": "Secularism guarantees freedom of religion."
+    }
+   ],
+   "notes": "The separation of religion and state.",
+   "accept": [
+    "separation of church and state",
+    "secularity",
+    "secular nature"
+   ]
+  },
+  {
+   "id": "fiscalite",
+   "type": "word",
+   "level": "C1",
+   "term": "fiscalité",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "taxation, tax system"
+   ],
+   "examples": [
+    {
+     "fr": "Le gouvernement veut réformer la fiscalité.",
+     "en": "The government wants to reform the tax system."
+    }
+   ],
+   "accept": [
+    "taxes"
+   ]
+  },
+  {
+   "id": "agglomeration",
+   "type": "word",
+   "level": "B2",
+   "term": "agglomération",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "built-up area, urban area"
+   ],
+   "examples": [
+    {
+     "fr": "La vitesse est limitée à 50 km/h en agglomération.",
+     "en": "The speed limit is 50 km/h in built-up areas."
+    }
+   ],
+   "accept": [
+    "town",
+    "metropolitan area",
+    "conurbation",
+    "city and its suburbs"
+   ]
+  },
+  {
+   "id": "precarite",
+   "type": "word",
+   "level": "B2",
+   "term": "précarité",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "insecurity (of work or money)"
+   ],
+   "examples": [
+    {
+     "fr": "Beaucoup d'étudiants vivent dans la précarité.",
+     "en": "Many students live in financial insecurity."
+    }
+   ],
+   "accept": [
+    "precariousness",
+    "instability",
+    "financial insecurity",
+    "job insecurity"
+   ]
+  },
+  {
+   "id": "demographie",
+   "type": "word",
+   "level": "B2",
+   "term": "démographie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "demography",
+    "demographics, population trends"
+   ],
+   "examples": [
+    {
+     "fr": "La démographie du pays a beaucoup changé.",
+     "en": "The country's demographics have changed a lot."
+    }
+   ],
+   "accept": [
+    "population growth"
+   ]
+  },
+  {
+   "id": "geopolitique",
+   "type": "word",
+   "level": "C1",
+   "term": "géopolitique",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "geopolitics",
+    "(as an adjective) geopolitical"
+   ],
+   "examples": [
+    {
+     "fr": "Il donne un cours de géopolitique.",
+     "en": "He teaches a course in geopolitics."
+    }
+   ]
+  },
+  {
+   "id": "bilinguisme",
+   "type": "word",
+   "level": "B2",
+   "term": "bilinguisme",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "bilingualism"
+   ],
+   "examples": [
+    {
+     "fr": "Le bilinguisme est un atout au travail.",
+     "en": "Bilingualism is an asset at work."
+    }
+   ],
+   "accept": [
+    "being bilingual"
+   ]
+  },
+  {
+   "id": "etymologie",
+   "type": "word",
+   "level": "C1",
+   "term": "étymologie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "etymology"
+   ],
+   "examples": [
+    {
+     "fr": "Ce dictionnaire donne l'étymologie de chaque mot.",
+     "en": "This dictionary gives the etymology of every word."
+    }
+   ],
+   "accept": [
+    "word origin",
+    "origin of a word"
+   ]
+  },
+  {
+   "id": "phonetique",
+   "type": "word",
+   "level": "C1",
+   "term": "phonétique",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "phonetics",
+    "(as an adjective) phonetic"
+   ],
+   "examples": [
+    {
+     "fr": "Un cours de phonétique améliore la prononciation.",
+     "en": "A phonetics course improves your pronunciation."
+    }
+   ]
+  },
+  {
+   "id": "natalite",
+   "type": "word",
+   "level": "C1",
+   "term": "natalité",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "birth rate"
+   ],
+   "antonyms": [
+    {
+     "term": "mortalité",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La natalité baisse depuis dix ans.",
+     "en": "The birth rate has been falling for ten years."
+    }
+   ],
+   "accept": [
+    "natality"
+   ]
+  },
+  {
+   "id": "gratuite",
+   "type": "word",
+   "level": "B2",
+   "term": "gratuité",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "being free of charge"
+   ],
+   "examples": [
+    {
+     "fr": "La ville a voté la gratuité des bus.",
+     "en": "The city has voted to make buses free."
+    }
+   ],
+   "accept": [
+    "free access",
+    "free provision",
+    "no charge",
+    "being free"
+   ]
+  },
+  {
+   "id": "accessibilite",
+   "type": "word",
+   "level": "B2",
+   "term": "accessibilité",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "accessibility"
+   ],
+   "examples": [
+    {
+     "fr": "L'accessibilité du métro s'améliore.",
+     "en": "The accessibility of the metro is improving."
+    }
+   ],
+   "accept": [
+    "access",
+    "ease of access"
+   ]
+  },
+  {
+   "id": "quinquennat",
+   "type": "word",
+   "level": "C1",
+   "term": "quinquennat",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "five-year term (of office)"
+   ],
+   "examples": [
+    {
+     "fr": "Le président termine son second quinquennat.",
+     "en": "The president is finishing his second five-year term."
+    }
+   ],
+   "accept": [
+    "five-year presidency",
+    "five-year presidential term"
+   ]
+  },
+  {
+   "id": "convivialite",
+   "type": "word",
+   "level": "B2",
+   "term": "convivialité",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "friendly atmosphere, friendliness",
+    "user-friendliness"
+   ],
+   "examples": [
+    {
+     "fr": "On vient ici pour la convivialité.",
+     "en": "People come here for the friendly atmosphere."
+    }
+   ],
+   "accept": [
+    "conviviality",
+    "warmth",
+    "ease of use"
+   ]
+  },
+  {
+   "id": "populisme",
+   "type": "word",
+   "level": "C1",
+   "term": "populisme",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "populism"
+   ],
+   "examples": [
+    {
+     "fr": "Le populisme gagne du terrain.",
+     "en": "Populism is gaining ground."
+    }
+   ]
+  },
+  {
+   "id": "colonialisme",
+   "type": "word",
+   "level": "C1",
+   "term": "colonialisme",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "colonialism"
+   ],
+   "examples": [
+    {
+     "fr": "Ce roman dénonce le colonialisme.",
+     "en": "This novel denounces colonialism."
+    }
+   ]
+  },
+  {
+   "id": "participatif",
+   "type": "word",
+   "level": "C1",
+   "term": "participatif",
+   "pos": "adjectif",
+   "en": [
+    "participatory"
+   ],
+   "examples": [
+    {
+     "fr": "La ville a lancé un budget participatif.",
+     "en": "The city has launched a participatory budget."
+    }
+   ],
+   "notes": "Le financement participatif: crowdfunding.",
+   "feminine": [
+    "participative"
+   ],
+   "accept": [
+    "collaborative",
+    "participative"
+   ]
+  },
+  {
+   "id": "associatif",
+   "type": "word",
+   "level": "B2",
+   "term": "associatif",
+   "pos": "adjectif",
+   "en": [
+    "community, voluntary (of clubs and charities)"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est très engagée dans la vie associative.",
+     "en": "She's very involved in community groups."
+    }
+   ],
+   "feminine": [
+    "associative"
+   ],
+   "accept": [
+    "associative",
+    "non-profit"
+   ]
+  },
+  {
+   "id": "anecdotique",
+   "type": "word",
+   "level": "C1",
+   "term": "anecdotique",
+   "pos": "adjectif",
+   "en": [
+    "trivial, of minor interest",
+    "anecdotal"
+   ],
+   "synonyms": [
+    {
+     "term": "secondaire"
+    },
+    {
+     "term": "insignifiant"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce détail est purement anecdotique.",
+     "en": "That detail is of no real interest."
+    }
+   ],
+   "accept": [
+    "incidental",
+    "unimportant"
+   ]
+  },
+  {
+   "id": "resilience",
+   "type": "word",
+   "level": "C1",
+   "term": "résilience",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "resilience"
+   ],
+   "examples": [
+    {
+     "fr": "Les habitants ont fait preuve d'une grande résilience.",
+     "en": "The residents showed great resilience."
+    }
+   ]
+  },
+  {
+   "id": "concertation",
+   "type": "word",
+   "level": "C1",
+   "term": "concertation",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "consultation, dialogue (before a decision)"
+   ],
+   "synonyms": [
+    {
+     "term": "consultation",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La décision a été prise sans concertation.",
+     "en": "The decision was made without consultation."
+    }
+   ],
+   "accept": [
+    "cooperation",
+    "discussion"
+   ]
+  },
+  {
+   "id": "tronconneuse",
+   "type": "word",
+   "level": "B2",
+   "term": "tronçonneuse",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "chainsaw"
+   ],
+   "examples": [
+    {
+     "fr": "Il coupe son bois avec une tronçonneuse.",
+     "en": "He cuts his wood with a chainsaw."
+    }
+   ]
+  },
+  {
+   "id": "geographe",
+   "type": "word",
+   "level": "B2",
+   "term": "géographe",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "geographer"
+   ],
+   "examples": [
+    {
+     "fr": "Ce géographe étudie les villes côtières.",
+     "en": "This geographer studies coastal cities."
+    }
+   ]
+  },
+  {
+   "id": "malvoyant",
+   "type": "word",
+   "level": "B2",
+   "term": "malvoyant",
+   "pos": "adjectif",
+   "en": [
+    "partially sighted, visually impaired"
+   ],
+   "examples": [
+    {
+     "fr": "Le site est adapté aux personnes malvoyantes.",
+     "en": "The website is adapted for visually impaired people."
+    }
+   ],
+   "notes": "Also a noun: les malvoyants.",
+   "feminine": [
+    "malvoyante"
+   ],
+   "accept": [
+    "partially sighted person",
+    "visually impaired person"
+   ]
+  },
+  {
+   "id": "malentendant",
+   "type": "word",
+   "level": "B2",
+   "term": "malentendant",
+   "pos": "adjectif",
+   "en": [
+    "hard of hearing"
+   ],
+   "examples": [
+    {
+     "fr": "Le film est sous-titré pour les spectateurs malentendants.",
+     "en": "The film is subtitled for viewers who are hard of hearing."
+    }
+   ],
+   "notes": "Also a noun: les malentendants.",
+   "feminine": [
+    "malentendante"
+   ],
+   "accept": [
+    "hearing-impaired",
+    "partially deaf",
+    "person who is hard of hearing"
+   ]
+  },
+  {
+   "id": "curseur",
+   "type": "word",
+   "level": "B2",
+   "term": "curseur",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "cursor",
+    "slider"
+   ],
+   "examples": [
+    {
+     "fr": "Place le curseur au début de la ligne.",
+     "en": "Put the cursor at the start of the line."
+    }
+   ],
+   "accept": [
+    "pointer"
+   ]
+  },
+  {
+   "id": "vivres",
+   "type": "word",
+   "level": "B2",
+   "term": "vivres",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "food supplies, provisions"
+   ],
+   "examples": [
+    {
+     "fr": "Les secours ont apporté des vivres et de l'eau.",
+     "en": "The rescuers brought food supplies and water."
+    }
+   ],
+   "notes": "Couper les vivres à quelqu'un: to cut off someone's allowance.",
+   "accept": [
+    "food",
+    "supplies",
+    "rations"
+   ]
+  },
+  {
+   "id": "pentecote",
+   "type": "word",
+   "level": "B2",
+   "term": "Pentecôte",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Pentecost, Whitsun"
+   ],
+   "examples": [
+    {
+     "fr": "On part en Bretagne pour la Pentecôte.",
+     "en": "We're going to Brittany for Whitsun."
+    }
+   ],
+   "notes": "The seventh Sunday after Easter. In France, the Monday, « le lundi de Pentecôte », is a public holiday.",
+   "accept": [
+    "Whit Sunday",
+    "Whitsunday"
+   ]
+  },
+  {
+   "id": "fausse-couche",
+   "type": "word",
+   "level": "B2",
+   "term": "fausse couche",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "miscarriage"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a fait une fausse couche au printemps.",
+     "en": "She had a miscarriage in the spring."
+    }
+   ],
+   "notes": "Plural: des fausses couches."
+  },
+  {
+   "id": "cle-anglaise",
+   "type": "word",
+   "level": "B2",
+   "term": "clé anglaise",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "adjustable spanner (UK), adjustable wrench (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Passe-moi la clé anglaise, s'il te plaît.",
+     "en": "Pass me the adjustable spanner, please."
+    }
+   ],
+   "notes": "Plural: « des clés anglaises ». Also written « clef anglaise ».",
+   "accept": [
+    "monkey wrench",
+    "spanner",
+    "wrench"
+   ]
+  },
+  {
+   "id": "fr-grande-ecole",
+   "type": "word",
+   "level": "B2",
+   "term": "grande école",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "selective university-level college (in France)"
+   ],
+   "examples": [
+    {
+     "fr": "Elle prépare les concours des grandes écoles.",
+     "en": "She's preparing for the entrance exams to France's top colleges.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Plural: des grandes écoles. Students get in through a competitive exam, often after two years of classes préparatoires.",
+   "accept": [
+    "grande école",
+    "elite college",
+    "elite university",
+    "prestigious university",
+    "elite higher education institution"
+   ]
+  },
+  {
+   "id": "hormis",
+   "type": "word",
+   "level": "C1",
+   "term": "hormis",
+   "pos": "préposition",
+   "register": "soutenu",
+   "en": [
+    "except for, apart from"
+   ],
+   "synonyms": [
+    {
+     "term": "sauf"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Hormis quelques détails, tout est prêt.",
+     "en": "Apart from a few details, everything is ready."
+    }
+   ],
+   "accept": [
+    "except",
+    "but",
+    "save",
+    "aside from"
+   ]
+  },
+  {
+   "id": "wallon",
+   "type": "word",
+   "level": "B2",
+   "term": "wallon",
+   "pos": "adjectif",
+   "en": [
+    "Walloon, from Wallonia",
+    "(le wallon) the Walloon language"
+   ],
+   "examples": [
+    {
+     "fr": "C'est une spécialité wallonne.",
+     "en": "It's a Walloon speciality."
+    }
+   ],
+   "notes": "Wallonia is the French-speaking south of Belgium.",
+   "feminine": [
+    "wallonne"
+   ]
+  },
+  {
+   "id": "compagnie-aerienne",
+   "type": "word",
+   "level": "B1",
+   "term": "compagnie aérienne",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "airline"
+   ],
+   "examples": [
+    {
+     "fr": "La compagnie aérienne a perdu ma valise.",
+     "en": "The airline lost my suitcase."
+    }
+   ],
+   "notes": "Plural: des compagnies aériennes.",
+   "accept": [
+    "airline company",
+    "air carrier"
+   ]
+  },
+  {
+   "id": "ville-natale",
+   "type": "word",
+   "level": "B1",
+   "term": "ville natale",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "home town"
+   ],
+   "examples": [
+    {
+     "fr": "Il est retourné vivre dans sa ville natale.",
+     "en": "He went back to live in his home town."
+    }
+   ],
+   "notes": "Plural: des villes natales.",
+   "accept": [
+    "native town",
+    "native city",
+    "home city",
+    "birthplace"
+   ]
+  },
+  {
+   "id": "base-de-donnees",
+   "type": "word",
+   "level": "B2",
+   "term": "base de données",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "database"
+   ],
+   "examples": [
+    {
+     "fr": "Nos adresses sont dans une base de données.",
+     "en": "Our addresses are in a database."
+    }
+   ],
+   "notes": "Plural: des bases de données."
+  },
+  {
+   "id": "sans-fil",
+   "type": "word",
+   "level": "B1",
+   "term": "sans fil",
+   "pos": "adjectif",
+   "en": [
+    "wireless, cordless"
+   ],
+   "examples": [
+    {
+     "fr": "J'utilise une souris sans fil.",
+     "en": "I use a wireless mouse."
+    }
+   ],
+   "notes": "It doesn't change: des écouteurs sans fil."
+  },
+  {
+   "id": "frais-de-scolarite",
+   "type": "word",
+   "level": "B1",
+   "term": "frais de scolarité",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "tuition fees"
+   ],
+   "examples": [
+    {
+     "fr": "Les frais de scolarité augmentent chaque année.",
+     "en": "Tuition fees go up every year."
+    }
+   ],
+   "accept": [
+    "tuition",
+    "school fees",
+    "course fees"
+   ]
+  },
+  {
+   "id": "nom-d-utilisateur",
+   "type": "word",
+   "level": "B1",
+   "term": "nom d'utilisateur",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "username"
+   ],
+   "examples": [
+    {
+     "fr": "Entrez votre nom d'utilisateur et votre mot de passe.",
+     "en": "Enter your username and password."
+    }
+   ],
+   "notes": "Plural: des noms d'utilisateur. Often « un identifiant » on French websites.",
+   "accept": [
+    "login",
+    "user ID"
+   ]
   }
  ]
 }

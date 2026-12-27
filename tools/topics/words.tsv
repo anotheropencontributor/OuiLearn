@@ -194,6 +194,22 @@ people	fr-petite-souris	# petite souris
 people	fr-sans-abrisme	# sans-abrisme
 people	qc-itinerance	# itinérance
 people	qc-tomber-dans-l-oeil	# tomber dans l'œil (à qqn)
+people	migrant	# migrant
+people	enfant-unique	# enfant unique
+people	famille-d-accueil	# famille d'accueil
+people	grain-de-beaute	# grain de beauté
+people	conge-de-maternite	# congé de maternité
+people	conge-parental	# congé parental
+people	senegalais	# sénégalais
+people	ivoirien	# ivoirien
+people	camerounais	# camerounais
+people	congolais	# congolais
+people	malien	# malien
+people	luxembourgeois	# luxembourgeois
+people	corse	# corse
+people	montrealais	# montréalais
+people	neo-zelandais	# néo-zélandais
+people	wallon	# wallon
 daily	lx-dejeuner-verb	# déjeuner
 daily	lx-diner-verb	# dîner
 daily	breakfast	# petit-déjeuner
@@ -248,6 +264,7 @@ daily	se-coucher-avec-les-poules	# se coucher avec les poules
 daily	lx-recoucher-verb	# se recoucher
 daily	qc-etre-de-bonne-heure	# être de bonne heure
 daily	qc-pate-a-dents	# pâte à dents
+daily	mode-de-vie	# mode de vie
 dates	lx-demi-adj	# demi
 dates	lx-dernier-adj	# dernier
 dates	lx-fin-noun	# fin
@@ -315,6 +332,15 @@ dates	qc-temps-des-sucres	# temps des sucres
 dates	qc-temps-des-fetes	# temps des fêtes
 dates	fetes-de-fin-d-annee	# fêtes de fin d'année
 dates	qc-avant-midi	# avant-midi
+dates	toussaint	# Toussaint
+dates	saint-jean	# Saint-Jean
+dates	mardi-gras	# Mardi gras
+dates	chandeleur	# Chandeleur
+dates	hanoukka	# Hanoukka
+dates	aid	# Aïd
+dates	qc-action-de-grace	# Action de grâce
+dates	buche-de-noel	# bûche de Noël
+dates	pentecote	# Pentecôte
 colours	lx-court-adj	# court
 colours	lx-bas-adj	# bas
 colours	lx-brillant-adj	# brillant
@@ -352,6 +378,7 @@ colours	lx-vertical-adj	# vertical
 colours	lx-courbe-noun	# courbe
 colours	lx-nuance-noun	# nuance
 colours	lx-teinte-noun	# teinte
+colours	colore	# coloré
 town	lx-arriver-verb	# arriver
 town	lx-chercher-verb	# chercher
 town	lx-cinema-noun	# cinéma
@@ -424,6 +451,13 @@ town	qc-borne-fontaine	# borne-fontaine
 town	borne-d-incendie	# borne d'incendie
 town	qc-vidangeur	# vidangeur
 town	nid-de-poule	# nid-de-poule
+town	fr-rer	# RER
+town	qc-parcometre	# parcomètre
+town	gare-routiere	# gare routière
+town	sens-interdit	# sens interdit
+town	agglomeration	# agglomération
+town	accessibilite	# accessibilité
+town	ville-natale	# ville natale
 shopping	lx-boite-noun	# boîte
 shopping	lx-cadeau-noun	# cadeau
 shopping	lx-choisir-verb	# choisir
@@ -518,6 +552,10 @@ shopping	chemise-de-nuit	# chemise de nuit
 shopping	qc-carreaute	# carreauté
 shopping	qc-achalande	# achalandé
 shopping	qc-achalandage	# achalandage
+shopping	vintage	# vintage
+shopping	fromagerie	# fromagerie
+shopping	petite-annonce	# petite annonce
+shopping	service-apres-vente	# service après-vente
 weather	il-fait-chaud	# il fait chaud / il fait froid
 weather	lx-mouille-adj	# mouillé
 weather	coup-de-soleil	# un coup de soleil
@@ -562,6 +600,10 @@ weather	qc-il-pleut-a-boire-debout	# il pleut à boire debout
 weather	qc-glace-noire	# glace noire
 weather	deneiger	# déneiger
 weather	qc-brunante	# brunante
+weather	deneigeuse	# déneigeuse
+weather	maree-haute	# marée haute
+weather	maree-basse	# marée basse
+weather	vague-de-froid	# vague de froid
 leisure	lx-bar-noun	# bar
 leisure	lx-jouer-verb	# jouer
 leisure	lx-regarder-verb	# regarder
@@ -721,6 +763,15 @@ leisure	qc-tir-au-poignet	# tir au poignet
 leisure	qc-carre-de-sable	# carré de sable
 leisure	bac-a-sable	# bac à sable
 leisure	qc-cinq-a-sept	# cinq à sept
+leisure	spa	# spa
+leisure	telesiege	# télésiège
+leisure	parapente	# parapente
+leisure	arts-martiaux	# arts martiaux
+leisure	tir-a-l-arc	# tir à l'arc
+leisure	saut-a-l-elastique	# saut à l'élastique
+leisure	coupe-du-monde	# Coupe du monde
+leisure	jeux-olympiques	# Jeux olympiques
+leisure	associatif	# associatif
 work	lx-infirmier-noun	# infirmier
 work	lx-medecin-noun	# médecin
 work	lx-occupe-adj	# occupé
@@ -859,6 +910,23 @@ work	fr-rsa	# RSA
 work	qc-aide-sociale	# aide sociale
 work	qc-numero-d-assurance-sociale	# numéro d'assurance sociale
 work	fr-numero-de-securite-sociale	# numéro de sécurité sociale
+work	fr-baby-sitting	# baby-sitting
+work	burn-out	# burn-out
+work	pdg	# PDG
+work	start-up	# start-up
+work	visioconference	# visioconférence
+work	agent-immobilier	# agent immobilier
+work	chef-d-entreprise	# chef d'entreprise
+work	assistant-social	# assistant social
+work	conges-payes	# congés payés
+work	conge-de-maternite	# congé de maternité
+work	conge-parental	# congé parental
+work	ressources-humaines	# ressources humaines
+work	periode-d-essai	# période d'essai
+work	qc-travailleur-social	# travailleur social
+work	qc-courtier-immobilier	# courtier immobilier
+work	precarite	# précarité
+work	geographe	# géographe
 health	lx-fatigue-adj	# fatigué
 health	lx-mal-noun	# mal
 health	lx-accident-noun	# accident
@@ -1013,6 +1081,23 @@ health	fr-ehpad	# EHPAD
 health	qc-chsld	# CHSLD
 health	qc-carte-soleil	# carte soleil
 health	aie	# aïe
+health	sida	# sida
+health	psy	# psy
+health	gastro	# gastro
+health	osteopathe	# ostéopathe
+health	avc	# AVC
+health	irm	# IRM
+health	burn-out	# burn-out
+health	mal-de-mer	# mal de mer
+health	appareil-dentaire	# appareil dentaire
+health	assurance-maladie	# assurance maladie
+health	trousse-de-secours	# trousse de secours
+health	trousse-de-premiers-soins	# trousse de premiers soins
+health	experimentation	# expérimentation
+health	deprime	# déprime
+health	malvoyant	# malvoyant
+health	malentendant	# malentendant
+health	fausse-couche	# fausse couche
 travel	lx-arriver-verb	# arriver
 travel	lx-partir-verb	# partir
 travel	lx-pays-noun	# pays
@@ -1116,6 +1201,21 @@ travel	qc-siege-d-auto	# siège d'auto
 travel	fr-siege-auto	# siège auto
 travel	qc-service-au-volant	# service au volant
 travel	qc-bazou	# bazou
+travel	fr-rer	# RER
+travel	fr-vtc	# VTC
+travel	mal-de-mer	# mal de mer
+travel	gare-routiere	# gare routière
+travel	roue-de-secours	# roue de secours
+travel	sens-interdit	# sens interdit
+travel	borne-de-recharge	# borne de recharge
+travel	fr-chambre-d-hotes	# chambre d'hôtes
+travel	demi-pension	# demi-pension
+travel	pension-complete	# pension complète
+travel	mode-avion	# mode avion
+travel	via	# via
+travel	qc-gite-touristique	# gîte touristique
+travel	chauffard	# chauffard
+travel	compagnie-aerienne	# compagnie aérienne
 food	lx-boire-verb	# boire
 food	lx-bouteille-noun	# bouteille
 food	lx-boite-noun	# boîte
@@ -1301,6 +1401,20 @@ food	qc-boite-a-lunch	# boîte à lunch
 food	qc-gateau-de-fete	# gâteau de fête
 food	gateau-d-anniversaire	# gâteau d'anniversaire
 food	fr-casse-dalle	# casse-dalle
+food	litchi	# litchi
+food	fromagerie	# fromagerie
+food	panache-boisson	# panaché
+food	buche-de-noel	# bûche de Noël
+food	chou-de-bruxelles	# chou de Bruxelles
+food	fruit-de-la-passion	# fruit de la passion
+food	planche-a-decouper	# planche à découper
+food	rouleau-a-patisserie	# rouleau à pâtisserie
+food	papier-d-aluminium	# papier d'aluminium
+food	film-alimentaire	# film alimentaire
+food	plaque-de-cuisson	# plaque de cuisson
+food	fait-maison	# fait maison
+food	qc-rouleau-a-pate	# rouleau à pâte
+food	vivres	# vivres
 housing	lx-bureau-noun	# bureau
 housing	lx-fermer-verb	# fermer
 housing	lx-laver-verb	# laver
@@ -1423,6 +1537,20 @@ housing	fr-papier-toilette	# papier toilette
 housing	qc-papier-sable	# papier sablé
 housing	papier-de-verre	# papier de verre
 housing	batisse	# bâtisse
+housing	deco	# déco
+housing	hlm	# HLM
+housing	digicode	# digicode
+housing	perceuse	# perceuse
+housing	multiprise	# multiprise
+housing	etendoir	# étendoir
+housing	plaque-de-cuisson	# plaque de cuisson
+housing	petite-annonce	# petite annonce
+housing	maison-individuelle	# maison individuelle
+housing	agent-immobilier	# agent immobilier
+housing	panneau-solaire	# panneau solaire
+housing	qc-courtier-immobilier	# courtier immobilier
+housing	tronconneuse	# tronçonneuse
+housing	cle-anglaise	# clé anglaise
 money	lx-gagner-verb	# gagner
 money	lx-assurance-noun	# assurance
 money	lx-cent-noun	# cent
@@ -1497,6 +1625,11 @@ money	qc-casse-comme-un-clou	# cassé comme un clou
 money	qc-nip	# NIP
 money	fr-code-secret	# code secret
 money	qc-argent-comptant	# argent comptant
+money	assurance-maladie	# assurance maladie
+money	fiscalite	# fiscalité
+money	precarite	# précarité
+money	gratuite	# gratuité
+money	frais-de-scolarite	# frais de scolarité
 law	lx-copie-noun	# copie
 law	lx-defendre-verb	# défendre
 law	lx-identite-noun	# identité
@@ -1619,6 +1752,8 @@ law	lx-procuration-noun	# procuration
 law	lx-penal-adj	# pénal
 law	lx-sursis-noun	# sursis
 law	fr-pv	# PV
+law	huissier	# huissier
+law	tutelle	# tutelle
 tech	lx-appeler-verb	# appeler
 tech	lx-telephoner-verb	# téléphoner
 tech	lx-television-noun	# télévision
@@ -1702,6 +1837,23 @@ tech	qc-infolettre	# infolettre
 tech	fr-newsletter	# newsletter
 tech	qc-infonuagique	# infonuagique
 tech	hameconnage	# hameçonnage
+tech	scan	# scan
+tech	tutoriel	# tutoriel
+tech	visioconference	# visioconférence
+tech	visio	# visio
+tech	arobase	# arobase
+tech	disque-dur	# disque dur
+tech	fr-boite-mail	# boîte mail
+tech	copier-coller	# copier-coller
+tech	intelligence-artificielle	# intelligence artificielle
+tech	mode-avion	# mode avion
+tech	capture-d-ecran	# capture d'écran
+tech	qc-boite-de-courriel	# boîte de courriel
+tech	robotique	# robotique
+tech	curseur	# curseur
+tech	base-de-donnees	# base de données
+tech	sans-fil	# sans fil
+tech	nom-d-utilisateur	# nom d'utilisateur
 environment	lx-air-noun	# air
 environment	lx-eau-noun	# eau
 environment	lx-mer-noun	# mer
@@ -1808,6 +1960,12 @@ environment	dechetterie	# déchetterie
 environment	qc-erabliere	# érablière
 environment	qc-boucane	# boucane
 environment	qc-bouette	# bouette
+environment	biodiversite	# biodiversité
+environment	fr-tri-selectif	# tri sélectif
+environment	borne-de-recharge	# borne de recharge
+environment	changement-climatique	# changement climatique
+environment	effet-de-serre	# effet de serre
+environment	panneau-solaire	# panneau solaire
 animals	lx-aquarium-noun	# aquarium
 animals	lx-bete-noun	# bête
 animals	lx-chasseur-noun	# chasseur
@@ -1884,6 +2042,7 @@ animals	qc-coquerelle	# coquerelle
 animals	qc-mouche-a-feu	# mouche à feu
 animals	qc-carcajou	# carcajou
 animals	qc-bibitte	# bibitte
+animals	flamant-rose	# flamant rose
 politics	lx-pays-noun	# pays
 politics	lx-campagne-noun	# campagne
 politics	lx-conseiller-noun	# conseiller
@@ -1980,6 +2139,17 @@ politics	lx-soulevement-noun	# soulèvement
 politics	lx-urne-noun	# urne
 politics	lx-electoral-adj	# électoral
 politics	qc-droits-de-la-personne	# droits de la personne
+politics	manif	# manif
+politics	laicite	# laïcité
+politics	fiscalite	# fiscalité
+politics	demographie	# démographie
+politics	geopolitique	# géopolitique
+politics	natalite	# natalité
+politics	quinquennat	# quinquennat
+politics	populisme	# populisme
+politics	colonialisme	# colonialisme
+politics	participatif	# participatif
+politics	concertation	# concertation
 emotions	lx-envie-noun	# envie
 emotions	lx-excuser-verb	# excuser
 emotions	lx-seul-adj	# seul
@@ -2179,6 +2349,11 @@ emotions	qc-epeurant	# épeurant
 emotions	flippant	# flippant
 emotions	malaisant	# malaisant
 emotions	qc-faire-le-saut	# faire le saut
+emotions	inspirant	# inspirant
+emotions	offensant	# offensant
+emotions	deprime	# déprime
+emotions	convivialite	# convivialité
+emotions	resilience	# résilience
 education	lx-anglais-noun	# anglais
 education	lx-comprendre-verb	# comprendre
 education	lx-debutant-noun	# débutant
@@ -2320,6 +2495,16 @@ education	qc-camp-de-jour	# camp de jour
 education	fr-centre-aere	# centre aéré
 education	qc-babillard	# babillard
 education	panneau-d-affichage	# panneau d'affichage
+education	fr-exo	# exo
+education	philo	# philo
+education	education-physique	# éducation physique
+education	fr-histoire-geo	# histoire-géo
+education	fr-eps	# EPS
+education	bilinguisme	# bilinguisme
+education	etymologie	# étymologie
+education	phonetique	# phonétique
+education	fr-grande-ecole	# grande école
+education	frais-de-scolarite	# frais de scolarité
 slang	quoi-de-neuf	# quoi de neuf ?
 slang	lx-moche-adj	# moche
 slang	lx-truc-noun	# truc
@@ -2511,6 +2696,10 @@ news	lx-exode-noun	# exode
 news	lx-exportation-noun	# exportation
 news	qc-telejournal	# téléjournal
 news	journal-televise	# journal télévisé
+news	manif	# manif
+news	migrant	# migrant
+news	represailles	# représailles
+news	infiltrer	# infiltrer
 culture	lx-chanter-verb	# chanter
 culture	lx-danser-verb	# danser
 culture	lx-lire-verb	# lire
@@ -2632,3 +2821,10 @@ culture	lx-prose-noun	# prose
 culture	qc-divulgacher	# divulgâcher
 culture	qc-teleroman	# téléroman
 culture	qc-joual	# joual
+culture	archives	# archives
+culture	talk-show	# talk-show
+culture	francophonie	# francophonie
+culture	roman-policier	# roman policier
+culture	comedie-musicale	# comédie musicale
+culture	jeu-televise	# jeu télévisé
+culture	sorcellerie	# sorcellerie

@@ -465,6 +465,7 @@ lx-attrister-verb	peiner	réjouir
 lx-atypique-adj		typique
 lx-au-dehors-adv	dehors	dedans
 lx-aube-noun		crépuscule
+lx-aucunement-adv	nullement	
 lx-audace-noun		timidité
 lx-audacieux-adj	hardi	prudent | timide
 lx-auditoire-noun	public | assistance	
@@ -656,6 +657,7 @@ lx-blanchir-verb		noircir
 lx-blase-adj		enthousiaste
 lx-bleme-adj	livide	
 lx-bleme-noun	problème	
+lx-blessant-adj	offensant	
 lx-blockhaus-noun	bunker	
 lx-blog-noun	blogue	
 lx-blogue-noun	blog	
@@ -898,7 +900,7 @@ lx-charmeur-adj	séducteur
 lx-charmeur-noun	séducteur	
 lx-charnel-adj	physique	spirituel
 lx-charpente-noun	ossature	
-lx-chasse-neige-noun	charrue	
+lx-chasse-neige-noun	charrue | déneigeuse	
 lx-chatier-verb	punir	récompenser
 lx-chatiment-noun		récompense
 lx-chaud-adj		froid
@@ -1382,6 +1384,7 @@ lx-decontamination-noun		contamination
 lx-decontaminer-verb		contaminer
 lx-decontracte-adj		tendu
 lx-decontracter-verb	détendre	contracter
+lx-decoration-noun	déco	
 lx-decortiquer-verb	éplucher	
 lx-decouler-verb	résulter	
 lx-decousu-adj		cohérent
@@ -2190,6 +2193,7 @@ lx-execrable-adj	abominable | épouvantable	excellent
 lx-execrer-verb	détester | abhorrer	adorer
 lx-exempter-verb	dispenser	obliger
 lx-exercer-verb	pratiquer	
+lx-exercice-noun	exo	
 lx-exhaler-verb	dégager	
 lx-exhaustif-adj	complet	incomplet
 lx-exhiber-verb		cacher
@@ -3071,6 +3075,7 @@ lx-instruit-adj	cultivé	ignorant
 lx-insubordination-noun	désobéissance	obéissance
 lx-insubordonne-adj	désobéissant	obéissant
 lx-insuffisant-adj		suffisant
+lx-insultant-adj	offensant	
 lx-insulte-noun	injure	compliment
 lx-insulter-verb	injurier	complimenter
 lx-insupportable-adj	intolérable	supportable
@@ -3349,6 +3354,7 @@ lx-manette-noun	levier
 lx-manger-verb	bouffer	
 lx-maniement-noun	manipulation	
 lx-maniere-adj		naturel
+lx-manifestation-noun	manif	
 lx-manquement-noun	infraction	
 lx-manuel-adj		automatique | intellectuel
 lx-manuellement-adv		automatiquement
@@ -3544,6 +3550,7 @@ lx-morosite-noun		gaieté
 lx-morpion-noun	tic-tac-toe	
 lx-mort-adj		vivant
 lx-mort-noun	décès	vie | naissance
+lx-mortalite-noun		natalité
 lx-mortel-adj	fatal	immortel
 lx-mortifier-verb	humilier	
 lx-mortuaire-adj	funéraire	
@@ -3815,6 +3822,7 @@ lx-paradisiaque-adj	enchanteur	infernal
 lx-paradoxal-adj	contradictoire	
 lx-paranormal-adj	surnaturel	
 lx-paraphraser-verb	reformuler	
+lx-parcmetre-noun	parcomètre	
 lx-pardonner-verb	excuser	
 lx-pareil-adj	identique	différent
 lx-pareillement-adv	également	
@@ -3931,6 +3939,7 @@ lx-petrir-verb	malaxer
 lx-peu-adv		beaucoup
 lx-peureux-adj		courageux
 lx-phenomenal-adj	extraordinaire	
+lx-philosophie-noun	philo	
 lx-phonographe-noun	gramophone	
 lx-photocopieur-noun	photocopieuse	
 lx-physiologique-adj		psychologique
@@ -4000,6 +4009,7 @@ lx-pogne-noun	paluche
 lx-poignant-adj	émouvant | déchirant	
 lx-pointilleux-adj	tatillon	
 lx-poivron-noun	piment	
+lx-polar-noun	roman policier	
 lx-poli-adj		impoli
 lx-policer-verb	raffiner	
 lx-polisson-adj	espiègle | coquin	sage
@@ -4200,8 +4210,10 @@ lx-provoquer-verb	causer
 lx-prudence-noun		imprudence
 lx-pseudo-noun	pseudonyme	
 lx-psychanalyste-noun	analyste	
+lx-psychiatre-noun	psy	
 lx-psychique-adj	mental	physique
 lx-psychiquement-adv	mentalement	physiquement
+lx-psychologue-noun	psy	
 lx-psychotherapie-noun	thérapie	
 lx-puanteur-noun		parfum
 lx-public-adj		privé
@@ -4716,6 +4728,7 @@ lx-scission-noun	division	fusion
 lx-scrupuleusement-adv	rigoureusement	
 lx-scrupuleux-adj	consciencieux	négligent
 lx-sec-adj		mouillé | humide
+lx-sechoir-noun	étendoir	
 lx-secondaire-adj		principal | primaire
 lx-seconder-verb	assister	
 lx-secouer-verb	agiter	
@@ -5226,6 +5239,7 @@ lx-vacarme-noun	tapage	silence
 lx-vachement-adv	très	
 lx-vacherie-noun	crasse	
 lx-vaciller-verb	chanceler	
+lx-vagabond-noun	clochard	
 lx-vagabonder-verb	errer	
 lx-vague-adj		précis
 lx-vaguement-adv		précisément

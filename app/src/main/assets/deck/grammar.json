@@ -637,8 +637,13 @@
    "term": "quelque",
    "en": "some, a few (quelques jours, a few days)",
    "forms": [
-    "quelques",
-    "quelques-uns",
+    "quelques"
+   ]
+  },
+  {
+   "term": "quelques-uns",
+   "en": "some, a few (of them) (quelques-uns de ses romans, some of his novels; j'en ai quelques-uns, I have a few)",
+   "forms": [
     "quelques-unes"
    ]
   },

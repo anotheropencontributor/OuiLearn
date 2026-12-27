@@ -46,9 +46,9 @@ internal class Expressions(private val words: WordIndex) {
     private fun calledOutAt(text: String, tokens: List<Token>, i: Int): Found? {
         val word = tokens[i].text
         val card = words.byId[CALLED_OUT[word] ?: return null] ?: return null
-        // « Que vive la République ! » wishes it too, but not « il faut que vive la mémoire ».
         // « Il a crié stop », « dites stop quand il y en a assez ».
         if (word == "stop" && i > 0 && joinable(text, tokens, i - 1, 2) && isFormOf(tokens[i - 1].text, SAYING_STOP)) return Found(1, card)
+        // « Que vive la République ! » wishes it too, but not « il faut que vive la mémoire ».
         if (!opensWhatIsSaid(text, tokens, i) && !(word == "vive" && tokens[i - 1].text in QUE && opensWhatIsSaid(text, tokens, i - 1))) return null
         val mark = markRightAfter(text, tokens[i].end)
         val next = tokens.getOrNull(i + 1)?.takeIf { joinable(text, tokens, i, 2) }?.text

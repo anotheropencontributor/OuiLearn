@@ -165,6 +165,7 @@ OTHER_LABELS: dict[tuple[str, str], str] = {
     ("lx-babiller-verb", "jaser"): "said everywhere for babbling; the card's own label is for chatting",
     ("tp-planter", "geler"): "only for a computer; the card is for ice and for being cold",
     ("lx-parking-noun", "stationnement"): "the act of parking has no region, the place is Québec's word",
+    ("fr-citron-vert", "lime"): "Québec's everyday word for the fruit; the card is the tool, a lime everywhere",
     ("lx-cabillaud-noun", "morue"): "in France morue is mostly the salted fish, in Québec it is the fresh one too",
     ("lx-hypotheque-noun", "prêt immobilier"): "France's word for the loan, which Québec calls an hypothèque",
     ("salut", "allô"): "a greeting between friends in Québec; everyone says it on the phone",

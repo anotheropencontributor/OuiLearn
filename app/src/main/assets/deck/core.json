@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 47,
+ "version": 48,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -5837,6 +5837,4514 @@
      "register": "courant",
      "card": "lx-telephone-noun"
     }
+   ]
+  },
+  {
+   "id": "web",
+   "type": "word",
+   "level": "A2",
+   "term": "web",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "web"
+   ],
+   "synonyms": [
+    {
+     "term": "internet"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J'ai trouvé cette recette sur le web.",
+     "en": "I found this recipe on the web."
+    }
+   ],
+   "notes": "Also written with a capital: le Web.",
+   "accept": [
+    "world wide web"
+   ]
+  },
+  {
+   "id": "gym",
+   "type": "word",
+   "level": "A2",
+   "term": "gym",
+   "pos": "nom",
+   "gender": "mf",
+   "register": "familier",
+   "en": [
+    "(la) gymnastics, PE",
+    "(Québec, le) gym"
+   ],
+   "variants": [
+    {
+     "term": "salle de sport",
+     "gender": "f",
+     "region": "fr",
+     "card": "fr-salle-de-sport"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a gym le mardi, n'oublie pas tes baskets.",
+     "en": "We have PE on Tuesdays, don't forget your trainers.",
+     "region": "fr"
+    },
+    {
+     "fr": "Je vais au gym trois fois par semaine.",
+     "en": "I go to the gym three times a week.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Feminine: gymnastics, at school or in a club. Masculine, in Québec: a gym, where you work out (« aller au gym »). In France, that is une salle de sport.",
+   "accept": [
+    "gym class",
+    "keep-fit class",
+    "exercise class",
+    "gymnasium"
+   ]
+  },
+  {
+   "id": "fr-salle-de-sport",
+   "type": "word",
+   "level": "A2",
+   "term": "salle de sport",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "gym"
+   ],
+   "variants": [
+    {
+     "term": "gym",
+     "gender": "m",
+     "region": "qc",
+     "card": "gym",
+     "register": "familier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je me suis inscrit à une salle de sport près de chez moi.",
+     "en": "I've joined a gym near my house.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Plural: des salles de sport. In Québec, people say « le gym ».",
+   "accept": [
+    "fitness centre",
+    "health club",
+    "sports hall"
+   ]
+  },
+  {
+   "id": "burger",
+   "type": "word",
+   "level": "A2",
+   "term": "burger",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "burger"
+   ],
+   "synonyms": [
+    {
+     "term": "hamburger"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je vais prendre un burger avec des frites.",
+     "en": "I'll have a burger and chips."
+    }
+   ],
+   "notes": "Short for hamburger."
+  },
+  {
+   "id": "francophone",
+   "type": "word",
+   "level": "A2",
+   "term": "francophone",
+   "pos": "adjectif",
+   "en": [
+    "French-speaking",
+    "(un/une francophone) French speaker"
+   ],
+   "antonyms": [
+    {
+     "term": "anglophone"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le Sénégal est un pays francophone.",
+     "en": "Senegal is a French-speaking country."
+    },
+    {
+     "fr": "Il y a des francophones sur tous les continents.",
+     "en": "There are French speakers on every continent."
+    }
+   ],
+   "notes": "As a noun: un francophone, une francophone.",
+   "accept": [
+    "Francophone"
+   ]
+  },
+  {
+   "id": "anglophone",
+   "type": "word",
+   "level": "A2",
+   "term": "anglophone",
+   "pos": "adjectif",
+   "en": [
+    "English-speaking",
+    "(un/une anglophone) English speaker"
+   ],
+   "antonyms": [
+    {
+     "term": "francophone"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle a travaillé cinq ans dans un pays anglophone.",
+     "en": "She worked in an English-speaking country for five years."
+    }
+   ],
+   "notes": "As a noun: un anglophone, une anglophone.",
+   "accept": [
+    "Anglophone"
+   ]
+  },
+  {
+   "id": "clementine",
+   "type": "word",
+   "level": "A2",
+   "term": "clémentine",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "clementine"
+   ],
+   "synonyms": [
+    {
+     "term": "mandarine"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les clémentines sont faciles à éplucher.",
+     "en": "Clementines are easy to peel."
+    }
+   ],
+   "accept": [
+    "tangerine",
+    "satsuma"
+   ]
+  },
+  {
+   "id": "nectarine",
+   "type": "word",
+   "level": "A2",
+   "term": "nectarine",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "nectarine"
+   ],
+   "examples": [
+    {
+     "fr": "Ces nectarines sont bien mûres.",
+     "en": "These nectarines are nice and ripe."
+    }
+   ],
+   "notes": "A kind of peach with smooth skin."
+  },
+  {
+   "id": "smoothie",
+   "type": "word",
+   "level": "A2",
+   "term": "smoothie",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "smoothie"
+   ],
+   "examples": [
+    {
+     "fr": "Je me suis fait un smoothie à la banane.",
+     "en": "I made myself a banana smoothie."
+    }
+   ]
+  },
+  {
+   "id": "mediatheque",
+   "type": "word",
+   "level": "A2",
+   "term": "médiathèque",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "media library"
+   ],
+   "synonyms": [
+    {
+     "term": "bibliothèque"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On emprunte des livres et des films à la médiathèque.",
+     "en": "We borrow books and films from the media library."
+    }
+   ],
+   "notes": "Many public libraries in France have this name, because they lend music and films too.",
+   "accept": [
+    "library",
+    "multimedia library"
+   ]
+  },
+  {
+   "id": "tgv",
+   "type": "word",
+   "level": "A2",
+   "term": "TGV",
+   "pos": "abréviation",
+   "gender": "m",
+   "en": [
+    "high-speed train"
+   ],
+   "definition": "train à grande vitesse",
+   "examples": [
+    {
+     "fr": "Le TGV met deux heures pour aller de Paris à Lyon.",
+     "en": "The high-speed train takes two hours from Paris to Lyon."
+    }
+   ],
+   "notes": "The fast trains of France.",
+   "accept": [
+    "TGV",
+    "bullet train"
+   ]
+  },
+  {
+   "id": "surligneur",
+   "type": "word",
+   "level": "A2",
+   "term": "surligneur",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "highlighter"
+   ],
+   "examples": [
+    {
+     "fr": "Tu peux me prêter ton surligneur jaune ?",
+     "en": "Can you lend me your yellow highlighter?"
+    }
+   ],
+   "notes": "From surligner, to highlight.",
+   "accept": [
+    "highlighter pen"
+   ]
+  },
+  {
+   "id": "petanque",
+   "type": "word",
+   "level": "A2",
+   "term": "pétanque",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "petanque, boules"
+   ],
+   "examples": [
+    {
+     "fr": "L'été, on joue à la pétanque sur la place du village.",
+     "en": "In summer, we play petanque on the village square."
+    }
+   ],
+   "notes": "Players throw metal balls as close as they can to a small wooden one, le cochonnet.",
+   "accept": [
+    "bowls",
+    "French bowls"
+   ]
+  },
+  {
+   "id": "emoji",
+   "type": "word",
+   "level": "A2",
+   "term": "émoji",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "emoji"
+   ],
+   "examples": [
+    {
+     "fr": "Elle met des émojis dans tous ses messages.",
+     "en": "She puts emojis in all her messages."
+    }
+   ],
+   "notes": "Also spelt emoji."
+  },
+  {
+   "id": "abribus",
+   "type": "word",
+   "level": "A2",
+   "term": "abribus",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "bus shelter"
+   ],
+   "synonyms": [
+    {
+     "term": "abri"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il pleut, on va attendre sous l'abribus.",
+     "en": "It's raining, let's wait in the bus shelter."
+    }
+   ],
+   "accept": [
+    "bus stop"
+   ]
+  },
+  {
+   "id": "legging",
+   "type": "word",
+   "level": "A2",
+   "term": "legging",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "leggings"
+   ],
+   "examples": [
+    {
+     "fr": "Elle porte un legging noir pour courir.",
+     "en": "She wears black leggings to run."
+    }
+   ],
+   "notes": "One pair is singular in French: un legging. The plural « des leggings » is heard too.",
+   "accept": [
+    "pair of leggings"
+   ]
+  },
+  {
+   "id": "rose-vin",
+   "type": "word",
+   "level": "A2",
+   "term": "rosé",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "rosé (wine)"
+   ],
+   "examples": [
+    {
+     "fr": "On a bu un verre de rosé en terrasse.",
+     "en": "We drank a glass of rosé outside the café."
+    }
+   ],
+   "notes": "Rosé wine is made from red grapes."
+  },
+  {
+   "id": "quatorzieme",
+   "type": "word",
+   "level": "A2",
+   "term": "quatorzième",
+   "pos": "adjectif",
+   "en": [
+    "fourteenth"
+   ],
+   "examples": [
+    {
+     "fr": "Ils habitent au quatorzième étage.",
+     "en": "They live on the fourteenth floor."
+    }
+   ]
+  },
+  {
+   "id": "quinzieme",
+   "type": "word",
+   "level": "A2",
+   "term": "quinzième",
+   "pos": "adjectif",
+   "en": [
+    "fifteenth"
+   ],
+   "examples": [
+    {
+     "fr": "C'est la quinzième fois que je te le dis !",
+     "en": "That's the fifteenth time I've told you!"
+    }
+   ]
+  },
+  {
+   "id": "paques",
+   "type": "word",
+   "level": "A2",
+   "term": "Pâques",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "Easter"
+   ],
+   "examples": [
+    {
+     "fr": "On cache des œufs dans le jardin à Pâques.",
+     "en": "We hide eggs in the garden at Easter."
+    }
+   ],
+   "notes": "Used without an article: « à Pâques », « Pâques est en avril cette année ». It is masculine, except in wishes and with an adjective, where it is a feminine plural: « joyeuses Pâques ».",
+   "accept": [
+    "Easter Sunday",
+    "Easter time"
+   ]
+  },
+  {
+   "id": "halloween",
+   "type": "word",
+   "level": "A2",
+   "term": "Halloween",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Halloween"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants se déguisent pour Halloween.",
+     "en": "Children dress up for Halloween."
+    }
+   ],
+   "notes": "In Québec, it takes its article: « à l'Halloween », « passer l'Halloween » (to go trick-or-treating)."
+  },
+  {
+   "id": "jour-de-l-an",
+   "type": "word",
+   "level": "A2",
+   "term": "jour de l'An",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "New Year's Day"
+   ],
+   "synonyms": [
+    {
+     "term": "Nouvel An"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le jour de l'An, tous les magasins sont fermés.",
+     "en": "On New Year's Day, all the shops are closed."
+    }
+   ],
+   "notes": "The first of January. The evening before is le réveillon in France and la veille du jour de l'An in Québec.",
+   "accept": [
+    "New Year",
+    "1 January"
+   ]
+  },
+  {
+   "id": "nouvel-an",
+   "type": "word",
+   "level": "A2",
+   "term": "Nouvel An",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "New Year"
+   ],
+   "synonyms": [
+    {
+     "term": "jour de l'An"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a fêté le Nouvel An chez des amis.",
+     "en": "We celebrated New Year at some friends' house."
+    }
+   ],
+   "accept": [
+    "New Year's",
+    "New Year's Day",
+    "New Year's Eve"
+   ]
+  },
+  {
+   "id": "saint-valentin",
+   "type": "word",
+   "level": "A2",
+   "term": "Saint-Valentin",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Valentine's Day"
+   ],
+   "examples": [
+    {
+     "fr": "Il m'a offert des fleurs pour la Saint-Valentin.",
+     "en": "He gave me flowers for Valentine's Day."
+    }
+   ],
+   "notes": "The fourteenth of February. Feminine because « fête » is understood: la (fête de) Saint-Valentin.",
+   "accept": [
+    "St Valentine's Day",
+    "Saint Valentine's Day"
+   ]
+  },
+  {
+   "id": "fete-nationale",
+   "type": "word",
+   "level": "A2",
+   "term": "fête nationale",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "national day, national holiday"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a un feu d'artifice pour la fête nationale.",
+     "en": "There are fireworks for the national holiday."
+    }
+   ],
+   "notes": "The fourteenth of July in France, the twenty-fourth of June in Québec. English says « Bastille Day », but French says le 14 Juillet or la fête nationale. Plural: les fêtes nationales.",
+   "accept": [
+    "Bastille Day"
+   ]
+  },
+  {
+   "id": "fete-des-meres",
+   "type": "word",
+   "level": "A2",
+   "term": "fête des Mères",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Mother's Day"
+   ],
+   "examples": [
+    {
+     "fr": "J'appelle toujours ma mère pour la fête des Mères.",
+     "en": "I always call my mother on Mother's Day."
+    }
+   ],
+   "notes": "At the end of May in France, on the second Sunday of May in Québec. Also written fête des mères.",
+   "accept": [
+    "Mothering Sunday"
+   ]
+  },
+  {
+   "id": "fete-des-peres",
+   "type": "word",
+   "level": "A2",
+   "term": "fête des Pères",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Father's Day"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants ont fait un dessin pour la fête des Pères.",
+     "en": "The children did a drawing for Father's Day."
+    }
+   ],
+   "notes": "The third Sunday of June. Also written fête des pères."
+  },
+  {
+   "id": "pere-noel",
+   "type": "word",
+   "level": "A2",
+   "term": "père Noël",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Father Christmas, Santa Claus"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants ont écrit une lettre au père Noël.",
+     "en": "The children have written a letter to Father Christmas."
+    }
+   ],
+   "notes": "Plural: des pères Noël.",
+   "accept": [
+    "Santa"
+   ]
+  },
+  {
+   "id": "joyeuses-paques",
+   "type": "expression",
+   "level": "A2",
+   "term": "joyeuses Pâques !",
+   "en": [
+    "happy Easter!"
+   ],
+   "examples": [
+    {
+     "fr": "Joyeuses Pâques à toute la famille !",
+     "en": "Happy Easter to the whole family!"
+    }
+   ],
+   "notes": "Easter is a feminine plural in this wish.",
+   "tags": [
+    "greetings"
+   ]
+  },
+  {
+   "id": "meilleur-ami",
+   "type": "word",
+   "level": "A2",
+   "term": "meilleur ami",
+   "pos": "nom",
+   "gender": "mf",
+   "en": [
+    "best friend"
+   ],
+   "feminine": [
+    "meilleure amie"
+   ],
+   "examples": [
+    {
+     "fr": "Thomas est mon meilleur ami depuis l'école primaire.",
+     "en": "Thomas has been my best friend since primary school."
+    }
+   ],
+   "notes": "Feminine: meilleure amie. Plural: des meilleurs amis, des meilleures amies.",
+   "accept": [
+    "best mate"
+   ]
+  },
+  {
+   "id": "queue-de-cheval",
+   "type": "word",
+   "level": "A2",
+   "term": "queue de cheval",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "ponytail"
+   ],
+   "examples": [
+    {
+     "fr": "Elle s'est fait une queue de cheval pour courir.",
+     "en": "She put her hair in a ponytail to run."
+    }
+   ],
+   "notes": "Plural: des queues de cheval."
+  },
+  {
+   "id": "mal-de-gorge",
+   "type": "word",
+   "level": "A2",
+   "term": "mal de gorge",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "sore throat"
+   ],
+   "examples": [
+    {
+     "fr": "Je prends du miel contre le mal de gorge.",
+     "en": "I take honey for a sore throat."
+    }
+   ],
+   "notes": "To say you have one, « j'ai mal à la gorge » is more usual. Plural: des maux de gorge.",
+   "accept": [
+    "throat ache"
+   ]
+  },
+  {
+   "id": "mal-de-ventre",
+   "type": "word",
+   "level": "A2",
+   "term": "mal de ventre",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "stomach ache"
+   ],
+   "examples": [
+    {
+     "fr": "Trop de bonbons, et c'est le mal de ventre assuré.",
+     "en": "Too many sweets and you're sure to get a stomach ache."
+    }
+   ],
+   "notes": "To say you have one, « j'ai mal au ventre » is more usual. Plural: des maux de ventre.",
+   "accept": [
+    "tummy ache",
+    "bellyache",
+    "upset stomach"
+   ]
+  },
+  {
+   "id": "mal-de-dents",
+   "type": "word",
+   "level": "A2",
+   "term": "mal de dents",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "toothache"
+   ],
+   "examples": [
+    {
+     "fr": "Un mal de dents m'a empêché de dormir.",
+     "en": "Toothache kept me awake."
+    }
+   ],
+   "notes": "To say you have it, « j'ai mal aux dents » is more usual. Plural: des maux de dents."
+  },
+  {
+   "id": "mal-de-dos",
+   "type": "word",
+   "level": "A2",
+   "term": "mal de dos",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "backache, back pain"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait de la natation contre son mal de dos.",
+     "en": "He swims to ease his back pain."
+    }
+   ],
+   "notes": "To say you have it, « j'ai mal au dos » is more usual. Plural: des maux de dos.",
+   "accept": [
+    "bad back",
+    "sore back"
+   ]
+  },
+  {
+   "id": "creme-fraiche",
+   "type": "word",
+   "level": "A2",
+   "term": "crème fraîche",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "crème fraîche"
+   ],
+   "examples": [
+    {
+     "fr": "Ajoutez deux cuillères de crème fraîche à la sauce.",
+     "en": "Add two spoonfuls of crème fraîche to the sauce."
+    }
+   ],
+   "notes": "A thick, slightly sour cream, used in many French dishes.",
+   "accept": [
+    "fresh cream",
+    "thick cream"
+   ]
+  },
+  {
+   "id": "steak-hache",
+   "type": "word",
+   "level": "A2",
+   "term": "steak haché",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "burger patty",
+    "minced beef (UK), ground beef (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Ce soir, on mange des steaks hachés avec des pâtes.",
+     "en": "Tonight we're having beef patties with pasta."
+    }
+   ],
+   "notes": "In France it is shaped into a patty. In Québec, the word is mostly for the minced meat itself. Plural: des steaks hachés.",
+   "accept": [
+    "beef burger",
+    "hamburger",
+    "hamburger steak",
+    "beef patty"
+   ]
+  },
+  {
+   "id": "pois-chiche",
+   "type": "word",
+   "level": "A2",
+   "term": "pois chiche",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "chickpea"
+   ],
+   "examples": [
+    {
+     "fr": "On fait le houmous avec des pois chiches.",
+     "en": "Hummus is made with chickpeas."
+    }
+   ],
+   "notes": "Plural: des pois chiches.",
+   "accept": [
+    "garbanzo bean"
+   ]
+  },
+  {
+   "id": "patate-douce",
+   "type": "word",
+   "level": "A2",
+   "term": "patate douce",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "sweet potato"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai fait une soupe de patates douces.",
+     "en": "I made a sweet potato soup."
+    }
+   ],
+   "notes": "Plural: des patates douces.",
+   "accept": [
+    "yam"
+   ]
+  },
+  {
+   "id": "fr-citron-vert",
+   "type": "word",
+   "level": "A2",
+   "term": "citron vert",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "lime"
+   ],
+   "variants": [
+    {
+     "term": "lime",
+     "gender": "f",
+     "region": "qc",
+     "card": "lx-lime-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il me faut un citron vert pour le cocktail.",
+     "en": "I need a lime for the cocktail.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Plural: des citrons verts."
+  },
+  {
+   "id": "noix-de-cajou",
+   "type": "word",
+   "level": "A2",
+   "term": "noix de cajou",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "cashew nut"
+   ],
+   "examples": [
+    {
+     "fr": "Elle mange des noix de cajou à l'apéritif.",
+     "en": "She eats cashew nuts with her drink before dinner."
+    }
+   ],
+   "notes": "The spelling stays the same in the plural.",
+   "accept": [
+    "cashew"
+   ]
+  },
+  {
+   "id": "pate-a-tartiner",
+   "type": "word",
+   "level": "A2",
+   "term": "pâte à tartiner",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "chocolate spread, hazelnut spread"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants veulent de la pâte à tartiner au petit-déjeuner.",
+     "en": "The children want chocolate spread at breakfast."
+    }
+   ],
+   "notes": "The kind you put on bread, most often made with chocolate and hazelnuts. Plural: des pâtes à tartiner.",
+   "accept": [
+    "spread",
+    "chocolate hazelnut spread",
+    "Nutella"
+   ]
+  },
+  {
+   "id": "barbe-a-papa",
+   "type": "word",
+   "level": "A2",
+   "term": "barbe à papa",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "candyfloss (UK), cotton candy (US)"
+   ],
+   "examples": [
+    {
+     "fr": "On a acheté une barbe à papa à la fête foraine.",
+     "en": "We bought some candyfloss at the funfair."
+    }
+   ],
+   "notes": "Word for word, “dad's beard”. Plural: des barbes à papa."
+  },
+  {
+   "id": "eau-minerale",
+   "type": "word",
+   "level": "A2",
+   "term": "eau minérale",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "mineral water"
+   ],
+   "examples": [
+    {
+     "fr": "Une bouteille d'eau minérale, s'il vous plaît.",
+     "en": "A bottle of mineral water, please."
+    }
+   ],
+   "notes": "Plural: des eaux minérales.",
+   "accept": [
+    "bottled water"
+   ]
+  },
+  {
+   "id": "eau-du-robinet",
+   "type": "word",
+   "level": "A2",
+   "term": "eau du robinet",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "tap water"
+   ],
+   "examples": [
+    {
+     "fr": "L'eau du robinet est bonne ici.",
+     "en": "The tap water is good here."
+    }
+   ],
+   "accept": [
+    "faucet water"
+   ]
+  },
+  {
+   "id": "carafe-d-eau",
+   "type": "word",
+   "level": "A2",
+   "term": "carafe d'eau",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "jug of water, carafe of water"
+   ],
+   "examples": [
+    {
+     "fr": "On peut avoir une carafe d'eau, s'il vous plaît ?",
+     "en": "Could we have a jug of water, please?"
+    }
+   ],
+   "notes": "In a restaurant in France, this is how to ask for tap water. It is free. Plural: des carafes d'eau.",
+   "accept": [
+    "pitcher of water",
+    "jug of tap water"
+   ]
+  },
+  {
+   "id": "cafe-au-lait",
+   "type": "word",
+   "level": "A1",
+   "term": "café au lait",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "white coffee, coffee with milk"
+   ],
+   "examples": [
+    {
+     "fr": "Le matin, elle boit un grand café au lait.",
+     "en": "In the morning, she drinks a large white coffee."
+    }
+   ],
+   "notes": "Plural: des cafés au lait.",
+   "accept": [
+    "café au lait",
+    "latte",
+    "milky coffee"
+   ]
+  },
+  {
+   "id": "boisson-gazeuse",
+   "type": "word",
+   "level": "A2",
+   "term": "boisson gazeuse",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "fizzy drink (UK), soft drink, soda (US)"
+   ],
+   "synonyms": [
+    {
+     "term": "soda"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les boissons gazeuses contiennent beaucoup de sucre.",
+     "en": "Fizzy drinks contain a lot of sugar."
+    }
+   ],
+   "notes": "Plural: des boissons gazeuses.",
+   "accept": [
+    "carbonated drink",
+    "fizzy pop"
+   ]
+  },
+  {
+   "id": "petite-cuillere",
+   "type": "word",
+   "level": "A2",
+   "term": "petite cuillère",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "teaspoon"
+   ],
+   "synonyms": [
+    {
+     "term": "cuillère à café",
+     "region": "fr",
+     "card": "fr-cuillere-a-cafe"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il manque une petite cuillère pour le dessert.",
+     "en": "There's a teaspoon missing for the dessert."
+    }
+   ],
+   "notes": "Plural: des petites cuillères. Also spelt petite cuiller.",
+   "accept": [
+    "small spoon",
+    "dessert spoon",
+    "little spoon"
+   ]
+  },
+  {
+   "id": "fr-cuillere-a-cafe",
+   "type": "word",
+   "level": "A2",
+   "term": "cuillère à café",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "teaspoon, teaspoonful"
+   ],
+   "variants": [
+    {
+     "term": "cuillère à thé",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-cuillere-a-the"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "petite cuillère"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ajoutez une cuillère à café de sel.",
+     "en": "Add a teaspoon of salt.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Plural: des cuillères à café.",
+   "accept": [
+    "coffee spoon"
+   ]
+  },
+  {
+   "id": "qc-cuillere-a-the",
+   "type": "word",
+   "level": "A2",
+   "term": "cuillère à thé",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "teaspoon, teaspoonful"
+   ],
+   "variants": [
+    {
+     "term": "cuillère à café",
+     "gender": "f",
+     "region": "fr",
+     "card": "fr-cuillere-a-cafe"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "petite cuillère"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ajoutez une cuillère à thé de vanille.",
+     "en": "Add a teaspoon of vanilla.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des cuillères à thé."
+  },
+  {
+   "id": "sac-poubelle",
+   "type": "word",
+   "level": "A2",
+   "term": "sac poubelle",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "bin bag (UK), trash bag (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Il n'y a plus de sacs poubelle sous l'évier.",
+     "en": "There are no more bin bags under the sink."
+    }
+   ],
+   "notes": "Plural: des sacs poubelle. In Québec, sac à poubelle and sac à ordures are usual too.",
+   "accept": [
+    "bin liner"
+   ]
+  },
+  {
+   "id": "plat-principal",
+   "type": "word",
+   "level": "A2",
+   "term": "plat principal",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "main course, main dish"
+   ],
+   "examples": [
+    {
+     "fr": "Comme plat principal, je vais prendre le poisson.",
+     "en": "For my main course, I'll have the fish."
+    }
+   ],
+   "notes": "Plural: des plats principaux. It comes after l'entrée, which is the starter.",
+   "accept": [
+    "main",
+    "entrée"
+   ]
+  },
+  {
+   "id": "chaise-haute",
+   "type": "word",
+   "level": "A2",
+   "term": "chaise haute",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "high chair"
+   ],
+   "examples": [
+    {
+     "fr": "Vous avez une chaise haute pour le bébé ?",
+     "en": "Do you have a high chair for the baby?"
+    }
+   ],
+   "notes": "Plural: « des chaises hautes ».",
+   "accept": [
+    "baby chair"
+   ]
+  },
+  {
+   "id": "grand-magasin",
+   "type": "word",
+   "level": "A2",
+   "term": "grand magasin",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "department store"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a acheté son manteau dans un grand magasin.",
+     "en": "She bought her coat in a department store."
+    }
+   ],
+   "notes": "Any large shop is « un grand magasin » word for word, but the phrase means a store with many departments. Plural: des grands magasins."
+  },
+  {
+   "id": "fr-ticket-de-caisse",
+   "type": "word",
+   "level": "A2",
+   "term": "ticket de caisse",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "receipt"
+   ],
+   "synonyms": [
+    {
+     "term": "reçu"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Gardez votre ticket de caisse pour un échange.",
+     "en": "Keep your receipt in case you want to exchange it.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Plural: des tickets de caisse. In Québec, people mostly say reçu or facture.",
+   "accept": [
+    "till receipt",
+    "sales receipt",
+    "sales slip"
+   ]
+  },
+  {
+   "id": "fr-liste-de-courses",
+   "type": "word",
+   "level": "A2",
+   "term": "liste de courses",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "shopping list"
+   ],
+   "variants": [
+    {
+     "term": "liste d'épicerie",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-liste-d-epicerie"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J'ai oublié ma liste de courses à la maison.",
+     "en": "I left my shopping list at home.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Plural: des listes de courses.",
+   "accept": [
+    "grocery list"
+   ]
+  },
+  {
+   "id": "qc-liste-d-epicerie",
+   "type": "word",
+   "level": "A2",
+   "term": "liste d'épicerie",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "shopping list, grocery list"
+   ],
+   "variants": [
+    {
+     "term": "liste de courses",
+     "gender": "f",
+     "region": "fr",
+     "card": "fr-liste-de-courses"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ajoute du lait à la liste d'épicerie.",
+     "en": "Add milk to the shopping list.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Plural: des listes d'épicerie."
+  },
+  {
+   "id": "heures-d-ouverture",
+   "type": "word",
+   "level": "A2",
+   "term": "heures d'ouverture",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "opening hours"
+   ],
+   "examples": [
+    {
+     "fr": "Quelles sont les heures d'ouverture du musée ?",
+     "en": "What are the museum's opening hours?"
+    }
+   ],
+   "notes": "« Les horaires d'ouverture » is common too, mostly in France.",
+   "accept": [
+    "business hours",
+    "opening times",
+    "hours of business"
+   ]
+  },
+  {
+   "id": "robe-de-mariee",
+   "type": "word",
+   "level": "A2",
+   "term": "robe de mariée",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "wedding dress"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a choisi une robe de mariée très simple.",
+     "en": "She chose a very simple wedding dress."
+    }
+   ],
+   "notes": "Plural: des robes de mariée.",
+   "accept": [
+    "wedding gown",
+    "bridal gown"
+   ]
+  },
+  {
+   "id": "talon-haut",
+   "type": "word",
+   "level": "A2",
+   "term": "talon haut",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "high heel"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne porte jamais de talons hauts au travail.",
+     "en": "I never wear high heels to work."
+    }
+   ],
+   "notes": "Most often plural: des talons hauts. Des chaussures à talons are shoes with heels.",
+   "accept": [
+    "high heels",
+    "high-heeled shoe"
+   ]
+  },
+  {
+   "id": "vernis-a-ongles",
+   "type": "word",
+   "level": "A2",
+   "term": "vernis à ongles",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "nail polish, nail varnish"
+   ],
+   "synonyms": [
+    {
+     "term": "vernis"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle a mis du vernis à ongles rouge.",
+     "en": "She put on red nail polish."
+    }
+   ],
+   "notes": "The spelling stays the same in the plural."
+  },
+  {
+   "id": "bleu-marine",
+   "type": "word",
+   "level": "A2",
+   "term": "bleu marine",
+   "pos": "adjectif",
+   "en": [
+    "navy blue"
+   ],
+   "examples": [
+    {
+     "fr": "Il porte un costume bleu marine.",
+     "en": "He's wearing a navy blue suit."
+    }
+   ],
+   "notes": "It never changes: une veste bleu marine, des vestes bleu marine.",
+   "accept": [
+    "navy"
+   ]
+  },
+  {
+   "id": "a-la-mode",
+   "type": "expression",
+   "level": "A2",
+   "term": "à la mode",
+   "en": [
+    "in fashion, fashionable"
+   ],
+   "synonyms": [
+    {
+     "term": "tendance"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "démodé"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les pantalons larges sont à la mode.",
+     "en": "Wide trousers are in fashion."
+    }
+   ],
+   "notes": "It has nothing to do with ice cream, as it does in American English.",
+   "tags": [
+    "clothes idioms",
+    "adverb phrases"
+   ],
+   "accept": [
+    "trendy",
+    "in style",
+    "stylish"
+   ]
+  },
+  {
+   "id": "pieds-nus",
+   "type": "expression",
+   "level": "A2",
+   "term": "pieds nus",
+   "en": [
+    "barefoot"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants courent pieds nus sur la plage.",
+     "en": "The children are running barefoot on the beach."
+    }
+   ],
+   "notes": "« Nus » agrees when it comes after « pieds ». Before it, it doesn't: « nu-pieds ».",
+   "tags": [
+    "body idioms",
+    "adverb phrases"
+   ],
+   "accept": [
+    "with bare feet",
+    "in bare feet",
+    "barefooted"
+   ]
+  },
+  {
+   "id": "fr-sweat-a-capuche",
+   "type": "word",
+   "level": "A2",
+   "term": "sweat à capuche",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "hoodie"
+   ],
+   "examples": [
+    {
+     "fr": "Il met toujours un sweat à capuche le week-end.",
+     "en": "He always wears a hoodie at the weekend.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Plural: des sweats à capuche. In Québec, a hoodie is « un kangourou » or « un coton ouaté à capuchon ».",
+   "accept": [
+    "hooded sweatshirt",
+    "hoody"
+   ]
+  },
+  {
+   "id": "chambre-a-coucher",
+   "type": "word",
+   "level": "A2",
+   "term": "chambre à coucher",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "bedroom"
+   ],
+   "synonyms": [
+    {
+     "term": "chambre"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'appartement a deux chambres à coucher.",
+     "en": "The flat has two bedrooms."
+    }
+   ],
+   "notes": "« Chambre » alone is enough most of the time. Plural: des chambres à coucher."
+  },
+  {
+   "id": "table-basse",
+   "type": "word",
+   "level": "A2",
+   "term": "table basse",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "coffee table"
+   ],
+   "examples": [
+    {
+     "fr": "Pose les verres sur la table basse.",
+     "en": "Put the glasses on the coffee table."
+    }
+   ],
+   "notes": "Plural: des tables basses.",
+   "accept": [
+    "low table"
+   ]
+  },
+  {
+   "id": "brosse-a-cheveux",
+   "type": "word",
+   "level": "A2",
+   "term": "brosse à cheveux",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "hairbrush"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne trouve plus ma brosse à cheveux.",
+     "en": "I can't find my hairbrush."
+    }
+   ],
+   "notes": "Plural: des brosses à cheveux."
+  },
+  {
+   "id": "fer-a-repasser",
+   "type": "word",
+   "level": "A2",
+   "term": "fer à repasser",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "iron"
+   ],
+   "synonyms": [
+    {
+     "term": "fer"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "N'oublie pas d'éteindre le fer à repasser.",
+     "en": "Don't forget to turn off the iron."
+    }
+   ],
+   "notes": "« Fer » alone is common too. Plural: des fers à repasser.",
+   "accept": [
+    "clothes iron",
+    "flat iron"
+   ]
+  },
+  {
+   "id": "planche-a-repasser",
+   "type": "word",
+   "level": "A2",
+   "term": "planche à repasser",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "ironing board"
+   ],
+   "examples": [
+    {
+     "fr": "La planche à repasser est derrière la porte.",
+     "en": "The ironing board is behind the door."
+    }
+   ],
+   "notes": "Plural: des planches à repasser."
+  },
+  {
+   "id": "faire-la-cuisine",
+   "type": "expression",
+   "level": "A1",
+   "term": "faire la cuisine",
+   "en": [
+    "to cook, to do the cooking"
+   ],
+   "synonyms": [
+    {
+     "term": "cuisiner"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Chez nous, c'est mon père qui fait la cuisine.",
+     "en": "In our house, my father does the cooking."
+    }
+   ],
+   "tags": [
+    "food idioms",
+    "daily life"
+   ]
+  },
+  {
+   "id": "passer-l-aspirateur",
+   "type": "expression",
+   "level": "A2",
+   "term": "passer l'aspirateur",
+   "en": [
+    "to vacuum, to do the vacuuming"
+   ],
+   "examples": [
+    {
+     "fr": "Je passe l'aspirateur tous les samedis.",
+     "en": "I vacuum every Saturday."
+    }
+   ],
+   "notes": "« Passer la balayeuse » is heard in Québec.",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to hoover",
+    "to do the hoovering",
+    "to vacuum the floor"
+   ]
+  },
+  {
+   "id": "mettre-la-table",
+   "type": "expression",
+   "level": "A1",
+   "term": "mettre la table",
+   "en": [
+    "to set the table, to lay the table"
+   ],
+   "examples": [
+    {
+     "fr": "Tu peux mettre la table, s'il te plaît ?",
+     "en": "Can you set the table, please?"
+    }
+   ],
+   "notes": "To clear it is débarrasser la table.",
+   "tags": [
+    "food idioms",
+    "daily life"
+   ]
+  },
+  {
+   "id": "porte-cles",
+   "type": "word",
+   "level": "A2",
+   "term": "porte-clés",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "key ring"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai acheté un porte-clés pour ma nouvelle voiture.",
+     "en": "I bought a key ring for my new car."
+    }
+   ],
+   "notes": "The spelling stays the same in the plural. Porte-clé is right too.",
+   "accept": [
+    "key chain",
+    "key holder",
+    "key fob"
+   ]
+  },
+  {
+   "id": "passage-pieton",
+   "type": "word",
+   "level": "A2",
+   "term": "passage piéton",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "pedestrian crossing (UK), crosswalk (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Traversez au passage piéton.",
+     "en": "Cross at the pedestrian crossing."
+    }
+   ],
+   "notes": "Plural: des passages piétons. Passage pour piétons is the official name in Québec.",
+   "accept": [
+    "zebra crossing",
+    "pedestrian crosswalk"
+   ]
+  },
+  {
+   "id": "feu-rouge",
+   "type": "word",
+   "level": "A2",
+   "term": "feu rouge",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "red light"
+   ],
+   "antonyms": [
+    {
+     "term": "feu vert"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il s'est arrêté au feu rouge.",
+     "en": "He stopped at the red light."
+    }
+   ],
+   "notes": "Also the traffic lights themselves: « tournez à droite au feu rouge ». Plural: des feux rouges.",
+   "accept": [
+    "traffic light",
+    "traffic lights",
+    "stoplight"
+   ]
+  },
+  {
+   "id": "feu-vert",
+   "type": "word",
+   "level": "A2",
+   "term": "feu vert",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "green light"
+   ],
+   "antonyms": [
+    {
+     "term": "feu rouge"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Attends le feu vert pour démarrer.",
+     "en": "Wait for the green light before you set off."
+    }
+   ],
+   "notes": "Donner le feu vert (à qqn) is to give (someone) the go-ahead. Plural: des feux verts.",
+   "accept": [
+    "go-ahead"
+   ]
+  },
+  {
+   "id": "jardin-public",
+   "type": "word",
+   "level": "A2",
+   "term": "jardin public",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "public garden, park"
+   ],
+   "synonyms": [
+    {
+     "term": "parc"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants jouent dans le jardin public.",
+     "en": "The children are playing in the park."
+    }
+   ],
+   "notes": "Plural: des jardins publics."
+  },
+  {
+   "id": "bureau-de-poste",
+   "type": "word",
+   "level": "A2",
+   "term": "bureau de poste",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "post office"
+   ],
+   "examples": [
+    {
+     "fr": "Le bureau de poste ferme à midi.",
+     "en": "The post office closes at noon."
+    }
+   ],
+   "notes": "Plural: des bureaux de poste. « La poste » is more usual in France."
+  },
+  {
+   "id": "parc-d-attractions",
+   "type": "word",
+   "level": "A2",
+   "term": "parc d'attractions",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "amusement park, theme park"
+   ],
+   "examples": [
+    {
+     "fr": "On a passé la journée dans un parc d'attractions.",
+     "en": "We spent the day at an amusement park."
+    }
+   ],
+   "notes": "Plural: des parcs d'attractions.",
+   "accept": [
+    "funfair"
+   ]
+  },
+  {
+   "id": "salon-de-coiffure",
+   "type": "word",
+   "level": "A2",
+   "term": "salon de coiffure",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "hairdresser's, hair salon"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a ouvert un salon de coiffure en centre-ville.",
+     "en": "She has opened a hair salon in the town centre."
+    }
+   ],
+   "notes": "To say you're going to one, « aller chez le coiffeur ». Plural: des salons de coiffure.",
+   "accept": [
+    "barbershop",
+    "barber's",
+    "beauty salon"
+   ]
+  },
+  {
+   "id": "code-postal",
+   "type": "word",
+   "level": "A2",
+   "term": "code postal",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "postcode (UK), zip code (US), postal code"
+   ],
+   "examples": [
+    {
+     "fr": "Quel est votre code postal ?",
+     "en": "What's your postcode?"
+    }
+   ],
+   "notes": "Plural: des codes postaux."
+  },
+  {
+   "id": "carte-d-embarquement",
+   "type": "word",
+   "level": "A2",
+   "term": "carte d'embarquement",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "boarding pass"
+   ],
+   "examples": [
+    {
+     "fr": "Présentez votre carte d'embarquement et votre passeport.",
+     "en": "Show your boarding pass and your passport."
+    }
+   ],
+   "notes": "Plural: des cartes d'embarquement.",
+   "accept": [
+    "boarding card"
+   ]
+  },
+  {
+   "id": "porte-d-embarquement",
+   "type": "word",
+   "level": "A2",
+   "term": "porte d'embarquement",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "boarding gate, gate"
+   ],
+   "examples": [
+    {
+     "fr": "Rendez-vous à la porte d'embarquement numéro douze.",
+     "en": "Go to boarding gate number twelve."
+    }
+   ],
+   "notes": "Plural: des portes d'embarquement.",
+   "accept": [
+    "departure gate"
+   ]
+  },
+  {
+   "id": "bagage-a-main",
+   "type": "word",
+   "level": "A2",
+   "term": "bagage à main",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "piece of hand luggage, carry-on bag"
+   ],
+   "examples": [
+    {
+     "fr": "Vous avez droit à un seul bagage à main.",
+     "en": "You're allowed only one piece of hand luggage."
+    }
+   ],
+   "notes": "Plural: des bagages à main.",
+   "accept": [
+    "hand luggage",
+    "hand baggage",
+    "carry-on",
+    "cabin bag",
+    "carry-on luggage"
+   ]
+  },
+  {
+   "id": "sens-unique",
+   "type": "word",
+   "level": "A2",
+   "term": "sens unique",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "one-way street",
+    "one-way traffic"
+   ],
+   "examples": [
+    {
+     "fr": "Tu ne peux pas passer par là, c'est un sens unique.",
+     "en": "You can't go that way, it's a one-way street."
+    }
+   ],
+   "notes": "Une rue à sens unique is a one-way street too.",
+   "accept": [
+    "one-way",
+    "one way"
+   ]
+  },
+  {
+   "id": "camion-de-pompiers",
+   "type": "word",
+   "level": "A2",
+   "term": "camion de pompiers",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "fire engine (UK), fire truck (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Un camion de pompiers est passé à toute vitesse.",
+     "en": "A fire engine went by at full speed."
+    }
+   ],
+   "notes": "Plural: des camions de pompiers."
+  },
+  {
+   "id": "visite-guidee",
+   "type": "word",
+   "level": "A2",
+   "term": "visite guidée",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "guided tour"
+   ],
+   "examples": [
+    {
+     "fr": "La visite guidée du château dure une heure.",
+     "en": "The guided tour of the castle lasts an hour."
+    }
+   ],
+   "notes": "Plural: des visites guidées."
+  },
+  {
+   "id": "faire-sa-valise",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire sa valise / faire ses valises",
+   "en": [
+    "to pack one's suitcase, to pack"
+   ],
+   "examples": [
+    {
+     "fr": "Je n'ai pas encore fait ma valise.",
+     "en": "I haven't packed my suitcase yet."
+    }
+   ],
+   "notes": "To unpack is défaire sa valise.",
+   "tags": [
+    "object idioms",
+    "daily life"
+   ],
+   "accept": [
+    "to pack one's bags",
+    "to pack a suitcase",
+    "to pack one's things"
+   ]
+  },
+  {
+   "id": "a-droite",
+   "type": "expression",
+   "level": "A1",
+   "term": "à droite",
+   "en": [
+    "on the right, to the right"
+   ],
+   "antonyms": [
+    {
+     "term": "à gauche"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Tournez à droite après la boulangerie.",
+     "en": "Turn right after the bakery."
+    }
+   ],
+   "notes": "With what it is next to: « à droite de la porte ». In politics, on the right.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "on the right-hand side",
+    "to the right-hand side"
+   ]
+  },
+  {
+   "id": "a-gauche",
+   "type": "expression",
+   "level": "A1",
+   "term": "à gauche",
+   "en": [
+    "on the left, to the left"
+   ],
+   "antonyms": [
+    {
+     "term": "à droite"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les toilettes sont au fond, à gauche.",
+     "en": "The toilets are at the back, on the left."
+    }
+   ],
+   "notes": "With what it is next to: « à gauche de l'église ». In politics, on the left.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "on the left-hand side",
+    "to the left-hand side"
+   ]
+  },
+  {
+   "id": "au-chomage",
+   "type": "expression",
+   "level": "A2",
+   "term": "au chômage",
+   "en": [
+    "unemployed, out of work"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est au chômage depuis six mois.",
+     "en": "She has been unemployed for six months."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "jobless",
+    "on the dole",
+    "out of a job"
+   ]
+  },
+  {
+   "id": "a-temps-plein",
+   "type": "expression",
+   "level": "A2",
+   "term": "à temps plein",
+   "en": [
+    "full-time"
+   ],
+   "antonyms": [
+    {
+     "term": "à temps partiel"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il travaille à temps plein dans une librairie.",
+     "en": "He works full-time in a bookshop."
+    }
+   ],
+   "notes": "« À plein temps » means the same.",
+   "tags": [
+    "work and money",
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "a-temps-partiel",
+   "type": "expression",
+   "level": "A2",
+   "term": "à temps partiel",
+   "en": [
+    "part-time"
+   ],
+   "antonyms": [
+    {
+     "term": "à temps plein"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je cherche un travail à temps partiel.",
+     "en": "I'm looking for a part-time job."
+    }
+   ],
+   "tags": [
+    "work and money",
+    "adverb phrases"
+   ]
+  },
+  {
+   "id": "salle-de-classe",
+   "type": "word",
+   "level": "A1",
+   "term": "salle de classe",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "classroom"
+   ],
+   "synonyms": [
+    {
+     "term": "classe"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La salle de classe est au premier étage.",
+     "en": "The classroom is on the first floor."
+    }
+   ],
+   "notes": "Plural: des salles de classe."
+  },
+  {
+   "id": "cour-de-recreation",
+   "type": "word",
+   "level": "A2",
+   "term": "cour de récréation",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "playground (UK), schoolyard (US)"
+   ],
+   "synonyms": [
+    {
+     "term": "cour"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les élèves jouent au ballon dans la cour de récréation.",
+     "en": "The pupils are playing ball in the playground."
+    }
+   ],
+   "notes": "Plural: des cours de récréation. « La cour d'école » is common in Québec.",
+   "accept": [
+    "school playground"
+   ]
+  },
+  {
+   "id": "crayon-de-couleur",
+   "type": "word",
+   "level": "A1",
+   "term": "crayon de couleur",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "coloured pencil"
+   ],
+   "examples": [
+    {
+     "fr": "Elle dessine avec des crayons de couleur.",
+     "en": "She draws with coloured pencils."
+    }
+   ],
+   "notes": "Plural: des crayons de couleur.",
+   "accept": [
+    "crayon",
+    "colouring pencil",
+    "pencil crayon"
+   ]
+  },
+  {
+   "id": "faute-d-orthographe",
+   "type": "word",
+   "level": "A2",
+   "term": "faute d'orthographe",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "spelling mistake"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a deux fautes d'orthographe dans ta lettre.",
+     "en": "There are two spelling mistakes in your letter."
+    }
+   ],
+   "notes": "Plural: des fautes d'orthographe.",
+   "accept": [
+    "spelling error",
+    "misspelling"
+   ]
+  },
+  {
+   "id": "il-pleut",
+   "type": "expression",
+   "level": "A1",
+   "term": "il pleut",
+   "en": [
+    "it's raining"
+   ],
+   "variants": [
+    {
+     "term": "il mouille",
+     "region": "qc",
+     "card": "il-mouille",
+     "register": "familier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Prends un parapluie, il pleut.",
+     "en": "Take an umbrella, it's raining."
+    }
+   ],
+   "notes": "From pleuvoir. « Il neige » is it's snowing. In the past: « il a plu ».",
+   "tags": [
+    "weather and colour idioms"
+   ],
+   "accept": [
+    "it rains"
+   ]
+  },
+  {
+   "id": "il-fait-nuit",
+   "type": "expression",
+   "level": "A2",
+   "term": "il fait nuit",
+   "en": [
+    "it's dark, it's night-time"
+   ],
+   "examples": [
+    {
+     "fr": "En hiver, il fait nuit à cinq heures.",
+     "en": "In winter, it's dark by five o'clock."
+    }
+   ],
+   "notes": "The opposite is « il fait jour » (it's light). « Il fait noir » is said too.",
+   "tags": [
+    "weather and colour idioms",
+    "time phrases"
+   ],
+   "accept": [
+    "it gets dark",
+    "it's dark outside",
+    "it is night"
+   ]
+  },
+  {
+   "id": "boule-de-neige",
+   "type": "word",
+   "level": "A2",
+   "term": "boule de neige",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "snowball"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants se lancent des boules de neige.",
+     "en": "The children are throwing snowballs at each other."
+    }
+   ],
+   "notes": "Plural: des boules de neige. A snowball fight is une bataille de boules de neige."
+  },
+  {
+   "id": "poisson-rouge",
+   "type": "word",
+   "level": "A1",
+   "term": "poisson rouge",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "goldfish"
+   ],
+   "examples": [
+    {
+     "fr": "Ma fille a un poisson rouge.",
+     "en": "My daughter has a goldfish."
+    }
+   ],
+   "notes": "Word for word, “red fish”. Plural: des poissons rouges."
+  },
+  {
+   "id": "ours-polaire",
+   "type": "word",
+   "level": "A2",
+   "term": "ours polaire",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "polar bear"
+   ],
+   "examples": [
+    {
+     "fr": "L'ours polaire chasse sur la glace.",
+     "en": "The polar bear hunts on the ice."
+    }
+   ],
+   "notes": "Ours blanc is just as common. The spelling of ours stays the same in the plural: des ours polaires."
+  },
+  {
+   "id": "etoile-de-mer",
+   "type": "word",
+   "level": "A2",
+   "term": "étoile de mer",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "starfish"
+   ],
+   "examples": [
+    {
+     "fr": "On a trouvé une étoile de mer sur la plage.",
+     "en": "We found a starfish on the beach."
+    }
+   ],
+   "notes": "Plural: des étoiles de mer.",
+   "accept": [
+    "sea star"
+   ]
+  },
+  {
+   "id": "ski-de-fond",
+   "type": "word",
+   "level": "A2",
+   "term": "ski de fond",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "cross-country skiing"
+   ],
+   "examples": [
+    {
+     "fr": "L'hiver, ils font du ski de fond dans la forêt.",
+     "en": "In winter, they go cross-country skiing in the forest."
+    }
+   ],
+   "notes": "Used with faire: faire du ski de fond.",
+   "accept": [
+    "cross-country ski",
+    "cross-country"
+   ]
+  },
+  {
+   "id": "marquer-un-but",
+   "type": "expression",
+   "level": "A2",
+   "term": "marquer un but",
+   "en": [
+    "to score a goal"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a marqué un but à la dernière minute.",
+     "en": "She scored a goal in the last minute."
+    }
+   ],
+   "notes": "« Compter un but » is common in Québec.",
+   "tags": [
+    "everyday idioms"
+   ],
+   "accept": [
+    "to score"
+   ]
+  },
+  {
+   "id": "match-nul",
+   "type": "word",
+   "level": "A2",
+   "term": "match nul",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "draw (UK), tie (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Les deux équipes ont fait match nul.",
+     "en": "The two teams drew."
+    }
+   ],
+   "notes": "Plural: des matchs nuls.",
+   "accept": [
+    "drawn match",
+    "tied game",
+    "tie game"
+   ]
+  },
+  {
+   "id": "piece-de-theatre",
+   "type": "word",
+   "level": "A2",
+   "term": "pièce de théâtre",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "play (in the theatre)"
+   ],
+   "examples": [
+    {
+     "fr": "Les élèves jouent une pièce de théâtre en juin.",
+     "en": "The pupils are putting on a play in June."
+    }
+   ],
+   "notes": "« Pièce » alone is enough when the subject is clear. Plural: des pièces de théâtre.",
+   "accept": [
+    "theatre play",
+    "stage play"
+   ]
+  },
+  {
+   "id": "jeu-de-societe",
+   "type": "word",
+   "level": "A1",
+   "term": "jeu de société",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "board game"
+   ],
+   "examples": [
+    {
+     "fr": "On joue à un jeu de société ce soir ?",
+     "en": "Shall we play a board game tonight?"
+    }
+   ],
+   "notes": "Plural: des jeux de société.",
+   "accept": [
+    "parlour game",
+    "party game",
+    "indoor game"
+   ]
+  },
+  {
+   "id": "jeu-de-cartes",
+   "type": "word",
+   "level": "A2",
+   "term": "jeu de cartes",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "card game",
+    "pack of cards (UK), deck of cards (US)"
+   ],
+   "examples": [
+    {
+     "fr": "Le poker est un jeu de cartes.",
+     "en": "Poker is a card game."
+    }
+   ],
+   "notes": "Plural: des jeux de cartes."
+  },
+  {
+   "id": "ours-en-peluche",
+   "type": "word",
+   "level": "A2",
+   "term": "ours en peluche",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "teddy bear"
+   ],
+   "synonyms": [
+    {
+     "term": "nounours"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il dort avec son ours en peluche.",
+     "en": "He sleeps with his teddy bear."
+    }
+   ],
+   "notes": "Children say « nounours ». The spelling stays the same in the plural.",
+   "accept": [
+    "teddy"
+   ]
+  },
+  {
+   "id": "ordinateur-portable",
+   "type": "word",
+   "level": "A2",
+   "term": "ordinateur portable",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "laptop"
+   ],
+   "synonyms": [
+    {
+     "term": "portable"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J'ai acheté un ordinateur portable pour mes études.",
+     "en": "I bought a laptop for my studies."
+    }
+   ],
+   "notes": "Often shortened to « un portable », which can also be a mobile phone in France. Plural: des ordinateurs portables.",
+   "accept": [
+    "laptop computer",
+    "notebook",
+    "notebook computer",
+    "portable computer"
+   ]
+  },
+  {
+   "id": "fr-telephone-portable",
+   "type": "word",
+   "level": "A2",
+   "term": "téléphone portable",
+   "pos": "nom",
+   "gender": "m",
+   "region": "fr",
+   "en": [
+    "mobile phone (UK), cell phone (US)"
+   ],
+   "variants": [
+    {
+     "term": "cellulaire",
+     "gender": "m",
+     "region": "qc",
+     "card": "cellulaire"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mobile"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Éteignez votre téléphone portable pendant le film.",
+     "en": "Turn off your mobile phone during the film.",
+     "region": "fr"
+    }
+   ],
+   "notes": "People mostly say « un portable ». Plural: des téléphones portables.",
+   "accept": [
+    "cellular phone"
+   ]
+  },
+  {
+   "id": "site-web",
+   "type": "word",
+   "level": "A2",
+   "term": "site web",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "website"
+   ],
+   "synonyms": [
+    {
+     "term": "site"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'adresse du site web est sur la carte.",
+     "en": "The address of the website is on the card."
+    }
+   ],
+   "notes": "Plural: des sites web.",
+   "accept": [
+    "internet site",
+    "site"
+   ]
+  },
+  {
+   "id": "fr-adresse-mail",
+   "type": "word",
+   "level": "A2",
+   "term": "adresse mail",
+   "pos": "nom",
+   "gender": "f",
+   "region": "fr",
+   "en": [
+    "email address"
+   ],
+   "variants": [
+    {
+     "term": "adresse courriel",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-adresse-courriel"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Vous pouvez me donner votre adresse mail ?",
+     "en": "Could you give me your email address?",
+     "region": "fr"
+    }
+   ],
+   "notes": "« Adresse e-mail » and the more formal « adresse électronique » are common too. Plural: des adresses mail.",
+   "accept": [
+    "email"
+   ]
+  },
+  {
+   "id": "qc-adresse-courriel",
+   "type": "word",
+   "level": "A2",
+   "term": "adresse courriel",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "email address"
+   ],
+   "variants": [
+    {
+     "term": "adresse mail",
+     "gender": "f",
+     "region": "fr",
+     "card": "fr-adresse-mail"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Écrivez votre adresse courriel en lettres moulées.",
+     "en": "Write your email address in block letters.",
+     "region": "qc"
+    }
+   ],
+   "notes": "Also « adresse de courriel ». Plural: des adresses courriel.",
+   "accept": [
+    "email"
+   ]
+  },
+  {
+   "id": "carte-sim",
+   "type": "word",
+   "level": "A2",
+   "term": "carte SIM",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "SIM card"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai changé de carte SIM en arrivant.",
+     "en": "I changed my SIM card when I arrived."
+    }
+   ],
+   "notes": "Plural: des cartes SIM.",
+   "accept": [
+    "SIM"
+   ]
+  },
+  {
+   "id": "ce-matin",
+   "type": "expression",
+   "level": "A1",
+   "term": "ce matin",
+   "en": [
+    "this morning"
+   ],
+   "examples": [
+    {
+     "fr": "Ce matin, j'ai raté mon bus.",
+     "en": "This morning, I missed my bus."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "cet-apres-midi",
+   "type": "expression",
+   "level": "A1",
+   "term": "cet après-midi",
+   "en": [
+    "this afternoon"
+   ],
+   "examples": [
+    {
+     "fr": "Tu fais quoi cet après-midi ?",
+     "en": "What are you doing this afternoon?"
+    }
+   ],
+   "notes": "« Cette après-midi » is right too, since après-midi can be feminine.",
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "ce-soir",
+   "type": "expression",
+   "level": "A1",
+   "term": "ce soir",
+   "en": [
+    "this evening, tonight"
+   ],
+   "examples": [
+    {
+     "fr": "On sort ce soir ?",
+     "en": "Shall we go out tonight?"
+    }
+   ],
+   "notes": "Until bedtime. For the night itself, « cette nuit ».",
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "cette-nuit",
+   "type": "expression",
+   "level": "A1",
+   "term": "cette nuit",
+   "en": [
+    "tonight, during the night",
+    "last night"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai mal dormi cette nuit.",
+     "en": "I slept badly last night."
+    },
+    {
+     "fr": "Il va neiger cette nuit.",
+     "en": "It's going to snow tonight."
+    }
+   ],
+   "notes": "The night just gone or the one to come: the tense tells which. For this evening, « ce soir ».",
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "la-semaine-prochaine",
+   "type": "expression",
+   "level": "A1",
+   "term": "la semaine prochaine",
+   "en": [
+    "next week"
+   ],
+   "antonyms": [
+    {
+     "term": "la semaine dernière"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je commence mon nouveau travail la semaine prochaine.",
+     "en": "I start my new job next week."
+    }
+   ],
+   "notes": "« Prochain » comes after the noun with a week, month, or year: « le mois prochain », « l'année prochaine ».",
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "la-semaine-derniere",
+   "type": "expression",
+   "level": "A1",
+   "term": "la semaine dernière",
+   "en": [
+    "last week"
+   ],
+   "antonyms": [
+    {
+     "term": "la semaine prochaine"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On s'est vus la semaine dernière.",
+     "en": "We saw each other last week."
+    }
+   ],
+   "notes": "« Dernier » comes after the noun here. Before it, « la dernière semaine » is the final week.",
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "l-annee-prochaine",
+   "type": "expression",
+   "level": "A1",
+   "term": "l'année prochaine",
+   "en": [
+    "next year"
+   ],
+   "antonyms": [
+    {
+     "term": "l'année dernière"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ils vont se marier l'année prochaine.",
+     "en": "They're getting married next year."
+    }
+   ],
+   "notes": "« L'an prochain » means the same.",
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "l-annee-derniere",
+   "type": "expression",
+   "level": "A1",
+   "term": "l'année dernière",
+   "en": [
+    "last year"
+   ],
+   "antonyms": [
+    {
+     "term": "l'année prochaine"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "L'année dernière, on est allés en Espagne.",
+     "en": "Last year, we went to Spain."
+    }
+   ],
+   "notes": "« L'an dernier » means the same.",
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "toute-la-journee",
+   "type": "expression",
+   "level": "A1",
+   "term": "toute la journée",
+   "en": [
+    "all day, all day long"
+   ],
+   "examples": [
+    {
+     "fr": "Il a plu toute la journée.",
+     "en": "It rained all day."
+    }
+   ],
+   "notes": "« Toute la nuit », « toute la semaine », and « tout le week-end » work the same way.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "the whole day",
+    "the entire day"
+   ]
+  },
+  {
+   "id": "deux-fois",
+   "type": "expression",
+   "level": "A1",
+   "term": "deux fois",
+   "en": [
+    "twice, two times"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai vu ce film deux fois.",
+     "en": "I've seen this film twice."
+    }
+   ],
+   "notes": "« Deux fois par semaine »: twice a week. « Deux fois plus »: twice as much.",
+   "tags": [
+    "number idioms",
+    "time phrases"
+   ]
+  },
+  {
+   "id": "combien-de-temps",
+   "type": "expression",
+   "level": "A1",
+   "term": "combien de temps ?",
+   "en": [
+    "how long?"
+   ],
+   "examples": [
+    {
+     "fr": "Ça prend combien de temps, à pied ?",
+     "en": "How long does it take on foot?"
+    }
+   ],
+   "notes": "For a length of time. « Depuis combien de temps » asks how long something has been going on.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "how much time",
+    "for how long"
+   ]
+  },
+  {
+   "id": "combien-de-fois",
+   "type": "expression",
+   "level": "A2",
+   "term": "combien de fois ?",
+   "en": [
+    "how many times?, how often?"
+   ],
+   "examples": [
+    {
+     "fr": "Combien de fois par semaine tu fais du sport ?",
+     "en": "How often do you do sport in a week?"
+    }
+   ],
+   "tags": [
+    "number idioms",
+    "time phrases"
+   ]
+  },
+  {
+   "id": "tous-les-deux",
+   "type": "expression",
+   "level": "A2",
+   "term": "tous les deux / toutes les deux",
+   "en": [
+    "both (of them)"
+   ],
+   "examples": [
+    {
+     "fr": "Mes parents sont tous les deux professeurs.",
+     "en": "My parents are both teachers."
+    }
+   ],
+   "notes": "Feminine when everyone or everything is feminine: « mes sœurs sont venues toutes les deux ». Before a length of time, it means every two: « tous les deux jours ».",
+   "tags": [
+    "number idioms"
+   ],
+   "accept": [
+    "both of us",
+    "both of you",
+    "the two of them",
+    "the two of us"
+   ]
+  },
+  {
+   "id": "en-haut",
+   "type": "expression",
+   "level": "A2",
+   "term": "en haut",
+   "en": [
+    "at the top, up there",
+    "upstairs"
+   ],
+   "antonyms": [
+    {
+     "term": "en bas"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les chambres sont en haut.",
+     "en": "The bedrooms are upstairs."
+    }
+   ],
+   "notes": "« En haut de l'escalier »: at the top of the stairs.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "on top",
+    "above",
+    "up"
+   ]
+  },
+  {
+   "id": "en-bas",
+   "type": "expression",
+   "level": "A2",
+   "term": "en bas",
+   "en": [
+    "at the bottom, down there",
+    "downstairs"
+   ],
+   "antonyms": [
+    {
+     "term": "en haut"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je t'attends en bas, dans la rue.",
+     "en": "I'll wait for you downstairs, in the street."
+    }
+   ],
+   "notes": "« En bas de la page »: at the bottom of the page.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "below",
+    "down"
+   ]
+  },
+  {
+   "id": "a-l-interieur",
+   "type": "expression",
+   "level": "A2",
+   "term": "à l'intérieur",
+   "en": [
+    "inside, indoors"
+   ],
+   "synonyms": [
+    {
+     "term": "dedans"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à l'extérieur"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il fait froid, on mange à l'intérieur.",
+     "en": "It's cold, let's eat inside."
+    }
+   ],
+   "notes": "With what it is inside: « à l'intérieur de la boîte ».",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "on the inside",
+    "within"
+   ]
+  },
+  {
+   "id": "a-l-exterieur",
+   "type": "expression",
+   "level": "A2",
+   "term": "à l'extérieur",
+   "en": [
+    "outside, outdoors"
+   ],
+   "synonyms": [
+    {
+     "term": "dehors"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à l'intérieur"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Laisse tes bottes à l'extérieur.",
+     "en": "Leave your boots outside."
+    }
+   ],
+   "notes": "With what it is outside: « à l'extérieur de la ville ».",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "on the outside",
+    "out of doors"
+   ]
+  },
+  {
+   "id": "a-la-maison",
+   "type": "expression",
+   "level": "A1",
+   "term": "à la maison",
+   "en": [
+    "at home",
+    "home (going there)"
+   ],
+   "examples": [
+    {
+     "fr": "Ce soir, je reste à la maison.",
+     "en": "I'm staying at home tonight."
+    }
+   ],
+   "notes": "« Chez moi » and « chez nous » say whose home it is.",
+   "tags": [
+    "daily life",
+    "adverb phrases"
+   ],
+   "accept": [
+    "in the house",
+    "at the house",
+    "to the house"
+   ]
+  },
+  {
+   "id": "au-telephone",
+   "type": "expression",
+   "level": "A2",
+   "term": "au téléphone",
+   "en": [
+    "on the phone"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est au téléphone avec sa mère.",
+     "en": "She's on the phone with her mother."
+    }
+   ],
+   "uses": [
+    "phone"
+   ],
+   "tags": [
+    "talking and lies",
+    "adverb phrases"
+   ],
+   "accept": [
+    "over the phone",
+    "by phone"
+   ]
+  },
+  {
+   "id": "au-bord-de-la-mer",
+   "type": "expression",
+   "level": "A2",
+   "term": "au bord de la mer",
+   "en": [
+    "at the seaside, by the sea"
+   ],
+   "examples": [
+    {
+     "fr": "On passe nos vacances au bord de la mer.",
+     "en": "We spend our holidays at the seaside."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "at the coast",
+    "on the coast",
+    "beside the sea",
+    "to the seaside",
+    "by the seaside"
+   ]
+  },
+  {
+   "id": "plus-jamais",
+   "type": "expression",
+   "level": "A2",
+   "term": "plus jamais",
+   "en": [
+    "never again"
+   ],
+   "examples": [
+    {
+     "fr": "Plus jamais je ne lui prêterai d'argent.",
+     "en": "Never again will I lend him money."
+    }
+   ],
+   "notes": "With a verb, it goes with « ne »: « je ne le ferai plus jamais ».",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "never any more",
+    "no more",
+    "never ever again"
+   ]
+  },
+  {
+   "id": "etc",
+   "type": "word",
+   "level": "A2",
+   "term": "etc.",
+   "pos": "abréviation",
+   "en": [
+    "etc., and so on"
+   ],
+   "variants": [
+    {
+     "term": "et cetera"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On vend des stylos, des cahiers, etc.",
+     "en": "We sell pens, notebooks, etc."
+    }
+   ],
+   "notes": "Short for et cetera, which is said in full when it is read aloud. No « … » goes after it.",
+   "accept": [
+    "and so forth",
+    "and the rest"
+   ]
+  },
+  {
+   "id": "prendre-une-douche",
+   "type": "expression",
+   "level": "A1",
+   "term": "prendre une douche",
+   "en": [
+    "to have a shower, to take a shower"
+   ],
+   "examples": [
+    {
+     "fr": "Je prends une douche tous les matins.",
+     "en": "I have a shower every morning."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to shower"
+   ]
+  },
+  {
+   "id": "se-brosser-les-dents",
+   "type": "expression",
+   "level": "A1",
+   "term": "se brosser les dents",
+   "en": [
+    "to brush one's teeth"
+   ],
+   "examples": [
+    {
+     "fr": "Brosse-toi les dents avant d'aller au lit !",
+     "en": "Brush your teeth before you go to bed!"
+    }
+   ],
+   "notes": "French says « les dents », since « se » already tells whose they are: « je me brosse les dents ».",
+   "tags": [
+    "body idioms",
+    "daily life"
+   ],
+   "accept": [
+    "to clean one's teeth"
+   ]
+  },
+  {
+   "id": "faire-la-fete",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire la fête",
+   "en": [
+    "to party, to celebrate"
+   ],
+   "examples": [
+    {
+     "fr": "On a fait la fête jusqu'à trois heures du matin.",
+     "en": "We partied until three in the morning."
+    }
+   ],
+   "tags": [
+    "feelings",
+    "daily life"
+   ],
+   "accept": [
+    "to have a party",
+    "to have fun",
+    "to have a good time"
+   ]
+  },
+  {
+   "id": "prendre-une-photo",
+   "type": "expression",
+   "level": "A1",
+   "term": "prendre une photo",
+   "en": [
+    "to take a photo, to take a picture"
+   ],
+   "examples": [
+    {
+     "fr": "Vous pouvez prendre une photo de nous ?",
+     "en": "Could you take a photo of us?"
+    }
+   ],
+   "notes": "« Prendre (qqn) en photo » is to take someone's picture.",
+   "tags": [
+    "object idioms"
+   ]
+  },
+  {
+   "id": "perdre-du-temps",
+   "type": "expression",
+   "level": "A2",
+   "term": "perdre du temps",
+   "en": [
+    "to waste time, to lose time"
+   ],
+   "synonyms": [
+    {
+     "term": "perdre son temps"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a perdu du temps dans les embouteillages.",
+     "en": "We lost time in the traffic jams."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "gagner-de-l-argent",
+   "type": "expression",
+   "level": "A2",
+   "term": "gagner de l'argent",
+   "en": [
+    "to earn money, to make money"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait du baby-sitting pour gagner de l'argent.",
+     "en": "He babysits to earn money."
+    }
+   ],
+   "tags": [
+    "work and money"
+   ],
+   "accept": [
+    "to win money"
+   ]
+  },
+  {
+   "id": "poser-une-question",
+   "type": "expression",
+   "level": "A1",
+   "term": "poser une question",
+   "en": [
+    "to ask a question"
+   ],
+   "examples": [
+    {
+     "fr": "Je peux vous poser une question ?",
+     "en": "Can I ask you a question?"
+    }
+   ],
+   "notes": "A question is « posée » in French. « Demander une question » is wrong.",
+   "tags": [
+    "talking and lies"
+   ]
+  },
+  {
+   "id": "laisser-un-message",
+   "type": "expression",
+   "level": "A2",
+   "term": "laisser un message",
+   "en": [
+    "to leave a message"
+   ],
+   "examples": [
+    {
+     "fr": "Laissez un message après le bip.",
+     "en": "Leave a message after the beep."
+    }
+   ],
+   "uses": [
+    "phone"
+   ],
+   "tags": [
+    "talking and lies"
+   ]
+  },
+  {
+   "id": "venir-chercher",
+   "type": "expression",
+   "level": "A2",
+   "term": "venir chercher",
+   "en": [
+    "to come and get, to pick up"
+   ],
+   "examples": [
+    {
+     "fr": "Tu peux venir chercher les enfants à cinq heures ?",
+     "en": "Can you pick up the children at five?"
+    }
+   ],
+   "notes": "The person or thing can stand between: « je viens te chercher ». To go and get is « aller chercher ».",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to collect",
+    "to come for",
+    "to come and fetch",
+    "to fetch",
+    "to come and pick up"
+   ]
+  },
+  {
+   "id": "bon-retour",
+   "type": "expression",
+   "level": "A2",
+   "term": "bon retour !",
+   "en": [
+    "have a safe trip home!"
+   ],
+   "examples": [
+    {
+     "fr": "Au revoir, et bon retour !",
+     "en": "Goodbye, and have a safe trip home!"
+    }
+   ],
+   "notes": "Said to someone who is leaving for home. To someone who has just come back, « bon retour parmi nous ! » is welcome back.",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "safe journey home",
+    "safe trip home",
+    "have a good trip back",
+    "have a safe journey home",
+    "get home safely"
+   ]
+  },
+  {
+   "id": "fais-de-beaux-reves",
+   "type": "expression",
+   "level": "A2",
+   "term": "fais de beaux rêves ! / faites de beaux rêves !",
+   "en": [
+    "sweet dreams!"
+   ],
+   "examples": [
+    {
+     "fr": "Bonne nuit, fais de beaux rêves !",
+     "en": "Good night, sweet dreams!"
+    }
+   ],
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings",
+    "health and sleep"
+   ]
+  },
+  {
+   "id": "c-est-tout",
+   "type": "expression",
+   "level": "A1",
+   "term": "c'est tout",
+   "en": [
+    "that's all"
+   ],
+   "examples": [
+    {
+     "fr": "— Et avec ceci ? — C'est tout, merci.",
+     "en": "'Anything else?' 'That's all, thanks.'"
+    }
+   ],
+   "uses": [
+    "order"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "that's it",
+    "nothing else"
+   ]
+  },
+  {
+   "id": "qui-est-ce",
+   "type": "expression",
+   "level": "A1",
+   "term": "qui est-ce ?",
+   "en": [
+    "who is it?, who is that?"
+   ],
+   "examples": [
+    {
+     "fr": "— On sonne à la porte. — Qui est-ce ?",
+     "en": "'There's someone at the door.' 'Who is it?'"
+    }
+   ],
+   "notes": "« C'est qui ? » is the informal way to ask.",
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "who is this",
+    "who is he",
+    "who is she"
+   ]
+  },
+  {
+   "id": "qu-est-ce-que-tu-fais",
+   "type": "expression",
+   "level": "A1",
+   "term": "qu'est-ce que tu fais ? / qu'est-ce que vous faites ?",
+   "en": [
+    "what are you doing?"
+   ],
+   "examples": [
+    {
+     "fr": "Qu'est-ce que tu fais ce week-end ?",
+     "en": "What are you doing this weekend?"
+    }
+   ],
+   "notes": "« Tu fais quoi ? » is just as common among friends. « Qu'est-ce que vous faites dans la vie ? » asks what someone does for a living.",
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "what do you do",
+    "what are you up to"
+   ]
+  },
+  {
+   "id": "ou-vas-tu",
+   "type": "expression",
+   "level": "A1",
+   "term": "où vas-tu ? / où allez-vous ?",
+   "en": [
+    "where are you going?"
+   ],
+   "examples": [
+    {
+     "fr": "Où allez-vous en vacances cette année ?",
+     "en": "Where are you going on holiday this year?"
+    }
+   ],
+   "notes": "« Tu vas où ? » is more usual in conversation.",
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "where do you go"
+   ]
+  },
+  {
+   "id": "hier-soir",
+   "type": "expression",
+   "level": "A1",
+   "term": "hier soir",
+   "en": [
+    "yesterday evening, last night"
+   ],
+   "examples": [
+    {
+     "fr": "On a regardé un film hier soir.",
+     "en": "We watched a film last night."
+    }
+   ],
+   "notes": "For the night itself, while you were asleep, « cette nuit ».",
+   "tags": [
+    "time phrases"
+   ]
+  },
+  {
+   "id": "en-ce-moment",
+   "type": "expression",
+   "level": "A2",
+   "term": "en ce moment",
+   "en": [
+    "at the moment, right now",
+    "these days"
+   ],
+   "synonyms": [
+    {
+     "term": "actuellement"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle cherche un appartement en ce moment.",
+     "en": "She's looking for a flat at the moment."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "now",
+    "currently",
+    "at present"
+   ]
+  },
+  {
+   "id": "faire-la-lessive",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire la lessive",
+   "en": [
+    "to do the laundry, to do the washing"
+   ],
+   "examples": [
+    {
+     "fr": "Je fais la lessive le dimanche.",
+     "en": "I do the laundry on Sundays."
+    }
+   ],
+   "notes": "In Québec, the washing is also « le lavage » (« faire le lavage »).",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to do laundry",
+    "to wash clothes",
+    "to do the wash"
+   ]
+  },
+  {
+   "id": "faire-ses-devoirs",
+   "type": "expression",
+   "level": "A1",
+   "term": "faire ses devoirs",
+   "en": [
+    "to do one's homework"
+   ],
+   "examples": [
+    {
+     "fr": "Fais tes devoirs avant le dîner !",
+     "en": "Do your homework before dinner!"
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to do homework"
+   ]
+  },
+  {
+   "id": "faire-son-lit",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire son lit",
+   "en": [
+    "to make one's bed"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants font leur lit tous les matins.",
+     "en": "The children make their beds every morning."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to make the bed"
+   ]
+  },
+  {
+   "id": "faire-un-tour",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire un tour",
+   "en": [
+    "to go for a walk, a drive, or a ride",
+    "to have a look round"
+   ],
+   "examples": [
+    {
+     "fr": "On va faire un tour en ville ?",
+     "en": "Shall we go for a walk in town?"
+    }
+   ],
+   "notes": "The sentence says how: « faire un tour en voiture », « faire un tour à vélo ». « Le tour de » is the whole way round: « faire le tour du lac ».",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to go for a stroll",
+    "to go for a spin",
+    "to take a walk",
+    "to have a wander"
+   ]
+  },
+  {
+   "id": "sortir-les-poubelles",
+   "type": "expression",
+   "level": "A2",
+   "term": "sortir les poubelles",
+   "en": [
+    "to take out the rubbish (UK), to take out the trash (US)"
+   ],
+   "examples": [
+    {
+     "fr": "C'est à toi de sortir les poubelles ce soir.",
+     "en": "It's your turn to take out the rubbish tonight."
+    }
+   ],
+   "notes": "« Sortir les vidanges » is a familiar way to say it in Québec.",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to put the bins out",
+    "to take the bins out"
+   ]
+  },
+  {
+   "id": "freres-et-soeurs",
+   "type": "word",
+   "level": "A1",
+   "term": "frères et sœurs",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "brothers and sisters, siblings"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as des frères et sœurs ?",
+     "en": "Do you have any brothers or sisters?"
+    }
+   ],
+   "notes": "French has no everyday word for sibling: people say un frère or une sœur. All the children of a family together are « la fratrie »."
+  },
+  {
+   "id": "compte-en-banque",
+   "type": "word",
+   "level": "A2",
+   "term": "compte en banque",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "bank account"
+   ],
+   "synonyms": [
+    {
+     "term": "compte"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je voudrais ouvrir un compte en banque.",
+     "en": "I'd like to open a bank account."
+    }
+   ],
+   "notes": "Compte bancaire is the word on forms. Plural: des comptes en banque."
+  },
+  {
+   "id": "france",
+   "type": "word",
+   "level": "A1",
+   "term": "France",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "France"
+   ],
+   "examples": [
+    {
+     "fr": "Elle habite en France depuis deux ans.",
+     "en": "She has lived in France for two years."
+    }
+   ],
+   "notes": "« En France » is both in and to France. The adjective is « français »."
+  },
+  {
+   "id": "quebec",
+   "type": "word",
+   "level": "A1",
+   "term": "Québec",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Quebec"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait très froid au Québec en janvier.",
+     "en": "It's very cold in Quebec in January."
+    }
+   ],
+   "notes": "« Au Québec » is in or to the province, and « à Québec » is in or to the city, which has no article. The adjective is « québécois ».",
+   "accept": [
+    "Quebec City"
+   ]
+  },
+  {
+   "id": "canada",
+   "type": "word",
+   "level": "A1",
+   "term": "Canada",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Canada"
+   ],
+   "examples": [
+    {
+     "fr": "On va au Canada cet hiver.",
+     "en": "We're going to Canada this winter."
+    }
+   ],
+   "notes": "« Au Canada » is both in and to Canada. The adjective is « canadien »."
+  },
+  {
+   "id": "belgique",
+   "type": "word",
+   "level": "A1",
+   "term": "Belgique",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Belgium"
+   ],
+   "examples": [
+    {
+     "fr": "On parle français en Belgique.",
+     "en": "French is spoken in Belgium."
+    }
+   ],
+   "notes": "« En Belgique » is both in and to Belgium. The adjective is « belge »."
+  },
+  {
+   "id": "suisse-pays",
+   "type": "word",
+   "level": "A1",
+   "term": "Suisse",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Switzerland"
+   ],
+   "examples": [
+    {
+     "fr": "Mon frère travaille en Suisse.",
+     "en": "My brother works in Switzerland."
+    }
+   ],
+   "notes": "« En Suisse » is both in and to Switzerland. The adjective is « suisse »."
+  },
+  {
+   "id": "luxembourg",
+   "type": "word",
+   "level": "A2",
+   "term": "Luxembourg",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Luxembourg"
+   ],
+   "examples": [
+    {
+     "fr": "Beaucoup de Français travaillent au Luxembourg.",
+     "en": "Many French people work in Luxembourg."
+    }
+   ],
+   "notes": "« Au Luxembourg » is both in and to Luxembourg. The adjective is « luxembourgeois »."
+  },
+  {
+   "id": "angleterre",
+   "type": "word",
+   "level": "A1",
+   "term": "Angleterre",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "England"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai de la famille en Angleterre.",
+     "en": "I have family in England."
+    }
+   ],
+   "notes": "« En Angleterre » is both in and to England. The adjective is « anglais »."
+  },
+  {
+   "id": "ecosse",
+   "type": "word",
+   "level": "A2",
+   "term": "Écosse",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Scotland"
+   ],
+   "examples": [
+    {
+     "fr": "Il pleut souvent en Écosse.",
+     "en": "It often rains in Scotland."
+    }
+   ],
+   "notes": "« En Écosse » is both in and to Scotland. The adjective is « écossais »."
+  },
+  {
+   "id": "irlande",
+   "type": "word",
+   "level": "A2",
+   "term": "Irlande",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Ireland"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a passé un an en Irlande.",
+     "en": "She spent a year in Ireland."
+    }
+   ],
+   "notes": "« En Irlande » is both in and to Ireland. The adjective is « irlandais »."
+  },
+  {
+   "id": "royaume-uni",
+   "type": "word",
+   "level": "A2",
+   "term": "Royaume-Uni",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "United Kingdom"
+   ],
+   "examples": [
+    {
+     "fr": "Les voitures roulent à gauche au Royaume-Uni.",
+     "en": "Cars drive on the left in the United Kingdom."
+    }
+   ],
+   "notes": "« Au Royaume-Uni » is both in and to the United Kingdom. The adjective is « britannique ».",
+   "accept": [
+    "UK",
+    "Britain",
+    "Great Britain"
+   ]
+  },
+  {
+   "id": "etats-unis",
+   "type": "word",
+   "level": "A1",
+   "term": "États-Unis",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "United States"
+   ],
+   "examples": [
+    {
+     "fr": "Ils sont partis vivre aux États-Unis.",
+     "en": "They've gone to live in the United States."
+    }
+   ],
+   "notes": "« Aux États-Unis » is both in and to the United States. The adjective is « américain ». Always plural.",
+   "accept": [
+    "USA",
+    "US",
+    "America"
+   ]
+  },
+  {
+   "id": "allemagne",
+   "type": "word",
+   "level": "A1",
+   "term": "Allemagne",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Germany"
+   ],
+   "examples": [
+    {
+     "fr": "Berlin est la capitale de l'Allemagne.",
+     "en": "Berlin is the capital of Germany."
+    }
+   ],
+   "notes": "« En Allemagne » is both in and to Germany. The adjective is « allemand »."
+  },
+  {
+   "id": "espagne",
+   "type": "word",
+   "level": "A1",
+   "term": "Espagne",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Spain"
+   ],
+   "examples": [
+    {
+     "fr": "Cet été, on part en Espagne.",
+     "en": "This summer, we're going to Spain."
+    }
+   ],
+   "notes": "« En Espagne » is both in and to Spain. The adjective is « espagnol »."
+  },
+  {
+   "id": "italie",
+   "type": "word",
+   "level": "A1",
+   "term": "Italie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Italy"
+   ],
+   "examples": [
+    {
+     "fr": "Ses grands-parents viennent d'Italie.",
+     "en": "His grandparents come from Italy."
+    }
+   ],
+   "notes": "« En Italie » is both in and to Italy. The adjective is « italien »."
+  },
+  {
+   "id": "portugal",
+   "type": "word",
+   "level": "A2",
+   "term": "Portugal",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Portugal"
+   ],
+   "examples": [
+    {
+     "fr": "Mes voisins retournent au Portugal chaque été.",
+     "en": "My neighbours go back to Portugal every summer."
+    }
+   ],
+   "notes": "« Au Portugal » is both in and to Portugal. The adjective is « portugais »."
+  },
+  {
+   "id": "pays-bas",
+   "type": "word",
+   "level": "A2",
+   "term": "Pays-Bas",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "Netherlands"
+   ],
+   "examples": [
+    {
+     "fr": "On a fait du vélo aux Pays-Bas.",
+     "en": "We went cycling in the Netherlands."
+    }
+   ],
+   "notes": "« Aux Pays-Bas » is both in and to the Netherlands. The adjective is « néerlandais » or « hollandais ». Always plural. Many people say la Hollande.",
+   "accept": [
+    "Holland"
+   ]
+  },
+  {
+   "id": "grece",
+   "type": "word",
+   "level": "A2",
+   "term": "Grèce",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Greece"
+   ],
+   "examples": [
+    {
+     "fr": "Nous avons visité trois îles en Grèce.",
+     "en": "We visited three islands in Greece."
+    }
+   ],
+   "notes": "« En Grèce » is both in and to Greece. The adjective is « grec »."
+  },
+  {
+   "id": "pologne",
+   "type": "word",
+   "level": "A2",
+   "term": "Pologne",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Poland"
+   ],
+   "examples": [
+    {
+     "fr": "Marie Curie est née en Pologne.",
+     "en": "Marie Curie was born in Poland."
+    }
+   ],
+   "notes": "« En Pologne » is both in and to Poland. The adjective is « polonais »."
+  },
+  {
+   "id": "russie",
+   "type": "word",
+   "level": "A2",
+   "term": "Russie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Russia"
+   ],
+   "examples": [
+    {
+     "fr": "La Russie est le plus grand pays du monde.",
+     "en": "Russia is the largest country in the world."
+    }
+   ],
+   "notes": "« En Russie » is both in and to Russia. The adjective is « russe »."
+  },
+  {
+   "id": "ukraine",
+   "type": "word",
+   "level": "A2",
+   "term": "Ukraine",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Ukraine"
+   ],
+   "examples": [
+    {
+     "fr": "Sa famille vit en Ukraine.",
+     "en": "Her family lives in Ukraine."
+    }
+   ],
+   "notes": "« En Ukraine » is both in and to Ukraine. The adjective is « ukrainien »."
+  },
+  {
+   "id": "turquie",
+   "type": "word",
+   "level": "A2",
+   "term": "Turquie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Turkey"
+   ],
+   "examples": [
+    {
+     "fr": "Ils ont passé une semaine en Turquie.",
+     "en": "They spent a week in Turkey."
+    }
+   ],
+   "notes": "« En Turquie » is both in and to Turkey. The adjective is « turc »."
+  },
+  {
+   "id": "japon",
+   "type": "word",
+   "level": "A2",
+   "term": "Japon",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Japan"
+   ],
+   "examples": [
+    {
+     "fr": "Je rêve d'aller au Japon.",
+     "en": "I dream of going to Japan."
+    }
+   ],
+   "notes": "« Au Japon » is both in and to Japan. The adjective is « japonais »."
+  },
+  {
+   "id": "chine",
+   "type": "word",
+   "level": "A2",
+   "term": "Chine",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "China"
+   ],
+   "examples": [
+    {
+     "fr": "Ce thé vient de Chine.",
+     "en": "This tea comes from China."
+    }
+   ],
+   "notes": "« En Chine » is both in and to China. The adjective is « chinois »."
+  },
+  {
+   "id": "inde",
+   "type": "word",
+   "level": "A2",
+   "term": "Inde",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "India"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a voyagé seule en Inde.",
+     "en": "She travelled alone in India."
+    }
+   ],
+   "notes": "« En Inde » is both in and to India. The adjective is « indien »."
+  },
+  {
+   "id": "mexique",
+   "type": "word",
+   "level": "A2",
+   "term": "Mexique",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Mexico"
+   ],
+   "examples": [
+    {
+     "fr": "Au Mexique, on mange souvent du maïs.",
+     "en": "In Mexico, people often eat corn."
+    }
+   ],
+   "notes": "« Au Mexique » is both in and to Mexico. The adjective is « mexicain ». The city is Mexico in French: « à Mexico »."
+  },
+  {
+   "id": "bresil",
+   "type": "word",
+   "level": "A2",
+   "term": "Brésil",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Brazil"
+   ],
+   "examples": [
+    {
+     "fr": "On parle portugais au Brésil.",
+     "en": "Portuguese is spoken in Brazil."
+    }
+   ],
+   "notes": "« Au Brésil » is both in and to Brazil. The adjective is « brésilien »."
+  },
+  {
+   "id": "maroc",
+   "type": "word",
+   "level": "A2",
+   "term": "Maroc",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Morocco"
+   ],
+   "examples": [
+    {
+     "fr": "Il retourne au Maroc deux fois par an.",
+     "en": "He goes back to Morocco twice a year."
+    }
+   ],
+   "notes": "« Au Maroc » is both in and to Morocco. The adjective is « marocain »."
+  },
+  {
+   "id": "algerie",
+   "type": "word",
+   "level": "A2",
+   "term": "Algérie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Algeria"
+   ],
+   "examples": [
+    {
+     "fr": "Ses parents sont nés en Algérie.",
+     "en": "Her parents were born in Algeria."
+    }
+   ],
+   "notes": "« En Algérie » is both in and to Algeria. The adjective is « algérien »."
+  },
+  {
+   "id": "tunisie",
+   "type": "word",
+   "level": "A2",
+   "term": "Tunisie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Tunisia"
+   ],
+   "examples": [
+    {
+     "fr": "On passe une semaine en Tunisie.",
+     "en": "We're spending a week in Tunisia."
+    }
+   ],
+   "notes": "« En Tunisie » is both in and to Tunisia. The adjective is « tunisien »."
+  },
+  {
+   "id": "senegal",
+   "type": "word",
+   "level": "A2",
+   "term": "Sénégal",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Senegal"
+   ],
+   "examples": [
+    {
+     "fr": "Le français est une langue officielle au Sénégal.",
+     "en": "French is an official language in Senegal."
+    }
+   ],
+   "notes": "« Au Sénégal » is both in and to Senegal. The adjective is « sénégalais »."
+  },
+  {
+   "id": "haiti",
+   "type": "word",
+   "level": "A2",
+   "term": "Haïti",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "Haiti"
+   ],
+   "examples": [
+    {
+     "fr": "Sa mère est née en Haïti.",
+     "en": "Her mother was born in Haiti."
+    }
+   ],
+   "notes": "« En Haïti » is both in and to Haiti. The adjective is « haïtien ». This country has no article: « j'aime Haïti »."
+  },
+  {
+   "id": "australie",
+   "type": "word",
+   "level": "A2",
+   "term": "Australie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Australia"
+   ],
+   "examples": [
+    {
+     "fr": "En Australie, Noël tombe en été.",
+     "en": "In Australia, Christmas falls in summer."
+    }
+   ],
+   "notes": "« En Australie » is both in and to Australia. The adjective is « australien »."
+  },
+  {
+   "id": "europe",
+   "type": "word",
+   "level": "A1",
+   "term": "Europe",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Europe"
+   ],
+   "examples": [
+    {
+     "fr": "Ils font le tour de l'Europe en train.",
+     "en": "They're travelling around Europe by train."
+    }
+   ],
+   "notes": "« En Europe » is both in and to Europe. The adjective is « européen »."
+  },
+  {
+   "id": "afrique",
+   "type": "word",
+   "level": "A2",
+   "term": "Afrique",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Africa"
+   ],
+   "examples": [
+    {
+     "fr": "On parle français dans plusieurs pays d'Afrique.",
+     "en": "French is spoken in several countries of Africa."
+    }
+   ],
+   "notes": "« En Afrique » is both in and to Africa. The adjective is « africain »."
+  },
+  {
+   "id": "asie",
+   "type": "word",
+   "level": "A2",
+   "term": "Asie",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "Asia"
+   ],
+   "examples": [
+    {
+     "fr": "Elle voyage souvent en Asie pour son travail.",
+     "en": "She often travels to Asia for work."
+    }
+   ],
+   "notes": "« En Asie » is both in and to Asia. The adjective is « asiatique »."
+  },
+  {
+   "id": "amerique",
+   "type": "word",
+   "level": "A2",
+   "term": "Amérique",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "America"
+   ],
+   "examples": [
+    {
+     "fr": "Le voyage de Christophe Colomb en Amérique date de 1492.",
+     "en": "Christopher Columbus's voyage to America dates from 1492."
+    }
+   ],
+   "notes": "« En Amérique » is both in and to America. The adjective is « américain ». The whole continent. « L'Amérique du Nord » is North America and « l'Amérique du Sud » is South America. For the country, les États-Unis is more usual.",
+   "accept": [
+    "Americas"
    ]
   },
   {
@@ -82327,6 +86835,414 @@
    "accept": [
     "login",
     "user ID"
+   ]
+  },
+  {
+   "id": "en-stock",
+   "type": "expression",
+   "level": "B1",
+   "term": "en stock",
+   "en": [
+    "in stock"
+   ],
+   "examples": [
+    {
+     "fr": "Ce modèle n'est plus en stock.",
+     "en": "This model is no longer in stock."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "en rupture de stock"
+    }
+   ],
+   "tags": [
+    "work and money",
+    "daily life"
+   ]
+  },
+  {
+   "id": "secher-les-cours",
+   "type": "expression",
+   "level": "B1",
+   "term": "sécher les cours",
+   "en": [
+    "to skip class, to bunk off (UK), to cut class (US)"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il sèche les cours depuis lundi.",
+     "en": "He's been skipping class since Monday."
+    }
+   ],
+   "notes": "Sécher un cours: to skip a class.",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to skip classes",
+    "to skip school",
+    "to play truant",
+    "to skive off",
+    "to play hooky"
+   ]
+  },
+  {
+   "id": "en-voie-de-disparition",
+   "type": "expression",
+   "level": "B1",
+   "term": "en voie de disparition",
+   "en": [
+    "endangered",
+    "dying out, disappearing"
+   ],
+   "examples": [
+    {
+     "fr": "Cette espèce est en voie de disparition.",
+     "en": "This species is endangered."
+    }
+   ],
+   "tags": [
+    "news and society"
+   ],
+   "accept": [
+    "threatened with extinction",
+    "in danger of extinction",
+    "on the way out"
+   ]
+  },
+  {
+   "id": "en-direct",
+   "type": "expression",
+   "level": "B1",
+   "term": "en direct",
+   "en": [
+    "live (on radio or TV)"
+   ],
+   "examples": [
+    {
+     "fr": "Le match est diffusé en direct.",
+     "en": "The match is being broadcast live."
+    }
+   ],
+   "tags": [
+    "news and society",
+    "adverb phrases"
+   ],
+   "accept": [
+    "in real time"
+   ]
+  },
+  {
+   "id": "en-semaine",
+   "type": "expression",
+   "level": "B1",
+   "term": "en semaine",
+   "en": [
+    "on weekdays, during the week"
+   ],
+   "examples": [
+    {
+     "fr": "Je me couche tôt en semaine.",
+     "en": "I go to bed early on weekdays."
+    }
+   ],
+   "tags": [
+    "time phrases",
+    "daily life"
+   ],
+   "accept": [
+    "on a weekday",
+    "in the week",
+    "on weeknights"
+   ]
+  },
+  {
+   "id": "l-un-l-autre",
+   "type": "expression",
+   "level": "B1",
+   "term": "l'un l'autre",
+   "en": [
+    "each other, one another"
+   ],
+   "examples": [
+    {
+     "fr": "Ils s'aident l'un l'autre.",
+     "en": "They help each other."
+    }
+   ],
+   "notes": "L'une l'autre when both are feminine. For more than two: les uns les autres.",
+   "tags": [
+    "love and quarrels"
+   ]
+  },
+  {
+   "id": "a-mi-chemin",
+   "type": "expression",
+   "level": "B1",
+   "term": "à mi-chemin",
+   "en": [
+    "halfway, midway"
+   ],
+   "examples": [
+    {
+     "fr": "On s'est arrêtés à mi-chemin pour se reposer.",
+     "en": "We stopped halfway for a rest."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "at the halfway point",
+    "halfway there"
+   ]
+  },
+  {
+   "id": "moitie-moitie",
+   "type": "expression",
+   "level": "B1",
+   "term": "moitié-moitié",
+   "en": [
+    "half and half, fifty-fifty"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "On partage l'addition moitié-moitié.",
+     "en": "We're splitting the bill fifty-fifty."
+    }
+   ],
+   "tags": [
+    "number idioms",
+    "work and money"
+   ],
+   "accept": [
+    "50-50"
+   ]
+  },
+  {
+   "id": "a-jeun",
+   "type": "expression",
+   "level": "B1",
+   "term": "à jeun",
+   "en": [
+    "on an empty stomach, without having eaten"
+   ],
+   "examples": [
+    {
+     "fr": "Prenez ce médicament à jeun.",
+     "en": "Take this medicine on an empty stomach."
+    }
+   ],
+   "tags": [
+    "health and sleep",
+    "adverb phrases"
+   ],
+   "accept": [
+    "fasting",
+    "fasted",
+    "having eaten nothing"
+   ]
+  },
+  {
+   "id": "prendre-une-decision",
+   "type": "expression",
+   "level": "B1",
+   "term": "prendre une décision",
+   "en": [
+    "to make a decision"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut prendre une décision avant lundi.",
+     "en": "We have to make a decision before Monday."
+    }
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to take a decision",
+    "to decide",
+    "to come to a decision"
+   ]
+  },
+  {
+   "id": "gagner-du-temps",
+   "type": "expression",
+   "level": "B1",
+   "term": "gagner du temps",
+   "en": [
+    "to save time",
+    "to play for time"
+   ],
+   "examples": [
+    {
+     "fr": "Prends le métro, tu vas gagner du temps.",
+     "en": "Take the metro, you'll save time."
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "to gain time",
+    "to buy time",
+    "to stall"
+   ]
+  },
+  {
+   "id": "etre-au-regime",
+   "type": "expression",
+   "level": "B1",
+   "term": "être au régime",
+   "en": [
+    "to be on a diet"
+   ],
+   "examples": [
+    {
+     "fr": "Pas de dessert pour moi, je suis au régime.",
+     "en": "No dessert for me, I'm on a diet."
+    }
+   ],
+   "notes": "Se mettre au régime: to go on a diet.",
+   "tags": [
+    "food idioms",
+    "health and sleep"
+   ],
+   "accept": [
+    "to be dieting",
+    "to diet"
+   ]
+  },
+  {
+   "id": "en-rupture-de-stock",
+   "type": "expression",
+   "level": "B2",
+   "term": "en rupture de stock",
+   "en": [
+    "out of stock"
+   ],
+   "examples": [
+    {
+     "fr": "Cette taille est en rupture de stock.",
+     "en": "This size is out of stock."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "en stock"
+    }
+   ],
+   "tags": [
+    "work and money",
+    "daily life"
+   ],
+   "accept": [
+    "sold out"
+   ]
+  },
+  {
+   "id": "vis-a-vis-de",
+   "type": "construction",
+   "level": "B2",
+   "term": "vis-à-vis de + nom",
+   "en": [
+    "towards",
+    "with regard to, in relation to"
+   ],
+   "examples": [
+    {
+     "fr": "Il est très juste vis-à-vis de ses élèves.",
+     "en": "He's very fair towards his pupils."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "envers"
+    }
+   ],
+   "notes": "Also in its first meaning: opposite, facing. After it, moi, toi, lui: vis-à-vis de moi.",
+   "tags": [
+    "opinion and doubt"
+   ],
+   "accept": [
+    "opposite",
+    "facing",
+    "regarding",
+    "compared with",
+    "in respect of"
+   ]
+  },
+  {
+   "id": "a-priori",
+   "type": "expression",
+   "level": "B2",
+   "term": "a priori",
+   "en": [
+    "on the face of it, as far as one can tell",
+    "in principle"
+   ],
+   "examples": [
+    {
+     "fr": "C'est a priori une bonne idée.",
+     "en": "On the face of it, it's a good idea."
+    }
+   ],
+   "notes": "Also written à priori. Un a priori: a preconception.",
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "at first sight",
+    "as far as I know",
+    "in theory",
+    "offhand",
+    "at first glance"
+   ]
+  },
+  {
+   "id": "etre-de-garde",
+   "type": "expression",
+   "level": "B1",
+   "term": "être de garde",
+   "en": [
+    "to be on duty, to be on call"
+   ],
+   "examples": [
+    {
+     "fr": "Quelle pharmacie est de garde ce soir ?",
+     "en": "Which chemist's is on duty tonight?"
+    }
+   ],
+   "tags": [
+    "health and sleep",
+    "work and money"
+   ],
+   "accept": [
+    "on duty",
+    "on call"
+   ]
+  },
+  {
+   "id": "a-but-non-lucratif",
+   "type": "expression",
+   "level": "B2",
+   "term": "à but non lucratif",
+   "en": [
+    "non-profit, not-for-profit"
+   ],
+   "examples": [
+    {
+     "fr": "Elle dirige un organisme à but non lucratif.",
+     "en": "She runs a non-profit organisation."
+    }
+   ],
+   "tags": [
+    "work and money",
+    "formal phrases"
    ]
   }
  ]

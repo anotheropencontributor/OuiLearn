@@ -2828,3 +2828,254 @@ culture	roman-policier	# roman policier
 culture	comedie-musicale	# comédie musicale
 culture	jeu-televise	# jeu télévisé
 culture	sorcellerie	# sorcellerie
+tech	web	# web
+leisure	gym	# gym
+leisure	fr-salle-de-sport	# salle de sport
+food	burger	# burger
+people	francophone	# francophone
+people	anglophone	# anglophone
+food	clementine	# clémentine
+food	nectarine	# nectarine
+food	smoothie	# smoothie
+culture	mediatheque	# médiathèque
+town	mediatheque	# médiathèque
+travel	tgv	# TGV
+education	surligneur	# surligneur
+leisure	petanque	# pétanque
+texting	emoji	# émoji
+tech	emoji	# émoji
+town	abribus	# abribus
+travel	abribus	# abribus
+shopping	legging	# legging
+food	rose-vin	# rosé
+dates	quatorzieme	# quatorzième
+dates	quinzieme	# quinzième
+dates	paques	# Pâques
+dates	halloween	# Halloween
+dates	jour-de-l-an	# jour de l'An
+dates	nouvel-an	# Nouvel An
+dates	saint-valentin	# Saint-Valentin
+emotions	saint-valentin	# Saint-Valentin
+dates	fete-nationale	# fête nationale
+dates	fete-des-meres	# fête des Mères
+people	fete-des-meres	# fête des Mères
+dates	fete-des-peres	# fête des Pères
+people	fete-des-peres	# fête des Pères
+dates	pere-noel	# père Noël
+dates	joyeuses-paques	# joyeuses Pâques !
+people	meilleur-ami	# meilleur ami
+emotions	meilleur-ami	# meilleur ami
+people	queue-de-cheval	# queue de cheval
+health	mal-de-gorge	# mal de gorge
+health	mal-de-ventre	# mal de ventre
+health	mal-de-dents	# mal de dents
+health	mal-de-dos	# mal de dos
+food	creme-fraiche	# crème fraîche
+food	steak-hache	# steak haché
+food	pois-chiche	# pois chiche
+food	patate-douce	# patate douce
+food	fr-citron-vert	# citron vert
+food	noix-de-cajou	# noix de cajou
+food	pate-a-tartiner	# pâte à tartiner
+food	barbe-a-papa	# barbe à papa
+leisure	barbe-a-papa	# barbe à papa
+food	eau-minerale	# eau minérale
+food	eau-du-robinet	# eau du robinet
+food	carafe-d-eau	# carafe d'eau
+food	cafe-au-lait	# café au lait
+food	boisson-gazeuse	# boisson gazeuse
+food	petite-cuillere	# petite cuillère
+housing	petite-cuillere	# petite cuillère
+food	fr-cuillere-a-cafe	# cuillère à café
+food	qc-cuillere-a-the	# cuillère à thé
+housing	sac-poubelle	# sac poubelle
+food	plat-principal	# plat principal
+food	chaise-haute	# chaise haute
+shopping	grand-magasin	# grand magasin
+shopping	fr-ticket-de-caisse	# ticket de caisse
+shopping	fr-liste-de-courses	# liste de courses
+food	fr-liste-de-courses	# liste de courses
+shopping	qc-liste-d-epicerie	# liste d'épicerie
+food	qc-liste-d-epicerie	# liste d'épicerie
+shopping	heures-d-ouverture	# heures d'ouverture
+town	heures-d-ouverture	# heures d'ouverture
+shopping	robe-de-mariee	# robe de mariée
+shopping	talon-haut	# talon haut
+shopping	vernis-a-ongles	# vernis à ongles
+colours	bleu-marine	# bleu marine
+shopping	a-la-mode	# à la mode
+shopping	fr-sweat-a-capuche	# sweat à capuche
+housing	chambre-a-coucher	# chambre à coucher
+housing	table-basse	# table basse
+housing	brosse-a-cheveux	# brosse à cheveux
+daily	brosse-a-cheveux	# brosse à cheveux
+housing	fer-a-repasser	# fer à repasser
+daily	fer-a-repasser	# fer à repasser
+housing	planche-a-repasser	# planche à repasser
+daily	planche-a-repasser	# planche à repasser
+food	faire-la-cuisine	# faire la cuisine
+daily	faire-la-cuisine	# faire la cuisine
+daily	passer-l-aspirateur	# passer l'aspirateur
+housing	passer-l-aspirateur	# passer l'aspirateur
+food	mettre-la-table	# mettre la table
+daily	mettre-la-table	# mettre la table
+daily	porte-cles	# porte-clés
+housing	porte-cles	# porte-clés
+town	passage-pieton	# passage piéton
+town	feu-rouge	# feu rouge
+travel	feu-rouge	# feu rouge
+town	feu-vert	# feu vert
+travel	feu-vert	# feu vert
+town	jardin-public	# jardin public
+town	bureau-de-poste	# bureau de poste
+shopping	bureau-de-poste	# bureau de poste
+leisure	parc-d-attractions	# parc d'attractions
+town	salon-de-coiffure	# salon de coiffure
+shopping	salon-de-coiffure	# salon de coiffure
+town	code-postal	# code postal
+shopping	code-postal	# code postal
+travel	carte-d-embarquement	# carte d'embarquement
+travel	porte-d-embarquement	# porte d'embarquement
+travel	bagage-a-main	# bagage à main
+town	sens-unique	# sens unique
+travel	sens-unique	# sens unique
+town	camion-de-pompiers	# camion de pompiers
+travel	visite-guidee	# visite guidée
+culture	visite-guidee	# visite guidée
+travel	faire-sa-valise	# faire sa valise / faire ses valises
+town	a-droite	# à droite
+travel	a-droite	# à droite
+town	a-gauche	# à gauche
+travel	a-gauche	# à gauche
+work	au-chomage	# au chômage
+work	a-temps-plein	# à temps plein
+work	a-temps-partiel	# à temps partiel
+education	salle-de-classe	# salle de classe
+education	cour-de-recreation	# cour de récréation
+education	crayon-de-couleur	# crayon de couleur
+colours	crayon-de-couleur	# crayon de couleur
+education	faute-d-orthographe	# faute d'orthographe
+weather	il-pleut	# il pleut
+weather	il-fait-nuit	# il fait nuit
+daily	il-fait-nuit	# il fait nuit
+weather	boule-de-neige	# boule de neige
+animals	poisson-rouge	# poisson rouge
+animals	ours-polaire	# ours polaire
+environment	ours-polaire	# ours polaire
+animals	etoile-de-mer	# étoile de mer
+leisure	ski-de-fond	# ski de fond
+weather	ski-de-fond	# ski de fond
+leisure	marquer-un-but	# marquer un but
+leisure	match-nul	# match nul
+culture	piece-de-theatre	# pièce de théâtre
+leisure	jeu-de-societe	# jeu de société
+leisure	jeu-de-cartes	# jeu de cartes
+leisure	ours-en-peluche	# ours en peluche
+tech	ordinateur-portable	# ordinateur portable
+tech	fr-telephone-portable	# téléphone portable
+tech	site-web	# site web
+tech	fr-adresse-mail	# adresse mail
+tech	qc-adresse-courriel	# adresse courriel
+tech	carte-sim	# carte SIM
+daily	ce-matin	# ce matin
+dates	ce-matin	# ce matin
+daily	cet-apres-midi	# cet après-midi
+dates	cet-apres-midi	# cet après-midi
+daily	ce-soir	# ce soir
+dates	ce-soir	# ce soir
+daily	cette-nuit	# cette nuit
+dates	cette-nuit	# cette nuit
+dates	la-semaine-prochaine	# la semaine prochaine
+dates	la-semaine-derniere	# la semaine dernière
+dates	l-annee-prochaine	# l'année prochaine
+dates	l-annee-derniere	# l'année dernière
+daily	toute-la-journee	# toute la journée
+dates	toute-la-journee	# toute la journée
+dates	deux-fois	# deux fois
+dates	combien-de-temps	# combien de temps ?
+dates	combien-de-fois	# combien de fois ?
+housing	en-haut	# en haut
+town	en-haut	# en haut
+housing	en-bas	# en bas
+town	en-bas	# en bas
+housing	a-l-interieur	# à l'intérieur
+town	a-l-interieur	# à l'intérieur
+housing	a-l-exterieur	# à l'extérieur
+town	a-l-exterieur	# à l'extérieur
+housing	a-la-maison	# à la maison
+daily	a-la-maison	# à la maison
+tech	au-telephone	# au téléphone
+travel	au-bord-de-la-mer	# au bord de la mer
+daily	prendre-une-douche	# prendre une douche
+daily	se-brosser-les-dents	# se brosser les dents
+health	se-brosser-les-dents	# se brosser les dents
+leisure	faire-la-fete	# faire la fête
+emotions	faire-la-fete	# faire la fête
+leisure	prendre-une-photo	# prendre une photo
+travel	prendre-une-photo	# prendre une photo
+daily	perdre-du-temps	# perdre du temps
+work	perdre-du-temps	# perdre du temps
+money	gagner-de-l-argent	# gagner de l'argent
+work	gagner-de-l-argent	# gagner de l'argent
+education	poser-une-question	# poser une question
+tech	laisser-un-message	# laisser un message
+daily	venir-chercher	# venir chercher
+travel	venir-chercher	# venir chercher
+travel	bon-retour	# bon retour !
+daily	fais-de-beaux-reves	# fais de beaux rêves ! / faites de beaux rêves !
+shopping	c-est-tout	# c'est tout
+people	qui-est-ce	# qui est-ce ?
+people	qu-est-ce-que-tu-fais	# qu'est-ce que tu fais ? / qu'est-ce que vous faites ?
+town	ou-vas-tu	# où vas-tu ? / où allez-vous ?
+travel	ou-vas-tu	# où vas-tu ? / où allez-vous ?
+daily	hier-soir	# hier soir
+dates	hier-soir	# hier soir
+daily	en-ce-moment	# en ce moment
+dates	en-ce-moment	# en ce moment
+daily	faire-la-lessive	# faire la lessive
+housing	faire-la-lessive	# faire la lessive
+education	faire-ses-devoirs	# faire ses devoirs
+daily	faire-ses-devoirs	# faire ses devoirs
+daily	faire-son-lit	# faire son lit
+housing	faire-son-lit	# faire son lit
+leisure	faire-un-tour	# faire un tour
+daily	sortir-les-poubelles	# sortir les poubelles
+housing	sortir-les-poubelles	# sortir les poubelles
+people	freres-et-soeurs	# frères et sœurs
+money	compte-en-banque	# compte en banque
+travel	france	# France
+travel	quebec	# Québec
+travel	canada	# Canada
+travel	belgique	# Belgique
+travel	suisse-pays	# Suisse
+travel	luxembourg	# Luxembourg
+travel	angleterre	# Angleterre
+travel	ecosse	# Écosse
+travel	irlande	# Irlande
+travel	royaume-uni	# Royaume-Uni
+travel	etats-unis	# États-Unis
+travel	allemagne	# Allemagne
+travel	espagne	# Espagne
+travel	italie	# Italie
+travel	portugal	# Portugal
+travel	pays-bas	# Pays-Bas
+travel	grece	# Grèce
+travel	pologne	# Pologne
+travel	russie	# Russie
+travel	ukraine	# Ukraine
+travel	turquie	# Turquie
+travel	japon	# Japon
+travel	chine	# Chine
+travel	inde	# Inde
+travel	mexique	# Mexique
+travel	bresil	# Brésil
+travel	maroc	# Maroc
+travel	algerie	# Algérie
+travel	tunisie	# Tunisie
+travel	senegal	# Sénégal
+travel	haiti	# Haïti
+travel	australie	# Australie
+travel	europe	# Europe
+travel	afrique	# Afrique
+travel	asie	# Asie
+travel	amerique	# Amérique

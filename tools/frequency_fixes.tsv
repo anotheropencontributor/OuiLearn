@@ -455,13 +455,13 @@ plat	nom	dish (of food); course (of a meal); flat part
 entrée	nom	entrance, way in; starter, first course (of a meal); entry, admission; (Québec) driveway
 sel	nom	salt
 farine	nom	flour
-épicerie	nom	grocer's, grocery shop, convenience store; groceries
+épicerie	nom	grocer's (UK), grocery store (US), convenience store; groceries
 tomate	nom	tomato
 boucherie	nom	butcher's (shop); slaughter, bloodbath
 fuite	nom	leak; escape, getaway; flight (running away)
 caution	nom	deposit, security deposit; guarantee; bail
 ranger	verbe	to tidy (up); to put away; to park (a car); (se ranger) to settle down
-retrait	nom	withdrawal
+retrait	nom	withdrawal; collection (of a parcel, an order)
 billet	nom	ticket; banknote, note, bill
 pièce	nom	room; coin; piece, part; play
 promotion	nom	promotion; special offer; year, class (of students)
@@ -543,11 +543,11 @@ larguer	verbe	to drop, to release; (informal) to dump (a partner)
 défoncer	verbe	to smash in, to break down
 navrer	verbe	to distress, to sadden; (être navré) to be sorry
 tarder	verbe	to take a long time, to delay
-détacher	verbe	to untie, to detach
+détacher	verbe	to untie, to detach; to remove the stains from
 exercer	verbe	to exercise, to practise (a profession)
 interpréter	verbe	to interpret; to perform (a role, a song)
 assommer	verbe	to knock out; (informal) to bore stiff
-gratter	verbe	to scratch; (informal) to itch, to be itchy
+gratter	verbe	to scratch; to scrape, to scrape off; (informal) to itch, to be itchy
 bronzer	verbe	to tan, to get a tan
 coiffer	verbe	to do someone's hair; (se coiffer) to do one's hair
 raccrocher	verbe	to hang up (the phone)
@@ -1015,7 +1015,7 @@ métro	nom	underground, metro, subway
 piscine	nom	swimming pool
 élève	nom	pupil, student
 téléphoner	verbe	to phone, to call, to ring (téléphoner à)
-cinéma	nom	cinema; film-making
+cinéma	nom	cinema (UK), movie theater (US); film-making
 pharmacie	nom	pharmacy, chemist's
 bleu	nom	blue; bruise; blue cheese; (France, informal) rookie, new recruit
 liberté	nom	liberty, freedom
@@ -1270,7 +1270,7 @@ chantier	nom	building site, construction site; roadworks; (informal) mess
 insinuer	verbe	to insinuate, to hint; (s'insinuer) to creep in, to seep in
 filet	nom	net; fillet (of meat or fish); trickle (of liquid)
 fusée	nom	rocket
-fermeture	nom	closing, closure; (fermeture éclair) zip
+fermeture	nom	closing, closure; (fermeture éclair) zip (UK), zipper (US)
 délivrer	verbe	to set free; to issue (a document, a certificate)
 escroc	nom	crook, swindler, con artist
 situer	verbe	to locate, to place; (se situer) to be located
@@ -8139,7 +8139,7 @@ brancher	verbe	to plug in, to connect; (informal) to chat up; (Québec, informal
 échelle	nom	ladder; scale
 balader	verbe	to take for a walk; (se balader) to go for a walk, to stroll
 satellite	nom	satellite
-griller	verbe	to grill; to toast
+griller	verbe	to grill; to toast; (informal) to go through (a red light)
 gentleman	nom	gentleman
 casino	nom	casino
 poursuite	nom	pursuit, chase; (les poursuites) legal proceedings, prosecution
@@ -11654,6 +11654,7 @@ champignon	nom	mushroom; fungus (in general); fungal infection; (informal) accel
 correction	nom	correction; propriety; beating, thrashing
 entretenir	verbe	to maintain, to look after; to support (e.g. a family); to fuel, to keep something going; (s'entretenir) to talk, to converse
 geler	verbe	to freeze; to be very cold; (Québec, of a computer) to freeze, to lock up
+mononucléose	nom	glandular fever (UK), mononucleosis, mono (US)
+province	nom	province; (France, la province) the rest of France, outside Paris
 ridiculiser	verbe	to ridicule; (se ridiculiser) to make a fool of oneself
 rustique	adjectif	rustic; hardy (of a plant)
-mononucléose	nom	glandular fever (UK), mononucleosis, mono (US)

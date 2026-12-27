@@ -211,7 +211,7 @@ par	nom	par (in golf)
 bonne	nom	maid (dated)
 ton	nom	tone; shade (of a colour)
 croissant	nom	croissant; crescent
-vacance	nom	holidays, vacation; (une vacance) vacancy (a post or seat to fill)
+vacance	nom	holidays, vacation
 réflexion	nom	thought, thinking; remark; reflection (of light or sound)
 chiffre	nom	figure, number; digit; code, cipher
 culture	nom	culture; farming, growing (of crops)
@@ -332,12 +332,12 @@ quincaillerie	nom	hardware store; hardware
 minimiser	verbe	to play down; to minimise
 # Nouns used mostly in the plural, where the plural meaning is the one a learner needs first.
 affaire	nom	matter, affair; deal, bargain; (legal) case; (les affaires) business, belongings
-toilette	nom	toilet, restroom; (la toilette) washing and getting ready
+toilette	nom	toilet, restroom
 donnée	nom	(les données) data; piece of data, given fact
-lunette	nom	glasses, spectacles; (une lunette) telescope
+lunette	nom	glasses, spectacles
 frais	nom	costs, expenses, fees
 économie	nom	economy; economics; (les économies) savings
-pâte	nom	pasta, noodles; (la pâte) dough, pastry, batter; (la pâte) paste
+pâte	nom	pasta, noodles
 
 # Glosses whose first sense came from a rare or old etymology (panne as velvet, assiette as seat), and topic words.
 carrière	nom	career; quarry
@@ -1146,7 +1146,7 @@ laisse	nom	leash, lead
 clef	nom	key; (music) clef
 franc	adjectif	frank, honest; free (zone franche)
 croix	nom	cross
-habit	nom	clothes; (un habit) habit (of a monk or nun); (un habit) tails, evening dress; (Québec, un habit) suit (for a man)
+habit	nom	clothes
 lame	nom	blade; wave (at sea)
 tonne	nom	tonne, metric ton; (des tonnes de) loads of
 conséquence	nom	consequence
@@ -1253,7 +1253,7 @@ mou	adjectif	soft; limp, weak; slack, lazy
 hanche	nom	hip
 coiffure	nom	hairstyle; hairdressing; headwear
 revenu	nom	income; revenue
-ciseau	nom	scissors; (un ciseau) chisel
+ciseau	nom	scissors
 purée	nom	puree; mashed potatoes
 amer	adjectif	bitter
 redire	verbe	to say again, to repeat; (trouver à redire) to find fault

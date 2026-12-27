@@ -738,6 +738,8 @@ class BrowseViewModel(
                             Hit(shown, key, byText, 0)
                         }
                         byText == PLACE_OTHER_FORM -> Hit(shown, key, byText, search.formMatch(row.gloss))
+                        // « La côte » is « côte » before « côté ».
+                        byText == PLACE_OTHER_MEANING && search.isExactly(row.term) -> Hit(shown, key, byText, -1)
                         else -> Hit(shown, key, byText, 0)
                     }
                 }

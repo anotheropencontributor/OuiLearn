@@ -6,3 +6,5 @@
 
 # Synonyms and opposites that open nothing yet, or another word of the same letters, as card: word.
 # BundledDeckTest fails on one that no longer has to wait.
+# « La toilette » is the toilet in Québec, and its card is washing.
+lx-toilette-noun: toilette

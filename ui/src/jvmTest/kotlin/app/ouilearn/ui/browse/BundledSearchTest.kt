@@ -152,10 +152,27 @@ class BundledSearchTest {
     @Test
     fun aSingularFindsTheCardWithItsPluralFirst() = search {
         val typed = listOf(
-            "menotte" to "menottes", "une pâte" to "pâtes", "sape" to "sapes", "retombée" to "retombées", "une lunette" to "lunettes",
-            "vacance" to "vacances", "environ" to "environ",
+            "menotte" to "menottes", "sape" to "sapes", "retombée" to "retombées", "un épinard" to "épinards", "environ" to "environ",
         )
         for ((singular, first) in typed) assertEquals(singular, first, found(singular).first())
+    }
+
+    /** « Une vacance » is a vacancy and « les vacances » are holidays: each search has its own card first and the other close by. */
+    @Test
+    fun aSingularWithItsOwnCardComesBeforeThePlural() = search {
+        val pairs = listOf(
+            "une vacance" to "les vacances", "la toilette" to "les toilettes", "la pâte" to "des pâtes",
+            "une lunette" to "des lunettes", "un ciseau" to "des ciseaux", "un habit" to "des habits",
+        )
+        for ((singular, plural) in pairs) {
+            val (one, many) = listOf(singular, plural).map { it.substringAfter(' ') }
+            for (typed in listOf(singular, one)) assertEquals(typed, one, found(typed).first())
+            for (typed in listOf(plural, many)) assertEquals(typed, many, found(typed).first())
+            assertTrue(one, found(one).indexOf(many) in 1..2)
+        }
+        for ((typed, first) in listOf("vacancy" to "vacance", "holidays" to "vacances", "toilet" to "toilettes", "chisel" to "ciseau", "scissors" to "ciseaux")) {
+            assertEquals(typed, first, found(typed).first())
+        }
     }
 
     @Test
@@ -164,6 +181,10 @@ class BundledSearchTest {
             assertEquals(typed, first, found(typed).first().substringBefore(" / "))
         }
         assertTrue("ferme" in found("fermé"))
+        // With an article too.
+        for ((typed, first) in listOf("la pâte" to "pâte", "un pâté" to "pâté", "la côte" to "côte", "le côté" to "côté")) {
+            assertEquals(typed, first, found(typed).first())
+        }
     }
 
     @Test

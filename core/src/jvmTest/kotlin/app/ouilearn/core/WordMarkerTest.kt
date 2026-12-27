@@ -1467,6 +1467,26 @@ class WordMarkerTest {
     }
 
     @Test
+    fun aPluralAndItsSingularOpenTheirOwnCards() {
+        val marker = bundledMarker()
+        fun id(text: String, word: String): String? = marker.marks(text).firstOrNull { text.substring(it.start, it.end) == word }?.word?.id
+        assertEquals("vacance-poste", id("Une vacance de poste est à pourvoir.", "vacance"))
+        assertEquals("lx-vacance-noun", id("Les vacances sont finies.", "vacances"))
+        assertEquals("toilette-soins", id("Le chat fait sa toilette.", "toilette"))
+        assertEquals("lx-toilette-noun", id("Les toilettes sont occupées.", "toilettes"))
+        // Québec says « la toilette » for the toilet.
+        for (text in listOf("Où est la toilette ?", "C'est où la toilette ?", "Je peux aller à la toilette ?")) assertEquals("lx-toilette-noun", id(text, "toilette"), text)
+        assertEquals("pate-a-cuire", id("Étale la pâte.", "pâte"))
+        assertEquals("lx-pate-noun", id("Des pâtes au fromage.", "pâtes"))
+        assertEquals("lunette-astronomique", id("Il observe la lune avec une lunette.", "lunette"))
+        assertEquals("lx-lunette-noun", id("J'ai perdu mes lunettes.", "lunettes"))
+        assertEquals("ciseau-outil", id("Il prend un ciseau.", "ciseau"))
+        assertEquals("lx-ciseau-noun", id("Une paire de ciseaux.", "ciseaux"))
+        assertEquals("habit-tenue", id("Le chef d'orchestre porte l'habit.", "habit"))
+        assertEquals("lx-habit-noun", id("Ses habits sont sales.", "habits"))
+    }
+
+    @Test
     fun aParticipleOnItsOwnOrJoinedToAnAdjectiveOpensTheAdjective() {
         val marker = bundledMarker(topics = true)
         fun id(text: String, word: String): String? =

@@ -388,4 +388,16 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "[chais] pas", "lx-savoir-verb", "Chais pas, demande à ta sœur.",
         "A « chai » is a wine cellar. « Chais pas » is how « je sais pas » sounds when said fast.",
     ),
+    TapException(
+        "où est la [toilette]", "lx-toilette-noun", "Où est la toilette, s'il vous plaît ?",
+        "« La toilette » is washing and getting ready, a card of its own. In Québec this question asks for the toilet.",
+    ),
+    TapException(
+        "c'est où la [toilette]", "lx-toilette-noun", "C'est où la toilette ?",
+        "« La toilette » is washing and getting ready, a card of its own. In Québec this question asks for the toilet.",
+    ),
+    TapException(
+        "aller à la [toilette]", "lx-toilette-noun", "Je dois aller à la toilette.",
+        "« La toilette » is washing and getting ready, a card of its own. In Québec « aller à la toilette » is to go to the toilet.",
+    ),
 )

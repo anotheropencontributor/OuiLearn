@@ -51,6 +51,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.fail
@@ -358,7 +359,7 @@ class BundledDeckTest {
         assertEquals(asUsual.toSet(), singular.toSet(), "Add these to a list of PLURAL_TITLES in tools/build_frequency_deck.py")
     }
 
-    /** « Une vacance » opens « vacances », whose gender the card says, since « les » and « des » don't. */
+    /** The singular leads to « vacances » too, whose gender the card says, since « les » and « des » don't. */
     @Test
     fun aPluralTitleKeepsItsGenderAndItsSingular() {
         val forms = WordForms.parse(File(dir, "forms.json").readText())
@@ -372,6 +373,29 @@ class BundledDeckTest {
             assertEquals(title, Articles.withArticle(card) to card.gender)
             assertTrue(card.id in forms.forms[singular].orEmpty(), singular)
         }
+    }
+
+    /** « La toilette » is washing, « les toilettes » are the toilet: two cards, each with a line that opens the other. */
+    @Test
+    fun aSingularThatMeansSomethingElseHasACardLinkedToThePlural() {
+        val differences = WordDifferences.parse(File(dir, "differences.json").readText())
+        val plurals = all.filter { it.id.startsWith("lx-") && it.pos == "nom" && it.gender?.plural == true }
+        val pairs = plurals.mapNotNull { many ->
+            all.firstOrNull { it.pos == "nom" && it.gender?.plural == false && (it.term + "s" == many.term || it.term + "x" == many.term) }?.let { many to it }
+        }.filter { (many, one) -> many.synonyms.none { it.term == one.term } }
+        assertEquals(
+            setOf("vacance-poste", "toilette-soins", "pate-a-cuire", "lunette-astronomique", "ciseau-outil", "habit-tenue"),
+            pairs.map { it.second.id }.toSet(),
+        )
+        for ((many, one) in pairs) {
+            assertNotNull(differences.between(many.id, one.id), one.id)
+            assertTrue(many.en.none { "(un" in it || "(la " in it }, "${many.id}: ${one.id} has the meaning of the singular")
+        }
+        // Québec's « la toilette », on the page of « les toilettes », is not the washing.
+        val toilets = all.single { it.id == "lx-toilette-noun" }
+        assertNull(AlternativeCards.opens(toilets.variants.single(), toilets, candidates("toilette"), emptyMap()))
+        assertEquals("habit-tenue", opened("lx-costume-noun")["habit"])
+        assertEquals("ciseau-outil", opened("lx-burin-noun")["ciseau"])
     }
 
     private val byKey by lazy {
@@ -489,7 +513,7 @@ class BundledDeckTest {
         val unneeded = AlternativeCards.OTHER_SENSES.flatMap { (id, terms) ->
             val entry = byId[id]
             terms.filter { term ->
-                val alt = entry?.let { e -> (e.synonyms + e.antonyms).firstOrNull { it.term == term && it.card == null } }
+                val alt = entry?.let { e -> (e.variants + e.synonyms + e.antonyms).firstOrNull { it.term == term && it.card == null } }
                 // Under an ID that isn't on the list, only the rules decide.
                 alt == null || AlternativeCards.cardFor(alt, entry.copy(id = "$id-unlisted"), candidates(term).filter { it.id != id }) == null
             }.map { "$id: $it" }

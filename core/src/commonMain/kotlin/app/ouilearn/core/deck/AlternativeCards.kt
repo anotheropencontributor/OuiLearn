@@ -49,9 +49,9 @@ object AlternativeCards {
     fun opens(alt: Alternative, entry: Entry, candidates: Collection<Entry>, grammar: Map<String, String>): AlternativeTarget? {
         alt.card?.let { return AlternativeTarget.Card(it) }
         val link = LINKS[alt.term]?.takeIf { it != entry.id }?.let(AlternativeTarget::Card)
-        // A variant without a card is the entry's own word in another form.
-        if (alt in entry.variants) return link ?: AlternativeTarget.Words
         val otherSense = alt.term in OTHER_SENSES[entry.id].orEmpty()
+        // A variant without a card is the entry's own word in another form.
+        if (alt in entry.variants) return link ?: AlternativeTarget.Words.takeUnless { otherSense }
         if (!otherSense) (cardFor(alt, entry, candidates)?.let(AlternativeTarget::Card) ?: link)?.let { return it }
         lookups(alt).firstNotNullOfOrNull(grammar::get)?.let { return AlternativeTarget.Grammar(it) }
         val unsure = otherSense || candidates.any { it.id != entry.id && it.type != EntryType.Sentence && tidy(it.term) == tidy(alt.term) }
@@ -151,6 +151,7 @@ object AlternativeCards {
         "a-part" to setOf("sauf"),
         "excepte" to setOf("sauf"),
         "hormis" to setOf("sauf"),
+        "lx-toilette-noun" to setOf("toilette"),
         "mis-a-part" to setOf("sauf"),
         "vis-a-vis-de" to setOf("envers"),
     )

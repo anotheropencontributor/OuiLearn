@@ -434,7 +434,8 @@ CAPITALISED = {"noël": "Noël", "das": "DAS"}
 RESPELLED = {"traine": "traîne", "boitier": "boîtier"}
 SPELLINGS = CAPITALISED | RESPELLED
 # Nouns that name what their card teaches first in the plural: « les vacances », « des lunettes ». The card has
-# the plural as its title, and its other meanings say where the singular is used: « (une vacance) vacancy ».
+# the plural as its title. A singular in real use for something else has its own card in core.json, and
+# differences.json links the two (« une vacance », a vacancy). A rarer meaning stays: « (un tourtereau) young turtle dove ».
 # A noun whose singular is ordinary French in the same sense keeps it (« un déchet », « une instruction »).
 FEMININE_PLURAL_TITLES = {
     "toilette": "toilettes", "vacance": "vacances", "lunette": "lunettes", "pâte": "pâtes",
@@ -4051,8 +4052,9 @@ def main():
 
     ranked, genders = read_lexique(args.lexique)
     core = json.loads((DECK_DIR / "core.json").read_text(encoding="utf-8"))
-    # A number card doesn't keep out a word spelled like it: « neuf » is also new, « mille » a mile.
-    core_terms = {e["term"] for e in core["entries"] if e.get("pos") != "numéral"}
+    # A number card doesn't keep out a word spelled like it: « neuf » is also new, « mille » a mile. Nor
+    # does the singular of a plural title that has a card of its own: « une vacance » beside « les vacances ».
+    core_terms = {e["term"] for e in core["entries"] if e.get("pos") != "numéral"} - PLURAL_TITLES.keys()
 
     out = DECK_DIR / "frequency.json"
     shipped = json.loads(out.read_text(encoding="utf-8"))["entries"] if args.extend else []

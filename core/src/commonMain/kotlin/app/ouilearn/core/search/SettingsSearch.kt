@@ -82,6 +82,7 @@ class SettingsSearch(query: String) {
             bug bogue problem issue feedback contact email courriel error probleme erreur avis = report a bug, signaler un bug, signaler un bogue
             version licence license privacy credit about confidentialite propos = about ouilearn, a propos de ouilearn
             icon logo icone = icon, icone
+            foldable hinge flip flex pliable plier charniere = the fold when, pliure
             awake sleep lock standby veille verrouiller = screen on, ecran allume
             accessibility eyes accessibilite yeux = contrast, text size, contraste, taille du texte
             order shuffle random ordre melanger hasard aleatoire = order, ordre

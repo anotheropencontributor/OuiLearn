@@ -63,6 +63,8 @@ class SettingsSearchTest {
         finds("bogue", "feedback_bug")
         finds("licence", "about_title")
         finds("target", "settings_retention", "settings_daily_goal")
+        finds("foldable", "settings_follow_fold")
+        finds("pliable", "settings_follow_fold")
     }
 
     @Test

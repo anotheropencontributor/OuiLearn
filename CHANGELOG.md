@@ -180,7 +180,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - On Windows, OuiLearn reads with the Québec voices of Windows. On a Mac, a French voice you downloaded in a better quality is used first. On Linux, OuiLearn reads with eSpeak NG when Speech Dispatcher doesn't start. A voice you add while OuiLearn is open works at once.
 - The menu bar has the app's colours, also in the dark theme, and so does the title bar on a Mac. On Linux, OuiLearn follows the desktop between light and dark while it is open, and has the right size at 125, 150, and 175%.
 - OuiLearn follows the reduced motion setting of Windows, macOS, and GNOME.
-- The window can be made narrow enough to stand beside another one. When it is maximised, it opens on the screen it was moved to.
+- The window can be made narrow enough to stand beside another one. When it is maximised, it opens on the screen it was moved to. Making a low window taller with **Words and expressions** open no longer ends OuiLearn with an error.
 - In a large window, **Today** shows expressions at your level on your first day, and more of your first words on the days after.
 - The Mac download opens without asking you to accept a licence. There is a **Window** menu, and the Dock icon's menu has **Study now** and **Search**.
 - On Linux, reminders show OuiLearn's icon, the window to pick a file opens over OuiLearn, and a search for "flashcards" or « vocabulaire » in the applications menu finds OuiLearn.

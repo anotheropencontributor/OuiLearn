@@ -69,8 +69,10 @@ fun Modifier.heardAsTicked(selected: Boolean): Modifier =
 fun Modifier.saysInstead(properties: SemanticsPropertyReceiver.() -> Unit): Modifier {
     val requester = remember { FocusRequester() }
     var hasFocus by remember { mutableStateOf(false) }
+    // Read here and not in the block: once a list has dropped the control, a change that only the block reads crashes.
+    val now = hasFocus
     return focusRequester(requester).onFocusChanged { hasFocus = it.isFocused }.clearAndSetSemantics {
-        focused = hasFocus
+        focused = now
         requestFocus { requester.requestFocus() }
         properties()
     }

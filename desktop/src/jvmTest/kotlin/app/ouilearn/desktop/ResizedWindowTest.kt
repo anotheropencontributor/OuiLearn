@@ -37,6 +37,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntSize
@@ -98,6 +99,21 @@ class ResizedWindowTest {
                 assertTrue(at.height >= 48f && at.bottom <= height, "$answer is at $at in $height")
             }
         }
+    }
+
+    /** On a low page the choices above the words are part of the list, and one that has the keyboard's focus leaves it with them. */
+    @Test
+    fun theOrderOfTheWordsKeepsWorkingWhenALowWindowGrows() = window { _, resize ->
+        val order = hasContentDescription("Sort order", substring = true)
+        resize(780, 345)
+        click("Browse")
+        click("Words and expressions")
+        waitUntil("the order", 30_000) { onAllNodes(order).fetchSemanticsNodes().isNotEmpty() }
+        onNode(order).requestFocus()
+        waitForIdle()
+        resize(412, 915)
+        onNode(order).performClick()
+        onNode(hasText("Level") and hasClickAction()).assertExists()
     }
 
     /** With no room for a note beside the page any more, the one being written goes on as a page of its own. */

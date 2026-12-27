@@ -23,6 +23,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
@@ -32,11 +33,12 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * A French word or sentence in the middle of the page, on one line or more, and right after its last line the
- * button that reads it aloud. Where that line leaves no room for the button, it goes under the word. [word]
- * draws [text] in [style].
+ * button that reads it aloud. Where that line leaves no room for the button, it goes under the word, [gap] below
+ * its letters. [word] draws [text] in [style]. It is as tall as what is drawn, so the button's touch area
+ * reaches a little past it.
  */
 @Composable
-internal fun WordAndSpeaker(text: String, style: TextStyle, onSpeak: () -> Unit, word: @Composable () -> Unit) {
+internal fun WordAndSpeaker(text: String, style: TextStyle, onSpeak: () -> Unit, gap: Dp = WORD_GAP, word: @Composable () -> Unit) {
     val measurer = rememberTextMeasurer()
     val speaker = @Composable {
         val listen = stringResource(Res.string.action_listen)
@@ -51,16 +53,24 @@ internal fun WordAndSpeaker(text: String, style: TextStyle, onSpeak: () -> Unit,
         val last = lines.lineCount - 1
         val end = ceil(lines.getLineRight(last)).toInt()
         val beside = end + button.width <= width
-        val middle = ((lines.getLineTop(last) + lines.getLineBottom(last)) / 2).roundToInt()
-        // On one line the button is often the taller of the two.
-        val above = if (beside) (button.height / 2 - middle).coerceAtLeast(0) else 0
-        val top = if (beside) above + middle - button.height / 2 else drawn.height
-        layout(width, maxOf(above + drawn.height, top + button.height)) {
-            drawn.place((width - drawn.width) / 2, above)
-            button.place(if (beside) end else (width - button.width) / 2, top)
+        // The middle of the low letters, where the eye puts the middle of a line.
+        val middle = (lines.getLineBaseline(last) - 0.27f * style.fontSize.toPx()).roundToInt()
+        val inset = (button.height - SPEAKER_ICON.roundToPx()) / 2
+        val top = lines.lettersTop()
+        val bottom = lines.lettersBottom()
+        val at = if (beside) middle - button.height / 2 else bottom + gap.roundToPx() - inset
+        layout(width, if (beside) bottom - top else at + button.height - inset - top) {
+            drawn.place((width - drawn.width) / 2, -top)
+            button.place(if (beside) end else (width - button.width) / 2, at - top)
         }
     }
 }
+
+/** Between a word on a page and what stands over and under it. */
+internal val WORD_GAP = 16.dp
+
+/** The height of the speaker that is drawn in its button. */
+private val SPEAKER_ICON = 18.dp
 
 /** How much of a line [WordAndSpeaker]'s button takes. */
 internal val SPEAKER_WIDTH = 48.dp

@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -88,6 +89,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.HeadwordStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.SentenceStyle
+import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 /** The word as large as it fits, with what reads it aloud and its tags. Where it [titlesPage], a screen reader can go to it as a heading. */
@@ -114,13 +116,16 @@ fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifi
             // broken in two. Long ones still wrap at full size rather than shrinking out of reach.
             // The word stands in the middle, so on one line it leaves the button's width free on both sides.
             val whole = constraints.maxWidth
-            val room = (whole - with(density) { SPEAKER_WIDTH.roundToPx() } * 2).coerceAtLeast(0)
+            val speaker = with(density) { SPEAKER_WIDTH.roundToPx() }
+            val room = (whole - speaker * 2).coerceAtLeast(0)
             val style = remember(shown, full, room, whole, measurer) {
                 fun wide(text: String, style: TextStyle) = measurer.measure(text, style, maxLines = 1, softWrap = false).size.width
-                val single = room >= wide(shown, full) * MIN_HEADWORD_SHRINK
+                val beside = room >= wide(shown, full) * MIN_HEADWORD_SHRINK
+                // Where the button can't stand beside one line, it goes under it.
+                val single = beside || whole - speaker >= wide(shown, full) * MIN_HEADWORD_SHRINK
                 // On more lines, its longest word still has to fit on one: at the largest sizes « groupe » broke before its last letter.
                 val parts = if (single) listOf(shown) else shown.split(' ')
-                val most = if (single) room else whole
+                val most = if (beside) room else whole
                 var scale = parts.maxOf { wide(it, full) }.let { if (it > most && most > 0) most.toFloat() / it else 1f }
                 fun sized() = if (scale < 1f) full.copy(fontSize = full.fontSize * scale, lineHeight = full.lineHeight * scale) else full
                 // Letters don't narrow evenly with their size on every screen. A pixel too wide, and « heureux/heureuse » lost all that follows its slash.
@@ -136,6 +141,7 @@ fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifi
                 )
             }
         }
+        Spacer(Modifier.height(WORD_GAP))
         tags()
     }
 }
@@ -306,11 +312,15 @@ fun EntryMeaning(
 ) {
     Column(
         modifier,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
         horizontalAlignment = if (centred) Alignment.CenterHorizontally else Alignment.Start,
     ) {
         val align = if (centred) TextAlign.Center else TextAlign.Start
-        if (meanings.isNotEmpty()) Text(meanings.joinToString("; ") { en(it) }, style = MaterialTheme.typography.titleLarge, textAlign = align)
+        if (meanings.isNotEmpty()) {
+            val all = meanings.joinToString("; ") { en(it) }
+            val style = MaterialTheme.typography.titleLarge
+            Text(all, style = style, textAlign = align, modifier = Modifier.asTallAsLetters(all, style))
+        }
         ExplicitPart(entry, settings, align, onExplicitSetting)
         FormsLine(entry, settings, align)
     }

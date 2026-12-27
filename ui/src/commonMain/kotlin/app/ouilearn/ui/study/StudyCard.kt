@@ -115,11 +115,14 @@ import app.ouilearn.core.text.SoundsLike
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.FootOfPage
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.TonalIconButton
+import app.ouilearn.ui.components.WORD_GAP
+import app.ouilearn.ui.components.asTallAsLetters
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.headwordFor
@@ -184,6 +187,7 @@ import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.res.study_sounds_like
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.screenSpring
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
@@ -291,17 +295,13 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                 CardLead(state, scroll, least = if (afloat && underSwitch) 0.dp else if (state.easier) 8.dp else 24.dp)
                 if (state.easier) {
                     EasierWordLabel(onKnown = { vm.flag(Flag.Mastered) }, onStop = { vm.setMixEasier(false) })
-                    Spacer(Modifier.height(8.dp))
+                    // A chip's touch area is 8 dp taller than the chip.
+                    Spacer(Modifier.height(WORD_GAP - 8.dp))
                 }
                 if (state.practice) {
                     // Said on every card, so a learner who forgot turning the setting off isn't surprised.
-                    Text(
-                        stringResource(Res.string.study_practice_label),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
-                    Spacer(Modifier.height(8.dp))
+                    CentredLine(stringResource(Res.string.study_practice_label), MaterialTheme.typography.labelLarge)
+                    Spacer(Modifier.height(WORD_GAP))
                 }
                 if (state.newWord && !state.easier) {
                     Tag(
@@ -309,7 +309,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                         MaterialTheme.colorScheme.primaryContainer,
                         MaterialTheme.colorScheme.onPrimaryContainer,
                     )
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(WORD_GAP))
                 }
                 val inView = rememberAnswerInView(state.cardToken) { scroll.viewportSize }
                 Spacer(inView.question())
@@ -357,7 +357,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                                 VerdictBanner(it.verdict, matched, state.typed, sentence = entry.term.takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
                             }
                             if (card.direction == Direction.Production) {
-                                Headword(entry, settings, vm::speak)
+                                Headword(entry, settings, vm::speak, Modifier.padding(top = Spacing.m))
                                 Spacer(Modifier.height(16.dp))
                             }
                             EntryDetails(
@@ -544,12 +544,7 @@ private fun ListeningPrompt(
         return
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(
-            stringResource(Res.string.study_listening_prompt),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
+        CentredLine(stringResource(Res.string.study_listening_prompt), MaterialTheme.typography.titleMedium)
         // A word with a homophone can't be told by ear alone, and neither can « avoir » the noun from
         // the verb, so the prompt says so and gives the part of speech to go on.
         if (soundsLike != null || sameSpelling) {
@@ -583,42 +578,28 @@ private fun ListeningPrompt(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean) {
-    val style = MaterialTheme.typography.headlineMedium
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val base = MaterialTheme.typography.headlineMedium
+    val style = base.copy(fontSize = base.fontSize * settings.cardTextScale, lineHeight = base.lineHeight * settings.cardTextScale)
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(WORD_GAP)) {
         // The first meanings only: a list that runs to a watering can's nozzle makes a guessing game.
         // The rest are on the back with the answer.
         val asked = if (revealed) entry.en.take(PROMPT_GLOSSES) else remember(entry) { CardPrompt.meanings(entry, PROMPT_GLOSSES) }
-        Text(
-            asked.joinToString("; ") { en(it) },
-            style = style.copy(
-                fontSize = style.fontSize * settings.cardTextScale,
-                lineHeight = style.lineHeight * settings.cardTextScale,
-            ),
-            textAlign = TextAlign.Center,
-        )
+        val meanings = asked.joinToString("; ") { en(it) }
+        Text(meanings, style = style, textAlign = TextAlign.Center, modifier = Modifier.asTallAsLetters(meanings, style))
         // A long part of speech (« loc. impersonnelle · impersonal phrase ») wraps rather than running off a phone.
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(6.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                typeLabel(entry.type),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            CentredLine(typeLabel(entry.type), MaterialTheme.typography.labelLarge)
             // Says whether "patient" wants the noun or the adjective.
             entry.pos?.let { PosTag(it) }
             val register = entry.register
             if (settings.showRegister && register != Register.Neutral) RegisterTag(register)
             RegionTag(entry.region)
         }
-        Text(
-            stringResource(Res.string.study_in_french),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
+        CentredLine(stringResource(Res.string.study_in_french), MaterialTheme.typography.bodyMedium)
     }
 }
 

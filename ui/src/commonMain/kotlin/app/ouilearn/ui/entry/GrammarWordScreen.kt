@@ -12,6 +12,7 @@
 package app.ouilearn.ui.entry
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -40,7 +41,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -57,6 +57,7 @@ import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.LeaveLinksButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.LinkKind
@@ -243,7 +244,7 @@ fun GrammarWordScreen(
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
             Column(
-                Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 8.dp),
+                Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 val colors = MaterialTheme.colorScheme
@@ -253,7 +254,9 @@ fun GrammarWordScreen(
                         Tag(word.level.name, colors.surfaceContainerHighest, colors.onSurfaceVariant)
                     }
                 }
-                if (word.gloss.isNotBlank()) Text(en(word.gloss), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+                if (word.gloss.isNotBlank()) {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { CentredLine(en(word.gloss), MaterialTheme.typography.titleLarge, colors.onSurface) }
+                }
                 // A note is English with French in it, so it is spaced as French is.
                 word.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) }
                 val own = state.ownCardId

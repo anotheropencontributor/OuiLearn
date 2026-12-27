@@ -427,16 +427,15 @@ fun Ask(
         .copy(fontFamily = LocalCardFont.current, textAlign = TextAlign.Center)
     Column(
         Modifier.fillMaxWidth().padding(vertical = Spacing.m),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(WORD_GAP),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (tags != null) Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) { tags() }
-        if (line != null) {
-            Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-        }
+        if (line != null) CentredLine(line, MaterialTheme.typography.bodyMedium)
         BoxWithConstraints(contentAlignment = Alignment.Center) {
             val style = full.keepingWhole(longestWord(listOf(asked), full), maxWidth)
-            if (onListen != null) WordAndSpeaker(asked, style, onListen) { content(style) } else content(style)
+            if (onListen != null) WordAndSpeaker(asked, style, onListen) { content(style) }
+            else Box(Modifier.asTallAsLetters(asked, style)) { content(style) }
         }
         under?.invoke(this)
     }

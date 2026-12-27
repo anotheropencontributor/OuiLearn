@@ -532,7 +532,7 @@ private fun EntryPage(
         OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding)) {
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().imePadding().overviewRoom(beside)) {
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(cueScroll).padding(horizontal = 20.dp, vertical = 8.dp),
+                    Modifier.fillMaxSize().verticalScroll(cueScroll).padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     val narrow = !overviewShown(beside)

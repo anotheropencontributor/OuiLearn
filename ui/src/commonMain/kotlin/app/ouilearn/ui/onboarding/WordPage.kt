@@ -62,6 +62,7 @@ import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.WORD_GAP
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
@@ -139,7 +140,7 @@ internal fun WordPage(first: FirstWord?, saving: Boolean, keys: Boolean, onSpeak
                             MaterialTheme.colorScheme.primaryContainer,
                             MaterialTheme.colorScheme.onPrimaryContainer,
                         )
-                        Spacer(Modifier.height(Spacing.s))
+                        Spacer(Modifier.height(WORD_GAP))
                         Headword(entry, settings, onSpeak)
                         if (revealed) {
                             Spacer(Modifier.height(Spacing.xl))

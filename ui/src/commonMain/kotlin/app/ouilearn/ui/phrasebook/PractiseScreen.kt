@@ -50,6 +50,7 @@ import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.Ask
+import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
@@ -207,7 +208,7 @@ fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
                     line = fr(d.situation.title(frenchUi())),
                     asked = prompt,
                     under = {
-                        Text(
+                        CentredLine(
                             stringResource(
                                 Res.string.practise_question,
                                 stringResource(
@@ -222,9 +223,7 @@ fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
                                     },
                                 ),
                             ),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
+                            MaterialTheme.typography.bodyLarge,
                         )
                     },
                 ) { style -> Text(prompt, style = style) }

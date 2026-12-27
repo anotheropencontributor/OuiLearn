@@ -60,7 +60,7 @@ interface Speaker {
 
     companion object {
         /** [text] as it is read aloud, which is also what a dictation is checked against. */
-        fun speakable(text: String): String = Punctuation.spoken(text)
+        fun speakable(text: String): String = Punctuation.said(text)
 
         /** A paragraph of a text as it is read aloud: as it is written, brackets included. */
         fun paragraph(text: String): String = text.replace(CUT, "").trim()

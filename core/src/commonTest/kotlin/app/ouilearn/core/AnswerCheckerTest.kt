@@ -769,6 +769,11 @@ class AnswerCheckerTest {
         assertEquals("49 3", Punctuation.spoken("49.3"))
         assertEquals("afin de", Punctuation.spoken("afin de + infinitif / afin que + subjonctif"))
         assertEquals("Il fait beau.", Punctuation.spoken("Il fait beau."))
+        assertEquals("salut, ça va ?", Punctuation.said("slt, ça va ?"))
+        assertEquals("pourquoi", Punctuation.said("pk / pq"))
+        assertEquals("s'il te plaît, s'il vous plaît", Punctuation.said("stp / svp"))
+        assertEquals("un rendez-vous", Punctuation.said("un RDV"))
+        for (spelt in listOf("mdr", "une BD", "un scooter de 50 cc")) assertEquals(spelt, Punctuation.said(spelt))
     }
 
     @Test

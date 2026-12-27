@@ -1071,7 +1071,8 @@ class BundledDeckTest {
     @Test
     fun noWordIsInTwoDecks() {
         // « Le Japon » is the country, « un japon » its porcelain.
-        val byTerm = all.filter { it.type == EntryType.Word && it.id != "lx-japon-noun" }
+        // « Écœurant » is sickening everywhere, and high praise in Québec: a card for each, linked in differences.json.
+        val byTerm = all.filter { it.type == EntryType.Word && it.id != "lx-japon-noun" && it.id != "qc-ecoeurant" }
             .groupBy { "${it.term.lowercase()}|${it.pos}" }.filterValues { it.size > 1 }
         assertTrue(byTerm.isEmpty(), "Same word in several entries: ${byTerm.values.map { g -> g.map { it.id } }}")
     }
@@ -1336,9 +1337,10 @@ class BundledDeckTest {
                 listOf(entry.term, shown, Punctuation.display(shown, region)).distinct().forEach { french(it, bare = true) }
                 withArticle?.let { listOf(it, Punctuation.display(it, region)).distinct().forEach { typed -> french(typed, bare = false) } }
                 for (read in listOfNotNull(shown, withArticle)) {
-                    val typed = Punctuation.spoken(read)
-                    val got = plain.checkHeard(typed, entry, region, emptyList()).verdict
-                    if (got != Verdict.Correct) wrong += "${entry.id} $region heard « $typed »: $got"
+                    for (typed in listOf(Punctuation.said(read), Punctuation.spoken(read)).distinct()) {
+                        val got = plain.checkHeard(typed, entry, region, emptyList()).verdict
+                        if (got != Verdict.Correct) wrong += "${entry.id} $region heard « $typed »: $got"
+                    }
                 }
             }
             for (meaning in entry.en) {

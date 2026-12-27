@@ -17721,7 +17721,7 @@
    "id": "qc-ecoeurant",
    "type": "word",
    "level": "B2",
-   "term": "écœurant(e)",
+   "term": "écœurant",
    "pos": "adjectif",
    "register": "familier",
    "region": "qc",
@@ -17745,6 +17745,9 @@
     "gross",
     "nauseating",
     "sickening"
+   ],
+   "feminine": [
+    "écœurante"
    ]
   },
   {

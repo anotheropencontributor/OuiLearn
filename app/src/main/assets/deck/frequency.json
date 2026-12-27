@@ -205498,8 +205498,7 @@
    "level": "C1",
    "term": "écœurant",
    "en": [
-    "sickening, nauseating",
-    "(Québec, informal) awesome, great"
+    "sickening, nauseating"
    ],
    "pos": "adjectif",
    "rank": 7020,
@@ -205519,6 +205518,10 @@
      "fr": "Ce mélange a une odeur écœurante.",
      "en": "This mixture has a sickening smell."
     }
+   ],
+   "accept": [
+    "awesome",
+    "great"
    ]
   },
   {

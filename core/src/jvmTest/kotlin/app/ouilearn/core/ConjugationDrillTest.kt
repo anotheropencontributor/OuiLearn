@@ -860,6 +860,9 @@ class ConjugationDrillTest {
             "falloir" to setOf(VerbTense.Imperatif) to 0,
             "advenir" to setOf(VerbTense.Present, VerbTense.Imperatif) to 2,
             "renaître" to setOf(VerbTense.Present, VerbTense.PasseCompose) to 6,
+            "pouvoir" to setOf(VerbTense.Present, VerbTense.PasseRecent) to 6,
+            "devoir" to setOf(VerbTense.PasseRecent) to 0,
+            "manger" to setOf(VerbTense.PasseRecent) to 6,
             "frire" to setOf(VerbTense.Present) to 3,
         )
         for ((asked, forms) in counts) {

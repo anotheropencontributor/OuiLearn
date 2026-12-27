@@ -61,6 +61,10 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "« Distributrice » is read as the feminine of « distributeur ». « Une distributrice » is a vending machine in Québec.",
     ),
     TapException(
+        "spectacle était vraiment [écœurant]", "qc-ecoeurant", "Le spectacle était vraiment écœurant !",
+        "« Écœurant » is read as sickening, which it is everywhere. Said of a show in Québec, it is praise: awesome.",
+    ),
+    TapException(
         "autre [douillette]", "qc-douillette", "Prends une autre douillette, il fait froid cette nuit.",
         "After « autre », « douillette » is read as the adjective « douillet » (cosy, soft). « Une autre douillette » is a duvet in Québec, the noun.",
     ),

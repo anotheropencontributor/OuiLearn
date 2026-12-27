@@ -739,6 +739,7 @@ class WordMarkerTest {
         assertTrue(ids("Elle se mit à rire.").any { it.second == "se-mettre-a" })
         assertTrue(ids("Je ne pense pas que ce soit possible.").none { it.second == "que-ce-soit" })
         assertTrue(ids("Que ce soit en train ou en avion, c'est long.").any { it.second == "que-ce-soit" })
+        assertTrue(("écœurante" to "lx-ecoeurant-adj") in ids("Ce mélange a une odeur écœurante."))
         assertTrue(ids("Je te tiens au courant.").none { it.second == "tenir-a" })
         assertTrue(ids("Quel rapport peut-il avoir à ma situation ?").none { it.second == "avoir-a-infinitif" })
         assertTrue(ids("En allant à la poste, j'ai vu Paul.").none { it.second == "s-en-aller" })

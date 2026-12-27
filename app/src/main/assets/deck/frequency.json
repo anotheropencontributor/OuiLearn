@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 60,
+ "version": 61,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -37136,7 +37136,7 @@
    "id": "lx-soucier-verb",
    "type": "word",
    "level": "B1",
-   "term": "soucier",
+   "term": "se soucier",
    "en": [
     "(se soucier de) to worry about, to care about"
    ],
@@ -83671,9 +83671,9 @@
    "id": "lx-marrer-verb",
    "type": "word",
    "level": "B1",
-   "term": "marrer",
+   "term": "se marrer",
    "en": [
-    "(se marrer) to have a laugh"
+    "to have a laugh"
    ],
    "pos": "verbe",
    "rank": 3116,
@@ -106464,9 +106464,9 @@
    "id": "lx-approprier-verb",
    "type": "word",
    "level": "B2",
-   "term": "approprier",
+   "term": "s'approprier",
    "en": [
-    "(s'approprier) to appropriate, to take over"
+    "to appropriate, to take over"
    ],
    "pos": "verbe",
    "rank": 4016,
@@ -113252,10 +113252,6 @@
    "synonyms": [
     {
      "term": "nourrir"
-    },
-    {
-     "term": "repaître",
-     "register": "littéraire"
     },
     {
      "term": "donner à manger"
@@ -121391,9 +121387,9 @@
    "id": "lx-meprendre-verb",
    "type": "word",
    "level": "B2",
-   "term": "méprendre",
+   "term": "se méprendre",
    "en": [
-    "(se méprendre) to be mistaken (se méprendre sur: about), to misunderstand"
+    "to be mistaken (se méprendre sur: about), to misunderstand"
    ],
    "pos": "verbe",
    "rank": 4618,
@@ -130698,9 +130694,9 @@
    "id": "lx-remarier-verb",
    "type": "word",
    "level": "B2",
-   "term": "remarier",
+   "term": "se remarier",
    "en": [
-    "(se remarier) to remarry, to get married again"
+    "to remarry, to get married again"
    ],
    "pos": "verbe",
    "rank": 5002,
@@ -138248,10 +138244,10 @@
    "id": "lx-devouer-verb",
    "type": "word",
    "level": "B2",
-   "term": "dévouer",
+   "term": "se dévouer",
    "en": [
     "(se dévouer à) to devote oneself to",
-    "(se dévouer) to volunteer (for an unwelcome task)"
+    "to volunteer (for an unwelcome task)"
    ],
    "pos": "verbe",
    "rank": 5307,
@@ -142735,9 +142731,9 @@
    "id": "lx-magner-verb",
    "type": "word",
    "level": "B2",
-   "term": "magner",
+   "term": "se magner",
    "en": [
-    "(se magner) to hurry up, to get a move on (informal)"
+    "to hurry up, to get a move on (informal)"
    ],
    "pos": "verbe",
    "rank": 5492,
@@ -143770,9 +143766,9 @@
    "id": "lx-refugier-verb",
    "type": "word",
    "level": "B2",
-   "term": "réfugier",
+   "term": "se réfugier",
    "en": [
-    "(se réfugier) to take refuge, to shelter"
+    "to take refuge, to shelter"
    ],
    "pos": "verbe",
    "rank": 5535,
@@ -157368,7 +157364,7 @@
    "id": "lx-acharner-verb",
    "type": "word",
    "level": "C1",
-   "term": "acharner",
+   "term": "s'acharner",
    "en": [
     "(s'acharner sur, contre) to hound, to go at relentlessly",
     "(s'acharner à) to try desperately to, to persist in"
@@ -167733,9 +167729,9 @@
    "id": "lx-bagarrer-verb",
    "type": "word",
    "level": "B2",
-   "term": "bagarrer",
+   "term": "se bagarrer",
    "en": [
-    "(se bagarrer) to fight, to scrap"
+    "to fight, to scrap"
    ],
    "pos": "verbe",
    "rank": 6500,
@@ -176281,9 +176277,9 @@
    "id": "lx-immiscer-verb",
    "type": "word",
    "level": "C1",
-   "term": "immiscer",
+   "term": "s'immiscer",
    "en": [
-    "(s'immiscer) to interfere, to meddle"
+    "to interfere, to meddle"
    ],
    "pos": "verbe",
    "rank": 6845,
@@ -186816,9 +186812,9 @@
    "id": "lx-crasher-verb",
    "type": "word",
    "level": "C1",
-   "term": "crasher",
+   "term": "se crasher",
    "en": [
-    "(se crasher, informal) to crash"
+    "(informal) to crash"
    ],
    "pos": "verbe",
    "rank": 7268,
@@ -191380,9 +191376,9 @@
    "id": "lx-terrer-verb",
    "type": "word",
    "level": "C1",
-   "term": "terrer",
+   "term": "se terrer",
    "en": [
-    "(se terrer) to go to ground, to hide away, to hole up"
+    "to go to ground, to hide away, to hole up"
    ],
    "pos": "verbe",
    "rank": 7452,
@@ -197975,9 +197971,9 @@
    "id": "lx-evaporer-verb",
    "type": "word",
    "level": "C1",
-   "term": "évaporer",
+   "term": "s'évaporer",
    "en": [
-    "(s'évaporer) to evaporate, to vanish into thin air"
+    "to evaporate, to vanish into thin air"
    ],
    "pos": "verbe",
    "rank": 7715,
@@ -233096,9 +233092,9 @@
    "id": "lx-gourer-verb",
    "type": "word",
    "level": "C1",
-   "term": "gourer",
+   "term": "se gourer",
    "en": [
-    "(informal, se gourer) to get it wrong, to make a mistake"
+    "(informal) to get it wrong, to make a mistake"
    ],
    "pos": "verbe",
    "rank": 9182,
@@ -238065,7 +238061,7 @@
    "id": "lx-conformer-verb",
    "type": "word",
    "level": "C1",
-   "term": "conformer",
+   "term": "se conformer",
    "en": [
     "(se conformer à) to comply with, to conform to"
    ],
@@ -238532,9 +238528,9 @@
    "id": "lx-morfondre-verb",
    "type": "word",
    "level": "C1",
-   "term": "morfondre",
+   "term": "se morfondre",
    "en": [
-    "(se morfondre) to mope, to languish"
+    "to mope, to languish"
    ],
    "pos": "verbe",
    "rank": 9410,
@@ -240733,9 +240729,9 @@
    "id": "lx-accroupir-verb",
    "type": "word",
    "level": "C1",
-   "term": "accroupir",
+   "term": "s'accroupir",
    "en": [
-    "(s'accroupir) to crouch, to squat"
+    "to crouch, to squat"
    ],
    "pos": "verbe",
    "rank": 9504,
@@ -241808,10 +241804,10 @@
    "id": "lx-vautrer-verb",
    "type": "word",
    "level": "C1",
-   "term": "vautrer",
+   "term": "se vautrer",
    "en": [
-    "(se vautrer) to sprawl, to wallow",
-    "(se vautrer, informal) to fall flat, to come a cropper"
+    "to sprawl, to wallow",
+    "(informal) to fall flat, to come a cropper"
    ],
    "pos": "verbe",
    "rank": 9550,
@@ -248445,9 +248441,9 @@
    "id": "lx-blottir-verb",
    "type": "word",
    "level": "C1",
-   "term": "blottir",
+   "term": "se blottir",
    "en": [
-    "(se blottir) to snuggle up, to huddle, to curl up"
+    "to snuggle up, to huddle, to curl up"
    ],
    "pos": "verbe",
    "rank": 9832,
@@ -253461,9 +253457,9 @@
    "id": "lx-rememorer-verb",
    "type": "word",
    "level": "C1",
-   "term": "remémorer",
+   "term": "se remémorer",
    "en": [
-    "(se remémorer) to recall, to remember"
+    "to recall, to remember"
    ],
    "pos": "verbe",
    "rank": 10042,
@@ -263330,9 +263326,9 @@
    "id": "lx-ensuivre-verb",
    "type": "word",
    "level": "C1",
-   "term": "ensuivre",
+   "term": "s'ensuivre",
    "en": [
-    "(s'ensuivre) to follow, to ensue (il s'ensuit que: it follows that)"
+    "to follow, to ensue (il s'ensuit que: it follows that)"
    ],
    "pos": "verbe",
    "rank": 10460,
@@ -264967,7 +264963,7 @@
    "id": "lx-apparenter-verb",
    "type": "word",
    "level": "C1",
-   "term": "apparenter",
+   "term": "s'apparenter",
    "en": [
     "(s'apparenter à) to be similar to, to be akin to"
    ],
@@ -267329,9 +267325,9 @@
    "id": "lx-goinfrer-verb",
    "type": "word",
    "level": "C1",
-   "term": "goinfrer",
+   "term": "se goinfrer",
    "en": [
-    "(se goinfrer, informal) to stuff oneself, to pig out"
+    "(informal) to stuff oneself, to pig out"
    ],
    "pos": "verbe",
    "rank": 10630,
@@ -268546,9 +268542,9 @@
    "id": "lx-autodetruire-verb",
    "type": "word",
    "level": "C1",
-   "term": "autodétruire",
+   "term": "s'autodétruire",
    "en": [
-    "(s'autodétruire) to self-destruct"
+    "to self-destruct"
    ],
    "pos": "verbe",
    "rank": 10681,
@@ -272578,9 +272574,9 @@
    "id": "lx-aliter-verb",
    "type": "word",
    "level": "C1",
-   "term": "aliter",
+   "term": "s'aliter",
    "en": [
-    "(s'aliter) to take to one's bed",
+    "to take to one's bed",
     "(alité) bedridden"
    ],
    "pos": "verbe",
@@ -275565,9 +275561,9 @@
    "id": "lx-empiffrer-verb",
    "type": "word",
    "level": "C1",
-   "term": "empiffrer",
+   "term": "s'empiffrer",
    "en": [
-    "(s'empiffrer, informal) to stuff oneself"
+    "(informal) to stuff oneself"
    ],
    "pos": "verbe",
    "rank": 10974,
@@ -275576,7 +275572,8 @@
    ],
    "synonyms": [
     {
-     "term": "se goinfrer"
+     "term": "se goinfrer",
+     "register": "familier"
     }
    ],
    "register": "familier",
@@ -289435,7 +289432,7 @@
    "id": "lx-enticher-verb",
    "type": "word",
    "level": "C1",
-   "term": "enticher",
+   "term": "s'enticher",
    "en": [
     "(s'enticher de) to become infatuated with"
    ],
@@ -294595,9 +294592,9 @@
    "id": "lx-tremousser-verb",
    "type": "word",
    "level": "C1",
-   "term": "trémousser",
+   "term": "se trémousser",
    "en": [
-    "(se trémousser) to wiggle, to jig about"
+    "to wiggle, to jig about"
    ],
    "pos": "verbe",
    "rank": 11770,
@@ -295769,7 +295766,7 @@
    "id": "lx-empresser-verb",
    "type": "word",
    "level": "C1",
-   "term": "empresser",
+   "term": "s'empresser",
    "en": [
     "(s'empresser de) to hasten to, to be quick to",
     "(s'empresser auprès de) to fuss over"
@@ -304419,7 +304416,7 @@
    "id": "lx-delecter-verb",
    "type": "word",
    "level": "C2",
-   "term": "délecter",
+   "term": "se délecter",
    "en": [
     "(se délecter de) to revel in, to relish, to delight in"
    ],
@@ -305877,9 +305874,9 @@
    "id": "lx-ecrier-verb",
    "type": "word",
    "level": "C2",
-   "term": "écrier",
+   "term": "s'écrier",
    "en": [
-    "(s'écrier) to exclaim, to cry out"
+    "to exclaim, to cry out"
    ],
    "pos": "verbe",
    "rank": 12251,
@@ -308131,9 +308128,9 @@
    "id": "lx-desister-verb",
    "type": "word",
    "level": "C2",
-   "term": "désister",
+   "term": "se désister",
    "en": [
-    "(se désister) to withdraw, to stand down"
+    "to withdraw, to stand down"
    ],
    "pos": "verbe",
    "rank": 12349,
@@ -309227,9 +309224,9 @@
    "id": "lx-coltiner-verb",
    "type": "word",
    "level": "C2",
-   "term": "coltiner",
+   "term": "se coltiner",
    "en": [
-    "(se coltiner, informal) to get lumbered with, to have to lug"
+    "(informal) to get lumbered with, to have to lug"
    ],
    "pos": "verbe",
    "rank": 12398,
@@ -317575,9 +317572,9 @@
    "id": "lx-affaisser-verb",
    "type": "word",
    "level": "C2",
-   "term": "affaisser",
+   "term": "s'affaisser",
    "en": [
-    "(s'affaisser) to subside, to sink, to sag, to collapse"
+    "to subside, to sink, to sag, to collapse"
    ],
    "pos": "verbe",
    "rank": 12750,
@@ -318303,9 +318300,9 @@
    "id": "lx-enliser-verb",
    "type": "word",
    "level": "C2",
-   "term": "enliser",
+   "term": "s'enliser",
    "en": [
-    "(s'enliser) to get stuck, to sink (in mud, sand), to get bogged down"
+    "to get stuck, to sink (in mud, sand), to get bogged down"
    ],
    "pos": "verbe",
    "rank": 12779,
@@ -330776,9 +330773,9 @@
    "id": "lx-parjurer-verb",
    "type": "word",
    "level": "C2",
-   "term": "parjurer",
+   "term": "se parjurer",
    "en": [
-    "(se parjurer) to perjure oneself, to break one's oath"
+    "to perjure oneself, to break one's oath"
    ],
    "pos": "verbe",
    "rank": 13292,
@@ -339066,6 +339063,7 @@
    "level": "C2",
    "term": "costumer",
    "en": [
+    "to dress (someone) up",
     "(se costumer en) to dress up as (costumé: in fancy dress)"
    ],
    "pos": "verbe",
@@ -341210,9 +341208,9 @@
    "id": "lx-recroqueviller-verb",
    "type": "word",
    "level": "C2",
-   "term": "recroqueviller",
+   "term": "se recroqueviller",
    "en": [
-    "(se recroqueviller) to curl up, to huddle up, to shrivel up"
+    "to curl up, to huddle up, to shrivel up"
    ],
    "pos": "verbe",
    "rank": 13725,
@@ -346927,7 +346925,7 @@
    "id": "lx-departir-verb",
    "type": "word",
    "level": "C2",
-   "term": "départir",
+   "term": "se départir",
    "en": [
     "(se départir de) to lose, to abandon (one's calm, one's smile)"
    ],
@@ -349679,9 +349677,9 @@
    "id": "lx-dandiner-verb",
    "type": "word",
    "level": "C2",
-   "term": "dandiner",
+   "term": "se dandiner",
    "en": [
-    "(se dandiner) to waddle"
+    "to waddle"
    ],
    "pos": "verbe",
    "rank": 14078,
@@ -349880,9 +349878,9 @@
    "id": "lx-maquer-verb",
    "type": "word",
    "level": "C2",
-   "term": "maquer",
+   "term": "se maquer",
    "en": [
-    "(se maquer) to shack up, to pair up (with someone)"
+    "to shack up, to pair up (with someone)"
    ],
    "pos": "verbe",
    "rank": 14086,
@@ -351743,7 +351741,7 @@
    "id": "lx-enquerir-verb",
    "type": "word",
    "level": "C2",
-   "term": "enquérir",
+   "term": "s'enquérir",
    "en": [
     "(s'enquérir de) to enquire about"
    ],
@@ -390198,9 +390196,9 @@
    "id": "lx-exclamer-verb",
    "type": "word",
    "level": "C2",
-   "term": "exclamer",
+   "term": "s'exclamer",
    "en": [
-    "(s'exclamer) to exclaim"
+    "to exclaim"
    ],
    "pos": "verbe",
    "rank": 15789,
@@ -401964,9 +401962,9 @@
    "id": "lx-cuiter-verb",
    "type": "word",
    "level": "C2",
-   "term": "cuiter",
+   "term": "se cuiter",
    "en": [
-    "(se cuiter) to get plastered, to get drunk"
+    "to get plastered, to get drunk"
    ],
    "pos": "verbe",
    "rank": 16289,
@@ -408536,7 +408534,7 @@
    "id": "lx-repaitre-verb",
    "type": "word",
    "level": "C2",
-   "term": "repaître",
+   "term": "se repaître",
    "en": [
     "(se repaître de) to feed on, to feast on"
    ],
@@ -409424,9 +409422,9 @@
    "id": "lx-mutiner-verb",
    "type": "word",
    "level": "C2",
-   "term": "mutiner",
+   "term": "se mutiner",
    "en": [
-    "(se mutiner) to mutiny, to rebel"
+    "to mutiny, to rebel"
    ],
    "pos": "verbe",
    "rank": 16602,
@@ -409750,9 +409748,9 @@
    "id": "lx-autoproclamer-verb",
    "type": "word",
    "level": "C2",
-   "term": "autoproclamer",
+   "term": "s'autoproclamer",
    "en": [
-    "(s'autoproclamer) to proclaim oneself, to declare oneself"
+    "to proclaim oneself, to declare oneself"
    ],
    "pos": "verbe",
    "rank": 16616,
@@ -414216,7 +414214,7 @@
    "id": "lx-evertuer-verb",
    "type": "word",
    "level": "C2",
-   "term": "évertuer",
+   "term": "s'évertuer",
    "en": [
     "(s'évertuer à) to strive to, to do one's utmost to"
    ],
@@ -416287,9 +416285,9 @@
    "id": "lx-decarcasser-verb",
    "type": "word",
    "level": "C2",
-   "term": "décarcasser",
+   "term": "se décarcasser",
    "en": [
-    "(informal, se décarcasser) to go to a lot of trouble, to bend over backwards"
+    "(informal) to go to a lot of trouble, to bend over backwards"
    ],
    "pos": "verbe",
    "rank": 16892,
@@ -425217,7 +425215,7 @@
    "id": "lx-echiner-verb",
    "type": "word",
    "level": "C2",
-   "term": "échiner",
+   "term": "s'échiner",
    "en": [
     "(s'échiner à) to wear oneself out (doing)"
    ],
@@ -434078,9 +434076,9 @@
    "id": "lx-devergonder-verb",
    "type": "word",
    "level": "C2",
-   "term": "dévergonder",
+   "term": "se dévergonder",
    "en": [
-    "(se dévergonder) to go off the rails, to become shameless"
+    "to go off the rails, to become shameless"
    ],
    "pos": "verbe",
    "rank": 17640,
@@ -452691,9 +452689,9 @@
    "id": "lx-rebiffer-verb",
    "type": "word",
    "level": "C2",
-   "term": "rebiffer",
+   "term": "se rebiffer",
    "en": [
-    "(se rebiffer) to hit back, to rebel"
+    "to hit back, to rebel"
    ],
    "pos": "verbe",
    "rank": 18462,
@@ -469485,9 +469483,9 @@
    "id": "lx-miter-verb",
    "type": "word",
    "level": "C2",
-   "term": "miter",
+   "term": "se miter",
    "en": [
-    "(se miter) to become moth-eaten",
+    "to become moth-eaten",
     "(mité) moth-eaten"
    ],
    "pos": "verbe",
@@ -469772,9 +469770,9 @@
    "id": "lx-radiner-verb",
    "type": "word",
    "level": "C2",
-   "term": "radiner",
+   "term": "se radiner",
    "en": [
-    "(informal, se radiner) to turn up, to show up"
+    "(informal) to turn up, to show up"
    ],
    "pos": "verbe",
    "rank": 19197,
@@ -477674,9 +477672,9 @@
    "id": "lx-ebattre-verb",
    "type": "word",
    "level": "C2",
-   "term": "ébattre",
+   "term": "s'ébattre",
    "en": [
-    "(s'ébattre) to frolic, to frisk about"
+    "to frolic, to frisk about"
    ],
    "pos": "verbe",
    "rank": 19541,
@@ -477722,9 +477720,9 @@
    "id": "lx-etioler-verb",
    "type": "word",
    "level": "C2",
-   "term": "étioler",
+   "term": "s'étioler",
    "en": [
-    "(s'étioler) to wilt, to wither, to decline"
+    "to wilt, to wither, to decline"
    ],
    "pos": "verbe",
    "rank": 19543,
@@ -483349,9 +483347,9 @@
    "id": "lx-encrouter-verb",
    "type": "word",
    "level": "C2",
-   "term": "encroûter",
+   "term": "s'encroûter",
    "en": [
-    "(s'encroûter) to get into a rut, to stagnate"
+    "to get into a rut, to stagnate"
    ],
    "pos": "verbe",
    "rank": 19790,
@@ -483430,9 +483428,9 @@
    "id": "lx-esclaffer-verb",
    "type": "word",
    "level": "C2",
-   "term": "esclaffer",
+   "term": "s'esclaffer",
    "en": [
-    "(s'esclaffer) to burst out laughing, to guffaw"
+    "to burst out laughing, to guffaw"
    ],
    "pos": "verbe",
    "rank": 19793,
@@ -492725,9 +492723,9 @@
    "id": "lx-sustenter-verb",
    "type": "word",
    "level": "C2",
-   "term": "sustenter",
+   "term": "se sustenter",
    "en": [
-    "(se sustenter) to take sustenance, to eat (humorous)"
+    "to take sustenance, to eat (humorous)"
    ],
    "pos": "verbe",
    "rank": 20204,

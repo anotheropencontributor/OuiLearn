@@ -20,6 +20,7 @@ import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.TypedNoun
+import app.ouilearn.core.text.Figures
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.REFLEXIVE
 import app.ouilearn.core.text.WordMarker
@@ -89,11 +90,19 @@ class ListMatcher(private val marker: WordMarker) {
         list.englishFirst?.let { return it }
         val pairs = list.lines.mapNotNull { line -> line.second?.let { line.first to it } }
         fun count(frenchOf: (Pair<String, String>) -> String, englishOf: (Pair<String, String>) -> String) =
-            pairs.count { ENGLISH_START.containsMatchIn(englishOf(it)) || looksFrench(frenchOf(it)) }
+            pairs.count {
+                val french = frenchOf(it)
+                val english = englishOf(it)
+                // « Four » is an oven, but not beside a 4.
+                !isEnglishFor(french, figures = english) && (isEnglishFor(english, figures = french) || ENGLISH_START.containsMatchIn(english) || looksFrench(french))
+            }
         return count({ it.second }, { it.first }) > count({ it.first }, { it.second })
     }
 
     private fun looksFrench(text: String): Boolean = ListedFrench.read(text).let { TypedNoun.read(it.text).article || written(it).isNotEmpty() }
+
+    private fun isEnglishFor(text: String, figures: String): Boolean =
+        numberCards(figures).any { id -> marker.word(id)?.gloss.orEmpty().split(',', ';').any { it.trim().equals(text.trim(), ignoreCase = true) } }
 
     /** The words of [list] in its order, each once, with [entries] of those [wanted]. */
     fun items(list: WordList, englishFirst: Boolean, entries: Map<String, Entry>): List<ListItem> {
@@ -116,7 +125,10 @@ class ListMatcher(private val marker: WordMarker) {
     private fun match(french: ListedFrench, english: List<String>, entries: Map<String, Entry>): ListMatch {
         val written = written(french).mapNotNull { entries[it.id] }.filter { it.type != EntryType.Sentence }.distinct()
         if (written.isEmpty()) {
-            val near = near(french).mapNotNull { entries[it.id] }.distinct()
+            val number = numberCards(french.text)
+            // « 4 = four » is « quatre ». "1 = chien" only counts its line.
+            val near = near(french).mapNotNull { entries[it.id] }.distinct().filter { it.id !in number || english.isEmpty() || agrees(english, it) }
+            if (english.isNotEmpty()) near.firstOrNull { it.id in number }?.let { return ListMatch.One(it, differs = false) }
             // « une actrice = actress » is on the card « acteur / actrice », which only says "actor".
             near.singleOrNull { e -> e.feminine.any { spelling(it) == spelling(french.word) } }?.let { return ListMatch.One(it, differs = false) }
             // « se tromper = to be wrong » is one of the meanings of « tromper ».
@@ -148,7 +160,12 @@ class ListMatcher(private val marker: WordMarker) {
     }
 
     private fun agrees(english: List<String>, entry: Entry): Boolean =
-        (english + english.flatMap { it.split(',', '/') }).any { it.isNotBlank() && checker.checkEnglish(it, entry).verdict !in setOf(Verdict.Wrong, Verdict.Close) }
+        (english + english.flatMap { it.split(',', '/') }).any {
+            it.isNotBlank() && (entry.id in numberCards(it) || checker.checkEnglish(it, entry).verdict !in setOf(Verdict.Wrong, Verdict.Close))
+        }
+
+    /** The IDs of the cards of a number in figures: « quatre » for 4, on either side of a line. */
+    private fun numberCards(text: String): List<String> = Figures.typed(text)?.cards.orEmpty()
 
     /** Those of [entries] that go with the article or the gender on the line. « beau (m.) » is no noun, and stays. */
     private fun fitting(french: ListedFrench, entries: List<Entry>): List<Entry> {
@@ -205,6 +222,7 @@ class ListMatcher(private val marker: WordMarker) {
         if (french.word.none { it == ' ' || it == '\'' || it == '’' }) {
             marker.lookup(french.word, suggestions = false).entries.forEach { if (it.id !in found) found[it.id] = it }
         }
+        numberCards(french.text).mapNotNull(marker::word).forEach { found[it.id] = it }
         return found.values.toList()
     }
 

@@ -149,7 +149,10 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
         val found = find(query)
         val exactGrammar = words.grammar[tokens.joinToString(" ") { it.text }]
         if (exactGrammar != null) addCandidate(exactGrammar, query.trim())
+        val isEnglish = tokens.any { it.text in ONLY_ENGLISH }
         for (tw in found) {
+            // The "a" of "a cup of tea" is no form of « avoir ».
+            if (isEnglish && tw.text.lowercase() in SMALL_ENGLISH) continue
             val w = tw.word
             if (w != null) {
                 // An expression as it was typed, with its apostrophes: « s'est cassé la tête ».
@@ -205,6 +208,14 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
         /** Everyday English that reads as a French word without its accent, « thé » or « bé » (from « bouche bée »). */
         private val ENGLISH_IN_PHRASES = setOf("the", "be")
         private val FRENCH_BEFORE = Regex("(?<!\\p{L})(?:un|le|du|de|au|mon|ton|son|ce|ces|des|les|mes|petit|bon) $", RegexOption.IGNORE_CASE)
+
+        /** Everyday English words that no French text has: with one of them, what was typed is English. */
+        private val ONLY_ENGLISH = setOf(
+            "the", "of", "and", "is", "are", "was", "were", "it", "it's", "at", "my", "your", "his", "her", "our", "their", "this", "that",
+            "he", "she", "we", "you", "they", "with", "for", "from", "upon", "to", "by", "in", "not", "well", "soon", "how", "what", "where", "when",
+        )
+        /** Small English words that are French ones too, « a », « on », and « as », or are without their accent, « hé » and « hâve ». */
+        private val SMALL_ENGLISH = setOf("a", "an", "as", "on", "or", "me", "he", "have", "if", "but")
 
         private val BY_FOLDED_THEN_LENGTH = Comparator<Pair<String, String>> { a, b ->
             val byFolded = a.first.compareTo(b.first)

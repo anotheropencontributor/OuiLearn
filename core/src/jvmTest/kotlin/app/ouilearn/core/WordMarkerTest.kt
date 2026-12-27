@@ -665,7 +665,7 @@ class WordMarkerTest {
         assertEquals("fin-de-semaine", id("En fin de semaine, je dors.", "fin de semaine"))
         assertEquals("cellulaire", id("J'ai oublié mon cell à la maison.", "cell"))
         // The 1990 reform's spelling, with no hyphen.
-        assertEquals("week-end", id("Bon weekend !", "weekend"))
+        assertEquals("week-end", id("Un weekend calme.", "weekend"))
         assertEquals("week-end", id("Les weekends sont courts.", "weekends"))
         assertEquals("lx-pique-nique-noun", id("On fait un piquenique dimanche.", "piquenique"))
         assertEquals("lx-connaitre-verb", id("Je voudrais connaitre la réponse.", "connaitre"))
@@ -2126,6 +2126,21 @@ class WordMarkerTest {
         assertEquals("fr-avoir-les-boules", opened("J'ai les boules.", "ai les boules"))
         assertEquals("lx-boule-noun", opened("Il a les boules de pétanque.", "boules"))
         assertEquals("a-croquer", opened("Elle est à croquer.", "à croquer"))
+    }
+
+    @Test
+    fun aSpellingFromAMessageOrOfTheReformOpensItsCard() {
+        val marker = bundledMarker(topics = true)
+        fun opens(id: String, text: String) = assertTrue(marker.tappable(text).any { it.word?.id == id }, text)
+
+        opens("s-il-vous-plait", "Un café, s'il te plait.")
+        opens("bon-week-end", "Bon weekend !")
+        opens("tp-boite-de-nuit", "La boite de nuit est fermée.")
+        opens("lx-etre-verb", "Chuis fatigué.")
+        opens("lx-minute-noun", "J'arrive dans 10 min.")
+        opens("tp-deg", "C'est deg.")
+        opens("tp-covid", "Le Covid-19 a tout changé.")
+        opens("grammar:quoi", "C'est koi ?")
     }
 
     /** « J'en ai ma claque », « elle est sur ses gardes » and « je suis sur mes gardes », « c'est plus fort qu'elle ». */

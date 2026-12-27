@@ -77,6 +77,8 @@ internal class WordIndex(
             if (' ' !in word.term) continue
             val own = dictionaryForms(word.term).mapNotNull { key(it) }
             for (form in constructionForms(word.term, own)) if (form !in index) put(form, word)
+            // « S'il te plait », « boite de nuit », as the 1990 reform writes them.
+            for (form in own.mapNotNull(ReformSpelling::other)) if (form !in index) put(form, word)
         }
         val listed = forms?.ids.orEmpty()
         for (word in sorted) {

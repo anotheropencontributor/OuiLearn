@@ -384,10 +384,11 @@ class FrenchConjugatorTest {
         // the plural of « pleuvoir » (« les coups pleuvent »), « tu ventas », three slips of its own, the passé simple of
         // « dépourvoir », which is only used in the infinitive and the compound tenses, and « sis », the
         // participle of « seoir » in its legal sense of « situé », not its sense of « convenir ».
+        // « Chuis » is « je suis » as it is said.
         val onlyInLexique = setOf(
             "eussé", "co-signons", "dépucèle", "dépucèles", "empaquète", "neigeasse", "pleuvaient", "pleuvent", "pleuvront",
             "re-contacte", "re-contactent", "re-contacter", "re-contacterai", "re-diffuses", "re-penser", "re-programmée",
-            "re-vérifier", "re-veux", "sousestimer", "dépourvut", "sis", "sise", "ventas",
+            "re-vérifier", "re-veux", "sousestimer", "dépourvut", "sis", "sise", "ventas", "chuis",
         )
         var supported = 0
         var checked = 0

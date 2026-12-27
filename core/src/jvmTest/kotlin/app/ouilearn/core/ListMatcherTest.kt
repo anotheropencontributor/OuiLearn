@@ -100,6 +100,16 @@ class ListMatcherTest {
     }
 
     @Test
+    fun aNumberInFiguresFindsItsCard() {
+        for (line in listOf("4 = four", "four = 4", "4 = quatre", "quatre = 4")) assertEquals("quatre", one(line).term, line)
+        assertEquals("deuxième", one("2e = second").term.substringBefore(" / "))
+        assertEquals(listOf("dix"), assertIs<ListMatch.Near>(match("10")).entries.map { it.term })
+        // A list may number its lines.
+        assertEquals("chien", assertIs<ListMatch.One>(match("1 = chien")).entry.term)
+        assertEquals(ListMatch.None, match("47 = forty-seven"))
+    }
+
+    @Test
     fun aWordWithNoCardMakesOne() {
         val item = items("une salle d’embarquement géante = a giant departure lounge; big hall").single()
         assertEquals(ListMatch.None, item.match)

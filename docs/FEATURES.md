@@ -379,7 +379,7 @@ Code: `ui/wordlist`, `core/wordlist`, `data/WordLists.kt`.
 
 Code: `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt`.
 
-Everything the learner wrote is in one list (`NotesScreen`, `NotesRoute`), last changed first: notes on words, sentences and verbs kept with a pin, texts pasted from elsewhere, and free notes. The search field comes with the sixth note, except on an iPhone or iPad, where it is in the bar. The list is reached from Today, Browse, and the search. [DATA.md](DATA.md#notes) says how notes are saved and joined.
+Everything the learner wrote is in one list (`NotesScreen`, `NotesRoute`), last changed first: notes on words, sentences and verbs kept with a pin, texts pasted from elsewhere, and free notes. The search field comes with the sixth note and then stays while the page is open, except on an iPhone or iPad, where it is in the bar. The list is reached from Today, Browse, and the search. [DATA.md](DATA.md#notes) says how notes are saved and joined.
 
 - `WriteNoteButton` is in the bar of a lesson, a text, a situation, a mistake, and a word. It opens the note written that study day, or a new one named with the date. The page goes with the note once something is written beside it, and shows the note at its end (`NotesOnPage`).
 - `NoteFrame` decides where the note opens (`notePlace`). On a page of at least 940 dp it stands beside it, on the side away from the tabs, in the overview's place. On a tablet held upright it covers the lower half, or half of what the keyboard leaves. Anywhere else, and where large text leaves too little room, it has its own page. `OpenNotes` holds the one that is open, so it stays from page to page. When a device is folded or a window narrowed while the note is being written, it goes on as a page.

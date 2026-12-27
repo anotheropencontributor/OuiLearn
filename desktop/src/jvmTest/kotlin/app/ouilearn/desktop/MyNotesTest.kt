@@ -612,6 +612,28 @@ class MyNotesTest {
         }
     }
 
+    /** The search comes with the sixth note, and doesn't go from under the cursor when one is deleted. */
+    @Test
+    fun theSearchOfTheListStaysOnceItIsThere() = withApp { app ->
+        val notes = app.container.deck.notes
+        val ids = runBlocking { List(5) { notes.add("Note $it", "phrase $it") } }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            fun fields() = onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size
+            click("My notes")
+            waitFor("Note 4")
+            assertEquals(0, fields())
+            runBlocking { notes.add("Note 5", "phrase 5") }
+            waitUntil(timeoutMillis = 30_000) { fields() == 1 }
+            field().performTextInput("phrase")
+            runBlocking { notes.delete(setOf(ids.first())) }
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Note 0")).fetchSemanticsNodes().isEmpty() }
+            field().performTextClearance()
+            waitForIdle()
+            assertEquals(1, fields())
+        }
+    }
+
     /** The notes come, and nothing else does; Undo takes out just those. */
     @Test
     fun notesAreTakenFromABackupAndGivenBack() = withApp { app ->

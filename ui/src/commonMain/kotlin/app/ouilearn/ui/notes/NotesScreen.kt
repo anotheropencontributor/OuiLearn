@@ -37,6 +37,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -194,6 +195,9 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: WordPane?) 
     // A note just begun has no line in the list until something is written in it.
     var newTitle by rememberSaveable { mutableStateOf<String?>(null) }
     val lines = ui?.lines.orEmpty()
+    // Once it is there, the search stays while the page is open: it doesn't go from under the cursor when a note is deleted.
+    var searchable by rememberSaveable { mutableStateOf(false) }
+    if (query.isNotEmpty() || (ui?.total ?: 0) >= SEARCH_FROM) SideEffect { searchable = true }
     val shown = chosen?.takeIf { id -> newTitle != null || lines.any { it.id == id } } ?: lines.firstOrNull()?.id
 
     ListBesidePage(
@@ -244,7 +248,7 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: WordPane?) 
                     NoNotes(add, wide = beside)
                     return@Column
                 }
-                if (!inBar && (now.total >= SEARCH_FROM || query.isNotEmpty())) {
+                if (!inBar && (searchable || now.total >= SEARCH_FROM)) {
                     SearchField(query, vm::search, hint, Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.xs))
                 }
                 if (now.lines.isEmpty()) {

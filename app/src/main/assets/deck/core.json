@@ -88602,7 +88602,7 @@
      "en": "A raccoon is rummaging through our bins."
     }
    ],
-   "notes": "« Laveur » because it was thought to wash its food. Plural: des ratons laveurs.",
+   "notes": "« Laveur » because it was thought to wash its food. In Québec, it is also called « un chat sauvage ». Plural: des ratons laveurs.",
    "accept": [
     "racoon"
    ]
@@ -88625,8 +88625,7 @@
    ],
    "notes": "The white is « le blanc d'œuf ». Plural: des jaunes d'œufs.",
    "accept": [
-    "yolk",
-    "egg yellow"
+    "yolk"
    ]
   },
   {
@@ -88770,8 +88769,7 @@
    "accept": [
     "to sneak off",
     "to sneak away",
-    "to run off",
-    "to dodge the issue"
+    "to run off"
    ]
   },
   {
@@ -88832,7 +88830,7 @@
      "register": "familier"
     }
    ],
-   "notes": "People say « c'est du gâteau » much more often.",
+   "notes": "Rare: people say « c'est du gâteau » much more often.",
    "tags": [
     "food idioms",
     "effort and trouble"
@@ -88925,8 +88923,7 @@
     "looks and character"
    ],
    "accept": [
-    "to have what it takes to be",
-    "to be the stuff of"
+    "to have what it takes to be"
    ]
   },
   {
@@ -89068,8 +89065,7 @@
    ],
    "accept": [
     "to be a barefaced liar",
-    "to lie like a rug",
-    "to be a compulsive liar"
+    "to lie like a rug"
    ]
   },
   {
@@ -89325,7 +89321,7 @@
      "term": "bien sûr"
     }
    ],
-   "notes": "A little more formal than « bien sûr ». After avoir, it means heard properly: « j'ai bien entendu ».",
+   "notes": "A little more formal than « bien sûr ». But « j'ai bien entendu » means I heard properly.",
    "uses": [
     "agree"
    ],
@@ -89360,7 +89356,7 @@
      "register": "familier"
     }
    ],
-   "notes": "Said when you don't believe it. « Tu parles d'une surprise ! » (some surprise that was!).",
+   "notes": "Said when you don't believe it. In another tone, it agrees: you bet! « Tu parles d'une surprise ! » (some surprise that was!).",
    "uses": [
     "disagree"
    ],
@@ -89405,7 +89401,6 @@
    "accept": [
     "no way",
     "never ever",
-    "never in my life",
     "over my dead body",
     "absolutely not",
     "never in a million years"
@@ -89437,8 +89432,7 @@
    ],
    "accept": [
     "any old thing",
-    "just anything",
-    "whatever"
+    "just anything"
    ]
   }
  ]

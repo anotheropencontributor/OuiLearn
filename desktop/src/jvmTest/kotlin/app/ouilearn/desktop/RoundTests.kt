@@ -23,6 +23,7 @@ import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
@@ -103,6 +104,11 @@ abstract class RoundTests {
             node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { plain(it.text) == plain(text) }
         }
         onAllNodes(shown and hasClickAction()).onFirst().performClick()
+    }
+
+    protected fun DesktopComposeUiTest.startLesson(button: String) {
+        scrollPastTheWords(hasText(button))
+        press(button)
     }
 
     /** A text from the decks and the same text on a page, in one form: pages have typographic quotes and their own spaces. */

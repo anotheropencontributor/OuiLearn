@@ -95,7 +95,7 @@ class OverviewTest {
             assertTrue(onAllNodesWithText(aim).fetchSemanticsNodes().isEmpty())
             // It stays aside through the lesson's questions and back from them.
             val start = hasText("Practi", substring = true) and hasClickAction()
-            onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(start)
+            scrollPastTheWords(start)
             onAllNodes(start).onFirst().performClick()
             waitFor("Question 1 of", substring = true)
             assertTrue(onAllNodes(hasContentDescription(panel)).fetchSemanticsNodes().isEmpty())

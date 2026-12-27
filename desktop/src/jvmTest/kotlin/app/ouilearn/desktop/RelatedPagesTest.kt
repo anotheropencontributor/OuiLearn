@@ -19,14 +19,12 @@ import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.ExerciseType
@@ -209,8 +207,7 @@ class RelatedPagesTest : RoundTests() {
         play(page(link)) {
             waitFor("Key phrases")
             assertEquals("a1-greetings", container.lastActivity.current.value?.targetId)
-            onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText("Practise (8 questions)"))
-            press("Practise (8 questions)")
+            startLesson("Practise (8 questions)")
             waitForIdle()
             assertEquals("b2-dont-lequel", container.lastActivity.current.value?.targetId)
         }

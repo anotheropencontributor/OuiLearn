@@ -69,6 +69,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - **Grammar** in Browse has sixteen more points and a new group, **Sounds**. A point's page has **Practise this point**, a round of questions from its lessons and common mistakes. Your lesson scores stay as they are.
 - In the list of lessons, the small label with the point of grammar now starts with **Grammar**. It shows only where the lesson's title and description don't say it already.
 - The explanations in the lessons and common mistakes are clearer, and name every tense and mood in French, with a short hint in English the first time. The right choice no longer stands out because it is the longest.
+- The B1 lesson on « un coup » now compares it with the English "stroke", as in « un coup de chance » (a stroke of luck), and has one more question.
 - After a lesson, a round of common mistakes, or a round on a grammar point, **Practise what you missed** asks only the questions you got wrong. Your score stays as it is.
 - **Another round** has at least three pieces to put in order, and takes other good orders of the words.
 - A lesson you open through a link no longer takes the place of the unfinished one on **Today**.

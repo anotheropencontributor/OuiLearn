@@ -43,7 +43,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
@@ -88,6 +87,7 @@ import app.ouilearn.ui.components.FootOfPage
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.appViewModel
@@ -309,7 +309,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
     ComeInWith(ready = !ui.loading)
     PageScaffold(
         topBar = { BackBar(stringResource(Res.string.pick_title), onBack) { InfoButton(FeatureInfo.EasierWords) } },
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { MessageHost(snackbar) },
         bottomBar = if (ui.selected.isEmpty()) null else { {
             // A strip across the foot of a phone. On a wide page it is a panel of its own at the foot of the column.
             val afloat = LocalWideLayout.current
@@ -352,19 +352,24 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                         item {
                             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 val intro = if (known != null && level == known) stringResource(Res.string.pick_intro_known, known) else stringResource(Res.string.pick_intro)
-                                Text(intro, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                OutlinedTextField(
-                                    value = query,
-                                    onValueChange = { query = it },
-                                    leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-                                    label = { Text(stringResource(Res.string.pick_search)) },
-                                    singleLine = true,
-                                    shape = MaterialTheme.shapes.medium,
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    ChoiceChip(selected = level.isEmpty(), onClick = { level = "" }, label = { Text(stringResource(Res.string.pick_all_levels)) })
-                                    levels.forEach { l -> ChoiceChip(selected = level == l, onClick = { level = l }, label = { Text(l) }) }
+                                if (ui.words.isNotEmpty()) {
+                                    Text(intro, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    OutlinedTextField(
+                                        value = query,
+                                        onValueChange = { query = it },
+                                        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                                        label = { Text(stringResource(Res.string.pick_search)) },
+                                        singleLine = true,
+                                        shape = MaterialTheme.shapes.medium,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
+                                // With one level left, both chips would show the same ones.
+                                if (levels.size > 1) {
+                                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        ChoiceChip(selected = level.isEmpty(), onClick = { level = "" }, label = { Text(stringResource(Res.string.pick_all_levels)) })
+                                        levels.forEach { l -> ChoiceChip(selected = level == l, onClick = { level = l }, label = { Text(l) }) }
+                                    }
                                 }
                                 if (shown.isNotEmpty()) {
                                     TextButton(
@@ -392,7 +397,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                                     Column(Modifier.weight(1f).then(if (columns > 1) Modifier.fillMaxHeight().readWhole() else Modifier)) {
                                         WordRow(w, w.id in ui.selected, onToggle = { vm.toggle(w.id) }, onOpen = { opened = true; onOpenEntry(w.id) })
                                         if (columns > 1) Spacer(Modifier.weight(1f))
-                                        HorizontalDivider(Modifier.padding(start = 64.dp, end = 16.dp))
+                                        HorizontalDivider(Modifier.padding(start = 58.dp, end = 16.dp))
                                     }
                                 }
                                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -415,19 +420,20 @@ private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onO
     val meaning = en(EnglishChoice.gloss(word.id, word.gloss))
     val term = fr(word.term)
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+        // Two short of the page's margin, as the box has room of its own around it.
+        Modifier.fillMaxWidth().padding(start = 2.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(
             checked = selected,
             onCheckedChange = { onToggle() },
-            modifier = Modifier.padding(4.dp).semantics { contentDescription = "$term, $meaning, ${word.level}" },
+            modifier = Modifier.padding(vertical = 4.dp).semantics { contentDescription = "$term, $meaning, ${word.level}" },
         )
         Row(
             Modifier.weight(1f).heightIn(min = 48.dp).clickable(onClickLabel = stringResource(Res.string.action_open_entry), role = Role.Button, onClick = onOpen),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-        Spacer(Modifier.width(4.dp))
+        Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
             Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
             Text(meaning, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)

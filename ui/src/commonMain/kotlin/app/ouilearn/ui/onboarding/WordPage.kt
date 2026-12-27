@@ -61,7 +61,6 @@ import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
@@ -73,7 +72,6 @@ import app.ouilearn.ui.res.setup_tip_back
 import app.ouilearn.ui.res.setup_tip_back_title
 import app.ouilearn.ui.res.setup_tip_front
 import app.ouilearn.ui.res.setup_tip_front_title
-import app.ouilearn.ui.res.study_new_word
 import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.res.today_loading_line
 import app.ouilearn.ui.res.today_loading_title
@@ -134,13 +132,7 @@ internal fun WordPage(first: FirstWord?, saving: Boolean, keys: Boolean, onSpeak
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Spacer(Modifier.height(lead))
-                        Tag(
-                            stringResource(Res.string.study_new_word),
-                            MaterialTheme.colorScheme.primaryContainer,
-                            MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        Spacer(Modifier.height(Spacing.s))
-                        Headword(entry, settings, onSpeak)
+                        Headword(entry, settings, onSpeak, new = true)
                         if (revealed) {
                             Spacer(Modifier.height(Spacing.xl))
                             // The rest of a card's back waits for the cards to come.

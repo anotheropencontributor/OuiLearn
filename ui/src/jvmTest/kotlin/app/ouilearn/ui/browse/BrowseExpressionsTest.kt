@@ -136,6 +136,25 @@ class BrowseExpressionsTest {
         assertEquals(emptyList<String>(), misplaced.sorted())
     }
 
+    /** Study never brings these up, so a search is one of the two ways to them. */
+    @Test
+    fun aRareCardIsFoundByItsName() = runBlocking {
+        deck.installBundledDecks()
+        val (unlisted, listed) = deck.allEntries().partition { it.unlisted }
+        val rare = unlisted.filter { it.rare }
+        assertTrue(rare.size > 200)
+        // « couture » is a search for sewing, not for « couturé ».
+        val ordinary = listed.mapTo(HashSet()) { it.term }
+
+        val byName = rare.groupBy({ it.term }, { it.id })
+        val missing = ConcurrentLinkedQueue<String>()
+        search(byName.keys + byName.keys.map { plain(it) }.filter { it !in ordinary }) { query, items ->
+            val ids = byName.filterKeys { it == query || plain(it) == query }.values.flatten()
+            if (items.none { it is BrowseItem.Entry && it.browseRow.row.id in ids }) missing += "$query: ${items.firstOrNull()?.displayTerm}"
+        }
+        assertEquals(emptyList<String>(), missing.sorted())
+    }
+
     @Test
     fun strictAccentsNeedTheAccentsOfTheExpression() = runBlocking {
         deck.installBundledDecks()

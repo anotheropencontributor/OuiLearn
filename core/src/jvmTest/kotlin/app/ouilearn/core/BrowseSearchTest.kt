@@ -15,6 +15,7 @@ import app.ouilearn.core.text.BrowseSearch
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class BrowseSearchTest {
@@ -39,6 +40,24 @@ class BrowseSearchTest {
         assertTrue(BrowseSearch("rendez vous").phrases.any { it in BrowseSearch.names("rendez-vous") })
         assertTrue(BrowseSearch("rendez vous").isExactly("rendez-vous"))
         assertFalse(BrowseSearch("rendez vous").matches("rendre | to give back"))
+    }
+
+    @Test
+    fun anEnglishWordMayBeTypedApart() {
+        assertEquals(1, BrowseSearch("hair dryer").rank("seche-cheveux | hairdryer"))
+        assertEquals(1, BrowseSearch("co-worker").rank("collegue | colleague, coworker"))
+        assertFalse(BrowseSearch("in to").matches("dedans | into the box"), "only a whole meaning")
+        for (same in listOf("a hair-dryer", "Hair dryer", "hairdryer")) assertEquals("hairdryer", BrowseSearch.answerKey(same), same)
+        assertEquals(BrowseSearch.answerKey("movie theatre"), BrowseSearch.answerKey("the movie theater"))
+        assertNotEquals(BrowseSearch.answerKey("overtime"), BrowseSearch.answerKey("over time"))
+        assertEquals("", BrowseSearch.answerKey("?"))
+    }
+
+    @Test
+    fun aPhraseIsFoundWhole() {
+        assertTrue(BrowseSearch("sac de couchage").isPhraseIn("couchage | sleeping (sac de couchage: sleeping bag)"))
+        assertFalse(BrowseSearch("sac").isPhraseIn("couchage | sleeping (sac de couchage: sleeping bag)"))
+        assertTrue("s'il vous plaît" in BrowseSearch.names("s'il vous plaît / s'il te plaît"))
     }
 
     @Test

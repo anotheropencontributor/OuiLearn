@@ -140,6 +140,12 @@ data class Entry(
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val unlisted: Boolean = false,
     /**
+     * An [unlisted] word that is only too rare to be studied unasked. A synonym or an opposite on
+     * another card opens it, which one kept out for what it means never does. Written only when true.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val rare: Boolean = false,
+    /**
      * The feminine of a person or animal noun that has no card of its own (amie on ami, autrice then
      * auteure on auteur), most usual first. Such a card has the gender [Gender.Both]: the masculine
      * term takes le, the feminine la. Written only when there is one, like [unlisted].
@@ -161,7 +167,7 @@ data class Entry(
     val explicitWarning: Boolean = false,
     /**
      * What a typed card takes for its [explicit] meanings: those the word has by itself, not only in a set
-     * phrase (« pied » in « prendre son pied »), and slang for them. The card never shows this list, and
+     * phrase (« caisse » in « lâcher une caisse »), and slang for them. The card never shows this list, and
      * only an answer typed as it is written here counts. Written only when there is one, like [unlisted].
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER)

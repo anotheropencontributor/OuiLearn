@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -41,6 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -49,9 +52,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.otherSpelling
 import app.ouilearn.core.deck.Alternative
+import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -82,18 +87,18 @@ import app.ouilearn.ui.res.section_my_note
 import app.ouilearn.ui.res.section_notes
 import app.ouilearn.ui.res.section_opposites
 import app.ouilearn.ui.res.section_other_ways
-import app.ouilearn.ui.res.word_my_card
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.HeadwordStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.SentenceStyle
+import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 /** The word as large as it fits, with what reads it aloud and its tags. Where it [titlesPage], a screen reader can go to it as a heading. */
 @Composable
-fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false, titlesPage: Boolean = false) =
+fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false, new: Boolean = false, titlesPage: Boolean = false) =
     Headword(entry.headwordFor(settings), settings, onSpeak, modifier, if (entry.type == EntryType.Sentence) SentenceStyle else HeadwordStyle, titlesPage) {
-        EntryTags(entry, settings, centered = true, own = own)
+        EntryTags(entry, settings, own, new)
     }
 
 /** The same for a [term] without a card, with its own [tags]. */
@@ -111,42 +116,34 @@ fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifi
         BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             // A short expression like "à l'improviste" reads better a little smaller on one line than
             // broken in two. Long ones still wrap at full size rather than shrinking out of reach.
-            val room = with(density) { (maxWidth - SPEAK_BUTTON).toPx() }
-            val oneLine = remember(shown, full, room, measurer) {
-                measurer.measure(shown, full, maxLines = 1, softWrap = false).size.width.toFloat()
-            }
-            val shrink = if (oneLine > room && room > 0f) room / oneLine else 1f
-            // On more lines, its longest word still has to fit on one: at the largest sizes « groupe » broke before its last letter.
-            val longest = remember(shown, full, room, measurer) {
-                shown.split(' ').maxOf { measurer.measure(it, full, maxLines = 1, softWrap = false).size.width.toFloat() }
-            }
-            val single = shrink >= MIN_HEADWORD_SHRINK
-            val style = remember(shown, full, room, measurer) {
-                var scale = if (single) shrink else if (longest > room && room > 0f) room / longest else 1f
-                val whole = if (single) listOf(shown) else shown.split(' ')
+            // The word stands in the middle, so on one line it leaves the button's width free on both sides.
+            val whole = constraints.maxWidth
+            val speaker = with(density) { SPEAKER_WIDTH.roundToPx() }
+            val room = (whole - speaker * 2).coerceAtLeast(0)
+            val style = remember(shown, full, room, whole, measurer) {
+                fun wide(text: String, style: TextStyle) = measurer.measure(text, style, maxLines = 1, softWrap = false).size.width
+                val beside = room >= wide(shown, full) * MIN_HEADWORD_SHRINK
+                // Where the button can't stand beside one line, it goes under it.
+                val single = beside || whole - speaker >= wide(shown, full) * MIN_HEADWORD_SHRINK
+                // On more lines, its longest word still has to fit on one: at the largest sizes « groupe » broke before its last letter.
+                val parts = if (single) listOf(shown) else shown.split(' ')
+                val most = if (beside) room else whole
+                var scale = parts.maxOf { wide(it, full) }.let { if (it > most && most > 0) most.toFloat() / it else 1f }
                 fun sized() = if (scale < 1f) full.copy(fontSize = full.fontSize * scale, lineHeight = full.lineHeight * scale) else full
                 // Letters don't narrow evenly with their size on every screen. A pixel too wide, and « heureux/heureuse » lost all that follows its slash.
-                while (scale < 1f && scale > MIN_SCALE && whole.any { measurer.measure(it, sized(), maxLines = 1, softWrap = false).size.width > room.toInt() }) scale -= 0.01f
+                while (scale < 1f && scale > MIN_SCALE && parts.any { wide(it, sized()) > most }) scale -= 0.01f
                 sized()
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // The word itself in the middle, not the word and its button, where there is room for that.
-                if (oneLine + with(density) { SPEAK_BUTTON.toPx() } <= room) Spacer(Modifier.width(SPEAK_BUTTON))
+            WordAndSpeaker(shown, style, onSpeak = { onSpeak(term) }) {
                 Text(
                     text = saidInFrench(shown),
                     style = style,
-                    maxLines = if (single) 1 else Int.MAX_VALUE,
-                    softWrap = !single,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.weight(1f, fill = false).then(if (titlesPage) Modifier.semantics { heading() } else Modifier),
+                    modifier = if (titlesPage) Modifier.semantics { heading() } else Modifier,
                 )
-                Tip(stringResource(Res.string.action_listen)) {
-                    IconButton(onClick = { onSpeak(term) }) {
-                        Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
-                    }
-                }
             }
         }
+        Spacer(Modifier.height(WORD_GAP))
         tags()
     }
 }
@@ -157,31 +154,53 @@ fun Entry.headwordFor(settings: Settings): String {
     return if (settings.showArticles) Articles.withArticle(this) ?: term else term
 }
 
-private val SPEAK_BUTTON = 48.dp
-
 /** The smallest a headword shrinks to stay on one line, as a share of its size. */
 private const val MIN_HEADWORD_SHRINK = 0.72f
 
 /** Where looking for a smaller size that fits stops, on a page with next to no room. */
 private const val MIN_SCALE = 0.1f
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun EntryTags(entry: Entry, settings: Settings, centered: Boolean = false, modifier: Modifier = Modifier, own: Boolean = false) {
-    FlowRow(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(6.dp, if (centered) Alignment.CenterHorizontally else Alignment.Start),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        val register = entry.register
-        entry.gender?.let { GenderTag(it) }
-        entry.pos?.let { PosTag(it) }
-        if (settings.showRegister && register != Register.Neutral) RegisterTag(register)
-        RegionTag(entry.region)
-        Tag(entry.level.name, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
-        if (own) Tag(stringResource(Res.string.word_my_card), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
+private fun EntryTags(entry: Entry, settings: Settings, own: Boolean, new: Boolean) = TagRow {
+    CardTags(new, entry.level, entry.region, entry.registerShown(settings), entry.gender, entry.pos, own = own)
+}
+
+/**
+ * The tags under a word in the middle of the page. Where they need more than one line, the lines are about as
+ * long as each other. A screen reader reads them in one go.
+ */
+@Composable
+fun TagRow(tags: @Composable () -> Unit) {
+    Layout(tags, Modifier.semantics(mergeDescendants = true) {}) { measurables, constraints ->
+        val gap = 6.dp.roundToPx()
+        val drawn = measurables.map { it.measure(Constraints(maxWidth = constraints.maxWidth)) }
+        fun lines(room: Int) = buildList<List<Placeable>> {
+            for (tag in drawn) {
+                val line = lastOrNull()
+                if (line != null && line.sumOf { it.width + gap } + tag.width <= room) set(lastIndex, line + tag) else add(listOf(tag))
+            }
+        }
+        fun List<Placeable>.wide() = sumOf { it.width } + gap * (size - 1)
+        val least = lines(constraints.maxWidth).size
+        val lines = lines(narrowest(constraints.maxWidth, drawn.maxOfOrNull { it.width } ?: 0) { lines(it).size <= least })
+        val width = lines.maxOfOrNull { it.wide() } ?: 0
+        val heights = lines.map { line -> line.maxOf { it.height } }
+        layout(width, heights.sum() + gap * (lines.size - 1).coerceAtLeast(0)) {
+            var y = 0
+            lines.forEachIndexed { n, line ->
+                var x = (width - line.wide()) / 2
+                for (tag in line) {
+                    tag.placeRelative(x, y)
+                    x += tag.width + gap
+                }
+                y += heights[n] + gap
+            }
+        }
     }
 }
+
+/** The register a tag names: none for an ordinary word, or where the learner has turned registers off. */
+fun Entry.registerShown(settings: Settings): Register? = register.takeIf { settings.showRegister && it != Register.Neutral }
 
 @Composable
 fun EntryDetails(
@@ -200,6 +219,8 @@ fun EntryDetails(
     forms: Boolean = true,
     /** Opens the card of another word named here. */
     onOpenEntry: ((id: String, term: String) -> Unit)? = null,
+    /** Opens the page of a grammar word named here, such as « donc ». */
+    onOpenGrammar: ((term: String) -> Unit)? = null,
     /** Whether this is the word's own page, which also names the regional words that point to it and links the ones it is mixed up with. */
     ownPage: Boolean = onOpenEntry != null,
 ) {
@@ -223,7 +244,7 @@ fun EntryDetails(
         val beside = (if (ownPage) regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
         // A synonym that only names the word gives way to the line that opens its card.
         val besideTerms = beside.mapTo(HashSet()) { it.word.term }
-        val cards = if (onOpenEntry != null) namedCards(entry) else emptyMap()
+        val targets = if (onOpenEntry != null) namedCards(entry) else emptyMap()
         // The learner's own region first and the other last. Each word of one region has its label.
         val listed = (entry.variants + entry.synonyms).filter { shown(it) && it.term !in besideTerms }.map { it to null }
         val synonyms = (listed + beside.map { it.word to it.wording }).sortedBy { (alt) ->
@@ -236,12 +257,12 @@ fun EntryDetails(
 
         if (synonyms.isNotEmpty()) {
             Section(stringResource(Res.string.section_other_ways)) {
-                synonyms.forEach { (alt, wording) -> AlternativeLine(alt, settings, onSpeak, onOpenEntry, alt.card ?: cards[alt.term], wording) }
+                synonyms.forEach { (alt, wording) -> AlternativeLine(alt, settings, onSpeak, onOpenEntry, onOpenGrammar, targets[alt.term], wording) }
             }
         }
         if (opposites.isNotEmpty()) {
             Section(stringResource(Res.string.section_opposites)) {
-                opposites.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry, it.card ?: cards[it.term]) }
+                opposites.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry, onOpenGrammar, targets[it.term]) }
             }
         }
 
@@ -256,7 +277,7 @@ fun EntryDetails(
 
         entry.notes?.let {
             Section(stringResource(Res.string.section_notes)) {
-                Text(fr(it), style = MaterialTheme.typography.bodyMedium)
+                NoteText(fr(it), MaterialTheme.typography.bodyMedium)
             }
         }
 
@@ -292,7 +313,7 @@ internal fun ExampleQuote(example: Example, settings: Settings, onSpeak: (String
             )
             if (example.region != Region.All) RegionTag(example.region, Modifier.padding(top = 4.dp))
         }
-        IconButton(onClick = { onSpeak(example.fr) }) {
+        IconButton(onClick = { onSpeak(example.fr) }, modifier = Modifier.pastEnd(SMALL_ICON_INSET)) {
             Icon(
                 Icons.AutoMirrored.Outlined.VolumeUp,
                 contentDescription = stringResource(Res.string.action_listen),
@@ -317,11 +338,15 @@ fun EntryMeaning(
 ) {
     Column(
         modifier,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
         horizontalAlignment = if (centred) Alignment.CenterHorizontally else Alignment.Start,
     ) {
         val align = if (centred) TextAlign.Center else TextAlign.Start
-        if (meanings.isNotEmpty()) Text(meanings.joinToString("; ") { en(it) }, style = MaterialTheme.typography.titleLarge, textAlign = align)
+        if (meanings.isNotEmpty()) {
+            val all = meanings.joinToString("; ") { en(it) }
+            val style = MaterialTheme.typography.titleLarge
+            Text(all, style = style, textAlign = align, modifier = Modifier.asTallAsLetters(all, style, balanced = centred))
+        }
         ExplicitPart(entry, settings, align, onExplicitSetting)
         FormsLine(entry, settings, align)
     }
@@ -387,12 +412,12 @@ private fun regionalWords(entry: Entry): List<WordBeside> {
     return words
 }
 
-/** The cards the word's synonyms and opposites open, where the deck doesn't name them: « content » on « heureux ». */
+/** What the word's synonyms and opposites open, where the deck doesn't name a card: « content » on « heureux ». */
 @Composable
-private fun namedCards(entry: Entry): Map<String, String> {
+private fun namedCards(entry: Entry): Map<String, AlternativeTarget> {
     val deck = appContainer().deck
-    val cards by produceState(emptyMap<String, String>(), entry) { value = deck.namedBeside(entry) }
-    return cards
+    val targets by produceState(emptyMap<String, AlternativeTarget>(), entry) { value = deck.namedBeside(entry) }
+    return targets
 }
 
 /** What tells the word apart from the ones learners mix up with it: « savoir » and « connaître ». On the word's own page the others open. */
@@ -451,6 +476,9 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     }
 }
 
+/** The room beside a 20 dp icon in its button. The button stands that much further out, so that the icon is in line with the page's edge. */
+private val SMALL_ICON_INSET = 14.dp
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AlternativeLine(
@@ -458,17 +486,29 @@ private fun AlternativeLine(
     settings: Settings,
     onSpeak: (String) -> Unit,
     onOpenEntry: ((id: String, term: String) -> Unit)?,
-    /** The card a tap opens. */
-    card: String? = alt.card,
+    onOpenGrammar: ((term: String) -> Unit)?,
+    /** What a tap opens, unless [alt] names its card itself. */
+    target: AlternativeTarget? = null,
     wording: String? = null,
 ) {
     val presses = remember { MutableInteractionSource() }
-    val open = if (card == null || onOpenEntry == null) {
+    val card = alt.card ?: (target as? AlternativeTarget.Card)?.id
+    val onOpen: (() -> Unit)? = when {
+        card != null -> onOpenEntry?.let { { it(card, alt.term) } }
+        target is AlternativeTarget.Grammar -> onOpenGrammar?.let { { it(target.term) } }
+        else -> null
+    }
+    val open = if (onOpen == null) {
         Modifier
     } else {
         Modifier.heightIn(min = 48.dp)
-            .clickable(presses, LocalIndication.current, onClickLabel = stringResource(Res.string.action_open_entry), role = Role.Button) { onOpenEntry(card, alt.term) }
+            .clickable(presses, LocalIndication.current, onClickLabel = stringResource(Res.string.action_open_entry), role = Role.Button, onClick = onOpen)
     }
+    val style = ExampleStyle.copy(
+        fontFamily = LocalCardFont.current,
+        fontSize = ExampleStyle.fontSize * settings.cardTextScale,
+        lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
+    )
     Row(open, verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             FlowRow(
@@ -476,17 +516,8 @@ private fun AlternativeLine(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    saidInFrench(fr(alt.term)),
-                    style = ExampleStyle.copy(
-                        fontFamily = LocalCardFont.current,
-                        fontSize = ExampleStyle.fontSize * settings.cardTextScale,
-                        lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
-                    ),
-                )
-                alt.gender?.let { GenderTag(it) }
-                if (settings.showRegister) alt.register?.let { RegisterTag(it) }
-                RegionTag(alt.region)
+                if (target == AlternativeTarget.Words) FrenchPhrase(fr(alt.term), style) else Text(saidInFrench(fr(alt.term)), style = style)
+                CardTags(region = alt.region, register = alt.register.takeIf { settings.showRegister }, gender = alt.gender)
             }
             wording?.let {
                 Text(stringResource(Res.string.alternative_for, fr(it)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -495,9 +526,9 @@ private fun AlternativeLine(
                 Text(fr(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        if (open != Modifier) Chevron(Modifier.padding(start = 8.dp), presses = presses)
+        if (onOpen != null) Chevron(Modifier.padding(start = 8.dp), presses = presses)
         Spacer(Modifier.width(4.dp))
-        IconButton(onClick = { onSpeak(alt.term) }) {
+        IconButton(onClick = { onSpeak(alt.term) }, modifier = Modifier.pastEnd(SMALL_ICON_INSET)) {
             Icon(
                 Icons.AutoMirrored.Outlined.VolumeUp,
                 contentDescription = stringResource(Res.string.action_listen),

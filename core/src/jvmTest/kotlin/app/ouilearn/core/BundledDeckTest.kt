@@ -18,11 +18,13 @@ import app.ouilearn.core.answer.WordDifferences
 import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.AlternativeCards
+import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.LINKS
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.PhraseFamily
@@ -34,9 +36,13 @@ import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.phrases.ConstructionGaps
+import app.ouilearn.core.reading.GlossaryCards
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.Homophones
+import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.Punctuation
+import app.ouilearn.core.text.WordForms
+import app.ouilearn.core.text.WordMarker
 import app.ouilearn.core.text.foldAccents
 import app.ouilearn.core.text.plainCharacters
 import java.io.File
@@ -99,7 +105,7 @@ class BundledDeckTest {
         // what was written under it without any error.
         val entryKeys = setOf(
             "id", "type", "level", "term", "en", "gender", "pos", "register", "region", "definition", "examples", "variants",
-            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept",
+            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept",
         )
         val exampleKeys = setOf("fr", "en", "region")
         val alternativeKeys = setOf("term", "register", "region", "note", "gender", "card")
@@ -127,12 +133,12 @@ class BundledDeckTest {
                 assertNotEquals(Verdict.Correct, checker.checkEnglish(answer, e.copy(explicitAnswers = emptyList())).verdict, "${e.id} takes “$answer” already")
             }
         }
-        // Slang counts, but an ordinary word a letter away from it isn't a slip for it, and « pied » alone never means what « prendre son pied » does.
+        // Slang counts, but an ordinary word a letter away from it isn't a slip for it, and « caisse » alone never means what « lâcher une caisse » does.
         fun verdict(id: String, typed: String) = checker.checkEnglish(typed, explicit.first { it.id == id }).verdict
         assertEquals(Verdict.Correct, verdict("lx-banane-noun", "dick"))
         assertEquals(Verdict.Wrong, verdict("lx-banane-noun", "duck"))
         assertEquals(Verdict.Wrong, verdict("lx-gaule-noun", "selection"))
-        assertEquals(Verdict.Wrong, verdict("lx-pied-noun", "to have an orgasm"))
+        assertEquals(Verdict.Wrong, verdict("lx-caisse-noun", "to fart"))
         val brouter = explicit.first { it.id == "lx-brouter-verb" }
         assertEquals(listOf("to graze"), brouter.meanings(showExplicit = false))
         assertEquals(listOf("to graze", "(vulgar) to perform cunnilingus"), brouter.meanings(showExplicit = true))
@@ -166,7 +172,7 @@ class BundledDeckTest {
         val ids = unlisted.map { it.id }.toSet()
         decks.flatMap { it.topics }.forEach { t -> t.entries.filter { it in ids }.forEach { fail("Topic ${t.id} lists the unlisted $it") } }
         val homographs = setOf("a", "baiser", "cochon")
-        val swearing = unlisted.filter { it.type != EntryType.Sentence }.map { it.term.lowercase() }.filter { it !in homographs && ' ' !in it }.toSet()
+        val swearing = unlisted.filter { it.type != EntryType.Sentence && !it.rare }.map { it.term.lowercase() }.filter { it !in homographs && ' ' !in it }.toSet()
         val word = Regex("[a-zàâäçéèêëîïôöùûüÿœæ]+")
         for (e in all.filter { !it.unlisted }) {
             e.examples.forEach { ex ->
@@ -221,7 +227,10 @@ class BundledDeckTest {
     @Test
     fun regionalEntriesOfferTheOtherRegion() {
         // Everyone calls these by their Québec name.
-        val samePlace = setOf("qc-poutine", "qc-cabane-a-sucre")
+        val samePlace = setOf(
+            "qc-poutine", "qc-cabane-a-sucre", "qc-fromage-en-grains", "qc-feves-au-lard", "qc-tire-d-erable", "qc-erabliere",
+            "qc-temps-des-sucres", "qc-joual", "qc-bines", "qc-action-de-grace",
+        )
         written.filter { it.region == Region.Quebec && it.id !in samePlace }
             .forEach { e ->
                 assertTrue((e.variants + e.synonyms).any { it.region != Region.Quebec }, "${e.id} has no equivalent outside Québec")
@@ -266,7 +275,7 @@ class BundledDeckTest {
                 card.id == e.id -> wrong += "${e.id} names itself"
                 card.unlisted -> wrong += "${e.id}: ${card.id} is unlisted"
                 alt.region != Region.All && card.region != Region.All && alt.region != card.region -> wrong += "${e.id}: « ${alt.term} » is ${alt.region}, ${card.id} is ${card.region}"
-                inside.findAll(card.term).map { stem(it.value) }.none { it in inside.findAll(alt.term).map { w -> stem(w.value) } } &&
+                alt.term != card.term && inside.findAll(card.term).map { stem(it.value) }.none { it in inside.findAll(alt.term).map { w -> stem(w.value) } } &&
                     // « il pleut » is a form of pleuvoir.
                     alt.term != "il pleut" -> wrong += "${e.id}: « ${alt.term} » names ${card.id}, « ${card.term} »"
             }
@@ -328,7 +337,7 @@ class BundledDeckTest {
     }
 
     private val byKey by lazy {
-        all.filter { it.type != EntryType.Sentence }.flatMap { e -> AlternativeCards.keys(e.term).map { it to e } }.groupBy({ it.first }, { it.second })
+        all.flatMap { e -> AlternativeCards.keys(e.term).map { it to e } }.groupBy({ it.first }, { it.second })
     }
 
     /** What a tap opens on [id]'s page for each synonym and opposite that has a card. */
@@ -350,9 +359,89 @@ class BundledDeckTest {
         assertEquals("lx-mort-adj", opened("lx-vivant-adj")["mort"])
         assertEquals("lx-tromper-verb", opened("lx-meprendre-verb")["se tromper"])
         assertEquals("se-rendre-compte", opened("lx-realiser-verb")["se rendre compte"])
-        assertNull(opened("lx-chaussure-noun")["pompe"], "its card is a pump")
+        assertEquals("lx-pompe-noun", opened("lx-chaussure-noun")["pompe"])
+        assertNull(opened("mis-a-part")["sauf"], "its card is « sain et sauf »")
+        assertNull(opened("excepte")["sauf"])
+        assertNull(opened("a-part")["sauf"])
         assertEquals("lx-trouver-verb", opened("lx-etre-verb")["se trouver"])
         assertEquals("lx-planter-verb", opened("lx-gourer-verb")["se planter"])
+    }
+
+    private val LABEL = Regex("""\([^)]*\)""")
+
+    private val grammarWords by lazy { GrammarWords.parse(File(dir, "grammar.json").readText()) }
+
+    /** Forms of a verb that are right to open it: « reprenons » on « revenons à nos moutons ». */
+    private val FORMS = setOf("reprenons")
+
+    /**
+     * Every synonym, opposite, and variant leads somewhere: to its card, to the page of a grammar word, or
+     * to the sheets of its words. The ones in `waiting-alternatives.txt` have no card yet.
+     */
+    @Test
+    fun everyAlternativeOpensSomething() {
+        val grammar = GrammarWords.spellings(grammarWords)
+        val marker = WordMarker(
+            all.map { MarkWord(it.id, it.term, it.en.first(), it.level, it.pos, regional = it.region != Region.All, feminine = it.feminine) },
+            WordForms.parse(File(dir, "forms.json").readText()),
+            GrammarWords.markWords(grammarWords),
+        )
+        val byId = all.associateBy { it.id }
+        fun words(term: String): List<MarkWord> {
+            val notation = AlternativeCards.notation(term)
+            return marker.tappable(term).filter { found -> notation.none { found.start in it } }.mapNotNull { it.word }
+        }
+        // « bines » (beans) without a card is read as a form of « biner » (to hoe). An order opens its verb and its pronoun.
+        fun isAnotherWord(alt: Alternative, e: Entry): Boolean {
+            val found = words(alt.term)
+            return e.type != EntryType.Sentence && alt !in e.variants && ' ' !in alt.term.trimEnd(' ', '!', '?', '…') && alt.term !in FORMS &&
+                found.none { it.grammar || it.id == e.id || it.term == alt.term }
+        }
+        val dead = all.flatMap { e ->
+            (e.variants + e.synonyms + e.antonyms).filter { alt ->
+                when (AlternativeCards.opens(alt, e, candidates(alt.term), grammar)) {
+                    null -> true
+                    AlternativeTarget.Words -> words(alt.term).isEmpty() || isAnotherWord(alt, e)
+                    else -> false
+                }
+            }.map { "${e.id}: ${it.term}" }
+        }.toSet()
+        val waiting = testResource("waiting-alternatives.txt").decodeToString().lines().filter { it.isNotBlank() && !it.startsWith("#") }.toSet()
+        assertEquals(emptySet(), dead - waiting, "A tap on these does nothing. Give the word a card, name its card in AlternativeLinks.kt, or take it off")
+        assertEquals(emptySet(), waiting - dead, "These open something now. Remove them from waiting-alternatives.txt")
+        // A card that isn't listed opens only from a page that isn't either (« cul » from « faux-cul »).
+        val crude = all.filterNot { it.unlisted }.flatMap { e ->
+            (e.variants + e.synonyms + e.antonyms).filter { AlternativeCards.opens(it, e, candidates(it.term), grammar) == AlternativeTarget.Words }
+                .filter { alt -> words(alt.term).any { found -> byId[found.id]?.let { it.unlisted && !it.rare && it.type != EntryType.Sentence } == true } }
+                .map { "${e.id}: ${it.term}" }
+        }.toSet()
+        assertEquals(emptySet(), crude - waiting, "A word of these opens a crude word's sheet. Give them a card or take them off")
+    }
+
+    /** A tap on « maquereau » under « proxénète » never opens a page that has only the fish: its notice says there is more. */
+    @Test
+    fun aCardOpenedForItsHiddenMeaningSaysThatItHasOne() {
+        val byId = all.associateBy { it.id }
+        val grammar = GrammarWords.spellings(grammarWords)
+        fun agree(a: List<String>, b: List<String>) = a.any { x -> b.any { y -> GlossaryCards.sameMeaning(x.replace(LABEL, " "), y.replace(LABEL, " ")) } }
+        val silent = all.flatMap { e ->
+            (e.variants + e.synonyms + e.antonyms).mapNotNull { alt ->
+                val card = (AlternativeCards.opens(alt, e, candidates(alt.term), grammar) as? AlternativeTarget.Card)?.let { byId.getValue(it.id) }
+                card?.takeIf { !it.explicitWarning && agree(e.en, it.explicitAnswers) && !agree(e.en, it.en) }?.let { "${e.id}: ${it.id}" }
+            }
+        }
+        assertEquals(emptyList(), silent, "Mark these with warn in tools/explicit_meanings.tsv")
+    }
+
+    /** Each link is for a word that the rules leave without a card, and opens one that is studied. */
+    @Test
+    fun everyLinkIsNeeded() {
+        val byId = all.associateBy { it.id }
+        assertEquals(emptyList(), LINKS.filterValues { byId[it]?.unlisted != false }.toList(), "These cards aren't listed")
+        val left = all.flatMap { e ->
+            e.variants.filter { it.card == null } + (e.synonyms + e.antonyms).filter { AlternativeCards.cardFor(it, e, candidates(it.term)) == null }
+        }.mapTo(HashSet()) { it.term }
+        assertEquals(emptySet(), LINKS.keys - left, "Remove these from AlternativeLinks.kt")
     }
 
     /** The list is for words the rules would open. One whose word has gone, or that opens nothing anyway, leaves it. */
@@ -405,7 +494,8 @@ class BundledDeckTest {
     fun anAlternativeHasTheRegionOfItsCard() {
         val byId = written.associateBy { it.id }
         // Québec has an Assemblée nationale too, but the one that answers to the House of Commons is France's.
-        val deliberate = setOf("tp-chambre-des-communes: Assemblée nationale")
+        // « La gym » is said everywhere, and only Québec works out in « un gym ».
+        val deliberate = setOf("tp-chambre-des-communes: Assemblée nationale", "fr-salle-de-sport: gym")
         val wrong = written.flatMap { e ->
             (e.variants + e.synonyms).filter { alt -> alt.region != Region.All && byId[alt.card]?.region == Region.All }.map { "${e.id}: ${it.term}" }
         }
@@ -434,7 +524,7 @@ class BundledDeckTest {
         val same = setOf(
             "a-plus-tard: à plus", "il-va-de-soi: ça va de soi", "cellulaire: cell", "tp-cv: curriculum vitæ",
             "tp-faire-des-heures-sup: faire des heures supplémentaires", "tp-faire-du-stop: faire de l'auto-stop",
-            "tp-bande-dessinee: BD",
+            "tp-bande-dessinee: BD", "etc: et cetera",
         )
         val regional = setOf(
             "char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande",
@@ -464,7 +554,15 @@ class BundledDeckTest {
     fun namesAreTheOnlyNounsShownWithLeOrLa() {
         val names = all.filter { Articles.isName(it.term) && Articles.takesDefinite(it) && it.gender != null }.map { it.id }.toSet()
         assertEquals(
-            setOf("tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3", "tp-moyen-age"),
+            setOf(
+                "tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3", "tp-moyen-age",
+                "nouvel-an", "saint-valentin", "toussaint", "saint-jean", "mardi-gras", "chandeleur", "aid", "qc-action-de-grace", "pentecote",
+                "coupe-du-monde", "jeux-olympiques",
+                "france", "quebec", "canada", "belgique", "suisse-pays", "luxembourg", "angleterre", "ecosse", "irlande", "royaume-uni",
+                "etats-unis", "allemagne", "espagne", "italie", "portugal", "pays-bas", "grece", "pologne", "russie", "ukraine", "turquie", "japon",
+                "chine", "inde", "mexique", "bresil", "maroc", "algerie", "tunisie", "senegal", "australie", "europe", "afrique", "asie",
+                "amerique",
+            ),
             names,
             "A new noun starting with a capital or a number is shown with le, la or l'; add it here if it is a name",
         )
@@ -538,6 +636,15 @@ class BundledDeckTest {
                 "tp-premier-ministre" to "le Premier ministre / la Première ministre",
                 "tp-49-3" to "le 49.3",
                 "tp-moyen-age" to "le Moyen Âge",
+                "toussaint" to "la Toussaint",
+                "saint-jean" to "la Saint-Jean",
+                "mardi-gras" to "le Mardi gras",
+                "chandeleur" to "la Chandeleur",
+                "aid" to "l'Aïd",
+                "qc-action-de-grace" to "l'Action de grâce",
+                "pentecote" to "la Pentecôte",
+                "coupe-du-monde" to "la Coupe du monde",
+                "jeux-olympiques" to "les Jeux olympiques",
                 "tp-president-republique" to "le président de la République / la présidente de la République",
                 "tp-la-gauche" to "la gauche (politique)",
                 "tp-la-droite" to "la droite (politique)",
@@ -547,6 +654,50 @@ class BundledDeckTest {
                 "tp-rentree-litteraire" to "la rentrée littéraire",
                 "tp-transition-ecologique" to "la transition écologique",
                 "tp-echecs" to "les échecs",
+                "web" to "le web",
+                "nouvel-an" to "le Nouvel An",
+                "saint-valentin" to "la Saint-Valentin",
+                "jour-de-l-an" to "le jour de l'An",
+                "fete-nationale" to "la fête nationale",
+                "fete-des-meres" to "la fête des Mères",
+                "fete-des-peres" to "la fête des Pères",
+                "pere-noel" to "le père Noël",
+                "eau-du-robinet" to "l'eau du robinet",
+                "france" to "la France",
+                "quebec" to "le Québec",
+                "canada" to "le Canada",
+                "belgique" to "la Belgique",
+                "suisse-pays" to "la Suisse",
+                "luxembourg" to "le Luxembourg",
+                "angleterre" to "l'Angleterre",
+                "ecosse" to "l'Écosse",
+                "irlande" to "l'Irlande",
+                "royaume-uni" to "le Royaume-Uni",
+                "etats-unis" to "les États-Unis",
+                "allemagne" to "l'Allemagne",
+                "espagne" to "l'Espagne",
+                "italie" to "l'Italie",
+                "portugal" to "le Portugal",
+                "pays-bas" to "les Pays-Bas",
+                "grece" to "la Grèce",
+                "pologne" to "la Pologne",
+                "russie" to "la Russie",
+                "ukraine" to "l'Ukraine",
+                "turquie" to "la Turquie",
+                "japon" to "le Japon",
+                "chine" to "la Chine",
+                "inde" to "l'Inde",
+                "mexique" to "le Mexique",
+                "bresil" to "le Brésil",
+                "maroc" to "le Maroc",
+                "algerie" to "l'Algérie",
+                "tunisie" to "la Tunisie",
+                "senegal" to "le Sénégal",
+                "australie" to "l'Australie",
+                "europe" to "l'Europe",
+                "afrique" to "l'Afrique",
+                "asie" to "l'Asie",
+                "amerique" to "l'Amérique",
                 "lx-nord-noun" to "le nord",
                 "lx-sud-noun" to "le sud",
                 "lx-est-noun" to "l'est",
@@ -556,6 +707,8 @@ class BundledDeckTest {
                 "lx-sud-est-noun" to "le sud-est",
                 "lx-sud-ouest-noun" to "le sud-ouest",
                 "lx-occident-noun" to "l'occident",
+                "ponant" to "le ponant",
+                "petite-reine" to "la petite reine",
                 "lx-beaux-arts-noun" to "les beaux-arts",
                 "lx-bercail-noun" to "le bercail",
                 "lx-centuple-noun" to "le centuple",
@@ -618,6 +771,7 @@ class BundledDeckTest {
         val others = listOf(
             "midi", "minuit", "bâbord", "tribord", "cache-cache", "colin-maillard", "internet", "antan", "berne", "cesse", "confesse",
             "conteste", "encombre", "guise", "main-forte", "partance", "passe-passe", "venant", "verse", "vrac",
+            "Pâques", "Halloween", "Haïti", "Hanoukka",
         )
         val alone = all.filter { Articles.takesNone(it) }
         assertEquals((months + others).sorted(), alone.map { it.term }.sorted())
@@ -656,7 +810,8 @@ class BundledDeckTest {
 
     @Test
     fun noWordIsInTwoDecks() {
-        val byTerm = all.filter { it.type == EntryType.Word }
+        // « Le Japon » is the country, « un japon » its porcelain.
+        val byTerm = all.filter { it.type == EntryType.Word && it.id != "lx-japon-noun" }
             .groupBy { "${it.term.lowercase()}|${it.pos}" }.filterValues { it.size > 1 }
         assertTrue(byTerm.isEmpty(), "Same word in several entries: ${byTerm.values.map { g -> g.map { it.id } }}")
     }

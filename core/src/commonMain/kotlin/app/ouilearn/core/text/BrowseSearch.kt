@@ -12,6 +12,7 @@
 package app.ouilearn.core.text
 
 import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.answer.EnglishForms
 import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.english.EnglishInflections
 import app.ouilearn.core.english.EnglishPlurals
@@ -66,6 +67,11 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         if (noun == full) emptyList() else (inEnglish(noun) + EnglishSpelling.otherReading(noun) + singulars(noun)).distinct()
     }
 
+    /** An English word typed apart or with a hyphen that a card writes together: "hair dryer", "co-worker". "To p" isn't "top", but the start of "to pay". */
+    private val together = if (!shortEnglish || full.count { it == ' ' || it == '-' } != 1 || full.startsWith("to ") || full.startsWith("a ") || isFrenchApart(full)) emptyList() else {
+        inEnglish(full.replace(" ", "").replace("-", "")).distinct()
+    }
+
     /** Two forms of a word as a card or a dictionary writes them together, « glissant / glissante » or « un ami / une amie ». */
     private val forms = if ('/' !in full || full.length > LONGEST_NAME) emptyList() else {
         full.replace(BRACKETED, " ").split('/').mapNotNull { it.tidy() }.map { ARTICLE.replaceFirst(it, "") }.filter { it.isNotEmpty() }
@@ -89,7 +95,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     private val always: String = if (full.length > LONGEST_NAME) "" else shared(fulls + bares + listOfNotNull(otherReading) + forms + nouns)
 
     /** The meanings found only as a whole, whose letters can be quite others than those typed, and what they all hold. */
-    private val inOtherWords: List<String> = (sayings + plainForms).distinct()
+    private val inOtherWords: List<String> = (sayings + plainForms + together).distinct()
     private val alwaysInOther: String = if (inOtherWords.isEmpty()) "" else shared(inOtherWords)
 
     val isEmpty get() = full.isEmpty()
@@ -144,6 +150,25 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     }
 
     /**
+     * Whether several words were typed that [searchText] has together: « sac de couchage » in the note on « couchage ».
+     * « La petite » and « il a » are one word with its article or its subject.
+     */
+    fun isPhraseIn(searchText: String): Boolean = ' ' in SUBJECT.replaceFirst(bare, "") && fulls.any { startsAWord(searchText, it) }
+
+    /** Whether a word of [searchText] starts with the letters typed: « mélan », which is on its way to « mélange ». */
+    fun startsAWordOf(searchText: String): Boolean = fulls.any { startsAWord(searchText, it) }
+
+    /**
+     * Whether one of the meanings of [searchText] is what was typed, or its singular: « série » is "series" too, and
+     * « conséquence » "consequences". « Bée » isn't "bee", only the feminine of « bé ».
+     */
+    fun isAMeaning(searchText: String): Boolean {
+        val fields = searchText.split(" | ")
+        val others = fields.filter { it != fields.first() + "e" }.joinToString(" | ")
+        return isMeaning(others, fulls) || isMeaning(others, plainForms)
+    }
+
+    /**
      * How closely the entry matches, from 0 to 6:
      * 0. the entry itself (« pâte »);
      * 1. one of its meanings, variants, synonyms or tags, or one of the meanings a field lists, with
@@ -167,7 +192,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         val withoutArticle = if (bares.isEmpty()) 6 else bares.minOf { rank(fields, it, leads) }.let { if (it == 1) OTHER_FORM + 1 else it + 1 }
         val best = minOf(withArticle, withoutArticle)
         return when {
-            best > 1 && (isMeaning(searchText, nouns) || isMeaning(searchText, sayings)) -> 1
+            best > 1 && (isMeaning(searchText, nouns) || isMeaning(searchText, sayings) || isMeaning(searchText, together)) -> 1
             best > OTHER_FORM && isMeaning(searchText, plainForms) -> OTHER_FORM
             else -> best
         }
@@ -294,6 +319,26 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
                 AnswerChecker.normalize(text, accents = true).replace("œ", "oe").replace("æ", "ae")
             }
 
+        /**
+         * What a whole English answer is looked up by, the same for each spelling of it, and with or without "to", an
+         * article, a hyphen, or a space inside it: "movie theater" and "a movie-theatre". Empty for one with nothing else.
+         */
+        fun answerKey(text: String): String =
+            EnglishForms.searchKey(normalize(text, strictAccents = false).replace(BRACKETED, " ").trim(' ', '?', '!', '.', '…'))
+
+        /**
+         * Whether two words, or one after an apostrophe, are French or half typed, and aren't to be read as one English word:
+         * « en d » isn't "end", « d'a » "DA", « se rein » "serein", and "tire d" isn't "tired". [text] is as [normalize] leaves it.
+         */
+        fun isFrenchApart(text: String): Boolean {
+            val words = text.trim().split(' ')
+            return when (words.size) {
+                1 -> ELIDED_START.containsMatchIn(text.trim())
+                2 -> words[0] in FRENCH_FIRST || ELIDED_START.containsMatchIn(words[1]) || words[1].length == 1 && words[1] != "i"
+                else -> false
+            }
+        }
+
         /** [text] without what a keyboard makes hard to type or a learner forgets: « aujourd'hui » and « aujourd hui » are « aujourdhui ». */
         fun letters(text: String): String = text.filter { it.isLetterOrDigit() }
 
@@ -416,8 +461,15 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         private fun elided(query: String): String = if ("' " in query && query.length <= LONGEST_NAME) query.replace(SPACE_AFTER_ELISION, "$1'") else query
 
         private val SPACE_AFTER_ELISION = Regex("(?<!\\p{L})(c|d|j|l|m|n|s|t|qu|jusqu|lorsqu|puisqu|quoiqu|presqu|quelqu|aujourd)' +(?=\\p{L})")
+        private val ELIDED_START = Regex("^(?:[cdjlmnst]|qu)'")
+        /** Not "a", "me", "on", or "son", which are English too. */
+        private val FRENCH_FIRST = setOf(
+            "à", "ça", "ca", "ce", "de", "des", "du", "en", "et", "il", "je", "la", "le", "les", "ma", "ne", "ou", "sa", "se", "ta", "te", "tu", "un", "une",
+        )
         private val ARTICLE = Regex("^(?:le|la|les|un|une|des) +|^l'")
-        private val REFLEXIVE = Regex("^(?:se|me|te) +|^[smt]'")
+        private val SUBJECT = Regex("^(?:je|tu|il|elle|on|nous|vous|ils|elles) +")
+        /** Not the « si » of « s'il vous plaît ». */
+        private val REFLEXIVE = Regex("^(?:se|me|te) +|^[smt]'(?!ils? )")
         private val TAIL = Regex("(?: +(?:à|a|de|avec|sur|pour|contre))? +(?:qqn|qqch)$")
         /** A comma or a semicolon outside brackets. */
         private val BETWEEN_MEANINGS = Regex("[,;](?![^(]*\\))")

@@ -73,6 +73,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -82,6 +83,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Alternative
+import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
@@ -93,6 +95,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -100,10 +103,8 @@ import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
-import app.ouilearn.ui.components.RegionTag
-import app.ouilearn.ui.components.RegisterTag
 import app.ouilearn.ui.components.RelatedLinks
-import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.TextPart
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.WordTools
@@ -150,7 +151,7 @@ data class SituationUi(
     val queued: Set<String> = emptySet(),
     val untouched: Set<String> = emptySet(),
     /** For each expression, the cards of the other ways to say it, by what they are. */
-    val beside: Map<String, Map<String, String>> = emptyMap(),
+    val beside: Map<String, Map<String, AlternativeTarget>> = emptyMap(),
 ) {
     /** Whether What would you say? asks it. */
     val asked: Boolean get() = entries.size >= PractiseViewModel.LEAST
@@ -306,12 +307,12 @@ private fun SituationPage(
                         }
                         if (s.asked && !beside) item(key = "practise") { PractiseButton(onPractise) }
                         if (columns == 1) {
-                            items(s.entries, key = { it.id }) { entry -> ExpressionCard(entry, s, vm, marks, onOpenEntry, Modifier.fillMaxWidth()) }
+                            items(s.entries, key = { it.id }) { entry -> ExpressionCard(entry, s, vm, marks, onOpenEntry, onOpenGrammar, Modifier.fillMaxWidth()) }
                         } else {
                             val card = (this@BoxWithConstraints.maxWidth - 32.dp - 12.dp * (columns - 1)) / columns
                             items(s.entries.chunked(columns), key = { it.first().id }) { row ->
                                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    row.forEach { entry -> ExpressionCard(entry, s, vm, marks, onOpenEntry, Modifier.width(card).fillMaxHeight().readWhole(), card) }
+                                    row.forEach { entry -> ExpressionCard(entry, s, vm, marks, onOpenEntry, onOpenGrammar, Modifier.width(card).fillMaxHeight().readWhole(), card) }
                                 }
                             }
                         }
@@ -340,7 +341,7 @@ private fun SituationPage(
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel, marks: WordMarks?, onOpenEntry: (String) -> Unit, modifier: Modifier, width: Dp? = null) {
+private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel, marks: WordMarks?, onOpenEntry: (String) -> Unit, onOpenGrammar: (String) -> Unit, modifier: Modifier, width: Dp? = null) {
     Panel(onClick = { onOpenEntry(entry.id) }, modifier = modifier) {
         // The headword is level with its speaker, whose own room is the margin around it.
         Row(Modifier.padding(start = 16.dp, top = 4.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
@@ -352,11 +353,8 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
             ) {
                 // Tags describe the word shown, which may be the learner's regional variant.
                 Text(saidInFrench(fr(entry.term)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.flowItem(width?.minus(16.dp + 4.dp + 48.dp)))
-                if (entry.level >= s.settings.startLevel && marks?.underline == true && entry.id in s.untouched) {
-                    Tag(entry.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
-                }
-                RegisterTag(entry.register)
-                RegionTag(entry.region)
+                val notMet = entry.level >= s.settings.startLevel && marks?.underline == true && entry.id in s.untouched
+                CardTags(level = entry.level.takeIf { notMet }, region = entry.region, register = entry.register)
             }
             Tip(stringResource(Res.string.action_listen)) {
                 IconButton(onClick = { vm.speak(entry.term) }) {
@@ -373,16 +371,27 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
                 val room = width?.minus(32.dp)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     more.forEach { alt ->
-                        val card = alt.card ?: s.beside[entry.id]?.get(alt.term)
-                        val opens = if (card == null) Modifier else Modifier.clip(MaterialTheme.shapes.small).clickable(role = Role.Button) { onOpenEntry(card) }.heightIn(min = 48.dp)
+                        val target = alt.card?.let(AlternativeTarget::Card) ?: s.beside[entry.id]?.get(alt.term)
+                        val open: (() -> Unit)? = when (target) {
+                            is AlternativeTarget.Card -> ({ onOpenEntry(target.id) })
+                            is AlternativeTarget.Grammar -> ({ onOpenGrammar(target.term) })
+                            else -> null
+                        }
+                        val opens = if (open == null) Modifier else Modifier.clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = open).heightIn(min = 48.dp)
                         Row(opens.flowItem(room), verticalAlignment = Alignment.CenterVertically) {
                             // Its tags go to the next line with it.
                             FlowRow(Modifier.weight(1f, fill = false), horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-                                Text(fr(alt.term), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.flowItem(room))
-                                alt.register?.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
-                                RegionTag(alt.region)
+                                MarkedText(
+                                    fr(alt.term),
+                                    remember(marks) { marks?.copy(underline = false, part = TextPart.Term) }.takeIf { target == AlternativeTarget.Words },
+                                    MaterialTheme.typography.bodyMedium,
+                                    onWord = vm.words::open,
+                                    modifier = Modifier.flowItem(room),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                CardTags(region = alt.region, register = alt.register?.takeIf { it != Register.Neutral })
                             }
-                            if (card != null) Chevron(Modifier.padding(start = 8.dp))
+                            if (open != null) Chevron(Modifier.padding(start = 8.dp))
                         }
                     }
                 }

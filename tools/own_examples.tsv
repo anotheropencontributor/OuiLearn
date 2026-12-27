@@ -5251,7 +5251,6 @@ lx-decorer-verb	Les enfants ont décoré la classe.	The children decorated the c
 lx-decortiquer-verb	On décortique les crevettes avant de les cuire.	You peel the prawns before cooking them.
 lx-decoucher-verb	Son fils a encore découché hier.	Her son spent the night away from home again yesterday.
 lx-decoudre-verb	J'ai décousu l'ourlet pour rallonger la jupe.	I unpicked the hem to make the skirt longer.
-lx-decoudre-verb	Les deux équipes veulent en découdre.	Both teams are ready to fight it out.
 lx-decouler-verb	Plusieurs problèmes découlent de cette erreur.	Several problems result from this mistake.
 lx-decoupage-noun	Le découpage du poulet demande un bon couteau.	Carving a chicken takes a good knife.
 lx-decoupe-noun	La découpe du tissu demande beaucoup de précision.	Cutting the fabric takes a lot of precision.
@@ -5608,7 +5607,7 @@ lx-depetrer-verb	Elle ne sait pas comment se dépêtrer de cette affaire.	She do
 lx-dephaser-verb	Le décalage horaire m'a complètement déphasé.	Jet lag has left me completely disoriented.
 lx-depistage-noun	Le dépistage de cette maladie est gratuit.	Screening for this disease is free.
 lx-depister-verb	Ce test permet de dépister la maladie très tôt.	This test makes it possible to detect the disease very early.
-lx-depit-noun	Nous sommes sortis en dépit de la pluie.	We went out despite the rain.
+lx-depit-noun	Il a claqué la porte par dépit.	He slammed the door out of spite.
 lx-depite-adj	Il avait l'air dépité en voyant le résultat.	He looked crestfallen when he saw the result.
 lx-deplace-adj	Cette blague était complètement déplacée.	That joke was completely inappropriate.
 lx-deplacement-noun	Ma mère est en déplacement jusqu'à vendredi.	My mother is away on a business trip until Friday.
@@ -5638,7 +5637,6 @@ lx-depouille-noun	Sa dépouille repose dans le caveau familial.	His remains lie 
 lx-depouiller-verb	Le chasseur dépouillait un lapin dans la cour.	The hunter was skinning a rabbit in the yard.
 lx-depourvoir-verb	La guerre les a dépourvus de tout.	The war deprived them of everything.
 lx-depourvu-adj	Ce film est dépourvu d'humour.	This film is devoid of humour.
-lx-depourvu-adj	Sa question m'a pris au dépourvu.	Her question caught me off guard.
 lx-depoussierer-verb	Il faut dépoussiérer ces étagères.	These shelves need dusting.
 lx-depravation-noun	Le film montre la dépravation de la cour.	The film shows the depravity of the court.
 lx-deprave-adj	Le roman décrit une cour dépravée.	The novel describes a depraved court.
@@ -8017,6 +8015,7 @@ lx-ferocement-adv	Le chien grogne férocement.	The dog is growling ferociously.
 lx-ferocite-noun	Le lion a attaqué avec férocité.	The lion attacked with ferocity.
 lx-ferraille-noun	Ce vieux vélo est bon pour la ferraille.	This old bike is only good for scrap metal.
 lx-ferrailleur-noun	Le ferrailleur a emporté la vieille cuisinière.	The scrap merchant took the old cooker away.
+lx-ferrailleur-noun	Ce vieux ferrailleur a gagné tous ses duels.	That old swordsman won all his duels.
 lx-ferre-adj	Demande-lui, il est ferré en histoire.	Ask him, he's well up on history.
 lx-ferrer-verb	Le forgeron vient ferrer le cheval demain.	The blacksmith is coming to shoe the horse tomorrow.
 lx-ferron-noun	Le ferron vendait des barres et des clous.	The ironmonger sold bars and nails.
@@ -8370,6 +8369,7 @@ lx-fort-adj	Il est très fort.	He is very strong.
 lx-fort-adj	Je voudrais un café bien fort.	I'd like a nice strong coffee.
 lx-fort-adv	Ne parle pas si fort !	Don't talk so loudly!
 lx-fort-noun	Le vieux fort domine encore la baie.	The old fort still overlooks the bay.
+lx-fort-noun	La patience, ce n'est pas mon fort.	Patience isn't my strong point.
 lx-fortement-adv	Je vous le déconseille fortement.	I strongly advise against it.
 lx-forteresse-noun	La forteresse domine toute la vallée.	The fortress overlooks the whole valley.
 lx-fortiche-adj	Elle est fortiche en calcul mental !	She's really clever at mental arithmetic!
@@ -8388,7 +8388,6 @@ lx-fossoyeur-noun	Le fossoyeur a creusé la tombe à l'aube.	The gravedigger dug
 lx-fou-adj	Tu es fou !	You're crazy!
 lx-fou-noun	Il conduit comme un fou.	He drives like a madman.
 lx-foudre-noun	La foudre est tombée sur un arbre.	Lightning struck a tree.
-lx-foudre-noun	C'était le coup de foudre.	It was love at first sight.
 lx-foudroyant-adj	L'attaque a été foudroyante.	The attack was devastating.
 lx-foudroyer-verb	Un éclair a foudroyé le vieux chêne.	Lightning struck down the old oak.
 lx-fouet-noun	Le dompteur fait claquer son fouet.	The tamer cracks his whip.
@@ -8897,6 +8896,7 @@ lx-gens-noun	Ces gens sont très gentils.	Those people are very kind.
 lx-gent-noun	Il se croit irrésistible auprès de la gent féminine.	He thinks he's irresistible to womankind.
 lx-gentil-adj	Elle est très gentille.	She is very kind.
 lx-gentil-adj	C'est gentil, merci !	That's kind of you, thank you!
+lx-gentil-noun	À la fin, les gentils gagnent toujours.	In the end, the goodies always win.
 lx-gentil-noun	Saint Paul prêchait la nouvelle foi aux gentils.	Saint Paul preached the new faith to the gentiles.
 lx-gentilhomme-noun	Ce château appartenait à un gentilhomme breton.	This castle belonged to a Breton nobleman.
 lx-gentilhomme-noun	Il s'est conduit en vrai gentilhomme.	He behaved like a true gentleman.
@@ -9169,6 +9169,7 @@ lx-grattage-noun	On entendait un léger grattage derrière la porte.	We could he
 lx-gratte-ciel-noun	Son bureau est en haut d'un gratte-ciel.	Her office is at the top of a skyscraper.
 lx-gratte-noun	Il a sorti sa gratte près du feu.	He got out his guitar by the fire.
 lx-gratter-verb	Arrête de te gratter, ça va empirer.	Stop scratching, it'll get worse.
+lx-gratter-verb	Ce pull me gratte.	This jumper makes me itch.
 lx-gratuit-adj	L'entrée est gratuite.	Admission is free of charge.
 lx-gratuitement-adv	Les enfants entrent gratuitement.	Children get in for free.
 lx-gravats-noun	Un camion a emporté les gravats.	A lorry took the rubble away.
@@ -9481,6 +9482,7 @@ lx-hebdomadaire-adj	La réunion hebdomadaire a lieu le mardi.	The weekly meeting
 lx-hebdomadaire-noun	Cet hebdomadaire paraît le jeudi.	This weekly comes out on Thursdays.
 lx-heberger-verb	Des amis nous hébergent pour la nuit.	Friends are putting us up for the night.
 lx-hebraique-adj	Le manuscrit contient des lettres hébraïques.	The manuscript contains Hebrew letters.
+lx-hebreu-noun	Elle apprend l'hébreu à l'université.	She's learning Hebrew at university.
 lx-hecatombe-noun	La bataille tourna à l'hécatombe.	The battle turned into a bloodbath.
 lx-hectare-noun	La ferme s'étend sur vingt hectares.	The farm covers twenty hectares.
 lx-heler-verb	Il a hélé un taxi au coin de la rue.	He hailed a taxi at the corner of the street.
@@ -14504,7 +14506,7 @@ lx-plasmique-adj	Cette protéine traverse la membrane plasmique.	This protein pa
 lx-plastic-noun	La police a trouvé du plastic dans le garage.	The police found plastic explosive in the garage.
 lx-plasticien-noun	Cette plasticienne travaille le verre et la lumière.	This visual artist works with glass and light.
 lx-plastifier-verb	J'ai plastifié ma carte de bibliothèque.	I laminated my library card.
-lx-plastique-adj	Les arts plastiques sont ma matière préférée.	Visual arts is my favourite subject.
+lx-plastique-adj	Ces jouets sont en matière plastique.	These toys are made of plastic.
 lx-plastique-noun	Ces chaises sont en plastique.	These chairs are made of plastic.
 lx-plastiquer-verb	Ils menacent de plastiquer le pont.	They're threatening to blow up the bridge.
 lx-plastiqueur-noun	Le plastiqueur a visé un bâtiment vide.	The bomber targeted an empty building.
@@ -15915,6 +15917,7 @@ lx-reciter-verb	Un élève récite un poème devant la classe.	A pupil is reciti
 lx-reclamation-noun	J'ai fait une réclamation auprès de l'hôtel.	I made a complaint to the hotel.
 lx-reclame-noun	J'ai vu cette réclame dans un vieux journal.	I saw this advertisement in an old newspaper.
 lx-reclamer-verb	Les clients réclament un remboursement.	The customers are demanding a refund.
+lx-reclamer-verb	Ce parti se réclame de la gauche.	This party claims to belong to the left.
 lx-reclus-adj	Il mène une vie recluse au fond des bois.	He leads a reclusive life deep in the woods.
 lx-reclusion-noun	Il a été condamné à vingt ans de réclusion.	He was sentenced to twenty years' imprisonment.
 lx-recoiffer-verb	Elle se recoiffe devant le miroir.	She is tidying her hair in front of the mirror.
@@ -16595,7 +16598,7 @@ lx-retirer-verb	J'ai retiré 50 euros pour ce soir, j'espère que ça suffira.	I
 lx-retombee-noun	Les retombées de la crise se font encore sentir.	The repercussions of the crisis are still being felt.
 lx-retombee-noun	Des retombées radioactives ont touché plusieurs pays.	Radioactive fallout affected several countries.
 lx-retomber-verb	Le ballon est retombé dans le jardin des voisins.	The ball came down in the neighbours' garden.
-lx-retordre-verb	Ce problème m'a donné du fil à retordre.	This problem gave me a hard time.
+lx-retordre-verb	Cette machine sert à retordre le fil.	This machine is used to twist the thread.
 lx-retorquer-verb	« C'est faux ! » a-t-il rétorqué.	"That's not true!" he retorted.
 lx-retors-adj	Un avocat retors a trouvé une faille dans le contrat.	A crafty lawyer found a loophole in the contract.
 lx-retouche-noun	La robe a besoin de quelques retouches.	The dress needs a few alterations.
@@ -16742,6 +16745,7 @@ lx-ridicule-adj	Ce chapeau est ridicule !	That hat is ridiculous!
 lx-ridicule-noun	Tu n'as pas peur du ridicule !	You're not afraid of ridicule!
 lx-ridiculement-adv	Le prix est ridiculement bas.	The price is ridiculously low.
 lx-ridiculiser-verb	Il l'a ridiculisée devant tous ses collègues.	He ridiculed her in front of all her colleagues.
+lx-ridiculiser-verb	Arrête, tu vas te ridiculiser !	Stop it, you'll make a fool of yourself!
 lx-rien-noun	Un rien la fait rire.	Any little thing makes her laugh.
 lx-rieur-noun	Les rieurs étaient au fond de la classe.	The people laughing were at the back of the class.
 lx-riff-noun	Tout le monde reconnaît ce riff de guitare.	Everyone recognises that guitar riff.
@@ -16961,6 +16965,7 @@ lx-ruser-verb	Il a fallu ruser pour entrer sans être vu.	We had to use cunning 
 lx-rush-noun	C'est toujours le rush avant les fêtes.	It's always a rush in the run-up to Christmas.
 lx-russe-adj	Il lit des romans russes.	He reads Russian novels.
 lx-rustique-adj	J'aime le charme rustique de cette auberge.	I like the rustic charm of this inn.
+lx-rustique-adj	Ce rosier est très rustique, il supporte le gel.	This rose bush is very hardy, it can stand the frost.
 lx-rustre-noun	Ce rustre ne dit jamais bonjour.	That boor never says hello.
 lx-rutabaga-noun	Il a ajouté un rutabaga à la soupe.	He added a swede to the soup.
 lx-rutilant-adj	Une moto rutilante était garée devant le café.	A gleaming motorbike was parked outside the café.
@@ -18443,7 +18448,7 @@ lx-tablier-noun	Mets un tablier avant de cuisiner.	Put on an apron before you co
 lx-tabloid-noun	La photo a fait la une d'un tabloïd.	The photo made the front page of a tabloid.
 lx-tabou-adj	L'argent est un sujet tabou dans ma famille.	Money is a taboo subject in my family.
 lx-tabouret-noun	Assieds-toi sur ce tabouret.	Sit on this stool.
-lx-tac-noun	Elle lui a répondu du tac au tac.	She answered him without missing a beat.
+lx-tac-noun	On entendait le tac de la machine à écrire.	We could hear the clicking of the typewriter.
 lx-tache-noun	C'est une tâche difficile.	It's a difficult task.
 lx-tacher-verb	Tâche d'être à l'heure.	Try to be on time.
 lx-tacheter-verb	Des gouttes de peinture ont tacheté le plancher.	Drops of paint have spotted the floor.
@@ -19552,7 +19557,7 @@ lx-vanner-verb	Autrefois, on vannait le blé à la main.	In the past, wheat was 
 lx-vantard-noun	Ne l'écoute pas, c'est un vantard.	Don't listen to him, he's a boaster.
 lx-vantardise-noun	Sa vantardise agace tout le monde.	His boastfulness annoys everyone.
 lx-vanter-verb	Arrête de te vanter !	Stop boasting!
-lx-vape-noun	Après l'opération, j'étais encore dans les vapes.	After the operation, I was still in a daze.
+lx-vape-noun	La vape est interdite dans ce restaurant.	Vaping isn't allowed in this restaurant.
 lx-vapeur-noun	La vapeur a embué le miroir de la salle de bain.	The steam misted up the bathroom mirror.
 lx-vaporisateur-noun	Remplis le vaporisateur pour arroser les orchidées.	Fill the spray bottle to water the orchids.
 lx-vaporiser-verb	Vaporisez les plantes chaque matin.	Spray the plants every morning.

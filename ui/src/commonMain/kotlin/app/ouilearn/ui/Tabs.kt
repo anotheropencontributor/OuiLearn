@@ -147,6 +147,7 @@ internal fun tabIcon(index: Int): ImageVector = tabs[index].icon
 internal fun TabLabel(tab: Tab) {
     Text(
         stringResource(tab.label),
+        Modifier.padding(horizontal = 4.dp),
         maxLines = 1,
         autoSize = TextAutoSize.StepBased(
             minFontSize = 8.sp,

@@ -121,19 +121,39 @@ def drop_prefixed(forms, entries):
 # Plurals Lexique files as words of their own or under another word, or doesn't list, so they would not
 # open the card of their singular. « Porte-manteau » is the older spelling of « portemanteau », « plates-formes »
 # of « plateformes », « audio-visuelle » of « audiovisuelle »; « tierce » and « grande-duchesse » are feminines, « sévice » a singular.
+# « Flippant » is a card of its own besides the verb.
 PLURALS = {
     "adjudants-chefs": "lx-adjudant-chef-noun",
     "aigres-douces": "lx-aigre-doux-adj",
     "amours-propres": "lx-amour-propre-noun",
     "audio-visuelle": "lx-audiovisuel-adj",
     "audio-visuelles": "lx-audiovisuel-adj",
+    "bagout": "bagou",
     "balayeuses": "lx-balayeur-noun",
     "beaux-fils": "lx-beau-fils-noun",
+    "bornes-fontaines": "qc-borne-fontaine",
+    "contre-productif": "contreproductif",
+    "contre-productifs": "contreproductif",
+    "contre-productive": "contreproductif",
+    "contre-productives": "contreproductif",
+    "crèmerie": "cremerie",
+    "crèmeries": "cremerie",
+    "crocs-en-jambe": "croc-en-jambe",
     "culs-de-sac": "lx-cul-de-sac-noun",
     "curricula": "lx-curriculum-noun",
+    "derniers-nés": "dernier-ne",
+    "eaux-de-vie": "eau-de-vie",
+    "flippant": "flippant",
     "grande-duchesse": "lx-grand-duc-noun",
     "grandes-duchesses": "lx-grand-duc-noun",
     "hauts-de-forme": "lx-haut-de-forme-noun",
+    "longs-métrages": "long-metrage",
+    "loups-marins": "qc-loup-marin",
+    "mots-dièse": "fr-mot-diese",
+    "nids-de-poule": "nid-de-poule",
+    "oiseaux-mouches": "oiseau-mouche",
+    "perpète": "perpette",
+    "petits-déj": "fr-petit-dej",
     "petits-enfants": "lx-petit-enfant-noun",
     "petits-fils": "lx-petit-fils-noun",
     "pieds-de-biche": "lx-pied-de-biche-noun",
@@ -182,6 +202,10 @@ PLURALS = {
     "petits-déjeuners": "breakfast",
     "ponts-levis": "lx-pont-levis-noun",
     "pots-de-vin": "lx-pot-de-vin-noun",
+    "tzigane": "tsigane",
+    "tziganes": "tsigane",
+    "ventes-débarras": "qc-vente-debarras",
+    "wagons-lits": "wagon-lit",
     "walkies-talkies": "qc-walkie-talkie",
     # Adjectives in -al: Lexique has the feminine alone, or one of two plurals that are both right.
     "boréals": "lx-boreal-adj",
@@ -208,6 +232,7 @@ FEMININE_PLURALS = {
     "aide-soignante": "aides-soignantes",
     "businesswoman": "businesswomen",
     "caporale-cheffe": "caporales-cheffes",
+    "dernière-née": "dernières-nées",
     "experte-comptable": "expertes-comptables",
     "lieutenante-colonelle": "lieutenantes-colonelles",
     "maréchale-ferrante": "maréchales-ferrantes",
@@ -381,8 +406,8 @@ ID_POS = {"noun": "nom", "adj": "adjectif", "verb": "verbe", "adv": "adverbe"}
 
 def merged_readings(entries):
     """The card that stayed, with the part of speech of the card that left, for each noun and adjective
-    of one word merged into one card (ids.json, "renamed"): « ennemie », the adjective's feminine, is
-    then read as the noun card « ennemi »."""
+    of one word merged into one card (ids.json, "renamed"): « érudite », the adjective's feminine, is
+    then read as the noun card « érudit »."""
     renamed = json.loads((DECK_DIR / "ids.json").read_text(encoding="utf-8"))["entries"].get("renamed", {})
     by_id = {e["id"]: e for e in entries}
     found = []

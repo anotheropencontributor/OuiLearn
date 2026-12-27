@@ -38,7 +38,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -82,6 +81,7 @@ import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScreenBar
@@ -245,7 +245,7 @@ internal fun TodayScreen(
                     },
                 ) { actions -> TopAppBar(title = { BarTitle(title) }, actions = actions) }
             },
-            snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = LocalTabBarClearance.current).followsTabs()) },
+            snackbarHost = { MessageHost(snackbar, Modifier.padding(bottom = LocalTabBarClearance.current).followsTabs()) },
         ) { padding ->
             val studying = study ?: return@PageScaffold
             BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
@@ -284,7 +284,8 @@ internal fun TodayScreen(
                 val listed = if (!early && (layout == TodayLayout.Wide || layout == TodayLayout.Tall)) slipping else emptyList()
 
                 // Continue and the words that slip stand beside the tiles, and both columns end at the same height.
-                val columnsBelow = layout == TodayLayout.Wide && chosen?.resume != null && listed.isNotEmpty()
+                // One or two words can't fill that column without the routine, so they go under the tiles.
+                val columnsBelow = layout == TodayLayout.Wide && chosen?.resume != null && (listed.size > 2 || listed.isNotEmpty() && routineNow != null && !stepsFirst)
 
                 // On a wide window or a tablet the tiles take up what the other panels leave.
                 val growing = !columnsBelow && (layout == TodayLayout.Wide || layout == TodayLayout.Tall)

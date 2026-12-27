@@ -353,4 +353,27 @@ class OwnTextFormTest {
         assertFalse(reading.paged)
         assertEquals(weekend.paragraphs.map { it.fr }, reading.paragraphs.map { it.fr })
     }
+
+    /** Pasted from a page that lost its line breaks, a whole text can be one paragraph. */
+    @Test
+    fun aVeryLongParagraphIsShownInPartsThatEndWithASentence() {
+        val sentence = "Mme Tremblay habite rue St. Paul depuis dix ans."
+        val whole = OwnParagraph(List(400) { sentence }.joinToString(" "), "All of it")
+        val shown = OwnText("Un", listOf(OwnParagraph("Court.", "Short."), whole)).asReading("note-1").paragraphs
+        assertEquals(ReadingParagraph("Court.", "Short."), shown.first())
+        val parts = shown.drop(1)
+        assertTrue(parts.all { it.fr.length <= 3_000 && it.fr.startsWith("Mme") && it.fr.endsWith("ans.") })
+        assertEquals(whole.fr, parts.joinToString(" ") { it.fr })
+        assertEquals("All of it", parts.last().en)
+        assertTrue(parts.dropLast(1).all { it.en.isEmpty() })
+
+        val noEnd = OwnText("Un", listOf(OwnParagraph("a".repeat(40_000)))).asReading("note-1").paragraphs
+        assertEquals(40_000, noEnd.sumOf { it.fr.length })
+        val emoji = OwnText("Un", listOf(OwnParagraph("a" + "\uD83D\uDE00".repeat(5_000)))).asReading("note-1").paragraphs
+        assertTrue(emoji.none { it.fr.first().isLowSurrogate() || it.fr.last().isHighSurrogate() })
+        val shouts = OwnText("Un", listOf(OwnParagraph(List(900) { "oui\u00A0!" }.joinToString(" ").replace("! o", "!, o")))).asReading("note-1").paragraphs
+        assertTrue(shouts.size > 1 && shouts.none { it.fr.startsWith("!") })
+        val verse = List(200) { "Au clair de la lune, mon ami Pierrot" }.joinToString("\n")
+        assertEquals(verse, OwnText("Un", listOf(OwnParagraph(verse))).asReading("note-1").paragraphs.joinToString("\n") { it.fr })
+    }
 }

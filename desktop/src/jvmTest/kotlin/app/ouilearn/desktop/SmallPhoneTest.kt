@@ -24,6 +24,11 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
+import app.ouilearn.core.deck.Level
+import app.ouilearn.ui.LocalDesktopLanguage
+import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.theme.OuiLearnTheme
+import app.ouilearn.ui.triage.TriageScreen
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -50,6 +55,30 @@ class SmallPhoneTest {
         waitFor("Check the list")
         val field = onAllNodes(hasSetTextAction()).onFirst().fetchSemanticsNode().boundsInRoot
         assertTrue(field.height >= 96f, "the field is at $field")
+    }
+
+    /** Four buttons, each with a reminder of what it does, once took the whole page and lay over each other. */
+    @Test
+    fun easierWordsKeepRoomForTheWord() = easierWords(WIDTH, 640) {
+        val buttons = listOf("Learn it", "Not sure", "I know it", "Don’t show again").map { onAllNodes(named(it) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot }
+        buttons.zipWithNext { above, below -> assertTrue(below.top >= above.bottom, "$below lies over $above") }
+        assertTrue(buttons.last().bottom <= 640f && buttons.first().top >= 260f, "the buttons are at $buttons")
+    }
+
+    /** On a tablet they stand two by two, and there is room for what each one does. */
+    @Test
+    fun easierWordsSayWhatTheButtonsDoOnATablet() = easierWords(800, 1000) { waitFor("Teach me this word") }
+
+    private fun easierWords(width: Int, height: Int, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, startLevel = Level.C1) }) { app ->
+        runDesktopComposeUiTest(width = width, height = height) {
+            setContent {
+                CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f), LocalAppServices provides app.container, LocalDesktopLanguage provides app.languages) {
+                    OuiLearnTheme(app.container.settingsState.value!!) { TriageScreen(onClose = {}, onPickWords = {}) }
+                }
+            }
+            waitFor("Learn it")
+            test()
+        }
     }
 
     private fun page(height: Int = 640, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->

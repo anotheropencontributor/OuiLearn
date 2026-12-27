@@ -1,0 +1,168 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.DeckRepository.Companion.FREQUENCY_DECK
+import app.ouilearn.data.DeckRepository.Companion.QUERY_CHUNK
+import app.ouilearn.data.db.ASKED
+import app.ouilearn.data.db.CardEntity
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.EntryEntity
+import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.PART_ALL
+import app.ouilearn.data.db.PART_PHRASES
+import app.ouilearn.data.db.PART_SENTENCES
+import app.ouilearn.data.db.PART_WORDS
+
+/**
+ * Reads the new cards that can come on the study day from [dayStart] to [dayEnd], in the order they come,
+ * each word once: at least as many as there are [places], while there are any.
+ *
+ * Words in [busy] have a card in the session already, and those in [met] had one today. [spare] is how
+ * many of the words read may be taken out again, because they come as easier words.
+ */
+internal class NewCardReader(
+    private val db: OuiDatabase,
+    private val settings: Settings,
+    private val scope: StudyScope,
+    private val dayStart: Long,
+    private val dayEnd: Long,
+    private val places: Int,
+    private val turns: Turns,
+    private val spare: Int,
+    private val busy: Set<String>,
+    private val met: Set<String>,
+) {
+    private val directions = scope.directions
+    private val random = settings.newCardOrder == NewCardOrder.Random
+
+    /** A word can have a new card in every direction studied, and one that is busy in all but one. */
+    private val limit = maxOf(directions.size, 2).let { each -> (places + spare) * each + busy.size * (each - 1) }
+
+    /**
+     * The new cards of [topic], or of everything the learner studies for null. In random order each level is
+     * shuffled as a whole. Otherwise the frequency words and the expressions and idioms are read apart, each
+     * in its own order, and mixed level by level.
+     */
+    suspend fun read(topic: String?): List<CardEntity> {
+        if (random) return part(PART_ALL, topic)
+        val words = openingFirst(part(PART_WORDS, topic), topic)
+        val phrases = part(PART_PHRASES, topic)
+        return if (words.isEmpty() || phrases.isEmpty()) words + phrases else mixed(words, phrases)
+    }
+
+    /**
+     * The first cards of one [part]. The query stops at a limit, so where one kind of card may have filled it,
+     * it is asked again for the kinds that are missing. Those not yet in come after, in the same order.
+     */
+    private suspend fun part(part: Int, topic: String?): List<CardEntity> {
+        suspend fun fresh(sentences: Boolean, among: List<String> = directions) =
+            db.cards().fresh(scope, dayStart, dayEnd, limit, random, part, topic, among, sentences)
+        val rows = fresh(scope.sentences)
+        val full = rows.size >= limit
+        // Sentences queued by lessons sort ahead of ordinary words, and only a share of them is taken each day.
+        // After a few lessons they could fill the query on their own, leaving no words and not even the ones
+        // the learner asked for. So when asked-for cards may have filled it, the words are read without them.
+        val crowded = full && scope.sentences && topic == null && part != PART_PHRASES && rows.any { it.priority > 0 }
+        val words = if (crowded) fresh(sentences = false) else emptyList()
+        // A word that comes back can have two cards here, and a busy one doesn't come today.
+        fun short(read: List<CardEntity>, most: Int, kind: (CardEntity) -> Boolean) =
+            turns.staggered && read.size >= limit && read.filter { kind(it) && it.entryId !in busy }.distinctBy { it.entryId }.size < most
+        // Turning listening cards on makes hundreds of cards of words already met, which could fill
+        // the query in the same way.
+        val first = listOf(Direction.Recognition.name)
+        val unmet = if (short(rows, places) { it.isFirstOfWord }) fresh(scope.sentences, first) else null
+        // Sentences that wait would pass for words not met yet, here and in the first rows.
+        val hidden = short(words, places) { it.isFirstOfWord } && (unmet == null || unmet.size >= limit && holdSentences(unmet))
+        val unmetWords = if (hidden) fresh(sentences = false, first) else emptyList()
+        // The other way round, words already met can sit far behind a long list of words asked for, and
+        // anywhere in a random order.
+        val metShort = listOf(rows, words).any { read -> short(read, turns.forMet) { !it.isFirstOfWord } }
+        val met = if (metShort) fresh(sentences = false, directions - first.toSet()) else emptyList()
+        return (rows + words + unmet.orEmpty() + unmetWords + met).filter { it.entryId !in busy }.distinctBy { it.entryId }
+    }
+
+    /** The first sentences that wait, whatever stands before them in [read]. */
+    suspend fun sentences(): List<CardEntity> =
+        db.cards().fresh(scope, dayStart, dayEnd, limit, random, PART_SENTENCES).filter { it.entryId !in busy }.distinctBy { it.entryId }
+
+    private suspend fun holdSentences(cards: List<CardEntity>): Boolean =
+        cards.map { it.entryId }.chunked(QUERY_CHUNK).any { db.entries().sentencesAmong(it).isNotEmpty() }
+
+    /**
+     * [words] with those of [OPENING_WORDS] before the ordinary ones. The most frequent words are nearly all
+     * verbs and small words. A beginner's first forty have people, food, and places among them, and then the
+     * words go on by frequency.
+     */
+    private suspend fun openingFirst(words: List<CardEntity>, topic: String?): List<CardEntity> {
+        if (settings.startLevel != Level.A1 || Level.A1 !in settings.levels || EntryType.Word !in settings.types) return words
+        if (topic != null || settings.topics.isNotEmpty() || FREQUENCY_DECK !in settings.decks) return words
+        if ((started()[Level.A1.name]?.words ?: 0) >= OPENING_WORDS.size) return words
+        val opening = db.cards().forEntries(OPENING_WORDS).filter(::canOpen).sortedBy { OPENING_WORDS.indexOf(it.entryId) }
+        val ordinary = words.indexOfFirst { it.priority == 0 && !it.entryId.startsWith(DeckRepository.CUSTOM_PREFIX) }.let { if (it < 0) words.size else it }
+        return (words.take(ordinary) + opening + words.drop(ordinary)).distinctBy { it.entryId }
+    }
+
+    private fun canOpen(card: CardEntity): Boolean =
+        card.state == CardState.New && card.flag == Flag.None && card.priority == 0 && card.entryId !in met &&
+            card.direction != Direction.Listening && card.direction.name in directions && (!turns.staggered || card.isFirstOfWord)
+
+    /** [words] and [phrases] of each level mixed, going on from what the learner has started ([mixPhrases]). */
+    private suspend fun mixed(words: List<CardEntity>, phrases: List<CardEntity>): List<CardEntity> {
+        val entries = db.entries().getAll((words + phrases).map { it.entryId }).associateBy { it.id }
+        val counts = started()
+        // A beginner's first cards are « bonjour » and « merci », not « être » and « pas ».
+        val firstCards = if (settings.startLevel == Level.A1) ORDINARY_CARDS + Level.A1.ordinal else null
+        return mixPhrases(
+            words, phrases, settings.phraseEvery, { group(it, entries[it.entryId]) },
+            opening = { if (it == firstCards) OPENING_PHRASES else 0 },
+        ) { counts[Level.entries.getOrNull(it % 10)?.name] ?: Started(0, 0) }
+    }
+
+    /** The place of [card] in the mix, lower first: asked for, with a list, or neither; the learner's own; from their level up; its level. */
+    private fun group(card: CardEntity, entry: EntryEntity?): Int {
+        val level = Level.entries.indexOfFirst { it.name == entry?.level }.let { if (it < 0) Level.entries.size else it }
+        val asked = when {
+            card.priority >= ASKED -> 0
+            card.priority > 0 -> 1000
+            else -> 2000
+        }
+        return asked + (if (entry?.custom == true) 0 else 100) + (if (level < settings.startLevel.ordinal) 10 else 0) + level
+    }
+
+    private var started: Map<String, Started>? = null
+
+    /** What the learner has started at each level, read once at most. */
+    private suspend fun started(): Map<String, Started> = started ?: db.cards().startedByLevel().groupBy { it.level }.mapValues { (_, rows) ->
+        Started(words = rows.filterNot { it.phrase }.sumOf { it.count }, phrases = rows.filter { it.phrase }.sumOf { it.count })
+    }.also { started = it }
+
+    companion object {
+        /** How many of the core deck's cards, phrases and numbers in turn, a new beginner meets before the first frequency word. */
+        const val OPENING_PHRASES = 8
+
+        /** The first words of a new beginner, after which they come by frequency. */
+        val OPENING_WORDS = listOf(
+            "etre-verb", "avoir-verb", "homme-noun", "femme-noun", "aller-verb", "maison-noun", "vouloir-verb", "eau-noun", "enfant-noun", "faire-verb",
+            "ami-noun", "pain-noun", "manger-verb", "cafe-noun", "boire-verb", "oui-adv", "non-adv", "famille-noun", "ville-noun", "pere-noun",
+            "mere-noun", "habiter-verb", "parler-verb", "travail-noun", "aimer-verb", "jour-noun", "voiture-noun", "venir-verb", "rue-noun", "ecole-noun",
+            "grand-adj", "petit-adj", "bon-adj", "aujourd-hui-adv", "demain-adv", "temps-noun", "heure-noun", "prendre-verb", "voir-verb", "chat-noun", "chien-noun",
+        ).map { "lx-$it" }
+
+        /** The place in the mix of cards that are neither asked for nor the learner's own, before their level is added. */
+        private const val ORDINARY_CARDS = 2100
+    }
+}

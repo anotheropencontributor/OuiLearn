@@ -268,6 +268,8 @@ class MyNotesTest {
     @Test
     fun theNoteBesideTheListStaysWhileItIsWrittenIn() = withApp { app ->
         runBlocking {
+            // The search comes with the sixth note.
+            repeat(4) { app.container.deck.notes.add("Note $it", "une lampe") }
             app.container.deck.notes.add("Lundi", "un fauteuil")
             app.container.deck.notes.add("Mardi", "un fauteuil aussi")
         }
@@ -286,7 +288,7 @@ class MyNotesTest {
             click("Delete note")
             noteWith("un fauteuil aussi")
             click("Undo")
-            waitUntil(timeoutMillis = 30_000) { free(app).size == 2 }
+            waitUntil(timeoutMillis = 30_000) { free(app).size == 6 }
         }
     }
 
@@ -607,6 +609,28 @@ class MyNotesTest {
             onAllNodes(hasSetTextAction()).onFirst().performTextInput("entendue cafe")
             click("Lundi")
             noteWith("une phrase entendue au café")
+        }
+    }
+
+    /** The search comes with the sixth note, and doesn't go from under the cursor when one is deleted. */
+    @Test
+    fun theSearchOfTheListStaysOnceItIsThere() = withApp { app ->
+        val notes = app.container.deck.notes
+        val ids = runBlocking { List(5) { notes.add("Note $it", "phrase $it") } }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            fun fields() = onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size
+            click("My notes")
+            waitFor("Note 4")
+            assertEquals(0, fields())
+            runBlocking { notes.add("Note 5", "phrase 5") }
+            waitUntil(timeoutMillis = 30_000) { fields() == 1 }
+            field().performTextInput("phrase")
+            runBlocking { notes.delete(setOf(ids.first())) }
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Note 0")).fetchSemanticsNodes().isEmpty() }
+            field().performTextClearance()
+            waitForIdle()
+            assertEquals(1, fields())
         }
     }
 

@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -46,6 +45,7 @@ import app.ouilearn.core.wordlist.ListFile
 import app.ouilearn.core.wordlist.WordList
 import app.ouilearn.ui.components.LocalPageFoot
 import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageFoot
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.grouped
@@ -166,7 +166,7 @@ fun NoteMessages(content: @Composable () -> Unit) {
             }
         }
         val above = with(LocalDensity.current) { foot.height.toDp() }
-        SnackbarHost(
+        MessageHost(
             snackbar,
             Modifier.align(Alignment.BottomCenter).then(
                 if (above > 0.dp) {

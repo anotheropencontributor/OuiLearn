@@ -22,7 +22,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -40,6 +39,7 @@ import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.ui.components.GroupHeading
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollCueBox
@@ -140,7 +140,7 @@ internal fun Notices(message: ShareMessage) {
 @Composable
 internal fun SharePage(title: String, body: String, shared: ShareMessage?, onBack: () -> Unit, before: @Composable (ShareMessage) -> Unit = {}, notices: @Composable (ShareMessage) -> Unit = {}) {
     val snackbar = remember { SnackbarHostState() }
-    PageScaffold(topBar = { BackBar(title, onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
+    PageScaffold(topBar = { BackBar(title, onBack) }, snackbarHost = { MessageHost(snackbar) }) { padding ->
         val message = shared ?: return@PageScaffold
         val scroll = rememberScrollState()
         Column(Modifier.padding(padding).fillMaxSize()) {

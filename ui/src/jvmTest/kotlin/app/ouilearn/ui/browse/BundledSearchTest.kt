@@ -1,0 +1,235 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.browse
+
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.data.AssetLoader
+import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.MainThread
+import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
+import java.io.File
+import java.nio.file.Files
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+
+/** What learners type, searched among the app's own cards. */
+class BundledSearchTest {
+    @get:Rule
+    val main = MainThread()
+
+    private lateinit var db: OuiDatabase
+    private lateinit var settings: SettingsRepository
+    private lateinit var deck: DeckRepository
+
+    private object NoSpeech : Speaker {
+        override val speaking: StateFlow<String?> = MutableStateFlow(null)
+
+        override fun say(text: String, settings: Settings) = Unit
+
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
+
+        override fun stop() = Unit
+    }
+
+    private object SourceAssets : AssetLoader {
+        private val root = listOf(File("../app/src/main/assets"), File("app/src/main/assets")).first { it.isDirectory }
+
+        override fun read(path: String): String = File(root, path).readText()
+    }
+
+    @Before
+    fun setUp() = runBlocking {
+        db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        val folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
+        settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
+        deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
+        deck.installBundledDecks()
+        // A search made before these are read is made again with them.
+        val _ = deck.search.answers()
+    }
+
+    @After
+    fun tearDown() = runBlocking {
+        main.stopModels()
+        db.close()
+    }
+
+    private fun search(test: suspend BrowseViewModel.() -> Unit) = runBlocking(Dispatchers.Main) {
+        main.model(BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, StudyRepository(db))).test()
+    }
+
+    private suspend fun BrowseViewModel.results(typed: String): BrowseResults {
+        query(typed)
+        return withTimeout(30_000) { results.filterNotNull().first { it.filter == filter.value } }
+    }
+
+    private suspend fun BrowseViewModel.found(typed: String): List<String> = results(typed).items.map { it.displayTerm }
+
+    @Test
+    fun figuresFindTheCardOfTheNumber() = search {
+        for ((typed, terms) in listOf(
+            // « Lieue » is a league, "of about 4 km".
+            "4" to listOf("quatre", "quatrième", "lieue"), "0" to listOf("zéro"), "70" to listOf("soixante-dix"), "80" to listOf("quatre-vingts"),
+            "1 000" to listOf("mille", "millième"), "1000" to listOf("mille", "millième"), "2e" to listOf("deuxième", "second", "deux"),
+            "2nd" to listOf("deuxième", "second", "deux"), "3rd" to listOf("troisième", "trois"),
+        )) {
+            assertEquals(typed, terms, found(typed).map { it.substringBefore(" / ") })
+            assertNull(typed, results(typed).number)
+        }
+        assertEquals("premier", found("1er").first().substringBefore(" / "))
+        assertEquals("cent", found("100").first())
+        assertEquals("49.3", found("49.3").first())
+    }
+
+    @Test
+    fun aNumberWithoutACardFindsTheOnesItIsMadeOf() = search {
+        assertEquals(listOf("quarante", "sept"), found("47"))
+        assertEquals("quarante-sept", results("47").number)
+        assertEquals("quatorzième", found("14e").first())
+        assertEquals("trente-cinquième", results("35e").number)
+        assertEquals(listOf("mille", "sept", "cent", "quatre-vingts", "neuf"), found("1789").take(5))
+    }
+
+    @Test
+    fun anotherEnglishNameFindsTheCard() = search {
+        for (typed in listOf("hairdryer", "hair dryer", "hair-dryer", "blow dryer")) assertEquals(typed, "sèche-cheveux", found(typed).first())
+        assertEquals("collègue", found("co-worker").first())
+        // What the card shows comes before what it only takes as an answer.
+        val shown = found("corner shop")
+        assertTrue(shown.indexOf("dépanneur") in 0..<shown.indexOf("épicerie"))
+    }
+
+    @Test
+    fun anAnswerWithToIsFoundAsItIsWritten() = search {
+        for ((typed, term) in listOf("to no avail" to "en vain", "to end with" to "pour finir", "to your health" to "santé !", "to imprint" to "empreindre", "copter" to "hélico")) {
+            assertEquals(typed, term, found(typed).first())
+        }
+    }
+
+    @Test
+    fun aWordOfEnglishComesBeforeOneWithOtherAccents() = search {
+        assertEquals("poil", found("hair").first())
+        assertEquals("chauve-souris", found("bat").first { it != "battre" })
+        assertTrue(found("hair").run { indexOf("haïr") > indexOf("cheveu") })
+        // « Café » is what "cafe" is short of an accent.
+        assertEquals("café", found("cafe").first())
+        assertEquals("été", found("ete").first())
+    }
+
+    @Test
+    fun theAccentsTypedCount() = search {
+        for ((typed, first) in listOf("fermé" to "fermé", "porté" to "porter", "gâché" to "gâcher", "pâté" to "pâté", "pate" to "pâte")) {
+            assertEquals(typed, first, found(typed).first().substringBefore(" / "))
+        }
+        assertTrue("ferme" in found("fermé"))
+    }
+
+    @Test
+    fun aCardWithTheWholePhraseComesBeforeItsWords() = search {
+        for ((typed, first) in listOf("sac de couchage" to "couchage", "planche à voile" to "planche", "étoile filante" to "filant")) {
+            assertEquals(typed, first, found(typed).first().substringBefore(" / "))
+        }
+    }
+
+    @Test
+    fun anApostropheMayBeLeftOut() = search {
+        for ((typed, first) in listOf(
+            "sil vous plait" to "s'il vous plaît", "jaime" to "aimer", "jhabite" to "habiter", "lhomme" to "homme", "daccord" to "d'accord",
+            "lecole" to "école", "aujourdhui" to "aujourd'hui", "sand" to "sable", "dare" to "oser", "mail" to "mail",
+        )) {
+            assertEquals(typed, first, found(typed).first().substringBefore(" / "))
+        }
+    }
+
+    @Test
+    fun aWordBeingTypedIsNotReadWithAnApostrophe() = search {
+        for ((typed, word) in listOf("maît" to "maître", "mélan" to "mélanger", "souf" to "souffrir", "nego" to "négocier", "mami" to "mamie")) {
+            assertEquals(typed, word, found(typed).first().substringBefore(" / "))
+        }
+        assertEquals("avoir", found("jai").first())
+        for (typed in listOf("to p", "to f", "to g")) assertFalse(typed, found(typed).first() in listOf("haut", "fa", "gramme"))
+    }
+
+    @Test
+    fun aWordBeingTypedAfterAnotherIsNotReadWithAnApostrophe() = search {
+        for ((typed, word) in listOf("le maît" to "maître", "un mélan" to "mélanger", "la souf" to "souffrir", "un cont" to "continuer", "je ne sai" to "je ne sais pas", "soie denta" to "soie dentaire")) {
+            assertTrue(typed, word in found(typed).take(2).map { it.substringBefore(" / ") })
+        }
+        for ((typed, word) in listOf("dans lair" to "air", "il maime" to "aimer", "je nai pas" to "avoir", "chez lami" to "ami")) {
+            assertTrue(typed, word in found(typed).map { it.substringBefore(" / ") })
+        }
+    }
+
+    @Test
+    fun frenchApartIsNotOneEnglishWord() = search {
+        // Not "end", "set", "came", "DA", "serein", or "tired".
+        for ((typed, word) in listOf("en d" to "finir", "se t" to "mettre", "ca me" to "drogue", "d'a" to "procureur", "se rein" to "calme", "tire d" to "fatigué")) {
+            assertFalse(typed, found(typed).first().substringBefore(" / ") == word)
+        }
+        // On the way to "to pay", "to make", and "to forget".
+        for ((typed, word) in listOf("to pa" to "papa", "to ma" to "maman", "to for" to "pour")) {
+            assertFalse(typed, found(typed).first().startsWith(word))
+        }
+        assertEquals("sèche-cheveux", found("hair dryer").first())
+        assertTrue("collègue" in found("co worker"))
+    }
+
+    @Test
+    fun aWordWithItsArticleOrSubjectComesFirst() = search {
+        for ((typed, word) in listOf("la petite" to "petit", "la connais" to "connaître", "il a" to "avoir", "je vo" to "je voudrais…", "à b" to "à bientôt")) {
+            assertEquals(typed, word, found(typed).first().substringBefore(" / "))
+        }
+    }
+
+    @Test
+    fun aFrenchWordThatIsEnglishTooComesFirst() = search {
+        for ((typed, word) in listOf("series" to "série", "naive" to "naïf", "genie" to "génie", "scene" to "scène", "consequences" to "conséquence", "bee" to "abeille")) {
+            assertEquals(typed, word, found(typed).first().substringBefore(" / "))
+        }
+    }
+
+    @Test
+    fun theEnglishArticleIsNoTea() = search {
+        assertFalse("thé" in found("where is the toilet"))
+        assertFalse("thé" in found("on the left"))
+        assertEquals("thé", found("un the").first())
+    }
+
+    @Test
+    fun aLessonsSentenceIsLeftOutForACardThatSaysIt() = search {
+        assertEquals(listOf("santé !"), found("santé").filter { it.startsWith("santé !", ignoreCase = true) })
+    }
+}

@@ -55,7 +55,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -96,6 +95,7 @@ import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
@@ -105,6 +105,7 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.balancedLines
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
@@ -195,26 +196,29 @@ fun ShareProgressScreen(onBack: () -> Unit) {
                         )
                     }
                 },
-                snackbarHost = { SnackbarHost(snackbar) },
+                snackbarHost = { MessageHost(snackbar) },
                 bottomBar = if (beside || state.empty) null else { { buttons(Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = Spacing.m)) } },
             ) { padding ->
                 Box(Modifier.padding(padding).fillMaxSize()) {
                     when {
                         state.empty -> NothingYet()
-                        beside -> Row(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(32.dp)) {
-                            BoxWithConstraints(Modifier.weight(1.1f).fillMaxHeight()) {
-                                val width = min(maxWidth, maxHeight * RATIO)
-                                if (picture != null) Preview(picture, words.orEmpty(), shown, width, onChange = { changing = it })
-                            }
-                            Column(Modifier.weight(1f).fillMaxHeight()) {
-                                Scrolling(Modifier.weight(1f)) {
-                                    Period(state, vm)
-                                    Text(stringResource(Res.string.share_show), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                                    if (content != null) Parts(content, state.parts, Arrangement.Start, vm::toggle)
-                                    Hint(shown, TextAlign.Start)
-                                    if (words != null) InWords(words, snackbar)
+                        beside -> BoxWithConstraints(Modifier.fillMaxSize().padding(start = 16.dp, bottom = 16.dp)) {
+                            // In a low window the picture is narrower than its share, and the rest has the room it leaves.
+                            val width = min((maxWidth - 16.dp - BESIDE_GAP) * PICTURE_SHARE, maxHeight * RATIO)
+                            Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(BESIDE_GAP)) {
+                                Box(Modifier.width(width).fillMaxHeight()) {
+                                    if (picture != null) Preview(picture, words.orEmpty(), shown, width, onChange = { changing = it })
                                 }
-                                buttons(Modifier.padding(top = Spacing.m))
+                                Column(Modifier.weight(1f).fillMaxHeight()) {
+                                    Scrolling(Modifier.weight(1f)) {
+                                        Period(state, vm)
+                                        Text(stringResource(Res.string.share_show), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                                        if (content != null) Parts(content, state.parts, Arrangement.Start, vm::toggle)
+                                        Hint(shown, TextAlign.Start)
+                                        if (words != null) InWords(words, snackbar)
+                                    }
+                                    buttons(Modifier.padding(top = Spacing.m, end = 16.dp))
+                                }
                             }
                         }
                         else -> BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -252,7 +256,8 @@ private fun Scrolling(modifier: Modifier, alignment: Alignment.Horizontal = Alig
     val scroll = rememberScrollState()
     ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = modifier) {
         Column(
-            Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = if (alignment == Alignment.Start) 0.dp else 16.dp).padding(bottom = 16.dp),
+            // The scroll bar stands in the margin at the end, not over the buttons.
+            Modifier.fillMaxSize().verticalScroll(scroll).padding(start = if (alignment == Alignment.Start) 0.dp else 16.dp, end = 16.dp, bottom = 16.dp),
             horizontalAlignment = alignment,
             verticalArrangement = Arrangement.spacedBy(Spacing.m),
             content = content,
@@ -264,31 +269,34 @@ private fun Scrolling(modifier: Modifier, alignment: Alignment.Horizontal = Alig
 @Composable
 private fun Period(state: ShareState, vm: ShareViewModel) {
     val spans = ShareSpan.entries
-    ConnectedChoices(
-        choices = spans.map { span ->
-            val label = when (span) {
-                ShareSpan.Week -> Res.string.share_week
-                ShareSpan.Month -> Res.string.share_month
-                ShareSpan.Year -> Res.string.share_year
-                ShareSpan.SoFar -> Res.string.share_sofar
-            }
-            ConnectedChoice(stringResource(label), Icons.Outlined.Check, enabled = span in state.spans)
-        },
-        selected = spans.indexOf(state.span),
-        onSelect = { vm.show(spans[it]) },
-        role = Role.RadioButton,
-    )
-    Row(Modifier.fillMaxWidth().widthIn(max = 560.dp).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        val arrows = state.span != ShareSpan.SoFar
-        if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, stringResource(Res.string.share_previous), state.earlier) { vm.step(-1) }
-        val period = state.content?.period
-        Text(
-            if (period != null && state.today != null) periodName(period, state.today) else "",
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.weight(1f),
+    // The arrows end where the choices over them do, and both start at the edge beside a small picture.
+    Column(Modifier.widthIn(max = 560.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        ConnectedChoices(
+            choices = spans.map { span ->
+                val label = when (span) {
+                    ShareSpan.Week -> Res.string.share_week
+                    ShareSpan.Month -> Res.string.share_month
+                    ShareSpan.Year -> Res.string.share_year
+                    ShareSpan.SoFar -> Res.string.share_sofar
+                }
+                ConnectedChoice(stringResource(label), Icons.Outlined.Check, enabled = span in state.spans)
+            },
+            selected = spans.indexOf(state.span),
+            onSelect = { vm.show(spans[it]) },
+            role = Role.RadioButton,
         )
-        if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowRight, stringResource(Res.string.share_next), state.later) { vm.step(1) }
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+            val arrows = state.span != ShareSpan.SoFar
+            if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, stringResource(Res.string.share_previous), state.earlier) { vm.step(-1) }
+            val period = state.content?.period
+            Text(
+                if (period != null && state.today != null) periodName(period, state.today) else "",
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.weight(1f),
+            )
+            if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowRight, stringResource(Res.string.share_next), state.later) { vm.step(1) }
+        }
     }
 }
 
@@ -330,12 +338,13 @@ private fun SpotButton(spot: CardSpot, scale: Dp, word: String, onClick: () -> U
 @Composable
 private fun Hint(content: ShareContent?, align: TextAlign) {
     if (content == null || content.words.isEmpty() && content.keep == null) return
+    val text = stringResource(pointerWording(Res.string.share_tap_hint))
     Text(
-        stringResource(pointerWording(Res.string.share_tap_hint)),
+        text,
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = align,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().then(if (align == TextAlign.Center) Modifier.balancedLines(text) else Modifier),
     )
 }
 
@@ -484,3 +493,8 @@ private val RATIO = PICTURE.width / PICTURE.height
 /** From this width the picture stands beside what changes it. */
 private val BESIDE = 840.dp
 private val BESIDE_WIDTH = 1200.dp
+
+private val BESIDE_GAP = 32.dp
+
+/** The picture's part of the page beside what it shows. */
+private const val PICTURE_SHARE = 0.52f

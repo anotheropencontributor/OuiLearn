@@ -11,6 +11,8 @@
 
 package app.ouilearn.core.text
 
+import app.ouilearn.core.deck.Articles
+
 /**
  * Which of its meanings a word has in its sentence, going by the words around it: the noun « le
  * pouvoir » or the verb « il va pouvoir », « il vit » from « vivre » or from « voir ».
@@ -61,7 +63,12 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             words.candidates(tokens[i].text).firstOrNull { it.isNumber() }?.let { return it }
         }
         // Most words of a text are in no glossary of it, so what stands around them isn't looked at.
-        val candidates = words.candidates(tokens[i].text)
+        // « Un bravo », « demander pardon »: where a word is called out, Expressions has found its card already.
+        val calledOut = Expressions.CALLED_OUT[tokens[i].text]
+        // « Il m'a dit ciao »: a word that has no other card keeps this one. « Allons-y à pied » is read as two words.
+        val candidates = words.candidates(tokens[i].text).let { all ->
+            if (calledOut == null) all else all.filter { it.id != calledOut }.ifEmpty { if ('-' in tokens[i].text) emptyList() else all }
+        }
         return if (candidates.isEmpty()) null else single(tokens[i].text, around(text, tokens, i), candidates)
     }
 
@@ -90,6 +97,30 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
 
     /** What [text] means with nothing known about the words around it. */
     fun alone(text: String): MarkWord? = single(text, Around.NONE)
+
+    /**
+     * The country where « Suisse » and « Japon » have a capital, and the other word where they have none:
+     * « une montre suisse », « des japons anciens ». « Un Suisse », « le Suisse », « les Suisses », and « il est Suisse »
+     * speak of people.
+     * Null for a feast that is someone's name or a place: « le lac Saint-Jean ».
+     */
+    fun nameOrNot(text: String, tokens: List<Token>, i: Int, word: MarkWord): MarkWord? {
+        val token = tokens[i]
+        val before = tokens.getOrNull(i - 1)?.text?.takeIf { joinable(text, tokens, i - 1, 2) }
+        if (word.term in FEASTS && before !in BEFORE_FEASTS) return null
+        // « Toussaint Louverture ».
+        if (word.term in FEASTS && before != "la" && tokens.getOrNull(i + 1)?.let { text[it.start].isUpperCase() && joinable(text, tokens, i, 2) } == true) return null
+        val listed = words.listed(token.text).filter { !it.grammar }
+        if (listed.size < 2) return word
+        val other = listed.firstOrNull { !Articles.isName(it.term) } ?: word
+        if (!text[token.start].isUpperCase()) return if (Articles.isName(word.term)) other else word
+        val name = listed.firstOrNull { Articles.isName(it.term) && it.term.equals(token.text, ignoreCase = true) }
+        return when {
+            name == null -> if (Articles.isName(word.term)) other else word
+            before == "un" || before == "une" || before in ETRE_AUX || (before == "le" && name.term == "Suisse") -> other
+            else -> name
+        }
+    }
 
     /**
      * « Douai », « Privas »: inside a sentence, a capital on a word that no list gives is a name, not a
@@ -612,6 +643,9 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
     }
 
     internal companion object {
+        /** Feasts with the name of a saint, and what stands before them: « à la Saint-Jean », « vacances de Toussaint ». */
+        private val FEASTS = setOf("Saint-Jean", "Saint-Valentin", "Toussaint")
+        private val BEFORE_FEASTS = setOf(null, "la", "de", "bonne", "joyeuse", "belle", "cette", "chaque", "pour", "avant", "après", "depuis", "et", "ou")
         /**
          * Whether « plu » at token [i] comes from « plaire » and not « pleuvoir »: with someone it pleased
          * (« ça lui a plu »), after « être » (« ils se sont plu ici »), or with a subject that isn't « il ».
@@ -686,10 +720,10 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
          */
         private val VERBS_AFTER_ETE = setOf(
             "abattu", "appliqué", "articulé", "assuré", "bouclé", "branché", "cerné", "consacré", "consigné", "consommé",
-            "cultivé", "découvert", "décalé", "défendu", "dégagé", "dépassé", "déplacé", "dérangé", "dérobé", "déterminé", "dissipé",
+            "cultivé", "décidé", "découvert", "décalé", "défendu", "dégagé", "dépassé", "déplacé", "dérangé", "dérobé", "déterminé", "dissipé",
             "dressé", "écarté", "élevé", "emprunté", "enfoncé", "entendu", "fondé", "fourni", "indiqué", "injecté", "localisé",
             "mesuré", "opposé", "ordonné", "privé", "prononcé", "rapporté", "rayé", "recueilli", "reculé", "relâché", "renommé",
-            "répandu", "sacré", "soigné", "soumis", "soutenu", "tranché", "travaillé", "versé",
+            "répandu", "retiré", "sacré", "soigné", "soumis", "soutenu", "touché", "tranché", "travaillé", "versé",
         )
         private val AUXILIARY_OTHER = setOf("avoir", "être", "ayant", "étant", "eu", "été")
         /** After a participle, words that start what it governs, so it is the verb: « le temps passé sur », « fondées sur la race ». */
@@ -753,8 +787,8 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             "somme" to setOf("petit", "bon"),
             // « des cheveux d'or », « une bague en or »: gold. « Or, … » starting a clause is the linking word.
             "or" to setOf("de", "d", "en"),
-            // « en été », « en car »: the season and the coach, never « été » the participle or « car » because.
-            "été" to setOf("en"),
+            // « en été », « un soir d'été », « en car »: the season and the coach, never « été » the participle or « car » because.
+            "été" to setOf("en", "d"),
             "car" to setOf("en"),
             // « cinq sous la page »: coins, not « under ».
             "sous" to setOf("deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "vingt", "cent", "mille", "quelques"),
@@ -842,6 +876,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             "vieux", "vieil", "vieille", "vieilles", "jeune", "jeunes", "joli", "jolie", "jolis", "jolies", "gros", "grosse", "grosses",
             "mauvais", "mauvaise", "mauvaises", "premier", "première", "premiers", "premières", "dernier", "dernière", "derniers", "dernières",
             "même", "mêmes", "seul", "seule", "seuls", "seules", "propre", "propres", "moindre", "moindres",
+            "ancien", "ancienne", "anciens", "anciennes",
         )
         private val AND_OR = setOf("et", "ou")
         private val DEGREE = setOf("plus", "moins", "aussi", "si", "très", "trop", "assez", "tellement", "fort", "peu")

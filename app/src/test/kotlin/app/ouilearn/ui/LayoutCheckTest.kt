@@ -87,7 +87,6 @@ import app.ouilearn.ui.res.nav_settings
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.note_text_hint
 import app.ouilearn.ui.res.notes_new
-import app.ouilearn.ui.res.notes_search
 import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.phrase_levels_title
 import app.ouilearn.ui.res.phrase_linking_title
@@ -817,8 +816,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         // The line at the foot has the word at the cursor.
         waitFor(Res.string.word_add)
         capture("note")
-        backUntil(Res.string.notes_search)
-        waitFor(Res.string.notes_search)
+        backUntil(Res.string.notes_new)
+        waitFor(Res.string.notes_new)
         capture("notes")
     }
 

@@ -34,7 +34,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -51,6 +50,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.GoalKind
@@ -58,6 +58,7 @@ import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.EndOrUnder
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ReminderTimeDialog
 import app.ouilearn.ui.components.ReminderTimesRow
@@ -67,6 +68,7 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pastEnd
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.rememberNotificationPermission
@@ -104,7 +106,7 @@ fun RoutinePartScreen(part: RoutinePart, onBack: () -> Unit) {
         RoutinePart.Goals -> Res.string.routine_goals
         RoutinePart.Reminder -> Res.string.routine_reminders
     }
-    PageScaffold(topBar = { BackBar(stringResource(title), onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
+    PageScaffold(topBar = { BackBar(stringResource(title), onBack) }, snackbarHost = { MessageHost(snackbar) }) { padding ->
         val s = settings ?: return@PageScaffold
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
@@ -129,10 +131,15 @@ private fun Goals(routine: Routine, vm: RoutineViewModel) {
         val so = progress.firstOrNull { it.goal.kind == goal.kind }
         Row(Modifier.fillMaxWidth().padding(vertical = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Amount(label, so?.let { if (it.complete) stringResource(Res.string.routine_goal_reached) else stringResource(Res.string.progress_share, grouped(it.value), grouped(goal.target)) }, goal.target, by) { up -> vm.nudge(goal.kind, up) }
+                Amount(label, so?.let { if (it.complete) stringResource(Res.string.routine_goal_reached) else stringResource(Res.string.progress_share, grouped(it.value), grouped(goal.target)) }, goal.target, by, least = GOAL_ROOM) { up -> vm.nudge(goal.kind, up) }
             }
             val remove = stringResource(Res.string.routine_remove, label)
-            Tip(remove) { IconButton(onClick = { vm.routine { r -> r.copy(goals = r.goals.filterNot { it.kind == goal.kind }) } }) { Icon(Icons.Outlined.Close, contentDescription = remove) } }
+            Tip(remove) {
+                // The cross, and not its button's edge, stands in line with the divider's end.
+                IconButton(onClick = { vm.routine { r -> r.copy(goals = r.goals.filterNot { it.kind == goal.kind }) } }, modifier = Modifier.pastEnd(Spacing.m)) {
+                    Icon(Icons.Outlined.Close, contentDescription = remove)
+                }
+            }
         }
     }
     val free = GoalKind.entries.filter { kind -> kind.offered && routine.goals.none { it.kind == kind } }
@@ -156,10 +163,11 @@ private fun Goals(routine: Routine, vm: RoutineViewModel) {
 
 /**
  * A number to change with − and +, with what it counts and a line about it. In a narrow column or at
- * large text sizes the buttons go under the words.
+ * large text sizes the buttons go under the words, and also where the words would have less than
+ * [least], so that the rows of a list are laid out alike.
  */
 @Composable
-internal fun Amount(label: String, line: String?, value: Int, by: Stepper, onNudge: (up: Boolean) -> Unit) {
+internal fun Amount(label: String, line: String?, value: Int, by: Stepper, least: Dp = 0.dp, onNudge: (up: Boolean) -> Unit) {
     val less = "${stringResource(Res.string.action_decrease)}, $label"
     val more = "${stringResource(Res.string.action_increase)}, $label"
     val buttons = @Composable {
@@ -174,13 +182,19 @@ internal fun Amount(label: String, line: String?, value: Int, by: Stepper, onNud
             TonalIconButton(onClick = { onNudge(true) }, enabled = value < by.max) { Icon(Icons.Outlined.Add, contentDescription = more) }
         }
     }
-    EndOrUnder(end = buttons, modifier = Modifier.fillMaxWidth()) {
-        Column {
+    EndOrUnder(end = buttons, modifier = Modifier.fillMaxWidth(), reach = BUTTON_EDGE) {
+        Column(Modifier.widthIn(min = least)) {
             Text(label, style = MaterialTheme.typography.titleMedium)
             if (line != null) Quiet(line)
         }
     }
 }
+
+/** A round button of 40 dp stands this far inside its touch area. */
+private val BUTTON_EDGE = 4.dp
+
+/** The room for the name of a goal, which is a few words long. */
+private val GOAL_ROOM = 160.dp
 
 @Composable
 private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostState) {

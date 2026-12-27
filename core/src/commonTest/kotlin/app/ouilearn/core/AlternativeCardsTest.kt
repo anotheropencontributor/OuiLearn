@@ -13,6 +13,7 @@ package app.ouilearn.core
 
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.AlternativeCards
+import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -23,8 +24,8 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class AlternativeCardsTest {
-    private fun word(id: String, term: String, en: String, pos: String? = null, region: Region = Region.All, unlisted: Boolean = false) =
-        Entry(id = id, type = EntryType.Word, level = Level.B1, term = term, en = en.split("; "), pos = pos, region = region, unlisted = unlisted)
+    private fun word(id: String, term: String, en: String, pos: String? = null, region: Region = Region.All, unlisted: Boolean = false, rare: Boolean = false) =
+        Entry(id = id, type = EntryType.Word, level = Level.B1, term = term, en = en.split("; "), pos = pos, region = region, unlisted = unlisted, rare = rare)
 
     private fun open(term: String, on: Entry, vararg cards: Entry, region: Region = Region.All): String? {
         val alt = Alternative(term, region = region)
@@ -69,6 +70,12 @@ class AlternativeCardsTest {
     }
 
     @Test
+    fun aRareWordOpensThoughItIsUnlisted() {
+        val gaiter = word("houseau", "houseau", "gaiter", "nom", unlisted = true, rare = true)
+        assertEquals("houseau", open("houseau", word("guetre", "guêtre", "gaiter", "nom"), gaiter))
+    }
+
+    @Test
     fun aWordMarkedForOneRegionNeverOpensTheOthers() {
         val car = word("char", "char", "car", "nom", region = Region.Quebec)
         val auto = word("auto", "auto", "car", "nom")
@@ -93,6 +100,43 @@ class AlternativeCardsTest {
         assertNull(open("se rendre compte", word("calculer", "calculer", "to count", "verbe"), card), "the English says something else")
         assertEquals("devoir", open("devoir + infinitif", word("falloir", "il faut que", "must"), word("devoir", "devoir", "must", "verbe")))
         assertTrue("avoir soif" in AlternativeCards.keys("avoir faim / avoir soif"))
+    }
+
+    @Test
+    fun aSentenceOfALessonNeverHidesTheCardWithItsWords() {
+        val birthday = word("joyeux-anniversaire", "joyeux anniversaire !", "happy birthday!")
+        val sentence = word("ls-joyeux-anniversaire", "Joyeux anniversaire !", "Happy birthday!", unlisted = true).copy(type = EntryType.Sentence)
+        assertEquals("joyeux-anniversaire", open("joyeux anniversaire !", word("bon-anniversaire", "bon anniversaire !", "happy birthday!"), birthday, sentence))
+    }
+
+    @Test
+    fun aVerbIsFoundWithoutWhoItIsDoneTo() {
+        val bother = word("embeter", "embêter", "to annoy", "verbe")
+        assertEquals("embeter", open("embêter qqn", word("agacer", "agacer", "to annoy", "verbe"), bother))
+        assertTrue("casser les pieds" in AlternativeCards.keys("casser les pieds à qqn"))
+    }
+
+    @Test
+    fun whatHasNoCardOpensAGrammarWordOrItsWords() {
+        val grammar = mapOf("donc" to "donc", "même si" to "même si")
+        fun opens(term: String, on: Entry = big, vararg cards: Entry) = AlternativeCards.opens(Alternative(term), on, cards.toList(), grammar)
+        assertEquals(AlternativeTarget.Grammar("même si"), opens("même si + indicatif"))
+        assertEquals(AlternativeTarget.Words, opens("je suis ravi pour toi"))
+        assertEquals(AlternativeTarget.Card("gros"), opens("gros", big, word("gros", "gros", "big", "adjectif")))
+        // Its card is a razor, so its sheet would say the wrong thing.
+        assertNull(opens("rasoir", word("barbant", "barbant", "boring", "adjectif"), word("rasoir", "rasoir", "razor", "nom")))
+        // A variant without a card is the word itself, written another way.
+        val card = big.copy(variants = listOf(Alternative("grand + nom")))
+        assertEquals(AlternativeTarget.Words, opens("grand + nom", card, word("grand-2", "grand + nom", "great", "nom")))
+    }
+
+    @Test
+    fun theNotationOfATermIsNoFrenchToLookUp() {
+        fun left(term: String) = AlternativeCards.notation(term).fold(term) { text, range -> text.replaceRange(range, "~".repeat(range.count())) }.replace(Regex("~+"), "")
+        assertEquals("devoir ", left("devoir + infinitif"))
+        assertEquals("craindre (de )", left("craindre (de + infinitif)"))
+        assertEquals("faire faux bond à ", left("faire faux bond à qqn"))
+        assertEquals("pas question de / que ", left("pas question de + infinitif/ que + subjonctif"))
     }
 
     @Test

@@ -55,6 +55,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
@@ -83,12 +84,15 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.AnswerKeys
+import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ExplicitPart
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.windowHeight
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.windowWidthDp
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_done
@@ -103,6 +107,8 @@ import app.ouilearn.ui.res.triage_ignore_help
 import app.ouilearn.ui.res.triage_learn
 import app.ouilearn.ui.res.triage_learn_help
 import app.ouilearn.ui.res.triage_mix
+import app.ouilearn.ui.res.triage_none_body
+import app.ouilearn.ui.res.triage_none_title
 import app.ouilearn.ui.res.triage_progress
 import app.ouilearn.ui.res.triage_reassure
 import app.ouilearn.ui.res.triage_title
@@ -345,10 +351,12 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Text(stringResource(Res.string.triage_done_title), style = MaterialTheme.typography.headlineSmall)
+                    // Someone at the first level has never had anything to sort.
+                    val none = ui.settings.startLevel == Level.A1
+                    Text(stringResource(if (none) Res.string.triage_none_title else Res.string.triage_done_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
                     Spacer(Modifier.heightIn(min = 8.dp))
                     Text(
-                        stringResource(Res.string.triage_done_body),
+                        stringResource(if (none) Res.string.triage_none_body else Res.string.triage_done_body),
                         textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -375,9 +383,21 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                     }
                 }
             }
+            val progress: @Composable (Modifier) -> Unit = { modifier ->
+                Text(
+                    pluralStringResource(Res.plurals.triage_progress, ui.sorted, grouped(ui.sorted), grouped(ui.counts[Sort.Familiar] ?: 0), grouped(ui.counts[Sort.Learn] ?: 0)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = modifier,
+                )
+            }
             // With large text, or on a phone on its side, the word and its meaning need the room, so this comes after them.
             val large = largeText()
             val low = lowWindow()
+            // On a small phone, the buttons' reminders and the count left it no room at all.
+            val textSize = LocalDensity.current.fontScale
+            val twoByTwo = windowWidthDp().dp - 32.dp >= maxOf(TWO_LARGE, TWO_WITH_REMINDERS * textSize)
+            val tight = large && windowHeight() < (if (twoByTwo) ROOM_FOR_TWO_ROWS else ROOM_FOR_FOUR_ROWS) * textSize
             val aboutUnder = large || low
             if (!aboutUnder) about(Modifier.padding(horizontal = 16.dp))
             val cueScroll = rememberScrollState()
@@ -389,30 +409,22 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                 ) {
                     Headword(entry, ui.settings, vm::speak)
                     Spacer(Modifier.heightIn(min = 16.dp))
-                    Text(
-                        entry.en.joinToString("; ") { en(it) },
-                        style = MaterialTheme.typography.titleMedium,
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    CentredLine(entry.en.joinToString("; ") { en(it) }, MaterialTheme.typography.titleMedium)
                     ExplicitPart(entry, ui.settings, TextAlign.Center)
                     if (aboutUnder) about(Modifier.padding(top = 16.dp))
+                    if (tight) progress(Modifier.fillMaxWidth())
                 }
             }
-            Text(
-                pluralStringResource(Res.plurals.triage_progress, ui.sorted, grouped(ui.sorted), grouped(ui.counts[Sort.Familiar] ?: 0), grouped(ui.counts[Sort.Learn] ?: 0)),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.pageFoot().padding(horizontal = 16.dp),
-            )
+            if (!tight) progress(Modifier.pageFoot().padding(horizontal = 16.dp))
             BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = if (low) 8.dp else 12.dp)) {
+                val reminders = !low && !tight
                 val each = if (low && maxWidth >= FOUR_ACROSS * LocalDensity.current.fontScale) 4 else if (large && maxWidth < TWO_LARGE) 1 else 2
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf<@Composable () -> Unit>(
-                        { SortButton(Res.string.triage_learn, Res.string.triage_learn_help.takeIf { !low }, 0, filled = true) { sort(Sort.Learn) } },
-                        { SortButton(Res.string.triage_unsure, Res.string.triage_unsure_help.takeIf { !low }, 1) { sort(Sort.Unsure) } },
-                        { SortButton(Res.string.triage_familiar, Res.string.triage_familiar_help.takeIf { !low }, 2) { sort(Sort.Familiar) } },
-                        { SortButton(Res.string.triage_ignore, Res.string.triage_ignore_help.takeIf { !low }, 3) { sort(Sort.Ignore) } },
+                        { SortButton(Res.string.triage_learn, Res.string.triage_learn_help.takeIf { reminders }, 0, filled = true) { sort(Sort.Learn) } },
+                        { SortButton(Res.string.triage_unsure, Res.string.triage_unsure_help.takeIf { reminders }, 1) { sort(Sort.Unsure) } },
+                        { SortButton(Res.string.triage_familiar, Res.string.triage_familiar_help.takeIf { reminders }, 2) { sort(Sort.Familiar) } },
+                        { SortButton(Res.string.triage_ignore, Res.string.triage_ignore_help.takeIf { reminders }, 3) { sort(Sort.Ignore) } },
                     ).chunked(each).forEach { row -> EqualButtons(Modifier.fillMaxWidth()) { row.forEach { it() } } }
                 }
             }
@@ -425,6 +437,15 @@ private val TWO_LARGE = 520.dp
 
 /** All four need this much at the usual text size to stand in one row, by their names alone. */
 private val FOUR_ACROSS = 600.dp
+
+/** A window with large text needs this much height, for each time the usual size, to show the word over the count and the buttons with their reminders, one under the other. */
+private val ROOM_FOR_FOUR_ROWS = 520.dp
+
+/** The same where the buttons stand two by two, each wide enough for its reminder. */
+private val ROOM_FOR_TWO_ROWS = 340.dp
+
+/** Two buttons need this much width, for each time the usual size, to keep their names on a line or two over their reminders. */
+private val TWO_WITH_REMINDERS = 240.dp
 
 /** A sorting choice with a one-line reminder of what it does, so no choice is a guess. A low window has no room for the reminder. */
 @Composable

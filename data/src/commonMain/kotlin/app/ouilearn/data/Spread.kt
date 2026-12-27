@@ -49,6 +49,9 @@ data class Spread(val perDay: Int, val days: Int) {
         /** About how many study days [waiting] reviews take at [perDay]. */
         fun days(waiting: Int, perDay: Int): Int = ceil(waiting * EACH / perDay.coerceAtLeast(1))
 
+        /** The most reviews of a day: the daily maximum, or the day's part of those that are [spread]. */
+        internal fun mostReviews(settings: Settings, spread: Int?): Int = minOf(settings.maxReviewsPerDay, spread ?: Int.MAX_VALUE)
+
         /** What the learner has settled on for the break after the answer at [from], or null when they haven't been asked or said no. */
         internal fun chosen(settings: Settings, from: Long?): Int? =
             settings.spreadPerDay?.takeIf { from != null && settings.spreadAfter == from }?.let { maxOf(it, settings.dailyGoal) }

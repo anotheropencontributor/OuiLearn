@@ -81,17 +81,17 @@ class RegionalWordsTest {
         }
     }
 
-    /** « Pétard » is a firecracker: only « être en pétard » is what Québec says as « être en (beau) fusil ». */
+    /** « Pelle » is a shovel: only « pelle à poussière » is what Québec says as « porte-poussière ». */
     @Test
     fun aRegionalWordSaysWhichWordingItStandsFor() = withApp(Region.Quebec) { app ->
         runDesktopComposeUiTest(width = 412, height = 1600) {
-            setContent { Screens(app, launch = Launch.LookUp("pétard"), onLaunchHandled = {}) }
-            click("pétard")
+            setContent { Screens(app, launch = Launch.LookUp("pelle"), onLaunchHandled = {}) }
+            click("pelle")
             waitFor("Synonyms")
-            waitFor("être en (beau) fusil")
-            waitFor("For « être en pétard »")
-            click("être en (beau) fusil")
-            waitFor("to be furious")
+            waitFor("porte-poussière")
+            waitFor("For « pelle à poussière »")
+            click("porte-poussière")
+            waitFor("dustpan")
         }
     }
 

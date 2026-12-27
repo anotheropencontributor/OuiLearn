@@ -83,8 +83,11 @@ class LookedUpWordsTest {
             click("Undo")
             waitUntil("both again", timeoutMillis = 30_000) { words(app).size == 2 && words(app).last() == "lx-chien-noun" }
 
+            // Both are here, so there are no others to go to.
+            assertFalse(shows("All looked-up words"))
             // Going back to a word leaves it where it is.
-            click("All looked-up words")
+            search("looked-up")
+            click(TITLE)
             waitFor("Today")
             val before = words(app)
             click("un chien / une chienne")
@@ -125,9 +128,8 @@ class LookedUpWordsTest {
             click("un chat")
             listed(app, "lx-chat-noun", "lx-chien-noun")
 
-            search("")
-            waitFor(TITLE)
-            click("All looked-up words")
+            search("looked-up")
+            click(TITLE)
             waitFor("Pick a word in the list to see it here.")
             click("un chien / une chienne")
             waitFor("dog")
@@ -263,7 +265,8 @@ class LookedUpWordsTest {
             setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f)) { Screens(app, launch = Launch.Find, onLaunchHandled = {}) } }
             waitFor("malheureusement")
             assertWhole("un développement", "malheureusement")
-            click("Tous les mots consultés")
+            search("consultés")
+            click("Mots consultés")
             waitFor("Garder les mots")
             assertWhole("un développement", "malheureusement")
         }

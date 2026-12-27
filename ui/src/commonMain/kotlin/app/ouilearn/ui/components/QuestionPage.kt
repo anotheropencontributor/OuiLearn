@@ -411,12 +411,14 @@ private const val HEADWORD_LETTERS = 20
 /**
  * What a question asks, in the middle of the page: a small [line] such as "What does it mean?" with
  * its [tags] over it, and under it the word or sentence, large, which [content] draws in the style it
- * is given, small enough for the longest word of [asked]. [onListen] reads it aloud.
+ * is given, small enough for the longest word of [asked]. [onListen] reads it aloud. A sentence with a gap
+ * gives [filled], the same with its answer, so that both have their lines broken alike.
  */
 @Composable
 fun Ask(
     line: String?,
     asked: String,
+    filled: String = asked,
     onListen: (() -> Unit)? = null,
     tags: (@Composable () -> Unit)? = null,
     under: (@Composable ColumnScope.() -> Unit)? = null,
@@ -427,29 +429,16 @@ fun Ask(
         .copy(fontFamily = LocalCardFont.current, textAlign = TextAlign.Center)
     Column(
         Modifier.fillMaxWidth().padding(vertical = Spacing.m),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        verticalArrangement = Arrangement.spacedBy(WORD_GAP),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (tags != null) Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) { tags() }
-        if (line != null) {
-            Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-        }
+        if (line != null) CentredLine(line, MaterialTheme.typography.bodyMedium)
         BoxWithConstraints(contentAlignment = Alignment.Center) {
-            val longest = longestWord(listOf(asked), full)
-            val room = if (onListen == null) maxWidth else maxWidth - LISTEN_WIDTH
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // As wide as the speaker at the other end, so the words stay in the middle where they can.
-                val centred = onListen != null && sentence && longest <= room - LISTEN_WIDTH
-                if (centred) Spacer(Modifier.width(LISTEN_WIDTH))
-                Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) { content(full.keepingWhole(longest, room)) }
-                if (onListen != null) {
-                    val listen = stringResource(Res.string.action_listen)
-                    Tip(listen) { IconButton(onClick = onListen) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = listen) } }
-                }
-            }
+            val style = full.keepingWhole(longestWord(listOf(asked), full), maxWidth)
+            if (onListen != null) WordAndSpeaker(asked, style, onListen) { content(style) }
+            else Box(Modifier.asTallAsLetters(asked, style, balanced = !keepsItsLines(filled))) { content(style) }
         }
         under?.invoke(this)
     }
 }
-
-private val LISTEN_WIDTH = 48.dp

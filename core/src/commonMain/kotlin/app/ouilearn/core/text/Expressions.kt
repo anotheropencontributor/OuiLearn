@@ -22,10 +22,10 @@ internal class Expressions(private val words: WordIndex) {
      */
     class Found(val length: Int, val word: MarkWord, val inside: Set<Int> = emptySet())
 
-    /** The longest expression starting at token [i]: a deck one, or else a grammar one. Of one word, only those in [SAID_ALONE]. */
+    /** The longest expression starting at token [i]: a deck one, or else a grammar one. Of one word, only those in [SAID_ALONE] and [CALLED_OUT]. */
     fun expressionAt(text: String, tokens: List<Token>, i: Int): Found? {
         val unbroken = unbrokenAt(text, tokens, i)
-        return expressionAround(text, tokens, i)?.takeIf { it.length > (unbroken?.length ?: 1) } ?: unbroken ?: saidAloneAt(text, tokens, i)
+        return expressionAround(text, tokens, i)?.takeIf { it.length > (unbroken?.length ?: 1) } ?: unbroken ?: saidAloneAt(text, tokens, i) ?: calledOutAt(text, tokens, i)
     }
 
     /**
@@ -38,6 +38,51 @@ internal class Expressions(private val words: WordIndex) {
         val before = if (i > 0 && joinable(text, tokens, i - 1, 2)) tokens[i - 1].text else null
         return Found(1, card).takeIf { mark != null && mark in CLAUSE_MARKS && (before == null || before in BEFORE_SAID_ALONE) }
     }
+
+    /**
+     * « Bravo à tous ! », « pardon, je descends ici », « oh, attention ! »: a word called out to someone, where it opens
+     * what is said. « Un bravo », « il a demandé pardon », and « fais attention » are the noun.
+     */
+    private fun calledOutAt(text: String, tokens: List<Token>, i: Int): Found? {
+        val word = tokens[i].text
+        val card = words.byId[CALLED_OUT[word] ?: return null] ?: return null
+        // « Que vive la République ! » wishes it too, but not « il faut que vive la mémoire ».
+        if (!opensWhatIsSaid(text, tokens, i) && !(word == "vive" && tokens[i - 1].text in QUE && opensWhatIsSaid(text, tokens, i - 1))) return null
+        val mark = markRightAfter(text, tokens[i].end)
+        val next = tokens.getOrNull(i + 1)?.takeIf { joinable(text, tokens, i, 2) }?.text
+        val fits = when (word) {
+            // « Vive la France », « vive l'été », « vive nous ! », « vive Noël ! », but « vive et drôle, elle plaît à tous ».
+            "vive" -> (next in DETERMINERS && next !in OF) || next in STRONG_PRONOUNS || (next != null && hasCapital(text, tokens[i + 1]))
+            // « Mince ! », « mince alors ! », « oh mince, j'ai raté mon bus », but « il est grand, mince, brun » and « mince, brun, il… ».
+            "mince" -> mark == '!' || next == "alors" ||
+                (mark != null && mark in CLAUSE_MARKS && (startsSentence(text, tokens[i].start) || tokens.getOrNull(i - 1)?.text in CRIES) && !describedToo(text, tokens, i + 1))
+            // « Santé, éducation, logement » are what a page is about.
+            "santé" -> mark == '!'
+            // « Allez les voir », « voyons voir », and « allons-y à pied » are the verbs, « allez hop ! » and « allez les Bleus ! » aren't.
+            "allez", "voyons", "allons-y" -> (mark != null && mark in CLAUSE_MARKS) || (word == "allez" && (next == "hop" || cheers(text, tokens, i + 1)))
+            // Looked up on its own, it is the noun.
+            "attention" -> mark != null
+            else -> true
+        }
+        return if (fits) Found(1, card) else null
+    }
+
+    /** Whether nothing stands before token [i] in its clause but « oh », « non », « eh bien », or the like. */
+    private fun opensWhatIsSaid(text: String, tokens: List<Token>, i: Int): Boolean {
+        if (i == 0 || !joinable(text, tokens, i - 1, 2) || tokens[i - 1].text in BEFORE_CALLED_OUT) return true
+        return tokens[i - 1].text == "bien" && i > 1 && tokens[i - 2].text in EH && joinable(text, tokens, i - 2, 2)
+    }
+
+    /** Whether a comma and another adjective come next, in a sentence that isn't called out: « mince, grande et élégante, elle entra ». */
+    private fun describedToo(text: String, tokens: List<Token>, i: Int): Boolean =
+        i in 1 until tokens.size && commaBetween(text, tokens, i - 1) && words.candidates(tokens[i].text).firstOrNull()?.isAdjective() == true && markAfter(text, tokens[i].end) != '!'
+
+    private fun hasCapital(text: String, token: Token): Boolean = text[token.start].isUpperCase()
+
+    /** « Les Bleus ! », « la France ! » after « allez »: an article, a name, and an exclamation mark. */
+    private fun cheers(text: String, tokens: List<Token>, i: Int): Boolean =
+        i + 1 < tokens.size && tokens[i].text in ARTICLES_OF_TEAMS && joinable(text, tokens, i, 2) && hasCapital(text, tokens[i + 1]) &&
+            markRightAfter(text, tokens[i + 1].end) == '!'
 
     /** The longest one whose words all stand side by side. */
     private fun unbrokenAt(text: String, tokens: List<Token>, i: Int): Found? {
@@ -191,8 +236,63 @@ internal class Expressions(private val words: WordIndex) {
         } else {
             cannotHelp(text, tokens, i, slice)?.takeIf(accept)?.let { return it }
         }
+        return inAnotherPerson(text, tokens, i, n, slice)
+    }
+
+    /**
+     * « Je donne ma langue au chat », « ne perds pas ton temps »: the cards say « sa langue » and « son temps ». What is
+     * owned has to be the subject's, so « elle a perdu mon temps » and « qui a fait mon lit ? » stay as they are.
+     */
+    private fun inAnotherPerson(text: String, tokens: List<Token>, i: Int, n: Int, slice: List<Token>): MarkWord? {
+        val owned = slice.firstOrNull { it.text in OWNERS } ?: return null
+        val owners = OWNERS.getValue(owned.text)
+        fun before(j: Int) = if (j > 0 && joinable(text, tokens, j - 1, 2)) tokens[j - 1].text else null
+        val subject = before(i).let { if (it in NE) before(i - 1) else it }
+        if (subject != null && subject !in owners) {
+            val first = words.candidates(slice[0].text)
+            val free = "ils" in owners || subject in BEFORE_AN_ORDER || first.none { it.isVerb() } || first.any { it.isInfinitive(slice[0].text) }
+            if (subject in SUBJECTS || subject == "j" || subject == "qui" || !free) return null
+            if (first.any { it.isInfinitive(slice[0].text) } && !ownersInfinitive(text, tokens, i, owned.text, owners)) return null
+        }
+        for (one in listOf("son", "sa")) {
+            val theirs = slice.map { token ->
+                when (token.text) {
+                    "mon", "ton" -> token.copy(text = "son")
+                    "ma", "ta" -> token.copy(text = "sa")
+                    "mes", "tes", "nos", "vos", "leurs" -> token.copy(text = "ses")
+                    "notre", "votre", "leur" -> token.copy(text = one)
+                    else -> token
+                }
+            }
+            read(text, tokens, i, n, theirs)?.let { return it }
+        }
         return null
     }
+
+    /**
+     * Whether the infinitive at [i] can be done by the one [owned] speaks of: « je vais faire mon lit », « aide-moi à faire
+     * mon lit », and « il faut faire ton lit », but « elle va faire mon lit » and « peux-tu faire mon lit ? » no.
+     */
+    private fun ownersInfinitive(text: String, tokens: List<Token>, i: Int, owned: String, owners: Set<String>): Boolean {
+        val objects = OWNED_BY.getValue(owned)
+        var j = i - 1
+        while (j >= 0 && i - j <= OWNER_REACH && joinable(text, tokens, j, 2)) {
+            val word = tokens[j].text.let { if ('-' in it) it.substringAfterLast('-') else it }
+            if (word in owners || word in objects) return true
+            // « Je vous promets de »: « vous » is not the subject.
+            val pronoun = (word == "nous" || word == "vous") && j > 0 && tokens[j - 1].text.let { it in SUBJECTS || it == "j" || it in NE }
+            if (word == "il" && impersonal(tokens, j + 1, i)) return true
+            if (!pronoun && (word in SUBJECTS || word == "j")) return false
+            j--
+        }
+        // « Ma mère va faire mon lit », « qui veut faire mon lit ? ».
+        return tokens[i - 1].text !in THEY_WILL && tokens[i - 1].text !in SOMEONE_WANTS
+    }
+
+    /** « Il faut », « il va falloir », « il vaut mieux », « il est temps de » between tokens [from] and [until]. */
+    private fun impersonal(tokens: List<Token>, from: Int, until: Int): Boolean =
+        (from until until).any { k -> words.verbLemmas(tokens[k].text, includeSelf = true).any { it in WITHOUT_SUBJECT } } ||
+            (tokens[until - 1].text in OF && (from until until).any { tokens[it].text in ETRE_THIRD })
 
     /**
      * An expression whose verb has its pronoun after it: « avez-vous l'intention de » (a question), and
@@ -394,6 +494,20 @@ internal class Expressions(private val words: WordIndex) {
     /** Whether nothing more is said after [from]: « j'arrive ! », but « j'arrive 5 minutes avant » goes on. */
     private fun clauseEnds(text: String, from: Int): Boolean = markRightAfter(text, from).let { it == null || it in CLAUSE_MARKS || it in CLOSING_MARKS }
 
+    /** Whether tokens [i] on, up to [end], are all that is said there: « oh, mon Dieu ! », « à table ! ». */
+    private fun saidByItself(text: String, tokens: List<Token>, i: Int, end: Int): Boolean =
+        clauseEnds(text, end) && opensWhatIsSaid(text, tokens, i)
+
+    /** Whether the sentence goes on about what token [i] - 1 names: « la vache, elle dort », « la vache, c'est un animal », « la vache, qui dormait, se leva ». */
+    private fun takenUpAgain(text: String, tokens: List<Token>, i: Int): Boolean {
+        if (i !in 1 until tokens.size || !commaBetween(text, tokens, i - 1) || markAfter(text, tokens[i].end) == '!') return false
+        return tokens[i].text == "elle" || (tokens[i].text in ABOUT_IT && markAfter(text, tokens[i].end) != '?') || (tokens[i].text == "c" && tokens.getOrNull(i + 1)?.text == "est" && tokens.getOrNull(i + 2)?.text in DETERMINERS)
+    }
+
+    /** Whether a comma and a noun with its article come before token [i]: « la vache, le cochon », « à table, les enfants ! ». */
+    private fun listFollows(text: String, tokens: List<Token>, i: Int): Boolean =
+        i in 1 until tokens.size && commaBetween(text, tokens, i - 1) && tokens[i].text in DETERMINERS
+
     /** The first mark that ends a clause or a sentence after [from], if one is near. */
     private fun markAfter(text: String, from: Int): Char? {
         for (c in from until minOf(text.length, from + MARK_REACH)) if (text[c] in ".;:!?") return text[c]
@@ -528,6 +642,15 @@ internal class Expressions(private val words: WordIndex) {
             "qu'est-ce que c'est ?" -> next == null || next in QUE || next == "ça"
             // « Bon, je dois y aller », but « je dois y aller en train » has a place in mind.
             "je dois y aller" -> clauseEnds(text, last.end) || next == "maintenant"
+            // « C'est tout », « c'est tout ce que je veux », but « c'est tout droit » and « c'est tout petit ».
+            "c'est tout" -> next == null || next == "ce" || next == "pour"
+            // « Où vas-tu ? », « où allez-vous en vacances ? », but « où vas-tu dormir ? » asks where you will sleep.
+            "où vas-tu ? / où allez-vous ?" -> !infinitiveSoon(following)
+            // « Qu'est-ce que tu fais ce soir ? », but « qu'est-ce que tu fais semblant de lire ? » and « qu'est-ce que tu fais cuire ? ».
+            "qu'est-ce que tu fais ? / qu'est-ce que vous faites ?" -> next != "semblant" && !infinitiveSoon(following)
+            // « Ils viennent tous les deux à Paris », but « tous les deux ou trois jours » and « tous les deux à trois ans ».
+            "tous les deux / toutes les deux" -> (next != "ou" && next != "à") || following.getOrNull(1)?.let { w -> words.candidates(w).any { it.isNumber() } } != true ||
+                (next == "à" && following.getOrNull(2).let { it !in LENGTHS || it == "heure" || it == "heures" })
             // « J'arrive ! », « oui, j'arrive », but « quand j'arrive » and « j'arrive à Lyon ».
             "j'arrive !" -> clauseEnds(text, last.end) && (before == null || before in BEFORE_SAID_ALONE)
             // « Changer de train », but « changer des pneus »; « manquer de temps », but « manquer des cours ».
@@ -547,8 +670,8 @@ internal class Expressions(private val words: WordIndex) {
             "on ne peut plus + adjectif" -> next != null && !infinitiveSoon(following)
             // « Ce n'est pas que je m'ennuie », but « ce n'est pas que pour toi ».
             "ce n'est pas que + subjonctif" -> following.drop(1).any { w -> words.candidates(w).firstOrNull()?.let { it.isVerb() && !it.isInfinitive(w) } == true }
-            // « Pas question ! » and « pas question de partir », but « ce n'est pas question de goût ».
-            "il n'est pas question de + infinitif / que + subjonctif" -> tokens[i].text != "pas" || (before == null && (last.text != "question" || next == null))
+            // « Pas question de partir ! », but « ce n'est pas question de goût ».
+            "il n'est pas question de + infinitif / que + subjonctif" -> tokens[i].text != "pas" || before == null
             // « Se mettre à l'aise », « à l'abri », « à sa place » say where or how, not what is started.
             "se mettre à" -> !isPlace(following) && next !in setOf("côté", "part", "plat", "nu")
             // « Il me casse les pieds », « il casse les pieds de tout le monde », but « il a cassé les pieds de la table ».
@@ -653,11 +776,77 @@ internal class Expressions(private val words: WordIndex) {
             "on y va !" -> next == null && (before == null || before in BEFORE_LETS_GO)
             // « Ça suffit ! », « ça suffit comme ça », but « ça suffit pour deux ».
             "ça suffit !" -> next == null || next == "comme" || next == "maintenant"
+            // « Un cinq à sept entre collègues », but « ouvert de cinq à sept » and « cinq à sept personnes » count.
+            "cinq à sept" -> before != "de" && (before in DETERMINERS || before == "au" || next?.let { w -> words.candidates(w).firstOrNull()?.isNoun() } != true)
+            // « La petite souris est passée » for a tooth, but « une petite souris grise » is a small mouse.
+            "petite souris" -> before == "la" || (before == null && next == null)
+            // « Tu viens ? — Et comment ! », but « et comment vas-tu ? » asks.
+            "et comment !" -> next == null && markAfter(text, last.end) != '?'
+            // « Sur ce, je vous laisse », but « assieds-toi sur ce tabouret ».
+            "sur ce" -> opens && (next == null || next in SUBJECTS || next == "j")
+            // « Il n'est pas bête, loin de là », but « il habite loin de là ».
+            "loin de là" -> opens
+            // « Pas de bol ! », « c'est pas de bol », but « il n'y a pas de bol dans le placard ».
+            "pas de bol !", "pas de veine !" -> next == null && (opens || isFormOf(before, setOf("être")))
+            // « Je rentre, surtout que demain je travaille », but « je veux surtout que tu viennes ».
+            "surtout que" -> opens
+            // « Il a vu rouge », but « un voyant rouge ».
+            "voir rouge" -> tokens[i].text != "voyant"
+            // « J'ai pris part à la course », but « le train que je prends part à midi ».
+            "prendre part (à qqch)" -> before !in SUBJECTS && before != "j" || tokens.getOrNull(i - 2)?.text !in QUE || tokens[i].text.startsWith("prenn")
+            // « Il va passer pour un idiot », but « il va passer pour prendre son livre ».
+            "passer pour" -> !infinitiveSoon(following)
+            // « Ça veut dire oui », « ça voudrait dire que… », but « je voudrais dire un mot ».
+            "vouloir dire" -> !tokens[i].text.startsWith("voudr") || before in THINGS
+            // « Tu viens pour vrai ? », but « il tient ce récit pour vrai » and « tenir pour vrai ».
+            "pour vrai" -> (maxOf(0, i - SUBJECT_REACH) until i).none { joinable(text, tokens, it, i - it + 1) && isFormOf(tokens[it].text, HOLDING) }
             // « On peut voir la carte ? » asks for the menu, but « la carte postale » and « la carte de crédit » are cards of their own.
-            "la carte / le menu" -> last.text != "carte" || next !in OTHER_CARDS
+            // « La carte du restaurant » is its menu too, but « la carte du monde » and « la carte du métro » are maps.
+            // [following] ends before a name, and « SIM » looks like one, so the word after it is read here.
+            "la carte / le menu" -> last.text != "carte" || when (val after = tokens.getOrNull(i + n)?.takeIf { joinable(text, tokens, i + n - 1, 2) }?.text) {
+                "du" -> following.getOrNull(1) in MENU_OF
+                else -> after !in OTHER_CARDS
+            }
+            // « La vache ! », « oh la vache, c'est cher ! », but « la vache mange », « la vache, elle dort », and « la vache, le cochon et la poule ».
+            "la vache !" -> saidByItself(text, tokens, i, last.end) && !listFollows(text, tokens, i + n) && (before != null || !takenUpAgain(text, tokens, i + n))
+            // « Mon Dieu ! », « mon Dieu, tu m'as fait peur ! », « mon Dieu que c'est beau ! », but « il a prié mon Dieu ».
+            "mon Dieu !" -> saidByItself(text, tokens, i, last.end) || ((next in QUE || next == "comme") && opensWhatIsSaid(text, tokens, i))
+            // « C'est pas vrai ! », « c'est pas vrai, ça ! ».
+            "c'est pas vrai !" -> saidByItself(text, tokens, i, if (next in THAT) tokens[i + n].end else last.end)
+            "ça alors !", "voyons donc !", "pas question !", "t'inquiète" -> saidByItself(text, tokens, i, last.end)
+            // « Dis donc, tu as grandi ! », « dis donc, toi ! », « c'est cher, dis donc », but « dis donc à ta sœur de venir » and « tu le dis donc ».
+            "dis donc / dites donc" -> clauseEnds(text, if (next == "toi" || next == "vous") tokens[i + n].end else last.end) && before !in PRONOUNS_BEFORE_VERB
+            // « Quel dommage que tu partes ! », « quel dommage pour eux ! », but « quel dommage a-t-il causé ? ».
+            "quel dommage !" -> next == null || next in QUE || next == "de" || next == "d" || next == "pour"
+            // « À table ! », « à table, les enfants ! », but « on est quatre à table » and « à table, on parle peu ».
+            "à table !" -> saidByItself(text, tokens, i, last.end) && (markRightAfter(text, last.end) != ',' || listFollows(text, tokens, i + n))
+            // « C'est pas mal », « pas mal du tout, ton gâteau », but « pas mal de monde », « je n'ai pas mal », « ça ne fait pas mal », and « je m'en fiche pas mal ».
+            "pas mal" -> !isFormOf(before, setOf("avoir", "faire", "ficher", "foutre", "moquer")) && before != "même" &&
+                (next == null || next in AFTER_NOT_BAD || (next == "du" && following.getOrNull(1) == "tout") || (next in DETERMINERS && next !in OF))
+            // « À la tienne ! », but « je préfère ma voiture à la tienne ».
+            "à la tienne ! / à la vôtre !" -> saidByItself(text, tokens, i, last.end)
+            // « Merci, à la prochaine ! », but « on descend à la prochaine station ».
+            "à la prochaine" -> next == null && (opens || before in BEFORE_BYE)
+            // « Au voleur ! », « il a crié au voleur », but « le juge a parlé au voleur ».
+            "au voleur !" -> next == null && (opens || isFormOf(before, setOf("crier")))
+            // « Bien joué ! », but « il a bien joué son rôle ».
+            "bien joué !" -> opensWhatIsSaid(text, tokens, i)
+            // « — Il est plus jeune que toi. — Et alors ? », but « et alors il est parti » and « et alors… ».
+            "et alors ?" -> before == null && next == null && markRightAfter(text, last.end).let { it != ',' && it != '…' } && !text.startsWith("..", last.end)
+            // « Pas de souci, je m'en occupe », but « ne te fais pas de souci » and « pas de souci à se faire ».
+            "pas de souci" -> opensWhatIsSaid(text, tokens, i) && next != "à"
+            // « Ne t'inquiète pas », « vous inquiétez pas ! », but « ça ne t'inquiète pas ? », « vous ne vous inquiétez pas », and « son état t'inquiète pas ? ».
+            "ne t'inquiète pas / ne vous inquiétez pas" -> before !in THIRD_PERSON && before !in THAT && before !in QUE && before != "qui" && before != "vous" &&
+                (tokens[i].text == "ne" || opensWhatIsSaid(text, tokens, i)) && markRightAfter(text, last.end) != '?'
+            // « T'inquiète, ça va aller », but « ça va aller vite » and « ça va aller mieux ».
+            "ça va aller" -> next == null || next == "maintenant"
+            // « Oui, c'est ça », but « c'est ça le problème », « c'est ça que je veux », and « c'est ça, la vie ».
+            "c'est ça" -> saidByItself(text, tokens, i, last.end) && !listFollows(text, tokens, i + n)
             // « Bonne journée ! », « je vous souhaite une bonne journée », « passez une bonne soirée ! », but « ce fut une bonne journée ».
-            // « J'ai bon appétit » says one is hungry.
-            in GREETINGS -> before !in AVOIR_AUX && before !in DETERMINERS || (maxOf(0, i - WISH_REACH) until i).any { "souhaiter" in words.verbLemmas(tokens[it].text, includeSelf = true) } ||
+            // « J'ai bon appétit » says one is hungry, « quelle bonne soirée ! » and « tu as fait bonne route ? » how it went.
+            in GREETINGS -> before !in AVOIR_AUX && before !in DETERMINERS && before != "quel" && before != "quelle" &&
+                !(word.term == "bonne route !" && isFormOf(before, setOf("faire")) && markRightAfter(text, last.end) != '!') ||
+                (maxOf(0, i - WISH_REACH) until i).any { "souhaiter" in words.verbLemmas(tokens[it].text, includeSelf = true) } ||
                 tokens.getOrNull(i - 2)?.let { it.text in PASS_IT && startsSentence(text, it.start) } == true
             else -> true
         }
@@ -956,7 +1145,7 @@ internal class Expressions(private val words: WordIndex) {
         /** Phrases that start a clause: « De plus, … » is « moreover », « rien de plus » is not. */
         private val CLAUSE_START = setOf(
             "de plus", "de même", "que ce soit… ou…", "n'était / n'eût été + nom", "le temps de + infinitif / que + subjonctif",
-            "à la vérité", "cela dit / ceci dit", "fort de + nom", "et si + imparfait", "si seulement + imparfait", "non que + subjonctif", "vivement + nom / que + subjonctif",
+            "à la vérité", "du reste", "cela dit / ceci dit", "fort de + nom", "et si + imparfait", "si seulement + imparfait", "non que + subjonctif", "vivement + nom / que + subjonctif",
         )
         /** Halves that mean something else without their « que »: « le même mot », « ça fait trois euros », « un tel homme ». */
         private val NEEDS_QUE = setOf("le même… que", "ça fait… que", "un tel… que / une telle… que")
@@ -965,7 +1154,10 @@ internal class Expressions(private val words: WordIndex) {
             "mois", "an", "ans", "année", "années", "siècle", "siècles", "temps", "longtemps", "moment", "éternité", "bail", "décennie", "décennies", "quinzaine",
         )
         /** What people say to wish someone something: after « une », most often the thing itself. */
-        private val GREETINGS = setOf("bonne journée", "bonne soirée", "bonne nuit", "bon week-end", "bonne fin de semaine", "bonnes vacances !", "bon voyage !", "bonne chance !", "bon courage !", "bon appétit !")
+        private val GREETINGS = setOf(
+            "bonne journée", "bonne soirée", "bonne nuit", "bon week-end", "bonne fin de semaine", "bonnes vacances !", "bon voyage !", "bonne chance !", "bon courage !", "bon appétit !",
+            "bonne année !", "joyeux Noël !", "joyeuses fêtes !", "bon après-midi", "bonne route !", "bonne continuation !", "bon retour !",
+        )
         private val PASS_IT = setOf("passe", "passez")
         /** How far back « souhaiter » can stand: « je vous souhaite à tous une bonne journée ». */
         private const val WISH_REACH = 4
@@ -979,6 +1171,27 @@ internal class Expressions(private val words: WordIndex) {
         /** The person something is done to: « ça me casse les pieds ». */
         private val PERSON = setOf("me", "m", "te", "t", "lui", "leur", "nous", "vous")
         private val POSSESSIVES = setOf("mon", "ma", "mes", "ton", "ta", "tes", "notre", "nos", "votre", "vos")
+        /** Whose thing each of these is, by the subject it goes with. */
+        private val OWNERS: Map<String, Set<String>> = buildMap {
+            for (word in listOf("mon", "ma", "mes")) put(word, setOf("je", "j"))
+            for (word in listOf("ton", "ta", "tes")) put(word, setOf("tu", "t"))
+            for (word in listOf("notre", "nos")) put(word, setOf("nous", "on"))
+            for (word in listOf("votre", "vos")) put(word, setOf("vous"))
+            for (word in listOf("leur", "leurs")) put(word, setOf("ils", "elles"))
+        }
+        /** The object pronouns of the same person: « il m'aide à faire mes devoirs ». */
+        private val OWNED_BY: Map<String, Set<String>> = buildMap {
+            for (word in listOf("mon", "ma", "mes")) put(word, setOf("me", "m", "moi"))
+            for (word in listOf("ton", "ta", "tes")) put(word, setOf("te", "t", "toi"))
+            for (word in listOf("notre", "nos")) put(word, setOf("nous"))
+            for (word in listOf("votre", "vos")) put(word, setOf("vous"))
+            for (word in listOf("leur", "leurs")) put(word, setOf("leur", "les", "eux"))
+        }
+        /** How far back the subject of an infinitive is looked for: « il m'a demandé de ne pas faire mon lit ». */
+        private const val OWNER_REACH = 8
+        private val WITHOUT_SUBJECT = setOf("falloir", "valoir", "suffire")
+        private val SOMEONE_WANTS = setOf("veut", "veulent", "voulait", "voulaient", "voudrait", "voudraient", "sait", "savent", "ose")
+        private val BEFORE_AN_ORDER = setOf("et", "mais", "puis", "alors", "donc", "allez", "bon")
         private val DURING = setOf("pendant", "durant")
         /** « Bon, à plus », « on se dit à plus ». */
         private val BEFORE_BYE = setOf("allez", "bon", "ok", "dit", "salut", "ciao", "bye", "merci", "alors")
@@ -1022,6 +1235,9 @@ internal class Expressions(private val words: WordIndex) {
             "pas", "donc", "bien", "aussi", "justement", "précisément", "toujours", "qu", "que", "seulement", "encore", "souvent", "exactement",
             "peut-être", "sûrement", "sans", "doute", "presque", "un", "peu", "à", "près",
         )
+        private val THINGS = setOf("ça", "cela", "ceci", "qui", "ce")
+        private val HOLDING = setOf("tenir", "prendre", "accepter")
+
         /** Constructions [constructionFits] knows a lookalike of. */
         private val OWN_CHECK = setOf(
             "ça va ?", "et toi ? / et vous ?", "qu'est-ce qu'il y a ?", "qu'est-ce que c'est ?", "je dois y aller", "j'arrive !",
@@ -1035,27 +1251,70 @@ internal class Expressions(private val words: WordIndex) {
             "casser les pieds à qqn", "d'ailleurs",
             "où est… ? / où sont… ?", "même si", "ainsi que", "plutôt que (de)", "trop bien", "vu que", "attention à",
             "tout le temps", "on y va !", "ça suffit !", "pleuvoir", "plaire",
-            "la carte / le menu",
+            "cinq à sept", "petite souris", "la carte / le menu", "et comment !",
+            "sur ce", "loin de là", "pas de bol !", "pas de veine !", "surtout que", "voir rouge", "prendre part (à qqch)", "passer pour",
+            "vouloir dire", "pour vrai",
+            "la vache !", "mon Dieu !", "ça alors !", "c'est pas vrai !", "voyons donc !", "pas question !", "dis donc / dites donc", "quel dommage !",
+            "à table !", "pas mal", "à la tienne ! / à la vôtre !", "à la prochaine", "au voleur !", "bien joué !", "et alors ?", "pas de souci",
+            "ne t'inquiète pas / ne vous inquiétez pas", "t'inquiète", "ça va aller", "c'est ça",
+            "c'est tout", "où vas-tu ? / où allez-vous ?",
+            "qu'est-ce que tu fais ? / qu'est-ce que vous faites ?", "tous les deux / toutes les deux",
         ) + GREETINGS
-        private val OTHER_CARDS = setOf("bancaire", "bleue", "grise", "postale", "soleil", "vitale", "de", "d")
+        private val OTHER_CARDS = setOf(
+            "bancaire", "bleue", "grise", "postale", "soleil", "vitale", "sim", "mémoire", "cadeau", "opus",
+            "routière", "géographique", "géologique", "topographique", "météo", "de", "d",
+        )
+        private val MENU_OF = setOf(
+            "restaurant", "resto", "bistrot", "bistro", "bar", "café", "traiteur", "chef", "jour", "midi", "soir",
+            "déjeuner", "dîner", "souper", "petit", "petit-déjeuner",
+        )
         /** Expressions that are something else after these words: « ce qui se passe d'étrange » is not « to do without ». */
         private val NOT_AFTER = mapOf(
             // « Rien de nouveau », « quoi de nouveau ? »: new.
             "de nouveau" to setOf("rien", "quoi", "personne", "grand-chose"),
+            // « Un drôle de rêve », « plus de rêve », and « bien des fois » is many times.
+            "de rêve" to setOf("drôle", "genre", "sorte", "espèce", "type", "plus", "pas", "trop", "beaucoup", "peu"),
+            "des fois" to setOf("bien", "plupart"),
+            // « Elle est traitée comme une petite reine » is a little queen. The bicycle is always « la petite reine ».
+            "petite reine" to setOf("une", "ma", "ta", "sa", "notre", "votre", "cette"),
             "d'habitude" to setOf("force", "manque", "question", "changer", "changé", "change"),
             "se passer de" to setOf("qui", "que", "ça", "cela", "il"),
             "se faire à" to setOf("qui", "ça", "cela"),
             "empêcher (qqn) de + infinitif" to setOf("s"),
             // « Il se trouve que » is « it so happens that ».
             "trouver que + indicatif" to setOf("se"),
+            // « Penser à l'avenir », « face à l'avenir »: the future.
+            "à l'avenir" to setOf("penser", "pense", "penses", "pensons", "pensez", "pensent", "croire", "crois", "croit", "confiance", "face"),
+            // « Prendre pour argent comptant » is to take at face value.
+            "argent comptant" to setOf("pour"),
             // « Et ainsi de suite » is « and so on ».
             "de suite" to setOf("ainsi"),
+            // « De semaine en semaine » is week by week.
+            "en semaine" to setOf("semaine"),
+            // « Il entre à la grande école » is a child who starts primary school.
+            "grande école" to setOf("la"),
+            // « Regarder quelqu'un de haut en bas », « lire de bas en haut ».
+            "en bas" to setOf("haut"),
+            "en haut" to setOf("bas"),
+            // « Il m'a fait un tour » played a trick.
+            "faire un tour" to setOf("me", "m", "te", "t", "lui", "leur"),
             // « Y a pas à discuter ».
             "avoir à + infinitif" to setOf("y"),
             // « Plus de peur que de mal ».
             "de peur que / de crainte que + (ne) subjonctif" to setOf("plus"),
             // « Elle le fait que pour l'argent », « qui le fait de bon cœur ».
             "le fait de + infinitif / que + subjonctif" to setOf("je", "tu", "il", "elle", "on", "ils", "elles", "qui", "ne", "ça", "cela"),
+            // « Il manque de justesse », « plus de justesse », « un problème de justesse »: accuracy.
+            "de justesse" to setOf(
+                "manque", "manquer", "manquent", "manquait", "plus", "moins", "pas", "souci", "soucis", "problème", "problèmes", "question", "questions",
+                "note", "notes", "défaut", "exigence", "degré", "peu", "beaucoup", "tant", "autant",
+            ),
+            // « Face à la rigueur budgétaire », « elle tient à la rigueur »: strictness.
+            "à la rigueur" to setOf("face", "grâce", "attaché", "attachée", "attachés", "attachées", "tient", "tiens", "tiennent", "tenait", "quant"),
+            // « Du gibier à poil » is game with fur.
+            "à poil" to setOf("gibier", "gibiers", "bête", "bêtes"),
+            // « Le navire mouille en rade »: at anchor in the bay.
+            "en rade" to setOf("mouille", "mouillent", "mouillait", "mouiller", "mouillé", "mouillés", "ancré", "ancrés", "ancre", "ancrage"),
         )
         /** « Ça se passe de commentaires » is « to do without » even so. */
         private val STILL_BEFORE = mapOf(
@@ -1094,9 +1353,22 @@ internal class Expressions(private val words: WordIndex) {
             "dépêche-toi" to "depeche-toi", "dépêchez-vous" to "depeche-toi", "tais-toi" to "tais-toi", "taisez-vous" to "tais-toi",
             "assieds-toi" to "asseyez-vous", "asseyez-vous" to "asseyez-vous",
         )
+        /** Words called out, by the card that has them. The same words are also a noun, an adjective, or a verb. */
+        val CALLED_OUT = mapOf(
+            "bravo" to "bravo", "pardon" to "pardon", "attention" to "attention", "coucou" to "coucou", "ciao" to "ciao", "tchao" to "ciao",
+            "mince" to "mince", "santé" to "sante", "allez" to "allez", "voyons" to "voyons", "allons-y" to "allons-y", "vive" to "vive",
+        )
         private const val CLAUSE_MARKS = ",.:!?…"
         private const val CLOSING_MARKS = ";»”\")"
         private val BEFORE_SAID_ALONE = setOf("ah", "oh", "eh", "hé", "ben", "bien", "bon", "mais", "et", "alors", "allez", "allons", "non", "oui")
+        /** Not « bien »: « fais bien attention ! ». */
+        private val BEFORE_CALLED_OUT = BEFORE_SAID_ALONE - "bien" + setOf("ok", "merci", "ouais", "enfin")
+        private val EH = setOf("eh", "hé")
+        private val CRIES = setOf("ah", "oh", "eh", "hé", "zut")
+        private val ABOUT_IT = setOf("qui", "dont", "dans", "sur", "sous", "avec")
+        private val ARTICLES_OF_TEAMS = setOf("le", "la", "l", "les")
+        private val PRONOUNS_BEFORE_VERB = setOf("je", "j", "tu", "vous", "ne", "n", "me", "m", "te", "t", "se", "s", "nous", "le", "la", "l", "les", "lui", "leur", "y", "en")
+        private val AFTER_NOT_BAD = setOf("pour", "comme", "non", "hein", "et", "mais")
         private val AGAIN = setOf("encore", "donc")
         private val PEOPLE = setOf("je", "tu", "t", "on", "nous", "vous")
         private val REFUSALS = setOf("non", "ok", "bon", "correct")
@@ -1174,6 +1446,22 @@ internal class Expressions(private val words: WordIndex) {
             "venir à + infinitif" to setOf("dîner", "déjeuner", "souper"),
             // « À la limite, je peux venir », but « à la limite de la ville ».
             "à la limite" to setOf("de", "d", "du", "des"),
+            // « À l'avenir, préviens-moi », but « à l'avenir de la planète ».
+            "à l'avenir" to setOf("de", "d", "du", "des"),
+            // « Un membre à part entière » is a full member, and « à plat ventre » is face down.
+            "à part" to setOf("entière"),
+            "à plat" to setOf("ventre", "couture"),
+            // « C'est bon signe » is a good sign, and « c'est bon marché » is cheap.
+            "c'est bon" to setOf("signe", "marché"),
+            // « Elle a donné le jour et l'heure » says when.
+            "donner le jour (à qqn)" to setOf("et", "ou", "où", "de", "d", "du"),
+            // « Faire tache d'huile » is to spread.
+            "faire tache" to setOf("d"),
+            // « Il a les boules de pétanque », « il a les bleus de son père ».
+            "avoir les boules" to setOf("de", "d", "du", "des"),
+            "avoir les bleus" to setOf("de", "d", "du", "des"),
+            // « Elle est à croquer », « c'est à mourir de rire » are set phrases.
+            "être à + infinitif" to setOf("croquer", "mourir"),
             // « Je t'aime bien » is only « I like you ».
             "je t'aime" to setOf("bien"),
             // « Vous aussi bien que moi » compares.
@@ -1182,6 +1470,8 @@ internal class Expressions(private val words: WordIndex) {
             "qu'est-ce qui se passe ?" to setOf("si", "s", "quand", "lorsque", "lorsqu"),
             // « Voler au secours de la reine » is to go to her aid.
             "au secours !" to setOf("de", "d", "du", "des"),
+            // « À l'aide d'un couteau » is with it, « venir à l'aide de » to help.
+            "à l'aide !" to setOf("de", "d", "du", "des"),
             // « Ça me va droit au cœur » touches me.
             "ça me va" to setOf("droit"),
             // « Ça ne fait rien d'autre que du bruit », « ça ne fait rien contre la douleur »: it does nothing.
@@ -1192,6 +1482,55 @@ internal class Expressions(private val words: WordIndex) {
             "se faire mal" to setOf("voir", "juger", "recevoir", "comprendre"),
             // « Il se fait à manger » cooks for himself.
             "se faire à" to setOf("manger", "dîner", "déjeuner", "souper"),
+            // « Il s'en fait l'écho », « elle s'en est fait un ami ».
+            "s'en faire" to setOf("le", "la", "l", "les", "un", "une", "des"),
+            // « Vous voulez dire au revoir ».
+            "vouloir dire" to setOf("au", "adieu", "bonjour", "bonsoir", "merci"),
+            // « Sous peu de temps », « tu as si besoin de repos ».
+            "sous peu" to setOf("de", "d"),
+            "si besoin" to setOf("de", "d"),
+            // « Tous les deux jours » is every other day.
+            "tous les deux / toutes les deux" to LENGTHS + setOf("matins", "soirs", "dimanches", "étages", "mètres", "kilomètres"),
+            // « À la maison de retraite », « à la Maison-Blanche ».
+            "à la maison" to setOf("de", "d", "du", "des", "blanche", "mère"),
+            // « Des tripes à la mode de Caen », « du bœuf à la mode italienne ».
+            "à la mode" to setOf("de", "d", "du", "des", "italienne", "anglaise", "française", "américaine", "ancienne"),
+            // « Une grande école primaire » is a big one.
+            "grande école" to setOf("primaire", "maternelle", "élémentaire"),
+            // « Un enfant en bas âge », « décidé en haut lieu ».
+            "en bas" to setOf("âge"),
+            "en haut" to setOf("lieu"),
+            // « Mettre la table contre le mur » moves it.
+            "mettre la table" to setOf("contre", "dans", "près", "devant", "derrière", "sous", "au", "de", "basse"),
+            // « En mode avion » is a phone's setting.
+            "en mode…" to setOf("avion"),
+            // « Faire un tour de manège » is a ride on it, « faire un tour de magie » a trick.
+            "faire un tour" to setOf("de", "d"),
+            // « Qui est-ce qui parle ? » asks who does it.
+            "qui est-ce ?" to setOf("qui", "que", "qu"),
+            // « Un chien à poil long » has long hair.
+            "à poil" to setOf(
+                "long", "court", "ras", "dur", "doux", "frisé", "mi-long", "souple", "raide", "épais", "fin", "dense", "soyeux", "laineux", "bouclé", "ondulé", "lisse", "rude",
+                "blanc", "noir", "gris", "brun", "roux", "beige", "fauve", "clair", "foncé",
+            ),
+            // « La rigueur de l'hiver », « la rigueur scientifique », and a ship « en rade de Brest ».
+            "à la rigueur" to setOf(
+                "de", "d", "du", "des", "scientifique", "budgétaire", "morale", "intellectuelle", "professionnelle", "mathématique", "économique", "salariale", "méthodologique", "journalistique",
+            ),
+            "en rade" to setOf("de", "d", "du", "des", "foraine"),
+            // « Il fait du boudin noir », « tu as la patate douce ? », « c'est le pompon du bonnet » are the food and the thing.
+            "faire du boudin" to setOf("noir", "blanc", "maison", "aux"),
+            "avoir la patate" to setOf("chaude", "douce", "dans"),
+            "c'est le pompon" to setOf("de", "d", "du", "des", "rouge", "bleu", "blanc", "qui", "que"),
+            // « C'est râpé aux coudes », « de l'hébreu ancien », « un homme à tempérament calme ».
+            "c'est râpé" to setOf("aux", "finement", "fin", "grossièrement", "trop"),
+            // « Il y a un bon débarras à la cave » is a storeroom.
+            "bon débarras !" to setOf("à", "au", "dans", "sous", "derrière", "près"),
+            "c'est de l'hébreu" to setOf("ancien", "biblique", "moderne", "ou"),
+            "à tempérament" to setOf("calme", "nerveux", "colérique", "violent", "artistique", "égal"),
+            // « Il a pris son pied gauche dans le tapis », « ça fait un bail de trois ans ».
+            "prendre son pied" to setOf("gauche", "droit", "dans"),
+            "ça fait un bail" to setOf("de", "d", "commercial"),
         )
 
         /** The cards the rules above speak of. A rule for a term no card has would never apply. */

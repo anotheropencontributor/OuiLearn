@@ -70,6 +70,7 @@ SHARE = 0.1
 # « côté », « beauté », « papauté » and « paumer ». A key with a part of speech corrects only that
 # reading of the spelling.
 SAID = {
+    "aber": "abER",
     "comics": "komiks",
     "truck": "tROk",
     # Québec words, as they are said there: « party » isn't « parti », nor « caller » « caler », nor « cenne »

@@ -12,7 +12,9 @@
 mark from any other entry.
 
 An unlisted entry is never picked for new cards, level progress, topics or Le or la, and Browse
-shows it only to someone searching for it. Its id and the learner's history are unchanged.
+shows it only to someone searching for it. A row with "rare" in its third column is a word that is only
+too rare to be studied unasked: a synonym on another card opens it, which no other unlisted entry
+allows. Its id and the learner's history are unchanged.
 build_decks.py runs it.
 """
 import json
@@ -24,35 +26,40 @@ LIST = Path(__file__).resolve().parent / "unlisted.tsv"
 DECKS = ("core", "frequency", "topics")
 
 
-def read_list() -> set[str]:
-    ids = set()
+def rows() -> dict[str, bool]:
+    """The ID of each unlisted entry, and whether it is only a rare word."""
+    found = {}
     for line in LIST.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line and not line.startswith("#"):
-            ids.add(line.split("\t")[0].strip())
-    return ids
+        cells = [cell.strip() for cell in line.split("\t")]
+        if cells[0] and not cells[0].startswith("#"):
+            found[cells[0]] = "rare" in cells[2:]
+    return found
+
+
+def read_list() -> set[str]:
+    return set(rows())
 
 
 def main() -> None:
-    wanted = read_list()
+    wanted = rows()
     found = set()
     for name in DECKS:
         path = DECK_DIR / f"{name}.json"
         data = json.loads(path.read_text(encoding="utf-8"))
         changed = 0
         for entry in data["entries"]:
-            if entry["id"] in wanted:
-                found.add(entry["id"])
-                if not entry.get("unlisted"):
-                    entry["unlisted"] = True
-                    changed += 1
-            elif "unlisted" in entry:
-                del entry["unlisted"]
+            marks = {"unlisted": entry["id"] in wanted, "rare": wanted.get(entry["id"], False)}
+            found.update({entry["id"]} & wanted.keys())
+            if any(entry.get(field, False) != mark for field, mark in marks.items()):
                 changed += 1
+                for field, mark in marks.items():
+                    entry.pop(field, None)
+                    if mark:
+                        entry[field] = True
         if changed:
             path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"{name}.json: {changed} entries changed")
-    missing = wanted - found
+    missing = wanted.keys() - found
     if missing:
         raise SystemExit(f"Not in any deck: {', '.join(sorted(missing))}")
 

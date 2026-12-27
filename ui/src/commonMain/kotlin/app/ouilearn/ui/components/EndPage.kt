@@ -16,6 +16,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -45,6 +46,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -55,6 +57,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -63,6 +66,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ouilearn.core.lessons.Lessons
@@ -110,23 +114,34 @@ fun EndPage(foot: @Composable ColumnScope.() -> Unit, centred: Boolean = false, 
             content = foot,
         )
     }
-    Column(
-        Modifier.fillMaxSize().onSizeChanged { page = it.height },
-        verticalArrangement = if (centred && LocalWideLayout.current) Arrangement.Center else Arrangement.Top,
-    ) {
-        ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f, fill = !LocalWideLayout.current).fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth().verticalScroll(scroll)) {
-                Column(
-                    Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = Spacing.s, bottom = Spacing.xl),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.m),
-                    content = content,
-                )
-                if (scrollsAlong) end()
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        CompositionLocalProvider(LocalEndHeight provides maxHeight / LocalDensity.current.fontScale) {
+            Column(
+                Modifier.fillMaxSize().onSizeChanged { page = it.height },
+                verticalArrangement = if (centred && LocalWideLayout.current) Arrangement.Center else Arrangement.Top,
+            ) {
+                ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f, fill = !LocalWideLayout.current).fillMaxWidth()) {
+                    Column(Modifier.fillMaxWidth().verticalScroll(scroll)) {
+                        Column(
+                            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = Spacing.s, bottom = Spacing.xl),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.m),
+                            content = content,
+                        )
+                        if (scrollsAlong) end()
+                    }
+                }
+                if (!scrollsAlong) end()
             }
         }
-        if (!scrollsAlong) end()
     }
 }
+
+/** The height of the [EndPage] around, at the usual text size. */
+private val LocalEndHeight = compositionLocalOf { 0.dp }
+
+/** How many rows that are each about [row] tall fit on the page beside the rest of it, which takes about [others]. */
+@Composable
+private fun rowsThatFit(row: Dp, others: Dp): Int = ((LocalEndHeight.current - others) / row).toInt().coerceAtLeast(REVIEW_SHOWN)
 
 /** The part of an [EndPage] its foot may take and still stay on screen. */
 private const val MOST_FOOT = 0.5f
@@ -291,16 +306,17 @@ class ReviewItem(
 /** What is often got wrong with a word: its [title], a [text] that says it all or null, and the [links] to its pages. */
 class LookOut(val title: String, val text: String?, val links: List<AppLink>, val onOpen: (AppLink) -> Unit)
 
-/** How many rows a [ReviewList] shows until asked for the rest, so the buttons under it stay in reach. */
+/** How many rows show at least until the learner asks for the rest. */
 private const val REVIEW_SHOWN = 3
 
-/** What a round or a session leaves to look at again, or what was new in it, under its [title]. */
+/** What a round leaves to look at again under its [title], as many rows as the page has room for with [below] under them. */
 @Composable
-fun ReviewList(title: String, items: List<ReviewItem>, modifier: Modifier = Modifier) {
+fun ReviewList(title: String, items: List<ReviewItem>, modifier: Modifier = Modifier, below: Dp = 0.dp) {
     if (items.isEmpty()) return
     var all by rememberSaveable { mutableStateOf(false) }
-    // One row more is shorter than the button that would show it.
-    val shown = if (all || items.size <= REVIEW_SHOWN + 1) items else items.take(REVIEW_SHOWN)
+    // A button at the end makes a row taller than its two lines.
+    val row = if (items.any { it.end != null }) 69.dp else 58.dp
+    val shown = if (all) items else items.take(shownAtFirst(items.size, rowsThatFit(row, others = 340.dp + below)))
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         EndHeading(title)
         Panel(Modifier.fillMaxWidth()) {
@@ -343,11 +359,15 @@ private fun ReviewRow(item: ReviewItem) {
     }
 }
 
-/** French words with their English at the end of the row, on one grey panel, each group under its small title. */
+/**
+ * French words with their English at the end of the row, on one grey panel, each group under its small title.
+ * A single group with nothing under the panel ([last]) shows as many of them as the page has room for.
+ */
 @Composable
-fun WordBlock(vararg groups: Pair<String, List<ReviewItem>>) {
+fun WordBlock(vararg groups: Pair<String, List<ReviewItem>>, last: Boolean = false) {
     val shown = groups.filter { it.second.isNotEmpty() }
     if (shown.isEmpty()) return
+    val rows = if (last && shown.size == 1) rowsThatFit(row = 48.dp, others = 480.dp) else REVIEW_SHOWN
     Panel(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = Spacing.s)) {
             shown.forEach { (title, items) ->
@@ -358,7 +378,7 @@ fun WordBlock(vararg groups: Pair<String, List<ReviewItem>>) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.s).semantics { heading() },
                 )
-                val some = if (all || items.size <= REVIEW_SHOWN + 1) items else items.take(REVIEW_SHOWN)
+                val some = if (all) items else items.take(shownAtFirst(items.size, rows))
                 some.forEachIndexed { i, item ->
                     if (i > 0) HorizontalDivider(Modifier.padding(horizontal = Spacing.l))
                     WordRow(item)

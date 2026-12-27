@@ -26,7 +26,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.answer.Choices
 import app.ouilearn.core.lessons.Lessons
@@ -45,6 +44,7 @@ import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
+import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndChoices
 import app.ouilearn.ui.components.EndPage
@@ -268,7 +268,7 @@ internal fun DrillCard(
                 { Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer) }
             },
             under = drill.en?.let { text ->
-                { Text(en(text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center) }
+                { CentredLine(en(text), MaterialTheme.typography.bodyMedium) }
             },
         ) { style -> Text(prompt, style = style) }
 

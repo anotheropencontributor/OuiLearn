@@ -42,6 +42,12 @@ class NoteWordsTest {
     }
 
     @Test
+    fun aNoteBegunOnATurkishKeyboardIsRead() {
+        assertEquals(null, words.at("İ", 1))
+        assertEquals("il", words.at("İl", 2)?.word?.term)
+    }
+
+    @Test
     fun englishLinesAreLeftAlone() {
         for (line in listOf(
             "The main point is on page 32", "but it can change", "Do the four exercises", "two coins", "a seat or a square",

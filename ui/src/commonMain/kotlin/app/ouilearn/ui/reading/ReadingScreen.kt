@@ -155,6 +155,7 @@ import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.pageMove
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pastEnd
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
@@ -219,6 +220,7 @@ import app.ouilearn.ui.res.report_title_text
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.screenSpring
 import kotlin.math.abs
 import kotlin.random.Random
@@ -1140,7 +1142,7 @@ private fun ParagraphRow(
             }
         },
         button = {
-            IconButton(onClick = onSpeak) {
+            IconButton(onClick = onSpeak, modifier = Modifier.pastEnd(Spacing.m)) {
                 if (playing) {
                     Icon(Icons.Outlined.Stop, contentDescription = stringResource(Res.string.action_stop_audio), tint = MaterialTheme.colorScheme.primary)
                 } else {

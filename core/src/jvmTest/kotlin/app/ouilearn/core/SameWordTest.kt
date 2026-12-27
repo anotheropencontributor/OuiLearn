@@ -47,8 +47,8 @@ class SameWordTest {
         assertNull(same("avocat", "bus stop"))
         assertNull(same("livre", "a kind of fish"))
         assertNull(same("valise", "to travel"))
-        assertNull(same("poêle", "stove"), "the card is for a frying pan")
-        assertNull(same("un poêle", "frying pan"), "another gender")
+        assertNull(same("mousse", "cabin boy"), "the card is for foam")
+        assertNull(same("un mousse", "foam"), "another gender")
         assertNull(same("zorglub", "gizmo"))
         assertNull(same("peche", "peach"), "an accent can make another word")
     }

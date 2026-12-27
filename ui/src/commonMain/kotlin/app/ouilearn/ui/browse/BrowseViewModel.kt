@@ -21,12 +21,14 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.text.Figures
 import app.ouilearn.core.text.LookupMatches
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.AccentedSearchTexts
 import app.ouilearn.data.CardPhrases
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.EnglishAnswers
 import app.ouilearn.data.ExplicitMeanings
 import app.ouilearn.data.SearchTexts
 import app.ouilearn.data.Settings
@@ -241,6 +243,8 @@ data class BrowseResults(
     val strictAccents: Boolean = false,
     /** How many cards each family would list with the same search and filters. Empty where the list has no families. */
     val families: Map<FamilyChoice, Int> = emptyMap(),
+    /** A number typed in figures that has no card, in words. */
+    val number: String? = null,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -283,6 +287,9 @@ class BrowseViewModel(
         val deckTerms: Set<String> = rows.filter { !it.id.startsWith(FREQUENCY_PREFIX) && !it.id.startsWith(TOPIC_PREFIX) }
             .filterNot { it.type == EntryType.Construction.name && ' ' !in it.term.substringBefore(" +") }
             .mapTo(HashSet()) { sameWord(it.term.substringBefore(" +").substringBefore(" (")) }
+
+        /** The expressions, whose card stands for a lesson's sentence that says no more: « santé ! ». */
+        val expressions: Set<String> = rows.filter { !it.isWord && it.type != EntryType.Sentence.name }.mapTo(HashSet()) { sameWord(it.term) }
 
         /** [term] as the grammar words and the cards both write it: « ne… guère » is « ne... guère ». */
         fun sameWord(term: String): String =
@@ -429,6 +436,17 @@ class BrowseViewModel(
         }
         .distinctUntilChanged { a, b -> a.strict == b.strict && a.texts === b.texts }
 
+    /** The other English the cards take. A search doesn't wait for them, and is made again once they are read. */
+    private val answers: Flow<EnglishAnswers?> = deck.cardChanges.transformLatest {
+        val read = deck.search.answersIfRead()
+        emit(read)
+        if (read == null) {
+            deckReady.first { it }
+            deck.finder.wordMarker()
+            emit(deck.search.answers())
+        }
+    }
+
     private class Inputs(
         val index: RowsIndex,
         val filter: BrowseFilter,
@@ -436,12 +454,13 @@ class BrowseViewModel(
         val marker: app.ouilearn.core.text.WordMarker,
         val verbForms: List<BrowseItem.VerbForm>,
         val accents: Accents,
+        val answers: EnglishAnswers?,
     )
 
-    private val searchIndex = combine(index, accentedTexts) { idx, accented -> idx to accented }
+    private val searchIndex = combine(index, accentedTexts, answers, ::Triple)
 
-    val results: StateFlow<BrowseResults?> = combine(searchIndex, settledFilter, extras, wordMarker, allVerbForms) { (idx, accented), f, extras, marker, verbForms ->
-        Inputs(idx, f, extras, marker, verbForms, accented)
+    val results: StateFlow<BrowseResults?> = combine(searchIndex, settledFilter, extras, wordMarker, allVerbForms) { (idx, accented, answers), f, extras, marker, verbForms ->
+        Inputs(idx, f, extras, marker, verbForms, accented, answers)
     }
         // A search with strict accents waits for the accented texts; the bar shows meanwhile.
         .filter { !(it.accents.strict && it.accents.texts == null && it.filter.searching) }
@@ -504,6 +523,31 @@ class BrowseViewModel(
             CardPhrases.Kind.ShortenedFirstMeaning, CardPhrases.Kind.OtherMeaning -> PLACE_OTHER_MEANING
         }
 
+    /**
+     * What was typed, with the apostrophes left out of it: « jaime » is « j'aime ». It stays as typed where a card has it so,
+     * and so does a last word that starts one of a card, since it may be on its way: « mélan » and « le mélan » aren't « m'élan ».
+     */
+    private fun asMeant(typed: String, marker: WordMarker, rows: List<EntryRow>): String {
+        val read = marker.withApostrophes(typed) ?: return typed
+        val asTyped = BrowseSearch(typed)
+        if (rows.any { asTyped.matches(it.searchText) && asTyped.rank(it.searchText) < BrowseSearch.OTHER_FORM }) return typed
+        val text = typed.trim()
+        // « Je ne sai » is on its way to « je ne sais pas ».
+        if (' ' in text && rows.any { asTyped.startsAWordOf(it.searchText) }) return typed
+        val last = text.substringAfterLast(' ')
+        if (last.lowercase() in WITHOUT_ITS_APOSTROPHE || read.trimEnd().endsWith(last.lowercase())) return read
+        val unfinished = BrowseSearch(last)
+        if (rows.none { unfinished.startsAWordOf(it.searchText) }) return read
+        if (last == text) return typed
+        val before = text.dropLast(last.length)
+        val previous = before.trim().substringAfterLast(' ').lowercase()
+        // « Dans lair » is « dans l'air » and « il maime » « il m'aime », though "lair" and "maimed" start with the same letters.
+        val elided = if (last.first().lowercaseChar() in "ld") previous !in BEFORE_NO_ARTICLE else previous in BEFORE_A_PRONOUN
+        val whole = BrowseSearch(read)
+        if (elided || rows.any { whole.startsAWordOf(it.searchText) }) return read
+        return (marker.withApostrophes(before) ?: before) + last
+    }
+
     private suspend fun search(input: Inputs): BrowseResults {
         val context = currentCoroutineContext()
         val idx = input.index
@@ -514,8 +558,18 @@ class BrowseViewModel(
         val marker = input.marker
         val accented = input.accents.texts
         val strict = input.accents.strict
-        val search = BrowseSearch(f.query, strictAccents = strict)
-        val lookup = if (!search.isEmpty) marker.lookup(f.query, strictAccents = strict) else LookupMatches()
+        // A number in figures finds its cards and what has the same figures, not every text with a 4 in it.
+        val figures = Figures.typed(f.query)
+        val ownNumber = figures?.cards.orEmpty().filter { it in idx.byId }
+        val numbers = when {
+            figures == null -> emptyList()
+            ownNumber.isEmpty() -> figures.parts
+            else -> ownNumber + figures.otherWay
+        }
+        // "Copter" is an answer that « hélico » takes, not « c'opter ».
+        val query = if (figures == null && input.answers?.of(f.query).isNullOrEmpty()) asMeant(f.query, marker, rows) else f.query
+        val search = BrowseSearch(query, strictAccents = strict)
+        val lookup = if (!search.isEmpty && figures == null) marker.lookup(query, strictAccents = strict) else LookupMatches()
 
         // A card saved since the accented texts were read has its term and first meaning until they are
         // read again. So has a card of the learner's edited since: its old text no longer matches the
@@ -529,6 +583,14 @@ class BrowseViewModel(
         // « Poser un lapin » is « poser un lapin à qqn », and goes before « poser » and « lapin ».
         val byLetters = !search.isEmpty && (!lookup.singleWord || lookup.whole.isEmpty() && lookup.grammar.isEmpty())
         val named = if (search.isEmpty) emptyMap() else idx.phrases(deck.search).named(search, strict, byLetters)
+        val hasAccents = BrowseSearch.normalize(query, strictAccents = true) != BrowseSearch.normalize(query, strictAccents = false)
+        // "Blow dryer" is an answer that « sèche-cheveux » takes, though its page says "hairdryer".
+        val answered = if (search.isEmpty || figures != null || hasAccents && lookup.singleWord) emptySet() else {
+            // "To pa" is the start of "to pay", and no search for « papa », which takes "pa". "To no avail" is a whole answer.
+            val asVerb = query.trim().let { it.startsWith("to ", ignoreCase = true) && ' ' !in it.substring(3).trim() }
+            val withTo = if (asVerb) input.answers?.withTo(query).orEmpty() else emptySet()
+            input.answers?.of(query).orEmpty().let { ids -> if (asVerb) ids.filterTo(HashSet()) { it in withTo || "to " in idx.byId[it]?.gloss.orEmpty() } else ids }
+        }
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
 
@@ -567,16 +629,18 @@ class BrowseViewModel(
         // is also a form of an ordinary word (« fous », crazy) is a search for that word, not for « foutre ».
         val ordinaryForm = lookup.entries.any { it.id !in lookup.partial && it.id !in idx.unlistedIds }
         // Accents are left out of a search, but « monte », goes up, is no search for the crude « monté », nor
-        // « troublé » for a crude word that means "trouble".
+        // « troublé » for a crude word that means "trouble". The ordinary words of a phrase don't count: « faire ses
+        // delices de » is a search for the expression.
         val ordinaryAsTyped by lazy(LazyThreadSafetyMode.NONE) {
-            marker.lookup(f.query, suggestions = false, strictAccents = true).entries.any { it.id !in idx.unlistedIds }
+            val asTyped = marker.lookup(query, suggestions = false, strictAccents = true)
+            asTyped.singleWord && asTyped.entries.any { it.id !in idx.unlistedIds }
         }
-        val hasAccents = BrowseSearch.normalize(f.query, strictAccents = true) != BrowseSearch.normalize(f.query, strictAccents = false)
         fun onlyWithoutAccents(row: EntryRow) = !search.isExactly(row.term) &&
             (hasAccents || search.isWhole(BrowseSearch.normalize(row.term, strictAccents = false))) && ordinaryAsTyped
         fun listed(row: EntryRow) = when {
             // A lesson's or mistake's sentence isn't a word: it is found by searching for it, once started.
-            row.type == EntryType.Sentence.name -> !search.isEmpty && (started(row) || textOf(row).let { search.isWhole(it) || search.isSaying(it) })
+            row.type == EntryType.Sentence.name -> !search.isEmpty &&
+                (started(row) || idx.sameWord(row.term) !in idx.expressions && textOf(row).let { search.isWhole(it) || search.isSaying(it) })
             else -> !leftOut(row) || (search.isWhole(textOf(row)) && !onlyWithoutAccents(row)) ||
                 (row.id in formRank && row.id !in lookup.partial && !ordinaryForm)
         }
@@ -588,6 +652,9 @@ class BrowseViewModel(
         class Hit(val row: EntryRow, val sortKey: String, val place: Int, val tieBreak: Int)
 
         val order = f.shownSort
+        // "Hair" is English as it stands, and « haïr » only without its accent, so it goes after what means "hair".
+        val english = if (hasAccents || search.isEmpty || figures != null) null else BrowseSearch(query, strictAccents = true)
+        var isEnglish = false
         val found = ArrayList<Hit>()
         var words = 0
         var expressions = 0
@@ -596,11 +663,12 @@ class BrowseViewModel(
         rows.forEachIndexed { i, row ->
             if (i % 1024 == 0) context.ensureActive()
             val text = textOf(row)
-            val textMatch = search.matches(text)
+            val textMatch = if (figures == null) search.matches(text) else figures.isIn(text)
             val form = formRank[row.id]?.first
             val byName = named[row.id]
             val said = search.said?.takeIf { it.card == row.id }
-            if ((textMatch || form != null || byName != null || said != null) && matchesFilters(row) && listed(row)) {
+            val number = numbers.indexOf(row.id)
+            if ((textMatch || form != null || byName != null || said != null || number >= 0 || row.id in answered) && matchesFilters(row) && listed(row)) {
                 if (row.isWord) words++ else expressions++
                 if (!inPart(row)) return@forEachIndexed
                 if (choices.isNotEmpty()) {
@@ -617,7 +685,7 @@ class BrowseViewModel(
                         !textMatch -> Int.MAX_VALUE
                         onlyByFamily(row, text) -> PLACE_FAMILY
                         else -> bestMatchPlace(text, search, row.gloss)
-                    }
+                    }.let { if (row.id in answered) minOf(it, PLACE_ANSWER) else it }
                     val byForm = when {
                         form == null -> Int.MAX_VALUE
                         row.id in lookup.partial -> PLACE_FORM_START
@@ -625,17 +693,32 @@ class BrowseViewModel(
                         else -> PLACE_WORD_IN_PHRASE
                     }
                     when {
+                        number >= 0 -> Hit(shown, key, PLACE_NUMBER, number)
                         // Before a card that has only a word of it.
                         said != null -> Hit(shown, key, PLACE_FIRST_MEANING, 0)
                         // After a card written as typed.
-                        byName != null && byName < minOf(byText, byForm) -> Hit(shown, key, byName, if (byName == PLACE_WORD) 4 else 1)
+                        byName != null && byName < minOf(byText, byForm) -> Hit(shown, key, byName, if (byName == PLACE_WORD) OTHER_LETTERS else 1)
+                        // The page has all of what was typed, and the others only a word of it. « À b » is « à bientôt » before « au revoir ».
+                        byText in PLACE_WORD_START..<PLACE_FAMILY && byForm >= PLACE_WORD_IN_PHRASE && search.isPhraseIn(text) ->
+                            Hit(shown, key, PLACE_WORD_IN_PHRASE, if (byText == PLACE_WORD_START) -2 else -1)
                         // The words the query is a form of go by how common that reading is.
                         form != null && byForm < byText -> Hit(shown, key, byForm, form)
                         // « pâté » before « pâte » for someone who typed the accent, and a word before
                         // a lesson's sentence that says the same (« Je vous en prie. »).
                         byText == PLACE_WORD -> {
-                            val accents = if (search.isExactly(row.term)) 0 else 2
-                            Hit(shown, key, byText, accents + if (row.type == EntryType.Sentence.name) 1 else 0)
+                            val sentence = if (row.type == EntryType.Sentence.name) 1 else 0
+                            when {
+                                search.isExactly(row.term) -> Hit(shown, key, byText, sentence)
+                                // « Ferme » after « fermer » for « fermé », a form with the accent that was typed.
+                                hasAccents -> Hit(shown, key, PLACE_FORM, Int.MAX_VALUE)
+                                // « Café » is "café" too.
+                                english?.meaningMatch(row.gloss) == 0 || search.meaningMatch(row.gloss) != 0 && search.isAMeaning(text) -> Hit(shown, key, byText, 2 + sentence)
+                                else -> Hit(shown, key, byText, OTHER_ACCENTS + sentence)
+                            }
+                        }
+                        byText == PLACE_FIRST_MEANING -> {
+                            if (english?.meaningMatch(row.gloss) == 0) isEnglish = true
+                            Hit(shown, key, byText, 0)
                         }
                         byText == PLACE_OTHER_FORM -> Hit(shown, key, byText, search.formMatch(row.gloss))
                         else -> Hit(shown, key, byText, 0)
@@ -644,6 +727,16 @@ class BrowseViewModel(
             }
         }
         context.ensureActive()
+        if (isEnglish) {
+            val asTyped = marker.lookup(query, suggestions = false, strictAccents = true).entries.mapTo(HashSet()) { it.id }
+            for ((i, hit) in found.withIndex()) {
+                if (hit.place == PLACE_WORD && hit.tieBreak in OTHER_ACCENTS until OTHER_LETTERS ||
+                    hit.place == PLACE_FORM && hit.row.id !in asTyped && english?.meaningMatch(hit.row.gloss) != 0 && !search.isAMeaning(textOf(hit.row))
+                ) {
+                    found[i] = Hit(hit.row, hit.sortKey, PLACE_FIRST_MEANING_LEAD, 1 + hit.place)
+                }
+            }
+        }
 
         // Best match goes by place (see bestMatchPlace). Rows that match equally stay in the database's
         // order, by level and then frequency. The other orders are applied to the whole list below.
@@ -661,6 +754,7 @@ class BrowseViewModel(
 
         val grammarWords = when {
             f.hidesGrammarWords -> emptyList()
+            figures != null -> emptyList()
             // « on » is a grammar word, and "on" the meaning of another, « sur ».
             !search.isEmpty -> (lookup.grammar + (if (byLetters) marker.grammarWordsLike(search) else emptyList()) + marker.allGrammarWords().filter { g -> search.matchesText("${g.term} ${g.gloss} ${g.note.orEmpty()}") })
                 .distinctBy { it.id }
@@ -749,7 +843,7 @@ class BrowseViewModel(
             )
         }
 
-        return BrowseResults(combined, PartCounts(words, expressions), f, strict, families)
+        return BrowseResults(combined, PartCounts(words, expressions), f, strict, families, figures?.written.takeIf { ownNumber.isEmpty() })
     }
 
     /** The sheet a grammar word opens when tapped, the same as in a lesson or a story. */
@@ -763,19 +857,39 @@ class BrowseViewModel(
         const val TOPIC_PREFIX = "tp-"
 
         /** The places in Best match, first to last. */
+        const val PLACE_NUMBER = -2
         const val PLACE_GRAMMAR_WORD = -1
         const val PLACE_WORD = 0
         const val PLACE_FORM = 1
         const val PLACE_FIRST_MEANING = 2
         const val PLACE_FIRST_MEANING_LEAD = 3
         const val PLACE_OTHER_MEANING = 4
-        const val PLACE_OTHER_FORM = 5
-        const val PLACE_LATER_FORM = 6
-        const val PLACE_WORD_IN_PHRASE = 7
-        const val PLACE_WORD_START = 8
-        const val PLACE_FORM_START = 9
-        const val PLACE_GRAMMAR_IN_PHRASE = 12
-        const val PLACE_FAMILY = 13
+        const val PLACE_ANSWER = 5
+        const val PLACE_OTHER_FORM = 6
+        const val PLACE_LATER_FORM = 7
+        const val PLACE_WORD_IN_PHRASE = 8
+        const val PLACE_WORD_START = 9
+        const val PLACE_FORM_START = 10
+        const val PLACE_GRAMMAR_IN_PHRASE = 13
+        const val PLACE_FAMILY = 14
+
+        /** Among the words typed whole: one with other accents, then one with other apostrophes, hyphens, or brackets. */
+        const val OTHER_ACCENTS = 4
+        const val OTHER_LETTERS = 6
+
+        /** Typed without their apostrophe more often than as the start of « jaillir », « silence », or « quille ». */
+        val WITHOUT_ITS_APOSTROPHE = setOf("jai", "cest", "sil", "quil")
+
+        /** No « l' » or « d' » comes after these, apart from « de l'eau » and the like, which cards have. */
+        val BEFORE_NO_ARTICLE = setOf(
+            "le", "la", "les", "un", "une", "des", "du", "de", "au", "aux", "mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses",
+            "notre", "nos", "votre", "vos", "leur", "leurs", "ce", "cet", "cette", "ces",
+        )
+
+        /** What a pronoun without its « e » comes after: « il maime », « pour sasseoir », « ne ». */
+        val BEFORE_A_PRONOUN = setOf(
+            "je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "ne", "qui", "que", "et", "si", "mais", "quand", "pour",
+        )
 
         /**
          * Where a row goes in Best match from its search [text] ([BrowseSearch.rank]), first to last: the word itself;
@@ -784,7 +898,8 @@ class BrowseViewModel(
          * variant or a tag; a word whose first meaning is the query in another form ("bought", « acheter »), then one
          * with a later meaning that is (« prendre »); a word of a phrase typed (« aller » in « elle est allée »); the start of
          * the word; the start of a form (« firent » for "fire"); the start of another field; the
-         * start of a word inside one; anywhere else; only the name of its family. The form places come from the word finder.
+         * start of a word inside one; anywhere else; only the name of its family. The form places come from the word finder,
+         * and the cards of a number typed in figures come before them all.
          */
         fun bestMatchPlace(text: String, search: BrowseSearch, gloss: String): Int = when (val rank = search.rank(text)) {
             1 -> when (search.meaningMatch(gloss)) {

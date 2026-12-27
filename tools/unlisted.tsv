@@ -8,7 +8,10 @@
 # They stay in Browse for anyone who searches for them. Profanity, slurs and sexual slang, so the
 # app is safe for children, plus entries that aren't words to learn. Applied by apply_unlisted.py.
 # After changing a row, apply it and run tools/lock_deck.py --update, which records the change in tools/deck_lock/ (MAINTAINING.md).
-# entry_id	term (reason)
+# Rare words have rare in the third column. A synonym on another card opens them; it never opens the others.
+# entry_id	term (reason)	rare
+consequent-noun	# conséquent (consequent)	rare
+inhospitalite	# inhospitalité (inhospitality)	rare
 lx-a-noun	# a (the letter; the word a is a form of avoir)
 lx-baiser-verb	# baiser (to kiss, but mostly the sexual sense)
 lx-batard-adj	# bâtard (bastard)
@@ -98,3 +101,236 @@ lx-foufoune-noun	# foufoune (sexual slang)
 lx-engrosser-verb	# engrosser (coarse)
 lx-femmelette-noun	# femmelette (dated insult)
 lx-bamboula-noun	# bamboula (a racist slur when said of a person)
+abaque	# abaque (abacus)	rare
+aber	# aber (ria)	rare
+absteme	# abstème (teetotal)	rare
+alcool-de-bois	# alcool de bois (methanol)	rare
+alienable	# aliénable (alienable)	rare
+allochtone	# allochtone (non-Indigenous person)	rare
+anathematiser	# anathématiser (to anathematise)	rare
+anthropophagie	# anthropophagie (cannibalism)	rare
+arythmique	# arythmique (arrhythmic)	rare
+assuetude	# assuétude (addiction)	rare
+atermoyer	# atermoyer (to procrastinate)	rare
+athematique	# athématique (athematic)	rare
+autocaravane	# autocaravane (motorhome)	rare
+aven	# aven (sinkhole)	rare
+avine	# aviné (drunk)	rare
+bain-bouillonnant	# bain bouillonnant (hot tub)	rare
+qc-bain-tourbillon	# bain tourbillon (hot tub)	rare
+bambocheur	# bambocheur (party animal)	rare
+banne	# banne (awning)	rare
+betonneuse	# bétonneuse (concrete mixer)	rare
+fr-bigler	# bigler (to squint)	rare
+bisannuel	# bisannuel (biennial)	rare
+fr-blair	# blair (nose)	rare
+boite-a-ordures	# boîte à ordures (rubbish bin)	rare
+bolee	# bolée (bowlful)	rare
+bosnien	# bosnien (Bosnian)	rare
+bouvier	# bouvier (cowherd)	rare
+cadavereux	# cadavéreux (deathly pale)	rare
+calculable	# calculable (calculable)	rare
+cam	# cam (webcam)	rare
+capote-anglaise	# capote anglaise (condom)	rare
+captieux	# captieux (specious)	rare
+carcinogene	# carcinogène (carcinogenic)	rare
+castrat	# castrat (castrato)	rare
+chambard	# chambard (commotion)	rare
+clapotement	# clapotement (lapping)	rare
+fr-clovisse	# clovisse (clam)	rare
+coiter	# coïter (to copulate)	rare
+colocase	# colocase (taro)	rare
+componction	# componction (contrition)	rare
+compte-minute	# compte-minute (kitchen timer)	rare
+consonance	# consonance (consonance)	rare
+contre-torpilleur	# contre-torpilleur (destroyer)	rare
+convers	# convers (lay brother)	rare
+cornard	# cornard (cuckold)	rare
+corrigeable	# corrigeable (correctable)	rare
+corrigible	# corrigible (corrigible)	rare
+couture	# couturé (scarred)	rare
+fr-cpge	# CPGE (preparatory classes)	rare
+cristal-de-roche	# cristal de roche (rock crystal)	rare
+croisillon	# croisillon (hash)	rare
+cyclomoteur	# cyclomoteur (moped)	rare
+fr-debit-de-tabac	# débit de tabac (tobacconist's)	rare
+deconfit	# déconfit (crestfallen)	rare
+decrediter	# décréditer (to discredit)	rare
+defragmentation	# défragmentation (defragmentation)	rare
+degelee	# dégelée (thrashing)	rare
+degeneration	# dégénération (degeneration)	rare
+deloyalement	# déloyalement (disloyally)	rare
+demailloter	# démailloter (to unswaddle)	rare
+denombrable	# dénombrable (countable)	rare
+depolitiser	# dépolitiser (to depoliticise)	rare
+depredation	# déprédation (damage)	rare
+desaccoutumance	# désaccoutumance (loss of a habit)	rare
+desargente	# désargenté (short of money)	rare
+desargenter	# désargenter (to take the silver plating off)	rare
+desegregation	# déségrégation (desegregation)	rare
+desenfumer	# désenfumer (to clear of smoke)	rare
+desenivrer	# désenivrer (to sober up)	rare
+desesperance	# désespérance (despair)	rare
+deshumidifier	# déshumidifier (to dehumidify)	rare
+desinence	# désinence (ending)	rare
+dessous-de-bras	# dessous de bras (armpit)	rare
+destructible	# destructible (destructible)	rare
+deterministe	# déterministe (deterministic)	rare
+detersif	# détersif (detergent)	rare
+deuxio	# deuxio (secondly)	rare
+devancier	# devancier (predecessor)	rare
+dispositif-intra-uterin	# dispositif intra-utérin (intrauterine device)	rare
+disque-volant	# disque volant (flying disc)	rare
+dissimilation	# dissimilation (dissimilation)	rare
+domptable	# domptable (tameable)	rare
+ecologue	# écologue (ecologist)	rare
+emonder	# émonder (to prune)	rare
+enclore	# enclore (to enclose)	rare
+enflammable	# enflammable (flammable)	rare
+epate	# épate (showing off)	rare
+eructation	# éructation (belch)	rare
+escamoteur	# escamoteur (conjurer)	rare
+esprit-follet	# esprit follet (imp)	rare
+ethene	# éthène (ethene)	rare
+ethylisme	# éthylisme (alcoholism)	rare
+ethylometre	# éthylomètre (breathalyser)	rare
+etoile-des-neiges	# étoile des neiges (edelweiss)	rare
+exoterique	# exotérique (exoteric)	rare
+extrinseque	# extrinsèque (extrinsic)	rare
+extrinsequement	# extrinsèquement (extrinsically)	rare
+extuber	# extuber (to extubate)	rare
+factionnaire	# factionnaire (sentry)	rare
+fangeux	# fangeux (muddy)	rare
+feces	# fèces (faeces)	rare
+finissage	# finissage (finishing)	rare
+flagorneur	# flagorneur (sycophant)	rare
+flamboyance	# flamboyance (flamboyance)	rare
+fourmi-blanche	# fourmi blanche (termite)	rare
+fredaine	# fredaine (escapade)	rare
+gavroche	# gavroche (cheeky Parisian street kid)	rare
+haliotide	# haliotide (abalone)	rare
+have	# hâve (gaunt)	rare
+havresac	# havresac (haversack)	rare
+houseau	# houseau (gaiter)	rare
+ictere	# ictère (jaundice)	rare
+oeil-poche	# œil poché (black eye)	rare
+imminemment	# imminemment (imminently)	rare
+immoderement	# immodérément (immoderately)	rare
+impesanteur	# impesanteur (weightlessness)	rare
+incomestible	# incomestible (inedible)	rare
+inconfortablement	# inconfortablement (uncomfortably)	rare
+incorporel	# incorporel (incorporeal)	rare
+ineffacable	# ineffaçable (indelible)	rare
+inequitablement	# inéquitablement (unfairly)	rare
+inexpugnable	# inexpugnable (impregnable)	rare
+infamant	# infamant (defamatory)	rare
+infecond	# infécond (infertile)	rare
+inguerissable	# inguérissable (incurable)	rare
+inhomogene	# inhomogène (inhomogeneous)	rare
+insoucieux	# insoucieux (unconcerned)	rare
+intemperance	# intempérance (intemperance)	rare
+interversion	# interversion (swapping round)	rare
+invisiblement	# invisiblement (invisibly)	rare
+irresolution	# irrésolution (indecision)	rare
+irrespectueusement	# irrespectueusement (disrespectfully)	rare
+journellement	# journellement (daily)	rare
+kif-kif-bourricot	# kif-kif bourricot (it's all the same)	rare
+lambin	# lambin (slowcoach)	rare
+limette	# limette (lime)	rare
+lion-de-montagne	# lion de montagne (mountain lion)	rare
+locuste	# locuste (locust)	rare
+louangeur	# louangeur (full of praise)	rare
+loup-cervier	# loup-cervier (lynx)	rare
+madre	# madré (crafty)	rare
+mais-eclate	# maïs éclaté (popcorn)	rare
+maliciel	# maliciel (malware)	rare
+malseant	# malséant (unseemly)	rare
+marmotter	# marmotter (to mumble)	rare
+melioratif	# mélioratif (positive)	rare
+membre-viril	# membre viril (penis)	rare
+mercatique	# mercatique (marketing)	rare
+methanal	# méthanal (formaldehyde)	rare
+mise-en-jambes	# mise en jambes (warm-up)	rare
+myocardiopathie	# myocardiopathie (cardiomyopathy)	rare
+myriapode	# myriapode (myriapod)	rare
+naja	# naja (cobra)	rare
+necromant	# nécromant (necromancer)	rare
+nephretique	# néphrétique (kidney)	rare
+niable	# niable (deniable)	rare
+non-pratiquant	# non-pratiquant (non-practising)	rare
+occire	# occire (to slay)	rare
+odoriferant	# odoriférant (fragrant)	rare
+olfaction	# olfaction (smell)	rare
+onanisme	# onanisme (masturbation)	rare
+ondoyer	# ondoyer (to sway)	rare
+oreille-de-mer	# oreille de mer (abalone)	rare
+orgastique	# orgastique (orgasmic)	rare
+osmanli	# osmanli (Ottoman)	rare
+pelargonium	# pélargonium (pelargonium)	rare
+penultieme	# pénultième (penultimate)	rare
+pergola	# pergola (pergola)	rare
+petit-noir	# petit noir (black coffee)	rare
+petite-mort	# petite mort (orgasm)	rare
+petite-reine	# petite reine (bicycle)	rare
+petite-verole	# petite vérole (smallpox)	rare
+piauler	# piauler (to cheep)	rare
+piece-justificative	# pièce justificative (supporting document)	rare
+pince-monseigneur	# pince-monseigneur (crowbar)	rare
+fr-pisse-froid	# pisse-froid (cold fish)	rare
+planetoide	# planétoïde (planetoid)	rare
+plectre	# plectre (plectrum)	rare
+point-du-jour	# point du jour (daybreak)	rare
+ponant	# ponant (west)	rare
+poulbot	# poulbot (Paris street kid)	rare
+prurit	# prurit (itching)	rare
+pugnacite	# pugnacité (fighting spirit)	rare
+puine	# puîné (younger brother)	rare
+purgatif	# purgatif (laxative)	rare
+ragoutant	# ragoûtant (appetising)	rare
+rahat-loukoum	# rahat-loukoum (Turkish delight)	rare
+ravigoter	# ravigoter (to perk up)	rare
+reassort	# réassort (restocking)	rare
+remacher	# remâcher (to brood over)	rare
+replet	# replet (plump)	rare
+restyler	# restyler (to restyle)	rare
+revulsant	# révulsant (revolting)	rare
+s-enamourer	# s'enamourer (to fall in love)	rare
+sarigue	# sarigue (opossum)	rare
+fr-se-gameler	# se gameler (to come a cropper)	rare
+secant	# sécant (intersecting)	rare
+seculier	# séculier (secular)	rare
+segmentation	# segmentation (segmentation)	rare
+qc-ski-doo	# ski-doo (snowmobile)	rare
+soude-caustique	# soude caustique (caustic soda)	rare
+spadassin	# spadassin (hired killer)	rare
+station-d-essence	# station d'essence (petrol station)	rare
+sucette-glacee	# sucette glacée (ice lolly)	rare
+supraliminal	# supraliminal (supraliminal)	rare
+surf-des-neiges	# surf des neiges (snowboarding)	rare
+surmontable	# surmontable (surmountable)	rare
+tapis-brosse	# tapis-brosse (doormat)	rare
+tarbouche	# tarbouche (fez)	rare
+telecopier	# télécopier (to fax)	rare
+thanatopraxie	# thanatopraxie (embalming)	rare
+fr-torgnole	# torgnole (clout)	rare
+touer	# touer (to tow)	rare
+transmuer	# transmuer (to transmute)	rare
+treillage	# treillage (trellis)	rare
+treille	# treille (climbing vine)	rare
+trombe-marine	# trombe marine (waterspout)	rare
+ulna	# ulna (ulna)	rare
+vache-de-mer	# vache de mer (sea cow)	rare
+vert-de-rage	# vert de rage (livid)	rare
+vetilleux	# vétilleux (nitpicking)	rare
+volubilite	# volubilité (volubility)	rare
+qc-ballon-volant	# ballon-volant (volleyball)	rare
+qc-webcamera	# webcaméra (webcam)	rare
+contre-filet	# contre-filet (sirloin steak)	rare
+detoxification	# détoxification (detoxification)	rare
+glycerol	# glycérol (glycerol)	rare
+gri-gri	# gri-gri (lucky charm)	rare
+minorer	# minorer (to play down)	rare
+demoniser	# démoniser (to demonise)	rare
+faire-ses-delices-de	# faire ses délices de (to revel in)	rare
+lunette-d-approche	# lunette d'approche (spyglass)	rare
+tatar	# tatar (Tatar)	rare

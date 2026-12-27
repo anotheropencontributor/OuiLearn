@@ -79,12 +79,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.ouilearn.core.deck.Level
-import app.ouilearn.core.text.plainCharacters
-import app.ouilearn.core.text.stripAccents
+import app.ouilearn.core.search.SettingsSearch
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LocalPageKeys
@@ -94,7 +94,9 @@ import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.keepingWhole
 import app.ouilearn.ui.components.linesToSize
+import app.ouilearn.ui.components.longestWord
 import app.ouilearn.ui.components.smallestLabel
 import app.ouilearn.ui.platform.NotificationPermission
 import app.ouilearn.ui.platform.SystemSettings
@@ -120,19 +122,12 @@ class SearchMatch(var any: Boolean = false)
  * doesn't match. A matching row shows which folder it lives in, since folders aren't drawn then.
  */
 class SettingsFilter(val query: String, val folder: String, private val match: SearchMatch) {
-    private val terms = normalize(query).split(' ').filter { it.isNotEmpty() }
+    private val search = SettingsSearch(query)
 
-    fun matches(vararg texts: String?): Boolean {
-        val haystack = normalize((texts.toList() + folder).filterNotNull().joinToString(" "))
-        return terms.all { it in haystack }
-    }
+    fun matches(vararg texts: String?): Boolean = search.matches((texts.toList() + folder).filterNotNull())
 
     fun markFound() {
         match.any = true
-    }
-
-    companion object {
-        fun normalize(text: String): String = stripAccents(plainCharacters(text).lowercase())
     }
 }
 
@@ -416,23 +411,30 @@ fun ColoursRow(title: String, choices: List<ColourChoice>, selected: String, onS
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.bodyLarge)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
-            // Swatches that take several rows leave less than a swatch's width over at the end of
-            // each. In the middle of the screen that gap is shared between the two sides; a single
-            // row with room to spare starts at the edge, like the rows around it.
-            val wraps = (SWATCH_WIDTH + SWATCH_GAP) * choices.size - SWATCH_GAP > maxWidth
+            // Rows about as long as each other: filled to the edge, the last had one swatch alone in it.
+            val fit = ((maxWidth + SWATCH_GAP) / (SWATCH_WIDTH + SWATCH_GAP)).toInt().coerceAtLeast(1)
+            val rows = (choices.size + fit - 1) / fit
+            val inRow = (choices.size + rows - 1) / rows
+            // On a phone the room left over is shared between the two sides. A single row, or a page with
+            // much to spare, starts at the edge, like the rows around it.
+            val atEdge = rows == 1 || maxWidth - (SWATCH_WIDTH + SWATCH_GAP) * inRow > SWATCH_WIDTH * 2
             FlowRow(
-                Modifier.align(if (wraps) Alignment.TopCenter else Alignment.TopStart).selectableGroup(),
+                Modifier.align(if (atEdge) Alignment.TopStart else Alignment.TopCenter).selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(SWATCH_GAP),
                 verticalArrangement = Arrangement.spacedBy(SWATCH_GAP),
+                maxItemsInEachRow = inRow,
             ) {
-                choices.forEach { choice -> Swatch(choice, choice.key == selected) { onSelect(choice.key) } }
+                // One size for every name, set by the longest word at its boldest.
+                val label = MaterialTheme.typography.labelMedium
+                val size = label.keepingWhole(longestWord(choices.map { it.label }, label.copy(fontWeight = FontWeight.Bold)), SWATCH_WIDTH).fontSize
+                choices.forEach { choice -> Swatch(choice, choice.key == selected, size) { onSelect(choice.key) } }
             }
         }
     }
 }
 
 @Composable
-private fun Swatch(choice: ColourChoice, selected: Boolean, onClick: () -> Unit) {
+private fun Swatch(choice: ColourChoice, selected: Boolean, nameSize: TextUnit, onClick: () -> Unit) {
     val ring = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
     Column(
         Modifier
@@ -468,7 +470,7 @@ private fun Swatch(choice: ColourChoice, selected: Boolean, onClick: () -> Unit)
                 }
             }
         }
-        SwatchLabel(choice.label, selected)
+        SwatchLabel(choice.label, selected, nameSize)
     }
 }
 
@@ -482,12 +484,13 @@ private val MIN_LABEL = 9.sp
 
 /**
  * A swatch's name, on up to two lines. A word is never split or cut: when the longest one is wider than
- * the swatch, as « Framboise » can be with large text, the whole name gets smaller until it fits.
+ * the swatch, as « Framboise » can be with large text, the names get smaller until it fits.
+ * [size] is the largest that does.
  */
 @Composable
-private fun SwatchLabel(text: String, selected: Boolean) {
+private fun SwatchLabel(text: String, selected: Boolean, size: TextUnit) {
     val label = MaterialTheme.typography.labelMedium
     val base = label.copy(fontWeight = if (selected) FontWeight.Bold else label.fontWeight, textAlign = TextAlign.Center)
     val min = minOf(MIN_LABEL.value, smallestLabel().value).sp
-    Text(text, style = base.linesToSize(), maxLines = 2, autoSize = WholeWords(min = min, max = base.fontSize))
+    Text(text, style = base.linesToSize(), maxLines = 2, autoSize = WholeWords(min = min, max = size))
 }

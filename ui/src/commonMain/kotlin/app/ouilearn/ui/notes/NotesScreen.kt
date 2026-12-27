@@ -37,6 +37,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -148,7 +149,11 @@ fun NoteLine.shortName(): String {
     return if (unnamed) noteFirstLine(text).ifEmpty { title } else if (french) fr(title) else title
 }
 
-data class NotesUi(val query: String, val lines: List<NoteLine>, val hasNotes: Boolean)
+/** Fewer notes than this are all in sight, or nearly, without a search. */
+private const val SEARCH_FROM = 6
+
+/** The [lines] that [query] leaves of [total] notes. */
+data class NotesUi(val query: String, val lines: List<NoteLine>, val total: Int)
 
 class NotesViewModel(data: DataServices) : ViewModel() {
     private val typed = MutableStateFlow("")
@@ -167,7 +172,7 @@ class NotesViewModel(data: DataServices) : ViewModel() {
         // A note stays in the results while it is written in, also once the words looked for have gone from it.
         lines.filterTo(ArrayList()) { it.id in found || search.matches(it.title, it.text) }.let { results ->
             if (!search.isEmpty) results.mapTo(found) { it.id }
-            NotesUi(query, if (search.isEmpty) lines else results, lines.isNotEmpty())
+            NotesUi(query, if (search.isEmpty) lines else results, lines.size)
         }
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -190,6 +195,9 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: WordPane?) 
     // A note just begun has no line in the list until something is written in it.
     var newTitle by rememberSaveable { mutableStateOf<String?>(null) }
     val lines = ui?.lines.orEmpty()
+    // Once it is there, the search stays while the page is open: it doesn't go from under the cursor when a note is deleted.
+    var searchable by rememberSaveable { mutableStateOf(false) }
+    if (query.isNotEmpty() || (ui?.total ?: 0) >= SEARCH_FROM) SideEffect { searchable = true }
     val shown = chosen?.takeIf { id -> newTitle != null || lines.any { it.id == id } } ?: lines.firstOrNull()?.id
 
     ListBesidePage(
@@ -205,7 +213,7 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: WordPane?) 
                 }
             }
         },
-        empty = ui?.hasNotes == false,
+        empty = ui?.total == 0,
     ) { beside ->
         val add: () -> Unit = {
             scope.launch {
@@ -236,11 +244,11 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: WordPane?) 
             val now = ui ?: return@PageScaffold
             Column(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()) {
                 TakenNotice(taking, Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s))
-                if (!now.hasNotes) {
+                if (now.total == 0) {
                     NoNotes(add, wide = beside)
                     return@Column
                 }
-                if (!inBar) {
+                if (!inBar && (searchable || now.total >= SEARCH_FROM)) {
                     SearchField(query, vm::search, hint, Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.xs))
                 }
                 if (now.lines.isEmpty()) {

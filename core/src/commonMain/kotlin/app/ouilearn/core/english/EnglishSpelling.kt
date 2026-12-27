@@ -414,6 +414,7 @@ object EnglishSpelling {
             "immortal", "infantil", "ion", "liquid", "lobotom", "medical", "mesmer", "metabol", "metall", "miniatur",
             "moistur", "motor", "national", "necrot", "ostrac", "parasit", "philosoph", "platin", "politic", "pulver",
             "regular", "relativ", "reutil", "revital", "robot", "sodom", "steril", "synchron", "traumat", "volatil", "woman",
+            "anathemat", "depolitic",
         ).filter { !it.endsWith("is") }.forEach { stem ->
             listOf("ize" to "ise", "izes" to "ises", "ized" to "ised", "izing" to "ising", "ization" to "isation",
                 "izations" to "isations", "izer" to "iser", "izers" to "isers", "izable" to "isable").forEach { (z, s) ->

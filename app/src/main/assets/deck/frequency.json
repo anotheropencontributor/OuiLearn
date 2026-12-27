@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 58,
+ "version": 59,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -536,6 +536,13 @@
    "accept": [
     "over here",
     "right here"
+   ],
+   "synonyms": [
+    {
+     "term": "icitte",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -1149,6 +1156,11 @@
     },
     {
      "term": "actuellement"
+    },
+    {
+     "term": "astheure",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -2110,7 +2122,8 @@
    "level": "A2",
    "term": "mourir",
    "en": [
-    "to die"
+    "to die",
+    "(se mourir, literary) to be dying"
    ],
    "pos": "verbe",
    "rank": 70,
@@ -2531,7 +2544,8 @@
    ],
    "antonyms": [
     {
-     "term": "pas encore"
+     "term": "pas encore",
+     "card": "ne-pas-encore"
     }
    ],
    "tags": [
@@ -3060,7 +3074,8 @@
    "en": [
     "to feel, to sense",
     "to smell",
-    "(se sentir) to feel (well, tired)"
+    "(se sentir) to feel (well, tired)",
+    "(ne pas pouvoir sentir, informal) not to be able to stand"
    ],
    "pos": "verbe",
    "rank": 101,
@@ -3408,6 +3423,11 @@
     {
      "term": "machin",
      "register": "familier"
+    },
+    {
+     "term": "cossin",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -4596,7 +4616,8 @@
    "term": "juste",
    "en": [
     "just, only",
-    "exactly, precisely"
+    "exactly, precisely",
+    "(chanter juste) in tune"
    ],
    "pos": "adverbe",
    "rank": 151,
@@ -5814,7 +5835,8 @@
      "term": "séparément"
     },
     {
-     "term": "tout seul"
+     "term": "tout seul",
+     "card": "tout-seul"
     }
    ],
    "tags": [
@@ -7552,7 +7574,8 @@
    "level": "A2",
    "term": "aide",
    "en": [
-    "help, assistance"
+    "help, assistance",
+    "(un aide, une aide) assistant, helper"
    ],
    "pos": "nom",
    "rank": 252,
@@ -7579,9 +7602,7 @@
     "fréquence"
    ],
    "accept": [
-    "aid",
-    "assistant",
-    "helper"
+    "aid"
    ]
   },
   {
@@ -8473,6 +8494,11 @@
     {
      "term": "super",
      "register": "familier"
+    },
+    {
+     "term": "capotant",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "accept": [
@@ -8760,7 +8786,8 @@
    "en": [
     "(before the noun) own",
     "clean",
-    "toilet-trained"
+    "toilet-trained",
+    "(au sens propre) literal"
    ],
    "pos": "adjectif",
    "rank": 293,
@@ -9233,7 +9260,8 @@
    "en": [
     "to take back, to bring back, to restore",
     "to draw, to pull (back)",
-    "(se ramener à) to come down to, to be reduced to"
+    "(se ramener à) to come down to, to be reduced to",
+    "(se ramener, informal) to turn up"
    ],
    "pos": "verbe",
    "rank": 309,
@@ -9394,6 +9422,11 @@
    "synonyms": [
     {
      "term": "lancer"
+    },
+    {
+     "term": "garrocher",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -9741,7 +9774,8 @@
      "term": "tenir de"
     },
     {
-     "term": "avoir l'air de"
+     "term": "avoir l'air de",
+     "card": "avoir-l-air"
     }
    ],
    "accept": [
@@ -9977,8 +10011,7 @@
    "level": "A1",
    "term": "pied",
    "en": [
-    "foot",
-    "(informal, prendre son pied) to have a great time"
+    "foot"
    ],
    "pos": "nom",
    "rank": 333,
@@ -9991,9 +10024,6 @@
      "fr": "J'ai mal au pied.",
      "en": "My foot hurts."
     }
-   ],
-   "explicit": [
-    "(informal, prendre son pied) to have an orgasm"
    ]
   },
   {
@@ -10049,6 +10079,11 @@
     },
     {
      "term": "aimable"
+    },
+    {
+     "term": "smatte",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "antonyms": [
@@ -10885,7 +10920,8 @@
    "en": [
     "to go down",
     "to get off (a bus, train)",
-    "to take down"
+    "to take down",
+    "(informal) to gun down"
    ],
    "pos": "verbe",
    "rank": 362,
@@ -11289,7 +11325,8 @@
      "term": "quelquefois"
     },
     {
-     "term": "des fois"
+     "term": "des fois",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -11460,7 +11497,8 @@
    ],
    "synonyms": [
     {
-     "term": "depuis lors"
+     "term": "depuis lors",
+     "register": "soutenu"
     }
    ],
    "notes": "With a noun or a pronoun after it, « depuis » is the grammar word: since, for.",
@@ -14698,6 +14736,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "indoor"
    ]
   },
   {
@@ -17659,6 +17700,11 @@
     },
     {
      "term": "projeter"
+    },
+    {
+     "term": "garrocher",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -20518,7 +20564,8 @@
    "term": "soleil",
    "en": [
     "sun",
-    "sunshine"
+    "sunshine",
+    "sunflower"
    ],
    "pos": "nom",
    "rank": 698,
@@ -27669,7 +27716,8 @@
    "en": [
     "to hit, to knock, to bang",
     "to type",
-    "(informal) to scrounge money from"
+    "(informal) to scrounge money from",
+    "(se taper, informal) to get landed with"
    ],
    "pos": "verbe",
    "rank": 957,
@@ -28763,7 +28811,8 @@
    "en": [
     "to roll",
     "to drive, to go (in a vehicle)",
-    "(ça roule) to go well"
+    "(ça roule) to go well",
+    "(informal) to con, to rip off"
    ],
    "pos": "verbe",
    "rank": 997,
@@ -30945,8 +30994,7 @@
    "term": "pont",
    "en": [
     "bridge",
-    "deck",
-    "(faire le pont) to take an extra day off to make a long weekend"
+    "deck"
    ],
    "pos": "nom",
    "rank": 1079,
@@ -33143,8 +33191,7 @@
    "level": "B1",
    "term": "sein",
    "en": [
-    "breast",
-    "(au sein de) within"
+    "breast"
    ],
    "pos": "nom",
    "rank": 1161,
@@ -33973,6 +34020,12 @@
     "edifice",
     "building industry",
     "construction"
+   ],
+   "synonyms": [
+    {
+     "term": "bâtisse",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -34052,8 +34105,7 @@
    "level": "A2",
    "term": "pardon",
    "en": [
-    "pardon, forgiveness",
-    "(pardon !) sorry, excuse me"
+    "pardon, forgiveness"
    ],
    "pos": "nom",
    "rank": 1195,
@@ -35913,7 +35965,7 @@
    "level": "A1",
    "term": "cinéma",
    "en": [
-    "cinema",
+    "cinema (UK), movie theater (US)",
     "film-making"
    ],
    "pos": "nom",
@@ -35969,7 +36021,8 @@
    "en": [
     "passage, way through",
     "crossing",
-    "visit, stop (by)"
+    "visit, stop (by)",
+    "passage, excerpt (of a text)"
    ],
    "pos": "nom",
    "rank": 1265,
@@ -38157,8 +38210,7 @@
    "level": "B1",
    "term": "chasse",
    "en": [
-    "hunt, hunting",
-    "(chasse d'eau) toilet flush"
+    "hunt, hunting"
    ],
    "pos": "nom",
    "rank": 1350,
@@ -38171,6 +38223,10 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "toilet flush",
+    "flush"
    ]
   },
   {
@@ -39026,7 +39082,8 @@
    "en": [
     "chain",
     "channel (TV)",
-    "production line"
+    "production line",
+    "warp (in weaving)"
    ],
    "pos": "nom",
    "rank": 1380,
@@ -41153,7 +41210,8 @@
     }
    ],
    "accept": [
-    "outdoors"
+    "outdoors",
+    "outdoor"
    ]
   },
   {
@@ -42402,7 +42460,8 @@
    "synonyms": [
     {
      "term": "en boucher un coin",
-     "register": "familier"
+     "register": "familier",
+     "card": "en-boucher-un-coin"
     },
     {
      "term": "épater",
@@ -45516,8 +45575,7 @@
    "en": [
     "socket, plug",
     "hold, grip",
-    "catch (of fish)",
-    "(prise de sang) blood test"
+    "catch (of fish)"
    ],
    "pos": "nom",
    "rank": 1625,
@@ -45835,8 +45893,7 @@
    "term": "poil",
    "en": [
     "hair (on the body)",
-    "bristle (on a brush)",
-    "(informal, à poil) naked"
+    "bristle (on a brush)"
    ],
    "pos": "nom",
    "rank": 1637,
@@ -51523,8 +51580,7 @@
    "term": "égal",
    "en": [
     "equal",
-    "even, steady",
-    "(ça m'est égal) I don't mind, I don't care"
+    "even, steady"
    ],
    "pos": "adjectif",
    "rank": 1857,
@@ -51895,7 +51951,6 @@
    "term": "casier",
    "en": [
     "locker",
-    "(casier judiciaire) criminal record",
     "lobster pot"
    ],
    "pos": "nom",
@@ -51913,7 +51968,8 @@
    "accept": [
     "cubby",
     "cubbyhole",
-    "pigeonhole"
+    "pigeonhole",
+    "criminal record"
    ],
    "synonyms": [
     {
@@ -52263,8 +52319,7 @@
    "level": "B1",
    "term": "gaffe",
    "en": [
-    "blunder, slip-up",
-    "(faire gaffe) to watch out, to be careful"
+    "blunder, slip-up"
    ],
    "pos": "nom",
    "rank": 1887,
@@ -52859,8 +52914,8 @@
    "en": [
     "heavy",
     "close, muggy (weather)",
-    "(lourd de) loaded with",
-    "clumsy, oafish"
+    "clumsy, oafish",
+    "(informal) annoying, wearing"
    ],
    "pos": "adjectif",
    "rank": 1908,
@@ -52880,6 +52935,10 @@
     {
      "term": "léger"
     }
+   ],
+   "notes": "« Lourd de » means loaded with: une phrase lourde de sens.",
+   "accept": [
+    "loaded with"
    ]
   },
   {
@@ -52987,8 +53046,7 @@
    "level": "C1",
    "term": "go",
    "en": [
-    "go (board game)",
-    "(tout de go) straight out, bluntly"
+    "go (board game)"
    ],
    "pos": "nom",
    "rank": 1913,
@@ -53464,6 +53522,13 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "synonyms": [
+    {
+     "term": "exo",
+     "register": "familier",
+     "region": "fr"
+    }
    ]
   },
   {
@@ -55214,6 +55279,14 @@
    "synonyms": [
     {
      "term": "terrifiant"
+    },
+    {
+     "term": "épeurant",
+     "region": "qc"
+    },
+    {
+     "term": "flippant",
+     "register": "familier"
     }
    ],
    "antonyms": [
@@ -58887,6 +58960,13 @@
    ],
    "accept": [
     "fumes"
+   ],
+   "synonyms": [
+    {
+     "term": "boucane",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -61400,7 +61480,8 @@
      "term": "aurore"
     },
     {
-     "term": "point du jour"
+     "term": "point du jour",
+     "register": "littéraire"
     },
     {
      "term": "lever du jour"
@@ -62097,7 +62178,8 @@
    "level": "B1",
    "term": "réclamer",
    "en": [
-    "to ask for, to claim, to demand"
+    "to ask for, to claim, to demand",
+    "(se réclamer de) to claim to belong to, to claim the support of"
    ],
    "pos": "verbe",
    "rank": 2268,
@@ -62108,6 +62190,10 @@
     {
      "fr": "Les clients réclament un remboursement.",
      "en": "The customers are demanding a refund."
+    },
+    {
+     "fr": "Ce parti se réclame de la gauche.",
+     "en": "This party claims to belong to the left."
     }
    ]
   },
@@ -63317,7 +63403,8 @@
    "term": "geler",
    "en": [
     "to freeze",
-    "to be very cold"
+    "to be very cold",
+    "(Québec, of a computer) to freeze, to lock up"
    ],
    "pos": "verbe",
    "rank": 2316,
@@ -64768,8 +64855,7 @@
    "en": [
     "pump",
     "(informal) push-up",
-    "(informal) shoe",
-    "(pompes funèbres) funeral home, undertaker's"
+    "(France, informal) shoe"
    ],
    "pos": "nom",
    "rank": 2374,
@@ -64979,6 +65065,12 @@
     {
      "fr": "Je prends deux toasts avec de la confiture.",
      "en": "I'll have two pieces of toast with jam."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "rôtie",
+     "region": "qc"
     }
    ]
   },
@@ -65446,12 +65538,11 @@
   {
    "id": "lx-coucou-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "coucou",
    "en": [
     "cuckoo (bird)",
-    "cuckoo clock",
-    "(informal, coucou !) hi!, hello there!"
+    "cuckoo clock"
    ],
    "pos": "nom",
    "rank": 2399,
@@ -65980,6 +66071,12 @@
     {
      "term": "soirée"
     }
+   ],
+   "synonyms": [
+    {
+     "term": "avant-midi",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -66151,7 +66248,8 @@
    "level": "B1",
    "term": "détacher",
    "en": [
-    "to untie, to detach"
+    "to untie, to detach",
+    "to remove the stains from"
    ],
    "pos": "verbe",
    "rank": 2428,
@@ -66886,7 +66984,8 @@
    "term": "griller",
    "en": [
     "to grill",
-    "to toast"
+    "to toast",
+    "(informal) to go through (a red light)"
    ],
    "pos": "verbe",
    "rank": 2456,
@@ -67041,7 +67140,8 @@
    "term": "tendance",
    "en": [
     "tendency",
-    "trend"
+    "trend",
+    "(c'est tendance) trendy, fashionable"
    ],
    "pos": "nom",
    "rank": 2462,
@@ -67354,7 +67454,8 @@
    ],
    "synonyms": [
     {
-     "term": "membre viril"
+     "term": "membre viril",
+     "register": "soutenu"
     },
     {
      "term": "sexe"
@@ -72264,6 +72365,9 @@
    "synonyms": [
     {
      "term": "embarrassant"
+    },
+    {
+     "term": "malaisant"
     }
    ],
    "accept": [
@@ -73626,6 +73730,12 @@
     "(slang, les noix) testicles",
     "nuts",
     "balls"
+   ],
+   "synonyms": [
+    {
+     "term": "noix de Grenoble",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -74190,6 +74300,7 @@
    "term": "fort",
    "en": [
     "fort",
+    "(mon fort, son fort) strong point, strong suit",
     "(Québec, informal, du fort) spirits, hard liquor"
    ],
    "pos": "nom",
@@ -74202,6 +74313,10 @@
     {
      "fr": "Le vieux fort domine encore la baie.",
      "en": "The old fort still overlooks the bay."
+    },
+    {
+     "fr": "La patience, ce n'est pas mon fort.",
+     "en": "Patience isn't my strong point."
     }
    ]
   },
@@ -75678,7 +75793,6 @@
    "term": "bail",
    "en": [
     "lease (contract)",
-    "(informal, ça fait un bail) ages, yonks",
     "(slang) thing, stuff"
    ],
    "pos": "nom",
@@ -76963,8 +77077,7 @@
    "term": "oignon",
    "en": [
     "onion",
-    "bulb (of a plant)",
-    "(informal, ce ne sont pas tes oignons) it's none of your business"
+    "bulb (of a plant)"
    ],
    "pos": "nom",
    "rank": 2853,
@@ -77045,7 +77158,8 @@
    "en": [
     "to bang, to slam (a door)",
     "to snap, to click",
-    "(informal) to blow (money)"
+    "(informal) to blow (money)",
+    "(informal) to drop dead"
    ],
    "pos": "verbe",
    "rank": 2856,
@@ -78343,6 +78457,13 @@
     {
      "fr": "Tes bottes sont pleines de boue.",
      "en": "Your boots are covered in mud."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bouette",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -80716,7 +80837,8 @@
    "term": "correction",
    "en": [
     "correction",
-    "propriety"
+    "propriety",
+    "beating, thrashing"
    ],
    "pos": "nom",
    "rank": 3005,
@@ -81321,7 +81443,8 @@
    "en": [
     "to maintain, to look after",
     "to support (e.g. a family)",
-    "to fuel, to keep something going"
+    "to fuel, to keep something going",
+    "(s'entretenir) to talk, to converse"
    ],
    "pos": "verbe",
    "rank": 3028,
@@ -81416,7 +81539,9 @@
    "level": "B1",
    "term": "gratter",
    "en": [
-    "to scratch"
+    "to scratch",
+    "(informal) to itch, to be itchy",
+    "to scrape, to scrape off"
    ],
    "pos": "verbe",
    "rank": 3031,
@@ -81427,11 +81552,11 @@
     {
      "fr": "Arrête de te gratter, ça va empirer.",
      "en": "Stop scratching, it'll get worse."
+    },
+    {
+     "fr": "Ce pull me gratte.",
+     "en": "This jumper makes me itch."
     }
-   ],
-   "accept": [
-    "to itch",
-    "to scrape"
    ]
   },
   {
@@ -83805,6 +83930,11 @@
    "synonyms": [
     {
      "term": "endommager"
+    },
+    {
+     "term": "maganer",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "antonyms": [
@@ -83980,8 +84110,7 @@
    "term": "patate",
    "en": [
     "potato, spud",
-    "(France) punch, thump, powerful shot (in sport)",
-    "(France, avoir la patate) to be full of energy"
+    "(France) punch, thump, powerful shot (in sport)"
    ],
    "pos": "nom",
    "rank": 3132,
@@ -84194,7 +84323,8 @@
    "en": [
     "arrangement, layout",
     "(à la disposition de) available to",
-    "(les dispositions) measures, steps"
+    "(les dispositions) measures, steps",
+    "(des dispositions pour) aptitude, natural bent"
    ],
    "pos": "nom",
    "rank": 3140,
@@ -85149,8 +85279,7 @@
    "level": "C1",
    "term": "damer",
    "en": [
-    "to pack down (snow, earth), to groom (a ski slope)",
-    "(damer le pion à) to outdo, to get the better of"
+    "to pack down (snow, earth), to groom (a ski slope)"
    ],
    "pos": "verbe",
    "rank": 3177,
@@ -86152,7 +86281,7 @@
    "term": "fermeture",
    "en": [
     "closing, closure",
-    "(fermeture éclair) zip"
+    "(fermeture éclair) zip (UK), zipper (US)"
    ],
    "pos": "nom",
    "rank": 3215,
@@ -88160,7 +88289,6 @@
    "term": "clou",
    "en": [
     "nail (metal pin)",
-    "(clou de girofle) clove",
     "highlight, climax"
    ],
    "pos": "nom",
@@ -88174,6 +88302,9 @@
      "fr": "Accroche le tableau à ce clou.",
      "en": "Hang the picture on that nail."
     }
+   ],
+   "accept": [
+    "clove"
    ]
   },
   {
@@ -89448,6 +89579,9 @@
    "synonyms": [
     {
      "term": "gênant"
+    },
+    {
+     "term": "malaisant"
     }
    ],
    "examples": [
@@ -89749,6 +89883,7 @@
    "level": "C2",
    "term": "gentil",
    "en": [
+    "goodie, good guy (in a story)",
     "gentile"
    ],
    "pos": "nom",
@@ -89759,9 +89894,16 @@
    ],
    "examples": [
     {
+     "fr": "À la fin, les gentils gagnent toujours.",
+     "en": "In the end, the goodies always win."
+    },
+    {
      "fr": "Saint Paul prêchait la nouvelle foi aux gentils.",
      "en": "Saint Paul preached the new faith to the gentiles."
     }
+   ],
+   "accept": [
+    "goody"
    ]
   },
   {
@@ -90806,7 +90948,8 @@
    "en": [
     "mushroom",
     "fungus (in general)",
-    "fungal infection"
+    "fungal infection",
+    "(informal) accelerator pedal"
    ],
    "pos": "nom",
    "rank": 3394,
@@ -91314,6 +91457,12 @@
     {
      "fr": "Elle travaille comme psychiatre à l'hôpital.",
      "en": "She works as a psychiatrist at the hospital."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "psy",
+     "register": "familier"
     }
    ]
   },
@@ -92905,6 +93054,10 @@
    "synonyms": [
     {
      "term": "guichet automatique",
+     "region": "qc"
+    },
+    {
+     "term": "distributrice",
      "region": "qc"
     }
    ],
@@ -94814,6 +94967,11 @@
    "synonyms": [
     {
      "term": "contravention"
+    },
+    {
+     "term": "PV",
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "examples": [
@@ -97331,6 +97489,12 @@
    "accept": [
     "co-tenant",
     "roomie"
+   ],
+   "synonyms": [
+    {
+     "term": "coloc",
+     "register": "familier"
+    }
    ]
   },
   {
@@ -97730,7 +97894,8 @@
    "term": "refroidir",
    "en": [
     "to cool, to cool down",
-    "to dampen, to put off"
+    "to dampen, to put off",
+    "(slang) to bump off"
    ],
    "pos": "verbe",
    "rank": 3673,
@@ -98619,7 +98784,8 @@
    ],
    "synonyms": [
     {
-     "term": "de malheur"
+     "term": "de malheur",
+     "register": "familier"
     },
     {
      "term": "fichu",
@@ -99564,6 +99730,12 @@
      "fr": "Elle fait du shopping avec ses amies.",
      "en": "She goes shopping with her friends."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "magasinage",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -100309,8 +100481,7 @@
    "level": "B1",
    "term": "foudre",
    "en": [
-    "lightning",
-    "(coup de foudre) love at first sight"
+    "lightning"
    ],
    "pos": "nom",
    "rank": 3776,
@@ -100319,10 +100490,6 @@
     {
      "fr": "La foudre est tombée sur un arbre.",
      "en": "Lightning struck a tree."
-    },
-    {
-     "fr": "C'était le coup de foudre.",
-     "en": "It was love at first sight."
     }
    ],
    "tags": [
@@ -100510,8 +100677,7 @@
    "term": "baie",
    "en": [
     "bay",
-    "berry",
-    "(baie vitrée) picture window"
+    "berry"
    ],
    "pos": "nom",
    "rank": 3784,
@@ -101519,7 +101685,8 @@
    "level": "B1",
    "term": "finale",
    "en": [
-    "final (of a competition)"
+    "final (of a competition)",
+    "(un finale) finale (of a piece of music)"
    ],
    "pos": "nom",
    "rank": 3825,
@@ -101750,7 +101917,8 @@
      "term": "homme politique"
     },
     {
-     "term": "femme politique"
+     "term": "femme politique",
+     "card": "homme-politique"
     }
    ],
    "feminine": [
@@ -102275,7 +102443,7 @@
    "level": "A2",
    "term": "épicerie",
    "en": [
-    "grocer's, grocery shop, convenience store",
+    "grocer's (UK), grocery store (US), convenience store",
     "groceries"
    ],
    "pos": "nom",
@@ -105542,7 +105710,7 @@
     "resumption, recovery",
     "(à plusieurs reprises) several times",
     "cover version",
-    "second half (in football)"
+    "second half (in football), round (in boxing)"
    ],
    "pos": "nom",
    "rank": 3983,
@@ -109154,6 +109322,13 @@
    "accept": [
     "mash",
     "mashed potato"
+   ],
+   "synonyms": [
+    {
+     "term": "patates pilées",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -110750,7 +110925,8 @@
    "term": "attribuer",
    "en": [
     "to award, to grant",
-    "to attribute, to put down to"
+    "to attribute, to put down to",
+    "(s'attribuer) to claim, to take for oneself"
    ],
    "pos": "verbe",
    "rank": 4196,
@@ -110791,6 +110967,12 @@
     {
      "fr": "Les décorations de Noël sont magnifiques cette année.",
      "en": "The Christmas decorations are beautiful this year."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "déco",
+     "register": "familier"
     }
    ]
   },
@@ -111049,7 +111231,8 @@
    "level": "B2",
    "term": "ridiculiser",
    "en": [
-    "to ridicule"
+    "to ridicule",
+    "(se ridiculiser) to make a fool of oneself"
    ],
    "pos": "verbe",
    "rank": 4208,
@@ -111068,6 +111251,10 @@
     {
      "fr": "Il l'a ridiculisée devant tous ses collègues.",
      "en": "He ridiculed her in front of all her colleagues."
+    },
+    {
+     "fr": "Arrête, tu vas te ridiculiser !",
+     "en": "Stop it, you'll make a fool of yourself!"
     }
    ]
   },
@@ -111362,6 +111549,12 @@
     {
      "fr": "Elle enseigne la philosophie à l'université.",
      "en": "She teaches philosophy at the university."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "philo",
+     "register": "familier"
     }
    ]
   },
@@ -111909,8 +112102,7 @@
    "en": [
     "public office, agency (office de tourisme: tourist office)",
     "(church) service",
-    "pantry",
-    "(faire office de) to act as"
+    "pantry"
    ],
    "pos": "nom",
    "rank": 4242,
@@ -112266,7 +112458,8 @@
    ],
    "synonyms": [
     {
-     "term": "à l'accoutumée"
+     "term": "à l'accoutumée",
+     "register": "soutenu"
     },
     {
      "term": "de coutume"
@@ -113383,8 +113576,7 @@
    "term": "monté",
    "en": [
     "assembled, put together",
-    "mounted, on horseback (la police montée: mounted police)",
-    "(un coup monté) set-up, frame-up"
+    "mounted, on horseback (la police montée: mounted police)"
    ],
    "pos": "adjectif",
    "rank": 4301,
@@ -115195,6 +115387,13 @@
      "fr": "Je me suis fait une bosse au front.",
      "en": "I've got a bump on my forehead."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "poque",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -115281,6 +115480,12 @@
    "accept": [
     "demo",
     "march"
+   ],
+   "synonyms": [
+    {
+     "term": "manif",
+     "register": "familier"
+    }
    ]
   },
   {
@@ -115504,7 +115709,8 @@
    "level": "B1",
    "term": "retrait",
    "en": [
-    "withdrawal"
+    "withdrawal",
+    "collection (of a parcel, an order)"
    ],
    "pos": "nom",
    "rank": 4387,
@@ -116806,7 +117012,8 @@
    "level": "B1",
    "term": "province",
    "en": [
-    "province"
+    "province",
+    "(France, la province) the rest of France, outside Paris"
    ],
    "pos": "nom",
    "rank": 4441,
@@ -124554,7 +124761,8 @@
    "term": "coureur",
    "en": [
     "runner",
-    "cyclist, driver (in a race)"
+    "cyclist, driver (in a race)",
+    "(un coureur de jupons) womaniser"
    ],
    "pos": "nom",
    "rank": 4762,
@@ -125220,8 +125428,7 @@
    "level": "B2",
    "term": "claque",
    "en": [
-    "slap",
-    "(informal, en avoir sa claque) to be fed up"
+    "slap"
    ],
    "pos": "nom",
    "rank": 4788,
@@ -126389,6 +126596,14 @@
    ],
    "accept": [
     "to trip over"
+   ],
+   "synonyms": [
+    {
+     "term": "s'enfarger",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-s-enfarger"
+    }
    ]
   },
   {
@@ -127218,8 +127433,7 @@
    "level": "B2",
    "term": "dépit",
    "en": [
-    "spite, resentment",
-    "(en dépit de) despite"
+    "spite, resentment"
    ],
    "pos": "nom",
    "rank": 4872,
@@ -127229,8 +127443,8 @@
    ],
    "examples": [
     {
-     "fr": "Nous sommes sortis en dépit de la pluie.",
-     "en": "We went out despite the rain."
+     "fr": "Il a claqué la porte par dépit.",
+     "en": "He slammed the door out of spite."
     }
    ]
   },
@@ -128464,7 +128678,8 @@
      "term": "jouissance"
     },
     {
-     "term": "petite mort"
+     "term": "petite mort",
+     "register": "littéraire"
     }
    ]
   },
@@ -129545,7 +129760,6 @@
    "en": [
     "firecracker, banger",
     "(France, informal) joint, spliff",
-    "(France, informal, en pétard) furious",
     "(Québec, informal) very attractive person"
    ],
    "pos": "nom",
@@ -129812,7 +130026,8 @@
      "term": "approprié"
     },
     {
-     "term": "idoine"
+     "term": "idoine",
+     "register": "soutenu"
     }
    ],
    "tags": [
@@ -130184,6 +130399,12 @@
     {
      "fr": "Elle parle à une psychologue une fois par mois.",
      "en": "She talks to a psychologist once a month."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "psy",
+     "register": "familier"
     }
    ]
   },
@@ -133117,8 +133338,7 @@
    "term": "vicieux",
    "en": [
     "depraved, lecherous",
-    "tricky",
-    "(cercle vicieux) vicious circle"
+    "tricky"
    ],
    "pos": "adjectif",
    "rank": 5106,
@@ -135043,7 +135263,8 @@
    ],
    "synonyms": [
     {
-     "term": "professeur des écoles"
+     "term": "professeur des écoles",
+     "region": "fr"
     },
     {
      "term": "maître d'école"
@@ -137140,7 +137361,8 @@
     },
     {
      "term": "manche",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr"
     },
     {
      "term": "bête"
@@ -139582,8 +139804,7 @@
    "level": "B1",
    "term": "plastique",
    "en": [
-    "plastic",
-    "(les arts plastiques) the visual arts"
+    "plastic"
    ],
    "pos": "adjectif",
    "rank": 5370,
@@ -139592,8 +139813,8 @@
    ],
    "examples": [
     {
-     "fr": "Les arts plastiques sont ma matière préférée.",
-     "en": "Visual arts is my favourite subject."
+     "fr": "Ces jouets sont en matière plastique.",
+     "en": "These toys are made of plastic."
     }
    ]
   },
@@ -140352,6 +140573,11 @@
     "drifter",
     "hobo",
     "vagabond"
+   ],
+   "synonyms": [
+    {
+     "term": "clochard"
+    }
    ]
   },
   {
@@ -141113,8 +141339,7 @@
    "term": "pair",
    "en": [
     "peer",
-    "(au pair) au pair",
-    "(aller de pair) to go hand in hand"
+    "(au pair) au pair"
    ],
    "pos": "nom",
    "rank": 5434,
@@ -143196,10 +143421,6 @@
     "fréquence"
    ],
    "synonyms": [
-    {
-     "term": "faux-cul",
-     "register": "familier"
-    },
     {
      "term": "faux jeton",
      "register": "familier"
@@ -146454,10 +146675,12 @@
    ],
    "synonyms": [
     {
-     "term": "de propos délibéré"
+     "term": "de propos délibéré",
+     "register": "soutenu"
     },
     {
-     "term": "à dessein"
+     "term": "à dessein",
+     "register": "soutenu"
     },
     {
      "term": "volontairement"
@@ -146897,7 +147120,8 @@
    ],
    "synonyms": [
     {
-     "term": "SDF"
+     "term": "SDF",
+     "region": "fr"
     },
     {
      "term": "itinérant",
@@ -148662,7 +148886,8 @@
    ],
    "synonyms": [
     {
-     "term": "apprendre par cœur"
+     "term": "apprendre par cœur",
+     "card": "par-coeur"
     }
    ],
    "antonyms": [
@@ -148696,6 +148921,13 @@
     {
      "fr": "Une drôle de bestiole marche sur le mur.",
      "en": "A funny little creature is walking on the wall."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bibitte",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -150281,6 +150513,12 @@
      "en": "She put a sticker on her computer.",
      "region": "qc"
     }
+   ],
+   "synonyms": [
+    {
+     "term": "bas-culotte",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -150591,6 +150829,12 @@
     "SMS",
     "SMS message",
     "text message"
+   ],
+   "synonyms": [
+    {
+     "term": "message texte",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -151974,7 +152218,8 @@
    ],
    "synonyms": [
     {
-     "term": "puîné"
+     "term": "puîné",
+     "register": "littéraire"
     }
    ],
    "feminine": [
@@ -153408,12 +153653,13 @@
    "level": "A2",
    "term": "poêle",
    "en": [
-    "frying pan, pan"
+    "(la) frying pan, pan",
+    "(le) stove (for heating), (Québec) cooker"
    ],
    "pos": "nom",
    "rank": 5927,
-   "gender": "f",
-   "notes": "Also masculine: le poêle means “stove”.",
+   "gender": "mf",
+   "notes": "« Une poêle » is the pan, and « un poêle » is the stove.",
    "examples": [
     {
      "fr": "Fais chauffer l'huile dans la poêle.",
@@ -153422,6 +153668,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "wood stove"
    ]
   },
   {
@@ -154481,6 +154730,11 @@
    "synonyms": [
     {
      "term": "démodé"
+    },
+    {
+     "term": "quétaine",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "antonyms": [
@@ -156084,8 +156338,7 @@
    "level": "C1",
    "term": "fureur",
    "en": [
-    "fury, rage",
-    "(faire fureur) to be all the rage"
+    "fury, rage"
    ],
    "pos": "nom",
    "rank": 6039,
@@ -156738,11 +156991,6 @@
     "fréquence"
    ],
    "unlisted": true,
-   "synonyms": [
-    {
-     "term": "chieur"
-    }
-   ],
    "feminine": [
     "emmerdeuse"
    ],
@@ -156813,7 +157061,8 @@
    "gender": "f",
    "synonyms": [
     {
-     "term": "hardiesse"
+     "term": "hardiesse",
+     "register": "soutenu"
     },
     {
      "term": "impudence"
@@ -157644,9 +157893,6 @@
    "synonyms": [
     {
      "term": "tsigane"
-    },
-    {
-     "term": "tzigane"
     }
    ],
    "feminine": [
@@ -159463,17 +159709,18 @@
    "tags": [
     "fréquence"
    ],
-   "explicit": [
-    "(slang) pimp"
-   ],
-   "explicitAnswers": [
-    "(slang) pimp"
-   ],
    "examples": [
     {
      "fr": "On a mangé du maquereau grillé sur le port.",
      "en": "We ate grilled mackerel at the harbour."
     }
+   ],
+   "explicit": [
+    "(slang) pimp"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(slang) pimp"
    ]
   },
   {
@@ -161523,6 +161770,10 @@
    "synonyms": [
     {
      "term": "tombée de la nuit"
+    },
+    {
+     "term": "brunante",
+     "region": "qc"
     }
    ],
    "antonyms": [
@@ -163006,8 +163257,7 @@
    "level": "C1",
    "term": "broyer",
    "en": [
-    "to crush, to grind",
-    "(broyer du noir) to be down in the dumps"
+    "to crush, to grind"
    ],
    "pos": "verbe",
    "rank": 6323,
@@ -163140,7 +163390,8 @@
    ],
    "antonyms": [
     {
-     "term": "désespérance"
+     "term": "désespérance",
+     "register": "littéraire"
     },
     {
      "term": "désespoir"
@@ -163537,7 +163788,8 @@
    "en": [
     "armoured, reinforced",
     "(informal) hardened, immune",
-    "(informal) loaded (rich)"
+    "(informal) loaded (rich)",
+    "(slang) drunk, plastered"
    ],
    "pos": "adjectif",
    "rank": 6343,
@@ -164296,6 +164548,11 @@
    "synonyms": [
     {
      "term": "énervant"
+    },
+    {
+     "term": "achalant",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -168167,9 +168424,6 @@
    ],
    "synonyms": [
     {
-     "term": "station à essence"
-    },
-    {
      "term": "station d'essence"
     }
    ],
@@ -168473,8 +168727,7 @@
    "term": "rigueur",
    "en": [
     "rigour, strictness",
-    "harshness (of winter)",
-    "(à la rigueur) if need be"
+    "harshness (of winter)"
    ],
    "pos": "nom",
    "rank": 6539,
@@ -168873,8 +169126,7 @@
    "level": "C1",
    "term": "tempérament",
    "en": [
-    "temperament, character, disposition",
-    "(à tempérament) in instalments"
+    "temperament, character, disposition"
    ],
    "pos": "nom",
    "rank": 6555,
@@ -169348,8 +169600,7 @@
    "level": "C1",
    "term": "tac",
    "en": [
-    "tap, click (sound)",
-    "(du tac au tac) straight back, without missing a beat"
+    "tap, click (sound)"
    ],
    "pos": "nom",
    "rank": 6574,
@@ -169359,8 +169610,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle lui a répondu du tac au tac.",
-     "en": "She answered him without missing a beat."
+     "fr": "On entendait le tac de la machine à écrire.",
+     "en": "We could hear the clicking of the typewriter."
     }
    ]
   },
@@ -171954,8 +172205,7 @@
    "en": [
     "apron",
     "pinafore",
-    "deck (of a bridge)",
-    "(rendre son tablier) to quit, to resign"
+    "deck (of a bridge)"
    ],
    "pos": "nom",
    "rank": 6681,
@@ -172304,7 +172554,8 @@
    "synonyms": [
     {
      "term": "trombine",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "examples": [
@@ -174434,8 +174685,7 @@
      "region": "qc"
     },
     {
-     "term": "sans le sou",
-     "register": "familier"
+     "term": "sans le sou"
     },
     {
      "term": "dans la dèche",
@@ -175519,7 +175769,8 @@
    "term": "manipulateur",
    "en": [
     "manipulator, manipulative person",
-    "operator, technician"
+    "operator, technician",
+    "(dated) conjurer, illusionist"
    ],
    "pos": "nom",
    "rank": 6823,
@@ -176626,8 +176877,7 @@
    "level": "C1",
    "term": "brebis",
    "en": [
-    "ewe",
-    "(brebis galeuse) black sheep"
+    "ewe"
    ],
    "pos": "nom",
    "rank": 6871,
@@ -178396,6 +178646,11 @@
      "fr": "Ses remarques étaient insultantes.",
      "en": "His remarks were insulting."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "offensant"
+    }
    ]
   },
   {
@@ -178466,11 +178721,6 @@
    "rank": 6945,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "coopérant"
-    }
    ],
    "feminine": [
     "coopérative"
@@ -185910,7 +186160,7 @@
     "slipper",
     "bootee",
     "ballet shoe",
-    "(chausson aux pommes) apple turnover"
+    "turnover (pastry)"
    ],
    "pos": "nom",
    "rank": 7239,
@@ -185924,8 +186174,7 @@
     "fréquence"
    ],
    "accept": [
-    "ballet slipper",
-    "turnover"
+    "ballet slipper"
    ],
    "examples": [
     {
@@ -186848,6 +187097,12 @@
    ],
    "accept": [
     "heater"
+   ],
+   "synonyms": [
+    {
+     "term": "calorifère",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -187795,7 +188050,8 @@
    ],
    "synonyms": [
     {
-     "term": "madré"
+     "term": "madré",
+     "register": "littéraire"
     }
    ],
    "feminine": [
@@ -188406,8 +188662,7 @@
    "term": "ruer",
    "en": [
     "to kick (of a horse)",
-    "(se ruer) to rush, to dash",
-    "(ruer dans les brancards) to kick up a fuss"
+    "(se ruer) to rush, to dash"
    ],
    "pos": "verbe",
    "rank": 7341,
@@ -189071,6 +189326,13 @@
     {
      "fr": "Déverrouille la porte, s'il te plaît.",
      "en": "Unlock the door, please."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "débarrer",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -190243,8 +190505,7 @@
    "en": [
     "tendril",
     "gimlet",
-    "spin, tailspin",
-    "(informal, partir en vrille) to go haywire"
+    "spin, tailspin"
    ],
    "pos": "nom",
    "rank": 7417,
@@ -192972,6 +193233,9 @@
    "synonyms": [
     {
      "term": "vexant"
+    },
+    {
+     "term": "offensant"
     }
    ],
    "feminine": [
@@ -194323,8 +194587,7 @@
    "level": "C1",
    "term": "débarras",
    "en": [
-    "storeroom, junk room",
-    "(bon débarras !) good riddance!"
+    "storeroom, junk room"
    ],
    "pos": "nom",
    "rank": 7580,
@@ -197098,11 +197361,6 @@
    "gender": "mf",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "soprane"
-    }
    ],
    "examples": [
     {
@@ -200258,7 +200516,8 @@
    ],
    "synonyms": [
     {
-     "term": "à dessein"
+     "term": "à dessein",
+     "register": "soutenu"
     }
    ]
   },
@@ -200727,6 +200986,11 @@
    "synonyms": [
     {
      "term": "amende"
+    },
+    {
+     "term": "PV",
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "examples": [
@@ -201667,7 +201931,8 @@
    ],
    "synonyms": [
     {
-     "term": "insoucieux"
+     "term": "insoucieux",
+     "register": "littéraire"
     }
    ],
    "feminine": [
@@ -203387,7 +203652,8 @@
    ],
    "synonyms": [
     {
-     "term": "prophylactique"
+     "term": "prophylactique",
+     "register": "technique"
     }
    ],
    "feminine": [
@@ -203481,9 +203747,6 @@
    "rank": 7942,
    "gender": "f",
    "synonyms": [
-    {
-     "term": "détoxication"
-    },
     {
      "term": "détoxification"
     },
@@ -203926,9 +204189,6 @@
    ],
    "synonyms": [
     {
-     "term": "couteau à lame rétractable"
-    },
-    {
      "term": "exacto",
      "region": "qc"
     }
@@ -204310,7 +204570,9 @@
      "register": "familier"
     },
     {
-     "term": "poule mouillée"
+     "term": "poule mouillée",
+     "register": "familier",
+     "card": "poule-mouillee"
     }
    ],
    "tags": [
@@ -205749,7 +206011,8 @@
    ],
    "synonyms": [
     {
-     "term": "clovisse"
+     "term": "clovisse",
+     "region": "fr"
     }
    ],
    "examples": [
@@ -209116,6 +209379,12 @@
     "dish towel",
     "dishcloth",
     "kitchen towel"
+   ],
+   "synonyms": [
+    {
+     "term": "linge à vaisselle",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -209387,6 +209656,12 @@
     {
      "fr": "Ma grand-mère ne rate jamais son feuilleton.",
      "en": "My grandmother never misses her soap opera."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "téléroman",
+     "region": "qc"
     }
    ]
   },
@@ -211686,11 +211961,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "glande prostatique"
-    }
-   ],
    "examples": [
     {
      "fr": "La prostate grossit souvent avec l'âge.",
@@ -211719,7 +211989,8 @@
    ],
    "synonyms": [
     {
-     "term": "promptitude"
+     "term": "promptitude",
+     "register": "soutenu"
     },
     {
      "term": "vitesse"
@@ -212491,6 +212762,13 @@
     {
      "fr": "Les éboueurs passent le mardi.",
      "en": "The dustmen come on Tuesdays."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "vidangeur",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -213667,8 +213945,7 @@
    "level": "C1",
    "term": "bourre",
    "en": [
-    "stuffing, wadding",
-    "(France, informal, être à la bourre) to be running late"
+    "stuffing, wadding"
    ],
    "pos": "nom",
    "rank": 8362,
@@ -216333,7 +216610,8 @@
      "term": "intermédiaire"
     },
     {
-     "term": "truchement"
+     "term": "truchement",
+     "register": "soutenu"
     }
    ]
   },
@@ -217150,9 +217428,6 @@
    "gender": "m",
    "synonyms": [
     {
-     "term": "tétin"
-    },
-    {
      "term": "téton",
      "register": "familier"
     }
@@ -217819,11 +218094,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "voudou"
-    }
-   ],
    "feminine": [
     "vaudoue"
    ],
@@ -218186,7 +218456,8 @@
    ],
    "synonyms": [
     {
-     "term": "couardise"
+     "term": "couardise",
+     "register": "soutenu"
     }
    ]
   },
@@ -221983,6 +222254,11 @@
      "fr": "La mortalité infantile a beaucoup diminué.",
      "en": "Infant mortality has greatly decreased."
     }
+   ],
+   "antonyms": [
+    {
+     "term": "natalité"
+    }
    ]
   },
   {
@@ -222539,8 +222815,7 @@
    "term": "justesse",
    "en": [
     "accuracy, correctness",
-    "aptness",
-    "(de justesse) narrowly, only just"
+    "aptness"
    ],
    "pos": "nom",
    "rank": 8739,
@@ -225720,7 +225995,8 @@
    ],
    "synonyms": [
     {
-     "term": "déprédation"
+     "term": "déprédation",
+     "register": "soutenu"
     }
    ],
    "examples": [
@@ -226729,7 +227005,8 @@
      "term": "passé de mode"
     },
     {
-     "term": "suranné"
+     "term": "suranné",
+     "register": "soutenu"
     },
     {
      "term": "vieillot"
@@ -228654,11 +228931,6 @@
     {
      "term": "pseudo",
      "register": "familier"
-    }
-   ],
-   "antonyms": [
-    {
-     "term": "orthonyme"
     }
    ],
    "tags": [
@@ -232436,6 +232708,12 @@
    "accept": [
     "comforter",
     "pigtails"
+   ],
+   "synonyms": [
+    {
+     "term": "douillette",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -233176,7 +233454,8 @@
    "rank": 9196,
    "antonyms": [
     {
-     "term": "désenivrer"
+     "term": "désenivrer",
+     "register": "soutenu"
     }
    ],
    "tags": [
@@ -234232,6 +234511,10 @@
    "synonyms": [
     {
      "term": "laverie"
+    },
+    {
+     "term": "salle de lavage",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -234505,6 +234788,12 @@
      "fr": "Laisse sécher le glaçage avant de couper le gâteau.",
      "en": "Let the icing set before you cut the cake."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "crémage",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -234631,6 +234920,14 @@
     {
      "fr": "Tu m'as fait sursauter !",
      "en": "You made me jump!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire le saut",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-faire-le-saut"
     }
    ]
   },
@@ -235065,9 +235362,6 @@
    "rank": 9278,
    "gender": "m",
    "synonyms": [
-    {
-     "term": "bouldozeur"
-    },
     {
      "term": "bull",
      "register": "familier"
@@ -235886,7 +236180,8 @@
      "term": "adorable"
     },
     {
-     "term": "à croquer"
+     "term": "à croquer",
+     "register": "familier"
     },
     {
      "term": "mignon"
@@ -236328,6 +236623,12 @@
     {
      "fr": "Ce morpion m'a encore volé mes bonbons !",
      "en": "That brat has stolen my sweets again!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tic-tac-toe",
+     "region": "qc"
     }
    ]
   },
@@ -236925,10 +237226,6 @@
     "fréquence"
    ],
    "synonyms": [
-    {
-     "term": "balle de molle",
-     "region": "qc"
-    },
     {
      "term": "balle molle",
      "region": "qc"
@@ -239192,6 +239489,10 @@
    "synonyms": [
     {
      "term": "conjoint"
+    },
+    {
+     "term": "conjoint de fait",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -239730,8 +240031,7 @@
    "level": "C1",
    "term": "dindon",
    "en": [
-    "turkey, turkey cock",
-    "(le dindon de la farce) the fall guy, the dupe"
+    "turkey, turkey cock"
    ],
    "pos": "nom",
    "rank": 9475,
@@ -240337,8 +240637,7 @@
    "level": "C1",
    "term": "dépourvu",
    "en": [
-    "without, lacking in, devoid of",
-    "(au dépourvu) unawares, off guard"
+    "without, lacking in, devoid of"
    ],
    "pos": "adjectif",
    "rank": 9500,
@@ -240346,10 +240645,6 @@
     {
      "fr": "Ce film est dépourvu d'humour.",
      "en": "This film is devoid of humour."
-    },
-    {
-     "fr": "Sa question m'a pris au dépourvu.",
-     "en": "Her question caught me off guard."
     }
    ],
    "tags": [
@@ -241266,9 +241561,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "impublié"
-    },
     {
      "term": "nouveau"
     }
@@ -243291,6 +243583,13 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "synonyms": [
+    {
+     "term": "cossin",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -245394,7 +245693,6 @@
    "term": "boudin",
    "en": [
     "black pudding, blood sausage",
-    "(faire du boudin) to sulk",
     "tube, roll"
    ],
    "pos": "nom",
@@ -247108,7 +247406,8 @@
      "term": "impensable"
     },
     {
-     "term": "qui dépasse l'entendement"
+     "term": "qui dépasse l'entendement",
+     "card": "depasser-l-entendement"
     }
    ]
   },
@@ -248084,7 +248383,8 @@
    ],
    "synonyms": [
     {
-     "term": "s'arroger"
+     "term": "s'arroger",
+     "register": "soutenu"
     }
    ],
    "accept": [
@@ -249293,8 +249593,7 @@
    "level": "C1",
    "term": "pompon",
    "en": [
-    "pompom, bobble",
-    "(c'est le pompon) that takes the cake"
+    "pompom, bobble"
    ],
    "pos": "nom",
    "rank": 9879,
@@ -249797,6 +250096,11 @@
     },
     {
      "term": "collation"
+    },
+    {
+     "term": "casse-dalle",
+     "register": "familier",
+     "region": "fr"
     }
    ]
   },
@@ -250291,7 +250595,8 @@
      "term": "indécent"
     },
     {
-     "term": "malséant"
+     "term": "malséant",
+     "register": "littéraire"
     },
     {
      "term": "déplacé"
@@ -250503,7 +250808,8 @@
      "term": "chien"
     },
     {
-     "term": "clébard"
+     "term": "clébard",
+     "register": "familier"
     },
     {
      "term": "cabot",
@@ -250916,7 +251222,6 @@
    "level": "C1",
    "term": "vape",
    "en": [
-    "(être dans les vapes, informal) to be out of it, to be in a daze",
     "vaping"
    ],
    "pos": "nom",
@@ -250927,8 +251232,8 @@
    ],
    "examples": [
     {
-     "fr": "Après l'opération, j'étais encore dans les vapes.",
-     "en": "After the operation, I was still in a daze."
+     "fr": "La vape est interdite dans ce restaurant.",
+     "en": "Vaping isn't allowed in this restaurant."
     }
    ]
   },
@@ -251446,9 +251751,6 @@
     "fréquence"
    ],
    "synonyms": [
-    {
-     "term": "antéhistorique"
-    },
     {
      "term": "antédiluvien"
     }
@@ -252461,9 +252763,6 @@
     "fréquence"
    ],
    "synonyms": [
-    {
-     "term": "mini-fourgon"
-    },
     {
      "term": "monospace",
      "region": "fr"
@@ -254480,8 +254779,7 @@
    "level": "C1",
    "term": "retordre",
    "en": [
-    "to twist (thread)",
-    "(donner du fil à retordre) to give (someone) a hard time"
+    "to twist (thread)"
    ],
    "pos": "verbe",
    "rank": 10097,
@@ -254490,8 +254788,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce problème m'a donné du fil à retordre.",
-     "en": "This problem gave me a hard time."
+     "fr": "Cette machine sert à retordre le fil.",
+     "en": "This machine is used to twist the thread."
     }
    ]
   },
@@ -256343,8 +256641,7 @@
    "level": "C1",
    "term": "cirage",
    "en": [
-    "shoe polish",
-    "(être dans le cirage, informal) to be in a daze"
+    "shoe polish"
    ],
    "pos": "nom",
    "rank": 10175,
@@ -258281,9 +258578,6 @@
      "term": "grand-père"
     },
     {
-     "term": "grand-parent"
-    },
-    {
      "term": "ancêtre"
     },
     {
@@ -258483,12 +258777,6 @@
    "register": "populaire",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "encloquer",
-     "register": "familier"
-    }
    ],
    "unlisted": true,
    "accept": [
@@ -259136,9 +259424,6 @@
    "synonyms": [
     {
      "term": "bailleur de fonds"
-    },
-    {
-     "term": "donneur d'ordre"
     }
    ],
    "accept": [
@@ -259729,8 +260014,7 @@
    "level": "C1",
    "term": "rade",
    "en": [
-    "harbour, roads (anchorage)",
-    "(France, informal, en rade) stranded, broken down"
+    "harbour, roads (anchorage)"
    ],
    "pos": "nom",
    "rank": 10318,
@@ -259762,7 +260046,8 @@
    ],
    "synonyms": [
     {
-     "term": "éructation"
+     "term": "éructation",
+     "register": "soutenu"
     },
     {
      "term": "renvoi"
@@ -261820,8 +262105,7 @@
    "level": "C1",
    "term": "feuilleter",
    "en": [
-    "to leaf through, to flick through",
-    "(pâte feuilletée) puff pastry"
+    "to leaf through, to flick through"
    ],
    "pos": "verbe",
    "rank": 10408,
@@ -262389,7 +262673,8 @@
     {
      "term": "pain bénit",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "c-est-pain-benit"
     },
     {
      "term": "don du ciel"
@@ -262828,7 +263113,8 @@
    ],
    "synonyms": [
     {
-     "term": "indécrottable"
+     "term": "indécrottable",
+     "register": "familier"
     },
     {
      "term": "irrécupérable"
@@ -264046,7 +264332,8 @@
      "term": "avilissant"
     },
     {
-     "term": "infamant"
+     "term": "infamant",
+     "register": "soutenu"
     },
     {
      "term": "humiliant"
@@ -266562,7 +266849,6 @@
    "term": "hébreu",
    "en": [
     "Hebrew (language)",
-    "(c'est de l'hébreu) it's all Greek to me",
     "(as an adjective) Hebrew"
    ],
    "pos": "nom",
@@ -266570,8 +266856,8 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Tout cela, c'est de l'hébreu pour moi.",
-     "en": "All of that is Greek to me."
+     "fr": "Elle apprend l'hébreu à l'université.",
+     "en": "She's learning Hebrew at university."
     }
    ],
    "tags": [
@@ -267713,7 +267999,8 @@
    ],
    "synonyms": [
     {
-     "term": "bisaïeul"
+     "term": "bisaïeul",
+     "register": "littéraire"
     }
    ],
    "examples": [
@@ -268658,10 +268945,6 @@
     {
      "term": "webcaméra",
      "region": "qc"
-    },
-    {
-     "term": "cybercaméra",
-     "region": "fr"
     }
    ],
    "examples": [
@@ -270660,6 +270943,11 @@
      "fr": "J'ai dévoré ce polar en deux nuits.",
      "en": "I devoured this crime thriller in two nights."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "roman policier"
+    }
    ]
   },
   {
@@ -270737,7 +271025,8 @@
    ],
    "synonyms": [
     {
-     "term": "fangeux"
+     "term": "fangeux",
+     "register": "littéraire"
     }
    ],
    "feminine": [
@@ -273467,6 +273756,11 @@
      "fr": "Je ne suis aucunement responsable.",
      "en": "I am in no way responsible."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "nullement"
+    }
    ]
   },
   {
@@ -274560,7 +274854,8 @@
      "term": "savant"
     },
     {
-     "term": "lettré"
+     "term": "lettré",
+     "card": "lettre-adj"
     }
    ],
    "tags": [
@@ -274606,7 +274901,8 @@
    "en": [
     "spray, bouquet (of flowers), wreath",
     "sheaf (of wheat)",
-    "spray, shower (of water, sparks)"
+    "spray, shower (of water, sparks)",
+    "(France, slang) vomit, puke"
    ],
    "pos": "nom",
    "rank": 10947,
@@ -274624,6 +274920,9 @@
      "fr": "Il a déposé une gerbe devant le monument.",
      "en": "He laid a wreath in front of the monument."
     }
+   ],
+   "accept": [
+    "sick"
    ]
   },
   {
@@ -274905,6 +275204,12 @@
      "fr": "Le chien a vidé sa gamelle.",
      "en": "The dog has emptied its bowl."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "boîte à lunch",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -274975,7 +275280,8 @@
    ],
    "synonyms": [
     {
-     "term": "vétilleux"
+     "term": "vétilleux",
+     "register": "littéraire"
     },
     {
      "term": "tatillon"
@@ -276570,7 +276876,8 @@
    ],
    "synonyms": [
     {
-     "term": "replet"
+     "term": "replet",
+     "register": "soutenu"
     },
     {
      "term": "potelé"
@@ -279330,7 +279637,8 @@
      "term": "mettre au monde"
     },
     {
-     "term": "donner le jour"
+     "term": "donner le jour",
+     "register": "soutenu"
     }
    ],
    "accept": [
@@ -281372,9 +281680,6 @@
    "synonyms": [
     {
      "term": "bulldozer"
-    },
-    {
-     "term": "bouldozeur"
     }
    ],
    "tags": [
@@ -282436,9 +282741,6 @@
      "term": "goûteux"
     },
     {
-     "term": "sapide"
-    },
-    {
      "term": "savoureux"
     }
    ],
@@ -282503,14 +282805,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "nazirite"
-    },
-    {
-     "term": "naziréen"
-    }
    ],
    "examples": [
     {
@@ -288702,16 +288996,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "fourgat",
-     "register": "populaire"
-    },
-    {
-     "term": "fourgue",
-     "register": "populaire"
-    }
-   ],
    "feminine": [
     "receleuse"
    ],
@@ -289360,11 +289644,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "nokhchi"
-    }
-   ],
    "examples": [
     {
      "fr": "Sa grand-mère parle le tchétchène.",
@@ -289994,6 +290273,12 @@
     {
      "fr": "C'est un café très fréquenté.",
      "en": "It's a very popular café."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "achalandé",
+     "region": "qc"
     }
    ]
   },
@@ -293511,7 +293796,8 @@
    ],
    "synonyms": [
     {
-     "term": "se réclamer de"
+     "term": "se réclamer de",
+     "card": "lx-reclamer-verb"
     }
    ],
    "accept": [
@@ -295399,6 +295685,12 @@
      "fr": "Agrafez les deux feuilles ensemble.",
      "en": "Staple the two sheets together."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "brocher",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -296758,7 +297050,8 @@
    ],
    "synonyms": [
     {
-     "term": "sépulcre"
+     "term": "sépulcre",
+     "register": "littéraire"
     },
     {
      "term": "tombe"
@@ -299581,7 +299874,8 @@
      "term": "hypothèse"
     },
     {
-     "term": "supputation"
+     "term": "supputation",
+     "register": "soutenu"
     }
    ],
    "antonyms": [
@@ -301178,11 +301472,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "hunanais"
-    }
    ],
    "examples": [
     {
@@ -304168,7 +304457,8 @@
    ],
    "synonyms": [
     {
-     "term": "faire ses délices de"
+     "term": "faire ses délices de",
+     "register": "soutenu"
     }
    ]
   },
@@ -304928,7 +305218,8 @@
    ],
    "synonyms": [
     {
-     "term": "CPGE"
+     "term": "CPGE",
+     "region": "fr"
     }
    ],
    "register": "familier",
@@ -305245,7 +305536,8 @@
    ],
    "synonyms": [
     {
-     "term": "consteller"
+     "term": "consteller",
+     "register": "littéraire"
     }
    ],
    "examples": [
@@ -305388,6 +305680,9 @@
    "synonyms": [
     {
      "term": "sèche-cheveux"
+    },
+    {
+     "term": "étendoir"
     }
    ],
    "tags": [
@@ -305886,6 +306181,13 @@
      "fr": "Son vieux tacot tombe en panne tous les mois.",
      "en": "His old banger breaks down every month."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "bazou",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -306250,7 +306552,8 @@
    "level": "C2",
    "term": "rustique",
    "en": [
-    "rustic"
+    "rustic",
+    "hardy (of a plant)"
    ],
    "pos": "adjectif",
    "rank": 12280,
@@ -306271,6 +306574,10 @@
     {
      "fr": "J'aime le charme rustique de cette auberge.",
      "en": "I like the rustic charm of this inn."
+    },
+    {
+     "fr": "Ce rosier est très rustique, il supporte le gel.",
+     "en": "This rose bush is very hardy, it can stand the frost."
     }
    ]
   },
@@ -307290,6 +307597,12 @@
     {
      "fr": "L'aide-soignante aide les patients à se laver.",
      "en": "The nursing assistant helps the patients to wash."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "préposé aux bénéficiaires",
+     "region": "qc"
     }
    ]
   },
@@ -308454,8 +308767,7 @@
    "level": "C2",
    "term": "magistral",
    "en": [
-    "masterly, brilliant",
-    "(cours magistral) lecture"
+    "masterly, brilliant"
    ],
    "pos": "adjectif",
    "rank": 12378,
@@ -308526,9 +308838,6 @@
     {
      "term": "dessous de bras",
      "register": "familier"
-    },
-    {
-     "term": "creux axillaire"
     }
    ],
    "examples": [
@@ -313630,11 +313939,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "bactériel"
-    }
-   ],
    "feminine": [
     "bactérienne"
    ],
@@ -315610,7 +315914,8 @@
    ],
    "synonyms": [
     {
-     "term": "ondoyer"
+     "term": "ondoyer",
+     "register": "littéraire"
     }
    ],
    "examples": [
@@ -318746,6 +319051,13 @@
      "fr": "C'est une classe turbulente, mais attachante.",
      "en": "It's an unruly but endearing class."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "malcommode",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -319577,7 +319889,8 @@
    ],
    "synonyms": [
     {
-     "term": "deviser"
+     "term": "deviser",
+     "register": "littéraire"
     },
     {
      "term": "discuter"
@@ -321753,6 +322066,11 @@
     {
      "term": "papotage",
      "register": "familier"
+    },
+    {
+     "term": "jasette",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "examples": [
@@ -321817,8 +322135,7 @@
    "level": "C2",
    "term": "découdre",
    "en": [
-    "to unstitch, to unpick",
-    "(en découdre avec) to fight it out with"
+    "to unstitch, to unpick"
    ],
    "pos": "verbe",
    "rank": 12936,
@@ -321826,10 +322143,6 @@
     {
      "fr": "J'ai décousu l'ourlet pour rallonger la jupe.",
      "en": "I unpicked the hem to make the skirt longer."
-    },
-    {
-     "fr": "Les deux équipes veulent en découdre.",
-     "en": "Both teams are ready to fight it out."
     }
    ],
    "tags": [
@@ -325385,7 +325698,8 @@
      "term": "irrattrapable"
     },
     {
-     "term": "indécrottable"
+     "term": "indécrottable",
+     "register": "familier"
     },
     {
      "term": "incorrigible"
@@ -328962,8 +329276,7 @@
    "level": "C2",
    "term": "fard",
    "en": [
-    "make-up (fard à paupières: eye shadow, fard à joues: blusher, sans fard: plainly)",
-    "(France, informal, piquer un fard) to go red"
+    "make-up (fard à paupières: eye shadow, fard à joues: blusher, sans fard: plainly)"
    ],
    "pos": "nom",
    "rank": 13230,
@@ -329211,7 +329524,8 @@
    ],
    "synonyms": [
     {
-     "term": "temple de la renommée"
+     "term": "temple de la renommée",
+     "region": "qc"
     }
    ],
    "examples": [
@@ -330363,7 +330677,8 @@
    ],
    "synonyms": [
     {
-     "term": "inexpugnable"
+     "term": "inexpugnable",
+     "register": "littéraire"
     }
    ],
    "accept": [
@@ -330834,7 +331149,7 @@
   {
    "id": "lx-parcmetre-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "parcmètre",
    "en": [
     "parking meter"
@@ -330849,6 +331164,13 @@
     {
      "fr": "Je n'ai plus de monnaie pour le parcmètre.",
      "en": "I have no change left for the parking meter."
+    }
+   ],
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "parcomètre",
+     "region": "qc"
     }
    ]
   },
@@ -332050,6 +332372,10 @@
    "synonyms": [
     {
      "term": "pansement"
+    },
+    {
+     "term": "diachylon",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -338342,7 +338668,8 @@
      "register": "familier"
     },
     {
-     "term": "occire"
+     "term": "occire",
+     "register": "littéraire"
     },
     {
      "term": "refroidir",
@@ -338441,7 +338768,8 @@
    ],
    "synonyms": [
     {
-     "term": "pugnace"
+     "term": "pugnace",
+     "register": "littéraire"
     }
    ],
    "feminine": [
@@ -339631,7 +339959,8 @@
    "gender": "f",
    "antonyms": [
     {
-     "term": "hyperglycémie"
+     "term": "hyperglycémie",
+     "register": "technique"
     }
    ],
    "tags": [
@@ -341551,7 +341880,9 @@
    ],
    "synonyms": [
     {
-     "term": "bisaïeule"
+     "term": "bisaïeule",
+     "register": "littéraire",
+     "card": "bisaieul"
     }
    ],
    "examples": [
@@ -341874,7 +342205,8 @@
      "term": "louangeur"
     },
     {
-     "term": "laudatif"
+     "term": "laudatif",
+     "register": "soutenu"
     },
     {
      "term": "dithyrambique"
@@ -348977,6 +349309,13 @@
      "fr": "Il collectionne les cartes postales kitsch.",
      "en": "He collects kitsch postcards."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "quétaine",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -349940,7 +350279,8 @@
    ],
    "synonyms": [
     {
-     "term": "seriner"
+     "term": "seriner",
+     "register": "familier"
     }
    ],
    "examples": [
@@ -353477,7 +353817,8 @@
    ],
    "synonyms": [
     {
-     "term": "bling-bling"
+     "term": "bling-bling",
+     "register": "familier"
     },
     {
      "term": "clinquant"
@@ -353855,7 +354196,8 @@
      "term": "obsolète"
     },
     {
-     "term": "suranné"
+     "term": "suranné",
+     "register": "soutenu"
     },
     {
      "term": "dépassé"
@@ -354515,11 +354857,6 @@
    "rank": 14293,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "rétinal"
-    }
    ],
    "feminine": [
     "rétinienne"
@@ -357768,7 +358105,8 @@
      "term": "rapidité"
     },
     {
-     "term": "promptitude"
+     "term": "promptitude",
+     "register": "soutenu"
     },
     {
      "term": "vitesse"
@@ -358213,7 +358551,7 @@
   {
    "id": "lx-condom-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "condom",
    "en": [
     "condom"
@@ -358349,7 +358687,6 @@
    "en": [
     "spindle",
     "bobbin (in lacemaking)",
-    "(fuseau horaire) time zone",
     "ski pants"
    ],
    "pos": "nom",
@@ -359464,11 +359801,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "subliminaire"
-    }
    ],
    "feminine": [
     "subliminale"
@@ -362630,8 +362962,7 @@
    ],
    "synonyms": [
     {
-     "term": "ictère",
-     "register": "soutenu"
+     "term": "ictère"
     }
    ],
    "examples": [
@@ -362910,7 +363241,8 @@
    ],
    "synonyms": [
     {
-     "term": "ravigoter"
+     "term": "ravigoter",
+     "register": "familier"
     }
    ],
    "antonyms": [
@@ -366351,10 +366683,6 @@
      "term": "sein"
     },
     {
-     "term": "tétin",
-     "register": "littéraire"
-    },
-    {
      "term": "pis"
     }
    ],
@@ -368082,9 +368410,6 @@
     {
      "term": "planche à neige",
      "region": "qc"
-    },
-    {
-     "term": "planche de neige"
     },
     {
      "term": "surf des neiges"
@@ -372003,7 +372328,8 @@
    ],
    "synonyms": [
     {
-     "term": "anathématiser"
+     "term": "anathématiser",
+     "register": "soutenu"
     }
    ],
    "examples": [
@@ -377968,7 +378294,8 @@
    "rank": 15280,
    "synonyms": [
     {
-     "term": "s'enamourer"
+     "term": "s'enamourer",
+     "register": "littéraire"
     },
     {
      "term": "s'enticher"
@@ -379445,7 +379772,8 @@
    ],
    "synonyms": [
     {
-     "term": "radiologiste"
+     "term": "radiologiste",
+     "region": "qc"
     }
    ],
    "examples": [
@@ -379844,7 +380172,8 @@
      "region": "fr"
     },
     {
-     "term": "œil au beurre noir"
+     "term": "œil au beurre noir",
+     "register": "familier"
     }
    ]
   },
@@ -381416,7 +381745,8 @@
    "rank": 15423,
    "antonyms": [
     {
-     "term": "infécond"
+     "term": "infécond",
+     "register": "soutenu"
     }
    ],
    "tags": [
@@ -381458,6 +381788,11 @@
     {
      "fr": "Les flamants dorment sur une patte.",
      "en": "Flamingos sleep on one leg."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "flamant rose"
     }
    ]
   },
@@ -382863,7 +383198,8 @@
     },
     {
      "term": "soupe au lait",
-     "register": "familier"
+     "register": "familier",
+     "card": "etre-soupe-au-lait"
     },
     {
      "term": "irritable"
@@ -384466,9 +384802,6 @@
    ],
    "synonyms": [
     {
-     "term": "feuille de boucher"
-    },
-    {
      "term": "hachoir"
     }
    ],
@@ -385708,8 +386041,7 @@
    "term": "polichinelle",
    "en": [
     "Punchinello",
-    "buffoon",
-    "(secret de Polichinelle) open secret"
+    "buffoon"
    ],
    "pos": "nom",
    "rank": 15611,
@@ -390847,9 +391179,6 @@
    ],
    "synonyms": [
     {
-     "term": "aldéhyde formique"
-    },
-    {
      "term": "méthanal"
     }
    ],
@@ -393339,6 +393668,7 @@
    "synonyms": [
     {
      "term": "Ski-Doo",
+     "register": "familier",
      "region": "qc"
     }
    ],
@@ -397264,10 +397594,11 @@
   {
    "id": "lx-chasse-neige-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "chasse-neige",
    "en": [
-    "snowplough (UK), snowplow (US)"
+    "snowplough (UK), snowplow (US)",
+    "(France, la chasse-neige) blowing snow (in a weather report)"
    ],
    "pos": "nom",
    "rank": 16107,
@@ -397285,6 +397616,9 @@
     {
      "term": "charrue",
      "region": "qc"
+    },
+    {
+     "term": "déneigeuse"
     }
    ]
   },
@@ -397332,7 +397666,8 @@
      "term": "hilarant"
     },
     {
-     "term": "à mourir de rire"
+     "term": "à mourir de rire",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -399998,7 +400333,8 @@
    "rank": 16217,
    "antonyms": [
     {
-     "term": "immodérément"
+     "term": "immodérément",
+     "register": "soutenu"
     },
     {
      "term": "excessivement"
@@ -401227,7 +401563,8 @@
     },
     {
      "term": "pastaga",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "examples": [
@@ -401260,7 +401597,8 @@
      "term": "prédécesseur"
     },
     {
-     "term": "annonciateur"
+     "term": "annonciateur",
+     "card": "annonciateur"
     }
    ],
    "tags": [
@@ -405386,6 +405724,12 @@
      "fr": "Ma grand-mère marche avec un déambulateur.",
      "en": "My grandmother walks with a walking frame."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "marchette",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -406136,11 +406480,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "barrot"
-    }
    ],
    "examples": [
     {
@@ -406930,7 +407269,7 @@
    "level": "C2",
    "term": "mononucléose",
    "en": [
-    "mononucleosis"
+    "glandular fever (UK), mononucleosis, mono (US)"
    ],
    "pos": "nom",
    "rank": 16509,
@@ -408086,6 +408425,12 @@
      "fr": "J'ai pris du paracétamol pour mon mal de tête.",
      "en": "I took some paracetamol for my headache."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "acétaminophène",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -409207,11 +409552,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "pennage"
-    }
    ],
    "examples": [
     {
@@ -411303,11 +411643,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "percevable"
-    }
-   ],
    "examples": [
     {
      "fr": "Un léger bruit était perceptible derrière le mur.",
@@ -411624,9 +411959,6 @@
     }
    ],
    "antonyms": [
-    {
-     "term": "alphabète"
-    },
     {
      "term": "lettré"
     }
@@ -413788,7 +414120,8 @@
    ],
    "synonyms": [
     {
-     "term": "gai luron"
+     "term": "gai luron",
+     "card": "lx-luron-noun"
     }
    ],
    "antonyms": [
@@ -414248,11 +414581,6 @@
    ],
    "pos": "adjectif",
    "rank": 16820,
-   "antonyms": [
-    {
-     "term": "répressible"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -414645,11 +414973,6 @@
    "gender": "mf",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "urologiste"
-    }
    ],
    "examples": [
     {
@@ -415645,8 +415968,7 @@
    "term": "sabler",
    "en": [
     "to sand, to grit",
-    "to sandblast",
-    "(sabler le champagne) to celebrate with champagne"
+    "to sandblast"
    ],
    "pos": "verbe",
    "rank": 16879,
@@ -415938,7 +416260,8 @@
    "gender": "f",
    "synonyms": [
     {
-     "term": "componction"
+     "term": "componction",
+     "register": "littéraire"
     },
     {
      "term": "remords"
@@ -417203,7 +417526,8 @@
    "rank": 16941,
    "antonyms": [
     {
-     "term": "au-dedans"
+     "term": "au-dedans",
+     "register": "littéraire"
     },
     {
      "term": "dedans"
@@ -417444,7 +417768,8 @@
    "rank": 16952,
    "synonyms": [
     {
-     "term": "enclore"
+     "term": "enclore",
+     "register": "soutenu"
     },
     {
      "term": "entourer"
@@ -418572,7 +418897,8 @@
    "level": "C2",
    "term": "ferrailleur",
    "en": [
-    "scrap merchant"
+    "scrap merchant",
+    "(dated) swordsman, duellist"
    ],
    "pos": "nom",
    "rank": 17000,
@@ -418590,6 +418916,10 @@
     {
      "fr": "Le ferrailleur a emporté la vieille cuisinière.",
      "en": "The scrap merchant took the old cooker away."
+    },
+    {
+     "fr": "Ce vieux ferrailleur a gagné tous ses duels.",
+     "en": "That old swordsman won all his duels."
     }
    ]
   },
@@ -418606,11 +418936,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "figuier commun"
-    }
    ],
    "examples": [
     {
@@ -419307,7 +419632,8 @@
    ],
    "synonyms": [
     {
-     "term": "atermoyer"
+     "term": "atermoyer",
+     "register": "soutenu"
     }
    ],
    "accept": [
@@ -420285,7 +420611,8 @@
    ],
    "synonyms": [
     {
-     "term": "nécromant"
+     "term": "nécromant",
+     "register": "littéraire"
     }
    ],
    "feminine": [
@@ -420536,7 +420863,8 @@
      "term": "intrépidité"
     },
     {
-     "term": "hardiesse"
+     "term": "hardiesse",
+     "register": "soutenu"
     },
     {
      "term": "imprudence"
@@ -420748,11 +421076,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "bard"
-    }
    ],
    "examples": [
     {
@@ -422930,6 +423253,11 @@
     {
      "fr": "Pique un clou de girofle dans l'oignon.",
      "en": "Stick a clove into the onion."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "clou de girofle"
     }
    ]
   },
@@ -425839,7 +426167,8 @@
    "rank": 17307,
    "synonyms": [
     {
-     "term": "hâve"
+     "term": "hâve",
+     "register": "littéraire"
     },
     {
      "term": "blême"
@@ -431144,7 +431473,8 @@
    ],
    "synonyms": [
     {
-     "term": "pénultième"
+     "term": "pénultième",
+     "register": "soutenu"
     }
    ],
    "feminine": [
@@ -434440,9 +434770,6 @@
    "gender": "m",
    "synonyms": [
     {
-     "term": "droit de vote"
-    },
-    {
      "term": "vote"
     },
     {
@@ -434973,9 +435300,6 @@
     },
     {
      "term": "gavant"
-    },
-    {
-     "term": "sciant"
     },
     {
      "term": "lourd"
@@ -435686,6 +436010,12 @@
      "fr": "Il y a toujours une grande affluence le samedi matin.",
      "en": "There's always a large crowd on Saturday mornings."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "achalandage",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -436340,17 +436670,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "pied-de-coq"
-    },
-    {
-     "term": "patte de poule"
-    },
-    {
-     "term": "crête de coq"
-    }
    ],
    "examples": [
     {
@@ -438851,8 +439170,7 @@
    "term": "râpé",
    "en": [
     "grated",
-    "threadbare",
-    "(informal, c'est râpé) it's off, no chance"
+    "threadbare"
    ],
    "pos": "adjectif",
    "rank": 17870,
@@ -441551,7 +441869,8 @@
     },
     {
      "term": "palu",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "tags": [
@@ -442648,9 +442967,6 @@
    ],
    "synonyms": [
     {
-     "term": "embrouillement"
-    },
-    {
      "term": "confusion"
     },
     {
@@ -443586,7 +443902,8 @@
    ],
    "synonyms": [
     {
-     "term": "langueur"
+     "term": "langueur",
+     "register": "littéraire"
     },
     {
      "term": "engourdissement"
@@ -444120,7 +444437,8 @@
    ],
    "synonyms": [
     {
-     "term": "œil au beurre noir"
+     "term": "œil au beurre noir",
+     "register": "familier"
     },
     {
      "term": "œil poché"
@@ -445486,7 +445804,8 @@
      "term": "odorant"
     },
     {
-     "term": "odoriférant"
+     "term": "odoriférant",
+     "register": "soutenu"
     }
    ],
    "tags": [
@@ -447714,11 +448033,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "fantomal"
-    }
-   ],
    "examples": [
     {
      "fr": "Une silhouette fantomatique traversa le jardin.",
@@ -448039,12 +448353,6 @@
     },
     {
      "term": "alcool méthylique"
-    },
-    {
-     "term": "carbinol"
-    },
-    {
-     "term": "esprit de bois"
     }
    ],
    "examples": [
@@ -450807,7 +451115,8 @@
    ],
    "synonyms": [
     {
-     "term": "irrésolution"
+     "term": "irrésolution",
+     "register": "soutenu"
     }
    ],
    "antonyms": [
@@ -453821,7 +454130,8 @@
    "gender": "m",
    "synonyms": [
     {
-     "term": "ponant"
+     "term": "ponant",
+     "register": "littéraire"
     },
     {
      "term": "ouest"
@@ -453998,6 +454308,12 @@
     {
      "fr": "Accroche ton manteau au portemanteau.",
      "en": "Hang your coat on the coat rack."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "patère",
+     "region": "qc"
     }
    ]
   },
@@ -457848,9 +458164,6 @@
    ],
    "synonyms": [
     {
-     "term": "osmanide"
-    },
-    {
      "term": "osmanli"
     }
    ],
@@ -458260,7 +458573,8 @@
    "gender": "f",
    "antonyms": [
     {
-     "term": "intempérance"
+     "term": "intempérance",
+     "register": "soutenu"
     }
    ],
    "tags": [
@@ -459821,15 +460135,13 @@
      "term": "addiction"
     },
     {
-     "term": "assuétude"
+     "term": "assuétude",
+     "register": "soutenu"
     }
    ],
    "antonyms": [
     {
      "term": "désaccoutumance"
-    },
-    {
-     "term": "inaccoutumance"
     }
    ],
    "tags": [
@@ -460240,9 +460552,6 @@
    "rank": 18796,
    "gender": "mf",
    "synonyms": [
-    {
-     "term": "cancérologiste"
-    },
     {
      "term": "oncologue"
     }
@@ -460921,7 +461230,8 @@
      "region": "fr"
     },
     {
-     "term": "huile de chauffage"
+     "term": "huile de chauffage",
+     "region": "qc"
     }
    ],
    "examples": [
@@ -461160,9 +461470,6 @@
     "fréquence"
    ],
    "synonyms": [
-    {
-     "term": "raire"
-    },
     {
      "term": "bramer"
     }
@@ -461838,14 +462145,6 @@
    "rank": 18862,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "discriminateur"
-    },
-    {
-     "term": "discriminatif"
-    }
    ],
    "examples": [
     {
@@ -463361,7 +463660,8 @@
      "term": "pareil"
     },
     {
-     "term": "kif-kif bourricot"
+     "term": "kif-kif bourricot",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -463945,7 +464245,9 @@
    ],
    "synonyms": [
     {
-     "term": "se gameler"
+     "term": "se gameler",
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "examples": [
@@ -465662,8 +465964,7 @@
    "level": "C2",
    "term": "dévolu",
    "en": [
-    "allotted (to), reserved (for)",
-    "(jeter son dévolu sur) to set one's heart on"
+    "allotted (to), reserved (for)"
    ],
    "pos": "adjectif",
    "rank": 19030,
@@ -466284,6 +466585,7 @@
    "synonyms": [
     {
      "term": "bête puante",
+     "register": "familier",
      "region": "qc"
     }
    ],
@@ -468416,9 +468718,6 @@
    ],
    "synonyms": [
     {
-     "term": "clapotage"
-    },
-    {
      "term": "clapotement"
     }
    ],
@@ -468647,7 +468946,8 @@
    "rank": 19159,
    "synonyms": [
     {
-     "term": "délétère"
+     "term": "délétère",
+     "register": "soutenu"
     },
     {
      "term": "nuisible"
@@ -468708,16 +469008,7 @@
    ],
    "synonyms": [
     {
-     "term": "étoile d'argent"
-    },
-    {
      "term": "étoile des neiges"
-    },
-    {
-     "term": "immortelle des neiges"
-    },
-    {
-     "term": "pied-de-lion"
     }
    ],
    "examples": [
@@ -472031,11 +472322,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "criminologiste"
-    }
-   ],
    "examples": [
     {
      "fr": "Une criminologue commente l'affaire à la radio.",
@@ -473173,7 +473459,8 @@
    ],
    "synonyms": [
     {
-     "term": "bagou"
+     "term": "bagou",
+     "register": "familier"
     },
     {
      "term": "volubilité"
@@ -473814,7 +474101,8 @@
    "synonyms": [
     {
      "term": "basket",
-     "region": "fr"
+     "region": "fr",
+     "card": "tp-baskets"
     }
    ],
    "accept": [
@@ -477523,9 +477811,6 @@
    "synonyms": [
     {
      "term": "contre-filet"
-    },
-    {
-     "term": "contrefilet"
     }
    ],
    "tags": [
@@ -479264,10 +479549,12 @@
      "term": "mensonger"
     },
     {
-     "term": "spécieux"
+     "term": "spécieux",
+     "register": "soutenu"
     },
     {
-     "term": "captieux"
+     "term": "captieux",
+     "register": "littéraire"
     },
     {
      "term": "trompeur"
@@ -484641,7 +484928,8 @@
      "term": "duelliste"
     },
     {
-     "term": "spadassin"
+     "term": "spadassin",
+     "register": "littéraire"
     }
    ],
    "examples": [
@@ -488172,9 +488460,6 @@
      "term": "ormeau"
     },
     {
-     "term": "haliotis"
-    },
-    {
      "term": "haliotide"
     },
     {
@@ -489505,11 +489790,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "ivraie enivrante"
-    }
    ],
    "examples": [
     {
@@ -492813,7 +493093,8 @@
    ],
    "synonyms": [
     {
-     "term": "abstème"
+     "term": "abstème",
+     "register": "littéraire"
     }
    ],
    "feminine": [
@@ -493131,9 +493412,6 @@
    "rank": 20233,
    "gender": "mf",
    "synonyms": [
-    {
-     "term": "bikeur"
-    },
     {
      "term": "motard"
     }
@@ -495626,10 +495904,6 @@
      "term": "beurré",
      "register": "familier",
      "region": "fr"
-    },
-    {
-     "term": "bleu",
-     "register": "populaire"
     },
     {
      "term": "blindé",

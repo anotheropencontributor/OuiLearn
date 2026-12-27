@@ -49,6 +49,7 @@ import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.components.UnsavedNotice
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
+import app.ouilearn.ui.entry.CardPageColumn
 import app.ouilearn.ui.entry.EditEntryScreen
 import app.ouilearn.ui.entry.EntryScreen
 import app.ouilearn.ui.entry.GrammarWordScreen
@@ -727,21 +728,23 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
         FirstWeeksRoute -> swipe(true) { FirstWeeksScreen(onClose = { nav.close() }) }
         is StudyRoute -> {
             val mode = StudyMode.entries.firstOrNull { it.name == route.mode } ?: StudyMode.All
-            StudyScreen(
-                topic = route.topic,
-                mode = mode,
-                more = route.more,
-                onClose = { nav.close() },
-                onOpenEntry = { nav.open(EntryRoute(it)) },
-                onOpenText = { nav.open(ReadingRoute(it)) },
-                onOpenLesson = { nav.open(LessonRoute(it)) },
-                onOpenLink = openLink,
-                // The next session takes this one's place, so Close still goes back where it started. A kind
-                // of card picked in the menu is all of them, and going on after a break is as many as the goal.
-                onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more, whole = !more)) },
-                words = route.words,
-                whole = route.whole,
-            )
+            Tappable(nav) {
+                StudyScreen(
+                    topic = route.topic,
+                    mode = mode,
+                    more = route.more,
+                    onClose = { nav.close() },
+                    onOpenEntry = { nav.open(EntryRoute(it)) },
+                    onOpenText = { nav.open(ReadingRoute(it)) },
+                    onOpenLesson = { nav.open(LessonRoute(it)) },
+                    onOpenLink = openLink,
+                    // The next session takes this one's place, so Close still goes back where it started. A kind
+                    // of card picked in the menu is all of them, and going on after a break is as many as the goal.
+                    onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more, whole = !more)) },
+                    words = route.words,
+                    whole = route.whole,
+                )
+            }
         }
         is EntryRoute -> {
             var noteFocused by remember { mutableStateOf(false) }
@@ -771,9 +774,11 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             swipe(!writing) { NoteScreen(route, onBack = { nav.close() }, onOpen = { nav.open(it) }, onFocus = { writing = it }) }
         }
         is GrammarWordRoute -> swipe(true) { GrammarWordPage(route.term, nav) { nav.close() } }
-        is EditRoute -> EditEntryScreen(route.id, route.term, route.sentence, onList = { nav.replace(WordListRoute()) }) { saved ->
-            // A new card opens on its page once saved.
-            if (saved != null && route.id == null) nav.replace(EntryRoute(saved)) else nav.close()
+        is EditRoute -> CardPageColumn {
+            EditEntryScreen(route.id, route.term, route.sentence, onList = { nav.replace(WordListRoute()) }) { saved ->
+                // A new card opens on its page once saved.
+                if (saved != null && route.id == null) nav.replace(EntryRoute(saved)) else nav.close()
+            }
         }
         // A list opens as the note that keeps it, which has its words to practise.
         is WordListRoute -> WordListScreen(route.received, onClose = { nav.close() }, onDone = { nav.replace(NoteRoute(it)) })

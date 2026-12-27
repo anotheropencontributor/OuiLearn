@@ -75,6 +75,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.WordBlock
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.balancedLines
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
@@ -316,6 +317,8 @@ private fun EndNote(text: String) {
         text,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().balancedLines(text),
     )
 }
 
@@ -368,9 +371,10 @@ private const val ALMOST_NONE = 5
 /**
  * What the session was about: the words met for the first time, then the ones that slipped. Each opens its
  * page. One that slipped and is often got wrong says how, with the way to the words or the mistake.
+ * They are the [last] thing on the page while the session waits.
  */
 @Composable
-internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit, onOpenLink: (AppLink) -> Unit) {
+internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit, onOpenLink: (AppLink) -> Unit, last: Boolean = false) {
     @Composable
     fun items(entries: List<Entry>) = entries.map {
         ReviewItem(AnnotatedString(fr(it.headwordFor(state.settings))), it.en.take(PROMPT_GLOSSES).map { gloss -> en(gloss) }.joinToString("; "), onOpen = { onOpenEntry(it.id) }, lookOut = state.pitfalls[it.id]?.let { found -> lookOut(found, onOpenLink) })
@@ -379,6 +383,7 @@ internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit, on
         WordBlock(
             stringResource(Res.string.study_done_met) to items(state.metWords),
             stringResource(Res.string.study_done_slipping) to items(state.slippedWords),
+            last = last,
         )
     }
 }

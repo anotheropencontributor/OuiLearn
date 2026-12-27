@@ -39,7 +39,7 @@ private interface PageWords {
     fun need()
 }
 
-/** The [PageWords] around, or null where no word can be tapped, such as on a study card. */
+/** The [PageWords] around, or null where no word can be tapped, such as in setup. */
 private val LocalPageWords = compositionLocalOf<PageWords?> { null }
 
 /** For a page without texts of its own. Finding words takes the whole word list, so it waits for a sentence that needs it. */
@@ -82,12 +82,26 @@ fun TapWords(tools: WordTools, content: @Composable () -> Unit) {
  * away, so every caller says whether that is over. It is true where nothing is asked. No word is underlined here: the sentence is there to be read, not studied.
  */
 @Composable
-fun FrenchText(text: AnnotatedString, style: TextStyle, answered: Boolean, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
+fun FrenchText(text: AnnotatedString, style: TextStyle, answered: Boolean, modifier: Modifier = Modifier, color: Color = Color.Unspecified) =
+    TappedText(text, style, answered, modifier, color, TextPart.All)
+
+/** A synonym without a page of its own, such as « je suis ravi pour toi »: each of its words opens its sheet. */
+@Composable
+fun FrenchPhrase(term: String, style: TextStyle) =
+    TappedText(remember(term) { AnnotatedString(term) }, style, answered = true, Modifier, Color.Unspecified, TextPart.Term)
+
+/** An English note, where the French it quotes can be tapped: « Repartir ». */
+@Composable
+fun NoteText(text: String, style: TextStyle) =
+    TappedText(remember(text) { AnnotatedString(text) }, style, answered = true, Modifier, Color.Unspecified, TextPart.Quotes)
+
+@Composable
+private fun TappedText(text: AnnotatedString, style: TextStyle, answered: Boolean, modifier: Modifier, color: Color, part: TextPart) {
     val words = LocalPageWords.current.takeIf { answered }
     if (words != null) LaunchedEffect(words) { words.need() }
     val tools = words?.tools
     val marks = tools?.marks?.collectAsStateWithLifecycle()?.value
-    MarkedText(text, remember(marks) { marks?.copy(underline = false) }, style, onWord = { tools?.open(it) }, modifier, color)
+    MarkedText(text, remember(marks, part) { marks?.copy(underline = false, part = part) }, style, onWord = { tools?.open(it) }, modifier, color, french = part != TextPart.Quotes)
 }
 
 @Composable

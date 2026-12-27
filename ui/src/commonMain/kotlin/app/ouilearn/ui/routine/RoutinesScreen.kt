@@ -74,6 +74,7 @@ import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
@@ -357,6 +358,7 @@ private fun PlanLine(plan: Routine, titles: Map<RoutineStep, String>, onOpen: ()
 private fun PlanPanel(plan: Routine, titles: Map<RoutineStep, String>, onOpen: () -> Unit, end: @Composable () -> Unit) {
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     val today by routineViewModel().today.collectAsStateWithLifecycle()
+    val shown = shownAtFirst(plan.items.size, STEPS_SHOWN)
     Panel(onOpen, Modifier.fillMaxWidth().semantics { role = Role.Button }) {
         Column(Modifier.padding(start = Spacing.l, top = Spacing.xs, bottom = Spacing.l)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -364,14 +366,14 @@ private fun PlanPanel(plan: Routine, titles: Map<RoutineStep, String>, onOpen: (
                 PlanEnd(end)
             }
             Column(Modifier.padding(end = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                plan.items.take(STEPS_SHOWN).forEach { item ->
+                plan.items.take(shown).forEach { item ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                         Icon(item.kind.stepIcon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                         Text(shortName(item.step, titles), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                         itemDays(item, plan.days, today?.today)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = quiet) }
                     }
                 }
-                val more = plan.items.size - STEPS_SHOWN
+                val more = plan.items.size - shown
                 if (more > 0) {
                     Text(pluralStringResource(Res.plurals.routine_more_steps, more, more), style = MaterialTheme.typography.bodyMedium, color = quiet, modifier = Modifier.padding(start = 20.dp + Spacing.m))
                 }
@@ -400,6 +402,6 @@ private fun planText(plan: Routine, titles: Map<RoutineStep, String>): String = 
     val title = shortName(item.step, titles)
     val days = if (item.kind.named || plan.daysOf(item) == Routine.ALL_DAYS) null else routineDaysText(plan.daysOf(item))
     if (days == null) title else stringResource(Res.string.routines_step_days, title, days)
-}.joinToString(" · ")
+}.joinToString("\u00A0· ")
 
 private const val STEPS_SHOWN = 4

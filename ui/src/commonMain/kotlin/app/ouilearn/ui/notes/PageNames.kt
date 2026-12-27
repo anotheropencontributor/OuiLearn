@@ -12,6 +12,8 @@
 package app.ouilearn.ui.notes
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -19,11 +21,17 @@ import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.Practice
@@ -51,6 +59,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.platform.DateStyle
@@ -67,6 +76,7 @@ import app.ouilearn.ui.res.note_kind_situation
 import app.ouilearn.ui.res.note_kind_text
 import app.ouilearn.ui.res.note_kind_word
 import app.ouilearn.ui.res.notes_on_page
+import app.ouilearn.ui.res.search_show_all
 import kotlinx.datetime.daysUntil
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -166,13 +176,20 @@ fun NotesOnPage(page: NotePage, onOpen: (Any) -> Unit, modifier: Modifier = Modi
 @Composable
 internal fun NoteRows(notes: List<FreeNoteEntity>, line: @Composable (FreeNoteEntity) -> String?, onOpen: (Any) -> Unit) {
     val open = rememberNoteOpener(onOpen)
+    var all by rememberSaveable { mutableStateOf(false) }
+    val shown = if (all) notes else notes.take(shownAtFirst(notes.size, NEWEST))
     Column(Modifier.bleed(PLACE_INSET)) {
-        notes.take(MOST_ROWS).forEachIndexed { i, note ->
+        shown.forEachIndexed { i, note ->
             if (i > 0) PlaceDivider()
             PlaceRow(null, note.shownTitle(), line(note), { open(note.id) }, french = note.kind == NoteKind.Kept.name, lines = 1)
+        }
+        if (shown.size < notes.size) {
+            TextButton(onClick = { all = true }, contentPadding = PaddingValues(horizontal = PLACE_INSET), modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(Res.string.search_show_all, notes.size))
+            }
         }
     }
 }
 
-/** A page shows its newest notes. The rest are in My notes. */
-private const val MOST_ROWS = 6
+/** How many of its newest notes a page shows until it is asked for the rest. */
+private const val NEWEST = 6

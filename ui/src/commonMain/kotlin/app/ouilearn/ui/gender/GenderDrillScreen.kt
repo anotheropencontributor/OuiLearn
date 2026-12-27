@@ -68,6 +68,7 @@ import app.ouilearn.ui.components.AnswerMark
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
+import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndChoices
@@ -556,11 +557,10 @@ private fun Question(
             asked = question.term,
             under = if (question.meaning.isBlank()) null else {
                 {
-                    Text(
+                    CentredLine(
                         en(question.meaning),
-                        style = if (double) MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.bodyLarge,
-                        color = if (double) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
+                        if (double) MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.bodyLarge,
+                        if (double) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             },

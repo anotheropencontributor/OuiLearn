@@ -96,6 +96,7 @@ import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.KeyHandler
+import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NativeBarButton
@@ -491,9 +492,9 @@ private fun StudyPage(
                         onNext = { onStudyMode(it, false) },
                         onMore = onMore,
                         onClose = onClose,
-                        words = { SessionWords(state, onOpenEntry, onOpenLink) },
+                        words = { SessionWords(state, onOpenEntry, onOpenLink, last = true) },
                     )
-                    else -> StudyCardMenu(state, vm, onOpenEntry) { CardView(state, vm, afloat = column.isSpecified, underSwitch = switchShown && !panel && !slim, onOpenEntry = onOpenEntry, onFoot = { footLine = it }) }
+                    else -> StudyCardMenu(state, vm, onOpenEntry) { CardView(state, vm, afloat = column.isSpecified, underSwitch = switchShown && !panel && !slim, onOpenEntry = onOpenEntry, onOpenGrammar = { onOpenLink(AppLink(LinkKind.GrammarWord, it, it)) }, onFoot = { footLine = it }) }
                 }
                 // An end screen says the goal is reached in its own panel, and a banner would sit on its heading.
                 val onEnd = goalDay != null && !state.loading && (state.finished || state.waitingUntil != null)

@@ -77,6 +77,7 @@ import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
+import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.CheckRow
 import app.ouilearn.ui.components.EndChoices
 import app.ouilearn.ui.components.EndPage
@@ -113,6 +114,7 @@ import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.asTallAsLetters
 import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
@@ -1046,10 +1048,14 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
         },
         under = when {
             gap -> {
-                { Text(en(example!!.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center) }
+                { CentredLine(en(example!!.en), MaterialTheme.typography.bodyMedium) }
             }
             atWork != null -> {
-                { FrenchText(highlighted(atWork), ExampleStyle.copy(fontFamily = LocalCardFont.current, textAlign = TextAlign.Center), answered = answered) }
+                {
+                    val sentence = highlighted(atWork)
+                    val style = ExampleStyle.copy(fontFamily = LocalCardFont.current, textAlign = TextAlign.Center)
+                    FrenchText(sentence, style, answered = answered, modifier = Modifier.asTallAsLetters(sentence.text, style, balanced = true))
+                }
             }
             else -> null
         },
@@ -1204,6 +1210,8 @@ private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Setti
                     end = { AddButton(added) { vm.add(listOf(item)) } },
                 )
             },
+            // The button that adds them all. Its room stays once it is gone, so no row goes with it.
+            below = if (results.missed.size > 1) 60.dp else 0.dp,
         )
         val toAdd = results.missed.filter { it.id !in inQueue && it.id !in own }
         if (toAdd.size > 1) {

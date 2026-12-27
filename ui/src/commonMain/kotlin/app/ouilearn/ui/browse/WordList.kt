@@ -102,13 +102,13 @@ import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppSheet
+import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.FamilyChip
-import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LIST_PANE_WIDTH
 import app.ouilearn.ui.components.LevelChips
@@ -120,7 +120,6 @@ import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.NothingOpen
 import app.ouilearn.ui.components.PagePane
 import app.ouilearn.ui.components.PageScaffold
-import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
@@ -388,6 +387,9 @@ fun WordListScreen(
                                 }
                             }
                         }
+                        // When all of the cards were searched and none matches, there are no parts to choose between and nothing to sort.
+                        // The filters stay, since they can add verb forms: « -erions » is in no card and in thousands of forms.
+                        val nothing = filter.searching && filter.part == ListPart.All && !filter.leavesOut && settings?.strictAccentsSearch != true && results?.items?.isEmpty() == true
                         // On a phone held sideways, with very large text, or with many filters, the choices scroll away with the words, which would have no room left.
                         val choices: @Composable () -> Unit = {
                             Column {
@@ -398,13 +400,15 @@ fun WordListScreen(
                                         Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
                                     )
                                 }
-                                ConnectedChoices(
-                                    ListPart.entries.map { part -> ConnectedChoice(stringResource(part.label), part.icon, results?.counts?.of(part)) },
-                                    selected = filter.part.ordinal,
-                                    onSelect = { vm.part(ListPart.entries[it]) },
-                                    padding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp),
-                                    counted = true,
-                                )
+                                if (!nothing) {
+                                    ConnectedChoices(
+                                        ListPart.entries.map { part -> ConnectedChoice(stringResource(part.label), part.icon, results?.counts?.of(part)) },
+                                        selected = filter.part.ordinal,
+                                        onSelect = { vm.part(ListPart.entries[it]) },
+                                        padding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp),
+                                        counted = true,
+                                    )
+                                }
                                 // They wrap, since what is off the edge of a row that scrolls sideways is missed, and a mouse wheel doesn't move it.
                                 FlowRow(
                                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -441,43 +445,45 @@ fun WordListScreen(
                                     if (filter.families.isNotEmpty()) {
                                         FamilyChip(filter.family, filter.families, results?.takeIf { it.filter.part == filter.part && it.filter.kind == filter.kind }?.families, stringResource(Res.string.family_help_browse), vm::family)
                                     }
-                                    Box {
-                                        val shown = filter.shownSort
-                                        val sortDescription = stringResource(Res.string.browse_sort_order, sortLabel(shown))
-                                        // Marked while the learner's own pick is in use rather than the usual order.
-                                        ChoiceChip(
-                                            selected = filter.sort != null,
-                                            onClick = { showSort = true },
-                                            label = { Text(sortLabel(shown)) },
-                                            leadingIcon = {
-                                                Icon(
-                                                    Icons.AutoMirrored.Outlined.Sort,
-                                                    contentDescription = null,
-                                                    modifier = Modifier.size(18.dp),
-                                                )
-                                            },
-                                            modifier = Modifier.saysInstead {
-                                                role = Role.DropdownList
-                                                contentDescription = sortDescription
-                                                onClick { showSort = true; true }
-                                            },
-                                        )
-                                        ChoiceMenu(
-                                            expanded = showSort,
-                                            onDismissRequest = { showSort = false },
-                                            // Best match needs something typed to match against.
-                                            options = BrowseSort.entries.filter { it != BrowseSort.BestMatch || filter.searching },
-                                            selected = shown,
-                                            label = { sortLabel(it) },
-                                            onSelect = vm::sort,
-                                            help = { s ->
-                                                when (s) {
-                                                    BrowseSort.BestMatch -> stringResource(Res.string.browse_sort_best_help)
-                                                    BrowseSort.Status -> stringResource(Res.string.browse_sort_status_help)
-                                                    else -> null
-                                                }
-                                            },
-                                        )
+                                    if (!nothing) {
+                                        Box {
+                                            val shown = filter.shownSort
+                                            val sortDescription = stringResource(Res.string.browse_sort_order, sortLabel(shown))
+                                            // Marked while the learner's own pick is in use rather than the usual order.
+                                            ChoiceChip(
+                                                selected = filter.sort != null,
+                                                onClick = { showSort = true },
+                                                label = { Text(sortLabel(shown)) },
+                                                leadingIcon = {
+                                                    Icon(
+                                                        Icons.AutoMirrored.Outlined.Sort,
+                                                        contentDescription = null,
+                                                        modifier = Modifier.size(18.dp),
+                                                    )
+                                                },
+                                                modifier = Modifier.saysInstead {
+                                                    role = Role.DropdownList
+                                                    contentDescription = sortDescription
+                                                    onClick { showSort = true; true }
+                                                },
+                                            )
+                                            ChoiceMenu(
+                                                expanded = showSort,
+                                                onDismissRequest = { showSort = false },
+                                                // Best match needs something typed to match against.
+                                                options = BrowseSort.entries.filter { it != BrowseSort.BestMatch || filter.searching },
+                                                selected = shown,
+                                                label = { sortLabel(it) },
+                                                onSelect = vm::sort,
+                                                help = { s ->
+                                                    when (s) {
+                                                        BrowseSort.BestMatch -> stringResource(Res.string.browse_sort_best_help)
+                                                        BrowseSort.Status -> stringResource(Res.string.browse_sort_status_help)
+                                                        else -> null
+                                                    }
+                                                },
+                                            )
+                                        }
                                     }
                                     val count = filter.activeCount
                                     val filters = if (count > 0) stringResource(Res.string.browse_filters_count, count) else stringResource(Res.string.browse_filters)
@@ -716,9 +722,8 @@ fun WordListScreen(
                                                     ListItem(
                                                         content = {
                                                             TermAndTags(fr(row.term), frenchRowStyle) {
-                                                                row.gender?.let { g -> Gender.entries.firstOrNull { it.name == g }?.let { GenderTag(it) } }
                                                                 // « fin de semaine » and « week-end » have the same meaning beside them.
-                                                                row.regional()?.let { RegionTag(it) }
+                                                                CardTags(region = row.regional() ?: Region.All, gender = Gender.entries.firstOrNull { it.name == row.gender })
                                                             }
                                                         },
                                                         supportingContent = {

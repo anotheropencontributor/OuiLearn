@@ -65,6 +65,15 @@ class WordMarkerTest {
     }
 
     @Test
+    fun aLeftOutApostropheIsPutBack() {
+        for ((typed, written) in listOf(
+            "lecole" to "l'ecole", "Jaime lécole" to "j'aime l'école", "daujourdhui" to null, "l'école" to null, "tout" to null, "my" to null, "man" to null,
+        )) {
+            assertEquals(written, small.withApostrophes(typed), typed)
+        }
+    }
+
+    @Test
     fun longestExpressionWins() {
         assertEquals(listOf("tout à fait" to "tout-a-fait"), found("C'est tout à fait ça."))
         assertEquals(listOf("Tout" to "tout"), found("Tout va bien ?").take(1))
@@ -283,7 +292,7 @@ class WordMarkerTest {
         assertEquals("lx-pouvoir-noun", id("L'armée a pris le pouvoir.", "pouvoir"))
         assertEquals("lx-mal-noun", id("Le mal est fait.", "mal"))
         assertEquals("lx-mal-noun", id("J'ai mal à la tête.", "mal"))
-        assertEquals("lx-mal-adv", id("Ce n'est pas mal du tout.", "mal"))
+        assertEquals("pas-mal", id("Ce n'est pas mal du tout.", "pas mal"))
         assertEquals("lx-meme-adj", id("Au même moment, elle est entrée.", "même"))
         assertEquals("lx-passe-noun", id("Il pense au passé.", "passé"))
         assertEquals("lx-aider-verb", id("Elle aide tout le monde.", "aide"))
@@ -309,7 +318,7 @@ class WordMarkerTest {
         assertEquals("lx-pouvoir-verb", id("Pouvez-vous m'aider ?", "pouvez"))
         assertEquals("grammar:me", id("Pouvez-vous m'aider ?", "m"))
         assertEquals("grammar:parce que", id("Je reste parce qu'il pleut.", "parce qu"))
-        assertEquals("lx-pleuvoir-verb", id("Je reste parce qu'il pleut.", "pleut"))
+        assertEquals("il-pleut", id("Je reste parce qu'il pleut.", "il pleut"))
         assertEquals("grammar:de", id("Merci d'être venu.", "d"))
         // The two halves of a negation are one meaning, and the verb between them keeps its own.
         assertEquals("grammar:ne... que", id("L'homme n'est qu'un roseau.", "n"))
@@ -358,7 +367,7 @@ class WordMarkerTest {
         assertEquals("lx-manger-verb", id("Il cueille une pomme pour la manger.", "manger"))
         assertEquals("lx-dire-verb", id("Il veut le dire.", "dire"))
         assertEquals("lx-avoir-verb", id("Elle me l'offrait après l'avoir trempé.", "avoir"))
-        assertEquals("lx-lever-noun", id("Il attendait le froid moins vif après le lever du jour.", "lever"))
+        assertEquals("lx-lever-noun", id("Il attendait un froid moins vif après le lever de la lune.", "lever"))
         assertEquals("lx-rose-noun", id("Je voudrais que la rose Fût encore au rosier.", "rose"))
         assertEquals("lx-voisin-noun", id("Ma voisine est bavarde.", "voisine"))
         assertEquals("lx-mieux-adv", id("Le bon sens est la chose du monde la mieux partagée.", "mieux"))
@@ -395,7 +404,7 @@ class WordMarkerTest {
         assertEquals("lx-petit-adj", id("Il fait un petit somme.", "petit"))
         assertEquals("le-la-somme", id("Il fait un petit somme.", "somme"))
         assertEquals("lx-droit-noun", id("Par le même droit, il parle.", "droit"))
-        assertEquals("lx-bas-noun", id("Il habite en bas.", "bas"))
+        assertEquals("en-bas", id("Il habite en bas.", "en bas"))
         assertEquals("lx-partir-verb", id("Elle est partie hier.", "partie"))
         assertEquals("lx-faire-verb", id("Ils ont été faits ici.", "faits"))
         assertEquals("d-une-part-d-autre-part", id("D'une part, c'est cher ; d'autre part, c'est loin.", "d'autre part"))
@@ -614,11 +623,13 @@ class WordMarkerTest {
     fun aParticipleAfterEteIsTheVerbWhereTheAdjectiveMeansSomethingElse() {
         val marker = bundledMarker()
         fun word(text: String, form: String): String? = marker.tappable(text).first { it.text == form }.word?.id
-        // Raised, borrowed, founded, and treated, not high, stilted, justified, and well-groomed.
+        // Raised, borrowed, founded, treated, removed, and hit, not high, stilted, justified, well-groomed, secluded, and moved.
         assertEquals("lx-elever-verb", word("Elle a été élevée à la campagne.", "élevée"))
         assertEquals("lx-emprunter-verb", word("Le livre a été emprunté hier.", "emprunté"))
         assertEquals("lx-fonder-verb", word("La ville a été fondée en 1608.", "fondée"))
         assertEquals("lx-soigner-verb", word("Il a été soigné à l'hôpital.", "soigné"))
+        assertEquals("lx-retirer-verb", word("La tumeur a été retirée hier.", "retirée"))
+        assertEquals("lx-toucher-verb", word("La ville a été touchée hier.", "touchée"))
         // The adjective without « été », and where both mean the same.
         assertEquals("lx-eleve-adj", word("Le prix est élevé.", "élevé"))
         assertEquals("lx-blesse-adj", word("Il a été blessé hier.", "blessé"))
@@ -839,7 +850,8 @@ class WordMarkerTest {
             "il-reste" to "Il restera deux places.",
             "hors-de-question" to "C'est hors de question !",
             "hors-de-question" to "Il était hors de question de partir.",
-            "pas-question-de" to "Pas question !",
+            "pas-question" to "Pas question !",
+            "pas-question-de" to "Pas question de partir !",
             "rien-a-faire" to "J'ai tout essayé, rien à faire.",
             "ou-est" to "Dis-moi où est la gare.",
             "plutot-que" to "Je prends le train plutôt que la voiture.",
@@ -1000,6 +1012,107 @@ class WordMarkerTest {
             "Il te suffit de demander." to "Il te suffit de=il-suffit-de",
             "Les arbres sont en fleurs." to "en fleurs=en-fleur",
             "C'est perdre son temps." to "perdre son temps=perdre-son-temps",
+            "Je donne ma langue au chat." to "donne ma langue au chat=donner-sa-langue-au-chat",
+            "Ne perds pas ton temps." to "perds=perdre-son-temps pas=lx-pas-adv ton temps=perdre-son-temps",
+            "Les enfants font leur lit." to "font leur lit=faire-son-lit",
+            "Vous faites vos devoirs." to "faites vos devoirs=faire-ses-devoirs",
+            "Elle a fait mon lit." to "a fait=lx-faire-verb",
+            "Elles viennent toutes les deux." to "toutes les deux=tous-les-deux",
+            "Elle va faire mon lit." to "faire=lx-faire-verb",
+            "Peux-tu faire mon lit ?" to "faire=lx-faire-verb",
+            "Ma sœur va faire mon lit." to "faire=lx-faire-verb",
+            "Il va falloir retrousser nos manches." to "retrousser nos manches=retrousser-ses-manches",
+            "Il est temps de faire nos valises." to "faire nos valises=faire-sa-valise",
+            "Il m'aide à faire mes devoirs." to "faire mes devoirs=faire-ses-devoirs",
+            "Je vous promets de faire mon lit." to "faire mon lit=faire-son-lit",
+            "Pense à faire ton lit." to "faire ton lit=faire-son-lit",
+            "Il vient tous les deux ou trois jours." to "deux=deux ou=grammar:ou trois=trois jours=lx-jour-noun",
+            "Ils partent tous les deux à trois heures." to "tous les deux=tous-les-deux",
+            "Ils vont tous les deux à Paris." to "tous les deux=tous-les-deux",
+            "Qu'est-ce que tu fais semblant de lire ?" to "fais semblant=faire-semblant",
+            "Il me regarde de haut en bas." to "haut=lx-haut-noun en=grammar:en bas=lx-bas-noun",
+            "Il m'a fait un tour." to "tour=le-la-tour",
+            "Des tripes à la mode de Caen." to "mode=le-la-mode",
+            "Une grande école primaire." to "grande=lx-grand-adj",
+            "C'était un bon retour." to "bon=lx-bon-adj retour=lx-retour-noun",
+            "Allez, bon retour !" to "bon retour=bon-retour",
+            "Il joue au go." to "go=lx-go-noun",
+            "Il est venu tout de go." to "tout de go=tout-de-go",
+            "Il dort à poil." to "à poil=a-poil",
+            "Un chien à poil long." to "à=grammar:à poil=lx-poil-noun",
+            "À la rigueur, prends le mien." to "À la rigueur=a-la-rigueur",
+            "On se prépare à la rigueur de l'hiver." to "rigueur=lx-rigueur-noun",
+            "Il a gagné de justesse." to "de justesse=de-justesse",
+            "Son jeu manque de justesse." to "justesse=lx-justesse-noun",
+            "On est restés en rade." to "en rade=fr-en-rade",
+            "Le bateau est en rade de Brest." to "rade=lx-rade-noun",
+            "Elle fait du boudin dans son coin." to "fait du boudin=faire-du-boudin",
+            "Il fait du boudin noir." to "boudin=lx-boudin-noun",
+            "Je prends mon pied quand je danse." to "prends mon pied=prendre-son-pied",
+            "Il a pris son pied gauche dans le tapis." to "pied=lx-pied-noun",
+            "Ça fait un bail !" to "Ça fait un bail=ca-fait-un-bail",
+            "Ça fait un bail de trois ans." to "bail=lx-bail-noun",
+            "C'est pas tes oignons !" to "C'est pas tes oignons=pas-tes-oignons",
+            "C'est pas mes oignons." to "C'est pas mes oignons=pas-tes-oignons",
+            "Ce n'est pas vos oignons." to "Ce n'est pas vos oignons=pas-tes-oignons",
+            "Un chat à poil blanc." to "à=grammar:à poil=lx-poil-noun",
+            "Elle vend du gibier à poil." to "poil=lx-poil-noun",
+            "Il tient à la rigueur scientifique." to "rigueur=lx-rigueur-noun",
+            "Face à la rigueur budgétaire, ils ont cédé." to "rigueur=lx-rigueur-noun",
+            "C'est une question de justesse." to "justesse=lx-justesse-noun",
+            "Le navire mouille en rade." to "rade=lx-rade-noun",
+            "C'est râpé, on ne partira pas." to "C'est râpé=c-est-rape",
+            "Le tissu, c'est râpé aux coudes." to "râpé=lx-rape-adj",
+            "C'est de l'hébreu pour moi." to "C'est de l'hébreu=c-est-de-l-hebreu",
+            "C'est de l'hébreu ancien." to "hébreu=lx-hebreu-noun",
+            "Bon débarras !" to "Bon débarras=bon-debarras",
+            "Il y a un bon débarras à la cave." to "débarras=lx-debarras-noun",
+            "C'est le pompon !" to "C'est le pompon=c-est-le-pompon",
+            "C'est le pompon rouge qui me plaît." to "pompon=lx-pompon-noun",
+            "Tu as la patate dans la main." to "patate=lx-patate-noun",
+            "J'ai la patate au réveil." to "ai la patate=fr-avoir-la-patate",
+            "Des cercles vicieux." to "cercles vicieux=cercle-vicieux",
+            "Des brebis galeuses." to "brebis galeuses=brebis-galeuse",
+            "Il a eu le coup de foudre pour elle." to "a eu le coup de foudre=coup-de-foudre",
+            "C'est le coup de foudre." to "coup de foudre=coup-de-foudre-noun",
+            "Ce sont des plats faits maison." to "faits maison=fait-maison",
+            "Une tarte faite maison." to "faite maison=fait-maison",
+            "Les Suisses votent dimanche." to "Suisses=lx-suisse-adj",
+            "Le Suisse a gagné la course." to "Suisse=lx-suisse-adj",
+            "LA SUISSE" to "SUISSE=suisse-pays",
+            "Mon voisin est Suisse." to "Suisse=lx-suisse-adj",
+            "La rivière Saint-Jean." to "Saint=lx-saint-noun Jean=lx-jean-noun",
+            "On fait un feu à la Saint-Jean." to "Saint-Jean=saint-jean",
+            "Il admire Toussaint Louverture." to "Toussaint=null",
+            "A priori, oui." to "A priori=a-priori",
+            "C'est à priori possible." to "à priori=a-priori",
+            "Il vient tous les deux jours." to "les=grammar:les deux=deux jours=lx-jour-noun",
+            "On fait un tour au marché ?" to "fait un tour=faire-un-tour au=grammar:au marché=lx-marche-noun",
+            "Mets ton téléphone en mode avion." to "en=grammar:en mode avion=mode-avion",
+            "Je me couche tôt en semaine." to "en semaine=en-semaine",
+            "Ça change de semaine en semaine." to "semaine=lx-semaine-noun en=grammar:en semaine=lx-semaine-noun",
+            "Elle a fait une grande école." to "grande école=fr-grande-ecole",
+            "Il entre à la grande école." to "grande=lx-grand-adj école=lx-ecole-noun",
+            "Il fait un tour de magie." to "tour=le-la-tour de=grammar:de magie=lx-magie-noun",
+            "C'est tout, merci." to "C'est tout=c-est-tout",
+            "C'est tout petit." to "petit=lx-petit-adj",
+            "Où vas-tu ?" to "Où vas-tu=ou-vas-tu",
+            "Où vas-tu dormir ?" to "Où=grammar:où vas=lx-aller-verb tu=grammar:tu dormir=lx-dormir-verb",
+            "Qui est-ce ?" to "Qui est-ce=qui-est-ce",
+            "Ce soir, on reste à la maison." to "Ce soir=ce-soir on=grammar:on reste=lx-rester-verb à la maison=a-la-maison",
+            "Il est à la maison de retraite." to "maison de retraite=maison-de-retraite",
+            "J'ai fait un drôle de rêve." to "drôle=lx-drole-adj de=grammar:de rêve=lx-reve-noun",
+            "Ils ont une maison de rêve." to "maison=lx-maison-noun de rêve=de-reve",
+            "Je l'ai dit bien des fois." to "bien=lx-bien-adv des=grammar:des fois=lx-fois-noun",
+            "Des fois, je m'ennuie." to "Des fois=des-fois",
+            "On la reçut comme une petite reine." to "petite=lx-petit-adj reine=lx-reine-noun",
+            "Il aime la petite reine." to "petite reine=petite-reine",
+            "Vous habitez une ancienne ferme ?" to "ancienne=lx-ancien-adj ferme=lx-ferme-noun",
+            "Les anciens connaissent la maison." to "anciens=ancien-noun connaissent=lx-connaitre-verb",
+            "La Suisse vend des montres suisses." to "Suisse=suisse-pays vend=lx-vendre-verb des=grammar:des montres=lx-montre-noun suisses=lx-suisse-adj",
+            "Une montre suisse." to "suisse=lx-suisse-adj",
+            "Elle a épousé un Suisse." to "Suisse=lx-suisse-adj",
+            "On part au Japon." to "Japon=japon",
             "La page a été mise à jour." to "mise à jour=tp-mettre-a-jour",
             "Il n'y a eu que trois survivants." to "n'=grammar:ne... que",
             "Il a peur de nouveau." to "a peur=avoir-peur-de de nouveau=de-nouveau",
@@ -1190,7 +1303,7 @@ class WordMarkerTest {
         block()
         return (thread.currentThreadCpuTime - before).nanoseconds
     }
-    
+
     /** A long text with no full stop must not be read to its end again at every « et si » or « un tel ». */
     @Test
     fun aLongTextWithoutFullStopsIsReadQuickly() {
@@ -1247,7 +1360,7 @@ class WordMarkerTest {
         assertTrue(marker.marks("C'est le même mot.").none { it.word.id == "le-meme-que" })
         assertTrue(marker.marks("C'est le même que le mien.").any { it.word.id == "le-meme-que" })
         assertEquals("lx-beau-adj", id("C'est un bel homme.", "bel"))
-        assertEquals("lx-nouveau-adj", id("Joyeux Nouvel An !", "nouvel"))
+        assertEquals("nouvel-an", id("Joyeux Nouvel An !", "nouvel an"))
         assertEquals("lx-avouer-verb", id("J'avoue qu'il ne me semble pas fait pour ça.", "avoue"))
         assertTrue(marker.marks("— Il fait trop chaud ici. — J'avoue.").any { it.word.id == "tp-j-avoue" })
     }
@@ -1447,6 +1560,16 @@ class WordMarkerTest {
     }
 
     @Test
+    fun theDottedCapitalOfATurkishKeyboardIsAnI() {
+        val marker = bundledMarker()
+        assertEquals(listOf(null), marker.tappable("İ").map { it.word })
+        assertEquals("grammar:il", marker.tappable("İl").single().word?.id)
+        val text = "Je pars pour İzmir-là"
+        for (word in marker.tappable(text)) assertTrue(word.end <= text.length, "$word")
+        assertEquals(listOf(null), marker.tappable("À İ").drop(1).map { it.word })
+    }
+
+    @Test
     fun aWordTypedWithoutItsAccentOrLigatureIsFound() {
         val marker = bundledMarker()
         fun id(text: String, word: String): String? = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == word }?.word?.id
@@ -1540,6 +1663,7 @@ class WordMarkerTest {
         assertEquals("grammar:car", id("Je reste, car il pleut.", "car"))
         // « été »: summer after « en » or a determiner, the participle after an auxiliary.
         assertEquals("lx-ete-noun", id("Il fait chaud en été.", "été"))
+        assertEquals("lx-ete-noun", id("C'était un beau soir d'été.", "été"))
         assertEquals("lx-ete-noun", id("Cet été, je pars.", "été"))
         assertTrue(marker.marks("Il a été malade.").any { it.word.id == "lx-etre-verb" })
         // « sous »: coins after a number, « under » otherwise.
@@ -1684,6 +1808,72 @@ class WordMarkerTest {
             Triple("tiens-tenez", "Ah, tenez ! Voilà vos clés.", "Vous tenez ? Je lâche."),
             Triple("vas-y", "Allez, vas-y, raconte !", "Vas-y en train."),
             Triple("vas-y", "— Je peux ? — Allez-y.", "Allez-y doucement."),
+            Triple("bravo", "Oh, bravo à tous !", "Un grand bravo aux organisateurs."),
+            Triple("pardon", "Pardon, je descends ici.", "Il a demandé pardon à son frère."),
+            Triple("attention", "Attention, ça glisse !", "Fais bien attention !"),
+            Triple("coucou", "Coucou les amis !", "On entend un coucou dans la forêt."),
+            Triple("bravo", "Eh bien bravo !", "C'est bien un bravo."),
+            Triple("mince", "Mince, j'ai raté mon bus !", "Il est grand, mince, brun."),
+            Triple("mince", "Oh mince, je suis en retard.", "Elle est grande, mince, brune."),
+            Triple("mince", "Mince, belle surprise !", "Mince, grande et élégante, elle entra."),
+            Triple("mince", "Mince alors !", "3 mince, 2 gras."),
+            Triple("sante", "Levons nos verres : santé !", "À ta santé !"),
+            Triple("allez", "Allez, courage !", "Vous allez, je crois, trop vite."),
+            Triple("allez", "Allez les Bleus !", "Allez les voir !"),
+            Triple("allez", "Allez hop, on y va !", "Allez le chercher."),
+            Triple("voyons", "Mais voyons, c'est évident !", "Nous nous voyons, mais rarement."),
+            Triple("allons-y", "Il est tard, allons-y !", "Allons-y à pied."),
+            Triple("vive", "Vive l'été !", "Elle est vive, la petite."),
+            Triple("vive", "Vive nous !", "Vive et drôle, elle plaît à tous."),
+            Triple("vive", "Vive Noël !", "Il faut qu'elle vive la ville."),
+            Triple("vive", "Que vive la République !", "Il faut que vive la mémoire."),
+            Triple("la-vache", "Oh la vache, c'est cher !", "La vache, le cochon et la poule."),
+            Triple("la-vache", "Deux cents euros ? La vache !", "La vache mange de l'herbe."),
+            Triple("la-vache", "La vache, c'est cher !", "La vache, c'est un animal calme."),
+            Triple("la-vache", "Oh la vache, elle a raison.", "La vache, elle dort debout."),
+            Triple("la-vache", "La vache, qui a fait ça ?", "La vache, qui dormait, se leva."),
+            Triple("mon-dieu", "Mon Dieu, tu m'as fait peur !", "Il a prié mon Dieu."),
+            Triple("mon-dieu", "Mon Dieu que c'est beau !", "Je prie mon Dieu que tu viennes."),
+            Triple("mon-dieu", "Mon Dieu, comme il a grandi !", "Je n'ai que mon Dieu."),
+            Triple("mon-dieu", "Oh mon Dieu comme il a grandi !", "Il est comme mon Dieu."),
+            Triple("ca-alors", "Ça alors ! Toi ici !", "Il a fait ça alors qu'il était malade."),
+            Triple("ca-alors", "Eh bien ça alors !", "Il aime ça alors ?"),
+            Triple("c-est-pas-vrai", "Non, c'est pas vrai !", "C'est pas vrai que je mens."),
+            Triple("c-est-pas-vrai", "C'est pas vrai ça !", "C'est pas vrai ça que tu dis."),
+            Triple("qc-voyons-donc", "Mais voyons donc !", "Voyons donc ce qu'il dit."),
+            Triple("dis-donc", "Dites donc, vous !", "Dis donc à ta sœur de venir."),
+            Triple("dis-donc", "Dis donc toi !", "Dis donc toi-même la vérité."),
+            Triple("dis-donc", "Eh bien dis donc !", "Tu me dis donc !"),
+            Triple("dis-donc", "C'est cher dis donc.", "Je le dis donc."),
+            Triple("quel-dommage", "Quel dommage que tu partes !", "Quel dommage a-t-il causé ?"),
+            Triple("quel-dommage", "Quel dommage pour lui !", "Quel dommage est couvert ?"),
+            Triple("a-table", "À table, les enfants !", "On est quatre à table."),
+            Triple("a-table", "Allez, à table !", "À table, on parle peu."),
+            Triple("pas-mal", "Il est pas mal, ton dessin.", "Il y a pas mal de monde."),
+            Triple("pas-mal", "Pas mal du tout !", "Je n'ai pas mal."),
+            Triple("pas-mal", "C'est pas mal.", "Je m'en fiche pas mal."),
+            Triple("a-la-tienne", "Santé ! — À la vôtre !", "Je préfère ma voiture à la tienne."),
+            Triple("a-la-prochaine", "Merci, à la prochaine !", "On descend à la prochaine station."),
+            Triple("a-l-aide", "Il appelle à l'aide.", "Il mange à l'aide d'une cuillère."),
+            Triple("au-voleur", "Elle a crié au voleur.", "Le juge parle au voleur."),
+            Triple("bien-joue", "Ah, bien joué !", "Il a bien joué son rôle."),
+            Triple("bien-joue", "Ouais bien joué !", "Tu as bien joué."),
+            Triple("et-alors", "— Il est riche. — Et alors ?", "Et alors il est parti."),
+            Triple("et-alors", "Et alors ?", "Et alors…"),
+            Triple("pas-de-souci", "Pas de souci, je m'en occupe.", "Ne te fais pas de souci."),
+            Triple("pas-de-souci", "Ok pas de souci.", "Il n'a pas de souci."),
+            Triple("ne-t-inquiete-pas", "Mais ne vous inquiétez pas !", "Ça ne t'inquiète pas ?"),
+            Triple("ne-t-inquiete-pas", "T'inquiète pas !", "Ça t'inquiète pas ?"),
+            Triple("ne-t-inquiete-pas", "Vous inquiétez pas !", "Vous vous inquiétez pas ?"),
+            Triple("fr-t-inquiete", "T'inquiète, ça va aller.", "Est-ce que ça t'inquiète ?"),
+            Triple("ca-va-aller", "T'inquiète, ça va aller.", "Ça va aller mieux demain."),
+            Triple("c-est-ca", "Oui, c'est ça.", "C'est ça le problème."),
+            Triple("c-est-ca", "C'est ça !", "C'est ça, la vie."),
+            Triple("bonne-annee", "Je vous souhaite une bonne année.", "C'était une bonne année."),
+            Triple("bonne-annee", "Bonne année !", "Quelle bonne année !"),
+            Triple("bon-apres-midi", "Bonne après-midi !", "C'était une bonne après-midi."),
+            Triple("bonne-route", "Vous partez ? Bonne route !", "Ce n'est pas la bonne route."),
+            Triple("bonne-route", "Faites bonne route !", "Tu as fait bonne route ?"),
             Triple("allo", "Allô ? C'est Marie.", "Ah ! C'est Marie."),
             Triple("je-t-aime", "Je t'aime, papa.", "Je t'aime bien, mais on n'est qu'amis."),
             Triple("ca-va", "Salut, ça va ?", "Ça va, merci."),
@@ -1906,7 +2096,116 @@ class WordMarkerTest {
         assertEquals("tp-carte-vitale", opened("N'oublie pas la carte Vitale.", "carte Vitale"))
         assertEquals("tp-carte-menu", opened("On peut voir la carte ?", "la carte"))
         assertEquals("tp-carte-menu", opened("On peut voir la carte du restaurant ?", "la carte"))
+        assertEquals("tp-carte-menu", opened("Voici la carte du jour.", "la carte"))
+        for (map in listOf("La carte du monde est au mur.", "Regarde la carte du métro.", "Où est la carte mémoire ?", "J'ai oublié la carte routière.")) {
+            assertEquals("lx-carte-noun", opened(map, "carte"), map)
+        }
         assertEquals("tp-carte-menu", opened("Je regarde le menu de la semaine.", "le menu"))
+    }
+
+    @Test
+    fun aSetPhraseLeavesTheSameWordsSaidPlainlyAlone() {
+        val marker = bundledMarker(topics = true)
+        fun opened(text: String, form: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(form, ignoreCase = true) }?.word?.id
+
+        assertEquals("et-comment", opened("Tu viens ? Et comment !", "et comment"))
+        assertEquals("lx-comment-adv", opened("Et comment vas-tu ?", "comment"))
+        assertEquals("a-l-avenir", opened("À l'avenir, préviens-moi.", "à l'avenir"))
+        assertEquals("lx-avenir-noun", opened("Il pense à l'avenir.", "avenir"))
+        assertEquals("lx-avenir-noun", opened("On réfléchit à l'avenir de la ville.", "avenir"))
+        assertEquals("du-reste", opened("Du reste, il pleut.", "du reste"))
+        assertEquals("lx-reste-noun", opened("Je m'occupe du reste.", "reste"))
+        assertEquals("a-part", opened("À part ça, tout va bien.", "à part"))
+        assertNull(opened("C'est un membre à part entière.", "à part"))
+        assertEquals("c-est-bon", opened("Non, c'est bon, merci.", "c'est bon"))
+        assertEquals("lx-bon-adj", opened("C'est bon signe.", "bon"))
+        assertEquals("donner-le-jour", opened("Elle a donné le jour à deux filles.", "a donné le jour à"))
+        assertEquals("lx-jour-noun", opened("Il a donné le jour et l'heure.", "jour"))
+        assertEquals("faire-tache", opened("Cette tour fait tache.", "fait tache"))
+        assertEquals("tache-stain", opened("L'idée a fait tache d'huile.", "tache"))
+        assertEquals("fr-avoir-les-boules", opened("J'ai les boules.", "ai les boules"))
+        assertEquals("lx-boule-noun", opened("Il a les boules de pétanque.", "boules"))
+        assertEquals("a-croquer", opened("Elle est à croquer.", "à croquer"))
+    }
+
+    /** « J'en ai ma claque », « elle est sur ses gardes » and « je suis sur mes gardes », « c'est plus fort qu'elle ». */
+    @Test
+    fun aSetPhraseOpensForEveryPerson() {
+        val marker = bundledMarker(topics = true)
+        fun opens(id: String, text: String) = assertTrue(marker.tappable(text).any { it.word?.id == id }, text)
+
+        for (text in listOf("J'en ai ma claque !", "Tu en as ta claque ?", "Il en a eu sa claque de ce travail.", "On en a notre claque.")) opens("en-avoir-sa-claque", text)
+        for (text in listOf("Je suis sur mes gardes.", "Elle est sur ses gardes.", "Soyez sur vos gardes.")) opens("etre-sur-ses-gardes", text)
+        opens("qc-etre-sur-son-trente-six", "J'étais sur mon trente-six.")
+        opens("faire-ses-delices-de", "Les journaux font leurs délices de cette affaire.")
+        opens("c-est-plus-fort-que-moi", "Il ment, c'est plus fort que lui.")
+        opens("c-est-plus-fort-que-moi", "Elle rit, c'est plus fort qu'elle.")
+        opens("ca-n-a-pas-de-sens", "Cela n'a aucun sens.")
+        opens("fr-dur-de-la-feuille", "Elle est dure de la feuille.")
+    }
+
+    @Test
+    fun aRegionalExpressionLeavesTheSameWordsSaidPlainlyAlone() {
+        val marker = bundledMarker(topics = true)
+        fun opened(text: String, form: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(form, ignoreCase = true) }?.word?.id
+
+        assertEquals("qc-mets-en", opened("Tu as aimé ça ? Mets-en !", "mets-en"))
+        assertEquals("qc-mets-en", opened("mets-en", "mets-en"))
+        assertEquals("lx-mettre-verb", opened("Mets-en deux dans le sac.", "mets"))
+
+        for (text in listOf("cinq à sept", "On se retrouve au cinq à sept vendredi ?", "Lors du cinq à sept, on a ri.")) {
+            assertEquals("qc-cinq-a-sept", opened(text, "cinq à sept"), text)
+        }
+        for (text in listOf("C'est ouvert de cinq à sept.", "Il dort de cinq à sept heures par nuit.", "On sera cinq à sept personnes.")) {
+            assertEquals("sept", opened(text, "sept"), text)
+        }
+
+        assertEquals("fr-petite-souris", opened("La petite souris est passée.", "petite souris"))
+        assertEquals("lx-souris-noun", opened("Une petite souris grise dort.", "souris"))
+
+        assertEquals("qc-argent-comptant", opened("Payez en argent comptant.", "argent comptant"))
+        assertEquals("lx-argent-noun", opened("Il a pris ça pour argent comptant.", "argent"))
+
+        assertEquals("fr-carte-grise", opened("Où est la carte grise ?", "carte grise"))
+
+        assertEquals("nid-de-poule", opened("Il y a des nids-de-poule.", "nids-de-poule"))
+        assertEquals("qc-borne-fontaine", opened("Il y a des bornes-fontaines.", "bornes-fontaines"))
+    }
+
+    @Test
+    fun setPhrasesOfOrdinaryWordsOpenOnlyWhereTheyAreMeant() {
+        val marker = bundledMarker(topics = true)
+        fun opens(card: String, phrase: String, vararg texts: String) = texts.forEach { text ->
+            val tap = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == phrase }
+            assertEquals(card, tap?.word?.id, text)
+        }
+        fun leaves(card: String, vararg texts: String) = texts.forEach { text ->
+            assertEquals(emptyList(), marker.tappable(text).filter { it.word?.id == card }, text)
+        }
+
+        opens("sur-ce", "Sur ce", "Sur ce, je vous laisse.", "Sur ce je vous laisse.")
+        leaves("sur-ce", "Assieds-toi sur ce tabouret.", "On n'est pas d'accord sur ce qu'il faut faire.")
+        opens("loin-de-la", "loin de là", "Il n'est pas bête, loin de là.")
+        leaves("loin-de-la", "Il habite loin de là.")
+        opens("fr-pas-de-bol", "pas de bol", "Le bus est parti, pas de bol !", "C'est vraiment dommage, pas de bol.")
+        leaves("fr-pas-de-bol", "Il n'y a pas de bol dans le placard.")
+        leaves("fr-pas-de-veine", "On ne voit pas de veine sur ce marbre.")
+        opens("surtout-que", "surtout que", "Je rentre, surtout que je suis fatigué.")
+        leaves("surtout-que", "Je veux surtout que tu viennes.")
+        opens("voir-rouge", "a vu rouge", "Il a vu rouge.")
+        leaves("voir-rouge", "Un voyant rouge s'allume.")
+        opens("prendre-part", "prends part", "Je prends part à la course.")
+        leaves("prendre-part", "Le train que je prends part à midi.")
+        opens("passer-pour", "passer pour", "Je ne veux pas passer pour un idiot.")
+        leaves("passer-pour", "Il va passer pour prendre son livre.")
+        opens("vouloir-dire", "veut dire", "Que veut dire ce mot ?", "Son silence veut dire non.")
+        opens("vouloir-dire", "voudrait dire", "Ça voudrait dire qu'il a menti.")
+        leaves("vouloir-dire", "Je voudrais dire un mot.", "Vous partez et voulez dire au revoir.")
+        opens("qc-pour-vrai", "pour vrai", "As-tu gagné pour vrai ?")
+        leaves("qc-pour-vrai", "Elle tient ce récit pour vrai.")
+        opens("s-en-faire", "s'en fait", "Elle s'en fait pour ses enfants.")
+        leaves("s-en-faire", "Le journal s'en fait l'écho.")
+        leaves("si-besoin", "Pourquoi as-tu si besoin de repos ?")
     }
 
     @Test

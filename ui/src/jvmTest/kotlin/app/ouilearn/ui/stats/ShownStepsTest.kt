@@ -18,19 +18,22 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class ShownStepsTest {
-    private val kinds = listOf(RoutineKind.Reviews, RoutineKind.LeOuLa, RoutineKind.Conjugation, RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Mistakes)
+    private val kinds = listOf(RoutineKind.Reviews, RoutineKind.LeOuLa, RoutineKind.Conjugation, RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Mistakes, RoutineKind.Situations)
 
     private fun shown(count: Int, vararg done: RoutineKind) =
         shownSteps(kinds.take(count).map { ItemStatus(RoutineItem(it, 5), if (it in done) 5 else 0) }).map { it.item.kind }
 
     @Test
-    fun allStepsShowInOrderWhenTheyFit() = assertEquals(kinds.take(4), shown(4, RoutineKind.Reviews))
+    fun allStepsShowInOrderUnlessThreeOrMoreWouldBeLeftOut() {
+        assertEquals(kinds.take(4), shown(4, RoutineKind.Reviews))
+        assertEquals(kinds.take(6), shown(6, RoutineKind.Reviews))
+    }
 
     @Test
-    fun stepsStillToDoComeBeforeDoneOnesWhenTheyDoNotFit() {
-        assertEquals(kinds.take(4), shown(6))
-        assertEquals(kinds.drop(2), shown(6, RoutineKind.Reviews, RoutineKind.LeOuLa))
-        // The one done step that fits keeps its place.
-        assertEquals(listOf(RoutineKind.Reviews) + kinds.drop(3), shown(6, *kinds.take(3).toTypedArray()))
+    fun stepsStillToDoComeBeforeDoneOnesInALongRoutine() {
+        assertEquals(kinds.take(4), shown(7))
+        assertEquals(kinds.drop(3), shown(7, *kinds.take(3).toTypedArray()))
+        // The one done step that is left room keeps its place.
+        assertEquals(listOf(RoutineKind.Reviews) + kinds.drop(4), shown(7, *kinds.take(4).toTypedArray()))
     }
 }

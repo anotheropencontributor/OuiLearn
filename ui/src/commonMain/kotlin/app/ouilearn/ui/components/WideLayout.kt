@@ -70,7 +70,10 @@ private val LOW_WINDOW = 480.dp
 
 /** True in a window with so little height that what is read or answered needs all of it. */
 @Composable
-fun lowWindow(): Boolean = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < LOW_WINDOW
+fun lowWindow(): Boolean = windowHeight() < LOW_WINDOW
+
+@Composable
+internal fun windowHeight(): Dp = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
 
 /** Lines longer than this are hard to read, and lists this wide leave the eye a long way to travel. */
 val ReadableWidth = 840.dp

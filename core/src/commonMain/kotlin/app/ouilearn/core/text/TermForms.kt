@@ -184,10 +184,15 @@ private val COMPOUND_LINKS = OF + setOf("du", "des", "à", "au", "aux", "en")
 /** The nouns in -eu and -al that only take an « s ». */
 private val PLAIN_PLURAL = setOf("pneu", "bleu", "bal", "festival", "carnaval", "régal", "récital")
 
+/** An adjective of several [words] whose first one agrees: « fait maison », « faits maison ». */
+internal fun agreeingForms(words: List<String>): List<String> =
+    listOf(words, listOf(plural(words[0])) + words.drop(1)).map { it.joinToString(" ") }
+
 private fun plural(word: String): String = when {
     word.last() in "sxz" -> word
     word in PLAIN_PLURAL -> word + "s"
     word == "travail" -> "travaux"
+    word == "chou" -> "choux"
     word.endsWith("al") -> word.dropLast(2) + "aux"
     word.endsWith("au") || word.endsWith("eu") -> word + "x"
     else -> word + "s"
@@ -195,6 +200,7 @@ private fun plural(word: String): String = when {
 
 private fun singular(word: String): String = when {
     word == "travaux" -> "travail"
+    word == "choux" -> "chou"
     word.endsWith("eaux") || word.endsWith("eux") -> word.dropLast(1)
     word.endsWith("aux") -> word.dropLast(3) + "al"
     word.length > 2 && word.endsWith("s") -> word.dropLast(1)

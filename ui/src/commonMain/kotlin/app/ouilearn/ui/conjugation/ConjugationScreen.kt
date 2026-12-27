@@ -63,6 +63,7 @@ import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
+import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndChoices
@@ -92,6 +93,7 @@ import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.asTallAsLetters
 import app.ouilearn.ui.components.choiceNumber
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -150,7 +152,6 @@ import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
-import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
 
@@ -440,8 +441,10 @@ private fun Prompt(asked: AskedQuestion, mode: ConjugationMode, answered: Boolea
         },
         under = if (q.answerInEnglish) null else {
             {
-                if (conjugate) Text(en(q.gloss), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-                Text(saidInFrench("${q.subject} …"), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), textAlign = TextAlign.Center, modifier = Modifier.padding(top = Spacing.s))
+                if (conjugate) CentredLine(en(q.gloss), MaterialTheme.typography.bodyMedium)
+                val subject = "${q.subject} …"
+                val style = ExampleStyle.copy(fontFamily = LocalCardFont.current)
+                Text(saidInFrench(subject), style = style, textAlign = TextAlign.Center, modifier = Modifier.asTallAsLetters(subject, style))
             }
         },
     ) { style ->

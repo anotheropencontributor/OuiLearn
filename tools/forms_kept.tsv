@@ -85,6 +85,11 @@ distraits	lx-distrait-adj lx-distraire-verb
 dopes	lx-dope-noun lx-doper-verb
 douées	lx-doue-adj lx-douer-verb
 doués	lx-doue-adj lx-douer-verb
+décidé	decide lx-decider-verb
+décédé	decede lx-deceder-verb
+décédée	decede lx-deceder-verb
+décédées	decede lx-deceder-verb
+décédés	decede lx-deceder-verb
 défoncée	lx-defonce-adj lx-defoncer-verb
 défoncés	lx-defonce-adj lx-defoncer-verb
 dégarnies	lx-degarni-adj lx-degarnir-verb
@@ -110,6 +115,7 @@ enseignes	lx-enseigne-noun lx-enseigner-verb
 escalades	lx-escalade-noun lx-escalader-verb
 espionnes	lx-espion-noun lx-espionner-verb
 estime	lx-estime-noun lx-estimer-verb
+excepté	excepte lx-excepter-verb
 excités	lx-excite-adj lx-exciter-verb
 fatigues	lx-fatigue-noun lx-fatiguer-verb
 fatigués	lx-fatigue-adj lx-fatiguer-verb
@@ -233,6 +239,9 @@ pâtissez	lx-patir-verb lx-patisser-verb
 pâtissiez	lx-patir-verb lx-patisser-verb
 pâtissons	lx-patir-verb lx-patisser-verb
 rase	lx-ras-adj lx-raser-verb
+rassis	rassis lx-rasseoir-verb
+rassise	rassis lx-rasseoir-verb
+rassises	rassis lx-rasseoir-verb
 ratés	lx-rate-adj lx-rater-verb
 recouvraient	lx-recouvrir-verb lx-recouvrer-verb
 recouvrais	lx-recouvrir-verb lx-recouvrer-verb
@@ -272,6 +281,7 @@ règnes	lx-regne-noun lx-regner-verb
 régentes	lx-regent-noun lx-regenter-verb
 résolue	lx-resoudre-verb lx-resolu-adj
 résolues	lx-resoudre-verb lx-resolu-adj
+réverbère	lx-reverbere-noun reverberer
 rôtis	lx-roti-noun lx-rotir-verb
 salives	lx-salive-noun lx-saliver-verb
 salons	lx-salon-noun lx-saler-verb

@@ -597,7 +597,7 @@ LESSONS = [
         "« Plus d'un » means at least two and takes the singular, while « moins de deux » takes the plural. With « une foule de » "
         "and « une majorité de », both are right: the singular looks at the group, the plural at the people in it. Choose one and "
         "keep it to the end of the sentence.",
-        "accord pluriel majorité",
+        "accord pluriel:nom majorité",
         [
             ("La plupart des invités sont déjà partis.", "Most of the guests have already left."),
             ("Plus d'un lecteur s'y est trompé.", "More than one reader has been caught out."),

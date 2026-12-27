@@ -63,12 +63,12 @@ object Articles {
      * « rentrer au bercail », « à l'insu de ».
      */
     fun takesDefinite(entry: Entry): Boolean =
-        isNoun(entry) && entry.id !in COMMON_WITH_A_CAPITAL && (isName(entry.term) || entry.id in DEFINITE_ONLY)
+        isNoun(entry) && !takesNone(entry) && entry.id !in COMMON_WITH_A_CAPITAL && (isName(entry.term) || entry.id in DEFINITE_ONLY)
 
     /**
      * A noun French uses with no article: « en août », « il est minuit », « virer à tribord », « jouer à
-     * cache-cache », « sur internet ». A noun that only lives in a phrase without one, such as « en vrac »
-     * or « sans encombre », is here too.
+     * cache-cache », « sur internet », « à Pâques », « en Haïti ». A noun that only lives in a phrase
+     * without one, such as « en vrac » or « sans encombre », is here too.
      */
     fun takesNone(entry: Entry): Boolean = entry.id in NO_ARTICLE
 
@@ -89,9 +89,13 @@ object Articles {
         "tp-rentree-litteraire",
         "tp-transition-ecologique",
         "tp-echecs",
+        "web",
+        "jour-de-l-an", "fete-nationale", "fete-des-meres", "fete-des-peres", "pere-noel",
+        "eau-du-robinet",
         "lx-nord-noun", "lx-sud-noun", "lx-est-noun", "lx-ouest-noun",
         "lx-nord-est-noun", "lx-nord-ouest-noun", "lx-sud-est-noun", "lx-sud-ouest-noun",
-        "lx-occident-noun",
+        "lx-occident-noun", "ponant",
+        "petite-reine",
         "lx-beaux-arts-noun",
         "lx-bercail-noun",
         "lx-centuple-noun",
@@ -129,6 +133,8 @@ object Articles {
         "lx-babord-noun", "lx-tribord-noun",
         "lx-cache-cache-noun", "lx-colin-maillard-noun",
         "lx-internet-noun",
+        "paques", "halloween",
+        "haiti",
         "lx-antan-noun",
         "lx-berne-noun",
         "lx-cesse-noun",
@@ -142,6 +148,7 @@ object Articles {
         "lx-venant-noun",
         "lx-verse-noun",
         "lx-vrac-noun",
+        "hanoukka",
     )
 
     private fun withDefiniteArticle(term: String, gender: Gender?): String? {

@@ -125,6 +125,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.action_listen
@@ -272,7 +273,7 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
     val next = (mostKnown ?: ReadingLibrary.next(ui.texts, ui.level, read, ui.region))?.takeIf { it.level.name == shownLevel }
     val first = if (browsing) unfinished.firstOrNull() ?: next else null
     var allUnfinished by rememberSaveable { mutableStateOf(false) }
-    val others = if (browsing) unfinished.drop(1).let { if (allUnfinished) it else it.take(UNFINISHED_ROWS) } else emptyList()
+    val others = if (browsing) unfinished.drop(1).let { if (allUnfinished) it else it.take(shownAtFirst(it.size, UNFINISHED_ROWS)) } else emptyList()
     // What stands above isn't in the list a second time.
     val above = remember(first, others) { (others + listOfNotNull(first)).mapTo(HashSet()) { it.id } }
     val shown = remember(ui.texts, filter, read, above) { ReadingLibrary.apply(ui.texts, filter, read).filter { it.id !in above } }

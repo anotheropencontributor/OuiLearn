@@ -66,7 +66,7 @@ def listed_cards(frequency):
     cards = {}
     others = [json.loads((builder.DECK_DIR / name).read_text(encoding="utf-8"))["entries"] for name in ("core.json", "topics.json")]
     for entry in frequency + [e for deck in others for e in deck]:
-        if not entry.get("unlisted") and entry.get("type") != "sentence":
+        if (entry.get("rare") or not entry.get("unlisted")) and entry.get("type") != "sentence":
             cards.setdefault(entry["term"].lower(), []).append(entry)
     return cards
 

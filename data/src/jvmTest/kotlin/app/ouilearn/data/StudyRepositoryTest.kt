@@ -284,7 +284,7 @@ class StudyRepositoryTest {
     /** « être », « homme », « maison », and not only the most frequent words, which are nearly all verbs. */
     @Test
     fun aBeginnersFirstWordsHaveThingsToPictureAmongThem() = runBlocking {
-        val opening = StudyRepository.OPENING_WORDS
+        val opening = NewCardReader.OPENING_WORDS
         // Far down by frequency, as « pain » is.
         installFrequency(
             words("f", Level.A1, 300) + opening.mapIndexed { n, id -> Entry(id = id, type = EntryType.Word, level = Level.A1, term = id, en = listOf(id), rank = 1_000 - n) },
@@ -305,7 +305,7 @@ class StudyRepositoryTest {
     @Test
     fun theOpeningWordsAreInTheDeck() = runBlocking {
         val deck = DeckParser.parse(SourceAssets().read("deck/frequency.json")).entries.associateBy { it.id }
-        val opening = StudyRepository.OPENING_WORDS
+        val opening = NewCardReader.OPENING_WORDS
         assertEquals(opening.distinct(), opening)
         for (id in opening) {
             val entry = deck.getValue(id)
@@ -503,7 +503,8 @@ class StudyRepositoryTest {
     fun easierWordsTakeOnlyTheirShareOfNewCards() = runBlocking {
         val harder = (1..20).map { Entry(id = "b$it", type = EntryType.Word, level = Level.B1, term = "b$it", en = listOf("b $it")) }
         DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = harder))
-        val b1 = settings.copy(startLevel = Level.B1)
+        // A number the learner has set. Otherwise the share changes from day to day.
+        val b1 = settings.copy(startLevel = Level.B1, easierFollowsPace = false)
 
         val off = repo.buildQueue(b1.copy(mixEasierWords = false))
         assertEquals(5, off.size)

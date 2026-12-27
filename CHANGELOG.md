@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.1.0 (versionCode 30)
 
-Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). There are 37 new lessons, 22 new texts, and more than 250 new expressions, constructions, and linking phrases. The lessons are in a new order, so that each one builds on those before it. A word's page leads to its synonyms, to the expressions that use it, and to the lessons and texts where it comes up. You can also paste a word list from class and turn it into cards.
+Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). There are 37 new lessons, 22 new texts, about 1,300 new words, and more than 600 new expressions, constructions, and linking phrases. The lessons are in a new order, so that each one builds on those before it. A word's page leads to its synonyms, to the expressions that use it, and to the lessons and texts where it comes up. You can also paste a word list from class and turn it into cards.
 
 Your progress stays as it is.
 
@@ -14,20 +14,24 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - About 17,500 more words have an example sentence with its translation.
 - More than 3,000 words that had no synonyms now show some, and more than 2,600 have their first opposites. A synonym you type counts as another way to say it.
-- There are about 160 new constructions (sentence patterns) and linking phrases, from « il reste » and « avoir l'impression de » to « il est question de » and « à en croire ». More than 50 older ones now have a second example, synonyms, or a note on what follows them.
-- More than 90 everyday expressions are new, such as « je t'aime », « tomber malade », « ça me va », and « bon rétablissement ! ». So are about 70 nouns and phrases of several words, such as « pomme de terre » and « permis de conduire ».
+- There are about 200 new constructions (sentence patterns) and linking phrases, from « il reste » and « avoir l'impression de » to « il est question de » and « à en croire ». More than 50 older ones now have a second example, synonyms, or a note on what follows them.
+- More than 400 expressions are new, such as « je t'aime », « tomber malade », « ça me va », and « bon rétablissement ! ».
+- About 1,300 words are new. Many are everyday words in several parts, such as « pomme de terre », « permis de conduire », « brosse à dents », and « roue de secours ». Others are countries and continents, each with its article and with « en », « au », or « aux ».
+- About 870 of these words and expressions stood only on other cards until now, such as « fermé », « pas encore », « vouloir dire », and « coloc ». More than 200 of them are rare. Those never come up as new words, but a tap or a search finds them.
+- More than 40 set phrases that were tucked away on a word's card have a card of their own, such as « tout de go » and « faire gaffe ».
+- What people call out has cards of its own: about 50 exclamations and short sayings, such as « bravo ! », « zut ! », « à table ! », « bonne année ! », and « pas question ! ». A tap on one in a text opens it, and « la vache » in a field is still the cow.
 - **Situations** has more than 200 more things to say, and three new situations: **On the phone**, **Being ill or hurt**, and **Inviting, accepting, and declining**.
 - Every expression and construction belongs to one or more families. Expressions go by what they mention or are about, such as animals, feelings, or work and money. Constructions go by what they do, such as comparing.
 - Topics hold about twice as many words and expressions, all from the word list. What you already know of them counts, but a topic you had finished may have new words to offer.
 - The words were checked again at every level. Meanings that were unclear, incomplete, or in an unhelpful order are corrected, and synonyms and opposites that didn't fit are gone.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
-- More than sixty words and expressions that belong to one region have a card of their own, such as « walkie-talkie », « efface », « melon d'eau », and « aréna » for Québec, or « carte bleue » and « faire la manche » for France. Each is linked to what the other region says. More pairs lead to each other from both sides, such as « pressing » and « nettoyeur ».
+- More than 300 words and expressions that belong to one region have a card of their own, such as « douillette », « magasinage », « melon d'eau », and « divulgâcher » for Québec, or « pain perdu », « carte grise », and « faire la manche » for France. Each is linked to what the other region says, if it has a word for it. More pairs lead to each other from both sides, such as « pressing » and « nettoyeur ».
 - Nearly 70 more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, they no longer come up as new cards. Those you've started stay in your reviews, and **Exclude it again** on a card's page stops them.
 - If an earlier update paused words you had started, because they are now marked as said in the other region only, **Today** tells you once. You can see them and keep them in your reviews.
 
 ### A word's page
 
-- Synonyms, opposites, and the words under **Easily mixed up** open their own page when you tap them. **Back** goes one page at a time, and after several words a button takes you straight back to where you started. On a tablet or computer, the word you open stays beside the list.
+- Every synonym and opposite opens something when you tap it: its own page, the page of a small word such as « donc », or, in a phrase without a page, each of its words. The words under **Easily mixed up** open their page too, and you can tap the French quoted in a note. **Back** goes one page at a time, and after several words a button takes you straight back to where you started. On a tablet or computer, the word you open stays beside the list.
 - The page shows the constructions, linking words, and expressions that use the word, such as « avoir besoin de » on the page of « besoin ». It also leads to the word's topics, to its grammar points, and to any common mistake about it. From a verb, you can go on to practice on that verb.
 - An expression's page leads to its main words, its families, and the lessons that practise it.
 - Synonyms, opposites, and examples come before the sentences from lessons and texts, so you see them without scrolling.
@@ -41,10 +45,15 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The words you looked up in the last week are listed in Browse and in the search. You can also keep them until you clear them, or not at all. The list stays on your device and is never in a backup.
 - The search understands more English. "But" and "because" show « mais » and « parce que » at or near the top, and "went", "wolves", and "bigger" find « aller », « loup », and « grand ». Whole sentences such as "I love you" or "What is your name?" show how to say them in French first.
 - You can search for a phrase as you say it, such as « casser les pieds à quelqu'un ». « Rendez vous » and « aujourdhui » find « rendez-vous » and « aujourd'hui ».
+- Numbers can be typed in figures: "4" finds « quatre », and « 2e » or "2nd" finds « deuxième ». For a number without a card, such as 47, the search shows how it is written and the cards it is made of.
+- A card is found by more English names than its page shows, such as "blow dryer" for « sèche-cheveux », and it doesn't matter whether you type "hair dryer" or "hairdryer". "Hair" shows « poil » before « haïr », and « jaime » and « sil vous plait » find « aimer » and « s'il vous plaît ».
+- The search and other lists no longer hide one or two rows behind a link when they could show them.
+- « T-shirt », « shampoing », « espresso », and a few other words are found in both of their spellings.
 - The search finds topics by their name or by what is in them, such as "pharmacy", and a situation by what it is for: "walk into a shop" leads to **Saying hello**. The name of a grammar point, such as « subjonctif », shows the point first.
 - A topic's page also has its lessons and reading texts. Lessons, common mistakes, and the end of a reading text lead to the grammar they show.
 - In **Progress**, the number of words you know and each level open the words they count.
 - « En » and other small words that the word list left out are back.
+- The search in **Settings** finds a setting by more of the names people give it, in English or French, such as "font size", "dark mode", "mute", or « langue ».
 
 ### Lessons
 
@@ -67,10 +76,12 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Ten new everyday texts, from beginner to intermediate (CEFR levels A1–B1), are set in France and in Québec. Among them are a café menu, a late train, a flat to visit, a job application, and a week without a phone.
 - Twelve more texts were written for OuiLearn. For beginners, there are short stories, such as a cat with four names and a mystery in five parts. From B2, they are in today's French: office emails, a night in a Montréal snowblower, a restaurant review, a quarrel over « tu » and « vous », a podcast, a short story, and an essay on queues. **Filters** in Reading has **Press and radio** for articles and programmes.
 - At A1 and A2, **Today** and **Reading** suggest the text in which you already know the largest share of the words, and say how many you know.
-- A tap on a word opens the right card in more sentences, such as « dure » in « le film dure deux heures ». Constructions open in other forms too, such as « elle est contente de » or « je n'ai pas besoin de ». About a hundred forms that two words share, such as « plu », open the right one or offer both.
+- A tap on a word opens the right card in more sentences, such as « dure » in « le film dure deux heures », or « carte » in « la carte du métro ». Constructions and expressions open in other forms too, such as « elle est contente de », « je n'ai pas besoin de », or « je donne ma langue au chat ». About a hundred forms that two words share, such as « plu », open the right one or offer both.
 - When you close the listening controls before the end, the text is no longer marked as read by itself. The button beside a paragraph reads all of it, with what stands in brackets.
 - A long text you read again keeps your place. So does a text you are reading when you turn the phone or fold the device.
 - In your own texts, an empty line between two paragraphs no longer changes which English belongs to which French.
+- A long text you pasted without line breaks opens without a wait. It is shown in shorter paragraphs, and stays as you pasted it.
+- A note or a text of yours that ends in a word with the Turkish capital İ, such as « İl », no longer closes the app.
 
 ### Studying
 
@@ -81,12 +92,12 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - If you start as a beginner, your first forty words include people, food, and places as well as the most common verbs, and **Today** offers lessons until you've done three.
 - When you miss a word that is easily mixed up with another, the end of the session says what tells them apart and leads to the other word. If there is a common mistake about the word instead, it leads to that.
 - At the end of a session, OuiLearn can suggest a text at your level that uses some of the words you've just studied.
-- Once you've answered a study card, its synonyms and opposites open with a tap. **Back** returns to the card and its answer.
+- Once you've answered a study card, its synonyms and opposites open with a tap. So do the words in its examples and notes. **Back** returns to the card and its answer.
 - Many more right answers count when you type them. About 10,000 English answers are new, most of them for expressions and constructions. In French, a question is right with « est-ce que », with the verb first, or in its spoken order.
 - Fewer wrong answers pass. A word the card lists as its opposite is wrong, even one only a letter or two away. « Printemps » no longer counts for « ressort », though both are "spring", and "house" typed for "horse" is a wrong answer instead of a typo.
 - « A bientôt ! », with a capital A without its accent, counts as a missing accent and no longer as another word, unless **Strict accents** is on.
 - When you mix up two words such as « poivre » and « poivron », the answer says what tells them apart. It now does so for 27 more groups of words.
-- New words get more room. Sentences from lessons no longer take their place, and with few new cards a day, more of the new words are at your own level. If you're new, or once you change how many new cards you get, easier words take about a third at most.
+- New words get more room. Sentences from lessons no longer take their place, and many of them waiting can't keep new words away for days, as could happen with listening cards on. Sentences from a lesson you passed still come within days when you have asked for many words. With few new cards a day, more of the new words are at your own level. If you're new, or once you change how many new cards you get, easier words take about a third at most.
 - A session no longer ends on "Today's cards are done" while **Today** still has cards for you, and one left open until the next day offers the new day's cards. **Today** no longer promises more new cards than a session holds near the end of a level.
 - When more than a few cards are still to come back, a session offers a short break. It used to say that you were almost done.
 - A second quick tap on **Show answer** no longer grades the card before you have read the answer, and the answer of the next card no longer shows for a moment.
@@ -141,7 +152,11 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Parts of a page that come or go slide into place, and a page no longer jumps to the side as you go back in a wide window. With animations off, a page no longer shows the one before it for an instant.
 - The panel that says what to do next has the same blue on every page. In dark mode, the button **Again** is a quieter red.
 - Study sessions, **Progress**, **Browse**, and **Le or la?** open faster, and pages change and scroll with fewer stutters. The first search after you open the app gives its results sooner.
-- With very large text, long words stay whole, and the button beside the words at the end of a round goes underneath them.
+- With very large text, long words stay whole, also in short messages, and the button beside the words at the end of a round goes underneath them.
+- The tags of a card, such as New, its level, and Québec, stand together under the word, in the same order everywhere.
+- French words stand in the middle of the page, with the button that reads them aloud right after them and even gaps around them. **Easier words** shows the word on small phones with large text too.
+- Text in the middle of a page no longer leaves one word alone on its last line, and buttons at the end of rows line up with the edge of the page. The colour sets stand in even rows.
+- The end of a round shows as many of the missed words as fit on the page. Search fields, filters, and choices that would change nothing are left out.
 
 ### On phones and tablets
 
@@ -176,11 +191,12 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Holding Enter a little too long after a typed answer no longer skips the page that says whether it was right.
 - If OuiLearn can't use its folder, the drive can't lock files, or a newer version has already opened your progress, a window says why. It used to close without a word.
 - With a mouse, you can select French to copy without the page sliding away. A right-click on a paragraph also has **Copy the French**. On a Windows touchscreen, a finger scrolls the pages.
+- On a word's page, a click on a line in the full list of lessons and texts opens it. It used to close OuiLearn with an error, and so could a click on the small label of a button. Selecting a French sentence with the mouse just as its page opened could do the same.
 - On Windows, OuiLearn reads with the Québec voices of Windows. On a Mac, a French voice you downloaded in a better quality is used first. On Linux, OuiLearn reads with eSpeak NG when Speech Dispatcher doesn't start. A voice you add while OuiLearn is open works at once.
 - The menu bar has the app's colours, also in the dark theme, and so does the title bar on a Mac. On Linux, OuiLearn follows the desktop between light and dark while it is open, and has the right size at 125, 150, and 175%.
 - OuiLearn follows the reduced motion setting of Windows, macOS, and GNOME.
-- The window can be made narrow enough to stand beside another one. When it is maximised, it opens on the screen it was moved to.
-- In a large window, **Today** shows expressions at your level on your first day, and more of your first words on the days after.
+- The window can be made narrow enough to stand beside another one. When it is maximised, it opens on the screen it was moved to. Making a low window taller with **Words and expressions** open no longer ends OuiLearn with an error.
+- In a large window, **Today** shows expressions at your level on your first day, and more of your first words on the days after. It no longer has an empty half when only a word or two keep slipping.
 - The Mac download opens without asking you to accept a licence. There is a **Window** menu, and the Dock icon's menu has **Study now** and **Search**.
 - On Linux, reminders show OuiLearn's icon, the window to pick a file opens over OuiLearn, and a search for "flashcards" or « vocabulaire » in the applications menu finds OuiLearn.
 - After a few minutes of use, OuiLearn takes about half as much memory on Linux. On Windows, it clears away the files its earlier starts left in the temporary folder.

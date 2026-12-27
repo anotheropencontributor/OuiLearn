@@ -92,6 +92,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.rememberGrowth
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.components.unfolds
 import app.ouilearn.ui.platform.DayNameStyle
 import app.ouilearn.ui.platform.dayName
@@ -156,7 +157,10 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
     val learning = o.levels.sumOf { it.learning + it.unsure }
     val marked = o.levels.sumOf { it.marked }
     val lines = levelsUnderWay(o.levels, startLevel)
-    val (done, underWay) = lines.partition { it.finished }
+    val finished = lines.filter { it.finished }
+    // One or two finished levels keep their rows, and only three or more fold away.
+    val done = finished.drop(shownAtFirst(finished.size, 0))
+    val underWay = lines - done.toSet()
     val room = shareRoom(lines.map { it.known to it.total })
     val level: @Composable (LevelProgress, () -> Float) -> Unit = { l, grown ->
         val begun = l.learning + l.unsure

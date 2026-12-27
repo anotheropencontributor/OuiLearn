@@ -51,7 +51,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -98,6 +97,7 @@ import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MenuItem
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.MoreButton
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageColumn
@@ -111,6 +111,7 @@ import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.balancedLines
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.formatReminderTime
 import app.ouilearn.ui.components.fr
@@ -215,7 +216,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
                         settings?.let { RoutineMenu(it, vm, open.paste) }
                     }
                 },
-                snackbarHost = { SnackbarHost(snackbar) },
+                snackbarHost = { MessageHost(snackbar) },
             ) { padding ->
                 val s = settings ?: return@PageScaffold
                 val shares = s.routine.items.isNotEmpty()
@@ -495,7 +496,12 @@ private fun AllDone(s: Settings, done: Set<RoutineStep>, week: WeekInUse?, vm: R
 /** The goals and the reminder, each a row or, on a wide page, a panel. */
 @Composable
 private fun Parts(s: Settings, goals: List<GoalProgress>, onOpen: (RoutinePart) -> Unit, panels: Boolean) {
-    val goalLines = if (goals.isEmpty()) stringResource(Res.string.routine_goals_none) else goals.map { goalSoFar(it) }.joinToString("\n")
+    val goalLines = when {
+        s.routine.goals.isEmpty() -> stringResource(Res.string.routine_goals_none)
+        // Counting how far they are takes a moment.
+        goals.isEmpty() -> s.routine.goals.map { goalLabel(it.kind) }.joinToString("\n")
+        else -> goals.map { goalSoFar(it) }.joinToString("\n")
+    }
     val times = s.reminderTimes.map { formatReminderTime(it) }.joinToString(", ")
     val reminder = if (s.remindersEnabled) stringResource(Res.string.routine_reminder_at, times) else stringResource(Res.string.routine_reminders)
     val when_ = stringResource(
@@ -543,7 +549,7 @@ internal fun PaleButton(text: String, modifier: Modifier = Modifier, enabled: Bo
 
 @Composable
 internal fun Quiet(text: String, modifier: Modifier = Modifier, align: TextAlign? = null) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = align, modifier = modifier)
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = align, modifier = if (align == TextAlign.Center) modifier.balancedLines(text) else modifier)
 }
 
 @Composable
@@ -551,7 +557,10 @@ internal fun SwitchRow(label: String, checked: Boolean, line: String? = null, on
     Row(
         Modifier
             .fillMaxWidth()
+            .bleed(PLACE_INSET)
+            .clip(MaterialTheme.shapes.medium)
             .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .padding(horizontal = PLACE_INSET)
             .heightIn(min = 56.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),

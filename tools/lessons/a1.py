@@ -13,7 +13,7 @@ _LESSONS = [
         "In France you say « bonjour » to everyone when you walk into a shop, a waiting room, or a lift, and skipping it sounds rude. "
         "« Salut » is for friends. After about 6 p.m. « bonjour » becomes « bonsoir ». When you leave, « au revoir » always works, "
         "and « bonne journée » or « bonne soirée » adds warmth.",
-        "#bonjour bonsoir salut merci #au-revoir journée soirée",
+        "#bonjour bonsoir #salut merci #au-revoir journée soirée",
         [
             ("Bonjour, madame.", "Hello (to a woman)."),
             ("Salut, ça va ?", "Hi, how's it going?", "Casual: friends, family, people your age."),

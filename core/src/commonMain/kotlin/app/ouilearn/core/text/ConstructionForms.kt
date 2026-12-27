@@ -107,15 +107,27 @@ private val TENSES: Map<String, List<String>> = mapOf(
 
 /** Spellings no rule gives, by the card's term: another person, an agreement, or a word more in the middle. */
 internal val ALSO_WRITTEN: Map<String, List<String>> = mapOf(
+    "a priori" to listOf("à priori"),
     "à en croire + nom" to listOf("à l en croire", "à les en croire", "à vous en croire"),
     "à ta place, je + conditionnel" to listOf("à votre place je", "à sa place je", "à leur place je"),
     "après avoir / être + participe passé" to listOf("après être", "après m être", "après t être", "après s être", "après nous être", "après vous être"),
+    "ça n'a pas de sens" to listOf("ça a pas de sens", "ça n a aucun sens", "cela n a pas de sens", "cela n a aucun sens"),
+    "c'est plus fort que moi" to listOf("que toi", "que lui", "qu elle", "que nous", "que vous", "qu eux", "qu elles").map { "c est plus fort $it" },
+    "bon après-midi" to listOf("bonne après-midi"),
     "ce n'est que" to listOf("ce ne sont que", "ce n étaient que", "ce ne seront que", "ce ne furent que"),
+    "c'est pas tes oignons / ce ne sont pas tes oignons" to listOf("mes", "tes", "ses", "nos", "vos", "leurs").flatMap {
+        listOf("c est pas $it oignons", "ce sont pas $it oignons", "ce ne sont pas $it oignons", "ce n est pas $it oignons")
+    },
+    "dur de la feuille" to listOf("dure de la feuille", "durs de la feuille", "dures de la feuille"),
+    "en avoir sa claque (de)" to listOf("ma", "ta", "notre", "votre", "leur").flatMap { listOf("en avoir $it claque", "en avoir $it claque de") },
     "en ce qui concerne" to listOf("me", "te", "le", "la", "les", "nous", "vous").map { "en ce qui $it concerne" },
     "en fleur" to listOf("en fleurs"),
     "être à deux doigts de + infinitif" to listOf("passer à deux doigts de"),
     "être le premier à + infinitif" to listOf("être la première à", "être les premiers à", "être les premières à"),
+    "être sur ses gardes" to listOf("mes", "tes", "nos", "vos", "leurs").map { "être sur $it gardes" },
+    "être sur son trente-six" to listOf("mon", "ton", "leur").map { "être sur $it trente-six" },
     "faire les courses" to listOf("mes", "tes", "ses", "nos", "vos", "leurs").map { "faire $it courses" },
+    "faire ses délices de" to listOf("mes", "tes", "nos", "vos", "leurs").map { "faire $it délices de" },
     "il appartient à… de + infinitif" to listOf("il m appartient de", "il lui appartient de", "il nous appartient de", "il vous appartient de", "il leur appartient de"),
     "il est hors de question de + infinitif / que + subjonctif" to listOf("hors de question", "hors de question de", "hors de question que"),
     "il est temps de + infinitif / que + subjonctif" to listOf("il est grand temps de", "il est grand temps que"),
@@ -130,6 +142,7 @@ internal val ALSO_WRITTEN: Map<String, List<String>> = mapOf(
     "il y a des chances que + subjonctif" to listOf("il y a de fortes chances que", "il y a de grandes chances que", "il y a de bonnes chances que"),
     "il y a lieu de + infinitif" to listOf("il n y a pas lieu de"),
     "il y a moyen de + infinitif" to listOf("il n y a pas moyen de", "il y a toujours moyen de", "y a moyen de"),
+    "ne t'inquiète pas / ne vous inquiétez pas" to listOf("t inquiète pas", "vous inquiétez pas"),
     "passer son temps à + infinitif" to listOf("mon", "ton", "notre", "votre", "leur").map { "passer $it temps à" },
     "pour avoir / être + participe passé" to listOf("pour être", "pour s être"),
     "que ne + verbe" to listOf("que n"),
@@ -141,5 +154,8 @@ internal val ALSO_WRITTEN: Map<String, List<String>> = mapOf(
         "je ferais mieux de", "il ferait mieux de", "elle ferait mieux de", "on ferait mieux de",
         "nous ferions mieux de", "vous feriez mieux de", "ils feraient mieux de", "elles feraient mieux de",
     ),
+    "un cercle vicieux" to listOf("cercles vicieux"),
+    "un secret de Polichinelle" to listOf("secrets de polichinelle"),
+    "une brebis galeuse" to listOf("brebis galeuses"),
     "vivement + nom / que + subjonctif" to listOf("vivement que"),
 )

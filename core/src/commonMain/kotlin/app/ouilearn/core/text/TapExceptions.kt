@@ -49,8 +49,20 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "« rangée » is also a noun, a row. After « bien » it is the adjective: tidy, settled.",
     ),
     TapException(
-        "[tire] d'érable", "lx-tire-noun", "tire d'érable",
-        "With no determiner, « tire » is read as a form of « tirer ». « Tire d'érable » is maple taffy, the noun.",
+        "[chut]", "chut", "Chut, le bébé dort.",
+        "« Chut » is also a form of « choir », which nobody says. « Chut ! » asks for silence.",
+    ),
+    TapException(
+        "deux [rôties]", "qc-rotie", "Je mange deux rôties avec de la confiture.",
+        "With no determiner, « rôties » is read as the participle of « rôtir ». « Deux rôties » is two slices of toast in Québec, the noun.",
+    ),
+    TapException(
+        "une [distributrice]", "qc-distributrice", "Il y a une distributrice de boissons au fond du couloir.",
+        "« Distributrice » is read as the feminine of « distributeur ». « Une distributrice » is a vending machine in Québec.",
+    ),
+    TapException(
+        "autre [douillette]", "qc-douillette", "Prends une autre douillette, il fait froid cette nuit.",
+        "After « autre », « douillette » is read as the adjective « douillet » (cosy, soft). « Une autre douillette » is a duvet in Québec, the noun.",
     ),
     TapException(
         "[fondu] au noir", "lx-fondu-noun", "fondu au noir",
@@ -123,10 +135,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
     TapException(
         "le [présent] contrat", "lx-present-adj", "Le présent contrat prend effet à la date de sa signature.",
         "After « le », « présent » is read as the noun (the present). Before « contrat » it is the adjective: in legal French, this contract.",
-    ),
-    TapException(
-        "[vive] le", "lx-vivre-verb", "Vive le Québec libre !",
-        "« vive » is read as the adjective « vif ». Before an article at the head of a cheer it is the subjunctive of « vivre »: long live.",
     ),
     TapException(
         "[lourde] de", "lx-lourd-adj", "Elle revenait chez nous lourde de chocolat en barre, de denrées exotiques et d'étoffes en coupons, mais surtout de programmes de spectacles et d'essence à la violette.",
@@ -231,10 +239,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
     TapException(
         "[interdit] de stationner", "lx-interdit-adj", "Interdit de stationner.",
         "First in a sentence, « Interdit » is read as the participle of « interdire ». On a sign it is the adjective: forbidden.",
-    ),
-    TapException(
-        "[vive] la france", "lx-vivre-verb", "« VIVE LA FRANCE ! »",
-        "« vive » is read as the feminine of « vif » (lively). « Vive la France » is the subjunctive of « vivre »: long live France.",
     ),
     TapException(
         "[participe] passé", "lx-participe-noun", "après avoir / être + participe passé",
@@ -363,5 +367,25 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
     TapException(
         "[ouvert] du lundi", "lx-ouvert-adj", "Ouvert du lundi au samedi, de 8 h à 18 h.",
         "First in a sentence, « Ouvert » is read as the participle of « ouvrir ». On a sign it is the adjective: open.",
+    ),
+    TapException(
+        "[applique] murale", "lx-applique-noun", "applique murale",
+        "With no determiner, « applique » is read as a form of « appliquer ». An « applique murale » is a wall light, the noun.",
+    ),
+    TapException(
+        "[envolée] des prix", "lx-envolee-noun", "envolée des prix",
+        "With no determiner, « envolée » is read as the participle of « s'envoler ». An « envolée des prix » is a sharp rise, the noun.",
+    ),
+    TapException(
+        "grasse [mat]", "lx-matinee-noun", "Demain, je fais la grasse mat'.",
+        "« Mat » is a word of its own, checkmate. After « grasse » it is short for « matinée »: a lie-in.",
+    ),
+    TapException(
+        "fausses [nouvelles]", "lx-nouvelle-noun", "Il répand de fausses nouvelles sur les vaccins.",
+        "After « de », « nouvelles » is read as the adjective « nouveau ». « De fausses nouvelles » is false news, the noun.",
+    ),
+    TapException(
+        "[chais] pas", "lx-savoir-verb", "Chais pas, demande à ta sœur.",
+        "A « chai » is a wine cellar. « Chais pas » is how « je sais pas » sounds when said fast.",
     ),
 )

@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 17,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -122,8 +122,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-sonner-verb",
-   "term": "sonner",
+   "id": "lx-nourriture-noun",
+   "term": "nourriture",
    "level": "A2"
   },
   {
@@ -177,8 +177,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-horaire-noun",
-   "term": "horaire",
+   "id": "lx-mouchoir-noun",
+   "term": "mouchoir",
    "level": "A2"
   },
   {
@@ -232,8 +232,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-harceler-verb",
-   "term": "harceler",
+   "id": "lx-repandre-verb",
+   "term": "répandre",
    "level": "B1"
   },
   {
@@ -242,8 +242,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-plaie-noun",
-   "term": "plaie",
+   "id": "lx-soudain-adv",
+   "term": "soudain",
    "level": "B1"
   },
   {
@@ -282,8 +282,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-tablier-noun",
-   "term": "tablier",
+   "id": "lx-phoque-noun",
+   "term": "phoque",
    "level": "B1"
   },
   {
@@ -322,8 +322,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-afficher-verb",
-   "term": "afficher",
+   "id": "lx-affamer-verb",
+   "term": "affamer",
    "level": "B2"
   },
   {
@@ -347,8 +347,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-necessiter-verb",
-   "term": "nécessiter",
+   "id": "lx-engendrer-verb",
+   "term": "engendrer",
    "level": "B2"
   },
   {

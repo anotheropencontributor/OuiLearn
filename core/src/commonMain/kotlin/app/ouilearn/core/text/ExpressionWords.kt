@@ -56,8 +56,8 @@ class ExpressionWords(marker: WordMarker, phrases: List<Phrase>) {
 
         /** Phrases in which « être » or « avoir » never changes, so that they teach nothing about the verb. */
         private val FROZEN = setOf(
-            "que-ce-soit", "ne-serait-ce-que", "quoi-que-ce-soit", "ce-n-est-pas-que", "fut-ce", "n-etait",
-            "il-n-est-que-de", "il-n-est-pas-jusqu-a", "c-est-a-qui",
+            "que-ce-soit", "ne-serait-ce-que", "ne-fut-ce-que", "quoi-que-ce-soit", "ce-n-est-pas-que", "fut-ce", "n-etait",
+            "il-n-y-a-pas-de-quoi", "il-n-est-que-de", "il-n-est-pas-jusqu-a", "c-est-a-qui", "c-etait-moins-une",
         )
 
         /**
@@ -92,6 +92,8 @@ class ExpressionWords(marker: WordMarker, phrases: List<Phrase>) {
             "c-est-plate" to mapOf("lx-plat-adj" to null),
             "tomber-des-nues" to mapOf("lx-nu-adj" to null),
             "tp-a-plus" to mapOf("lx-avoir-verb" to null),
+            "a-priori" to mapOf("lx-avoir-verb" to null),
+            "vis-a-vis-de" to mapOf("lx-vivre-verb" to null),
             "maille-a-partir" to mapOf("lx-maille-noun" to null, "lx-partir-verb" to null),
             "par-consequent" to mapOf("lx-consequent-adj" to null),
             "tp-chum-blonde" to mapOf("lx-blond-noun" to "blonde"),
@@ -115,6 +117,25 @@ class ExpressionWords(marker: WordMarker, phrases: List<Phrase>) {
             "a-tort-et-a-travers" to mapOf("lx-travers-noun" to null),
             "qc-parler-a-travers-son-chapeau" to mapOf("lx-travers-noun" to null),
             "bienvenue-chez-nous" to mapOf("bienvenue-qc" to null),
+            "a-part" to mapOf("lx-partir-verb" to "lx-part-noun"),
+            "a-partir-du-moment-ou" to mapOf("lx-partir-verb" to null),
+            "a-plat" to mapOf("lx-plat-noun" to "lx-plat-adj"),
+            "des-a-present" to mapOf("lx-present-adj" to "lx-present-noun"),
+            "en-boucher-un-coin" to mapOf("lx-boucher-noun" to "lx-boucher-verb"),
+            "en-pratique" to mapOf("lx-pratique-adj" to "lx-pratique-noun"),
+            "haut-la-main" to mapOf("lx-haut-noun" to "lx-haut-adj"),
+            "porter-aux-nues" to mapOf("lx-nu-adj" to null),
+            "prendre-froid" to mapOf("lx-froid-adj" to "lx-froid-noun"),
+            "prendre-part" to mapOf("lx-partir-verb" to "lx-part-noun"),
+            "remettre-a-neuf" to mapOf("neuf-nine" to "lx-neuf-adj"),
+            "sain-et-sauf" to mapOf("lx-sauver-verb" to null),
+            "sans-faire-expres" to mapOf("lx-expres-adj" to "lx-expres-adv"),
+            "seance-tenante" to mapOf("lx-tenant-noun" to null),
+            "somme-toute" to mapOf("lx-sommer-verb" to "le-la-somme"),
+            "tailler-le-bout-de-gras" to mapOf("lx-gras-adj" to "lx-gras-noun"),
+            "tourner-en-ridicule" to mapOf("lx-ridicule-adj" to "lx-ridicule-noun"),
+            "par-manque-de" to mapOf("lx-manquer-verb" to "lx-manque-noun"),
+            "se-faire-avoir" to mapOf("lx-avoir-verb" to null),
         )
 
         private val GRAMMAR = Regex("""\s\+.*$""")

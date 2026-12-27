@@ -19,6 +19,7 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Alternative
+import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
@@ -324,8 +325,12 @@ class DeckRepositoryTest {
         val happy = word("heureux", "heureux", "happy", synonyms = listOf("content", "ravi", "joyeux"), antonyms = listOf("triste"))
         val entries = listOf(happy, word("content", "content", "pleased"), word("triste", "triste", "sad"), word("${DeckRepository.CUSTOM_PREFIX}1", "joyeux", "mine"))
         DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = entries))
-        assertEquals("a learner's own card doesn't count", mapOf("content" to "content", "triste" to "triste"), deck.namedBeside(happy))
-        assertEquals(emptyMap<String, String>(), deck.namedBeside(deck.get("triste")!!))
+        assertEquals(
+            "a learner's own card doesn't count",
+            mapOf("content" to AlternativeTarget.Card("content"), "ravi" to AlternativeTarget.Words, "joyeux" to AlternativeTarget.Words, "triste" to AlternativeTarget.Card("triste")),
+            deck.namedBeside(happy),
+        )
+        assertEquals(emptyMap<String, AlternativeTarget>(), deck.namedBeside(deck.get("triste")!!))
         // A link in the entry would hold « content » back on the day « heureux » starts.
         assertEquals(happy, deck.get("heureux"))
         assertEquals(emptyList<Alternative>(), deck.taughtBeside("content"))

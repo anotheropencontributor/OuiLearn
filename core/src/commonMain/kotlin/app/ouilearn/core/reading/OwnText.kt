@@ -50,7 +50,7 @@ data class OwnText(
         year = 0,
         form = ReadingForm.Everyday,
         theme = ReadingTheme.Everyday,
-        paragraphs = paragraphs.map { ReadingParagraph(it.fr, it.en.orEmpty()) },
+        paragraphs = paragraphs.flatMap { it.inParts() },
         own = this,
     )
 
@@ -77,4 +77,41 @@ data class OwnText(
 }
 
 /** A paragraph in French, with its English if it has any. Either can have line breaks, as a verse has. */
-data class OwnParagraph(val fr: String, val en: String? = null)
+data class OwnParagraph(val fr: String, val en: String? = null) {
+    /**
+     * This as the pages show it. One pasted without its line breaks can be the whole text, and a page
+     * takes very long to draw thousands of words to tap in one piece. So it is cut at the ends
+     * of sentences, with its English after the last part. What is saved stays as it is.
+     */
+    internal fun inParts(): List<ReadingParagraph> {
+        val parts = ArrayList<String>()
+        var rest = fr
+        while (rest.length > 2 * PART) {
+            val end = partEnd(rest)
+            parts += rest.take(end).trimEnd()
+            rest = rest.drop(end).trimStart()
+        }
+        return parts.map { ReadingParagraph(it, "") } + ReadingParagraph(rest, en.orEmpty())
+    }
+
+    private companion object {
+        /** About a printed page. */
+        const val PART = 1_500
+        const val ENDS = ".!?…»”"
+
+        /** The spaces that keep a mark beside its word. */
+        const val STAYS_TOGETHER = "\u00A0\u202F"
+
+        /** Where the first part of [text] ends: after a line, else a sentence, else a word. */
+        fun partEnd(text: String): Int {
+            val half = PART / 2
+            // A word of three letters before the full stop, so that « St. Paul » stays whole.
+            val sentence = { i: Int -> text[i] == ' ' && text[i - 1] in ENDS && (2..4).all { text[i - it].isLetter() } && !text[i + 1].isLowerCase() }
+            return (PART downTo half).firstOrNull { text[it] == '\n' }
+                ?: (PART downTo half).firstOrNull(sentence)
+                ?: (PART downTo half).firstOrNull { text[it].isWhitespace() && text[it] !in STAYS_TOGETHER }
+                // Never between the two halves of an emoji.
+                ?: if (text[PART].isLowSurrogate()) PART - 1 else PART
+        }
+    }
+}

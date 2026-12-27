@@ -54,6 +54,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_edit
 import app.ouilearn.ui.res.celebrate_streak
@@ -83,13 +84,13 @@ import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** How many of the day's steps the card has room for. */
+/** How many of the day's steps the card shows of a long routine. */
 private const val SHOWN_STEPS = 4
 private val ROW_HEIGHT = 50.dp
 
-/** The steps of the day on the card, in the routine's order. With more than fit, those still to do come before those done. */
+/** The steps of the day on the card, in the routine's order. In a long one, those still to do come before those done. */
 internal fun shownSteps(steps: List<ItemStatus>): List<ItemStatus> {
-    val kept = steps.sortedBy { it.complete }.take(SHOWN_STEPS).toSet()
+    val kept = steps.sortedBy { it.complete }.take(shownAtFirst(steps.size, SHOWN_STEPS)).toSet()
     return steps.filter { it in kept }
 }
 

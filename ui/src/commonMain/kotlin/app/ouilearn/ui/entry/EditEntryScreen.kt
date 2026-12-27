@@ -95,6 +95,7 @@ import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageRow
+import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
@@ -516,6 +517,13 @@ private const val REGION = "region"
 private const val EXAMPLE = "example"
 private const val EXAMPLE_ENGLISH = "exampleEnglish"
 private const val NOTES = "notes"
+
+/** Keeps the page of a card, its top bar included, to the width of its columns in a window that is wider still. */
+@Composable
+fun CardPageColumn(page: @Composable () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    val columns = maxWidth >= TrainerColumnsWidth * readingScale()
+    PageColumn((if (columns) TwoColumnsMaxWidth else ReadableWidth) * readingScale(), content = page)
+}
 
 /** Those that are written, not picked. */
 private val WRITTEN = listOf(TERM, ENGLISH, EXAMPLE, EXAMPLE_ENGLISH, NOTES)

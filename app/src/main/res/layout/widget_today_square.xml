@@ -24,6 +24,7 @@
         android:id="@+id/widget_done_mark"
         android:layout_width="28dp"
         android:layout_height="28dp"
+        android:layout_marginBottom="6dp"
         android:importantForAccessibility="no"
         android:src="@drawable/widget_done"
         android:visibility="gone" />

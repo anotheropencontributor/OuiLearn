@@ -45,7 +45,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.Choices
 import app.ouilearn.core.deck.Level
@@ -61,6 +60,7 @@ import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
+import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.LocalPageKeys
@@ -210,6 +210,7 @@ internal fun ExerciseCard(
                 },
             ),
             asked = shown,
+            filled = if (gap) exercise.sentence else shown,
             onListen = if (exercise.type == ExerciseType.Reply) { { onSpeak(exercise.line.orEmpty()) } } else null,
             tags = if (!repeat && !rewarded) null else {
                 {
@@ -218,7 +219,7 @@ internal fun ExerciseCard(
                 }
             },
             under = under?.let { text ->
-                { Text(en(text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center) }
+                { CentredLine(en(text), MaterialTheme.typography.bodyMedium) }
             },
         ) { style ->
             if (gap || exercise.type == ExerciseType.Reply) FrenchText(shown, style, answered = result != null) else Text(shown, style = style)

@@ -45,7 +45,7 @@ internal object Interchangeable {
         listOf("à tout de suite", "à tout à l'heure", "à tantôt", "à bientôt", "à plus tard", "à plus / A+", "je reviens tout de suite"),
         listOf("non merci", "merci", "merci beaucoup"),
         listOf("je dois y aller", "on y va !", "au revoir"),
-        listOf("j'arrive !", "on y va !", "avec plaisir", "d'accord", "d'acc", "OK", "ça marche"),
+        listOf("j'arrive !", "on y va !", "allons-y !", "avec plaisir", "d'accord", "d'acc", "OK", "ça marche"),
         listOf("asseyez-vous / assieds-toi", "fais comme chez toi / faites comme chez vous"),
         listOf("désolé(e) pour le retard", "je suis désolé(e)", "excusez-moi", "pardon"),
         listOf("appelez la police !", "au secours !", "à l'aide !", "au voleur !", "attention !"),

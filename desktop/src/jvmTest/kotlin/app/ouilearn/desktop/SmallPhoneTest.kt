@@ -59,17 +59,25 @@ class SmallPhoneTest {
 
     /** Four buttons, each with a reminder of what it does, once took the whole page and lay over each other. */
     @Test
-    fun easierWordsKeepRoomForTheWord() = withDesktopApp({ pastSetup(it).copy(firstDays = false, startLevel = Level.C1) }) { app ->
-        runDesktopComposeUiTest(width = WIDTH, height = 640) {
+    fun easierWordsKeepRoomForTheWord() = easierWords(WIDTH, 640) {
+        val buttons = listOf("Learn it", "Not sure", "I know it", "Don’t show again").map { onAllNodes(named(it) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot }
+        buttons.zipWithNext { above, below -> assertTrue(below.top >= above.bottom, "$below lies over $above") }
+        assertTrue(buttons.last().bottom <= 640f && buttons.first().top >= 260f, "the buttons are at $buttons")
+    }
+
+    /** On a tablet they stand two by two, and there is room for what each one does. */
+    @Test
+    fun easierWordsSayWhatTheButtonsDoOnATablet() = easierWords(800, 1000) { waitFor("Teach me this word") }
+
+    private fun easierWords(width: Int, height: Int, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, startLevel = Level.C1) }) { app ->
+        runDesktopComposeUiTest(width = width, height = height) {
             setContent {
                 CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f), LocalAppServices provides app.container, LocalDesktopLanguage provides app.languages) {
                     OuiLearnTheme(app.container.settingsState.value!!) { TriageScreen(onClose = {}, onPickWords = {}) }
                 }
             }
             waitFor("Learn it")
-            val buttons = listOf("Learn it", "Not sure", "I know it", "Don’t show again").map { onAllNodes(named(it) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot }
-            buttons.zipWithNext { above, below -> assertTrue(below.top >= above.bottom, "$below lies over $above") }
-            assertTrue(buttons.last().bottom <= 640f && buttons.first().top >= 260f, "the buttons are at $buttons")
+            test()
         }
     }
 

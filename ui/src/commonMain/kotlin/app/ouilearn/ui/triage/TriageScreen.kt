@@ -84,6 +84,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.AnswerKeys
+import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ExplicitPart
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Tip
@@ -91,6 +92,7 @@ import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.windowHeight
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.windowWidthDp
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_done
@@ -393,7 +395,9 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
             val large = largeText()
             val low = lowWindow()
             // On a small phone, the buttons' reminders and the count left it no room at all.
-            val tight = large && windowHeight() < ROOM_FOR_ALL * LocalDensity.current.fontScale
+            val textSize = LocalDensity.current.fontScale
+            val twoByTwo = windowWidthDp().dp - 32.dp >= maxOf(TWO_LARGE, TWO_WITH_REMINDERS * textSize)
+            val tight = large && windowHeight() < (if (twoByTwo) ROOM_FOR_TWO_ROWS else ROOM_FOR_FOUR_ROWS) * textSize
             val aboutUnder = large || low
             if (!aboutUnder) about(Modifier.padding(horizontal = 16.dp))
             val cueScroll = rememberScrollState()
@@ -405,12 +409,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                 ) {
                     Headword(entry, ui.settings, vm::speak)
                     Spacer(Modifier.heightIn(min = 16.dp))
-                    Text(
-                        entry.en.joinToString("; ") { en(it) },
-                        style = MaterialTheme.typography.titleMedium,
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    CentredLine(entry.en.joinToString("; ") { en(it) }, MaterialTheme.typography.titleMedium)
                     ExplicitPart(entry, ui.settings, TextAlign.Center)
                     if (aboutUnder) about(Modifier.padding(top = 16.dp))
                     if (tight) progress(Modifier.fillMaxWidth())
@@ -439,8 +438,14 @@ private val TWO_LARGE = 520.dp
 /** All four need this much at the usual text size to stand in one row, by their names alone. */
 private val FOUR_ACROSS = 600.dp
 
-/** A window with large text needs this much height, for each time the usual size, to show the word over the count and the buttons with their reminders. */
-private val ROOM_FOR_ALL = 520.dp
+/** A window with large text needs this much height, for each time the usual size, to show the word over the count and the buttons with their reminders, one under the other. */
+private val ROOM_FOR_FOUR_ROWS = 520.dp
+
+/** The same where the buttons stand two by two, each wide enough for its reminder. */
+private val ROOM_FOR_TWO_ROWS = 340.dp
+
+/** Two buttons need this much width, for each time the usual size, to keep their names on a line or two over their reminders. */
+private val TWO_WITH_REMINDERS = 240.dp
 
 /** A sorting choice with a one-line reminder of what it does, so no choice is a guess. A low window has no room for the reminder. */
 @Composable

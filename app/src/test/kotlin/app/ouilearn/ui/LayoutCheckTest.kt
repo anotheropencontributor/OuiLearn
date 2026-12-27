@@ -949,6 +949,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             val suffix = if (i > 0) "-layer$i" else ""
             val file = "%02d-%s%s".format(++shot, name, suffix)
             File(out, "$file.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            // Its pixels aren't on the heap, so hundreds of pictures would wait there for a collection.
+            bitmap.recycle()
         }
         checkText(name)
     }

@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
@@ -39,7 +40,8 @@ fun Tip(label: String, place: TipPlace = TipPlace.Below, content: @Composable ()
                 TipPlace.Right -> TooltipAnchorPosition.Right
             },
         ),
-        tooltip = { PlainTooltip { Text(label) } },
+        // As in a sheet: on a page whose text can be selected, a press on the label would crash.
+        tooltip = { PlainTooltip { DisableSelection { Text(label) } } },
         state = rememberTooltipState(),
         // Without its long press and hover the box adds nothing to the button for a screen reader.
         enableUserInput = !tooltipIsInTheWay(),

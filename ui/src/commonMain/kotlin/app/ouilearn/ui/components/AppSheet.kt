@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -50,6 +51,8 @@ val LocalNativeSheets = staticCompositionLocalOf<NativeSheets?> { null }
 /**
  * A bottom sheet: Material's, or the platform's own where it has one ([LocalNativeSheets]), with the
  * same content. [fullHeight] opens it at full height only, for a sheet that reads from the top.
+ * Text that belongs to the selection of a page crashes on a press when it stands in another window than
+ * that page, so a sheet takes no part in it.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,7 +69,9 @@ fun AppSheet(
         } else {
             rememberBottomSheetState(initialValue = SheetValue.Hidden)
         }
-        ModalBottomSheet(onDismissRequest = onDismissRequest, sheetState = state, containerColor = containerColor, content = content)
+        ModalBottomSheet(onDismissRequest = onDismissRequest, sheetState = state, containerColor = containerColor) {
+            DisableSelection { content() }
+        }
         return
     }
     val dismiss by rememberUpdatedState(onDismissRequest)
@@ -79,7 +84,7 @@ fun AppSheet(
             CompositionLocalProvider(locals) {
                 Surface(color = color, modifier = Modifier.fillMaxSize()) {
                     // Room at the top for the platform's grabber and close button.
-                    Column(Modifier.padding(top = 48.dp)) { body.value(this) }
+                    Column(Modifier.padding(top = 48.dp)) { DisableSelection { body.value(this) } }
                 }
             }
         }

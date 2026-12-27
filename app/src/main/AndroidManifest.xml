@@ -39,10 +39,13 @@
              so the screens change their words where they are instead of starting again. The first
              change away from the device's language also clears a flag in Android's screen layout,
              so that is here too. The same goes for a new size, when the device is turned or folded or
-             a window is dragged: the cursor and the keyboard stay where the learner is writing. -->
+             a window is dragged: the cursor and the keyboard stay where the learner is writing. A keyboard
+             or a mouse that comes or goes, and a second screen with another density or other colours,
+             build nothing anew either. Android 17 leaves most of that alone by itself, older versions
+             don't. -->
         <activity
             android:name=".OuiLearnActivity"
-            android:configChanges="locale|layoutDirection|screenLayout|orientation|screenSize|smallestScreenSize"
+            android:configChanges="locale|layoutDirection|screenLayout|orientation|screenSize|smallestScreenSize|density|keyboard|keyboardHidden|navigation|touchscreen|colorMode"
             android:exported="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize">

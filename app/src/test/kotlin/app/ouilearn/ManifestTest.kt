@@ -160,6 +160,15 @@ class ManifestTest {
         assertEquals(size, main.configChanges and size)
     }
 
+    /** Nor does it start over when a keyboard, a mouse, or another screen is attached, which Android 17 leaves alone by itself. */
+    @Test
+    fun aKeyboardOrAnotherScreenKeepsTheActivity() {
+        val main = info.activities.orEmpty().single { it.name == "app.ouilearn.OuiLearnActivity" }
+        val devices = ActivityInfo.CONFIG_KEYBOARD or ActivityInfo.CONFIG_KEYBOARD_HIDDEN or ActivityInfo.CONFIG_NAVIGATION or
+            ActivityInfo.CONFIG_TOUCHSCREEN or ActivityInfo.CONFIG_COLOR_MODE or ActivityInfo.CONFIG_DENSITY
+        assertEquals(devices, main.configChanges and devices)
+    }
+
     /**
      * On a phone, Android 12 and later keep an app out of a split screen when the least height it names is
      * over 30% of the screen's, or the least width over half of it. No phone is tall enough for a useful one.

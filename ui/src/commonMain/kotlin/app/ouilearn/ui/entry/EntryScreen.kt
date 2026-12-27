@@ -98,6 +98,7 @@ import app.ouilearn.ui.components.EntryMeaning
 import app.ouilearn.ui.components.FoldRow
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
@@ -838,6 +839,7 @@ fun EntryNote(
             placeholder = { Text(stringResource(Res.string.note_hint)) },
             supportingText = if (tooLong) ({ NoteTooLong() }) else null,
             minLines = 2,
+            maxLines = MOST_LINES,
         )
         if (focused) {
             TextButton(onClick = {

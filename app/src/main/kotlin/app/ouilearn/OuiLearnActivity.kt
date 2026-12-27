@@ -19,6 +19,7 @@ import android.graphics.drawable.ColorDrawable
 import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Parcel
 import android.os.SystemClock
 import android.provider.Settings as AndroidSettings
 import android.view.KeyEvent
@@ -333,10 +334,27 @@ class OuiLearnActivity : ComponentActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        // Android closes an app that gives it more than about a megabyte to keep. It starts on Today
+        // again instead, which offers what was being written. A turned screen keeps it all here.
+        if (!isChangingConfigurations && outState.length() > MOST_KEPT) outState.clear()
         outState.putBoolean(WAITING, app.opened.value == null || reading?.isActive == true)
     }
 
+    /** How many bytes this takes on its way to Android. */
+    private fun Bundle.length(): Int {
+        val parcel = Parcel.obtain()
+        try {
+            parcel.writeBundle(this)
+            return parcel.dataSize()
+        } finally {
+            parcel.recycle()
+        }
+    }
+
     private companion object {
+        /** Half of what Android takes, since other messages to it share the room. */
+        const val MOST_KEPT = 500_000
+
         /** Whether the request the activity was opened with still waits for the learner's data, or for the file in it. */
         const val WAITING = "waiting_for_room"
         const val LONGEST_WAIT_MS = 1_500L

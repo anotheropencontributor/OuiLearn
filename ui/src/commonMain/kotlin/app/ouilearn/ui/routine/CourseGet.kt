@@ -69,6 +69,7 @@ import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ErrorButtons
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
@@ -323,6 +324,7 @@ private fun MessageLines(message: RoutineMessage, wrong: Set<Int>) {
         onValueChange = message::correct,
         textStyle = style,
         cursorBrush = SolidColor(scheme.primary),
+        maxLines = NUMBERED_LINES,
         visualTransformation = bold,
         onTextLayout = { layout = it },
         interactionSource = presses,
@@ -335,7 +337,8 @@ private fun MessageLines(message: RoutineMessage, wrong: Set<Int>) {
                     val gutter = GUTTER * readingScale()
                     Box(
                         Modifier.fillMaxWidth().drawBehind {
-                            val placed = layout?.takeIf { it.layoutInput.text.length == text.length } ?: return@drawBehind
+                            // The numbers don't scroll with the lines of a field that has more than it shows.
+                            val placed = layout?.takeIf { it.layoutInput.text.length == text.length && it.lineCount <= NUMBERED_LINES } ?: return@drawBehind
                             lines.forEach { (line, isWrong) ->
                                 val first = placed.getLineForOffset(line.start)
                                 val top = placed.getLineTop(first)
@@ -386,6 +389,9 @@ private fun linesOf(message: String): List<MessageLine> {
 /** Room for the numbers beside the message, and between them and it. */
 private val GUTTER = 36.dp
 private val NUMBER_GAP = 12.dp
+
+/** As [MOST_LINES], with smaller lines. A routine of forty weeks still has all its numbers. */
+private const val NUMBERED_LINES = 1_000
 
 /** The numbers of a page stay measured while it is typed in. */
 private const val NUMBERS_KEPT = 200

@@ -133,6 +133,7 @@ import app.ouilearn.ui.components.Haptics
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.LARGER_WORD_GAP
+import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.WORD_GAP
 import app.ouilearn.ui.components.asTallAsLetters
@@ -589,6 +590,7 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
                     supportingText = if (tooLong) ({ NoteTooLong() }) else null,
                     placeholder = { Text(stringResource(Res.string.note_hint)) },
                     minLines = 3,
+                    maxLines = MOST_LINES,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false),
                 )
             },

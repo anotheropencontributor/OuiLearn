@@ -28,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -76,6 +77,7 @@ fun FeedbackDialog(
                         onValueChange = { details = it },
                         modifier = Modifier.fillMaxWidth(),
                         minLines = 3,
+                        maxLines = MOST_LINES,
                         label = {
                             Text(stringResource(if (featureRequest) Res.string.feedback_feature_body_hint else Res.string.feedback_bug_body_hint))
                         },

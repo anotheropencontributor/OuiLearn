@@ -69,6 +69,7 @@ class GrammarPointsTest {
     @Test
     fun aLessonNamesItsPointOnlyWhereThatSaysMore() {
         assertEquals("présent de narration", points.beside("b2-anecdote", french = false))
+        assertEquals("conditionnel", points.beside("b1-advice", french = false))
         assertNull(points.beside("c1-emphasis", french = false), "« Add emphasis » says it")
         assertEquals("stressed pronouns", points.beside("a1-moi-toi", french = false))
         assertNull(points.beside("a1-moi-toi", french = true), "the French title has « pronoms toniques »")

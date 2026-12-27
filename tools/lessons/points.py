@@ -677,12 +677,12 @@ NO_POINT = {
 # « Ask the time » says "telling the time". A term the learner may not know, such as "negation" beside « Say never,
 # nothing, nobody », is new, and stays.
 SAID = {
-    "a1-counting", "a1-silent-letters", "a1-time", "a1-plurals", "a2-possessives", "a2-went", "a2-times-dates", "a2-how-long",
-    "b1-subjunctive", "b1-if", "b2-cause", "b2-passive", "b2-debate", "b2-concession", "c1-connectors", "c1-subjunctive",
-    "c1-cause-shades", "c1-reporting-verbs", "c1-time-clauses", "c2-hard-agreement", "c2-no-article", "c2-literary-subjunctive",
+    "a1-counting", "a1-silent-letters", "a1-time", "a1-plurals", "a2-times-dates", "a2-how-long",
+    "b1-subjunctive", "b1-if", "b2-cause", "b2-passive", "c1-connectors", "c1-subjunctive",
+    "c1-cause-shades", "c1-reporting-verbs", "c2-hard-agreement", "c2-no-article", "c2-literary-subjunctive",
 }
 SAID_FR = {
-    "a1-counting", "a1-questions", "a1-market", "a2-possessives", "b1-subjunctive", "b1-if", "b2-dont-lequel", "b1-indirect-questions",
-    "b2-debate", "c1-emphasis", "b2-purpose", "b2-quebec-speech", "c1-connectors", "c1-subjunctive", "c1-cause-shades",
+    "a1-counting", "a1-questions", "b1-subjunctive", "b1-if", "b2-dont-lequel", "b1-indirect-questions",
+    "c1-emphasis", "b2-purpose", "c1-connectors", "c1-subjunctive", "c1-cause-shades",
     "c1-verb-prepositions", "c2-nuance", "c2-hard-agreement",
 }

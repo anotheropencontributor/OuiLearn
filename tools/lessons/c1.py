@@ -1386,7 +1386,7 @@ LESSONS = [
     ),
     lesson(
         "c1-time-clauses", "Before, after, and as long as", "Les subordonnées de temps",
-        "Link two events in time, with the right mood.",
+        "Say how two events follow each other or overlap, with the right mood.",
         "Relier deux événements dans le temps, avec le bon mode.",
         "The connector decides the mood. « Avant que » (before), « jusqu'à ce que » (until), « en attendant que » (while "
         "waiting for), and « d'ici à ce que » (by the time) point to something that hasn't happened yet when the main action takes place, so they take the subjonctif (subjunctive), even in a story about the past. « Après que » "

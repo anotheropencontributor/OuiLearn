@@ -144,7 +144,8 @@ class LessonViewModel(
         viewModelScope.launch {
             library = content.lessons().lessons
             val lesson = library.firstOrNull { it.id == id } ?: return@launch
-            _state.update { it.copy(lesson = lesson) }
+            val point = content.grammarPoints().of(id)
+            _state.update { it.copy(lesson = lesson, point = point) }
             kept?.let(::goOn)
             loadLinks(lesson)
             loadWords(lesson)
@@ -157,8 +158,7 @@ class LessonViewModel(
         val readings = content.reading().texts.filter { lesson.id in it.lessons }
         val topics = content.topics().filter { it.id in lesson.practice.topics }
         val before = library.filter { it.id in lesson.after }
-        val point = content.grammarPoints().of(lesson.id)
-        _state.update { it.copy(point = point, situations = situations, mistakes = mistakes, readings = readings, topics = topics, before = before) }
+        _state.update { it.copy(situations = situations, mistakes = mistakes, readings = readings, topics = topics, before = before) }
     }
 
     private suspend fun loadWords(lesson: Lesson) {

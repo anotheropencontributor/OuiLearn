@@ -8,8 +8,8 @@ from model import lesson, section, gap, reply, build, translate
 LESSONS = [
     lesson(
         "b1-story", "Tell a story", "Raconter une histoire",
-        "Set the scene with the imparfait, then say what happened with the passé composé.",
-        "Planter le décor à l'imparfait, puis raconter les faits au passé composé.",
+        "Set the scene, then say what happened.",
+        "Planter le décor, puis raconter les faits.",
         "The imparfait sets the scene: how things were and what was going on. The passé composé says what happened next: « je "
         "dormais quand le téléphone a sonné » (I was sleeping when the phone rang). The English past doesn't always show the "
         "difference. In 'it was midnight' or 'I was twenty', 'was' describes the scene, so French says « il était minuit », "
@@ -288,9 +288,9 @@ LESSONS = [
     ),
     lesson(
         "b1-advice", "Give advice", "Donner des conseils",
-        "Use the conditionnel (would do) to suggest what someone should do.",
-        "Employer le conditionnel pour donner des conseils.",
-        "« Tu dois » means you must. To give advice, soften it with the conditionnel: « tu devrais » (you should), « vous pourriez » "
+        "Suggest what someone should do.",
+        "Suggérer à quelqu'un ce qu'il pourrait faire.",
+        "« Tu dois » means you must. To give advice, soften it with the conditionnel (would do): « tu devrais » (you should), « vous pourriez » "
         "(you could), « à ta place, je… » (if I were you, I'd…). Its endings are those of the imparfait (past, a scene or a habit) added to the future stem: "
         "je devrais, tu pourrais, il faudrait. « Il faudrait que » is followed by the subjonctif (subjunctive).",
         "conseil devoir pouvoir falloir essayer conseiller",

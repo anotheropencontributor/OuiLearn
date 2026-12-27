@@ -349,7 +349,7 @@ private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, modifie
 }
 
 @Composable
-private fun GrammarTag(point: String, container: Color, content: Color) {
+internal fun GrammarTag(point: String, container: Color, content: Color) {
     Tag(stringResource(Res.string.lessons_grammar, fr(point)), container, content, Modifier.padding(top = 4.dp))
 }
 

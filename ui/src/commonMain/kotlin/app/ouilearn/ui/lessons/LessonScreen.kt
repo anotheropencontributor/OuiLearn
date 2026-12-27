@@ -615,6 +615,7 @@ private fun LessonHead(lesson: Lesson, ui: LessonUi, french: Boolean) {
             color = MaterialTheme.colorScheme.primary,
         )
         Text(fr(lesson.goal(french)), style = MaterialTheme.typography.titleMedium)
+        ui.point?.beside(lesson.id, french)?.let { GrammarTag(it, MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer) }
         if (ui.record != null && ui.settings.lessonRewards) Stars(ui.record.stars)
     }
 }

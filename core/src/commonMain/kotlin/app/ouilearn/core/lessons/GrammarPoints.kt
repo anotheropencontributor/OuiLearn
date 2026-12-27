@@ -62,6 +62,9 @@ data class GrammarPoint(
 
     fun name(french: Boolean): String = if (french) name else nameEn ?: name
 
+    /** [name], to show with the title and goal of a lesson that teaches it, or null when those say it already. */
+    fun beside(lessonId: String, french: Boolean): String? = name(french).takeIf { lessonId !in if (french) saidFr else said }
+
     /** The name in the other language, to show beside [name], or null when there is only one. */
     fun otherName(french: Boolean): String? = nameEn?.let { if (french) it else name }
 }
@@ -112,7 +115,7 @@ class GrammarPoints(file: GrammarPointFile) {
 
     /** The name of the lesson's point, to show with its title and goal, or null when those say it already. */
     fun beside(lessonId: String, french: Boolean): String? =
-        of(lessonId)?.takeIf { lessonId !in if (french) it.saidFr else it.said }?.name(french)
+        of(lessonId)?.beside(lessonId, french)
 
     /** The points a common mistake is about, usually one. */
     fun forMistake(mistakeId: String): List<GrammarPoint> = points.filter { mistakeId in it.mistakes }

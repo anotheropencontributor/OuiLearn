@@ -90,8 +90,8 @@ LESSONS = [
     ),
     lesson(
         "b2-debate", "Build an argument", "Construire une argumentation",
-        "Structure a point of view with connectors.",
-        "Structurer un point de vue avec des connecteurs.",
+        "Put your points in order and answer the other side.",
+        "Ordonner ses idées et répondre aux objections.",
         "Connectors show where an argument is going. « D'abord » and « ensuite » put points in order, and « de plus » adds one. "
         "« En revanche » and « par contre » (more casual) contrast, and « par conséquent » or « donc » gives the result. "
         "« Certes… mais » grants a point before answering it. Take care with « d'une part… d'autre part »: it sets out two "
@@ -165,9 +165,9 @@ LESSONS = [
     ),
     lesson(
         "b2-regrets", "Regrets and reproaches", "Regrets et reproches",
-        "Talk about what you should have done with the conditionnel passé (would have done).",
-        "Parler de ce qu'on aurait dû faire avec le conditionnel passé.",
-        "The conditionnel passé is « avoir » or « être » in the conditionnel (would do) and a past participle: « j'aurais aimé », « je serais venu ». For "
+        "Talk about what you should have done or could have done.",
+        "Parler de ce qu'on aurait dû ou pu faire.",
+        "The conditionnel passé (would have done) is « avoir » or « être » in the conditionnel (would do) and a past participle: « j'aurais aimé », « je serais venu ». For "
         "'should have' and 'could have', the past goes on « devoir » or « pouvoir », and the second verb stays in the infinitive: « j'aurais dû "
         "t'écouter » (I should have listened to you), « tu aurais pu me prévenir » (you could have warned me). With « si », the plus-que-parfait "
         "(had done) goes after « si » and the conditionnel in the other half: « si j'avais su, je serais venu ».",
@@ -300,8 +300,8 @@ LESSONS = [
     ),
     lesson(
         "b2-reported", "Report what someone said", "Rapporter des paroles",
-        "Use reported speech and shift the tenses.",
-        "Employer le discours indirect et la concordance des temps.",
+        "Pass on what someone told you, and change the tenses to fit.",
+        "Transmettre ce que quelqu'un a dit en adaptant le temps des verbes.",
         "English can drop 'that' ('he says he's tired'), but French always keeps « que »: « il dit qu'il est fatigué ». After a verb in the past, "
         "such as « il a dit » or « elle expliquait », the tense moves back: présent (does) → imparfait (was doing), passé composé (did) → "
         "plus-que-parfait (had done), futur simple (will do) → conditionnel (would do). A yes or no question is reported with « si », and other questions keep their question word: "
@@ -368,7 +368,7 @@ LESSONS = [
     ),
     lesson(
         "b2-concession", "Concede a point", "Faire une concession",
-        "Say 'although' and 'even so' in several ways.",
+        "Admit that someone has a point, then answer it.",
         "Dire « bien que » et « quand même » de plusieurs façons.",
         "« Bien que » and « quoique » (although) take the subjonctif (subjunctive): « bien qu'il soit tard ». « Même si » (even if, even though) "
         "takes the indicatif (the usual form). « Malgré » (despite) goes before a noun: « malgré la pluie ». « Avoir beau » and an infinitive says "
@@ -999,8 +999,8 @@ LESSONS = [
     ),
     lesson(
         "c1-passe-simple", "Read literary tenses", "Lire les temps littéraires",
-        "Recognise the passé simple (past, in written stories) and other tenses of written narrative.",
-        "Reconnaître le passé simple et les autres temps du récit écrit.",
+        "Recognise the tenses of novels and other written stories.",
+        "Reconnaître les temps des romans et du récit écrit.",
         "The passé simple is the past tense of novels, history books, and some news features. You won't hear it in conversation, "
         "so you only need to recognise it: read « il parla » as « il a parlé ». Verbs in -er end in -a and -èrent (il parla, ils "
         "parlèrent). Most others end in -it and -irent (il finit) or -ut and -urent (il lut), and « venir » and « tenir » in -int "
@@ -1795,8 +1795,8 @@ LESSONS = [
     ),
     lesson(
         "b2-quebec-speech", "Understand spoken Québec French", "Comprendre le français parlé au Québec",
-        "Follow casual Québec conversation: questions with tu, là, pis, faque, and everyday casual words.",
-        "Suivre une conversation familière au Québec : les questions en tu, là, pis, faque et les mots courants du registre familier.",
+        "Follow casual Québec conversation, with là, pis, faque, and everyday casual words.",
+        "Suivre une conversation familière au Québec, avec là, pis, faque et les mots courants du registre familier.",
         "Casual Québec French has a few habits that surprise learners. A yes or no question can add « -tu » after the verb, whoever "
         "the subject is: « tu viens-tu ? », « c'est-tu loin ? ». This « tu » isn't 'you'; it only marks the question. « Là » often "
         "ends a sentence and adds little. « Pis » is 'and', 'and then', or 'so', and « faque » (from « ça fait que ») is 'so'. You "

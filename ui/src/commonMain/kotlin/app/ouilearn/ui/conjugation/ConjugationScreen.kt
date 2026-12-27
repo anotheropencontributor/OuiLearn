@@ -241,7 +241,7 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
                 ConjugationStart(vm, padding, s, onChange = { changing = true }, onOpenEntry)
                 return@PageScaffold
             }
-            CentredColumn(padding, Modifier.imePadding(), overview = if (started && end == null) { { DrillStatus(vm, onSetup = { vm.stop(); changing = true }) } } else null) {
+            CentredColumn(padding, Modifier.imePadding(), overview = if (started && end == null) { { DrillStatus(vm, onSetup = { vm.stop(); changing = true }) } } else null, halves = started) {
                 val done = end
                 when {
                     !started -> ConjugationSetupPage(vm)

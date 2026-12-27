@@ -48,9 +48,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentWithReceiverOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -99,11 +101,22 @@ import org.jetbrains.compose.resources.stringResource
  * over what to do next in [foot]. The foot keeps to the bottom of the page, within reach of a thumb.
  * In a wide window it follows a short page instead, so the two don't drift apart. A foot that would
  * take most of the page, as in landscape or at a large text size, scrolls along at the end of [content].
- * A page that never has more than a few lines is [centred] in a wide window.
+ * A page that never has more than a few lines is [centred] in a wide window. Where the page splits
+ * at a fold, [foot] has the half under the thumbs.
  */
 @Composable
 fun EndPage(foot: @Composable ColumnScope.() -> Unit, centred: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val scroll = rememberScrollState()
+    // It moves from one layout to the other with the rows it has opened.
+    val nowSaid by rememberUpdatedState(content)
+    val said = remember { movableContentWithReceiverOf<ColumnScope> { nowSaid() } }
+    val fold = LocalFold.current
+    if (fold != null && !centred) {
+        FoldHalves(fold, first = {
+            HalfColumn(scroll, middle = false) { CompositionLocalProvider(LocalEndHeight provides LocalHalfHeight.current / LocalDensity.current.fontScale) { said() } }
+        }) { HalfColumn(rememberScrollState(), content = foot) }
+        return
+    }
     var page by remember { mutableIntStateOf(0) }
     var footHeight by remember { mutableIntStateOf(0) }
     val scrollsAlong = footHeight > page * MOST_FOOT
@@ -125,7 +138,7 @@ fun EndPage(foot: @Composable ColumnScope.() -> Unit, centred: Boolean = false, 
                         Column(
                             Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = Spacing.s, bottom = Spacing.xl),
                             verticalArrangement = Arrangement.spacedBy(Spacing.m),
-                            content = content,
+                            content = said,
                         )
                         if (scrollsAlong) end()
                     }

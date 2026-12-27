@@ -236,19 +236,20 @@ fun cornerOverview(): Boolean = LocalOverviewSwitch.current?.corner == true
 /**
  * What a page in a [CentredOverviewFrame] has under its top bar: [content] in a column in the
  * middle of the page and, where the frame has room for it, [overview] in the corner. [padding] is
- * the Scaffold's, and [modifier] is the column's own. What has an [overview] is a round of questions,
- * and those split at a fold.
+ * the Scaffold's, and [modifier] is the column's own. The [halves] of a round of
+ * questions, which has an [overview], and of its end stand on either side of a fold.
  */
 @Composable
 fun CentredColumn(
     padding: PaddingValues,
     modifier: Modifier = Modifier,
     overview: (@Composable ColumnScope.() -> Unit)? = null,
+    halves: Boolean = overview != null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // The Scaffold's padding already clears the navigation bar, which a page's keyboard padding then leaves alone.
     OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding)) {
-        Column(Modifier.centredPage(halves = overview != null).then(modifier), content = content)
+        Column(Modifier.centredPage(halves = halves).then(modifier), content = content)
         // One child, so the panel's own spacing doesn't come between its parts.
         if (overview != null) Overview(cornerOverview()) { Column(content = overview) }
     }

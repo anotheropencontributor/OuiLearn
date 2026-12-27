@@ -152,6 +152,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
             overview = if (turns.done) null else { {
                 RoundOverview(stringResource(Res.string.round_question_of, turns.index + 1, turns.length), progress = turns.index.toFloat() / turns.length)
             } },
+            halves = true,
         ) {
             val question = turns.current
             if (question == null) {

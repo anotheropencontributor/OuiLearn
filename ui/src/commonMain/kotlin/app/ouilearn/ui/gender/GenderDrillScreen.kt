@@ -259,6 +259,7 @@ fun GenderDrillScreen(
         CentredColumn(
             padding,
             overview = if (turns.done) null else { { RoundStatus(infinite, totalCorrect, totalAnswered, turns.index, turns.length) } },
+            halves = true,
         ) {
             val current = turns.current
             if (current == null) {
@@ -368,6 +369,7 @@ private fun EndingsFlashcardScreen(
         CentredColumn(
             padding,
             overview = if (turns.done) null else { { RoundStatus(infinite, correctCount, answered, turns.index, turns.length) } },
+            halves = true,
         ) {
             val current = turns.current
             if (current == null) {

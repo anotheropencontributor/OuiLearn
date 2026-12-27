@@ -14,6 +14,7 @@ package app.ouilearn.desktop
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -42,24 +43,35 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.Choosing
+import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyDirections
+import app.ouilearn.ui.components.EndChoices
+import app.ouilearn.ui.components.EndPage
+import app.ouilearn.ui.components.EndTitle
 import app.ouilearn.ui.components.Fold
 import app.ouilearn.ui.components.FoldHalves
+import app.ouilearn.ui.components.FrenchAccentBar
 import app.ouilearn.ui.components.Hinge
 import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.LocalHinge
 import app.ouilearn.ui.components.LocalPagePlace
 import app.ouilearn.ui.components.PagePlace
+import app.ouilearn.ui.components.ReviewItem
+import app.ouilearn.ui.components.ReviewList
 import app.ouilearn.ui.components.isPage
 import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.gender.GenderDrillScreen
 import app.ouilearn.ui.reading.ReadingScreen
 import app.ouilearn.ui.study.StudyScreen
+import app.ouilearn.ui.theme.OuiLearnTheme
+import app.ouilearn.ui.triage.TriageScreen
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -220,6 +232,68 @@ class HalfFoldedTest : RoundTests() {
             press("Show answer")
             waitForIdle()
             assertEquals(asked, size())
+        }
+    }
+
+    @Test
+    fun aWordToSortStandsOnOneHalfAndItsButtonsOnTheOther() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
+        folded(850, { TriageScreen(onClose = {}, onPickWords = {}) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("Learn it") }
+            val listen = hasContentDescription("Listen", substring = true)
+            for (way in listOf(DOWN, ACROSS)) {
+                fold(way)
+                val word = placeOf(listen)
+                val choices = listOf("Learn it", "Not sure", "I know it").map { placeOf(button(it)) }
+                if (way.across) assertTrue(word.bottom < 450f && choices.all { it.top > 450f }) else assertTrue(word.right < 425f && choices.all { it.left > 425f })
+            }
+        }
+    }
+
+    @Test
+    fun withNothingToSortTheButtonIsOffTheFold() = folded(850, { TriageScreen(onClose = {}, onPickWords = {}) }) {
+        fold(DOWN)
+        waitUntil(timeoutMillis = 60_000) { shows("Done") }
+        assertTrue(placeOf(button("Done")).left > 425f)
+        fold(ACROSS)
+        assertTrue(placeOf(button("Done")).top > 450f)
+    }
+
+    /** What to do next has the half under the thumbs, and folding keeps the rows that were opened. */
+    @Test
+    fun theEndOfARoundSplitsAtTheFold() = folded(850, {
+        EndPage(foot = { EndChoices({}, {}, {}) }) {
+            EndTitle("4 out of 20", null)
+            ReviewList("Look at these again", List(40) { ReviewItem(AnnotatedString("mot $it"), "word $it") })
+        }
+    }) {
+        val words = hasText("word ", substring = true)
+        press(texts().first { it.startsWith("Show ") })
+        waitForIdle()
+        for (way in listOf(DOWN, ACROSS)) {
+            fold(way)
+            assertEquals(40, onAllNodes(words).fetchSemanticsNodes().size, "at $way")
+            val last = placeOf(button("Done"))
+            if (way.across) assertTrue(placeOf(words).bottom < 450f && last.top > 450f) else assertTrue(placeOf(words).right < 425f && last.left > 425f)
+        }
+    }
+
+    /** No accent has a row almost to itself, and the rows end where the field above them does. */
+    @Test
+    fun theAccentsStandInEvenRows() = runDesktopComposeUiTest(width = 900, height = 300) {
+        var width by mutableStateOf(365)
+        setContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f)) {
+                OuiLearnTheme(Settings()) { Box(Modifier.width(width.dp)) { FrenchAccentBar({}, wrap = true) } }
+            }
+        }
+        for ((room, inRow) in mapOf(365 to 7, 560 to 7, 320 to 5, 800 to 13)) {
+            width = room
+            waitForIdle()
+            val keys = onAllNodes(hasClickAction()).fetchSemanticsNodes().map { it.boundsInRoot }
+            assertEquals(inRow, keys.count { it.top == keys.first().top }, "in $room")
+            assertEquals(room.toFloat(), keys.maxOf { it.right }, 12f, "in $room")
+            assertTrue(keys.all { it.width >= 44f }, "in $room")
         }
     }
 

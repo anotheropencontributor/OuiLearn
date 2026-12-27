@@ -653,7 +653,7 @@ fun PhraseScreen(
                 return@PageScaffold
             }
             val done = results
-            CentredColumn(padding, Modifier.imePadding(), overview = if (started && done == null) { { QuestionStatus(vm, change) } } else null) {
+            CentredColumn(padding, Modifier.imePadding(), overview = if (started && done == null) { { QuestionStatus(vm, change) } } else null, halves = started) {
                 when {
                     !started -> Setup(vm, kind) { choice ->
                         picked = choice?.name

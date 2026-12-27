@@ -446,7 +446,7 @@ private fun StudyPage(
                 )
             }
             // The page's column, which tells the page where it is so the empty sides scroll the card too.
-            Box(Modifier.centredPage(halves = showCard)) {
+            Box(Modifier.centredPage(halves = true)) {
                 // What the end of the day's cards offers: the rest of them in another session, or a few past
                 // the day's limits. Topic sessions and chosen words end as they are.
                 val plain = vm.ofTheDay

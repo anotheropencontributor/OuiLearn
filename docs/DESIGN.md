@@ -276,7 +276,7 @@ Material's spiky and bubbly shapes, its expressive fonts, its wavy progress bars
 
 A tablet should not look like a stretched phone. On a wide screen the tabs move to a rail down the side, with their names. From about a laptop's width they become a sidebar that also holds search and the day's progress, as in desktop apps. A page that fills a maximised window does it with more columns, larger panels, or an overview, and lines of text keep to a readable width. On an ultra-wide screen the page stands in the middle. Screens that ask one thing at a time (setup, studying, the drills, and the trainers) keep to a narrower column, so answers stay the size of a phone's rather than stretching across the screen.
 
-Today puts the study panel and the next step side by side. Under them, what was left unfinished and the words that keep slipping stand beside the practice tiles, and both columns end at the same height. A tablet held upright has them one under the other, with taller tiles, so the page doesn't stop halfway down. The search, the word list, Grammar, Situations, Topics, and Look up show what is chosen beside the list, so the list stays in view.
+Today puts the study panel and the next step side by side. Under them, what was left unfinished and the words that keep slipping stand beside the practice tiles, and both columns end at the same height. One or two slipping words would leave most of a column empty, so they go under the tiles, unless the routine shares the column. A tablet held upright has them one under the other, with taller tiles, so the page doesn't stop halfway down. The search, the word list, Grammar, Situations, Topics, and Look up show what is chosen beside the list, so the list stays in view.
 
 #### The overview beside a page
 

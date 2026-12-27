@@ -284,7 +284,8 @@ internal fun TodayScreen(
                 val listed = if (!early && (layout == TodayLayout.Wide || layout == TodayLayout.Tall)) slipping else emptyList()
 
                 // Continue and the words that slip stand beside the tiles, and both columns end at the same height.
-                val columnsBelow = layout == TodayLayout.Wide && chosen?.resume != null && listed.isNotEmpty()
+                // One or two words can't fill that column without the routine, so they go under the tiles.
+                val columnsBelow = layout == TodayLayout.Wide && chosen?.resume != null && (listed.size > 2 || listed.isNotEmpty() && routineNow != null && !stepsFirst)
 
                 // On a wide window or a tablet the tiles take up what the other panels leave.
                 val growing = !columnsBelow && (layout == TodayLayout.Wide || layout == TodayLayout.Tall)

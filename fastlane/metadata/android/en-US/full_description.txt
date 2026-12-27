@@ -4,8 +4,8 @@
 
 <p><b>Words and expressions</b></p>
 <ul>
-<li>About 20,000 words, most common first. Nearly every one has a translated example sentence, and many have synonyms and opposites that open with a tap</li>
-<li>800+ expressions, such as <i>tomber dans les pommes</i> (to faint, literally “to fall in the apples”), sorted into families such as food, animals, and feelings</li>
+<li>About 21,000 words, most common first. Nearly all have a translated example sentence, and many have synonyms and opposites that open with a tap</li>
+<li>1,100+ expressions, such as <i>tomber dans les pommes</i> (to faint, literally “to fall in the apples”), sorted into families such as food, animals, and feelings</li>
 <li>Sentence patterns such as <i>il vaut mieux</i> (it’s better to), and linking words such as <i>pourtant</i> (and yet)</li>
 <li>The French of France or of Québec, as you choose. Your region’s words come first, and words from the other region are marked</li>
 <li>25 topics, from shopping and health to slang and texting</li>

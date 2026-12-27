@@ -79,7 +79,7 @@ Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were k
 
 ### Android's device backup
 
-Android's device backup leaves an app out once its files pass 25 MB, and it doesn't tell the learner. The database file holds the decks as well as the progress. It takes about 17.6 MB after install (about 20.3 MB with listening cards on), plus about 105 bytes for each review, so it passes the limit at about 45,000 to 70,000 reviews. At the default 15 new cards a day, that is a little over a year of daily study.
+Android's device backup leaves an app out once its files pass 25 MB, and it doesn't tell the learner. The database file holds the decks as well as the progress. It takes about 19.5 MB after install (about 22 MB with listening cards on), plus about 105 bytes for each review, so it passes the limit at about 30,000 to 55,000 reviews. At the default 15 new cards a day, that is nearly a year of daily study.
 
 `DeviceBackupAgent` (app) makes the backup in one of two ways:
 

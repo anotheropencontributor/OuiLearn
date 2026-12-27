@@ -5,8 +5,8 @@ Each word you learn becomes a flashcard. It comes back just before you’d forge
 Setup asks how much French you know and teaches you a first word. If you aren’t sure of your level, a quick check of up to 18 words suggests one. You can then go through the easier words in a list and mark the ones you know, so you only study the rest.
 
 Words and expressions
-• About 20,000 words, most common first. Nearly every one has an example sentence with its translation, and many have synonyms and opposites that open with a click. After several, one button takes you back to where you started
-• 800+ expressions, such as “tomber dans les pommes” (to faint, literally “to fall in the apples”). They are sorted into families such as food, animals, and feelings, and you can read or practise one family at a time
+• About 21,000 words, most common first. Nearly every one has an example sentence with its translation, and many have synonyms and opposites that open with a click. After several, one button takes you back to where you started
+• 1,100+ expressions, such as “tomber dans les pommes” (to faint, literally “to fall in the apples”). They are sorted into families such as food, animals, and feelings, and you can read or practise one family at a time
 • Sentence patterns such as “il vaut mieux” (it’s better to), and linking words such as “pourtant” (and yet)
 • The French of France or of Québec, as you choose. Your region’s words come first, and words from the other region are marked
 • 25 topics, from shopping and health to slang and texting. Put one in focus before a trip or a new job, and its words come first

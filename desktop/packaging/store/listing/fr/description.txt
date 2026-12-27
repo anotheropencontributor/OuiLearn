@@ -5,8 +5,8 @@ Chaque mot appris devient une carte. Elle revient au moment où vous risquez de 
 Au départ, OuiLearn vous demande votre niveau et vous apprend un premier mot. Si vous hésitez, un petit test de 18 mots au plus vous propose un niveau. Vous pouvez ensuite parcourir la liste des mots plus faciles et marquer ceux que vous connaissez, pour n’étudier que les autres.
 
 Mots et expressions
-• Environ 20 000 mots, les plus courants d’abord. Presque tous ont une phrase d’exemple traduite, et beaucoup renvoient à leurs synonymes et à leurs contraires. Un bouton vous ramène ensuite à votre point de départ
-• Plus de 800 expressions, comme « tomber dans les pommes », classées par famille : nourriture, animaux, sentiments… Vous pouvez lire ou travailler une seule famille à la fois
+• Environ 21 000 mots, les plus courants d’abord. Presque tous ont une phrase d’exemple traduite, et beaucoup renvoient à leurs synonymes et à leurs contraires. Un bouton vous ramène ensuite à votre point de départ
+• Plus de 1 100 expressions, comme « tomber dans les pommes », classées par famille : nourriture, animaux, sentiments… Vous pouvez lire ou travailler une seule famille à la fois
 • Des constructions comme « il vaut mieux » et des mots de liaison comme « pourtant »
 • Le français de France ou celui du Québec, au choix. Les mots de votre région viennent d’abord, ceux de l’autre sont signalés
 • 25 thèmes, des achats et de la santé à l’argot et aux textos. Avant un voyage ou un nouvel emploi, faites passer un thème en premier

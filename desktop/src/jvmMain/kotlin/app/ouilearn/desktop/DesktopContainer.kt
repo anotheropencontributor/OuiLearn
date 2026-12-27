@@ -68,6 +68,8 @@ class DesktopContainer private constructor(
     // Windows deletes the Microsoft Store copy's progress when it is uninstalled.
     override val backupOffer = if (storeCopy) StoredBackupOffer(store(folder, "backup_offer")) else null
 
+    override val storeListing = if (storeCopy) MicrosoftStoreListing() else null
+
     /** Keeps a backup from reading the database while a restore or reset replaces it. */
     suspend fun <T> withDataLock(block: suspend () -> T): T = data.withDataLock(block)
 

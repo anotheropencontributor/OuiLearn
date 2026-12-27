@@ -35,6 +35,10 @@ The listing's category is Education, the app is free, and the contact address is
 | Government, financial, health, and news apps | No |
 | Permissions | Notifications, for reminders, and the four that WorkManager adds for background work ([PRIVACY.md](../PRIVACY.md) lists them). None needs a declaration |
 
+## Ratings
+
+**Rate OuiLearn**, under **Settings → Help and about**, opens the app's page on Google Play. Only a copy that Google Play installed or last updated has the row ([FEATURES.md](FEATURES.md#feedback)). The app never asks for a rating by itself and offers nothing for one. Play's [policy on ratings](https://support.google.com/googleplay/android-developer/answer/9898684) forbids incentives and deceptive pop-ups, and its [guide to in-app reviews](https://developer.android.com/guide/playcore/in-app-review) says that a button should lead to the store.
+
 ## Each release
 
 The published GitHub release carries `StoreUpload-OuiLearn-GooglePlay-<tag>.aab` with its `.sha256`. That bundle goes to the Play track with `changelogs/<versionCode>.txt` as its release notes in each language. Play does not read the `fastlane` folder, so store text or graphics that changed are pasted into the listing by hand.

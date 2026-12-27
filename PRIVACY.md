@@ -42,6 +42,8 @@ OuiLearn gives the French to be read, which can come from your own cards or text
 
 These buttons open a pre-filled issue on GitHub in your browser. Its address carries what you typed, the name of the card or page you are reporting, the app's version, and the name and version of your system, so GitHub receives those when the page opens. A report never has a text you added to Reading in it. The issue is public once you submit it from your GitHub account. Until then, nothing is posted.
 
+In a copy from Google Play or the Microsoft Store, **Rate OuiLearn** under **Settings → Help and about** opens the app's page in that store. OuiLearn passes on nothing but the address of that page. A rating or a review is between you and the store, and is public there.
+
 ## Permissions
 
 - Notifications (`POST_NOTIFICATIONS`), on Android 13 and later, are only requested when you turn on reminders. Android's WorkManager and an alarm on the device bring the reminders, with no push server. You can turn them off, or take the permission back, in your device settings.

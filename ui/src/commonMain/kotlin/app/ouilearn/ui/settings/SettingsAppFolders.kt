@@ -41,6 +41,7 @@ import app.ouilearn.ui.notes.rememberTakeNotes
 import app.ouilearn.ui.platform.Launcher
 import app.ouilearn.ui.platform.LauncherIcon
 import app.ouilearn.ui.platform.LauncherIcons
+import app.ouilearn.ui.platform.Store
 import app.ouilearn.ui.platform.appVersion
 import app.ouilearn.ui.platform.deviceVibrates
 import app.ouilearn.ui.platform.folderLabel
@@ -114,6 +115,9 @@ import app.ouilearn.ui.res.moved_title
 import app.ouilearn.ui.res.settings_follow_fold
 import app.ouilearn.ui.res.settings_follow_fold_help
 import app.ouilearn.ui.res.settings_moved_summary
+import app.ouilearn.ui.res.settings_rate
+import app.ouilearn.ui.res.settings_rate_google
+import app.ouilearn.ui.res.settings_rate_microsoft
 import app.ouilearn.ui.res.settings_replay_tour
 import app.ouilearn.ui.res.settings_replay_tour_summary
 import app.ouilearn.ui.res.settings_report_buttons
@@ -421,6 +425,13 @@ internal fun AboutFolder(
     }
     ActionRow(stringResource(Res.string.feedback_bug), stringResource(Res.string.feedback_help)) {
         feedbackDialog = false
+    }
+    appContainer().storeListing?.let { listing ->
+        val where = when (listing.store) {
+            Store.GooglePlay -> Res.string.settings_rate_google
+            Store.MicrosoftStore -> Res.string.settings_rate_microsoft
+        }
+        ActionRow(stringResource(Res.string.settings_rate), stringResource(where), listing::rate)
     }
     ActionRow(stringResource(Res.string.settings_replay_tour), pluralStringResource(Res.plurals.settings_replay_tour_summary, TOUR_PAGES, TOUR_PAGES)) {
         vm.update { it.copy(tutorialSeen = false) }

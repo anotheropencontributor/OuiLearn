@@ -1175,6 +1175,9 @@
     <string name="moved_open_spoken">Ouvrir : %1$s</string>
     <string name="moved_again">Vous pouvez relire cette page dans Réglages, sous Aide et à propos.</string>
     <string name="settings_moved_summary">Où trouver les choses depuis la version 2.0.0, si vous utilisiez déjà OuiLearn</string>
+    <string name="settings_rate">Noter OuiLearn</string>
+    <string name="settings_rate_google">Ouvre la page de OuiLearn sur Google Play</string>
+    <string name="settings_rate_microsoft">Ouvre la page de OuiLearn dans le Microsoft Store</string>
     <string name="settings_whats_new">Nouveautés</string>
     <string name="settings_whats_new_summary">Les notes de la version %1$s, en anglais, dans votre navigateur</string>
     <string name="settings_level_check_summary">Comparer des phrases d’exemple de A1 à C2 pour choisir ou ajuster votre niveau</string>

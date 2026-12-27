@@ -753,8 +753,8 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             "somme" to setOf("petit", "bon"),
             // « des cheveux d'or », « une bague en or »: gold. « Or, … » starting a clause is the linking word.
             "or" to setOf("de", "d", "en"),
-            // « en été », « en car »: the season and the coach, never « été » the participle or « car » because.
-            "été" to setOf("en"),
+            // « en été », « un soir d'été », « en car »: the season and the coach, never « été » the participle or « car » because.
+            "été" to setOf("en", "d"),
             "car" to setOf("en"),
             // « cinq sous la page »: coins, not « under ».
             "sous" to setOf("deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "vingt", "cent", "mille", "quelques"),

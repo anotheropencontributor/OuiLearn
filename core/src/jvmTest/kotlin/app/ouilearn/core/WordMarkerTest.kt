@@ -1540,6 +1540,7 @@ class WordMarkerTest {
         assertEquals("grammar:car", id("Je reste, car il pleut.", "car"))
         // « été »: summer after « en » or a determiner, the participle after an auxiliary.
         assertEquals("lx-ete-noun", id("Il fait chaud en été.", "été"))
+        assertEquals("lx-ete-noun", id("C'était un beau soir d'été.", "été"))
         assertEquals("lx-ete-noun", id("Cet été, je pars.", "été"))
         assertTrue(marker.marks("Il a été malade.").any { it.word.id == "lx-etre-verb" })
         // « sous »: coins after a number, « under » otherwise.

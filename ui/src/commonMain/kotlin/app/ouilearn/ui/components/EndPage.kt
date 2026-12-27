@@ -309,12 +309,14 @@ class LookOut(val title: String, val text: String?, val links: List<AppLink>, va
 /** How many rows show at least until the learner asks for the rest. */
 private const val REVIEW_SHOWN = 3
 
-/** What a round leaves to look at again under its [title], as many rows as the page has room for. */
+/** What a round leaves to look at again under its [title], as many rows as the page has room for with [below] under them. */
 @Composable
-fun ReviewList(title: String, items: List<ReviewItem>, modifier: Modifier = Modifier) {
+fun ReviewList(title: String, items: List<ReviewItem>, modifier: Modifier = Modifier, below: Dp = 0.dp) {
     if (items.isEmpty()) return
     var all by rememberSaveable { mutableStateOf(false) }
-    val shown = if (all) items else items.take(shownAtFirst(items.size, rowsThatFit(row = 58.dp, others = 340.dp)))
+    // A button at the end makes a row taller than its two lines.
+    val row = if (items.any { it.end != null }) 69.dp else 58.dp
+    val shown = if (all) items else items.take(shownAtFirst(items.size, rowsThatFit(row, others = 340.dp + below)))
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         EndHeading(title)
         Panel(Modifier.fillMaxWidth()) {

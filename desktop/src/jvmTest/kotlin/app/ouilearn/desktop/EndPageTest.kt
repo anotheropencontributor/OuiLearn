@@ -11,8 +11,11 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -26,7 +29,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.AddButton
 import app.ouilearn.ui.components.EndButton
 import app.ouilearn.ui.components.EndChoices
 import app.ouilearn.ui.components.EndLinks
@@ -79,6 +84,23 @@ class EndPageTest {
         test()
     }
 
+    /** The words of a round, each with its button, and one for all of them under the list. */
+    private fun roundWithButtons(width: Int, height: Int, missed: Int, test: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = width, height = height) {
+        setContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f)) {
+                OuiLearnTheme(Settings()) {
+                    EndPage(foot = { EndChoices({}, {}, {}) }) {
+                        EndTitle("4 out of 20", null)
+                        ReviewList("Look at these again", List(missed) { ReviewItem(AnnotatedString("mot $it"), "word $it", end = { AddButton(false) {} }) }, below = 60.dp)
+                        Button({}, Modifier.heightIn(min = 48.dp)) { Text("All of them") }
+                    }
+                }
+            }
+        }
+        waitForIdle()
+        test()
+    }
+
     private fun DesktopComposeUiTest.words() = onAllNodes(hasText("word ", substring = true)).fetchSemanticsNodes().size
 
     @Test
@@ -97,6 +119,18 @@ class EndPageTest {
     fun aSmallPageStillShowsThreeWordsAndNeverHidesOnlyTwo() = listOf(Triple(800, 280, 1f), Triple(360, 480, 2f)).forEach { (width, height, textSize) ->
         round(width, height, missed = 5, textSize) { assertEquals(5, words()) }
         round(width, height, missed = 6, textSize) { assertEquals(3, words()) }
+    }
+
+    /** Rows with a button are taller, and what is under the list is in sight without scrolling. */
+    @Test
+    fun rowsWithAButtonLeaveRoomForWhatIsUnderThem() = listOf(400 to 800, 412 to 915, 1280 to 800).forEach { (width, height) ->
+        roundWithButtons(width, height, missed = 16) {
+            val shown = words()
+            assertTrue(shown in 4..9, "$shown words at $width x $height")
+            onNodeWithText("Show ${16 - shown} more").assertIsDisplayed()
+            val end = onNodeWithText("All of them").assertIsDisplayed().fetchSemanticsNode()
+            assertEquals(end.size.height.toFloat(), end.boundsInRoot.height, "cut off at $width x $height")
+        }
     }
 
     private fun DesktopComposeUiTest.footScrolls(): Boolean =

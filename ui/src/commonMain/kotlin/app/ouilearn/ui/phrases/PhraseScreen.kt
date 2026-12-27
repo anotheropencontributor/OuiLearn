@@ -1204,6 +1204,8 @@ private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Setti
                     end = { AddButton(added) { vm.add(listOf(item)) } },
                 )
             },
+            // The button that adds them all. Its room stays once it is gone, so no row goes with it.
+            below = if (results.missed.size > 1) 60.dp else 0.dp,
         )
         val toAdd = results.missed.filter { it.id !in inQueue && it.id !in own }
         if (toAdd.size > 1) {

@@ -397,7 +397,7 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "« La toilette » is washing and getting ready, a card of its own. In Québec this question asks for the toilet.",
     ),
     TapException(
-        "aller à la [toilette]", "lx-toilette-noun", "Je dois aller à la toilette.",
-        "« La toilette » is washing and getting ready, a card of its own. In Québec « aller à la toilette » is to go to the toilet.",
+        "à la [toilette]", "lx-toilette-noun", "Je dois aller à la toilette.",
+        "« La toilette » is washing and getting ready, a card of its own. In Québec « je vais à la toilette » is to go to the toilet.",
     ),
 )

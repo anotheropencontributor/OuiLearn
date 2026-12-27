@@ -1475,7 +1475,7 @@ class WordMarkerTest {
         assertEquals("toilette-soins", id("Le chat fait sa toilette.", "toilette"))
         assertEquals("lx-toilette-noun", id("Les toilettes sont occupées.", "toilettes"))
         // Québec says « la toilette » for the toilet.
-        for (text in listOf("Où est la toilette ?", "C'est où la toilette ?", "Je peux aller à la toilette ?")) assertEquals("lx-toilette-noun", id(text, "toilette"), text)
+        for (text in listOf("Où est la toilette ?", "C'est où la toilette ?", "Je peux aller à la toilette ?", "Je vais à la toilette.")) assertEquals("lx-toilette-noun", id(text, "toilette"), text)
         assertEquals("pate-a-cuire", id("Étale la pâte.", "pâte"))
         assertEquals("lx-pate-noun", id("Des pâtes au fromage.", "pâtes"))
         assertEquals("lunette-astronomique", id("Il observe la lune avec une lunette.", "lunette"))

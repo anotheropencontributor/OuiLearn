@@ -38,6 +38,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - A verb's conjugations are near the top of its page, right above the synonyms. They take the place of the line with the passé composé.
 - Nearly 60 verbs that are taught only with « se » have it in their title, such as « se réfugier » and « s’évaporer », and are conjugated with it. A search finds them with or without « se ».
 - Eighty nouns that are taught in the plural have it as their title, such as « les vacances », « des lunettes », and « des épinards », with their gender beside it. The article is the one you meet them with most. A search or a tap on the singular still finds them.
+- With **Nouns with un or une** on, more than 150 nouns that are hardly ever said with un or une are shown with le or la: « le lendemain », « la police », « le cloud », and sports and subjects such as « le foot » and « la chimie ». An answer typed with un or une still counts.
 - Six singulars that mean something else have a card of their own: « une vacance » (a vacancy), « la toilette » (washing and getting ready), « la pâte », « une lunette », « un ciseau », and « un habit ». Each page leads to the other.
 - What the other region says is now under **Synonyms**, with its label and the wording it stands for. With **Show region-specific equivalents** off, **Opposites** also leaves out the other region's words.
 - When OuiLearn has a card that says the same as one of your own, you can join the two on either page. The built-in card takes over your progress, and what you wrote is kept in its note.
@@ -391,7 +392,7 @@ The beta kept its progress apart, so 2.0.0 opens on what you had in 1.2.0, or on
 
 - Every example uses the word on its card.
 - An English to French card no longer shows the French word it asks for. About 1,600 cards named it in brackets, as in « (appartenir à) to belong to ». The word now shows with the answer.
-- With **Nouns with un or une** on, nouns French doesn't use that way are no longer shown with one. The months, « minuit », « internet », and nouns from phrases such as « en vrac » stand alone, and « le nord », « les échecs », « la chamade », and languages such as « l'anglais » have their own article. So do nouns that are hardly ever said with un or une, such as « le lendemain », « la police », and « le cloud », and sports and subjects, such as « le foot » and « la chimie ». An answer typed with un or une still counts. Le or la no longer asks the nouns that stand alone or only take l'.
+- With **Nouns with un or une** on, nouns French doesn't use that way are no longer shown with one. The months, « minuit », « internet », and nouns from phrases such as « en vrac » stand alone, and « le nord », « les échecs », « la chamade », and languages such as « l'anglais » have their own article. An answer typed with un or une still counts. Le or la no longer asks the nouns that stand alone or only take l'.
 - More nouns for people show their feminine beside the masculine.
 - Fixed some inaccuracies in word cards and their examples, topic cards, lessons, Common mistakes, grammar notes, and reading texts. Some lesson exercises offered a word that made a second right sentence, which was then marked wrong.
 

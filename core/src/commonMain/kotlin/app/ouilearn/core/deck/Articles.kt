@@ -178,9 +178,9 @@ object Articles {
     /**
      * Nouns that can take un or une, but not in the first meaning of their card, or hardly ever: « le
      * lendemain », « le cloud ». For some, un or une names another thing on the card: « un présent » is a
-     * gift, « une droite » a line, and « une presse » a machine. Sports and subjects are here too: « le
-     * tennis », « la chimie ». Only nouns with le or la are here. With l' the title would hide the gender
-     * (« l'informatique »), so those keep un or une.
+     * gift, « une droite » a line, « une presse » a machine, and « une toilette » an outfit. Sports and
+     * subjects are here too: « le tennis », « la chimie ». Only nouns with le or la are here. With l' the
+     * title would hide the gender (« l'informatique »), so those keep un or une.
      */
     private val TITLED_WITH_LE_OR_LA = setOf(
         "lx-lendemain-noun", "lx-surlendemain-noun", "lx-veille-noun", "lx-gauche-noun",
@@ -195,7 +195,7 @@ object Articles {
         "qc-fee-des-dents", "fr-petite-souris", "troisieme-age", "qc-temps-des-fetes",
         "qc-temps-des-sucres", "point-du-jour", "tombee-de-la-nuit", "lever-du-jour",
         "tp-cout-de-la-vie", "tp-rechauffement-climatique", "changement-climatique", "tp-transition-energetique",
-        "tp-fonction-publique", "restauration-rapide", "mal-de-mer",
+        "tp-fonction-publique", "restauration-rapide", "mal-de-mer", "toilette-soins",
         "lx-football-noun", "lx-foot-noun", "lx-rugby-noun", "lx-soccer-noun",
         "lx-basket-noun", "lx-volley-noun", "lx-volley-ball-noun", "lx-handball-noun",
         "lx-hand-noun", "lx-hockey-noun", "hockey-sur-glace", "lx-baseball-noun",

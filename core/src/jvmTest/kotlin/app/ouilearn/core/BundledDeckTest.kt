@@ -918,6 +918,7 @@ class BundledDeckTest {
                 "tp-fonction-publique" to "la fonction publique",
                 "restauration-rapide" to "la restauration rapide",
                 "mal-de-mer" to "le mal de mer",
+                "toilette-soins" to "la toilette",
                 "lx-football-noun" to "le football",
                 "lx-foot-noun" to "le foot",
                 "lx-rugby-noun" to "le rugby",

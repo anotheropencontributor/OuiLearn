@@ -46,7 +46,7 @@ import app.ouilearn.ui.theme.Spacing
 @Composable
 fun PageRow(icon: ImageVector, title: String, onClick: () -> Unit, modifier: Modifier = Modifier, detail: String? = null) {
     val presses = remember { MutableInteractionSource() }
-    RowBody(icon, title, detail, modifier.clip(MaterialTheme.shapes.medium).clickable(presses, LocalIndication.current, role = Role.Button, onClick = onClick)) {
+    RowBody(icon, title, detail, modifier.bleed(PLACE_INSET).clip(MaterialTheme.shapes.medium).clickable(presses, LocalIndication.current, role = Role.Button, onClick = onClick).padding(horizontal = PLACE_INSET)) {
         Chevron(presses = presses)
     }
 }
@@ -68,7 +68,7 @@ fun FoldRow(
         label = "fold",
     )
     Column(modifier) {
-        RowBody(icon, title, detail, Modifier.clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onToggle).unfolds(open, onToggle)) {
+        RowBody(icon, title, detail, Modifier.bleed(PLACE_INSET).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onToggle).unfolds(open, onToggle).padding(horizontal = PLACE_INSET)) {
             Icon(
                 Icons.Outlined.ExpandMore,
                 contentDescription = null,

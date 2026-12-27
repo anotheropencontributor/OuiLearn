@@ -556,7 +556,10 @@ internal fun SwitchRow(label: String, checked: Boolean, line: String? = null, on
     Row(
         Modifier
             .fillMaxWidth()
+            .bleed(PLACE_INSET)
+            .clip(MaterialTheme.shapes.medium)
             .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .padding(horizontal = PLACE_INSET)
             .heightIn(min = 56.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),

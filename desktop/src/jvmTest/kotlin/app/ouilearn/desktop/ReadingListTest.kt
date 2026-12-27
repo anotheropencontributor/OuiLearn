@@ -11,10 +11,16 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.saveable.SaveableStateRegistry
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
@@ -23,15 +29,19 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import app.ouilearn.core.deck.Level
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.reading.ReadingList
 import app.ouilearn.ui.theme.OuiLearnTheme
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 
 /** The list of texts when the app was closed behind it and opens again with what it had saved. */
@@ -65,6 +75,36 @@ class ReadingListTest {
             saved = runOnIdle { first.registry.performSave() }
         }
         live(Life(saved)) { waitFor("Level: C1") }
+    }
+
+    /** Cards side by side are as tall as each other, and none is too low for what it says, the mark of a read text included. */
+    @Test
+    fun aRowOfTextsIsAsTallAsItsTallest() = withDesktopApp({ pastSetup(it).copy(startLevel = Level.B1) }, EnglishChoice.UK) { app ->
+        val settings = runBlocking { app.container.settings.current() }
+        runBlocking { app.container.content.reading().texts.filter { it.level == Level.B1 }.forEachIndexed { i, text -> if (i % 2 == 0) app.container.activityProgress.markReading(text.id, true) } }
+        val life = Life(null)
+        var width by mutableStateOf(640)
+        runDesktopComposeUiTest(width = 800, height = 4000) {
+            setContent {
+                CompositionLocalProvider(LocalAppServices provides app.container, LocalViewModelStoreOwner provides life, LocalWideLayout provides true) {
+                    OuiLearnTheme(settings) { Box(Modifier.width(width.dp)) { ReadingList({}, {}, PaddingValues()) } }
+                }
+            }
+            waitFor("Level: B1")
+            fun cards() = onAllNodes(hasClickAction() and hasText("\u00A0min", substring = true)).fetchSemanticsNodes()
+            waitUntil("the texts", 30_000) { cards().size > 10 }
+            for (room in 640..790 step 15) {
+                width = room
+                waitForIdle()
+                val cards = cards()
+                for ((_, row) in cards.groupBy { it.positionInRoot.y }) assertEquals(1, row.map { it.size.height }.distinct().size, "in $room")
+                val lines = onAllNodes(hasText("\u00A0min", substring = true), useUnmergedTree = true).fetchSemanticsNodes()
+                for (card in cards) {
+                    val line = lines.single { card.boundsInRoot.contains(it.positionInRoot) }
+                    assertTrue(line.positionInRoot.y + line.size.height <= card.positionInRoot.y + card.size.height - 8, "in $room: ${card.config}")
+                }
+            }
+        }
     }
 
     private fun DesktopComposeUiTest.shows(text: String) = onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()

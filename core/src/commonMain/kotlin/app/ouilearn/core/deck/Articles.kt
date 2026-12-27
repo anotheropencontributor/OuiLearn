@@ -251,7 +251,7 @@ object Articles {
 
     /** The nouns shown with le, la, du or de la that start with a silent h: « l'hébreu » and « de l'huile », but « la haine » and « le hindi ». */
     private val SILENT_H = setOf(
-        "haïtien", "hébreu", "habileté", "habillement", "harmonie", "herbe", "heure avancée", "heure d'été",
+        "haïtien", "hébreu", "habileté", "habillement", "hameçonnage", "harmonie", "herbe", "heure avancée", "heure d'été",
         "hibernation", "hilarité", "histoire-géo", "homophobie", "homosexualité", "honneur", "honnêteté",
         "horticulture", "hospitalité", "hostilité", "huile", "huile de chauffage", "humanisme", "humanité",
         "humidité", "humilité", "humour", "humus", "hydratation", "hydrate", "hydraulique", "hydrogène", "hydromel",

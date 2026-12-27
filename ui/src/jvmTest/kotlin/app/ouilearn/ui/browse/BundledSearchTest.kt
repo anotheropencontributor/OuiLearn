@@ -285,6 +285,10 @@ class BundledSearchTest {
         )) {
             assertEquals(typed, term, found(typed).first())
         }
+        // The phrases that have it with its article come next.
+        for ((typed, phrase) in listOf("de la chance" to "avoir de la chance", "du tout" to "pas du tout", "du mal" to "avoir du mal à + infinitif", "du jour" to "plat du jour")) {
+            assertTrue("$typed: ${found(typed).take(8)}", phrase in found(typed).take(8))
+        }
         // A phrase that starts with one of them is still itself.
         for (typed in listOf("du coup", "du jour au lendemain")) {
             assertTrue("$typed: ${found(typed).take(3)}", found(typed).first().startsWith(typed))

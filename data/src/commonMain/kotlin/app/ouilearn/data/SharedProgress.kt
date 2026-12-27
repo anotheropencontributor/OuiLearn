@@ -163,10 +163,14 @@ object SharedWords {
         return SharedWord(entry.id, french, meaning, WordKind.of(entry), own = entry.id.startsWith(CUSTOM_PREFIX), spare)
     }
 
-    /** « le voisin », « la neige », « une étincelle »: the article that shows the gender and that almost any noun can take. */
+    /**
+     * « le voisin », « la neige », « une étincelle »: the article that shows the gender and that almost any noun can take.
+     * « Le beurre » and « l'eau » too, since « de la » would leave no room for a word such as « confiture ».
+     */
     private fun withArticle(entry: Entry): String {
         val term = entry.term
-        if (Articles.takesDefinite(entry) || Articles.takesPartitive(entry)) return Articles.withArticle(entry) ?: term
+        if (Articles.takesDefinite(entry)) return Articles.withArticle(entry) ?: term
+        if (Articles.takesPartitive(entry)) return Articles.withArticle(entry)?.let { if (it.startsWith("du ")) "le $term" else it.removePrefix("de ") } ?: term
         if (WordKind.of(entry) != WordKind.Noun || Articles.takesNone(entry)) return term
         return when (entry.gender) {
             Gender.Masculine -> GenderTrainer.withArticle(term, NounGender.Masculine)

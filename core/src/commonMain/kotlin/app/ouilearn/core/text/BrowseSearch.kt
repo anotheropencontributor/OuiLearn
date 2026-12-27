@@ -156,9 +156,10 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
 
     /**
      * Whether several words were typed that [searchText] has together: « sac de couchage » in the note on « couchage ».
-     * « La petite » and « il a » are one word with its article or its subject.
+     * « La petite » and « il a » are one word with its article or its subject. « Du mal » can be one too, but
+     * it is also in « avoir du mal à ».
      */
-    fun isPhraseIn(searchText: String): Boolean = ' ' in SUBJECT.replaceFirst(bare, "") && fulls.any { startsAWord(searchText, it) }
+    fun isPhraseIn(searchText: String): Boolean = ' ' in SUBJECT.replaceFirst(ARTICLE.replaceFirst(full, ""), "") && fulls.any { startsAWord(searchText, it) }
 
     /** Whether a word of [searchText] starts with the letters typed: « mélan », which is on its way to « mélange ». */
     fun startsAWordOf(searchText: String): Boolean = fulls.any { startsAWord(searchText, it) }

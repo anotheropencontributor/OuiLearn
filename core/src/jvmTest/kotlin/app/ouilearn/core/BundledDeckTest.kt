@@ -899,7 +899,7 @@ class BundledDeckTest {
         val titles = mapOf(
             "lx-eau-noun" to "de l'eau", "lx-beurre-noun" to "du beurre", "lx-pain-noun" to "du pain",
             "lx-laine-noun" to "de la laine", "lx-huile-noun" to "de l'huile", "lx-houmous-noun" to "du houmous",
-            "lx-sante-noun" to "la santé", "sida" to "le sida", "lx-informatique-noun" to "l'informatique",
+            "lx-sante-noun" to "la santé", "sida" to "le sida", "lx-informatique-noun" to "l'informatique", "hameconnage" to "l'hameçonnage",
             "lx-equitation-noun" to "l'équitation", "lx-soleil-noun" to "le soleil", "lx-tennis-noun" to "le tennis",
             "lx-chimie-noun" to "la chimie", "lx-police-noun" to "la police", "lx-present-noun" to "le présent",
             "lx-honneur-noun" to "l'honneur", "lx-honte-noun" to "la honte", "lx-haine-noun" to "la haine",

@@ -133,6 +133,13 @@ class BundledSearchTest {
     }
 
     @Test
+    fun anAnswerWithToIsFoundAsItIsWritten() = search {
+        for ((typed, term) in listOf("to no avail" to "en vain", "to end with" to "pour finir", "to your health" to "santé !", "to imprint" to "empreindre", "copter" to "hélico")) {
+            assertEquals(typed, term, found(typed).first())
+        }
+    }
+
+    @Test
     fun aWordOfEnglishComesBeforeOneWithOtherAccents() = search {
         assertEquals("poil", found("hair").first())
         assertEquals("chauve-souris", found("bat").first { it != "battre" })

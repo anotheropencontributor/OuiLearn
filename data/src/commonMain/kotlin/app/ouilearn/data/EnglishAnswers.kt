@@ -34,13 +34,21 @@ class EnglishAnswers internal constructor(keys: List<Pair<String, List<String>>>
         return if (key.length == 1 && typed.trim().length > 1) emptySet() else cards[key].orEmpty().toSet()
     }
 
+    /** Those of [of] that take [typed] with its "to": "to strain", and not « papa », which takes "pa", for "to pa". */
+    fun withTo(typed: String): Set<String> = cards[VERB + BrowseSearch.answerKey(typed)].orEmpty().toSet()
+
     internal companion object {
+        /** Marks the key of an answer written with "to". No key starts with it by itself. */
+        private const val VERB = "to:"
         private val BETWEEN = Regex("[,;/]")
 
         fun keys(entry: AnswerFields): List<String> {
             if (entry.unlisted || entry.type == EntryType.Sentence) return emptyList()
             val joined = entry.en.flatMap { it.split(BETWEEN) }.filter { meaning -> meaning.trim().removePrefix("to ").any { it == ' ' || it == '-' } }
-            return (entry.accept + joined).map(BrowseSearch::answerKey).filter { it.isNotEmpty() }.distinct()
+            return (entry.accept + joined).flatMap { answer ->
+                val key = BrowseSearch.answerKey(answer)
+                if (key.isEmpty()) emptyList() else if (answer.trimStart().startsWith("to ")) listOf(key, VERB + key) else listOf(key)
+            }.distinct()
         }
     }
 }

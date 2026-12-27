@@ -527,7 +527,7 @@ class BrowseViewModel(
      * What was typed, with the apostrophes left out of it: « jaime » is « j'aime ». It stays as typed where a card has it so,
      * and so does a last word that starts one of a card, since it may be on its way: « mélan » and « le mélan » aren't « m'élan ».
      */
-    private fun asMeant(typed: String, marker: app.ouilearn.core.text.WordMarker, rows: List<EntryRow>): String {
+    private fun asMeant(typed: String, marker: WordMarker, rows: List<EntryRow>): String {
         val read = marker.withApostrophes(typed) ?: return typed
         val asTyped = BrowseSearch(typed)
         if (rows.any { asTyped.matches(it.searchText) && asTyped.rank(it.searchText) < BrowseSearch.OTHER_FORM }) return typed
@@ -566,7 +566,8 @@ class BrowseViewModel(
             ownNumber.isEmpty() -> figures.parts
             else -> ownNumber + figures.otherWay
         }
-        val query = if (figures == null) asMeant(f.query, marker, rows) else f.query
+        // "Copter" is an answer that « hélico » takes, not « c'opter ».
+        val query = if (figures == null && input.answers?.of(f.query).isNullOrEmpty()) asMeant(f.query, marker, rows) else f.query
         val search = BrowseSearch(query, strictAccents = strict)
         val lookup = if (!search.isEmpty && figures == null) marker.lookup(query, strictAccents = strict) else LookupMatches()
 
@@ -585,9 +586,10 @@ class BrowseViewModel(
         val hasAccents = BrowseSearch.normalize(query, strictAccents = true) != BrowseSearch.normalize(query, strictAccents = false)
         // "Blow dryer" is an answer that « sèche-cheveux » takes, though its page says "hairdryer".
         val answered = if (search.isEmpty || figures != null || hasAccents && lookup.singleWord) emptySet() else {
-            // "To pa" is the start of "to pay", and no search for « papa », which takes "pa".
-            val asVerb = query.trimStart().startsWith("to ", ignoreCase = true)
-            input.answers?.of(query).orEmpty().let { ids -> if (asVerb) ids.filterTo(HashSet()) { "to " in idx.byId[it]?.gloss.orEmpty() } else ids }
+            // "To pa" is the start of "to pay", and no search for « papa », which takes "pa". "To no avail" is a whole answer.
+            val asVerb = query.trim().let { it.startsWith("to ", ignoreCase = true) && ' ' !in it.substring(3).trim() }
+            val withTo = if (asVerb) input.answers?.withTo(query).orEmpty() else emptySet()
+            input.answers?.of(query).orEmpty().let { ids -> if (asVerb) ids.filterTo(HashSet()) { it in withTo || "to " in idx.byId[it]?.gloss.orEmpty() } else ids }
         }
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }

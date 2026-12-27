@@ -634,8 +634,8 @@ LESSONS = [
                     ]),
             section("Thirty-six, a hundred, a thousand", "Trente-six, cent, mille",
                     "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. Clothes have their numbers too: « tiré à quatre épingles » is "
-                    "immaculately dressed. English has a few of its own: "
-                    "'dressed to the nines' is very smartly dressed, and 'at sixes and sevens' is in confusion. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ».",
+                    "immaculately dressed. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ». English has a few of its own: "
+                    "'dressed to the nines' is very smartly dressed, and 'at sixes and sevens' is in confusion.",
                     [
                         ("Je ne peux pas faire trente-six choses à la fois !", "I can't do a hundred things at once!"),
                         ("Je te l'ai dit cent fois.", "I've told you a hundred times."),
@@ -1159,7 +1159,7 @@ LESSONS = [
         "Most adjectives follow the noun, and a few short ones come before it. Some can do both, and the meaning changes. After "
         "the noun, the adjective keeps its literal sense: « un hôpital ancien » is an old hospital, « une chambre propre » a clean "
         "room. Before it, the sense is looser: « un ancien hôpital » is a former hospital, « ma propre chambre » my own room. "
-        "A few English adjectives do this too: 'the people concerned' are the ones involved, but 'a concerned look' is a worried one. "
+        "A few English adjectives change with their place too: 'the people concerned' are the ones involved, but 'a concerned look' is a worried one. "
         "Adjectives that say which kind of thing it is, such as « routier » (of roads) or « ministériel », always follow the noun.",
         "ancien:adjectif propre pauvre seul simple",
         [

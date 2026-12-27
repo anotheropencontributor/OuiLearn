@@ -13937,7 +13937,7 @@
    "title_fr": "Employer y et en",
    "goal": "Avoid repeating yourself with the pronouns y and en.",
    "goal_fr": "Éviter les répétitions avec les pronoms y et en.",
-   "tip": "« Y » replaces a place, or a thing introduced by « à »: « Tu vas à Paris ? — Oui, j'y vais. » « En » replaces something introduced by « de », and any quantity: « Tu as des enfants ? — Oui, j'en ai deux. » English often leaves these words out ('Yes, I'm going', 'I have two'), but French can't. Formal English has two similar words: 'thereof' means 'of it', like « en », and 'therein' means 'in it', as « y » often does. Both French words go before the verb, except in a positive order: « vas-y ! », « prends-en ! ».",
+   "tip": "« Y » replaces a place, or a thing introduced by « à »: « Tu vas à Paris ? — Oui, j'y vais. » « En » replaces something introduced by « de », and any quantity: « Tu as des enfants ? — Oui, j'en ai deux. » English often leaves these words out ('Yes, I'm going', 'I have two'), but French can't. Formal English has two similar words: 'thereof' means 'of it', like « en », and 'thereto' means 'to it', like « y ». Both French words go before the verb, except in a positive order: « vas-y ! », « prends-en ! ».",
    "words": [
     "lx-aller-verb",
     "lx-penser-verb",
@@ -31142,7 +31142,7 @@
    "title_fr": "La place de l'adjectif",
    "goal": "Put an adjective before or after the noun, depending on what you mean.",
    "goal_fr": "Placer l'adjectif avant ou après le nom selon le sens.",
-   "tip": "Most adjectives follow the noun, and a few short ones come before it. Some can do both, and the meaning changes. After the noun, the adjective keeps its literal sense: « un hôpital ancien » is an old hospital, « une chambre propre » a clean room. Before it, the sense is looser: « un ancien hôpital » is a former hospital, « ma propre chambre » my own room. A few English adjectives do this too: 'the people concerned' are the ones involved, but 'a concerned look' is a worried one. Adjectives that say which kind of thing it is, such as « routier » (of roads) or « ministériel », always follow the noun.",
+   "tip": "Most adjectives follow the noun, and a few short ones come before it. Some can do both, and the meaning changes. After the noun, the adjective keeps its literal sense: « un hôpital ancien » is an old hospital, « une chambre propre » a clean room. Before it, the sense is looser: « un ancien hôpital » is a former hospital, « ma propre chambre » my own room. A few English adjectives change with their place too: 'the people concerned' are the ones involved, but 'a concerned look' is a worried one. Adjectives that say which kind of thing it is, such as « routier » (of roads) or « ministériel », always follow the noun.",
    "words": [
     "lx-ancien-adj",
     "lx-propre-adj",
@@ -31925,7 +31925,7 @@
     {
      "title": "Thirty-six, a hundred, a thousand",
      "title_fr": "Trente-six, cent, mille",
-     "text": "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. Clothes have their numbers too: « tiré à quatre épingles » is immaculately dressed. English has a few of its own: 'dressed to the nines' is very smartly dressed, and 'at sixes and sevens' is in confusion. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ».",
+     "text": "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. Clothes have their numbers too: « tiré à quatre épingles » is immaculately dressed. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ». English has a few of its own: 'dressed to the nines' is very smartly dressed, and 'at sixes and sevens' is in confusion.",
      "examples": [
       {
        "fr": "Je ne peux pas faire trente-six choses à la fois !",

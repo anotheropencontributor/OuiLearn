@@ -12,11 +12,48 @@
 # its own (princesse, serveuse, chatte) are not listed.
 # After changing a row, apply it and run tools/lock_deck.py --update, which records the change in tools/deck_lock/ (MAINTAINING.md).
 # entry_id	feminine	# term
+agent-de-police	agente de police	# agent de police
+ancien-noun	ancienne	# ancien
+arpenteur	arpenteuse	# arpenteur
+avine	avinée	# aviné
+bambocheur	bambocheuse	# bambocheur
+bisaieul	bisaïeule	# bisaïeul
+bisannuel	bisannuelle	# bisannuel
+bosnien	bosnienne	# bosnien
+bouvier	bouvière	# bouvier
+cadavereux	cadavéreuse	# cadavéreux
+captieux	captieuse	# captieux
+compagnon-de-route	compagne de route	# compagnon de route
+contre-intuitif	contre-intuitive	# contre-intuitif
+convers	converse	# convers
+couture	couturée	# couturé
+croyant-noun	croyante	# croyant
+deconfit	déconfite	# déconfit
+demotivant	démotivante	# démotivant
+dernier-ne	dernière-née	# dernier-né
+desargente	désargentée	# désargenté
+devancier	devancière	# devancier
+employe-de-maison	employée de maison	# employé de maison
+escamoteur	escamoteuse	# escamoteur
+fangeux	fangeuse	# fangeux
+faux-jeton		# faux jeton
+flagorneur	flagorneuse	# flagorneur
 flic		# flic
 flippant	flippante	# flippant
 fr-auto-entrepreneur	auto-entrepreneuse	# auto-entrepreneur
 fr-dieteticien	diététicienne	# diététicien
 fr-keuf		# keuf
+fr-professeur-des-ecoles	professeure des écoles	# professeur des écoles
+gardien-de-but	gardienne de but	# gardien de but
+geant-noun	géante	# géant
+homme-politique	femme politique	# homme politique
+incorporel	incorporelle	# incorporel
+infamant	infamante	# infamant
+infecond	inféconde	# infécond
+insoucieux	insoucieuse	# insoucieux
+lambin	lambine	# lambin
+laudatif	laudative	# laudatif
+louangeur	louangeuse	# louangeur
 lx-abruti-noun	abrutie	# abruti
 lx-academicien-noun	académicienne	# académicien
 lx-accompagnateur-noun	accompagnatrice	# accompagnateur
@@ -949,8 +986,21 @@ lx-voyageur-noun	voyageuse	# voyageur
 lx-voyant-noun	voyante	# voyant
 lx-voyeur-noun	voyeuse	# voyeur
 lx-voyou-noun	voyoute	# voyou
+madre	madrée	# madré
+maitre-d-ecole	maîtresse d'école	# maître d'école
+majeur-noun	majeure	# majeur
 malaisant	malaisante	# malaisant
+malseant	malséante	# malséant
+melioratif	méliorative	# mélioratif
+non-croyant	non-croyante	# non-croyant
+non-pratiquant	non-pratiquante	# non-pratiquant
+odoriferant	odoriférante	# odoriférant
+omnipraticien	omnipraticienne	# omnipraticien
+osmanli	osmanlie	# osmanli
 pecheur-sinner	pécheresse	# pécheur
+permis-adj	permise	# permis
+professionnel-noun	professionnelle	# professionnel
+puine	puînée	# puîné
 qc-achalande	achalandée	# achalandé
 qc-achalant	achalante	# achalant
 qc-agent-de-bord	agente de bord	# agent de bord
@@ -967,8 +1017,20 @@ qc-prepose-aux-beneficiaires	préposée aux bénéficiaires	# préposé aux bén
 qc-quetaine		# quétaine
 qc-smatte		# smatte
 qc-travailleur-autonome	travailleuse autonome	# travailleur autonome
+qc-truckeur	truckeuse	# truckeur
 qc-urgentologue		# urgentologue
 qc-vidangeur	vidangeuse	# vidangeur
+raconteur	raconteuse	# raconteur
+ragoutant	ragoûtante	# ragoûtant
+replet	replète	# replet
+revulsant	révulsante	# révulsant
+routier-noun	routière	# routier
+secant	sécante	# sécant
+seculier	séculière	# séculier
+stresse	stressée	# stressé
+supraliminal	supraliminale	# supraliminal
+taiseux	taiseuse	# taiseux
+tatar	tatare	# tatar
 tp-abonne	abonnée	# abonné
 tp-chelou	cheloue	# chelou
 tp-cordonnier	cordonnière	# cordonnier
@@ -1007,3 +1069,7 @@ tp-supporter	supportrice	# supporter
 tp-vegan	végane	# végan
 travailleur-independant	travailleuse indépendante	# travailleur indépendant
 un-one	une	# un
+usite	usitée	# usité
+vert-de-rage	verte de rage	# vert de rage
+vetilleux	vétilleuse	# vétilleux
+voleur-a-la-tire	voleuse à la tire	# voleur à la tire

@@ -686,10 +686,10 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
          */
         private val VERBS_AFTER_ETE = setOf(
             "abattu", "appliqué", "articulé", "assuré", "bouclé", "branché", "cerné", "consacré", "consigné", "consommé",
-            "cultivé", "découvert", "décalé", "défendu", "dégagé", "dépassé", "déplacé", "dérangé", "dérobé", "déterminé", "dissipé",
+            "cultivé", "décidé", "découvert", "décalé", "défendu", "dégagé", "dépassé", "déplacé", "dérangé", "dérobé", "déterminé", "dissipé",
             "dressé", "écarté", "élevé", "emprunté", "enfoncé", "entendu", "fondé", "fourni", "indiqué", "injecté", "localisé",
             "mesuré", "opposé", "ordonné", "privé", "prononcé", "rapporté", "rayé", "recueilli", "reculé", "relâché", "renommé",
-            "répandu", "sacré", "soigné", "soumis", "soutenu", "tranché", "travaillé", "versé",
+            "répandu", "retiré", "sacré", "soigné", "soumis", "soutenu", "touché", "tranché", "travaillé", "versé",
         )
         private val AUXILIARY_OTHER = setOf("avoir", "être", "ayant", "étant", "eu", "été")
         /** After a participle, words that start what it governs, so it is the verb: « le temps passé sur », « fondées sur la race ». */

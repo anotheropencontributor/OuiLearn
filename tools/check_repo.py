@@ -160,7 +160,10 @@ def check_strings(errors: list[tuple[str, str]]) -> None:
 # A synonym whose label is meant to differ from the one on its own card, and why.
 OTHER_LABELS: dict[tuple[str, str], str] = {
     ("bonjour", "allô"): "a greeting between friends in Québec; everyone says it on the phone",
-    ("cuisiniere", "poêle"): "Québec's word for the appliance; the card is the frying pan",
+    ("cuisiniere", "poêle"): "Québec's word for the appliance; the card has the frying pan and the stove that heats",
+    ("lx-tank-noun", "char"): "said everywhere for the army's char; the card's own label is for the car",
+    ("lx-babiller-verb", "jaser"): "said everywhere for babbling; the card's own label is for chatting",
+    ("tp-planter", "geler"): "only for a computer; the card is for ice and for being cold",
     ("lx-parking-noun", "stationnement"): "the act of parking has no region, the place is Québec's word",
     ("lx-cabillaud-noun", "morue"): "in France morue is mostly the salted fish, in Québec it is the fresh one too",
     ("lx-hypotheque-noun", "prêt immobilier"): "France's word for the loan, which Québec calls an hypothèque",

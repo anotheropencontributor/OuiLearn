@@ -1054,7 +1054,7 @@ A2 = [
         "Many words end in a consonant you don't say. When the next word starts with a vowel or a silent h, that consonant may come back and join the two words: « vous » ends in a vowel "
         "sound, but in « vous avez » you hear a z. Words that belong closely together always link: « les amis », « ils ont », « un petit hôtel », « dans une heure ». "
         "After « et », and after a noun in the singular, there is never a link.",
-        "voyelle ensemble appartement étage hôpital ancien haricot octobre énorme",
+        "voyelle ensemble appartement étage hôpital ancien:adjectif haricot octobre énorme",
         [
             ("Ils ont un petit appartement.", "They have a small flat.", "Two links: a z in « ils ont », and a t in « petit appartement »."),
             ("On a acheté un ordinateur en avril.", "We bought a computer in April.", "You hear an n in « on a », « un ordinateur », and « en avril »."),

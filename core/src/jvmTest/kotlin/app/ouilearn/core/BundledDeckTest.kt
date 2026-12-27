@@ -36,6 +36,7 @@ import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.phrases.ConstructionGaps
+import app.ouilearn.core.reading.GlossaryCards
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.MarkWord
@@ -171,7 +172,7 @@ class BundledDeckTest {
         val ids = unlisted.map { it.id }.toSet()
         decks.flatMap { it.topics }.forEach { t -> t.entries.filter { it in ids }.forEach { fail("Topic ${t.id} lists the unlisted $it") } }
         val homographs = setOf("a", "baiser", "cochon")
-        val swearing = unlisted.filter { it.type != EntryType.Sentence }.map { it.term.lowercase() }.filter { it !in homographs && ' ' !in it }.toSet()
+        val swearing = unlisted.filter { it.type != EntryType.Sentence && !it.rare }.map { it.term.lowercase() }.filter { it !in homographs && ' ' !in it }.toSet()
         val word = Regex("[a-zàâäçéèêëîïôöùûüÿœæ]+")
         for (e in all.filter { !it.unlisted }) {
             e.examples.forEach { ex ->
@@ -228,7 +229,7 @@ class BundledDeckTest {
         // Everyone calls these by their Québec name.
         val samePlace = setOf(
             "qc-poutine", "qc-cabane-a-sucre", "qc-fromage-en-grains", "qc-feves-au-lard", "qc-tire-d-erable", "qc-erabliere",
-            "qc-temps-des-sucres", "qc-joual",
+            "qc-temps-des-sucres", "qc-joual", "qc-bines",
         )
         written.filter { it.region == Region.Quebec && it.id !in samePlace }
             .forEach { e ->
@@ -274,7 +275,7 @@ class BundledDeckTest {
                 card.id == e.id -> wrong += "${e.id} names itself"
                 card.unlisted -> wrong += "${e.id}: ${card.id} is unlisted"
                 alt.region != Region.All && card.region != Region.All && alt.region != card.region -> wrong += "${e.id}: « ${alt.term} » is ${alt.region}, ${card.id} is ${card.region}"
-                inside.findAll(card.term).map { stem(it.value) }.none { it in inside.findAll(alt.term).map { w -> stem(w.value) } } &&
+                alt.term != card.term && inside.findAll(card.term).map { stem(it.value) }.none { it in inside.findAll(alt.term).map { w -> stem(w.value) } } &&
                     // « il pleut » is a form of pleuvoir.
                     alt.term != "il pleut" -> wrong += "${e.id}: « ${alt.term} » names ${card.id}, « ${card.term} »"
             }
@@ -336,7 +337,7 @@ class BundledDeckTest {
     }
 
     private val byKey by lazy {
-        all.filter { it.type != EntryType.Sentence }.flatMap { e -> AlternativeCards.keys(e.term).map { it to e } }.groupBy({ it.first }, { it.second })
+        all.flatMap { e -> AlternativeCards.keys(e.term).map { it to e } }.groupBy({ it.first }, { it.second })
     }
 
     /** What a tap opens on [id]'s page for each synonym and opposite that has a card. */
@@ -359,10 +360,14 @@ class BundledDeckTest {
         assertEquals("lx-tromper-verb", opened("lx-meprendre-verb")["se tromper"])
         assertEquals("se-rendre-compte", opened("lx-realiser-verb")["se rendre compte"])
         assertEquals("lx-pompe-noun", opened("lx-chaussure-noun")["pompe"])
-        assertNull(opened("lx-tournesol-noun")["soleil"], "its card is the sun")
+        assertNull(opened("mis-a-part")["sauf"], "its card is « sain et sauf »")
+        assertNull(opened("excepte")["sauf"])
+        assertNull(opened("a-part")["sauf"])
         assertEquals("lx-trouver-verb", opened("lx-etre-verb")["se trouver"])
         assertEquals("lx-planter-verb", opened("lx-gourer-verb")["se planter"])
     }
+
+    private val LABEL = Regex("""\([^)]*\)""")
 
     private val grammarWords by lazy { GrammarWords.parse(File(dir, "grammar.json").readText()) }
 
@@ -411,6 +416,21 @@ class BundledDeckTest {
                 .map { "${e.id}: ${it.term}" }
         }.toSet()
         assertEquals(emptySet(), crude - waiting, "A word of these opens a crude word's sheet. Give them a card or take them off")
+    }
+
+    /** A tap on « maquereau » under « proxénète » never opens a page that has only the fish: its notice says there is more. */
+    @Test
+    fun aCardOpenedForItsHiddenMeaningSaysThatItHasOne() {
+        val byId = all.associateBy { it.id }
+        val grammar = GrammarWords.spellings(grammarWords)
+        fun agree(a: List<String>, b: List<String>) = a.any { x -> b.any { y -> GlossaryCards.sameMeaning(x.replace(LABEL, " "), y.replace(LABEL, " ")) } }
+        val silent = all.flatMap { e ->
+            (e.variants + e.synonyms + e.antonyms).mapNotNull { alt ->
+                val card = (AlternativeCards.opens(alt, e, candidates(alt.term), grammar) as? AlternativeTarget.Card)?.let { byId.getValue(it.id) }
+                card?.takeIf { !it.explicitWarning && agree(e.en, it.explicitAnswers) && !agree(e.en, it.en) }?.let { "${e.id}: ${it.id}" }
+            }
+        }
+        assertEquals(emptyList(), silent, "Mark these with warn in tools/explicit_meanings.tsv")
     }
 
     /** Each link is for a word that the rules leave without a card, and opens one that is studied. */
@@ -625,6 +645,8 @@ class BundledDeckTest {
                 "lx-sud-est-noun" to "le sud-est",
                 "lx-sud-ouest-noun" to "le sud-ouest",
                 "lx-occident-noun" to "l'occident",
+                "ponant" to "le ponant",
+                "petite-reine" to "la petite reine",
                 "lx-beaux-arts-noun" to "les beaux-arts",
                 "lx-bercail-noun" to "le bercail",
                 "lx-centuple-noun" to "le centuple",

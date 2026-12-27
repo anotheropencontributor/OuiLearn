@@ -143,7 +143,7 @@ TOPICS = [
         "summary": "Colours, light and dark shades, shapes, and sizes.",
         "title_fr": "Couleurs et formes",
         "summary_fr": "Couleurs, teintes claires et foncées, formes et tailles.",
-        "words": """couleur rouge vert:adjectif jaune noir:adjectif blanc:adjectif bleu:adjectif gris rose:adjectif
+        "words": """couleur rouge vert:adjectif jaune:adjectif noir:adjectif blanc:adjectif bleu:adjectif gris rose:adjectif
             orange:adjectif marron:adjectif violet beige doré argenté foncé pâle forme rond:adjectif carré:nom cercle
             triangle rectangle ligne angle boule étoile flèche taille:nom long:adjectif large:adjectif épais mince pointu
             plat:adjectif""",
@@ -156,7 +156,7 @@ TOPICS = [
         "title_fr": "En ville",
         "summary_fr": "Lieux de la ville, demander son chemin et suivre un itinéraire.",
         "words": """ville rue avenue boulevard place quartier centre mairie église cathédrale gare poste:nom banque pharmacie boulangerie musée parc pont
-            coin carrefour feu trottoir immeuble bâtiment tour:nom monument statue fontaine marché:nom hôpital école bibliothèque
+            coin carrefour feu trottoir immeuble:nom bâtiment tour:nom monument statue fontaine marché:nom hôpital école bibliothèque
             droite gauche tourner traverser continuer suivre monter descendre près loin plan carte chemin direction perdu
             centre-ville banc kiosque passant arrondissement allée""",
         "entries": [
@@ -569,7 +569,7 @@ TOPICS = [
             douane séjour étranger carte itinéraire embouteillage location annuler #lx-aller-retour-noun #char
             vacance voyager touriste tourisme excursion visite guide destination aller:nom retour ticket réserver visa frontière avion
             décoller atterrir embarquement pilote hôtesse train wagon métro bus autobus arrêt station taxi voiture conducteur
-            permis autoroute route essence parking stationner panne bateau ferry port croisière vélo moto trottoir carrefour
+            permis:nom autoroute route essence parking stationner panne bateau ferry port croisière vélo moto trottoir carrefour
             hôtel auberge camping accueil réception plage montagne mer campagne capitale région départ arrivée direction
             navire pneu clignotant:nom stationnement passager voyageur trajet scooter bicyclette trottinette décapotable
             automobiliste station-service gasoil""",
@@ -660,7 +660,7 @@ TOPICS = [
         "summary_fr": "Repas, courses, recettes et restaurants.",
         "words": """repas petit-déjeuner déjeuner dîner cuisine recette plat entrée dessert boulangerie épicerie
             légume viande poisson fromage goût cuire four casserole poêle addition pourboire #l-addition #la-facture #depanneur #bon-appetit #dejeuner-diner-souper
-            nourriture souper goûter:nom cuisinier ingrédient menu pain baguette croissant #pain-au-chocolat #qc-chocolatine #rillettes #hachis-parmentier #qc-pate-chinois beurre lait yaourt œuf bœuf porc poulet
+            nourriture souper goûter:nom cuisinier ingrédient menu pain baguette croissant:nom #pain-au-chocolat #qc-chocolatine #rillettes #hachis-parmentier #qc-pate-chinois beurre lait yaourt œuf bœuf porc poulet
             agneau jambon saumon thon fruit pomme poire banane orange citron fraise cerise raisin ananas carotte tomate salade
             oignon ail haricot riz farine sucre sel poivre huile vinaigre moutarde sauce soupe gâteau tarte chocolat bonbon
             confiture miel café thé jus vin bière boisson bouillir frire griller rôtir mélanger éplucher verser assiette verre tasse
@@ -753,8 +753,8 @@ TOPICS = [
         "summary_fr": "Location, déménagement, pièces et petits travaux.",
         "words": """logement appartement loyer propriétaire locataire bail déménager quartier voisin chambre salon
             étage ascenseur chauffage fuite caution emménager bricoler
-            maison immeuble agence déménagement couloir escalier rez-de-chaussée cave grenier garage jardin balcon terrasse toit mur
-            plafond porte fenêtre volet serrure sonnette meuble lit chaise fauteuil canapé armoire placard lampe tapis rideau
+            maison immeuble:nom agence déménagement couloir escalier rez-de-chaussée cave grenier garage jardin balcon terrasse toit mur
+            plafond porte fenêtre volet serrure sonnette meuble:nom lit chaise fauteuil canapé armoire placard lampe tapis rideau
             miroir électricité gaz facture réparer plombier banlieue ménage aspirateur balai poubelle nettoyer ranger:verbe
             repasser lessive linge toilette
             table salle clé tiroir drap oreiller couverture baignoire lavabo coussin buffet moquette parquet sofa horloge
@@ -883,7 +883,7 @@ TOPICS = [
         "title_fr": "Droit et démarches",
         "summary_fr": "Paperasse, droits, criminalité, tribunaux et démarches officielles.",
         "words": """loi droit:nom avocat juge tribunal procès plainte témoin coupable:adjectif innocent:adjectif amende contravention
-            formulaire démarche mairie permis signer
+            formulaire démarche mairie permis:nom signer
             justice police policier gendarme crime délit vol voleur victime accusé prison peine condamner arrêter enquête preuve contrat
             demande administration déclaration document certificat citoyen étranger papier
             meurtre tueur suspect:nom arrestation commissariat témoignage accusation criminel:nom prisonnier détective
@@ -919,7 +919,7 @@ TOPICS = [
               [X("La nouvelle loi entre en vigueur le 1er janvier.", "The new law comes into force on 1 January.")]),
             E("delai-de-retractation", "un délai de rétractation", "C1", ["cooling-off period"],
               [X("Vous disposez d'un délai de rétractation de quatorze jours.", "You have a fourteen-day cooling-off period.")],
-              type="word", gender="m", pos="nom", register="soutenu"),
+              type="word", gender="m", pos="nom", register="technique"),
             W("nationalite", "nationalité", "A2", ["nationality, citizenship"], "f", "nom",
               [X("Elle a la double nationalité.", "She has dual citizenship.")], synonyms=[A("citoyenneté")]),
             W("attestation", "attestation", "B1", ["certificate, written proof", "statement"], "f", "nom",
@@ -1222,11 +1222,11 @@ TOPICS = [
         "summary_fr": "École, université, examens et apprentissage.",
         "words": """école lycée université étudiant professeur cours examen note bourse inscription réussir échouer
             réviser apprendre rentrée #lx-fac-noun #lx-bac-noun #lx-matiere-noun #lx-diplome-noun
-            collège élève prof maître maîtresse classe leçon devoir:nom exercice contrôle bulletin licence master doctorat histoire
+            collège élève prof maître maîtresse classe:nom leçon devoir:nom exercice contrôle bulletin licence master doctorat histoire
             physique:nom chimie biologie langue cahier stylo crayon gomme règle tableau bibliothèque étudier enseigner redoubler
             inscrire science
             dictionnaire vocabulaire alphabet verbe pronom adverbe adjectif voyelle syllabe phrase traduction trousse
-            écolier lycéen collégien grammaire orthographe pluriel préfixe ponctuation majuscule apostrophe tiret
+            écolier lycéen collégien grammaire orthographe pluriel:nom préfixe ponctuation majuscule apostrophe tiret
             paragraphe dissertation révision baccalauréat craie équerre instituteur réfectoire scolarité trimestre
             prononciation abréviation argot résumé:nom questionnaire définition brouillon:nom
             #qc-sac-d-ecole""",
@@ -1332,7 +1332,7 @@ TOPICS = [
             E("avoir-le-seum", "avoir le seum", "B2", ["to be gutted, to be sore (about a setback)"],
               [X("J'ai le seum, on a perdu en finale.", "I'm gutted, we lost in the final.", "fr")],
               type="expression", register="populaire", region="fr",
-              synonyms=[A("être dégoûté", "familier"), A("avoir les boules", "familier", "fr")],
+              synonyms=[A("être dégoûté", "familier"), A("avoir les boules", "familier", "fr", card="fr-avoir-les-boules")],
               notes="From Arabic for 'poison'. It started in suburban youth speech and is now common "
                     "among younger people in France, but it still sounds like slang."),
             E("c-est-chaud", "c'est chaud", "B1", ["it's tough, it's tricky", "it's risky"],
@@ -1373,7 +1373,7 @@ TOPICS = [
               notes="PLS is « position latérale de sécurité », the first-aid recovery position. A joke that became common slang."),
             E("wesh", "wesh", "C1", ["hey, yo", "(as a question) what's up?"],
               [X("Wesh, ça va ?", "Yo, how's it going?", "fr")],
-              register="populaire", region="fr", synonyms=[A("salut", "familier")],
+              register="populaire", region="fr", synonyms=[A("salut", "familier", card="salut")],
               notes="From Algerian Arabic. Associated with young urban speech; from a learner it can sound forced, "
                     "but you will hear it. In Québec, some teenagers pick it up from French videos."),
             E("c-est-malade", "c'est malade", "B1", ["it's sick, it's amazing"],
@@ -1519,7 +1519,7 @@ TOPICS = [
             W("hashtag", "hashtag", "B1", ["hashtag"], "m", "nom",
               ex=[X("Ajoute le hashtag de l'événement.", "Add the event's hashtag.")],
               variants=[A("mot-clic", region="qc", gender="m", note="Official term in Québec.", card="qc-mot-clic")],
-              synonyms=[A("mot-dièse", "courant", "fr", gender="m", note="Official term in France, rarely used.")]),
+              synonyms=[A("mot-dièse", "courant", "fr", gender="m", note="Official term in France, rarely used.", card="fr-mot-diese")]),
             W("podcast", "podcast", "B1", ["podcast"], "m", "nom",
               ex=[X("J'écoute des podcasts en français pour progresser.", "I listen to French podcasts to improve.")],
               variants=[A("balado", "courant", "qc", gender="m", card="tp-balado")]),
@@ -1570,7 +1570,7 @@ TOPICS = [
               [X("La crise du logement touche surtout les grandes villes.", "The housing crisis mostly affects big cities.")]),
             W("salaire-minimum", "salaire minimum", "B1", ["minimum wage"], "m", "nom",
               [X("Le salaire minimum augmentera au printemps.", "The minimum wage will go up in the spring.")],
-              synonyms=[A("SMIC", region="fr", gender="m", note="France's minimum wage, « salaire minimum interprofessionnel de croissance ».")]),
+              synonyms=[A("SMIC", region="fr", gender="m", note="France's minimum wage, « salaire minimum interprofessionnel de croissance ».", card="fr-smic")]),
             W("penurie-main-d-oeuvre", "pénurie de main-d'œuvre", "C1", ["labour shortage"], "f", "nom",
               [X("Les restaurants font face à une pénurie de main-d'œuvre.", "Restaurants are facing a labour shortage.")]),
             W("reforme-des-retraites", "réforme des retraites", "B2", ["pension reform"], "f", "nom",

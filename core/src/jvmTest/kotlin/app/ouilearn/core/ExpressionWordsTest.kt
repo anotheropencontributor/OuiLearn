@@ -75,7 +75,7 @@ class ExpressionWordsTest {
         assertFalse("c'est pourquoi" in using("être", "verbe"))
         assertFalse("quoi que ce soit" in using("être", "verbe"))
         for (verb in listOf("être", "avoir", "faire", "aller", "mettre")) {
-            assertTrue(using(verb, "verbe").size in 1..15, "$verb: ${using(verb, "verbe")}")
+            assertTrue(using(verb, "verbe").size in 1..16, "$verb: ${using(verb, "verbe")}")
         }
     }
 

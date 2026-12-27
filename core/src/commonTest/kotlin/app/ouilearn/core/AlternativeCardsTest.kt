@@ -103,6 +103,13 @@ class AlternativeCardsTest {
     }
 
     @Test
+    fun aSentenceOfALessonNeverHidesTheCardWithItsWords() {
+        val birthday = word("joyeux-anniversaire", "joyeux anniversaire !", "happy birthday!")
+        val sentence = word("ls-joyeux-anniversaire", "Joyeux anniversaire !", "Happy birthday!", unlisted = true).copy(type = EntryType.Sentence)
+        assertEquals("joyeux-anniversaire", open("joyeux anniversaire !", word("bon-anniversaire", "bon anniversaire !", "happy birthday!"), birthday, sentence))
+    }
+
+    @Test
     fun aVerbIsFoundWithoutWhoItIsDoneTo() {
         val bother = word("embeter", "embêter", "to annoy", "verbe")
         assertEquals("embeter", open("embêter qqn", word("agacer", "agacer", "to annoy", "verbe"), bother))

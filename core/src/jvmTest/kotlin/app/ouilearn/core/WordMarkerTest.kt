@@ -358,7 +358,7 @@ class WordMarkerTest {
         assertEquals("lx-manger-verb", id("Il cueille une pomme pour la manger.", "manger"))
         assertEquals("lx-dire-verb", id("Il veut le dire.", "dire"))
         assertEquals("lx-avoir-verb", id("Elle me l'offrait après l'avoir trempé.", "avoir"))
-        assertEquals("lx-lever-noun", id("Il attendait le froid moins vif après le lever du jour.", "lever"))
+        assertEquals("lx-lever-noun", id("Il attendait un froid moins vif après le lever de la lune.", "lever"))
         assertEquals("lx-rose-noun", id("Je voudrais que la rose Fût encore au rosier.", "rose"))
         assertEquals("lx-voisin-noun", id("Ma voisine est bavarde.", "voisine"))
         assertEquals("lx-mieux-adv", id("Le bon sens est la chose du monde la mieux partagée.", "mieux"))
@@ -614,11 +614,13 @@ class WordMarkerTest {
     fun aParticipleAfterEteIsTheVerbWhereTheAdjectiveMeansSomethingElse() {
         val marker = bundledMarker()
         fun word(text: String, form: String): String? = marker.tappable(text).first { it.text == form }.word?.id
-        // Raised, borrowed, founded, and treated, not high, stilted, justified, and well-groomed.
+        // Raised, borrowed, founded, treated, removed, and hit, not high, stilted, justified, well-groomed, secluded, and moved.
         assertEquals("lx-elever-verb", word("Elle a été élevée à la campagne.", "élevée"))
         assertEquals("lx-emprunter-verb", word("Le livre a été emprunté hier.", "emprunté"))
         assertEquals("lx-fonder-verb", word("La ville a été fondée en 1608.", "fondée"))
         assertEquals("lx-soigner-verb", word("Il a été soigné à l'hôpital.", "soigné"))
+        assertEquals("lx-retirer-verb", word("La tumeur a été retirée hier.", "retirée"))
+        assertEquals("lx-toucher-verb", word("La ville a été touchée hier.", "touchée"))
         // The adjective without « été », and where both mean the same.
         assertEquals("lx-eleve-adj", word("Le prix est élevé.", "élevé"))
         assertEquals("lx-blesse-adj", word("Il a été blessé hier.", "blessé"))
@@ -1915,6 +1917,47 @@ class WordMarkerTest {
     }
 
     @Test
+    fun aSetPhraseLeavesTheSameWordsSaidPlainlyAlone() {
+        val marker = bundledMarker(topics = true)
+        fun opened(text: String, form: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(form, ignoreCase = true) }?.word?.id
+
+        assertEquals("et-comment", opened("Tu viens ? Et comment !", "et comment"))
+        assertEquals("lx-comment-adv", opened("Et comment vas-tu ?", "comment"))
+        assertEquals("a-l-avenir", opened("À l'avenir, préviens-moi.", "à l'avenir"))
+        assertEquals("lx-avenir-noun", opened("Il pense à l'avenir.", "avenir"))
+        assertEquals("lx-avenir-noun", opened("On réfléchit à l'avenir de la ville.", "avenir"))
+        assertEquals("du-reste", opened("Du reste, il pleut.", "du reste"))
+        assertEquals("lx-reste-noun", opened("Je m'occupe du reste.", "reste"))
+        assertEquals("a-part", opened("À part ça, tout va bien.", "à part"))
+        assertNull(opened("C'est un membre à part entière.", "à part"))
+        assertEquals("c-est-bon", opened("Non, c'est bon, merci.", "c'est bon"))
+        assertEquals("lx-bon-adj", opened("C'est bon signe.", "bon"))
+        assertEquals("donner-le-jour", opened("Elle a donné le jour à deux filles.", "a donné le jour à"))
+        assertEquals("lx-jour-noun", opened("Il a donné le jour et l'heure.", "jour"))
+        assertEquals("faire-tache", opened("Cette tour fait tache.", "fait tache"))
+        assertEquals("tache-stain", opened("L'idée a fait tache d'huile.", "tache"))
+        assertEquals("fr-avoir-les-boules", opened("J'ai les boules.", "ai les boules"))
+        assertEquals("lx-boule-noun", opened("Il a les boules de pétanque.", "boules"))
+        assertEquals("a-croquer", opened("Elle est à croquer.", "à croquer"))
+    }
+
+    /** « J'en ai ma claque », « elle est sur ses gardes » and « je suis sur mes gardes », « c'est plus fort qu'elle ». */
+    @Test
+    fun aSetPhraseOpensForEveryPerson() {
+        val marker = bundledMarker(topics = true)
+        fun opens(id: String, text: String) = assertTrue(marker.tappable(text).any { it.word?.id == id }, text)
+
+        for (text in listOf("J'en ai ma claque !", "Tu en as ta claque ?", "Il en a eu sa claque de ce travail.", "On en a notre claque.")) opens("en-avoir-sa-claque", text)
+        for (text in listOf("Je suis sur mes gardes.", "Elle est sur ses gardes.", "Soyez sur vos gardes.")) opens("etre-sur-ses-gardes", text)
+        opens("qc-etre-sur-son-trente-six", "J'étais sur mon trente-six.")
+        opens("faire-ses-delices-de", "Les journaux font leurs délices de cette affaire.")
+        opens("c-est-plus-fort-que-moi", "Il ment, c'est plus fort que lui.")
+        opens("c-est-plus-fort-que-moi", "Elle rit, c'est plus fort qu'elle.")
+        opens("ca-n-a-pas-de-sens", "Cela n'a aucun sens.")
+        opens("fr-dur-de-la-feuille", "Elle est dure de la feuille.")
+    }
+
+    @Test
     fun aRegionalExpressionLeavesTheSameWordsSaidPlainlyAlone() {
         val marker = bundledMarker(topics = true)
         fun opened(text: String, form: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(form, ignoreCase = true) }?.word?.id
@@ -1940,6 +1983,42 @@ class WordMarkerTest {
 
         assertEquals("nid-de-poule", opened("Il y a des nids-de-poule.", "nids-de-poule"))
         assertEquals("qc-borne-fontaine", opened("Il y a des bornes-fontaines.", "bornes-fontaines"))
+    }
+
+    @Test
+    fun setPhrasesOfOrdinaryWordsOpenOnlyWhereTheyAreMeant() {
+        val marker = bundledMarker(topics = true)
+        fun opens(card: String, phrase: String, vararg texts: String) = texts.forEach { text ->
+            val tap = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == phrase }
+            assertEquals(card, tap?.word?.id, text)
+        }
+        fun leaves(card: String, vararg texts: String) = texts.forEach { text ->
+            assertEquals(emptyList(), marker.tappable(text).filter { it.word?.id == card }, text)
+        }
+
+        opens("sur-ce", "Sur ce", "Sur ce, je vous laisse.", "Sur ce je vous laisse.")
+        leaves("sur-ce", "Assieds-toi sur ce tabouret.", "On n'est pas d'accord sur ce qu'il faut faire.")
+        opens("loin-de-la", "loin de là", "Il n'est pas bête, loin de là.")
+        leaves("loin-de-la", "Il habite loin de là.")
+        opens("fr-pas-de-bol", "pas de bol", "Le bus est parti, pas de bol !", "C'est vraiment dommage, pas de bol.")
+        leaves("fr-pas-de-bol", "Il n'y a pas de bol dans le placard.")
+        leaves("fr-pas-de-veine", "On ne voit pas de veine sur ce marbre.")
+        opens("surtout-que", "surtout que", "Je rentre, surtout que je suis fatigué.")
+        leaves("surtout-que", "Je veux surtout que tu viennes.")
+        opens("voir-rouge", "a vu rouge", "Il a vu rouge.")
+        leaves("voir-rouge", "Un voyant rouge s'allume.")
+        opens("prendre-part", "prends part", "Je prends part à la course.")
+        leaves("prendre-part", "Le train que je prends part à midi.")
+        opens("passer-pour", "passer pour", "Je ne veux pas passer pour un idiot.")
+        leaves("passer-pour", "Il va passer pour prendre son livre.")
+        opens("vouloir-dire", "veut dire", "Que veut dire ce mot ?", "Son silence veut dire non.")
+        opens("vouloir-dire", "voudrait dire", "Ça voudrait dire qu'il a menti.")
+        leaves("vouloir-dire", "Je voudrais dire un mot.", "Vous partez et voulez dire au revoir.")
+        opens("qc-pour-vrai", "pour vrai", "As-tu gagné pour vrai ?")
+        leaves("qc-pour-vrai", "Elle tient ce récit pour vrai.")
+        opens("s-en-faire", "s'en fait", "Elle s'en fait pour ses enfants.")
+        leaves("s-en-faire", "Le journal s'en fait l'écho.")
+        leaves("si-besoin", "Pourquoi as-tu si besoin de repos ?")
     }
 
     @Test

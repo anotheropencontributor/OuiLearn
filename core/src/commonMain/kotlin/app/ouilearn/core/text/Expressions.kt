@@ -657,6 +657,26 @@ internal class Expressions(private val words: WordIndex) {
             "cinq à sept" -> before != "de" && (before in DETERMINERS || before == "au" || next?.let { w -> words.candidates(w).firstOrNull()?.isNoun() } != true)
             // « La petite souris est passée » for a tooth, but « une petite souris grise » is a small mouse.
             "petite souris" -> before == "la" || (before == null && next == null)
+            // « Tu viens ? — Et comment ! », but « et comment vas-tu ? » asks.
+            "et comment !" -> next == null && markAfter(text, last.end) != '?'
+            // « Sur ce, je vous laisse », but « assieds-toi sur ce tabouret ».
+            "sur ce" -> opens && (next == null || next in SUBJECTS || next == "j")
+            // « Il n'est pas bête, loin de là », but « il habite loin de là ».
+            "loin de là" -> opens
+            // « Pas de bol ! », « c'est pas de bol », but « il n'y a pas de bol dans le placard ».
+            "pas de bol !", "pas de veine !" -> next == null && (opens || isFormOf(before, setOf("être")))
+            // « Je rentre, surtout que demain je travaille », but « je veux surtout que tu viennes ».
+            "surtout que" -> opens
+            // « Il a vu rouge », but « un voyant rouge ».
+            "voir rouge" -> tokens[i].text != "voyant"
+            // « J'ai pris part à la course », but « le train que je prends part à midi ».
+            "prendre part (à qqch)" -> before !in SUBJECTS && before != "j" || tokens.getOrNull(i - 2)?.text !in QUE || tokens[i].text.startsWith("prenn")
+            // « Il va passer pour un idiot », but « il va passer pour prendre son livre ».
+            "passer pour" -> !infinitiveSoon(following)
+            // « Ça veut dire oui », « ça voudrait dire que… », but « je voudrais dire un mot ».
+            "vouloir dire" -> !tokens[i].text.startsWith("voudr") || before in THINGS
+            // « Tu viens pour vrai ? », but « il tient ce récit pour vrai » and « tenir pour vrai ».
+            "pour vrai" -> (maxOf(0, i - SUBJECT_REACH) until i).none { joinable(text, tokens, it, i - it + 1) && isFormOf(tokens[it].text, HOLDING) }
             // « On peut voir la carte ? » asks for the menu, but « la carte postale » and « la carte de crédit » are cards of their own.
             // « La carte du restaurant » is its menu too, but « la carte du monde » and « la carte du métro » are maps.
             // [following] ends before a name, and « SIM » looks like one, so the word after it is read here.
@@ -965,7 +985,7 @@ internal class Expressions(private val words: WordIndex) {
         /** Phrases that start a clause: « De plus, … » is « moreover », « rien de plus » is not. */
         private val CLAUSE_START = setOf(
             "de plus", "de même", "que ce soit… ou…", "n'était / n'eût été + nom", "le temps de + infinitif / que + subjonctif",
-            "à la vérité", "cela dit / ceci dit", "fort de + nom", "et si + imparfait", "si seulement + imparfait", "non que + subjonctif", "vivement + nom / que + subjonctif",
+            "à la vérité", "du reste", "cela dit / ceci dit", "fort de + nom", "et si + imparfait", "si seulement + imparfait", "non que + subjonctif", "vivement + nom / que + subjonctif",
         )
         /** Halves that mean something else without their « que »: « le même mot », « ça fait trois euros », « un tel homme ». */
         private val NEEDS_QUE = setOf("le même… que", "ça fait… que", "un tel… que / une telle… que")
@@ -1031,6 +1051,9 @@ internal class Expressions(private val words: WordIndex) {
             "pas", "donc", "bien", "aussi", "justement", "précisément", "toujours", "qu", "que", "seulement", "encore", "souvent", "exactement",
             "peut-être", "sûrement", "sans", "doute", "presque", "un", "peu", "à", "près",
         )
+        private val THINGS = setOf("ça", "cela", "ceci", "qui", "ce")
+        private val HOLDING = setOf("tenir", "prendre", "accepter")
+
         /** Constructions [constructionFits] knows a lookalike of. */
         private val OWN_CHECK = setOf(
             "ça va ?", "et toi ? / et vous ?", "qu'est-ce qu'il y a ?", "qu'est-ce que c'est ?", "je dois y aller", "j'arrive !",
@@ -1044,7 +1067,9 @@ internal class Expressions(private val words: WordIndex) {
             "casser les pieds à qqn", "d'ailleurs",
             "où est… ? / où sont… ?", "même si", "ainsi que", "plutôt que (de)", "trop bien", "vu que", "attention à",
             "tout le temps", "on y va !", "ça suffit !", "pleuvoir", "plaire",
-            "cinq à sept", "petite souris", "la carte / le menu",
+            "cinq à sept", "petite souris", "la carte / le menu", "et comment !",
+            "sur ce", "loin de là", "pas de bol !", "pas de veine !", "surtout que", "voir rouge", "prendre part (à qqch)", "passer pour",
+            "vouloir dire", "pour vrai",
         ) + GREETINGS
         private val OTHER_CARDS = setOf(
             "bancaire", "bleue", "grise", "postale", "soleil", "vitale", "sim", "mémoire", "cadeau", "opus",
@@ -1064,6 +1089,8 @@ internal class Expressions(private val words: WordIndex) {
             "empêcher (qqn) de + infinitif" to setOf("s"),
             // « Il se trouve que » is « it so happens that ».
             "trouver que + indicatif" to setOf("se"),
+            // « Penser à l'avenir », « face à l'avenir »: the future.
+            "à l'avenir" to setOf("penser", "pense", "penses", "pensons", "pensez", "pensent", "croire", "crois", "croit", "confiance", "face"),
             // « Prendre pour argent comptant » is to take at face value.
             "argent comptant" to setOf("pour"),
             // « Et ainsi de suite » is « and so on ».
@@ -1192,6 +1219,22 @@ internal class Expressions(private val words: WordIndex) {
             "venir à + infinitif" to setOf("dîner", "déjeuner", "souper"),
             // « À la limite, je peux venir », but « à la limite de la ville ».
             "à la limite" to setOf("de", "d", "du", "des"),
+            // « À l'avenir, préviens-moi », but « à l'avenir de la planète ».
+            "à l'avenir" to setOf("de", "d", "du", "des"),
+            // « Un membre à part entière » is a full member, and « à plat ventre » is face down.
+            "à part" to setOf("entière"),
+            "à plat" to setOf("ventre", "couture"),
+            // « C'est bon signe » is a good sign, and « c'est bon marché » is cheap.
+            "c'est bon" to setOf("signe", "marché"),
+            // « Elle a donné le jour et l'heure » says when.
+            "donner le jour (à qqn)" to setOf("et", "ou", "où", "de", "d", "du"),
+            // « Faire tache d'huile » is to spread.
+            "faire tache" to setOf("d"),
+            // « Il a les boules de pétanque », « il a les bleus de son père ».
+            "avoir les boules" to setOf("de", "d", "du", "des"),
+            "avoir les bleus" to setOf("de", "d", "du", "des"),
+            // « Elle est à croquer », « c'est à mourir de rire » are set phrases.
+            "être à + infinitif" to setOf("croquer", "mourir"),
             // « Je t'aime bien » is only « I like you ».
             "je t'aime" to setOf("bien"),
             // « Vous aussi bien que moi » compares.
@@ -1210,6 +1253,13 @@ internal class Expressions(private val words: WordIndex) {
             "se faire mal" to setOf("voir", "juger", "recevoir", "comprendre"),
             // « Il se fait à manger » cooks for himself.
             "se faire à" to setOf("manger", "dîner", "déjeuner", "souper"),
+            // « Il s'en fait l'écho », « elle s'en est fait un ami ».
+            "s'en faire" to setOf("le", "la", "l", "les", "un", "une", "des"),
+            // « Vous voulez dire au revoir ».
+            "vouloir dire" to setOf("au", "adieu", "bonjour", "bonsoir", "merci"),
+            // « Sous peu de temps », « tu as si besoin de repos ».
+            "sous peu" to setOf("de", "d"),
+            "si besoin" to setOf("de", "d"),
         )
 
         /** The cards the rules above speak of. A rule for a term no card has would never apply. */

@@ -10,8 +10,9 @@
 # other card, with its labels first and the French it is used in after them: "(Québec, vulgar, la poche)".
 # Two marks can stand in the third column, with a space between them:
 # - warn, on a card's first row, puts a notice on the card while the meanings are off. Keep it for words a
-#   learner could embarrass themselves with. When all of a card's rows start with "(Québec" or "(France",
-#   the notice names that region.
+#   learner could embarrass themselves with, and for one that another card has as a synonym in that meaning
+#   (proxénète has maquereau), or a tap there would open a page that is silent on it. When all of a card's
+#   rows start with "(Québec" or "(France", the notice names that region.
 # - phrase says that the meaning belongs to a set phrase (prendre son pied), not to the word on the card.
 #   It is shown, but it isn't a right answer for the word. A reflexive verb, a plural, or an object
 #   (s'astiquer, les bonbons, sauter quelqu'un) is still the word.
@@ -109,7 +110,7 @@ lx-lapin-noun	(informal, un chaud lapin) randy man	phrase
 lx-levrette-noun	(en levrette) doggy style (sex position)	warn phrase
 lx-limer-verb	(France, vulgar, limer quelqu'un) to have sex with		to fuck; to screw
 lx-lolo-noun	(France, informal, les lolos) breasts, boobs		tits
-lx-maquereau-noun	(slang) pimp
+lx-maquereau-noun	(slang) pimp	warn
 lx-melon-noun	(informal, les melons) breasts, boobs		tits
 lx-mettre-verb	(vulgar, se faire mettre) to be penetrated anally; to be conned	phrase
 lx-meule-noun	(France, slang, les meules) buttocks, bum

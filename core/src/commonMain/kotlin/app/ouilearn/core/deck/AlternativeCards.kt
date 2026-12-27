@@ -73,7 +73,8 @@ object AlternativeCards {
     fun cardFor(alt: Alternative, entry: Entry, candidates: Collection<Entry>): String? {
         alt.card?.let { return it }
         if (alt.term in OTHER_SENSES[entry.id].orEmpty()) return null
-        val others = candidates.filter { it.id != entry.id }
+        // A lesson's sentence may have the very words of an expression's card: « Joyeux anniversaire ! ».
+        val others = candidates.filter { it.id != entry.id && (it.type != EntryType.Sentence || entry.type == EntryType.Sentence) }
         val exact = others.filter { tidy(it.term) == tidy(alt.term) }
         val card = if (exact.isNotEmpty()) sameSpelling(entry, exact) else otherSpelling(alt, entry, others)
         return card?.takeIf { (!it.unlisted || it.rare || entry.unlisted) && (alt.region == Region.All || it.region == Region.All || it.region == alt.region) }?.id
@@ -143,49 +144,13 @@ object AlternativeCards {
     private val LINK_WORDS = listOf(" de", " à", " que")
 
     /**
-     * Words whose card teaches another sense only, by the ID of the card that names them: « soleil » is
-     * another name for the sunflower, and its card is the sun. BundledDeckTest fails on one that is no
-     * longer needed.
+     * Words whose card teaches another sense only, by the ID of the card that names them: « sauf » beside
+     * « mis à part » is except, and its card is safe. BundledDeckTest fails on one that is no longer needed.
      */
     internal val OTHER_SENSES: Map<String, Set<String>> = mapOf(
-        "lx-accelerateur-noun" to setOf("champignon"),
-        "lx-babiller-verb" to setOf("jaser"),
-        "lx-blairer-verb" to setOf("sentir"),
-        "lx-bretteur-noun" to setOf("ferrailleur"),
-        "lx-clamser-verb" to setOf("claquer"),
-        "lx-damnation-noun" to setOf("salut"),
-        "lx-demanger-verb" to setOf("gratter"),
-        "lx-derouillee-noun" to setOf("correction"),
-        "lx-dragueur-noun" to setOf("coureur"),
-        "lx-espadrille-noun" to setOf("basket"),
-        "lx-extrait-noun" to setOf("passage"),
-        "lx-faible-noun" to setOf("fort"),
-        "lx-faux-adv" to setOf("juste"),
-        "lx-figure-adj" to setOf("propre"),
-        "lx-final-noun" to setOf("finale"),
-        "lx-gonflant-adj" to setOf("lourd"),
-        "lx-gruger-verb" to setOf("rouler"),
-        "lx-imbibe-adj" to setOf("blindé", "bleu"),
-        "lx-litteral-adj" to setOf("propre"),
-        "lx-mechant-noun" to setOf("gentil"),
-        "lx-passe-partout-noun" to setOf("passe"),
-        "lx-presbytere-noun" to setOf("cure"),
-        "lx-prestidigitateur-noun" to setOf("manipulateur"),
-        "lx-propension-noun" to setOf("disposition"),
-        "lx-proxenete-noun" to setOf("maquereau"),
-        "lx-rappliquer-verb" to setOf("se ramener"),
-        "lx-round-noun" to setOf("reprise"),
-        "lx-second-noun" to setOf("aide"),
-        "lx-tank-noun" to setOf("char"),
-        "lx-tournesol-noun" to setOf("soleil"),
-        "lx-trame-noun" to setOf("chaîne"),
-        "lx-trucider-verb" to setOf("descendre", "refroidir"),
-        "lx-vivace-adj" to setOf("rustique"),
-        "lx-vomi-noun" to setOf("gerbe"),
+        "a-part" to setOf("sauf"),
+        "excepte" to setOf("sauf"),
         "mis-a-part" to setOf("sauf"),
-        "peter-une-coche" to setOf("s'emporter"),
-        "tp-planter" to setOf("geler"),
-        "tp-relou" to setOf("lourd"),
     )
 }
 

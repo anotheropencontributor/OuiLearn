@@ -1157,7 +1157,7 @@ LESSONS = [
         "the noun, the adjective keeps its literal sense: « un hôpital ancien » is an old hospital, « une chambre propre » a clean "
         "room. Before it, the sense is looser: « un ancien hôpital » is a former hospital, « ma propre chambre » my own room. "
         "Adjectives that say which kind of thing it is, such as « routier » (of roads) or « ministériel », always follow the noun.",
-        "ancien propre pauvre seul simple",
+        "ancien:adjectif propre pauvre seul simple",
         [
             ("C'est un ancien hôpital transformé en hôtel.", "It's a former hospital that has been turned into a hotel."),
             ("Elle a enfin sa propre chambre.", "She finally has her own room."),

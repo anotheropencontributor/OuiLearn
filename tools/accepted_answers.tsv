@@ -122,6 +122,10 @@ a-juste-titre	for good reason
 a-juste-titre	with just cause
 a-juste-titre	quite rightly
 a-juste-titre	quite rightly so
+a-l-aide	help me
+a-l-aide	somebody help
+a-l-aide	please help
+a-l-aide	someone help
 a-l-avenir	going forward
 a-l-emporte-piece	categorical
 a-l-emporte-piece	cutting
@@ -163,6 +167,11 @@ a-la-longue	eventually
 a-la-longue	with time
 a-la-longue	in time
 a-la-longue	in the long term
+a-la-prochaine	see you
+a-la-prochaine	see you soon
+a-la-prochaine	see you later
+a-la-prochaine	see you again
+a-la-prochaine	see you around
 a-la-recherche-de	searching for
 a-la-recherche-de	on the lookout for
 a-la-recherche-de	seeking
@@ -170,6 +179,10 @@ a-la-recherche-de	in quest of
 a-la-recherche-de	on the hunt for
 a-la-suite-de	in the wake of
 a-la-suite-de	further to
+a-la-tienne	to your health
+a-la-tienne	your health
+a-la-tienne	good health
+a-la-tienne	your good health
 a-la-verite	in truth
 a-la-verite	truth be told
 a-la-verite	truthfully
@@ -253,6 +266,15 @@ a-supposer-que	let's suppose that
 a-ta-place	if I were in your shoes
 a-ta-place	in your place
 a-ta-place	if I was you
+a-table	lunch is ready
+a-table	food's ready
+a-table	breakfast is ready
+a-table	supper's ready
+a-table	come to the table
+a-table	time to eat
+a-table	lunch's ready
+a-table	dinner time
+a-table	it's ready
 a-tantot	see you in a little while
 a-tantot	see you in a while
 a-tantot	see you shortly
@@ -339,6 +361,17 @@ aller-droit-au-but	to cut to the chase
 aller-droit-au-but	to come straight to the point
 aller-infinitif	going to
 aller-infinitif	to be gonna
+allez	go
+allez	go on
+allez	go for it
+allez	come along
+allez	let's go
+allons-y	let's get going
+allons-y	let's do it
+allons-y	let's start
+allons-y	let's get started
+allons-y	off we go
+allons-y	here we go
 alors-que	although
 amuse-toi-bien	have a good time
 amuse-toi-bien	enjoy yourselves
@@ -407,6 +440,13 @@ attache-ta-tuque	fasten your seat belt
 attache-ta-tuque	hold on tight
 attache-ta-tuque	buckle up
 attache-ta-tuque	brace yourselves
+attention	be careful
+attention	look out
+attention	mind out
+attention	beware
+attention	caution
+attention	take care
+attention	watch it
 attention-a	be careful
 attention-a	be careful of
 attention-a	beware of
@@ -509,6 +549,8 @@ au-point-de	to the extent of
 au-point-de	to the point where
 au-prealable	in advance
 au-risque-de	risking
+au-voleur	thief
+au-voleur	catch the thief
 aucune-idee	I have no idea
 aucune-idee	no clue
 aucune-idee	I haven't a clue
@@ -909,6 +951,11 @@ bete-stupid	foolish
 betonneuse	mixer
 beuglement	moo
 beuglement	lowing
+beurk	eww
+beurk	ew
+beurk	gross
+beurk	yucky
+beurk	disgusting
 beurre-dans-les-epinards	to make some extra money
 beurre-dans-les-epinards	to earn a bit extra
 beurre-dans-les-epinards	to earn a little extra
@@ -921,6 +968,12 @@ beurre-et-argent-du-beurre	to want to have one's cake and eat it too
 beurre-et-argent-du-beurre	to want the best of both worlds
 beurre-et-argent-du-beurre	to want it all
 beurre-et-argent-du-beurre	you can't have your cake and eat it
+bien-joue	well done
+bien-joue	good job
+bien-joue	nice work
+bien-joue	good work
+bien-joue	great job
+bien-joue	good move
 bien-que	though
 bien-que	despite the fact that
 bien-que	in spite of the fact that
@@ -943,6 +996,12 @@ bivouac	camp
 bling-bling	showy
 bling-bling	ostentatious
 bling-bling	bling
+bof	so-so
+bof	not really
+bof	whatever
+bof	not much
+bof	nothing special
+bof	not very good
 boire-un-coup	to go for a drink
 boire-un-coup	to grab a drink
 boire-un-coup	to drink something
@@ -958,6 +1017,10 @@ bon-appetit	enjoy your dinner
 bon-appetit	enjoy the meal
 bon-appetit	tuck in
 bon-appetit	dig in
+bon-apres-midi	enjoy your afternoon
+bon-apres-midi	have a nice afternoon
+bon-apres-midi	have a great afternoon
+bon-apres-midi	have a lovely afternoon
 bon-courage	best of luck
 bon-courage	stay strong
 bon-courage	keep going
@@ -990,7 +1053,15 @@ bonjour	good afternoon
 bonjour	good day
 bonne-affaire	good buy
 bonne-affaire	steal
+bonne-annee	have a happy new year
+bonne-annee	have a good year
 bonne-chance	best of luck
+bonne-continuation	good luck
+bonne-continuation	best of luck
+bonne-continuation	keep up the good work
+bonne-continuation	all the best for the future
+bonne-continuation	best wishes
+bonne-continuation	good luck for the future
 bonne-fete	happy birthday to you
 bonne-fin-de-semaine	enjoy your weekend
 bonne-fin-de-semaine	have a nice weekend
@@ -1008,6 +1079,14 @@ bonne-nuit	have a good night
 bonne-nuit	nighty night
 bonne-nuit	night night
 bonne-nuit	night
+bonne-route	safe journey
+bonne-route	safe travels
+bonne-route	have a good trip
+bonne-route	have a safe trip
+bonne-route	safe trip
+bonne-route	have a good journey
+bonne-route	drive carefully
+bonne-route	have a good drive
 bonne-soiree	enjoy your evening
 bonne-soiree	have a pleasant evening
 bonne-soiree	have a great evening
@@ -1020,6 +1099,13 @@ bouvier	drover
 bouvier	herdsman
 bramer	to roar
 bramer	to bellow
+bravo	congratulations
+bravo	good job
+bravo	great job
+bravo	good for you
+bravo	nice work
+bravo	way to go
+bravo	congrats
 bref	in brief
 bref	to make a long story short
 bref	anyhow
@@ -1065,6 +1151,12 @@ c-est-a-toi-de	it's down to you to
 c-est-beau	it's good
 c-est-bon	it's all right
 c-est-bon	that's enough
+c-est-ca	exactly
+c-est-ca	that's correct
+c-est-ca	correct
+c-est-ca	right
+c-est-ca	that's the one
+c-est-ca	that's so
 c-est-correct	it's all right
 c-est-correct	no problem
 c-est-correct	it's good
@@ -1136,6 +1228,13 @@ c-est-pas-grave	it's not important
 c-est-pas-grave	it's nothing serious
 c-est-pas-grave	not to worry
 c-est-pas-grave	it's not a big problem
+c-est-pas-vrai	I can't believe it
+c-est-pas-vrai	you're joking
+c-est-pas-vrai	really
+c-est-pas-vrai	it's not true
+c-est-pas-vrai	that's not true
+c-est-pas-vrai	seriously
+c-est-pas-vrai	you must be joking
 c-est-plate	it's dull
 c-est-plate	it's a drag
 c-est-plus-fort-que-moi	I can't help myself
@@ -1167,6 +1266,13 @@ ca-a-pas-d-allure	that's nonsense
 ca-a-pas-d-allure	that's absurd
 ca-a-pas-d-allure	that's crazy
 ca-a-pas-d-allure	that's outrageous
+ca-alors	my goodness
+ca-alors	good heavens
+ca-alors	wow
+ca-alors	well well
+ca-alors	how about that
+ca-alors	goodness me
+ca-alors	gosh
 ca-caille	it's freezing cold
 ca-caille	it's very cold
 ca-caille	it's really cold
@@ -1307,6 +1413,14 @@ ca-tombe-bien	what good timing
 ca-tombe-mal	that's inconvenient
 ca-va	are you all right
 ca-va	how are things
+ca-va-aller	it's going to be OK
+ca-va-aller	it's going to be fine
+ca-va-aller	everything will be fine
+ca-va-aller	everything will be OK
+ca-va-aller	it will be all right
+ca-va-aller	it's going to be all right
+ca-va-aller	you'll be fine
+ca-va-aller	things will be fine
 ca-va-bien	I'm doing well, thanks
 ca-va-bien	I'm fine, thank you
 ca-va-bien	I'm good, thank you
@@ -1492,6 +1606,14 @@ chiens-de-faience	to exchange hostile looks
 chiens-de-faience	to give each other dirty looks
 chum	mate
 chum	pal
+chut	shush
+chut	be quiet
+chut	quiet
+chut	sh
+chut	keep quiet
+chut	silence
+ciao	so long
+ciao	ciao
 cinq	5
 cinquante	50
 classe-adj	elegant
@@ -1629,6 +1751,9 @@ copieusement	generously
 copieusement	abundantly
 corrigible	correctable
 couard-adj	craven
+coucou	hey
+coucou	hiya
+coucou	hey there
 couler-de-source	to be self-evident
 couler-de-source	to be natural
 couler-de-source	to flow naturally
@@ -2289,6 +2414,12 @@ dire-du-mal-de	to slag off
 dire-du-mal-de	to say bad things about
 dire-du-mal-de	to talk badly about
 dire-n-importe-quoi	to talk rot
+dis-donc	I say
+dis-donc	well well
+dis-donc	look here
+dis-donc	listen
+dis-donc	gosh
+dis-donc	well I never
 discontinu	dashed
 discorde	strife
 discourtois	rude
@@ -2770,6 +2901,11 @@ essayer-de	to try and
 essayer-de	to make an attempt to
 essayer-de	to endeavour to
 essayer-de	to try and do
+et-alors	what of it
+et-alors	who cares
+et-alors	what about it
+et-alors	then what
+et-alors	what happened next
 et-comment	absolutely!
 et-demie	and half
 et-demie	half past the hour
@@ -3542,6 +3678,8 @@ fr-sopalin	kitchen paper
 fr-sopalin	kitchen towel
 fr-sucre-glace	confectioners' sugar
 fr-sucre-glace	confectioner's sugar
+fr-t-inquiete	not to worry
+fr-t-inquiete	don't worry about it
 fr-tchat	live chat
 fr-tchat	chat room
 fr-torgnole	smack
@@ -3650,6 +3788,9 @@ haut-la-main	comfortably
 have	drawn
 havresac	backpack
 havresac	rucksack
+he	hey there
+he	oi
+he	hey you
 hebdo	weekly paper
 hesiter-a	to be hesitant to
 hesiter-a	to hesitate about
@@ -4072,10 +4213,15 @@ jour-ferie	statutory holiday
 journal-televise	news bulletin
 journal-televise	newscast
 journellement	on a daily basis
+joyeuses-fetes	merry Christmas and a happy New Year
+joyeuses-fetes	enjoy the holidays
+joyeuses-fetes	have a good holiday
 joyeux-anniversaire	many happy returns
 joyeux-anniversaire	have a happy birthday
 joyeux-anniversaire	happy birthday to you
 joyeux-anniversaire	many happy returns of the day
+joyeux-noel	happy Christmas
+joyeux-noel	have a merry Christmas
 k-way	windcheater
 k-way	rain jacket
 k-way	raincoat
@@ -4189,6 +4335,13 @@ la-tete-sur-les-epaules	to have a head on one's shoulders
 la-tete-sur-les-epaules	to be sensible
 la-tete-sur-les-epaules	to have one's feet on the ground
 la-tete-sur-les-epaules	to have one's head screwed on right
+la-vache	holy cow
+la-vache	oh my God
+la-vache	gosh
+la-vache	damn
+la-vache	my goodness
+la-vache	crikey
+la-vache	holy moly
 lache-pas	keep going
 lache-pas	hang on in there
 lache-pas	stay strong
@@ -11025,6 +11178,9 @@ mettre-un-point-d-honneur-a	to make it a matter of honour to
 meuble-adj	soft
 meuble-adj	crumbly
 meuble-adj	easy to work
+miam	delicious
+miam	mmm
+miam	tasty
 micro	mike
 mieux-vaut	better to
 mieux-vaut	it's best to
@@ -11042,6 +11198,13 @@ mieux-vaut-tard-que-jamais	it's better late than never
 mieux-vaut-tard-que-jamais	better be late than never
 mille-thousand	1000
 mille-thousand	one thousand
+mince	drat
+mince	blast
+mince	oh no
+mince	dang
+mince	shoot
+mince	gosh
+mince	blimey
 mine-de-rien	casually
 mine-de-rien	without making a fuss
 mine-de-rien	as if it were nothing
@@ -11070,6 +11233,14 @@ moins-le-quart	a quarter before
 moins-que	fewer than
 moins-value	depreciation
 moins-value	loss
+mon-dieu	oh my God
+mon-dieu	goodness me
+mon-dieu	good God
+mon-dieu	good Lord
+mon-dieu	goodness
+mon-dieu	oh my goodness
+mon-dieu	oh my gosh
+mon-dieu	good heavens
 mon-oeil	as if
 mon-oeil	my eye
 mon-oeil	like hell
@@ -11247,6 +11418,13 @@ ne-t-en-fais-pas	don't fret
 ne-t-en-fais-pas	not to worry
 ne-t-en-fais-pas	don't you worry
 ne-t-en-fais-pas	don't worry yourself
+ne-t-inquiete-pas	don't worry about it
+ne-t-inquiete-pas	no worries
+ne-t-inquiete-pas	don't fret
+ne-t-inquiete-pas	not to worry
+ne-t-inquiete-pas	don't you worry
+ne-t-inquiete-pas	don't worry yourself
+ne-t-inquiete-pas	don't be worried
 ne-tient-pas-debout	not to make sense
 ne-tient-pas-debout	to not make any sense
 ne-tient-pas-debout	to be nonsense
@@ -11351,6 +11529,11 @@ oh-la-la	oh no
 oh-la-la	gosh
 oh-la-la	oh my God
 oh-la-la	my word
+ok	sure
+ok	fine
+ok	got it
+ok	agreed
+ok	very well
 olfaction	smelling
 omelette-sans-casser-des-oeufs	you can't make an omelet without breaking eggs
 omelette-sans-casser-des-oeufs	you can't make an omelette without breaking a few eggs
@@ -11396,6 +11579,9 @@ ou-sont-les-toilettes	where's the loo
 ou-sont-les-toilettes	where are the restrooms
 ou-sont-les-toilettes	where are the washrooms
 oublier-de	to not remember to
+oups	oopsie
+oups	uh-oh
+oups	whoopsie
 ours-mal-leche	a boor
 ours-mal-leche	a grump
 ours-mal-leche	a grumpy person
@@ -11470,6 +11656,12 @@ par-quatre-chemins	to cut to the chase
 par-quatre-chemins	to be straightforward
 parachever	to perfect
 parachever	to finish off
+pardon	pardon
+pardon	pardon me
+pardon	I'm sorry
+pardon	I beg your pardon
+pardon	forgive me
+pardon	what did you say
 parler-de-la-pluie-et-du-beau-temps	to chit-chat
 parler-de-la-pluie-et-du-beau-temps	to talk about the weather
 parler-de-la-pluie-et-du-beau-temps	to talk about this and that
@@ -11520,6 +11712,15 @@ pas-de-probleme	no trouble
 pas-de-probleme	no bother
 pas-de-probleme	no prob
 pas-de-probleme	no probs
+pas-de-souci	not a problem
+pas-de-souci	don't worry
+pas-de-souci	no trouble
+pas-de-souci	no bother
+pas-de-souci	that's fine
+pas-de-souci	it's fine
+pas-de-souci	don't worry about it
+pas-de-souci	you're welcome
+pas-de-souci	sure
 pas-du-tout	not in the least
 pas-du-tout	not one bit
 pas-du-tout	not a bit
@@ -11540,11 +11741,26 @@ pas-le-moins-du-monde	not at all
 pas-le-moins-du-monde	not one bit
 pas-le-moins-du-monde	not a bit
 pas-le-moins-du-monde	not the least bit
+pas-mal	all right
+pas-mal	quite good
+pas-mal	not too bad
+pas-mal	not so bad
+pas-mal	OK
+pas-mal	fairly good
+pas-mal	quite well
+pas-mal	pretty well
 pas-pire	not too bad
 pas-pire	OK
 pas-pire	not too shabby
 pas-pire	not so bad
 pas-pire	all right
+pas-question	absolutely not
+pas-question	certainly not
+pas-question	not a chance
+pas-question	no chance
+pas-question	forget it
+pas-question	it's out of the question
+pas-question	over my dead body
 pas-question-de	there's no question of
 pas-question-de	no way
 pas-question-de	out of the question
@@ -12331,6 +12547,14 @@ qc-vidangeur	garbage man
 qc-vidangeur	bin man
 qc-vidangeur	binman
 qc-vidangeur	refuse collector
+qc-voyons-donc	you're kidding
+qc-voyons-donc	really
+qc-voyons-donc	seriously
+qc-voyons-donc	oh please
+qc-voyons-donc	give me a break
+qc-voyons-donc	you're joking
+qc-voyons-donc	come off it
+qc-voyons-donc	I don't believe it
 qc-walkie-talkie	two-way radio
 qu-est-ce-qu-il-y-a	what's up
 qu-est-ce-qu-il-y-a	what is it
@@ -12380,6 +12604,14 @@ que-ne	why didn't
 que-ne	if only one
 quel-age-as-tu	what age are you
 quel-age-as-tu	what's your age
+quel-dommage	that's a shame
+quel-dommage	too bad
+quel-dommage	that's too bad
+quel-dommage	that's a pity
+quel-dommage	how unfortunate
+quel-dommage	it's a pity
+quel-dommage	it's a shame
+quel-dommage	such a shame
 quel-jour-sommes-nous	what day is it today
 quel-que-soit	no matter what
 quel-que-soit	no matter which
@@ -12797,6 +13029,11 @@ sans-raison	for no apparent reason
 sans-raison	for no good reason
 sans-raison	groundlessly
 sans-raison	without cause
+sante	good health
+sante	to your health
+sante	your health
+sante	here's to you
+sante	your good health
 saoudite	Saudi Arabian
 sarigue	possum
 sauf-a	unless
@@ -13275,6 +13512,10 @@ tapis-brosse	mat
 tasse-de-the	not my cup of tea
 tasse-de-the	it isn't my thing
 tasse-de-the	it's not for me
+tchin-tchin	chin chin
+tchin-tchin	chin-chin
+tchin-tchin	to your health
+tchin-tchin	good health
 tel-pere-tel-fils	the apple doesn't fall far from the tree
 tel-pere-tel-fils	a chip off the old block
 tel-pere-tel-fils	the apple never falls far from the tree
@@ -14635,6 +14876,11 @@ vetilleux	hair-splitting
 vetilleux	nitpicky
 videoclip	pop video
 vingt	20
+vive	three cheers for
+vive	up with
+vive	hurray for
+vive	hurrah for
+vive	yay for
 vivement	bring on
 vivement	can't wait for
 vivement	I can't wait until
@@ -14670,6 +14916,11 @@ vouvoyer	to use vous
 vouvoyer	to say vous
 vouvoyer	to call someone vous
 vouvoyer	to address someone formally
+voyons	now now
+voyons	oh come on
+voyons	come off it
+voyons	let me see
+voyons	for goodness' sake
 vtt	mountain biking
 vtt	quad
 vu-que	considering that
@@ -14691,4 +14942,16 @@ yeux-plus-gros-que-le-ventre	to have eyes bigger than your belly
 yeux-plus-gros-que-le-ventre	one's eyes are bigger than one's stomach
 yeux-plus-gros-que-le-ventre	to have eyes bigger than one's belly
 yeux-plus-gros-que-le-ventre	to have bigger eyes than one's stomach
+youpi	yay
+youpi	hurrah
+youpi	hurray
+youpi	woohoo
+youpi	whoopee
 zezayer	to have a lisp
+zut	drat
+zut	blast
+zut	oh no
+zut	dang
+zut	shoot
+zut	bother
+zut	oh dear

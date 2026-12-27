@@ -16,6 +16,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - More than 3,000 words that had no synonyms now show some, and more than 2,600 have their first opposites. A synonym you type counts as another way to say it.
 - There are about 160 new constructions (sentence patterns) and linking phrases, from « il reste » and « avoir l'impression de » to « il est question de » and « à en croire ». More than 50 older ones now have a second example, synonyms, or a note on what follows them.
 - More than 90 everyday expressions are new, such as « je t'aime », « tomber malade », « ça me va », and « bon rétablissement ! ». So are about 70 nouns and phrases of several words, such as « pomme de terre » and « permis de conduire ».
+- What people call out has cards of its own: about 50 exclamations and short sayings, such as « bravo ! », « zut ! », « à table ! », « bonne année ! », and « pas question ! ». A tap on one in a text opens it, and « la vache » in a field is still the cow.
 - **Situations** has more than 200 more things to say, and three new situations: **On the phone**, **Being ill or hurt**, and **Inviting, accepting, and declining**.
 - Every expression and construction belongs to one or more families. Expressions go by what they mention or are about, such as animals, feelings, or work and money. Constructions go by what they do, such as comparing.
 - Topics hold about twice as many words and expressions, all from the word list. What you already know of them counts, but a topic you had finished may have new words to offer.

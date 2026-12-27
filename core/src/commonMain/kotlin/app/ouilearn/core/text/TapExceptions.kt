@@ -49,6 +49,10 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "« rangée » is also a noun, a row. After « bien » it is the adjective: tidy, settled.",
     ),
     TapException(
+        "[chut]", "chut", "Chut, le bébé dort.",
+        "« Chut » is also a form of « choir », which nobody says. « Chut ! » asks for silence.",
+    ),
+    TapException(
         "deux [rôties]", "qc-rotie", "Je mange deux rôties avec de la confiture.",
         "With no determiner, « rôties » is read as the participle of « rôtir ». « Deux rôties » is two slices of toast in Québec, the noun.",
     ),
@@ -131,10 +135,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
     TapException(
         "le [présent] contrat", "lx-present-adj", "Le présent contrat prend effet à la date de sa signature.",
         "After « le », « présent » is read as the noun (the present). Before « contrat » it is the adjective: in legal French, this contract.",
-    ),
-    TapException(
-        "[vive] le", "lx-vivre-verb", "Vive le Québec libre !",
-        "« vive » is read as the adjective « vif ». Before an article at the head of a cheer it is the subjunctive of « vivre »: long live.",
     ),
     TapException(
         "[lourde] de", "lx-lourd-adj", "Elle revenait chez nous lourde de chocolat en barre, de denrées exotiques et d'étoffes en coupons, mais surtout de programmes de spectacles et d'essence à la violette.",
@@ -239,10 +239,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
     TapException(
         "[interdit] de stationner", "lx-interdit-adj", "Interdit de stationner.",
         "First in a sentence, « Interdit » is read as the participle of « interdire ». On a sign it is the adjective: forbidden.",
-    ),
-    TapException(
-        "[vive] la france", "lx-vivre-verb", "« VIVE LA FRANCE ! »",
-        "« vive » is read as the feminine of « vif » (lively). « Vive la France » is the subjunctive of « vivre »: long live France.",
     ),
     TapException(
         "[participe] passé", "lx-participe-noun", "après avoir / être + participe passé",

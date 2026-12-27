@@ -8685,7 +8685,8 @@
     {
      "term": "voyons donc !",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "qc-voyons-donc"
     }
    ],
    "uses": [
@@ -8740,7 +8741,8 @@
     {
      "term": "voyons donc !",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "qc-voyons-donc"
     }
    ],
    "uses": [
@@ -9968,7 +9970,8 @@
     {
      "term": "pas de souci",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "pas-de-souci"
     }
    ],
    "uses": [
@@ -10026,7 +10029,8 @@
     {
      "term": "pas de souci",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "pas-de-souci"
     },
     {
      "term": "inquiète-toi pas",
@@ -10082,7 +10086,8 @@
     {
      "term": "t'inquiète",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "fr-t-inquiete"
     },
     {
      "term": "inquiète-toi pas",
@@ -10763,13 +10768,17 @@
     {
      "term": "coucou",
      "register": "familier",
-     "note": "Very friendly, with close friends and family.",
-     "card": "lx-coucou-noun"
+     "note": "Very friendly, with close friends and family."
     },
     {
      "term": "allô",
      "register": "familier",
      "region": "qc"
+    },
+    {
+     "term": "ciao",
+     "register": "familier",
+     "card": "ciao"
     }
    ],
    "notes": "Used for both hello and goodbye with friends. Use bonjour with strangers.",
@@ -10845,6 +10854,11 @@
      "term": "bonne journée",
      "register": "courant",
      "note": "Common way to say goodbye during the day."
+    },
+    {
+     "term": "ciao",
+     "register": "familier",
+     "card": "ciao"
     }
    ],
    "uses": [
@@ -10883,7 +10897,8 @@
      "region": "fr"
     },
     {
-     "term": "à la prochaine"
+     "term": "à la prochaine",
+     "register": "familier"
     },
     {
      "term": "à demain",
@@ -11247,7 +11262,8 @@
     {
      "term": "pas de souci",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "pas-de-souci"
     }
    ],
    "uses": [
@@ -24639,6 +24655,14 @@
      "en": "'Can you help me?' 'No problem!'"
     }
    ],
+   "synonyms": [
+    {
+     "term": "pas de souci",
+     "register": "familier",
+     "region": "fr",
+     "card": "pas-de-souci"
+    }
+   ],
    "tags": [
     "reactions"
    ],
@@ -26575,6 +26599,12 @@
      "en": "Have a good trip and call us when you get there."
     }
    ],
+   "synonyms": [
+    {
+     "term": "bonne route !",
+     "note": "For a trip by road."
+    }
+   ],
    "uses": [
     "goodbye"
    ],
@@ -26613,6 +26643,11 @@
     {
      "fr": "C'est dommage qu'il pleuve aujourd'hui.",
      "en": "It's a pity it's raining today."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "quel dommage !"
     }
    ],
    "notes": "With que, the subjonctif (subjunctive) follows: c'est dommage que tu partes.",
@@ -76462,6 +76497,1729 @@
    ],
    "accept": [
     "to signify"
+   ]
+  },
+  {
+   "id": "bravo",
+   "type": "expression",
+   "level": "A1",
+   "term": "bravo !",
+   "en": [
+    "well done!, bravo!"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as eu ton permis ? Bravo !",
+     "en": "You passed your driving test? Well done!"
+    },
+    {
+     "fr": "Bravo à toute l'équipe !",
+     "en": "Well done to the whole team!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "félicitations !"
+    },
+    {
+     "term": "chapeau !",
+     "register": "familier"
+    },
+    {
+     "term": "bien joué !",
+     "register": "familier"
+    }
+   ],
+   "notes": "The noun is « un bravo », a cheer: « les bravos du public ».",
+   "uses": [
+    "good-news"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "congratulations",
+    "good job",
+    "great job",
+    "good for you",
+    "nice work",
+    "way to go",
+    "congrats"
+   ]
+  },
+  {
+   "id": "bien-joue",
+   "type": "expression",
+   "level": "A2",
+   "term": "bien joué !",
+   "register": "familier",
+   "en": [
+    "well played!, nice one!"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as réparé l'ordinateur ? Bien joué !",
+     "en": "You fixed the computer? Nice one!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bravo !"
+    },
+    {
+     "term": "chapeau !",
+     "register": "familier"
+    },
+    {
+     "term": "félicitations !"
+    }
+   ],
+   "uses": [
+    "good-news"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "well done",
+    "good job",
+    "nice work",
+    "good work",
+    "great job",
+    "good move"
+   ]
+  },
+  {
+   "id": "pardon",
+   "type": "expression",
+   "level": "A1",
+   "term": "pardon",
+   "en": [
+    "sorry, excuse me",
+    "sorry? (when you didn't hear)"
+   ],
+   "examples": [
+    {
+     "fr": "Pardon, je descends ici.",
+     "en": "Excuse me, I'm getting off here."
+    },
+    {
+     "fr": "— Le train part à midi. — Pardon ? — À midi !",
+     "en": "'The train leaves at noon.' 'Sorry?' 'At noon!'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "excusez-moi"
+    },
+    {
+     "term": "je suis désolé(e)"
+    }
+   ],
+   "notes": "Said when you bump into someone or want to get past, and as a question to have something repeated.",
+   "uses": [
+    "apologise",
+    "politeness"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "pardon",
+    "pardon me",
+    "I'm sorry",
+    "I beg your pardon",
+    "forgive me",
+    "what did you say"
+   ]
+  },
+  {
+   "id": "attention",
+   "type": "expression",
+   "level": "A1",
+   "term": "attention !",
+   "en": [
+    "watch out!, careful!"
+   ],
+   "examples": [
+    {
+     "fr": "Attention ! Il y a une voiture !",
+     "en": "Watch out! There's a car!"
+    },
+    {
+     "fr": "Attention, l'assiette est très chaude.",
+     "en": "Careful, the plate is very hot."
+    }
+   ],
+   "notes": "Add à to say what to watch out for: « attention à la marche ! ».",
+   "uses": [
+    "advise"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "be careful",
+    "look out",
+    "mind out",
+    "beware",
+    "caution",
+    "take care",
+    "watch it"
+   ]
+  },
+  {
+   "id": "zut",
+   "type": "word",
+   "level": "A2",
+   "term": "zut",
+   "pos": "interjection",
+   "register": "familier",
+   "en": [
+    "darn, damn"
+   ],
+   "examples": [
+    {
+     "fr": "Zut, j'ai oublié mes clés !",
+     "en": "Darn, I've forgotten my keys!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mince !",
+     "register": "familier"
+    }
+   ],
+   "notes": "A mild word for when something goes wrong.",
+   "uses": [
+    "annoyance"
+   ],
+   "accept": [
+    "drat",
+    "blast",
+    "oh no",
+    "dang",
+    "shoot",
+    "bother",
+    "oh dear"
+   ]
+  },
+  {
+   "id": "mince",
+   "type": "expression",
+   "level": "B1",
+   "term": "mince !",
+   "register": "familier",
+   "en": [
+    "darn!, damn!",
+    "wow! (surprise)"
+   ],
+   "examples": [
+    {
+     "fr": "Mince, j'ai raté mon bus !",
+     "en": "Darn, I've missed my bus!"
+    },
+    {
+     "fr": "Mince alors, tu as grandi !",
+     "en": "Wow, you've grown!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "zut",
+     "register": "familier"
+    }
+   ],
+   "notes": "The adjective mince means slim or thin.",
+   "uses": [
+    "annoyance",
+    "surprise"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "drat",
+    "blast",
+    "oh no",
+    "dang",
+    "shoot",
+    "gosh",
+    "blimey"
+   ]
+  },
+  {
+   "id": "chut",
+   "type": "word",
+   "level": "A2",
+   "term": "chut",
+   "pos": "interjection",
+   "en": [
+    "shh, hush"
+   ],
+   "examples": [
+    {
+     "fr": "Chut, le bébé dort.",
+     "en": "Shh, the baby's asleep."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tais-toi !",
+     "note": "Much blunter: be quiet!",
+     "card": "tais-toi"
+    }
+   ],
+   "notes": "The t is sounded.",
+   "accept": [
+    "shush",
+    "be quiet",
+    "quiet",
+    "sh",
+    "keep quiet",
+    "silence"
+   ]
+  },
+  {
+   "id": "beurk",
+   "type": "word",
+   "level": "A2",
+   "term": "beurk",
+   "pos": "interjection",
+   "register": "familier",
+   "en": [
+    "yuck, ugh"
+   ],
+   "examples": [
+    {
+     "fr": "Beurk, c'est beaucoup trop salé !",
+     "en": "Yuck, it's far too salty!"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "miam",
+     "register": "familier"
+    }
+   ],
+   "notes": "Also written « berk ».",
+   "accept": [
+    "eww",
+    "ew",
+    "gross",
+    "yucky",
+    "disgusting"
+   ]
+  },
+  {
+   "id": "miam",
+   "type": "word",
+   "level": "A2",
+   "term": "miam",
+   "pos": "interjection",
+   "register": "familier",
+   "en": [
+    "yum, yummy"
+   ],
+   "examples": [
+    {
+     "fr": "Miam, ça sent bon !",
+     "en": "Yum, that smells good!"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "beurk",
+     "register": "familier"
+    }
+   ],
+   "notes": "Often said twice: « miam-miam ! ».",
+   "accept": [
+    "delicious",
+    "mmm",
+    "tasty"
+   ]
+  },
+  {
+   "id": "ouille",
+   "type": "word",
+   "level": "B1",
+   "term": "ouille",
+   "pos": "interjection",
+   "en": [
+    "ouch, ow"
+   ],
+   "examples": [
+    {
+     "fr": "Ouille, ça brûle !",
+     "en": "Ouch, that burns!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "aïe"
+    }
+   ]
+  },
+  {
+   "id": "oups",
+   "type": "word",
+   "level": "A2",
+   "term": "oups",
+   "pos": "interjection",
+   "register": "familier",
+   "en": [
+    "oops, whoops"
+   ],
+   "examples": [
+    {
+     "fr": "Oups, je me suis trompé de porte.",
+     "en": "Oops, I've got the wrong door."
+    }
+   ],
+   "accept": [
+    "oopsie",
+    "uh-oh",
+    "whoopsie"
+   ]
+  },
+  {
+   "id": "allez",
+   "type": "expression",
+   "level": "A2",
+   "term": "allez !",
+   "en": [
+    "come on!",
+    "right, OK (before you start or leave)"
+   ],
+   "examples": [
+    {
+     "fr": "Allez, courage, c'est presque fini !",
+     "en": "Come on, hang in there, it's nearly over!"
+    },
+    {
+     "fr": "Allez, je rentre. À demain !",
+     "en": "Right, I'm heading home. See you tomorrow!"
+    }
+   ],
+   "notes": "Said to one person or to several, also to someone you call tu.",
+   "uses": [
+    "encourage"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "go",
+    "go on",
+    "go for it",
+    "come along",
+    "let's go"
+   ]
+  },
+  {
+   "id": "dis-donc",
+   "type": "expression",
+   "level": "B1",
+   "term": "dis donc / dites donc",
+   "register": "familier",
+   "en": [
+    "hey, say (to get attention, or to tell off)",
+    "goodness, wow (surprise)"
+   ],
+   "examples": [
+    {
+     "fr": "Dis donc, tu pourrais ranger tes affaires !",
+     "en": "Hey, you could tidy up your things!"
+    },
+    {
+     "fr": "Dis donc, il est déjà minuit !",
+     "en": "Goodness, it's midnight already!"
+    }
+   ],
+   "notes": "Use « dites donc » with someone you call vous.",
+   "uses": [
+    "surprise",
+    "reproach"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "I say",
+    "well well",
+    "look here",
+    "listen",
+    "gosh",
+    "well I never"
+   ]
+  },
+  {
+   "id": "he",
+   "type": "word",
+   "level": "A2",
+   "term": "hé",
+   "pos": "interjection",
+   "en": [
+    "hey"
+   ],
+   "examples": [
+    {
+     "fr": "Hé, attends-moi !",
+     "en": "Hey, wait for me!"
+    }
+   ],
+   "notes": "« Eh » is often said the same way: « eh, toi ! ».",
+   "accept": [
+    "hey there",
+    "oi",
+    "hey you"
+   ]
+  },
+  {
+   "id": "bof",
+   "type": "word",
+   "level": "A2",
+   "term": "bof",
+   "pos": "interjection",
+   "register": "familier",
+   "en": [
+    "meh, not great"
+   ],
+   "examples": [
+    {
+     "fr": "— Il était bien, ce film ? — Bof.",
+     "en": "'Was that film any good?' 'Meh.'"
+    }
+   ],
+   "notes": "Said when something doesn't interest or impress you much.",
+   "uses": [
+    "indifference",
+    "opinion"
+   ],
+   "accept": [
+    "so-so",
+    "not really",
+    "whatever",
+    "not much",
+    "nothing special",
+    "not very good"
+   ]
+  },
+  {
+   "id": "youpi",
+   "type": "word",
+   "level": "A2",
+   "term": "youpi",
+   "pos": "interjection",
+   "register": "familier",
+   "en": [
+    "hooray, yippee"
+   ],
+   "examples": [
+    {
+     "fr": "Youpi, on est en vacances !",
+     "en": "Hooray, we're on holiday!"
+    }
+   ],
+   "uses": [
+    "good-news",
+    "feelings"
+   ],
+   "accept": [
+    "yay",
+    "hurrah",
+    "hurray",
+    "woohoo",
+    "whoopee"
+   ]
+  },
+  {
+   "id": "coucou",
+   "type": "expression",
+   "level": "A1",
+   "term": "coucou",
+   "register": "familier",
+   "en": [
+    "hi, hello there"
+   ],
+   "examples": [
+    {
+     "fr": "Coucou, c'est moi !",
+     "en": "Hi, it's me!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "salut",
+     "register": "familier"
+    }
+   ],
+   "notes": "For family and close friends, also at the start of a message. « Un coucou » is a cuckoo.",
+   "uses": [
+    "greet"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "hey",
+    "hiya",
+    "hey there"
+   ]
+  },
+  {
+   "id": "ciao",
+   "type": "expression",
+   "level": "A2",
+   "term": "ciao / tchao",
+   "register": "familier",
+   "en": [
+    "bye, see you"
+   ],
+   "examples": [
+    {
+     "fr": "Ciao, à demain !",
+     "en": "Bye, see you tomorrow!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "salut",
+     "register": "familier"
+    }
+   ],
+   "notes": "From Italian. In French it's only said when you leave.",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "so long",
+    "ciao"
+   ]
+  },
+  {
+   "id": "ok",
+   "type": "expression",
+   "level": "A1",
+   "term": "OK",
+   "register": "familier",
+   "en": [
+    "OK, all right"
+   ],
+   "examples": [
+    {
+     "fr": "OK, je t'attends devant le cinéma.",
+     "en": "OK, I'll wait for you outside the cinema."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "d'accord"
+    },
+    {
+     "term": "ça marche",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "agree"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "sure",
+    "fine",
+    "got it",
+    "agreed",
+    "very well"
+   ]
+  },
+  {
+   "id": "la-vache",
+   "type": "expression",
+   "level": "B1",
+   "term": "la vache !",
+   "register": "familier",
+   "en": [
+    "wow!, blimey!"
+   ],
+   "examples": [
+    {
+     "fr": "Deux cents euros ? La vache !",
+     "en": "Two hundred euros? Blimey!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça alors !"
+    },
+    {
+     "term": "mon Dieu !"
+    }
+   ],
+   "notes": "Said in surprise or admiration. Une vache is a cow.",
+   "uses": [
+    "surprise"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "holy cow",
+    "oh my God",
+    "gosh",
+    "damn",
+    "my goodness",
+    "crikey",
+    "holy moly"
+   ]
+  },
+  {
+   "id": "mon-dieu",
+   "type": "expression",
+   "level": "A2",
+   "term": "mon Dieu !",
+   "en": [
+    "my God!, my goodness!"
+   ],
+   "examples": [
+    {
+     "fr": "Mon Dieu, tu m'as fait peur !",
+     "en": "My God, you scared me!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça alors !"
+    }
+   ],
+   "uses": [
+    "surprise"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "oh my God",
+    "goodness me",
+    "good God",
+    "good Lord",
+    "goodness",
+    "oh my goodness",
+    "oh my gosh",
+    "good heavens"
+   ]
+  },
+  {
+   "id": "ca-alors",
+   "type": "expression",
+   "level": "B1",
+   "term": "ça alors !",
+   "en": [
+    "well I never!, goodness!"
+   ],
+   "examples": [
+    {
+     "fr": "Ça alors ! Je te croyais au Japon.",
+     "en": "Well I never! I thought you were in Japan."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mon Dieu !"
+    },
+    {
+     "term": "je n'en reviens pas",
+     "note": "I can't get over it."
+    }
+   ],
+   "uses": [
+    "surprise"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "my goodness",
+    "good heavens",
+    "wow",
+    "well well",
+    "how about that",
+    "goodness me",
+    "gosh"
+   ]
+  },
+  {
+   "id": "quel-dommage",
+   "type": "expression",
+   "level": "A2",
+   "term": "quel dommage !",
+   "en": [
+    "what a pity!, what a shame!"
+   ],
+   "examples": [
+    {
+     "fr": "Tu ne restes pas dîner ? Quel dommage !",
+     "en": "You're not staying for dinner? What a shame!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'est dommage"
+    }
+   ],
+   "notes": "With que, the subjonctif (subjunctive) follows: « quel dommage que tu partes ! ».",
+   "uses": [
+    "sympathy"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "that's a shame",
+    "too bad",
+    "that's too bad",
+    "that's a pity",
+    "how unfortunate",
+    "it's a pity",
+    "it's a shame",
+    "such a shame"
+   ]
+  },
+  {
+   "id": "c-est-pas-vrai",
+   "type": "expression",
+   "level": "A2",
+   "term": "c'est pas vrai !",
+   "register": "familier",
+   "en": [
+    "no way!, you're kidding!",
+    "I don't believe it! (annoyance)"
+   ],
+   "examples": [
+    {
+     "fr": "Il a gagné au loto ? C'est pas vrai !",
+     "en": "He won the lottery? No way!"
+    },
+    {
+     "fr": "C'est pas vrai ! J'ai encore perdu mes clés.",
+     "en": "I don't believe it! I've lost my keys again."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "sans blague ?",
+     "register": "familier"
+    },
+    {
+     "term": "voyons donc !",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-voyons-donc"
+    }
+   ],
+   "notes": "« Ce n'est pas vrai » without the ne, as people say it.",
+   "uses": [
+    "surprise",
+    "annoyance"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "I can't believe it",
+    "you're joking",
+    "really",
+    "it's not true",
+    "that's not true",
+    "seriously",
+    "you must be joking"
+   ]
+  },
+  {
+   "id": "voyons",
+   "type": "expression",
+   "level": "B1",
+   "term": "voyons !",
+   "en": [
+    "come on!, come now!",
+    "let's see (while you think)"
+   ],
+   "examples": [
+    {
+     "fr": "Voyons, ce n'est pas si grave !",
+     "en": "Come on, it's not that bad!"
+    },
+    {
+     "fr": "Voyons, où sont mes lunettes ?",
+     "en": "Let's see, where are my glasses?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "voyons donc !",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-voyons-donc"
+    }
+   ],
+   "notes": "It reasons with someone or gently tells them off.",
+   "uses": [
+    "reproach",
+    "hesitate"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "now now",
+    "oh come on",
+    "come off it",
+    "let me see",
+    "for goodness' sake"
+   ]
+  },
+  {
+   "id": "qc-voyons-donc",
+   "type": "expression",
+   "level": "B1",
+   "term": "voyons donc !",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "come on!, oh come on!",
+    "no way! (surprise)"
+   ],
+   "examples": [
+    {
+     "fr": "Voyons donc, c'est pas si compliqué !",
+     "en": "Oh come on, it's not that complicated!",
+     "region": "qc"
+    },
+    {
+     "fr": "— Ils ont annulé le spectacle. — Voyons donc !",
+     "en": "'They've cancelled the show.' 'No way!'",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "voyons !"
+    },
+    {
+     "term": "c'est pas vrai !",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "surprise",
+    "annoyance"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "you're kidding",
+    "really",
+    "seriously",
+    "oh please",
+    "give me a break",
+    "you're joking",
+    "come off it",
+    "I don't believe it"
+   ]
+  },
+  {
+   "id": "a-table",
+   "type": "expression",
+   "level": "A2",
+   "term": "à table !",
+   "en": [
+    "dinner's ready!, come and eat!"
+   ],
+   "examples": [
+    {
+     "fr": "À table, les enfants ! Ça va refroidir.",
+     "en": "Dinner's ready, kids! It's going to get cold."
+    }
+   ],
+   "notes": "Said at any meal. « Être à table » is to be sitting at the table, eating.",
+   "tags": [
+    "food idioms"
+   ],
+   "accept": [
+    "lunch is ready",
+    "food's ready",
+    "breakfast is ready",
+    "supper's ready",
+    "come to the table",
+    "time to eat",
+    "lunch's ready",
+    "dinner time",
+    "it's ready"
+   ]
+  },
+  {
+   "id": "pas-mal",
+   "type": "expression",
+   "level": "A1",
+   "term": "pas mal",
+   "register": "familier",
+   "en": [
+    "not bad, pretty good"
+   ],
+   "examples": [
+    {
+     "fr": "— Comment ça va ? — Pas mal, et toi ?",
+     "en": "'How are you?' 'Not bad, and you?'"
+    },
+    {
+     "fr": "Pas mal, ton dessin !",
+     "en": "Your drawing is pretty good!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pas pire",
+     "register": "familier",
+     "region": "qc",
+     "card": "pas-pire"
+    }
+   ],
+   "notes": "« Pas mal de » means quite a lot of: « pas mal de monde », quite a lot of people.",
+   "uses": [
+    "greet",
+    "opinion"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "all right",
+    "quite good",
+    "not too bad",
+    "not so bad",
+    "OK",
+    "fairly good",
+    "quite well",
+    "pretty well"
+   ]
+  },
+  {
+   "id": "sante",
+   "type": "expression",
+   "level": "A2",
+   "term": "santé !",
+   "en": [
+    "cheers!"
+   ],
+   "examples": [
+    {
+     "fr": "Levons nos verres : santé !",
+     "en": "Let's raise our glasses: cheers!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à la tienne !",
+     "register": "familier",
+     "card": "a-la-tienne"
+    },
+    {
+     "term": "tchin-tchin !",
+     "register": "familier"
+    }
+   ],
+   "notes": "People also say « à ta santé ! » and « à votre santé ! ».",
+   "tags": [
+    "food idioms",
+    "greetings"
+   ],
+   "accept": [
+    "good health",
+    "to your health",
+    "your health",
+    "here's to you",
+    "your good health"
+   ]
+  },
+  {
+   "id": "a-la-tienne",
+   "type": "expression",
+   "level": "B1",
+   "term": "à la tienne ! / à la vôtre !",
+   "register": "familier",
+   "en": [
+    "cheers!, here's to you!"
+   ],
+   "examples": [
+    {
+     "fr": "— Santé ! — À la tienne !",
+     "en": "'Cheers!' 'Here's to you!'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "santé !"
+    },
+    {
+     "term": "tchin-tchin !",
+     "register": "familier"
+    }
+   ],
+   "notes": "Short for « à ta santé » and « à votre santé ».",
+   "tags": [
+    "food idioms",
+    "greetings"
+   ],
+   "accept": [
+    "to your health",
+    "your health",
+    "good health",
+    "your good health"
+   ]
+  },
+  {
+   "id": "tchin-tchin",
+   "type": "expression",
+   "level": "B1",
+   "term": "tchin-tchin !",
+   "register": "familier",
+   "en": [
+    "cheers!"
+   ],
+   "examples": [
+    {
+     "fr": "Tout le monde a un verre ? Tchin-tchin !",
+     "en": "Has everyone got a glass? Cheers!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "santé !"
+    },
+    {
+     "term": "à la tienne !",
+     "register": "familier",
+     "card": "a-la-tienne"
+    }
+   ],
+   "notes": "Said as you clink glasses.",
+   "tags": [
+    "food idioms",
+    "greetings"
+   ],
+   "accept": [
+    "chin chin",
+    "chin-chin",
+    "to your health",
+    "good health"
+   ]
+  },
+  {
+   "id": "bonne-annee",
+   "type": "expression",
+   "level": "A1",
+   "term": "bonne année !",
+   "en": [
+    "happy New Year!"
+   ],
+   "examples": [
+    {
+     "fr": "Bonne année et bonne santé à tous !",
+     "en": "Happy New Year and good health to everyone!"
+    }
+   ],
+   "uses": [
+    "politeness"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "have a happy new year",
+    "have a good year"
+   ]
+  },
+  {
+   "id": "joyeux-noel",
+   "type": "expression",
+   "level": "A1",
+   "term": "joyeux Noël !",
+   "en": [
+    "merry Christmas!"
+   ],
+   "examples": [
+    {
+     "fr": "Joyeux Noël, mamie !",
+     "en": "Merry Christmas, Grandma!"
+    }
+   ],
+   "uses": [
+    "politeness"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "happy Christmas",
+    "have a merry Christmas"
+   ]
+  },
+  {
+   "id": "joyeuses-fetes",
+   "type": "expression",
+   "level": "A2",
+   "term": "joyeuses fêtes !",
+   "en": [
+    "happy holidays!, season's greetings!"
+   ],
+   "examples": [
+    {
+     "fr": "Joyeuses fêtes, et à l'année prochaine !",
+     "en": "Happy holidays, and see you next year!"
+    }
+   ],
+   "notes": "Said around Christmas and New Year. « Bonnes fêtes ! » means the same.",
+   "uses": [
+    "politeness"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "merry Christmas and a happy New Year",
+    "enjoy the holidays",
+    "have a good holiday"
+   ]
+  },
+  {
+   "id": "bon-apres-midi",
+   "type": "expression",
+   "level": "A1",
+   "term": "bon après-midi",
+   "en": [
+    "have a good afternoon"
+   ],
+   "examples": [
+    {
+     "fr": "Merci, et bon après-midi !",
+     "en": "Thank you, and have a good afternoon!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bonne journée"
+    }
+   ],
+   "notes": "Said when you part. When you meet someone in the afternoon, say « bonjour ». « Bonne après-midi » is right too.",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "enjoy your afternoon",
+    "have a nice afternoon",
+    "have a great afternoon",
+    "have a lovely afternoon"
+   ]
+  },
+  {
+   "id": "bonne-route",
+   "type": "expression",
+   "level": "A2",
+   "term": "bonne route !",
+   "en": [
+    "have a safe journey!, drive safely!"
+   ],
+   "examples": [
+    {
+     "fr": "Vous partez déjà ? Bonne route !",
+     "en": "You're leaving already? Have a safe journey!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bon voyage !"
+    }
+   ],
+   "notes": "For someone who travels by road.",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "safe journey",
+    "safe travels",
+    "have a good trip",
+    "have a safe trip",
+    "safe trip",
+    "have a good journey",
+    "drive carefully",
+    "have a good drive"
+   ]
+  },
+  {
+   "id": "bonne-continuation",
+   "type": "expression",
+   "level": "B1",
+   "term": "bonne continuation !",
+   "register": "familier",
+   "en": [
+    "all the best!, good luck with everything!"
+   ],
+   "examples": [
+    {
+     "fr": "C'était super de travailler avec toi. Bonne continuation !",
+     "en": "It was great working with you. All the best!"
+    }
+   ],
+   "notes": "Said as you part to someone who goes on with what they are doing, often for good.",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "good luck",
+    "best of luck",
+    "keep up the good work",
+    "all the best for the future",
+    "best wishes",
+    "good luck for the future"
+   ]
+  },
+  {
+   "id": "a-la-prochaine",
+   "type": "expression",
+   "level": "A2",
+   "term": "à la prochaine",
+   "register": "familier",
+   "en": [
+    "see you next time, until next time"
+   ],
+   "examples": [
+    {
+     "fr": "Merci pour le café, à la prochaine !",
+     "en": "Thanks for the coffee, see you next time!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à bientôt"
+    }
+   ],
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "see you",
+    "see you soon",
+    "see you later",
+    "see you again",
+    "see you around"
+   ]
+  },
+  {
+   "id": "allons-y",
+   "type": "expression",
+   "level": "A1",
+   "term": "allons-y !",
+   "en": [
+    "let's go!"
+   ],
+   "examples": [
+    {
+     "fr": "Tout le monde est prêt ? Allons-y !",
+     "en": "Is everyone ready? Let's go!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "on y va !"
+    }
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "let's get going",
+    "let's do it",
+    "let's start",
+    "let's get started",
+    "off we go",
+    "here we go"
+   ]
+  },
+  {
+   "id": "a-l-aide",
+   "type": "expression",
+   "level": "A2",
+   "term": "à l'aide !",
+   "en": [
+    "help!"
+   ],
+   "examples": [
+    {
+     "fr": "À l'aide ! Appelez les pompiers !",
+     "en": "Help! Call the fire brigade!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "au secours !"
+    }
+   ],
+   "notes": "« À l'aide de » is something else: with the help of.",
+   "uses": [
+    "help"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "help me",
+    "somebody help",
+    "please help",
+    "someone help"
+   ]
+  },
+  {
+   "id": "au-voleur",
+   "type": "expression",
+   "level": "B1",
+   "term": "au voleur !",
+   "en": [
+    "stop thief!"
+   ],
+   "examples": [
+    {
+     "fr": "Au voleur ! Il a pris mon sac !",
+     "en": "Stop thief! He's taken my bag!"
+    }
+   ],
+   "uses": [
+    "help"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "thief",
+    "catch the thief"
+   ]
+  },
+  {
+   "id": "pas-question",
+   "type": "expression",
+   "level": "B1",
+   "term": "pas question !",
+   "register": "familier",
+   "en": [
+    "no way!, out of the question!"
+   ],
+   "examples": [
+    {
+     "fr": "Conduire ma voiture ? Pas question !",
+     "en": "Drive my car? No way!"
+    }
+   ],
+   "notes": "With a verb, add de: « pas question de partir sans toi ! ».",
+   "uses": [
+    "disagree"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "absolutely not",
+    "certainly not",
+    "not a chance",
+    "no chance",
+    "forget it",
+    "it's out of the question",
+    "over my dead body"
+   ]
+  },
+  {
+   "id": "et-alors",
+   "type": "expression",
+   "level": "B1",
+   "term": "et alors ?",
+   "en": [
+    "so what?",
+    "and then?, and? (to hear more)"
+   ],
+   "examples": [
+    {
+     "fr": "— Il est plus jeune que toi. — Et alors ?",
+     "en": "'He's younger than you.' 'So what?'"
+    },
+    {
+     "fr": "— J'ai parlé au directeur. — Et alors ? Qu'est-ce qu'il a dit ?",
+     "en": "'I spoke to the headteacher.' 'And? What did he say?'"
+    }
+   ],
+   "notes": "The tone tells which of the two it is.",
+   "uses": [
+    "indifference"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "what of it",
+    "who cares",
+    "what about it",
+    "then what",
+    "what happened next"
+   ]
+  },
+  {
+   "id": "pas-de-souci",
+   "type": "expression",
+   "level": "A2",
+   "term": "pas de souci",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "no problem, no worries"
+   ],
+   "examples": [
+    {
+     "fr": "— Je serai un peu en retard. — Pas de souci !",
+     "en": "'I'll be a bit late.' 'No worries!'",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pas de problème"
+    }
+   ],
+   "uses": [
+    "agree",
+    "reassure",
+    "thank"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "not a problem",
+    "don't worry",
+    "no trouble",
+    "no bother",
+    "that's fine",
+    "it's fine",
+    "don't worry about it",
+    "you're welcome",
+    "sure"
+   ]
+  },
+  {
+   "id": "ne-t-inquiete-pas",
+   "type": "expression",
+   "level": "A2",
+   "term": "ne t'inquiète pas / ne vous inquiétez pas",
+   "en": [
+    "don't worry"
+   ],
+   "examples": [
+    {
+     "fr": "Ne t'inquiète pas, on a le temps.",
+     "en": "Don't worry, we've got time."
+    },
+    {
+     "fr": "Ne vous inquiétez pas, tout est prêt.",
+     "en": "Don't worry, everything's ready."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ne t'en fais pas"
+    },
+    {
+     "term": "t'inquiète",
+     "register": "familier",
+     "region": "fr",
+     "card": "fr-t-inquiete"
+    }
+   ],
+   "uses": [
+    "reassure"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "don't worry about it",
+    "no worries",
+    "don't fret",
+    "not to worry",
+    "don't you worry",
+    "don't worry yourself",
+    "don't be worried"
+   ]
+  },
+  {
+   "id": "fr-t-inquiete",
+   "type": "expression",
+   "level": "B1",
+   "term": "t'inquiète",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "don't worry, no worries"
+   ],
+   "examples": [
+    {
+     "fr": "T'inquiète, je m'en occupe.",
+     "en": "Don't worry, I'll take care of it.",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ne t'inquiète pas",
+     "card": "ne-t-inquiete-pas"
+    },
+    {
+     "term": "ne t'en fais pas"
+    }
+   ],
+   "notes": "« Ne t'inquiète pas » without its ne and pas. It still means don't worry.",
+   "uses": [
+    "reassure"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "not to worry",
+    "don't worry about it"
+   ]
+  },
+  {
+   "id": "ca-va-aller",
+   "type": "expression",
+   "level": "A2",
+   "term": "ça va aller",
+   "en": [
+    "it'll be OK, it'll be fine"
+   ],
+   "examples": [
+    {
+     "fr": "Ça va aller, le médecin arrive.",
+     "en": "It'll be OK, the doctor's on the way."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça va bien aller",
+     "region": "qc",
+     "card": "ca-va-bien-aller"
+    }
+   ],
+   "notes": "As a question, it asks someone if they'll manage: « ça va aller ? ».",
+   "uses": [
+    "reassure",
+    "sympathy"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "it's going to be OK",
+    "it's going to be fine",
+    "everything will be fine",
+    "everything will be OK",
+    "it will be all right",
+    "it's going to be all right",
+    "you'll be fine",
+    "things will be fine"
+   ]
+  },
+  {
+   "id": "c-est-ca",
+   "type": "expression",
+   "level": "A2",
+   "term": "c'est ça",
+   "en": [
+    "that's right, that's it"
+   ],
+   "examples": [
+    {
+     "fr": "— Vous êtes la sœur de Nadia ? — C'est ça.",
+     "en": "'You're Nadia's sister?' 'That's right.'"
+    }
+   ],
+   "notes": "« C'est ça, oui » can also be ironic: yeah, right.",
+   "uses": [
+    "agree"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "exactly",
+    "that's correct",
+    "correct",
+    "right",
+    "that's the one",
+    "that's so"
+   ]
+  },
+  {
+   "id": "vive",
+   "type": "expression",
+   "level": "B1",
+   "term": "vive… !",
+   "en": [
+    "long live…!",
+    "hooray for…!"
+   ],
+   "examples": [
+    {
+     "fr": "Vive les mariés !",
+     "en": "Long live the newlyweds!"
+    },
+    {
+     "fr": "Vive les vacances !",
+     "en": "Hooray for the holidays!"
+    }
+   ],
+   "notes": "Vive often stays as it is before a plural, though « vivent les vacances ! » is right too.",
+   "uses": [
+    "good-news"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "three cheers for",
+    "up with",
+    "hurray for",
+    "hurrah for",
+    "yay for"
    ]
   }
  ]

@@ -22,10 +22,10 @@ internal class Expressions(private val words: WordIndex) {
      */
     class Found(val length: Int, val word: MarkWord, val inside: Set<Int> = emptySet())
 
-    /** The longest expression starting at token [i]: a deck one, or else a grammar one. Of one word, only those in [SAID_ALONE]. */
+    /** The longest expression starting at token [i]: a deck one, or else a grammar one. Of one word, only those in [SAID_ALONE] and [CALLED_OUT]. */
     fun expressionAt(text: String, tokens: List<Token>, i: Int): Found? {
         val unbroken = unbrokenAt(text, tokens, i)
-        return expressionAround(text, tokens, i)?.takeIf { it.length > (unbroken?.length ?: 1) } ?: unbroken ?: saidAloneAt(text, tokens, i)
+        return expressionAround(text, tokens, i)?.takeIf { it.length > (unbroken?.length ?: 1) } ?: unbroken ?: saidAloneAt(text, tokens, i) ?: calledOutAt(text, tokens, i)
     }
 
     /**
@@ -37,6 +37,33 @@ internal class Expressions(private val words: WordIndex) {
         val mark = markRightAfter(text, tokens[i].end)
         val before = if (i > 0 && joinable(text, tokens, i - 1, 2)) tokens[i - 1].text else null
         return Found(1, card).takeIf { mark != null && mark in CLAUSE_MARKS && (before == null || before in BEFORE_SAID_ALONE) }
+    }
+
+    /**
+     * « Bravo à tous ! », « pardon, je descends ici », « oh, attention ! »: a word called out to someone, where it opens
+     * what is said. « Un bravo », « il a demandé pardon », and « fais attention » are the noun.
+     */
+    private fun calledOutAt(text: String, tokens: List<Token>, i: Int): Found? {
+        val word = tokens[i].text
+        val card = words.byId[CALLED_OUT[word] ?: return null] ?: return null
+        val before = if (i > 0 && joinable(text, tokens, i - 1, 2)) tokens[i - 1].text else null
+        if (before != null && before !in BEFORE_CALLED_OUT) return null
+        val mark = markRightAfter(text, tokens[i].end)
+        val next = tokens.getOrNull(i + 1)?.takeIf { joinable(text, tokens, i, 2) }?.text
+        val fits = when (word) {
+            // « Vive la France », « vive l'été », but « vive et drôle, elle plaît à tous ».
+            "vive" -> next in DETERMINERS && next !in OF
+            // « Mince ! », « mince alors ! », « mince, j'ai raté mon bus », but « il est grand, mince, brun ».
+            "mince" -> mark == '!' || next == "alors" || (mark != null && mark in CLAUSE_MARKS && startsSentence(text, tokens[i].start))
+            // « Santé, éducation, logement » are what a page is about.
+            "santé" -> mark == '!'
+            // « Allez les voir », « voyons voir », and « allons-y à pied » are the verbs.
+            "allez", "voyons", "allons-y" -> mark != null && mark in CLAUSE_MARKS
+            // Looked up on its own, it is the noun.
+            "attention" -> mark != null
+            else -> true
+        }
+        return if (fits) Found(1, card) else null
     }
 
     /** The longest one whose words all stand side by side. */
@@ -394,6 +421,14 @@ internal class Expressions(private val words: WordIndex) {
     /** Whether nothing more is said after [from]: « j'arrive ! », but « j'arrive 5 minutes avant » goes on. */
     private fun clauseEnds(text: String, from: Int): Boolean = markRightAfter(text, from).let { it == null || it in CLAUSE_MARKS || it in CLOSING_MARKS }
 
+    /** Whether tokens [i] on, up to [end], are all that is said there: « oh, mon Dieu ! », « à table ! ». */
+    private fun saidByItself(text: String, tokens: List<Token>, i: Int, end: Int): Boolean =
+        clauseEnds(text, end) && (i == 0 || !joinable(text, tokens, i - 1, 2) || tokens[i - 1].text in BEFORE_CALLED_OUT)
+
+    /** Whether a comma and a noun with its article come before token [i]: « la vache, le cochon », « à table, les enfants ! ». */
+    private fun listFollows(text: String, tokens: List<Token>, i: Int): Boolean =
+        i in 1 until tokens.size && commaBetween(text, tokens, i - 1) && tokens[i].text in DETERMINERS
+
     /** The first mark that ends a clause or a sentence after [from], if one is near. */
     private fun markAfter(text: String, from: Int): Char? {
         for (c in from until minOf(text.length, from + MARK_REACH)) if (text[c] in ".;:!?") return text[c]
@@ -547,8 +582,8 @@ internal class Expressions(private val words: WordIndex) {
             "on ne peut plus + adjectif" -> next != null && !infinitiveSoon(following)
             // « Ce n'est pas que je m'ennuie », but « ce n'est pas que pour toi ».
             "ce n'est pas que + subjonctif" -> following.drop(1).any { w -> words.candidates(w).firstOrNull()?.let { it.isVerb() && !it.isInfinitive(w) } == true }
-            // « Pas question ! » and « pas question de partir », but « ce n'est pas question de goût ».
-            "il n'est pas question de + infinitif / que + subjonctif" -> tokens[i].text != "pas" || (before == null && (last.text != "question" || next == null))
+            // « Pas question de partir ! », but « ce n'est pas question de goût ».
+            "il n'est pas question de + infinitif / que + subjonctif" -> tokens[i].text != "pas" || before == null
             // « Se mettre à l'aise », « à l'abri », « à sa place » say where or how, not what is started.
             "se mettre à" -> !isPlace(following) && next !in setOf("côté", "part", "plat", "nu")
             // « Il me casse les pieds », « il casse les pieds de tout le monde », but « il a cassé les pieds de la table ».
@@ -684,6 +719,37 @@ internal class Expressions(private val words: WordIndex) {
                 "du" -> following.getOrNull(1) in MENU_OF
                 else -> after !in OTHER_CARDS
             }
+            // « La vache ! », « oh la vache, c'est cher ! », but « la vache mange » and « la vache, le cochon et la poule ».
+            "la vache !" -> saidByItself(text, tokens, i, last.end) && !listFollows(text, tokens, i + n)
+            // « Mon Dieu ! », « mon Dieu, tu m'as fait peur ! », but « il a prié mon Dieu ».
+            "mon Dieu !", "ça alors !", "c'est pas vrai !", "voyons donc !", "pas question !", "t'inquiète" -> saidByItself(text, tokens, i, last.end)
+            // « Dis donc, tu as grandi ! », but « dis donc à ta sœur de venir ».
+            "dis donc / dites donc" -> saidByItself(text, tokens, i, last.end)
+            // « Quel dommage que tu partes ! », but « quel dommage a-t-il causé ? ».
+            "quel dommage !" -> next == null || next in QUE || next == "de" || next == "d"
+            // « À table ! », « à table, les enfants ! », but « on est quatre à table » and « à table, on parle peu ».
+            "à table !" -> saidByItself(text, tokens, i, last.end) && (markRightAfter(text, last.end) != ',' || listFollows(text, tokens, i + n))
+            // « C'est pas mal », « pas mal du tout, ton gâteau », but « pas mal de monde », « je n'ai pas mal », and « ça ne fait pas mal ».
+            "pas mal" -> !isFormOf(before, setOf("avoir", "faire")) && before != "même" &&
+                (next == null || next in AFTER_NOT_BAD || (next == "du" && following.getOrNull(1) == "tout") || (next in DETERMINERS && next !in OF))
+            // « À la tienne ! », but « je préfère ma voiture à la tienne ».
+            "à la tienne ! / à la vôtre !" -> saidByItself(text, tokens, i, last.end)
+            // « Merci, à la prochaine ! », but « on descend à la prochaine station ».
+            "à la prochaine" -> next == null && (opens || before in BEFORE_BYE)
+            // « Au voleur ! », « il a crié au voleur », but « le juge a parlé au voleur ».
+            "au voleur !" -> next == null && (opens || isFormOf(before, setOf("crier")))
+            // « Bien joué ! », but « il a bien joué son rôle ».
+            "bien joué !" -> opens || before in BEFORE_SAID_ALONE
+            // « — Il est plus jeune que toi. — Et alors ? », but « et alors il est parti ».
+            "et alors ?" -> before == null && next == null && markRightAfter(text, last.end) != ','
+            // « Pas de souci, je m'en occupe », but « ne te fais pas de souci » and « pas de souci à se faire ».
+            "pas de souci" -> (opens || before in BEFORE_SAID_ALONE) && next != "à"
+            // « Ne t'inquiète pas », but « ça ne t'inquiète pas ? ».
+            "ne t'inquiète pas / ne vous inquiétez pas" -> before !in THIRD_PERSON && before !in THAT && before !in QUE && before != "qui"
+            // « T'inquiète, ça va aller », but « ça va aller vite » and « ça va aller mieux ».
+            "ça va aller" -> next == null || next == "maintenant"
+            // « Oui, c'est ça », but « c'est ça le problème », « c'est ça que je veux », and « c'est ça, la vie ».
+            "c'est ça" -> saidByItself(text, tokens, i, last.end) && !listFollows(text, tokens, i + n)
             // « Bonne journée ! », « je vous souhaite une bonne journée », « passez une bonne soirée ! », but « ce fut une bonne journée ».
             // « J'ai bon appétit » says one is hungry.
             in GREETINGS -> before !in AVOIR_AUX && before !in DETERMINERS || (maxOf(0, i - WISH_REACH) until i).any { "souhaiter" in words.verbLemmas(tokens[it].text, includeSelf = true) } ||
@@ -994,7 +1060,10 @@ internal class Expressions(private val words: WordIndex) {
             "mois", "an", "ans", "année", "années", "siècle", "siècles", "temps", "longtemps", "moment", "éternité", "bail", "décennie", "décennies", "quinzaine",
         )
         /** What people say to wish someone something: after « une », most often the thing itself. */
-        private val GREETINGS = setOf("bonne journée", "bonne soirée", "bonne nuit", "bon week-end", "bonne fin de semaine", "bonnes vacances !", "bon voyage !", "bonne chance !", "bon courage !", "bon appétit !")
+        private val GREETINGS = setOf(
+            "bonne journée", "bonne soirée", "bonne nuit", "bon week-end", "bonne fin de semaine", "bonnes vacances !", "bon voyage !", "bonne chance !", "bon courage !", "bon appétit !",
+            "bonne année !", "joyeux Noël !", "joyeuses fêtes !", "bon après-midi", "bonne route !", "bonne continuation !",
+        )
         private val PASS_IT = setOf("passe", "passez")
         /** How far back « souhaiter » can stand: « je vous souhaite à tous une bonne journée ». */
         private const val WISH_REACH = 4
@@ -1070,6 +1139,9 @@ internal class Expressions(private val words: WordIndex) {
             "cinq à sept", "petite souris", "la carte / le menu", "et comment !",
             "sur ce", "loin de là", "pas de bol !", "pas de veine !", "surtout que", "voir rouge", "prendre part (à qqch)", "passer pour",
             "vouloir dire", "pour vrai",
+            "la vache !", "mon Dieu !", "ça alors !", "c'est pas vrai !", "voyons donc !", "pas question !", "dis donc / dites donc", "quel dommage !",
+            "à table !", "pas mal", "à la tienne ! / à la vôtre !", "à la prochaine", "au voleur !", "bien joué !", "et alors ?", "pas de souci",
+            "ne t'inquiète pas / ne vous inquiétez pas", "t'inquiète", "ça va aller", "c'est ça",
         ) + GREETINGS
         private val OTHER_CARDS = setOf(
             "bancaire", "bleue", "grise", "postale", "soleil", "vitale", "sim", "mémoire", "cadeau", "opus",
@@ -1139,9 +1211,17 @@ internal class Expressions(private val words: WordIndex) {
             "dépêche-toi" to "depeche-toi", "dépêchez-vous" to "depeche-toi", "tais-toi" to "tais-toi", "taisez-vous" to "tais-toi",
             "assieds-toi" to "asseyez-vous", "asseyez-vous" to "asseyez-vous",
         )
+        /** Words called out, by the card that has them. The same words are also a noun, an adjective, or a verb. */
+        val CALLED_OUT = mapOf(
+            "bravo" to "bravo", "pardon" to "pardon", "attention" to "attention", "coucou" to "coucou", "ciao" to "ciao", "tchao" to "ciao",
+            "mince" to "mince", "santé" to "sante", "allez" to "allez", "voyons" to "voyons", "allons-y" to "allons-y", "vive" to "vive",
+        )
         private const val CLAUSE_MARKS = ",.:!?…"
         private const val CLOSING_MARKS = ";»”\")"
         private val BEFORE_SAID_ALONE = setOf("ah", "oh", "eh", "hé", "ben", "bien", "bon", "mais", "et", "alors", "allez", "allons", "non", "oui")
+        /** Not « bien »: « fais bien attention ! ». */
+        private val BEFORE_CALLED_OUT = BEFORE_SAID_ALONE - "bien" + setOf("ok", "merci", "ouais", "enfin")
+        private val AFTER_NOT_BAD = setOf("pour", "comme", "non", "hein", "et", "mais")
         private val AGAIN = setOf("encore", "donc")
         private val PEOPLE = setOf("je", "tu", "t", "on", "nous", "vous")
         private val REFUSALS = setOf("non", "ok", "bon", "correct")
@@ -1243,6 +1323,8 @@ internal class Expressions(private val words: WordIndex) {
             "qu'est-ce qui se passe ?" to setOf("si", "s", "quand", "lorsque", "lorsqu"),
             // « Voler au secours de la reine » is to go to her aid.
             "au secours !" to setOf("de", "d", "du", "des"),
+            // « À l'aide d'un couteau » is with it, « venir à l'aide de » to help.
+            "à l'aide !" to setOf("de", "d", "du", "des"),
             // « Ça me va droit au cœur » touches me.
             "ça me va" to setOf("droit"),
             // « Ça ne fait rien d'autre que du bruit », « ça ne fait rien contre la douleur »: it does nothing.

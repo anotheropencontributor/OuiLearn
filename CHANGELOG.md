@@ -137,7 +137,9 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - A card, a text of your own, a word list, or a pasted routine that you haven't saved is kept as a draft when you leave the page or the app closes. The page has it when you open it again, and **Today** offers it if the app closed over it. **Discard** throws it away, and can be undone. Drafts stay on your device and aren't in your backups.
 - Several devices can save their automatic backups into one folder, such as a synced one. Each keeps its own seven. They used to replace each other's.
-- If the file with your progress is damaged, OuiLearn says so, keeps the file, and leads you to your backup. On Android it used to start again empty without a word, and on a computer it didn't open. Backups made before the damage stay.
+- If the file with your progress is damaged, OuiLearn says so, keeps the file, and shows what can still be read. You can continue with that, or restore a backup. Small damage often costs nothing at all. On Android it used to start again empty without a word, and on a computer it didn't open. Backups made before the damage stay.
+- Before an update changes how your progress is stored, OuiLearn checks that the file is sound.
+- If OuiLearn was closed while it first installed its words after a lost database, some of them could stay away. They are all installed now.
 - If only the settings are lost, the first page says that your cards and progress are still there. If a restore is interrupted, OuiLearn also brings back the backup's settings the next time it opens.
 - After a restore on a device you were already using, that day counts by the backup's daily goal, and no longer by the one the device had before.
 - On a device that is out of space, the first start, backups, and restores say so.

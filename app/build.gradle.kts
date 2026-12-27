@@ -110,8 +110,8 @@ android {
         unitTests.isIncludeAndroidResources = true
         // A failing test prints its message in the CI log, which is the only place it runs.
         unitTests.all { test ->
-            // Nine layout-check runs draw the whole app in one JVM; Gradle's default 512 MB runs out.
-            test.maxHeapSize = "2g"
+            // Nine layout-check runs draw the whole app in one JVM beside every other test. 2 GB once ran out near the end.
+            test.maxHeapSize = "3g"
             test.testLogging {
                 events("failed")
                 exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL

@@ -45,6 +45,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - A topic's page also has its lessons and reading texts. Lessons, common mistakes, and the end of a reading text lead to the grammar they show.
 - In **Progress**, the number of words you know and each level open the words they count.
 - « En » and other small words that the word list left out are back.
+- The search in **Settings** finds a setting by more of the names people give it, in English or French, such as "font size", "dark mode", "mute", or « langue ».
 
 ### Lessons
 

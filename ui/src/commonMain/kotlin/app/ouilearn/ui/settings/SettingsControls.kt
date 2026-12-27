@@ -83,8 +83,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.ouilearn.core.deck.Level
-import app.ouilearn.core.text.plainCharacters
-import app.ouilearn.core.text.stripAccents
+import app.ouilearn.core.search.SettingsSearch
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LocalPageKeys
@@ -120,19 +119,12 @@ class SearchMatch(var any: Boolean = false)
  * doesn't match. A matching row shows which folder it lives in, since folders aren't drawn then.
  */
 class SettingsFilter(val query: String, val folder: String, private val match: SearchMatch) {
-    private val terms = normalize(query).split(' ').filter { it.isNotEmpty() }
+    private val search = SettingsSearch(query)
 
-    fun matches(vararg texts: String?): Boolean {
-        val haystack = normalize((texts.toList() + folder).filterNotNull().joinToString(" "))
-        return terms.all { it in haystack }
-    }
+    fun matches(vararg texts: String?): Boolean = search.matches((texts.toList() + folder).filterNotNull())
 
     fun markFound() {
         match.any = true
-    }
-
-    companion object {
-        fun normalize(text: String): String = stripAccents(plainCharacters(text).lowercase())
     }
 }
 

@@ -854,7 +854,7 @@ Code: `ui/onboarding`, `ui/tutorial`, `ui/today/MovedPage.kt`, `core/placement`.
 
 Code: `ui/settings`.
 
-Rows are grouped into folders (`SettingsFolder`), each with a line that names what people look for in it. **Routine** stands among the folders, under **General**, and opens the routine page. A search field filters every row by title, summary, and folder name through `LocalSettingsFilter`. It also finds **Paste a routine**, which has no row of its own in the list. A row that only matters with another one on, such as the sound volume or the animation speed, appears when that one is on. A row that does nothing on a device, such as **Keep the screen on** on a computer, isn't shown there.
+Rows are grouped into folders (`SettingsFolder`), each with a line that names what people look for in it. **Routine** stands among the folders, under **General**, and opens the routine page. A search field filters every row by title, summary, and folder name through `LocalSettingsFilter`. `SettingsSearch` leads from other names to what the rows say, in English and in French (*font size*, *mute*, *langue*), and leaves out small words such as *turn off*. It also finds **Paste a routine**, which has no row of its own in the list. A row that only matters with another one on, such as the sound volume or the animation speed, appears when that one is on. A row that does nothing on a device, such as **Keep the screen on** on a computer, isn't shown there.
 
 **Show explicit meanings** is in **Cards and lessons**. It applies to a word's page, study cards, the sheet a tap opens, the word list, the search, sorting easier words, and the Anki export. Lessons, exercises, trainers, notifications, the widget, and the picture of progress never show an explicit meaning.
 

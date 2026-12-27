@@ -41,7 +41,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -97,6 +96,7 @@ import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
@@ -639,7 +639,7 @@ private fun PanelFoot(said: String?, button: @Composable () -> Unit) {
 @Composable
 private fun ReceivedPage(vm: OwnTextViewModel, onClose: () -> Unit, onDone: (String) -> Unit) {
     val snackbar = remember { SnackbarHostState() }
-    PageScaffold(topBar = { CloseBar(stringResource(Res.string.own_new), onClose) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
+    PageScaffold(topBar = { CloseBar(stringResource(Res.string.own_new), onClose) }, snackbarHost = { MessageHost(snackbar) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             when (val message = vm.message) {
                 is SharedText.Read -> Result(vm, message, panel = false, onDone = onDone, onAgain = vm::again, onClose = onClose, snackbar = snackbar)

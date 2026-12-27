@@ -55,7 +55,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -96,6 +95,7 @@ import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
@@ -195,7 +195,7 @@ fun ShareProgressScreen(onBack: () -> Unit) {
                         )
                     }
                 },
-                snackbarHost = { SnackbarHost(snackbar) },
+                snackbarHost = { MessageHost(snackbar) },
                 bottomBar = if (beside || state.empty) null else { { buttons(Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = Spacing.m)) } },
             ) { padding ->
                 Box(Modifier.padding(padding).fillMaxSize()) {

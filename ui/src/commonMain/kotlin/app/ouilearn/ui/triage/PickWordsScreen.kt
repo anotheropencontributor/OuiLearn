@@ -43,7 +43,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
@@ -88,6 +87,7 @@ import app.ouilearn.ui.components.FootOfPage
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.appViewModel
@@ -309,7 +309,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
     ComeInWith(ready = !ui.loading)
     PageScaffold(
         topBar = { BackBar(stringResource(Res.string.pick_title), onBack) { InfoButton(FeatureInfo.EasierWords) } },
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { MessageHost(snackbar) },
         bottomBar = if (ui.selected.isEmpty()) null else { {
             // A strip across the foot of a phone. On a wide page it is a panel of its own at the foot of the column.
             val afloat = LocalWideLayout.current

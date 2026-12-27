@@ -11,7 +11,10 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DesktopComposeUiTest
@@ -22,14 +25,19 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import app.ouilearn.data.AnswerMode
+import app.ouilearn.data.Settings
 import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.components.MessageHost
+import app.ouilearn.ui.theme.OuiLearnTheme
 import kotlin.test.Test
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /** On a phone with large text, in French, a label moves to a line of its own before one of its words is broken in two. */
@@ -78,6 +86,25 @@ class WholeWordsTest {
         waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
         onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("mec")
         assertWholeWords("mec", "guy")
+    }
+
+    @Test
+    fun aMessageAndItsButton() {
+        fun message(width: Int, fontScale: Float, test: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = width, height = 600) {
+            val messages = SnackbarHostState()
+            setContent {
+                CompositionLocalProvider(LocalDensity provides Density(1f, fontScale)) { OuiLearnTheme(Settings()) { MessageHost(messages) } }
+                LaunchedEffect(Unit) { messages.showSnackbar("Brouillon gardé", "Abandonner", duration = SnackbarDuration.Indefinite) }
+            }
+            assertWholeWords("Brouillon gardé", "Abandonner")
+            test()
+        }
+        fun DesktopComposeUiTest.under(): Boolean {
+            val (text, button) = listOf("Brouillon gardé", "Abandonner").map { onNodeWithText(it, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot }
+            return button.top >= text.bottom
+        }
+        message(320, 2f) { assertTrue(under()) }
+        message(412, 1f) { assertFalse(under()) }
     }
 
     private fun withLargeText(width: Int, fontScale: Float, test: DesktopComposeUiTest.() -> Unit) =

@@ -51,7 +51,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -98,6 +97,7 @@ import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MenuItem
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.MoreButton
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageColumn
@@ -215,7 +215,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
                         settings?.let { RoutineMenu(it, vm, open.paste) }
                     }
                 },
-                snackbarHost = { SnackbarHost(snackbar) },
+                snackbarHost = { MessageHost(snackbar) },
             ) { padding ->
                 val s = settings ?: return@PageScaffold
                 val shares = s.routine.items.isNotEmpty()

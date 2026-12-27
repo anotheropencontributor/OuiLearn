@@ -26,6 +26,7 @@ import app.ouilearn.data.backupPrefix
 import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.FocusComesBack
 import app.ouilearn.ui.components.ListPane
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PagePane
 import app.ouilearn.ui.components.PlaceDivider
@@ -66,7 +67,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -443,7 +443,7 @@ fun SettingsScreen(
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = app.ouilearn.ui.components.LocalTabBarClearance.current).followsTabs()) },
+        snackbarHost = { MessageHost(snackbar, Modifier.padding(bottom = app.ouilearn.ui.components.LocalTabBarClearance.current).followsTabs()) },
     ) { padding ->
         val s = settings ?: return@PageScaffold
         if (twoPane) {

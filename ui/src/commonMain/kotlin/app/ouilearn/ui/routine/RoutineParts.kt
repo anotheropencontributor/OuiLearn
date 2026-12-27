@@ -34,7 +34,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -58,6 +57,7 @@ import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.EndOrUnder
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ReminderTimeDialog
 import app.ouilearn.ui.components.ReminderTimesRow
@@ -104,7 +104,7 @@ fun RoutinePartScreen(part: RoutinePart, onBack: () -> Unit) {
         RoutinePart.Goals -> Res.string.routine_goals
         RoutinePart.Reminder -> Res.string.routine_reminders
     }
-    PageScaffold(topBar = { BackBar(stringResource(title), onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
+    PageScaffold(topBar = { BackBar(stringResource(title), onBack) }, snackbarHost = { MessageHost(snackbar) }) { padding ->
         val s = settings ?: return@PageScaffold
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {

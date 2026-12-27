@@ -29,7 +29,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,6 +69,7 @@ import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ErrorButtons
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MessageHost
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
@@ -132,7 +132,7 @@ internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: Routine
         val noteBelow = noteScrolls() || errorButtonsStack(maxWidth)
         val columns = beside && maxWidth >= THREE_PANE_WIDTH * scale
         PageColumn(if (beside) WIDEST else ReadableWidth) {
-            PageScaffold(topBar = { CloseBar(stringResource(Res.string.routine_new), onClose) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
+            PageScaffold(topBar = { CloseBar(stringResource(Res.string.routine_new), onClose) }, snackbarHost = { MessageHost(snackbar) }) { padding ->
                 val page = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()
                 if (!beside) {
                     Column(page) {

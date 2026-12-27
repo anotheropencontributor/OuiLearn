@@ -101,7 +101,8 @@ class BundledSearchTest {
     @Test
     fun figuresFindTheCardOfTheNumber() = search {
         for ((typed, terms) in listOf(
-            "4" to listOf("quatre", "quatrième"), "0" to listOf("zéro"), "70" to listOf("soixante-dix"), "80" to listOf("quatre-vingts"),
+            // « Lieue » is a league, "of about 4 km".
+            "4" to listOf("quatre", "quatrième", "lieue"), "0" to listOf("zéro"), "70" to listOf("soixante-dix"), "80" to listOf("quatre-vingts"),
             "1 000" to listOf("mille", "millième"), "1000" to listOf("mille", "millième"), "2e" to listOf("deuxième", "second", "deux"),
             "2nd" to listOf("deuxième", "second", "deux"), "3rd" to listOf("troisième", "trois"),
         )) {
@@ -117,7 +118,8 @@ class BundledSearchTest {
     fun aNumberWithoutACardFindsTheOnesItIsMadeOf() = search {
         assertEquals(listOf("quarante", "sept"), found("47"))
         assertEquals("quarante-sept", results("47").number)
-        assertEquals("quatorzième", results("14e").number)
+        assertEquals("quatorzième", found("14e").first())
+        assertEquals("trente-cinquième", results("35e").number)
         assertEquals(listOf("mille", "sept", "cent", "quatre-vingts", "neuf"), found("1789").take(5))
     }
 
@@ -142,7 +144,9 @@ class BundledSearchTest {
 
     @Test
     fun theAccentsTypedCount() = search {
-        for ((typed, first) in listOf("fermé" to "fermer", "gâché" to "gâcher", "pâté" to "pâté", "pate" to "pâte")) assertEquals(typed, first, found(typed).first())
+        for ((typed, first) in listOf("fermé" to "fermé", "porté" to "porter", "gâché" to "gâcher", "pâté" to "pâté", "pate" to "pâte")) {
+            assertEquals(typed, first, found(typed).first().substringBefore(" / "))
+        }
         assertTrue("ferme" in found("fermé"))
     }
 

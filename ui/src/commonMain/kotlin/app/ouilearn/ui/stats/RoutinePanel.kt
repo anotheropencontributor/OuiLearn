@@ -50,10 +50,10 @@ import app.ouilearn.data.Overview
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.EndOrUnder
+import app.ouilearn.ui.components.HeldPlace
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.heldBack
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.res.Res
@@ -202,9 +202,11 @@ private fun StepRow(status: ItemStatus, name: StepName, named: Boolean, muted: B
         StepMark(status.complete)
         // A detail without room beside its title goes below it whole, so a tense is never cut in two.
         val title = @Composable {
-            FlowRow(Modifier.heldBack(!named && status.item.kind.needsOf), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                Text(name.title, style = MaterialTheme.typography.titleMedium, color = if (muted) scheme.onSurfaceVariant else scheme.onSurface, modifier = Modifier.alignByBaseline())
-                name.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.alignByBaseline()) }
+            HeldPlace(!named && status.item.kind.needsOf) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Text(name.title, style = MaterialTheme.typography.titleMedium, color = if (muted) scheme.onSurfaceVariant else scheme.onSurface, modifier = Modifier.alignByBaseline())
+                    name.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.alignByBaseline()) }
+                }
             }
         }
         val share = @Composable {

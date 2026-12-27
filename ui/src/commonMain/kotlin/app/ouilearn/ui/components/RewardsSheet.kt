@@ -149,11 +149,9 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                         Icon(Icons.Outlined.EmojiEvents, contentDescription = null, modifier = Modifier.size(32.dp))
                         Spacer(Modifier.width(14.dp))
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                pluralStringResource(Res.plurals.lessons_points, totalPoints, grouped(totalPoints)),
-                                style = MaterialTheme.typography.titleLarge,
-                                modifier = Modifier.heldBack(counting),
-                            )
+                            HeldPlace(counting, Modifier.fillMaxWidth()) {
+                                Text(pluralStringResource(Res.plurals.lessons_points, totalPoints, grouped(totalPoints)), style = MaterialTheme.typography.titleLarge)
+                            }
                             Text(
                                 pluralStringResource(Res.plurals.lessons_stars_total, totalStars, grouped(totalStars)),
                                 style = MaterialTheme.typography.bodyMedium,
@@ -268,7 +266,7 @@ private fun RewardRow(label: String, detail: String, points: Int, stars: Int, co
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(label, style = MaterialTheme.typography.titleSmall)
-            Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.heldBack(counting))
+            HeldPlace(counting, Modifier.fillMaxWidth()) { Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
         Column(Modifier.heldBack(counting), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(

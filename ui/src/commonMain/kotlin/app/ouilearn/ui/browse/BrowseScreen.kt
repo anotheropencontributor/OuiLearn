@@ -104,6 +104,7 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchDoor
 import app.ouilearn.ui.components.SearchInBar
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tile
@@ -253,7 +254,7 @@ fun BrowseScreen(
                 return@PageScaffold
             }
             // Read together, so nothing on the page moves once it shows.
-            val shown = ui ?: return@PageScaffold
+            val shown = ui ?: return@PageScaffold StillReading(padding)
             BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
                 val twoColumns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
                 // A phone on its side is wide too, but has no height for a list.

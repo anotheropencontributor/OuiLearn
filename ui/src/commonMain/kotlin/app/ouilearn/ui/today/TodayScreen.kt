@@ -89,6 +89,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.Unfold
@@ -220,7 +221,7 @@ internal fun TodayScreen(
             },
             snackbarHost = { MessageHost(snackbar, Modifier.padding(bottom = LocalTabBarClearance.current).followsTabs()) },
         ) { padding ->
-            val studying = study ?: return@PageScaffold
+            val studying = study ?: return@PageScaffold StillReading(padding)
             BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
                 val wide = LocalWideLayout.current
                 val layout = when {

@@ -102,6 +102,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TrainerColumnsWidth
 import app.ouilearn.ui.components.TwoColumnsMaxWidth
@@ -364,7 +365,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
             }
         },
     ) { padding ->
-        if (!loaded) return@PageScaffold
+        if (!loaded) return@PageScaffold StillReading(padding)
         var termField by remember(filled) { mutableStateOf(TextFieldValue(term, TextRange(term.length))) }
         var exampleField by remember(filled) { mutableStateOf(TextFieldValue(exampleFr, TextRange(exampleFr.length))) }
         val frenchFocus = remember { FocusRequester() }

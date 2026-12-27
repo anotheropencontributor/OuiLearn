@@ -70,6 +70,7 @@ import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
@@ -135,8 +136,8 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse:
         PageColumn(if (columns) WIDEST else ReadableWidth) {
             PageScaffold(topBar = { BackBar(stringResource(Res.string.routines_title), onBack) }) { padding ->
                 val s = settings ?: return@PageScaffold
-                val weeks = courses ?: return@PageScaffold
-                val names = titles ?: return@PageScaffold
+                val weeks = courses ?: return@PageScaffold StillReading(padding)
+                val names = titles ?: return@PageScaffold StillReading(padding)
                 val scroll = rememberScrollState()
                 ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
                     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {

@@ -94,6 +94,7 @@ import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.ComingBar
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
@@ -275,8 +276,8 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
     Column {
         InUse(s, open.all)
         // The steps' names and whether they are done come with the page, rather than changing under the eyes.
-        val finished = done ?: return@Column
-        val names = named ?: return@Column
+        val finished = done ?: return@Column ComingBar(Modifier.padding(vertical = Spacing.l))
+        val names = named ?: return@Column ComingBar(Modifier.padding(vertical = Spacing.l))
         val week = weekInUse(s, courses.orEmpty(), today?.today)
         if (!AllDone(s, finished, week, vm)) week?.started?.let { WeekStarted(s, week.kept, it, vm) }
         if (week != null) {

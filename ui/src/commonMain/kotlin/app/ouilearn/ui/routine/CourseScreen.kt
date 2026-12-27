@@ -81,6 +81,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.bleed
@@ -283,7 +284,7 @@ private fun WeekPage(id: String, number: Int, onBack: () -> Unit, open: CourseLi
     ComeInWith(ready = kept != null && own != null)
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_week, number), onBack) { if (kept != null && week != null) WeekActions(week, naming, open.share) } }) { padding ->
         val s = own ?: return@PageScaffold
-        if (kept == null || week == null) return@PageScaffold
+        if (kept == null || week == null) return@PageScaffold StillReading(padding)
         val scroll = rememberScrollState()
         Column(Modifier.padding(padding).fillMaxSize()) {
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {

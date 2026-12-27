@@ -84,6 +84,7 @@ import app.ouilearn.ui.components.ReviewList
 import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.detailLine
@@ -252,7 +253,7 @@ fun GenderDrillScreen(
         },
     ) { padding ->
         val s = settings ?: return@PageScaffold
-        val questions = first ?: return@PageScaffold
+        val questions = first ?: return@PageScaffold StillReading(padding)
         if (questions.isEmpty()) {
             Text(stringResource(Res.string.gender_empty), Modifier.padding(padding).padding(20.dp), style = MaterialTheme.typography.bodyLarge)
             return@PageScaffold

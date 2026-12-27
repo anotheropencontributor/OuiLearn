@@ -73,6 +73,7 @@ import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.entrance
@@ -319,7 +320,7 @@ internal fun ProgressFrame(
     val twoColumns = right != null && LocalWideLayout.current && maxWidth >= TWO_COLUMN_WIDTH
     PageColumn(if (threeColumns != null) LargePageWidth else if (twoColumns) TWO_COLUMN_MAX_WIDTH * readingScale() else ReadableWidth) {
         PageScaffold(topBar = bar) { padding ->
-            if (!ready) return@PageScaffold
+            if (!ready) return@PageScaffold StillReading(padding)
             val scroll = rememberScrollState()
             if (tab) ScrollToTopOnReselect(scroll)
             ScrollCueBox(

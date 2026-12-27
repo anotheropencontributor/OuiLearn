@@ -93,6 +93,7 @@ import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.ComingBar
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.EndButton
 import app.ouilearn.ui.components.EndHeading
@@ -509,7 +510,7 @@ private fun LearnPage(
                 }
                 // The words come later than the lesson. What is under them waits, so that no button moves under a finger.
                 if (!ui.wordsRead) {
-                    item(key = "reading") { StillReading(PaddingValues()) }
+                    item(key = "reading") { ComingBar(Modifier.padding(vertical = Spacing.l)) }
                     return@LazyColumn
                 }
                 if (ui.words.isNotEmpty()) {

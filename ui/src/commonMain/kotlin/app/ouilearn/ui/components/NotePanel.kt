@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.Icon
@@ -46,7 +47,9 @@ import org.jetbrains.compose.resources.stringResource
 /** The place of a [NotePanel] about as high as [height] at the usual text size, while what it says is still being read. */
 @Composable
 fun NotePanelToCome(height: Dp, modifier: Modifier = Modifier) =
-    Surface(modifier.fillMaxWidth().height(height * readingScale()), MaterialTheme.shapes.large, LocalAccents.current.note, border = panelOutline()) {}
+    Surface(modifier.fillMaxWidth().height(height * readingScale()), MaterialTheme.shapes.large, LocalAccents.current.note, border = panelOutline()) {
+        ComingBar(Modifier.padding(Spacing.l).wrapContentHeight(Alignment.Top))
+    }
 
 /**
  * French worth keeping: a missed sentence, a verb from the learner's cards, a note of their own.

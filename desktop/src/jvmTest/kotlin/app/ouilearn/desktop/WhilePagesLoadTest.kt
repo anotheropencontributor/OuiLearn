@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -243,9 +244,10 @@ class WhilePagesLoadTest : RoundTests() {
         }
     }
 
+    private fun DesktopComposeUiTest.loading() = onAllNodesWithContentDescription("Loading…").fetchSemanticsNodes().isNotEmpty()
+
     @Test
     fun aSlowPageSaysThatItIsLoading() {
-        fun DesktopComposeUiTest.loading() = onAllNodesWithContentDescription("Loading…").fetchSemanticsNodes().isNotEmpty()
         whileLoading(
             page(EntryRoute("lx-voiture-noun")),
             before = {
@@ -275,7 +277,20 @@ class WhilePagesLoadTest : RoundTests() {
         val heading = "An ending and its exceptions"
         var top = 0f
         fun DesktopComposeUiTest.top() = onNodeWithText(heading).fetchSemanticsNode().boundsInRoot.top
-        whileLoading(page(GenderRoute), before = { top = top() }, loaded = { shows("See its words") }, after = { assertEquals(top, top()) })
+        whileLoading(
+            page(GenderRoute),
+            before = {
+                top = top()
+                assertFalse(loading(), "A short wait shows nothing")
+                mainClock.advanceTimeBy(1_000)
+                assertTrue(loading(), "The empty panel says that something comes")
+            },
+            loaded = { shows("See its words") },
+            after = {
+                assertEquals(top, top())
+                assertFalse(loading())
+            },
+        )
     }
 
     @Test
@@ -304,8 +319,9 @@ class WhilePagesLoadTest : RoundTests() {
         )
     }
 
-    /** The total over the list. The rows below it that count no review are right from the start. */
-    private fun DesktopComposeUiTest.totals(): List<String> = texts().takeWhile { !it.startsWith("You earn these") }.filter { it.matches(Regex("[\\d,]+ points")) }
+    /** The total over the list, as a screen reader finds it. The rows below it that count no review are right from the start. */
+    private fun DesktopComposeUiTest.totals(): List<String> = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)).fetchSemanticsNodes()
+        .flatMap { it.config[SemanticsProperties.Text] }.map { it.text }.takeWhile { !it.startsWith("You earn these") }.filter { it.matches(Regex("[\\d,]+ points")) }
 
     private companion object {
         /** As many as [Dispatchers.IO] runs at once. */

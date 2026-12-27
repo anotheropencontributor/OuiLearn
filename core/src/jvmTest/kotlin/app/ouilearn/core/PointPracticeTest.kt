@@ -37,7 +37,9 @@ class PointPracticeTest {
         for (point in points) {
             val all = questions(point.id)
             assertEquals(all.size, all.distinctBy { it.key }.size, point.id)
-            assertTrue(PointPractice.round(all, emptySet(), Random(1)).size >= PointPractice.FEWEST, point.id)
+            val round = PointPractice.round(all, emptySet(), Random(1))
+            assertTrue(round.size >= PointPractice.FEWEST, point.id)
+            assertEquals(PointPractice.sizeWith(all.size), round.size, "${point.id}, as its page says")
         }
     }
 

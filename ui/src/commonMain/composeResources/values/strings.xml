@@ -767,7 +767,8 @@
     <string name="stats_best_streak">Best goal streak</string>
     <string name="stats_retention">Remembered</string>
     <string name="stats_reviews">Reviews</string>
-    <string name="stats_minutes">Minutes</string>
+    <string name="stats_reviews_all">Reviews in all</string>
+    <string name="stats_minutes_all">Minutes in all</string>
     <string name="stats_last_30">Last 30 days</string>
     <string name="stats_forecast">Next 14 days</string>
     <string name="stats_30_days_ago">30 days ago</string>
@@ -913,6 +914,7 @@
     <string name="action_decrease">Decrease</string>
     <string name="action_increase">Increase</string>
     <string name="stats_cards">Cards</string>
+    <string name="stats_cards_each">Each word has at least two cards, one in French and one in English.</string>
     <plurals name="stats_chart_summary">
         <item quantity="one">%1$d review</item>
         <item quantity="other">%1$d reviews</item>
@@ -1686,6 +1688,7 @@
         <item quantity="one">%1$d question from its lessons and common mistakes. Your lesson scores stay as they are.</item>
         <item quantity="other">%1$d questions from its lessons and common mistakes. Your lesson scores stay as they are.</item>
     </plurals>
+    <string name="grammar_practise_round">Questions from its lessons and common mistakes, %1$d at a time out of %2$d. Your lesson scores stay as they are.</string>
     <string name="grammar_practise_few">There are too few questions on this point for a round.</string>
     <string name="grammar_practise_all">You’ve now had every question on this point.</string>
     <string name="grammar_also">Also in</string>

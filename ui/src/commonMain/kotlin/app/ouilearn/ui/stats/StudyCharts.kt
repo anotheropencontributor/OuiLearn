@@ -13,6 +13,7 @@ package app.ouilearn.ui.stats
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -40,9 +41,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -63,6 +69,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.maturity_mature
 import app.ouilearn.ui.res.maturity_young
 import app.ouilearn.ui.res.stats_cards
+import app.ouilearn.ui.res.stats_cards_each
 import app.ouilearn.ui.res.stats_chart_summary
 import app.ouilearn.ui.res.stats_goal_line_legend
 import app.ouilearn.ui.res.status_ignored
@@ -250,10 +257,14 @@ private fun ChartEnds(start: String, middle: String, end: String, modifier: Modi
 internal fun CardsCard(counts: Map<Maturity, Int>, modifier: Modifier = Modifier) {
     val total = counts.values.sum()
     val colors = Maturity.entries.associateWith { maturityColor(it) }
+    val empty = MaterialTheme.colorScheme.surfaceContainerLow
     val growth = rememberGrowth(durationMs = 800)
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(Res.string.stats_cards), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(Res.string.stats_cards), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                Text(stringResource(Res.string.stats_cards_each), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             if (total > 0) {
                 Canvas(
                     Modifier
@@ -270,7 +281,8 @@ internal fun CardsCard(counts: Map<Maturity, Int>, modifier: Modifier = Modifier
                         val n = counts[m] ?: 0
                         if (n > 0) {
                             val w = width * n / total
-                            drawRect(colors.getValue(m), Offset(x, 0f), Size(w, size.height))
+                            if (m == Maturity.Ignored) drawOutlined(Offset(x, 0f), Size(w, size.height), colors.getValue(m), empty)
+                            else drawRect(colors.getValue(m), Offset(x, 0f), Size(w, size.height))
                             x += w
                         }
                     }
@@ -278,7 +290,8 @@ internal fun CardsCard(counts: Map<Maturity, Int>, modifier: Modifier = Modifier
             }
             Maturity.entries.forEach { m ->
                 Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
-                    Spacer(Modifier.size(10.dp).background(colors.getValue(m), CircleShape))
+                    val dot = if (m == Maturity.Ignored) Modifier.border(OUTLINE, colors.getValue(m), CircleShape) else Modifier.background(colors.getValue(m), CircleShape)
+                    Spacer(Modifier.size(10.dp).then(dot))
                     Spacer(Modifier.width(10.dp))
                     Text(maturityLabel(m), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                     Text(grouped(counts[m] ?: 0), style = MaterialTheme.typography.bodyMedium)
@@ -286,6 +299,19 @@ internal fun CardsCard(counts: Map<Maturity, Int>, modifier: Modifier = Modifier
             }
         }
     }
+}
+
+private val OUTLINE = 1.5.dp
+
+/** A part of a bar that is [empty] inside a line of [color]. The bar's own round end cuts its corners, so the line follows it. */
+private fun DrawScope.drawOutlined(topLeft: Offset, size: Size, color: Color, empty: Color) {
+    val line = OUTLINE.toPx()
+    val end = CornerRadius(size.height / 2)
+    val shape = Path().apply {
+        addRoundRect(RoundRect(Rect(topLeft, size).deflate(line / 2), topRight = end, bottomRight = end))
+    }
+    drawRect(empty, topLeft, size)
+    if (size.width > line * 2) drawPath(shape, color, style = Stroke(line)) else drawRect(color, topLeft, size)
 }
 
 @Composable
@@ -299,7 +325,8 @@ private fun maturityColor(m: Maturity): Color {
         Maturity.Mature -> scheme.primary
         Maturity.Shaky -> scheme.error
         Maturity.Mastered -> scheme.onPrimaryContainer
-        Maturity.Ignored -> scheme.onSurfaceVariant.copy(alpha = 0.35f)
+        // Drawn as an outline, since a grey of its own would look like the one of new cards.
+        Maturity.Ignored -> scheme.outline
     }
 }
 

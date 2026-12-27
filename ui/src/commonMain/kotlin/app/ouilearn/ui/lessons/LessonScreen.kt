@@ -536,7 +536,7 @@ private fun LearnPage(
                                     )
                                 }
                             }
-                            if (known < ui.words.size) Text(stringResource(Res.string.lesson_words_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (ui.words.any { it.started } && ui.words.any { !it.started }) Text(stringResource(Res.string.lesson_words_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             WordsButton(ui, onLearnWords)
                         }
                     }

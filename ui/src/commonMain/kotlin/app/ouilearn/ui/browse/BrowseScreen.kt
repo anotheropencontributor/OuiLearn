@@ -295,7 +295,9 @@ fun BrowseScreen(
                                 }
                             } else {
                                 YourWords(shown, onOpen)
-                                Slipping(shown.slipping, meanings, onOpenEntry)
+                                // In a window about as wide as high the whole list would leave no room for what is under it.
+                                val low = this@BoxWithConstraints.maxHeight < WHOLE_LIST_HEIGHT
+                                Slipping(if (meanings && low) shown.slipping.take(SLIPPING_BESIDE) else shown.slipping, meanings, onOpenEntry)
                                 FindBy(places, onOpen)
                             }
                             if (topicsUi != null) {
@@ -318,11 +320,12 @@ private val LARGE = 1160.dp
 private val TOPIC_WIDTH = 180.dp
 private val COLUMN_GAP = 40.dp
 private val LIST_HEIGHT = 480.dp
+private val WHOLE_LIST_HEIGHT = 1000.dp
 
 /** How many slipping words show as buttons; a list has room for all of them. */
 private const val SLIPPING_CHIPS = 6
 
-/** How many are as tall as the columns on their sides. */
+/** How many are as tall as the columns on their sides, or leave room under them in a low window. */
 private const val SLIPPING_BESIDE = 4
 
 /** The learner's words, how many of each kind, and the ways to their notes and to the words they looked up. */

@@ -267,13 +267,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Spacer(
-                            Modifier.size(10.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape)
-                                .border(STUDIED_RING, MaterialTheme.colorScheme.outline, CircleShape),
-                        )
-                        Text(stringResource(Res.string.stats_calendar_studied), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                    StudiedKey()
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         Spacer(Modifier.size(10.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
                         Text(stringResource(Res.string.stats_calendar_goal_met), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -285,7 +279,19 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
 }
 
 /** The ring of a day with some study. Its pale fill hardly shows on the panel by itself. */
-private val STUDIED_RING = 1.dp
+internal val STUDIED_RING = 1.dp
+
+/** What the ringed tint of a day stands for. */
+@Composable
+internal fun StudiedKey(modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Spacer(
+            Modifier.size(10.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape)
+                .border(STUDIED_RING, MaterialTheme.colorScheme.outline, CircleShape),
+        )
+        Text(stringResource(Res.string.stats_calendar_studied), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
 
 /** The first day of [date]'s month, which stands for the month in the calendar. */
 private fun monthOf(date: LocalDate): LocalDate = LocalDate(date.year, date.month, 1)

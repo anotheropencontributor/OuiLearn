@@ -69,6 +69,7 @@ import app.ouilearn.ui.res.grammar_in_texts
 import app.ouilearn.ui.res.grammar_practise
 import app.ouilearn.ui.res.grammar_practise_few
 import app.ouilearn.ui.res.grammar_practise_note
+import app.ouilearn.ui.res.grammar_practise_round
 import app.ouilearn.ui.res.lessons_done
 import app.ouilearn.ui.res.links_more_practice
 import app.ouilearn.ui.res.mistakes_title
@@ -193,6 +194,7 @@ fun GrammarPointScreen(
 @Composable
 private fun PractisePoint(questions: Int, onPractise: () -> Unit) {
     val enough = questions >= PointPractice.FEWEST
+    val round = PointPractice.sizeWith(questions)
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         if (enough) {
             Button(onClick = onPractise, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
@@ -200,7 +202,11 @@ private fun PractisePoint(questions: Int, onPractise: () -> Unit) {
             }
         }
         Text(
-            if (enough) pluralStringResource(Res.plurals.grammar_practise_note, questions, questions) else stringResource(Res.string.grammar_practise_few),
+            when {
+                !enough -> stringResource(Res.string.grammar_practise_few)
+                round < questions -> stringResource(Res.string.grammar_practise_round, round, questions)
+                else -> pluralStringResource(Res.plurals.grammar_practise_note, questions, questions)
+            },
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

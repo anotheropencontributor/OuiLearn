@@ -44,8 +44,11 @@ object PointPractice {
     fun round(all: List<PointQuestion>, asked: Set<String>, random: Random): List<PointQuestion> {
         val left = all.filter { it.key !in asked }
         if (left.size < FEWEST) return emptyList()
-        // A handful left over by a full round would be too few for the next one, so this one takes them too.
-        val size = if (left.size - SIZE in 1 until FEWEST) left.size else SIZE
-        return left.shuffled(random).take(size)
+        return left.shuffled(random).take(sizeWith(left.size))
     }
+
+    /** How many questions a round takes while [left] of them haven't been asked. */
+    fun sizeWith(left: Int): Int =
+        // A handful left over by a full round would be too few for the next one, so this one takes them too.
+        if (left - SIZE in 1 until FEWEST) left else minOf(left, SIZE)
 }

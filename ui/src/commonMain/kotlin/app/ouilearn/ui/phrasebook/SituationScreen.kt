@@ -374,7 +374,8 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
             val more = alternatives(entry, s.settings)
             if (more.isNotEmpty()) {
                 val room = width?.minus(32.dp)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                // Those without an arrow between them have only the gap to keep them from reading as one sentence.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     more.forEach { alt ->
                         val target = alt.card?.let(AlternativeTarget::Card) ?: s.beside[entry.id]?.get(alt.term)
                         val open: (() -> Unit)? = when (target) {

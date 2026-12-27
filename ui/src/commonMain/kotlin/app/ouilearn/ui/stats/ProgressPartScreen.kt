@@ -70,9 +70,9 @@ import app.ouilearn.ui.res.stats_forecast
 import app.ouilearn.ui.res.stats_in_14_days
 import app.ouilearn.ui.res.stats_last_30
 import app.ouilearn.ui.res.stats_lessons
-import app.ouilearn.ui.res.stats_minutes
+import app.ouilearn.ui.res.stats_minutes_all
 import app.ouilearn.ui.res.stats_retention
-import app.ouilearn.ui.res.stats_reviews
+import app.ouilearn.ui.res.stats_reviews_all
 import app.ouilearn.ui.res.stats_rewards_breakdown
 import app.ouilearn.ui.res.stats_rewards_title
 import app.ouilearn.ui.res.stats_streak
@@ -166,8 +166,8 @@ private fun Figures(o: Overview) {
         Figure(stringResource(Res.string.stats_retention), o.retention?.let { percent(it) } ?: "–", Modifier.weight(1f).fillMaxHeight())
     }
     Row(Modifier.height(IntrinsicSize.Min).entrance(rememberEntrance(1)), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Figure(stringResource(Res.string.stats_reviews), grouped(o.totalReviews), Modifier.weight(1f).fillMaxHeight())
-        Figure(stringResource(Res.string.stats_minutes), grouped(o.minutesStudied.toInt()), Modifier.weight(1f).fillMaxHeight())
+        Figure(stringResource(Res.string.stats_reviews_all), grouped(o.totalReviews), Modifier.weight(1f).fillMaxHeight())
+        Figure(stringResource(Res.string.stats_minutes_all), grouped(o.minutesStudied.toInt()), Modifier.weight(1f).fillMaxHeight())
     }
 }
 

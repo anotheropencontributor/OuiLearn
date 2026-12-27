@@ -764,7 +764,8 @@
     <string name="stats_best_streak">Objectif : record</string>
     <string name="stats_retention">Taux de rappel</string>
     <string name="stats_reviews">Révisions</string>
-    <string name="stats_minutes">Minutes</string>
+    <string name="stats_reviews_all">Révisions au total</string>
+    <string name="stats_minutes_all">Minutes au total</string>
     <string name="stats_last_30">30 derniers jours</string>
     <string name="stats_forecast">14 prochains jours</string>
     <string name="stats_30_days_ago">Il y a 30 jours</string>
@@ -926,6 +927,7 @@
     <string name="action_decrease">Diminuer</string>
     <string name="action_increase">Augmenter</string>
     <string name="stats_cards">Cartes</string>
+    <string name="stats_cards_each">Chaque mot a au moins deux cartes, une en français et une en anglais.</string>
     <plurals name="stats_chart_summary">
         <item quantity="one">%1$d révision</item>
         <item quantity="many">%1$d révisions</item>
@@ -1713,6 +1715,7 @@
         <item quantity="many">%1$d questions tirées de ses leçons et de ses erreurs fréquentes. Vos résultats aux leçons ne changent pas.</item>
         <item quantity="other">%1$d questions tirées de ses leçons et de ses erreurs fréquentes. Vos résultats aux leçons ne changent pas.</item>
     </plurals>
+    <string name="grammar_practise_round">Des questions de ses leçons et de ses erreurs fréquentes, %1$d à la fois sur un total de %2$d. Vos résultats aux leçons ne changent pas.</string>
     <string name="grammar_practise_few">Il y a trop peu de questions sur ce point pour en faire une série.</string>
     <string name="grammar_practise_all">Vous avez vu toutes les questions sur ce point.</string>
     <string name="grammar_also">Aussi dans</string>

@@ -14,6 +14,7 @@ package app.ouilearn.desktop
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -23,6 +24,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -46,6 +49,7 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
 import app.ouilearn.data.AnswerMode
@@ -62,6 +66,7 @@ import app.ouilearn.ui.components.Hinge
 import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.LocalHinge
 import app.ouilearn.ui.components.LocalPagePlace
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PagePlace
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.ReviewList
@@ -276,6 +281,38 @@ class HalfFoldedTest : RoundTests() {
             if (way == null) continue
             val last = placeOf(button("Done"))
             if (way.across) assertTrue(placeOf(words).bottom < 450f && last.top > 450f) else assertTrue(placeOf(words).right < 425f && last.left > 425f)
+        }
+    }
+
+    /** On a phone on its side what to do next stands beside the list, and turning the phone keeps the rows that were opened. */
+    @Test
+    fun theEndOfARoundHasItsButtonsBesideTheListInALowWindow() = runDesktopComposeUiTest(width = 800, height = 800) {
+        var size by mutableStateOf(IntSize(360, 780))
+        setContent {
+            val window = object : WindowInfo {
+                override val isWindowFocused = true
+                override val containerSize get() = size
+            }
+            CompositionLocalProvider(LocalDensity provides Density(1f), LocalWindowInfo provides window, LocalWideLayout provides (size.width >= 600)) {
+                OuiLearnTheme(Settings()) {
+                    Box(Modifier.size(size.width.dp, size.height.dp)) {
+                        EndPage(foot = { EndChoices({}, {}, {}) }) {
+                            EndTitle("4 out of 20", null)
+                            ReviewList("Look at these again", List(40) { ReviewItem(AnnotatedString("mot $it"), "word $it") })
+                        }
+                    }
+                }
+            }
+        }
+        val words = hasText("word ", substring = true)
+        press(texts().first { it.startsWith("Show ") })
+        for (turned in listOf(IntSize(780, 360), IntSize(360, 780), IntSize(780, 360))) {
+            size = turned
+            waitForIdle()
+            assertEquals(40, onAllNodes(words).fetchSemanticsNodes().size, "at $turned")
+            val beside = placeOf(button("Practise what you missed")).left > placeOf(words).right
+            assertEquals(turned.width > turned.height, beside, "at $turned")
+            assertTrue(placeOf(button("Done")).bottom <= turned.height, "at $turned")
         }
     }
 

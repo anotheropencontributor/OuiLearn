@@ -55799,7 +55799,8 @@
    "variants": [
     {
      "term": "s'éclater",
-     "card": "lx-eclater-verb"
+     "register": "familier",
+     "card": "s-eclater"
     }
    ],
    "examples": [
@@ -84865,6 +84866,11 @@
    "en": [
     "flamingo"
    ],
+   "synonyms": [
+    {
+     "term": "flamant"
+    }
+   ],
    "examples": [
     {
      "fr": "On a vu des flamants roses au bord de l'étang.",
@@ -86815,6 +86821,13 @@
      "en": "He's been skipping class since Monday."
     }
    ],
+   "synonyms": [
+    {
+     "term": "sécher un cours",
+     "register": "familier",
+     "card": "tp-secher-un-cours"
+    }
+   ],
    "notes": "Sécher un cours: to skip a class.",
    "tags": [
     "daily life"
@@ -87438,6 +87451,11 @@
    "gender": "m",
    "en": [
     "clove (spice)"
+   ],
+   "synonyms": [
+    {
+     "term": "girofle"
+    }
    ],
    "examples": [
     {

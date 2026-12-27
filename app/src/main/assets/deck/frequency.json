@@ -381789,6 +381789,11 @@
      "fr": "Les flamants dorment sur une patte.",
      "en": "Flamingos sleep on one leg."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "flamant rose"
+    }
    ]
   },
   {
@@ -423248,6 +423253,11 @@
     {
      "fr": "Pique un clou de girofle dans l'oignon.",
      "en": "Stick a clove into the onion."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "clou de girofle"
     }
    ]
   },

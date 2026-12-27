@@ -531,6 +531,20 @@ class BrowseSortTest {
     }
 
     @Test
+    fun aVerbWithSeIsListedByItsFormsWithoutIt() = browse {
+        deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B2, term = "se glapucher", en = listOf("to hide")))
+        deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B2, term = "s'églapucher", en = listOf("to flee")))
+        toggleVerbForms()
+        query("glapuch")
+        val now = filter.value
+        val forms = withTimeout(30_000) {
+            results.filterNotNull().first { it.filter == now && it.items.any { item -> item is BrowseItem.VerbForm } }.items
+        }.filterIsInstance<BrowseItem.VerbForm>().map { it.form }
+        assertTrue(forms.toString(), forms.containsAll(listOf("glapuche", "glapuchons", "églapuche", "églapuchons")))
+        assertTrue(forms.toString(), forms.none { '-' in it || '’' in it || "glapucher" == it })
+    }
+
+    @Test
     fun aToZPickedWithNothingTypedLeavesSearchesOnBestMatch() {
         val picked = BrowseFilter().sortedBy(BrowseSort.Alphabetical)
         assertNull(picked.sort)

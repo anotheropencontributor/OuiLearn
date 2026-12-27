@@ -199,6 +199,8 @@ class DeckRepositoryTest {
             word("lx-etre-verb", "être", "to be", pos = "verbe"),
             word("lx-situation-noun", "situation", "situation", gender = Gender.Feminine),
             word("lx-coeur-noun", "cœur", "heart", gender = Gender.Masculine),
+            word("lx-crier-verb", "crier", "to shout", pos = "verbe"),
+            word("lx-ecrier-verb", "s'écrier", "to exclaim", pos = "verbe"),
         )
         val fresh = memoryDatabase()
         try {
@@ -232,6 +234,12 @@ class DeckRepositoryTest {
             assertEquals(Verdict.Close, check("une étudiante", pupil))
             assertEquals(Verdict.Wrong, check("emporter", bring))
             assertEquals(Verdict.Close, check("aporter", bring))
+            // A verb said only with « se » is another word without it too.
+            val (shout, exclaim) = words.takeLast(2)
+            assertEquals(Verdict.Wrong, check("écrier", shout))
+            assertEquals(Verdict.Close, check("écrier", exclaim))
+            assertEquals(listOf("to exclaim"), repo.answers.typedWord("écrier", shout)!!.meanings)
+            assertEquals(null, repo.answers.typedWord("écrier", exclaim))
             assertEquals("cœur", repo.answers.typedWord("le coeur", bon)!!.term)
             val fish = repo.answers.typedWord("les poissons", bon)!!
             assertEquals("poisson", fish.term)

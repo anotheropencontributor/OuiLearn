@@ -386,10 +386,12 @@ class BrowseViewModel(
         val seen = HashSet<String>()
         val out = ArrayList<BrowseItem.VerbForm>()
         for (row in verbs) {
-            val conj = app.ouilearn.core.text.FrenchConjugator.conjugate(row.term, "verbe") ?: continue
+            // « réfugie » for « se réfugier », not « me réfugie ».
+            val verb = row.term.removePrefix("se ").removePrefix("s'")
+            val conj = app.ouilearn.core.text.FrenchConjugator.conjugate(verb, "verbe") ?: continue
             fun addForm(raw: String) {
                 val f = raw.trim()
-                if (f.isEmpty() || ' ' in f || f.equals(row.term, ignoreCase = true)) return
+                if (f.isEmpty() || ' ' in f || f.equals(verb, ignoreCase = true)) return
                 if (seen.add("${f.lowercase()}|${row.id}")) {
                     out += BrowseItem.VerbForm(form = f, row = row)
                 }

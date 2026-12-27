@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -288,7 +287,7 @@ internal fun ExampleQuote(example: Example, settings: Settings, onSpeak: (String
             )
             if (example.region != Region.All) RegionTag(example.region, Modifier.padding(top = 4.dp))
         }
-        IconButton(onClick = { onSpeak(example.fr) }, modifier = Modifier.offset(x = SMALL_ICON_INSET)) {
+        IconButton(onClick = { onSpeak(example.fr) }, modifier = Modifier.pastEnd(SMALL_ICON_INSET)) {
             Icon(
                 Icons.AutoMirrored.Outlined.VolumeUp,
                 contentDescription = stringResource(Res.string.action_listen),
@@ -505,7 +504,7 @@ private fun AlternativeLine(
         }
         if (onOpen != null) Chevron(Modifier.padding(start = 8.dp), presses = presses)
         Spacer(Modifier.width(4.dp))
-        IconButton(onClick = { onSpeak(alt.term) }, modifier = Modifier.offset(x = SMALL_ICON_INSET)) {
+        IconButton(onClick = { onSpeak(alt.term) }, modifier = Modifier.pastEnd(SMALL_ICON_INSET)) {
             Icon(
                 Icons.AutoMirrored.Outlined.VolumeUp,
                 contentDescription = stringResource(Res.string.action_listen),

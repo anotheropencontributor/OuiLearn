@@ -411,12 +411,14 @@ private const val HEADWORD_LETTERS = 20
 /**
  * What a question asks, in the middle of the page: a small [line] such as "What does it mean?" with
  * its [tags] over it, and under it the word or sentence, large, which [content] draws in the style it
- * is given, small enough for the longest word of [asked]. [onListen] reads it aloud.
+ * is given, small enough for the longest word of [asked]. [onListen] reads it aloud. A sentence with a gap
+ * gives [filled], the same with its answer, so that both have their lines broken alike.
  */
 @Composable
 fun Ask(
     line: String?,
     asked: String,
+    filled: String = asked,
     onListen: (() -> Unit)? = null,
     tags: (@Composable () -> Unit)? = null,
     under: (@Composable ColumnScope.() -> Unit)? = null,
@@ -435,7 +437,7 @@ fun Ask(
         BoxWithConstraints(contentAlignment = Alignment.Center) {
             val style = full.keepingWhole(longestWord(listOf(asked), full), maxWidth)
             if (onListen != null) WordAndSpeaker(asked, style, onListen) { content(style) }
-            else Box(Modifier.asTallAsLetters(asked, style, balanced = true)) { content(style) }
+            else Box(Modifier.asTallAsLetters(asked, style, balanced = !keepsItsLines(filled))) { content(style) }
         }
         under?.invoke(this)
     }

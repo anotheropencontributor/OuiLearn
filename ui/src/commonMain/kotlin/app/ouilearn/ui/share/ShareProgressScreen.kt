@@ -269,31 +269,34 @@ private fun Scrolling(modifier: Modifier, alignment: Alignment.Horizontal = Alig
 @Composable
 private fun Period(state: ShareState, vm: ShareViewModel) {
     val spans = ShareSpan.entries
-    ConnectedChoices(
-        choices = spans.map { span ->
-            val label = when (span) {
-                ShareSpan.Week -> Res.string.share_week
-                ShareSpan.Month -> Res.string.share_month
-                ShareSpan.Year -> Res.string.share_year
-                ShareSpan.SoFar -> Res.string.share_sofar
-            }
-            ConnectedChoice(stringResource(label), Icons.Outlined.Check, enabled = span in state.spans)
-        },
-        selected = spans.indexOf(state.span),
-        onSelect = { vm.show(spans[it]) },
-        role = Role.RadioButton,
-    )
-    Row(Modifier.fillMaxWidth().widthIn(max = 560.dp).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        val arrows = state.span != ShareSpan.SoFar
-        if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, stringResource(Res.string.share_previous), state.earlier) { vm.step(-1) }
-        val period = state.content?.period
-        Text(
-            if (period != null && state.today != null) periodName(period, state.today) else "",
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.weight(1f),
+    // The arrows end where the choices over them do, and both start at the edge beside a small picture.
+    Column(Modifier.widthIn(max = 560.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        ConnectedChoices(
+            choices = spans.map { span ->
+                val label = when (span) {
+                    ShareSpan.Week -> Res.string.share_week
+                    ShareSpan.Month -> Res.string.share_month
+                    ShareSpan.Year -> Res.string.share_year
+                    ShareSpan.SoFar -> Res.string.share_sofar
+                }
+                ConnectedChoice(stringResource(label), Icons.Outlined.Check, enabled = span in state.spans)
+            },
+            selected = spans.indexOf(state.span),
+            onSelect = { vm.show(spans[it]) },
+            role = Role.RadioButton,
         )
-        if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowRight, stringResource(Res.string.share_next), state.later) { vm.step(1) }
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+            val arrows = state.span != ShareSpan.SoFar
+            if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, stringResource(Res.string.share_previous), state.earlier) { vm.step(-1) }
+            val period = state.content?.period
+            Text(
+                if (period != null && state.today != null) periodName(period, state.today) else "",
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.weight(1f),
+            )
+            if (arrows) Arrow(Icons.AutoMirrored.Outlined.KeyboardArrowRight, stringResource(Res.string.share_next), state.later) { vm.step(1) }
+        }
     }
 }
 

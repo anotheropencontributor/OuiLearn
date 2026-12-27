@@ -210,6 +210,7 @@ internal fun ExerciseCard(
                 },
             ),
             asked = shown,
+            filled = if (gap) exercise.sentence else shown,
             onListen = if (exercise.type == ExerciseType.Reply) { { onSpeak(exercise.line.orEmpty()) } } else null,
             tags = if (!repeat && !rewarded) null else {
                 {

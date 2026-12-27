@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -69,6 +68,7 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pastEnd
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.rememberNotificationPermission
@@ -136,7 +136,7 @@ private fun Goals(routine: Routine, vm: RoutineViewModel) {
             val remove = stringResource(Res.string.routine_remove, label)
             Tip(remove) {
                 // The cross, and not its button's edge, stands in line with the divider's end.
-                IconButton(onClick = { vm.routine { r -> r.copy(goals = r.goals.filterNot { it.kind == goal.kind }) } }, modifier = Modifier.offset(x = Spacing.m)) {
+                IconButton(onClick = { vm.routine { r -> r.copy(goals = r.goals.filterNot { it.kind == goal.kind }) } }, modifier = Modifier.pastEnd(Spacing.m)) {
                     Icon(Icons.Outlined.Close, contentDescription = remove)
                 }
             }
@@ -163,8 +163,8 @@ private fun Goals(routine: Routine, vm: RoutineViewModel) {
 
 /**
  * A number to change with − and +, with what it counts and a line about it. In a narrow column or at
- * large text sizes the buttons go under the words. They do too where the
- * words would have less than [least], so that the rows of a list are laid out alike.
+ * large text sizes the buttons go under the words, and also where the words would have less than
+ * [least], so that the rows of a list are laid out alike.
  */
 @Composable
 internal fun Amount(label: String, line: String?, value: Int, by: Stepper, least: Dp = 0.dp, onNudge: (up: Boolean) -> Unit) {
@@ -182,13 +182,16 @@ internal fun Amount(label: String, line: String?, value: Int, by: Stepper, least
             TonalIconButton(onClick = { onNudge(true) }, enabled = value < by.max) { Icon(Icons.Outlined.Add, contentDescription = more) }
         }
     }
-    EndOrUnder(end = buttons, modifier = Modifier.fillMaxWidth()) {
+    EndOrUnder(end = buttons, modifier = Modifier.fillMaxWidth(), reach = BUTTON_EDGE) {
         Column(Modifier.widthIn(min = least)) {
             Text(label, style = MaterialTheme.typography.titleMedium)
             if (line != null) Quiet(line)
         }
     }
 }
+
+/** A round button of 40 dp stands this far inside its touch area. */
+private val BUTTON_EDGE = 4.dp
 
 /** The room for the name of a goal, which is a few words long. */
 private val GOAL_ROOM = 160.dp

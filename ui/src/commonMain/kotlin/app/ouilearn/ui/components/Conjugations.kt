@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -276,7 +275,7 @@ fun ConjugationSection(
                                 leastWord = longestPronoun,
                                 leastMeaning = longestForm,
                             )
-                            IconButton(onClick = { onSpeak(line.spoken) }, modifier = Modifier.offset(x = ICON_INSET)) {
+                            IconButton(onClick = { onSpeak(line.spoken) }, modifier = Modifier.pastEnd(ICON_INSET)) {
                                 Icon(
                                     Icons.AutoMirrored.Outlined.VolumeUp,
                                     contentDescription = stringResource(Res.string.action_listen),
@@ -330,7 +329,7 @@ fun ConjugationSection(
                                     leastWord = longestLabel,
                                     leastMeaning = longestOther,
                                 )
-                                IconButton(onClick = { onSpeak(french) }, modifier = Modifier.offset(x = ICON_INSET)) {
+                                IconButton(onClick = { onSpeak(french) }, modifier = Modifier.pastEnd(ICON_INSET)) {
                                     Icon(
                                         Icons.AutoMirrored.Outlined.VolumeUp,
                                         contentDescription = stringResource(Res.string.action_listen),

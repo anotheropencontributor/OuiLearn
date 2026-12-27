@@ -154,6 +154,7 @@ import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pastEnd
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.practiceStep
@@ -727,7 +728,7 @@ private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMark
             }
         }
         Tip(stringResource(Res.string.action_listen)) {
-            IconButton(onClick = { onSpeak(line.fr) }, modifier = Modifier.offset(x = Spacing.m)) {
+            IconButton(onClick = { onSpeak(line.fr) }, modifier = Modifier.pastEnd(Spacing.m)) {
                 Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
             }
         }

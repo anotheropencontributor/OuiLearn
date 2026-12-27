@@ -415,11 +415,11 @@ fun ColoursRow(title: String, choices: List<ColourChoice>, selected: String, onS
             val fit = ((maxWidth + SWATCH_GAP) / (SWATCH_WIDTH + SWATCH_GAP)).toInt().coerceAtLeast(1)
             val rows = (choices.size + fit - 1) / fit
             val inRow = (choices.size + rows - 1) / rows
-            // On a phone the room left over is shared between the two sides; on a page with much to spare
-            // the swatches start at the edge, like the rows around them.
-            val wide = maxWidth - (SWATCH_WIDTH + SWATCH_GAP) * inRow > SWATCH_WIDTH * 2
+            // On a phone the room left over is shared between the two sides. A single row, or a page with
+            // much to spare, starts at the edge, like the rows around it.
+            val atEdge = rows == 1 || maxWidth - (SWATCH_WIDTH + SWATCH_GAP) * inRow > SWATCH_WIDTH * 2
             FlowRow(
-                Modifier.align(if (wide) Alignment.TopStart else Alignment.TopCenter).selectableGroup(),
+                Modifier.align(if (atEdge) Alignment.TopStart else Alignment.TopCenter).selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(SWATCH_GAP),
                 verticalArrangement = Arrangement.spacedBy(SWATCH_GAP),
                 maxItemsInEachRow = inRow,
@@ -484,8 +484,8 @@ private val MIN_LABEL = 9.sp
 
 /**
  * A swatch's name, on up to two lines. A word is never split or cut: when the longest one is wider than
- * the swatch, as « Framboise » can be with large text, the names get smaller until it
- * fits. [size] is the largest that does.
+ * the swatch, as « Framboise » can be with large text, the names get smaller until it fits.
+ * [size] is the largest that does.
  */
 @Composable
 private fun SwatchLabel(text: String, selected: Boolean, size: TextUnit) {

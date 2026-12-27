@@ -32,3 +32,12 @@ fun Modifier.bleed(by: Dp, vertical: Dp = 0.dp): Modifier = layout { measurable,
     val over = vertical.roundToPx()
     layout(placeable.width - 2 * extra, placeable.height - 2 * over) { placeable.place(-extra, -over) }
 }
+
+/**
+ * Lets a button at the end of a row reach [by] past it, so that its icon and not its edge stands at the
+ * margin. The text before it gets that much more room.
+ */
+fun Modifier.pastEnd(by: Dp): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    layout((placeable.width - by.roundToPx()).coerceAtLeast(constraints.minWidth), placeable.height) { placeable.placeRelative(0, 0) }
+}

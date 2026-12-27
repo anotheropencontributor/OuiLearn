@@ -57,6 +57,7 @@ entry a-la-maison
 entry a-la-mode
 entry a-la-prochaine
 entry a-la-recherche-de
+entry a-la-rigueur
 entry a-la-suite-de
 entry a-la-tienne
 entry a-la-verite
@@ -75,6 +76,7 @@ entry a-peu-pres
 entry a-pied
 entry a-plat
 entry a-plus-tard
+entry a-poil
 entry a-priori
 entry a-propos
 entry a-quelle-heure
@@ -87,6 +89,7 @@ entry a-ta-place
 entry a-table
 entry a-tantot
 entry a-tel-point-que
+entry a-temperament
 entry a-temps-partiel
 entry a-temps-plein
 entry a-tes-souhaits
@@ -125,6 +128,7 @@ entry aleas
 entry algerie
 entry alienable
 entry allemagne
+entry aller-de-pair
 entry aller-droit-au-but
 entry aller-infinitif
 entry allez
@@ -167,6 +171,7 @@ entry arome
 entry arpenteur
 entry arreter-de
 entry arts-martiaux
+entry arts-plastiques
 entry arythmique
 entry asexuel
 entry asie
@@ -210,6 +215,7 @@ entry au-prealable
 entry au-revoir
 entry au-risque-de
 entry au-secours
+entry au-sein-de
 entry au-telephone
 entry au-voleur
 entry aucune-idee
@@ -297,6 +303,7 @@ entry avoir-voix-au-chapitre
 entry bac-a-sable
 entry bagage-a-main
 entry bagou
+entry baie-vitree
 entry bailleur-de-fonds
 entry bain-bouillonnant
 entry baisser-les-bras
@@ -345,6 +352,7 @@ entry bon-anniversaire
 entry bon-appetit
 entry bon-apres-midi
 entry bon-courage
+entry bon-debarras
 entry bon-gre-mal-gre
 entry bon-retablissement
 entry bon-retour
@@ -374,6 +382,7 @@ entry bouvier
 entry bramer
 entry bravo
 entry breakfast
+entry brebis-galeuse
 entry bref
 entry bresil
 entry broc
@@ -397,10 +406,12 @@ entry c-est-beau
 entry c-est-bon
 entry c-est-ca
 entry c-est-correct
+entry c-est-de-l-hebreu
 entry c-est-de-valeur
 entry c-est-dommage
 entry c-est-du-gateau
 entry c-est-la-vie
+entry c-est-le-pompon
 entry c-est-moi-qui-invite
 entry c-est-n-importe-quoi
 entry c-est-pain-benit
@@ -413,6 +424,7 @@ entry c-est-poche
 entry c-est-pour-ca-que
 entry c-est-pourquoi
 entry c-est-qui-c-est-que
+entry c-est-rape
 entry c-est-simple-comme-bonjour
 entry c-est-tout
 entry c-etait-moins-une
@@ -423,6 +435,7 @@ entry ca-depend
 entry ca-fait-longtemps
 entry ca-fait-mal
 entry ca-fait-que-duree
+entry ca-fait-un-bail
 entry ca-m-est-egal
 entry ca-marche
 entry ca-me-dit-quelque-chose
@@ -464,6 +477,7 @@ entry carafe-d-eau
 entry carcinogene
 entry carte-d-embarquement
 entry carte-sim
+entry casier-judiciaire
 entry casse-noix
 entry casser-du-sucre
 entry casser-les-oreilles
@@ -486,6 +500,7 @@ entry cela-dit
 entry cellulaire
 entry cent-hundred
 entry centre-de-loisirs
+entry cercle-vicieux
 entry ceremonial-noun
 entry cerne
 entry certes
@@ -506,9 +521,11 @@ entry chanter-la-pomme
 entry chapeau
 entry char
 entry char-d-assaut
+entry chasse-d-eau
 entry chat-dans-la-gorge
 entry chat-echaude
 entry chauffard
+entry chausson-aux-pommes
 entry chef-d-entreprise
 entry chemise-de-nuit
 entry chercher-la-petite-bete
@@ -536,6 +553,7 @@ entry clementine
 entry clerical
 entry clinquant
 entry clochard
+entry clou-de-girofle
 entry cochon-d-inde
 entry code-postal
 entry coeur-d-artichaut
@@ -621,6 +639,7 @@ entry coup-de-feu
 entry coup-de-fil
 entry coup-de-filet
 entry coup-de-foudre
+entry coup-de-foudre-noun
 entry coup-de-fouet
 entry coup-de-froid
 entry coup-de-grace
@@ -647,6 +666,7 @@ entry courage-a-deux-mains
 entry courage-interj
 entry courriel
 entry courrier-electronique
+entry cours-magistral
 entry course-a-pied
 entry coute-que-coute
 entry couter-la-peau-des-fesses
@@ -684,6 +704,7 @@ entry d-ici-peu
 entry d-un-autre-cote
 entry d-une-part-d-autre-part
 entry d-une-pierre-deux-coups
+entry damer-le-pion
 entry dans-de-beaux-draps
 entry dans-l-ensemble
 entry dans-la-deche
@@ -702,6 +723,7 @@ entry de-coutume
 entry de-fil-en-aiguille
 entry de-gre-ou-de-force
 entry de-guerre-lasse
+entry de-justesse
 entry de-l-eau-dans-le-gaz
 entry de-la-a
 entry de-la-broue-dans-le-toupet
@@ -834,6 +856,7 @@ entry dm
 entry domptable
 entry don-du-ciel
 entry donner-carte-blanche
+entry donner-du-fil-a-retordre
 entry donner-le-jour
 entry donner-naissance
 entry donner-sa-langue-au-chat
@@ -851,6 +874,7 @@ entry du-fait-que
 entry du-jour-au-lendemain
 entry du-moment-que
 entry du-reste
+entry du-tac-au-tac
 entry dystopie
 entry dystopique
 entry eau-de-javel
@@ -898,6 +922,7 @@ entry en-coup-de-vent
 entry en-couple
 entry en-criant-ciseau
 entry en-d-autres-termes
+entry en-decoudre
 entry en-definitive
 entry en-dehors
 entry en-depit-de
@@ -1021,9 +1046,11 @@ entry etre-cense
 entry etre-content-de
 entry etre-dans-la-lune
 entry etre-dans-le-champ
+entry etre-dans-le-cirage
 entry etre-dans-le-coup
 entry etre-dans-le-rouge
 entry etre-dans-les-choux
+entry etre-dans-les-vapes
 entry etre-de-garde
 entry etre-de-mise
 entry etre-en-avance
@@ -1079,6 +1106,7 @@ entry faire-connaissance
 entry faire-de-son-mieux
 entry faire-defiler
 entry faire-des-pieds-et-des-mains
+entry faire-du-boudin
 entry faire-du-charme
 entry faire-du-pouce
 entry faire-en-sorte-que
@@ -1088,6 +1116,8 @@ entry faire-faux-bond
 entry faire-fi-de
 entry faire-figure-de
 entry faire-flores
+entry faire-fureur
+entry faire-gaffe
 entry faire-infinitif
 entry faire-l-autruche
 entry faire-la-baboune
@@ -1185,6 +1215,7 @@ entry fr-adresse-mail
 entry fr-assurance-chomage
 entry fr-auto-entrepreneur
 entry fr-avoir-la-dalle
+entry fr-avoir-la-patate
 entry fr-avoir-les-boules
 entry fr-baby-sitting
 entry fr-bal-de-promo
@@ -1229,7 +1260,10 @@ entry fr-drive
 entry fr-du-coup
 entry fr-dur-de-la-feuille
 entry fr-ehpad
+entry fr-en-rade
 entry fr-eps
+entry fr-etre-a-la-bourre
+entry fr-etre-en-petard
 entry fr-exo
 entry fr-faire-la-bise
 entry fr-faire-la-manche
@@ -1308,6 +1342,7 @@ entry froid-de-canard
 entry fromagerie
 entry fruit-de-la-passion
 entry funerailles
+entry fuseau-horaire
 entry fut-ce
 entry gageure
 entry gagner-de-l-argent
@@ -23116,6 +23151,7 @@ entry parler-de-la-pluie-et-du-beau-temps
 entry parlez-vous-anglais
 entry participatif
 entry partir-a-point
+entry partir-en-vrille
 entry pas-dans-son-assiette
 entry pas-de-chance
 entry pas-de-fumee-sans-feu
@@ -23133,6 +23169,7 @@ entry pas-pire
 entry pas-question
 entry pas-question-de
 entry pas-terrible
+entry pas-tes-oignons
 entry pas-un-chat
 entry passage-pieton
 entry passe-pass
@@ -23147,6 +23184,7 @@ entry passif-noun
 entry patate-douce
 entry pate-a-tartiner
 entry pate-charcuterie
+entry pate-feuilletee
 entry pate-imperial
 entry patere
 entry pays-bas
@@ -23231,6 +23269,7 @@ entry poisson-dans-l-eau
 entry poisson-rouge
 entry pologne
 entry polychrome
+entry pompes-funebres
 entry ponant
 entry populisme
 entry porte-cles
@@ -23269,6 +23308,7 @@ entry precocement
 entry premier-plan
 entry premiers-soins
 entry prendre-a-la-legere
+entry prendre-au-depourvu
 entry prendre-au-serieux
 entry prendre-dans-ses-bras
 entry prendre-du-recul
@@ -23281,6 +23321,7 @@ entry prendre-le-temps-de
 entry prendre-les-choses-en-main
 entry prendre-part
 entry prendre-sa-retraite
+entry prendre-son-pied
 entry prendre-une-brosse
 entry prendre-une-decision
 entry prendre-une-douche
@@ -23640,6 +23681,7 @@ entry renacler
 entry rendre-adjectif
 entry rendre-service
 entry rendre-son-dernier-souffle
+entry rendre-son-tablier
 entry rentable
 entry reorientation
 entry repartir-share
@@ -23677,6 +23719,7 @@ entry rouler-dans-la-farine
 entry routier-noun
 entry royaume-uni
 entry ruban-adhesif
+entry ruer-dans-les-brancards
 entry ruse-comme-un-renard
 entry russie
 entry s-abstenir-de
@@ -23700,6 +23743,7 @@ entry s-il-vous-plait
 entry s-il-y-a-lieu
 entry s-obstiner-a
 entry s-y-prendre
+entry sabler-le-champagne
 entry sac-poubelle
 entry sain-et-sauf
 entry saint-jean
@@ -23779,6 +23823,7 @@ entry se-voir-infinitif
 entry seance-tenante
 entry secant
 entry secher-les-cours
+entry secret-de-polichinelle
 entry seculier
 entry segmentation
 entry seize
@@ -23960,6 +24005,7 @@ entry tout-adj-que
 entry tout-compte-fait
 entry tout-d-abord
 entry tout-d-un-coup
+entry tout-de-go
 entry tout-est-bien-qui-finit-bien
 entry tout-le-temps
 entry tout-seul

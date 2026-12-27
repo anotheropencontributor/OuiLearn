@@ -87206,8 +87206,8 @@
    ],
    "notes": "It has nothing to do with le go, the board game.",
    "tags": [
-    "adverb phrases",
-    "talking and lies"
+    "talking and lies",
+    "adverb phrases"
    ],
    "accept": [
     "bluntly",
@@ -87245,6 +87245,13 @@
     "to get a kick out of it",
     "to have a blast",
     "to really enjoy oneself"
+   ],
+   "explicit": [
+    "(informal) to have an orgasm"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(informal) to have an orgasm"
    ]
   },
   {
@@ -87525,8 +87532,8 @@
    ],
    "notes": "From fencing: the sound of one blade striking back at the other.",
    "tags": [
-    "adverb phrases",
-    "talking and lies"
+    "talking and lies",
+    "adverb phrases"
    ],
    "accept": [
     "tit for tat",
@@ -88220,8 +88227,8 @@
    ],
    "notes": "A little dated. People mostly say payer en plusieurs fois now.",
    "tags": [
-    "adverb phrases",
-    "work and money"
+    "work and money",
+    "adverb phrases"
    ],
    "accept": [
     "on hire purchase",
@@ -88244,8 +88251,8 @@
     }
    ],
    "tags": [
-    "talking and lies",
-    "feelings"
+    "feelings",
+    "talking and lies"
    ],
    "accept": [
     "to catch unawares",

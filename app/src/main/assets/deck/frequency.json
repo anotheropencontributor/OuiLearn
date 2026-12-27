@@ -10011,8 +10011,7 @@
    "level": "A1",
    "term": "pied",
    "en": [
-    "foot",
-    "(informal, prendre son pied) to have a great time"
+    "foot"
    ],
    "pos": "nom",
    "rank": 333,
@@ -10025,9 +10024,6 @@
      "fr": "J'ai mal au pied.",
      "en": "My foot hurts."
     }
-   ],
-   "explicit": [
-    "(informal, prendre son pied) to have an orgasm"
    ]
   },
   {
@@ -30998,8 +30994,7 @@
    "term": "pont",
    "en": [
     "bridge",
-    "deck",
-    "(faire le pont) to take an extra day off to make a long weekend"
+    "deck"
    ],
    "pos": "nom",
    "rank": 1079,
@@ -33196,8 +33191,7 @@
    "level": "B1",
    "term": "sein",
    "en": [
-    "breast",
-    "(au sein de) within"
+    "breast"
    ],
    "pos": "nom",
    "rank": 1161,
@@ -38216,8 +38210,7 @@
    "level": "B1",
    "term": "chasse",
    "en": [
-    "hunt, hunting",
-    "(chasse d'eau) toilet flush"
+    "hunt, hunting"
    ],
    "pos": "nom",
    "rank": 1350,
@@ -38230,6 +38223,10 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "toilet flush",
+    "flush"
    ]
   },
   {
@@ -45578,8 +45575,7 @@
    "en": [
     "socket, plug",
     "hold, grip",
-    "catch (of fish)",
-    "(prise de sang) blood test"
+    "catch (of fish)"
    ],
    "pos": "nom",
    "rank": 1625,
@@ -45897,8 +45893,7 @@
    "term": "poil",
    "en": [
     "hair (on the body)",
-    "bristle (on a brush)",
-    "(informal, à poil) naked"
+    "bristle (on a brush)"
    ],
    "pos": "nom",
    "rank": 1637,
@@ -51585,8 +51580,7 @@
    "term": "égal",
    "en": [
     "equal",
-    "even, steady",
-    "(ça m'est égal) I don't mind, I don't care"
+    "even, steady"
    ],
    "pos": "adjectif",
    "rank": 1857,
@@ -51957,7 +51951,6 @@
    "term": "casier",
    "en": [
     "locker",
-    "(casier judiciaire) criminal record",
     "lobster pot"
    ],
    "pos": "nom",
@@ -51975,7 +51968,8 @@
    "accept": [
     "cubby",
     "cubbyhole",
-    "pigeonhole"
+    "pigeonhole",
+    "criminal record"
    ],
    "synonyms": [
     {
@@ -52325,8 +52319,7 @@
    "level": "B1",
    "term": "gaffe",
    "en": [
-    "blunder, slip-up",
-    "(faire gaffe) to watch out, to be careful"
+    "blunder, slip-up"
    ],
    "pos": "nom",
    "rank": 1887,
@@ -53053,8 +53046,7 @@
    "level": "C1",
    "term": "go",
    "en": [
-    "go (board game)",
-    "(tout de go) straight out, bluntly"
+    "go (board game)"
    ],
    "pos": "nom",
    "rank": 1913,
@@ -64863,8 +64855,7 @@
    "en": [
     "pump",
     "(informal) push-up",
-    "(France, informal) shoe",
-    "(pompes funèbres) funeral home, undertaker's"
+    "(France, informal) shoe"
    ],
    "pos": "nom",
    "rank": 2374,
@@ -75802,7 +75793,6 @@
    "term": "bail",
    "en": [
     "lease (contract)",
-    "(informal, ça fait un bail) ages, yonks",
     "(slang) thing, stuff"
    ],
    "pos": "nom",
@@ -77087,8 +77077,7 @@
    "term": "oignon",
    "en": [
     "onion",
-    "bulb (of a plant)",
-    "(informal, ce ne sont pas tes oignons) it's none of your business"
+    "bulb (of a plant)"
    ],
    "pos": "nom",
    "rank": 2853,
@@ -84121,8 +84110,7 @@
    "term": "patate",
    "en": [
     "potato, spud",
-    "(France) punch, thump, powerful shot (in sport)",
-    "(France, avoir la patate) to be full of energy"
+    "(France) punch, thump, powerful shot (in sport)"
    ],
    "pos": "nom",
    "rank": 3132,
@@ -85291,8 +85279,7 @@
    "level": "C1",
    "term": "damer",
    "en": [
-    "to pack down (snow, earth), to groom (a ski slope)",
-    "(damer le pion à) to outdo, to get the better of"
+    "to pack down (snow, earth), to groom (a ski slope)"
    ],
    "pos": "verbe",
    "rank": 3177,
@@ -88302,7 +88289,6 @@
    "term": "clou",
    "en": [
     "nail (metal pin)",
-    "(clou de girofle) clove",
     "highlight, climax"
    ],
    "pos": "nom",
@@ -88316,6 +88302,9 @@
      "fr": "Accroche le tableau à ce clou.",
      "en": "Hang the picture on that nail."
     }
+   ],
+   "accept": [
+    "clove"
    ]
   },
   {
@@ -100492,8 +100481,7 @@
    "level": "B1",
    "term": "foudre",
    "en": [
-    "lightning",
-    "(coup de foudre) love at first sight"
+    "lightning"
    ],
    "pos": "nom",
    "rank": 3776,
@@ -100502,10 +100490,6 @@
     {
      "fr": "La foudre est tombée sur un arbre.",
      "en": "Lightning struck a tree."
-    },
-    {
-     "fr": "C'était le coup de foudre.",
-     "en": "It was love at first sight."
     }
    ],
    "tags": [
@@ -100693,8 +100677,7 @@
    "term": "baie",
    "en": [
     "bay",
-    "berry",
-    "(baie vitrée) picture window"
+    "berry"
    ],
    "pos": "nom",
    "rank": 3784,
@@ -112119,8 +112102,7 @@
    "en": [
     "public office, agency (office de tourisme: tourist office)",
     "(church) service",
-    "pantry",
-    "(faire office de) to act as"
+    "pantry"
    ],
    "pos": "nom",
    "rank": 4242,
@@ -113594,8 +113576,7 @@
    "term": "monté",
    "en": [
     "assembled, put together",
-    "mounted, on horseback (la police montée: mounted police)",
-    "(un coup monté) set-up, frame-up"
+    "mounted, on horseback (la police montée: mounted police)"
    ],
    "pos": "adjectif",
    "rank": 4301,
@@ -125447,8 +125428,7 @@
    "level": "B2",
    "term": "claque",
    "en": [
-    "slap",
-    "(informal, en avoir sa claque) to be fed up"
+    "slap"
    ],
    "pos": "nom",
    "rank": 4788,
@@ -127453,8 +127433,7 @@
    "level": "B2",
    "term": "dépit",
    "en": [
-    "spite, resentment",
-    "(en dépit de) despite"
+    "spite, resentment"
    ],
    "pos": "nom",
    "rank": 4872,
@@ -127464,8 +127443,8 @@
    ],
    "examples": [
     {
-     "fr": "Nous sommes sortis en dépit de la pluie.",
-     "en": "We went out despite the rain."
+     "fr": "Il a claqué la porte par dépit.",
+     "en": "He slammed the door out of spite."
     }
    ]
   },
@@ -129781,7 +129760,6 @@
    "en": [
     "firecracker, banger",
     "(France, informal) joint, spliff",
-    "(France, informal, en pétard) furious",
     "(Québec, informal) very attractive person"
    ],
    "pos": "nom",
@@ -133360,8 +133338,7 @@
    "term": "vicieux",
    "en": [
     "depraved, lecherous",
-    "tricky",
-    "(cercle vicieux) vicious circle"
+    "tricky"
    ],
    "pos": "adjectif",
    "rank": 5106,
@@ -139827,8 +139804,7 @@
    "level": "B1",
    "term": "plastique",
    "en": [
-    "plastic",
-    "(les arts plastiques) the visual arts"
+    "plastic"
    ],
    "pos": "adjectif",
    "rank": 5370,
@@ -139837,8 +139813,8 @@
    ],
    "examples": [
     {
-     "fr": "Les arts plastiques sont ma matière préférée.",
-     "en": "Visual arts is my favourite subject."
+     "fr": "Ces jouets sont en matière plastique.",
+     "en": "These toys are made of plastic."
     }
    ]
   },
@@ -141363,8 +141339,7 @@
    "term": "pair",
    "en": [
     "peer",
-    "(au pair) au pair",
-    "(aller de pair) to go hand in hand"
+    "(au pair) au pair"
    ],
    "pos": "nom",
    "rank": 5434,
@@ -156363,8 +156338,7 @@
    "level": "C1",
    "term": "fureur",
    "en": [
-    "fury, rage",
-    "(faire fureur) to be all the rage"
+    "fury, rage"
    ],
    "pos": "nom",
    "rank": 6039,
@@ -163283,8 +163257,7 @@
    "level": "C1",
    "term": "broyer",
    "en": [
-    "to crush, to grind",
-    "(broyer du noir) to be down in the dumps"
+    "to crush, to grind"
    ],
    "pos": "verbe",
    "rank": 6323,
@@ -168754,8 +168727,7 @@
    "term": "rigueur",
    "en": [
     "rigour, strictness",
-    "harshness (of winter)",
-    "(à la rigueur) if need be"
+    "harshness (of winter)"
    ],
    "pos": "nom",
    "rank": 6539,
@@ -169154,8 +169126,7 @@
    "level": "C1",
    "term": "tempérament",
    "en": [
-    "temperament, character, disposition",
-    "(à tempérament) in instalments"
+    "temperament, character, disposition"
    ],
    "pos": "nom",
    "rank": 6555,
@@ -169629,8 +169600,7 @@
    "level": "C1",
    "term": "tac",
    "en": [
-    "tap, click (sound)",
-    "(du tac au tac) straight back, without missing a beat"
+    "tap, click (sound)"
    ],
    "pos": "nom",
    "rank": 6574,
@@ -169640,8 +169610,8 @@
    ],
    "examples": [
     {
-     "fr": "Elle lui a répondu du tac au tac.",
-     "en": "She answered him without missing a beat."
+     "fr": "On entendait le tac de la machine à écrire.",
+     "en": "We could hear the clicking of the typewriter."
     }
    ]
   },
@@ -172235,8 +172205,7 @@
    "en": [
     "apron",
     "pinafore",
-    "deck (of a bridge)",
-    "(rendre son tablier) to quit, to resign"
+    "deck (of a bridge)"
    ],
    "pos": "nom",
    "rank": 6681,
@@ -176908,8 +176877,7 @@
    "level": "C1",
    "term": "brebis",
    "en": [
-    "ewe",
-    "(brebis galeuse) black sheep"
+    "ewe"
    ],
    "pos": "nom",
    "rank": 6871,
@@ -186192,7 +186160,7 @@
     "slipper",
     "bootee",
     "ballet shoe",
-    "(chausson aux pommes) apple turnover"
+    "turnover (pastry)"
    ],
    "pos": "nom",
    "rank": 7239,
@@ -186206,8 +186174,7 @@
     "fréquence"
    ],
    "accept": [
-    "ballet slipper",
-    "turnover"
+    "ballet slipper"
    ],
    "examples": [
     {
@@ -188695,8 +188662,7 @@
    "term": "ruer",
    "en": [
     "to kick (of a horse)",
-    "(se ruer) to rush, to dash",
-    "(ruer dans les brancards) to kick up a fuss"
+    "(se ruer) to rush, to dash"
    ],
    "pos": "verbe",
    "rank": 7341,
@@ -190539,8 +190505,7 @@
    "en": [
     "tendril",
     "gimlet",
-    "spin, tailspin",
-    "(informal, partir en vrille) to go haywire"
+    "spin, tailspin"
    ],
    "pos": "nom",
    "rank": 7417,
@@ -194622,8 +194587,7 @@
    "level": "C1",
    "term": "débarras",
    "en": [
-    "storeroom, junk room",
-    "(bon débarras !) good riddance!"
+    "storeroom, junk room"
    ],
    "pos": "nom",
    "rank": 7580,
@@ -213981,8 +213945,7 @@
    "level": "C1",
    "term": "bourre",
    "en": [
-    "stuffing, wadding",
-    "(France, informal, être à la bourre) to be running late"
+    "stuffing, wadding"
    ],
    "pos": "nom",
    "rank": 8362,
@@ -222852,8 +222815,7 @@
    "term": "justesse",
    "en": [
     "accuracy, correctness",
-    "aptness",
-    "(de justesse) narrowly, only just"
+    "aptness"
    ],
    "pos": "nom",
    "rank": 8739,
@@ -240069,8 +240031,7 @@
    "level": "C1",
    "term": "dindon",
    "en": [
-    "turkey, turkey cock",
-    "(le dindon de la farce) the fall guy, the dupe"
+    "turkey, turkey cock"
    ],
    "pos": "nom",
    "rank": 9475,
@@ -240676,8 +240637,7 @@
    "level": "C1",
    "term": "dépourvu",
    "en": [
-    "without, lacking in, devoid of",
-    "(au dépourvu) unawares, off guard"
+    "without, lacking in, devoid of"
    ],
    "pos": "adjectif",
    "rank": 9500,
@@ -240685,10 +240645,6 @@
     {
      "fr": "Ce film est dépourvu d'humour.",
      "en": "This film is devoid of humour."
-    },
-    {
-     "fr": "Sa question m'a pris au dépourvu.",
-     "en": "Her question caught me off guard."
     }
    ],
    "tags": [
@@ -245737,7 +245693,6 @@
    "term": "boudin",
    "en": [
     "black pudding, blood sausage",
-    "(faire du boudin) to sulk",
     "tube, roll"
    ],
    "pos": "nom",
@@ -249638,8 +249593,7 @@
    "level": "C1",
    "term": "pompon",
    "en": [
-    "pompom, bobble",
-    "(c'est le pompon) that takes the cake"
+    "pompom, bobble"
    ],
    "pos": "nom",
    "rank": 9879,
@@ -251268,7 +251222,6 @@
    "level": "C1",
    "term": "vape",
    "en": [
-    "(être dans les vapes, informal) to be out of it, to be in a daze",
     "vaping"
    ],
    "pos": "nom",
@@ -251279,8 +251232,8 @@
    ],
    "examples": [
     {
-     "fr": "Après l'opération, j'étais encore dans les vapes.",
-     "en": "After the operation, I was still in a daze."
+     "fr": "La vape est interdite dans ce restaurant.",
+     "en": "Vaping isn't allowed in this restaurant."
     }
    ]
   },
@@ -254826,8 +254779,7 @@
    "level": "C1",
    "term": "retordre",
    "en": [
-    "to twist (thread)",
-    "(donner du fil à retordre) to give (someone) a hard time"
+    "to twist (thread)"
    ],
    "pos": "verbe",
    "rank": 10097,
@@ -254836,8 +254788,8 @@
    ],
    "examples": [
     {
-     "fr": "Ce problème m'a donné du fil à retordre.",
-     "en": "This problem gave me a hard time."
+     "fr": "Cette machine sert à retordre le fil.",
+     "en": "This machine is used to twist the thread."
     }
    ]
   },
@@ -256689,8 +256641,7 @@
    "level": "C1",
    "term": "cirage",
    "en": [
-    "shoe polish",
-    "(être dans le cirage, informal) to be in a daze"
+    "shoe polish"
    ],
    "pos": "nom",
    "rank": 10175,
@@ -260063,8 +260014,7 @@
    "level": "C1",
    "term": "rade",
    "en": [
-    "harbour, roads (anchorage)",
-    "(France, informal, en rade) stranded, broken down"
+    "harbour, roads (anchorage)"
    ],
    "pos": "nom",
    "rank": 10318,
@@ -262155,8 +262105,7 @@
    "level": "C1",
    "term": "feuilleter",
    "en": [
-    "to leaf through, to flick through",
-    "(pâte feuilletée) puff pastry"
+    "to leaf through, to flick through"
    ],
    "pos": "verbe",
    "rank": 10408,
@@ -266900,7 +266849,6 @@
    "term": "hébreu",
    "en": [
     "Hebrew (language)",
-    "(c'est de l'hébreu) it's all Greek to me",
     "(as an adjective) Hebrew"
    ],
    "pos": "nom",
@@ -266908,8 +266856,8 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Tout cela, c'est de l'hébreu pour moi.",
-     "en": "All of that is Greek to me."
+     "fr": "Elle apprend l'hébreu à l'université.",
+     "en": "She's learning Hebrew at university."
     }
    ],
    "tags": [
@@ -308819,8 +308767,7 @@
    "level": "C2",
    "term": "magistral",
    "en": [
-    "masterly, brilliant",
-    "(cours magistral) lecture"
+    "masterly, brilliant"
    ],
    "pos": "adjectif",
    "rank": 12378,
@@ -322188,8 +322135,7 @@
    "level": "C2",
    "term": "découdre",
    "en": [
-    "to unstitch, to unpick",
-    "(en découdre avec) to fight it out with"
+    "to unstitch, to unpick"
    ],
    "pos": "verbe",
    "rank": 12936,
@@ -322197,10 +322143,6 @@
     {
      "fr": "J'ai décousu l'ourlet pour rallonger la jupe.",
      "en": "I unpicked the hem to make the skirt longer."
-    },
-    {
-     "fr": "Les deux équipes veulent en découdre.",
-     "en": "Both teams are ready to fight it out."
     }
    ],
    "tags": [
@@ -329334,8 +329276,7 @@
    "level": "C2",
    "term": "fard",
    "en": [
-    "make-up (fard à paupières: eye shadow, fard à joues: blusher, sans fard: plainly)",
-    "(France, informal, piquer un fard) to go red"
+    "make-up (fard à paupières: eye shadow, fard à joues: blusher, sans fard: plainly)"
    ],
    "pos": "nom",
    "rank": 13230,
@@ -358746,7 +358687,6 @@
    "en": [
     "spindle",
     "bobbin (in lacemaking)",
-    "(fuseau horaire) time zone",
     "ski pants"
    ],
    "pos": "nom",
@@ -386096,8 +386036,7 @@
    "term": "polichinelle",
    "en": [
     "Punchinello",
-    "buffoon",
-    "(secret de Polichinelle) open secret"
+    "buffoon"
    ],
    "pos": "nom",
    "rank": 15611,
@@ -416024,8 +415963,7 @@
    "term": "sabler",
    "en": [
     "to sand, to grit",
-    "to sandblast",
-    "(sabler le champagne) to celebrate with champagne"
+    "to sandblast"
    ],
    "pos": "verbe",
    "rank": 16879,
@@ -439222,8 +439160,7 @@
    "term": "râpé",
    "en": [
     "grated",
-    "threadbare",
-    "(informal, c'est râpé) it's off, no chance"
+    "threadbare"
    ],
    "pos": "adjectif",
    "rank": 17870,
@@ -466017,8 +465954,7 @@
    "level": "C2",
    "term": "dévolu",
    "en": [
-    "allotted (to), reserved (for)",
-    "(jeter son dévolu sur) to set one's heart on"
+    "allotted (to), reserved (for)"
    ],
    "pos": "adjectif",
    "rank": 19030,

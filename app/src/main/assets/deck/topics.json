@@ -12967,7 +12967,8 @@
     "europe",
     "afrique",
     "asie",
-    "amerique"
+    "amerique",
+    "fuseau-horaire"
    ],
    "title_fr": "Voyages et transports",
    "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements."
@@ -13462,7 +13463,10 @@
     "fr-liste-de-courses",
     "qc-liste-d-epicerie",
     "faire-la-cuisine",
-    "mettre-la-table"
+    "mettre-la-table",
+    "clou-de-girofle",
+    "chausson-aux-pommes",
+    "pate-feuilletee"
    ],
    "title_fr": "Cuisine et alimentation",
    "summary_fr": "Repas, courses, recettes et restaurants."
@@ -13764,7 +13768,9 @@
     "a-la-maison",
     "faire-la-lessive",
     "faire-son-lit",
-    "sortir-les-poubelles"
+    "sortir-les-poubelles",
+    "chasse-d-eau",
+    "baie-vitree"
    ],
    "title_fr": "Logement et maison",
    "summary_fr": "Location, déménagement, pièces et petits travaux."
@@ -14122,7 +14128,8 @@
     "lx-sursis-noun",
     "fr-pv",
     "huissier",
-    "tutelle"
+    "tutelle",
+    "casier-judiciaire"
    ],
    "title_fr": "Droit et démarches",
    "summary_fr": "Paperasse, droits, criminalité, tribunaux et démarches officielles."
@@ -15435,7 +15442,9 @@
     "crayon-de-couleur",
     "faute-d-orthographe",
     "poser-une-question",
-    "faire-ses-devoirs"
+    "faire-ses-devoirs",
+    "arts-plastiques",
+    "cours-magistral"
    ],
    "title_fr": "École et études",
    "summary_fr": "École, université, examens et apprentissage."

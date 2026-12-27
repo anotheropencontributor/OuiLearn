@@ -1555,6 +1555,8 @@ internal class Expressions(private val words: WordIndex) {
             // « Sous peu de temps », « tu as si besoin de repos ».
             "sous peu" to setOf("de", "d"),
             "si besoin" to setOf("de", "d"),
+            // « Sur le coup de midi » is around noon, « sur le coup de la colère » under its effect.
+            "sur le coup" to setOf("de", "d", "du", "des"),
             // « Tous les deux jours » is every other day.
             "tous les deux / toutes les deux" to LENGTHS + setOf("matins", "soirs", "dimanches", "étages", "mètres", "kilomètres"),
             // « À la maison de retraite », « à la Maison-Blanche ».

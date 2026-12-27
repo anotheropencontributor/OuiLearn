@@ -2254,6 +2254,8 @@ class WordMarkerTest {
         opens("s-en-faire", "s'en fait", "Elle s'en fait pour ses enfants.")
         leaves("s-en-faire", "Le journal s'en fait l'écho.")
         leaves("si-besoin", "Pourquoi as-tu si besoin de repos ?")
+        opens("sur-le-coup", "Sur le coup", "Sur le coup, je n'ai rien compris.")
+        leaves("sur-le-coup", "On se retrouve sur le coup de midi.", "Il a crié sur le coup de la colère.")
         opens("fr-prendre-un-rateau", "prendre un râteau", "prendre un râteau")
         leaves("fr-prendre-un-rateau", "Il prend un râteau et ratisse l'allée.", "Il a pris un râteau dans l'abri.")
         opens("fr-prendre-une-gamelle", "ai pris une gamelle", "J'ai pris une gamelle dans l'escalier.", "J'ai pris une gamelle et je me suis relevé.")

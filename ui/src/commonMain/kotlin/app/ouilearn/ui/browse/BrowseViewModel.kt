@@ -445,6 +445,8 @@ class BrowseViewModel(
         if (read == null) {
             deckReady.first { it }
             deck.finder.wordMarker()
+            // The first results come sooner when what they wait for has the processor to itself.
+            latestIndex.filterNotNull().first().phrases(deck.search)
             emit(deck.search.answers())
         }
     }

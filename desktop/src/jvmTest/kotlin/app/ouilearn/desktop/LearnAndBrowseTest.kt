@@ -234,6 +234,25 @@ class LearnAndBrowseTest {
         }
     }
 
+    /** « erions » is in no card, but it ends thousands of verb forms, and those are a filter away. */
+    @Test
+    fun aSearchWithNoMatchKeepsTheFilters() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Words and expressions")
+            val order = hasContentDescription("Sort order", substring = true)
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(order).fetchSemanticsNodes().isNotEmpty() }
+            search("erions")
+            waitFor("No cards match.")
+            assertTrue(onAllNodes(order).fetchSemanticsNodes().isEmpty())
+            click("Filters")
+            click("Conjugated verb forms")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("No cards match.")).fetchSemanticsNodes().isEmpty() }
+            waitFor("erions")
+        }
+    }
+
     @Test
     fun aWideWindowShowsWhatIsOpenBesideTheList() = withApp { app ->
         runDesktopComposeUiTest(width = 1440, height = 900) {

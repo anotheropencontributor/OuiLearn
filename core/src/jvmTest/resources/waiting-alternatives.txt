@@ -6,11 +6,3 @@
 
 # Synonyms and opposites that open nothing yet, or another word of the same letters, as card: word.
 # BundledDeckTest fails on one that no longer has to wait.
-aie: ouille
-ca-va-bien: bof
-chapeau: bravo !
-d-accord: OK
-felicitations: bravo !
-pouvez-vous-repeter: pardon ?
-tais-toi: chut !
-tp-d-acc: ok

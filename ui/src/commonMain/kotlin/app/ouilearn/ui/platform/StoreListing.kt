@@ -18,6 +18,9 @@ enum class Store { GooglePlay, MicrosoftStore }
 interface StoreListing {
     val store: Store
 
+    /** The page's address on the web, to send to someone. */
+    val page: String
+
     /** Opens the page to rate the app on. Nothing happens on a device that has turned its store and its browser off. */
     fun rate()
 }

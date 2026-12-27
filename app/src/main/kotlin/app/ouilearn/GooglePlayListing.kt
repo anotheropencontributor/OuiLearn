@@ -48,11 +48,11 @@ private fun installer(context: Context): String? {
 /** OuiLearn's page on Google Play. It opens in Google Play, or in the browser if Google Play is turned off. */
 internal class GooglePlayListing(private val context: Context) : StoreListing {
     override val store = Store.GooglePlay
+    override val page = "https://play.google.com/store/apps/details?id=${context.packageName}"
 
     override fun rate() {
-        val page = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=${context.packageName}"))
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        if (!start(context, Intent(page).setPackage(PLAY_STORE))) start(context, page)
+        val open = Intent(Intent.ACTION_VIEW, Uri.parse(page)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (!start(context, Intent(open).setPackage(PLAY_STORE))) start(context, open)
     }
 }
 

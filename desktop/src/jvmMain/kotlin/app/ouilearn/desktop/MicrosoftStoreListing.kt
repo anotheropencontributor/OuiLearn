@@ -21,10 +21,11 @@ private const val PRODUCT = "9NLR0GPDM2P5"
 /** OuiLearn in the Microsoft Store. The Store app takes a review by itself; its website is there in case that app was removed. */
 class MicrosoftStoreListing(private val open: (URI) -> Unit = { Desktop.getDesktop().browse(it) }) : StoreListing {
     override val store = Store.MicrosoftStore
+    override val page = "https://apps.microsoft.com/detail/$PRODUCT"
 
     override fun rate() {
-        for (page in listOf("ms-windows-store://review/?ProductId=$PRODUCT", "https://apps.microsoft.com/detail/$PRODUCT")) {
-            if (runCatching { open(URI(page)) }.isSuccess) return
+        for (address in listOf("ms-windows-store://review/?ProductId=$PRODUCT", page)) {
+            if (runCatching { open(URI(address)) }.isSuccess) return
         }
     }
 }

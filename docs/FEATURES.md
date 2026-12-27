@@ -927,6 +927,8 @@ Builds pre-filled GitHub issue URLs. The app itself sends nothing. Issue titles 
 
 `RateCard` says so once above the list in Settings, to someone whose copy has the row. `RateOffer` says when: seven study days after the first answer, with study on another day since. Closing the card, opening the store from it, and the row itself all count as the answer, kept as `rate` in `Settings.declinedOffers`. That set is in backups, so nobody who restores one is asked again.
 
+**Share OuiLearn**, the row after it, is in every copy. It sends one sentence and a link through the device's share menu, or copies them on a computer. The link goes to the store the copy came from (`StoreListing.page`), and to GitHub from any other copy.
+
 ## Around the app
 
 ### Speech

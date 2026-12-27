@@ -20,9 +20,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalClipboard
 import app.ouilearn.data.AnimationSpeed
 import app.ouilearn.data.AutoBackupSchedule
 import app.ouilearn.data.CardFont
@@ -36,6 +38,7 @@ import app.ouilearn.ui.about.rememberLinkOpener
 import app.ouilearn.ui.components.LocalHinge
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.tabletScreen
+import app.ouilearn.ui.feedback.Feedback
 import app.ouilearn.ui.notes.TakeNotesDialogs
 import app.ouilearn.ui.notes.TakenNotice
 import app.ouilearn.ui.notes.rememberTakeNotes
@@ -50,7 +53,9 @@ import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.percent
 import app.ouilearn.ui.platform.pointsWithMouse
+import app.ouilearn.ui.platform.rememberShareText
 import app.ouilearn.ui.platform.screenReaderOn
+import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_summary
@@ -123,6 +128,10 @@ import app.ouilearn.ui.res.settings_replay_tour
 import app.ouilearn.ui.res.settings_replay_tour_summary
 import app.ouilearn.ui.res.settings_report_buttons
 import app.ouilearn.ui.res.settings_report_buttons_help
+import app.ouilearn.ui.res.settings_share
+import app.ouilearn.ui.res.settings_share_copies
+import app.ouilearn.ui.res.settings_share_message
+import app.ouilearn.ui.res.settings_share_sends
 import app.ouilearn.ui.res.settings_small_tabs
 import app.ouilearn.ui.res.settings_small_tabs_help
 import app.ouilearn.ui.res.settings_tabs_text_size
@@ -411,6 +420,21 @@ internal fun DataFolder(
     ActionRow(stringResource(Res.string.reset_title), stringResource(Res.string.reset_summary)) { resetDialog = true }
 }
 
+/** Sends a line about the app with the address of its page: in the store this copy came from, or else on GitHub. */
+@Composable
+private fun ShareAppRow(vm: SettingsViewModel) {
+    val message = stringResource(Res.string.settings_share_message, appContainer().storeListing?.page ?: Feedback.REPO)
+    val share = rememberShareText()
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
+    ActionRow(
+        stringResource(Res.string.settings_share),
+        stringResource(if (share == null) Res.string.settings_share_copies else Res.string.settings_share_sends),
+    ) {
+        if (share?.invoke(message) != true) scope.launch { if (clipboard.setText(message)) vm.showMessage(SettingsMessage.MessageCopied) }
+    }
+}
+
 /** Help, the tour and feedback. */
 @Composable
 internal fun AboutFolder(
@@ -437,6 +461,7 @@ internal fun AboutFolder(
             listing.rate()
         }
     }
+    ShareAppRow(vm)
     ActionRow(stringResource(Res.string.settings_replay_tour), pluralStringResource(Res.plurals.settings_replay_tour_summary, TOUR_PAGES, TOUR_PAGES)) {
         vm.update { it.copy(tutorialSeen = false) }
         onTutorial()

@@ -72,6 +72,7 @@ class GooglePlayListingTest {
         val opened = shadowOf(context as Application).nextStartedActivity
         assertEquals("com.android.vending", opened.`package`)
         assertEquals(page, opened.dataString)
+        assertEquals("what is shared", page, GooglePlayListing(context).page)
     }
 
     @Test

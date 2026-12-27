@@ -82,6 +82,7 @@ class SettingsSearch(query: String) {
             bug bogue problem issue feedback contact email courriel error probleme erreur = report a bug, signaler un bug, signaler un bogue
             avis = report a bug, signaler un bug, signaler un bogue, rate ouilearn, noter ouilearn
             rate rating star play store noter evaluer evaluation etoile = rate ouilearn, noter ouilearn
+            share send partager envoyer recommend friend link recommander conseiller ami lien = share ouilearn, partager ouilearn
             version licence license privacy credit about confidentialite propos = about ouilearn, a propos de ouilearn
             icon logo icone = icon, icone
             foldable hinge flip flex pliable plier charniere = the fold when, pliure

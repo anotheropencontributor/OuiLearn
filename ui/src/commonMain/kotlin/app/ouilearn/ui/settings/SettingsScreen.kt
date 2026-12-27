@@ -189,6 +189,7 @@ import app.ouilearn.ui.res.region_quebec
 import app.ouilearn.ui.res.reminder_permission_denied
 import app.ouilearn.ui.res.routine_paste
 import app.ouilearn.ui.res.routine_paste_body
+import app.ouilearn.ui.res.routine_share_copied
 import app.ouilearn.ui.res.settings_about
 import app.ouilearn.ui.res.settings_appearance
 import app.ouilearn.ui.res.settings_appearance_preview
@@ -894,6 +895,7 @@ internal val SettingsMessage.text: StringResource
         SettingsMessage.BackupExported -> Res.string.backup_exported
         SettingsMessage.BackupIncomplete -> Res.string.backup_incomplete
         SettingsMessage.AnkiExported -> Res.string.anki_exported
+        SettingsMessage.MessageCopied -> Res.string.routine_share_copied
         SettingsMessage.BackupImported -> Res.string.backup_imported
         SettingsMessage.BackupFailed -> Res.string.backup_failed
         SettingsMessage.BackupUnreadable -> Res.string.backup_unreadable

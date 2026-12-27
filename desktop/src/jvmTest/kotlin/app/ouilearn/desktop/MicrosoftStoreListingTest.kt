@@ -40,6 +40,9 @@ class MicrosoftStoreListingTest {
     fun withNeitherNothingHappens() = assertEquals(listOf(review, website), opened { false })
 
     @Test
+    fun itsWebsiteIsWhatIsShared() = assertEquals(website.toString(), MicrosoftStoreListing {}.page)
+
+    @Test
     fun onlyTheStoreCopyCanBeRated() {
         for (storeCopy in listOf(true, false)) {
             val container = DesktopContainer(Files.createTempDirectory("ouilearn").toFile(), "test", storeCopy)

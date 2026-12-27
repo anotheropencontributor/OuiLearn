@@ -49,6 +49,9 @@ enum class SettingsMessage {
     /** The backup lacks the latest changes, which the device can't save yet. */
     BackupIncomplete,
     AnkiExported,
+
+    /** The line about the app, where the device has no share menu. */
+    MessageCopied,
     BackupImported,
     BackupFailed,
     BackupUnreadable,

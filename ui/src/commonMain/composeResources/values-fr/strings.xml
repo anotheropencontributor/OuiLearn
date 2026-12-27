@@ -1182,6 +1182,10 @@
     <string name="settings_rate_card_microsoft">Vous pouvez laisser une note ou un avis dans le Microsoft Store. Le lien se trouve aussi dans Aide et à propos.</string>
     <string name="settings_rate_open_google">Ouvrir Google Play</string>
     <string name="settings_rate_open_microsoft">Ouvrir le Microsoft Store</string>
+    <string name="settings_share">Partager OuiLearn</string>
+    <string name="settings_share_sends">Envoie un message avec un lien vers l’application</string>
+    <string name="settings_share_copies">Copie un message avec un lien vers l’application</string>
+    <string name="settings_share_message">OuiLearn est une application gratuite pour apprendre le français : %1$s</string>
     <string name="settings_whats_new">Nouveautés</string>
     <string name="settings_whats_new_summary">Les notes de la version %1$s, en anglais, dans votre navigateur</string>
     <string name="settings_level_check_summary">Comparer des phrases d’exemple de A1 à C2 pour choisir ou ajuster votre niveau</string>

@@ -11,7 +11,11 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.Clipboard
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -34,16 +38,18 @@ import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.Store
 import app.ouilearn.ui.platform.StoreListing
 import app.ouilearn.ui.platform.nowMillis
+import java.awt.datatransfer.DataFlavor
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 
-/** The card over the list in Settings that says the app can be rated, and the row that stays. */
+/** The card over the list in Settings that says the app can be rated, and the rows under Help and about to rate and to share it. */
 @OptIn(ExperimentalTestApi::class)
 class RateCardTest {
     private class Listing(override val store: Store) : StoreListing {
+        override val page = "https://example.org/ouilearn"
         var opened = 0
 
         override fun rate() {
@@ -84,9 +90,11 @@ class RateCardTest {
     }
 
     /** Opens Settings in a window as wide as a phone, or as a computer's. */
-    private fun settings(services: AppServices, wide: Boolean = false, test: DesktopComposeUiTest.() -> Unit) =
+    private fun settings(services: AppServices, wide: Boolean = false, clipboard: Clipboard? = null, test: DesktopComposeUiTest.() -> Unit) =
         runDesktopComposeUiTest(width = if (wide) 1280 else 412, height = 915) {
-            setContent { AppScreens(services, launch = null, onLaunchHandled = {}) }
+            setContent {
+                CompositionLocalProvider(LocalClipboard provides (clipboard ?: LocalClipboard.current)) { AppScreens(services, launch = null, onLaunchHandled = {}) }
+            }
             click("Settings")
             waitFor("Help and about")
             test()
@@ -141,6 +149,25 @@ class RateCardTest {
             click("Help and about")
             waitFor("Report a bug")
             assertFalse(shows("Rate OuiLearn"))
+        }
+    }
+
+    /** A computer has no share menu. */
+    @Test
+    fun shareCopiesALinkToWhereTheCopyCameFrom() = withDesktopApp { app ->
+        for ((listing, link) in listOf(Listing(Store.MicrosoftStore) to "https://example.org/ouilearn", null to "https://github.com/anotheropencontributor/OuiLearn")) {
+            val system = java.awt.datatransfer.Clipboard("test")
+            val clipboard = object : Clipboard {
+                override suspend fun getClipEntry(): ClipEntry? = null
+                override suspend fun setClipEntry(clipEntry: ClipEntry?) = Unit
+                override val nativeClipboard = system
+            }
+            settings(app.from(listing), clipboard = clipboard) {
+                click("Help and about")
+                click("Share OuiLearn")
+                waitFor("Message copied")
+                assertEquals("OuiLearn is a free app for learning French: $link", system.getData(DataFlavor.stringFlavor))
+            }
         }
     }
 

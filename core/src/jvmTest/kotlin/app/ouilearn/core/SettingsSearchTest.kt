@@ -65,6 +65,8 @@ class SettingsSearchTest {
         finds("rating", "settings_rate")
         finds("play store", "settings_rate")
         finds("évaluer", "settings_rate")
+        finds("recommend", "settings_share")
+        finds("partager", "settings_share")
         finds("avis", "settings_rate", "feedback_bug")
         finds("target", "settings_retention", "settings_daily_goal")
         finds("foldable", "settings_follow_fold")

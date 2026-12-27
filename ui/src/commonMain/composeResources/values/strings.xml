@@ -1180,6 +1180,10 @@
     <string name="settings_rate_card_microsoft">You can leave a rating or a review in the Microsoft Store. The link is also in Help and about.</string>
     <string name="settings_rate_open_google">Open Google Play</string>
     <string name="settings_rate_open_microsoft">Open the Microsoft Store</string>
+    <string name="settings_share">Share OuiLearn</string>
+    <string name="settings_share_sends">Sends a message with a link to the app</string>
+    <string name="settings_share_copies">Copies a message with a link to the app</string>
+    <string name="settings_share_message">OuiLearn is a free app for learning French: %1$s</string>
     <string name="settings_whats_new">What’s new</string>
     <string name="settings_whats_new_summary">The release notes for %1$s, in your browser</string>
     <string name="settings_level_check_summary">Compare sample sentences from A1 to C2 to pick or update your level</string>

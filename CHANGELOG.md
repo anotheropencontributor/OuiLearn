@@ -182,7 +182,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Holding Enter a little too long after a typed answer no longer skips the page that says whether it was right.
 - If OuiLearn can't use its folder, the drive can't lock files, or a newer version has already opened your progress, a window says why. It used to close without a word.
 - With a mouse, you can select French to copy without the page sliding away. A right-click on a paragraph also has **Copy the French**. On a Windows touchscreen, a finger scrolls the pages.
-- On a word's page, a click on a line in the full list of lessons and texts opens it. It used to close OuiLearn with an error, and so could a click on the small label of a button.
+- On a word's page, a click on a line in the full list of lessons and texts opens it. It used to close OuiLearn with an error, and so could a click on the small label of a button. Selecting a French sentence with the mouse just as its page opened could do the same.
 - On Windows, OuiLearn reads with the Québec voices of Windows. On a Mac, a French voice you downloaded in a better quality is used first. On Linux, OuiLearn reads with eSpeak NG when Speech Dispatcher doesn't start. A voice you add while OuiLearn is open works at once.
 - The menu bar has the app's colours, also in the dark theme, and so does the title bar on a Mac. On Linux, OuiLearn follows the desktop between light and dark while it is open, and has the right size at 125, 150, and 175%.
 - OuiLearn follows the reduced motion setting of Windows, macOS, and GNOME.

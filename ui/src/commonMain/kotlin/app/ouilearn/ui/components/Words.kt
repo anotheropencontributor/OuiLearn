@@ -632,14 +632,10 @@ fun MarkedText(
     french: Boolean = true,
 ) {
     val found = remember(text, words) { words?.find(text.text).orEmpty() }
-    if (found.isEmpty()) {
-        Text(if (french) saidInFrench(text) else text, modifier, color = color, style = style)
-        return
-    }
     val tap by rememberUpdatedState(onWord)
     val textColor = color.takeOrElse { style.color.takeOrElse { LocalContentColor.current } }
     val pressed = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
-    val annotated: AnnotatedString = remember(text, found, textColor, pressed) {
+    val annotated: AnnotatedString = if (found.isEmpty()) (if (french) saidInFrench(text) else text) else remember(text, found, textColor, pressed) {
         // Styles of our own, so Material doesn't paint every word as a blue, underlined link.
         val styles = TextLinkStyles(
             style = SpanStyle(color = textColor, textDecoration = TextDecoration.None),
@@ -662,9 +658,11 @@ fun MarkedText(
             .distinctBy { it.tapped().id }
             .map { f -> CustomAccessibilityAction(meaningOf.replace("%1\$s", f.surface)) { tap(f.tapped()); true } }
     }
+    // The words can come a moment after the page. The text has to stay the same Text then: one that is
+    // being selected when another takes its place ends the app.
     Text(
         annotated,
-        modifier
+        if (found.isEmpty()) modifier else modifier
             .clearAndSetSemantics {
                 this.text = spoken
                 getTextLayoutResult { results -> layout?.let { results += it; true } ?: false }

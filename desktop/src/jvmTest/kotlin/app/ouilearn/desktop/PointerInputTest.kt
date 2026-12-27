@@ -13,9 +13,13 @@ package app.ouilearn.desktop
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -29,14 +33,20 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.rightClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.WordMarker
 import app.ouilearn.ui.components.AppSheet
+import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.MenuAction
 import app.ouilearn.ui.components.RightClickMenu
 import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.WordMarks
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -66,6 +76,34 @@ class PointerInputTest {
         onNodeWithText("chat").performMouseInput { rightClick() }
         onNodeWithText("Copy the French").performClick()
         runOnIdle { assertEquals(true, copied) }
+    }
+
+    /** The words of a page can be clicked a moment after it opens, and by then its text may already be being selected. */
+    @Test
+    fun aTextBeingSelectedCanGetItsWords() = runComposeUiTest {
+        var marks by mutableStateOf<WordMarks?>(null)
+        setContent {
+            SelectableText {
+                Column {
+                    MarkedText("Le chat dort.", marks, TextStyle.Default, onWord = {})
+                    BasicText("The cat is asleep.")
+                }
+            }
+        }
+        onNodeWithText("Le chat dort.").performMouseInput {
+            moveTo(centerLeft)
+            press()
+            moveTo(center)
+        }
+        waitForIdle()
+        marks = WordMarks(WordMarker(listOf(MarkWord("chat", "chat", "cat", Level.A1))), null, Level.A1, emptySet(), underline = false)
+        waitForIdle()
+        onNodeWithText("The cat is asleep.").performMouseInput {
+            moveTo(center)
+            moveTo(centerRight)
+            release()
+        }
+        onNodeWithText("Le chat dort.").assertExists()
     }
 
     /** The list of every lesson and text with a word opens from the selectable part of the word's page. */

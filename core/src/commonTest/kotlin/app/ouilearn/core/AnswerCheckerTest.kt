@@ -765,6 +765,8 @@ class AnswerCheckerTest {
         assertEquals("ne jamais", Punctuation.spoken("ne… jamais"))
         assertEquals("soit, soit", Punctuation.spoken("soit… soit…"))
         assertEquals("avoir, ans", Punctuation.spoken("avoir … ans"))
+        assertEquals("Ne pas", Punctuation.spoken("Ne… pas"))
+        assertEquals("ne jamais", Punctuation.spoken("ne … jamais"))
         assertEquals("où est ?, où sont ?", Punctuation.spoken("où est… ? / où sont… ?"))
         assertEquals("49 3", Punctuation.spoken("49.3"))
         assertEquals("afin de", Punctuation.spoken("afin de + infinitif / afin que + subjonctif"))

@@ -90,7 +90,7 @@ object Punctuation {
     private val someone = Regex("\\bqqn\\b")
     private val something = Regex("\\bqqch\\b")
     /** A gap with a word after it: « soit… soit… », « il y a… et… ». « Ne… jamais » is said in one go. */
-    private val gap = Regex("(?<!\\bne)\\s*…\\s*(?=\\p{L})")
+    private val gap = Regex("(?<!\\b[Nn]e)(?<!\\s)\\s*…\\s*(?=\\p{L})")
     /** « le 49.3 » is said « le quarante-neuf trois ». */
     private val pointInNumber = Regex("(?<=\\d)\\.(?=\\d)")
     private val spaces = Regex("\\s+")

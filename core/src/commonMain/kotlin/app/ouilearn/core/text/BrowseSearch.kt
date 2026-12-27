@@ -101,8 +101,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
 
     val isEmpty get() = full.isEmpty()
 
-    /** One or two letters are inside most words, so they only count where a word starts: "a" isn't in « chat ». */
-    private val onlyStarts = full.length < 3 && full.any { it.isLetterOrDigit() }
+    /** One or two letters are inside most words, so they only count where a word starts: "a" isn't in « chat », nor the "p" of « la p ». */
+    private fun isIn(searchText: String, typed: String): Boolean =
+        if (typed.length < 3 && typed.any { it.isLetterOrDigit() }) startsAWord(searchText, typed) else typed in searchText
 
     /** Three letters or fewer, which may only be the start of what is being typed. */
     val isShort get() = full.length < 4
@@ -113,7 +114,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     }
 
     fun matches(searchText: String) = isEmpty || always in searchText && (
-        fulls.any { if (onlyStarts) startsAWord(searchText, it) else it in searchText } || bares.any { it in searchText } ||
+        fulls.any { isIn(searchText, it) } || bares.any { isIn(searchText, it) } ||
             otherReading != null && startsAWord(searchText, otherReading) || isForm(searchText) || isMeaning(searchText, nouns)
         ) || inOtherWords.isNotEmpty() && alwaysInOther in searchText && isMeaning(searchText, inOtherWords)
 

@@ -244,6 +244,7 @@ class BundledSearchTest {
         // What a card shows still comes before what another only takes as an answer.
         assertEquals("professeur", found("teachers").first().substringBefore(" / "))
         assertTrue("mince" in found("min"))
+        assertEquals("allons-y !", found("let's").first())
     }
 
     @Test
@@ -258,6 +259,8 @@ class BundledSearchTest {
     fun theSmallWordsOfAnEnglishPhraseAreNotFrench() = search {
         for (typed in listOf("a cup of tea", "a bottle of wine", "as soon as the")) assertFalse(typed, "avoir" in found(typed))
         assertFalse("hâve" in found("to have a laugh"))
-        for (typed in listOf("il a", "tu as mangé", "a été mangé")) assertTrue(typed, found(typed).any { it == "avoir" || it == "manger" })
+        assertTrue("me" in found("from me"))
+        // « On a invité » and « il a hérité », on their way.
+        for (typed in listOf("on a in", "il a her", "il a", "tu as mangé", "a été mangé")) assertTrue(typed, found(typed).any { it == "avoir" || it == "manger" })
     }
 }

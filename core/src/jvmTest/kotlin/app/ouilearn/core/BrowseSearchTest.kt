@@ -34,6 +34,9 @@ class BrowseSearchTest {
         assertTrue(BrowseSearch("ca").matches("chat | cat"))
         assertFalse(BrowseSearch("at").matches("chat | cat"))
         assertTrue(BrowseSearch("hat").matches("chat | cat"))
+        // Without its article too.
+        assertFalse(BrowseSearch("la p").matches("grippe | flu"))
+        assertTrue(BrowseSearch("la p").matches("porte | door"))
         assertTrue(BrowseSearch("-er").matches("verbe en -er | verb in -er"))
     }
 

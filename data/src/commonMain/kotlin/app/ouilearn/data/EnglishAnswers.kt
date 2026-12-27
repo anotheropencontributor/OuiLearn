@@ -35,9 +35,9 @@ class EnglishAnswers internal constructor(keys: List<Pair<String, List<String>>>
         return if (key.length == 1 && typed.trim().length > 1) emptySet() else cards[key].orEmpty().toSet()
     }
 
-    /** The IDs of the cards that take what [typed] is the plural of: "flashcards" is of "flashcard". */
+    /** The IDs of the cards that take what [typed] is the plural of: "flashcards" is of "flashcard", and "let's" isn't of "let". */
     fun ofPlural(typed: String): Set<String> =
-        EnglishPlurals.singulars(BrowseSearch.normalize(typed, strictAccents = false)).flatMapTo(LinkedHashSet(), ::of)
+        EnglishPlurals.singulars(BrowseSearch.normalize(typed, strictAccents = false)).filter { it.last().isLetter() }.flatMapTo(LinkedHashSet(), ::of)
 
     /** Those of [of] that take [typed] with its "to": "to strain", and not « papa », which takes "pa", for "to pa". */
     fun withTo(typed: String): Set<String> = cards[VERB + BrowseSearch.answerKey(typed)].orEmpty().toSet()

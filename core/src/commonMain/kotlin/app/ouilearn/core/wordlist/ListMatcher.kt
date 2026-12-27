@@ -101,8 +101,12 @@ class ListMatcher(private val marker: WordMarker) {
 
     private fun looksFrench(text: String): Boolean = ListedFrench.read(text).let { TypedNoun.read(it.text).article || written(it).isNotEmpty() }
 
-    private fun isEnglishFor(text: String, figures: String): Boolean =
-        numberCards(figures).any { id -> marker.word(id)?.gloss.orEmpty().split(',', ';').any { it.trim().equals(text.trim(), ignoreCase = true) } }
+    /** Whether [text] is the English for the number in [figures], and not the French too, as « six » and « second » are. */
+    private fun isEnglishFor(text: String, figures: String): Boolean {
+        val cards = numberCards(figures)
+        return cards.any { id -> marker.word(id)?.gloss.orEmpty().split(',', ';').any { it.trim().equals(text.trim(), ignoreCase = true) } } &&
+            written(ListedFrench.read(text)).none { it.id in cards }
+    }
 
     /** The words of [list] in its order, each once, with [entries] of those [wanted]. */
     fun items(list: WordList, englishFirst: Boolean, entries: Map<String, Entry>): List<ListItem> {

@@ -220,6 +220,10 @@ The dashed underline is on by default, and one switch turns it off in Settings o
 
 The app recognises a word in its other forms too, irregular verbs included. Where one spelling could be two words, the app goes by the words around it. For a participle that is also an adjective, such as « déplacé » (moved, or uncalled for), the sheet offers the other reading as well. An everyday word spelled like a rarer noun (« il est », « son livre ») is only taken as the noun after a determiner. A word used only in France or only in Québec never takes the spelling of a general word, because a wrong meaning is worse than none.
 
+### Conjugations on a verb's page
+
+The conjugations stand right under the buttons, above the synonyms. The page of a common verb goes on for several screens of examples, expressions, and texts, and a learner who opens it to check a form shouldn't have to scroll past them all. Folded, they take one row, so the synonyms stay on the first screen. That row names the auxiliary and the past participle, so the page has no separate line for an unusual passé composé, as a study card does.
+
 ### Expressions on a word's page
 
 A word is often learned for what it is said with: « besoin » matters mostly in « avoir besoin de ». So its page shows the constructions first, then the expressions, below its own examples. A very common verb is in so many that they say little about it, so « faire » shows only those with no other word to look up. An expression mostly used in the other region shows with its label, unless the learner has turned the other region's words off.

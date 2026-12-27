@@ -35,6 +35,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The page shows the constructions, linking words, and expressions that use the word, such as « avoir besoin de » on the page of « besoin ». It also leads to the word's topics, to its grammar points, and to any common mistake about it. From a verb, you can go on to practice on that verb.
 - An expression's page leads to its main words, its families, and the lessons that practise it.
 - Synonyms, opposites, and examples come before the sentences from lessons and texts, so you see them without scrolling.
+- A verb's conjugations are near the top of its page, right above the synonyms. They take the place of the line with the passé composé.
 - What the other region says is now under **Synonyms**, with its label and the wording it stands for. With **Show region-specific equivalents** off, **Opposites** also leaves out the other region's words.
 - When OuiLearn has a card that says the same as one of your own, you can join the two on either page. The built-in card takes over your progress, and what you wrote is kept in its note.
 - A card of your own no longer has the button to report a problem, which would have made its text public.

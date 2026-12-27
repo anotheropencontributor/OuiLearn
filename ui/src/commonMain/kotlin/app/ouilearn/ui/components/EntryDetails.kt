@@ -339,6 +339,8 @@ fun EntryMeaning(
     modifier: Modifier = Modifier,
     meanings: List<String> = entry.en,
     centred: Boolean = false,
+    /** Whether to show a passé composé that can't be guessed. A verb's page has it in the conjugations. */
+    past: Boolean = true,
     onExplicitSetting: (() -> Unit)? = null,
 ) {
     Column(
@@ -353,7 +355,7 @@ fun EntryMeaning(
             Text(all, style = style, textAlign = align, modifier = Modifier.asTallAsLetters(all, style, balanced = centred))
         }
         ExplicitPart(entry, settings, align, onExplicitSetting)
-        FormsLine(entry, settings, align)
+        FormsLine(entry, settings, align, past)
     }
 }
 
@@ -443,7 +445,7 @@ private fun DifferencesSection(entry: Entry, onOpenEntry: ((id: String, term: St
 
 /** The forms that can't be guessed from the headword: « belle », « yeux », « il est né ». */
 @Composable
-private fun FormsLine(entry: Entry, settings: Settings, align: TextAlign) {
+private fun FormsLine(entry: Entry, settings: Settings, align: TextAlign, past: Boolean) {
     val deck = appContainer().deck
     val inflection by produceState<Inflection?>(null, entry.id) { value = deck.answers.inflection(entry) }
     // The word as the 1990 spelling reform writes it, or as it was written before: « weekend », « boite ».
@@ -456,7 +458,7 @@ private fun FormsLine(entry: Entry, settings: Settings, align: TextAlign) {
             if (forms.invariable) add(stringResource(Res.string.forms_invariable))
             if (forms.plural.isNotEmpty()) add(stringResource(Res.string.forms_plural, forms.plural.joinToString(", ")))
             forms.beforeVowel?.let { add(stringResource(Res.string.forms_before_vowel, it)) }
-            forms.pastTense?.let { add(stringResource(Res.string.forms_past, it)) }
+            forms.pastTense?.takeIf { past }?.let { add(stringResource(Res.string.forms_past, it)) }
         }
         otherSpelling?.let { add(stringResource(Res.string.forms_also_written, fr(it))) }
     }

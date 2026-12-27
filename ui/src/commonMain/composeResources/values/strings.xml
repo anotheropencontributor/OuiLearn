@@ -467,7 +467,7 @@
         <item quantity="other">%1$d reviews of other words</item>
     </plurals>
     <string name="rewards_topics_none">Put a topic in focus, and reviews of its words show up here</string>
-    <string name="conjugation_summary">Auxiliary: %1$s · Past participle: %2$s</string>
+    <string name="conjugation_summary">Auxiliary: %1$s · Past participle: %2$s</string>
     <string name="conjugation_no_compound_tenses">No compound tenses: the past participle isn’t used.</string>
     <string name="conjugation_aux_either">It can also take %1$s: %2$s.</string>
     <string name="conjugation_aux_object">With a direct object, it takes avoir: j’ai %1$s quelque chose.</string>

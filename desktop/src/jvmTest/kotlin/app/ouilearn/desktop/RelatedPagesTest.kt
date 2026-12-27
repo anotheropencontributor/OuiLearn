@@ -97,6 +97,17 @@ class RelatedPagesTest : RoundTests() {
         assertEquals(LinkKind.Word, opened.single().kind)
     }
 
+    /** A common verb's page goes on for several screens, so its conjugations aren't left for the end. */
+    @Test
+    fun conjugationsStandAboveTheSynonyms() = play({ EntryScreen("lx-partir-verb", onBack = {}, onEdit = {}) }) {
+        waitFor("Conjugations")
+        waitFor("Topics")
+        val shown = texts()
+        assertTrue(shown.indexOf("Conjugations") in 0 until shown.indexOf("Synonyms"), "$shown")
+        assertTrue(shown.indexOf("Synonyms") < shown.indexOf("Topics"), "$shown")
+        assertFalse(shown.any { it.startsWith("passé composé il") }, "$shown")
+    }
+
     /** « En raison de » is a linking word in Browse and in the trainer of that name, and no idiom here. */
     @Test
     fun linkingWordsHaveAHeadingOfTheirOwn() = play({ EntryScreen("lx-raison-noun", onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {
@@ -140,8 +151,6 @@ class RelatedPagesTest : RoundTests() {
     @Test
     fun aWordOpensTheOnesItIsMixedUpWith() = play({ EntryScreen("lx-voir-verb", onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {
         waitFor("Easily mixed up")
-        // The line of forms comes in above it.
-        waitFor("passé composé il a vu")
         onAllNodesWithText("regarder").onFirst().performScrollTo()
         press("regarder")
         assertEquals("lx-regarder-verb", opened.single().id)

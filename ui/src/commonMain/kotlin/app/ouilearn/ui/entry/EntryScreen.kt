@@ -93,6 +93,7 @@ import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.ConfirmDialog
+import app.ouilearn.ui.components.ConjugationSection
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.EntryMeaning
 import app.ouilearn.ui.components.FoldRow
@@ -537,10 +538,12 @@ private fun EntryPage(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     val narrow = !overviewShown(beside)
+                    val headTerm = entry.term
+                    val conjugation = remember(headTerm, entry.pos) { FrenchConjugator.conjugate(headTerm, entry.pos) }
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom, titlesPage = true)
-                            EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true, onExplicitSetting = onExplicitSetting)
+                            EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true, past = conjugation == null, onExplicitSetting = onExplicitSetting)
                         }
                     }
                     EntryStanding(state, entry, own = vm.custom, onAdd = { vm.learn() }, onMark = { vm.flag(it) })
@@ -568,6 +571,19 @@ private fun EntryPage(
                             french = { Text(stringResource(Res.string.notes_on_page), style = MaterialTheme.typography.titleMedium) },
                             under = { WordNoteRows(notes, onOpenNote) },
                         )
+                    }
+                    if (conjugation != null) {
+                        SelectableText(parts = true) {
+                            ConjugationSection(
+                                conjugation = conjugation,
+                                settings = state.settings,
+                                onSpeak = { vm.speak(it) },
+                                // A word only the other region uses still gets its English.
+                                englishGloss = ConjugationVerb.glossFor(entry.en, headTerm, state.settings.region)
+                                    ?: ConjugationVerb.glossFor(entry.en, headTerm),
+                                onPractise = askedAs?.let { verb -> ({ onOpenLink(AppLink(LinkKind.Verb, verb, verb)) }) },
+                            )
+                        }
                     }
                     // What is read from the lessons and texts comes later than the word on a slow phone. Everything it
                     // brings stands under the synonyms and opposites, so none of them moves away from a finger.
@@ -619,21 +635,6 @@ private fun EntryPage(
                             RelatedLinks(stringResource(Res.string.family_title), familyLinks(entry.tags), onOpenLink)
                             if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs) { onOpenLink(AppLink(LinkKind.Word, it.id, it.term)) }
                             participleLink?.let { link -> ParticipleRow(link) { onOpenLink(AppLink(LinkKind.Word, link.linkId, link.term)) } }
-                            val headTerm = entry.term
-                            val conjugation = remember(headTerm, entry.pos) {
-                                app.ouilearn.core.text.FrenchConjugator.conjugate(headTerm, entry.pos)
-                            }
-                            if (conjugation != null) {
-                                app.ouilearn.ui.components.ConjugationSection(
-                                    conjugation = conjugation,
-                                    settings = state.settings,
-                                    onSpeak = { vm.speak(it) },
-                                    // A word only the other region uses still gets its English.
-                                    englishGloss = ConjugationVerb.glossFor(entry.en, headTerm, state.settings.region)
-                                        ?: ConjugationVerb.glossFor(entry.en, headTerm),
-                                    onPractise = askedAs?.let { verb -> ({ onOpenLink(AppLink(LinkKind.Verb, verb, verb)) }) },
-                                )
-                            }
                         }
                     }
                 }

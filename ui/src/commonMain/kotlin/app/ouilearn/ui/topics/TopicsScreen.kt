@@ -144,7 +144,8 @@ private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, at: MutableIntState, o
         // The tiles have a height only once they are laid out.
         val _ = snapshotFlow { scroll.viewportSize }.first { it > 0 }
         fun height() = scroll.maxValue + scroll.viewportSize
-        if (scroll.value == 0 && at.intValue > 0) scroll.scrollTo(height() * at.intValue / topics.size)
+        // Rounded up, or the count below would land on the topic before, a further one at each turn.
+        if (scroll.value == 0 && at.intValue > 0) scroll.scrollTo((height() * at.intValue + topics.size - 1) / topics.size)
         snapshotFlow { scroll.value }.collect { at.intValue = it * topics.size / height() }
     }
     ScrollToTopOnReselect(scroll)

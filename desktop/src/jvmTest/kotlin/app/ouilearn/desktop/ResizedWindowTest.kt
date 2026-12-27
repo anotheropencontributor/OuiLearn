@@ -198,6 +198,30 @@ class ResizedWindowTest {
         }
     }
 
+    /** Opening and closing a phone over and over doesn't move Topics on by a topic each time. */
+    @Test
+    fun topicsKeepTheirPlaceHoweverOftenAPhoneIsOpened() = window { _, resize ->
+        resize(412, 915)
+        listOf("Browse", "Topics").forEach { click(it) }
+        waitFor("Work and careers")
+        mainClock.advanceTimeBy(1_000)
+        waitForIdle()
+        val page = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).fetchSemanticsNodes().maxBy { it.config[SemanticsProperties.VerticalScrollAxisRange].maxValue() }
+        val _ = runOnUiThread { page.config[SemanticsActions.ScrollBy].action?.invoke(0f, 900f) }
+        waitForIdle()
+        val places = List(5) {
+            resize(1280, 700)
+            mainClock.advanceTimeBy(500)
+            resize(412, 915)
+            mainClock.advanceTimeBy(500)
+            waitForIdle()
+            scrolled()
+        }
+        // The first time the tiles may still be coming in, so their height isn't final.
+        assertTrue(places.last() > 0f, "back at the top: $places")
+        assertEquals(places[1], places.last(), "$places")
+    }
+
     @Test
     fun aLowWindowReachesEveryTab() = window { _, resize ->
         resize(1000, 300)

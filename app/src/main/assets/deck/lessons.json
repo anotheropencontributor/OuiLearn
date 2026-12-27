@@ -6735,7 +6735,7 @@
    "level": "A1",
    "title": "Say whose it is",
    "title_fr": "Dire à qui c'est",
-   "goal": "Say my, your, his, and her, and tell ces from ses.",
+   "goal": "Say my, your, his, her, our, and their, and tell ces from ses.",
    "goal_fr": "Employer correctement mon, ton, son, notre, votre et leur, et distinguer ces et ses.",
    "tip": "Possessives agree with the thing owned, not with the owner: « sa mère » is his mother or her mother. Before a feminine word starting with a vowel or a silent h, use « mon, ton, son » to make it easier to say: « mon amie ». « Ses » (his, her) sounds the same as « ces » (these, those): « ses chaussures » says whose the shoes are, and « ces chaussures » points to them.",
    "words": [
@@ -15526,7 +15526,7 @@
    "level": "B1",
    "title": "What had already happened",
    "title_fr": "Ce qui s'était déjà passé : le plus-que-parfait",
-   "goal": "Go one step further back in the past.",
+   "goal": "Say what happened before another moment in the past.",
    "goal_fr": "Employer le plus-que-parfait pour remonter encore plus loin dans le passé.",
    "tip": "The plus-que-parfait is had done: « j'avais fini », « elle était partie ». It's made like the passé composé (past, a finished action), with avoir or être in the imparfait (past, a scene or a habit): « j'avais mangé », « nous étions arrivés ». Use it for something that happened before another past event: « quand je suis arrivé, le film avait commencé ». « Déjà » (already) often goes with it.",
    "words": [
@@ -23864,7 +23864,7 @@
    "level": "B2",
    "title": "Concede a point",
    "title_fr": "Faire une concession",
-   "goal": "Admit that someone has a point, then answer it.",
+   "goal": "Admit one thing, then say what is true all the same.",
    "goal_fr": "Dire « bien que » et « quand même » de plusieurs façons.",
    "tip": "« Bien que » and « quoique » (although) take the subjonctif (subjunctive): « bien qu'il soit tard ». « Même si » (even if, even though) takes the indicatif (the usual form). « Malgré » (despite) goes before a noun: « malgré la pluie ». « Avoir beau » and an infinitive says that an effort changes nothing: « j'ai beau essayer, je n'y arrive pas » (however hard I try, I can't do it). It comes first, and no « mais » follows. In conversation, « quand même » (anyway, even so) usually goes after the verb: « il pleut, mais on sort quand même ».",
    "words": [
@@ -28200,7 +28200,7 @@
    "title": "Read literary tenses",
    "title_fr": "Lire les temps littéraires",
    "goal": "Recognise the tenses of novels and other written stories.",
-   "goal_fr": "Reconnaître les temps des romans et du récit écrit.",
+   "goal_fr": "Reconnaître les temps des romans et des autres récits écrits.",
    "tip": "The passé simple is the past tense of novels, history books, and some news features. You won't hear it in conversation, so you only need to recognise it: read « il parla » as « il a parlé ». Verbs in -er end in -a and -èrent (il parla, ils parlèrent). Most others end in -it and -irent (il finit) or -ut and -urent (il lut), and « venir » and « tenir » in -int and -inrent (il vint). The two to learn first are « il fut » (être) and « il eut » (avoir). Most of the forms you'll meet are in the third person.",
    "words": [
     "lx-roman-noun",

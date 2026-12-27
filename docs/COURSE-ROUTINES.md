@@ -274,7 +274,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `a1-market` | Shop at the market | Ask for a kilo of tomatoes or a bottle of water, and pay.
 - `a1-moi-toi` | Moi, toi, lui, eux | Say with me, at your place, me too, and it's him.
 - `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
-- `a2-possessives` | Say whose it is | Say my, your, his, and her, and tell ces from ses.
+- `a2-possessives` | Say whose it is | Say my, your, his, her, our, and their, and tell ces from ses.
 - `a1-free-time` | Talk about your free time | Say what you do in your free time and how often.
 - `a2-plans` | Talk about your plans | Say what you're going to do, with aller and an infinitive.
 - `a1-imperative` | Tell someone what to do | Tell someone what to do, and what not to do.
@@ -317,7 +317,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 
 - `b1-story` | Tell a story | Set the scene, then say what happened.
 - `b1-errands` | The bank, the post office, and paperwork | Open an account, send a parcel, and get through an appointment with a form.
-- `b1-plus-que-parfait` | What had already happened | Go one step further back in the past.
+- `b1-plus-que-parfait` | What had already happened | Say what happened before another moment in the past.
 - `b1-recommend` | Recommend a film, a book, or a series | Say what a film, a book, or a series is about and whether it's worth it, without giving away the end.
 - `b1-subjunctive` | First steps with the subjonctif | Use the subjonctif (subjunctive) after il faut que, je veux que, pour que, and avant que.
 - `b1-opinion` | Give your opinion | Say what you think and ask others for their view.
@@ -355,7 +355,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b2-debate` | Build an argument | Put your points in order and answer the other side.
 - `b2-subjunctive-past` | The subjonctif passé | Use the subjonctif passé (past subjunctive) for something already done, after feelings, doubts, and bien que.
 - `b2-hedge` | Soften what you say | Hedge, soften, and avoid sounding blunt.
-- `b2-concession` | Concede a point | Admit that someone has a point, then answer it.
+- `b2-concession` | Concede a point | Admit one thing, then say what is true all the same.
 - `b2-mood-idioms` | Moods and feelings | Say how you feel with the right verb, and with the right strength.
 - `c1-emphasis` | Add emphasis | Highlight what matters with cleft sentences and dislocation.
 - `b2-anecdote` | Tell an anecdote | Tell a short, lively story that keeps people listening.

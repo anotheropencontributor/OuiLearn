@@ -171,7 +171,7 @@ class WordMarker(
             val goes = token.text == "rendez-vous" && i > 0 && tokens[i - 1].text == "vous" && joinable(text, tokens, i - 1, 2)
             // « Mets-en ! » agrees in Québec, but « mets-en deux dans le sac » puts some there.
             val puts = token.text == "mets-en" && i < tokens.lastIndex && joinable(text, tokens, i, 2)
-            val word = if (goes || puts) null else senses.pick(text, tokens, i)?.let { senses.withoutNames(text, token, senses.nameOrNot(text, tokens, i, it)) }
+            val word = if (goes || puts) null else senses.pick(text, tokens, i)?.let { senses.nameOrNot(text, tokens, i, it) }?.let { senses.withoutNames(text, token, it) }
             if (word != null || '-' !in token.text) {
                 out += TextWord(token.start, token.end, token.text, word, word?.let { senses.other(text, tokens, i, it) })
             } else {

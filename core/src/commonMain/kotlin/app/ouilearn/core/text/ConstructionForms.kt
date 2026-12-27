@@ -107,6 +107,7 @@ private val TENSES: Map<String, List<String>> = mapOf(
 
 /** Spellings no rule gives, by the card's term: another person, an agreement, or a word more in the middle. */
 internal val ALSO_WRITTEN: Map<String, List<String>> = mapOf(
+    "a priori" to listOf("à priori"),
     "à en croire + nom" to listOf("à l en croire", "à les en croire", "à vous en croire"),
     "à ta place, je + conditionnel" to listOf("à votre place je", "à sa place je", "à leur place je"),
     "après avoir / être + participe passé" to listOf("après être", "après m être", "après t être", "après s être", "après nous être", "après vous être"),

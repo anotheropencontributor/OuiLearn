@@ -100,16 +100,26 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
 
     /**
      * The country where « Suisse » and « Japon » have a capital, and the other word where they have none:
-     * « une montre suisse », « des japons anciens ». « Un Suisse » is someone from there.
+     * « une montre suisse », « des japons anciens ». « Un Suisse », « le Suisse », « les Suisses », and « il est Suisse »
+     * speak of people.
+     * Null for a feast that is someone's name or a place: « le lac Saint-Jean ».
      */
-    fun nameOrNot(text: String, tokens: List<Token>, i: Int, word: MarkWord): MarkWord {
+    fun nameOrNot(text: String, tokens: List<Token>, i: Int, word: MarkWord): MarkWord? {
         val token = tokens[i]
+        val before = tokens.getOrNull(i - 1)?.text?.takeIf { joinable(text, tokens, i - 1, 2) }
+        if (word.term in FEASTS && before !in BEFORE_FEASTS) return null
+        // « Toussaint Louverture ».
+        if (word.term in FEASTS && before != "la" && tokens.getOrNull(i + 1)?.let { text[it.start].isUpperCase() && joinable(text, tokens, i, 2) } == true) return null
         val listed = words.listed(token.text).filter { !it.grammar }
         if (listed.size < 2) return word
-        if (!text[token.start].isUpperCase()) return if (Articles.isName(word.term)) listed.firstOrNull { !Articles.isName(it.term) } ?: word else word
-        val name = listed.firstOrNull { Articles.isName(it.term) && it.term == text.substring(token.start, token.end) } ?: return word
-        val before = tokens.getOrNull(i - 1)?.text?.takeIf { joinable(text, tokens, i - 1, 2) }
-        return if (before == "un" || before == "une") listed.firstOrNull { it != name } ?: word else name
+        val other = listed.firstOrNull { !Articles.isName(it.term) } ?: word
+        if (!text[token.start].isUpperCase()) return if (Articles.isName(word.term)) other else word
+        val name = listed.firstOrNull { Articles.isName(it.term) && it.term.equals(token.text, ignoreCase = true) }
+        return when {
+            name == null -> if (Articles.isName(word.term)) other else word
+            before == "un" || before == "une" || before in ETRE_AUX || (before == "le" && name.term == "Suisse") -> other
+            else -> name
+        }
     }
 
     /**
@@ -633,6 +643,9 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
     }
 
     internal companion object {
+        /** Feasts with the name of a saint, and what stands before them: « à la Saint-Jean », « vacances de Toussaint ». */
+        private val FEASTS = setOf("Saint-Jean", "Saint-Valentin", "Toussaint")
+        private val BEFORE_FEASTS = setOf(null, "la", "de", "bonne", "joyeuse", "belle", "cette", "chaque", "pour", "avant", "après", "depuis", "et", "ou")
         /**
          * Whether « plu » at token [i] comes from « plaire » and not « pleuvoir »: with someone it pleased
          * (« ça lui a plu »), after « être » (« ils se sont plu ici »), or with a subject that isn't « il ».

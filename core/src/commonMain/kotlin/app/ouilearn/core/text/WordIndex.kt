@@ -87,6 +87,11 @@ internal class WordIndex(
                 }
                 continue
             }
+            // « Des plats faits maison », « des tartes faites maison ». « Bleu marine » has no feminine, and never changes.
+            if (word.isAdjective() && ' ' in word.term && word.feminine.isNotEmpty()) {
+                for (term in listOf(word.term) + word.feminine) agreeingForms(tokens(term).map { it.text }).forEach { put(it, word) }
+                continue
+            }
             // Lexique already lists the real forms of these, irregular ones included.
             if (word.id in listed) continue
             val tokens = tokens(word.term).map { it.text }

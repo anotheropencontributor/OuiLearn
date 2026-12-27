@@ -6028,11 +6028,6 @@
    "en": [
     "clementine"
    ],
-   "synonyms": [
-    {
-     "term": "mandarine"
-    }
-   ],
    "examples": [
     {
      "fr": "Les clémentines sont faciles à éplucher.",
@@ -6040,8 +6035,7 @@
     }
    ],
    "accept": [
-    "tangerine",
-    "satsuma"
+    "tangerine"
    ]
   },
   {
@@ -6088,11 +6082,6 @@
    "gender": "f",
    "en": [
     "media library"
-   ],
-   "synonyms": [
-    {
-     "term": "bibliothèque"
-    }
    ],
    "examples": [
     {
@@ -6200,19 +6189,11 @@
    "en": [
     "bus shelter"
    ],
-   "synonyms": [
-    {
-     "term": "abri"
-    }
-   ],
    "examples": [
     {
      "fr": "Il pleut, on va attendre sous l'abribus.",
      "en": "It's raining, let's wait in the bus shelter."
     }
-   ],
-   "accept": [
-    "bus stop"
    ]
   },
   {
@@ -6521,7 +6502,7 @@
      "en": "Thomas has been my best friend since primary school."
     }
    ],
-   "notes": "Feminine: meilleure amie. Plural: des meilleurs amis, des meilleures amies.",
+   "notes": "Plural: des meilleurs amis, des meilleures amies.",
    "accept": [
     "best mate"
    ]
@@ -6782,7 +6763,7 @@
      "en": "The children want chocolate spread at breakfast."
     }
    ],
-   "notes": "The kind you put on bread, most often made with chocolate and hazelnuts. Plural: des pâtes à tartiner.",
+   "notes": "The kind you put on bread, most often made with chocolate and hazelnuts. Plural: des pâtes à tartiner. In Québec, any spread is « une tartinade ».",
    "accept": [
     "spread",
     "chocolate hazelnut spread",
@@ -7715,10 +7696,7 @@
      "en": "We spent the day at an amusement park."
     }
    ],
-   "notes": "Plural: des parcs d'attractions.",
-   "accept": [
-    "funfair"
-   ]
+   "notes": "Plural: des parcs d'attractions."
   },
   {
    "id": "salon-de-coiffure",
@@ -7739,8 +7717,7 @@
    "notes": "To say you're going to one, « aller chez le coiffeur ». Plural: des salons de coiffure.",
    "accept": [
     "barbershop",
-    "barber's",
-    "beauty salon"
+    "barber's"
    ]
   },
   {
@@ -8416,7 +8393,7 @@
      "en": "He sleeps with his teddy bear."
     }
    ],
-   "notes": "Children say « nounours ». The spelling stays the same in the plural.",
+   "notes": "Children say « nounours ». The spelling stays the same in the plural. In Québec, any soft toy is « un toutou ».",
    "accept": [
     "teddy"
    ]
@@ -8849,7 +8826,7 @@
    "examples": [
     {
      "fr": "Combien de fois par semaine tu fais du sport ?",
-     "en": "How often do you do sport in a week?"
+     "en": "How many times a week do you do sport?"
     }
    ],
    "tags": [
@@ -9104,7 +9081,6 @@
    ],
    "accept": [
     "never any more",
-    "no more",
     "never ever again"
    ]
   },
@@ -9354,6 +9330,7 @@
    ],
    "accept": [
     "safe journey home",
+    "welcome back",
     "safe trip home",
     "have a good trip back",
     "have a safe journey home",
@@ -9685,10 +9662,7 @@
      "en": "It's very cold in Quebec in January."
     }
    ],
-   "notes": "« Au Québec » is in or to the province, and « à Québec » is in or to the city, which has no article. The adjective is « québécois ».",
-   "accept": [
-    "Quebec City"
-   ]
+   "notes": "« Au Québec » is in or to the province, and « à Québec » is in or to the city, which has no article. The adjective is « québécois »."
   },
   {
    "id": "canada",
@@ -10313,7 +10287,7 @@
      "en": "Christopher Columbus's voyage to America dates from 1492."
     }
    ],
-   "notes": "« En Amérique » is both in and to America. The adjective is « américain ». The whole continent. « L'Amérique du Nord » is North America and « l'Amérique du Sud » is South America. For the country, les États-Unis is more usual.",
+   "notes": "Means the whole continent. « En Amérique » is both in and to America. The adjective is « américain ». « L'Amérique du Nord » is North America and « l'Amérique du Sud » is South America. For the country, les États-Unis is more usual.",
    "accept": [
     "Americas"
    ]
@@ -83324,7 +83298,7 @@
      "region": "fr"
     }
    ],
-   "notes": "Short for voiture de transport avec chauffeur. It is booked ahead, unlike a taxi. The plural doesn't change: des VTC.",
+   "notes": "Short for voiture de transport avec chauffeur. It has to be booked: only a taxi can be hailed in the street. The plural doesn't change: des VTC.",
    "accept": [
     "minicab",
     "ride-hail car",
@@ -83502,6 +83476,7 @@
     {
      "term": "parcmètre",
      "gender": "m",
+     "region": "fr",
      "card": "lx-parcmetre-noun"
     }
    ],
@@ -83536,8 +83511,7 @@
     }
    ],
    "accept": [
-    "snow-clearing vehicle",
-    "snow blower"
+    "snow-clearing vehicle"
    ]
   },
   {
@@ -83945,7 +83919,7 @@
      "en": "My daughter wears braces."
     }
    ],
-   "notes": "Plural: des appareils dentaires.",
+   "notes": "Plural: des appareils dentaires. In Québec, people often say « des broches ».",
    "accept": [
     "brace",
     "dental brace"
@@ -84284,7 +84258,7 @@
    ],
    "examples": [
     {
-     "fr": "Le car part de la gare routière.",
+     "fr": "L'autocar part de la gare routière.",
      "en": "The coach leaves from the bus station."
     }
    ],
@@ -86013,7 +85987,8 @@
    "pos": "nom",
    "gender": "f",
    "en": [
-    "built-up area, urban area"
+    "built-up area",
+    "city and its suburbs, metropolitan area"
    ],
    "examples": [
     {
@@ -86023,9 +85998,7 @@
    ],
    "accept": [
     "town",
-    "metropolitan area",
-    "conurbation",
-    "city and its suburbs"
+    "conurbation"
    ]
   },
   {
@@ -86399,12 +86372,6 @@
    "gender": "f",
    "en": [
     "consultation, dialogue (before a decision)"
-   ],
-   "synonyms": [
-    {
-     "term": "consultation",
-     "gender": "f"
-    }
    ],
    "examples": [
     {

@@ -398,7 +398,7 @@ FRANCE_ONLY = {("grognasse", "nom"), ("mec", "nom"), ("pote", "nom"), ("frangin"
                ("abouler", "verbe"), ("audimat", "nom"), ("bizutage", "nom"), ("catcheur", "nom"),
                ("para", "nom"), ("supérette", "nom"), ("urgentiste", "nom"),
                ("vide-grenier", "nom"), ("garde-meuble", "nom"), ("autoradio", "nom"),
-               ("cabillaud", "nom"), ("petiot", "adjectif"),
+               ("cabillaud", "nom"), ("petiot", "adjectif"), ("parcmètre", "nom"),
                ("catch", "nom"), ("grill", "nom"), ("hand", "nom"), ("ringard", "adjectif"), ("canoë", "nom"),
                ("cutter", "nom"), ("tourte", "nom"), ("blanchisserie", "nom"), ("porridge", "nom"),
                ("réa", "nom"), ("sécu", "nom"), ("sensass", "adjectif"), ("shoot", "nom"),

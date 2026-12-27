@@ -248,6 +248,7 @@ internal class Expressions(private val words: WordIndex) {
             val first = words.candidates(slice[0].text)
             val free = "ils" in owners || subject in BEFORE_AN_ORDER || first.none { it.isVerb() } || first.any { it.isInfinitive(slice[0].text) }
             if (subject in SUBJECTS || subject == "j" || subject == "qui" || !free) return null
+            if (first.any { it.isInfinitive(slice[0].text) } && !ownersInfinitive(text, tokens, i, owned.text, owners)) return null
         }
         for (one in listOf("son", "sa")) {
             val theirs = slice.map { token ->
@@ -263,6 +264,31 @@ internal class Expressions(private val words: WordIndex) {
         }
         return null
     }
+
+    /**
+     * Whether the infinitive at [i] can be done by the one [owned] speaks of: « je vais faire mon lit », « aide-moi à faire
+     * mon lit », and « il faut faire ton lit », but « elle va faire mon lit » and « peux-tu faire mon lit ? » no.
+     */
+    private fun ownersInfinitive(text: String, tokens: List<Token>, i: Int, owned: String, owners: Set<String>): Boolean {
+        val objects = OWNED_BY.getValue(owned)
+        var j = i - 1
+        while (j >= 0 && i - j <= OWNER_REACH && joinable(text, tokens, j, 2)) {
+            val word = tokens[j].text.let { if ('-' in it) it.substringAfterLast('-') else it }
+            if (word in owners || word in objects) return true
+            // « Je vous promets de »: « vous » is not the subject.
+            val pronoun = (word == "nous" || word == "vous") && j > 0 && tokens[j - 1].text.let { it in SUBJECTS || it == "j" || it in NE }
+            if (word == "il" && impersonal(tokens, j + 1, i)) return true
+            if (!pronoun && (word in SUBJECTS || word == "j")) return false
+            j--
+        }
+        // « Ma mère va faire mon lit », « qui veut faire mon lit ? ».
+        return tokens[i - 1].text !in THEY_WILL && tokens[i - 1].text !in SOMEONE_WANTS
+    }
+
+    /** « Il faut », « il va falloir », « il vaut mieux », « il est temps de » between tokens [from] and [until]. */
+    private fun impersonal(tokens: List<Token>, from: Int, until: Int): Boolean =
+        (from until until).any { k -> words.verbLemmas(tokens[k].text, includeSelf = true).any { it in WITHOUT_SUBJECT } } ||
+            (tokens[until - 1].text in OF && (from until until).any { tokens[it].text in ETRE_THIRD })
 
     /**
      * An expression whose verb has its pronoun after it: « avez-vous l'intention de » (a question), and
@@ -616,6 +642,11 @@ internal class Expressions(private val words: WordIndex) {
             "c'est tout" -> next == null || next == "ce" || next == "pour"
             // « Où vas-tu ? », « où allez-vous en vacances ? », but « où vas-tu dormir ? » asks where you will sleep.
             "où vas-tu ? / où allez-vous ?" -> !infinitiveSoon(following)
+            // « Qu'est-ce que tu fais ce soir ? », but « qu'est-ce que tu fais semblant de lire ? » and « qu'est-ce que tu fais cuire ? ».
+            "qu'est-ce que tu fais ? / qu'est-ce que vous faites ?" -> next != "semblant" && !infinitiveSoon(following)
+            // « Ils viennent tous les deux à Paris », but « tous les deux ou trois jours » and « tous les deux à trois ans ».
+            "tous les deux / toutes les deux" -> (next != "ou" && next != "à") || following.getOrNull(1)?.let { w -> words.candidates(w).any { it.isNumber() } } != true ||
+                (next == "à" && following.getOrNull(2).let { it !in LENGTHS || it == "heure" || it == "heures" })
             // « J'arrive ! », « oui, j'arrive », but « quand j'arrive » and « j'arrive à Lyon ».
             "j'arrive !" -> clauseEnds(text, last.end) && (before == null || before in BEFORE_SAID_ALONE)
             // « Changer de train », but « changer des pneus »; « manquer de temps », but « manquer des cours ».
@@ -1121,7 +1152,7 @@ internal class Expressions(private val words: WordIndex) {
         /** What people say to wish someone something: after « une », most often the thing itself. */
         private val GREETINGS = setOf(
             "bonne journée", "bonne soirée", "bonne nuit", "bon week-end", "bonne fin de semaine", "bonnes vacances !", "bon voyage !", "bonne chance !", "bon courage !", "bon appétit !",
-            "bonne année !", "joyeux Noël !", "joyeuses fêtes !", "bon après-midi", "bonne route !", "bonne continuation !",
+            "bonne année !", "joyeux Noël !", "joyeuses fêtes !", "bon après-midi", "bonne route !", "bonne continuation !", "bon retour !",
         )
         private val PASS_IT = setOf("passe", "passez")
         /** How far back « souhaiter » can stand: « je vous souhaite à tous une bonne journée ». */
@@ -1144,6 +1175,18 @@ internal class Expressions(private val words: WordIndex) {
             for (word in listOf("votre", "vos")) put(word, setOf("vous"))
             for (word in listOf("leur", "leurs")) put(word, setOf("ils", "elles"))
         }
+        /** The object pronouns of the same person: « il m'aide à faire mes devoirs ». */
+        private val OWNED_BY: Map<String, Set<String>> = buildMap {
+            for (word in listOf("mon", "ma", "mes")) put(word, setOf("me", "m", "moi"))
+            for (word in listOf("ton", "ta", "tes")) put(word, setOf("te", "t", "toi"))
+            for (word in listOf("notre", "nos")) put(word, setOf("nous"))
+            for (word in listOf("votre", "vos")) put(word, setOf("vous"))
+            for (word in listOf("leur", "leurs")) put(word, setOf("leur", "les", "eux"))
+        }
+        /** How far back the subject of an infinitive is looked for: « il m'a demandé de ne pas faire mon lit ». */
+        private const val OWNER_REACH = 8
+        private val WITHOUT_SUBJECT = setOf("falloir", "valoir", "suffire")
+        private val SOMEONE_WANTS = setOf("veut", "veulent", "voulait", "voulaient", "voudrait", "voudraient", "sait", "savent", "ose")
         private val BEFORE_AN_ORDER = setOf("et", "mais", "puis", "alors", "donc", "allez", "bon")
         private val DURING = setOf("pendant", "durant")
         /** « Bon, à plus », « on se dit à plus ». */
@@ -1211,6 +1254,7 @@ internal class Expressions(private val words: WordIndex) {
             "à table !", "pas mal", "à la tienne ! / à la vôtre !", "à la prochaine", "au voleur !", "bien joué !", "et alors ?", "pas de souci",
             "ne t'inquiète pas / ne vous inquiétez pas", "t'inquiète", "ça va aller", "c'est ça",
             "c'est tout", "où vas-tu ? / où allez-vous ?",
+            "qu'est-ce que tu fais ? / qu'est-ce que vous faites ?", "tous les deux / toutes les deux",
         ) + GREETINGS
         private val OTHER_CARDS = setOf(
             "bancaire", "bleue", "grise", "postale", "soleil", "vitale", "sim", "mémoire", "cadeau", "opus",
@@ -1240,6 +1284,11 @@ internal class Expressions(private val words: WordIndex) {
             "en semaine" to setOf("semaine"),
             // « Il entre à la grande école » is a child who starts primary school.
             "grande école" to setOf("la"),
+            // « Regarder quelqu'un de haut en bas », « lire de bas en haut ».
+            "en bas" to setOf("haut"),
+            "en haut" to setOf("bas"),
+            // « Il m'a fait un tour » played a trick.
+            "faire un tour" to setOf("me", "m", "te", "t", "lui", "leur"),
             // « Y a pas à discuter ».
             "avoir à + infinitif" to setOf("y"),
             // « Plus de peur que de mal ».
@@ -1423,6 +1472,10 @@ internal class Expressions(private val words: WordIndex) {
             "tous les deux / toutes les deux" to LENGTHS + setOf("matins", "soirs", "dimanches", "étages", "mètres", "kilomètres"),
             // « À la maison de retraite », « à la Maison-Blanche ».
             "à la maison" to setOf("de", "d", "du", "des", "blanche", "mère"),
+            // « Des tripes à la mode de Caen », « du bœuf à la mode italienne ».
+            "à la mode" to setOf("de", "d", "du", "des", "italienne", "anglaise", "française", "américaine", "ancienne"),
+            // « Une grande école primaire » is a big one.
+            "grande école" to setOf("primaire", "maternelle", "élémentaire"),
             // « Un enfant en bas âge », « décidé en haut lieu ».
             "en bas" to setOf("âge"),
             "en haut" to setOf("lieu"),

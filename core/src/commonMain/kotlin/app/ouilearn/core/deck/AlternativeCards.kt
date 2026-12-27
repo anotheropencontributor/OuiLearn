@@ -150,7 +150,9 @@ object AlternativeCards {
     internal val OTHER_SENSES: Map<String, Set<String>> = mapOf(
         "a-part" to setOf("sauf"),
         "excepte" to setOf("sauf"),
+        "hormis" to setOf("sauf"),
         "mis-a-part" to setOf("sauf"),
+        "vis-a-vis-de" to setOf("envers"),
     )
 }
 

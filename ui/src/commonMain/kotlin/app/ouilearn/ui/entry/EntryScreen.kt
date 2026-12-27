@@ -234,7 +234,7 @@ class EntryViewModel(
     val participleLink: StateFlow<ParticipleLink?> = _participleLink.asStateFlow()
 
     private val _askedAs = MutableStateFlow<String?>(null)
-    /** The infinitive Conjugation asks this verb as, « se réfugier » for réfugier, or null when it doesn't. */
+    /** The infinitive Conjugation asks this verb as, « se gorger » for gorger, or null when it doesn't. */
     val askedAs: StateFlow<String?> = _askedAs.asStateFlow()
 
     var deleted = false

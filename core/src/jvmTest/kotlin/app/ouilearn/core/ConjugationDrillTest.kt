@@ -344,6 +344,8 @@ class ConjugationDrillTest {
         assertEquals(null, verb("boumer", "(ça boume ?, informal) how's things?"))
         assertEquals(null, verb("réputer", "(être réputé) to be reputed"))
         assertEquals(null, verb("rendre", "(se rendre compte) to realise"))
+        assertEquals(null, verb("s'ensuivre", "to follow, to ensue (il s'ensuit que: it follows that)"))
+        assertEquals("advenir", verb("advenir", "to happen, to come about")?.infinitive)
 
         val senses = listOf("(se soucier de) to worry about, to care about")
         val drill = ConjugationDrill(

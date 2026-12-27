@@ -36,7 +36,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - An expression's page leads to its main words, its families, and the lessons that practise it.
 - Synonyms, opposites, and examples come before the sentences from lessons and texts, so you see them without scrolling.
 - A verb's conjugations are near the top of its page, right above the synonyms. They take the place of the line with the passé composé.
-- A verb that is only used with « se », such as « réfugier », is conjugated with it on its page.
+- Nearly 60 verbs that are taught only with « se » have it in their title, such as « se réfugier » and « s’évaporer », and are conjugated with it. A search finds them with or without « se ».
 - What the other region says is now under **Synonyms**, with its label and the wording it stands for. With **Show region-specific equivalents** off, **Opposites** also leaves out the other region's words.
 - When OuiLearn has a card that says the same as one of your own, you can join the two on either page. The built-in card takes over your progress, and what you wrote is kept in its note.
 - A card of your own no longer has the button to report a problem, which would have made its text public.

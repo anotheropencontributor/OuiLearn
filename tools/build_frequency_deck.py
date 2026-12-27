@@ -868,9 +868,18 @@ NOT_A_GLOSS = re.compile(r"^(used |synonym of|alternative |form of|plural of|fem
                          r"initialism of|the most common|clipping of|ellipsis of)", re.IGNORECASE)
 MAX_GLOSS = 60
 ALL_SENSES = re.compile(r"\s*\((?:all (?:senses|meanings|forms)|see [^()]*)\)")
-# Verbs only used pronominally, where Wiktionary also lists a rare non-reflexive sense.
-PRONOMINAL = {"souvenir", "méfier", "évanouir", "écrouler", "emparer", "suicider", "repentir", "abstenir",
-              "attarder", "démener", "affairer", "moquer", "enfuir", "évader"}
+# Verbs only used pronominally, where Wiktionary also lists a rare non-reflexive sense, and verbs that
+# their card teaches only with « se » (« se conformer à », not the formal « conformer sa conduite à »).
+PRONOMINAL = {
+    "souvenir", "méfier", "évanouir", "écrouler", "emparer", "suicider", "repentir", "abstenir", "attarder",
+    "démener", "affairer", "moquer", "enfuir", "évader", "accroupir", "acharner", "affaisser", "aliter", "apparenter",
+    "approprier", "autodétruire", "autoproclamer", "bagarrer", "blottir", "coltiner", "conformer", "crasher",
+    "cuiter", "dandiner", "décarcasser", "délecter", "départir", "désister", "dévergonder", "dévouer", "ébattre",
+    "échiner", "écrier", "empiffrer", "empresser", "encroûter", "enliser", "enquérir", "ensuivre", "enticher",
+    "esclaffer", "étioler", "évaporer", "évertuer", "exclamer", "goinfrer", "gourer", "immiscer", "magner", "maquer",
+    "marrer", "méprendre", "miter", "morfondre", "mutiner", "parjurer", "radiner", "rebiffer", "recroqueviller",
+    "réfugier", "remarier", "remémorer", "repaître", "soucier", "sustenter", "terrer", "trémousser", "vautrer",
+}
 # Verbs that start with an aspirated h keep « se » in full.
 H_ASPIRE = {"hâter", "heurter", "hisser", "hasarder", "hérisser"}
 # The other-gender sense is too obscure to be worth a note.
@@ -2828,7 +2837,7 @@ SYNONYM_FIXES = {
     ("journalisme", "presse"): None,
     ("raccourci", "raccourci clavier"): None,
     ("télégramme", "petit bleu"): None,
-    ("alimenter", "repaître"): {"term": "repaître", "register": "littéraire"},
+    ("alimenter", "repaître"): None,
     ("baiser", "bécoter"): {"term": "bécoter", "register": "familier"},
     ("baiser", "bisou"): {"term": "bisou", "register": "familier"},
     ("cadavre", "macchabée"): {"term": "macchabée", "register": "familier"},
@@ -3653,6 +3662,11 @@ def pronominal(lemma, entries):
     senses = [s for d in entries for s in d.get("senses", []) if s.get("glosses")]
     if lemma not in PRONOMINAL and (not senses or not all("reflexive" in s.get("tags", []) for s in senses)):
         return lemma
+    return with_pronoun(lemma)
+
+
+def with_pronoun(lemma):
+    """« s'absenter » for « absenter », « se hâter » for « hâter »."""
     if lemma[0] in "aeiouéèêâîôûy" or (lemma[0] == "h" and lemma not in H_ASPIRE):
         return "s'" + lemma
     return "se " + lemma

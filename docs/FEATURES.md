@@ -130,7 +130,7 @@ Up to A2, a new learner first chooses each French form from three (`ConjugationO
 
 #### Verbs with missing forms
 
-Verbs only used in the third person (*advenir*, *résulter*, *incomber*, *urger*, *boumer*, *échoir*, *éclore*, *seoir*, *s'ensuivre*), and *importer* as "to matter", are asked for il and ils alone, and never in the imperative. *Renaître* isn't asked in the compound tenses (`FrenchConjugator.compoundTensesUnused`). A verb that lacks some forms (*faillir*, *frire*, *clore*, *choir*, *paître*, *forfaire*) is asked only what it has, since `conjugate` leaves out a tense French doesn't use and blanks a person it doesn't use.
+Verbs only used in the third person (*advenir*, *résulter*, *incomber*, *urger*, *boumer*, *échoir*, *éclore*, *seoir*), and *importer* as "to matter", are asked for il and ils alone, and never in the imperative. *S'ensuivre*, which is hardly used but in *il s'ensuit que*, isn't asked. *Renaître* isn't asked in the compound tenses (`FrenchConjugator.compoundTensesUnused`). A verb that lacks some forms (*faillir*, *frire*, *clore*, *choir*, *paître*, *forfaire*) is asked only what it has, since `conjugate` leaves out a tense French doesn't use and blanks a person it doesn't use.
 
 #### Rounds
 
@@ -142,7 +142,7 @@ Verbs only used in the third person (*advenir*, *résulter*, *incomber*, *urger*
 
 #### A verb's page
 
-The conjugations (`ConjugationSection`) are a folded panel above the synonyms. It shows every tense of `FrenchConjugator.conjugate`, then the forms that take no subject under **Other forms** (`VerbConjugation.otherForms`), with their English from `EnglishVerbGloss.otherForm`. A verb whose card only has meanings with *se* is conjugated with it: *réfugier* shows *je me réfugie* (`VerbSenses.conjugated`). A blanked person has no row, and a verb with no past participle in use (*seoir*, *paître*) says it has no compound tenses. A line above the tenses says when the verb takes the other auxiliary. The participle doesn't agree where *se* is an indirect object (*elle s'est coltiné la vaisselle*, `INVARIABLE_REFLEXIVE`). When the verb's adjective or noun is spelled unlike its present participle (*fatigant*, *fatiguant*; *président*, *présidant*), a row names it and opens its card, and that card links back. The pairs are a hand-checked list in `ParticipleWords`.
+The conjugations (`ConjugationSection`) are a folded panel above the synonyms. It shows every tense of `FrenchConjugator.conjugate`, then the forms that take no subject under **Other forms** (`VerbConjugation.otherForms`), with their English from `EnglishVerbGloss.otherForm`. A verb whose card only teaches it with *se* has that in its title (*se réfugier*) and is conjugated with it. So is one whose title stands without it because of another form, such as *gorger*, which also teaches *gorgé de* (`VerbSenses.conjugated`). A blanked person has no row, and a verb with no past participle in use (*seoir*, *paître*) says it has no compound tenses. A line above the tenses says when the verb takes the other auxiliary. The participle doesn't agree where *se* is an indirect object (*elle s'est coltiné la vaisselle*, `INVARIABLE_REFLEXIVE`). When the verb's adjective or noun is spelled unlike its present participle (*fatigant*, *fatiguant*; *président*, *présidant*), a row names it and opens its card, and that card links back. The pairs are a hand-checked list in `ParticipleWords`.
 
 Tense names stay in French in every interface language. An English interface adds a short hint (`tenseHint`) under the tense chips on a word's page and on the question's tag. Parts of speech work the same way: `PosTag` shows *nom · noun* in English, from the names listed in `PartOfSpeech`. `BundledDeckTest` fails on a part of speech the list lacks.
 
@@ -405,7 +405,7 @@ Code: `ui/components/Links.kt`.
 | A common mistake | Its grammar points (`GrammarPoints.forMistake`) |
 | A text | Its lessons and topics, and up to three of the grammar points that quote it |
 | A word | Its topics, and every lesson and text that uses it |
-| A verb's conjugation | Questions on that verb. A verb whose card only has a meaning with *se* is asked that way (`ConjugationVerb.of`): the page of *réfugier* leads to *se réfugier* |
+| A verb's conjugation | Questions on that verb. A verb whose card only has a meaning with *se* is asked that way (`ConjugationVerb.of`): the page of *gorger* leads to *se gorger* |
 | Another way to say an expression, in a situation | Its card, when it has one (`DeckRepository.namedBeside`) |
 
 - The reverse links are worked out when a screen opens. For a word's lessons and texts (`WordFinder.lessonUses()` and `textUses()`), everything is read with the word finder once, on the first page that needs it, and the result is kept with that finder.

@@ -82,20 +82,22 @@ object VerbSenses {
      * pas … ». With a [region], wordings marked for the other one are left out. Null when no sense is left.
      */
     fun gloss(senses: List<String>, infinitive: String, region: Region): String? {
-        val reflexive = REFLEXIVE.containsMatchIn(infinitive.trim())
+        val reflexive = isReflexive(infinitive)
         return forRegion(senses, region).firstOrNull { sense ->
             val other = otherVerb(sense)
             isVerbMeaning(sense) && !isNegated(sense) && (other == null || (reflexive && REFLEXIVE.containsMatchIn(other)))
         }
     }
 
-    /** « se réfugier » when a sense of [infinitive] is about its reflexive, with a preposition or without: « (se soucier de) to care about ». */
+    /** « se gorger » when a sense of [infinitive] is about its reflexive, with a preposition or without: « (se soucier de) to care about ». */
     fun reflexiveOnly(senses: List<String>, infinitive: String): String? {
         val verb = infinitive.trim()
         return senses.asSequence().filter(::isVerbMeaning).mapNotNull(::otherVerb).firstNotNullOfOrNull { reflexiveOf(it, verb) }
     }
 
-    /** The verb a card with these [senses] conjugates: « se réfugier » for réfugier, whose meanings all belong to it, and otherwise [infinitive] itself. */
+    fun isReflexive(infinitive: String): Boolean = REFLEXIVE.containsMatchIn(infinitive.trim())
+
+    /** The verb a card with these [senses] conjugates: « se gorger » for gorger, whose only verb meaning belongs to it, and otherwise [infinitive] itself. */
     fun conjugated(senses: List<String>, infinitive: String): String =
         if (gloss(senses, infinitive, Region.All) != null) infinitive else reflexiveOnly(senses, infinitive) ?: infinitive
 

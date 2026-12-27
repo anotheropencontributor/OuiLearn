@@ -72,6 +72,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - When you close the listening controls before the end, the text is no longer marked as read by itself. The button beside a paragraph reads all of it, with what stands in brackets.
 - A long text you read again keeps your place. So does a text you are reading when you turn the phone or fold the device.
 - In your own texts, an empty line between two paragraphs no longer changes which English belongs to which French.
+- A long text you pasted without line breaks opens without a wait. It is shown in shorter paragraphs, and stays as you pasted it.
 
 ### Studying
 

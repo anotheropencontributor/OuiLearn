@@ -459,65 +459,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val shown by rememberUpdatedState(page)
     val frame by rememberUpdatedState(tabFrame)
     val pages: NavGraphBuilder.() -> Unit = remember(nav, wide) {
-        {
-            // Setup never has the sidebar beside it, not even as it leaves.
-            composable<OnboardingRoute> { back -> shown(OnboardingRoute, back) }
-            screen<MovedRoute>(fullWidth = true) { back -> shown(back.toRoute<MovedRoute>(), back) }
-            composable<TodayRoute> { back -> TabBox(frame, reselectTicks[0]) { shown(TodayRoute, back) } }
-            screen<GenderRoute>(fullWidth = true) { back -> shown(GenderRoute, back) }
-            screen<ConjugationRoute>(fullWidth = true) { back -> shown(back.toRoute<ConjugationRoute>(), back) }
-            screen<PhraseRoute>(fullWidth = true) { back -> shown(back.toRoute<PhraseRoute>(), back) }
-            screen<GenderDrillRoute>(fullWidth = true) { back -> shown(back.toRoute<GenderDrillRoute>(), back) }
-            screen<MistakesRoute>(width = LargePageWidth) { back -> shown(MistakesRoute, back) }
-            screen<MistakeRoute>(fullWidth = true) { back -> shown(back.toRoute<MistakeRoute>(), back) }
-            screen<DrillRoute>(fullWidth = true) { back -> shown(back.toRoute<DrillRoute>(), back) }
-            screen<PointPracticeRoute>(fullWidth = true) { back -> shown(back.toRoute<PointPracticeRoute>(), back) }
-            screen<TriageRoute>(fullWidth = true) { back -> shown(TriageRoute, back) }
-            // Browse and its pages keep the whole width: with room, what is open stands beside the list.
-            composable<BrowseRoute> { back -> TabBox(frame, reselectTicks[2]) { shown(BrowseRoute, back) } }
-            composable<SearchRoute> { back -> TabBox(frame, 0) { shown(SearchRoute, back) } }
-            composable<WordsRoute> { back -> TabBox(frame, 0) { shown(back.toRoute<WordsRoute>(), back) } }
-            composable<GrammarRoute> { back -> TabBox(frame, 0) { shown(GrammarRoute, back) } }
-            composable<SituationsRoute> { back -> TabBox(frame, 0) { shown(SituationsRoute, back) } }
-            composable<TopicsRoute> { back -> TabBox(frame, 0) { shown(TopicsRoute, back) } }
-            composable<NotesRoute> { back -> TabBox(frame, 0) { shown(NotesRoute, back) } }
-            composable<LookedUpRoute> { back -> TabBox(frame, 0) { shown(LookedUpRoute, back) } }
-            screen<NoteRoute> { back -> shown(back.toRoute<NoteRoute>(), back) }
-            screen<TopicRoute>(width = LargePageWidth) { back -> shown(back.toRoute<TopicRoute>(), back) }
-            screen<GrammarPointRoute> { back -> shown(back.toRoute<GrammarPointRoute>(), back) }
-            screen<LookUpRoute>(fullWidth = wide) { back -> shown(back.toRoute<LookUpRoute>(), back) }
-            composable<PhrasebookRoute> { back -> TabBox(frame, reselectTicks[1], LargePageWidth) { shown(PhrasebookRoute, back) } }
-            screen<ListenRoute>(fullWidth = wide) { back -> shown(ListenRoute, back) }
-            screen<ReadingRoute>(fullWidth = true) { back -> shown(back.toRoute<ReadingRoute>(), back) }
-            screen<LessonRoute>(fullWidth = true) { back -> shown(back.toRoute<LessonRoute>(), back) }
-            screen<PickWordsRoute>(width = LargePageWidth) { back -> shown(back.toRoute<PickWordsRoute>(), back) }
-            screen<SituationRoute>(fullWidth = true) { back -> shown(back.toRoute<SituationRoute>(), back) }
-            screen<PractiseRoute>(fullWidth = true) { back -> shown(back.toRoute<PractiseRoute>(), back) }
-            composable<ProgressRoute> { back -> TabBox(frame, reselectTicks[3]) { shown(ProgressRoute, back) } }
-            screen<ProgressPartRoute>(fullWidth = true) { back -> shown(back.toRoute<ProgressPartRoute>(), back) }
-            screen<ShareProgressRoute>(fullWidth = true) { back -> shown(ShareProgressRoute, back) }
-            composable<SettingsRoute> { back -> TabBox(frame, reselectTicks[4]) { shown(SettingsRoute, back) } }
-            screen<CardSettingsRoute> { back -> shown(CardSettingsRoute, back) }
-            screen<AboutRoute>(width = LargePageWidth) { back -> shown(AboutRoute, back) }
-            screen<RoutineRoute>(fullWidth = wide) { back -> shown(RoutineRoute, back) }
-            screen<RoutineStepRoute>(fullWidth = wide) { back -> shown(back.toRoute<RoutineStepRoute>(), back) }
-            screen<RoutineAddRoute>(width = LargePageWidth) { back -> shown(back.toRoute<RoutineAddRoute>(), back) }
-            screen<CourseRoute>(fullWidth = wide) { back -> shown(back.toRoute<CourseRoute>(), back) }
-            screen<CourseWeekRoute>(fullWidth = wide) { back -> shown(back.toRoute<CourseWeekRoute>(), back) }
-            screen<ShareCourseRoute> { back -> shown(back.toRoute<ShareCourseRoute>(), back) }
-            screen<RoutinePartRoute> { back -> shown(back.toRoute<RoutinePartRoute>(), back) }
-            screen<RoutineShareRoute> { back -> shown(RoutineShareRoute, back) }
-            screen<RoutineGetRoute>(fullWidth = wide) { back -> shown(back.toRoute<RoutineGetRoute>(), back) }
-            screen<RoutinesRoute> { back -> shown(RoutinesRoute, back) }
-            screen<FirstWeeksRoute>(fullWidth = wide) { back -> shown(FirstWeeksRoute, back) }
-            screen<StudyRoute>(fullWidth = true) { back -> shown(back.toRoute<StudyRoute>(), back) }
-            screen<EntryRoute>(fullWidth = true) { back -> shown(back.toRoute<EntryRoute>(), back) }
-            screen<GrammarWordRoute> { back -> shown(back.toRoute<GrammarWordRoute>(), back) }
-            screen<EditRoute>(fullWidth = wide) { back -> shown(back.toRoute<EditRoute>(), back) }
-            screen<OwnTextRoute>(fullWidth = wide) { back -> shown(back.toRoute<OwnTextRoute>(), back) }
-            screen<WordListRoute>(fullWidth = wide) { back -> shown(back.toRoute<WordListRoute>(), back) }
-            screen<ShareTextRoute> { back -> shown(back.toRoute<ShareTextRoute>(), back) }
-        }
+        { appPages(wide, { frame }, { reselectTicks }) { route, back -> shown(route, back) } }
     }
 
     // Keep NavHost full-height and pad only the 5 tab screens above the NavigationBar so sub-screens
@@ -782,6 +724,70 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         follow(Launch.of(next))
         container.waitingTexts.remove(next)
     }
+}
+
+/**
+ * The app's pages, each with the room it takes. [shown] draws a page, and [reselected] is how often each tab
+ * was tapped while already open.
+ */
+private fun NavGraphBuilder.appPages(wide: Boolean, frame: () -> TabFrame, reselected: () -> List<Int>, shown: @Composable (Any, NavBackStackEntry) -> Unit) {
+    // Setup never has the sidebar beside it, not even as it leaves.
+    composable<OnboardingRoute> { back -> shown(OnboardingRoute, back) }
+    screen<MovedRoute>(fullWidth = true) { back -> shown(back.toRoute<MovedRoute>(), back) }
+    composable<TodayRoute> { back -> TabBox(frame(), reselected()[0]) { shown(TodayRoute, back) } }
+    screen<GenderRoute>(fullWidth = true) { back -> shown(GenderRoute, back) }
+    screen<ConjugationRoute>(fullWidth = true) { back -> shown(back.toRoute<ConjugationRoute>(), back) }
+    screen<PhraseRoute>(fullWidth = true) { back -> shown(back.toRoute<PhraseRoute>(), back) }
+    screen<GenderDrillRoute>(fullWidth = true) { back -> shown(back.toRoute<GenderDrillRoute>(), back) }
+    screen<MistakesRoute>(width = LargePageWidth) { back -> shown(MistakesRoute, back) }
+    screen<MistakeRoute>(fullWidth = true) { back -> shown(back.toRoute<MistakeRoute>(), back) }
+    screen<DrillRoute>(fullWidth = true) { back -> shown(back.toRoute<DrillRoute>(), back) }
+    screen<PointPracticeRoute>(fullWidth = true) { back -> shown(back.toRoute<PointPracticeRoute>(), back) }
+    screen<TriageRoute>(fullWidth = true) { back -> shown(TriageRoute, back) }
+    // Browse and its pages keep the whole width: with room, what is open stands beside the list.
+    composable<BrowseRoute> { back -> TabBox(frame(), reselected()[2]) { shown(BrowseRoute, back) } }
+    composable<SearchRoute> { back -> TabBox(frame(), 0) { shown(SearchRoute, back) } }
+    composable<WordsRoute> { back -> TabBox(frame(), 0) { shown(back.toRoute<WordsRoute>(), back) } }
+    composable<GrammarRoute> { back -> TabBox(frame(), 0) { shown(GrammarRoute, back) } }
+    composable<SituationsRoute> { back -> TabBox(frame(), 0) { shown(SituationsRoute, back) } }
+    composable<TopicsRoute> { back -> TabBox(frame(), 0) { shown(TopicsRoute, back) } }
+    composable<NotesRoute> { back -> TabBox(frame(), 0) { shown(NotesRoute, back) } }
+    composable<LookedUpRoute> { back -> TabBox(frame(), 0) { shown(LookedUpRoute, back) } }
+    screen<NoteRoute> { back -> shown(back.toRoute<NoteRoute>(), back) }
+    screen<TopicRoute>(width = LargePageWidth) { back -> shown(back.toRoute<TopicRoute>(), back) }
+    screen<GrammarPointRoute> { back -> shown(back.toRoute<GrammarPointRoute>(), back) }
+    screen<LookUpRoute>(fullWidth = wide) { back -> shown(back.toRoute<LookUpRoute>(), back) }
+    composable<PhrasebookRoute> { back -> TabBox(frame(), reselected()[1], LargePageWidth) { shown(PhrasebookRoute, back) } }
+    screen<ListenRoute>(fullWidth = wide) { back -> shown(ListenRoute, back) }
+    screen<ReadingRoute>(fullWidth = true) { back -> shown(back.toRoute<ReadingRoute>(), back) }
+    screen<LessonRoute>(fullWidth = true) { back -> shown(back.toRoute<LessonRoute>(), back) }
+    screen<PickWordsRoute>(width = LargePageWidth) { back -> shown(back.toRoute<PickWordsRoute>(), back) }
+    screen<SituationRoute>(fullWidth = true) { back -> shown(back.toRoute<SituationRoute>(), back) }
+    screen<PractiseRoute>(fullWidth = true) { back -> shown(back.toRoute<PractiseRoute>(), back) }
+    composable<ProgressRoute> { back -> TabBox(frame(), reselected()[3]) { shown(ProgressRoute, back) } }
+    screen<ProgressPartRoute>(fullWidth = true) { back -> shown(back.toRoute<ProgressPartRoute>(), back) }
+    screen<ShareProgressRoute>(fullWidth = true) { back -> shown(ShareProgressRoute, back) }
+    composable<SettingsRoute> { back -> TabBox(frame(), reselected()[4]) { shown(SettingsRoute, back) } }
+    screen<CardSettingsRoute> { back -> shown(CardSettingsRoute, back) }
+    screen<AboutRoute>(width = LargePageWidth) { back -> shown(AboutRoute, back) }
+    screen<RoutineRoute>(fullWidth = wide) { back -> shown(RoutineRoute, back) }
+    screen<RoutineStepRoute>(fullWidth = wide) { back -> shown(back.toRoute<RoutineStepRoute>(), back) }
+    screen<RoutineAddRoute>(width = LargePageWidth) { back -> shown(back.toRoute<RoutineAddRoute>(), back) }
+    screen<CourseRoute>(fullWidth = wide) { back -> shown(back.toRoute<CourseRoute>(), back) }
+    screen<CourseWeekRoute>(fullWidth = wide) { back -> shown(back.toRoute<CourseWeekRoute>(), back) }
+    screen<ShareCourseRoute> { back -> shown(back.toRoute<ShareCourseRoute>(), back) }
+    screen<RoutinePartRoute> { back -> shown(back.toRoute<RoutinePartRoute>(), back) }
+    screen<RoutineShareRoute> { back -> shown(RoutineShareRoute, back) }
+    screen<RoutineGetRoute>(fullWidth = wide) { back -> shown(back.toRoute<RoutineGetRoute>(), back) }
+    screen<RoutinesRoute> { back -> shown(RoutinesRoute, back) }
+    screen<FirstWeeksRoute>(fullWidth = wide) { back -> shown(FirstWeeksRoute, back) }
+    screen<StudyRoute>(fullWidth = true) { back -> shown(back.toRoute<StudyRoute>(), back) }
+    screen<EntryRoute>(fullWidth = true) { back -> shown(back.toRoute<EntryRoute>(), back) }
+    screen<GrammarWordRoute> { back -> shown(back.toRoute<GrammarWordRoute>(), back) }
+    screen<EditRoute>(fullWidth = wide) { back -> shown(back.toRoute<EditRoute>(), back) }
+    screen<OwnTextRoute>(fullWidth = wide) { back -> shown(back.toRoute<OwnTextRoute>(), back) }
+    screen<WordListRoute>(fullWidth = wide) { back -> shown(back.toRoute<WordListRoute>(), back) }
+    screen<ShareTextRoute> { back -> shown(back.toRoute<ShareTextRoute>(), back) }
 }
 
 /**

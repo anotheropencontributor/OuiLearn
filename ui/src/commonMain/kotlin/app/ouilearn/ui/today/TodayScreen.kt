@@ -394,6 +394,7 @@ internal fun TodayScreen(
                             },
                             onTakeOff = { takeOff(shown, it) },
                             modifier = modifier,
+                            halves = layout == TodayLayout.Tall,
                         )
                     }
                 }
@@ -405,10 +406,12 @@ internal fun TodayScreen(
                     if (tiles != null) {
                         val shown = TodayTiles.shown(saved, studying.settings.startLevel, count, notes = true)
                         val rows = (shown.size + columns - 1) / columns
+                        // Upright they are two across wherever the page has this much room.
+                        val highest = if (layout == TodayLayout.Tall) HIGHEST_OF_TWO * ((shown.size + 1) / 2) else highestTile * rows
                         PracticeSection(
                             shown, board,
                             onAdd = { addTile(shown, it) },
-                            modifier = (if (growing) modifier.growsTo(highestTile * rows + HEADING) else modifier).entrance(rememberEntrance(3)),
+                            modifier = (if (growing) modifier.growsTo(highest + HEADING) else modifier).entrance(rememberEntrance(3)),
                         ) {
                             val fill = growing || width == half
                             tileBoard(shown, if (fill) Modifier.fillMaxWidth().weight(1f, fill = true) else if (phone) Modifier.fillMaxWidth().roomyHeight(0.dp, 0.dp, TILE_GIVES * rows) else Modifier.fillMaxWidth(), columns, width, if (growing) LOWEST_TILE else tileHeight, null)
@@ -589,11 +592,8 @@ internal fun TodayScreen(
                                     }
                                 else -> {
                                     resumeSection()
-                                    // With only a lesson above them on an upright tablet, four across would be tall and narrow.
-                                    val left = high - 864.dp + (if (chosen?.resume == null) 170.dp else 0.dp) + (if (listed.isEmpty()) 206.dp else 0.dp)
-                                    val columns = if (layout == TodayLayout.Phone || layout == TodayLayout.Tall && chosen?.next !is Step.ToText && left > FOUR_ACROSS * 2) 2 else 4
                                     val count = if (layout == TodayLayout.Wide || layout == TodayLayout.Tall) TodayTiles.ON_A_WIDE_WINDOW else TodayTiles.ON_A_PHONE
-                                    practice(Modifier, columns, room, count)
+                                    practice(Modifier, if (phone) 2 else 4, room, count)
                                     if (listed.isNotEmpty()) SlippingPanel(listed, columns = true, actions.practise, actions.openWord, Modifier.padding(top = Spacing.xs).entrance(rememberEntrance(4)))
                                 }
                             }
@@ -698,6 +698,7 @@ private const val SETTLED = 1_500L
 private val LOWEST_TILE = 98.dp
 private val HIGHEST_TILE = 320.dp
 private val HIGHEST_ON_A_COMPUTER = 220.dp
+private val HIGHEST_OF_TWO = 200.dp
 private val HEADING = 48.dp
 
 /** About what stands above the tiles in the first days on a wide window, without the routine. */
@@ -722,9 +723,6 @@ private const val WORDS_ON_A_TABLET = 8
 
 /** What the panel of a text has around its lines, less the gap between two tiles. */
 private val TEXT_HEADING = 74.dp
-
-/** Four tiles across an upright tablet look well up to this height. */
-private val FOUR_ACROSS = 240.dp
 
 /** How many lines of French fit in [height], and never fewer than two. */
 @Composable

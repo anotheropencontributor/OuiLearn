@@ -163,6 +163,7 @@ import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.entry.reportItem
@@ -863,7 +864,7 @@ private const val JOINED_SHOWN = 2
 private fun Joined(sentences: List<LessonLine>, page: NotePage?, onSpeak: (String) -> Unit) {
     EndHeading(pluralStringResource(Res.plurals.lesson_joined, sentences.size, sentences.size), pluralStringResource(Res.plurals.lesson_joined_line, sentences.size))
     var all by rememberSaveable { mutableStateOf(false) }
-    val shown = if (all) sentences else sentences.take(JOINED_SHOWN)
+    val shown = if (all) sentences else sentences.take(shownAtFirst(sentences.size, JOINED_SHOWN))
     val listen = stringResource(Res.string.action_listen)
     NotePanel(french = {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {

@@ -84,6 +84,7 @@ import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
@@ -201,14 +202,18 @@ internal fun LookUpsKeptRow(kept: LookUpsKept, trailing: (@Composable () -> Unit
     onChange = onChange,
 )
 
-/** The last of the words looked up, for a page that has room for a few, with the way to [onAll] of them. */
+/** The last of the words looked up, for a page that has room for a few, with the way to [onAll] of them when there are more. */
 @Composable
 internal fun LatestLookUps(vm: LookedUpViewModel, rows: List<LookedUpRow>, open: String?, onWord: (LookedUpRow) -> Unit, onAll: () -> Unit) {
+    val total = vm.rows.collectAsStateWithLifecycle().value?.size ?: rows.size
+    val shown = rows.take(shownAtFirst(rows.size, LATEST))
     Column(Modifier.padding(horizontal = Spacing.l - PLACE_INSET)) {
         GroupHeading(stringResource(Res.string.looked_up_title), Modifier.padding(horizontal = PLACE_INSET).padding(bottom = Spacing.xs))
-        rows.take(LATEST).forEach { row -> LookedUpWord(row, vm, open = open != null && row.inPane == open) { onWord(row) } }
-        TextButton(onAll, contentPadding = PaddingValues(horizontal = PLACE_INSET), modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(Res.string.looked_up_all))
+        shown.forEach { row -> LookedUpWord(row, vm, open = open != null && row.inPane == open) { onWord(row) } }
+        if (shown.size < total) {
+            TextButton(onAll, contentPadding = PaddingValues(horizontal = PLACE_INSET), modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(Res.string.looked_up_all))
+            }
         }
     }
 }

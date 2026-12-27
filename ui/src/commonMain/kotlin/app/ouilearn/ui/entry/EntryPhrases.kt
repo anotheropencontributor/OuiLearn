@@ -53,6 +53,7 @@ import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_open_entry
@@ -106,12 +107,11 @@ private val KINDS = listOf(Res.string.phrase_constructions_title to EntryType.Co
 private fun Phrases(title: String, phrases: List<Entry>, settings: Settings, onOpenLink: (AppLink) -> Unit) {
     if (phrases.isEmpty()) return
     var all by rememberSaveable(title) { mutableStateOf(false) }
-    // One more line takes no more room than the button that would hide it.
-    val whole = all || phrases.size <= FEW + 1
+    val shown = if (all) phrases else phrases.take(shownAtFirst(phrases.size, FEW))
     Column {
         Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-        (if (whole) phrases else phrases.take(FEW)).forEach { PhraseLine(it, settings) { onOpenLink(AppLink(LinkKind.Word, it.id, it.term)) } }
-        if (!whole) {
+        shown.forEach { PhraseLine(it, settings) { onOpenLink(AppLink(LinkKind.Word, it.id, it.term)) } }
+        if (shown.size < phrases.size) {
             TextButton(
                 onClick = { all = true },
                 shape = MaterialTheme.shapes.extraSmall,

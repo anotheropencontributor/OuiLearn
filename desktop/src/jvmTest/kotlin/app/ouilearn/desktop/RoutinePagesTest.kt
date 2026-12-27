@@ -510,15 +510,15 @@ class RoutinePagesTest {
             click("Change")
             waitFor("Verbs every day")
         }
-        val six = trip.copy(
-            name = "Six steps",
-            items = trip.items + RoutineItem(RoutineKind.Readings, 1, days = setOf(1, 3)) + RoutineItem(RoutineKind.Expressions, 10),
+        val seven = trip.copy(
+            name = "Seven steps",
+            items = trip.items + RoutineItem(RoutineKind.Readings, 1, days = setOf(1, 3)) + RoutineItem(RoutineKind.Expressions, 10) + RoutineItem(RoutineKind.Mistakes, 1),
         )
-        runBlocking { app.container.settings.update { it.copy(routine = trip, savedRoutines = listOf(six)) } }
+        runBlocking { app.container.settings.update { it.copy(routine = trip, savedRoutines = listOf(seven)) } }
         runDesktopComposeUiTest(width = 1440, height = 1000) {
             myRoutines()
             // Each panel has the first four steps and counts the rest.
-            assertTrue(shows("2 more steps") && !shows("Expressions and idioms"))
+            assertTrue(shows("3 more steps") && !shows("Expressions and idioms"))
             assertEquals(edges("Saved").top, edges("Ready to use").top)
             assertTrue(edges("Your goals, reminder").top > edges("Le or la, and a topic").bottom)
         }

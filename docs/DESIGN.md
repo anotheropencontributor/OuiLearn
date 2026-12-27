@@ -244,6 +244,8 @@ The look aims to be quiet and easy to read, closer to a notebook than a dashboar
 
 Related things sit together in panels on a slightly darker ground, with no outlines or shadows. **Higher contrast** gives every panel and every pale filled button an outline. Lists are rows with a chevron and a thin line between them. The choice between reviews and new cards is made on the study screen, in its ⋮ menu on a phone and as a switch on wider screens. Icons are plain, with no tinted discs, and there are no decorative illustrations or emoji outside the picture of progress to share. Charts use colour only to tell stages apart, and say what they show to screen readers. The colour of a word deepens as it settles.
 
+A long list shows its first rows, with a button for the rest. That button is about as tall as a row, so it comes only when it hides at least three of them. At the end of a round, the page fills with the words that were missed before it offers more.
+
 One deep panel on a page says what to do next, and its button is the filled one. The paler blue is for what is chosen or open. Red marks what went wrong. **Again** is pressed many times a day, so in the dark its red is mixed with grey.
 
 Any area that scrolls shows a soft fade at the bottom while there is more below, so nothing is missed on a small phone. On a phone or a tablet a down arrow stands on it. On a computer the scroll bar does that job: it shows for a moment when a page opens, while the page scrolls, and when the mouse comes near it. With **Higher contrast** it stays.

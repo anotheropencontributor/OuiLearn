@@ -62,6 +62,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.links_where_used
@@ -120,7 +121,9 @@ internal fun EntryMeetings(
     val links = meetings.sources.map { it.link(french) } + situations.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) }
     if (links.isEmpty() && onAddSentence == null) return
     // With no sentence to show, a few places stand on the page itself instead of behind a link.
-    val few = meetings.sentences.isEmpty() && links.size in 1..FEW
+    val few = meetings.sentences.isEmpty() && links.isNotEmpty() && shownAtFirst(links.size, FEW) == links.size
+    val quoted = meetings.sentences.mapTo(HashSet()) { it.source.id }
+    val rest = links.filter { it.id !in quoted }
     var listed by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.padding(top = Spacing.s)) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
@@ -144,10 +147,11 @@ internal fun EntryMeetings(
             } else {
                 val above = situations.isEmpty() && meetings.sources.isNotEmpty() && meetings.sources.all { it.level > settings.startLevel }
                 if (above) Text(stringResource(Res.string.word_meet_above), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // One or two more places take no more room than the button for them.
+                if (!few && rest.size in 1..2) LinkChips(rest, onOpenLink)
             }
         }
-        // Nothing is left to open when every place gave a sentence that leads there.
-        if (!few && links.size > meetings.sentences.size) {
+        if (!few && rest.size > 2) {
             TextButton(
                 onClick = { listed = true },
                 // A pill's round ends would cut the first letters of a name on two lines.

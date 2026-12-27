@@ -432,7 +432,10 @@ CAPITALISED = {"noël": "Noël", "das": "DAS"}
 # Lexique writes these in the 1990 spelling only, while the deck keeps to the traditional one
 # (« chaîne », « boîte »). Typed answers take both.
 RESPELLED = {"traine": "traîne", "boitier": "boîtier"}
-SPELLINGS = CAPITALISED | RESPELLED
+# Adjectives said of one feminine noun only: « bouche bée », « croix gammée », « partie intégrante »,
+# « pierre philosophale ». Like « moelle épinière », the card has the feminine as its title.
+FEMININE_ADJECTIVES = {"bé": "bée", "gammé": "gammée", "intégrant": "intégrante", "philosophal": "philosophale"}
+SPELLINGS = CAPITALISED | RESPELLED | FEMININE_ADJECTIVES
 # Nouns that name what their card teaches first in the plural: « les vacances », « des lunettes ». The card has
 # the plural as its title. A singular in real use for something else has its own card in core.json, and
 # differences.json links the two (« une vacance », a vacancy). A rarer meaning stays: « (un tourtereau) young turtle dove ».

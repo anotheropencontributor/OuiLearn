@@ -17693,7 +17693,7 @@
    "id": "qc-tannant",
    "type": "word",
    "level": "B1",
-   "term": "tannant(e)",
+   "term": "tannant",
    "pos": "adjectif",
    "register": "familier",
    "region": "qc",
@@ -17712,6 +17712,9 @@
      "fr": "Ce petit chien est mignon mais un peu tannant.",
      "en": "That little dog is cute but a bit mischievous."
     }
+   ],
+   "feminine": [
+    "tannante"
    ]
   },
   {
@@ -25030,8 +25033,8 @@
    "pos": "loc. adverbiale",
    "examples": [
     {
-     "fr": "Il a été poli ; de même, sa femme a été très gentille.",
-     "en": "He was polite; likewise, his wife was very kind."
+     "fr": "Les prix ont augmenté ; de même, les loyers sont plus élevés qu'avant.",
+     "en": "Prices have gone up; likewise, rents are higher than before."
     }
    ],
    "synonyms": [

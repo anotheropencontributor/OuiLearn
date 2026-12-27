@@ -268,6 +268,8 @@ class MyNotesTest {
     @Test
     fun theNoteBesideTheListStaysWhileItIsWrittenIn() = withApp { app ->
         runBlocking {
+            // The search comes with the sixth note.
+            repeat(4) { app.container.deck.notes.add("Note $it", "une lampe") }
             app.container.deck.notes.add("Lundi", "un fauteuil")
             app.container.deck.notes.add("Mardi", "un fauteuil aussi")
         }
@@ -286,7 +288,7 @@ class MyNotesTest {
             click("Delete note")
             noteWith("un fauteuil aussi")
             click("Undo")
-            waitUntil(timeoutMillis = 30_000) { free(app).size == 2 }
+            waitUntil(timeoutMillis = 30_000) { free(app).size == 6 }
         }
     }
 

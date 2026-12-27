@@ -352,19 +352,24 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                         item {
                             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 val intro = if (known != null && level == known) stringResource(Res.string.pick_intro_known, known) else stringResource(Res.string.pick_intro)
-                                Text(intro, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                OutlinedTextField(
-                                    value = query,
-                                    onValueChange = { query = it },
-                                    leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-                                    label = { Text(stringResource(Res.string.pick_search)) },
-                                    singleLine = true,
-                                    shape = MaterialTheme.shapes.medium,
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    ChoiceChip(selected = level.isEmpty(), onClick = { level = "" }, label = { Text(stringResource(Res.string.pick_all_levels)) })
-                                    levels.forEach { l -> ChoiceChip(selected = level == l, onClick = { level = l }, label = { Text(l) }) }
+                                if (ui.words.isNotEmpty()) {
+                                    Text(intro, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    OutlinedTextField(
+                                        value = query,
+                                        onValueChange = { query = it },
+                                        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                                        label = { Text(stringResource(Res.string.pick_search)) },
+                                        singleLine = true,
+                                        shape = MaterialTheme.shapes.medium,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
+                                // With one level left, both chips would show the same ones.
+                                if (levels.size > 1) {
+                                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        ChoiceChip(selected = level.isEmpty(), onClick = { level = "" }, label = { Text(stringResource(Res.string.pick_all_levels)) })
+                                        levels.forEach { l -> ChoiceChip(selected = level == l, onClick = { level = l }, label = { Text(l) }) }
+                                    }
                                 }
                                 if (shown.isNotEmpty()) {
                                     TextButton(

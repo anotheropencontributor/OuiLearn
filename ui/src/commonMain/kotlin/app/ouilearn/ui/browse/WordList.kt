@@ -388,6 +388,8 @@ fun WordListScreen(
                                 }
                             }
                         }
+                        // When all of the cards were searched and none matches, there is nothing to choose between.
+                        val nothing = filter.searching && filter.part == ListPart.All && !filter.leavesOut && settings?.strictAccentsSearch != true && results?.items?.isEmpty() == true
                         // On a phone held sideways, with very large text, or with many filters, the choices scroll away with the words, which would have no room left.
                         val choices: @Composable () -> Unit = {
                             Column {
@@ -562,7 +564,7 @@ fun WordListScreen(
                                 }
                             }
                         }
-                        if (!short) choices()
+                        if (!short && !nothing) choices()
                         val items = results?.items
                         // The first list gets the spinner below; a list being remade keeps its rows under a thin bar.
                         if (showBusy && items != null) {
@@ -597,7 +599,7 @@ fun WordListScreen(
                             // French words in the card font, as on their pages.
                             val frenchRowStyle = ExampleStyle.copy(fontFamily = LocalCardFont.current)
                             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = tabPageBottom(16.dp))) {
-                                if (short) item(key = "list:choices") { choices() }
+                                if (short && !nothing) item(key = "list:choices") { choices() }
                                 if (items == null && showBusy) {
                                     item(key = "list:loading") {
                                         Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {

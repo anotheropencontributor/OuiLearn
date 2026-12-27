@@ -149,6 +149,11 @@ class LessonViewModel(
             val point = content.grammarPoints().of(id)
             _state.update { it.copy(lesson = lesson, point = point) }
             kept?.let(::goOn)
+            // The first start and an update put the word list in place, which takes a while. The questions don't need it.
+            launch {
+                delay(WAIT_FOR_WORDS_MS)
+                _state.update { it.copy(wordsRead = true) }
+            }
             loadLinks(lesson)
             loadWords(lesson)
         }
@@ -164,11 +169,7 @@ class LessonViewModel(
     }
 
     private suspend fun loadWords(lesson: Lesson) {
-        if (withTimeoutOrNull(WAIT_FOR_DECKS_MS) { deckReady.first { it } } == null) {
-            // The first start and an update put the word list in place, which takes a while. The questions don't need it.
-            _state.update { it.copy(wordsRead = true) }
-            deckReady.first { it }
-        }
+        deckReady.first { it }
         val entries = deck.getAll(lesson.words)
         startedWords = deck.startedAmong(library.flatMapTo(HashSet()) { it.words })
         val known = deck.knownAmong(lesson.words)
@@ -402,5 +403,5 @@ private const val SAVED_PARTS = 8
 private const val SPEECH_START_MS = 3_000L
 private const val LINE_PAUSE_MS = 400L
 
-/** How long a lesson's page waits for the word list before it shows the rest without its words. */
-private const val WAIT_FOR_DECKS_MS = 2_000L
+/** How long a lesson's page waits for its words before it shows the rest without them. */
+private const val WAIT_FOR_WORDS_MS = 2_000L

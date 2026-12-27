@@ -727,7 +727,7 @@ private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMark
             }
         }
         Tip(stringResource(Res.string.action_listen)) {
-            IconButton(onClick = { onSpeak(line.fr) }) {
+            IconButton(onClick = { onSpeak(line.fr) }, modifier = Modifier.offset(x = Spacing.m)) {
                 Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
             }
         }

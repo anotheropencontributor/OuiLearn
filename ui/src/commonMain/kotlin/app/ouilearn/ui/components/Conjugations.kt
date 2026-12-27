@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -179,7 +180,6 @@ fun ConjugationSection(
                     Text(
                         stringResource(Res.string.section_conjugations),
                         style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary,
                     )
                     Text(
                         if (conjugation.pastParticiple.isEmpty()) {
@@ -187,7 +187,7 @@ fun ConjugationSection(
                         } else {
                             stringResource(Res.string.conjugation_summary, auxWord, conjugation.pastParticiple)
                         },
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -276,7 +276,7 @@ fun ConjugationSection(
                                 leastWord = longestPronoun,
                                 leastMeaning = longestForm,
                             )
-                            IconButton(onClick = { onSpeak(line.spoken) }) {
+                            IconButton(onClick = { onSpeak(line.spoken) }, modifier = Modifier.offset(x = ICON_INSET)) {
                                 Icon(
                                     Icons.AutoMirrored.Outlined.VolumeUp,
                                     contentDescription = stringResource(Res.string.action_listen),
@@ -330,7 +330,7 @@ fun ConjugationSection(
                                     leastWord = longestLabel,
                                     leastMeaning = longestOther,
                                 )
-                                IconButton(onClick = { onSpeak(french) }) {
+                                IconButton(onClick = { onSpeak(french) }, modifier = Modifier.offset(x = ICON_INSET)) {
                                     Icon(
                                         Icons.AutoMirrored.Outlined.VolumeUp,
                                         contentDescription = stringResource(Res.string.action_listen),
@@ -348,6 +348,9 @@ fun ConjugationSection(
 
 /** The person's part of a line, beside the form it goes with. */
 private const val PERSON_SHARE = 0.42f
+
+/** The room beside an 18 dp icon in its button, which stands that much further out to bring the icon in line with the panel's text. */
+private val ICON_INSET = 15.dp
 
 @Composable
 fun tenseLabel(tense: VerbTense): String = stringResource(tense.label)

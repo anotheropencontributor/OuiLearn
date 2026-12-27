@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -735,7 +736,7 @@ fun WordSheet(
                         modifier = Modifier.weight(1f),
                     )
                     Tip(stringResource(Res.string.action_listen)) {
-                        IconButton(onClick = { onSpeak(ui.term) }) {
+                        IconButton(onClick = { onSpeak(ui.term) }, modifier = Modifier.offset(x = Spacing.m)) {
                             Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
                         }
                     }

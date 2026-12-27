@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -95,6 +96,7 @@ import app.ouilearn.ui.res.practise_reveal
 import app.ouilearn.ui.res.report_title_situation
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -245,7 +247,7 @@ fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
                                 Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Tip(stringResource(Res.string.action_listen)) {
-                                IconButton(onClick = { vm.speak(phrase) }) {
+                                IconButton(onClick = { vm.speak(phrase) }, modifier = Modifier.offset(x = Spacing.m)) {
                                     Icon(
                                         Icons.AutoMirrored.Outlined.VolumeUp,
                                         contentDescription = stringResource(Res.string.action_listen),

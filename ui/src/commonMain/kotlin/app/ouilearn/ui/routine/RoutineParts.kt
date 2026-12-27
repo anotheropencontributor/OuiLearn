@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -50,6 +51,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.GoalKind
@@ -129,10 +131,15 @@ private fun Goals(routine: Routine, vm: RoutineViewModel) {
         val so = progress.firstOrNull { it.goal.kind == goal.kind }
         Row(Modifier.fillMaxWidth().padding(vertical = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Amount(label, so?.let { if (it.complete) stringResource(Res.string.routine_goal_reached) else stringResource(Res.string.progress_share, grouped(it.value), grouped(goal.target)) }, goal.target, by) { up -> vm.nudge(goal.kind, up) }
+                Amount(label, so?.let { if (it.complete) stringResource(Res.string.routine_goal_reached) else stringResource(Res.string.progress_share, grouped(it.value), grouped(goal.target)) }, goal.target, by, least = GOAL_ROOM) { up -> vm.nudge(goal.kind, up) }
             }
             val remove = stringResource(Res.string.routine_remove, label)
-            Tip(remove) { IconButton(onClick = { vm.routine { r -> r.copy(goals = r.goals.filterNot { it.kind == goal.kind }) } }) { Icon(Icons.Outlined.Close, contentDescription = remove) } }
+            Tip(remove) {
+                // The cross, and not its button's edge, stands in line with the divider's end.
+                IconButton(onClick = { vm.routine { r -> r.copy(goals = r.goals.filterNot { it.kind == goal.kind }) } }, modifier = Modifier.offset(x = Spacing.m)) {
+                    Icon(Icons.Outlined.Close, contentDescription = remove)
+                }
+            }
         }
     }
     val free = GoalKind.entries.filter { kind -> kind.offered && routine.goals.none { it.kind == kind } }
@@ -156,10 +163,11 @@ private fun Goals(routine: Routine, vm: RoutineViewModel) {
 
 /**
  * A number to change with − and +, with what it counts and a line about it. In a narrow column or at
- * large text sizes the buttons go under the words.
+ * large text sizes the buttons go under the words. They do too where the
+ * words would have less than [least], so that the rows of a list are laid out alike.
  */
 @Composable
-internal fun Amount(label: String, line: String?, value: Int, by: Stepper, onNudge: (up: Boolean) -> Unit) {
+internal fun Amount(label: String, line: String?, value: Int, by: Stepper, least: Dp = 0.dp, onNudge: (up: Boolean) -> Unit) {
     val less = "${stringResource(Res.string.action_decrease)}, $label"
     val more = "${stringResource(Res.string.action_increase)}, $label"
     val buttons = @Composable {
@@ -175,12 +183,15 @@ internal fun Amount(label: String, line: String?, value: Int, by: Stepper, onNud
         }
     }
     EndOrUnder(end = buttons, modifier = Modifier.fillMaxWidth()) {
-        Column {
+        Column(Modifier.widthIn(min = least)) {
             Text(label, style = MaterialTheme.typography.titleMedium)
             if (line != null) Quiet(line)
         }
     }
 }
+
+/** The room for the name of a goal, which is a few words long. */
+private val GOAL_ROOM = 160.dp
 
 @Composable
 private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostState) {

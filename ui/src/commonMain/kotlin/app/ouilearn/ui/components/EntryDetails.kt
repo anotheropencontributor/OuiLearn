@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -287,7 +288,7 @@ internal fun ExampleQuote(example: Example, settings: Settings, onSpeak: (String
             )
             if (example.region != Region.All) RegionTag(example.region, Modifier.padding(top = 4.dp))
         }
-        IconButton(onClick = { onSpeak(example.fr) }) {
+        IconButton(onClick = { onSpeak(example.fr) }, modifier = Modifier.offset(x = SMALL_ICON_INSET)) {
             Icon(
                 Icons.AutoMirrored.Outlined.VolumeUp,
                 contentDescription = stringResource(Res.string.action_listen),
@@ -319,7 +320,7 @@ fun EntryMeaning(
         if (meanings.isNotEmpty()) {
             val all = meanings.joinToString("; ") { en(it) }
             val style = MaterialTheme.typography.titleLarge
-            Text(all, style = style, textAlign = align, modifier = Modifier.asTallAsLetters(all, style))
+            Text(all, style = style, textAlign = align, modifier = Modifier.asTallAsLetters(all, style, balanced = centred))
         }
         ExplicitPart(entry, settings, align, onExplicitSetting)
         FormsLine(entry, settings, align)
@@ -450,6 +451,9 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     }
 }
 
+/** The room beside a 20 dp icon in its button. The button stands that much further out, so that the icon is in line with the page's edge. */
+private val SMALL_ICON_INSET = 14.dp
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AlternativeLine(
@@ -501,7 +505,7 @@ private fun AlternativeLine(
         }
         if (onOpen != null) Chevron(Modifier.padding(start = 8.dp), presses = presses)
         Spacer(Modifier.width(4.dp))
-        IconButton(onClick = { onSpeak(alt.term) }) {
+        IconButton(onClick = { onSpeak(alt.term) }, modifier = Modifier.offset(x = SMALL_ICON_INSET)) {
             Icon(
                 Icons.AutoMirrored.Outlined.VolumeUp,
                 contentDescription = stringResource(Res.string.action_listen),

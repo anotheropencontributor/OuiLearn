@@ -397,7 +397,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                                     Column(Modifier.weight(1f).then(if (columns > 1) Modifier.fillMaxHeight().readWhole() else Modifier)) {
                                         WordRow(w, w.id in ui.selected, onToggle = { vm.toggle(w.id) }, onOpen = { opened = true; onOpenEntry(w.id) })
                                         if (columns > 1) Spacer(Modifier.weight(1f))
-                                        HorizontalDivider(Modifier.padding(start = 64.dp, end = 16.dp))
+                                        HorizontalDivider(Modifier.padding(start = 58.dp, end = 16.dp))
                                     }
                                 }
                                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -420,19 +420,20 @@ private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onO
     val meaning = en(EnglishChoice.gloss(word.id, word.gloss))
     val term = fr(word.term)
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+        // Two short of the page's margin, as the box has room of its own around it.
+        Modifier.fillMaxWidth().padding(start = 2.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(
             checked = selected,
             onCheckedChange = { onToggle() },
-            modifier = Modifier.padding(4.dp).semantics { contentDescription = "$term, $meaning, ${word.level}" },
+            modifier = Modifier.padding(vertical = 4.dp).semantics { contentDescription = "$term, $meaning, ${word.level}" },
         )
         Row(
             Modifier.weight(1f).heightIn(min = 48.dp).clickable(onClickLabel = stringResource(Res.string.action_open_entry), role = Role.Button, onClick = onOpen),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-        Spacer(Modifier.width(4.dp))
+        Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
             Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
             Text(meaning, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)

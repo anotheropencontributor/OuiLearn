@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -219,6 +220,7 @@ import app.ouilearn.ui.res.report_title_text
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.screenSpring
 import kotlin.math.abs
 import kotlin.random.Random
@@ -1140,7 +1142,7 @@ private fun ParagraphRow(
             }
         },
         button = {
-            IconButton(onClick = onSpeak) {
+            IconButton(onClick = onSpeak, modifier = Modifier.offset(x = Spacing.m)) {
                 if (playing) {
                     Icon(Icons.Outlined.Stop, contentDescription = stringResource(Res.string.action_stop_audio), tint = MaterialTheme.colorScheme.primary)
                 } else {

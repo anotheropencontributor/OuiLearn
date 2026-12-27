@@ -115,6 +115,9 @@ internal val ALSO_WRITTEN: Map<String, List<String>> = mapOf(
     "c'est plus fort que moi" to listOf("que toi", "que lui", "qu elle", "que nous", "que vous", "qu eux", "qu elles").map { "c est plus fort $it" },
     "bon après-midi" to listOf("bonne après-midi"),
     "ce n'est que" to listOf("ce ne sont que", "ce n étaient que", "ce ne seront que", "ce ne furent que"),
+    "c'est pas tes oignons / ce ne sont pas tes oignons" to listOf("mes", "tes", "ses", "nos", "vos", "leurs").flatMap {
+        listOf("c est pas $it oignons", "ce sont pas $it oignons", "ce ne sont pas $it oignons", "ce n est pas $it oignons")
+    },
     "dur de la feuille" to listOf("dure de la feuille", "durs de la feuille", "dures de la feuille"),
     "en avoir sa claque (de)" to listOf("ma", "ta", "notre", "votre", "leur").flatMap { listOf("en avoir $it claque", "en avoir $it claque de") },
     "en ce qui concerne" to listOf("me", "te", "le", "la", "les", "nous", "vous").map { "en ce qui $it concerne" },
@@ -151,5 +154,8 @@ internal val ALSO_WRITTEN: Map<String, List<String>> = mapOf(
         "je ferais mieux de", "il ferait mieux de", "elle ferait mieux de", "on ferait mieux de",
         "nous ferions mieux de", "vous feriez mieux de", "ils feraient mieux de", "elles feraient mieux de",
     ),
+    "un cercle vicieux" to listOf("cercles vicieux"),
+    "un secret de Polichinelle" to listOf("secrets de polichinelle"),
+    "une brebis galeuse" to listOf("brebis galeuses"),
     "vivement + nom / que + subjonctif" to listOf("vivement que"),
 )

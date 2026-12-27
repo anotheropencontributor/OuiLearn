@@ -87224,10 +87224,12 @@
     "to have a great time, to have a ball"
    ],
    "register": "familier",
+   "region": "fr",
    "examples": [
     {
      "fr": "Elle prend son pied quand elle joue de la batterie.",
-     "en": "She has a great time when she plays the drums."
+     "en": "She has a great time when she plays the drums.",
+     "region": "fr"
     }
    ],
    "synonyms": [
@@ -87297,10 +87299,12 @@
     "to watch out, to be careful"
    ],
    "register": "familier",
+   "region": "fr",
    "examples": [
     {
      "fr": "Fais gaffe, le sol est mouillé !",
-     "en": "Watch out, the floor's wet!"
+     "en": "Watch out, the floor's wet!",
+     "region": "fr"
     }
    ],
    "synonyms": [
@@ -87462,7 +87466,7 @@
      "term": "surpasser"
     }
    ],
-   "notes": "From draughts, where a piece that crosses the board is crowned.",
+   "notes": "From draughts and chess, where a piece that crosses the board is crowned.",
    "tags": [
     "object idioms",
     "work and money"
@@ -87476,7 +87480,7 @@
   {
    "id": "fr-avoir-la-patate",
    "type": "expression",
-   "level": "B2",
+   "level": "B1",
    "term": "avoir la patate",
    "en": [
     "to be full of energy, to be on top form"
@@ -88028,6 +88032,7 @@
    "en": [
     "good riddance!"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Elle est partie ? Bon débarras !",

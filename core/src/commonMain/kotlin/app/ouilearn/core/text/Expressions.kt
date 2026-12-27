@@ -1299,8 +1299,17 @@ internal class Expressions(private val words: WordIndex) {
             "de peur que / de crainte que + (ne) subjonctif" to setOf("plus"),
             // « Elle le fait que pour l'argent », « qui le fait de bon cœur ».
             "le fait de + infinitif / que + subjonctif" to setOf("je", "tu", "il", "elle", "on", "ils", "elles", "qui", "ne", "ça", "cela"),
-            // « Il manque de justesse », « plus de justesse »: accuracy.
-            "de justesse" to setOf("manque", "manquer", "manquent", "manquait", "plus", "moins", "pas", "souci"),
+            // « Il manque de justesse », « plus de justesse », « un problème de justesse »: accuracy.
+            "de justesse" to setOf(
+                "manque", "manquer", "manquent", "manquait", "plus", "moins", "pas", "souci", "soucis", "problème", "problèmes", "question", "questions",
+                "note", "notes", "défaut", "exigence", "degré", "peu", "beaucoup", "tant", "autant",
+            ),
+            // « Face à la rigueur budgétaire », « elle tient à la rigueur »: strictness.
+            "à la rigueur" to setOf("face", "grâce", "attaché", "attachée", "attachés", "attachées", "tient", "tiens", "tiennent", "tenait", "quant"),
+            // « Du gibier à poil » is game with fur.
+            "à poil" to setOf("gibier", "gibiers", "bête", "bêtes"),
+            // « Le navire mouille en rade »: at anchor in the bay.
+            "en rade" to setOf("mouille", "mouillent", "mouillait", "mouiller", "mouillé", "mouillés", "ancré", "ancrés", "ancre", "ancrage"),
         )
         /** « Ça se passe de commentaires » is « to do without » even so. */
         private val STILL_BEFORE = mapOf(
@@ -1495,17 +1504,28 @@ internal class Expressions(private val words: WordIndex) {
             // « Qui est-ce qui parle ? » asks who does it.
             "qui est-ce ?" to setOf("qui", "que", "qu"),
             // « Un chien à poil long » has long hair.
-            "à poil" to setOf("long", "court", "ras", "dur", "doux", "frisé", "mi-long"),
-            // « La rigueur de l'hiver », and a ship « en rade de Brest ».
-            "à la rigueur" to setOf("de", "d", "du", "des"),
-            "en rade" to setOf("de", "d", "du", "des"),
+            "à poil" to setOf(
+                "long", "court", "ras", "dur", "doux", "frisé", "mi-long", "souple", "raide", "épais", "fin", "dense", "soyeux", "laineux", "bouclé", "ondulé", "lisse", "rude",
+                "blanc", "noir", "gris", "brun", "roux", "beige", "fauve", "clair", "foncé",
+            ),
+            // « La rigueur de l'hiver », « la rigueur scientifique », and a ship « en rade de Brest ».
+            "à la rigueur" to setOf(
+                "de", "d", "du", "des", "scientifique", "budgétaire", "morale", "intellectuelle", "professionnelle", "mathématique", "économique", "salariale", "méthodologique", "journalistique",
+            ),
+            "en rade" to setOf("de", "d", "du", "des", "foraine"),
             // « Il fait du boudin noir », « tu as la patate douce ? », « c'est le pompon du bonnet » are the food and the thing.
             "faire du boudin" to setOf("noir", "blanc", "maison", "aux"),
-            "avoir la patate" to setOf("chaude", "douce"),
-            "c'est le pompon" to setOf("de", "d", "du", "des"),
+            "avoir la patate" to setOf("chaude", "douce", "dans", "au"),
+            "c'est le pompon" to setOf("de", "d", "du", "des", "rouge", "bleu", "blanc", "qui", "que"),
+            // « C'est râpé aux coudes », « de l'hébreu ancien », « un homme à tempérament calme ».
+            "c'est râpé" to setOf("aux", "finement", "fin", "grossièrement", "trop"),
+            // « Il y a un bon débarras à la cave » is a storeroom.
+            "bon débarras !" to setOf("à", "au", "dans", "sous", "derrière", "près"),
+            "c'est de l'hébreu" to setOf("ancien", "biblique", "moderne", "ou"),
+            "à tempérament" to setOf("calme", "nerveux", "colérique", "violent", "artistique", "égal"),
             // « Il a pris son pied gauche dans le tapis », « ça fait un bail de trois ans ».
             "prendre son pied" to setOf("gauche", "droit", "dans"),
-            "ça fait un bail" to setOf("de", "d"),
+            "ça fait un bail" to setOf("de", "d", "commercial"),
         )
 
         /** The cards the rules above speak of. A rule for a term no card has would never apply. */

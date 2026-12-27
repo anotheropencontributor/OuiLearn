@@ -503,7 +503,8 @@ class StudyRepositoryTest {
     fun easierWordsTakeOnlyTheirShareOfNewCards() = runBlocking {
         val harder = (1..20).map { Entry(id = "b$it", type = EntryType.Word, level = Level.B1, term = "b$it", en = listOf("b $it")) }
         DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = harder))
-        val b1 = settings.copy(startLevel = Level.B1)
+        // A number the learner has set. Otherwise the share changes from day to day.
+        val b1 = settings.copy(startLevel = Level.B1, easierFollowsPace = false)
 
         val off = repo.buildQueue(b1.copy(mixEasierWords = false))
         assertEquals(5, off.size)

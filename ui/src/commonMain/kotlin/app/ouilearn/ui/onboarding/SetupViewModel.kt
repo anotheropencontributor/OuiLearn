@@ -26,6 +26,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.listedFor
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.nowMillis
 import kotlin.random.Random
@@ -146,7 +147,7 @@ internal class SetupViewModel(private val data: DataServices, private val speake
             // A noun has its article, as on its card. The words come before the cards on a first start, and then do without.
             val entries = if (data.deckReady.value) data.deck.getAll(pages.flatten().map { it.id }) else emptyMap()
             val settings = data.settings.current().copy(region = region)
-            _check.value = pages.map { page -> page.map { WordToKnow(it, entries[it.id]?.headwordFor(settings) ?: it.term) } }
+            _check.value = pages.map { page -> page.map { WordToKnow(it, entries[it.id]?.listedFor(settings) ?: it.term) } }
         }
     }
 

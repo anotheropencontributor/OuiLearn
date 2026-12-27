@@ -84,14 +84,19 @@ After the first *+*, a part after a slash is grammar (*faute de + nom / infiniti
 
 A term typed exactly as the card writes it, notation and all, is right. So is what the voice reads for it (`Punctuation.spoken`: *quelqu'un* for *qqn*, a comma for the slash), since a dictation is typed from that. `AnswerCheckerTest` has each case, and `BundledDeckTest.aWordCardTypedAsItIsShownOrReadIsRight` types every word card each of these ways.
 
-Nouns are written without their article (*courriel*, not *un courriel*), and the gender tag shows it. A noun phrase that starts with its article (*un coup de soleil*) has that article's gender. In a linking word or a construction, the first article is part of the phrase (*une fois que*, *le plus*). The app adds un or une, with these exceptions, listed in `Articles` and in `BundledDeckTest`, so a new one is a deliberate choice:
+Nouns are written without their article (*courriel*, not *un courriel*), and the gender tag shows it. A noun phrase that starts with its article (*un coup de soleil*) has that article's gender. In a linking word or a construction, the first article is part of the phrase (*une fois que*, *le plus*). The app adds un or une, with these exceptions, listed in `Articles`, `NounsWithoutUn`, and `BundledDeckTest`, so a new one is a deliberate choice:
 
 - A name takes le, la, or l' (*le Sénat*, *l'Assemblée nationale*, *le 49.3*). `Articles.isName` tells one by a capital at the start (but not initials such as *CV*), or by a number alone.
 - So do common nouns that French only uses that way (*le président de la République*, *les urgences*, *le nord*), and languages (*l'anglais*, since *un anglais* is an Englishman).
-- A noun takes le or la when un or une isn't said in the first meaning of its card, or names something else on it: *le lendemain*, *le cloud*, *la presse* (*une presse* is a machine), *le présent* (*un présent* is a gift). So do sports and subjects (*le tennis*, *la chimie*). These are in `TITLED_WITH_LE_OR_LA`, and Le or la asks them. A noun that would take l' keeps un or une there (*une informatique*), since l' hides the gender. A noun that is only said less often with un keeps it too (*un soleil*).
+- Food, drinks, and materials take du, de la, or de l' (*du beurre*, *de la laine*, *de l'eau*). These are in `NounsWithoutUn.WITH_DU`.
+- Ideas, qualities, illnesses, sports, subjects, and things there is one of take le, la, or l' (*la santé*, *le tennis*, *l'informatique*, *le soleil*). So does a noun that un or une would turn into something else on its card: *la presse* (*une presse* is a machine), *le présent* (*un présent* is a gift). These are in `NounsWithoutUn.WITH_LE`.
 - The months, *minuit*, and *vrac* (*en vrac*) are shown alone.
 
-Le or la leaves the last of these out, and the ones that only take l'.
+The first meaning of the card decides. A noun that is as usual with un or une in that meaning keeps it: *un café*, *un fromage*, *une aspirine*.
+
+L' and de l' hide the gender. A page or a card shows it in the tag under the word, and a list without tags adds it (*de l'eau (f.)*, `Articles.inList`).
+
+Le or la asks the nouns in `NounsWithoutUn` like any other. It leaves out the ones that stand alone, and those of the first two groups that take l'. In a typed answer, un, une, le, and la are right for all of these if the gender is, and so is the article on the card.
 
 ### The English meanings
 

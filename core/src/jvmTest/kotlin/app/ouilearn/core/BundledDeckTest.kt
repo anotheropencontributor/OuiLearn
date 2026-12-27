@@ -27,6 +27,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.LINKS
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.NounsWithoutUn
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
@@ -688,7 +689,8 @@ class BundledDeckTest {
 
     @Test
     fun nounsShownWithTheDefiniteArticleExist() {
-        val definite = all.filter { Articles.takesDefinite(it) }
+        // The longer list has a test of its own, below.
+        val definite = all.filter { Articles.takesDefinite(it) && it.id !in NounsWithoutUn.WITH_LE }
         val shown = definite.associate { it.id to Articles.withArticle(it) }
         assertEquals(
             mapOf(
@@ -867,159 +869,49 @@ class BundledDeckTest {
                 "truchement" to "le truchement",
                 "lx-casse-pipe-noun" to "le casse-pipe",
                 "qc-joual" to "le joual",
-                "lx-lendemain-noun" to "le lendemain",
-                "lx-surlendemain-noun" to "le surlendemain",
-                "lx-veille-noun" to "la veille",
-                "lx-gauche-noun" to "la gauche",
-                "lx-droite-noun" to "la droite",
-                "lx-principal-noun" to "le principal",
                 "lx-premier-noun" to "le premier / la première",
                 "lx-suivant-noun" to "le suivant / la suivante",
                 "lx-bienvenu-noun" to "le bienvenu / la bienvenue",
-                "lx-mieux-noun" to "le mieux",
-                "lx-present-noun" to "le présent",
-                "lx-dehors-noun" to "le dehors",
-                "lx-dedans-noun" to "le dedans",
-                "lx-cloud-noun" to "le cloud",
-                "lx-moi-noun" to "le moi",
-                "lx-gros-noun" to "le gros",
-                "lx-positif-noun" to "le positif",
-                "lx-necessaire-noun" to "le nécessaire",
-                "lx-bac-noun" to "le bac",
-                "demie-noun" to "la demie",
-                "lx-baille-noun" to "la baille",
-                "lx-tombee-noun" to "la tombée",
-                "lx-police-noun" to "la police",
-                "lx-presse-noun" to "la presse",
-                "lx-marine-noun" to "la marine",
-                "lx-dalai-lama-noun" to "le dalaï-lama",
-                "lx-papaute-noun" to "la papauté",
-                "francophonie" to "la francophonie",
-                "lx-secu-noun" to "la sécu",
-                "fr-rsa" to "le RSA",
-                "fr-smic" to "le SMIC",
-                "lx-braille-noun" to "le braille",
-                "lx-stratosphere-noun" to "la stratosphère",
-                "lx-zodiaque-noun" to "le zodiaque",
-                "lx-ramadan-noun" to "le ramadan",
-                "lx-box-office-noun" to "le box-office",
-                "qu-en-dira-t-on" to "le qu'en-dira-t-on",
-                "lx-bien-fonde-noun" to "le bien-fondé",
-                "haute-mer" to "la haute mer",
-                "qc-fee-des-dents" to "la fée des dents",
-                "fr-petite-souris" to "la petite souris",
-                "troisieme-age" to "le troisième âge",
-                "qc-temps-des-fetes" to "le temps des fêtes",
-                "qc-temps-des-sucres" to "le temps des sucres",
-                "point-du-jour" to "le point du jour",
-                "tombee-de-la-nuit" to "la tombée de la nuit",
-                "lever-du-jour" to "le lever du jour",
-                "tp-cout-de-la-vie" to "le coût de la vie",
-                "tp-rechauffement-climatique" to "le réchauffement climatique",
-                "changement-climatique" to "le changement climatique",
-                "tp-transition-energetique" to "la transition énergétique",
-                "tp-fonction-publique" to "la fonction publique",
-                "restauration-rapide" to "la restauration rapide",
-                "mal-de-mer" to "le mal de mer",
-                "toilette-soins" to "la toilette",
-                "lx-football-noun" to "le football",
-                "lx-foot-noun" to "le foot",
-                "lx-rugby-noun" to "le rugby",
-                "lx-soccer-noun" to "le soccer",
-                "lx-basket-noun" to "le basket",
-                "lx-volley-noun" to "le volley",
-                "lx-volley-ball-noun" to "le volley-ball",
-                "lx-handball-noun" to "le handball",
-                "lx-hand-noun" to "le hand",
-                "lx-hockey-noun" to "le hockey",
-                "hockey-sur-glace" to "le hockey sur glace",
-                "lx-baseball-noun" to "le baseball",
-                "lx-softball-noun" to "le softball",
-                "qc-balle-molle" to "la balle molle",
-                "qc-ballon-panier" to "le ballon-panier",
-                "qc-ballon-volant" to "le ballon-volant",
-                "lx-badminton-noun" to "le badminton",
-                "lx-tennis-noun" to "le tennis",
-                "tennis-de-table" to "le tennis de table",
-                "lx-ping-pong-noun" to "le ping-pong",
-                "lx-golf-noun" to "le golf",
-                "lx-squash-noun" to "le squash",
-                "lx-cricket-noun" to "le cricket",
-                "lx-lacrosse-noun" to "le lacrosse",
-                "lx-curling-noun" to "le curling",
-                "petanque" to "la pétanque",
-                "lx-judo-noun" to "le judo",
-                "lx-karate-noun" to "le karaté",
-                "lx-taekwondo-noun" to "le taekwondo",
-                "lx-kendo-noun" to "le kendo",
-                "lx-kung-fu-noun" to "le kung-fu",
-                "lx-sumo-noun" to "le sumo",
-                "lx-capoeira-noun" to "la capoeira",
-                "lx-boxe-noun" to "la boxe",
-                "lx-catch-noun" to "le catch",
-                "lx-natation-noun" to "la natation",
-                "lx-plongee-noun" to "la plongée",
-                "lx-surf-noun" to "le surf",
-                "lx-rafting-noun" to "le rafting",
-                "lx-cyclisme-noun" to "le cyclisme",
-                "course-a-pied" to "la course à pied",
-                "lx-patinage-noun" to "le patinage",
-                "ski-de-fond" to "le ski de fond",
-                "lx-gymnastique-noun" to "la gymnastique",
-                "tp-musculation" to "la musculation",
-                "lx-muscu-noun" to "la muscu",
-                "lx-fitness-noun" to "le fitness",
-                "lx-yoga-noun" to "le yoga",
-                "lx-parachutisme-noun" to "le parachutisme",
-                "parapente" to "le parapente",
-                "lx-karting-noun" to "le karting",
-                "lx-chimie-noun" to "la chimie",
-                "lx-biochimie-noun" to "la biochimie",
-                "lx-biologie-noun" to "la biologie",
-                "lx-botanique-noun" to "la botanique",
-                "lx-zoologie-noun" to "la zoologie",
-                "lx-geologie-noun" to "la géologie",
-                "lx-paleontologie-noun" to "la paléontologie",
-                "lx-meteorologie-noun" to "la météorologie",
-                "lx-medecine-noun" to "la médecine",
-                "lx-chirurgie-noun" to "la chirurgie",
-                "lx-neurochirurgie-noun" to "la neurochirurgie",
-                "lx-cardiologie-noun" to "la cardiologie",
-                "lx-neurologie-noun" to "la neurologie",
-                "lx-pediatrie-noun" to "la pédiatrie",
-                "lx-gynecologie-noun" to "la gynécologie",
-                "lx-radiologie-noun" to "la radiologie",
-                "lx-traumatologie-noun" to "la traumatologie",
-                "lx-toxicologie-noun" to "la toxicologie",
-                "lx-pharmacologie-noun" to "la pharmacologie",
-                "lx-physiologie-noun" to "la physiologie",
-                "lx-psychiatrie-noun" to "la psychiatrie",
-                "lx-psychanalyse-noun" to "la psychanalyse",
-                "lx-psychologie-noun" to "la psychologie",
-                "lx-parapsychologie-noun" to "la parapsychologie",
-                "lx-sociologie-noun" to "la sociologie",
-                "lx-criminologie-noun" to "la criminologie",
-                "lx-victimologie-noun" to "la victimologie",
-                "lx-philosophie-noun" to "la philosophie",
-                "philo" to "la philo",
-                "lx-theologie-noun" to "la théologie",
-                "lx-linguistique-noun" to "la linguistique",
-                "phonetique" to "la phonétique",
-                "tp-geographie" to "la géographie",
-                "lx-geo-noun" to "la géo",
-                "lx-geometrie-noun" to "la géométrie",
-                "lx-trigonometrie-noun" to "la trigonométrie",
-                "trigo" to "la trigo",
-                "lx-mecanique-noun" to "la mécanique",
-                "lx-thermodynamique-noun" to "la thermodynamique",
-                "lx-balistique-noun" to "la balistique",
-                "robotique" to "la robotique",
-                "lx-cryogenie-noun" to "la cryogénie",
-                "lx-metallurgie-noun" to "la métallurgie",
-                "lx-cosmetologie-noun" to "la cosmétologie",
             ),
             shown,
         )
+    }
+
+    @Test
+    fun nounsShownWithoutUnExist() {
+        val cards = all.associateBy { it.id }
+        assertEquals(emptySet(), NounsWithoutUn.WITH_DU intersect NounsWithoutUn.WITH_LE)
+        val ids = NounsWithoutUn.WITH_DU + NounsWithoutUn.WITH_LE
+        assertEquals(emptySet(), ids - cards.keys, "no card")
+        for (id in ids) {
+            val card = cards.getValue(id)
+            // One gender and no feminine, or the title and the typed answer have nothing to agree with.
+            assertTrue(Articles.hasGender(card), id)
+            assertTrue(card.feminine.isEmpty(), id)
+            val masculine = card.gender == Gender.Masculine
+            val articles = if (id in NounsWithoutUn.WITH_DU) listOf(if (masculine) "du " else "de la ", "de l'") else listOf(if (masculine) "le " else "la ", "l'")
+            assertTrue(Articles.withArticle(card) in articles.map { it + card.term }, "$id: ${Articles.withArticle(card)}")
+        }
+    }
+
+    @Test
+    fun aNounHasTheArticleItIsMetWith() {
+        val titles = mapOf(
+            "lx-eau-noun" to "de l'eau", "lx-beurre-noun" to "du beurre", "lx-pain-noun" to "du pain",
+            "lx-laine-noun" to "de la laine", "lx-huile-noun" to "de l'huile", "lx-houmous-noun" to "du houmous",
+            "lx-sante-noun" to "la santé", "sida" to "le sida", "lx-informatique-noun" to "l'informatique",
+            "lx-equitation-noun" to "l'équitation", "lx-soleil-noun" to "le soleil", "lx-tennis-noun" to "le tennis",
+            "lx-chimie-noun" to "la chimie", "lx-police-noun" to "la police", "lx-present-noun" to "le présent",
+            "lx-honneur-noun" to "l'honneur", "lx-honte-noun" to "la honte", "lx-haine-noun" to "la haine",
+            // As usual with un or une in the first meaning of their card.
+            "lx-cafe-noun" to "un café", "lx-the-noun" to "un thé", "lx-biere-noun" to "une bière",
+            "lx-fromage-noun" to "un fromage", "lx-soupe-noun" to "une soupe", "lx-maison-noun" to "une maison",
+        )
+        val cards = all.associateBy { it.id }
+        assertEquals(titles, titles.mapValues { (id, _) -> cards[id]?.let(Articles::withArticle) })
+        assertEquals("de l'eau (f.)", Articles.inList(cards.getValue("lx-eau-noun")))
+        assertEquals("du beurre", Articles.inList(cards.getValue("lx-beurre-noun")))
+        assertEquals("l'est", Articles.inList(cards.getValue("lx-est-noun")))
     }
 
     @Test
@@ -1044,20 +936,20 @@ class BundledDeckTest {
     fun leOrLaLeavesOutNounsWhoseArticleIsAlwaysElided() {
         fun asked(id: String) = GenderTrainer.asks(all.single { it.id == id }, Region.France, emptySet())
         for (id in listOf("lx-est-noun", "lx-ouest-noun", "lx-anglais-noun", "lx-hebreu-noun")) assertFalse(asked(id), id)
-        for (id in listOf("lx-nord-noun", "lx-portugais-noun", "lx-arbre-noun", "lx-police-noun", "lx-lendemain-noun")) assertTrue(asked(id), id)
+        for (id in listOf("lx-nord-noun", "lx-portugais-noun", "lx-arbre-noun", "lx-police-noun", "lx-lendemain-noun", "lx-eau-noun", "lx-informatique-noun")) assertTrue(asked(id), id)
     }
 
     /** Learners typed « un août » and « un nord » while the cards showed them that way, so those answers stay right. */
     @Test
     fun aNounShownWithoutUnTakesItsAnswerEitherWay() {
         val checker = AnswerChecker(requireArticle = true)
-        for (entry in all.filter { it.feminine.isEmpty() && (Articles.takesNone(it) || Articles.takesDefinite(it)) }) {
+        for (entry in all.filter { it.feminine.isEmpty() && (Articles.takesNone(it) || Articles.takesDefinite(it) || Articles.takesPartitive(it)) }) {
             val articles = when (entry.gender) {
-                Gender.Masculine -> listOf("", "un ", "le ")
-                Gender.Feminine -> listOf("", "une ", "la ")
+                Gender.Masculine -> listOf("", "un ", "le ", "du ")
+                Gender.Feminine -> listOf("", "une ", "la ", "de la ")
                 else -> listOf("", "des ", "les ")
             }
-            for (article in articles + listOf("l'").filter { Articles.hidesGender(entry) }) {
+            for (article in articles + listOf("l'", "de l'").filter { Articles.hidesGender(entry) }) {
                 val typed = article + entry.term
                 // « Lendemain » alone still lacks its article: the card shows le or la to teach it.
                 val wanted = if (article.isEmpty() && Articles.hasGender(entry)) Verdict.MissingArticle else Verdict.Correct
@@ -1066,6 +958,13 @@ class BundledDeckTest {
         }
         val august = all.single { it.id == "lx-aout-noun" }
         assertEquals(Verdict.WrongGender, checker.checkFrench("une août", august, Region.France).verdict)
+        val opposite = mapOf(Gender.Masculine to listOf("une ", "la ", "de la "), Gender.Feminine to listOf("un ", "le ", "du "))
+        for (entry in all.filter { it.id in NounsWithoutUn.WITH_DU || it.id in NounsWithoutUn.WITH_LE }) {
+            for (article in opposite.getValue(entry.gender!!)) {
+                val typed = article + entry.term
+                assertEquals(Verdict.WrongGender, checker.checkFrench(typed, entry, Region.France).verdict, typed)
+            }
+        }
     }
 
     @Test

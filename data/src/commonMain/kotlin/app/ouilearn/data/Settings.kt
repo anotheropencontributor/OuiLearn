@@ -119,10 +119,10 @@ data class Settings(
     val lessonTypedGaps: Boolean = false,
     /** Sentences from a lesson done with two stars join the review queue as cards with a gap to fill. */
     val lessonCards: Boolean = true,
-    /** Nouns on cards are shown and spoken with un or une. */
+    /** Nouns on cards are shown and spoken with their article. */
     val showArticles: Boolean = true,
     /**
-     * A typed noun needs un, une, le or la. On for new learners; off for anyone who studied before it
+     * A typed noun needs un, une, le, la or the article on its card. On for new learners; off for anyone who studied before it
      * existed, so typing doesn't change under them (see SettingsRepository.read).
      */
     val genderWhenTyping: Boolean = true,

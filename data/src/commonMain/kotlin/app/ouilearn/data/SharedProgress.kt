@@ -166,7 +166,7 @@ object SharedWords {
     /** « le voisin », « la neige », « une étincelle »: the article that shows the gender and that almost any noun can take. */
     private fun withArticle(entry: Entry): String {
         val term = entry.term
-        if (Articles.takesDefinite(entry)) return Articles.withArticle(entry) ?: term
+        if (Articles.takesDefinite(entry) || Articles.takesPartitive(entry)) return Articles.withArticle(entry) ?: term
         if (WordKind.of(entry) != WordKind.Noun || Articles.takesNone(entry)) return term
         return when (entry.gender) {
             Gender.Masculine -> GenderTrainer.withArticle(term, NounGender.Masculine)

@@ -856,7 +856,7 @@ internal fun AppearancePreviewCard(settings: app.ouilearn.data.Settings) {
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    // As a card shows the noun, with or without un or une (Settings, Study).
+                    // As a card shows the noun, with or without its article (Settings, Study).
                     saidInFrench(app.ouilearn.ui.components.fr(if (settings.showArticles) "une maison" else "maison")),
                     style = headStyle.copy(
                         fontFamily = cardFont,

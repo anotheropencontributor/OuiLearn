@@ -154,10 +154,16 @@ fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifi
     }
 }
 
-/** The headword as shown and spoken, with its feminine: a noun with un or une when [Settings.showArticles] is on. */
+/** The headword as shown and spoken, with its feminine: a noun with its article when [Settings.showArticles] is on. */
 fun Entry.headwordFor(settings: Settings): String {
     val term = shownTerm()
     return if (settings.showArticles) Articles.withArticle(this) ?: term else term
+}
+
+/** [headwordFor] in a list that has no tag for the gender: « de l'eau (f.) ». It isn't for the voice. */
+fun Entry.listedFor(settings: Settings): String {
+    val term = shownTerm()
+    return if (settings.showArticles) Articles.inList(this) ?: term else term
 }
 
 /** The smallest a headword shrinks to stay on one line, as a share of its size. */

@@ -83,7 +83,7 @@ import app.ouilearn.ui.components.WordMenuState
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.listedFor
 import app.ouilearn.ui.components.inWords
 import app.ouilearn.ui.components.labelWidths
 import app.ouilearn.ui.components.largeText
@@ -351,7 +351,7 @@ internal fun SlippingPanel(words: List<Entry>, settings: Settings, onOpen: (Stri
             // Each chip takes 48 dp to touch, which already sets the lines apart.
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 words.forEach { word ->
-                    val term = fr(word.headwordFor(settings))
+                    val term = fr(word.listedFor(settings))
                     // Forgotten often, so studied already: nothing to add, but it can be set aside.
                     WordMenu(word = { WordMenuState(word.id, term, canAdd = false, flag = Flag.None) }, onOpen = { onOpen(word.id) }) {
                         AssistChip(onClick = { onOpen(word.id) }, label = { Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 4.dp)) })

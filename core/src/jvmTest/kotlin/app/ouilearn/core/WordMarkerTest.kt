@@ -251,6 +251,16 @@ class WordMarkerTest {
     }
 
     @Test
+    fun aNounOpensItsCardAfterTheArticleItIsShownWith() {
+        val marker = bundledMarker()
+        fun ids(text: String) = marker.tappable(text).mapNotNull { it.word?.id }
+        assertTrue("lx-eau-noun" in ids("Je voudrais de l'eau, s'il vous plaît."))
+        assertTrue("lx-beurre-noun" in ids("Il reste du beurre."))
+        assertTrue("lx-laine-noun" in ids("C'est de la laine."))
+        assertTrue("lx-informatique-noun" in ids("Elle étudie l'informatique."))
+    }
+
+    @Test
     fun bundledFormsAndGrammarGiveTheRightMeaning() {
         val marker = bundledMarker()
         fun id(text: String, word: String): String? {

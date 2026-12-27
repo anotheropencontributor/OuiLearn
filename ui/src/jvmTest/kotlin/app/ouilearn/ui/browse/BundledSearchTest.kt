@@ -278,6 +278,20 @@ class BundledSearchTest {
     }
 
     @Test
+    fun aNounIsFoundWithTheArticleItIsShownWith() = search {
+        for ((typed, term) in listOf(
+            "de l'eau" to "eau", "l'eau" to "eau", "du beurre" to "beurre", "de la laine" to "laine", "la santé" to "santé",
+            "l'informatique" to "informatique", "le sida" to "sida", "une eau" to "eau",
+        )) {
+            assertEquals(typed, term, found(typed).first())
+        }
+        // A phrase that starts with one of them is still itself.
+        for (typed in listOf("du coup", "du jour au lendemain")) {
+            assertTrue("$typed: ${found(typed).take(3)}", found(typed).first().startsWith(typed))
+        }
+    }
+
+    @Test
     fun oneOrTwoLettersOnlyStartAWord() = search {
         assertFalse("chat" in found("a"))
         assertTrue("avoir" in found("a"))

@@ -425,7 +425,7 @@ private fun CardBack(state: StudyUiState, vm: StudyViewModel, onOpenEntry: (Stri
     val production = state.card?.direction == Direction.Production
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         state.answer?.let {
-            val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry) else it.matched
+            val matched = if (it.verdict == Verdict.MissingArticle) Articles.inList(entry) else it.matched
             VerdictBanner(it.verdict, matched, state.typed, sentence = entry.term.takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
         }
         if (production) {

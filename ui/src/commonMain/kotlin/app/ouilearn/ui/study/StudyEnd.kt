@@ -80,7 +80,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.listedFor
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.springProgress
@@ -377,7 +377,7 @@ private const val ALMOST_NONE = 5
 internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit, onOpenLink: (AppLink) -> Unit, last: Boolean = false) {
     @Composable
     fun items(entries: List<Entry>) = entries.map {
-        ReviewItem(AnnotatedString(fr(it.headwordFor(state.settings))), it.en.take(PROMPT_GLOSSES).map { gloss -> en(gloss) }.joinToString("; "), onOpen = { onOpenEntry(it.id) }, lookOut = state.pitfalls[it.id]?.let { found -> lookOut(found, onOpenLink) })
+        ReviewItem(AnnotatedString(fr(it.listedFor(state.settings))), it.en.take(PROMPT_GLOSSES).map { gloss -> en(gloss) }.joinToString("; "), onOpen = { onOpenEntry(it.id) }, lookOut = state.pitfalls[it.id]?.let { found -> lookOut(found, onOpenLink) })
     }
     Box(Modifier.entrance(rememberEntrance(2))) {
         WordBlock(

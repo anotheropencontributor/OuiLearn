@@ -955,9 +955,9 @@
     <string name="settings_strict_accents_search">Accents stricts dans la recherche</string>
     <string name="settings_strict_accents_search_help">Ne trouver un mot qu’avec les accents tapés : pâte ne trouve pas pâté, et ete ne trouve pas été. L’orthographe rectifiée de 1990, comme boite pour boîte, est toujours trouvée.</string>
     <string name="settings_gender_typing">Le genre compte à l’écrit</string>
-    <string name="settings_gender_typing_help">Un nom tapé en français doit avoir un, une, le ou la. Sans article, la réponse montre le nom avec son article et propose Difficile.</string>
-    <string name="settings_show_articles">Noms avec un ou une</string>
-    <string name="settings_show_articles_help">Les cartes affichent et prononcent « une maison » plutôt que « maison », pour retenir chaque nom avec son genre</string>
+    <string name="settings_gender_typing_help">Un nom tapé en français doit avoir un, une, le, la ou l’article de sa carte. Sans article, la réponse montre le nom avec son article et propose Difficile.</string>
+    <string name="settings_show_articles">Noms avec leur article</string>
+    <string name="settings_show_articles_help">Les cartes affichent et prononcent « une maison » et « du beurre » plutôt que « maison » et « beurre », pour retenir chaque nom avec son genre</string>
     <string name="settings_new_per_day">Nouvelles cartes par jour</string>
     <string name="settings_max_reviews">Révisions maximum par jour</string>
     <string name="settings_daily_goal">Objectif quotidien</string>
@@ -1583,7 +1583,7 @@
     <string name="gender_doubles">Un mot, deux genres</string>
     <string name="gender_doubles_body">Ces mots changent de sens selon leur genre.</string>
     <string name="gender_elision">Devant une voyelle ou un h muet</string>
-    <string name="gender_elision_body">Le et la deviennent tous les deux l’ (l’arbre, l’heure), ce qui cache le genre. Apprenez ces noms avec un ou une : un arbre, une heure.</string>
+    <string name="gender_elision_body">Le et la deviennent tous les deux l’ (l’arbre, l’heure), ce qui cache le genre. Un ou une le montre : un arbre, une heure.</string>
     <string name="gender_masculine">Masculin</string>
     <string name="gender_feminine">Féminin</string>
     <string name="gender_rule_always_m">Les noms en -%1$s sont presque toujours masculins.</string>
@@ -1598,7 +1598,7 @@
     <string name="gender_double_question">Quel genre donne ce sens ?</string>
     <string name="gender_question">Masculin ou féminin ?</string>
     <string name="gender_double_hint">%1$s change de sens selon le genre. Le %1$s : %2$s. La %1$s : %3$s.</string>
-    <string name="gender_elision_hint">Retenez-le avec un ou une (%1$s) : le ou la deviendrait l’ et cacherait le genre.</string>
+    <string name="gender_elision_hint">Un ou une montre son genre (%1$s). Le ou la deviendrait l’ et le cacherait.</string>
     <string name="gender_comes_back">Ce nom reviendra plus tard.</string>
     <string name="review_show_more">En voir %1$d de plus</string>
     <string name="gender_empty">Aucun nom ne correspond encore à vos niveaux. Ajoutez-en dans les réglages.</string>

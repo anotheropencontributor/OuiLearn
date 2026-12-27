@@ -208,7 +208,7 @@ class TopicViewModel(
     /** The French of each word as a card shows it, with its article: « une maison ». */
     private val shownTerms = rows.map { all -> all.map { it.id } }.distinctUntilChanged().map { ids ->
         deckReady.first { it }
-        deck.getAll(ids).mapValues { (_, entry) -> Articles.withArticle(entry) ?: entry.shownTerm() }
+        deck.getAll(ids).mapValues { (_, entry) -> Articles.inList(entry) ?: entry.shownTerm() }
     }.flowOn(Dispatchers.Default)
 
     private val words = combine(rows, shownTerms, study.observeInQueue(), settingsRepo.settings) { rows, terms, inQueue, settings ->

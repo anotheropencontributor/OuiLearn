@@ -667,10 +667,16 @@ class AnswerCheckerTest {
             assertEquals(Verdict.WrongGender, checker.checkFrench("de la pain", bread, Region.France).verdict)
             assertEquals(Verdict.WrongGender, checker.checkFrench("du farine", flour, Region.France).verdict)
         }
-        // « de l' » shows no gender, like « l' ».
-        assertEquals(Verdict.Correct, checker.checkFrench("de l'eau", water, Region.France).verdict)
-        assertEquals(Verdict.Correct, checker.checkFrench("de l’eau", water, Region.France).verdict)
-        assertEquals(Verdict.MissingArticle, gender.checkFrench("de l'eau", water, Region.France).verdict)
+        // « de l' » shows no gender, like « l' », but it is enough where the card itself shows it.
+        val school = oasis.copy(id = "lx-ecole-noun", term = "école", pos = "nom")
+        for (typed in listOf("de l'eau", "de l’eau", "l'eau", "une eau", "la eau")) {
+            assertEquals(Verdict.Correct, checker.checkFrench(typed, water, Region.France).verdict, typed)
+            assertEquals(Verdict.Correct, gender.checkFrench(typed, water, Region.France).verdict, typed)
+        }
+        assertEquals(Verdict.WrongGender, gender.checkFrench("un eau", water, Region.France).verdict)
+        assertEquals(Verdict.MissingArticle, gender.checkFrench("eau", water, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("l'école", school, Region.France).verdict)
+        assertEquals(Verdict.MissingArticle, gender.checkFrench("l'école", school, Region.France).verdict)
         // Only a noun takes one, and a phrase that starts with « du » is typed whole.
         val so = inLove.copy(id = "du-coup", type = EntryType.Connector, term = "du coup")
         assertEquals(Verdict.Correct, checker.checkFrench("du coup", so, Region.France).verdict)

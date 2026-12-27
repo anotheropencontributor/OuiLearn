@@ -34,10 +34,10 @@ import app.ouilearn.core.english.EnglishVariant
  */
 class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     private val full = elided(normalize(query, strictAccents))
-    private val bare = ARTICLE.replaceFirst(full, "").ifBlank { full }
+    private val bare = TYPED_ARTICLE.replaceFirst(full, "").ifBlank { full }
 
     private val accented = elided(normalize(query, strictAccents = true))
-    private val accentedBare = ARTICLE.replaceFirst(accented, "").ifBlank { accented }
+    private val accentedBare = TYPED_ARTICLE.replaceFirst(accented, "").ifBlank { accented }
 
     private val fulls = spellings(full, strictAccents)
     /** Without the hyphens added or taken off: "a show-off" comes after "to show off" for "show off". */
@@ -479,6 +479,8 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
             "à", "ça", "ca", "ce", "de", "des", "du", "en", "et", "il", "je", "la", "le", "les", "ma", "ne", "ou", "sa", "se", "ta", "te", "tu", "un", "une",
         )
         private val ARTICLE = Regex("^(?:le|la|les|un|une|des) +|^l'")
+        /** « De l'eau » is the noun too, but the name of a phrase keeps it: « du coup » is no « coup ». */
+        private val TYPED_ARTICLE = Regex("^(?:le|la|les|un|une|des|du|de la) +|^(?:de )?l'")
         private val SUBJECT = Regex("^(?:je|tu|il|elle|on|nous|vous|ils|elles) +")
         /** Not the « si » of « s'il vous plaît ». */
         private val REFLEXIVE = Regex("^(?:se|me|te) +|^[smt]'(?!ils? )")

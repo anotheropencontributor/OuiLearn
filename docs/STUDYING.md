@@ -132,7 +132,7 @@ A card in the direction `Direction.Listening` (`audio_fr` in backups) plays the 
 - `CardDao.fresh` offers a word's listening card only once another of its cards was started on an earlier study day, by being introduced or sorted in Easier words, and has no flag. For a word sorted as Not sure, that means once it has settled. Marking a word Not sure leaves a listening card nobody has heard yet as it is. The easier words mixed into a session never include one.
 - **Can't listen? Show the word** on the card shows the text for that one answer.
 - Some words sound like others. The list is in `homophones.json`, read through `AnswerWords.homophones` only when a session has listening cards. The card says so, with the word's part of speech, and the answer lists the others. In dictation, `AnswerChecker.checkHeard` counts one of them as heard right (`Verdict.SameSound`). A word spelled like another listed card, such as *avoir* the verb and the noun, gets the same line (`AnswerWords.spelledLikeAnother`).
-- The voice reads a card without its notation (`Punctuation.spoken`, used by `Speaker.speakable`). The checker takes an answer typed that way, so *ami, amie* and *parler à quelqu'un* are heard right for *ami / amie* and *parler à qqn*. Dictation asks for the article only when **Nouns with un or une** has it spoken.
+- The voice reads a card without its notation (`Punctuation.spoken`, used by `Speaker.speakable`). The checker takes an answer typed that way, so *ami, amie* and *parler à quelqu'un* are heard right for *ami / amie* and *parler à qqn*. Dictation asks for the article only when **Nouns with their article** has it spoken.
 
 ## The time between reviews
 

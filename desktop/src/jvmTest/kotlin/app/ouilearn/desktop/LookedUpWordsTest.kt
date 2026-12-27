@@ -264,11 +264,11 @@ class LookedUpWordsTest {
         runDesktopComposeUiTest(width = 320, height = 2400) {
             setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f)) { Screens(app, launch = Launch.Find, onLaunchHandled = {}) } }
             waitFor("malheureusement")
-            assertWhole("un développement", "malheureusement")
+            assertWhole("le développement", "malheureusement")
             search("consultés")
             click("Mots consultés")
             waitFor("Garder les mots")
-            assertWhole("un développement", "malheureusement")
+            assertWhole("le développement", "malheureusement")
         }
     }
 

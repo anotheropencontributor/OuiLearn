@@ -157,8 +157,9 @@ class AnswerChecker(
                 if (typedArticle != null && shownGender != null && !articleMatches(typedArticle, shownGender)) {
                     return AnswerResult(Verdict.WrongGender, candidate)
                 }
-                // l', les and de l' don't show the gender, so they count as no article.
-                if (requireArticle && match.verdict != Verdict.Wrong && Articles.hasGender(entry) && typedArticle !in GENDERED_ARTICLES) {
+                // l', les and de l' don't show the gender, so they count as no article, unless the card itself shows one of them.
+                val enough = typedArticle in GENDERED_ARTICLES || (typedArticle in ELIDED_ARTICLES && Articles.hidesGender(entry))
+                if (requireArticle && match.verdict != Verdict.Wrong && Articles.hasGender(entry) && !enough) {
                     return AnswerResult(Verdict.MissingArticle, candidate)
                 }
                 return AnswerResult(match.verdict, candidate, accentsOnly = match.verdict == Verdict.Wrong)
@@ -406,6 +407,7 @@ class AnswerChecker(
         private val ARTICLES = listOf("le ", "la ", "l'", "les ", "un ", "une ", "des ")
         private val PARTITIVES = listOf("du ", "de la ", "de l'")
         private val GENDERED_ARTICLES = setOf("le", "la", "un", "une", "du", "de la")
+        private val ELIDED_ARTICLES = setOf("l", "de l")
         private const val ADJECTIVE = "adjectif"
 
         /** How much longer than twice the card's question another order of it may be: room for « est-ce que » and a few spaces. */

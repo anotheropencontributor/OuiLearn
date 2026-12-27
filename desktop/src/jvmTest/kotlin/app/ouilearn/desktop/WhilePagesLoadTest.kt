@@ -55,6 +55,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -96,10 +97,10 @@ class WhilePagesLoadTest : RoundTests() {
     }
 
     /** Opens [page] with nothing read yet, looks at it, and again once [loaded] says that the rest is there. */
-    private fun whileLoading(page: @Composable () -> Unit, width: Int = 400, before: DesktopComposeUiTest.() -> Unit, loaded: DesktopComposeUiTest.() -> Boolean, after: DesktopComposeUiTest.() -> Unit) {
+    private fun whileLoading(page: @Composable () -> Unit, width: Int = 400, height: Int = 1000, before: DesktopComposeUiTest.() -> Unit, loaded: DesktopComposeUiTest.() -> Boolean, after: DesktopComposeUiTest.() -> Unit) {
         holdReading()
         try {
-            play(page, width) {
+            play(page, width, height) {
                 waitForIdle()
                 before()
                 held.countDown()
@@ -151,6 +152,26 @@ class WhilePagesLoadTest : RoundTests() {
 
     @Test
     fun theButtonsOfASessionStay() = buttonsStay(StudyRoute(), "More options")
+
+    /** On a page high enough for a whole lesson. The words are read last and stand over the button that starts the questions. */
+    @Test
+    fun theButtonThatStartsALessonStays() {
+        var first: Float? = null
+        fun DesktopComposeUiTest.start() = onAllNodes(hasText("Practise (", substring = true) and hasClickAction()).fetchSemanticsNodes().firstOrNull()?.boundsInRoot?.top
+        whileLoading(
+            page(LessonRoute("b1-if")),
+            height = 4_000,
+            before = {},
+            loaded = {
+                first = first ?: start()
+                shows("Words in this lesson")
+            },
+            after = {
+                val now = assertNotNull(start())
+                assertEquals(first ?: now, now)
+            },
+        )
+    }
 
     @Test
     fun aHiddenReportButtonLeavesNoGap() {

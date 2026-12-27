@@ -507,6 +507,11 @@ private fun LearnPage(
                         }
                     }
                 }
+                // The words come later than the lesson. What is under them waits, so that no button moves under a finger.
+                if (!ui.wordsRead) {
+                    item(key = "reading") { StillReading(PaddingValues()) }
+                    return@LazyColumn
+                }
                 if (ui.words.isNotEmpty()) {
                     item(key = "words") {
                         Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

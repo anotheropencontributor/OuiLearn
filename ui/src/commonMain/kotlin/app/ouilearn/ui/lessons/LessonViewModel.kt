@@ -77,6 +77,8 @@ data class LessonUi(
     val done: Boolean = false,
     val newBest: Boolean = false,
     val words: List<LessonWord> = emptyList(),
+    /** Whether [words] are all there: a lesson may have none. */
+    val wordsRead: Boolean = false,
     val wordsAdded: Boolean = false,
     /** The lesson's sentences the passing run just added to the new cards. */
     val joined: List<LessonLine> = emptyList(),
@@ -170,7 +172,7 @@ class LessonViewModel(
         val words = lesson.words.mapNotNull { wid ->
             entries[wid]?.let { LessonWord(wid, it.shownTerm(), wid in startedWords, wid in known, wid in touched) }
         }
-        _state.update { it.copy(words = words) }
+        _state.update { it.copy(words = words, wordsRead = true) }
         // A page brought back after Android closed the app has no next lesson yet.
         if (_state.value.let { it.stage == LessonStage.Finished && it.next == null }) suggestNext(lesson)
     }

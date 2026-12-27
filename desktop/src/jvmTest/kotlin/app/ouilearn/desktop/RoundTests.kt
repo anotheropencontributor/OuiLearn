@@ -75,7 +75,7 @@ abstract class RoundTests {
         Locale.setDefault(before)
     }
 
-    protected fun play(page: @Composable () -> Unit, width: Int = 400, test: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = width, height = 1000) {
+    protected fun play(page: @Composable () -> Unit, width: Int = 400, height: Int = 1000, test: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = width, height = height) {
         val settings = runBlocking { container.settings.current() }
         setContent {
             CompositionLocalProvider(LocalAppServices provides container, LocalViewModelStoreOwner provides models) {

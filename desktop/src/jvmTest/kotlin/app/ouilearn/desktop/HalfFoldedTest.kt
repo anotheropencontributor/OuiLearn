@@ -89,7 +89,7 @@ class HalfFoldedTest : RoundTests() {
     private var fold by mutableStateOf<Fold?>(null)
 
     private fun folded(width: Int, page: @Composable () -> Unit, test: DesktopComposeUiTest.() -> Unit) =
-        play({ CompositionLocalProvider(LocalFold provides fold, content = page) }, width, test)
+        play({ CompositionLocalProvider(LocalFold provides fold, content = page) }, width, test = test)
 
     private fun DesktopComposeUiTest.fold(to: Fold?) {
         fold = to

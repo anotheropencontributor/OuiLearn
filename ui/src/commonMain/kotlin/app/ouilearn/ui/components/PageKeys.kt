@@ -310,27 +310,22 @@ internal fun rememberPageKeyArea(state: ScrollState): PageKeyArea? = rememberPag
 
 @Composable
 internal fun rememberPageKeyArea(state: LazyListState): PageKeyArea? = rememberPageKeyArea(state, { state.layoutInfo.viewportSize.height }) { end, animate ->
-    if (!end) {
-        if (animate) state.animateScrollToItem(0) else state.scrollToItem(0)
-    } else {
-        val last = state.layoutInfo.totalItemsCount - 1
-        if (last < 0) return@rememberPageKeyArea
-        if (animate) state.animateScrollToItem(last) else state.scrollToItem(last)
-        // A last item taller than the screen: on to its end.
-        state.roomToEnd()?.takeIf { it > 0f && it.isFinite() }?.let { if (animate) state.animateScrollBy(it) else state.scrollBy(it) }
-    }
+    state.toEdge(end, animate, { state.layoutInfo.totalItemsCount }, state::roomToEnd) { if (animate) state.animateScrollToItem(it) else state.scrollToItem(it) }
 }
 
 @Composable
 internal fun rememberPageKeyArea(state: LazyGridState): PageKeyArea? = rememberPageKeyArea(state, { state.layoutInfo.viewportSize.height }) { end, animate ->
-    if (!end) {
-        if (animate) state.animateScrollToItem(0) else state.scrollToItem(0)
-    } else {
-        val last = state.layoutInfo.totalItemsCount - 1
-        if (last < 0) return@rememberPageKeyArea
-        if (animate) state.animateScrollToItem(last) else state.scrollToItem(last)
-        state.roomToEnd()?.takeIf { it > 0f && it.isFinite() }?.let { if (animate) state.animateScrollBy(it) else state.scrollBy(it) }
-    }
+    state.toEdge(end, animate, { state.layoutInfo.totalItemsCount }, state::roomToEnd) { if (animate) state.animateScrollToItem(it) else state.scrollToItem(it) }
+}
+
+/** Takes a lazy list or grid to its first item or to the end of its last. */
+private suspend fun ScrollableState.toEdge(end: Boolean, animate: Boolean, items: () -> Int, room: () -> Float?, toItem: suspend (Int) -> Unit) {
+    if (!end) return toItem(0)
+    val last = items() - 1
+    if (last < 0) return
+    toItem(last)
+    // A last item taller than the screen: on to its end.
+    room()?.takeIf { it > 0f && it.isFinite() }?.let { if (animate) animateScrollBy(it) else scrollBy(it) }
 }
 
 @Composable

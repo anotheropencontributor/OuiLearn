@@ -14,7 +14,11 @@ package app.ouilearn.desktop
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -27,8 +31,11 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
@@ -48,6 +55,7 @@ import app.ouilearn.ui.res.study_mode_new_short
 import app.ouilearn.ui.res.today_due
 import app.ouilearn.ui.theme.ouiLearnTypography
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -144,6 +152,49 @@ class ConnectedChoicesTest {
                 assertTrue(it.multiParagraph.maxIntrinsicWidth <= it.layoutInput.constraints.maxWidth, "${counts[i]} is cut off at $width, text $scale")
             }
             assertEquals(1, drawn.map { it.layoutInput.style.fontSize }.distinct().size, "one size at $width, text $scale")
+        }
+    }
+
+    /** Until the counts are known, a bar stands in each one's place, so the names are in the middle with it and stay where they are. */
+    @Test
+    fun aCountToComeHoldsItsPlace() {
+        val names = listOf("All", "Words", "Expressions")
+        for ((width, scale) in listOf(288.dp to 2f, 328.dp to 1.3f, 328.dp to 1f)) runComposeUiTest {
+            val icon = ImageVector.Builder("mark", 18.dp, 18.dp, 18f, 18f).build()
+            var counts by mutableStateOf<List<Int>?>(null)
+            setContent {
+                CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
+                    Box(Modifier.width(width)) {
+                        ConnectedChoices(
+                            choices = names.mapIndexed { i, name -> ConnectedChoice(name, icon, counts?.get(i)) },
+                            selected = 0,
+                            onSelect = {},
+                            counted = true,
+                        )
+                    }
+                }
+            }
+            fun places() = names.map { onNode(hasText(it), useUnmergedTree = true).fetchSemanticsNode().boundsInRoot }
+            fun buttons() = onAllNodes(isSelectable()).fetchSemanticsNodes().map { it.boundsInRoot }
+            val before = places()
+            val buttonsBefore = buttons()
+            val drawn = onRoot().captureToImage().toPixelMap()
+            before.zip(buttonsBefore).forEachIndexed { i, (name, button) ->
+                val x = name.center.x.toInt()
+                val face = drawn[x, button.bottom.toInt() - 4]
+                val marked = (name.bottom.toInt() until button.bottom.toInt() - 4).filter { drawn[x, it] != face }
+                assertTrue(marked.isNotEmpty(), "${names[i]} stands over an empty line at $width, text $scale")
+                val above = name.top - button.top
+                val below = button.bottom - marked.last()
+                assertTrue(abs(above - below) <= 8f * scale, "${names[i]}: $above above and $below below at $width, text $scale")
+            }
+            counts = listOf(28_603, 23_691, 4_912)
+            waitForIdle()
+            before.zip(places()).forEachIndexed { i, (old, new) ->
+                // Centring rounds to a whole pixel, which a wider count can tip.
+                assertTrue(old.top == new.top && abs(old.left - new.left) <= 1f, "${names[i]} moved from $old to $new at $width, text $scale")
+            }
+            assertEquals(buttonsBefore, buttons(), "the buttons at $width, text $scale")
         }
     }
 }

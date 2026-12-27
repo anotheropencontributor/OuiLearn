@@ -278,9 +278,10 @@ class AnswerChecker(
         val result = asWritten(tidy(input), entry, region)
         if (result.verdict != Verdict.Close && result.verdict != Verdict.Wrong) return result
         // « slt » is read « salut », and either is what was heard.
-        val typed = shownKey(input, accents = true)
-        if (listOfNotNull(Articles.withArticle(entry), entry.shownTerm()).any { shownKey(Punctuation.said(it), accents = true) == typed }) {
-            return AnswerResult(Verdict.Correct, entry.term)
+        val inFull = Punctuation.inFull(entry.term)
+        if (inFull != entry.term) {
+            val said = asWritten(tidy(input), entry.copy(term = inFull), region)
+            if (said.verdict != Verdict.Wrong || said.accentsOnly) return said
         }
         val body = splitArticle(tidy(input)).second
         fun among(words: List<String>) = words.any { normalize(it, accents = true) == normalize(body, accents = true) }

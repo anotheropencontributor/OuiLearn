@@ -117,20 +117,21 @@ object Punctuation {
      */
     private val saidInFull = mapOf(
         "slt" to "salut", "cc" to "coucou", "bcp" to "beaucoup", "tkt" to "t'inquiète", "jsp" to "je sais pas",
-        "dsl" to "désolé", "pk" to "pourquoi", "pq" to "pourquoi", "pcq" to "parce que", "mtn" to "maintenant",
+        "dsl" to "désolé(e)", "pk" to "pourquoi", "pq" to "pourquoi", "pcq" to "parce que", "mtn" to "maintenant",
         "jpp" to "j'en peux plus", "jtm" to "je t'aime", "stp" to "s'il te plaît", "svp" to "s'il vous plaît",
         "rdv" to "rendez-vous", "RDV" to "rendez-vous",
     )
 
     /** As a word of its own, and not a unit: « 50 cc ». */
-    private val shortened = Regex("(?<![\\p{L}\\d'’-])(?<!\\d )(?:${saidInFull.keys.joinToString("|")})(?![\\p{L}\\d'’-])")
+    private val shortened = Regex("(?<![\\p{L}\\d'’-])(?<!\\d[ \u00a0\u202f])(?:${saidInFull.keys.joinToString("|")})(?![\\p{L}\\d'’-])")
 
-    /** [spoken], with the abbreviations of messages said as the words they stand for. A dictation takes both. */
-    fun said(text: String): String {
+    /** [text] with the abbreviations of messages as the words they stand for, written like a card's: « désolé(e) ». */
+    fun inFull(text: String): String =
         // Two ways to write one word are said once.
-        val once = text.replace("pk / pq", "pk")
-        return shortened.replace(spoken(once)) { saidInFull.getValue(it.value) }
-    }
+        shortened.replace(text.replace("pk / pq", "pk")) { saidInFull.getValue(it.value) }
+
+    /** [spoken], with the abbreviations of messages [inFull]. A dictation takes both. */
+    fun said(text: String): String = spoken(inFull(text))
 
     /**
      * Typed apostrophes and quotation marks as the typographic ones: « l'école » becomes « l’école »,

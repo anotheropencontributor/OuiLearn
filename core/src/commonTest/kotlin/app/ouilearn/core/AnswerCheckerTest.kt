@@ -775,7 +775,19 @@ class AnswerCheckerTest {
         assertEquals("pourquoi", Punctuation.said("pk / pq"))
         assertEquals("s'il te plaît, s'il vous plaît", Punctuation.said("stp / svp"))
         assertEquals("un rendez-vous", Punctuation.said("un RDV"))
-        for (spelt in listOf("mdr", "une BD", "un scooter de 50 cc")) assertEquals(spelt, Punctuation.said(spelt))
+        for (spelt in listOf("mdr", "une BD", "un scooter de 50 cc", "un scooter de 50\u00a0cc")) assertEquals(spelt, Punctuation.said(spelt))
+    }
+
+    @Test
+    fun anAbbreviationHeardInFullIsCheckedLikeAnyWord() {
+        fun heard(typed: String, term: String) =
+            checker.checkHeard(typed, Entry(id = term, type = EntryType.Word, term = term, level = Level.A2, en = listOf("x"), pos = "abréviation"), Region.France, emptyList()).verdict
+        for (typed in listOf("dsl", "désolé", "désolée")) assertEquals(Verdict.Correct, heard(typed, "dsl"), typed)
+        for (typed in listOf("stp", "s'il te plaît", "s'il te plait", "s'il te plaît, s'il vous plaît")) assertEquals(Verdict.Correct, heard(typed, "stp / svp"), typed)
+        assertEquals(Verdict.CorrectWithAccentSlip, heard("desole", "dsl"))
+        assertEquals(Verdict.Close, heard("t'inquète", "tkt"))
+        assertEquals(Verdict.Wrong, heard("bonjour", "slt"))
+        assertEquals(Verdict.Wrong, heard("mort de rire", "mdr"))
     }
 
     @Test

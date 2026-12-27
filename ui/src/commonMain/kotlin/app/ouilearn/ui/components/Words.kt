@@ -70,6 +70,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.AlternativeCards
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
@@ -747,8 +748,11 @@ fun WordSheet(
                 ui.other?.let { OtherReading(it, onOpenOther) }
                 val entry = ui.entry
                 if (entry != null) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        CardTags(level = entry.level, region = entry.region, register = entry.register.takeIf { it != Register.Neutral }, gender = entry.gender, type = entry.type)
+                    FlowRow(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        CardTags(
+                            level = entry.level, region = entry.region, register = entry.register.takeIf { it != Register.Neutral }, gender = entry.gender, pos = entry.pos,
+                            type = entry.type.takeIf { it != EntryType.Word },
+                        )
                     }
                 }
                 // A note is English with French in it, so it is spaced as French is.

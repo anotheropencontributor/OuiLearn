@@ -21,8 +21,18 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyDirections
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.components.WordSheet
+import app.ouilearn.ui.components.WordSheetUi
+import app.ouilearn.ui.components.WordStatus
+import app.ouilearn.ui.theme.OuiLearnTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -50,6 +60,19 @@ class CardTagsTest {
         val tags = tags()
         assertEquals(ALL, tags.texts())
         assertTrue(tags.boundsInRoot.top >= word.boundsInRoot.bottom, "the tags are at ${tags.boundsInRoot}, the word at ${word.boundsInRoot}")
+    }
+
+    /** The sheet of a tapped word says "nom · noun", as its page does, and not only that it is a word. */
+    @Test
+    fun theSheetOfAWordHasTheTagsOfItsCard() = runDesktopComposeUiTest(width = 412, height = 915) {
+        val entry = Entry(id = "x", type = EntryType.Word, level = Level.B1, term = "balayeuse", en = listOf("vacuum cleaner"), pos = "nom", gender = Gender.Feminine, region = Region.Quebec)
+        setContent {
+            OuiLearnTheme(Settings()) {
+                WordSheet(WordSheetUi(id = "x", term = "balayeuse", gloss = "vacuum cleaner", entry = entry, status = WordStatus.New), Region.All, {}, {}, {}, null, null)
+            }
+        }
+        waitForNode("B1")
+        assertEquals(listOf("B1", "Québec", "f.", "nom · noun"), onAllNodes(hasText("B1")).onFirst().fetchSemanticsNode().texts())
     }
 
     private fun study(directions: StudyDirections, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(directions = directions) }) { app ->

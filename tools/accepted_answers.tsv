@@ -5471,6 +5471,7 @@ lx-auparavant-adv	before
 lx-auparavant-adv	earlier
 lx-aurore-noun	aurora
 lx-auspice-noun	auspices
+lx-auspice-noun	omen
 lx-aussitot-adv	right away
 lx-aussitot-adv	instantly
 lx-auteur-noun	writer
@@ -6064,6 +6065,7 @@ lx-chasseur-noun	bellhop
 lx-chatain-adj	chestnut
 lx-chatain-adj	chestnut-coloured
 lx-chatier-verb	to castigate
+lx-chatouille-noun	tickle
 lx-chauffer-verb	to heat up
 lx-chauffer-verb	to warm
 lx-chaussee-noun	causeway
@@ -6298,7 +6300,7 @@ lx-condamnable-adj	condemnable
 lx-condamner-verb	to convict
 lx-conde-noun	jake
 lx-condo-noun	condominium
-lx-condoleance-noun	condolences
+lx-condoleance-noun	condolence
 lx-confectionner-verb	to fashion
 lx-confiance-noun	faith
 lx-confier-verb	to confide in
@@ -6413,6 +6415,7 @@ lx-cooperant-noun	aid worker
 lx-coordonnee-noun	contact info
 lx-coordonnee-noun	contact information
 lx-coordonnee-noun	details
+lx-coordonnee-noun	coordinate
 lx-copain-noun	boyfriend
 lx-copieur-noun	copier
 lx-copropriete-noun	co-ownership
@@ -7037,6 +7040,8 @@ lx-divulguer-verb	to leak
 lx-docteur-noun	GP
 lx-docteur-noun	medical doctor
 lx-docteur-noun	physician
+lx-doleance-noun	grievance
+lx-doleance-noun	complaint
 lx-domaine-noun	domain
 lx-domestique-noun	maid
 lx-domicile-noun	residence
@@ -7549,6 +7554,9 @@ lx-etrange-adj	peculiar
 lx-etrange-adj	weird
 lx-etrangement-adv	oddly
 lx-etranger-adj	unacquainted
+lx-etrenne-noun	New Year's gift
+lx-etrenne-noun	New Year's present
+lx-etrenne-noun	New Year's presents
 lx-etriper-verb	to disembowel
 lx-etroit-adj	tight
 lx-etudiant-noun	college student
@@ -7734,6 +7742,8 @@ lx-fesse-noun	butt cheek
 lx-fesse-noun	buttocks
 lx-fesser-verb	to smack
 lx-fesser-verb	to whack
+lx-festivite-noun	festivity
+lx-festivite-noun	merrymaking
 lx-fete-noun	festival
 lx-fete-noun	holiday
 lx-feter-verb	to party
@@ -8174,6 +8184,7 @@ lx-habituer-verb	to accustom
 lx-habituer-verb	to become accustomed to
 lx-hacher-verb	to chop up
 lx-hachis-noun	hash
+lx-haillon-noun	rag
 lx-hall-noun	entrance
 lx-hall-noun	foyer
 lx-hall-noun	hallway
@@ -8933,7 +8944,7 @@ lx-menage-noun	cleaning
 lx-menage-noun	household chores
 lx-menager-verb	to conserve
 lx-menager-verb	to treat gently
-lx-meninge-noun	meninges
+lx-meninge-noun	meninx
 lx-menotte-noun	cuffs
 lx-menotter-verb	to cuff
 lx-mensonge-noun	untruth
@@ -9277,6 +9288,8 @@ lx-pantoufle-noun	house slipper
 lx-papa-noun	pa
 lx-papa-noun	pop
 lx-papille-noun	papilla
+lx-papouille-noun	tickle
+lx-papouille-noun	cuddle
 lx-parabole-noun	dish
 lx-paradisiaque-adj	paradisiacal
 lx-parage-noun	vicinity
@@ -9701,6 +9714,8 @@ lx-prenom-noun	forename
 lx-preoccuper-verb	to be concerned
 lx-preoccuper-verb	to care
 lx-preoccuper-verb	to bother
+lx-preparatif-noun	preparation
+lx-preparatif-noun	arrangement
 lx-preparer-verb	to get ready
 lx-prepayer-verb	to pay in advance
 lx-pres-adv	close
@@ -10806,6 +10821,7 @@ lx-subitement-adv	all of a sudden
 lx-subsister-verb	to live on
 lx-succinct-adj	concise
 lx-sucrerie-noun	confection
+lx-sucrerie-noun	sweet
 lx-suffire-verb	to be sufficient
 lx-suggerer-verb	to propose
 lx-suggestion-noun	proposal

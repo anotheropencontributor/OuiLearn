@@ -150,8 +150,17 @@ class BundledSearchTest {
     }
 
     @Test
+    fun aSingularFindsTheCardWithItsPluralFirst() = search {
+        val typed = listOf(
+            "menotte" to "menottes", "une pâte" to "pâtes", "sape" to "sapes", "retombée" to "retombées", "une lunette" to "lunettes",
+            "vacance" to "vacances", "environ" to "environ",
+        )
+        for ((singular, first) in typed) assertEquals(singular, first, found(singular).first())
+    }
+
+    @Test
     fun theAccentsTypedCount() = search {
-        for ((typed, first) in listOf("fermé" to "fermé", "porté" to "porter", "gâché" to "gâcher", "pâté" to "pâté", "pate" to "pâte")) {
+        for ((typed, first) in listOf("fermé" to "fermé", "porté" to "porter", "gâché" to "gâcher", "pâté" to "pâté", "pate" to "pâtes")) {
             assertEquals(typed, first, found(typed).first().substringBefore(" / "))
         }
         assertTrue("ferme" in found("fermé"))

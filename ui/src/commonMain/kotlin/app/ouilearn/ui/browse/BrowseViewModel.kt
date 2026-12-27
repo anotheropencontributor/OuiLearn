@@ -715,6 +715,9 @@ class BrowseViewModel(
                         // The page has all of what was typed, and the others only a word of it. « À b » is « à bientôt » before « au revoir ».
                         byText in PLACE_WORD_START..<PLACE_FAMILY && byForm >= PLACE_WORD_IN_PHRASE && search.isPhraseIn(text) ->
                             Hit(shown, key, PLACE_WORD_IN_PHRASE, if (byText == PLACE_WORD_START) -2 else -1)
+                        // « Menotte » is « menottes » before « menotter »: the card has the plural as its title.
+                        form != null && row.id !in lookup.partial && search.isSingularOf(row.term, strictAccents = hasAccents) ->
+                            Hit(shown, key, PLACE_WORD, if (search.isSingularOf(row.term, strictAccents = true)) 1 else OTHER_ACCENTS)
                         // The words the query is a form of go by how common that reading is.
                         form != null && byForm < byText -> Hit(shown, key, byForm, form)
                         // « pâté » before « pâte » for someone who typed the accent, and a word before

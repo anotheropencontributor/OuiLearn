@@ -346,6 +346,34 @@ class BundledDeckTest {
         assertEquals(listOf("gorger"), bare, "Add these to PRONOMINAL in tools/build_frequency_deck.py")
     }
 
+    /** « des lunettes », not « une lunette »: the first meaning says so in its bracket. The singular of the ones listed is as usual, « un déchet ». */
+    @Test
+    fun aNounTaughtInThePluralHasItAsItsTitle() {
+        val plural = Regex("""^\([^)]*\b[ld]es |\([ld]es [^):]*\)$|usually plural""")
+        val singular = all.filter { it.type == EntryType.Word && it.pos == "nom" && it.gender?.plural == false && plural.containsMatchIn(it.en.first()) }.map { it.term }
+        val asUsual = listOf(
+            "acclamation", "actualité", "arrivant", "déchet", "der", "donnée", "effluve", "frasque", "guenille", "instruction", "manigance",
+            "on-dit", "remerciement", "remontrance", "récrimination", "sou", "séquelle",
+        )
+        assertEquals(asUsual.toSet(), singular.toSet(), "Add these to a list of PLURAL_TITLES in tools/build_frequency_deck.py")
+    }
+
+    /** « Une vacance » opens « vacances », whose gender the card says, since « des » doesn't. */
+    @Test
+    fun aPluralTitleKeepsItsGenderAndItsSingular() {
+        val forms = WordForms.parse(File(dir, "forms.json").readText())
+        val titles = mapOf(
+            "vacance" to ("des vacances" to Gender.FemininePlural), "lunette" to ("des lunettes" to Gender.FemininePlural),
+            "toilette" to ("des toilettes" to Gender.FemininePlural), "épinard" to ("des épinards" to Gender.MasculinePlural),
+            "pectoral" to ("des pectoraux" to Gender.MasculinePlural), "environ" to ("les environs" to Gender.MasculinePlural),
+        )
+        for ((singular, title) in titles) {
+            val card = all.single { it.id == "lx-${singular.replace('é', 'e')}-noun" }
+            assertEquals(title, Articles.withArticle(card) to card.gender)
+            assertTrue(card.id in forms.forms[singular].orEmpty(), singular)
+        }
+    }
+
     private val byKey by lazy {
         all.flatMap { e -> AlternativeCards.keys(e.term).map { it to e } }.groupBy({ it.first }, { it.second })
     }
@@ -719,6 +747,8 @@ class BundledDeckTest {
                 "lx-occident-noun" to "l'occident",
                 "ponant" to "le ponant",
                 "petite-reine" to "la petite reine",
+                "lx-aboutissant-noun" to "les aboutissants",
+                "lx-auspice-noun" to "les auspices",
                 "lx-beaux-arts-noun" to "les beaux-arts",
                 "lx-bercail-noun" to "le bercail",
                 "lx-centuple-noun" to "le centuple",
@@ -727,14 +757,17 @@ class BundledDeckTest {
                 "lx-dam-noun" to "le dam",
                 "lx-depens-noun" to "les dépens",
                 "lx-envi-noun" to "l'envi",
+                "lx-environ-noun" to "les environs",
                 "lx-etouffee-noun" to "l'étouffée",
                 "lx-fisc-noun" to "le fisc",
                 "lx-gent-noun" to "la gent",
                 "lx-haute-noun" to "la haute",
                 "lx-insu-noun" to "l'insu",
                 "lx-jacques-noun" to "le jacques",
+                "lx-limbe-noun" to "les limbes",
                 "lx-marechaussee-noun" to "la maréchaussée",
                 "lx-normale-noun" to "la normale",
+                "lx-parage-noun" to "les parages",
                 "lx-presente-noun" to "la présente",
                 "lx-quadruple-noun" to "le quadruple",
                 "lx-rancart-noun" to "le rancart",

@@ -257,6 +257,13 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         return text in typed || meanings(text, head = true).any { it in typed }
     }
 
+    /** Whether [term] is the plural of the query, by its spelling: « vacances » for « vacance », or for « une vacance ». */
+    fun isSingularOf(term: String, strictAccents: Boolean): Boolean {
+        if (isEmpty) return false
+        val text = normalize(term, strictAccents)
+        return (text.endsWith('s') || text.endsWith('x')) && listOf(accented, accentedBare).any { normalize(it, strictAccents) == text.dropLast(1) }
+    }
+
     private fun rank(fields: List<String>, q: String, leads: List<String>): Int {
         var best = 6
         for ((i, field) in fields.withIndex()) {

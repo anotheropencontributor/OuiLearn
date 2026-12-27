@@ -13,7 +13,8 @@
 A full rebuild needs the Lexique and Wiktionary downloads. This applies only the parts kept in the
 repository: the meanings in tools/frequency_fixes.tsv, the builder's register and region exceptions
 (NO_REGISTER, REGISTER_FIXES, NO_REGION, FRANCE_ONLY, QUEBEC_ONLY), the genders in EITHER_GENDER and
-USUAL_GENDER, the spellings in SPELLINGS, the « se » of the verbs in PRONOMINAL, the notes in
+USUAL_GENDER, the spellings in SPELLINGS, the « se » of the verbs in PRONOMINAL, the plural titles and
+genders in PLURAL_TITLES, the forms in VARIANTS, the notes in
 PLURAL_NOTES, WARNING_NOTES, and CARD_NOTES and those on cards spelled like a grammar word, and its
 synonym rules. Ids, levels and everything else stay.
 build_decks.py runs it once the levels, unlisted marks and feminines are in, since the synonym rules read
@@ -32,6 +33,7 @@ a region-specific word as if it were neutral.
 Usage:
   python3 tools/apply_frequency_fixes.py          # rewrite frequency.json
   python3 tools/apply_frequency_fixes.py --check  # list cards that differ, exit 1 if any
+  python3 tools/apply_frequency_fixes.py --titles # rewrite only the titles, which other scripts of build_decks.py read
 """
 import json
 import re
@@ -54,6 +56,8 @@ def lemma(entry):
         for prefix in ("se ", "s'"):
             if term.startswith(prefix):
                 return term[len(prefix):]
+    if entry["pos"] == "nom":
+        return builder.SINGULARS.get(term, term)
     return term
 
 
@@ -118,7 +122,11 @@ def fixed_alternatives(entry, field):
     the place of the word it replaces, unless the card has it already."""
     fixed, seen = [], {alternative["term"] for alternative in entry.get(field, ())} | {entry["term"], lemma(entry)}
     for alternative in entry.get(field, ()):
-        wanted = builder.SYNONYM_FIXES.get((lemma(entry), alternative["term"]), alternative)
+        wanted = alternative
+        # « Ordures » on « déchet », as its card's title has it.
+        if entry["pos"] == "nom" and alternative["term"] in builder.PLURAL_TITLES:
+            wanted = {**alternative, "term": builder.PLURAL_TITLES[alternative["term"]]}
+        wanted = builder.SYNONYM_FIXES.get((lemma(entry), alternative["term"]), wanted)
         if wanted is None:
             continue
         if wanted["term"] != alternative["term"]:
@@ -175,8 +183,11 @@ def differences(entries):
     for entry in entries:
         key = (lemma(entry), entry["pos"])
         spelling = builder.SPELLINGS.get(key[0], entry["term"])
+        gender = builder.USUAL_GENDER.get(key[0], entry.get("gender"))
         if entry["pos"] == "verbe" and key[0] in builder.PRONOMINAL:
             spelling = builder.with_pronoun(key[0])
+        if entry["pos"] == "nom" and key[0] in builder.PLURAL_TITLES:
+            spelling, gender = builder.PLURAL_TITLES[key[0]], builder.plural_gender(key[0])
         if entry["term"] != spelling:
             found.append((entry, "term", spelling))
         fix = builder.FIXES.get(key)
@@ -189,14 +200,16 @@ def differences(entries):
             found.append((entry, "register", None))
         if entry["pos"] == "nom" and key[0] in builder.EITHER_GENDER and entry.get("gender") != "mf":
             found.append((entry, "gender", "mf"))
-        elif entry["pos"] == "nom" and entry.get("gender") != builder.USUAL_GENDER.get(key[0], entry.get("gender")):
-            found.append((entry, "gender", builder.USUAL_GENDER[key[0]]))
+        elif entry["pos"] == "nom" and entry.get("gender") != gender:
+            found.append((entry, "gender", gender))
         if key in builder.NO_REGION and "region" in entry:
             found.append((entry, "region", None))
         elif key in builder.FRANCE_ONLY and entry.get("region") != "fr":
             found.append((entry, "region", "fr"))
         elif key in builder.QUEBEC_ONLY and entry.get("region") != "qc":
             found.append((entry, "region", "qc"))
+        if entry["pos"] == "nom" and entry.get("variants", []) != builder.VARIANTS.get(key[0], []):
+            found.append((entry, "variants", builder.VARIANTS.get(key[0])))
         note = builder.grammar_note_text({**entry, "en": fix[:4] if fix else entry["en"]}, meanings)
         # A note written for a grammar word that has become a card of its own (« mille », the number) goes.
         current = entry.get("notes", "")
@@ -205,6 +218,9 @@ def differences(entries):
         own_note = builder.CARD_NOTES.get(key) or builder.PLURAL_NOTES.get(key[0]) or builder.WARNING_NOTES.get(key[0])
         if own_note and own_note not in notes:
             notes = own_note
+        # « For glasses, French uses the plural » is what the title says by itself.
+        if not own_note and entry["pos"] == "nom" and key[0] in builder.PLURAL_TITLES:
+            notes = ""
         if key[0] in builder.EITHER_GENDER:
             notes = OTHER_GENDER_NOTE.sub("", notes)
         if note and note not in notes:
@@ -224,7 +240,12 @@ def differences(entries):
 def main():
     check = "--check" in sys.argv[1:]
     data = json.loads(DECK.read_text(encoding="utf-8"))
-    found = differences(data["entries"])
+    titles = "--titles" in sys.argv[1:]
+
+    def wanted():
+        return [f for f in differences(data["entries"]) if not titles or f[1] == "term"]
+
+    found = wanted()
     if check:
         for entry, field, value in found:
             print(f"{entry['id']}: {field} is {entry.get(field)!r}, tools want {value!r}")
@@ -240,7 +261,7 @@ def main():
             else:
                 entry[field] = value
         applied += len(found)
-        found = differences(data["entries"])
+        found = wanted()
     data["license"] = builder.LICENSE
     DECK.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Applied {applied} fixes to {DECK}")

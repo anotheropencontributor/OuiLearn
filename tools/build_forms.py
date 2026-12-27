@@ -43,6 +43,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_frequency_deck import PLURAL_TITLES, SINGULARS  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 OUT = DECK_DIR / "forms.json"
@@ -56,6 +59,12 @@ DECK_POS = {"nom": {"NOM"}, "verbe": {"VER", "AUX"}, "adjectif": {"ADJ"}, "adver
 GRAMMAR_POS = re.compile(r"^(ART|PRE|CON|PRO|ADJ:(dem|ind|int|num|pos)|ADV)")
 FORM = re.compile(r"^[a-zàâäçéèêëîïôöùûüÿœæ]+(?:-[a-zàâäçéèêëîïôöùûüÿœæ]+)*$")
 REFLEXIVE = re.compile(r"^(se |s['’])")
+
+
+def headword(entry):
+    """The word Lexique files a card's forms under: « moquer » for « se moquer », « vacance » for « vacances »."""
+    word = REFLEXIVE.sub("", entry["term"])
+    return SINGULARS.get(word, word) if entry["pos"] == "nom" else word
 
 
 def open_text(path):
@@ -105,7 +114,7 @@ def drop_prefixed(forms, entries):
     pos = {e["id"]: e["pos"] for e in entries}
     own = defaultdict(set)
     for e in entries:
-        own[e["id"]].add(REFLEXIVE.sub("", e["term"]))
+        own[e["id"]] |= {REFLEXIVE.sub("", e["term"]), headword(e)}
     for form, ids in forms.items():
         for i in ids:
             own[i].add(form)
@@ -377,12 +386,11 @@ def usual_readings(forms, entries):
     under veuf). Where the decks have the feminine noun as a word of its own, its spelling and plural
     are read as that noun before any other noun. Then USUAL_FIRST goes first."""
     own = defaultdict(list)
-    terms = {}
     for e in entries:
-        term = REFLEXIVE.sub("", e["term"])
-        terms[e["id"]] = term
+        term = headword(e)
         if e["pos"] == "nom" and " " not in term:
             plural = term + "x" if term.endswith(("au", "eu")) else term if term.endswith(("s", "x", "z")) else term + "s"
+            plural = PLURAL_TITLES.get(term, plural)
             for spelling in dict.fromkeys([term, plural]):
                 own[spelling].append(e["id"])
     # A noun merged into its adjective's card (« noir ») still counts as a noun here, behind the adjective.
@@ -503,7 +511,7 @@ def main():
     wanted = defaultdict(list)
     oe = {}
     for e, pos in [(e, e["pos"]) for e in deck["entries"]] + merged_readings(deck["entries"]):
-        lemma = REFLEXIVE.sub("", e["term"])
+        lemma = headword(e)
         wanted[(lemma, pos)].append(e["id"])
         if "œ" in lemma:
             # Lexique writes « oeil », « coeur »: find those, and give their forms back the ligature.
@@ -559,11 +567,18 @@ def main():
     source = "Lexique (B. New, C. Pallier et al., http://www.lexique.org), CC BY-SA 4.0: " + Path(args.lexique).name
     headwords = {e["term"].lower() for e in deck["entries"] + core["entries"]}
     headwords |= {e["term"].lower() for e in json.loads((DECK_DIR / "topics.json").read_text(encoding="utf-8"))["entries"]}
+    headwords |= {headword(e) for e in deck["entries"]}
     for form, ids in regional_variants(core["entries"], headwords).items():
         out.setdefault(form, ids)
     for form, ids in OWN_LEMMA_FORMS.items():
         out.setdefault(form, ids)
     out = usual_readings(drop_prefixed(dict(sorted(out.items())), deck["entries"]), deck["entries"])
+    # The singular opens the card too, after a card of its own: « un ébat », and « environ » the adverb.
+    for e in deck["entries"]:
+        if e["pos"] == "nom" and e["term"] in SINGULARS:
+            singular = headword(e)
+            readings = out.get(singular) or [other["id"] for other in deck["entries"] if other["term"] == singular]
+            out[singular] = readings if e["id"] in readings else readings + [e["id"]]
     for form, entry_id in PLURALS.items():
         out[form] = [entry_id] + [i for i in out.get(form, []) if i != entry_id]
     for form, entry_id in [*NOT_FORMS.items(), *((form, "*") for form in NOT_GRAMMAR)]:

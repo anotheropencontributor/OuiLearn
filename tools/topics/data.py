@@ -184,7 +184,7 @@ TOPICS = [
             lettre colis timbre enveloppe facteur coiffeur réparation #tp-faire-les-courses #magasiner #faire-les-magasins
             jean tee-shirt costume poche culotte maillot pyjama gilet casquette short soutien-gorge blouson foulard
             chemisier pantoufle sweat bermuda anorak tong slip sous-vêtement collier bracelet bague bijou montre tenue
-            chandail espadrilles bonnet capuche lacet minijupe survêtement cuir laine coton tissu fringue habit uniforme
+            chandail espadrilles bonnet capuche lacet minijupe survêtement cuir laine coton tissu fringues habits uniforme
             tuque mitaine gougounes essayage bijouterie librairie poissonnerie pâtisserie quincaillerie parfumerie
             hypermarché pressing nettoyeur laverie achat vente paquet emballage sachet""",
         "entries": [
@@ -277,7 +277,7 @@ TOPICS = [
         "words": """loisir sport football foot tennis natation nager courir course match équipe joueur entraîneur entraînement stade piscine
             gymnase vélo randonnée marcher promenade ski skier patin patiner hockey basket ballon balle but gagner perdre score
             jeu carte musique instrument guitare piano chanter danser lire lecture dessin dessiner peindre photo photographie
-            cinéma soirée fête invité invitation spectacle concert passe-temps vacance camping chasse
+            cinéma soirée fête invité invitation spectacle concert passe-temps vacances camping chasse
             golf baseball bowling boxe yoga surf jogging marathon skate roller rugby handball kayak cyclisme ping-pong
             karaoké puzzle cirque pique-nique barbecue hobby violon accordéon clarinette saxophone violoncelle guitariste
             jazz rock album sieste balançoire cerf-volant poupée jouet tente fan:nom nageur skieur sportif:nom coloriage
@@ -461,7 +461,7 @@ TOPICS = [
             jambe cheville pied orteil hanche cuisse pouls respiration souffle sommeil insomnie fatigue stress dépression anxiété
             traiter souffrir tousser saigner vomir respirer avaler enfler opérer examiner prescrire consulter consultation
             examen analyse échographie remède régime hygiène repos rétablissement guérison accouchement grossesse #enceinte-pregnant
-            dentiste psychologue psychiatre pédiatre spécialiste lunette migraine nausée vertige
+            dentiste psychologue psychiatre pédiatre spécialiste lunettes migraine nausée vertige
             front menton sourcil nombril mollet talon:nom poing crâne fesse lèvre joue pouce aspirine vitamine calorie
             thermomètre bandage pommade sparadrap paracétamol crampe bronchite acné surpoids massage thérapie coma""",
         "entries": [
@@ -567,7 +567,7 @@ TOPICS = [
         "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements.",
         "words": """voyage billet gare aéroport vol valise bagage passeport réservation correspondance quai retard
             douane séjour étranger carte itinéraire embouteillage location annuler #lx-aller-retour-noun #char
-            vacance voyager touriste tourisme excursion visite guide destination aller:nom retour ticket réserver visa frontière avion
+            vacances voyager touriste tourisme excursion visite guide destination aller:nom retour ticket réserver visa frontière avion
             décoller atterrir embarquement pilote hôtesse train wagon métro bus autobus arrêt station taxi voiture conducteur
             permis:nom autoroute route essence parking stationner panne bateau ferry port croisière vélo moto trottoir carrefour
             hôtel auberge camping accueil réception plage montagne mer campagne capitale région départ arrivée direction
@@ -665,13 +665,13 @@ TOPICS = [
             oignon ail haricot riz farine sucre sel poivre huile vinaigre moutarde sauce soupe gâteau tarte chocolat bonbon
             confiture miel café thé jus vin bière boisson bouillir frire griller rôtir mélanger éplucher verser assiette verre tasse
             bol fourchette couteau frigo réfrigérateur congélateur restaurant serveur boucherie supermarché délicieux sucré amer
-            épicé végétarien bio pâte
+            épicé végétarien bio pâtes
             pizza sandwich frite chou champagne whisky vodka crème:nom biscuit cookie noix soda steak saucisse patate
             champignon maïs hamburger céréale crevette nouille pancake muffin sushi spaghetti menthe crêpe limonade épice
             omelette olive ketchup citrouille cornichon pop-corn melon gaufre caramel vanille lasagne cake curry sardine
             pastèque brioche macaroni concombre mayonnaise cappuccino mangue cidre compote laitue tisane fondue
             pamplemousse sorbet gruyère vinaigrette couscous camembert margarine raclette poutine bleuet #qc-creme-glacee
-            breuvage toast purée piment rôti côtelette amande truite noisette bouillon prune cannelle épinard framboise
+            breuvage toast purée piment rôti côtelette amande truite noisette bouillon prune cannelle épinards framboise
             gingembre betterave poivron asperge galette aubergine abricot artichaut courge pistache choucroute levure
             parmesan cacahouète basilic escalope groseille thym endive échalote merguez brunch apéritif tartine myrtille
             cuisson tranche marmite saladier passoire salière nappe couvert:nom bouilloire théière carafe gobelet soucoupe
@@ -756,7 +756,7 @@ TOPICS = [
             maison immeuble:nom agence déménagement couloir escalier rez-de-chaussée cave grenier garage jardin balcon terrasse toit mur
             plafond porte fenêtre volet serrure sonnette meuble:nom lit chaise fauteuil canapé armoire placard lampe tapis rideau
             miroir électricité gaz facture réparer plombier banlieue ménage aspirateur balai poubelle nettoyer ranger:verbe
-            repasser lessive linge toilette
+            repasser lessive linge toilettes
             table salle clé tiroir drap oreiller couverture baignoire lavabo coussin buffet moquette parquet sofa horloge
             ampoule bougie gazon arrosoir matelas seau évier robinet interrupteur tabouret store radiateur couette
             lave-vaisselle lave-linge laveuse sèche-linge sécheuse serpillière vadrouille

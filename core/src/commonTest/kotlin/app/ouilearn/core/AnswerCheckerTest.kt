@@ -691,6 +691,25 @@ class AnswerCheckerTest {
     }
 
     @Test
+    fun theSingularOfAPluralTitleIsNearAndRightWhereTheCardNamesIt() {
+        val glasses = oasis.copy(id = "lx-lunette-noun", term = "lunettes", gender = Gender.FemininePlural, pos = "nom", en = listOf("glasses", "(une lunette) telescope"))
+        val toilet = glasses.copy(
+            id = "lx-toilette-noun", term = "toilettes", en = listOf("toilet", "(la toilette) washing"),
+            variants = listOf(Alternative("toilette", region = Region.Quebec, gender = Gender.Feminine)),
+        )
+        val forms = mapOf("lunette" to listOf("lx-lunette-noun"), "toilette" to listOf("lx-toilette-noun"))
+        val checker = AnswerChecker(formsOf = { forms[it].orEmpty() })
+        fun check(typed: String, card: Entry, region: Region = Region.France) = checker.checkFrench(typed, card, region).verdict
+        for (typed in listOf("lunettes", "des lunettes", "les lunettes")) assertEquals(Verdict.Correct, check(typed, glasses), typed)
+        assertEquals(Verdict.WrongGender, check("un lunettes", glasses))
+        assertEquals(Verdict.Alternative, check("une lunette", glasses))
+        for (typed in listOf("lunette", "la lunette", "un lunette")) assertEquals(Verdict.Close, check(typed, glasses), typed)
+        for (typed in listOf("la toilette", "toilette", "les toilettes")) assertEquals(Verdict.Correct, check(typed, toilet, Region.Quebec), typed)
+        assertEquals(Verdict.WrongGender, check("le toilette", toilet, Region.Quebec))
+        assertEquals(Verdict.Alternative, check("la toilette", toilet))
+    }
+
+    @Test
     fun anotherFormOfTheCardsWordIsClose() {
         val horse = oasis.copy(id = "lx-cheval-noun", term = "cheval", gender = Gender.Masculine, pos = "nom")
         val eye = horse.copy(id = "lx-oeil-noun", term = "œil")

@@ -69,7 +69,7 @@ class AnswerChecker(
         askedAnotherWay(typed, entry, region)?.let { return it }
         // « Se lever » for a card « lever » that gives "(se lever) to get up".
         val body = splitArticle(typed.replace(BRACKET, "")).second
-        if (namedPhrases(entry).any { named -> listOf(named, named.replace(LINK, "")).any { said -> listOf(body, withoutPlaceholders(body)).any { compare(it, said, keepArticle = false)?.verdict == Verdict.Correct } } }) {
+        if (namedPhrases(entry).filterNot { isSingular(it, entry) && compare(typed, it, keepArticle = true)?.verdict != Verdict.Correct }.any { named -> listOf(named, named.replace(LINK, "")).any { said -> listOf(body, withoutPlaceholders(body)).any { compare(it, said, keepArticle = false)?.verdict == Verdict.Correct } } }) {
             return AnswerResult(Verdict.Alternative, entry.term)
         }
         // « Cela dépend » is « ça dépend » as it is written, though nobody says « comment cela va ».
@@ -227,6 +227,10 @@ class AnswerChecker(
     }.map { it.trim() }.filter { phrase ->
         phrase != entry.term && phrase.split(' ', '\'').any { it == entry.term || entry.id in formsOf(it.lowercase()) }
     }
+
+    /** « Une lunette » in "(une lunette) telescope" of « lunettes »: right with its article, while « lunette » alone is only near the plural asked for. */
+    private fun isSingular(phrase: String, entry: Entry): Boolean =
+        entry.gender?.plural == true && splitArticle(phrase).let { (article, word) -> article != null && ' ' !in word }
 
     /** [candidate] without the « se » it starts with, or without the small word it ends in. */
     private fun unfinished(candidate: String, phrase: Boolean): List<String> = FrenchNotation.ways(candidate, keepArticle = phrase).flatMap { (_, form) ->

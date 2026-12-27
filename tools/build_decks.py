@@ -48,6 +48,8 @@ def steps(versions, lexique=None, kaikki=None, words=()):
         yield "build_frequency_deck.py", lexique, kaikki, "--version", versions["frequency.json"], *words
     yield "apply_cefr_overrides.py",
     yield "apply_unlisted.py",
+    # The topics and the forms find a card by its title.
+    yield "apply_frequency_fixes.py", "--titles"
     # The topics point at core and frequency cards, and only add the words those don't have.
     yield "build_topics.py", versions["topics.json"]
     yield "apply_families.py",

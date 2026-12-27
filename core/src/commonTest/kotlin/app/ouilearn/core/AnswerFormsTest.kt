@@ -349,5 +349,6 @@ class AnswerFormsTest {
         assertFalse(alike("a little", "little"))
         assertTrue(EnglishMeaning.isOfPhrase("(s'habituer à) to get used to", "habituer"))
         assertFalse(EnglishMeaning.isOfPhrase("(informal) cop", "flic"))
+        assertTrue(EnglishMeaning.isOfPhrase("(une lunette) telescope", "lunettes"))
     }
 }

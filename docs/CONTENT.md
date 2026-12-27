@@ -246,6 +246,8 @@ Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.or
 | The gender, or a noun only used in the plural | `USUAL_GENDER` | *fiançailles*, *pourparlers* show *des* |
 | A noun for a person of either sex, given as masculine | `EITHER_GENDER` | *pilote*, *notaire*, *une coach* |
 | Two words of one spelling, where Wiktionary lists the rarer gender first, or whose note is too obscure (rebuild) | `MAIN_GENDER`, `NO_NOTE` | |
+| A noun that its card teaches first in the plural, which is then its title | `FEMININE_PLURAL_TITLES`, `MASCULINE_PLURAL_TITLES` | *vacances*, *lunettes*; *épinards* |
+| Another form of the word, right in one region | `VARIANTS` | Québec's *la toilette* |
 | A verb that its card teaches only with *se*, which then stands in the title | `PRONOMINAL` | *se souvenir*, *se réfugier* |
 | A verb with an aspirated *h*, before which *se* stays whole | `H_ASPIRE` | *se hâter* |
 | A capital, or the spelling before 1990 | `CAPITALISED`, `RESPELLED` | *Noël*; *traîne*, *boîtier* |
@@ -262,6 +264,7 @@ Some of these need a closer look:
 - `SYNONYM_FIXES` also drops a synonym that isn't French or that comes from a region the app doesn't cover, and an opposite that isn't one (*prêter* for *louer*) or that goes with a technical sense (*vivace* for *annuel*). It can give a synonym the region label it lacks (*sécheuse*).
 - A synonym goes in `tools/own_alternatives.tsv` only if it can stand for the word in its first meanings, because a typed answer that uses it counts as right. Two words whose difference `differences.json` explains don't belong there. Each word needs a listed card, and takes its label from it.
 - Nouns in `EITHER_GENDER` are marked *m/f* like *journaliste*. Where the card also has a sense that is a thing (*guide*, *mime*), its meaning in `tools/frequency_fixes.tsv` marks that sense *(le)*, or *(la)* (*garde*). Nouns that keep one gender whoever they name (*victime*, *témoin*, *membre*) are not listed.
+- A noun with a plural title keeps its ID and the singular as its key in the other tables, and the singular still opens it (`build_forms.py`). *Des* doesn't show the gender, so the card's *f. pl.* or *m. pl.* does. A meaning that belongs to the singular starts with it: *(une vacance) vacancy*. A noun whose singular is ordinary French in the same sense keeps it (*un déchet*, *une instruction*), and `BundledDeckTest` lists those.
 - The IDs and the keys of the other tables keep the lower-case lemma for a word in `CAPITALISED`. A noun with a capital is shown as a name, with *le* or *la*; `Articles.kt` lists the ones that keep *un* or *une*.
 - A bracket that only rewords a meaning is better as a meaning of its own (*haleter*: "to pant; to breathe heavily"), since a typed answer is checked against meanings and not against brackets.
 

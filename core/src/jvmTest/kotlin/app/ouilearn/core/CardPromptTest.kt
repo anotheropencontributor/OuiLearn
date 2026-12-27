@@ -34,6 +34,8 @@ class CardPromptTest {
         assertEquals(listOf("to make fun of, to mock", "(se … de) not to care about"), asked("se moquer", "verbe"))
         assertEquals(listOf("jewel, piece of jewellery", "(les …) jewellery"), asked("bijou", "nom"))
         assertEquals(listOf("sorcerer, wizard", "(…) witch"), asked("sorcier", "nom"))
+        assertEquals(listOf("glasses, spectacles", "(une …) telescope"), asked("lunettes", "nom"))
+        assertEquals(listOf("lovebirds", "(un …) young turtle dove"), asked("tourtereaux", "nom"))
         assertEquals(listOf("(loup-…) werewolf", "spurge flax (plant)"), asked("garou", "nom"))
         assertEquals("(veuillez …) please accept (in a formal letter)", asked("agréer", "verbe").last())
     }

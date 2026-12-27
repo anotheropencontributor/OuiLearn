@@ -542,7 +542,7 @@ lx-balade-noun	promenade
 lx-balader-verb	promener	
 lx-balafre-noun	cicatrice | entaille	
 lx-balbutier-verb	bafouiller	
-lx-baliverne-noun	sornette	
+lx-baliverne-noun	sornettes	
 lx-baller-verb	pendre	
 lx-ballotter-verb	secouer	
 lx-balourd-adj	maladroit	adroit
@@ -1099,7 +1099,7 @@ lx-confiance-noun		méfiance
 lx-confiant-adj		méfiant
 lx-confirmer-verb		démentir
 lx-confiscation-noun		restitution
-lx-confiserie-noun	sucrerie	
+lx-confiserie-noun	sucreries	
 lx-conflictuel-adj		harmonieux
 lx-conformement-adv		contrairement
 lx-confort-noun		inconfort
@@ -1354,7 +1354,7 @@ lx-decharger-verb		charger
 lx-decharne-adj	squelettique	gras
 lx-dechausser-verb		chausser
 lx-decheance-noun	déclin	ascension
-lx-dechet-noun	ordure	
+lx-dechet-noun	ordures	
 lx-dechirant-adj	poignant	
 lx-dechirure-noun	accroc	
 lx-decider-verb		hésiter
@@ -2259,7 +2259,7 @@ lx-faconner-verb	modeler
 lx-factice-adj	faux	authentique
 lx-faction-noun	clan	
 lx-facultatif-adj	optionnel	
-lx-fadaise-noun	sornette | niaiserie	
+lx-fadaise-noun	sornettes | niaiserie	
 lx-fade-adj		savoureux
 lx-faiblard-adj	faible	costaud
 lx-faiblement-adv		fortement | vivement
@@ -2428,7 +2428,7 @@ lx-fourguer-verb	refiler
 lx-fourmiller-verb	grouiller	
 lx-fourni-adj	épais | dense	
 lx-fourrure-noun	pelage	
-lx-foutaise-noun	baliverne | fadaise	
+lx-foutaise-noun	balivernes | fadaises	
 lx-foutre-noun	sperme	
 lx-foutre-verb	ficher	
 lx-foutrement-adv	vachement | sacrément	
@@ -2465,7 +2465,7 @@ lx-frequente-adj	achalandé
 lx-frere-noun	frangin	
 lx-fretiller-verb	gigoter	
 lx-friable-adj		dur
-lx-friandise-noun	sucrerie	
+lx-friandise-noun	sucreries	
 lx-fricoter-verb	manigancer | mijoter	
 lx-friction-noun	frottement	
 lx-frictionner-verb	frotter	
@@ -2741,7 +2741,7 @@ lx-horripiler-verb	exaspérer
 lx-hostile-adj		amical
 lx-hostilite-noun		bienveillance
 lx-houleux-adj		calme
-lx-hourra-noun		huée
+lx-hourra-noun		huées
 lx-houspiller-verb	gronder	
 lx-huee-noun		acclamation
 lx-huer-verb	siffler	acclamer
@@ -3262,7 +3262,7 @@ lx-longuement-adv		brièvement
 lx-longueur-noun		largeur
 lx-lopin-noun	parcelle	
 lx-loquace-adj		taciturne
-lx-loque-noun	haillon	
+lx-loque-noun	haillons	
 lx-loser-noun	perdant	
 lx-louange-noun	éloge	critique
 lx-louche-adj	chelou	
@@ -3787,7 +3787,7 @@ lx-ouvrage-noun	livre
 lx-ouvre-boite-noun	ouvre-boîtes	
 lx-ouvre-boites-noun	ouvre-boîte	
 lx-ouvre-bouteille-noun	décapsuleur	
-lx-ovation-noun	acclamation	huée
+lx-ovation-noun	acclamation	huées
 lx-pacifier-verb	apaiser	
 lx-pacifique-adj		violent
 lx-pacifiquement-adv	paisiblement	violemment
@@ -3817,7 +3817,7 @@ lx-pantin-noun	marionnette
 lx-pantoufle-noun	chausson	
 lx-papi-noun		mamie
 lx-papotage-noun	bavardage	
-lx-papouille-noun	chatouille	
+lx-papouille-noun	chatouilles	
 lx-paquetage-noun	barda	
 lx-paracetamol-noun	acétaminophène	
 lx-paradisiaque-adj	enchanteur	infernal
@@ -3968,7 +3968,7 @@ lx-pire-adj		meilleur
 lx-pisser-verb	uriner	
 lx-piteux-adj	pitoyable	
 lx-pitre-noun	clown | guignol	
-lx-pitrerie-noun	singerie	
+lx-pitrerie-noun	singeries	
 lx-pittoresque-adj		banal
 lx-pivot-noun	axe	
 lx-pivoter-verb	tourner	

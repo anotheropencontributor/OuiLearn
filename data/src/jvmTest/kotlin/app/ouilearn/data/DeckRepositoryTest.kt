@@ -254,6 +254,31 @@ class DeckRepositoryTest {
     }
 
     @Test
+    fun theSingularOfAPluralTitleIsStillItsWord() = runBlocking {
+        fun noun(id: String, term: String, vararg en: String, gender: Gender) =
+            Entry(id = id, type = EntryType.Word, level = Level.B1, term = term, en = en.toList(), pos = "nom", gender = gender)
+        val waste = noun("lx-dechet-noun", "déchet", "waste", gender = Gender.Masculine).copy(synonyms = listOf(Alternative("ordures")))
+        val scope = noun("lx-telescope-noun", "télescope", "telescope", gender = Gender.Masculine)
+        val glasses = noun("lx-lunette-noun", "lunettes", "glasses", "(une lunette) telescope", gender = Gender.FemininePlural)
+        val fresh = memoryDatabase()
+        try {
+            val words = listOf(waste, scope, glasses, noun("lx-ordure-noun", "ordures", "rubbish", gender = Gender.FemininePlural))
+            DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
+            val answers = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets())).answers
+            suspend fun check(typed: String, card: Entry) =
+                AnswerChecker(formsOf = answers.readingsOf(typed)).checkFrench(typed, card, Region.France, answers.sameMeaning(card, typed), answers.mixedUp(card, typed)).verdict
+            assertEquals(Verdict.Alternative, check("des ordures", waste))
+            assertEquals(Verdict.SameEnglish, check("une ordure", waste))
+            assertEquals(Verdict.SameEnglish, check("une lunette", scope))
+            assertEquals(Verdict.Wrong, check("des lunettes", scope))
+            assertEquals(Verdict.Correct, check("les lunettes", glasses))
+            assertEquals("lunettes", answers.typedWord("une lunette", waste)!!.term)
+        } finally {
+            fresh.close()
+        }
+    }
+
+    @Test
     fun aWordSpelledLikeAnotherListedCardIsFound() = runBlocking {
         val words = listOf(
             Entry(id = "avoir-verb", type = EntryType.Word, level = Level.A1, term = "avoir", en = listOf("to have"), pos = "verbe"),

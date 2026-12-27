@@ -146,7 +146,7 @@ object SharedWords {
 
     private val HIDDEN = setOf(Register.Slang, Register.Vulgar)
 
-    /** "(les lunettes) glasses" or "holidays (les vacances)": a first meaning the word has only in its plural. */
+    /** "(les données) data" or "escapade (usually plural)": a first meaning that belongs to the plural of a singular title. */
     private val IN_THE_PLURAL = Regex("""^\([^)]*\b[ld]es |\([ld]es [^):]*\)$|usually plural\)$""")
 
     /**

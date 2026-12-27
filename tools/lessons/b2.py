@@ -369,7 +369,7 @@ LESSONS = [
     lesson(
         "b2-concession", "Concede a point", "Faire une concession",
         "Admit one thing, then say what is true all the same.",
-        "Dire « bien que » et « quand même » de plusieurs façons.",
+        "Admettre une chose, puis dire ce qui reste vrai malgré tout.",
         "« Bien que » and « quoique » (although) take the subjonctif (subjunctive): « bien qu'il soit tard ». « Même si » (even if, even though) "
         "takes the indicatif (the usual form). « Malgré » (despite) goes before a noun: « malgré la pluie ». « Avoir beau » and an infinitive says "
         "that an effort changes nothing: « j'ai beau essayer, je n'y arrive pas » (however hard I try, I can't do it). It comes first, and no « mais "

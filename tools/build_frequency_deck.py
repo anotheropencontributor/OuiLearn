@@ -146,7 +146,10 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                ("monté", "adjectif"),
                ("dépanner", "verbe"), ("incollable", "adjectif"), ("courante", "nom"), ("fourrer", "verbe"),
                ("sape", "nom"), ("piger", "verbe"), ("sou", "nom"), ("toutou", "nom"), ("kawa", "nom"),
-               ("filou", "nom")}
+               ("filou", "nom"),
+               # One meaning is informal or literary, and says so.
+               ("raffut", "nom"), ("gonflant", "adjectif"), ("buller", "verbe"), ("retaper", "verbe"),
+               ("dépourvoir", "verbe")}
 # Wiktionary has no label, or a stronger one than the word carries today.
 REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("dépuceler", "verbe"): "familier", ("grognasse", "nom"): "vulgaire",
@@ -295,7 +298,7 @@ REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("recru", "adjectif"): "littéraire", ("muser", "verbe"): "littéraire",
                   ("geôle", "nom"): "littéraire", ("preux", "adjectif"): "littéraire",
                   ("courroucer", "verbe"): "littéraire", ("laurer", "verbe"): "littéraire",
-                  ("fleurer", "verbe"): "littéraire", ("dépourvoir", "verbe"): "littéraire",
+                  ("fleurer", "verbe"): "littéraire",
                   ("lacs", "nom"): "littéraire", ("amène", "adjectif"): "littéraire",
                   ("loufoque", "adjectif"): "familier", ("époustoufler", "verbe"): "familier",
                   ("chouchouter", "verbe"): "familier", ("rabibocher", "verbe"): "familier",
@@ -308,7 +311,7 @@ REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("faiblard", "adjectif"): "familier", ("éméché", "adjectif"): "familier",
                   ("casse-cou", "nom"): "familier", ("demi-portion", "nom"): "familier",
                   ("trépasser", "verbe"): "littéraire",
-                  ("buller", "verbe"): "familier", ("bidonner", "verbe"): "familier",
+                  ("bidonner", "verbe"): "familier",
                   ("pékin", "nom"): "familier", ("bastringue", "nom"): "familier",
                   ("arnaqueur", "nom"): "familier", ("bâcler", "verbe"): "familier",
                   ("geek", "nom"): "familier", ("latino", "nom"): "familier", ("jacques", "nom"): "familier",
@@ -344,7 +347,10 @@ REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("tiquer", "verbe"): "familier", ("bafouiller", "verbe"): "familier", ("infortune", "nom"): "littéraire",
                   ("infortuné", "adjectif"): "littéraire", ("firmament", "nom"): "littéraire",
                   # Everyday speech in Québec, like « char » and « truckeur »; camion is the neutral word.
-                  ("truck", "nom"): "familier"}
+                  ("truck", "nom"): "familier",
+                  # Every meaning says so: Usito, the TLFi, or Larousse.
+                  ("partant", "adjectif"): "familier", ("crasher", "verbe"): "familier",
+                  ("dinguer", "verbe"): "familier", ("superbe", "nom"): "littéraire"}
 # Said in France too.
 NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
              # Said in France: « le running », « un drugstore ».
@@ -3845,6 +3851,9 @@ WARNING_NOTES = {
 }
 # Notes on one card of a word that has several, such as the adjective « marron » beside the noun.
 CARD_NOTES = {
+    ("bogue", "nom"): "« Un bogue » is a bug in a computer or a program.",
+    ("crêpe", "nom"): "« Le crêpe » is a light fabric with a crinkled surface.",
+    ("micro-onde", "nom"): "The oven is « le micro-ondes », also spelt « le micro-onde ».",
     ("poêle", "nom"): "« Une poêle » is the pan, and « un poêle » is the stove.",
     ("lourd", "adjectif"): "« Lourd de » means loaded with: une phrase lourde de sens.",
     ("marron", "adjectif"): "In Québec, « brun » is more common.",

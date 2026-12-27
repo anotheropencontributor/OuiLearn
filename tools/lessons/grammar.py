@@ -791,7 +791,7 @@ A1 = [
         "lettre fin prénom monsieur hôtel ami petit grand étudiant",
         [
             ("Comment ça se prononce ?", "How is it pronounced?", "Ask this when you can read a word but don't know how to say it."),
-            ("Ça s'écrit avec un t à la fin.", "It's spelled with a t at the end."),
+            ("Ça s'écrit avec un t à la fin.", "It's spelt with a t at the end."),
             ("On ne dit pas le t.", "You don't say the t.", "« On » is 'you' or 'people' in general."),
             ("Excusez-moi, vous êtes Marc ?", "Excuse me, are you Marc?", "The z of « excusez » is silent. The s of « vous » sounds like a z, because « êtes » starts with a vowel."),
             ("Il est étudiant, et elle est étudiante.", "He's a student, and she's a student.", "In « étudiant » the last t is silent. In « étudiante » you hear it."),
@@ -800,7 +800,7 @@ A1 = [
         [
             ("Réceptionniste", "Bonjour, monsieur. Votre nom, s'il vous plaît ?", "Hello, sir. Your name, please?"),
             ("M. Thibaud", "Je m'appelle Marc Thibaud.", "My name is Marc Thibaud."),
-            ("Réceptionniste", "Thibaud ? Ça s'écrit avec un t à la fin ?", "Thibaud? Is it spelled with a t at the end?"),
+            ("Réceptionniste", "Thibaud ? Ça s'écrit avec un t à la fin ?", "Thibaud? Is it spelt with a t at the end?"),
             ("M. Thibaud", "Non, avec un d. On ne dit pas le d.", "No, with a d. You don't say the d."),
             ("Réceptionniste", "D'accord. Merci, monsieur Thibaud.", "All right. Thank you, Mr Thibaud."),
         ],
@@ -817,7 +817,7 @@ A1 = [
             reply("Le s de « vous avez », ça se prononce comment ?", "How is the s of « vous avez » pronounced?",
                   ["Comme un z.", "On ne le dit pas.", "Comme un s."], "Comme un z.", "Like a z.",
                   "« Avez » starts with a vowel, so the s of « vous » comes back, and it sounds like a z. In « vous parlez » it stays silent."),
-            build("Ça s'écrit avec un t à la fin.", "It's spelled with a t at the end.", extra=["une"],
+            build("Ça s'écrit avec un t à la fin.", "It's spelt with a t at the end.", extra=["une"],
                   why="The names of letters are masculine: « un t », « un d », « un e »."),
             build("Je suis avec deux amis.", "I'm with two friends.", extra=["ami"],
                   why="« Amis » has an -s for the plural, but you don't hear it. What you hear is « deux », with a z sound before « amis »."),
@@ -1053,7 +1053,7 @@ A2 = [
         "Savoir quand une consonne muette se prononce, et quand elle reste muette.",
         "Many words end in a consonant you don't say. When the next word starts with a vowel or a silent h, that consonant may come back and join the two words: « vous » ends in a vowel "
         "sound, but in « vous avez » you hear a z. Words that belong closely together always link: « les amis », « ils ont », « un petit hôtel », « dans une heure ». "
-        "After « et », and after a noun in the singular, there is never a link.",
+        "After « et », there is never a link. After a noun in the singular, there is none either, apart from set phrases.",
         "voyelle ensemble appartement étage hôpital ancien:adjectif haricot octobre énorme",
         [
             ("Ils ont un petit appartement.", "They have a small flat.", "Two links: a z in « ils ont », and a t in « petit appartement »."),
@@ -1619,7 +1619,7 @@ A2 = [
             section("Ça fait… que", "Ça fait… que",
                     "« Ça fait » + a length of time + « que » means the same as « depuis », and it's very common in speech: « ça fait deux ans que "
                     "j'habite ici ». For something still going on, the verb is in the présent. For something that hasn't happened "
-                    "since, use the passé composé: « je ne l'ai pas vu depuis lundi ».",
+                    "since, both take the passé composé: « ça fait trois jours que je ne l'ai pas vu », « je ne l'ai pas vu depuis lundi ».",
                     [
                         ("Ça fait une heure que je t'attends !", "I've been waiting for you for an hour!"),
                         ("Ça fait combien de temps que tu habites ici ?", "How long have you lived here?"),
@@ -3136,7 +3136,8 @@ C2 = [
         "Understand the subjonctif imparfait (imperfect subjunctive) and plus-que-parfait on their own: eût-il su, fût-ce, dût-il, qui l'eût cru.",
         "Comprendre l'imparfait et le plus-que-parfait du subjonctif employés seuls : eût-il su, fût-ce, dût-il, qui l'eût cru.",
         "You have already met « qu'il fût » after a main verb in the past. In literature, the same forms also turn up on their own. With inversion, "
-        "the subjonctif plus-que-parfait (pluperfect subjunctive) means 'had…' or 'even if…': « eût-il su la vérité » (had he known the truth). « "
+        "the subjonctif plus-que-parfait (pluperfect subjunctive) means 'had…' or 'even if…': « eût-il su la vérité » (had he known the truth). "
+        "English drops 'if' and puts 'had' first in the same way. « "
         "Fût-ce » means 'even if it were': « ne fût-ce qu'un instant » (if only for a moment). « Dût-il » means 'even if he should': « dût-il se "
         "fâcher ». The subjonctif plus-que-parfait can also stand for the conditionnel passé (would have done): « il eût fallu » (it would have been "
         "necessary). Speech uses the conditionnel (would do), so you need these mainly to read, and to recognise a few set phrases.",

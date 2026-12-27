@@ -531,7 +531,7 @@ MORE_WRITTEN = [
                   ("y aller de", "to come out with, to contribute"), ("plaques d'immatriculation", "number plates"), ("se faire l'écho de", "to report, to spread"),
                   ("tenir de", "to get (something) from, to have heard from"), ("bel et bien", "really, well and truly"), ("lis", "lilies"), ("cousues", "sewn (coudre)"),
                   ("couture", "seam"), ("d'autant mieux que", "all the better because"), ("tourtière", "meat pie (Québec)"), ("Taché", "the architect's surname"),
-                  ("au complet", "in full"), ("lys", "lily (also spelled lis)"), ("voyage", "travels (voyager)")],
+                  ("au complet", "in full"), ("lys", "lily (also spelt lis)"), ("voyage", "travels (voyager)")],
         lessons=["c1-reporting-verbs", "c1-connectors", "b2-news"],
         questions=[
             ("Pourquoi a-t-on cru si facilement la lectrice de 1978 ?", "Why was the reader of 1978 believed so easily?",

@@ -170,7 +170,7 @@ _LESSONS = [
         "Count to sixty and say how many there are.",
         "Compter jusqu'à soixante et dire combien il y en a.",
         "Up to sixteen, each number has its own word. After that French adds up: « dix-sept » is ten-seven, « vingt-deux » twenty-two. "
-        "Only « un » needs care: it joins the tens with « et » (« vingt et un »), and it becomes « une » with a feminine noun: "
+        "In writing, only « un » needs care: it joins the tens with « et » (« vingt et un »), and it becomes « une » with a feminine noun: "
         "« un café », « une baguette ».",
         "zéro deux cinq dix onze seize dix-sept vingt trente quarante cinquante soixante",
         [
@@ -320,7 +320,8 @@ _LESSONS = [
         "Ask how much something costs and understand the answer.",
         "Demander combien coûte quelque chose et comprendre la réponse.",
         "French counts in twenties after sixty: 70 is « soixante-dix » (sixty-ten), 80 « quatre-vingts » (four twenties), and 90 « quatre-vingt-dix "
-        "». Belgium and Switzerland say « septante » and « nonante ». Prices are read with the currency in the middle: 3,50 € is « trois euros "
+        "». English once counted in twenties too: 'four score and seven' is 87, like « quatre-vingt-sept ». "
+        "Belgium and Switzerland say « septante » and « nonante ». Prices are read with the currency in the middle: 3,50 € is « trois euros "
         "cinquante ».",
         "combien coûter euro trois dix-huit cinquante soixante-dix quatre-vingts quatre-vingt-dix #cent-hundred",
         [

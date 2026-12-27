@@ -336,8 +336,8 @@ LESSONS = [
         "Buy a ticket and find your train.",
         "Acheter un billet et trouver son train.",
         "« Un aller simple » is a single (one-way) ticket, « un aller-retour » a return. Trains leave from « la voie » (the track) or « le quai » "
-        "(the platform). You may still see "
-        "« composter », to stamp a paper ticket in a yellow machine. On most trains you no longer need to, but a few regional lines may still ask for it.",
+        "(the platform). Boards and announcements give the track, so « voie B » is 'platform B' in English. "
+        "You may still see « composter », to stamp a paper ticket in a yellow machine. On most trains you no longer need to, but a few regional lines may still ask for it.",
         "train gare voie partir arriver",
         [
             ("Un aller-retour pour Marseille, s'il vous plaît.", "A return to Marseille, please."),
@@ -990,7 +990,8 @@ LESSONS = [
         "Say what you do, where you work or study, and your hours.",
         "Dire ce qu'on fait, où l'on travaille ou étudie, et ses horaires.",
         "With a job, there's no « un » after « être »: « je suis infirmière ». You work « dans » a sector or a kind of place (« dans une "
-        "banque ») and « chez » a company or a person (« chez un architecte »).",
+        "banque ») and « chez » a company or a person (« chez un architecte »). "
+        "For a particular place, use « à »: « à l'hôpital ».",
         "travailler métier étudier lycée entreprise horaire collègue patron #lx-etude-noun",
         [
             ("Je suis infirmière à l'hôpital.", "I'm a nurse at the hospital."),

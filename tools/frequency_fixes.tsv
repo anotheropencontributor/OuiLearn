@@ -3351,7 +3351,7 @@ catho	nom	(informal) Catholic
 sauvageon	nom	wild child, young tearaway; wild seedling
 teigne	nom	clothes moth; ringworm; (informal) nasty person, pest
 logistique	adjectif	logistic, logistical
-bogue	nom	chestnut burr; (computing) bug
+bogue	nom	chestnut burr; (un bogue, computing) bug
 morphologie	nom	morphology; build, physique
 téléphonie	nom	telephony
 baveux	adjectif	drooling, slobbery; runny (omelette); (Québec, informal) cheeky, cocky
@@ -3400,7 +3400,7 @@ enrouler	verbe	to roll up, to wind, to coil
 aperçu	nom	glimpse, overview, insight; preview
 pellicule	nom	film (for a camera); thin layer, film; (les pellicules) dandruff
 revendiquer	verbe	to demand, to claim; to lay claim to; to claim responsibility for (an attack)
-dissoudre	verbe	to dissolve; to disband, to break up (a group, a parliament)
+dissoudre	verbe	to dissolve (something); (se dissoudre) to dissolve; to disband, to break up (a group, a parliament)
 peloton	nom	pack, bunch (of cyclists, runners); platoon, squad; small ball (of wool)
 consumer	verbe	to consume, to burn up; (se consumer) to burn away, to waste away
 toc	nom	knock, tap (sound); (du toc, en toc) fake, imitation
@@ -3878,7 +3878,7 @@ gag	nom	gag, joke
 pioche	nom	pickaxe; stock, pile (to draw cards from); (une bonne pioche) a lucky find
 avoine	nom	oats
 prospectus	nom	leaflet, flyer
-retaper	verbe	(informal) to do up, to fix up; (informal) to get back on one's feet; to retype
+retaper	verbe	(informal) to do up, to fix up; (informal, se retaper) to get back on one's feet; to retype
 tombal	adjectif	(pierre tombale) gravestone, tombstone
 accoupler	verbe	to couple, to pair; (s'accoupler) to mate
 subvenir	verbe	(subvenir à) to provide for, to meet (needs)
@@ -4332,7 +4332,7 @@ débusquer	verbe	to flush out, to drive out
 gravure	nom	engraving, etching, print; burning (of a disc)
 retenu	adjectif	held up, held back, kept in; reserved, booked; selected, shortlisted
 évolué	adjectif	advanced, sophisticated; evolved; broad-minded
-reformer	verbe	to re-form, to form again
+reformer	verbe	to re-form, to form again; (se reformer) to re-form, to get back together
 épauler	verbe	to support, to back up, to help; to raise (a gun) to one's shoulder
 convenablement	adverbe	properly, suitably, decently
 empiéter	verbe	(empiéter sur) to encroach on
@@ -8915,7 +8915,7 @@ honte	nom	shame; disgrace
 poursuivre	verbe	to chase, to pursue; to continue, to carry on; to sue, to prosecute
 niveau	nom	level; standard; storey, floor
 admettre	verbe	to admit, to acknowledge; to accept, to allow in; to assume, to suppose
-briser	verbe	to break, to smash; to shatter, to ruin (hopes, a career)
+briser	verbe	to break, to smash; (se briser) to break; to shatter, to ruin (hopes, a career)
 remplir	verbe	to fill, to fill up; to fill in (a form); to fulfil
 exploser	verbe	to explode, to blow up; to soar (increase suddenly)
 avance	nom	advance, progress; lead (in a race); (en avance) early
@@ -8928,7 +8928,7 @@ gauche	nom	left, left-hand side; the left (in politics)
 énergie	nom	energy
 stop	nom	stop sign; (France, informal) hitchhiking
 crise	nom	crisis; attack, fit; tantrum
-rompre	verbe	to break, to snap; to break off; to break up (with someone)
+rompre	verbe	to break, to snap; (se rompre) to snap; to break off; to break up (with someone)
 article	nom	article; item (for sale)
 joindre	verbe	to attach, to enclose; to reach, to contact; to join, to put together; (se joindre à) to join (a person, a group)
 élever	verbe	to raise, to lift; to bring up (a child); to rear, to breed (animals)
@@ -9438,7 +9438,7 @@ contrecarrer	verbe	to thwart, to stymie
 affûter	verbe	to sharpen, to whet (e.g. a tool); to hone (a skill)
 tresser	verbe	to plait, to braid
 déconcerter	verbe	to disconcert; to baffle, to confound, to bewilder
-entremêler	verbe	to interlock, to interweave
+entremêler	verbe	to interlock, to interweave; (s'entremêler) to interweave, to intertwine
 dépeindre	verbe	to depict, to portray
 érafler	verbe	to scratch, to graze
 jalouser	verbe	to be jealous of, to envy
@@ -11425,7 +11425,7 @@ exposer	verbe	to expose; to exhibit; to explain, to set out
 déterminer	verbe	to determine, to establish
 garantir	verbe	to guarantee; to protect
 prononcer	verbe	to pronounce; to say, to utter; to give, to deliver (a speech)
-raser	verbe	to shave; to skim past, to graze; to raze (level to the ground)
+raser	verbe	to shave (someone, a beard); (se raser) to shave; to skim past, to graze; to raze (level to the ground)
 trembler	verbe	to tremble, to shake
 citer	verbe	to quote, to cite; to name, to mention; to summon (to court)
 unir	verbe	to unite, to join; to combine
@@ -11588,7 +11588,7 @@ pressurisation	nom	pressurisation
 robotiser	verbe	to robotise; to automate
 revitaliser	verbe	to revitalise
 pressurisé	adjectif	pressurised
-fossiliser	verbe	to fossilise
+fossiliser	verbe	to fossilise (something); (se fossiliser) to fossilise, to become fossilised
 politiser	verbe	to politicise
 démoralisant	adjectif	demoralising, disheartening
 nationaliser	verbe	to nationalise
@@ -11658,3 +11658,9 @@ province	nom	province; (France, la province) the rest of France, outside Paris
 ridiculiser	verbe	to ridicule; (se ridiculiser) to make a fool of oneself
 rustique	adjectif	rustic; hardy (of a plant)
 tendance	nom	tendency; trend; (c'est tendance) trendy, fashionable
+emplir	verbe	to fill; (s'emplir de) to fill with
+désintégrer	verbe	to disintegrate (something), to break up; (se désintégrer) to disintegrate
+dévêtir	verbe	to undress (someone); (se dévêtir) to undress, to get undressed
+effilocher	verbe	to fray (cloth); (s'effilocher) to fray, to become frayed
+partial	adjectif	biased, partial (taking sides)
+superbe	adjectif	superb, excellent, impressive; (literary) haughty

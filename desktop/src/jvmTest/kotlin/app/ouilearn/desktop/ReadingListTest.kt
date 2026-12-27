@@ -21,13 +21,16 @@ import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.saveable.SaveableStateRegistry
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelStore
@@ -102,6 +105,37 @@ class ReadingListTest {
                 for (card in cards) {
                     val line = lines.single { card.boundsInRoot.contains(it.positionInRoot) }
                     assertTrue(line.positionInRoot.y + line.size.height <= card.positionInRoot.y + card.size.height - 8, "in $room: ${card.config}")
+                }
+            }
+        }
+    }
+
+    /** A phone that is opened, or a tablet that is turned, has another number of texts beside each other. */
+    @Test
+    fun theListKeepsItsPlaceWithMoreOrFewerColumns() = withDesktopApp({ pastSetup(it).copy(startLevel = Level.B1) }, EnglishChoice.UK) { app ->
+        val settings = runBlocking { app.container.settings.current() }
+        val life = Life(null)
+        var width by mutableStateOf(400)
+        runDesktopComposeUiTest(width = 1200, height = 700) {
+            setContent {
+                CompositionLocalProvider(LocalAppServices provides app.container, LocalViewModelStoreOwner provides life, LocalWideLayout provides true) {
+                    OuiLearnTheme(settings) { Box(Modifier.width(width.dp)) { ReadingList({}, {}, PaddingValues()) } }
+                }
+            }
+            waitFor("Level: B1")
+            val cards = hasClickAction() and hasText("\u00A0min", substring = true)
+            waitUntil("the texts", 30_000) { onAllNodes(cards).fetchSemanticsNodes().size > 2 }
+            fun titles() = onAllNodes(cards).fetchSemanticsNodes().sortedWith(compareBy({ it.positionInRoot.y }, { it.positionInRoot.x })).map { it.config[SemanticsProperties.Text].first().text }
+            for (rows in 6..9) {
+                width = 400
+                waitForIdle()
+                onNode(hasScrollToIndexAction()).performScrollToIndex(rows)
+                waitForIdle()
+                val top = titles().first()
+                for (room in listOf(700, 400, 1000)) {
+                    width = room
+                    waitForIdle()
+                    assertTrue(top in titles().take(3), "$top left the top at $room: ${titles()}")
                 }
             }
         }

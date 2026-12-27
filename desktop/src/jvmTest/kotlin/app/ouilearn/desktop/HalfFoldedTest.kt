@@ -270,9 +270,10 @@ class HalfFoldedTest : RoundTests() {
         val words = hasText("word ", substring = true)
         press(texts().first { it.startsWith("Show ") })
         waitForIdle()
-        for (way in listOf(DOWN, ACROSS)) {
+        for (way in listOf(DOWN, null, ACROSS, DOWN, null)) {
             fold(way)
             assertEquals(40, onAllNodes(words).fetchSemanticsNodes().size, "at $way")
+            if (way == null) continue
             val last = placeOf(button("Done"))
             if (way.across) assertTrue(placeOf(words).bottom < 450f && last.top > 450f) else assertTrue(placeOf(words).right < 425f && last.left > 425f)
         }

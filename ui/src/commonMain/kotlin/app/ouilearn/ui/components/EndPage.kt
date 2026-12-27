@@ -114,7 +114,9 @@ fun EndPage(foot: @Composable ColumnScope.() -> Unit, centred: Boolean = false, 
     if (fold != null && !centred) {
         FoldHalves(fold, first = {
             HalfColumn(scroll, middle = false) { CompositionLocalProvider(LocalEndHeight provides LocalHalfHeight.current / LocalDensity.current.fontScale) { said() } }
-        }) { HalfColumn(rememberScrollState(), content = foot) }
+        }) {
+            HalfColumn(rememberScrollState()) { Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.m), content = foot) }
+        }
         return
     }
     var page by remember { mutableIntStateOf(0) }

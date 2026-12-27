@@ -8131,7 +8131,7 @@
    "title_fr": "Dire où on est allé",
    "goal": "Talk about going, arriving, leaving, and coming back.",
    "goal_fr": "Parler de départs, d'arrivées et de retours.",
-   "tip": "About fifteen verbs take « être » in the passé composé (past, a finished action), mostly verbs of coming and going: aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, rentrer, revenir, devenir. With « être », the participle agrees like an adjective: « elle est allée », « ils sont partis ».",
+   "tip": "About fifteen verbs take « être » in the passé composé (past, a finished action), mostly verbs of coming and going: aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, rentrer, revenir, devenir. With « être », the participle agrees like an adjective: « elle est allée », « ils sont partis ». English once used 'to be' with verbs like these too, and 'the guests are gone' still does.",
    "words": [
     "lx-aller-verb",
     "lx-venir-verb",
@@ -13937,7 +13937,7 @@
    "title_fr": "Employer y et en",
    "goal": "Avoid repeating yourself with the pronouns y and en.",
    "goal_fr": "Éviter les répétitions avec les pronoms y et en.",
-   "tip": "« Y » replaces a place, or a thing introduced by « à »: « Tu vas à Paris ? — Oui, j'y vais. » « En » replaces something introduced by « de », and any quantity: « Tu as des enfants ? — Oui, j'en ai deux. » English often leaves these words out ('Yes, I'm going', 'I have two'), but French can't. Both go before the verb, except in a positive order: « vas-y ! », « prends-en ! ».",
+   "tip": "« Y » replaces a place, or a thing introduced by « à »: « Tu vas à Paris ? — Oui, j'y vais. » « En » replaces something introduced by « de », and any quantity: « Tu as des enfants ? — Oui, j'en ai deux. » English often leaves these words out ('Yes, I'm going', 'I have two'), but French can't. Formal English has two similar words: 'thereof' means 'of it', like « en », and 'therein' means 'in it', as « y » often does. Both French words go before the verb, except in a positive order: « vas-y ! », « prends-en ! ».",
    "words": [
     "lx-aller-verb",
     "lx-penser-verb",
@@ -29184,7 +29184,7 @@
    "title_fr": "Les subtilités du subjonctif",
    "goal": "Use the subjonctif (subjunctive) after superlatives, concessive pronouns, and relative clauses.",
    "goal_fr": "Employer le subjonctif après un superlatif, dans les concessives et dans certaines relatives.",
-   "tip": "Beyond « il faut que », the subjonctif turns up in three places where English gives you no warning. The first is after a superlative, « le seul », « le premier », or « le dernier »: « c'est le meilleur film que j'aie vu ». The second is a relative clause about someone or something that may not exist: « je cherche quelqu'un qui sache coder ». The third is after « quoi que » (whatever), « qui que » (whoever), and « où que » (wherever). The first two can also take the indicatif (the usual form), as you'll often hear in conversation; the third can't. One common phrase always takes the indicatif: « c'est la première fois que je viens ».",
+   "tip": "Beyond « il faut que », the subjonctif turns up in three places where English gives you no warning. The first is after a superlative, « le seul », « le premier », or « le dernier »: « c'est le meilleur film que j'aie vu ». The second is a relative clause about someone or something that may not exist: « je cherche quelqu'un qui sache coder ». The third is after « quoi que » (whatever), « qui que » (whoever), and « où que » (wherever). The first two can also take the indicatif (the usual form), as you'll often hear in conversation; the third can't. One common phrase always takes the indicatif: « c'est la première fois que je viens ». English has a subjunctive too, though you rarely notice it: 'if need be', 'lest he be late'.",
    "words": [
     "quoique",
     "lx-seul-adj",
@@ -30906,7 +30906,7 @@
    "title_fr": "Comprendre l'argot et le verlan",
    "goal": "Follow conversations full of slang, verlan, and youth language.",
    "goal_fr": "Suivre une conversation pleine d'argot, de verlan et de langage jeune.",
-   "tip": "Verlan turns words back to front, syllable by syllable: « l'envers » → « verlan », « louche » → « chelou ». A word of one syllable swaps its sounds, as « fou » → « ouf », and « lourd » gives « relou » (annoying). Verlan comes from France, and you'll hear little of it in Québec. In France, some of it is known by everyone and used well beyond the young (« un keuf », a cop, « une meuf », a woman, « chelou », weird), though it stays « familier ». Other words last a few years. At C1, the aim is to understand them all and to use only the ones that fit your age and the situation.",
+   "tip": "Verlan turns words back to front, syllable by syllable: « l'envers » → « verlan », « louche » → « chelou ». A word of one syllable swaps its sounds, as « fou » → « ouf », and « lourd » gives « relou » (annoying). British slang has a word made in a similar way: 'yob', an insulting name for a rowdy young man, is 'boy' spelt backwards. Verlan comes from France, and you'll hear little of it in Québec. In France, some of it is known by everyone and used well beyond the young (« un keuf », a cop, « une meuf », a woman, « chelou », weird), though it stays « familier ». Other words last a few years. At C1, the aim is to understand them all and to use only the ones that fit your age and the situation.",
    "words": [
     "lx-meuf-noun",
     "lx-bosser-verb",
@@ -31142,7 +31142,7 @@
    "title_fr": "La place de l'adjectif",
    "goal": "Put an adjective before or after the noun, depending on what you mean.",
    "goal_fr": "Placer l'adjectif avant ou après le nom selon le sens.",
-   "tip": "Most adjectives follow the noun, and a few short ones come before it. Some can do both, and the meaning changes. After the noun, the adjective keeps its literal sense: « un hôpital ancien » is an old hospital, « une chambre propre » a clean room. Before it, the sense is looser: « un ancien hôpital » is a former hospital, « ma propre chambre » my own room. Adjectives that say which kind of thing it is, such as « routier » (of roads) or « ministériel », always follow the noun.",
+   "tip": "Most adjectives follow the noun, and a few short ones come before it. Some can do both, and the meaning changes. After the noun, the adjective keeps its literal sense: « un hôpital ancien » is an old hospital, « une chambre propre » a clean room. Before it, the sense is looser: « un ancien hôpital » is a former hospital, « ma propre chambre » my own room. A few English adjectives do this too: 'the people concerned' are the ones involved, but 'a concerned look' is a worried one. Adjectives that say which kind of thing it is, such as « routier » (of roads) or « ministériel », always follow the noun.",
    "words": [
     "lx-ancien-adj",
     "lx-propre-adj",
@@ -31925,7 +31925,7 @@
     {
      "title": "Thirty-six, a hundred, a thousand",
      "title_fr": "Trente-six, cent, mille",
-     "text": "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. Clothes have their numbers too: « tiré à quatre épingles » is immaculately dressed. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ».",
+     "text": "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. Clothes have their numbers too: « tiré à quatre épingles » is immaculately dressed. English has a few of its own: 'dressed to the nines' is very smartly dressed, and 'at sixes and sevens' is in confusion. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ».",
      "examples": [
       {
        "fr": "Je ne peux pas faire trente-six choses à la fois !",
@@ -37069,7 +37069,7 @@
    "title_fr": "Les mots d'une seule expression",
    "goal": "Recognise old words that survive in set phrases, and use those phrases in the right register.",
    "goal_fr": "Reconnaître des mots anciens qui survivent dans des locutions, et employer celles-ci dans le bon registre.",
-   "tip": "Some words, or meanings of words, survive in a single phrase. In « avoir maille à partir », « maille » is an old coin of the lowest value and « partir » still means to share: nobody can split such a coin, so people quarrel. « Escient » lives on in « à bon escient », « ambages » in « sans ambages », « insu » in « à l'insu de ». You can't use these words elsewhere, so learn the whole phrase. Most belong to careful or written French.",
+   "tip": "Some words, or meanings of words, survive in a single phrase. In « avoir maille à partir », « maille » is an old coin of the lowest value and « partir » still means to share: nobody can split such a coin, so people quarrel. « Escient » lives on in « à bon escient », « ambages » in « sans ambages », « insu » in « à l'insu de ». You can't use these words elsewhere, so learn the whole phrase. English has such words too: 'kith' is hardly used outside 'kith and kin'. Most of the French phrases belong to careful or written French.",
    "words": [
     "maille-a-partir",
     "sans-ambages",

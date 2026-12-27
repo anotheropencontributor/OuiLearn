@@ -475,7 +475,7 @@ The search texts stored with the entries have no accents. So `SearchTexts.accent
 
 #### Unlisted words and explicit meanings
 
-- A word that is vulgar in itself is found only when searched for in full, by its own name or its English. No unlisted word is found by a synonym or a tag, but a lesson's sentence is. Nor is one found by leaving out an accent when an ordinary word is written as typed: *monte* finds *monter* and not the crude *monté*, while *batard* finds *bâtard*.
+- A word that is vulgar in itself is found only when searched for in full, by its own name or its English. No unlisted word is found by a synonym or a tag, but a lesson's sentence is. Nor is one found by leaving out an accent when an ordinary word is written as typed: *monte* finds *monter* and not the crude *monté*, while *batard* finds *bâtard*. The ordinary words inside a phrase don't count: *faire ses delices de* finds *faire ses délices de*.
 - While **Show explicit meanings** is on (`Settings.showExplicit`, key `show_explicit_meanings`, off by default), a few letters of an explicit meaning find its card (`SearchTexts.explicit`). A row found only by such a meaning shows it after the first one. An ordinary word that is unlisted because of its other meaning (*baiser*) is then found by a few letters too.
 
 ### Search

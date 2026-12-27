@@ -605,9 +605,11 @@ class BrowseViewModel(
         // is also a form of an ordinary word (« fous », crazy) is a search for that word, not for « foutre ».
         val ordinaryForm = lookup.entries.any { it.id !in lookup.partial && it.id !in idx.unlistedIds }
         // Accents are left out of a search, but « monte », goes up, is no search for the crude « monté », nor
-        // « troublé » for a crude word that means "trouble".
+        // « troublé » for a crude word that means "trouble". The ordinary words of a phrase don't count: « faire ses
+        // delices de » is a search for the expression.
         val ordinaryAsTyped by lazy(LazyThreadSafetyMode.NONE) {
-            marker.lookup(query, suggestions = false, strictAccents = true).entries.any { it.id !in idx.unlistedIds }
+            val asTyped = marker.lookup(query, suggestions = false, strictAccents = true)
+            asTyped.singleWord && asTyped.entries.any { it.id !in idx.unlistedIds }
         }
         fun onlyWithoutAccents(row: EntryRow) = !search.isExactly(row.term) &&
             (hasAccents || search.isWhole(BrowseSearch.normalize(row.term, strictAccents = false))) && ordinaryAsTyped

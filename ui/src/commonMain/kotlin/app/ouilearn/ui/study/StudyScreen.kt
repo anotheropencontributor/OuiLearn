@@ -491,7 +491,7 @@ private fun StudyPage(
                         onNext = { onStudyMode(it, false) },
                         onMore = onMore,
                         onClose = onClose,
-                        words = { SessionWords(state, onOpenEntry, onOpenLink) },
+                        words = { SessionWords(state, onOpenEntry, onOpenLink, last = true) },
                     )
                     else -> StudyCardMenu(state, vm, onOpenEntry) { CardView(state, vm, afloat = column.isSpecified, underSwitch = switchShown && !panel && !slim, onOpenEntry = onOpenEntry, onFoot = { footLine = it }) }
                 }

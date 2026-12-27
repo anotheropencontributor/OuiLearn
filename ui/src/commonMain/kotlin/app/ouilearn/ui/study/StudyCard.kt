@@ -617,6 +617,7 @@ private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean
             stringResource(Res.string.study_in_french),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
         )
     }
 }

@@ -34,6 +34,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
@@ -48,6 +49,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.pinchTextSize
@@ -128,6 +130,38 @@ class TextSizeTest {
             onNodeWithText("un jardin").performSemanticsAction(SemanticsActions.GetTextLayoutResult) { val _ = it(laidOut) }
             assertEquals("un jardin".length, laidOut.single().getLineEnd(0), "at $size")
         }
+    }
+
+    /** The button that reads it aloud comes right after the word or under it, and doesn't push it off the middle. */
+    @Test
+    fun aHeadwordStandsInTheMiddle() {
+        fun check(term: String, width: Int, size: Float, under: Boolean) = runDesktopComposeUiTest(width = width, height = 900) {
+            val card = Entry(id = "", type = EntryType.Expression, level = Level.A1, term = term, en = emptyList())
+            setContent { CompositionLocalProvider(LocalDensity provides Density(1f, size)) { Headword(card, Settings(), onSpeak = {}) } }
+            val laidOut = mutableListOf<TextLayoutResult>()
+            onNodeWithText(term).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { val _ = it(laidOut) }
+            val lines = laidOut.single()
+            val word = onNodeWithText(term).fetchSemanticsNode().boundsInRoot
+            for (line in 0 until lines.lineCount) {
+                assertEquals(width / 2f, word.left + (lines.getLineLeft(line) + lines.getLineRight(line)) / 2, 2f, "line $line of $term at $width dp and $size")
+            }
+            val button = onNodeWithContentDescription("Listen").fetchSemanticsNode().boundsInRoot
+            assertEquals(under, button.top >= word.bottom, "$button and $word")
+            if (under) assertEquals(width / 2f, button.center.x, 2f, "the button under $term")
+            else assertTrue(button.left - word.left - lines.getLineRight(lines.lineCount - 1) in 0f..6f, "$button after $word")
+            assertTrue(button.right <= width)
+        }
+        check("un jardin", 412, 1f, under = false)
+        check("faire la grasse matinée", 380, 1f, under = false)
+        check("faire la grasse matinée", 280, 2f, under = true)
+        check("consciencieux/consciencieuse", 288, 1f, under = true)
+    }
+
+    /** The same for what a question asks, such as a verb to conjugate. */
+    @Test
+    fun aVerbToConjugateStandsInTheMiddle() = runDesktopComposeUiTest(width = 360, height = 600) {
+        setContent { Ask(line = null, asked = "essayer", onListen = {}) { Text("essayer", style = it) } }
+        assertEquals(180f, onNodeWithText("essayer").fetchSemanticsNode().boundsInRoot.center.x, 2f)
     }
 
     @Test

@@ -112,40 +112,28 @@ fun Headword(term: String, settings: Settings, onSpeak: (String) -> Unit, modifi
         BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             // A short expression like "à l'improviste" reads better a little smaller on one line than
             // broken in two. Long ones still wrap at full size rather than shrinking out of reach.
-            val room = with(density) { (maxWidth - SPEAK_BUTTON).toPx() }
-            val oneLine = remember(shown, full, room, measurer) {
-                measurer.measure(shown, full, maxLines = 1, softWrap = false).size.width.toFloat()
-            }
-            val shrink = if (oneLine > room && room > 0f) room / oneLine else 1f
-            // On more lines, its longest word still has to fit on one: at the largest sizes « groupe » broke before its last letter.
-            val longest = remember(shown, full, room, measurer) {
-                shown.split(' ').maxOf { measurer.measure(it, full, maxLines = 1, softWrap = false).size.width.toFloat() }
-            }
-            val single = shrink >= MIN_HEADWORD_SHRINK
-            val style = remember(shown, full, room, measurer) {
-                var scale = if (single) shrink else if (longest > room && room > 0f) room / longest else 1f
-                val whole = if (single) listOf(shown) else shown.split(' ')
+            // The word stands in the middle, so on one line it leaves the button's width free on both sides.
+            val whole = constraints.maxWidth
+            val room = (whole - with(density) { SPEAKER_WIDTH.roundToPx() } * 2).coerceAtLeast(0)
+            val style = remember(shown, full, room, whole, measurer) {
+                fun wide(text: String, style: TextStyle) = measurer.measure(text, style, maxLines = 1, softWrap = false).size.width
+                val single = room >= wide(shown, full) * MIN_HEADWORD_SHRINK
+                // On more lines, its longest word still has to fit on one: at the largest sizes « groupe » broke before its last letter.
+                val parts = if (single) listOf(shown) else shown.split(' ')
+                val most = if (single) room else whole
+                var scale = parts.maxOf { wide(it, full) }.let { if (it > most && most > 0) most.toFloat() / it else 1f }
                 fun sized() = if (scale < 1f) full.copy(fontSize = full.fontSize * scale, lineHeight = full.lineHeight * scale) else full
                 // Letters don't narrow evenly with their size on every screen. A pixel too wide, and « heureux/heureuse » lost all that follows its slash.
-                while (scale < 1f && scale > MIN_SCALE && whole.any { measurer.measure(it, sized(), maxLines = 1, softWrap = false).size.width > room.toInt() }) scale -= 0.01f
+                while (scale < 1f && scale > MIN_SCALE && parts.any { wide(it, sized()) > most }) scale -= 0.01f
                 sized()
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // The word itself in the middle, not the word and its button, where there is room for that.
-                if (oneLine + with(density) { SPEAK_BUTTON.toPx() } <= room) Spacer(Modifier.width(SPEAK_BUTTON))
+            WordAndSpeaker(shown, style, onSpeak = { onSpeak(term) }) {
                 Text(
                     text = saidInFrench(shown),
                     style = style,
-                    maxLines = if (single) 1 else Int.MAX_VALUE,
-                    softWrap = !single,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.weight(1f, fill = false).then(if (titlesPage) Modifier.semantics { heading() } else Modifier),
+                    modifier = if (titlesPage) Modifier.semantics { heading() } else Modifier,
                 )
-                Tip(stringResource(Res.string.action_listen)) {
-                    IconButton(onClick = { onSpeak(term) }) {
-                        Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
-                    }
-                }
             }
         }
         tags()
@@ -157,8 +145,6 @@ fun Entry.headwordFor(settings: Settings): String {
     val term = shownTerm()
     return if (settings.showArticles) Articles.withArticle(this) ?: term else term
 }
-
-private val SPEAK_BUTTON = 48.dp
 
 /** The smallest a headword shrinks to stay on one line, as a share of its size. */
 private const val MIN_HEADWORD_SHRINK = 0.72f

@@ -435,21 +435,9 @@ fun Ask(
             Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         }
         BoxWithConstraints(contentAlignment = Alignment.Center) {
-            val longest = longestWord(listOf(asked), full)
-            val room = if (onListen == null) maxWidth else maxWidth - LISTEN_WIDTH
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // As wide as the speaker at the other end, so the words stay in the middle where they can.
-                val centred = onListen != null && sentence && longest <= room - LISTEN_WIDTH
-                if (centred) Spacer(Modifier.width(LISTEN_WIDTH))
-                Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) { content(full.keepingWhole(longest, room)) }
-                if (onListen != null) {
-                    val listen = stringResource(Res.string.action_listen)
-                    Tip(listen) { IconButton(onClick = onListen) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = listen) } }
-                }
-            }
+            val style = full.keepingWhole(longestWord(listOf(asked), full), maxWidth)
+            if (onListen != null) WordAndSpeaker(asked, style, onListen) { content(style) } else content(style)
         }
         under?.invoke(this)
     }
 }
-
-private val LISTEN_WIDTH = 48.dp

@@ -371,10 +371,10 @@ américaine	lx-americain-adj
 américains	lx-americain-adj
 an	
 analyse	lx-analyse-noun lx-analyser-verb
-ancien	
-ancienne	lx-ancien-adj
-anciennes	lx-ancien-adj
-anciens	lx-ancien-adj
+ancien	lx-ancien-adj ancien-noun
+ancienne	lx-ancien-adj ancien-noun
+anciennes	lx-ancien-adj ancien-noun
+anciens	lx-ancien-adj ancien-noun
 ancêtres	lx-ancetre-noun
 anecdote	
 ange	
@@ -419,6 +419,7 @@ antivol
 antérieur	
 antérieures	lx-anterieur-adj
 anxieuse	lx-anxieux-adj
+anyway	
 août	
 apathie	
 apercevait	lx-apercevoir-verb
@@ -588,6 +589,7 @@ arrivées	lx-arriver-verb lx-arrivee-noun
 arrivés	lx-arriver-verb
 arrière	lx-arriere-noun lx-arriere-adj lx-arriere-adv lx-arrierer-verb
 arrière-plan	
+arrogé	s-arroger
 arrêt	
 arrêta	lx-arreter-verb
 arrêtai	lx-arreter-verb
@@ -721,6 +723,7 @@ attribuent	lx-attribuer-verb
 attribuer	
 attrister	
 attristèrent	lx-attrister-verb
+au-dedans	
 au-dehors	
 au-delà	* lx-au-dela-noun
 au-dessus	lx-au-dessus-adv *
@@ -975,6 +978,7 @@ billot
 biographies	lx-biographie-noun
 biques	lx-bique-noun
 birmane	lx-birman-adj
+bisaïeul	
 biscuit	
 biscuits	lx-biscuit-noun
 bise	
@@ -1188,6 +1192,7 @@ buvant	lx-boire-verb
 buvez	lx-boire-verb
 buvons	lx-boire-verb
 buée	
+bye	
 bâillait	lx-bailler-verb
 bâiller	
 bâtiment	
@@ -1350,7 +1355,7 @@ causerie
 causes	lx-cause-noun lx-causer-verb
 causé	lx-causer-verb
 cavalerie	
-cavalier	
+cavalier	lx-cavalier-noun cavalier-adj
 cave	lx-cave-noun lx-caver-verb
 caves	lx-cave-noun
 cc	
@@ -1700,6 +1705,7 @@ collèges	lx-college-noun
 collègue	
 collègues	lx-collegue-noun
 collé	lx-coller-verb
+coloc	
 colombe	
 colon	
 colonel	
@@ -2275,8 +2281,8 @@ croise	lx-croiser-verb
 croisement	
 croiser	
 croisez	lx-croiser-verb
-croissant	lx-croissant-noun lx-croitre-verb
-croissants	lx-croissant-noun
+croissant	lx-croissant-noun croissant-adj lx-croitre-verb
+croissants	lx-croissant-noun croissant-adj
 croisé	lx-croiser-verb lx-croise-noun
 croisée	lx-croiser-verb lx-croisee-noun
 croisées	lx-croiser-verb lx-croisee-noun
@@ -2422,8 +2428,8 @@ demi	lx-demi-adj lx-demi-noun *
 demi-heure	
 demi-journée	
 demi-siècle	
-demie	lx-demi-adj lx-demi-noun
-demies	lx-demi-adj lx-demi-noun
+demie	lx-demi-adj demie-noun lx-demi-noun
+demies	lx-demi-adj demie-noun lx-demi-noun
 denier	
 denrées	lx-denree-noun
 dent	
@@ -2492,7 +2498,7 @@ devineras	lx-deviner-verb
 devinez	lx-deviner-verb
 devint	lx-devenir-verb
 devis	
-devise	
+devise	lx-devise-noun deviser
 devises	lx-devise-noun
 devoir	lx-devoir-verb lx-devoir-noun
 devoirs	lx-devoir-noun
@@ -2564,6 +2570,7 @@ disaient	lx-dire-verb
 disais	lx-dire-verb
 disait	lx-dire-verb
 disant	lx-dire-verb
+discorde	
 discount	
 discourir	
 discours	lx-discours-noun lx-discourir-verb
@@ -2808,7 +2815,7 @@ décider
 décides	lx-decider-verb
 décidez	lx-decider-verb
 décidiez	lx-decider-verb
-décidé	lx-decider-verb
+décidé	decide lx-decider-verb
 décidément	
 décision	
 déclara	lx-declarer-verb
@@ -2842,7 +2849,7 @@ décrire
 décrit	lx-decrire-verb
 décéder	
 décédera	lx-deceder-verb
-décédé	lx-deceder-verb
+décédé	decede lx-deceder-verb
 dédaignait	lx-dedaigner-verb
 dédaigner	
 dédaignez	lx-dedaigner-verb
@@ -3113,9 +3120,9 @@ emporte	lx-emporter-verb
 emportement	
 emportent	lx-emporter-verb
 emporter	
-emporté	lx-emporter-verb
-emportée	lx-emporter-verb
-emportés	lx-emporter-verb
+emporté	lx-emporter-verb emporte-adj
+emportée	lx-emporter-verb emporte-adj
+emportés	lx-emporter-verb emporte-adj
 empreindre	
 empreint	lx-empreindre-verb
 empreinte	lx-empreindre-verb lx-empreinte-noun
@@ -3139,7 +3146,9 @@ enchanté	lx-enchante-adj lx-enchanter-verb
 enchaîner	
 enchaîné	lx-enchainer-verb
 enchaînés	lx-enchainer-verb
-enclos	
+enclore	
+enclos	lx-enclos-noun enclore
+enclose	enclore
 encombre	lx-encombre-noun lx-encombrer-verb
 encore	
 encourage	lx-encourager-verb
@@ -3203,9 +3212,9 @@ enlever
 enlevé	lx-enlever-verb
 enlevée	lx-enlever-verb
 enlève	lx-enlever-verb
-ennemi	
-ennemie	lx-ennemi-noun
-ennemis	lx-ennemi-noun
+ennemi	lx-ennemi-noun ennemi-adj
+ennemie	lx-ennemi-noun ennemi-adj
+ennemis	lx-ennemi-noun ennemi-adj
 ennui	
 ennuie	lx-ennuyer-verb
 ennuient	lx-ennuyer-verb
@@ -3410,7 +3419,7 @@ exception
 exceptionnel	
 exceptionnelle	lx-exceptionnel-adj
 exceptions	lx-exception-noun lx-excepter-verb
-excepté	* lx-excepter-verb
+excepté	* excepte lx-excepter-verb
 excessif	
 excessive	lx-excessif-adj
 excite	lx-exciter-verb
@@ -3622,10 +3631,10 @@ fermer
 fermeture	
 fermez	lx-fermer-verb
 fermière	lx-fermier-noun lx-fermier-adj
-fermé	lx-fermer-verb
-fermée	lx-fermer-verb
-fermées	lx-fermer-verb
-fermés	lx-fermer-verb
+fermé	lx-fermer-verb ferme-closed
+fermée	lx-fermer-verb ferme-closed
+fermées	lx-fermer-verb ferme-closed
+fermés	ferme-closed lx-fermer-verb
 feront	lx-faire-verb
 fers	lx-fer-noun
 festin	
@@ -3985,6 +3994,7 @@ gaulois
 gave	lx-gaver-verb
 gaze	lx-gazer-verb lx-gaze-noun
 gazon	
+gazouillement	
 gelée	lx-gelee-noun lx-geler-verb
 gelées	lx-geler-verb lx-gelee-noun
 gelés	lx-gele-adj lx-geler-verb
@@ -4149,8 +4159,8 @@ gâteau
 gâteaux	lx-gateau-noun
 gâter	
 gère	lx-gerer-verb
-géant	
-géants	lx-geant-adj
+géant	lx-geant-adj geant-noun
+géants	lx-geant-adj geant-noun
 gémir	
 gémit	lx-gemir-verb
 génial	
@@ -4371,12 +4381,13 @@ immaculés	lx-immacule-adj
 immatriculation	
 immense	
 immensité	
-immeuble	
-immeubles	lx-immeuble-noun
+immeuble	lx-immeuble-noun immeuble-adj
+immeubles	lx-immeuble-noun immeuble-adj
 imminent	
 imminente	lx-imminent-adj
 immobile	
 immobilier	lx-immobilier-adj lx-immobilier-noun
+immodéré	
 immortel	
 immortelle	lx-immortel-adj
 immuable	
@@ -4579,6 +4590,7 @@ insulte	lx-insulte-noun lx-insulter-verb
 intellectuelles	lx-intellectuel-adj
 intelligence	
 intelligent	
+intempérance	
 intensifs	lx-intensif-adj
 intention	
 intentions	lx-intention-noun lx-intenter-verb
@@ -4690,7 +4702,7 @@ japonais
 jardin	
 jargon	
 jaser	
-jaune	
+jaune	lx-jaune-adj jaune-noun
 jazz	
 jean	
 jeans	lx-jean-noun
@@ -4847,6 +4859,7 @@ langage
 langages	lx-langage-noun
 langue	
 langues	lx-langue-noun
+langueur	
 languir	
 languis	lx-languir-verb
 languit	lx-languir-verb
@@ -5112,8 +5125,8 @@ maison
 maisonnette	
 maisons	lx-maison-noun
 majesté	
-majeur	
-majeurs	lx-majeur-adj
+majeur	lx-majeur-adj majeur-noun
+majeurs	lx-majeur-adj majeur-noun
 major	
 majorité	
 mal	lx-mal-adv lx-mal-noun lx-mal-adj
@@ -5331,7 +5344,7 @@ mettrai	lx-mettre-verb
 mettras	lx-mettre-verb
 mettre	
 mettrons	lx-mettre-verb
-meuble	lx-meuble-noun lx-meubler-verb
+meuble	lx-meuble-noun meuble-adj lx-meubler-verb
 meubles	lx-meuble-noun
 meuf	
 meunier	
@@ -5342,6 +5355,7 @@ meurt	lx-mourir-verb
 meurtres	lx-meurtre-noun
 meurtrier	lx-meurtrier-noun lx-meurtrier-adj
 meurtrir	
+micro	
 micro-ondes	
 microphone	
 microscope	
@@ -5726,11 +5740,12 @@ noyés	lx-noyer-verb
 noël	
 nuage	
 nuages	lx-nuage-noun
-nuance	
+nuance	lx-nuance-noun nuancer
+nuancer	
 nuances	lx-nuance-noun
-nuancé	
-nuancée	lx-nuance-adj
-nuancés	lx-nuance-adj
+nuancé	lx-nuance-adj nuancer
+nuancée	lx-nuance-adj nuancer
+nuancés	lx-nuance-adj nuancer
 nue	lx-nu-adj lx-nuer-verb
 nues	lx-nu-adj lx-nuer-verb
 nuire	
@@ -5916,6 +5931,7 @@ organisés	lx-organiser-verb
 orgueil	
 orgueilleuse	lx-orgueilleux-adj
 orgueilleux	
+orient	
 oriental	
 orientales	lx-oriental-adj
 original	lx-original-adj lx-original-noun
@@ -6163,7 +6179,7 @@ passera	lx-passer-verb
 passerai	lx-passer-verb
 passes	lx-passer-verb passe-pass
 passez	lx-passer-verb
-passif	
+passif	lx-passif-adj passif-noun
 passion	
 passionnant	lx-passionnant-adj lx-passionner-verb
 passionnés	lx-passionne-adj lx-passionner-verb
@@ -6288,7 +6304,7 @@ permets	lx-permettre-verb
 permettait	lx-permettre-verb
 permettez	lx-permettre-verb
 permettre	
-permis	lx-permis-noun lx-permettre-verb
+permis	lx-permis-noun lx-permettre-verb permis-adj
 permission	
 permit	lx-permettre-verb
 perpètre	lx-perpetrer-verb
@@ -6497,7 +6513,7 @@ pluies	lx-pluie-noun
 plumage	
 plume	lx-plume-noun lx-plumer-verb
 plumes	lx-plume-noun lx-plumer-verb
-pluriel	
+pluriel	lx-pluriel-noun pluriel-adj
 plus	lx-plus-adv lx-plus-noun lx-plaire-verb
 plutôt	
 pluvieux	
@@ -6776,8 +6792,8 @@ professeur
 professeure	lx-professeur-noun
 professeurs	lx-professeur-noun
 profession	
-professionnelles	lx-professionnel-adj
-professionnels	lx-professionnel-adj
+professionnelles	lx-professionnel-adj professionnel-noun
+professionnels	lx-professionnel-adj professionnel-noun
 profit	
 profite	lx-profiter-verb
 profiter	
@@ -6814,6 +6830,7 @@ promotion
 prompt	
 prompte	lx-prompt-adj
 promptement	
+promptitude	
 promènent	lx-promener-verb
 promènerai	lx-promener-verb
 pronom	
@@ -7029,7 +7046,7 @@ pénalité
 pénible	
 péninsule	
 pénètre	lx-penetrer-verb
-périodique	
+périodique	lx-periodique-adj periodique-noun
 périr	
 péter	
 pétri	lx-petri-adj lx-petrir-verb
@@ -7317,7 +7334,7 @@ relever
 relevé	lx-relever-verb lx-releve-noun
 relief	
 relier	
-religieuses	lx-religieux-adj
+religieuses	lx-religieux-adj religieuse
 religieux	
 religion	
 relire	
@@ -7556,7 +7573,7 @@ retient	lx-retenir-verb
 retira	lx-retirer-verb
 retire	lx-retirer-verb
 retirer	
-retiré	lx-retirer-verb
+retiré	lx-retirer-verb retire
 retour	
 retourna	lx-retourner-verb
 retournait	lx-retourner-verb
@@ -7710,7 +7727,7 @@ roulé	lx-rouler-verb
 round	
 route	lx-route-noun lx-router-verb
 routes	lx-route-noun
-routier	
+routier	lx-routier-adj routier-noun
 routine	
 roux	lx-roux-adj lx-roux-noun
 royal	
@@ -8193,7 +8210,7 @@ sincérité
 singe	lx-singe-noun lx-singer-verb
 singer	
 single	
-singulier	
+singulier	lx-singulier-adj singulier-noun
 singulière	lx-singulier-adj
 sinistre	
 sinon	
@@ -8577,6 +8594,7 @@ supprimer
 supprimé	lx-supprimer-verb
 supprimées	lx-supprimer-verb
 supprimés	lx-supprimer-verb
+supputations	supputation
 suprême	
 supérieure	lx-superieur-adj lx-superieur-noun
 supériorité	
@@ -8836,8 +8854,8 @@ touche	lx-toucher-verb lx-touche-noun
 toucher	lx-toucher-verb lx-toucher-noun
 touches	lx-toucher-verb lx-touche-noun
 touchez	lx-toucher-verb
-touché	lx-toucher-verb
-touchée	lx-toucher-verb
+touché	lx-toucher-verb touche-moved
+touchée	lx-toucher-verb touche-moved
 toujours	
 toupet	
 tour	
@@ -9460,6 +9478,7 @@ vînt	lx-venir-verb
 vœux	lx-voeu-noun
 wagon	
 water	
+wc	
 week-end	
 western	
 wifi	

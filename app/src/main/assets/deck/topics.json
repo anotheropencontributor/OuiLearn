@@ -5172,7 +5172,7 @@
    ],
    "gender": "m",
    "pos": "nom",
-   "register": "soutenu"
+   "register": "technique"
   },
   {
    "id": "tp-nationalite",
@@ -7662,7 +7662,8 @@
     {
      "term": "avoir les boules",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "fr-avoir-les-boules"
     }
    ],
    "notes": "From Arabic for 'poison'. It started in suburban youth speech and is now common among younger people in France, but it still sounds like slang.",
@@ -8025,7 +8026,8 @@
    "synonyms": [
     {
      "term": "salut",
-     "register": "familier"
+     "register": "familier",
+     "card": "salut"
     }
    ],
    "notes": "From Algerian Arabic. Associated with young urban speech; from a learner it can sound forced, but you will hear it. In Québec, some teenagers pick it up from French videos.",
@@ -9074,7 +9076,8 @@
      "gender": "m",
      "register": "courant",
      "region": "fr",
-     "note": "Official term in France, rarely used."
+     "note": "Official term in France, rarely used.",
+     "card": "fr-mot-diese"
     }
    ]
   },
@@ -9387,7 +9390,8 @@
      "term": "SMIC",
      "gender": "m",
      "region": "fr",
-     "note": "France's minimum wage, « salaire minimum interprofessionnel de croissance »."
+     "note": "France's minimum wage, « salaire minimum interprofessionnel de croissance ».",
+     "card": "fr-smic"
     }
    ],
    "accept": [

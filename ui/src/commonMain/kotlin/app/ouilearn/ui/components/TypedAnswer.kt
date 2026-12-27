@@ -85,9 +85,10 @@ fun TypedAnswer(key: Any, label: String, open: Boolean, onShow: () -> Unit, sent
             modifier = Modifier.fillMaxWidth().then(inView.field()).answerField(key, open).keepsScrollArrowOff(),
         )
     }
-    val oneRow = LocalFold.current?.across == true
+    val fold = LocalFold.current
+    val oneRow = fold?.across == true
     val accents: (@Composable () -> Unit)? = if (english) null else {
-        { FrenchAccentBar(onInsert = { field = insertAccent(field, it) }, wrap = pointsWithMouse() && !oneRow) }
+        { FrenchAccentBar(onInsert = { field = insertAccent(field, it) }, wrap = (pointsWithMouse() && !oneRow) || fold?.across == false) }
     }
     val check = @Composable { modifier: Modifier ->
         Button(onClick = ::check, shapes = pressShapes(), enabled = field.text.isNotBlank(), modifier = modifier) {

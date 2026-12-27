@@ -12,7 +12,7 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -27,8 +27,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 
 private val FRENCH_ACCENTS = listOf("é", "è", "ê", "à", "â", "ç", "ù", "û", "ô", "î", "ï", "ë", "œ")
@@ -45,18 +50,42 @@ fun insertAccent(value: TextFieldValue, accent: String): TextFieldValue {
 
 /**
  * French accented letters, so learners on non-French keyboards don't have to long-press. The row
- * scrolls, or goes onto another line with [wrap], since scrolling sideways is awkward with a mouse.
+ * scrolls, or with [wrap] makes equal rows, since scrolling sideways is awkward with a mouse.
  */
 @Composable
 fun FrenchAccentBar(onInsert: (String) -> Unit, modifier: Modifier = Modifier, wrap: Boolean = false) {
     val gaps = Arrangement.spacedBy(6.dp)
     if (wrap) {
-        FlowRow(modifier, gaps) { FRENCH_ACCENTS.forEach { AccentKey(it, onInsert) } }
+        EvenRows(modifier) { FRENCH_ACCENTS.forEach { AccentKey(it, onInsert) } }
     } else {
         val row = rememberLazyListState()
         LazyRow(modifier.fadingEnds(row), row, horizontalArrangement = gaps) { items(FRENCH_ACCENTS) { AccentKey(it, onInsert) } }
     }
 }
+
+/** As few rows of [keys] as fit, each as long as the others but the last, so no key is left on a line of its own. */
+@Composable
+private fun EvenRows(modifier: Modifier, keys: @Composable () -> Unit) {
+    Layout(keys, modifier) { measurables, room ->
+        val gap = KEY_GAP.roundToPx()
+        val least = maxOf(KEY_WIDTH.roundToPx(), measurables.maxOf { it.maxIntrinsicWidth(Constraints.Infinity) })
+        val fit = if (room.hasBoundedWidth) ((room.maxWidth + gap) / (least + gap)).coerceIn(1, measurables.size) else measurables.size
+        val rows = (measurables.size + fit - 1) / fit
+        val inRow = (measurables.size + rows - 1) / rows
+        val width = if (room.hasBoundedWidth) minOf((room.maxWidth - gap * (inRow - 1)) / inRow, KEY_WIDEST.roundToPx()).coerceAtLeast(1) else least
+        val placed = measurables.map { it.measure(Constraints.fixedWidth(width)) }
+        val height = placed.maxOf { it.height }
+        layout(room.constrainWidth((width + gap) * inRow - gap), room.constrainHeight(height * rows)) {
+            placed.forEachIndexed { i, key -> key.placeRelative(i % inRow * (width + gap), i / inRow * height) }
+        }
+    }
+}
+
+private val KEY_WIDTH = 44.dp
+private val KEY_GAP = 4.dp
+
+/** Wide enough for the rows to end where the field above them does, unless the window is very wide. */
+private val KEY_WIDEST = 96.dp
 
 /** Fades the row at the ends where more of it is out of sight, since a key cut off exactly at its edge looks like the last one. */
 private fun Modifier.fadingEnds(row: LazyListState): Modifier = graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen).drawWithContent {
@@ -69,4 +98,4 @@ private fun Modifier.fadingEnds(row: LazyListState): Modifier = graphicsLayer(co
 private val END_FADE = 24.dp
 
 @Composable
-private fun AccentKey(accent: String, onInsert: (String) -> Unit) = SuggestionChip(onClick = { onInsert(accent) }, label = { Text(accent) })
+private fun AccentKey(accent: String, onInsert: (String) -> Unit) = SuggestionChip(onClick = { onInsert(accent) }, label = { Text(accent, Modifier.fillMaxWidth(), textAlign = TextAlign.Center) })

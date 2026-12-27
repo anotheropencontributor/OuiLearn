@@ -169,13 +169,14 @@ internal fun TypedField(typed: TypedCardAnswer, state: StudyUiState, vm: StudyVi
 @Composable
 internal fun TypedKeys(typed: TypedCardAnswer, state: StudyUiState, vm: StudyViewModel, inView: AnswerInView? = null, oneRow: Boolean = false) {
     val keyboard = LocalSoftwareKeyboardController.current
+    val beside = LocalFold.current?.across == false
     val accents = @Composable {
         app.ouilearn.ui.components.FrenchAccentBar(
             onInsert = { accent ->
                 typed.field = app.ouilearn.ui.components.insertAccent(typed.field, accent)
                 vm.onTyped(typed.field.text)
             },
-            wrap = pointsWithMouse() && !oneRow,
+            wrap = beside || (pointsWithMouse() && !oneRow),
         )
     }
     val show = @Composable {

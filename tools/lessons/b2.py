@@ -368,7 +368,7 @@ LESSONS = [
     ),
     lesson(
         "b2-concession", "Concede a point", "Faire une concession",
-        "Admit that someone has a point, then answer it.",
+        "Admit one thing, then say what is true all the same.",
         "Dire « bien que » et « quand même » de plusieurs façons.",
         "« Bien que » and « quoique » (although) take the subjonctif (subjunctive): « bien qu'il soit tard ». « Même si » (even if, even though) "
         "takes the indicatif (the usual form). « Malgré » (despite) goes before a noun: « malgré la pluie ». « Avoir beau » and an infinitive says "
@@ -1000,7 +1000,7 @@ LESSONS = [
     lesson(
         "c1-passe-simple", "Read literary tenses", "Lire les temps littéraires",
         "Recognise the tenses of novels and other written stories.",
-        "Reconnaître les temps des romans et du récit écrit.",
+        "Reconnaître les temps des romans et des autres récits écrits.",
         "The passé simple is the past tense of novels, history books, and some news features. You won't hear it in conversation, "
         "so you only need to recognise it: read « il parla » as « il a parlé ». Verbs in -er end in -a and -èrent (il parla, ils "
         "parlèrent). Most others end in -it and -irent (il finit) or -ut and -urent (il lut), and « venir » and « tenir » in -int "

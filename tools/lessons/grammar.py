@@ -378,7 +378,7 @@ A1 = [
     ),
     lesson(
         "a2-possessives", "Say whose it is", "Dire à qui c'est",
-        "Say my, your, his, and her, and tell ces from ses.",
+        "Say my, your, his, her, our, and their, and tell ces from ses.",
         "Employer correctement mon, ton, son, notre, votre et leur, et distinguer ces et ses.",
         "Possessives agree with the thing owned, not with the owner: « sa mère » is his mother or her mother. Before a feminine word "
         "starting with a vowel or a silent h, use « mon, ton, son » to make it easier to say: « mon amie ». « Ses » (his, "
@@ -2209,7 +2209,7 @@ B1 = [
     ),
     lesson(
         "b1-plus-que-parfait", "What had already happened", "Ce qui s'était déjà passé : le plus-que-parfait",
-        "Go one step further back in the past.",
+        "Say what happened before another moment in the past.",
         "Employer le plus-que-parfait pour remonter encore plus loin dans le passé.",
         "The plus-que-parfait is had done: « j'avais fini », « elle était partie ». It's made like the passé composé (past, a finished action), with "
         "avoir or être in the imparfait (past, a scene or a habit): « j'avais mangé », « nous étions arrivés ». Use it for something that happened "

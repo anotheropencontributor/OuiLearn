@@ -26,13 +26,16 @@ import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -99,8 +102,8 @@ class SettingsViewModel(
     val settings: StateFlow<Settings?> = settingsRepo.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    /** Whether the card about rating the app is there, or null until that is known. */
-    val offersRating: StateFlow<Boolean?> = offersRating
+    /** Whether the card about rating the app is there, or null until that is known, which is never long. */
+    val offersRating: StateFlow<Boolean?> = offersRating.inTime()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private val _message = MutableStateFlow<SettingsMessage?>(null)
@@ -360,5 +363,22 @@ class SettingsViewModel(
         speaker.stop()
         setExportPassword(null)
         (_prompt.value as? BackupPrompt.ConfirmImport)?.password?.fill(' ')
+    }
+}
+
+/** How long Settings waits to hear whether the card comes, while a busy database keeps it from answering. */
+internal const val OFFER_WAIT_MILLIS = 1_000L
+
+/** No after [OFFER_WAIT_MILLIS] without an answer. After a no there is no yes, which would move the list under a finger. */
+internal fun Flow<Boolean>.inTime(): Flow<Boolean> = flow {
+    var shown: Boolean? = null
+    val late = flow<Boolean?> {
+        delay(OFFER_WAIT_MILLIS)
+        emit(null)
+    }
+    merge(this@inTime, late).collect { offer ->
+        val now = if (shown == null) offer == true else shown == true && offer != false
+        shown = now
+        emit(now)
     }
 }

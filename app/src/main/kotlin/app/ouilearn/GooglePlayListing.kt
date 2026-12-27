@@ -14,7 +14,6 @@ package app.ouilearn
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import app.ouilearn.ui.platform.Store
@@ -38,9 +37,8 @@ private fun installer(context: Context): String? {
             @Suppress("DEPRECATION")
             packages.getInstallerPackageName(context.packageName)
         }
-    } catch (_: PackageManager.NameNotFoundException) {
-        null
-    } catch (_: IllegalArgumentException) {
+    } catch (_: Exception) {
+        // Settings opens without the answer, whatever a phone's own Android throws here.
         null
     }
 }

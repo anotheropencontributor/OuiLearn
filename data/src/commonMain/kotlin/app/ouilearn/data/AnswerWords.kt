@@ -130,7 +130,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
 
     /**
      * The cards with a plural for a title that the answer [typed] is the singular of. Each comes with its title and as a card
-     * of the singular would read: « une lunette » is a telescope, which the card « lunettes » marks as the singular's meaning.
+     * of the singular would read: « une menotte » is a little hand, which the card « menottes » marks as the singular's meaning.
      */
     private suspend fun inTheSingular(typed: String): List<Pair<String, Entry>> {
         if (typed.isBlank()) return emptyList()

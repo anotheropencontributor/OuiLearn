@@ -55,7 +55,7 @@ class EnglishMeaning private constructor(val word: String, private val sense: Se
         /** [gloss] is the meaning of a phrase with [term] in it, "(s'habituer à) to get used to" for « habituer », not of the word itself. */
         fun isOfPhrase(gloss: String, term: String): Boolean {
             val named = NAMED.find(gloss)?.groupValues?.get(1)?.lowercase() ?: return false
-            // « lunettes » isn't the word in "(une lunette) telescope".
+            // « menottes » isn't the word in "(une menotte) little hand".
             val words = listOf(term) + uninflected(term).filterNot { it.second }.map { it.first }
             return named != term && named.split(' ', '\'').any { it in words }
         }

@@ -232,7 +232,7 @@ class AnswerChecker(
         phrase != entry.term && phrase.split(' ', '\'').any { it == entry.term || entry.id in formsOf(it.lowercase()) }
     }
 
-    /** « Une lunette » in "(une lunette) telescope" of « lunettes »: right with its article, while « lunette » alone is only near the plural asked for. */
+    /** « Une menotte » in "(une menotte) little hand" of « menottes »: right with its article, while « menotte » alone is only near the plural asked for. */
     private fun isSingular(phrase: String, entry: Entry): Boolean =
         entry.gender?.plural == true && splitArticle(phrase).let { (article, word) -> article != null && ' ' !in word }
 

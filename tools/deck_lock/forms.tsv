@@ -1617,7 +1617,7 @@ cinéma
 circonstances	lx-circonstance-noun
 circulation	
 cire	lx-cire-noun lx-cirer-verb
-ciseaux	
+ciseaux	ciseau-outil lx-ciseau-noun
 citait	lx-citer-verb
 citant	lx-citer-verb
 citation	
@@ -4196,7 +4196,7 @@ habiller
 habillez	lx-habiller-verb
 habillé	lx-habiller-verb lx-habille-adj
 habillée	lx-habiller-verb lx-habille-adj
-habit	lx-habit-noun
+habit	habit-tenue lx-habit-noun
 habitais	lx-habiter-verb
 habitait	lx-habiter-verb
 habitante	lx-habitant-noun
@@ -4208,7 +4208,7 @@ habiteras	lx-habiter-verb
 habites	lx-habiter-verb
 habitez	lx-habiter-verb
 habitons	lx-habiter-verb
-habits	
+habits	habit-tenue lx-habit-noun
 habitude	
 habitue	lx-habituer-verb
 habituer	
@@ -5059,7 +5059,7 @@ lunch
 lundi	
 lundis	lx-lundi-noun
 lune	
-lunettes	
+lunettes	lunette-astronomique lx-lunette-noun
 lus	lx-lire-verb
 lustre	lx-lustre-noun lx-lustrer-verb
 lut	lx-lut-noun lx-lire-verb
@@ -7054,8 +7054,8 @@ pâle
 pâli	lx-palir-verb
 pâlie	lx-palir-verb
 pâques	
-pâte	lx-pate-noun
-pâtes	
+pâte	lx-pate-noun pate-a-cuire
+pâtes	lx-pate-noun pate-a-cuire
 pâtissier	
 pâtissière	lx-patissier-noun
 père	
@@ -8831,8 +8831,8 @@ titres	lx-titre-noun lx-titrer-verb
 tiède	
 toast	
 toile	
-toilette	lx-toilette-noun lx-toiletter-verb
-toilettes	lx-toilette-noun lx-toiletter-verb
+toilette	lx-toilette-noun toilette-soins lx-toiletter-verb
+toilettes	lx-toilette-noun toilette-soins lx-toiletter-verb
 toit	
 toits	lx-toit-noun
 tollé	
@@ -9162,7 +9162,7 @@ utilisez	lx-utiliser-verb
 utilité	
 utopique	
 va	lx-aller-verb
-vacances	
+vacances	lx-vacance-noun vacance-poste
 vache	lx-vache-noun lx-vache-adj
 vaches	lx-vache-noun lx-vache-adj
 vague	lx-vague-noun lx-vague-adj

@@ -3555,7 +3555,7 @@ lx-cirer-verb	cirer	verbe	C1						to polish (shoes), to wax (a floor)
 lx-cireur-noun	cireur	nom	C2	mf	cireuse				shoeshine boy, shoeshiner	cireur de bottes | cireur de chaussures		
 lx-cirque-noun	cirque	nom	A2	m					circus | (informal) chaos, mess			
 lx-cirrhose-noun	cirrhose	nom	C2	f					cirrhosis			
-lx-ciseau-noun	ciseaux	nom	B1	mpl					scissors | (un ciseau) chisel			
+lx-ciseau-noun	ciseaux	nom	B1	mpl					scissors			
 lx-citadelle-noun	citadelle	nom	C1	f					citadel	forteresse		
 lx-citadin-adj	citadin	adjectif	C2		citadine				city, urban	urbain	rural | campagnard	
 lx-citation-noun	citation	nom	B2	f					quotation, quote			
@@ -9184,7 +9184,7 @@ lx-habille-adj	habillé	adjectif	B1		habillée				dressed | smart, dressy		nu
 lx-habillement-noun	habillement	nom	C2	m					clothing	vêtement		
 lx-habiller-verb	habiller	verbe	A1						to dress | (s'habiller) to get dressed, to dress up		déshabiller	
 lx-habilleur-noun	habilleur	nom	C2	mf	habilleuse				dresser (in theatre, film)			
-lx-habit-noun	habits	nom	B1	mpl					clothes | (un habit) habit (of a monk or nun) | (un habit) tails, evening dress | (Québec, un habit) suit (for a man)	vêtement		
+lx-habit-noun	habits	nom	B1	mpl					clothes	vêtement		
 lx-habitable-adj	habitable	adjectif	C2						habitable, fit to live in		inhabitable	
 lx-habitacle-noun	habitacle	nom	C2	m					cockpit | passenger compartment (of a car) | binnacle (on a ship)			
 lx-habitant-noun	habitant	nom	A2	mf	habitante				inhabitant, resident | (Québec, in history) settler, farmer | (Québec, informal) hick, yokel	résident		
@@ -11353,7 +11353,7 @@ lx-lunch-noun	lunch	nom	C1	m					(France) buffet (at a reception: lunch de maria
 lx-lundi-noun	lundi	nom	A1	m					Monday			
 lx-lune-adj	luné	adjectif	C2		lunée	familier			(bien luné) in a good mood | (mal luné) in a bad mood			
 lx-lune-noun	lune	nom	A1	f					moon			
-lx-lunette-noun	lunettes	nom	A1	fpl					glasses, spectacles | (une lunette) telescope			
+lx-lunette-noun	lunettes	nom	A1	fpl					glasses, spectacles			
 lx-lupanar-noun	lupanar	nom	C2	m		littéraire			brothel			
 lx-luron-noun	luron	nom	C2	mf	luronne				(gai luron) jolly fellow			
 lx-lustre-noun	lustre	nom	C1	m					chandelier, ceiling light | lustre, sheen | (literary) period of five years | (depuis des lustres) for ages			
@@ -13607,7 +13607,7 @@ lx-patauger-verb	patauger	verbe	C1						to splash about, to paddle, to wade | to
 lx-patch-noun	patch	nom	C1	m					patch (on the skin, of software)			
 lx-patchouli-noun	patchouli	nom	C2	m					patchouli			
 lx-patchwork-noun	patchwork	nom	C2	m					patchwork			
-lx-pate-noun	pâtes	nom	A1	fpl					pasta, noodles | (la pâte) dough, pastry, batter | (la pâte) paste			
+lx-pate-noun	pâtes	nom	A1	fpl					pasta, noodles			
 lx-patee-noun	pâtée	nom	C1	f					feed, dog food, mash			
 lx-patelin-noun	patelin	nom	C2	m		familier			(informal) small village, little place			
 lx-patent-adj	patent	adjectif	C2		patente				patent, obvious, manifest	évident	caché	
@@ -18512,7 +18512,7 @@ lx-tofu-noun	tofu	nom	C1	m					tofu
 lx-toge-noun	toge	nom	C1	f					toga | gown, robe (of a judge or a professor)			
 lx-toile-noun	toile	nom	B1	f					fabric, cloth, canvas | painting (artwork) | (la Toile) the Web | (toile d'araignée) spider's web, cobweb			
 lx-toilettage-noun	toilettage	nom	C2	m					grooming (of animals) | tidying up (of a text)			
-lx-toilette-noun	toilettes	nom	A1	fpl					toilet, restroom | (la toilette) washing and getting ready			
+lx-toilette-noun	toilettes	nom	A1	fpl					toilet, restroom			
 lx-toiletter-verb	toiletter	verbe	C2						to groom (an animal)			
 lx-toiser-verb	toiser	verbe	C2						to look (someone) up and down			
 lx-toison-noun	toison	nom	C2	f					fleece | mop (of hair) | pubic hair			
@@ -19086,7 +19086,7 @@ lx-utilite-noun	utilité	nom	B2	f					usefulness, use | purpose		inutilité
 lx-utopie-noun	utopie	nom	C1	f					utopia | pipe dream		dystopie	
 lx-utopique-adj	utopique	adjectif	C2						utopian	irréaliste	dystopique | réaliste	
 lx-va-et-vient-noun	va-et-vient	nom	C2	m					comings and goings, to-ing and fro-ing | two-way switch			
-lx-vacance-noun	vacances	nom	A1	fpl					holidays, vacation | (une vacance) vacancy (a post or seat to fill)			
+lx-vacance-noun	vacances	nom	A1	fpl					holidays, vacation			
 lx-vacancier-noun	vacancier	nom	B2	mf	vacancière				holidaymaker (UK), vacationer (US)			
 lx-vacant-adj	vacant	adjectif	C1		vacante				vacant	libre		
 lx-vacarme-noun	vacarme	nom	C1	m					noise, din, uproar, racket	tapage	silence	

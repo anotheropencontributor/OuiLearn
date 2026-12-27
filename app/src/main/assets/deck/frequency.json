@@ -23508,8 +23508,7 @@
    "level": "A1",
    "term": "toilettes",
    "en": [
-    "toilet, restroom",
-    "(la toilette) washing and getting ready"
+    "toilet, restroom"
    ],
    "pos": "nom",
    "rank": 805,
@@ -23521,6 +23520,11 @@
     {
      "fr": "Où sont les toilettes ?",
      "en": "Where's the toilet?"
+    },
+    {
+     "fr": "Je dois aller à la toilette.",
+     "en": "I need to go to the toilet.",
+     "region": "qc"
     }
    ],
    "variants": [
@@ -28429,8 +28433,7 @@
    "level": "A1",
    "term": "vacances",
    "en": [
-    "holidays, vacation",
-    "(une vacance) vacancy (a post or seat to fill)"
+    "holidays, vacation"
    ],
    "pos": "nom",
    "rank": 982,
@@ -43740,8 +43743,7 @@
    "level": "A1",
    "term": "lunettes",
    "en": [
-    "glasses, spectacles",
-    "(une lunette) telescope"
+    "glasses, spectacles"
    ],
    "pos": "nom",
    "rank": 1555,
@@ -65438,10 +65440,7 @@
    "level": "B1",
    "term": "habits",
    "en": [
-    "clothes",
-    "(un habit) habit (of a monk or nun)",
-    "(un habit) tails, evening dress",
-    "(Québec, un habit) suit (for a man)"
+    "clothes"
    ],
    "pos": "nom",
    "rank": 2395,
@@ -65458,11 +65457,6 @@
     {
      "fr": "Il a mis ses plus beaux habits.",
      "en": "He put on his best clothes."
-    },
-    {
-     "fr": "Il a loué un habit pour le mariage.",
-     "en": "He rented a suit for the wedding.",
-     "region": "qc"
     }
    ],
    "accept": [
@@ -81665,9 +81659,7 @@
    "level": "A1",
    "term": "pâtes",
    "en": [
-    "pasta, noodles",
-    "(la pâte) dough, pastry, batter",
-    "(la pâte) paste"
+    "pasta, noodles"
    ],
    "pos": "nom",
    "rank": 3036,
@@ -103879,8 +103871,7 @@
    "level": "B1",
    "term": "ciseaux",
    "en": [
-    "scissors",
-    "(un ciseau) chisel"
+    "scissors"
    ],
    "pos": "nom",
    "rank": 3912,

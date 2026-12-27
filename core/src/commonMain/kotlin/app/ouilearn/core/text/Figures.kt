@@ -66,6 +66,9 @@ class Figures private constructor(private val value: Long, private val ending: S
 
         private val THOUSANDS = Regex("(?<=[0-9])(?=(?:[0-9]{3})+$)")
 
+        /** The ordinals whose cards aren't from the word list, so that their IDs are the words alone. */
+        private val HAND_WRITTEN = setOf(14L, 15L, 30L, 40L, 50L)
+
         /** [value] as a pattern, with or without a space between thousands. */
         private fun grouped(value: Long): String = value.toString().replace(THOUSANDS, "$SPACE?")
 
@@ -85,6 +88,7 @@ class Figures private constructor(private val value: Long, private val ending: S
             // « Second » is the other word for « deuxième ».
             2L -> listOf("lx-deuxieme-adj", "lx-second-adj")
             10L -> listOf("lx-dixieme-noun")
+            in HAND_WRITTEN -> listOf(ordinal(n).replace('è', 'e'))
             else -> listOf("lx-${ordinal(n).replace('è', 'e')}-adj")
         }
 

@@ -27,8 +27,11 @@ class EnglishAnswers internal constructor(keys: List<Pair<String, List<String>>>
         for ((id, texts) in keys) for (key in texts) cards.getOrPut(key) { ArrayList(1) } += id
     }
 
-    /** The IDs of the cards that take [typed] as an answer. */
-    fun of(typed: String): Set<String> = cards[BrowseSearch.answerKey(typed)].orEmpty().toSet()
+    /** The IDs of the cards that take [typed] as an answer. "To f" is the start of "to find", not the note F. */
+    fun of(typed: String): Set<String> {
+        val key = BrowseSearch.answerKey(typed)
+        return if (key.length == 1 && typed.trim().length > 1) emptySet() else cards[key].orEmpty().toSet()
+    }
 
     internal companion object {
         private val BETWEEN = Regex("[,;/]")

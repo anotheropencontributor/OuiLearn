@@ -549,7 +549,6 @@ class PhraseDrill(
             // « beaucoup » needs « de » before a noun, and only « en masse » goes after it.
             "Inquiète-toi pas, on a du temps en masse." to setOf("beaucoup", "plein de", "des tonnes de"),
             "Merci infiniment pour votre aide." to setOf("c'est super gentil"),
-            "Merci, bonne journée !" to setOf("bon après-midi"),
             // The sentence has its « était » already.
             "Ce film était trop bien !" to setOf("c'est trop bien"),
             // Someone called « madame » isn't greeted with « salut ».

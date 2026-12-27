@@ -541,10 +541,13 @@ class BrowseViewModel(
             ownNumber.isEmpty() -> figures.parts
             else -> ownNumber + figures.otherWay
         }
-        // « Jaime » is « j'aime », unless something is written as typed.
+        // « Jaime » is « j'aime », unless something is written as typed, or starts with it: « mélan » isn't « m'élan ».
         val query = marker.withApostrophes(f.query)?.takeUnless {
             val typed = BrowseSearch(f.query)
-            figures != null || rows.any { typed.matches(it.searchText) && typed.rank(it.searchText) < BrowseSearch.OTHER_FORM }
+            val unfinished = ' ' !in f.query.trim() && f.query.trim().lowercase() !in WITHOUT_ITS_APOSTROPHE
+            figures != null || rows.any {
+                typed.matches(it.searchText) && (typed.rank(it.searchText) < BrowseSearch.OTHER_FORM || unfinished && typed.startsAWordOf(it.searchText))
+            }
         } ?: f.query
         val search = BrowseSearch(query, strictAccents = strict)
         val lookup = if (!search.isEmpty && figures == null) marker.lookup(query, strictAccents = strict) else LookupMatches()
@@ -561,8 +564,9 @@ class BrowseViewModel(
         // « Poser un lapin » is « poser un lapin à qqn », and goes before « poser » and « lapin ».
         val byLetters = !search.isEmpty && (!lookup.singleWord || lookup.whole.isEmpty() && lookup.grammar.isEmpty())
         val named = if (search.isEmpty) emptyMap() else idx.phrases(deck.search).named(search, strict, byLetters)
+        val hasAccents = BrowseSearch.normalize(query, strictAccents = true) != BrowseSearch.normalize(query, strictAccents = false)
         // "Blow dryer" is an answer that « sèche-cheveux » takes, though its page says "hairdryer".
-        val answered = if (search.isEmpty || figures != null) emptySet() else input.answers?.of(query).orEmpty()
+        val answered = if (search.isEmpty || figures != null || hasAccents && lookup.singleWord) emptySet() else input.answers?.of(query).orEmpty()
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
 
@@ -605,7 +609,6 @@ class BrowseViewModel(
         val ordinaryAsTyped by lazy(LazyThreadSafetyMode.NONE) {
             marker.lookup(query, suggestions = false, strictAccents = true).entries.any { it.id !in idx.unlistedIds }
         }
-        val hasAccents = BrowseSearch.normalize(query, strictAccents = true) != BrowseSearch.normalize(query, strictAccents = false)
         fun onlyWithoutAccents(row: EntryRow) = !search.isExactly(row.term) &&
             (hasAccents || search.isWhole(BrowseSearch.normalize(row.term, strictAccents = false))) && ordinaryAsTyped
         fun listed(row: EntryRow) = when {
@@ -669,8 +672,9 @@ class BrowseViewModel(
                         said != null -> Hit(shown, key, PLACE_FIRST_MEANING, 0)
                         // After a card written as typed.
                         byName != null && byName < minOf(byText, byForm) -> Hit(shown, key, byName, if (byName == PLACE_WORD) OTHER_LETTERS else 1)
-                        // The page has all of what was typed, and the others only a word of it.
-                        byText in PLACE_WORD_START..<PLACE_FAMILY && byForm >= PLACE_WORD_IN_PHRASE && search.isPhraseIn(text) -> Hit(shown, key, PLACE_WORD_IN_PHRASE, -1)
+                        // The page has all of what was typed, and the others only a word of it. « À b » is « à bientôt » before « au revoir ».
+                        byText in PLACE_WORD_START..<PLACE_FAMILY && byForm >= PLACE_WORD_IN_PHRASE && search.isPhraseIn(text) ->
+                            Hit(shown, key, PLACE_WORD_IN_PHRASE, if (byText == PLACE_WORD_START) -2 else -1)
                         // The words the query is a form of go by how common that reading is.
                         form != null && byForm < byText -> Hit(shown, key, byForm, form)
                         // « pâté » before « pâte » for someone who typed the accent, and a word before
@@ -682,7 +686,7 @@ class BrowseViewModel(
                                 // « Ferme » after « fermer » for « fermé », a form with the accent that was typed.
                                 hasAccents -> Hit(shown, key, PLACE_FORM, Int.MAX_VALUE)
                                 // « Café » is "café" too.
-                                english?.meaningMatch(row.gloss) == 0 -> Hit(shown, key, byText, 2 + sentence)
+                                english?.meaningMatch(row.gloss) == 0 || search.meaningMatch(row.gloss) != 0 && search.isAMeaning(text) -> Hit(shown, key, byText, 2 + sentence)
                                 else -> Hit(shown, key, byText, OTHER_ACCENTS + sentence)
                             }
                         }
@@ -700,7 +704,9 @@ class BrowseViewModel(
         if (isEnglish) {
             val asTyped = marker.lookup(query, suggestions = false, strictAccents = true).entries.mapTo(HashSet()) { it.id }
             for ((i, hit) in found.withIndex()) {
-                if (hit.place == PLACE_WORD && hit.tieBreak in OTHER_ACCENTS until OTHER_LETTERS || hit.place == PLACE_FORM && hit.row.id !in asTyped) {
+                if (hit.place == PLACE_WORD && hit.tieBreak in OTHER_ACCENTS until OTHER_LETTERS ||
+                    hit.place == PLACE_FORM && hit.row.id !in asTyped && english?.meaningMatch(hit.row.gloss) != 0 && !search.isAMeaning(textOf(hit.row))
+                ) {
                     found[i] = Hit(hit.row, hit.sortKey, PLACE_FIRST_MEANING_LEAD, 1 + hit.place)
                 }
             }
@@ -844,6 +850,9 @@ class BrowseViewModel(
         /** Among the words typed whole: one with other accents, then one with other apostrophes, hyphens, or brackets. */
         const val OTHER_ACCENTS = 4
         const val OTHER_LETTERS = 6
+
+        /** Typed without their apostrophe more often than as the start of « jaillir », « silence », or « quille ». */
+        val WITHOUT_ITS_APOSTROPHE = setOf("jai", "cest", "sil", "quil")
 
         /**
          * Where a row goes in Best match from its search [text] ([BrowseSearch.rank]), first to last: the word itself;

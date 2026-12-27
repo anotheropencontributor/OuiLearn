@@ -67,8 +67,8 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         if (noun == full) emptyList() else (inEnglish(noun) + EnglishSpelling.otherReading(noun) + singulars(noun)).distinct()
     }
 
-    /** An English word typed apart or with a hyphen that a card writes together: "hair dryer", "co-worker". */
-    private val together = if (!shortEnglish || full.count { it == ' ' || it == '-' } != 1) emptyList() else {
+    /** An English word typed apart or with a hyphen that a card writes together: "hair dryer", "co-worker". "To p" isn't "top", but the start of "to pay". */
+    private val together = if (!shortEnglish || full.count { it == ' ' || it == '-' } != 1 || full.startsWith("to ") || full.startsWith("a ")) emptyList() else {
         inEnglish(full.replace(" ", "").replace("-", "")).distinct()
     }
 
@@ -149,8 +149,24 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
             searchText.split(" | ").drop(1).any { field -> field.replace(BRACKETED, " ").tidy()?.trimEnd('?', '!', ' ') in sentences }
     }
 
-    /** Whether several words were typed that [searchText] has together: « sac de couchage » in the note on « couchage ». */
-    fun isPhraseIn(searchText: String): Boolean = ' ' in full && fulls.any { startsAWord(searchText, it) }
+    /**
+     * Whether several words were typed that [searchText] has together: « sac de couchage » in the note on « couchage ».
+     * « La petite » and « il a » are one word with its article or its subject.
+     */
+    fun isPhraseIn(searchText: String): Boolean = ' ' in SUBJECT.replaceFirst(bare, "") && fulls.any { startsAWord(searchText, it) }
+
+    /** Whether a word of [searchText] starts with the letters typed: « mélan », which is on its way to « mélange ». */
+    fun startsAWordOf(searchText: String): Boolean = fulls.any { startsAWord(searchText, it) }
+
+    /**
+     * Whether one of the meanings of [searchText] is what was typed, or its singular: « série » is "series" too, and
+     * « conséquence » "consequences". « Bée » isn't "bee", only the feminine of « bé ».
+     */
+    fun isAMeaning(searchText: String): Boolean {
+        val fields = searchText.split(" | ")
+        val others = fields.filter { it != fields.first() + "e" }.joinToString(" | ")
+        return isMeaning(others, fulls) || isMeaning(others, plainForms)
+    }
 
     /**
      * How closely the entry matches, from 0 to 6:
@@ -433,6 +449,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
 
         private val SPACE_AFTER_ELISION = Regex("(?<!\\p{L})(c|d|j|l|m|n|s|t|qu|jusqu|lorsqu|puisqu|quoiqu|presqu|quelqu|aujourd)' +(?=\\p{L})")
         private val ARTICLE = Regex("^(?:le|la|les|un|une|des) +|^l'")
+        private val SUBJECT = Regex("^(?:je|tu|il|elle|on|nous|vous|ils|elles) +")
         /** Not the « si » of « s'il vous plaît ». */
         private val REFLEXIVE = Regex("^(?:se|me|te) +|^[smt]'(?!ils? )")
         private val TAIL = Regex("(?: +(?:à|a|de|avec|sur|pour|contre))? +(?:qqn|qqch)$")

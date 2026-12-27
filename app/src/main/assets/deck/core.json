@@ -8681,12 +8681,6 @@
     },
     {
      "term": "ça me sidère"
-    },
-    {
-     "term": "voyons donc !",
-     "register": "familier",
-     "region": "qc",
-     "card": "qc-voyons-donc"
     }
    ],
    "uses": [
@@ -10614,15 +10608,6 @@
      "register": "courant"
     },
     {
-     "term": "avoir la frousse",
-     "register": "familier",
-     "note": "To be scared."
-    },
-    {
-     "term": "être stressé",
-     "register": "courant"
-    },
-    {
      "term": "avoir des papillons dans le ventre"
     }
    ],
@@ -10885,10 +10870,6 @@
    ],
    "synonyms": [
     {
-     "term": "à tout à l'heure",
-     "note": "See you later today."
-    },
-    {
      "term": "à plus tard"
     },
     {
@@ -10899,10 +10880,6 @@
     {
      "term": "à la prochaine",
      "register": "familier"
-    },
-    {
-     "term": "à demain",
-     "note": "See you tomorrow."
     }
    ],
    "uses": [
@@ -10937,12 +10914,9 @@
    "synonyms": [
     {
      "term": "bonne fin de journée"
-    },
-    {
-     "term": "bon après-midi"
     }
    ],
-   "notes": "Said when you part during the day. In the evening, it's « bonne soirée ».",
+   "notes": "Said when you part during the day. For the afternoon alone, it's « bon après-midi », and in the evening « bonne soirée ».",
    "uses": [
     "goodbye"
    ],
@@ -51090,7 +51064,7 @@
      "region": "qc"
     }
    ],
-   "notes": "From « écoute donc ».",
+   "notes": "From « écoute donc ». Also written « coudon ».",
    "uses": [
     "surprise"
    ],
@@ -51175,6 +51149,7 @@
     },
     {
      "term": "carrément",
+     "register": "familier",
      "card": "lx-carrement-adv"
     }
    ],
@@ -76763,14 +76738,7 @@
      "en": "Shh, the baby's asleep."
     }
    ],
-   "synonyms": [
-    {
-     "term": "tais-toi !",
-     "note": "Much blunter: be quiet!",
-     "card": "tais-toi"
-    }
-   ],
-   "notes": "The t is sounded.",
+   "notes": "The t is sounded. « Tais-toi ! » (be quiet!) is much blunter.",
    "accept": [
     "shush",
     "be quiet",
@@ -76969,7 +76937,7 @@
      "en": "Hey, wait for me!"
     }
    ],
-   "notes": "« Eh » is often said the same way: « eh, toi ! ».",
+   "notes": "« Eh » is often said the same way: « eh, toi ! ». Not polite with strangers.",
    "accept": [
     "hey there",
     "oi",
@@ -77157,9 +77125,6 @@
    "synonyms": [
     {
      "term": "ça alors !"
-    },
-    {
-     "term": "mon Dieu !"
     }
    ],
    "notes": "Said in surprise or admiration. Une vache is a cow.",
@@ -77191,11 +77156,6 @@
     {
      "fr": "Mon Dieu, tu m'as fait peur !",
      "en": "My God, you scared me!"
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "ça alors !"
     }
    ],
    "uses": [
@@ -77697,8 +77657,7 @@
    ],
    "accept": [
     "merry Christmas and a happy New Year",
-    "enjoy the holidays",
-    "have a good holiday"
+    "enjoy the holidays"
    ]
   },
   {
@@ -77713,11 +77672,6 @@
     {
      "fr": "Merci, et bon après-midi !",
      "en": "Thank you, and have a good afternoon!"
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "bonne journée"
     }
    ],
    "notes": "Said when you part. When you meet someone in the afternoon, say « bonjour ». « Bonne après-midi » is right too.",

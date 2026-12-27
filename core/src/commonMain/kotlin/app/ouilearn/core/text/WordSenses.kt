@@ -63,7 +63,10 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         // Most words of a text are in no glossary of it, so what stands around them isn't looked at.
         // « Un bravo », « demander pardon »: where a word is called out, Expressions has found its card already.
         val calledOut = Expressions.CALLED_OUT[tokens[i].text]
-        val candidates = words.candidates(tokens[i].text).let { all -> if (calledOut == null) all else all.filter { it.id != calledOut } }
+        // « Il m'a dit ciao »: a word that has no other card keeps this one. « Allons-y à pied » is read as two words.
+        val candidates = words.candidates(tokens[i].text).let { all ->
+            if (calledOut == null) all else all.filter { it.id != calledOut }.ifEmpty { if ('-' in tokens[i].text) emptyList() else all }
+        }
         return if (candidates.isEmpty()) null else single(tokens[i].text, around(text, tokens, i), candidates)
     }
 

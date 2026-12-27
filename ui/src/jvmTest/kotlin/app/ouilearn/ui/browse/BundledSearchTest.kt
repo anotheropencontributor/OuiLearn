@@ -164,6 +164,29 @@ class BundledSearchTest {
     }
 
     @Test
+    fun aWordBeingTypedIsNotReadWithAnApostrophe() = search {
+        for ((typed, word) in listOf("maît" to "maître", "mélan" to "mélanger", "souf" to "souffrir", "nego" to "négocier", "mami" to "mamie")) {
+            assertEquals(typed, word, found(typed).first().substringBefore(" / "))
+        }
+        assertEquals("avoir", found("jai").first())
+        for (typed in listOf("to p", "to f", "to g")) assertFalse(typed, found(typed).first() in listOf("haut", "fa", "gramme"))
+    }
+
+    @Test
+    fun aWordWithItsArticleOrSubjectComesFirst() = search {
+        for ((typed, word) in listOf("la petite" to "petit", "la connais" to "connaître", "il a" to "avoir", "je vo" to "je voudrais…", "à b" to "à bientôt")) {
+            assertEquals(typed, word, found(typed).first().substringBefore(" / "))
+        }
+    }
+
+    @Test
+    fun aFrenchWordThatIsEnglishTooComesFirst() = search {
+        for ((typed, word) in listOf("series" to "série", "naive" to "naïf", "genie" to "génie", "scene" to "scène", "consequences" to "conséquence", "bee" to "abeille")) {
+            assertEquals(typed, word, found(typed).first().substringBefore(" / "))
+        }
+    }
+
+    @Test
     fun theEnglishArticleIsNoTea() = search {
         assertFalse("thé" in found("where is the toilet"))
         assertFalse("thé" in found("on the left"))

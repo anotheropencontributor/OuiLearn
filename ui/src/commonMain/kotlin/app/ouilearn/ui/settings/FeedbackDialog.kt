@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.within
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.feedback_bug
@@ -65,7 +66,7 @@ fun FeedbackDialog(
                     app.ouilearn.ui.entry.GitHubAccountNote()
                     OutlinedTextField(
                         value = title,
-                        onValueChange = { title = it },
+                        onValueChange = { title = it.within(title) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                         label = {

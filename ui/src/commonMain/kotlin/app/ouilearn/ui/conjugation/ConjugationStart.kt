@@ -102,6 +102,7 @@ import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.components.tenseHelp
 import app.ouilearn.ui.components.tenseLabel
+import app.ouilearn.ui.components.within
 import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_all_tenses
@@ -403,7 +404,7 @@ private fun VerbSheet(verbs: List<ConjugationVerb>, onDismiss: () -> Unit, onOpe
             Text(stringResource(Res.string.conj_look_up), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             OutlinedTextField(
                 value = query,
-                onValueChange = { query = it },
+                onValueChange = { query = it.within(query) },
                 label = { Text(stringResource(Res.string.conj_look_up_field)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),

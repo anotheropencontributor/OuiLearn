@@ -100,6 +100,7 @@ import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.saidInFrench
+import app.ouilearn.ui.components.within
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
@@ -359,7 +360,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                                     Text(intro, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     OutlinedTextField(
                                         value = query,
-                                        onValueChange = { query = it },
+                                        onValueChange = { query = it.within(query) },
                                         leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                                         label = { Text(stringResource(Res.string.pick_search)) },
                                         singleLine = true,

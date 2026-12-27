@@ -11,8 +11,36 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
+
 /**
  * The most lines a field with an outline grows to before it scrolls in itself. Compose can't lay out
  * one taller than 262,142 pixels and would close the app, which a long paste comes to on a sharp screen.
  */
 internal const val MOST_LINES = 500
+
+/**
+ * Far more than a word, its meanings, an example, or an answer takes. Android can't read a card of two
+ * million characters again, and Compose can't lay out half a million on one line.
+ */
+private const val MOST_IN_A_FIELD = 1_000
+
+/**
+ * This text, typed in place of [before], with no more than a field has room for. What is too much goes
+ * from the end of what was typed, so what was there already stays, however long.
+ */
+internal fun String.within(before: String): String = tooMuch(before)?.let { removeRange(it) } ?: this
+
+internal fun TextFieldValue.within(before: String): TextFieldValue {
+    val cut = text.tooMuch(before) ?: return this
+    fun moved(at: Int) = if (at <= cut.first) at else maxOf(cut.first, at - cut.count())
+    return TextFieldValue(text.removeRange(cut), TextRange(moved(selection.start), moved(selection.end)))
+}
+
+private fun String.tooMuch(before: String): IntRange? {
+    val over = length - maxOf(MOST_IN_A_FIELD, before.length)
+    if (over <= 0) return null
+    val end = length - commonSuffixWith(before).length
+    return end - over..<end
+}

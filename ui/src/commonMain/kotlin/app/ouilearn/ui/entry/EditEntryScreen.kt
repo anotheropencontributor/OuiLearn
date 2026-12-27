@@ -117,6 +117,7 @@ import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.registerLabel
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.components.typeLabel
+import app.ouilearn.ui.components.within
 import app.ouilearn.ui.notes.NoteTooLong
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.reading.Foot
@@ -590,14 +591,6 @@ private fun FrenchField(
         FrenchAccentBar(onInsert = { onChange(insertAccent(value, it)) }, wrap = pointsWithMouse() || LocalWideLayout.current)
     }
 }
-
-/** Far more than a word, its meanings, or an example takes. Android can't read a card of two million characters again. */
-private const val MOST_IN_A_FIELD = 1_000
-
-/** What is typed in place of [before], with no more than a card has room for. What was there already isn't cut. */
-private fun String.within(before: String): String = take(maxOf(MOST_IN_A_FIELD, before.length))
-
-private fun TextFieldValue.within(before: String): TextFieldValue = text.within(before).let { if (it == text) this else copy(text = it) }
 
 /** The [chips] of one choice under its name. */
 @OptIn(ExperimentalLayoutApi::class)

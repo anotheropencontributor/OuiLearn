@@ -137,7 +137,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### Backups and your data
 
 - A card, a text of your own, a word list, or a pasted routine that you haven't saved is kept as a draft when you leave the page or the app closes. The page has it when you open it again, and **Today** offers it if the app closed over it. **Discard** throws it away, and can be undone. Drafts stay on your device and aren't in your backups.
-- Pasting thousands of lines into a card, the note on a word, or a report no longer closes the app.
+- Pasting a very long text into a card, an answer, the note on a word, or a report no longer closes the app.
 - Several devices can save their automatic backups into one folder, such as a synced one. Each keeps its own seven. They used to replace each other's.
 - If the file with your progress is damaged, OuiLearn says so, keeps the file, and shows what can still be read. You can continue with that, or restore a backup. Small damage often costs nothing at all. On Android it used to start again empty without a word, and on a computer it didn't open. Backups made before the damage stay.
 - Before an update changes how your progress is stored, OuiLearn checks that the file is sound.

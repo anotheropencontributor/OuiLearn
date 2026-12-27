@@ -48,16 +48,13 @@ import app.ouilearn.ui.res.action_add_card
 import app.ouilearn.ui.res.settings_search_clear
 import org.jetbrains.compose.resources.stringResource
 
-/** Room for a pasted sentence. A pasted book would hold the page up. */
-private const val LONGEST_SEARCH = 1_000
-
 /** A search field over the deck, in either language, with a cross to empty it. [name] is what a screen reader calls it. */
 @Composable
 fun SearchField(query: String, onQuery: (String) -> Unit, hint: String, modifier: Modifier = Modifier, name: String? = null) {
     val keyboard = LocalSoftwareKeyboardController.current
     OutlinedTextField(
         value = query,
-        onValueChange = { onQuery(it.take(LONGEST_SEARCH)) },
+        onValueChange = { onQuery(it.within(query)) },
         modifier = if (name == null) modifier else modifier.semantics { contentDescription = name },
         singleLine = true,
         // Its own text size, in a top bar too, which would give it a title's.

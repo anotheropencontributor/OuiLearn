@@ -135,6 +135,7 @@ import app.ouilearn.ui.components.rememberPanes
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
+import app.ouilearn.ui.components.within
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.DateStyle
@@ -385,7 +386,7 @@ fun SettingsScreen(
         if (SearchInBar(query, stringResource(Res.string.settings_search)) { query = it }) return@searchField
         OutlinedTextField(
             value = query,
-            onValueChange = { query = it },
+            onValueChange = { query = it.within(query) },
             placeholder = { SearchHint(stringResource(Res.string.settings_search)) },
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
             trailingIcon = if (query.isEmpty()) null else ({

@@ -70,7 +70,7 @@ fun TypedAnswer(key: Any, label: String, open: Boolean, onShow: () -> Unit, sent
     WithoutWordsOffered {
         OutlinedTextField(
             value = field,
-            onValueChange = { if (open) field = it },
+            onValueChange = { if (open) field = it.within(field.text) },
             label = { Text(label) },
             singleLine = true,
             readOnly = !open,

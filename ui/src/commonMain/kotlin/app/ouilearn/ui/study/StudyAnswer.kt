@@ -70,6 +70,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.verdictContainer
 import app.ouilearn.ui.components.verdictInk
+import app.ouilearn.ui.components.within
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.mistakes_you_answered
@@ -135,8 +136,8 @@ internal fun TypedField(typed: TypedCardAnswer, state: StudyUiState, vm: StudyVi
         OutlinedTextField(
             value = typed.field,
             onValueChange = {
-                typed.field = it
-                vm.onTyped(it.text)
+                typed.field = it.within(typed.field.text)
+                vm.onTyped(typed.field.text)
             },
             modifier = Modifier.fillMaxWidth().focusRequester(typed.focus).then(inView.field()).keepsScrollArrowOff(),
             singleLine = true,

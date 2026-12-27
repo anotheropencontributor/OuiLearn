@@ -170,6 +170,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - With TalkBack, French is read with a French voice on every page, also when your phone is in English.
 - A card, a text, or a list you are writing stays as it is when you turn the phone, fold the device, or change the size of the window. The cursor and the keyboard stay too.
 - On Android, a page stays as it is when you connect or disconnect a keyboard.
+- When you turn or fold the device, **Topics**, the pages of **Settings**, and the start of **Le or la?** no longer go back to the top.
 - While you type an answer, the letters with accents and **Check** stay in sight above the keyboard, and the keyboard no longer suggests words, which gave answers away. It no longer corrects French words to English ones in what you write yourself.
 - On a phone, **Save** is at the foot of a new card, and more of a note stays in view while you write it. On a tablet held upright, the note shares the room with the page above it.
 - On a phone held sideways, the word list and the study card have more room, and **Today** no longer starts under the clock.

@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.settings
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.runtime.MutableIntState
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.FewerNew
@@ -358,6 +362,7 @@ fun SettingsScreen(
         query = ""
         openName = startAt
     }
+    val folderAt = rememberSaveable(openName) { mutableIntStateOf(0) }
     val trimmedQuery = query.trim()
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
@@ -490,7 +495,7 @@ fun SettingsScreen(
                     ) { shown ->
                         val match = SearchMatch()
                         val nav = SettingsNav(trimmedQuery, shown, match)
-                        val scroll = rememberScrollState()
+                        val scroll = rememberFolderScroll(shown, folderAt)
                         app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
                         ScrollCueBox(
                             state = scroll,
@@ -535,7 +540,7 @@ fun SettingsScreen(
         ) { shown ->
             val match = SearchMatch()
             val nav = SettingsNav(trimmedQuery, shown, match)
-            val scroll = rememberScrollState()
+            val scroll = rememberFolderScroll(shown, folderAt)
             app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
             if (shown == null) FocusComesBack(kept)
             ScrollCueBox(
@@ -656,6 +661,17 @@ fun SettingsScreen(
         is BackupPrompt.ConfirmImport -> ConfirmRestore(onConfirm = { vm.import(p.uri, p.password) }, onCancel = vm::dismissPrompt)
         null -> Unit
     }
+}
+
+/**
+ * The scroll place of the folder [shown], or of the list when it is null. A folder has one page beside
+ * the list and another alone, so its place is also kept [at], where both begin when the width changes.
+ */
+@Composable
+private fun rememberFolderScroll(shown: SettingsFolder?, at: MutableIntState): ScrollState {
+    val scroll = rememberScrollState(if (shown != null) at.intValue else 0)
+    if (shown != null) LaunchedEffect(scroll) { snapshotFlow { scroll.value }.collect { at.intValue = it } }
+    return scroll
 }
 
 /** The groups Settings is split into, in the order they're listed. */

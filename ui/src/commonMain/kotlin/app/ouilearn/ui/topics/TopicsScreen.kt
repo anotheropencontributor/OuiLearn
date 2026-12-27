@@ -33,11 +33,15 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -123,17 +127,26 @@ fun TopicsScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composable
         val inFront = first ?: data.inFocus.toList().also { first = it }
         val topics = remember(data.topics, inFront) { data.topics.sortedBy { it.id !in inFront } }
         val open = shown ?: topics.first().id
+        // The topic at the top, where the tiles and the rows both begin when the width changes.
+        val at = rememberSaveable { mutableIntStateOf(0) }
         Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {
             ListBesidePage(open, pane) { beside ->
-                if (beside) TopicRows(topics, data, open) { shown = it } else TopicTiles(topics, data, onOpen)
+                if (beside) TopicRows(topics, data, open, at) { shown = it } else TopicTiles(topics, data, at, onOpen)
             }
         }
     }
 }
 
 @Composable
-private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, onOpen: (String) -> Unit) {
+private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, at: MutableIntState, onOpen: (String) -> Unit) {
     val scroll = rememberScrollState()
+    LaunchedEffect(scroll) {
+        // The tiles have a height only once they are laid out.
+        val _ = snapshotFlow { scroll.viewportSize }.first { it > 0 }
+        fun height() = scroll.maxValue + scroll.viewportSize
+        if (scroll.value == 0 && at.intValue > 0) scroll.scrollTo(height() * at.intValue / topics.size)
+        snapshotFlow { scroll.value }.collect { at.intValue = it * topics.size / height() }
+    }
     ScrollToTopOnReselect(scroll)
     ScrollCueBox(
         state = scroll,
@@ -182,8 +195,9 @@ internal fun TopicGrid(topics: List<Topic>, ui: TopicsUi, columns: Int, onOpen: 
 private val TILE_WIDTH = 190.dp
 
 @Composable
-private fun TopicRows(topics: List<Topic>, ui: TopicsUi, open: String, onOpen: (String) -> Unit) {
-    val list = rememberLazyListState()
+private fun TopicRows(topics: List<Topic>, ui: TopicsUi, open: String, at: MutableIntState, onOpen: (String) -> Unit) {
+    val list = rememberLazyListState(at.intValue)
+    LaunchedEffect(list) { snapshotFlow { list.firstVisibleItemIndex }.collect { at.intValue = it } }
     ScrollToTopOnReselect(list)
     // Once one topic has a bar, the others keep the room of one, so that the rows are even.
     val bars = ui.counts.values.any { it.progress != null }

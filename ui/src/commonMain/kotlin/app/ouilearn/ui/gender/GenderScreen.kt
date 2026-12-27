@@ -44,6 +44,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -306,6 +307,8 @@ fun GenderScreen(
                 }
                 return@PageScaffold
             }
+            // Kept above the page's layouts: a turned device goes on with all of them, and at its place.
+            val endingsShown = rememberSaveable { mutableIntStateOf(0) }
             TrainerPage(
                 padding,
                 card = {
@@ -330,7 +333,7 @@ fun GenderScreen(
                         EndingPanel(rule, s)
                     }
                 },
-                rest = { layout -> if (file != null) Endings(file, layout) { browsingEnding = it } },
+                rest = { layout -> if (file != null) Endings(file, layout, endingsShown) { browsingEnding = it } },
             )
         }
     }
@@ -430,7 +433,7 @@ private val TEXT_WIDTH = 440.dp
 
 /** Every ending, the nouns made from a verb, the words with two genders, and what hides a gender. */
 @Composable
-private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) -> Unit) {
+private fun Endings(file: GenderFile, layout: TrainerLayout, howMany: MutableIntState, onBrowse: (String) -> Unit) {
     val french = frenchUi()
     val columns = layout != TrainerLayout.One
     val across = when (layout) {
@@ -440,7 +443,7 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) 
     }
     // All of them at once would hold the page up as it slides in, so they wait for that and then come a
     // few in each frame, from the top. Back on the page they are all there, or it would lose its place.
-    var shown by rememberSaveable { mutableIntStateOf(0) }
+    var shown by howMany
     val rules = remember(file) { file.endings.groupBy { it.gender } }
     val feminine = rules[NounGender.Feminine].orEmpty()
     val masculine = rules[NounGender.Masculine].orEmpty()

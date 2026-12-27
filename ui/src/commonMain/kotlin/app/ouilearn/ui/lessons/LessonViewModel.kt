@@ -77,7 +77,7 @@ data class LessonUi(
     val done: Boolean = false,
     val newBest: Boolean = false,
     val words: List<LessonWord> = emptyList(),
-    /** Whether [words] are all there: a lesson may have none. */
+    /** Whether the page has [words], or no longer waits for them. A lesson may have none. */
     val wordsRead: Boolean = false,
     val wordsAdded: Boolean = false,
     /** The lesson's sentences the passing run just added to the new cards. */
@@ -164,7 +164,11 @@ class LessonViewModel(
     }
 
     private suspend fun loadWords(lesson: Lesson) {
-        deckReady.first { it }
+        if (withTimeoutOrNull(WAIT_FOR_DECKS_MS) { deckReady.first { it } } == null) {
+            // The first start and an update put the word list in place, which takes a while. The questions don't need it.
+            _state.update { it.copy(wordsRead = true) }
+            deckReady.first { it }
+        }
         val entries = deck.getAll(lesson.words)
         startedWords = deck.startedAmong(library.flatMapTo(HashSet()) { it.words })
         val known = deck.knownAmong(lesson.words)
@@ -397,3 +401,6 @@ class LessonViewModel(
 private const val SAVED_PARTS = 8
 private const val SPEECH_START_MS = 3_000L
 private const val LINE_PAUSE_MS = 400L
+
+/** How long a lesson's page waits for the word list before it shows the rest without its words. */
+private const val WAIT_FOR_DECKS_MS = 2_000L

@@ -50,6 +50,8 @@ import app.ouilearn.ui.TabState
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.RewardsBreakdownSheet
+import app.ouilearn.ui.platform.AppServices
+import app.ouilearn.ui.platform.LocalAppServices
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.test.Test
@@ -60,6 +62,7 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
@@ -171,6 +174,20 @@ class WhilePagesLoadTest : RoundTests() {
                 assertEquals(first ?: now, now)
             },
         )
+    }
+
+    /** The first start puts the word list in place for a while, and without room for it that never ends. */
+    @Test
+    fun aLessonStartsBeforeTheWordListIsThere() {
+        val installing = object : AppServices by container {
+            override val deckReady = MutableStateFlow(false)
+        }
+        play({ CompositionLocalProvider(LocalAppServices provides installing, content = page(LessonRoute("b1-if"))) }, height = 4_000) {
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Practise (", substring = true) and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+            assertFalse(shows("Words in this lesson"))
+            installing.deckReady.value = true
+            waitUntil(timeoutMillis = 30_000) { shows("Words in this lesson") }
+        }
     }
 
     @Test

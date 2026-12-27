@@ -318,7 +318,7 @@ class WordMarkerTest {
         assertEquals("lx-pouvoir-verb", id("Pouvez-vous m'aider ?", "pouvez"))
         assertEquals("grammar:me", id("Pouvez-vous m'aider ?", "m"))
         assertEquals("grammar:parce que", id("Je reste parce qu'il pleut.", "parce qu"))
-        assertEquals("lx-pleuvoir-verb", id("Je reste parce qu'il pleut.", "pleut"))
+        assertEquals("il-pleut", id("Je reste parce qu'il pleut.", "il pleut"))
         assertEquals("grammar:de", id("Merci d'être venu.", "d"))
         // The two halves of a negation are one meaning, and the verb between them keeps its own.
         assertEquals("grammar:ne... que", id("L'homme n'est qu'un roseau.", "n"))
@@ -404,7 +404,7 @@ class WordMarkerTest {
         assertEquals("lx-petit-adj", id("Il fait un petit somme.", "petit"))
         assertEquals("le-la-somme", id("Il fait un petit somme.", "somme"))
         assertEquals("lx-droit-noun", id("Par le même droit, il parle.", "droit"))
-        assertEquals("lx-bas-noun", id("Il habite en bas.", "bas"))
+        assertEquals("en-bas", id("Il habite en bas.", "en bas"))
         assertEquals("lx-partir-verb", id("Elle est partie hier.", "partie"))
         assertEquals("lx-faire-verb", id("Ils ont été faits ici.", "faits"))
         assertEquals("d-une-part-d-autre-part", id("D'une part, c'est cher ; d'autre part, c'est loin.", "d'autre part"))
@@ -1012,6 +1012,31 @@ class WordMarkerTest {
             "Il te suffit de demander." to "Il te suffit de=il-suffit-de",
             "Les arbres sont en fleurs." to "en fleurs=en-fleur",
             "C'est perdre son temps." to "perdre son temps=perdre-son-temps",
+            "Je donne ma langue au chat." to "donne ma langue au chat=donner-sa-langue-au-chat",
+            "Ne perds pas ton temps." to "perds=perdre-son-temps pas=lx-pas-adv ton temps=perdre-son-temps",
+            "Les enfants font leur lit." to "font leur lit=faire-son-lit",
+            "Vous faites vos devoirs." to "faites vos devoirs=faire-ses-devoirs",
+            "Elle a fait mon lit." to "a fait=lx-faire-verb",
+            "Elles viennent toutes les deux." to "toutes les deux=tous-les-deux",
+            "Il vient tous les deux jours." to "les=grammar:les deux=deux jours=lx-jour-noun",
+            "On fait un tour au marché ?" to "fait un tour=faire-un-tour au=grammar:au marché=lx-marche-noun",
+            "Mets ton téléphone en mode avion." to "en=grammar:en mode avion=mode-avion",
+            "Je me couche tôt en semaine." to "en semaine=en-semaine",
+            "Ça change de semaine en semaine." to "semaine=lx-semaine-noun en=grammar:en semaine=lx-semaine-noun",
+            "Elle a fait une grande école." to "grande école=fr-grande-ecole",
+            "Il entre à la grande école." to "grande=lx-grand-adj école=lx-ecole-noun",
+            "Il fait un tour de magie." to "tour=le-la-tour de=grammar:de magie=lx-magie-noun",
+            "C'est tout, merci." to "C'est tout=c-est-tout",
+            "C'est tout petit." to "petit=lx-petit-adj",
+            "Où vas-tu ?" to "Où vas-tu=ou-vas-tu",
+            "Où vas-tu dormir ?" to "Où=grammar:où vas=lx-aller-verb tu=grammar:tu dormir=lx-dormir-verb",
+            "Qui est-ce ?" to "Qui est-ce=qui-est-ce",
+            "Ce soir, on reste à la maison." to "Ce soir=ce-soir on=grammar:on reste=lx-rester-verb à la maison=a-la-maison",
+            "Il est à la maison de retraite." to "maison de retraite=maison-de-retraite",
+            "La Suisse vend des montres suisses." to "Suisse=suisse-pays vend=lx-vendre-verb des=grammar:des montres=lx-montre-noun suisses=lx-suisse-adj",
+            "Une montre suisse." to "suisse=lx-suisse-adj",
+            "Elle a épousé un Suisse." to "Suisse=lx-suisse-adj",
+            "On part au Japon." to "Japon=japon",
             "La page a été mise à jour." to "mise à jour=tp-mettre-a-jour",
             "Il n'y a eu que trois survivants." to "n'=grammar:ne... que",
             "Il a peur de nouveau." to "a peur=avoir-peur-de de nouveau=de-nouveau",
@@ -1259,7 +1284,7 @@ class WordMarkerTest {
         assertTrue(marker.marks("C'est le même mot.").none { it.word.id == "le-meme-que" })
         assertTrue(marker.marks("C'est le même que le mien.").any { it.word.id == "le-meme-que" })
         assertEquals("lx-beau-adj", id("C'est un bel homme.", "bel"))
-        assertEquals("lx-nouveau-adj", id("Joyeux Nouvel An !", "nouvel"))
+        assertEquals("nouvel-an", id("Joyeux Nouvel An !", "nouvel an"))
         assertEquals("lx-avouer-verb", id("J'avoue qu'il ne me semble pas fait pour ça.", "avoue"))
         assertTrue(marker.marks("— Il fait trop chaud ici. — J'avoue.").any { it.word.id == "tp-j-avoue" })
     }
@@ -1984,7 +2009,7 @@ class WordMarkerTest {
         assertEquals("tp-carte-menu", opened("On peut voir la carte ?", "la carte"))
         assertEquals("tp-carte-menu", opened("On peut voir la carte du restaurant ?", "la carte"))
         assertEquals("tp-carte-menu", opened("Voici la carte du jour.", "la carte"))
-        for (map in listOf("La carte du monde est au mur.", "Regarde la carte du métro.", "Où est la carte SIM ?", "J'ai oublié la carte routière.")) {
+        for (map in listOf("La carte du monde est au mur.", "Regarde la carte du métro.", "Où est la carte mémoire ?", "J'ai oublié la carte routière.")) {
             assertEquals("lx-carte-noun", opened(map, "carte"), map)
         }
         assertEquals("tp-carte-menu", opened("Je regarde le menu de la semaine.", "le menu"))

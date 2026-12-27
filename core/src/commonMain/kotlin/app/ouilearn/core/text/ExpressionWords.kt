@@ -92,6 +92,8 @@ class ExpressionWords(marker: WordMarker, phrases: List<Phrase>) {
             "c-est-plate" to mapOf("lx-plat-adj" to null),
             "tomber-des-nues" to mapOf("lx-nu-adj" to null),
             "tp-a-plus" to mapOf("lx-avoir-verb" to null),
+            "a-priori" to mapOf("lx-avoir-verb" to null),
+            "vis-a-vis-de" to mapOf("lx-vivre-verb" to null),
             "maille-a-partir" to mapOf("lx-maille-noun" to null, "lx-partir-verb" to null),
             "par-consequent" to mapOf("lx-consequent-adj" to null),
             "tp-chum-blonde" to mapOf("lx-blond-noun" to "blonde"),

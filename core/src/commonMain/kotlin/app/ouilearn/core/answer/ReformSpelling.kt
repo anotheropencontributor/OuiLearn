@@ -25,7 +25,8 @@ import app.ouilearn.core.text.stripAccents
  *
  * The rules that hold for every word are applied as rules (the circumflex on i and u, the tréma on
  * gu). The rest are lists, and they hold only words that are in the decks: [JOINED] for the words
- * written as one, [RESPELLED] for single words, [GRAVE_STEMS] for é that became è.
+ * written as one, [RESPELLED] for single words, [GRAVE_STEMS] for é that became è. [RESPELLED] ends with
+ * a few words that have two spellings for another reason, such as « tee-shirt » and « t-shirt ».
  */
 object ReformSpelling {
     /**
@@ -302,6 +303,15 @@ object ReformSpelling {
         Respelled("referendum", "référendum"),
         Respelled("assen", "assén", SOUNDED_ENDINGS),
         Respelled("recel", "recél", "$SOUNDED_ENDINGS|eurs?|euses?"),
+        // Not the reform's: two spellings that dictionaries list for one word.
+        Respelled("t-shirt", "tee-shirt"),
+        Respelled("zombie", "zombi"),
+        Respelled("papy", "papi"),
+        Respelled("mamy", "mamie"),
+        Respelled("bulldog", "bouledogue"),
+        Respelled("shampoing", "shampooing"),
+        Respelled("espresso", "expresso"),
+        Respelled("trimball", "trimbal", "$VERB_ENDINGS|ages?|ements?"),
     )
 
     private const val PLAIN_ENDINGS = "[a-z]*"

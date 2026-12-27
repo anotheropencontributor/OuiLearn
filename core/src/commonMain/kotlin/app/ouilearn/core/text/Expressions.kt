@@ -232,6 +232,35 @@ internal class Expressions(private val words: WordIndex) {
         } else {
             cannotHelp(text, tokens, i, slice)?.takeIf(accept)?.let { return it }
         }
+        return inAnotherPerson(text, tokens, i, n, slice)
+    }
+
+    /**
+     * « Je donne ma langue au chat », « ne perds pas ton temps »: the cards say « sa langue » and « son temps ». What is
+     * owned has to be the subject's, so « elle a perdu mon temps » and « qui a fait mon lit ? » stay as they are.
+     */
+    private fun inAnotherPerson(text: String, tokens: List<Token>, i: Int, n: Int, slice: List<Token>): MarkWord? {
+        val owned = slice.firstOrNull { it.text in OWNERS } ?: return null
+        val owners = OWNERS.getValue(owned.text)
+        fun before(j: Int) = if (j > 0 && joinable(text, tokens, j - 1, 2)) tokens[j - 1].text else null
+        val subject = before(i).let { if (it in NE) before(i - 1) else it }
+        if (subject != null && subject !in owners) {
+            val first = words.candidates(slice[0].text)
+            val free = "ils" in owners || subject in BEFORE_AN_ORDER || first.none { it.isVerb() } || first.any { it.isInfinitive(slice[0].text) }
+            if (subject in SUBJECTS || subject == "j" || subject == "qui" || !free) return null
+        }
+        for (one in listOf("son", "sa")) {
+            val theirs = slice.map { token ->
+                when (token.text) {
+                    "mon", "ton" -> token.copy(text = "son")
+                    "ma", "ta" -> token.copy(text = "sa")
+                    "mes", "tes", "nos", "vos", "leurs" -> token.copy(text = "ses")
+                    "notre", "votre", "leur" -> token.copy(text = one)
+                    else -> token
+                }
+            }
+            read(text, tokens, i, n, theirs)?.let { return it }
+        }
         return null
     }
 
@@ -583,6 +612,10 @@ internal class Expressions(private val words: WordIndex) {
             "qu'est-ce que c'est ?" -> next == null || next in QUE || next == "ça"
             // « Bon, je dois y aller », but « je dois y aller en train » has a place in mind.
             "je dois y aller" -> clauseEnds(text, last.end) || next == "maintenant"
+            // « C'est tout », « c'est tout ce que je veux », but « c'est tout droit » and « c'est tout petit ».
+            "c'est tout" -> next == null || next == "ce" || next == "pour"
+            // « Où vas-tu ? », « où allez-vous en vacances ? », but « où vas-tu dormir ? » asks where you will sleep.
+            "où vas-tu ? / où allez-vous ?" -> !infinitiveSoon(following)
             // « J'arrive ! », « oui, j'arrive », but « quand j'arrive » and « j'arrive à Lyon ».
             "j'arrive !" -> clauseEnds(text, last.end) && (before == null || before in BEFORE_SAID_ALONE)
             // « Changer de train », but « changer des pneus »; « manquer de temps », but « manquer des cours ».
@@ -1103,6 +1136,15 @@ internal class Expressions(private val words: WordIndex) {
         /** The person something is done to: « ça me casse les pieds ». */
         private val PERSON = setOf("me", "m", "te", "t", "lui", "leur", "nous", "vous")
         private val POSSESSIVES = setOf("mon", "ma", "mes", "ton", "ta", "tes", "notre", "nos", "votre", "vos")
+        /** Whose thing each of these is, by the subject it goes with. */
+        private val OWNERS: Map<String, Set<String>> = buildMap {
+            for (word in listOf("mon", "ma", "mes")) put(word, setOf("je", "j"))
+            for (word in listOf("ton", "ta", "tes")) put(word, setOf("tu", "t"))
+            for (word in listOf("notre", "nos")) put(word, setOf("nous", "on"))
+            for (word in listOf("votre", "vos")) put(word, setOf("vous"))
+            for (word in listOf("leur", "leurs")) put(word, setOf("ils", "elles"))
+        }
+        private val BEFORE_AN_ORDER = setOf("et", "mais", "puis", "alors", "donc", "allez", "bon")
         private val DURING = setOf("pendant", "durant")
         /** « Bon, à plus », « on se dit à plus ». */
         private val BEFORE_BYE = setOf("allez", "bon", "ok", "dit", "salut", "ciao", "bye", "merci", "alors")
@@ -1168,6 +1210,7 @@ internal class Expressions(private val words: WordIndex) {
             "la vache !", "mon Dieu !", "ça alors !", "c'est pas vrai !", "voyons donc !", "pas question !", "dis donc / dites donc", "quel dommage !",
             "à table !", "pas mal", "à la tienne ! / à la vôtre !", "à la prochaine", "au voleur !", "bien joué !", "et alors ?", "pas de souci",
             "ne t'inquiète pas / ne vous inquiétez pas", "t'inquiète", "ça va aller", "c'est ça",
+            "c'est tout", "où vas-tu ? / où allez-vous ?",
         ) + GREETINGS
         private val OTHER_CARDS = setOf(
             "bancaire", "bleue", "grise", "postale", "soleil", "vitale", "sim", "mémoire", "cadeau", "opus",
@@ -1193,6 +1236,10 @@ internal class Expressions(private val words: WordIndex) {
             "argent comptant" to setOf("pour"),
             // « Et ainsi de suite » is « and so on ».
             "de suite" to setOf("ainsi"),
+            // « De semaine en semaine » is week by week.
+            "en semaine" to setOf("semaine"),
+            // « Il entre à la grande école » is a child who starts primary school.
+            "grande école" to setOf("la"),
             // « Y a pas à discuter ».
             "avoir à + infinitif" to setOf("y"),
             // « Plus de peur que de mal ».
@@ -1372,6 +1419,21 @@ internal class Expressions(private val words: WordIndex) {
             // « Sous peu de temps », « tu as si besoin de repos ».
             "sous peu" to setOf("de", "d"),
             "si besoin" to setOf("de", "d"),
+            // « Tous les deux jours » is every other day.
+            "tous les deux / toutes les deux" to LENGTHS + setOf("matins", "soirs", "dimanches", "étages", "mètres", "kilomètres"),
+            // « À la maison de retraite », « à la Maison-Blanche ».
+            "à la maison" to setOf("de", "d", "du", "des", "blanche", "mère"),
+            // « Un enfant en bas âge », « décidé en haut lieu ».
+            "en bas" to setOf("âge"),
+            "en haut" to setOf("lieu"),
+            // « Mettre la table contre le mur » moves it.
+            "mettre la table" to setOf("contre", "dans", "près", "devant", "derrière", "sous", "au", "de", "basse"),
+            // « En mode avion » is a phone's setting.
+            "en mode…" to setOf("avion"),
+            // « Faire un tour de manège » is a ride on it, « faire un tour de magie » a trick.
+            "faire un tour" to setOf("de", "d"),
+            // « Qui est-ce qui parle ? » asks who does it.
+            "qui est-ce ?" to setOf("qui", "que", "qu"),
         )
 
         /** The cards the rules above speak of. A rule for a term no card has would never apply. */

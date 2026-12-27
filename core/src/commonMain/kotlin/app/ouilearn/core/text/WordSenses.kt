@@ -11,6 +11,8 @@
 
 package app.ouilearn.core.text
 
+import app.ouilearn.core.deck.Articles
+
 /**
  * Which of its meanings a word has in its sentence, going by the words around it: the noun « le
  * pouvoir » or the verb « il va pouvoir », « il vit » from « vivre » or from « voir ».
@@ -95,6 +97,20 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
 
     /** What [text] means with nothing known about the words around it. */
     fun alone(text: String): MarkWord? = single(text, Around.NONE)
+
+    /**
+     * The country where « Suisse » and « Japon » have a capital, and the other word where they have none:
+     * « une montre suisse », « des japons anciens ». « Un Suisse » is someone from there.
+     */
+    fun nameOrNot(text: String, tokens: List<Token>, i: Int, word: MarkWord): MarkWord {
+        val token = tokens[i]
+        val listed = words.listed(token.text).filter { !it.grammar }
+        if (listed.size < 2) return word
+        if (!text[token.start].isUpperCase()) return if (Articles.isName(word.term)) listed.firstOrNull { !Articles.isName(it.term) } ?: word else word
+        val name = listed.firstOrNull { Articles.isName(it.term) && it.term == text.substring(token.start, token.end) } ?: return word
+        val before = tokens.getOrNull(i - 1)?.text?.takeIf { joinable(text, tokens, i - 1, 2) }
+        return if (before == "un" || before == "une") listed.firstOrNull { it != name } ?: word else name
+    }
 
     /**
      * « Douai », « Privas »: inside a sentence, a capital on a word that no list gives is a name, not a

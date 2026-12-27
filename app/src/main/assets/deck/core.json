@@ -9496,35 +9496,6 @@
    ]
   },
   {
-   "id": "en-ce-moment",
-   "type": "expression",
-   "level": "A2",
-   "term": "en ce moment",
-   "en": [
-    "at the moment, right now",
-    "these days"
-   ],
-   "synonyms": [
-    {
-     "term": "actuellement"
-    }
-   ],
-   "examples": [
-    {
-     "fr": "Elle cherche un appartement en ce moment.",
-     "en": "She's looking for a flat at the moment."
-    }
-   ],
-   "tags": [
-    "time phrases"
-   ],
-   "accept": [
-    "now",
-    "currently",
-    "at present"
-   ]
-  },
-  {
    "id": "faire-la-lessive",
    "type": "expression",
    "level": "A2",

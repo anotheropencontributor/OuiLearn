@@ -171,7 +171,7 @@ class WordMarker(
             val goes = token.text == "rendez-vous" && i > 0 && tokens[i - 1].text == "vous" && joinable(text, tokens, i - 1, 2)
             // « Mets-en ! » agrees in Québec, but « mets-en deux dans le sac » puts some there.
             val puts = token.text == "mets-en" && i < tokens.lastIndex && joinable(text, tokens, i, 2)
-            val word = if (goes || puts) null else senses.pick(text, tokens, i)?.let { senses.withoutNames(text, token, it) }
+            val word = if (goes || puts) null else senses.pick(text, tokens, i)?.let { senses.withoutNames(text, token, senses.nameOrNot(text, tokens, i, it)) }
             if (word != null || '-' !in token.text) {
                 out += TextWord(token.start, token.end, token.text, word, word?.let { senses.other(text, tokens, i, it) })
             } else {
@@ -284,8 +284,8 @@ class WordMarker(
          */
         private val NAMES = setOf(
             "paris", "bordeaux", "boston", "tours", "digne", "claire", "marc", "martin", "marie", "jean", "jeanne",
-            "julien", "pierre", "rose", "roux", "forestier", "billot", "félicité", "passepartout", "états-unis", "lac-saint-jean", "palais-royal",
-            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "japon", "baptiste", "cana", "suez", "fontaine",
+            "julien", "pierre", "rose", "roux", "forestier", "billot", "félicité", "passepartout", "lac-saint-jean", "palais-royal",
+            "racine", "avenant", "charmant", "rageuse", "violette", "cabriole", "baptiste", "cana", "suez", "fontaine",
         )
         private val SPLIT_NEGATIONS = setOf(
             GrammarWords.PREFIX + "ne... que",

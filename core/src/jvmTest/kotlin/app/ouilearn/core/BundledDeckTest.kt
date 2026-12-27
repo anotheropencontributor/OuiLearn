@@ -229,7 +229,7 @@ class BundledDeckTest {
         // Everyone calls these by their Québec name.
         val samePlace = setOf(
             "qc-poutine", "qc-cabane-a-sucre", "qc-fromage-en-grains", "qc-feves-au-lard", "qc-tire-d-erable", "qc-erabliere",
-            "qc-temps-des-sucres", "qc-joual", "qc-bines",
+            "qc-temps-des-sucres", "qc-joual", "qc-bines", "qc-action-de-grace",
         )
         written.filter { it.region == Region.Quebec && it.id !in samePlace }
             .forEach { e ->
@@ -494,7 +494,8 @@ class BundledDeckTest {
     fun anAlternativeHasTheRegionOfItsCard() {
         val byId = written.associateBy { it.id }
         // Québec has an Assemblée nationale too, but the one that answers to the House of Commons is France's.
-        val deliberate = setOf("tp-chambre-des-communes: Assemblée nationale")
+        // « La gym » is said everywhere, and only Québec works out in « un gym ».
+        val deliberate = setOf("tp-chambre-des-communes: Assemblée nationale", "fr-salle-de-sport: gym")
         val wrong = written.flatMap { e ->
             (e.variants + e.synonyms).filter { alt -> alt.region != Region.All && byId[alt.card]?.region == Region.All }.map { "${e.id}: ${it.term}" }
         }
@@ -523,7 +524,7 @@ class BundledDeckTest {
         val same = setOf(
             "a-plus-tard: à plus", "il-va-de-soi: ça va de soi", "cellulaire: cell", "tp-cv: curriculum vitæ",
             "tp-faire-des-heures-sup: faire des heures supplémentaires", "tp-faire-du-stop: faire de l'auto-stop",
-            "tp-bande-dessinee: BD",
+            "tp-bande-dessinee: BD", "etc: et cetera",
         )
         val regional = setOf(
             "char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande",
@@ -553,7 +554,15 @@ class BundledDeckTest {
     fun namesAreTheOnlyNounsShownWithLeOrLa() {
         val names = all.filter { Articles.isName(it.term) && Articles.takesDefinite(it) && it.gender != null }.map { it.id }.toSet()
         assertEquals(
-            setOf("tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3", "tp-moyen-age"),
+            setOf(
+                "tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3", "tp-moyen-age",
+                "nouvel-an", "saint-valentin", "toussaint", "saint-jean", "mardi-gras", "chandeleur", "aid", "qc-action-de-grace", "pentecote",
+                "coupe-du-monde", "jeux-olympiques",
+                "france", "quebec", "canada", "belgique", "suisse-pays", "luxembourg", "angleterre", "ecosse", "irlande", "royaume-uni",
+                "etats-unis", "allemagne", "espagne", "italie", "portugal", "pays-bas", "grece", "pologne", "russie", "ukraine", "turquie", "japon",
+                "chine", "inde", "mexique", "bresil", "maroc", "algerie", "tunisie", "senegal", "australie", "europe", "afrique", "asie",
+                "amerique",
+            ),
             names,
             "A new noun starting with a capital or a number is shown with le, la or l'; add it here if it is a name",
         )
@@ -627,6 +636,15 @@ class BundledDeckTest {
                 "tp-premier-ministre" to "le Premier ministre / la Première ministre",
                 "tp-49-3" to "le 49.3",
                 "tp-moyen-age" to "le Moyen Âge",
+                "toussaint" to "la Toussaint",
+                "saint-jean" to "la Saint-Jean",
+                "mardi-gras" to "le Mardi gras",
+                "chandeleur" to "la Chandeleur",
+                "aid" to "l'Aïd",
+                "qc-action-de-grace" to "l'Action de grâce",
+                "pentecote" to "la Pentecôte",
+                "coupe-du-monde" to "la Coupe du monde",
+                "jeux-olympiques" to "les Jeux olympiques",
                 "tp-president-republique" to "le président de la République / la présidente de la République",
                 "tp-la-gauche" to "la gauche (politique)",
                 "tp-la-droite" to "la droite (politique)",
@@ -636,6 +654,50 @@ class BundledDeckTest {
                 "tp-rentree-litteraire" to "la rentrée littéraire",
                 "tp-transition-ecologique" to "la transition écologique",
                 "tp-echecs" to "les échecs",
+                "web" to "le web",
+                "nouvel-an" to "le Nouvel An",
+                "saint-valentin" to "la Saint-Valentin",
+                "jour-de-l-an" to "le jour de l'An",
+                "fete-nationale" to "la fête nationale",
+                "fete-des-meres" to "la fête des Mères",
+                "fete-des-peres" to "la fête des Pères",
+                "pere-noel" to "le père Noël",
+                "eau-du-robinet" to "l'eau du robinet",
+                "france" to "la France",
+                "quebec" to "le Québec",
+                "canada" to "le Canada",
+                "belgique" to "la Belgique",
+                "suisse-pays" to "la Suisse",
+                "luxembourg" to "le Luxembourg",
+                "angleterre" to "l'Angleterre",
+                "ecosse" to "l'Écosse",
+                "irlande" to "l'Irlande",
+                "royaume-uni" to "le Royaume-Uni",
+                "etats-unis" to "les États-Unis",
+                "allemagne" to "l'Allemagne",
+                "espagne" to "l'Espagne",
+                "italie" to "l'Italie",
+                "portugal" to "le Portugal",
+                "pays-bas" to "les Pays-Bas",
+                "grece" to "la Grèce",
+                "pologne" to "la Pologne",
+                "russie" to "la Russie",
+                "ukraine" to "l'Ukraine",
+                "turquie" to "la Turquie",
+                "japon" to "le Japon",
+                "chine" to "la Chine",
+                "inde" to "l'Inde",
+                "mexique" to "le Mexique",
+                "bresil" to "le Brésil",
+                "maroc" to "le Maroc",
+                "algerie" to "l'Algérie",
+                "tunisie" to "la Tunisie",
+                "senegal" to "le Sénégal",
+                "australie" to "l'Australie",
+                "europe" to "l'Europe",
+                "afrique" to "l'Afrique",
+                "asie" to "l'Asie",
+                "amerique" to "l'Amérique",
                 "lx-nord-noun" to "le nord",
                 "lx-sud-noun" to "le sud",
                 "lx-est-noun" to "l'est",
@@ -709,6 +771,7 @@ class BundledDeckTest {
         val others = listOf(
             "midi", "minuit", "bâbord", "tribord", "cache-cache", "colin-maillard", "internet", "antan", "berne", "cesse", "confesse",
             "conteste", "encombre", "guise", "main-forte", "partance", "passe-passe", "venant", "verse", "vrac",
+            "Pâques", "Halloween", "Haïti", "Hanoukka",
         )
         val alone = all.filter { Articles.takesNone(it) }
         assertEquals((months + others).sorted(), alone.map { it.term }.sorted())
@@ -747,7 +810,8 @@ class BundledDeckTest {
 
     @Test
     fun noWordIsInTwoDecks() {
-        val byTerm = all.filter { it.type == EntryType.Word }
+        // « Le Japon » is the country, « un japon » its porcelain.
+        val byTerm = all.filter { it.type == EntryType.Word && it.id != "lx-japon-noun" }
             .groupBy { "${it.term.lowercase()}|${it.pos}" }.filterValues { it.size > 1 }
         assertTrue(byTerm.isEmpty(), "Same word in several entries: ${byTerm.values.map { g -> g.map { it.id } }}")
     }

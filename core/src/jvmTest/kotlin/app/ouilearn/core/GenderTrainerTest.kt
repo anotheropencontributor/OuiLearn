@@ -11,6 +11,7 @@
 
 package app.ouilearn.core
 
+import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
@@ -196,7 +197,7 @@ class GenderTrainerTest {
         assertEquals(m, deckGender["honneur"])
         // la hauteur and the like are listed under -teur, which takes them first.
         val listed = (eur.exceptions + file.endings.first { it.ending == "teur" }.exceptions).map { it.term }
-        val missing = nouns.filter { it.term.endsWith("eur") && it.gender == Gender.Feminine && it.level <= Level.B1 && ' ' !in it.term && !it.unlisted }
+        val missing = nouns.filter { it.term.endsWith("eur") && it.gender == Gender.Feminine && it.level <= Level.B1 && ' ' !in it.term && !it.unlisted && !Articles.takesDefinite(it) }
             .map { it.term }.distinct() - listed.toSet()
         assertEquals(emptyList(), missing, "everyday feminine nouns in -eur that the lesson doesn't list")
     }

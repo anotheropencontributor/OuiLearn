@@ -42,6 +42,8 @@ class ReformSpellingTest {
     @Test
     fun aRespelledWordIsTheSameWordEitherWay() {
         for ((older, reformed) in listOf(
+            "tee-shirt" to "t-shirt", "des zombis" to "des zombies", "papi" to "papy", "mamie" to "mamy", "bouledogue" to "bulldog",
+            "shampooing" to "shampoing", "expresso" to "espresso", "il trimbale" to "il trimballe",
             "oignon" to "ognon", "des oignons" to "des ognons", "nénuphar" to "nénufar", "s'asseoir" to "s'assoir",
             "eczéma" to "exéma", "combative" to "combattive", "relais" to "relai", "interpeller" to "interpeler",
             "nous interpellons" to "nous interpelons", "ballotter" to "balloter", "je ballotte" to "je ballote",

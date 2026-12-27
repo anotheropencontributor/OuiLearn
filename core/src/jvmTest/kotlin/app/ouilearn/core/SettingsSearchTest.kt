@@ -27,8 +27,11 @@ class SettingsSearchTest {
     private val english = strings("values")
     private val french = strings("values-fr")
 
+    /** The French of Québec, which has a file of its own only for what differs. */
+    private val quebec = french + strings("values-fr-rCA")
+
     private fun finds(typed: String, vararg settings: String) {
-        for (language in listOf(english, french)) for (setting in settings) {
+        for (language in listOf(english, french, quebec)) for (setting in settings) {
             val texts = listOfNotNull(language.getValue(setting), language["${setting}_help"], language["${setting}_summary"])
             assertTrue(SettingsSearch(typed).matches(texts), "“$typed” doesn’t find ${language[setting]}")
         }
@@ -56,6 +59,10 @@ class SettingsSearchTest {
         finds("sync", "backup_export", "backup_import", "auto_backup")
         finds("forget", "settings_retention")
         finds("voix", "settings_test_voice")
+        finds("bug", "feedback_bug")
+        finds("bogue", "feedback_bug")
+        finds("licence", "about_title")
+        finds("target", "settings_retention", "settings_daily_goal")
     }
 
     @Test
@@ -72,13 +79,17 @@ class SettingsSearchTest {
         assertFalse(SettingsSearch("mute").matches(listOf("Daily goal")))
         assertFalse(SettingsSearch("dark").matches(listOf("Vibration")))
         assertFalse(SettingsSearch("font size").matches(listOf("Font for French text")))
+        assertFalse(SettingsSearch("theme").matches(listOf("Small tabs", "Appearance")))
+        assertFalse(SettingsSearch("privacy").matches(listOf("Compress backups", "About a tenth of the size")))
+        assertFalse(SettingsSearch("tutorial").matches(listOf("Tournesol", "Expressions et tournures")))
+        assertFalse(SettingsSearch("alarm").matches(listOf("Taux de rappel visé")))
         assertFalse(SettingsSearch("zzz").matches(listOf("Theme")))
     }
 
     /** A setting that is given another name must not leave the words here leading nowhere. */
     @Test
     fun everyWordLeadsToASetting() {
-        val said = (english.values + french.values + strings("values-en-rUS").values).map { listOf(it) }
+        val said = (english.values + french.values + quebec.values + strings("values-en-rUS").values).map { listOf(it) }
         val lost = SettingsSearch.NAMES.values.flatten().distinct().filter { to -> said.none { SettingsSearch.says(it, to) } }
         assertEquals(emptyList(), lost)
     }

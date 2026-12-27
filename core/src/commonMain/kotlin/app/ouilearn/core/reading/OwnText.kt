@@ -99,6 +99,9 @@ data class OwnParagraph(val fr: String, val en: String? = null) {
         const val PART = 1_500
         const val ENDS = ".!?…»”"
 
+        /** The spaces that keep a mark beside its word. */
+        const val STAYS_TOGETHER = "\u00A0\u202F"
+
         /** Where the first part of [text] ends: after a line, else a sentence, else a word. */
         fun partEnd(text: String): Int {
             val half = PART / 2
@@ -106,8 +109,9 @@ data class OwnParagraph(val fr: String, val en: String? = null) {
             val sentence = { i: Int -> text[i] == ' ' && text[i - 1] in ENDS && (2..4).all { text[i - it].isLetter() } && !text[i + 1].isLowerCase() }
             return (PART downTo half).firstOrNull { text[it] == '\n' }
                 ?: (PART downTo half).firstOrNull(sentence)
-                ?: (PART downTo half).firstOrNull { text[it].isWhitespace() }
-                ?: PART
+                ?: (PART downTo half).firstOrNull { text[it].isWhitespace() && text[it] !in STAYS_TOGETHER }
+                // Never between the two halves of an emoji.
+                ?: if (text[PART].isLowSurrogate()) PART - 1 else PART
         }
     }
 }

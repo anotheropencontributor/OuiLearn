@@ -51,14 +51,14 @@ class SettingsSearch(query: String) {
 
         /** What is typed, then what the settings say for it, in English and in French. */
         internal val NAMES: Map<String, List<String>> = """
-            notification notif alarm alert alarme alerte remind reminder rappel = reminder, rappel
+            notification notif alarm alert alarme alerte remind reminder rappel = reminder, rappel quotidien, heure du rappel, rappels
             language langue langage lang = language, langue
             translate translation traduire traduction = english under, anglais sous
             font typeface letter police caractere lettre = font, text size, police, taille du texte
             size bigger larger smaller big large small zoom scale taille grand petit gros agrandir grossir = text size, taille du texte
             dark night black sombre nuit noir = dark, black, sombre, noir
             light bright clair lumineux = light, clair
-            theme appearance apparence = theme, appearance, apparence
+            appearance apparence = appearance, apparence
             colour color palette couleur = colour, color, couleur
             sound noise mute silent silence quiet volume loud son bruit muet couper = sound, sons, effets sonores
             voice speech speak speaker tts audio pronunciation read aloud voix parler lire prononciation = voice, aloud, voix, audio
@@ -72,14 +72,15 @@ class SettingsSearch(query: String) {
             restore import recover restaurer importer recuperer = restore, restaurer
             export exporter = export
             delete erase clear remove reset restart supprimer effacer reinitialiser recommencer = reset, reinitialiser
-            tutorial tour guide help intro tutoriel visite aide = tour, visite guidee
+            tutorial tour guide help intro tutoriel visite aide = take the tour, visite guidee
             swear vulgar rude crude offensive adult sexual vulgaire grossier insulte = explicit
             level difficulty difficult hard easy niveau difficulte difficile facile = level, niveau
-            goal target objective objectif but = goal, objectif
+            goal objective objectif but = goal, objectif
+            target cible = memory target, daily goal, taux de rappel, objectif quotidien
             limit maximum max limite = per day, par jour
             gender masculine feminine genre masculin feminin = gender, genre
-            bug problem issue feedback contact error probleme erreur avis = report a bug, signaler un bug
-            version licence license privacy credit about confidentialite propos = about, a propos
+            bug bogue problem issue feedback contact email courriel error probleme erreur avis = report a bug, signaler un bug, signaler un bogue
+            version licence license privacy credit about confidentialite propos = about ouilearn, a propos de ouilearn
             icon logo icone = icon, icone
             awake sleep lock standby veille verrouiller = screen on, ecran allume
             accessibility eyes accessibilite yeux = contrast, text size, contraste, taille du texte

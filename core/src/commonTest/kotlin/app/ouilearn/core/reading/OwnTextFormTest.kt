@@ -369,6 +369,10 @@ class OwnTextFormTest {
 
         val noEnd = OwnText("Un", listOf(OwnParagraph("a".repeat(40_000)))).asReading("note-1").paragraphs
         assertEquals(40_000, noEnd.sumOf { it.fr.length })
+        val emoji = OwnText("Un", listOf(OwnParagraph("a" + "\uD83D\uDE00".repeat(5_000)))).asReading("note-1").paragraphs
+        assertTrue(emoji.none { it.fr.first().isLowSurrogate() || it.fr.last().isHighSurrogate() })
+        val shouts = OwnText("Un", listOf(OwnParagraph(List(900) { "oui\u00A0!" }.joinToString(" ").replace("! o", "!, o")))).asReading("note-1").paragraphs
+        assertTrue(shouts.size > 1 && shouts.none { it.fr.startsWith("!") })
         val verse = List(200) { "Au clair de la lune, mon ami Pierrot" }.joinToString("\n")
         assertEquals(verse, OwnText("Un", listOf(OwnParagraph(verse))).asReading("note-1").paragraphs.joinToString("\n") { it.fr })
     }

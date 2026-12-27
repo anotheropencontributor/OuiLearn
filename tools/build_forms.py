@@ -406,8 +406,8 @@ ID_POS = {"noun": "nom", "adj": "adjectif", "verb": "verbe", "adv": "adverbe"}
 
 def merged_readings(entries):
     """The card that stayed, with the part of speech of the card that left, for each noun and adjective
-    of one word merged into one card (ids.json, "renamed"): « ennemie », the adjective's feminine, is
-    then read as the noun card « ennemi »."""
+    of one word merged into one card (ids.json, "renamed"): « érudite », the adjective's feminine, is
+    then read as the noun card « érudit »."""
     renamed = json.loads((DECK_DIR / "ids.json").read_text(encoding="utf-8"))["entries"].get("renamed", {})
     by_id = {e["id"]: e for e in entries}
     found = []

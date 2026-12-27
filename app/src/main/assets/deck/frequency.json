@@ -14740,6 +14740,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "indoor"
    ]
   },
   {
@@ -35968,7 +35971,7 @@
    "level": "A1",
    "term": "cinéma",
    "en": [
-    "cinema",
+    "cinema (UK), movie theater (US)",
     "film-making"
    ],
    "pos": "nom",
@@ -41210,7 +41213,8 @@
     }
    ],
    "accept": [
-    "outdoors"
+    "outdoors",
+    "outdoor"
    ]
   },
   {
@@ -53526,6 +53530,13 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "synonyms": [
+    {
+     "term": "exo",
+     "register": "familier",
+     "region": "fr"
+    }
    ]
   },
   {
@@ -66246,7 +66257,8 @@
    "level": "B1",
    "term": "détacher",
    "en": [
-    "to untie, to detach"
+    "to untie, to detach",
+    "to remove the stains from"
    ],
    "pos": "verbe",
    "rank": 2428,
@@ -66981,7 +66993,8 @@
    "term": "griller",
    "en": [
     "to grill",
-    "to toast"
+    "to toast",
+    "(informal) to go through (a red light)"
    ],
    "pos": "verbe",
    "rank": 2456,
@@ -67136,7 +67149,8 @@
    "term": "tendance",
    "en": [
     "tendency",
-    "trend"
+    "trend",
+    "(c'est tendance) trendy, fashionable"
    ],
    "pos": "nom",
    "rank": 2462,
@@ -81537,7 +81551,8 @@
    "term": "gratter",
    "en": [
     "to scratch",
-    "(informal) to itch, to be itchy"
+    "(informal) to itch, to be itchy",
+    "to scrape, to scrape off"
    ],
    "pos": "verbe",
    "rank": 3031,
@@ -81553,9 +81568,6 @@
      "fr": "Ce pull me gratte.",
      "en": "This jumper makes me itch."
     }
-   ],
-   "accept": [
-    "to scrape"
    ]
   },
   {
@@ -86282,7 +86294,7 @@
    "term": "fermeture",
    "en": [
     "closing, closure",
-    "(fermeture éclair) zip"
+    "(fermeture éclair) zip (UK), zipper (US)"
    ],
    "pos": "nom",
    "rank": 3215,
@@ -91456,6 +91468,12 @@
     {
      "fr": "Elle travaille comme psychiatre à l'hôpital.",
      "en": "She works as a psychiatrist at the hospital."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "psy",
+     "register": "familier"
     }
    ]
   },
@@ -102442,7 +102460,7 @@
    "level": "A2",
    "term": "épicerie",
    "en": [
-    "grocer's, grocery shop, convenience store",
+    "grocer's (UK), grocery store (US), convenience store",
     "groceries"
    ],
    "pos": "nom",
@@ -110967,6 +110985,12 @@
      "fr": "Les décorations de Noël sont magnifiques cette année.",
      "en": "The Christmas decorations are beautiful this year."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "déco",
+     "register": "familier"
+    }
    ]
   },
   {
@@ -111542,6 +111566,12 @@
     {
      "fr": "Elle enseigne la philosophie à l'université.",
      "en": "She teaches philosophy at the university."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "philo",
+     "register": "familier"
     }
    ]
   },
@@ -115469,6 +115499,12 @@
    "accept": [
     "demo",
     "march"
+   ],
+   "synonyms": [
+    {
+     "term": "manif",
+     "register": "familier"
+    }
    ]
   },
   {
@@ -115692,7 +115728,8 @@
    "level": "B1",
    "term": "retrait",
    "en": [
-    "withdrawal"
+    "withdrawal",
+    "collection (of a parcel, an order)"
    ],
    "pos": "nom",
    "rank": 4387,
@@ -116994,7 +117031,8 @@
    "level": "B1",
    "term": "province",
    "en": [
-    "province"
+    "province",
+    "(France, la province) the rest of France, outside Paris"
    ],
    "pos": "nom",
    "rank": 4441,
@@ -130384,6 +130422,12 @@
      "fr": "Elle parle à une psychologue une fois par mois.",
      "en": "She talks to a psychologist once a month."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "psy",
+     "register": "familier"
+    }
    ]
   },
   {
@@ -140553,6 +140597,11 @@
     "drifter",
     "hobo",
     "vagabond"
+   ],
+   "synonyms": [
+    {
+     "term": "clochard"
+    }
    ]
   },
   {
@@ -178629,6 +178678,11 @@
      "fr": "Ses remarques étaient insultantes.",
      "en": "His remarks were insulting."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "offensant"
+    }
    ]
   },
   {
@@ -193214,6 +193268,9 @@
    "synonyms": [
     {
      "term": "vexant"
+    },
+    {
+     "term": "offensant"
     }
    ],
    "feminine": [
@@ -222233,6 +222290,11 @@
     {
      "fr": "La mortalité infantile a beaucoup diminué.",
      "en": "Infant mortality has greatly decreased."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "natalité"
     }
    ]
   },
@@ -270933,6 +270995,11 @@
      "fr": "J'ai dévoré ce polar en deux nuits.",
      "en": "I devoured this crime thriller in two nights."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "roman policier"
+    }
    ]
   },
   {
@@ -273740,6 +273807,11 @@
     {
      "fr": "Je ne suis aucunement responsable.",
      "en": "I am in no way responsible."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "nullement"
     }
    ]
   },
@@ -305660,6 +305732,9 @@
    "synonyms": [
     {
      "term": "sèche-cheveux"
+    },
+    {
+     "term": "étendoir"
     }
    ],
    "tags": [
@@ -331133,7 +331208,7 @@
   {
    "id": "lx-parcmetre-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "parcmètre",
    "en": [
     "parking meter"
@@ -331148,6 +331223,13 @@
     {
      "fr": "Je n'ai plus de monnaie pour le parcmètre.",
      "en": "I have no change left for the parking meter."
+    }
+   ],
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "parcomètre",
+     "region": "qc"
     }
    ]
   },
@@ -397568,7 +397650,7 @@
   {
    "id": "lx-chasse-neige-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "chasse-neige",
    "en": [
     "snowplough (UK), snowplow (US)",
@@ -397590,6 +397672,9 @@
     {
      "term": "charrue",
      "region": "qc"
+    },
+    {
+     "term": "déneigeuse"
     }
    ]
   },

@@ -7,6 +7,7 @@
 # The feminine shown on core and topic cards, which apply_feminines.py takes from forms.json. Written by tools/lock_deck.py --update; don't edit by hand.
 # key	term	feminine
 agent-de-police	agent de police	agente de police
+agent-immobilier	agent immobilier	agente immobilière
 agite	agité	agitée
 aguicheur	aguicheur	aguicheuse
 ancien-noun	ancien	ancienne
@@ -14,6 +15,8 @@ annonciateur	annonciateur	annonciatrice
 antediluvien	antédiluvien	antédiluvienne
 arpenteur	arpenteur	arpenteuse
 asexuel	asexuel	asexuelle
+assistant-social	assistant social	assistante sociale
+associatif	associatif	associative
 avine	aviné	avinée
 bambocheur	bambocheur	bambocheuse
 bisaieul	bisaïeul	bisaïeule
@@ -21,11 +24,17 @@ bisannuel	bisannuel	bisannuelle
 bosnien	bosnien	bosnienne
 bouvier	bouvier	bouvière
 cadavereux	cadavéreux	cadavéreuse
+camerounais	camerounais	camerounaise
 captieux	captieux	captieuse
 cavalier-adj	cavalier	cavalière
+chauffard	chauffard	chauffarde
+chef-d-entreprise	chef d'entreprise	cheffe d'entreprise
 clerical	clérical	cléricale
 clinquant	clinquant	clinquante
+clochard	clochard	clocharde
+colore	coloré	colorée
 compagnon-de-route	compagnon de route	compagne de route
+congolais	congolais	congolaise
 contre-intuitif	contre-intuitif	contre-intuitive
 contreproductif	contreproductif	contreproductive
 convers	convers	converse
@@ -56,6 +65,7 @@ enerve	énervé	énervée
 ennemi-adj	ennemi	ennemie
 escamoteur	escamoteur	escamoteuse
 etrique	étriqué	étriquée
+fait-maison	fait maison	faite maison
 fangeux	fangeux	fangeuse
 ferme-closed	fermé	fermée
 flagorneur	flagorneur	flagorneuse
@@ -67,6 +77,7 @@ gardien-de-but	gardien de but	gardienne de but
 geant-noun	géant	géante
 goulu	goulu	goulue
 homme-politique	homme politique	femme politique
+huissier	huissier	huissière
 immodere	immodéré	immodérée
 inamical	inamical	inamicale
 inclusif	inclusif	inclusive
@@ -75,25 +86,37 @@ incorporel	incorporel	incorporelle
 infamant	infamant	infamante
 infecond	infécond	inféconde
 insoucieux	insoucieux	insoucieuse
+inspirant	inspirant	inspirante
+ivoirien	ivoirien	ivoirienne
 lambin	lambin	lambine
 laudatif	laudatif	laudative
 lettre-adj	lettré	lettrée
 louangeur	louangeur	louangeuse
+luxembourgeois	luxembourgeois	luxembourgeoise
 madre	madré	madrée
 maitre-d-ecole	maître d'école	maîtresse d'école
 majeur-noun	majeur	majeure
 malaisant	malaisant	malaisante
+malentendant	malentendant	malentendante
+malien	malien	malienne
 malseant	malséant	malséante
+malvoyant	malvoyant	malvoyante
+meilleur-ami	meilleur ami	meilleure amie
 meilleur-better	meilleur	meilleure
 melioratif	mélioratif	méliorative
+migrant	migrant	migrante
 mirobolant	mirobolant	mirobolante
+montrealais	montréalais	montréalaise
+neo-zelandais	néo-zélandais	néo-zélandaise
 nigaud-adj	nigaud	nigaude
 non-croyant	non-croyant	non-croyante
 non-pratiquant	non-pratiquant	non-pratiquante
 odoriferant	odoriférant	odoriférante
+offensant	offensant	offensante
 omnipraticien	omnipraticien	omnipraticienne
 osmanli	osmanli	osmanlie
 paillard	paillard	paillarde
+participatif	participatif	participative
 pecheur-sinner	pécheur	pécheresse
 permis-adj	permis	permise
 pluriel-adj	pluriel	plurielle
@@ -106,11 +129,13 @@ qc-agent-de-bord	agent de bord	agente de bord
 qc-capotant	capotant	capotante
 qc-carreaute	carreauté	carreautée
 qc-conjoint-de-fait	conjoint de fait	conjointe de fait
+qc-courtier-immobilier	courtier immobilier	courtière immobilière
 qc-dispendieux	dispendieux	dispendieuse
 qc-epeurant	épeurant	épeurante
 qc-gossant	gossant	gossante
 qc-prepose-aux-beneficiaires	préposé aux bénéficiaires	préposée aux bénéficiaires
 qc-travailleur-autonome	travailleur autonome	travailleuse autonome
+qc-travailleur-social	travailleur social	travailleuse sociale
 qc-truckeur	truckeur	truckeuse
 qc-vidangeur	vidangeur	vidangeuse
 raconteur	raconteur	raconteuse
@@ -123,6 +148,7 @@ revulsant	révulsant	révulsante
 routier-noun	routier	routière
 secant	sécant	sécante
 seculier	séculier	séculière
+senegalais	sénégalais	sénégalaise
 seronegatif	séronégatif	séronégative
 sideral	sidéral	sidérale
 sous-qualifie	sous-qualifié	sous-qualifiée
@@ -173,3 +199,4 @@ usite	usité	usitée
 vert-de-rage	vert de rage	verte de rage
 vetilleux	vétilleux	vétilleuse
 voleur-a-la-tire	voleur à la tire	voleuse à la tire
+wallon	wallon	wallonne

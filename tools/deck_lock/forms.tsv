@@ -297,6 +297,7 @@ allaient	lx-aller-verb
 allais	lx-aller-verb
 allait	lx-aller-verb
 allant	lx-aller-verb lx-allant-adj lx-allant-noun
+allemagne	
 allemand	
 aller	lx-aller-verb lx-aller-noun
 aller-retour	
@@ -369,6 +370,7 @@ améliorer
 américain	
 américaine	lx-americain-adj
 américains	lx-americain-adj
+amérique	
 an	
 analyse	lx-analyse-noun lx-analyser-verb
 ancien	lx-ancien-adj ancien-noun
@@ -382,6 +384,7 @@ anges	lx-ange-noun
 angine	
 anglais	
 anglaise	lx-anglais-noun
+angleterre	
 anglican	
 angoisse	lx-angoisse-noun lx-angoisser-verb
 angoisses	lx-angoisse-noun lx-angoisser-verb
@@ -1270,6 +1273,7 @@ camping
 camps	lx-camp-noun
 caméra	
 cana	lx-caner-verb
+canada	
 canadien	
 canadienne	lx-canadien-adj
 canadiennes	lx-canadien-adj
@@ -1714,7 +1718,7 @@ colonial	lx-colonial-adj lx-colonial-noun
 coloniaux	lx-colonial-adj lx-colonial-noun
 colonie	
 colonies	lx-colonie-noun
-colorées	lx-colorer-verb
+colorées	colore lx-colorer-verb
 colosse	
 colère	
 combat	lx-combat-noun lx-combattre-verb
@@ -3352,6 +3356,7 @@ esclave
 esclaves	lx-esclave-noun
 espace	lx-espace-noun lx-espacer-verb
 espacées	lx-espacer-verb lx-espace-adj
+espagne	
 espagnol	
 espoir	
 espoirs	lx-espoir-noun
@@ -3391,6 +3396,7 @@ eu	lx-avoir-verb
 euphémisme	
 eurent	lx-avoir-verb
 euro	
+europe	
 euros	lx-euro-noun
 eusse	lx-avoir-verb
 eussent	lx-avoir-verb
@@ -3828,6 +3834,7 @@ fragments	lx-fragment-noun
 frais	lx-frais-adj lx-frais-noun *
 fraises	lx-fraise-noun
 franc	lx-franc-adj lx-franc-noun *
+france	
 franche	lx-franc-adj
 franchement	
 franches	lx-franc-adj
@@ -3835,6 +3842,7 @@ franchir
 franchirent	lx-franchir-verb
 franchise	lx-franchise-noun lx-franchiser-verb
 franchissait	lx-franchir-verb
+francophones	francophone
 francs	lx-franc-noun lx-franc-adj
 français	
 française	lx-francais-adj
@@ -4452,6 +4460,7 @@ inconscient	lx-inconscient-adj lx-inconscient-noun
 inconstante	lx-inconstant-adj
 inconvénients	lx-inconvenient-noun
 incroyable	lx-incroyable-adj lx-incroyable-noun
+inde	
 indemnisation	
 index	
 indicatif	lx-indicatif-noun lx-indicatif-adj
@@ -4680,6 +4689,7 @@ irréguliers	lx-irregulier-adj
 isole	lx-isoler-verb
 isolé	lx-isole-adj lx-isoler-verb
 issue	lx-issue-noun lx-issu-adj
+italie	
 italien	
 italienne	lx-italien-adj
 ivoire	
@@ -4887,6 +4897,7 @@ lave-vaisselle
 laver	
 lavé	lx-laver-verb
 lavée	lx-laver-verb
+laïcité	
 laïque	
 leader	
 lecteur	
@@ -4935,6 +4946,8 @@ liens	lx-lien-noun
 lient	lx-lier-verb
 lies	lx-lier-verb lx-lie-noun
 lieu	
+lieue	
+lieues	lieue
 lieutenant	
 lieutenant-colonel	
 lieux	lx-lieu-noun
@@ -5237,6 +5250,7 @@ mariés	lx-marier-verb lx-marie-adj lx-marie-noun
 mark	
 marketing	
 marks	lx-mark-noun
+maroc	
 marque	lx-marque-noun lx-marquer-verb
 marquer	
 marques	lx-marque-noun lx-marquer-verb
@@ -5357,6 +5371,7 @@ meurt	lx-mourir-verb
 meurtres	lx-meurtre-noun
 meurtrier	lx-meurtrier-noun lx-meurtrier-adj
 meurtrir	
+mexique	
 micro	
 micro-ondes	
 microphone	
@@ -6587,6 +6602,7 @@ portez	lx-porter-verb
 portiez	lx-porter-verb
 portrait	
 ports	lx-port-noun
+portugal	
 porté	lx-porter-verb
 portées	lx-porter-verb lx-portee-noun
 portés	lx-porter-verb
@@ -7037,6 +7053,7 @@ pyramidal
 pâle	
 pâli	lx-palir-verb
 pâlie	lx-palir-verb
+pâques	
 pâte	
 pâtes	lx-pate-noun
 pâtissier	
@@ -7069,6 +7086,7 @@ quantité
 quantités	lx-quantite-noun
 quarantaine	
 quarante	
+quarantième	
 quart	
 quartet	
 quartier	
@@ -7103,6 +7121,7 @@ quitté	lx-quitter-verb
 quittées	lx-quitter-verb
 quittés	lx-quitter-verb
 quotidien	lx-quotidien-noun lx-quotidien-adj
+québec	
 québécois	
 québécoise	lx-quebecois-adj
 raccourcis	lx-raccourci-noun lx-raccourcir-verb
@@ -7953,6 +7972,7 @@ saigne	lx-saigner-verb
 saigner	
 saine	lx-sain-adj
 saint	
+saint-jean	
 sainte	lx-saint-noun
 sais	lx-savoir-verb
 saisir	
@@ -9338,6 +9358,7 @@ vis	lx-vivre-verb lx-voir-verb lx-vis-noun
 visage	
 visas	lx-visa-noun lx-viser-verb
 viser	
+visioconférences	visioconference
 visite	lx-visite-noun lx-visiter-verb
 visitent	lx-visiter-verb
 visiter	
@@ -9482,6 +9503,7 @@ vœux	lx-voeu-noun
 wagon	
 water	
 wc	
+web	
 week-end	
 western	
 wifi	
@@ -9731,6 +9753,7 @@ zéro
 état	
 état-major	
 états	lx-etat-noun
+états-unis	
 étayer	
 étayé	lx-etayer-verb
 éteignait	lx-eteindre-verb

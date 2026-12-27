@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 48,
+ "version": 47,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -76690,7 +76690,8 @@
    ],
    "accept": [
     "currently",
-    "at present"
+    "at present",
+    "now"
    ]
   },
   {
@@ -77702,12 +77703,12 @@
     }
    ],
    "notes": "Ses changes with the person: j'en fais mes délices. Délice is masculine in the singular, but les délices is feminine.",
-   "unlisted": true,
-   "rare": true,
    "tags": [
     "feelings",
     "formal phrases"
-   ]
+   ],
+   "unlisted": true,
+   "rare": true
   },
   {
    "id": "faire-tache",

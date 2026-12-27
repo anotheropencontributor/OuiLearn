@@ -25,13 +25,13 @@ import app.ouilearn.ui.theme.Spacing
 
 /** The parts of a [FlowColumns], in the order they are read. */
 class FlowParts internal constructor() {
-    internal class Part(val keptWithNext: Boolean, val content: @Composable () -> Unit)
+    internal class Part(val keptWithNext: Boolean, val between: Boolean, val content: @Composable () -> Unit)
 
     internal val parts = mutableListOf<Part>()
 
-    /** A heading is [keptWithNext], so that it doesn't end a column. */
-    fun part(keptWithNext: Boolean = false, content: @Composable () -> Unit) {
-        parts += Part(keptWithNext, content)
+    /** A heading is [keptWithNext], so that it doesn't end a column. A line [between] two parts is left out at the top of one. */
+    fun part(keptWithNext: Boolean = false, between: Boolean = false, content: @Composable () -> Unit) {
+        parts += Part(keptWithNext || between, between, content)
     }
 }
 
@@ -70,6 +70,7 @@ fun FlowColumns(
             starts.forEachIndexed { i, from ->
                 var y = 0
                 for (at in from until starts.getOrElse(i + 1) { children.size }) {
+                    if (at == from && parts[at].between) continue
                     children[at].placeRelative(i * (width + across), y)
                     // What takes no room, such as a part that is hidden, leaves no gap either.
                     if (children[at].height > 0) y += children[at].height + down

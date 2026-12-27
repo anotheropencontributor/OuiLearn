@@ -211,19 +211,19 @@ fun AboutScreen(onBack: () -> Unit) {
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
-                part { Text(stringResource(Res.string.about_privacy), style = MaterialTheme.typography.bodyMedium) }
+                part(keptWithNext = true) { Text(stringResource(Res.string.about_privacy), style = MaterialTheme.typography.bodyMedium) }
                 part { PageLink(stringResource(Res.string.about_teacher), TEACHER_URL, linkStyle, openUrl) }
 
-                part(keptWithNext = true) { HorizontalDivider() }
+                part(between = true) { HorizontalDivider() }
                 part(keptWithNext = true) { Text(stringResource(Res.string.about_content_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) }
-                part { Text(stringResource(Res.string.about_content_body), style = MaterialTheme.typography.bodyMedium) }
+                part(keptWithNext = true) { Text(stringResource(Res.string.about_content_body), style = MaterialTheme.typography.bodyMedium) }
                 part { PageLink(stringResource(Res.string.about_licensing), LICENSING_URL, linkStyle, openUrl) }
 
-                part(keptWithNext = true) { HorizontalDivider() }
+                part(between = true) { HorizontalDivider() }
                 part(keptWithNext = true) { Text(stringResource(Res.string.about_ai_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) }
                 part { Text(stringResource(Res.string.about_ai_body, AUTHOR), style = MaterialTheme.typography.bodyMedium) }
 
-                part(keptWithNext = true) { HorizontalDivider() }
+                part(between = true) { HorizontalDivider() }
                 part(keptWithNext = true) { Text(stringResource(Res.string.about_credits), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) }
                 CREDITS.forEach { credit ->
                     part {

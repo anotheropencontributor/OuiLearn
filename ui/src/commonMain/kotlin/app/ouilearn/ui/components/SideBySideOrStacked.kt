@@ -30,7 +30,7 @@ import kotlin.math.roundToInt
  * above the other at full width when one doesn't. A plain Row with weights would break a long label
  * mid-word at large text sizes or in French. With [uneven], a long label may take some of a short
  * one's share before they stack. With [lead], the first takes all the room the others leave, and with
- * [wrap] too its label may take more lines there, as long as its longest word fits. With [trail], the last
+ * [wrap] too its label may take a second line there, as long as its longest word fits. With [trail], the last
  * takes that room. Without [fill], buttons side by side keep their own widths, for a page too wide to
  * fill with two of them.
  */
@@ -55,7 +55,7 @@ fun SideBySideOrStacked(
         val widths = when {
             !fill -> natural.takeIf { spare >= 0 }
             lead -> natural.mapIndexed { i, it -> if (i == 0) it + spare else it }
-                .takeIf { spare >= 0 || wrap && it.first() >= measurables.first().minIntrinsicWidth(Constraints.Infinity) }
+                .takeIf { spare >= 0 || wrap && it.first() >= measurables.first().minIntrinsicWidth(Constraints.Infinity) && measurables.first().minIntrinsicHeight(it.first()) <= measurables.first().minIntrinsicHeight(Constraints.Infinity) * 2 }
             trail -> natural.mapIndexed { i, it -> if (i == natural.lastIndex) it + spare else it }.takeIf { spare >= 0 }
             natural.all { it <= share } -> natural.map { share }
             uneven && spare >= 0 -> natural.map { it + spare / count }

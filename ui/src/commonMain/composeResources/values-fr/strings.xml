@@ -1629,6 +1629,7 @@
         <item quantity="other">%1$s résultats</item>
     </plurals>
     <string name="lessons_next">Prochaine leçon</string>
+    <string name="lessons_grammar">Grammaire : %1$s</string>
     <string name="lessons_start_next">Commencer la leçon</string>
     <string name="lessons_done">Terminée</string>
     <plurals name="lessons_show_done">

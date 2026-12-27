@@ -67,7 +67,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
-import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.LessonRecord
@@ -111,6 +110,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.lesson_stars
 import app.ouilearn.ui.res.lessons_done
+import app.ouilearn.ui.res.lessons_grammar
 import app.ouilearn.ui.res.lessons_hide_done
 import app.ouilearn.ui.res.lessons_level_complete
 import app.ouilearn.ui.res.lessons_level_progress
@@ -338,7 +338,7 @@ private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, modifie
             Text(stringResource(Res.string.lessons_next), style = MaterialTheme.typography.labelLarge)
             Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyLarge)
-            data.points.of(lesson.id)?.let { PointTag(it, french, colors.surface, colors.onSurface) }
+            data.points.beside(lesson.id, french)?.let { GrammarTag(it, colors.surface, colors.onSurface) }
             PanelButtons(Modifier.padding(top = Spacing.s)) {
                 Button(onClick = { onOpen(lesson.id) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff()) {
                     Text(stringResource(Res.string.lessons_start_next), textAlign = TextAlign.Center)
@@ -349,8 +349,8 @@ private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, modifie
 }
 
 @Composable
-private fun PointTag(point: GrammarPoint, french: Boolean, container: Color, content: Color) {
-    Tag(fr(point.name(french)), container, content, Modifier.padding(top = 4.dp))
+private fun GrammarTag(point: String, container: Color, content: Color) {
+    Tag(stringResource(Res.string.lessons_grammar, fr(point)), container, content, Modifier.padding(top = 4.dp))
 }
 
 @Composable
@@ -362,7 +362,7 @@ private fun LessonCard(lesson: Lesson, data: LessonsUi, french: Boolean, onOpen:
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleMedium)
                 Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-                data.points.of(lesson.id)?.let { PointTag(it, french, colors.secondaryContainer, colors.onSecondaryContainer) }
+                data.points.beside(lesson.id, french)?.let { GrammarTag(it, colors.secondaryContainer, colors.onSecondaryContainer) }
                 val stars = data.records[lesson.id]?.stars
                 if (stars != null && data.settings.lessonRewards) Stars(stars, Modifier.padding(top = 2.dp), size = 16.dp)
             }

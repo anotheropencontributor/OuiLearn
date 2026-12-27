@@ -114,6 +114,14 @@
      "quote": "Le renard prend le fromage.",
      "paragraph": 4
     }
+   ],
+   "said": [
+    "a1-verbs",
+    "a1-ir-re-verbs"
+   ],
+   "said_fr": [
+    "a1-verbs",
+    "a1-ir-re-verbs"
    ]
   },
   {
@@ -199,6 +207,12 @@
      "quote": "Il a mangé un peu d'herbe, il a dormi, il a regardé le ciel.",
      "paragraph": 3
     }
+   ],
+   "said": [
+    "a2-weekend"
+   ],
+   "said_fr": [
+    "a2-weekend"
    ]
   },
   {
@@ -246,6 +260,9 @@
      "quote": "Ma maîtresse est revenue et elle a vu le panier vide.",
      "paragraph": 3
     }
+   ],
+   "said": [
+    "a2-went"
    ]
   },
   {
@@ -285,6 +302,12 @@
      "quote": "les toits étaient encapuchonnés de neige",
      "paragraph": 0
     }
+   ],
+   "said": [
+    "b1-childhood"
+   ],
+   "said_fr": [
+    "b1-childhood"
    ]
   },
   {
@@ -330,6 +353,12 @@
      "quote": "Un an plus tard, le roi chassait dans la forêt. Le loup est venu vers lui",
      "paragraph": 3
     }
+   ],
+   "said": [
+    "b1-story"
+   ],
+   "said_fr": [
+    "b1-story"
    ]
   },
   {
@@ -372,6 +401,12 @@
      "quote": "J'irai par la forêt, j'irai par la montagne.",
      "paragraph": 0
     }
+   ],
+   "said": [
+    "b1-future"
+   ],
+   "said_fr": [
+    "b1-future"
    ]
   },
   {
@@ -412,6 +447,12 @@
      "quote": "Fogg est arrivé à Londres cinq minutes trop tard. Il avait perdu son pari.",
      "paragraph": 4
     }
+   ],
+   "said": [
+    "b1-plus-que-parfait"
+   ],
+   "said_fr": [
+    "b1-plus-que-parfait"
    ]
   },
   {
@@ -473,6 +514,9 @@
      "quote": "On rira d'un animal, mais parce qu'on aura surpris chez lui une attitude d'homme ou une expression humaine.",
      "paragraph": 0
     }
+   ],
+   "said_fr": [
+    "b2-futur-anterieur"
    ]
   },
   {
@@ -514,6 +558,12 @@
      "quote": "elle quitta sa maison de Saint-Melaine",
      "paragraph": 2
     }
+   ],
+   "said": [
+    "c1-passe-simple"
+   ],
+   "said_fr": [
+    "c1-passe-simple"
    ]
   },
   {
@@ -601,6 +651,12 @@
      "quote": "L'air serait plus propre, les rues moins bruyantes, et les enfants pourraient marcher sans danger.",
      "paragraph": 2
     }
+   ],
+   "said": [
+    "b1-advice"
+   ],
+   "said_fr": [
+    "b1-advice"
    ]
   },
   {
@@ -650,6 +706,12 @@
      "quote": "Si j'avais de l'esprit, reprit la Bête, je vous ferais un grand compliment",
      "paragraph": 3
     }
+   ],
+   "said": [
+    "b1-if"
+   ],
+   "said_fr": [
+    "b1-if"
    ]
   },
   {
@@ -689,6 +751,12 @@
      "quote": "Elle aurait pu redescendre, mais elle a décidé de se battre",
      "paragraph": 5
     }
+   ],
+   "said": [
+    "b2-regrets"
+   ],
+   "said_fr": [
+    "b2-regrets"
    ]
   },
   {
@@ -768,6 +836,12 @@
      "quote": "Que veux-tu que je fasse de cela ?",
      "paragraph": 11
     }
+   ],
+   "said": [
+    "b1-subjunctive"
+   ],
+   "said_fr": [
+    "b1-subjunctive"
    ]
   },
   {
@@ -841,6 +915,12 @@
      "quote": "le roi lui-même, ravi qu'on ait humilié le cardinal",
      "paragraph": 4
     }
+   ],
+   "said": [
+    "b2-subjunctive-past"
+   ],
+   "said_fr": [
+    "b2-subjunctive-past"
    ]
   },
   {
@@ -888,6 +968,12 @@
      "quote": "il a offensé la seule puissance qui ait la faculté de l'ouvrir",
      "paragraph": 1
     }
+   ],
+   "said": [
+    "c1-subjunctive"
+   ],
+   "said_fr": [
+    "c1-subjunctive"
    ]
   },
   {
@@ -931,6 +1017,12 @@
      "quote": "comme s'ils eussent été honteux de leur misère pendant le jour",
      "paragraph": 59
     }
+   ],
+   "said": [
+    "c2-literary-subjunctive"
+   ],
+   "said_fr": [
+    "c2-literary-subjunctive"
    ]
   },
   {
@@ -976,6 +1068,9 @@
      "quote": "En rentrant d'un voyage, il s'est perdu dans une forêt",
      "paragraph": 1
     }
+   ],
+   "said_fr": [
+    "b1-gerund"
    ]
   },
   {
@@ -1022,6 +1117,12 @@
      "quote": "Le premier qui, ayant enclos un terrain, s'avisa de dire : Ceci est à moi",
      "paragraph": 0
     }
+   ],
+   "said": [
+    "c1-participles"
+   ],
+   "said_fr": [
+    "c1-participles"
    ]
   },
   {
@@ -1248,6 +1349,12 @@
      "quote": "Pendant la nuit, Valjean s'est réveillé.",
      "paragraph": 3
     }
+   ],
+   "said": [
+    "a2-routine"
+   ],
+   "said_fr": [
+    "a2-routine"
    ]
   },
   {
@@ -1293,6 +1400,12 @@
      "quote": "j'aimerais avoir le temps de connaître les clients",
      "paragraph": 7
     }
+   ],
+   "said": [
+    "a2-savoir-connaitre"
+   ],
+   "said_fr": [
+    "a2-savoir-connaitre"
    ]
   },
   {
@@ -1344,6 +1457,13 @@
      "quote": "puis il avait essayé de s'enfuir plusieurs fois",
      "paragraph": 0
     }
+   ],
+   "said": [
+    "a2-verbs-a-de",
+    "c1-verb-prepositions"
+   ],
+   "said_fr": [
+    "c1-verb-prepositions"
    ]
   },
   {
@@ -1390,6 +1510,12 @@
      "quote": "À mon avis, il ne faut pas tout interdire d'un coup.",
      "paragraph": 4
     }
+   ],
+   "said": [
+    "a2-obligation"
+   ],
+   "said_fr": [
+    "a2-obligation"
    ]
   },
   {
@@ -1431,6 +1557,12 @@
      "quote": "L'année 1866 fut marquée par un événement bizarre",
      "paragraph": 0
     }
+   ],
+   "said": [
+    "b2-passive"
+   ],
+   "said_fr": [
+    "b2-passive"
    ]
   },
   {
@@ -1521,6 +1653,12 @@
      "quote": "cette rivière de diamants que tu m'as prêtée",
      "paragraph": 118
     }
+   ],
+   "said": [
+    "b2-agreement"
+   ],
+   "said_fr": [
+    "b2-agreement"
    ]
   },
   {
@@ -1569,6 +1707,12 @@
      "quote": "ce sont les vieillards",
      "paragraph": 1
     }
+   ],
+   "said": [
+    "c2-hard-agreement"
+   ],
+   "said_fr": [
+    "c2-hard-agreement"
    ]
   },
   {
@@ -1628,6 +1772,9 @@
      "quote": "de la soupe aux pois, des fèves au lard, du jambon, des œufs et des crêpes",
      "paragraph": 1
     }
+   ],
+   "said_fr": [
+    "a1-articles"
    ]
   },
   {
@@ -1672,6 +1819,12 @@
      "quote": "les gens, les chevaux, les chiens, et même le feu",
      "paragraph": 4
     }
+   ],
+   "said": [
+    "a1-plurals"
+   ],
+   "said_fr": [
+    "a1-plurals"
    ]
   },
   {
@@ -1719,6 +1872,16 @@
      "quote": "le moulin au premier, l'âne au deuxième",
      "paragraph": 0
     }
+   ],
+   "said": [
+    "a1-counting",
+    "a1-numbers",
+    "b1-numbers"
+   ],
+   "said_fr": [
+    "a1-counting",
+    "a1-numbers",
+    "b1-numbers"
    ]
   },
   {
@@ -1762,6 +1925,9 @@
      "quote": "Du métro à la maison, c'est quinze minutes à pied.",
      "paragraph": 5
     }
+   ],
+   "said_fr": [
+    "a1-au-du"
    ]
   },
   {
@@ -1805,6 +1971,9 @@
      "quote": "Ils descendent dans le puits et ils boivent beaucoup d'eau.",
      "paragraph": 1
     }
+   ],
+   "said_fr": [
+    "a1-market"
    ]
   },
   {
@@ -1853,6 +2022,12 @@
      "quote": "avec une profonde mélancolie",
      "paragraph": 0
     }
+   ],
+   "said": [
+    "c2-no-article"
+   ],
+   "said_fr": [
+    "c2-no-article"
    ]
   },
   {
@@ -1908,6 +2083,14 @@
      "quote": "Grand-mère, que vous avez de grandes dents !",
      "paragraph": 5
     }
+   ],
+   "said": [
+    "a1-adjectives",
+    "c1-adjective-place"
+   ],
+   "said_fr": [
+    "a1-adjectives",
+    "c1-adjective-place"
    ]
   },
   {
@@ -1959,6 +2142,12 @@
      "quote": "Un agneau buvait tranquillement dans une rivière.",
      "paragraph": 0
     }
+   ],
+   "said": [
+    "a2-adverbs"
+   ],
+   "said_fr": [
+    "a2-adverbs"
    ]
   },
   {
@@ -2005,6 +2194,9 @@
      "quote": "je renseigne chaque jour des visiteurs de plusieurs pays",
      "paragraph": 6
     }
+   ],
+   "said": [
+    "b1-indefinites"
    ]
   },
   {
@@ -2046,6 +2238,12 @@
      "quote": "Renart le renard n'a plus rien à manger, et sa famille a faim.",
      "paragraph": 0
     }
+   ],
+   "said": [
+    "a2-possessives"
+   ],
+   "said_fr": [
+    "a2-possessives"
    ]
   },
   {
@@ -2135,6 +2333,9 @@
      "quote": "J'ai mangé toutes ses salades et tous ses choux.",
      "paragraph": 2
     }
+   ],
+   "said_fr": [
+    "a2-tout"
    ]
   },
   {
@@ -2314,6 +2515,9 @@
      "quote": "Ce n'est pas lui, c'est moi !",
      "paragraph": 4
     }
+   ],
+   "said_fr": [
+    "a1-moi-toi"
    ]
   },
   {
@@ -2358,6 +2562,12 @@
      "quote": "Il est assis, et le pauvre enfant marche.",
      "paragraph": 2
     }
+   ],
+   "said": [
+    "b1-cest-il-est"
+   ],
+   "said_fr": [
+    "b1-cest-il-est"
    ]
   },
   {
@@ -2533,6 +2743,12 @@
      "quote": "Je n'en ai pas.",
      "paragraph": 4
     }
+   ],
+   "said": [
+    "b1-y-en"
+   ],
+   "said_fr": [
+    "b1-y-en"
    ]
   },
   {
@@ -2614,6 +2830,12 @@
      "quote": "Voici le premier point sur lequel nous appellerons l'attention.",
      "paragraph": 0
     }
+   ],
+   "said": [
+    "b2-dont-lequel"
+   ],
+   "said_fr": [
+    "b2-dont-lequel"
    ]
   },
   {
@@ -2665,6 +2887,12 @@
      "quote": "un chapelet de diamants qui leur parut entièrement semblable à celui qu'ils cherchaient",
      "paragraph": 91
     }
+   ],
+   "said": [
+    "b1-lequel-celui"
+   ],
+   "said_fr": [
+    "b1-lequel-celui"
    ]
   },
   {
@@ -2697,6 +2925,9 @@
      "quote": "Tu dis que tu as acheté une rivière de diamants pour remplacer la mienne ?",
      "paragraph": 124
     }
+   ],
+   "said_fr": [
+    "c1-possessive-pronouns"
    ]
   },
   {
@@ -2752,6 +2983,12 @@
      "quote": "Qu'est-ce que tu as là ?",
      "paragraph": 3
     }
+   ],
+   "said": [
+    "a1-questions"
+   ],
+   "said_fr": [
+    "a1-questions"
    ]
   },
   {
@@ -2844,6 +3081,12 @@
      "quote": "Le chat a demandé à l'ogre s'il pouvait se transformer en souris.",
      "paragraph": 5
     }
+   ],
+   "said": [
+    "b1-indirect-questions"
+   ],
+   "said_fr": [
+    "b1-indirect-questions"
    ]
   },
   {
@@ -2893,6 +3136,13 @@
      "quote": "un petit homme en bonnet de docteur a déclaré que tout l'univers avait été créé uniquement pour l'homme",
      "paragraph": 4
     }
+   ],
+   "said": [
+    "b2-reported",
+    "c1-reporting-verbs"
+   ],
+   "said_fr": [
+    "b2-reported"
    ]
   },
   {
@@ -2927,6 +3177,12 @@
      "quote": "Mme Loisel se sentit émue. Allait-elle lui parler ? Oui, certes.",
      "paragraph": 107
     }
+   ],
+   "said": [
+    "c2-free-indirect"
+   ],
+   "said_fr": [
+    "c2-free-indirect"
    ]
   },
   {
@@ -2970,6 +3226,12 @@
      "quote": "c'est à cette solennelle déclaration que vous devez d'être aujourd'hui des hommes libres",
      "paragraph": 4
     }
+   ],
+   "said": [
+    "c1-emphasis"
+   ],
+   "said_fr": [
+    "c1-emphasis"
    ]
   },
   {
@@ -2992,6 +3254,12 @@
    ],
    "also": [
     "b1-quebec"
+   ],
+   "said": [
+    "b2-quebec-speech"
+   ],
+   "said_fr": [
+    "b2-quebec-speech"
    ]
   },
   {
@@ -3030,6 +3298,12 @@
      "quote": "Les épées sont à peine sorties quand arrivent cinq gardes du cardinal",
      "paragraph": 3
     }
+   ],
+   "said": [
+    "c2-inversion"
+   ],
+   "said_fr": [
+    "c2-inversion"
    ]
   },
   {
@@ -3068,6 +3342,9 @@
      "quote": "que nous ne saurions remplir",
      "paragraph": 1
     }
+   ],
+   "said": [
+    "c2-literary-ne"
    ]
   },
   {
@@ -3154,6 +3431,14 @@
      "quote": "Mardi : tennis, de 18 h à 20 h",
      "paragraph": 1
     }
+   ],
+   "said": [
+    "a1-time",
+    "a2-times-dates"
+   ],
+   "said_fr": [
+    "a1-time",
+    "a2-times-dates"
    ]
   },
   {
@@ -3297,6 +3582,12 @@
      "quote": "Pendant dix ans, les Loisel ont travaillé pour rembourser leurs dettes.",
      "paragraph": 4
     }
+   ],
+   "said": [
+    "a2-how-long"
+   ],
+   "said_fr": [
+    "a2-how-long"
    ]
   },
   {
@@ -3344,6 +3635,14 @@
      "quote": "rentrer avant minuit, car tout redeviendrait comme avant",
      "paragraph": 4
     }
+   ],
+   "said": [
+    "b2-cause",
+    "c1-cause-shades"
+   ],
+   "said_fr": [
+    "b2-cause",
+    "c1-cause-shades"
    ]
   },
   {
@@ -3394,6 +3693,14 @@
      "quote": "Or, un soir, son mari rentra, l'air glorieux",
      "paragraph": 6
     }
+   ],
+   "said": [
+    "b2-debate",
+    "c1-connectors"
+   ],
+   "said_fr": [
+    "b2-debate",
+    "c1-connectors"
    ]
   },
   {
@@ -3450,6 +3757,12 @@
      "quote": "il va jusqu'à ce qu'il trouve des limites",
      "paragraph": 0
     }
+   ],
+   "said": [
+    "c1-time-clauses"
+   ],
+   "said_fr": [
+    "c1-time-clauses"
    ]
   },
   {
@@ -3494,6 +3807,12 @@
      "quote": "afin de se voir encore une fois dans sa gloire",
      "paragraph": 61
     }
+   ],
+   "said": [
+    "b2-purpose"
+   ],
+   "said_fr": [
+    "b2-purpose"
    ]
   },
   {
@@ -3547,6 +3866,13 @@
      "quote": "bien qu'il ne l'eût point encore vue, il se prit à l'aimer si fort",
      "paragraph": 1
     }
+   ],
+   "said": [
+    "b2-concession"
+   ],
+   "said_fr": [
+    "b2-concession",
+    "c2-nuance"
    ]
   },
   {
@@ -3589,6 +3915,12 @@
      "quote": "Il n'y a plus de lait, plus de pain et plus de fromage !",
      "paragraph": 3
     }
+   ],
+   "said": [
+    "a1-silent-letters"
+   ],
+   "said_fr": [
+    "a1-silent-letters"
    ]
   },
   {
@@ -3625,6 +3957,9 @@
      "quote": "il a couru plus vite que le vent",
      "paragraph": 4
     }
+   ],
+   "said_fr": [
+    "a1-nasal-vowels"
    ]
   },
   {
@@ -3668,6 +4003,12 @@
      "quote": "les arbres s'ouvrent devant lui",
      "paragraph": 5
     }
+   ],
+   "said": [
+    "a2-liaison"
+   ],
+   "said_fr": [
+    "a2-liaison"
    ]
   }
  ]

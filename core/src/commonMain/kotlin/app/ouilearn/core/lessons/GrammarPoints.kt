@@ -42,6 +42,10 @@ data class GrammarPoint(
     val search: List<String> = emptyList(),
     /** The lessons that teach it, in the order of the library, so the first is the one to open first. */
     val lessons: List<String>,
+    /** Those of its [lessons] whose English title and goal already say what [name] would. */
+    val said: List<String> = emptyList(),
+    /** The same for their French title and goal. */
+    @SerialName("said_fr") val saidFr: List<String> = emptyList(),
     /** Lessons that touch on it on the way to something else. */
     val also: List<String> = emptyList(),
     /** Common mistakes about it. */
@@ -105,6 +109,10 @@ class GrammarPoints(file: GrammarPointFile) {
 
     /** The point the lesson teaches, or null for a lesson with no grammar of its own. */
     fun of(lessonId: String): GrammarPoint? = byLesson[lessonId]
+
+    /** The name of the lesson's point, to show with its title and goal, or null when those say it already. */
+    fun beside(lessonId: String, french: Boolean): String? =
+        of(lessonId)?.takeIf { lessonId !in if (french) it.saidFr else it.said }?.name(french)
 
     /** The points a common mistake is about, usually one. */
     fun forMistake(mistakeId: String): List<GrammarPoint> = points.filter { mistakeId in it.mistakes }

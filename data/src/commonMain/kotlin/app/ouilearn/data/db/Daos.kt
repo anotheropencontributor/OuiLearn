@@ -612,7 +612,8 @@ interface CardDao {
      * [part] keeps only the expressions and idioms of the core deck ([PART_PHRASES]), only the
      * other words ([PART_WORDS]), only the sentences ([PART_SENTENCES]), or everything ([PART_ALL]).
      * Within a level, ranked words come by frequency and the rest in a fixed shuffled order (a hash of
-     * the row number), so the core deck's « à » phrases don't all come first. With [random], each level
+     * the row number), so the core deck's « à » phrases don't all come first. At C1 and C2, the core deck's
+     * words are rare ones and come after its expressions, except those of one region. With [random], each level
      * is shuffled instead. Either way the words of the other region come after the learner's own
      * [region]'s and the shared ones.
      *
@@ -668,7 +669,7 @@ interface CardDao {
             e.level, NOT EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)),
             e.region NOT IN ('All', :region),
             CASE WHEN :random THEN RANDOM() ELSE 0 END,
-            e.deck != 'core', COALESCE(e.rank, 999999),
+            e.deck != 'core', e.deck = 'core' AND e.type = 'Word' AND e.region = 'All' AND e.level IN ('C1', 'C2'), COALESCE(e.rank, 999999),
             CASE WHEN e.rank IS NULL THEN (e.rowid * 2654435761) % 4294967296 ELSE 0 END, e.id, c.direction
         LIMIT :limit
         """

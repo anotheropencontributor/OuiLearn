@@ -83,7 +83,7 @@ The counts of cards introduced, reviews against the limit, and reviews towards t
 
 Within that, **New card order** (`Settings.newCardOrder`) decides.
 
-**Common words, with expressions mixed in** (`ByLevel`) is the default. `CardDao.fresh` reads the core deck's expressions and idioms apart from the other words (`PART_PHRASES` and `PART_WORDS`), and `mixPhrases` mixes them level by level, so one new card in `phraseEvery` is an expression or idiom. That's one in 5 by default, and the learner can set 2 to 10.
+**Common words, with expressions mixed in** (`ByLevel`) is the default. `CardDao.fresh` reads the core deck's expressions and idioms apart from the other words (`PART_PHRASES` and `PART_WORDS`), and `mixPhrases` mixes them level by level, so one new card in `phraseEvery` comes from the core deck. That's one in 5 by default, and the learner can set 2 to 10. Most of these are expressions. The core deck also has words that no frequency list knows (*agent immobilier*, *stressé*), and they come among the expressions. At C1 and C2 such words are rare ones (*épaulard*), so they wait until the level's expressions have come.
 
 - Words come by frequency rank. The first phrases and the numbers have a rank of their own, in the order [CONTENT.md](CONTENT.md) gives. Entries without a rank come in a fixed shuffled order taken from their row number, not alphabetically.
 - The mix counts the words and expressions the learner has already started at each level (`CardDao.startedByLevel`), so it carries on across sessions. A learner who is behind on expressions gets one at once and then the usual mix.

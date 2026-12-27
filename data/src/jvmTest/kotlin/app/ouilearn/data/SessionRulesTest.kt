@@ -596,4 +596,15 @@ class SessionRulesTest {
         assertTrue(first.subList(8, 44).none { it.startsWith("p") })
         assertEquals("A2", listOf("g1", "g2", "g3", "g4"), fresh(settings).take(4))
     }
+
+    /** At C1 a word without a rank is rare, so it waits for the level's expressions. At B1 it's an everyday one and comes among them. */
+    @Test
+    fun rareWordsWaitForTheExpressionsOfTheirLevel() = runBlocking {
+        fun core(level: Level) = (1..10).flatMap { listOf(entry("$level-w$it", level), entry("$level-x$it", level, type = EntryType.Expression)) }
+        install("frequency", words("c", Level.C1, 60) + words("b", Level.B1, 60))
+        install("core", core(Level.C1) + core(Level.B1))
+        suspend fun fromCore(level: Level) = fresh(settings.copy(startLevel = level, newPerDay = 50)).filter { it.startsWith("$level-") }.map { it[3] }
+        assertEquals(List(10) { 'x' }, fromCore(Level.C1))
+        assertTrue('w' in fromCore(Level.B1))
+    }
 }

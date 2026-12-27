@@ -55,6 +55,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
@@ -103,6 +104,8 @@ import app.ouilearn.ui.res.triage_ignore_help
 import app.ouilearn.ui.res.triage_learn
 import app.ouilearn.ui.res.triage_learn_help
 import app.ouilearn.ui.res.triage_mix
+import app.ouilearn.ui.res.triage_none_body
+import app.ouilearn.ui.res.triage_none_title
 import app.ouilearn.ui.res.triage_progress
 import app.ouilearn.ui.res.triage_reassure
 import app.ouilearn.ui.res.triage_title
@@ -345,10 +348,12 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Text(stringResource(Res.string.triage_done_title), style = MaterialTheme.typography.headlineSmall)
+                    // Someone at the first level has never had anything to sort.
+                    val none = ui.settings.startLevel == Level.A1
+                    Text(stringResource(if (none) Res.string.triage_none_title else Res.string.triage_done_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
                     Spacer(Modifier.heightIn(min = 8.dp))
                     Text(
-                        stringResource(Res.string.triage_done_body),
+                        stringResource(if (none) Res.string.triage_none_body else Res.string.triage_done_body),
                         textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

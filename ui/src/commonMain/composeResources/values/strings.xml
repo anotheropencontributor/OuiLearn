@@ -1203,6 +1203,8 @@
     <string name="triage_unsure">Not sure</string>
     <string name="triage_done_title">All sorted</string>
     <string name="triage_done_body">Words to learn come first in your new cards. The ones you weren’t sure of come back within three days for a quick check, and the ones you know come back every few months. The ones you asked not to see again don’t come back. Undo works even after you close this screen.</string>
+    <string name="triage_none_title">Nothing to sort at A1</string>
+    <string name="triage_none_body">Easier words are the ones below your level, and A1 is the first level. If you move up, the words you haven’t met yet will be here to sort.</string>
     <string name="settings_start_level">Your level</string>
     <string name="settings_triage_summary">Sort words below your level: learn it, not sure, I know it, or don’t show again</string>
     <string name="settings_pure_black">Pure black in dark mode</string>

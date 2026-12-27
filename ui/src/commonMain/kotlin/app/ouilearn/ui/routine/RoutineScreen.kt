@@ -495,7 +495,12 @@ private fun AllDone(s: Settings, done: Set<RoutineStep>, week: WeekInUse?, vm: R
 /** The goals and the reminder, each a row or, on a wide page, a panel. */
 @Composable
 private fun Parts(s: Settings, goals: List<GoalProgress>, onOpen: (RoutinePart) -> Unit, panels: Boolean) {
-    val goalLines = if (goals.isEmpty()) stringResource(Res.string.routine_goals_none) else goals.map { goalSoFar(it) }.joinToString("\n")
+    val goalLines = when {
+        s.routine.goals.isEmpty() -> stringResource(Res.string.routine_goals_none)
+        // Counting how far they are takes a moment.
+        goals.isEmpty() -> s.routine.goals.map { goalLabel(it.kind) }.joinToString("\n")
+        else -> goals.map { goalSoFar(it) }.joinToString("\n")
+    }
     val times = s.reminderTimes.map { formatReminderTime(it) }.joinToString(", ")
     val reminder = if (s.remindersEnabled) stringResource(Res.string.routine_reminder_at, times) else stringResource(Res.string.routine_reminders)
     val when_ = stringResource(

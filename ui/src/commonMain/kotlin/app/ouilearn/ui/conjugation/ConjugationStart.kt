@@ -182,12 +182,14 @@ internal fun ConjugationStart(vm: ConjugationViewModel, padding: PaddingValues, 
     val mostSpare = with(LocalDensity.current) { MOST_SPARE.roundToPx() }
     LaunchedEffect(verbs, day) { if (verbs != null) vm.writeVerb(day) }
 
+    // A level with one tense so far is named by it.
+    val named = choices.tensesPicked || tenses.size == 1
     TrainerPage(
         padding,
         card = {
             TrainerCard(
-                title = if (choices.tensesPicked) tenseNames(tenses) else stringResource(Res.string.conj_card_level, level.name),
-                lines = listOfNotNull(if (choices.tensesPicked) null else tenseNames(tenses), detailLine(
+                title = if (named) tenseNames(tenses) else stringResource(Res.string.conj_card_level, level.name),
+                lines = listOfNotNull(if (named) null else tenseNames(tenses), detailLine(
                     if (choices.mode == ConjugationMode.Translate) directionName(choices.direction) else null,
                     stringResource(if (choices.commonVerbsFirst(level)) Res.string.conj_card_common else Res.string.conj_card_levels),
                     stringResource(if (!choices.typing) Res.string.conj_card_flip else if (vm.choosesFirst) Res.string.conj_card_choose else Res.string.conj_card_typed),

@@ -127,6 +127,7 @@ import app.ouilearn.ui.res.today_tile_situations
 import app.ouilearn.ui.res.today_tile_tenses
 import app.ouilearn.ui.res.today_tile_topics
 import app.ouilearn.ui.res.triage_done_title
+import app.ouilearn.ui.res.triage_none_title
 import app.ouilearn.ui.search.look
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
@@ -199,7 +200,7 @@ private fun TodayTile.line(ui: TilesUi): String? = when (this) {
     TodayTile.Conjugation -> {
         val tenses = ui.tenses.tenses
         val level = ui.tenses.level
-        if (level != null) stringResource(Res.string.conj_card_level, level.name)
+        if (level != null && tenses.size > 1) stringResource(Res.string.conj_card_level, level.name)
         else if (tenses.size <= NAMED_TENSES) tenses.map { tenseLabel(it) }.joinToString(", ")
         else tenseCount(ui)
     }
@@ -209,7 +210,7 @@ private fun TodayTile.line(ui: TilesUi): String? = when (this) {
     TodayTile.Mistakes -> ui.level.name
     TodayTile.EasierWords ->
         if (ui.untriaged > 0) minOf(ui.untriaged, FEW_WORDS).let { pluralStringResource(Res.plurals.today_tile_easier, it, it) }
-        else stringResource(Res.string.triage_done_title)
+        else stringResource(if (ui.level == Level.A1) Res.string.triage_none_title else Res.string.triage_done_title)
     TodayTile.Topics -> {
         val french = frenchUi()
         ui.topics.joinToString(", ") { it.title(french) }.ifEmpty { stringResource(Res.string.today_tile_topics) }

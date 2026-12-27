@@ -1,5 +1,5 @@
 {
- "version": 30,
+ "version": 1,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -13,7 +13,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "qc",
-   "note": "Written for OuiLearn. A text message between friends in Québec. Notice the Québec words: « allo » to say hi, « chandail » for a sweater, « tuque » for a woolly hat, « mitaines » for mittens, « souper » for the evening meal, and « fin de semaine » for the weekend.",
+   "note": "A text message between friends in Québec. Notice the Québec words: « allo » to say hi, « chandail » for a sweater, « tuque » for a woolly hat, « mitaines » for mittens, « souper » for the evening meal, and « fin de semaine » for the weekend.",
    "paragraphs": [
     {
      "fr": "Allo Sophie !",
@@ -112,7 +112,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. A note left by one flatmate for another in France. Notice « Salut » and « Bisous », the usual way to start and end a message to a friend, and « ne… plus » for things that have run out.",
+   "note": "A note left by one flatmate for another in France. Notice « Salut » and « Bisous », the usual way to start and end a message to a friend, and « ne… plus » for things that have run out.",
    "paragraphs": [
     {
      "fr": "Salut Léa !",
@@ -204,7 +204,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. Four small ads like those on a noticeboard in a French bakery or a town hall. Ads drop words to save space: « Cherche chambre » for « Je cherche une chambre ». Victor Hugo is one of the names most often given to French streets.",
+   "note": "Four small ads like those on a noticeboard in a French bakery or a town hall. Ads drop words to save space: « Cherche chambre » for « Je cherche une chambre ». Victor Hugo is one of the names most often given to French streets.",
    "paragraphs": [
     {
      "fr": "À vendre : vélo bleu, très bon état. Prix : 80 euros. Téléphonez le soir après 18 heures.",
@@ -1230,7 +1230,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. The board outside a small café in France. The « plat du jour » is one main dish that changes every day and usually costs less than the other main dishes. « Une carafe d'eau » is a jug of tap water, and you can ask for one in any French restaurant. Notice « au », « à la », and « aux » for what a dish is made with: « omelette au fromage », « tarte aux pommes ».",
+   "note": "The board outside a small café in France. The « plat du jour » is one main dish that changes every day and usually costs less than the other main dishes. « Une carafe d'eau » is a jug of tap water, and you can ask for one in any French restaurant. Notice « au », « à la », and « aux » for what a dish is made with: « omelette au fromage », « tarte aux pommes ».",
    "paragraphs": [
     {
      "fr": "Café de la Gare\nOuvert du lundi au vendredi, de 7 h à 19 h",
@@ -1436,7 +1436,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. A notice at a sports centre in France. Wednesday afternoon is for children because most French primary schools have no lessons then. Most public pools in France ask everyone to wear a swimming cap. Times on a notice use the 24-hour clock: « 19 h » is 7 p.m. Notice « jouer au tennis », with « à » for a sport you play.",
+   "note": "A notice at a sports centre in France. Wednesday afternoon is for children because most French primary schools have no lessons then. Most public pools in France ask everyone to wear a swimming cap. Times on a notice use the 24-hour clock: « 19 h » is 7 p.m. Notice « jouer au tennis », with « à » for a sport you play.",
    "paragraphs": [
     {
      "fr": "Centre sportif du Parc\nProgramme de la semaine",
@@ -1537,7 +1537,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "qc",
-   "note": "Written for OuiLearn. A message to a friend in Montréal. The metro station, the park, and the streets are real, and the house and its neighbours are invented. Outside staircases are typical of this part of the city. Notice the short commands of someone giving directions to a friend, « prends », « descends », « tourne », and the Québec words: « allo » to say hi, « souper » for having the evening meal, and « dépanneur » for a small shop that's open late.",
+   "note": "A message to a friend in Montréal. The metro station, the park, and the streets are real, and the house and its neighbours are invented. Outside staircases are typical of this part of the city. Notice the short commands of someone giving directions to a friend, « prends », « descends », « tourne », and the Québec words: « allo » to say hi, « souper » for having the evening meal, and « dépanneur » for a small shop that's open late.",
    "paragraphs": [
     {
      "fr": "Allo Nicolas !",
@@ -1654,7 +1654,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. Messages between neighbours in France. Notice « chez »: « chez moi » is my place, and « il vient chez moi » means he comes to my home. Mme is short for « madame ». You can meet the same four neighbours again at B1, in « L'affiche du local à poubelles ».",
+   "note": "Messages between neighbours in France. Notice « chez »: « chez moi » is my place, and « il vient chez moi » means he comes to my home. Mme is short for « madame ». You can meet the same four neighbours again at B1, in « L'affiche du local à poubelles ».",
    "paragraphs": [
     {
      "fr": "Dans l'entrée d'un immeuble, il y a des messages sur la porte.",
@@ -1780,7 +1780,7 @@
    "form": "story",
    "theme": "everyday",
    "region": "qc",
-   "note": "Written for OuiLearn. A family in Québec, where « fête » is the everyday word for a birthday. In France, people say « anniversaire ». « Tarte au sucre » is a favourite dessert in Québec, and « Patate » (potato) is a good name for a small dog. Notice « et toi ? » and « moi, je déteste… »: « toi » and « moi » put a person in the spotlight.",
+   "note": "A family in Québec, where « fête » is the everyday word for a birthday. In France, people say « anniversaire ». « Tarte au sucre » is a favourite dessert in Québec, and « Patate » (potato) is a good name for a small dog. Notice « et toi ? » and « moi, je déteste… »: « toi » and « moi » put a person in the spotlight.",
    "paragraphs": [
     {
      "fr": "Samedi, quatre heures. C'est la fête de grand-papa. Il a soixante-dix ans aujourd'hui, et toute la famille est chez nous.",
@@ -1915,7 +1915,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. A polite but firm email to a landlord in France. Notice the fixed phrases of a formal email: « Objet » for the subject line, « Bonjour Monsieur » to open, « Merci d'avance » and « Cordialement » to close. « Courriel » is the usual word for an email in Québec and the official one in France, where most people say « mail » or « e-mail ».",
+   "note": "A polite but firm email to a landlord in France. Notice the fixed phrases of a formal email: « Objet » for the subject line, « Bonjour Monsieur » to open, « Merci d'avance » and « Cordialement » to close. « Courriel » is the usual word for an email in Québec and the official one in France, where most people say « mail » or « e-mail ».",
    "paragraphs": [
     {
      "fr": "Objet : chauffage en panne",
@@ -2020,7 +2020,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. A child's holiday postcard to a grandmother. Brittany, in the far west of France, is known for its rain, its coast, and its crêpes. The card mixes the passé composé for what happened, the present, and the futur proche for tomorrow's plans.",
+   "note": "A child's holiday postcard to a grandmother. Brittany, in the far west of France, is known for its rain, its coast, and its crêpes. The card mixes the passé composé for what happened, the present, and the futur proche for tomorrow's plans.",
    "paragraphs": [
     {
      "fr": "Chère Mamie,",
@@ -2297,7 +2297,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "qc",
-   "note": "Written for OuiLearn. Every spring, when nights are still freezing and days are warmer, Quebecers go to a sugar shack in the countryside to eat and taste the new maple syrup. Québec produces most of the world's maple syrup. « Fèves au lard » is the Québec name for baked beans.",
+   "note": "Every spring, when nights are still freezing and days are warmer, Quebecers go to a sugar shack in the countryside to eat and taste the new maple syrup. Québec produces most of the world's maple syrup. « Fèves au lard » is the Québec name for baked beans.",
    "paragraphs": [
     {
      "fr": "Samedi dernier, je suis allée à la cabane à sucre avec mes collègues. C'est une tradition au Québec, au printemps, quand on récolte la sève des érables.",
@@ -3101,7 +3101,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. A note from a mother to her own father, who is spending the afternoon with his grandson. « Une angine » is a throat infection and has nothing to do with the heart: angina is « une angine de poitrine ». Notice « avoir mal à » for what hurts, and « il doit » for what the doctor said Hugo has to do.",
+   "note": "A note from a mother to her own father, who is spending the afternoon with his grandson. « Une angine » is a throat infection and has nothing to do with the heart: angina is « une angine de poitrine ». Notice « avoir mal à » for what hurts, and « il doit » for what the doctor said Hugo has to do.",
    "paragraphs": [
     {
      "fr": "Papa,",
@@ -3214,7 +3214,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "qc",
-   "note": "Written for OuiLearn. A shop in Québec just after Christmas. When nothing is wrong with an item, a shop there doesn't have to take it back, so people read the sign first. Prices are shown without tax, which is added at the till. Notice the Québec words: « chandail » for a sweater, « chum » for a boyfriend, « mitaines » for mittens, and « bienvenue » in answer to « merci », common in speech, though style guides prefer « de rien » or « je vous en prie ».",
+   "note": "A shop in Québec just after Christmas. When nothing is wrong with an item, a shop there doesn't have to take it back, so people read the sign first. Prices are shown without tax, which is added at the till. Notice the Québec words: « chandail » for a sweater, « chum » for a boyfriend, « mitaines » for mittens, and « bienvenue » in answer to « merci », common in speech, though style guides prefer « de rien » or « je vous en prie ».",
    "paragraphs": [
     {
      "fr": "Échanges et remboursements : 30 jours, avec la facture. Les articles en solde ne sont pas remboursés.",
@@ -3681,7 +3681,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. Two announcements in a French station, with the messages of a traveller and the friend she's visiting. Announcements are very formal: « à destination de » just means « pour », and « la gêne occasionnée » is the trouble a delay causes. The messages are in everyday French. Notice « rater un train », to miss it, and « venir chercher quelqu'un », to pick someone up.",
+   "note": "Two announcements in a French station, with the messages of a traveller and the friend she's visiting. Announcements are very formal: « à destination de » just means « pour », and « la gêne occasionnée » is the trouble a delay causes. The messages are in everyday French. Notice « rater un train », to miss it, and « venir chercher quelqu'un », to pick someone up.",
    "paragraphs": [
     {
      "fr": "Gare de Dijon, vendredi soir",
@@ -3819,7 +3819,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. An ad and a visit, in France. « Un deux-pièces » has a living room and one bedroom, and the kitchen and the bathroom aren't counted. A « dossier » is the set of papers that show who you are and what you earn. French law lists the ones an owner may ask for. Mme is short for « madame ». Notice « l'appartement me plaît », where the thing you like is the subject.",
+   "note": "An ad and a visit, in France. « Un deux-pièces » has a living room and one bedroom, and the kitchen and the bathroom aren't counted. A « dossier » is the set of papers that show who you are and what you earn. French law lists the ones an owner may ask for. Mme is short for « madame ». Notice « l'appartement me plaît », where the thing you like is the subject.",
    "paragraphs": [
     {
      "fr": "À louer : beau deux-pièces de 40 mètres carrés à Nantes, près du centre. Troisième étage sans ascenseur. Cuisine équipée, balcon. 680 euros par mois, charges comprises. Visites samedi matin.",
@@ -4065,7 +4065,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "qc",
-   "note": "Written for OuiLearn. Messages between neighbours in Québec. Gaspé is a town by the sea, a long day's drive from Montréal. Madame Gagnon says « tu » to Samuel, who is young, and he answers with « vous ». Notice the two past tenses: « j'ai fermé la porte » for one evening, and « il ne fermait jamais la porte » for what always happened.",
+   "note": "Messages between neighbours in Québec. Gaspé is a town by the sea, a long day's drive from Montréal. Madame Gagnon says « tu » to Samuel, who is young, and he answers with « vous ». Notice the two past tenses: « j'ai fermé la porte » for one evening, and « il ne fermait jamais la porte » for what always happened.",
    "paragraphs": [
     {
      "fr": "Madame Gagnon passe une semaine chez sa sœur, à Gaspé. Samuel, son voisin, s'occupe de son perroquet. Il s'appelle Capitaine.",
@@ -4182,7 +4182,7 @@
    "form": "story",
    "theme": "literature",
    "region": "fr",
-   "note": "Written for OuiLearn. A mystery in five short parts. Saint-Malo is a port in Brittany, with a railway station and old stone walls beside the sea. « Mamie » is what many children in France call their grandmother, and they go on saying it as adults. Watch the two past tenses: the passé composé moves the story on (« j'ai ouvert la valise »), and the imparfait paints what was there (« il pleuvait »). Some things that people say, or don't say, are clues.",
+   "note": "A mystery in five short parts. Saint-Malo is a port in Brittany, with a railway station and old stone walls beside the sea. « Mamie » is what many children in France call their grandmother, and they go on saying it as adults. Watch the two past tenses: the passé composé moves the story on (« j'ai ouvert la valise »), and the imparfait paints what was there (« il pleuvait »). Some things that people say, or don't say, are clues.",
    "paragraphs": [
     {
      "fr": "C'était un vendredi d'octobre. J'étais dans le train de Saint-Malo, où habite ma grand-mère. Deux jours plus tard, c'était son anniversaire : quatre-vingts ans !",
@@ -4737,7 +4737,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. A reader's letter to a local newspaper, on a debate many French towns have had since the 1990s, when cities such as Strasbourg, and later Bordeaux and Paris, cut back car traffic in their centres. Notice how the writer first grants the other side's points (« Bien sûr… ») before giving his own (« Mais… », « À mon avis… »).",
+   "note": "A reader's letter to a local newspaper, on a debate many French towns have had since the 1990s, when cities such as Strasbourg, and later Bordeaux and Paris, cut back car traffic in their centres. Notice how the writer first grants the other side's points (« Bien sûr… ») before giving his own (« Mais… », « À mon avis… »).",
    "paragraphs": [
     {
      "fr": "Courrier des lecteurs",
@@ -5049,7 +5049,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "qc",
-   "note": "Written for OuiLearn. Moving Day is a Québec custom that surprises visitors: more than a hundred thousand households move on or around the same day. Notice « divan », the usual Québec word for a sofa, « bail » (plural « baux ») for a lease, and the outdoor staircases typical of Montréal's older streets.",
+   "note": "Moving Day is a Québec custom that surprises visitors: more than a hundred thousand households move on or around the same day. Notice « divan », the usual Québec word for a sofa, « bail » (plural « baux ») for a lease, and the outdoor staircases typical of Montréal's older streets.",
    "paragraphs": [
     {
      "fr": "Au Québec, le 1er juillet, ce n'est pas seulement la fête du Canada. C'est aussi le jour où des centaines de milliers de personnes déménagent en même temps, parce que la plupart des baux se terminent le 30 juin.",
@@ -5727,7 +5727,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. A formal letter to an employer in France, « une lettre de motivation ». The opening and the long last sentence are fixed, and French people copy them too. Between them, a good letter stays simple: what you did, what you do now, and why this job. Notice the tenses: « j'ai travaillé pendant deux ans » for a job that is over, the imparfait for what she did there every day, and « depuis » with the present for the job she still has.",
+   "note": "A formal letter to an employer in France, « une lettre de motivation ». The opening and the long last sentence are fixed, and French people copy them too. Between them, a good letter stays simple: what you did, what you do now, and why this job. Notice the tenses: « j'ai travaillé pendant deux ans » for a job that is over, the imparfait for what she did there every day, and « depuis » with the present for the job she still has.",
    "paragraphs": [
     {
      "fr": "Samira Haddad\n12, rue du Port\n59000 Lille",
@@ -5872,7 +5872,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. A notice in a block of flats in France, and what the neighbours wrote under it. Paper and packaging go together in the yellow bin, and glass goes in containers in the street in many towns. The rules and the colours change a little from one town to another. The notice is polite on the surface: « je me permets de », « vous remercient », and « est prié de » are ways to tell people off without saying so. The answers show three ways to give an opinion: « je suis d'accord, mais… », « à mon avis », and « je trouve que ».",
+   "note": "A notice in a block of flats in France, and what the neighbours wrote under it. Paper and packaging go together in the yellow bin, and glass goes in containers in the street in many towns. The rules and the colours change a little from one town to another. The notice is polite on the surface: « je me permets de », « vous remercient », and « est prié de » are ways to tell people off without saying so. The answers show three ways to give an opinion: « je suis d'accord, mais… », « à mon avis », and « je trouve que ».",
    "paragraphs": [
     {
      "fr": "Chers voisins,",
@@ -6737,7 +6737,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "qc",
-   "note": "Written for OuiLearn. Pages from a diary in Montréal. Notice how the tenses share the work: the passé composé for what happened, the imparfait for what was going on, and the plus-que-parfait (« que j'avais commencé ») for what came before. Québec words: « cellulaire » for a mobile phone, « cadran », an informal word for an alarm clock, and « manquer l'autobus », where people in France usually say « rater le bus ».",
+   "note": "Pages from a diary in Montréal. Notice how the tenses share the work: the passé composé for what happened, the imparfait for what was going on, and the plus-que-parfait (« que j'avais commencé ») for what came before. Québec words: « cellulaire » for a mobile phone, « cadran », an informal word for an alarm clock, and « manquer l'autobus », where people in France usually say « rater le bus ».",
    "paragraphs": [
     {
      "fr": "Lundi\nHier soir, mon cellulaire est tombé dans l'évier pendant que je faisais la vaisselle. À la boutique, on m'a dit que la réparation prendrait une semaine. Une semaine ! J'ai ri, puis j'ai compris que ce n'était pas une blague.",
@@ -7879,7 +7879,7 @@
    "form": "everyday",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. A morning in a French company, seen through its emails. Office French has two voices, and here they collide: the polite one, meant for everyone (« je compte sur la bonne volonté de chacun », « sauf erreur de ma part », « merci de ne pas tenir compte de »), and the one people use between friends (« elle est gonflée », « on déjeune dehors ? »). Look at how each message ends as well. « Bien à vous » is courteous, and when a sender who used it at nine o'clock signs with a name alone at a quarter to ten, something has changed.",
+   "note": "A morning in a French company, seen through its emails. Office French has two voices, and here they collide: the polite one, meant for everyone (« je compte sur la bonne volonté de chacun », « sauf erreur de ma part », « merci de ne pas tenir compte de »), and the one people use between friends (« elle est gonflée », « on déjeune dehors ? »). Look at how each message ends as well. « Bien à vous » is courteous, and when a sender who used it at nine o'clock signs with a name alone at a quarter to ten, something has changed.",
    "paragraphs": [
     {
      "fr": "De : Sandrine Vasselot\nÀ : tout le personnel\nObjet : cuisine du troisième étage\nLundi, 9 h 02",
@@ -8088,7 +8088,7 @@
    "form": "press",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. A feature article of the kind that French local papers print at weekends. Valbrune and its people are invented, but book boxes are found all over France, often in old phone boxes, and the arguments about people who empty them to sell the books are real. Notice the tools of the trade: a short opening paragraph that sums up the subject (« le chapeau »), scenes in the present tense, and a different verb almost every time somebody is quoted (« assure », « reconnaît », « résume »), with « nie » for what she won't admit.",
+   "note": "A feature article of the kind that French local papers print at weekends. Valbrune and its people are invented, but book boxes are found all over France, often in old phone boxes, and the arguments about people who empty them to sell the books are real. Notice the tools of the trade: a short opening paragraph that sums up the subject (« le chapeau »), scenes in the present tense, and a different verb almost every time somebody is quoted (« assure », « reconnaît », « résume »), with « nie » for what she won't admit.",
    "paragraphs": [
     {
      "fr": "Chacun peut y prendre un livre, chacun peut en laisser un. À Valbrune, l'ancienne cabine téléphonique de la place du marché est devenue une boîte à livres : une bibliothèque sans carte, sans horaires et sans gardien. Nous y avons passé une semaine. Elle est moins tranquille qu'elle n'en a l'air.",
@@ -8267,7 +8267,7 @@
    "form": "press",
    "theme": "everyday",
    "region": "qc",
-   "note": "Written for OuiLearn. A radio interview in Montréal. The programme and its guest are invented, but the work is as she describes it: once enough snow has fallen, orange signs go up, tow trucks sound a siren to warn the last drivers, and snowblowers load the snow into trucks, street by street. The language is that of a relaxed conversation on Québec radio, with « nous autres » for « nous », « il y avait combien de femmes » instead of « combien de femmes y avait-il », and the words « auto », « banc de neige », « pelleter », and « envoyer la main ».",
+   "note": "A radio interview in Montréal. The programme and its guest are invented, but the work is as she describes it: once enough snow has fallen, orange signs go up, tow trucks sound a siren to warn the last drivers, and snowblowers load the snow into trucks, street by street. The language is that of a relaxed conversation on Québec radio, with « nous autres » for « nous », « il y avait combien de femmes » instead of « combien de femmes y avait-il », and the words « auto », « banc de neige », « pelleter », and « envoyer la main ».",
    "paragraphs": [
     {
      "fr": "L'animatrice : Il est six heures dix, et vous écoutez « Pendant que vous dormez ». Mon invitée n'a pas fermé l'œil de la nuit. Mireille Bouchard déneige les rues de Montréal depuis vingt-deux hivers, au volant d'une souffleuse. Bonjour, Mireille. Vous tenez encore debout ?\nMireille : Bonjour ! Debout, oui. Pour la conversation, on va voir.",
@@ -12653,7 +12653,7 @@
    "form": "press",
    "theme": "everyday",
    "region": "fr",
-   "note": "Written for OuiLearn. A restaurant review. The place is invented, and so is the critic, who speaks of himself or herself as « nous », as French critics often do. Very little here is said straight out. « Elle n'est pas mauvaise » is faint praise, « des gigots se sont plaints pour moins que cela » plays on what people say of a small offence (« on s'est fâché pour moins que ça », people have got angry over less), and « entrée » means two things here. The compliments are sincere, which is why they are precise.",
+   "note": "A restaurant review. The place is invented, and so is the critic, who speaks of himself or herself as « nous », as French critics often do. Very little here is said straight out. « Elle n'est pas mauvaise » is faint praise, « des gigots se sont plaints pour moins que cela » plays on what people say of a small offence (« on s'est fâché pour moins que ça », people have got angry over less), and « entrée » means two things here. The compliments are sincere, which is why they are precise.",
    "paragraphs": [
     {
      "fr": "Il faut réserver trois semaines à l'avance chez Germination lente, ce qui laisse le temps d'avoir faim. C'est une sage précaution.",
@@ -12817,7 +12817,7 @@
    "form": "press",
    "theme": "ideas",
    "region": "fr",
-   "note": "Written for OuiLearn. An opinion piece (« une tribune ») and a reader's answer, in an invented newspaper. When to say « tu » is a real and endless subject in France, where many brands and employers have taken it up. In Québec, « tu » comes sooner between strangers, though many people still begin with « vous ». « Nous n'avons pas gardé les cochons ensemble » (we didn't keep pigs together) is what a French person says, or thinks, when somebody is too familiar. Both writers argue with pictures as much as with reasons: follow the door from one letter to the other.",
+   "note": "An opinion piece (« une tribune ») and a reader's answer, in an invented newspaper. When to say « tu » is a real and endless subject in France, where many brands and employers have taken it up. In Québec, « tu » comes sooner between strangers, though many people still begin with « vous ». « Nous n'avons pas gardé les cochons ensemble » (we didn't keep pigs together) is what a French person says, or thinks, when somebody is too familiar. Both writers argue with pictures as much as with reasons: follow the door from one letter to the other.",
    "paragraphs": [
     {
      "fr": "Samedi, une banque m'a tutoyé. « Ton relevé est disponible, Bertrand ! » Le lendemain, ce fut une marque de chaussettes, qui voulait savoir si j'étais « prêt pour l'aventure ». J'ai cinquante-huit ans, un crédit immobilier et des pieds ordinaires. Je ne me souviens pas d'avoir gardé les cochons avec ces gens-là.",
@@ -12982,7 +12982,7 @@
    "form": "press",
    "theme": "ideas",
    "region": "qc",
-   "note": "Written for OuiLearn. The script of a podcast (« un balado », in Québec). The programme is invented, but the architect, the dates, and the letter to the newspaper are real. Notice how a careful storyteller marks what is only claimed, with the conditionnel (« serait », is supposed to be) or a verb such as « affirme-t-elle », and what is only likely, with « sans doute » (no doubt, probably).",
+   "note": "The script of a podcast (« un balado », in Québec). The programme is invented, but the architect, the dates, and the letter to the newspaper are real. Notice how a careful storyteller marks what is only claimed, with the conditionnel (« serait », is supposed to be) or a verb such as « affirme-t-elle », and what is only likely, with « sans doute » (no doubt, probably).",
    "paragraphs": [
     {
      "fr": "Bruit de circulation. Un clignotant.",
@@ -20916,7 +20916,7 @@
    "form": "essay",
    "theme": "ideas",
    "region": "fr",
-   "note": "Written for OuiLearn. An essay in the French tradition that began with Montaigne, whose chapters have titles such as « De l'oisiveté » and « De l'amitié »: a small subject, looked at from every side, in the first person. The philosopher in the forests is a wink at Rousseau, who imagined human beings before society living there alone. The calculation about the tills is right. Notice « que n'ont-ils attendu », a literary way to express a regret (if only they had), where « ne » stands without « pas ».",
+   "note": "An essay in the French tradition that began with Montaigne, whose chapters have titles such as « De l'oisiveté » and « De l'amitié »: a small subject, looked at from every side, in the first person. The philosopher in the forests is a wink at Rousseau, who imagined human beings before society living there alone. The calculation about the tills is right. Notice « que n'ont-ils attendu », a literary way to express a regret (if only they had), where « ne » stands without « pas ».",
    "paragraphs": [
     {
      "fr": "Il n'est guère de lieu où l'on pense aussi mal, et aussi longtemps, que dans une file d'attente. J'ai pourtant fini par y prendre goût. C'est peut-être le dernier endroit public où personne ne nous demande notre avis.",
@@ -21086,7 +21086,7 @@
    "form": "story",
    "theme": "literature",
    "region": "qc",
-   "note": "Written for OuiLearn. A short story set in Québec, told in the passé simple, as literary French still does today. « Un préposé » is short for « préposé aux bénéficiaires », someone who helps residents and patients in their daily care, and « stationnement » is the Québec word for a car park. The narrator hardly ever names what she feels. Watch what she says instead: a verb that would suit a lamp, a nod, a number of trips. The story never explains its title, but every « quatrième étage » in it is said in a different way.",
+   "note": "A short story set in Québec, told in the passé simple, as literary French still does today. « Un préposé » is short for « préposé aux bénéficiaires », someone who helps residents and patients in their daily care, and « stationnement » is the Québec word for a car park. The narrator hardly ever names what she feels. Watch what she says instead: a verb that would suit a lamp, a nod, a number of trips. The story never explains its title, but every « quatrième étage » in it is said in a different way.",
    "paragraphs": [
     {
      "fr": "On m'avait payée cent dollars pour une matinée. J'avais vingt-six ans, un loyer en retard et une voix qu'un professeur de diction avait déclarée « neutre, mais qui sourit ». Dans un studio grand comme un placard, j'avais lu des étages, du premier au quarantième, puis « sous-sol », « rez-de-chaussée », « attention à la fermeture des portes ». L'ingénieur du son m'avait fait recommencer le quatrième : je le disais, paraît-il, comme une mauvaise nouvelle.",

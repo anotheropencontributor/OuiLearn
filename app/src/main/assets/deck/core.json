@@ -5044,7 +5044,7 @@
      "term": "être en pétard",
      "register": "familier",
      "region": "fr",
-     "card": "lx-petard-noun"
+     "card": "fr-etre-en-petard"
     }
    ],
    "uses": [
@@ -87182,6 +87182,1201 @@
    "tags": [
     "work and money",
     "formal phrases"
+   ]
+  },
+  {
+   "id": "tout-de-go",
+   "type": "expression",
+   "level": "C1",
+   "term": "tout de go",
+   "en": [
+    "straight out, just like that"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Elle m'a demandé tout de go combien je gagnais.",
+     "en": "She asked me straight out how much I earned."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "d'emblée"
+    }
+   ],
+   "notes": "It has nothing to do with le go, the board game.",
+   "tags": [
+    "adverb phrases",
+    "talking and lies"
+   ],
+   "accept": [
+    "bluntly",
+    "directly",
+    "point-blank"
+   ]
+  },
+  {
+   "id": "prendre-son-pied",
+   "type": "expression",
+   "level": "B2",
+   "term": "prendre son pied",
+   "en": [
+    "to have a great time, to have a ball"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Elle prend son pied quand elle joue de la batterie.",
+     "en": "She has a great time when she plays the drums."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "s'éclater",
+     "register": "familier"
+    }
+   ],
+   "notes": "Son changes with the person: je prends mon pied, on prend notre pied.",
+   "tags": [
+    "body idioms",
+    "feelings"
+   ],
+   "accept": [
+    "to get a kick out of it",
+    "to have a blast",
+    "to really enjoy oneself"
+   ]
+  },
+  {
+   "id": "pas-tes-oignons",
+   "type": "expression",
+   "level": "B2",
+   "term": "c'est pas tes oignons / ce ne sont pas tes oignons",
+   "en": [
+    "it's none of your business"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Combien je gagne ? Ce ne sont pas tes oignons !",
+     "en": "How much do I earn? It's none of your business!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "occupe-toi de tes oignons",
+     "register": "familier"
+    }
+   ],
+   "notes": "Tes changes with the person: c'est pas mes oignons (it's none of my business).",
+   "uses": [
+    "reproach"
+   ],
+   "tags": [
+    "food idioms",
+    "reactions"
+   ],
+   "accept": [
+    "mind your own business",
+    "that has nothing to do with you"
+   ]
+  },
+  {
+   "id": "faire-gaffe",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire gaffe (à)",
+   "en": [
+    "to watch out, to be careful"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Fais gaffe, le sol est mouillé !",
+     "en": "Watch out, the floor's wet!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire attention (à)"
+    }
+   ],
+   "notes": "Une gaffe alone is a blunder.",
+   "uses": [
+    "advise"
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to mind",
+    "to pay attention"
+   ]
+  },
+  {
+   "id": "chasse-d-eau",
+   "type": "word",
+   "level": "B1",
+   "term": "chasse d'eau",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "flush (of a toilet)"
+   ],
+   "examples": [
+    {
+     "fr": "N'oublie pas de tirer la chasse d'eau.",
+     "en": "Don't forget to flush the toilet."
+    }
+   ],
+   "notes": "« Tirer la chasse d'eau », or just « tirer la chasse », is to flush the toilet. Plural: des chasses d'eau.",
+   "accept": [
+    "toilet flush"
+   ]
+  },
+  {
+   "id": "a-poil",
+   "type": "expression",
+   "level": "B2",
+   "term": "à poil",
+   "en": [
+    "naked, stark naked"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il s'est baigné à poil dans le lac.",
+     "en": "He went swimming naked in the lake."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "nu"
+    }
+   ],
+   "notes": "Un chien à poil long is a long-haired dog.",
+   "tags": [
+    "body idioms",
+    "looks and character"
+   ],
+   "accept": [
+    "in the buff",
+    "in the nude",
+    "starkers"
+   ]
+  },
+  {
+   "id": "pompes-funebres",
+   "type": "word",
+   "level": "B2",
+   "term": "pompes funèbres",
+   "pos": "nom",
+   "gender": "fpl",
+   "en": [
+    "undertaker's, funeral home"
+   ],
+   "examples": [
+    {
+     "fr": "Les pompes funèbres s'occupent du transport du cercueil.",
+     "en": "The undertaker's is seeing to the transport of the coffin."
+    }
+   ],
+   "notes": "Always plural. « Pompe » is an old word for ceremony here, not a pump.",
+   "accept": [
+    "funeral director's",
+    "funeral parlour"
+   ]
+  },
+  {
+   "id": "ca-fait-un-bail",
+   "type": "expression",
+   "level": "B2",
+   "term": "ça fait un bail",
+   "en": [
+    "it's been ages"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ça fait un bail qu'on ne s'est pas vus !",
+     "en": "It's been ages since we last saw each other!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça fait longtemps"
+    }
+   ],
+   "notes": "Un bail is a lease, which lasts for years.",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "it's been yonks",
+    "it's been a long time",
+    "it's been a while",
+    "long time no see"
+   ]
+  },
+  {
+   "id": "clou-de-girofle",
+   "type": "word",
+   "level": "B2",
+   "term": "clou de girofle",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "clove (spice)"
+   ],
+   "examples": [
+    {
+     "fr": "J'ajoute un clou de girofle dans le vin chaud.",
+     "en": "I add a clove to the mulled wine."
+    }
+   ],
+   "notes": "Named after its shape, like a small nail. Plural: des clous de girofle."
+  },
+  {
+   "id": "damer-le-pion",
+   "type": "expression",
+   "level": "C1",
+   "term": "damer le pion (à qqn)",
+   "en": [
+    "to get the better of, to outdo"
+   ],
+   "examples": [
+    {
+     "fr": "Cette petite entreprise a damé le pion aux géants du secteur.",
+     "en": "This small company has got the better of the giants of the industry."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "surpasser"
+    }
+   ],
+   "notes": "From draughts, where a piece that crosses the board is crowned.",
+   "tags": [
+    "object idioms",
+    "work and money"
+   ],
+   "accept": [
+    "to beat",
+    "to outsmart",
+    "to outplay"
+   ]
+  },
+  {
+   "id": "fr-avoir-la-patate",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir la patate",
+   "en": [
+    "to be full of energy, to be on top form"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Tu as la patate ce matin !",
+     "en": "You're full of energy this morning!",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "avoir la pêche",
+     "register": "familier",
+     "region": "fr",
+     "card": "avoir-la-peche"
+    },
+    {
+     "term": "avoir la frite",
+     "register": "familier",
+     "region": "fr",
+     "card": "avoir-la-frite"
+    }
+   ],
+   "uses": [
+    "feelings"
+   ],
+   "tags": [
+    "food idioms",
+    "feelings"
+   ],
+   "accept": [
+    "to be full of beans",
+    "to feel great"
+   ]
+  },
+  {
+   "id": "du-tac-au-tac",
+   "type": "expression",
+   "level": "C1",
+   "term": "du tac au tac",
+   "en": [
+    "straight back, without missing a beat"
+   ],
+   "examples": [
+    {
+     "fr": "Elle lui a répondu du tac au tac.",
+     "en": "She answered him without missing a beat."
+    }
+   ],
+   "notes": "From fencing: the sound of one blade striking back at the other.",
+   "tags": [
+    "adverb phrases",
+    "talking and lies"
+   ],
+   "accept": [
+    "tit for tat",
+    "quick as a flash",
+    "like a shot"
+   ]
+  },
+  {
+   "id": "rendre-son-tablier",
+   "type": "expression",
+   "level": "C1",
+   "term": "rendre son tablier",
+   "en": [
+    "to quit, to hand in one's notice"
+   ],
+   "examples": [
+    {
+     "fr": "Après trente ans au restaurant, il a rendu son tablier.",
+     "en": "After thirty years at the restaurant, he quit."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "démissionner"
+    }
+   ],
+   "tags": [
+    "clothes idioms",
+    "work and money"
+   ],
+   "accept": [
+    "to resign",
+    "to hang up one's apron",
+    "to give in one's notice"
+   ]
+  },
+  {
+   "id": "brebis-galeuse",
+   "type": "expression",
+   "level": "C1",
+   "term": "une brebis galeuse",
+   "en": [
+    "a black sheep, a bad apple"
+   ],
+   "examples": [
+    {
+     "fr": "Une brebis galeuse peut nuire à la réputation de tout un club.",
+     "en": "One bad apple can harm a whole club's reputation."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "le mouton noir"
+    }
+   ],
+   "notes": "Word for word, a ewe with mange. Plural: des brebis galeuses.",
+   "tags": [
+    "animal idioms",
+    "looks and character"
+   ]
+  },
+  {
+   "id": "chausson-aux-pommes",
+   "type": "word",
+   "level": "B1",
+   "term": "chausson aux pommes",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "apple turnover"
+   ],
+   "examples": [
+    {
+     "fr": "Je vais prendre un café et un chausson aux pommes.",
+     "en": "I'll have a coffee and an apple turnover."
+    }
+   ],
+   "notes": "Plural: des chaussons aux pommes."
+  },
+  {
+   "id": "ruer-dans-les-brancards",
+   "type": "expression",
+   "level": "C1",
+   "term": "ruer dans les brancards",
+   "en": [
+    "to kick up a fuss, to rebel"
+   ],
+   "examples": [
+    {
+     "fr": "Quand le patron a supprimé les pauses, l'équipe a rué dans les brancards.",
+     "en": "When the boss scrapped the breaks, the team kicked up a fuss."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "se rebeller"
+    }
+   ],
+   "notes": "Said first of a horse. Les brancards are the shafts of its cart here.",
+   "tags": [
+    "animal idioms",
+    "effort and trouble"
+   ],
+   "accept": [
+    "to protest",
+    "to revolt"
+   ]
+  },
+  {
+   "id": "partir-en-vrille",
+   "type": "expression",
+   "level": "C1",
+   "term": "partir en vrille",
+   "en": [
+    "to go haywire, to spiral out of control"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "La soirée est partie en vrille quand le voisin a appelé la police.",
+     "en": "The evening went haywire when the neighbour called the police."
+    }
+   ],
+   "notes": "Said first of a plane that goes into a spin.",
+   "tags": [
+    "effort and trouble"
+   ],
+   "accept": [
+    "to go pear-shaped",
+    "to go wrong",
+    "to get out of hand",
+    "to go off the rails"
+   ]
+  },
+  {
+   "id": "fr-etre-a-la-bourre",
+   "type": "expression",
+   "level": "B2",
+   "term": "être à la bourre",
+   "en": [
+    "to be running late"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Dépêche-toi, on est à la bourre !",
+     "en": "Hurry up, we're running late!",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être en retard"
+    }
+   ],
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "to be late",
+    "to be behind schedule"
+   ]
+  },
+  {
+   "id": "faire-du-boudin",
+   "type": "expression",
+   "level": "C1",
+   "term": "faire du boudin",
+   "en": [
+    "to sulk"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il fait du boudin parce qu'il a perdu aux cartes.",
+     "en": "He's sulking because he lost at cards."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire la tête",
+     "register": "familier"
+    },
+    {
+     "term": "bouder"
+    }
+   ],
+   "tags": [
+    "food idioms",
+    "feelings"
+   ],
+   "accept": [
+    "to be in a sulk",
+    "to pout",
+    "to be in a huff"
+   ]
+  },
+  {
+   "id": "c-est-le-pompon",
+   "type": "expression",
+   "level": "C1",
+   "term": "c'est le pompon",
+   "en": [
+    "that takes the biscuit (UK), that takes the cake (US)"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il arrive en retard et il râle, c'est le pompon !",
+     "en": "He turns up late and then he moans. That takes the biscuit!"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ],
+   "tags": [
+    "clothes idioms",
+    "reactions"
+   ],
+   "accept": [
+    "that beats everything",
+    "that's the last straw",
+    "that's the limit"
+   ]
+  },
+  {
+   "id": "etre-dans-les-vapes",
+   "type": "expression",
+   "level": "C1",
+   "term": "être dans les vapes",
+   "en": [
+    "to be out of it, to be in a daze"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Après l'opération, j'étais encore dans les vapes.",
+     "en": "After the operation, I was still in a daze."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être dans le cirage",
+     "register": "familier"
+    }
+   ],
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "to be woozy",
+    "to be groggy"
+   ]
+  },
+  {
+   "id": "etre-dans-le-cirage",
+   "type": "expression",
+   "level": "C1",
+   "term": "être dans le cirage",
+   "en": [
+    "to be in a daze, to be groggy"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Je n'ai pas dormi, je suis dans le cirage.",
+     "en": "I haven't slept, I'm in a daze."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être dans les vapes",
+     "register": "familier"
+    }
+   ],
+   "notes": "Word for word, to be in the shoe polish: you see nothing but black.",
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "to be out of it",
+    "to be woozy"
+   ]
+  },
+  {
+   "id": "donner-du-fil-a-retordre",
+   "type": "expression",
+   "level": "C1",
+   "term": "donner du fil à retordre (à qqn)",
+   "en": [
+    "to give (someone) a hard time, to cause (someone) trouble"
+   ],
+   "examples": [
+    {
+     "fr": "Ce problème m'a donné du fil à retordre.",
+     "en": "This problem gave me a hard time."
+    }
+   ],
+   "tags": [
+    "object idioms",
+    "effort and trouble"
+   ],
+   "accept": [
+    "to make things difficult",
+    "to give a lot of trouble"
+   ]
+  },
+  {
+   "id": "c-est-de-l-hebreu",
+   "type": "expression",
+   "level": "C1",
+   "term": "c'est de l'hébreu",
+   "en": [
+    "it's all Greek to me"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ce contrat, c'est de l'hébreu pour moi.",
+     "en": "This contract is all Greek to me."
+    }
+   ],
+   "tags": [
+    "reactions",
+    "talking and lies"
+   ],
+   "accept": [
+    "it's gibberish to me",
+    "it's double Dutch to me",
+    "I can't make head or tail of it"
+   ]
+  },
+  {
+   "id": "fr-en-rade",
+   "type": "expression",
+   "level": "C1",
+   "term": "en rade",
+   "en": [
+    "stranded, broken down"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "La voiture nous a laissés en rade sur l'autoroute.",
+     "en": "The car left us stranded on the motorway.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Rester en rade: to be left stranded. Laisser qqn en rade: to leave someone in the lurch.",
+   "tags": [
+    "effort and trouble"
+   ],
+   "accept": [
+    "out of order",
+    "in the lurch"
+   ]
+  },
+  {
+   "id": "secret-de-polichinelle",
+   "type": "expression",
+   "level": "C1",
+   "term": "un secret de Polichinelle",
+   "en": [
+    "an open secret"
+   ],
+   "examples": [
+    {
+     "fr": "Leur mariage est un secret de Polichinelle : tout le bureau est au courant.",
+     "en": "Their wedding is an open secret: the whole office knows."
+    }
+   ],
+   "notes": "Polichinelle is a puppet, the French Mr Punch.",
+   "tags": [
+    "talking and lies"
+   ]
+  },
+  {
+   "id": "fuseau-horaire",
+   "type": "word",
+   "level": "B2",
+   "term": "fuseau horaire",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "time zone"
+   ],
+   "examples": [
+    {
+     "fr": "Montréal et New York sont dans le même fuseau horaire.",
+     "en": "Montreal and New York are in the same time zone."
+    }
+   ],
+   "notes": "Plural: des fuseaux horaires."
+  },
+  {
+   "id": "c-est-rape",
+   "type": "expression",
+   "level": "C1",
+   "term": "c'est râpé",
+   "en": [
+    "it's off, there's no chance of it now"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il pleut, c'est râpé pour le pique-nique.",
+     "en": "It's raining, so the picnic's off."
+    }
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "it's had it",
+    "that's not going to happen",
+    "it's not going to happen",
+    "we can forget it"
+   ]
+  },
+  {
+   "id": "casier-judiciaire",
+   "type": "word",
+   "level": "B2",
+   "term": "casier judiciaire",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "criminal record"
+   ],
+   "examples": [
+    {
+     "fr": "Son casier judiciaire est vierge.",
+     "en": "He has no criminal record."
+    }
+   ],
+   "notes": "« Un casier judiciaire vierge » is a clean one. Often just « un casier ». Plural: des casiers judiciaires.",
+   "accept": [
+    "police record"
+   ]
+  },
+  {
+   "id": "baie-vitree",
+   "type": "word",
+   "level": "B2",
+   "term": "baie vitrée",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "picture window, large glass door"
+   ],
+   "examples": [
+    {
+     "fr": "La baie vitrée du salon donne sur la mer.",
+     "en": "The picture window in the living room looks out onto the sea."
+    }
+   ],
+   "notes": "Often a sliding door to a terrace or a garden. Plural: des baies vitrées.",
+   "accept": [
+    "patio door",
+    "sliding glass door"
+   ]
+  },
+  {
+   "id": "cercle-vicieux",
+   "type": "expression",
+   "level": "B2",
+   "term": "un cercle vicieux",
+   "en": [
+    "a vicious circle"
+   ],
+   "examples": [
+    {
+     "fr": "Je dors mal, alors je bois du café, et je dors encore moins : c'est un cercle vicieux.",
+     "en": "I sleep badly, so I drink coffee, and I sleep even less: it's a vicious circle."
+    }
+   ],
+   "notes": "Plural: des cercles vicieux.",
+   "tags": [
+    "effort and trouble"
+   ],
+   "accept": [
+    "a vicious cycle"
+   ]
+  },
+  {
+   "id": "bon-debarras",
+   "type": "expression",
+   "level": "B2",
+   "term": "bon débarras !",
+   "en": [
+    "good riddance!"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est partie ? Bon débarras !",
+     "en": "She's gone? Good riddance!"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "glad to see the back of her"
+   ]
+  },
+  {
+   "id": "arts-plastiques",
+   "type": "word",
+   "level": "B2",
+   "term": "arts plastiques",
+   "pos": "nom",
+   "gender": "mpl",
+   "en": [
+    "visual arts, art (as a school subject)"
+   ],
+   "examples": [
+    {
+     "fr": "Les arts plastiques sont ma matière préférée.",
+     "en": "Art is my favourite subject."
+    }
+   ],
+   "notes": "Always plural: painting, sculpture, and drawing, among others.",
+   "accept": [
+    "plastic arts"
+   ]
+  },
+  {
+   "id": "faire-fureur",
+   "type": "expression",
+   "level": "C1",
+   "term": "faire fureur",
+   "en": [
+    "to be all the rage"
+   ],
+   "examples": [
+    {
+     "fr": "Ce jeu fait fureur chez les ados.",
+     "en": "This game is all the rage with teenagers."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire un tabac",
+     "register": "familier"
+    }
+   ],
+   "tags": [
+    "news and society"
+   ],
+   "accept": [
+    "to be a big hit",
+    "to be very popular",
+    "to be a craze"
+   ]
+  },
+  {
+   "id": "cours-magistral",
+   "type": "word",
+   "level": "B2",
+   "term": "cours magistral",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "lecture (at university)"
+   ],
+   "examples": [
+    {
+     "fr": "Les cours magistraux ont lieu dans le grand amphi.",
+     "en": "The lectures take place in the big lecture theatre."
+    }
+   ],
+   "notes": "The students listen and take notes. Plural: des cours magistraux."
+  },
+  {
+   "id": "au-sein-de",
+   "type": "expression",
+   "level": "B2",
+   "term": "au sein de",
+   "en": [
+    "within"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a des désaccords au sein du parti.",
+     "en": "There are disagreements within the party."
+    }
+   ],
+   "notes": "Said of a group or an organisation. In the news and at work rather than in everyday talk.",
+   "tags": [
+    "adverb phrases",
+    "formal phrases"
+   ],
+   "accept": [
+    "inside",
+    "among",
+    "amongst"
+   ]
+  },
+  {
+   "id": "aller-de-pair",
+   "type": "expression",
+   "level": "C1",
+   "term": "aller de pair (avec)",
+   "en": [
+    "to go hand in hand (with)"
+   ],
+   "examples": [
+    {
+     "fr": "La richesse ne va pas toujours de pair avec le bonheur.",
+     "en": "Wealth doesn't always go hand in hand with happiness."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ],
+   "accept": [
+    "to go together",
+    "to go along with"
+   ]
+  },
+  {
+   "id": "a-la-rigueur",
+   "type": "expression",
+   "level": "B2",
+   "term": "à la rigueur",
+   "en": [
+    "if need be, at a pinch (UK), in a pinch (US)"
+   ],
+   "examples": [
+    {
+     "fr": "À la rigueur, on peut dormir dans la voiture.",
+     "en": "If need be, we can sleep in the car."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à la limite"
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "at a push",
+    "if necessary",
+    "if absolutely necessary"
+   ]
+  },
+  {
+   "id": "de-justesse",
+   "type": "expression",
+   "level": "B2",
+   "term": "de justesse",
+   "en": [
+    "only just, narrowly"
+   ],
+   "examples": [
+    {
+     "fr": "On a eu le dernier train de justesse.",
+     "en": "We only just caught the last train."
+    }
+   ],
+   "tags": [
+    "adverb phrases"
+   ],
+   "accept": [
+    "barely",
+    "just barely",
+    "by a whisker",
+    "by the skin of one's teeth"
+   ]
+  },
+  {
+   "id": "a-temperament",
+   "type": "expression",
+   "level": "C1",
+   "term": "à tempérament",
+   "en": [
+    "in instalments"
+   ],
+   "examples": [
+    {
+     "fr": "Mes grands-parents ont acheté leur télévision à tempérament.",
+     "en": "My grandparents bought their television in instalments."
+    }
+   ],
+   "notes": "A little dated. People mostly say payer en plusieurs fois now.",
+   "tags": [
+    "adverb phrases",
+    "work and money"
+   ],
+   "accept": [
+    "on hire purchase",
+    "on credit",
+    "on an instalment plan"
+   ]
+  },
+  {
+   "id": "prendre-au-depourvu",
+   "type": "expression",
+   "level": "C1",
+   "term": "prendre (qqn) au dépourvu",
+   "en": [
+    "to catch (someone) off guard"
+   ],
+   "examples": [
+    {
+     "fr": "Sa question m'a pris au dépourvu.",
+     "en": "Her question caught me off guard."
+    }
+   ],
+   "tags": [
+    "talking and lies",
+    "feelings"
+   ],
+   "accept": [
+    "to catch unawares",
+    "to take by surprise",
+    "to take unawares",
+    "to catch out"
+   ]
+  },
+  {
+   "id": "pate-feuilletee",
+   "type": "word",
+   "level": "B2",
+   "term": "pâte feuilletée",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "puff pastry"
+   ],
+   "examples": [
+    {
+     "fr": "Étalez la pâte feuilletée avec un rouleau.",
+     "en": "Roll out the puff pastry with a rolling pin."
+    }
+   ],
+   "notes": "« Feuilletée » because it bakes into thin leaves. Plural: des pâtes feuilletées."
+  },
+  {
+   "id": "en-decoudre",
+   "type": "expression",
+   "level": "C1",
+   "term": "en découdre (avec)",
+   "en": [
+    "to fight it out (with)"
+   ],
+   "examples": [
+    {
+     "fr": "Les deux équipes veulent en découdre.",
+     "en": "Both teams are ready to fight it out."
+    }
+   ],
+   "tags": [
+    "love and quarrels"
+   ],
+   "accept": [
+    "to have it out with",
+    "to do battle with"
+   ]
+  },
+  {
+   "id": "sabler-le-champagne",
+   "type": "expression",
+   "level": "C1",
+   "term": "sabler le champagne",
+   "en": [
+    "to celebrate with champagne"
+   ],
+   "examples": [
+    {
+     "fr": "On a sablé le champagne pour fêter la victoire.",
+     "en": "We celebrated the win with champagne."
+    }
+   ],
+   "notes": "Not sabrer le champagne, which is to open the bottle with a sword.",
+   "tags": [
+    "food idioms",
+    "daily life"
+   ],
+   "accept": [
+    "to crack open the champagne",
+    "to drink champagne",
+    "to break out the champagne"
+   ]
+  },
+  {
+   "id": "coup-de-foudre-noun",
+   "type": "word",
+   "level": "B1",
+   "term": "coup de foudre",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "love at first sight"
+   ],
+   "examples": [
+    {
+     "fr": "C'était le coup de foudre.",
+     "en": "It was love at first sight."
+    }
+   ],
+   "notes": "Word for word, a lightning strike. Plural: des coups de foudre."
+  },
+  {
+   "id": "fr-etre-en-petard",
+   "type": "expression",
+   "level": "B2",
+   "term": "être en pétard",
+   "en": [
+    "to be furious"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Ma mère était en pétard quand elle a vu ma note.",
+     "en": "My mum was furious when she saw my mark.",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être en rogne",
+     "register": "familier",
+     "card": "lx-rogne-noun"
+    },
+    {
+     "term": "être furieux",
+     "card": "lx-furieux-adj"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ],
+   "tags": [
+    "object idioms",
+    "feelings"
+   ],
+   "accept": [
+    "to be fuming",
+    "to be really angry",
+    "to be livid",
+    "to be hopping mad"
    ]
   }
  ]

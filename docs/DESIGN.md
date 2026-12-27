@@ -344,7 +344,7 @@ Some everyday words also have a sexual or vulgar meaning. A learner needs to kno
 
 The notice on the card leads to that switch, because someone who reads it is likely to wonder what the meaning is. It doesn't during a study session, where a page over the card would take the learner away from the question.
 
-An explicit meaning typed as an answer is right even with the switch off. The learner knows the word, and marking it wrong would be false. It has to be a meaning of the word itself: *pied* doesn't mean what *prendre son pied* does. A near miss of one stays wrong, because many of these words are a letter away from an ordinary one, and a learner who typed the ordinary one would be told they were close.
+An explicit meaning typed as an answer is right even with the switch off. The learner knows the word, and marking it wrong would be false. It has to be a meaning of the word itself: *caisse* doesn't mean what *lâcher une caisse* does. A near miss of one stays wrong, because many of these words are a letter away from an ordinary one, and a learner who typed the ordinary one would be told they were close.
 
 ### Finding something
 

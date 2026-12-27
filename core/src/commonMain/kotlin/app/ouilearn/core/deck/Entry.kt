@@ -167,7 +167,7 @@ data class Entry(
     val explicitWarning: Boolean = false,
     /**
      * What a typed card takes for its [explicit] meanings: those the word has by itself, not only in a set
-     * phrase (« pied » in « prendre son pied »), and slang for them. The card never shows this list, and
+     * phrase (« caisse » in « lâcher une caisse »), and slang for them. The card never shows this list, and
      * only an answer typed as it is written here counts. Written only when there is one, like [unlisted].
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER)

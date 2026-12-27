@@ -1754,6 +1754,7 @@ law	lx-sursis-noun	# sursis
 law	fr-pv	# PV
 law	huissier	# huissier
 law	tutelle	# tutelle
+law	casier-judiciaire	# casier judiciaire
 tech	lx-appeler-verb	# appeler
 tech	lx-telephoner-verb	# téléphoner
 tech	lx-television-noun	# télévision
@@ -2918,6 +2919,9 @@ daily	faire-la-cuisine	# faire la cuisine
 daily	passer-l-aspirateur	# passer l'aspirateur
 housing	passer-l-aspirateur	# passer l'aspirateur
 food	mettre-la-table	# mettre la table
+food	clou-de-girofle	# clou de girofle
+food	chausson-aux-pommes	# chausson aux pommes
+food	pate-feuilletee	# pâte feuilletée
 daily	mettre-la-table	# mettre la table
 daily	porte-cles	# porte-clés
 housing	porte-cles	# porte-clés
@@ -3035,12 +3039,16 @@ dates	en-ce-moment	# en ce moment
 daily	faire-la-lessive	# faire la lessive
 housing	faire-la-lessive	# faire la lessive
 education	faire-ses-devoirs	# faire ses devoirs
+education	arts-plastiques	# arts plastiques
+education	cours-magistral	# cours magistral
 daily	faire-ses-devoirs	# faire ses devoirs
 daily	faire-son-lit	# faire son lit
 housing	faire-son-lit	# faire son lit
 leisure	faire-un-tour	# faire un tour
 daily	sortir-les-poubelles	# sortir les poubelles
 housing	sortir-les-poubelles	# sortir les poubelles
+housing	chasse-d-eau	# chasse d'eau
+housing	baie-vitree	# baie vitrée
 people	freres-et-soeurs	# frères et sœurs
 money	compte-en-banque	# compte en banque
 travel	france	# France
@@ -3079,3 +3087,4 @@ travel	europe	# Europe
 travel	afrique	# Afrique
 travel	asie	# Asie
 travel	amerique	# Amérique
+travel	fuseau-horaire	# fuseau horaire

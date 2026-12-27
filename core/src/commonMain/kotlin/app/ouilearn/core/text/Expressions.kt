@@ -1299,6 +1299,8 @@ internal class Expressions(private val words: WordIndex) {
             "de peur que / de crainte que + (ne) subjonctif" to setOf("plus"),
             // « Elle le fait que pour l'argent », « qui le fait de bon cœur ».
             "le fait de + infinitif / que + subjonctif" to setOf("je", "tu", "il", "elle", "on", "ils", "elles", "qui", "ne", "ça", "cela"),
+            // « Il manque de justesse », « plus de justesse »: accuracy.
+            "de justesse" to setOf("manque", "manquer", "manquent", "manquait", "plus", "moins", "pas", "souci"),
         )
         /** « Ça se passe de commentaires » is « to do without » even so. */
         private val STILL_BEFORE = mapOf(
@@ -1492,6 +1494,18 @@ internal class Expressions(private val words: WordIndex) {
             "faire un tour" to setOf("de", "d"),
             // « Qui est-ce qui parle ? » asks who does it.
             "qui est-ce ?" to setOf("qui", "que", "qu"),
+            // « Un chien à poil long » has long hair.
+            "à poil" to setOf("long", "court", "ras", "dur", "doux", "frisé", "mi-long"),
+            // « La rigueur de l'hiver », and a ship « en rade de Brest ».
+            "à la rigueur" to setOf("de", "d", "du", "des"),
+            "en rade" to setOf("de", "d", "du", "des"),
+            // « Il fait du boudin noir », « tu as la patate douce ? », « c'est le pompon du bonnet » are the food and the thing.
+            "faire du boudin" to setOf("noir", "blanc", "maison", "aux"),
+            "avoir la patate" to setOf("chaude", "douce"),
+            "c'est le pompon" to setOf("de", "d", "du", "des"),
+            // « Il a pris son pied gauche dans le tapis », « ça fait un bail de trois ans ».
+            "prendre son pied" to setOf("gauche", "droit", "dans"),
+            "ça fait un bail" to setOf("de", "d"),
         )
 
         /** The cards the rules above speak of. A rule for a term no card has would never apply. */

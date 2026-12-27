@@ -5251,7 +5251,6 @@ lx-decorer-verb	Les enfants ont décoré la classe.	The children decorated the c
 lx-decortiquer-verb	On décortique les crevettes avant de les cuire.	You peel the prawns before cooking them.
 lx-decoucher-verb	Son fils a encore découché hier.	Her son spent the night away from home again yesterday.
 lx-decoudre-verb	J'ai décousu l'ourlet pour rallonger la jupe.	I unpicked the hem to make the skirt longer.
-lx-decoudre-verb	Les deux équipes veulent en découdre.	Both teams are ready to fight it out.
 lx-decouler-verb	Plusieurs problèmes découlent de cette erreur.	Several problems result from this mistake.
 lx-decoupage-noun	Le découpage du poulet demande un bon couteau.	Carving a chicken takes a good knife.
 lx-decoupe-noun	La découpe du tissu demande beaucoup de précision.	Cutting the fabric takes a lot of precision.
@@ -5608,7 +5607,7 @@ lx-depetrer-verb	Elle ne sait pas comment se dépêtrer de cette affaire.	She do
 lx-dephaser-verb	Le décalage horaire m'a complètement déphasé.	Jet lag has left me completely disoriented.
 lx-depistage-noun	Le dépistage de cette maladie est gratuit.	Screening for this disease is free.
 lx-depister-verb	Ce test permet de dépister la maladie très tôt.	This test makes it possible to detect the disease very early.
-lx-depit-noun	Nous sommes sortis en dépit de la pluie.	We went out despite the rain.
+lx-depit-noun	Il a claqué la porte par dépit.	He slammed the door out of spite.
 lx-depite-adj	Il avait l'air dépité en voyant le résultat.	He looked crestfallen when he saw the result.
 lx-deplace-adj	Cette blague était complètement déplacée.	That joke was completely inappropriate.
 lx-deplacement-noun	Ma mère est en déplacement jusqu'à vendredi.	My mother is away on a business trip until Friday.
@@ -5638,7 +5637,6 @@ lx-depouille-noun	Sa dépouille repose dans le caveau familial.	His remains lie 
 lx-depouiller-verb	Le chasseur dépouillait un lapin dans la cour.	The hunter was skinning a rabbit in the yard.
 lx-depourvoir-verb	La guerre les a dépourvus de tout.	The war deprived them of everything.
 lx-depourvu-adj	Ce film est dépourvu d'humour.	This film is devoid of humour.
-lx-depourvu-adj	Sa question m'a pris au dépourvu.	Her question caught me off guard.
 lx-depoussierer-verb	Il faut dépoussiérer ces étagères.	These shelves need dusting.
 lx-depravation-noun	Le film montre la dépravation de la cour.	The film shows the depravity of the court.
 lx-deprave-adj	Le roman décrit une cour dépravée.	The novel describes a depraved court.
@@ -8390,7 +8388,6 @@ lx-fossoyeur-noun	Le fossoyeur a creusé la tombe à l'aube.	The gravedigger dug
 lx-fou-adj	Tu es fou !	You're crazy!
 lx-fou-noun	Il conduit comme un fou.	He drives like a madman.
 lx-foudre-noun	La foudre est tombée sur un arbre.	Lightning struck a tree.
-lx-foudre-noun	C'était le coup de foudre.	It was love at first sight.
 lx-foudroyant-adj	L'attaque a été foudroyante.	The attack was devastating.
 lx-foudroyer-verb	Un éclair a foudroyé le vieux chêne.	Lightning struck down the old oak.
 lx-fouet-noun	Le dompteur fait claquer son fouet.	The tamer cracks his whip.
@@ -9485,6 +9482,7 @@ lx-hebdomadaire-adj	La réunion hebdomadaire a lieu le mardi.	The weekly meeting
 lx-hebdomadaire-noun	Cet hebdomadaire paraît le jeudi.	This weekly comes out on Thursdays.
 lx-heberger-verb	Des amis nous hébergent pour la nuit.	Friends are putting us up for the night.
 lx-hebraique-adj	Le manuscrit contient des lettres hébraïques.	The manuscript contains Hebrew letters.
+lx-hebreu-noun	Elle apprend l'hébreu à l'université.	She's learning Hebrew at university.
 lx-hecatombe-noun	La bataille tourna à l'hécatombe.	The battle turned into a bloodbath.
 lx-hectare-noun	La ferme s'étend sur vingt hectares.	The farm covers twenty hectares.
 lx-heler-verb	Il a hélé un taxi au coin de la rue.	He hailed a taxi at the corner of the street.
@@ -14508,7 +14506,7 @@ lx-plasmique-adj	Cette protéine traverse la membrane plasmique.	This protein pa
 lx-plastic-noun	La police a trouvé du plastic dans le garage.	The police found plastic explosive in the garage.
 lx-plasticien-noun	Cette plasticienne travaille le verre et la lumière.	This visual artist works with glass and light.
 lx-plastifier-verb	J'ai plastifié ma carte de bibliothèque.	I laminated my library card.
-lx-plastique-adj	Les arts plastiques sont ma matière préférée.	Visual arts is my favourite subject.
+lx-plastique-adj	Ces jouets sont en matière plastique.	These toys are made of plastic.
 lx-plastique-noun	Ces chaises sont en plastique.	These chairs are made of plastic.
 lx-plastiquer-verb	Ils menacent de plastiquer le pont.	They're threatening to blow up the bridge.
 lx-plastiqueur-noun	Le plastiqueur a visé un bâtiment vide.	The bomber targeted an empty building.
@@ -16600,7 +16598,7 @@ lx-retirer-verb	J'ai retiré 50 euros pour ce soir, j'espère que ça suffira.	I
 lx-retombee-noun	Les retombées de la crise se font encore sentir.	The repercussions of the crisis are still being felt.
 lx-retombee-noun	Des retombées radioactives ont touché plusieurs pays.	Radioactive fallout affected several countries.
 lx-retomber-verb	Le ballon est retombé dans le jardin des voisins.	The ball came down in the neighbours' garden.
-lx-retordre-verb	Ce problème m'a donné du fil à retordre.	This problem gave me a hard time.
+lx-retordre-verb	Cette machine sert à retordre le fil.	This machine is used to twist the thread.
 lx-retorquer-verb	« C'est faux ! » a-t-il rétorqué.	"That's not true!" he retorted.
 lx-retors-adj	Un avocat retors a trouvé une faille dans le contrat.	A crafty lawyer found a loophole in the contract.
 lx-retouche-noun	La robe a besoin de quelques retouches.	The dress needs a few alterations.
@@ -18450,7 +18448,7 @@ lx-tablier-noun	Mets un tablier avant de cuisiner.	Put on an apron before you co
 lx-tabloid-noun	La photo a fait la une d'un tabloïd.	The photo made the front page of a tabloid.
 lx-tabou-adj	L'argent est un sujet tabou dans ma famille.	Money is a taboo subject in my family.
 lx-tabouret-noun	Assieds-toi sur ce tabouret.	Sit on this stool.
-lx-tac-noun	Elle lui a répondu du tac au tac.	She answered him without missing a beat.
+lx-tac-noun	On entendait le tac de la machine à écrire.	We could hear the clicking of the typewriter.
 lx-tache-noun	C'est une tâche difficile.	It's a difficult task.
 lx-tacher-verb	Tâche d'être à l'heure.	Try to be on time.
 lx-tacheter-verb	Des gouttes de peinture ont tacheté le plancher.	Drops of paint have spotted the floor.
@@ -19559,7 +19557,7 @@ lx-vanner-verb	Autrefois, on vannait le blé à la main.	In the past, wheat was 
 lx-vantard-noun	Ne l'écoute pas, c'est un vantard.	Don't listen to him, he's a boaster.
 lx-vantardise-noun	Sa vantardise agace tout le monde.	His boastfulness annoys everyone.
 lx-vanter-verb	Arrête de te vanter !	Stop boasting!
-lx-vape-noun	Après l'opération, j'étais encore dans les vapes.	After the operation, I was still in a daze.
+lx-vape-noun	La vape est interdite dans ce restaurant.	Vaping isn't allowed in this restaurant.
 lx-vapeur-noun	La vapeur a embué le miroir de la salle de bain.	The steam misted up the bathroom mirror.
 lx-vaporisateur-noun	Remplis le vaporisateur pour arroser les orchidées.	Fill the spray bottle to water the orchids.
 lx-vaporiser-verb	Vaporisez les plantes chaque matin.	Spray the plants every morning.

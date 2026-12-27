@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -60,7 +59,6 @@ import app.ouilearn.data.db.TopicCount
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
-import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.ListBesidePage
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PLACE_INSET
@@ -68,6 +66,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.StartedBar
+import app.ouilearn.ui.components.TabPageList
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TileGrid
 import app.ouilearn.ui.components.appViewModel
@@ -202,20 +201,12 @@ private fun TopicRows(topics: List<Topic>, ui: TopicsUi, open: String, at: Mutab
     ScrollToTopOnReselect(list)
     // Once one topic has a bar, the others keep the room of one, so that the rows are even.
     val bars = ui.counts.values.any { it.progress != null }
-    LazyScrollCueBox(
+    TabPageList(
         state = list,
-        fadeColor = MaterialTheme.colorScheme.background,
-        modifier = Modifier.fillMaxSize(),
-        bottomInset = LocalTabBarClearance.current,
+        contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, bottom = tabPageBottom(Spacing.xl)),
     ) {
-        LazyColumn(
-            state = list,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, bottom = tabPageBottom(Spacing.xl)),
-        ) {
-            items(topics, key = { it.id }) { topic ->
-                TopicRow(topic, ui.counts[topic.id], bars, inFocus = topic.id in ui.inFocus, open = topic.id == open) { onOpen(topic.id) }
-            }
+        items(topics, key = { it.id }) { topic ->
+            TopicRow(topic, ui.counts[topic.id], bars, inFocus = topic.id in ui.inFocus, open = topic.id == open) { onOpen(topic.id) }
         }
     }
 }

@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
@@ -61,12 +60,11 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
-import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.ListBesidePage
-import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.TabPageList
 import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
@@ -173,59 +171,51 @@ private fun Situations(
     val otherTitle = stringResource(Res.string.phrasebook_other)
     val listState = rememberLazyListState()
     ScrollToTopOnReselect(listState)
-    LazyScrollCueBox(
+    TabPageList(
         state = listState,
-        fadeColor = MaterialTheme.colorScheme.background,
-        modifier = Modifier.fillMaxSize(),
-        bottomInset = LocalTabBarClearance.current,
+        contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = tabPageBottom(16.dp)),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = tabPageBottom(16.dp)),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item {
-                Shortcut(
-                    icon = Icons.Outlined.QuestionAnswer,
-                    title = stringResource(Res.string.practice_situations),
-                    body = stringResource(Res.string.practice_situations_line),
-                    onClick = onPractise,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+        item {
+            Shortcut(
+                icon = Icons.Outlined.QuestionAnswer,
+                title = stringResource(Res.string.practice_situations),
+                body = stringResource(Res.string.practice_situations_line),
+                onClick = onPractise,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        item {
+            Text(
+                stringResource(Res.string.phrasebook_intro),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+        }
+        // Situations are grouped into folders; any without a known folder go in a last one.
+        val known = b.groups.map { it.id }.toSet()
+        val all = b.groups.map { g -> g.id to g.title(french) } +
+            listOfNotNull(if (b.situations.any { it.group !in known }) OTHER to otherTitle else null)
+        all.forEach { (id, title) ->
+            val inFolder = b.situations.filter { if (id == OTHER) it.group !in known else it.group == id }
+            val isOpen = id in folders
+            item(key = "folder-$id") {
+                FolderHeader(title, inFolder.size, isOpen) { onToggle(id) }
             }
-            item {
-                Text(
-                    stringResource(Res.string.phrasebook_intro),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-            }
-            // Situations are grouped into folders; any without a known folder go in a last one.
-            val known = b.groups.map { it.id }.toSet()
-            val all = b.groups.map { g -> g.id to g.title(french) } +
-                listOfNotNull(if (b.situations.any { it.group !in known }) OTHER to otherTitle else null)
-            all.forEach { (id, title) ->
-                val inFolder = b.situations.filter { if (id == OTHER) it.group !in known else it.group == id }
-                val isOpen = id in folders
-                item(key = "folder-$id") {
-                    FolderHeader(title, inFolder.size, isOpen) { onToggle(id) }
-                }
-                if (isOpen) {
-                    items(inFolder, key = { it.id }) { s ->
-                        Panel(onClick = { onOpen(s.id) }, modifier = Modifier.fillMaxWidth(), open = s.id == shown) {
-                            Column(Modifier.padding(16.dp)) {
-                                WholeText(fr(s.title(french)), style = MaterialTheme.typography.titleMedium)
-                                val count = b.counts[s.id] ?: 0
-                                Text(
-                                    pluralStringResource(Res.plurals.phrasebook_expression_count, count, count),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                Spacer(Modifier.height(4.dp))
-                                Text(fr(s.prompt(french)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
+            if (isOpen) {
+                items(inFolder, key = { it.id }) { s ->
+                    Panel(onClick = { onOpen(s.id) }, modifier = Modifier.fillMaxWidth(), open = s.id == shown) {
+                        Column(Modifier.padding(16.dp)) {
+                            WholeText(fr(s.title(french)), style = MaterialTheme.typography.titleMedium)
+                            val count = b.counts[s.id] ?: 0
+                            Text(
+                                pluralStringResource(Res.plurals.phrasebook_expression_count, count, count),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(fr(s.prompt(french)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }

@@ -469,11 +469,13 @@ class BrowseViewModel(
         // A search with strict accents waits for the accented texts; the bar shows meanwhile.
         .filter { !(it.accents.strict && it.accents.texts == null && it.filter.searching) }
         // A newer filter or a change of cards drops the search under way rather than waiting for it.
-        .mapLatest { input ->
-            search(input).also {
-                shownFor.value = input.filter
-                shownIndex.value = input.index
-            }
+        .transformLatest { input ->
+            val found = search(input)
+            // « Sèche-cheveux » is found for "blow dryer" only by the other English, so nothing is said to be missing before that is read.
+            if (found.items.isEmpty() && input.answers == null && input.filter.searching) return@transformLatest
+            shownFor.value = input.filter
+            shownIndex.value = input.index
+            emit(found)
         }
         // Thousands of rows are filtered on every keystroke: keep that off the main thread.
         .flowOn(Dispatchers.Default)

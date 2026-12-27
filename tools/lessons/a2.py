@@ -76,7 +76,7 @@ LESSONS = [
         "Parler de départs, d'arrivées et de retours.",
         "About fifteen verbs take « être » in the passé composé (past, a finished action), mostly verbs of coming and going: aller, venir, arriver, partir, entrer, sortir, "
         "monter, descendre, naître, mourir, rester, tomber, retourner, rentrer, revenir, devenir. With « être », the participle agrees like an adjective: "
-        "« elle est allée », « ils sont partis ».",
+        "« elle est allée », « ils sont partis ». English once used 'to be' with verbs like these too, and 'the guests are gone' still does.",
         "aller venir partir arriver rester tomber sortir",
         [
             ("Je suis allé à Rome l'été dernier.", "I went to Rome last summer."),

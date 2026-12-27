@@ -451,7 +451,8 @@ LESSONS = [
         "Reconnaître des mots anciens qui survivent dans des locutions, et employer celles-ci dans le bon registre.",
         "Some words, or meanings of words, survive in a single phrase. In « avoir maille à partir », « maille » is an old coin of the lowest value and « partir » still means to share: nobody can "
         "split such a coin, so people quarrel. « Escient » lives on in « à bon escient », « ambages » in « sans ambages », « insu » in « à l'insu de ». You can't use these words "
-        "elsewhere, so learn the whole phrase. Most belong to careful or written French.",
+        "elsewhere, so learn the whole phrase. English has such words too: 'kith' is hardly used outside 'kith and kin'. "
+        "Most of the French phrases belong to careful or written French.",
         "#maille-a-partir #sans-ambages #a-bon-escient #a-l-insu-de #jeter-son-devolu-sur #faire-fi-de #faire-amende-honorable #de-guerre-lasse #avoir-voix-au-chapitre "
         "#de-charybde-en-scylla #tant-s-en-faut",
         [

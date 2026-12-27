@@ -687,7 +687,8 @@ LESSONS = [
         "Éviter les répétitions avec les pronoms y et en.",
         "« Y » replaces a place, or a thing introduced by « à »: « Tu vas à Paris ? — Oui, j'y vais. » « En » replaces something "
         "introduced by « de », and any quantity: « Tu as des enfants ? — Oui, j'en ai deux. » English often leaves these words out "
-        "('Yes, I'm going', 'I have two'), but French can't. Both go before the verb, except in a positive order: "
+        "('Yes, I'm going', 'I have two'), but French can't. Formal English has two similar words: 'thereof' means 'of it', like « en », "
+        "and 'therein' means 'in it', as « y » often does. Both French words go before the verb, except in a positive order: "
         "« vas-y ! », « prends-en ! ».",
         "aller penser parler besoin beaucoup",
         [

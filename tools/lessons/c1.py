@@ -507,7 +507,8 @@ LESSONS = [
         "Follow conversations full of slang, verlan, and youth language.",
         "Suivre une conversation pleine d'argot, de verlan et de langage jeune.",
         "Verlan turns words back to front, syllable by syllable: « l'envers » → « verlan », « louche » → « chelou ». A word of one "
-        "syllable swaps its sounds, as « fou » → « ouf », and « lourd » gives « relou » (annoying). Verlan comes from France, and "
+        "syllable swaps its sounds, as « fou » → « ouf », and « lourd » gives « relou » (annoying). British slang has a word made in a similar way: "
+        "'yob', an insulting name for a rowdy young man, is 'boy' spelt backwards. Verlan comes from France, and "
         "you'll hear little of it in Québec. In France, some of it is known by everyone and used well beyond the young (« un keuf », a cop, « une meuf », a woman, « chelou », weird), though it stays « "
         "familier ». Other words last a few years. At C1, the aim is to understand them all and to use only the ones that fit your "
         "age and the situation.",
@@ -633,7 +634,8 @@ LESSONS = [
                     ]),
             section("Thirty-six, a hundred, a thousand", "Trente-six, cent, mille",
                     "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. Clothes have their numbers too: « tiré à quatre épingles » is "
-                    "immaculately dressed. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ».",
+                    "immaculately dressed. English has a few of its own: "
+                    "'dressed to the nines' is very smartly dressed, and 'at sixes and sevens' is in confusion. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ».",
                     [
                         ("Je ne peux pas faire trente-six choses à la fois !", "I can't do a hundred things at once!"),
                         ("Je te l'ai dit cent fois.", "I've told you a hundred times."),
@@ -651,7 +653,8 @@ LESSONS = [
         "seul », « le premier », or « le dernier »: « c'est le meilleur film que j'aie vu ». The second is a relative clause about someone or "
         "something that may not exist: « je cherche quelqu'un qui sache coder ». The third is after « quoi que » (whatever), « qui que » (whoever), "
         "and « où que » (wherever). The first two can also take the indicatif (the usual form), as you'll often hear in conversation; the third "
-        "can't. One common phrase always takes the indicatif: « c'est la première fois que je viens ».",
+        "can't. One common phrase always takes the indicatif: « c'est la première fois que je viens ». English has a subjunctive too, though "
+        "you rarely notice it: 'if need be', 'lest he be late'.",
         "#quoique seul premier chercher",
         [
             ("C'est le meilleur livre que j'aie jamais lu.", "It's the best book I've ever read."),
@@ -1156,6 +1159,7 @@ LESSONS = [
         "Most adjectives follow the noun, and a few short ones come before it. Some can do both, and the meaning changes. After "
         "the noun, the adjective keeps its literal sense: « un hôpital ancien » is an old hospital, « une chambre propre » a clean "
         "room. Before it, the sense is looser: « un ancien hôpital » is a former hospital, « ma propre chambre » my own room. "
+        "A few English adjectives do this too: 'the people concerned' are the ones involved, but 'a concerned look' is a worried one. "
         "Adjectives that say which kind of thing it is, such as « routier » (of roads) or « ministériel », always follow the noun.",
         "ancien:adjectif propre pauvre seul simple",
         [

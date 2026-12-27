@@ -26,11 +26,19 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
 
-/** The phone's hinge as [activity]'s window sees it. The outer screen of a phone that folds has no fold, only the sensor. */
+/**
+ * The phone's hinge as [activity]'s window sees it. The outer screen of a phone that folds has no fold,
+ * only the sensor.
+ *
+ * On Android 12L nobody may ask: its own code measures the fold again at each change of size, and closes
+ * the app when the phone is shut and the window no longer reaches the fold. Android 13 looks first.
+ */
 internal fun hinge(activity: Activity): Flow<Hinge> {
+    if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S_V2) return flowOf(Hinge(folds = false))
     var folds = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && activity.packageManager.hasSystemFeature(PackageManager.FEATURE_SENSOR_HINGE_ANGLE)
     return WindowInfoTracker.getOrCreate(activity).windowLayoutInfo(activity).map { info ->
         val features = info.displayFeatures.filterIsInstance<FoldingFeature>()

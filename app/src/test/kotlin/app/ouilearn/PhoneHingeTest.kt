@@ -13,6 +13,7 @@ package app.ouilearn
 
 import android.content.Intent
 import android.graphics.Rect
+import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -37,16 +38,19 @@ import app.ouilearn.ui.components.Hinge
 import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -92,6 +96,15 @@ class PhoneHingeTest {
             put(State.FLAT)
             compose.waitUntil(10_000) { top() == flat }
         }
+    }
+
+    /** Android 12L closes an app that listens for the fold when the phone is shut. */
+    @Test
+    @Config(sdk = [32])
+    fun android12LIsNotAskedForTheFold() {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        window.overrideWindowLayoutInfo(TestWindowLayoutInfo(listOf(FoldingFeature(Rect(0, 0, 800, 800), state = State.HALF_OPENED))))
+        assertEquals(Hinge(folds = false), runBlocking { withTimeout(10_000) { hinge(activity).first() } })
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)

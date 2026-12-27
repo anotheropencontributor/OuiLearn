@@ -771,7 +771,7 @@ While a phone stands half open, a page splits at its fold: what is read goes on 
 | A lesson, a situation, a word's page | As on a flat screen | The overview takes the right half |
 | A list with a page beside it | As on a flat screen | The two meet at the fold |
 
-- The Android app asks `WindowInfoTracker` for the fold (`hinge` in `PhoneHinge.kt`) and hands it on as `LocalHinge`. The pages split only once the phone has stood half open for 400 ms (`HALF_OPEN_MS`), so opening it changes nothing on the way.
+- The Android app asks `WindowInfoTracker` for the fold (`hinge` in `PhoneHinge.kt`) and hands it on as `LocalHinge`. On Android 12L it doesn't ask, since that version closes an app that listens when the phone is shut. The pages split only once the phone has stood half open for 400 ms (`HALF_OPEN_MS`), so opening it changes nothing on the way.
 - `LocalFold` is the fold a page splits at. It is null on a flat screen, with the switch off, and where a half has less than 216 dp, times the text size (`Fold.usable`).
 - 16 dp on each side of the fold stay empty (`Fold.margin`).
 - A word, or a short meaning, that has its half to itself is 1.25 times as large while it takes no more than a third of that half (`largerInHalf`). Sentences and questions keep their size. At any text size a word gets smaller before it breaks (`keepingWhole`).

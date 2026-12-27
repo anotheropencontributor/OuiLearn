@@ -11,6 +11,7 @@
 
 package app.ouilearn.core.text
 
+import app.ouilearn.core.deck.AlternativeCards
 import app.ouilearn.core.deck.Level
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -103,4 +104,8 @@ object GrammarWords {
         val word = MarkWord(PREFIX + g.term, g.term, g.en, Level.A1, grammar = true, note = g.note)
         (listOf(g.term) + g.forms).map { it to word }
     }
+
+    /** The headword of each grammar word by every spelling a synonym may have for it. */
+    fun spellings(words: List<GrammarWord>): Map<String, String> =
+        words.flatMap { g -> (listOf(g.term) + g.forms).flatMap(AlternativeCards::keys).map { it to g.term } }.asReversed().toMap()
 }

@@ -574,6 +574,7 @@ private fun EntryPage(
                         EntryDetails(
                             entry, state.settings, { vm.speak(it) }, meanings = emptyList(), forms = false,
                             onOpenEntry = { id, term -> onOpenLink(AppLink(LinkKind.Word, id, term)) },
+                            onOpenGrammar = { onOpenLink(AppLink(LinkKind.GrammarWord, it, it)) },
                         )
                     }
                     val bare = vm.custom && entry.examples.isEmpty()

@@ -68,6 +68,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.AlternativeCards
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
@@ -266,6 +267,7 @@ data class WordMarks(
     private val from: Level,
     private val known: Set<String>,
     val underline: Boolean,
+    private val part: TextPart = TextPart.All,
 ) {
     constructor(
         marker: WordMarker,
@@ -281,7 +283,24 @@ data class WordMarks(
         textOnly: Set<String> = emptySet(),
     ) : this(TextWords(marker, glossary, lemmas, meanings, textOnly), from, known, underline)
 
-    fun find(text: String): List<FoundWord> = words.of(text).map { found ->
+    fun find(text: String): List<FoundWord> = when (part) {
+        TextPart.All -> all(text)
+        TextPart.Term -> {
+            val notation = AlternativeCards.notation(text)
+            all(text).filter { it.word != null && notation.none { range -> it.start in range } }
+        }
+        TextPart.Quotes -> QUOTED.findAll(text).flatMap { quote ->
+            val from = quote.range.first + 1
+            val french = quote.groupValues[1]
+            val notation = AlternativeCards.notation(french)
+            val found = all(french).filter { word -> notation.none { range -> word.start in range } }
+            // An English word is none of the deck's: « two fingers away ». A name isn't either, but it has a capital.
+            val foreign = found.any { it.word == null && it.surface.first().isLowerCase() }
+            found.filter { it.word != null && !foreign }.map { it.copy(start = it.start + from, end = it.end + from) }
+        }.toList()
+    }
+
+    private fun all(text: String): List<FoundWord> = words.of(text).map { found ->
         val word = found.word
         val line = underline && !found.name && (found.always || word.word?.let(::worthNoticing) == true)
         if (line == word.underline) word else word.copy(underline = line)
@@ -292,6 +311,7 @@ data class WordMarks(
     companion object {
         const val GLOSSARY_PREFIX = "glossary:"
         const val UNKNOWN_PREFIX = "unknown:"
+        private val QUOTED = Regex("«([^«»]*)»")
 
         /**
          * A text's glossary as a marker. A term whose [GlossaryItem.card] names a card opens that card,
@@ -361,6 +381,15 @@ data class WordMarks(
             }
         }
     }
+}
+
+/** What of a text can be tapped. */
+enum class TextPart {
+    All,
+    /** The words with a meaning in a term as a card writes it, without its notation (see [AlternativeCards.notation]). */
+    Term,
+    /** The French that an English note quotes: « Repartir ». */
+    Quotes,
 }
 
 /**
@@ -599,10 +628,12 @@ fun MarkedText(
     onWord: (MarkWord) -> Unit,
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
+    /** Off for an English note that quotes some French, which a screen reader reads in English. */
+    french: Boolean = true,
 ) {
     val found = remember(text, words) { words?.find(text.text).orEmpty() }
     if (found.isEmpty()) {
-        Text(saidInFrench(text), modifier, color = color, style = style)
+        Text(if (french) saidInFrench(text) else text, modifier, color = color, style = style)
         return
     }
     val tap by rememberUpdatedState(onWord)
@@ -625,7 +656,7 @@ fun MarkedText(
     val lineColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val meaningOf = stringResource(Res.string.word_action_meaning)
-    val spoken = saidInFrench(text.text)
+    val spoken = if (french) saidInFrench(text.text) else text
     val actions = remember(found, meaningOf) {
         found.sortedWith(compareBy({ !it.underline }, { it.word == null || it.word.grammar }, { it.word == null }, { it.start }))
             .distinctBy { it.tapped().id }

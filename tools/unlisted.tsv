@@ -8,7 +8,8 @@
 # They stay in Browse for anyone who searches for them. Profanity, slurs and sexual slang, so the
 # app is safe for children, plus entries that aren't words to learn. Applied by apply_unlisted.py.
 # After changing a row, apply it and run tools/lock_deck.py --update, which records the change in tools/deck_lock/ (MAINTAINING.md).
-# entry_id	term (reason)
+# Rare words have rare in the third column. A synonym on another card opens them; it never opens the others.
+# entry_id	term (reason)	rare
 lx-a-noun	# a (the letter; the word a is a form of avoir)
 lx-baiser-verb	# baiser (to kiss, but mostly the sexual sense)
 lx-batard-adj	# bâtard (bastard)

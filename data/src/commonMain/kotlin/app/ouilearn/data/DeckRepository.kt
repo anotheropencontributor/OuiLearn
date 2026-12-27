@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.deck.AlternativeCards
+import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.PhraseFamily
@@ -19,6 +20,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.SameWord
 import app.ouilearn.core.deck.TypedNoun
 import app.ouilearn.core.english.EnglishSpelling
+import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.TopicCount
@@ -47,6 +49,7 @@ class DeckRepository(
     private val families = kept.list<Map<String, Set<PhraseFamily>>>()
     private val taughtBeside = kept.list<Map<String, List<WordBeside>>>()
     private val spellings = kept.list<Map<String, List<String>>>()
+    private val grammar = kept.list<Map<String, String>>()
 
     val finder = WordFinder(db, content, kept)
     val answers = AnswerWords(db, content, kept)
@@ -104,19 +107,25 @@ class DeckRepository(
     }[id].orEmpty()
 
     /**
-     * The cards that [entry]'s synonyms and opposites open, by the word as it is written there. Only
+     * What [entry]'s variants, synonyms, and opposites open, by the word as it is written there. Only
      * the bundled cards count: a learner's own card may give the word any meaning. What a tap opens is
      * all this decides, see [AlternativeCards].
      */
-    suspend fun namedBeside(entry: Entry): Map<String, String> {
-        val named = entry.synonyms + entry.antonyms
+    suspend fun namedBeside(entry: Entry): Map<String, AlternativeTarget> {
+        val named = entry.variants + entry.synonyms + entry.antonyms
         if (named.isEmpty()) return emptyMap()
         val ids = bundledSpellings()
-        val found = named.associateWith { alt -> AlternativeCards.lookups(alt).flatMap { ids[it].orEmpty() }.distinct() }
+        val grammar = grammarSpellings()
+        val found = named.associateWith { alt -> if (alt.card != null) emptyList() else AlternativeCards.lookups(alt).flatMap { ids[it].orEmpty() }.distinct() }
         val cards = getAll(found.values.flatten().distinct())
         return withContext(Dispatchers.Default) {
-            found.mapNotNull { (alt, ids) -> AlternativeCards.cardFor(alt, entry, ids.mapNotNull(cards::get))?.let { alt.term to it } }.toMap()
+            found.mapNotNull { (alt, ids) -> AlternativeCards.opens(alt, entry, ids.mapNotNull(cards::get), grammar)?.let { alt.term to it } }.toMap()
         }
+    }
+
+    /** The headwords of the grammar words by each spelling they can be found by. */
+    private suspend fun grammarSpellings(): Map<String, String> = grammar.get {
+        withContext(Dispatchers.IO) { GrammarWords.spellings(GrammarWords.parse(content.grammarJson())) }
     }
 
     /** The bundled cards by each spelling they can be found by. */

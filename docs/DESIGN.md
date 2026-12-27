@@ -212,7 +212,7 @@ The end of a study session can suggest a text, because words just reviewed are e
 
 ### Tapping a word, and the underline
 
-Every word in a lesson, a story, or a situation that is in the decks can be tapped, and so can the words of an example on a word's page. In a trainer, a drill, or a lesson's questions, the finished sentence can be tapped once the question is answered. Before that, a tap would give the answer away. A look at a word counts as nothing: the question and its answer are still there afterwards.
+Every word in a lesson, a story, or a situation that is in the decks can be tapped, and so can the words of an example, of the French quoted in a note, and of a synonym that has no page of its own, on a word's page and on an answered study card. In a trainer, a drill, or a lesson's questions, the finished sentence can be tapped once the question is answered. Before that, a tap would give the answer away. A look at a word counts as nothing: the question and its answer are still there afterwards.
 
 The sheet starts with what the word means in this sentence, then shows the rest of what a card shows (gender, type, register, and an example) and one action, **Add to my cards**. That is the same "learn it" as when sorting easier words. A word added this way is always studied, even when the learner's settings would otherwise leave it out, for instance a topic they haven't focused on, the other region, or a level or card type they turned off. They asked for that word, and the sheet tells them it comes first among their new cards.
 
@@ -319,6 +319,8 @@ Screens move the way they are arranged. A screen you open slides in from the rig
 A word leads to its synonyms and opposites, to the expressions it is in, to the words in its examples, and from there to more words, often round in a circle. Back always goes back one page, to the place where that page was left, however many are open and whichever way the learner goes back. A word opened a second time is a new step, as in a browser, so Back never skips a page the learner remembers. From the third word or grammar point in a row, a cross in the top bar leaves them all for the page the row began on. A link to the page already open does nothing. A row keeps 40 pages, because each takes memory. Past that, the next page takes the place of the one in front, and the page the row began on always stays.
 
 A study card leads to other words only once it has been answered. Before that, a word's page would give the answer away, or take the learner off before they had tried. After it, a synonym they don't know is a question that comes up right there. Back returns to the card with its answer still showing, still to be graded.
+
+Every synonym and opposite leads somewhere, because one that does nothing when tapped looks broken. A word worth learning opens its card. A phrase such as « je suis ravi pour toi » gets no card, since the learner would only review words they have already, so its words open instead. A word too rare to study has a card that comes up only when it is asked for.
 
 On a wide window the word opened from a list stands beside it, and what it links to opens there too, so the list isn't lost to the first synonym. The same rules hold in that pane, with an arrow of its own. The word picked in the list is where the row begins, so that is where the cross leads, and picking it again does the same. Lessons, texts, and practice open over the list, since they need the room.
 

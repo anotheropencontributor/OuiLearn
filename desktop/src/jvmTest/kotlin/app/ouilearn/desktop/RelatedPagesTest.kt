@@ -12,8 +12,12 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -39,6 +43,7 @@ import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.PractiseRoute
 import app.ouilearn.ui.RouteScreen
 import app.ouilearn.ui.SituationRoute
+import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.LinkKind
@@ -140,6 +145,50 @@ class RelatedPagesTest : RoundTests() {
         onAllNodesWithText("regarder").onFirst().performScrollTo()
         press("regarder")
         assertEquals("lx-regarder-verb", opened.single().id)
+    }
+
+    private fun DesktopComposeUiTest.meanings(text: String): List<CustomAccessibilityAction> =
+        onAllNodesWithText(text, substring = true).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsActions.CustomActions).orEmpty() }
+
+    /** The words of [text] can be tapped once the word finder is there. */
+    private fun DesktopComposeUiTest.openWord(word: String, text: String) {
+        waitUntil("« $word » can be tapped", timeoutMillis = 30_000) { meanings(text).any { it.label == "Meaning of $word" } }
+        runOnIdle { meanings(text).first { it.label == "Meaning of $word" }.action() }
+    }
+
+    @Test
+    fun aSmallWordAmongTheSynonymsOpensItsPage() = play(page(EntryRoute("a-peine-que"))) {
+        waitFor("dès que")
+        waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("dès que") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+        onAllNodesWithText("dès que").onFirst().performScrollTo()
+        press("dès que")
+        assertEquals(GrammarWordRoute("dès que"), routes.single())
+    }
+
+    /** « Je suis ravi pour toi » has no card, so its words lead on. */
+    @Test
+    fun thePhrasesAmongTheSynonymsOpenWordByWord() = play(page(EntryRoute("felicitations"))) {
+        waitFor("je suis ravi pour toi")
+        openWord("ravi", "je suis ravi pour toi")
+        waitUntil(timeoutMillis = 30_000) { texts().any { it.startsWith("delighted") } }
+    }
+
+    @Test
+    fun aPhraseUnderAnAnsweredCardOpensWordByWord() = play(page(StudyRoute(words = "felicitations"))) {
+        waitFor("Show answer")
+        assertFalse(shows("je suis ravi pour toi"))
+        press("Show answer")
+        waitFor("je suis ravi pour toi")
+        openWord("ravi", "je suis ravi pour toi")
+        waitUntil(timeoutMillis = 30_000) { texts().any { it.startsWith("delighted") } }
+    }
+
+    @Test
+    fun theFrenchInANoteOpens() = play(page(EntryRoute("repartir-share"))) {
+        waitUntil(timeoutMillis = 30_000) { texts().any { "Conjugated like finir" in it } }
+        openWord("Repartir", "Conjugated like finir")
+        waitUntil(timeoutMillis = 30_000) { texts().any { "to leave again" in it && "Conjugated" !in it } }
+        assertEquals(listOf("Meaning of Repartir"), meanings("Conjugated like finir").map { it.label })
     }
 
     /** A lesson looked at through a link leaves the one under way on Today, until its own questions start. */

@@ -727,21 +727,23 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
         FirstWeeksRoute -> swipe(true) { FirstWeeksScreen(onClose = { nav.close() }) }
         is StudyRoute -> {
             val mode = StudyMode.entries.firstOrNull { it.name == route.mode } ?: StudyMode.All
-            StudyScreen(
-                topic = route.topic,
-                mode = mode,
-                more = route.more,
-                onClose = { nav.close() },
-                onOpenEntry = { nav.open(EntryRoute(it)) },
-                onOpenText = { nav.open(ReadingRoute(it)) },
-                onOpenLesson = { nav.open(LessonRoute(it)) },
-                onOpenLink = openLink,
-                // The next session takes this one's place, so Close still goes back where it started. A kind
-                // of card picked in the menu is all of them, and going on after a break is as many as the goal.
-                onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more, whole = !more)) },
-                words = route.words,
-                whole = route.whole,
-            )
+            Tappable(nav) {
+                StudyScreen(
+                    topic = route.topic,
+                    mode = mode,
+                    more = route.more,
+                    onClose = { nav.close() },
+                    onOpenEntry = { nav.open(EntryRoute(it)) },
+                    onOpenText = { nav.open(ReadingRoute(it)) },
+                    onOpenLesson = { nav.open(LessonRoute(it)) },
+                    onOpenLink = openLink,
+                    // The next session takes this one's place, so Close still goes back where it started. A kind
+                    // of card picked in the menu is all of them, and going on after a break is as many as the goal.
+                    onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more, whole = !more)) },
+                    words = route.words,
+                    whole = route.whole,
+                )
+            }
         }
         is EntryRoute -> {
             var noteFocused by remember { mutableStateOf(false) }

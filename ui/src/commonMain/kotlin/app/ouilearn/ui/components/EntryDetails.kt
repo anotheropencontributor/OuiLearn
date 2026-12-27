@@ -52,6 +52,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.otherSpelling
 import app.ouilearn.core.deck.Alternative
+import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -200,6 +201,8 @@ fun EntryDetails(
     forms: Boolean = true,
     /** Opens the card of another word named here. */
     onOpenEntry: ((id: String, term: String) -> Unit)? = null,
+    /** Opens the page of a grammar word named here, such as « donc ». */
+    onOpenGrammar: ((term: String) -> Unit)? = null,
     /** Whether this is the word's own page, which also names the regional words that point to it and links the ones it is mixed up with. */
     ownPage: Boolean = onOpenEntry != null,
 ) {
@@ -223,7 +226,7 @@ fun EntryDetails(
         val beside = (if (ownPage) regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
         // A synonym that only names the word gives way to the line that opens its card.
         val besideTerms = beside.mapTo(HashSet()) { it.word.term }
-        val cards = if (onOpenEntry != null) namedCards(entry) else emptyMap()
+        val targets = if (onOpenEntry != null) namedCards(entry) else emptyMap()
         // The learner's own region first and the other last. Each word of one region has its label.
         val listed = (entry.variants + entry.synonyms).filter { shown(it) && it.term !in besideTerms }.map { it to null }
         val synonyms = (listed + beside.map { it.word to it.wording }).sortedBy { (alt) ->
@@ -236,12 +239,12 @@ fun EntryDetails(
 
         if (synonyms.isNotEmpty()) {
             Section(stringResource(Res.string.section_other_ways)) {
-                synonyms.forEach { (alt, wording) -> AlternativeLine(alt, settings, onSpeak, onOpenEntry, alt.card ?: cards[alt.term], wording) }
+                synonyms.forEach { (alt, wording) -> AlternativeLine(alt, settings, onSpeak, onOpenEntry, onOpenGrammar, targets[alt.term], wording) }
             }
         }
         if (opposites.isNotEmpty()) {
             Section(stringResource(Res.string.section_opposites)) {
-                opposites.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry, it.card ?: cards[it.term]) }
+                opposites.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry, onOpenGrammar, targets[it.term]) }
             }
         }
 
@@ -256,7 +259,7 @@ fun EntryDetails(
 
         entry.notes?.let {
             Section(stringResource(Res.string.section_notes)) {
-                Text(fr(it), style = MaterialTheme.typography.bodyMedium)
+                NoteText(fr(it), MaterialTheme.typography.bodyMedium)
             }
         }
 
@@ -387,12 +390,12 @@ private fun regionalWords(entry: Entry): List<WordBeside> {
     return words
 }
 
-/** The cards the word's synonyms and opposites open, where the deck doesn't name them: « content » on « heureux ». */
+/** What the word's synonyms and opposites open, where the deck doesn't name a card: « content » on « heureux ». */
 @Composable
-private fun namedCards(entry: Entry): Map<String, String> {
+private fun namedCards(entry: Entry): Map<String, AlternativeTarget> {
     val deck = appContainer().deck
-    val cards by produceState(emptyMap<String, String>(), entry) { value = deck.namedBeside(entry) }
-    return cards
+    val targets by produceState(emptyMap<String, AlternativeTarget>(), entry) { value = deck.namedBeside(entry) }
+    return targets
 }
 
 /** What tells the word apart from the ones learners mix up with it: « savoir » and « connaître ». On the word's own page the others open. */
@@ -458,17 +461,29 @@ private fun AlternativeLine(
     settings: Settings,
     onSpeak: (String) -> Unit,
     onOpenEntry: ((id: String, term: String) -> Unit)?,
-    /** The card a tap opens. */
-    card: String? = alt.card,
+    onOpenGrammar: ((term: String) -> Unit)?,
+    /** What a tap opens, unless [alt] names its card itself. */
+    target: AlternativeTarget? = null,
     wording: String? = null,
 ) {
     val presses = remember { MutableInteractionSource() }
-    val open = if (card == null || onOpenEntry == null) {
+    val card = alt.card ?: (target as? AlternativeTarget.Card)?.id
+    val onOpen: (() -> Unit)? = when {
+        card != null -> onOpenEntry?.let { { it(card, alt.term) } }
+        target is AlternativeTarget.Grammar -> onOpenGrammar?.let { { it(target.term) } }
+        else -> null
+    }
+    val open = if (onOpen == null) {
         Modifier
     } else {
         Modifier.heightIn(min = 48.dp)
-            .clickable(presses, LocalIndication.current, onClickLabel = stringResource(Res.string.action_open_entry), role = Role.Button) { onOpenEntry(card, alt.term) }
+            .clickable(presses, LocalIndication.current, onClickLabel = stringResource(Res.string.action_open_entry), role = Role.Button, onClick = onOpen)
     }
+    val style = ExampleStyle.copy(
+        fontFamily = LocalCardFont.current,
+        fontSize = ExampleStyle.fontSize * settings.cardTextScale,
+        lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
+    )
     Row(open, verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             FlowRow(
@@ -476,14 +491,7 @@ private fun AlternativeLine(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    saidInFrench(fr(alt.term)),
-                    style = ExampleStyle.copy(
-                        fontFamily = LocalCardFont.current,
-                        fontSize = ExampleStyle.fontSize * settings.cardTextScale,
-                        lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
-                    ),
-                )
+                if (target == AlternativeTarget.Words) FrenchPhrase(fr(alt.term), style) else Text(saidInFrench(fr(alt.term)), style = style)
                 alt.gender?.let { GenderTag(it) }
                 if (settings.showRegister) alt.register?.let { RegisterTag(it) }
                 RegionTag(alt.region)
@@ -495,7 +503,7 @@ private fun AlternativeLine(
                 Text(fr(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        if (open != Modifier) Chevron(Modifier.padding(start = 8.dp), presses = presses)
+        if (onOpen != null) Chevron(Modifier.padding(start = 8.dp), presses = presses)
         Spacer(Modifier.width(4.dp))
         IconButton(onClick = { onSpeak(alt.term) }) {
             Icon(

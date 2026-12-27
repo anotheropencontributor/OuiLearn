@@ -13,11 +13,13 @@ package app.ouilearn.desktop
 
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -121,6 +123,24 @@ class KeyboardWayTest {
         waitFor("Show answer")
         press(Key.F10, Key.ShiftLeft)
         waitFor("Open full entry")
+    }
+
+    /** The meaning of a word lies over the answered card, and its keys aren't the card's. */
+    @Test
+    fun aKeyPressedOverAMeaningGradesNothing() = inApp(Launch.Study) {
+        fun meanings() = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).fetchSemanticsNodes()
+            .flatMap { it.config[SemanticsActions.CustomActions] }.filter { it.label.startsWith("Meaning of ") }
+        waitFor("Show answer")
+        press(Key.Spacebar)
+        waitUntil("the words of the example can be tapped", timeoutMillis = 30_000) { meanings().isNotEmpty() }
+        val before = meanings().map { it.label }
+        runOnIdle { meanings().first().action() }
+        waitFor("Open the word")
+        press(Key.Three)
+        waitForIdle()
+        escape()
+        waitForIdle()
+        assertEquals(before, meanings().map { it.label })
     }
 
     @Test

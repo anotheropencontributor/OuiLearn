@@ -180,7 +180,7 @@ def check_alternative_labels(entries: dict[str, dict], errors: list[tuple[str, s
     app_code = (ROOT / "core/src/commonMain/kotlin/app/ouilearn/core/deck/AlternativeCards.kt").read_text(encoding="utf-8")
     other_senses = {(entry_id, term) for entry_id, terms in re.findall(r'"([\w-]+)" to setOf\((.*?)\)', app_code)
                     for term in re.findall(r'"([^"]+)"', terms)}
-    listed = [e for e in entries.values() if e.get("type") != "sentence" and not e.get("unlisted")]
+    listed = [e for e in entries.values() if e.get("type") != "sentence" and (e.get("rare") or not e.get("unlisted"))]
     by_term: dict[str, list[dict]] = {}
     for entry in listed:
         by_term.setdefault(entry["term"].lower(), []).append(entry)
@@ -411,13 +411,16 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
     # Unlisted entries (tools/unlisted.tsv) must be marked in the decks and kept out of topics.
     unlisted_path = ROOT / "tools/unlisted.tsv"
     if unlisted_path.exists():
-        listed_ids = {line.split("\t")[0].strip() for line in unlisted_path.read_text(encoding="utf-8").splitlines()
-                      if line.strip() and not line.startswith("#")}
+        import apply_unlisted
+        listed_ids = apply_unlisted.read_list()
         for eid in sorted(listed_ids):
             if eid not in all_entries:
                 errors.append(("Unlisted", f"tools/unlisted.tsv: unknown entry {eid}"))
             elif not all_entries[eid].get("unlisted"):
                 errors.append(("Unlisted", f"{eid} is in tools/unlisted.tsv but not marked (run build_decks.py)"))
+        rare = {eid for eid, only_rare in apply_unlisted.rows().items() if only_rare}
+        for eid in sorted({eid for eid, entry in all_entries.items() if entry.get("rare")} ^ rare):
+            errors.append(("Unlisted", f"{eid} is rare in tools/unlisted.tsv or in its deck, but not in both (run build_decks.py)"))
         for eid, entry in all_entries.items():
             # Lesson sentences are unlisted until their lesson is passed (tools/build_sentences.py).
             if entry.get("unlisted") and eid not in listed_ids and entry.get("type") != "sentence":

@@ -18,11 +18,13 @@ import app.ouilearn.core.answer.WordDifferences
 import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.AlternativeCards
+import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.LINKS
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.PhraseFamily
@@ -36,7 +38,10 @@ import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.phrases.ConstructionGaps
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.Homophones
+import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.Punctuation
+import app.ouilearn.core.text.WordForms
+import app.ouilearn.core.text.WordMarker
 import app.ouilearn.core.text.foldAccents
 import app.ouilearn.core.text.plainCharacters
 import java.io.File
@@ -99,7 +104,7 @@ class BundledDeckTest {
         // what was written under it without any error.
         val entryKeys = setOf(
             "id", "type", "level", "term", "en", "gender", "pos", "register", "region", "definition", "examples", "variants",
-            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept",
+            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept",
         )
         val exampleKeys = setOf("fr", "en", "region")
         val alternativeKeys = setOf("term", "register", "region", "note", "gender", "card")
@@ -353,9 +358,70 @@ class BundledDeckTest {
         assertEquals("lx-mort-adj", opened("lx-vivant-adj")["mort"])
         assertEquals("lx-tromper-verb", opened("lx-meprendre-verb")["se tromper"])
         assertEquals("se-rendre-compte", opened("lx-realiser-verb")["se rendre compte"])
-        assertNull(opened("lx-chaussure-noun")["pompe"], "its card is a pump")
+        assertEquals("lx-pompe-noun", opened("lx-chaussure-noun")["pompe"])
+        assertNull(opened("lx-tournesol-noun")["soleil"], "its card is the sun")
         assertEquals("lx-trouver-verb", opened("lx-etre-verb")["se trouver"])
         assertEquals("lx-planter-verb", opened("lx-gourer-verb")["se planter"])
+    }
+
+    private val grammarWords by lazy { GrammarWords.parse(File(dir, "grammar.json").readText()) }
+
+    /** Forms of a verb that are right to open it: « reprenons » on « revenons à nos moutons ». */
+    private val FORMS = setOf("reprenons")
+
+    /**
+     * Every synonym, opposite, and variant leads somewhere: to its card, to the page of a grammar word, or
+     * to the sheets of its words. The ones in `waiting-alternatives.txt` have no card yet.
+     */
+    @Test
+    fun everyAlternativeOpensSomething() {
+        val grammar = GrammarWords.spellings(grammarWords)
+        val marker = WordMarker(
+            all.map { MarkWord(it.id, it.term, it.en.first(), it.level, it.pos, regional = it.region != Region.All, feminine = it.feminine) },
+            WordForms.parse(File(dir, "forms.json").readText()),
+            GrammarWords.markWords(grammarWords),
+        )
+        val byId = all.associateBy { it.id }
+        fun words(term: String): List<MarkWord> {
+            val notation = AlternativeCards.notation(term)
+            return marker.tappable(term).filter { found -> notation.none { found.start in it } }.mapNotNull { it.word }
+        }
+        // « bines » (beans) without a card is read as a form of « biner » (to hoe). An order opens its verb and its pronoun.
+        fun isAnotherWord(alt: Alternative, e: Entry): Boolean {
+            val found = words(alt.term)
+            return e.type != EntryType.Sentence && alt !in e.variants && ' ' !in alt.term.trimEnd(' ', '!', '?', '…') && alt.term !in FORMS &&
+                found.none { it.grammar || it.id == e.id || it.term == alt.term }
+        }
+        val dead = all.flatMap { e ->
+            (e.variants + e.synonyms + e.antonyms).filter { alt ->
+                when (AlternativeCards.opens(alt, e, candidates(alt.term), grammar)) {
+                    null -> true
+                    AlternativeTarget.Words -> words(alt.term).isEmpty() || isAnotherWord(alt, e)
+                    else -> false
+                }
+            }.map { "${e.id}: ${it.term}" }
+        }.toSet()
+        val waiting = testResource("waiting-alternatives.txt").decodeToString().lines().filter { it.isNotBlank() && !it.startsWith("#") }.toSet()
+        assertEquals(emptySet(), dead - waiting, "A tap on these does nothing. Give the word a card, name its card in AlternativeLinks.kt, or take it off")
+        assertEquals(emptySet(), waiting - dead, "These open something now. Remove them from waiting-alternatives.txt")
+        // A card that isn't listed opens only from a page that isn't either (« cul » from « faux-cul »).
+        val crude = all.filterNot { it.unlisted }.flatMap { e ->
+            (e.variants + e.synonyms + e.antonyms).filter { AlternativeCards.opens(it, e, candidates(it.term), grammar) == AlternativeTarget.Words }
+                .filter { alt -> words(alt.term).any { found -> byId[found.id]?.let { it.unlisted && !it.rare && it.type != EntryType.Sentence } == true } }
+                .map { "${e.id}: ${it.term}" }
+        }.toSet()
+        assertEquals(emptySet(), crude - waiting, "A word of these opens a crude word's sheet. Give them a card or take them off")
+    }
+
+    /** Each link is for a word that the rules leave without a card, and opens one that is studied. */
+    @Test
+    fun everyLinkIsNeeded() {
+        val byId = all.associateBy { it.id }
+        assertEquals(emptyList(), LINKS.filterValues { byId[it]?.unlisted != false }.toList(), "These cards aren't listed")
+        val left = all.flatMap { e ->
+            e.variants.filter { it.card == null } + (e.synonyms + e.antonyms).filter { AlternativeCards.cardFor(it, e, candidates(it.term)) == null }
+        }.mapTo(HashSet()) { it.term }
+        assertEquals(emptySet(), LINKS.keys - left, "Remove these from AlternativeLinks.kt")
     }
 
     /** The list is for words the rules would open. One whose word has gone, or that opens nothing anyway, leaves it. */

@@ -372,4 +372,24 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "[ouvert] du lundi", "lx-ouvert-adj", "Ouvert du lundi au samedi, de 8 h à 18 h.",
         "First in a sentence, « Ouvert » is read as the participle of « ouvrir ». On a sign it is the adjective: open.",
     ),
+    TapException(
+        "[applique] murale", "lx-applique-noun", "applique murale",
+        "With no determiner, « applique » is read as a form of « appliquer ». An « applique murale » is a wall light, the noun.",
+    ),
+    TapException(
+        "[envolée] des prix", "lx-envolee-noun", "envolée des prix",
+        "With no determiner, « envolée » is read as the participle of « s'envoler ». An « envolée des prix » is a sharp rise, the noun.",
+    ),
+    TapException(
+        "grasse [mat]", "lx-matinee-noun", "Demain, je fais la grasse mat'.",
+        "« Mat » is a word of its own, checkmate. After « grasse » it is short for « matinée »: a lie-in.",
+    ),
+    TapException(
+        "fausses [nouvelles]", "lx-nouvelle-noun", "Il répand de fausses nouvelles sur les vaccins.",
+        "After « de », « nouvelles » is read as the adjective « nouveau ». « De fausses nouvelles » is false news, the noun.",
+    ),
+    TapException(
+        "[chais] pas", "lx-savoir-verb", "Chais pas, demande à ta sœur.",
+        "A « chai » is a wine cellar. « Chais pas » is how « je sais pas » sounds when said fast.",
+    ),
 )

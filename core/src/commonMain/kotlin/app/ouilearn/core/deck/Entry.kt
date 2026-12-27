@@ -140,6 +140,12 @@ data class Entry(
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val unlisted: Boolean = false,
     /**
+     * An [unlisted] word that is only too rare to be studied unasked. A synonym or an opposite on
+     * another card opens it, which one kept out for what it means never does. Written only when true.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val rare: Boolean = false,
+    /**
      * The feminine of a person or animal noun that has no card of its own (amie on ami, autrice then
      * auteure on auteur), most usual first. Such a card has the gender [Gender.Both]: the masculine
      * term takes le, the feminine la. Written only when there is one, like [unlisted].

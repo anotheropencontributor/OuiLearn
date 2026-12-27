@@ -876,6 +876,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             "vieux", "vieil", "vieille", "vieilles", "jeune", "jeunes", "joli", "jolie", "jolis", "jolies", "gros", "grosse", "grosses",
             "mauvais", "mauvaise", "mauvaises", "premier", "première", "premiers", "premières", "dernier", "dernière", "derniers", "dernières",
             "même", "mêmes", "seul", "seule", "seuls", "seules", "propre", "propres", "moindre", "moindres",
+            "ancien", "ancienne", "anciens", "anciennes",
         )
         private val AND_OR = setOf("et", "ou")
         private val DEGREE = setOf("plus", "moins", "aussi", "si", "très", "trop", "assez", "tellement", "fort", "peu")

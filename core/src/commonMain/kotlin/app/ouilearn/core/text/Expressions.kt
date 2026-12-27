@@ -1272,6 +1272,11 @@ internal class Expressions(private val words: WordIndex) {
         private val NOT_AFTER = mapOf(
             // « Rien de nouveau », « quoi de nouveau ? »: new.
             "de nouveau" to setOf("rien", "quoi", "personne", "grand-chose"),
+            // « Un drôle de rêve », « plus de rêve », and « bien des fois » is many times.
+            "de rêve" to setOf("drôle", "genre", "sorte", "espèce", "type", "plus", "pas", "trop", "beaucoup", "peu"),
+            "des fois" to setOf("bien", "plupart"),
+            // « Elle est traitée comme une petite reine » is a little queen. The bicycle is always « la petite reine ».
+            "petite reine" to setOf("une", "ma", "ta", "sa", "notre", "votre", "cette"),
             "d'habitude" to setOf("force", "manque", "question", "changer", "changé", "change"),
             "se passer de" to setOf("qui", "que", "ça", "cela", "il"),
             "se faire à" to setOf("qui", "ça", "cela"),

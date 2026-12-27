@@ -34108,8 +34108,7 @@
    "level": "A2",
    "term": "pardon",
    "en": [
-    "pardon, forgiveness",
-    "(pardon !) sorry, excuse me"
+    "pardon, forgiveness"
    ],
    "pos": "nom",
    "rank": 1195,
@@ -65537,12 +65536,11 @@
   {
    "id": "lx-coucou-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "coucou",
    "en": [
     "cuckoo (bird)",
-    "cuckoo clock",
-    "(informal, coucou !) hi!, hello there!"
+    "cuckoo clock"
    ],
    "pos": "nom",
    "rank": 2399,

@@ -710,4 +710,16 @@ class FrenchConjugatorTest {
         assertTrue(terms.size > 3000)
         for (term in terms) assertEquals(FrenchConjugator.conjugate(term, "verbe")?.pastParticiple, FrenchConjugator.pastParticiple(term), term)
     }
+
+    @Test
+    fun anOwlsCallDoesNotElide() {
+        assertEquals("je hulule", FrenchConjugator.conjugate("hululer")!!.tenses.getValue(VerbTense.Present).first().spoken)
+    }
+
+    @Test
+    fun falloirHasNoRecentPast() {
+        val falloir = FrenchConjugator.conjugate("falloir")!!.tenses
+        assertEquals("il va falloir", falloir.getValue(VerbTense.FuturProche).single().spoken)
+        assertTrue(VerbTense.PasseRecent !in falloir)
+    }
 }

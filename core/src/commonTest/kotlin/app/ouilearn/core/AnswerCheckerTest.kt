@@ -763,6 +763,10 @@ class AnswerCheckerTest {
         assertEquals("un ami, une amie", Punctuation.spoken("un ami / une amie"))
         assertEquals("auteur, autrice", Punctuation.spoken("auteur / autrice (auteure)"))
         assertEquals("ne jamais", Punctuation.spoken("ne… jamais"))
+        assertEquals("soit, soit", Punctuation.spoken("soit… soit…"))
+        assertEquals("avoir, ans", Punctuation.spoken("avoir … ans"))
+        assertEquals("où est ?, où sont ?", Punctuation.spoken("où est… ? / où sont… ?"))
+        assertEquals("49 3", Punctuation.spoken("49.3"))
         assertEquals("afin de", Punctuation.spoken("afin de + infinitif / afin que + subjonctif"))
         assertEquals("Il fait beau.", Punctuation.spoken("Il fait beau."))
     }

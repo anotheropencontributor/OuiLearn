@@ -32,7 +32,7 @@ class InflectionsTest {
         .first { File(it, "forms.json").isFile }
     private val forms = WordForms.parse(File(deckDir, "forms.json").readText())
     private val entries: Map<Pair<String, String?>, Entry> =
-        DeckParser.parse(File(deckDir, "frequency.json").readText()).entries.associateBy { it.term to it.pos }
+        listOf("core.json", "frequency.json").flatMap { DeckParser.parse(File(deckDir, it).readText()).entries }.associateBy { it.term to it.pos }
 
     private fun of(term: String, pos: String): Inflection? {
         val entry = entries.getValue(term to pos)
@@ -122,9 +122,20 @@ class InflectionsTest {
         assertEquals("il a pris", of("prendre", "verbe")?.pastTense)
         assertEquals("il a été", of("être", "verbe")?.pastTense)
         assertEquals("il s’est mépris", of("se méprendre", "verbe")?.pastTense)
+        assertEquals("il s’est assis", of("asseoir", "verbe")?.pastTense)
+        assertEquals("il s’est tu", of("taire", "verbe")?.pastTense)
+        // Its compound tenses are out of use.
+        assertNull(of("renaître", "verbe"))
         assertNull(of("manger", "verbe"))
         assertNull(of("finir", "verbe"))
         assertNull(of("vendre", "verbe"))
+    }
+
+    @Test
+    fun aFormOfAnotherSpellingOrTheUnusedMasculineIsNotShown() {
+        assertNull(of("tsigane", "nom"))
+        assertNull(of("crémerie", "nom"))
+        for (term in listOf("bée", "gammée", "intégrante", "philosophale")) assertNull(of(term, "adjectif"), term)
     }
 
     @Test

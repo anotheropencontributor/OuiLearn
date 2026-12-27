@@ -124,7 +124,7 @@ object FrenchConjugator {
         "hacher", "haïr", "haleter", "handicaper", "hanter", "happer", "harceler", "harper",
         "harder", "harponner", "hasarder", "hâter", "hausser", "héler", "hennir", "hérisser",
         "heurter", "hisser", "hocher", "honnir", "houer", "houspiller", "huer", "humer",
-        "hurler",
+        "hululer", "hurler",
     )
 
     /** Verbs that take être in compound tenses (non-reflexive). */
@@ -427,7 +427,8 @@ object FrenchConjugator {
         if (!raw.impersonal && raw.imperatif != null) {
             tenses[VerbTense.Imperatif] = formatImperatif(raw.imperatif, reflexive)
         }
-        if (periphrastic) tenses[VerbTense.PasseRecent] = formatPeriphrastic(VENIR_PRES, prep = "de", base, reflexive, raw.impersonal)
+        // « Il va falloir » is said every day, « il vient de falloir » never.
+        if (periphrastic && base != "falloir") tenses[VerbTense.PasseRecent] = formatPeriphrastic(VENIR_PRES, prep = "de", base, reflexive, raw.impersonal)
         simple(VerbTense.PasseSimple, raw.passeSimple)
         compound(VerbTense.PasseAnterieur, AUX_AVOIR_PS, AUX_ETRE_PS)
         simple(VerbTense.SubjonctifImparfait, imparfaitDuSubjonctif(raw.passeSimple), subjunctive = true)

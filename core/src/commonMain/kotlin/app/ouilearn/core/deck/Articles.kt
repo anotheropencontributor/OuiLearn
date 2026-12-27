@@ -186,6 +186,7 @@ object Articles {
         "lx-lendemain-noun", "lx-surlendemain-noun", "lx-veille-noun", "lx-gauche-noun",
         "lx-droite-noun", "lx-principal-noun", "lx-mieux-noun", "lx-present-noun",
         "lx-dehors-noun", "lx-dedans-noun", "lx-cloud-noun", "lx-moi-noun",
+        "lx-premier-noun", "lx-suivant-noun", "lx-bienvenu-noun",
         "lx-gros-noun", "lx-positif-noun", "lx-necessaire-noun", "lx-bac-noun",
         "demie-noun", "lx-baille-noun", "lx-tombee-noun", "lx-police-noun",
         "lx-presse-noun", "lx-marine-noun", "lx-dalai-lama-noun", "lx-papaute-noun",

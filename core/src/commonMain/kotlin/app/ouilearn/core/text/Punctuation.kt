@@ -89,18 +89,24 @@ object Punctuation {
     private val whatFollows = Regex("\\s*\\+\\s*[^,;]*")
     private val someone = Regex("\\bqqn\\b")
     private val something = Regex("\\bqqch\\b")
+    /** A gap with a word after it: « soit… soit… », « il y a… et… ». « Ne… jamais » is said in one go. */
+    private val gap = Regex("(?<!\\bne)\\s*…\\s*(?=\\p{L})")
+    /** « le 49.3 » is said « le quarante-neuf trois ». */
+    private val pointInNumber = Regex("(?<=\\d)\\.(?=\\d)")
     private val spaces = Regex("\\s+")
 
     /**
      * [text] as the voice reads it: without notes in brackets or what follows a +, with « qqn » and
-     * « qqch » in full and a pause between two ways to say it. A dictation is checked against it.
+     * « qqch » in full and a pause between two ways to say it and at a gap. A dictation is checked against it.
      */
     fun spoken(text: String): String = text
         .replace(bracketed, "")
         .replace(whatFollows, "")
         .replace(someone, "quelqu'un")
         .replace(something, "quelque chose")
+        .replace(gap, ", ")
         .replace("…", "")
+        .replace(pointInNumber, " ")
         .replace(spacedSlash, ", ")
         .replace(spaces, " ")
         .trim()

@@ -110,6 +110,12 @@ object FrenchConjugator {
         val impersonal: Boolean = false,
     )
 
+    private val SUBJECTS = listOf("je", "tu", "il / elle / on / iel", "nous", "vous", "ils / elles / iels")
+    private val SPOKEN_SUBJECTS = listOf("je", "tu", "il", "nous", "vous", "ils")
+    private val SUBJUNCTIVE_SUBJECTS = listOf("que je", "que tu", "qu’il / elle / on / iel", "que nous", "que vous", "qu’ils / elles / iels")
+    private val SPOKEN_SUBJUNCTIVE_SUBJECTS = listOf("que je", "que tu", "qu’il", "que nous", "que vous", "qu’ils")
+    private val REFLEXIVE_PRONOUNS = listOf("me", "te", "se", "nous", "vous", "se")
+
     private val REFLEXIVE = Regex("""^(?:se\s+|s['’]\s*)""", RegexOption.IGNORE_CASE)
     private val VOWELS = setOf('a', 'e', 'i', 'o', 'u', 'y', 'à', 'â', 'é', 'è', 'ê', 'ë', 'î', 'ï', 'ô', 'ù', 'û', 'œ', 'æ')
 
@@ -453,15 +459,11 @@ object FrenchConjugator {
         reflexive: Boolean,
         impersonal: Boolean,
     ): List<ConjugatedLine> {
-        fun tail(reflPronoun: String?): String {
-            val inf = if (reflPronoun != null) {
-                if (reflPronoun.length == 2 && elides(base, base)) "${reflPronoun[0]}’$base" else "$reflPronoun $base"
-            } else {
-                base
-            }
+        fun tail(person: Int?): String {
+            val inf = if (person != null) withPronoun(person, base, base) else base
             return when (prep) {
                 null -> inf
-                "de" -> if (reflPronoun == null && elides(base, base)) "d’$inf" else "de $inf"
+                "de" -> if (person == null && elides(base, base)) "d’$inf" else "de $inf"
                 else -> "$prep $inf"
             }
         }
@@ -469,12 +471,9 @@ object FrenchConjugator {
             val form = "${auxForms[2]} ${tail(null)}"
             return listOf(ConjugatedLine("il", form, "il $form"))
         }
-        val subjects = listOf("je", "tu", "il / elle / on / iel", "nous", "vous", "ils / elles / iels")
-        val spokenSubjects = listOf("je", "tu", "il", "nous", "vous", "ils")
-        val refl = listOf("me", "te", "se", "nous", "vous", "se")
         return List(6) { i ->
-            val form = "${auxForms[i]} ${tail(if (reflexive) refl[i] else null)}"
-            ConjugatedLine(subjects[i], form, "${spokenSubjects[i]} $form")
+            val form = "${auxForms[i]} ${tail(i.takeIf { reflexive })}"
+            ConjugatedLine(SUBJECTS[i], form, "${SPOKEN_SUBJECTS[i]} $form")
         }
     }
 
@@ -514,40 +513,29 @@ object FrenchConjugator {
             val p = if (subjunctive) "qu’il" else "il"
             return listOf(ConjugatedLine(p, f, "$p $f"))
         }
-        val subjects = if (subjunctive) {
-            listOf("que je", "que tu", "qu’il / elle / on / iel", "que nous", "que vous", "qu’ils / elles / iels")
-        } else {
-            listOf("je", "tu", "il / elle / on / iel", "nous", "vous", "ils / elles / iels")
-        }
-        val spokenSubjects = if (subjunctive) {
-            listOf("que je", "que tu", "qu’il", "que nous", "que vous", "qu’ils")
-        } else {
-            listOf("je", "tu", "il", "nous", "vous", "ils")
-        }
-        val refl = listOf("me", "te", "se", "nous", "vous", "se")
         return List(6) { i ->
             val verb = forms[i]
             // A person the verb doesn't have: « nous » of « frire ».
-            if (verb.isBlank()) return@List ConjugatedLine(subjects[i], "", "")
-            val displayForm = if (reflexive) {
-                val r = refl[i]
-                if (r.length == 2 && elides(verb, base)) "${r[0]}’$verb" else "$r $verb"
-            } else {
-                verb
-            }
-            val elideJe = i == 0 && !reflexive && elides(verb, base)
-            val pronoun = if (elideJe) {
-                if (subjunctive) "que j’" else "j’"
-            } else {
-                subjects[i]
-            }
-            val spoken = if (elideJe) {
-                if (subjunctive) "que j’$verb" else "j’$verb"
-            } else {
-                "${spokenSubjects[i]} $displayForm"
-            }
-            ConjugatedLine(pronoun, displayForm, spoken)
+            if (verb.isBlank()) return@List ConjugatedLine((if (subjunctive) SUBJUNCTIVE_SUBJECTS else SUBJECTS)[i], "", "")
+            line(i, verb, if (reflexive) withPronoun(i, verb, base) else verb, reflexive, base, subjunctive)
         }
+    }
+
+    /** [verb] after « me », « te », « se », and so on, for the subject at [person] in [SUBJECTS]. */
+    private fun withPronoun(person: Int, verb: String, base: String): String {
+        val pronoun = REFLEXIVE_PRONOUNS[person]
+        return if (pronoun.length == 2 && elides(verb, base)) "${pronoun[0]}’$verb" else "$pronoun $verb"
+    }
+
+    /** The line for the subject at [person] in [SUBJECTS]. [form] is what follows it, and [verb] the conjugated word in that. */
+    private fun line(person: Int, verb: String, form: String, reflexive: Boolean, base: String, subjunctive: Boolean): ConjugatedLine {
+        if (person == 0 && !reflexive && elides(verb, base)) {
+            val je = if (subjunctive) "que j’" else "j’"
+            return ConjugatedLine(je, form, je + form)
+        }
+        val subject = (if (subjunctive) SUBJUNCTIVE_SUBJECTS else SUBJECTS)[person]
+        val spoken = (if (subjunctive) SPOKEN_SUBJUNCTIVE_SUBJECTS else SPOKEN_SUBJECTS)[person]
+        return ConjugatedLine(subject, form, "$spoken $form")
     }
 
     private fun formatCompound(
@@ -566,40 +554,10 @@ object FrenchConjugator {
         }
         val agrees = aux == VerbAuxiliary.Etre && !(reflexive && base in INVARIABLE_REFLEXIVE)
         val pluralPp = if (agrees) agreedParticiples(pp)[2] else pp
-        val subjects = if (subjunctive) {
-            listOf("que je", "que tu", "qu’il / elle / on / iel", "que nous", "que vous", "qu’ils / elles / iels")
-        } else {
-            listOf("je", "tu", "il / elle / on / iel", "nous", "vous", "ils / elles / iels")
-        }
-        val spokenSubjects = if (subjunctive) {
-            listOf("que je", "que tu", "qu’il", "que nous", "que vous", "qu’ils")
-        } else {
-            listOf("je", "tu", "il", "nous", "vous", "ils")
-        }
-        val refl = listOf("me", "te", "se", "nous", "vous", "se")
-
         return List(6) { i ->
-            val part = if (i >= 3) pluralPp else pp
-            val a = auxForms[i]
-            val displayForm = if (reflexive) {
-                val r = refl[i]
-                val joined = if (r.length == 2 && elides(a, base)) "${r[0]}’$a" else "$r $a"
-                "$joined $part"
-            } else {
-                "$a $part"
-            }
-            val elideJe = i == 0 && !reflexive && elides(a, base)
-            val pronoun = if (elideJe) {
-                if (subjunctive) "que j’" else "j’"
-            } else {
-                subjects[i]
-            }
-            val spoken = if (elideJe) {
-                if (subjunctive) "que j’$displayForm" else "j’$displayForm"
-            } else {
-                "${spokenSubjects[i]} $displayForm"
-            }
-            ConjugatedLine(pronoun, displayForm, spoken)
+            val auxiliary = auxForms[i]
+            val form = (if (reflexive) withPronoun(i, auxiliary, base) else auxiliary) + " " + (if (i >= 3) pluralPp else pp)
+            line(i, auxiliary, form, reflexive, base, subjunctive)
         }
     }
 

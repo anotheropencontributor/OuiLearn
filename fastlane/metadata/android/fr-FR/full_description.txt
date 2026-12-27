@@ -24,7 +24,7 @@
 <ul>
 <li>Collez la liste de vocabulaire du cours et faites-en des cartes. Vous les voyez avant de les ajouter</li>
 <li>Ajoutez vos propres textes (chanson, message…) pour les écouter et en chercher les mots</li>
-<li>Prenez des notes à côté d’une leçon, d’un texte ou d’un mot</li>
+<li>Prenez des notes sur une leçon, un texte ou un mot</li>
 <li>Composez une routine : conjugaison le lundi, lecture le jeudi, repos le dimanche. Elle peut changer chaque semaine et se partager. Un plan de deux semaines aide à débuter</li>
 </ul>
 
@@ -32,7 +32,7 @@
 <ul>
 <li>Du français vers l’anglais, l’inverse ou les deux. Retournez la carte ou tapez la réponse pour vérifier aussi le genre et les accents. Cartes d’écoute en option</li>
 <li>Voyez combien de mots vous connaissez à chaque niveau et revoyez ceux qui vous échappent</li>
-<li>Rappels, série de jours, widget, thèmes sombres et affichage large sur tablette</li>
+<li>Rappels, série de jours, widget, thèmes sombres et affichage pour tablettes et pliables</li>
 </ul>
 
 <p><b>Vos données</b></p>

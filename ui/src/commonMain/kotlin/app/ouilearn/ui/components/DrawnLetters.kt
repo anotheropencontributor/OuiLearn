@@ -24,6 +24,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
+import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 /**
@@ -31,24 +32,36 @@ import kotlin.math.roundToInt
  * large text has a lot of empty height of its own, and how much depends on its letters: « voix » has none that
  * hang below the line, and « grasse » has one. [text] and [style] are what the text draws. It may draw a longer
  * text, such as a sentence whose blank is filled in: where its last line stands is taken from what is drawn.
+ * With [balanced], its lines are about as long as each other too ([balancedLines]).
  */
 @Composable
-internal fun Modifier.asTallAsLetters(text: String, style: TextStyle): Modifier {
+internal fun Modifier.asTallAsLetters(text: String, style: TextStyle, balanced: Boolean = false): Modifier {
     val measurer = rememberTextMeasurer()
     return layout { measurable, constraints ->
-        val drawn = measurable.measure(constraints)
-        val lines = measurer.measure(text, style, constraints = Constraints(maxWidth = constraints.maxWidth))
+        val filled = measurer.measure(text, style, constraints = Constraints(maxWidth = constraints.maxWidth))
+        val width = if (balanced && filled.lineCount > 1 && !keepsItsLines(text)) {
+            val longestWord = maxOf(ceil(filled.multiParagraph.minIntrinsicWidth).toInt(), measurable.minIntrinsicWidth(Constraints.Infinity))
+            // By the count of lines, since their letters may take more or less height where they break elsewhere.
+            narrowest(constraints.maxWidth, longestWord) {
+                measurer.measure(text, style, constraints = Constraints(maxWidth = it)).lineCount <= filled.lineCount
+            }
+        } else {
+            constraints.maxWidth
+        }
+        val drawn = measurable.measure(constraints.copy(minWidth = minOf(constraints.minWidth, width), maxWidth = width))
+        val lines = if (width == constraints.maxWidth) filled else measurer.measure(text, style, constraints = Constraints(maxWidth = width))
         val top = lines.lettersTop()
         val last = drawn[LastBaseline]
         val further = if (last == AlignmentLine.Unspecified) 0 else last - lines.lastBaseline.roundToInt()
-        layout(drawn.width, (lines.lettersBottom() + further - top).coerceAtLeast(0)) { drawn.place(0, -top) }
+        val across = maxOf(drawn.width, constraints.minWidth)
+        layout(across, (lines.lettersBottom() + further - top).coerceAtLeast(0)) { drawn.place((across - drawn.width) / 2, -top) }
     }
 }
 
-/** A line over or under the word in the middle of a page, with no empty height of its own. */
+/** A line over or under the word in the middle of a page, with no empty height of its own. On two lines, they are about as long as each other. */
 @Composable
 internal fun CentredLine(text: String, style: TextStyle, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) =
-    Text(text, style = style, color = color, textAlign = TextAlign.Center, modifier = Modifier.asTallAsLetters(text, style))
+    Text(text, style = style, color = color, textAlign = TextAlign.Center, modifier = Modifier.asTallAsLetters(text, style, balanced = true))
 
 /** Where the tallest letter of the first line starts. */
 internal fun TextLayoutResult.lettersTop(): Int = (firstBaseline - (line(0).maxOfOrNull(::rise) ?: LOW) * letterSize()).roundToInt()

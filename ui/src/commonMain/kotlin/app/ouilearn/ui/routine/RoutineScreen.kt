@@ -111,6 +111,7 @@ import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.balancedLines
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.formatReminderTime
 import app.ouilearn.ui.components.fr
@@ -548,7 +549,7 @@ internal fun PaleButton(text: String, modifier: Modifier = Modifier, enabled: Bo
 
 @Composable
 internal fun Quiet(text: String, modifier: Modifier = Modifier, align: TextAlign? = null) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = align, modifier = modifier)
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = align, modifier = if (align == TextAlign.Center) modifier.balancedLines(text) else modifier)
 }
 
 @Composable

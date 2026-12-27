@@ -75,6 +75,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.WordBlock
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.balancedLines
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
@@ -316,6 +317,8 @@ private fun EndNote(text: String) {
         text,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().balancedLines(text),
     )
 }
 

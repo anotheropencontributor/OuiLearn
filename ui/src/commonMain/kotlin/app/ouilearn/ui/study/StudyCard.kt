@@ -585,7 +585,7 @@ private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean
         // The rest are on the back with the answer.
         val asked = if (revealed) entry.en.take(PROMPT_GLOSSES) else remember(entry) { CardPrompt.meanings(entry, PROMPT_GLOSSES) }
         val meanings = asked.joinToString("; ") { en(it) }
-        Text(meanings, style = style, textAlign = TextAlign.Center, modifier = Modifier.asTallAsLetters(meanings, style))
+        Text(meanings, style = style, textAlign = TextAlign.Center, modifier = Modifier.asTallAsLetters(meanings, style, balanced = true))
         // A long part of speech (« loc. impersonnelle · impersonal phrase ») wraps rather than running off a phone.
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),

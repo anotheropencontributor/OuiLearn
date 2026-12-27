@@ -1054,7 +1054,7 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
                 {
                     val sentence = highlighted(atWork)
                     val style = ExampleStyle.copy(fontFamily = LocalCardFont.current, textAlign = TextAlign.Center)
-                    FrenchText(sentence, style, answered = answered, modifier = Modifier.asTallAsLetters(sentence.text, style))
+                    FrenchText(sentence, style, answered = answered, modifier = Modifier.asTallAsLetters(sentence.text, style, balanced = true))
                 }
             }
             else -> null

@@ -435,7 +435,7 @@ fun Ask(
         BoxWithConstraints(contentAlignment = Alignment.Center) {
             val style = full.keepingWhole(longestWord(listOf(asked), full), maxWidth)
             if (onListen != null) WordAndSpeaker(asked, style, onListen) { content(style) }
-            else Box(Modifier.asTallAsLetters(asked, style)) { content(style) }
+            else Box(Modifier.asTallAsLetters(asked, style, balanced = true)) { content(style) }
         }
         under?.invoke(this)
     }

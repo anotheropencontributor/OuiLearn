@@ -1515,7 +1515,7 @@ internal class Expressions(private val words: WordIndex) {
             "en rade" to setOf("de", "d", "du", "des", "foraine"),
             // « Il fait du boudin noir », « tu as la patate douce ? », « c'est le pompon du bonnet » are the food and the thing.
             "faire du boudin" to setOf("noir", "blanc", "maison", "aux"),
-            "avoir la patate" to setOf("chaude", "douce", "dans", "au"),
+            "avoir la patate" to setOf("chaude", "douce", "dans"),
             "c'est le pompon" to setOf("de", "d", "du", "des", "rouge", "bleu", "blanc", "qui", "que"),
             // « C'est râpé aux coudes », « de l'hébreu ancien », « un homme à tempérament calme ».
             "c'est râpé" to setOf("aux", "finement", "fin", "grossièrement", "trop"),

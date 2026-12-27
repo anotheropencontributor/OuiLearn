@@ -1070,6 +1070,7 @@ class WordMarkerTest {
             "C'est le pompon !" to "C'est le pompon=c-est-le-pompon",
             "C'est le pompon rouge qui me plaît." to "pompon=lx-pompon-noun",
             "Tu as la patate dans la main." to "patate=lx-patate-noun",
+            "J'ai la patate au réveil." to "ai la patate=fr-avoir-la-patate",
             "Des cercles vicieux." to "cercles vicieux=cercle-vicieux",
             "Des brebis galeuses." to "brebis galeuses=brebis-galeuse",
             "Il a eu le coup de foudre pour elle." to "a eu le coup de foudre=coup-de-foudre",

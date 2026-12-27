@@ -305,14 +305,13 @@ private fun StudyPage(
                         }
                     }
                 }
-                if (state.card != null) {
-                    if (state.entry != null) {
-                        if (reports && !fewButtons) {
-                            BarButton(stringResource(Res.string.report_title), "flag", { reportOpen = true }) {
-                                Tip(stringResource(Res.string.report_title)) {
-                                    IconButton(onClick = { reportOpen = true }) {
-                                        Icon(Icons.Outlined.Flag, contentDescription = stringResource(Res.string.report_title))
-                                    }
+                // While the session is put together these two have their places already, so that the buttons before them don't move.
+                if (state.card != null || state.loading) {
+                    if (reports && !fewButtons && (state.entry != null || state.loading)) {
+                        BarButton(stringResource(Res.string.report_title), "flag", { reportOpen = true }, enabled = state.entry != null) {
+                            Tip(stringResource(Res.string.report_title)) {
+                                IconButton(onClick = { reportOpen = true }, enabled = state.entry != null) {
+                                    Icon(Icons.Outlined.Flag, contentDescription = stringResource(Res.string.report_title))
                                 }
                             }
                         }
@@ -343,10 +342,10 @@ private fun StudyPage(
                             add(NativeBarButton(stringResource(Res.string.report_title), "flag", true, false, { reportOpen = true }))
                         }
                     }
-                    BarButton(stringResource(Res.string.action_more), "ellipsis.circle", {}, menu = menu) {
+                    BarButton(stringResource(Res.string.action_more), "ellipsis.circle", {}, enabled = state.card != null, menu = menu) {
                         Box {
                             Tip(stringResource(Res.string.action_more)) {
-                                IconButton(onClick = { menuOpen = true }) {
+                                IconButton(onClick = { menuOpen = true }, enabled = state.card != null) {
                                     Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(Res.string.action_more))
                                 }
                             }

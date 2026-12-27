@@ -145,12 +145,12 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
             ProgressFrame(
                 bar,
                 tab = false,
-                ready,
+                ready && lessons != null && texts != null,
                 left = {
-                    SharesPanel(stringResource(Res.string.stats_lessons), lessons, onOpen = { onOpenRoutineItem(RoutineKind.Lessons) }, Modifier.entrance(rememberEntrance(0)))
+                    SharesPanel(stringResource(Res.string.stats_lessons), lessons.orEmpty(), onOpen = { onOpenRoutineItem(RoutineKind.Lessons) }, Modifier.entrance(rememberEntrance(0)))
                 },
                 right = {
-                    SharesPanel(stringResource(Res.string.info_reading_title), texts, onOpen = { onOpenRoutineItem(RoutineKind.Readings) }, Modifier.entrance(rememberEntrance(1)))
+                    SharesPanel(stringResource(Res.string.info_reading_title), texts.orEmpty(), onOpen = { onOpenRoutineItem(RoutineKind.Readings) }, Modifier.entrance(rememberEntrance(1)))
                     if (o != null && s?.lessonRewards == true) RewardsPanel(vm, o.totalReviews, Modifier.entrance(rememberEntrance(2)))
                 },
             )

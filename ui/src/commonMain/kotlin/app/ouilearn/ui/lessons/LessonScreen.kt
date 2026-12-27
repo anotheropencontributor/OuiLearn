@@ -260,11 +260,11 @@ fun LessonScreen(
     // A panel set aside stays aside for the visit, the questions included.
     val read = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     if (stage == LessonStage.Practise) {
-        CentredOverviewFrame(FocusWidth) { _, _ -> LessonPage(vm, false, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote, onStarted) }
+        CentredOverviewFrame(FocusWidth) { _, _ -> LessonPage(id, vm, false, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote, onStarted) }
     } else {
         read.SaveableStateProvider("read") {
             OverviewFrame(overview = stage == LessonStage.Learn, paired = true) { beside ->
-                LessonPage(vm, beside, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote, onStarted)
+                LessonPage(id, vm, beside, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote, onStarted)
             }
         }
     }
@@ -272,6 +272,7 @@ fun LessonScreen(
 
 @Composable
 private fun LessonPage(
+    id: String,
     vm: LessonViewModel,
     beside: Boolean,
     onBack: () -> Unit,
@@ -328,24 +329,23 @@ private fun LessonPage(
             val title = lesson?.let { fr(it.title(french)) }.orEmpty()
             if (ui.stage == LessonStage.Learn) {
                 BackBar(title, handleBack) {
-                    if (lesson != null) WriteNoteButton(NotePage(NoteLinkKind.Lesson, lesson.id))
+                    // Every button has its place from the start, so that none moves under a finger once the lesson is read.
+                    WriteNoteButton(NotePage(NoteLinkKind.Lesson, id))
                     OverviewButton()
-                    if (lesson != null) {
-                        val label = stringResource(if (ui.done) Res.string.lessons_mark_not_done else Res.string.lessons_mark_done)
-                        BarButton(label, if (ui.done) "checkmark.circle.fill" else "checkmark.circle", onClick = { vm.mark(!ui.done) }, on = ui.done) {
-                            Tip(label) {
-                                IconToggleButton(checked = ui.done, onCheckedChange = { vm.mark(it) }) {
-                                    Icon(
-                                        if (ui.done) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                                        contentDescription = label,
-                                        tint = if (ui.done) MaterialTheme.colorScheme.primary else LocalContentColor.current,
-                                    )
-                                }
+                    val label = stringResource(if (ui.done) Res.string.lessons_mark_not_done else Res.string.lessons_mark_done)
+                    BarButton(label, if (ui.done) "checkmark.circle.fill" else "checkmark.circle", onClick = { vm.mark(!ui.done) }, enabled = lesson != null, on = ui.done) {
+                        Tip(label) {
+                            IconToggleButton(checked = ui.done, onCheckedChange = { vm.mark(it) }, enabled = lesson != null) {
+                                Icon(
+                                    if (ui.done) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                                    contentDescription = label,
+                                    tint = if (ui.done) MaterialTheme.colorScheme.primary else LocalContentColor.current,
+                                )
                             }
                         }
                     }
                     if (LocalWideLayout.current) {
-                        lesson?.let { ReportButton("Lesson", it.title(false), it.id, Res.string.report_title_lesson) }
+                        ReportButton("Lesson", lesson?.title(false), id, Res.string.report_title_lesson)
                         InfoButton(FeatureInfo.Lessons)
                     } else {
                         // On a phone the lesson's name needs the room.

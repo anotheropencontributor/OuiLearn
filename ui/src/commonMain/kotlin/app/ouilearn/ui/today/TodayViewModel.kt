@@ -139,6 +139,11 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         data.scope.launch { data.settings.update(FirstWeeksOffer::answered) }
     }
 
+    /** What was being written on a page when the app closed, while Today still offers it. */
+    val draft: StateFlow<FormDraft?> = data.forms.waiting.map(::offered).shared()
+
+    private fun offered(drafts: List<FormDraft>): FormDraft? = drafts.firstOrNull { !it.left && nowMillis() - it.changedAt < OFFERED_MILLIS }
+
     /** Whether to change to [perDay] new cards a day, or keep the number for null ([FewerNew]). */
     fun answerFewerNew(perDay: Int?) {
         data.scope.launch { data.settings.update { FewerNew.choose(it, perDay) } }
@@ -211,7 +216,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             StepsUi(
                 it, finished, texts, own, totals, positions, unfinished,
                 left?.id, textIsLater = left != null && textDay != null && textDay > left.day,
-                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known, drafts.firstOrNull { draft -> !draft.left && nowMillis() - draft.changedAt < OFFERED_MILLIS },
+                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known, offered(drafts),
             )
         }
     }.shared()

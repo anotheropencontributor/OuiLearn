@@ -129,7 +129,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
     // What was answered at first to each question missed, or null where the learner asked for the answer.
     var given by rememberSaveable(rounds.number, stateSaver = GIVEN) { mutableStateOf(emptyMap<Int, String?>()) }
     val taught by produceState<Set<String>?>(null) { value = container.content.lessons().lessons.flatMapTo(HashSet()) { it.mistakes } }
-    val title = mistakeId?.let { id -> file?.mistakes?.firstOrNull { it.id == id }?.shownTitle() } ?: stringResource(Res.string.mistakes_mix_title)
+    val title = if (mistakeId == null) stringResource(Res.string.mistakes_mix_title) else file?.mistakes?.firstOrNull { it.id == mistakeId }?.shownTitle().orEmpty()
 
     ComeInWith(ready = file != null)
     PageScaffold(

@@ -1,0 +1,228 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.onNodeWithContentDescription
+import app.ouilearn.core.routine.GoalKind
+import app.ouilearn.core.routine.LongGoal
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.srs.Rating
+import app.ouilearn.ui.DrillRoute
+import app.ouilearn.ui.LessonRoute
+import app.ouilearn.ui.MistakeRoute
+import app.ouilearn.ui.Navigator
+import app.ouilearn.ui.ReadingRoute
+import app.ouilearn.ui.RouteScreen
+import app.ouilearn.ui.RoutinePartRoute
+import app.ouilearn.ui.RoutineRoute
+import app.ouilearn.ui.RoutinesRoute
+import app.ouilearn.ui.SituationRoute
+import app.ouilearn.ui.StudyRoute
+import app.ouilearn.ui.TabState
+import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.RewardsBreakdownSheet
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+
+/** Pages before what they show is read: they say nothing that isn't so, and nothing moves once the rest is there. */
+@OptIn(ExperimentalTestApi::class)
+class WhilePagesLoadTest : RoundTests() {
+    private val nav = object : Navigator {
+        override fun open(route: Any) = Unit
+        override fun close() = true
+        override fun replace(route: Any) = Unit
+        override fun showTab(index: Int) = Unit
+        override fun openSettings(folder: String) = Unit
+        override fun finishSetup() = Unit
+        override fun restart() = Unit
+    }
+
+    private fun page(route: Any, wide: Boolean = false): @Composable () -> Unit = {
+        CompositionLocalProvider(LocalWideLayout provides wide) { RouteScreen(route, nav, TabState(learnTab = 0, onLearnTab = {})) }
+    }
+
+    private val held = CountDownLatch(1)
+
+    /** Keeps every thread that reads for the app busy until [held] is let go, so a page opened now stays as it is before anything is read. */
+    private fun holdReading() {
+        val lanes = Runtime.getRuntime().availableProcessors().coerceAtLeast(2) + IO_THREADS
+        val busy = CountDownLatch(lanes)
+        val scope = CoroutineScope(Job())
+        repeat(lanes) { i ->
+            scope.launch(if (i < IO_THREADS) Dispatchers.IO else Dispatchers.Default) {
+                busy.countDown()
+                held.await(60, TimeUnit.SECONDS)
+            }
+        }
+        busy.await(5, TimeUnit.SECONDS)
+    }
+
+    /** Opens [page] with nothing read yet, looks at it, and again once [loaded] says that the rest is there. */
+    private fun whileLoading(page: @Composable () -> Unit, width: Int = 400, before: DesktopComposeUiTest.() -> Unit, loaded: DesktopComposeUiTest.() -> Boolean, after: DesktopComposeUiTest.() -> Unit) {
+        holdReading()
+        try {
+            play(page, width) {
+                waitForIdle()
+                before()
+                held.countDown()
+                waitUntil("the page is read", timeoutMillis = 60_000) { loaded() }
+                waitForIdle()
+                after()
+            }
+        } finally {
+            held.countDown()
+        }
+    }
+
+    /** Where each button of the bar stands, by what a screen reader calls it. */
+    private fun DesktopComposeUiTest.bar(): Map<String, Float> = onAllNodes(hasClickAction()).fetchSemanticsNodes().filter { it.boundsInRoot.bottom < BAR }
+        .mapNotNull { node -> node.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()?.let { it to node.boundsInRoot.left } }.toMap()
+
+    private fun buttonsStay(route: Any, button: String, wide: Boolean = false) {
+        var first = emptyMap<String, Float>()
+        whileLoading(
+            page(route, wide),
+            width = if (wide) 1000 else 400,
+            before = {
+                // A screen reader finds the button in its place and says that it can't be used yet.
+                onNodeWithContentDescription(button).assertHasClickAction().assertIsNotEnabled()
+                first = bar()
+            },
+            loaded = { onAllNodes(hasClickAction()).fetchSemanticsNodes().any { it.config.getOrNull(SemanticsProperties.ContentDescription) == listOf(button) && SemanticsProperties.Disabled !in it.config } },
+            after = {
+                onNodeWithContentDescription(button).assertIsEnabled()
+                assertEquals(first, bar())
+            },
+        )
+    }
+
+    @Test
+    fun theButtonsOfATextStay() = buttonsStay(ReadingRoute("train-en-retard"), "Report a problem with this text")
+
+    @Test
+    fun theButtonsOfALessonStay() = buttonsStay(LessonRoute("b1-if"), "Mark as done")
+
+    @Test
+    fun theButtonsOfALessonStayInAWideWindow() = buttonsStay(LessonRoute("b1-if"), "Report a problem with this lesson", wide = true)
+
+    @Test
+    fun theButtonsOfAMistakeStay() = buttonsStay(MistakeRoute("age"), "Report a problem with this explanation")
+
+    @Test
+    fun theButtonsOfASituationStay() = buttonsStay(SituationRoute("greet"), "Report a problem with this situation", wide = true)
+
+    @Test
+    fun theButtonsOfASessionStay() = buttonsStay(StudyRoute(), "More options")
+
+    @Test
+    fun aHiddenReportButtonLeavesNoGap() {
+        runBlocking { container.settings.update { it.copy(reportButtons = false) } }
+        val report = "Report a problem with this explanation"
+        whileLoading(page(MistakeRoute("age")), before = { assertFalse(report in bar()) }, loaded = { texts().size > 3 }, after = { assertFalse(report in bar()) })
+    }
+
+    @Test
+    fun aDrillOfOneMistakeIsNeverCalledAMix() =
+        whileLoading(page(DrillRoute("age")), before = { assertFalse(shows("Mixed practice")) }, loaded = { onAllNodes(hasClickAction()).fetchSemanticsNodes().size > 3 }, after = { assertFalse(shows("Mixed practice")) })
+
+    @Test
+    fun aSavedRoutineIsNeverListedWithoutItsNames() {
+        val saved = Routine(name = "Trips", items = listOf(RoutineItem(RoutineKind.Topic, 10, of = "travel"), RoutineItem(RoutineKind.NamedLesson, 1, of = "b1-if")))
+        runBlocking { container.settings.update { it.copy(savedRoutines = listOf(saved)) } }
+        fun DesktopComposeUiTest.nameless() = texts().any { "Lesson to finish" in it || "Topic words practised" in it }
+        whileLoading(
+            page(RoutinesRoute),
+            before = { assertFalse(nameless()) },
+            loaded = {
+                assertFalse(nameless())
+                texts().any { "If I were" in it }
+            },
+            after = {},
+        )
+    }
+
+    /** On a tablet held upright. */
+    @Test
+    fun theMessageThatSharesARoutineWaitsForTheStepsOverIt() {
+        runBlocking { container.settings.update { it.copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.NamedLesson, 1, of = "b1-if")))) } }
+        whileLoading(
+            page(RoutineRoute, wide = true),
+            width = 700,
+            before = { assertFalse(shows("Share this routine")) },
+            loaded = { shows("If I were…") },
+            after = { assertTrue(shows("Share this routine")) },
+        )
+    }
+
+    @Test
+    fun theButtonsOfAGoalStay() {
+        runBlocking { container.settings.update { it.copy(routine = it.routine.copy(goals = listOf(LongGoal(GoalKind.WordsKnown), LongGoal(GoalKind.Lessons)))) } }
+        play(page(RoutinePartRoute("Goals"))) {
+            // Where each − and + is, from the first time they show until the counts are there.
+            fun buttons() = onAllNodes(hasClickAction()).fetchSemanticsNodes().filter { it.boundsInRoot.top > BAR }.map { it.boundsInRoot }
+            waitUntil(timeoutMillis = 30_000) { buttons().size > 4 }
+            val first = buttons()
+            waitUntil(timeoutMillis = 30_000) { texts().count { " of " in it } == 2 }
+            assertEquals(first, buttons())
+        }
+    }
+
+    @Test
+    fun starsAndPointsShowNoTotalUntilTheReviewsAreCounted() {
+        runBlocking {
+            val settings = container.settings.current()
+            container.study.buildQueue(settings).take(3).forEach { container.study.grade(it, Rating.Good, settings, 1_000) }
+        }
+        whileLoading(
+            { RewardsBreakdownSheet(onDismiss = {}) },
+            before = { assertEquals(emptyList(), totals()) },
+            loaded = {
+                val points = totals()
+                assertTrue(points.isEmpty() || points == listOf("6 points"), "$points")
+                points.isNotEmpty()
+            },
+            after = {},
+        )
+    }
+
+    /** The total over the list. The rows below it that count no review are right from the start. */
+    private fun DesktopComposeUiTest.totals(): List<String> = texts().takeWhile { !it.startsWith("You earn these") }.filter { it.matches(Regex("[\\d,]+ points")) }
+
+    private companion object {
+        /** As many as [Dispatchers.IO] runs at once. */
+        const val IO_THREADS = 64
+
+        /** The bar ends above this. */
+        const val BAR = 72f
+    }
+}

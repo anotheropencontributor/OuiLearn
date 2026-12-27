@@ -233,7 +233,7 @@ internal fun List<KeptCourse>.like(course: Course): KeptCourse? {
 @Composable
 internal fun shownErrors(errors: List<PastedError<RoutineProblem>>): List<ShownError> {
     val unknown = remember(errors) { errors.mapNotNull { it.problem as? RoutineProblem.NoSuchName } }
-    val titles = rememberStepTitles(remember(unknown) { Routine(items = unknown.flatMap { problem -> problem.close.map { RoutineItem(problem.kind, of = it.id) } }) })
+    val titles = rememberStepTitles(remember(unknown) { Routine(items = unknown.flatMap { problem -> problem.close.map { RoutineItem(problem.kind, of = it.id) } }) }).orEmpty()
     return errors.map { error ->
         val problem = error.problem
         val close = if (problem is RoutineProblem.NoSuchName) problem.close.map { it.copy(title = titles[RoutineStep(problem.kind, it.id)] ?: it.title) } else emptyList()

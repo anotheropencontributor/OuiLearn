@@ -17,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -44,6 +45,9 @@ import org.jetbrains.compose.resources.stringResource
  * the row, its name included.
  */
 fun Modifier.readAs(words: String): Modifier = clearAndSetSemantics { text = AnnotatedString(words) }
+
+/** Keeps the room of words that aren't read yet: while it is [waiting] nothing is drawn there, and a screen reader hears nothing. */
+fun Modifier.heldBack(waiting: Boolean): Modifier = if (waiting) alpha(0f).clearAndSetSemantics {} else this
 
 /** Whether a row that unfolds what is under it is [open], and the way to open and fold it. */
 @Composable

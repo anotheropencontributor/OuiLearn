@@ -756,6 +756,25 @@ class TodayTest {
         }
     }
 
+    /** What comes next takes longer to read than the routine, whose card used to be put somewhere else until then. */
+    @Test
+    fun theRoutineShowsWhereItStays() {
+        for ((width, height) in listOf(1280 to 800, 412 to 867, 800 to 1280)) {
+            // A new app each time, since the second start of one has everything at hand.
+            withApp({ it.copy(firstDays = false, routine = Routine(items = listOf(RoutineItem(RoutineKind.Conjugation, 10)))) }) { app ->
+                runDesktopComposeUiTest(width = width, height = height) {
+                    setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                    waitFor("Your routine")
+                    fun card() = listOf("Your routine", "0 of 1 done", "Start").map { text -> onAllNodes(named(text)).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull()?.boundsInRoot }
+                    val first = card()
+                    waitFor("Le or la?")
+                    waitForIdle()
+                    assertEquals(first, card(), "$width by $height")
+                }
+            }
+        }
+    }
+
     /** With two columns a question keeps its place beside the study panel, and the steps are still listed. */
     @Test
     fun onAWideWindowTheStepsAreListedBesideAQuestion() = withApp({

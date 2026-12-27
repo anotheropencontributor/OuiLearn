@@ -53,6 +53,7 @@ import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.heldBack
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.res.Res
@@ -155,7 +156,7 @@ internal fun RoutinePanel(
                 )
             }
             val shown = shownSteps(t.status.items)
-            shown.forEach { step -> StepRow(step, stepName(step.item.step, titles), muted = !t.status.routineDay) { onOpenStep(step.item.step) } }
+            shown.forEach { step -> StepRow(step, stepName(step.item.step, titles.orEmpty()), named = titles != null, muted = !t.status.routineDay) { onOpenStep(step.item.step) } }
             val more = t.status.items.size - shown.size
             if (more > 0) LinkRow(pluralStringResource(Res.plurals.routine_more_steps, more, more), onEdit)
             if (t.status.items.isEmpty() || routine.onlyFlashcards) {
@@ -195,13 +196,13 @@ internal fun StreakLine(text: String) = Row(verticalAlignment = Alignment.Center
 }
 
 @Composable
-private fun StepRow(status: ItemStatus, name: StepName, muted: Boolean, onOpen: () -> Unit) {
+private fun StepRow(status: ItemStatus, name: StepName, named: Boolean, muted: Boolean, onOpen: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     PressRow(onOpen, minHeight = ROW_HEIGHT) {
         StepMark(status.complete)
         // A detail without room beside its title goes below it whole, so a tense is never cut in two.
         val title = @Composable {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            FlowRow(Modifier.heldBack(!named && status.item.kind.needsOf), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 Text(name.title, style = MaterialTheme.typography.titleMedium, color = if (muted) scheme.onSurfaceVariant else scheme.onSurface, modifier = Modifier.alignByBaseline())
                 name.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.alignByBaseline()) }
             }

@@ -271,7 +271,7 @@ private fun SituationPage(
                 OverviewButton()
                 val situation = ui?.situation
                 if (LocalWideLayout.current) {
-                    situation?.let { ReportButton("Situation", it.title(false), it.id, Res.string.report_title_situation) }
+                    ReportButton("Situation", situation?.title(false), id, Res.string.report_title_situation)
                     InfoButton(FeatureInfo.Situations)
                 } else {
                     MoreButton(listOfNotNull(situation?.let { reportItem("Situation", it.title(false), it.id, Res.string.report_title_situation) }, infoItem(FeatureInfo.Situations)))

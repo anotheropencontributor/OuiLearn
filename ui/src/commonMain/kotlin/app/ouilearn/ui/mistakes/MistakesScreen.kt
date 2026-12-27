@@ -293,7 +293,7 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
             BackBar("", onBack) {
                 WriteNoteButton(NotePage(NoteLinkKind.Mistake, id))
                 OverviewButton()
-                m?.let { ReportButton("Common mistake", it.title, it.id, Res.string.report_title_mistake) }
+                ReportButton("Common mistake", m?.title, id, Res.string.report_title_mistake)
             }
         },
     ) { padding ->

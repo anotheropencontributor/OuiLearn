@@ -64,6 +64,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.core.today.TodayTiles
+import app.ouilearn.data.Offer
+import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.EntryRoute
@@ -152,7 +154,6 @@ private enum class Asked { Offer, Plan, FewerNew }
  * The first page: today's cards, one thing to do next, and practice. It lays out four panels that
  * each live in a file of their own ([StudyPanel], [NextPanel], [TileBoard]) and says where they lead.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TodayScreen(
     /** Opens a page by its route. */
@@ -173,23 +174,7 @@ internal fun TodayScreen(
     val notes = LocalOpenNotes.current
     val courses by remember(inWeeks) { if (inWeeks) container.courses.observe() else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     LaunchedEffect(Unit) { vm.refresh() }
-    val offersPlan by vm.offersPlan.collectAsStateWithLifecycle()
-    // One question a visit: when the page has asked one, the others wait until the learner is back on it.
-    // An offer that comes late takes the place of a question, which would otherwise follow its answer.
-    var asked by remember { mutableStateOf<Asked?>(null) }
-    val offer = steps?.offer
-    val fewerNew by vm.fewerNew.collectAsStateWithLifecycle()
-    val asks = when {
-        offer != null -> Asked.Offer
-        offersPlan -> Asked.Plan
-        fewerNew != null -> Asked.FewerNew
-        else -> null
-    }
-    LaunchedEffect(asks) { if (asked == null || asks == Asked.Offer) asked = asks }
-    study?.let {
-        FirstWeeksQuestion(it.settings, offersPlan && offer == null && asked == Asked.Plan, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan)
-        FewerNewQuestion(it.settings, fewerNew.takeIf { offer == null && asked == Asked.FewerNew }, onAnswer = vm::answerFewerNew)
-    }
+    TodayQuestion(vm, study?.settings, steps?.offer, onOpen)
 
     val board = remember { TileBoardState() }
     BackHandler(enabled = board.moving) { board.moving = false }
@@ -229,21 +214,7 @@ internal fun TodayScreen(
     PageColumn(LargePageWidth) {
         PageScaffold(
             topBar = {
-                if (low) return@PageScaffold
-                val title = stringResource(Res.string.nav_today)
-                ScreenBar(
-                    title,
-                    actions = {
-                        val add = stringResource(Res.string.action_add_card)
-                        BarButton(add, "plus", onClick = { onOpen(EditRoute()) }) {
-                            Tip(add) {
-                                IconButton(onClick = { onOpen(EditRoute()) }) {
-                                    Icon(Icons.Outlined.Add, contentDescription = add)
-                                }
-                            }
-                        }
-                    },
-                ) { actions -> TopAppBar(title = { BarTitle(title) }, actions = actions) }
+                if (!low) TodayBar(onAdd = { onOpen(EditRoute()) })
             },
             snackbarHost = { MessageHost(snackbar, Modifier.padding(bottom = LocalTabBarClearance.current).followsTabs()) },
         ) { padding ->
@@ -603,6 +574,45 @@ internal fun TodayScreen(
             }
         }
     }
+}
+
+/** Asks one of the two questions Today has, when it is time for one and nothing is offered under Next for you. */
+@Composable
+private fun TodayQuestion(vm: TodayViewModel, settings: Settings?, offer: Offer?, onOpen: (Any) -> Unit) {
+    val offersPlan by vm.offersPlan.collectAsStateWithLifecycle()
+    // One question a visit: when the page has asked one, the others wait until the learner is back on it.
+    // An offer that comes late takes the place of a question, which would otherwise follow its answer.
+    var asked by remember { mutableStateOf<Asked?>(null) }
+    val fewerNew by vm.fewerNew.collectAsStateWithLifecycle()
+    val asks = when {
+        offer != null -> Asked.Offer
+        offersPlan -> Asked.Plan
+        fewerNew != null -> Asked.FewerNew
+        else -> null
+    }
+    LaunchedEffect(asks) { if (asked == null || asks == Asked.Offer) asked = asks }
+    if (settings == null) return
+    FirstWeeksQuestion(settings, offersPlan && offer == null && asked == Asked.Plan, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan)
+    FewerNewQuestion(settings, fewerNew.takeIf { offer == null && asked == Asked.FewerNew }, onAnswer = vm::answerFewerNew)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun TodayBar(onAdd: () -> Unit) {
+    val title = stringResource(Res.string.nav_today)
+    ScreenBar(
+        title,
+        actions = {
+            val add = stringResource(Res.string.action_add_card)
+            BarButton(add, "plus", onClick = onAdd) {
+                Tip(add) {
+                    IconButton(onClick = onAdd) {
+                        Icon(Icons.Outlined.Add, contentDescription = add)
+                    }
+                }
+            }
+        },
+    ) { actions -> TopAppBar(title = { BarTitle(title) }, actions = actions) }
 }
 
 /** [content] with the [modifier] for its panel, whose height [eases] to a new one where the panel has a row to itself. */

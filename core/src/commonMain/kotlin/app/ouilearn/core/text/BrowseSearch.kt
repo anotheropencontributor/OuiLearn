@@ -68,7 +68,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     }
 
     /** An English word typed apart or with a hyphen that a card writes together: "hair dryer", "co-worker". "To p" isn't "top", but the start of "to pay". */
-    private val together = if (!shortEnglish || full.count { it == ' ' || it == '-' } != 1 || full.startsWith("to ") || full.startsWith("a ")) emptyList() else {
+    private val together = if (!shortEnglish || full.count { it == ' ' || it == '-' } != 1 || full.startsWith("to ") || full.startsWith("a ") || isFrenchApart(full)) emptyList() else {
         inEnglish(full.replace(" ", "").replace("-", "")).distinct()
     }
 
@@ -326,6 +326,19 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         fun answerKey(text: String): String =
             EnglishForms.searchKey(normalize(text, strictAccents = false).replace(BRACKETED, " ").trim(' ', '?', '!', '.', '…'))
 
+        /**
+         * Whether two words, or one after an apostrophe, are French or half typed, and aren't to be read as one English word:
+         * « en d » isn't "end", « d'a » "DA", « se rein » "serein", and "tire d" isn't "tired". [text] is as [normalize] leaves it.
+         */
+        fun isFrenchApart(text: String): Boolean {
+            val words = text.trim().split(' ')
+            return when (words.size) {
+                1 -> ELIDED_START.containsMatchIn(text.trim())
+                2 -> words[0] in FRENCH_FIRST || ELIDED_START.containsMatchIn(words[1]) || words[1].length == 1 && words[1] != "i"
+                else -> false
+            }
+        }
+
         /** [text] without what a keyboard makes hard to type or a learner forgets: « aujourd'hui » and « aujourd hui » are « aujourdhui ». */
         fun letters(text: String): String = text.filter { it.isLetterOrDigit() }
 
@@ -448,6 +461,11 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         private fun elided(query: String): String = if ("' " in query && query.length <= LONGEST_NAME) query.replace(SPACE_AFTER_ELISION, "$1'") else query
 
         private val SPACE_AFTER_ELISION = Regex("(?<!\\p{L})(c|d|j|l|m|n|s|t|qu|jusqu|lorsqu|puisqu|quoiqu|presqu|quelqu|aujourd)' +(?=\\p{L})")
+        private val ELIDED_START = Regex("^(?:[cdjlmnst]|qu)'")
+        /** Not "a", "me", "on", or "son", which are English too. */
+        private val FRENCH_FIRST = setOf(
+            "à", "ça", "ca", "ce", "de", "des", "du", "en", "et", "il", "je", "la", "le", "les", "ma", "ne", "ou", "sa", "se", "ta", "te", "tu", "un", "une",
+        )
         private val ARTICLE = Regex("^(?:le|la|les|un|une|des) +|^l'")
         private val SUBJECT = Regex("^(?:je|tu|il|elle|on|nous|vous|ils|elles) +")
         /** Not the « si » of « s'il vous plaît ». */

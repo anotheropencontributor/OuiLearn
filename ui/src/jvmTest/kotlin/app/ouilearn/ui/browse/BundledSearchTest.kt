@@ -173,6 +173,30 @@ class BundledSearchTest {
     }
 
     @Test
+    fun aWordBeingTypedAfterAnotherIsNotReadWithAnApostrophe() = search {
+        for ((typed, word) in listOf("le maît" to "maître", "un mélan" to "mélanger", "la souf" to "souffrir", "un cont" to "continuer", "je ne sai" to "je ne sais pas", "soie denta" to "soie dentaire")) {
+            assertTrue(typed, word in found(typed).take(2).map { it.substringBefore(" / ") })
+        }
+        for ((typed, word) in listOf("dans lair" to "air", "il maime" to "aimer", "je nai pas" to "avoir", "chez lami" to "ami")) {
+            assertTrue(typed, word in found(typed).map { it.substringBefore(" / ") })
+        }
+    }
+
+    @Test
+    fun frenchApartIsNotOneEnglishWord() = search {
+        // Not "end", "set", "came", "DA", "serein", or "tired".
+        for ((typed, word) in listOf("en d" to "finir", "se t" to "mettre", "ca me" to "drogue", "d'a" to "procureur", "se rein" to "calme", "tire d" to "fatigué")) {
+            assertFalse(typed, found(typed).first().substringBefore(" / ") == word)
+        }
+        // On the way to "to pay", "to make", and "to forget".
+        for ((typed, word) in listOf("to pa" to "papa", "to ma" to "maman", "to for" to "pour")) {
+            assertFalse(typed, found(typed).first().startsWith(word))
+        }
+        assertEquals("sèche-cheveux", found("hair dryer").first())
+        assertTrue("collègue" in found("co worker"))
+    }
+
+    @Test
     fun aWordWithItsArticleOrSubjectComesFirst() = search {
         for ((typed, word) in listOf("la petite" to "petit", "la connais" to "connaître", "il a" to "avoir", "je vo" to "je voudrais…", "à b" to "à bientôt")) {
             assertEquals(typed, word, found(typed).first().substringBefore(" / "))

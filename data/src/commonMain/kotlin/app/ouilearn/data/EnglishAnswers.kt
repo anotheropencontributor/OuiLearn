@@ -27,8 +27,9 @@ class EnglishAnswers internal constructor(keys: List<Pair<String, List<String>>>
         for ((id, texts) in keys) for (key in texts) cards.getOrPut(key) { ArrayList(1) } += id
     }
 
-    /** The IDs of the cards that take [typed] as an answer. "To f" is the start of "to find", not the note F. */
+    /** The IDs of the cards that take [typed] as an answer. "To f" is the start of "to find", not the note F, and « en d » isn't "end". */
     fun of(typed: String): Set<String> {
+        if (BrowseSearch.isFrenchApart(BrowseSearch.normalize(typed, strictAccents = true))) return emptySet()
         val key = BrowseSearch.answerKey(typed)
         return if (key.length == 1 && typed.trim().length > 1) emptySet() else cards[key].orEmpty().toSet()
     }

@@ -46,16 +46,16 @@ internal class Expressions(private val words: WordIndex) {
     private fun calledOutAt(text: String, tokens: List<Token>, i: Int): Found? {
         val word = tokens[i].text
         val card = words.byId[CALLED_OUT[word] ?: return null] ?: return null
-        // « Que vive la République ! » wishes it too.
-        if (!opensWhatIsSaid(text, tokens, i) && !(word == "vive" && tokens[i - 1].text in QUE)) return null
+        // « Que vive la République ! » wishes it too, but not « il faut que vive la mémoire ».
+        if (!opensWhatIsSaid(text, tokens, i) && !(word == "vive" && tokens[i - 1].text in QUE && opensWhatIsSaid(text, tokens, i - 1))) return null
         val mark = markRightAfter(text, tokens[i].end)
         val next = tokens.getOrNull(i + 1)?.takeIf { joinable(text, tokens, i, 2) }?.text
         val fits = when (word) {
             // « Vive la France », « vive l'été », « vive nous ! », « vive Noël ! », but « vive et drôle, elle plaît à tous ».
             "vive" -> (next in DETERMINERS && next !in OF) || next in STRONG_PRONOUNS || (next != null && hasCapital(text, tokens[i + 1]))
-            // « Mince ! », « mince alors ! », « oh mince, j'ai raté mon bus », but « il est grand, mince, brun ».
+            // « Mince ! », « mince alors ! », « oh mince, j'ai raté mon bus », but « il est grand, mince, brun » and « mince, brun, il… ».
             "mince" -> mark == '!' || next == "alors" ||
-                (mark != null && mark in CLAUSE_MARKS && (startsSentence(text, tokens[i].start) || tokens.getOrNull(i - 1)?.text in CRIES))
+                (mark != null && mark in CLAUSE_MARKS && (startsSentence(text, tokens[i].start) || tokens.getOrNull(i - 1)?.text in CRIES) && !describedToo(text, tokens, i + 1))
             // « Santé, éducation, logement » are what a page is about.
             "santé" -> mark == '!'
             // « Allez les voir », « voyons voir », and « allons-y à pied » are the verbs, « allez hop ! » and « allez les Bleus ! » aren't.
@@ -72,6 +72,10 @@ internal class Expressions(private val words: WordIndex) {
         if (i == 0 || !joinable(text, tokens, i - 1, 2) || tokens[i - 1].text in BEFORE_CALLED_OUT) return true
         return tokens[i - 1].text == "bien" && i > 1 && tokens[i - 2].text in EH && joinable(text, tokens, i - 2, 2)
     }
+
+    /** Whether a comma and another adjective come next, in a sentence that isn't called out: « mince, grande et élégante, elle entra ». */
+    private fun describedToo(text: String, tokens: List<Token>, i: Int): Boolean =
+        i in 1 until tokens.size && commaBetween(text, tokens, i - 1) && words.candidates(tokens[i].text).firstOrNull()?.isAdjective() == true && markAfter(text, tokens[i].end) != '!'
 
     private fun hasCapital(text: String, token: Token): Boolean = text[token.start].isUpperCase()
 
@@ -494,10 +498,10 @@ internal class Expressions(private val words: WordIndex) {
     private fun saidByItself(text: String, tokens: List<Token>, i: Int, end: Int): Boolean =
         clauseEnds(text, end) && opensWhatIsSaid(text, tokens, i)
 
-    /** Whether the sentence goes on about what token [i] - 1 names: « la vache, elle dort », « la vache, c'est un animal ». */
+    /** Whether the sentence goes on about what token [i] - 1 names: « la vache, elle dort », « la vache, c'est un animal », « la vache, qui dormait, se leva ». */
     private fun takenUpAgain(text: String, tokens: List<Token>, i: Int): Boolean {
         if (i !in 1 until tokens.size || !commaBetween(text, tokens, i - 1) || markAfter(text, tokens[i].end) == '!') return false
-        return tokens[i].text == "elle" || (tokens[i].text == "c" && tokens.getOrNull(i + 1)?.text == "est" && tokens.getOrNull(i + 2)?.text in DETERMINERS)
+        return tokens[i].text == "elle" || (tokens[i].text in ABOUT_IT && markAfter(text, tokens[i].end) != '?') || (tokens[i].text == "c" && tokens.getOrNull(i + 1)?.text == "est" && tokens.getOrNull(i + 2)?.text in DETERMINERS)
     }
 
     /** Whether a comma and a noun with its article come before token [i]: « la vache, le cochon », « à table, les enfants ! ». */
@@ -1345,6 +1349,7 @@ internal class Expressions(private val words: WordIndex) {
         private val BEFORE_CALLED_OUT = BEFORE_SAID_ALONE - "bien" + setOf("ok", "merci", "ouais", "enfin")
         private val EH = setOf("eh", "hé")
         private val CRIES = setOf("ah", "oh", "eh", "hé", "zut")
+        private val ABOUT_IT = setOf("qui", "dont", "dans", "sur", "sous", "avec")
         private val ARTICLES_OF_TEAMS = setOf("le", "la", "l", "les")
         private val PRONOUNS_BEFORE_VERB = setOf("je", "j", "tu", "vous", "ne", "n", "me", "m", "te", "t", "se", "s", "nous", "le", "la", "l", "les", "lui", "leur", "y", "en")
         private val AFTER_NOT_BAD = setOf("pour", "comme", "non", "hein", "et", "mais")

@@ -27,10 +27,13 @@ class Figures private constructor(private val value: Long, private val ending: S
     /** The IDs of the cards the number is made of, as it is said: « quarante » and « sept » for 47. */
     val parts: List<String> = partsOf(value).map(::cardOf).distinct()
 
+    /** Its last group of figures, however it is written. Few texts have it, and a pattern takes longer to try. */
+    private val lastFigures = value.toString().takeLast(3)
+
     private val plain = Regex("(?<![\\p{L}0-9.,-])${grouped(value)}$ending(?![\\p{L}0-9]|[.,-][0-9])")
 
     /** Whether [text] has this number in figures by itself: 4 is in "size 4", and not in « 49.3 » or "14". */
-    fun isIn(text: String): Boolean = plain.containsMatchIn(text)
+    fun isIn(text: String): Boolean = lastFigures in text && plain.containsMatchIn(text)
 
     companion object {
         private const val MILLION = 1_000_000L

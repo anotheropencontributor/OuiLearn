@@ -523,6 +523,31 @@ class BrowseViewModel(
             CardPhrases.Kind.ShortenedFirstMeaning, CardPhrases.Kind.OtherMeaning -> PLACE_OTHER_MEANING
         }
 
+    /**
+     * What was typed, with the apostrophes left out of it: « jaime » is « j'aime ». It stays as typed where a card has it so,
+     * and so does a last word that starts one of a card, since it may be on its way: « mélan » and « le mélan » aren't « m'élan ».
+     */
+    private fun asMeant(typed: String, marker: app.ouilearn.core.text.WordMarker, rows: List<EntryRow>): String {
+        val read = marker.withApostrophes(typed) ?: return typed
+        val asTyped = BrowseSearch(typed)
+        if (rows.any { asTyped.matches(it.searchText) && asTyped.rank(it.searchText) < BrowseSearch.OTHER_FORM }) return typed
+        val text = typed.trim()
+        // « Je ne sai » is on its way to « je ne sais pas ».
+        if (' ' in text && rows.any { asTyped.startsAWordOf(it.searchText) }) return typed
+        val last = text.substringAfterLast(' ')
+        if (last.lowercase() in WITHOUT_ITS_APOSTROPHE || read.trimEnd().endsWith(last.lowercase())) return read
+        val unfinished = BrowseSearch(last)
+        if (rows.none { unfinished.startsAWordOf(it.searchText) }) return read
+        if (last == text) return typed
+        val before = text.dropLast(last.length)
+        val previous = before.trim().substringAfterLast(' ').lowercase()
+        // « Dans lair » is « dans l'air » and « il maime » « il m'aime », though "lair" and "maimed" start with the same letters.
+        val elided = if (last.first().lowercaseChar() in "ld") previous !in BEFORE_NO_ARTICLE else previous in BEFORE_A_PRONOUN
+        val whole = BrowseSearch(read)
+        if (elided || rows.any { whole.startsAWordOf(it.searchText) }) return read
+        return (marker.withApostrophes(before) ?: before) + last
+    }
+
     private suspend fun search(input: Inputs): BrowseResults {
         val context = currentCoroutineContext()
         val idx = input.index
@@ -541,14 +566,7 @@ class BrowseViewModel(
             ownNumber.isEmpty() -> figures.parts
             else -> ownNumber + figures.otherWay
         }
-        // « Jaime » is « j'aime », unless something is written as typed, or starts with it: « mélan » isn't « m'élan ».
-        val query = marker.withApostrophes(f.query)?.takeUnless {
-            val typed = BrowseSearch(f.query)
-            val unfinished = ' ' !in f.query.trim() && f.query.trim().lowercase() !in WITHOUT_ITS_APOSTROPHE
-            figures != null || rows.any {
-                typed.matches(it.searchText) && (typed.rank(it.searchText) < BrowseSearch.OTHER_FORM || unfinished && typed.startsAWordOf(it.searchText))
-            }
-        } ?: f.query
+        val query = if (figures == null) asMeant(f.query, marker, rows) else f.query
         val search = BrowseSearch(query, strictAccents = strict)
         val lookup = if (!search.isEmpty && figures == null) marker.lookup(query, strictAccents = strict) else LookupMatches()
 
@@ -566,7 +584,11 @@ class BrowseViewModel(
         val named = if (search.isEmpty) emptyMap() else idx.phrases(deck.search).named(search, strict, byLetters)
         val hasAccents = BrowseSearch.normalize(query, strictAccents = true) != BrowseSearch.normalize(query, strictAccents = false)
         // "Blow dryer" is an answer that « sèche-cheveux » takes, though its page says "hairdryer".
-        val answered = if (search.isEmpty || figures != null || hasAccents && lookup.singleWord) emptySet() else input.answers?.of(query).orEmpty()
+        val answered = if (search.isEmpty || figures != null || hasAccents && lookup.singleWord) emptySet() else {
+            // "To pa" is the start of "to pay", and no search for « papa », which takes "pa".
+            val asVerb = query.trimStart().startsWith("to ", ignoreCase = true)
+            input.answers?.of(query).orEmpty().let { ids -> if (asVerb) ids.filterTo(HashSet()) { "to " in idx.byId[it]?.gloss.orEmpty() } else ids }
+        }
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
 
@@ -855,6 +877,17 @@ class BrowseViewModel(
 
         /** Typed without their apostrophe more often than as the start of « jaillir », « silence », or « quille ». */
         val WITHOUT_ITS_APOSTROPHE = setOf("jai", "cest", "sil", "quil")
+
+        /** No « l' » or « d' » comes after these, apart from « de l'eau » and the like, which cards have. */
+        val BEFORE_NO_ARTICLE = setOf(
+            "le", "la", "les", "un", "une", "des", "du", "de", "au", "aux", "mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses",
+            "notre", "nos", "votre", "vos", "leur", "leurs", "ce", "cet", "cette", "ces",
+        )
+
+        /** What a pronoun without its « e » comes after: « il maime », « pour sasseoir », « ne ». */
+        val BEFORE_A_PRONOUN = setOf(
+            "je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "ne", "qui", "que", "et", "si", "mais", "quand", "pour",
+        )
 
         /**
          * Where a row goes in Best match from its search [text] ([BrowseSearch.rank]), first to last: the word itself;

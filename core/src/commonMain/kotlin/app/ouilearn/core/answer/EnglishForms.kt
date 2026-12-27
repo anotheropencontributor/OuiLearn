@@ -43,13 +43,6 @@ internal class EnglishForms(entry: Entry) {
         }
     }
 
-    private fun joined(words: String): String {
-        val apart = words.replace("'", "")
-        val together = apart.replace(" ", "")
-        // The spaces stay where the word written together is another word: "over time" isn't "overtime".
-        return if (together in OTHER_WORD_TOGETHER) apart else together
-    }
-
     /**
      * Whether [typed] is [accepted] but for the small word a construction or an expression ends in:
      * "to decide" for "to decide to", "to like to" for "to like doing". Both in lower case, without
@@ -122,7 +115,21 @@ internal class EnglishForms(entry: Entry) {
         if (verb.endsWith("ie")) add(verb.dropLast(2) + "ying")
     }
 
-    private companion object {
+    companion object {
+        /**
+         * [text], in lower case, as the search looks up a whole answer: in one spelling, without its "to" or article,
+         * and with "hair dryer" and "hair-dryer" written as "hairdryer".
+         */
+        fun searchKey(text: String): String =
+            joined(EnglishSpelling.stripLead(EnglishSpelling.canonical(text).replace('-', ' ').replace(SPACES, " ").trim()))
+
+        private fun joined(words: String): String {
+            val apart = words.replace("'", "")
+            val together = apart.replace(" ", "")
+            // The spaces stay where the word written together is another word: "over time" isn't "overtime".
+            return if (together in OTHER_WORD_TOGETHER) apart else together
+        }
+
         private val SPACES = Regex("\\s+")
         private val POINTING = Regex("^(?:c'est|ce n'est|ça|cela|ceci|ce sont)(?!\\p{L}|-à-dire)")
         private val THAT_IS = Regex("^(?:that|this) is ")

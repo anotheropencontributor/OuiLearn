@@ -42,6 +42,9 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The words you looked up in the last week are listed in Browse and in the search. You can also keep them until you clear them, or not at all. The list stays on your device and is never in a backup.
 - The search understands more English. "But" and "because" show « mais » and « parce que » at or near the top, and "went", "wolves", and "bigger" find « aller », « loup », and « grand ». Whole sentences such as "I love you" or "What is your name?" show how to say them in French first.
 - You can search for a phrase as you say it, such as « casser les pieds à quelqu'un ». « Rendez vous » and « aujourdhui » find « rendez-vous » and « aujourd'hui ».
+- Numbers can be typed in figures: "4" finds « quatre », and « 2e » or "2nd" finds « deuxième ». For a number without a card, such as 47, the search shows how it is written and the cards it is made of.
+- A card is found by more English names than its page shows, such as "blow dryer" for « sèche-cheveux », and it doesn't matter whether you type "hair dryer" or "hairdryer". "Hair" shows « poil » before « haïr », and « jaime » and « sil vous plait » find « aimer » and « s'il vous plaît ».
+- The search no longer hides one or two results behind a link when it could show them.
 - The search finds topics by their name or by what is in them, such as "pharmacy", and a situation by what it is for: "walk into a shop" leads to **Saying hello**. The name of a grammar point, such as « subjonctif », shows the point first.
 - A topic's page also has its lessons and reading texts. Lessons, common mistakes, and the end of a reading text lead to the grammar they show.
 - In **Progress**, the number of words you know and each level open the words they count.

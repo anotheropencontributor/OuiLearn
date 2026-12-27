@@ -1635,6 +1635,7 @@
     <string name="search_words">Words</string>
     <string name="search_expressions">Expressions</string>
     <string name="search_pages">Pages</string>
+    <string name="search_number">%1$s is « %2$s » in French.</string>
     <plurals name="search_all_expressions">
         <item quantity="one">See the %1$s expression</item>
         <item quantity="other">See all %1$s expressions</item>

@@ -1659,6 +1659,7 @@
     <string name="search_words">Mots</string>
     <string name="search_expressions">Expressions</string>
     <string name="search_pages">Pages</string>
+    <string name="search_number">%1$s s’écrit « %2$s ».</string>
     <plurals name="search_all_expressions">
         <item quantity="one">Voir la %1$s expression</item>
         <item quantity="many">Voir les %1$s expressions</item>

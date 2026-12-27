@@ -133,6 +133,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
+import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.tenseHelp
@@ -166,6 +167,7 @@ import app.ouilearn.ui.res.search_hint
 import app.ouilearn.ui.res.search_mistake_line
 import app.ouilearn.ui.res.search_none
 import app.ouilearn.ui.res.search_none_help
+import app.ouilearn.ui.res.search_number
 import app.ouilearn.ui.res.search_pages
 import app.ouilearn.ui.res.search_pick
 import app.ouilearn.ui.res.search_show_all
@@ -222,8 +224,25 @@ data class SearchUi(
     val content: ContentHits,
     val points: GrammarPoints,
     val notes: List<NoteLine> = emptyList(),
+    /** What was typed, in words, when it is a number without a card: « quarante-sept » for 47. */
+    val number: String? = null,
 ) {
+    /** How many rows a group shows before the rest are asked for: more when no other group follows it. */
+    val few: Int
+        get() = if (groups > 1) FEW else FEW_ALONE
+
+    private val groups: Int
+        get() = listOf(
+            words, expressions, content.points, notes, content.lessons, content.practice + listOfNotNull(verb), content.topics,
+            content.situations, content.texts, content.places,
+        ).count { it.isNotEmpty() }
+
     val isEmpty: Boolean get() = words.isEmpty() && expressions.isEmpty() && verb == null && content.isEmpty && notes.isEmpty()
+
+    companion object {
+        private const val FEW = 5
+        const val FEW_ALONE = 10
+    }
 }
 
 /**
@@ -286,7 +305,7 @@ class SearchViewModel(
         val onlyMentioned = nearest != null && !typed.isExactly(nearest.displayTerm) ||
             (results.items.firstOrNull() as? BrowseItem.Grammar)?.word?.let { !typed.matchesText("${it.term} ${it.gloss.replace(HINT, " ")}") } == true
         val pointsFirst = onlyMentioned && content.points.any { it.isNamed(query) }
-        return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, nearest != null, pointsFirst, verb(query, settings), content, library.points)
+        return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, nearest != null, pointsFirst, verb(query, settings), content, library.points, number = results.number)
     }
 
     private suspend fun verb(query: String, settings: Settings): VerbHit? {
@@ -298,8 +317,8 @@ class SearchViewModel(
     }
 
     companion object {
-        /** How many words, and how many expressions, the page shows before the link to their list. */
-        const val WORDS = 5
+        /** The most words, and the most expressions, that the page shows itself. */
+        private const val WORDS = SearchUi.FEW_ALONE + 2
 
         private val INFINITIVE_ENDINGS = listOf("er", "ir", "re")
 
@@ -590,8 +609,19 @@ private fun Results(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, top = Spacing.xs, bottom = tabPageBottom(Spacing.xl)),
             ) {
-                fun part(part: ListPart, hits: List<WordHit>, all: PluralStringResource, first: Boolean) {
-                    if (hits.isEmpty()) return
+                found.number?.let { number ->
+                    item(key = "number") {
+                        Text(
+                            stringResource(Res.string.search_number, found.query.trim(), fr(number)),
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(start = PLACE_INSET, end = PLACE_INSET, top = Spacing.s, bottom = Spacing.s),
+                        )
+                    }
+                }
+                fun part(part: ListPart, closest: List<WordHit>, all: PluralStringResource, first: Boolean) {
+                    if (closest.isEmpty()) return
+                    val count = found.counts.of(part)
+                    val hits = closest.take(shownAtFirst(count, found.few))
                     group(part.label, first)
                     items(hits, key = { "w:${it.id ?: it.term}" }) { word ->
                         PlaceRow(
@@ -604,7 +634,6 @@ private fun Results(
                             lines = 1,
                         )
                     }
-                    val count = found.counts.of(part)
                     if (count > hits.size) {
                         item(key = "all-${part.name}") {
                             SeeAll(pluralStringResource(all, count, grouped(count))) { onAllWords(found.query.trim(), part) }
@@ -614,9 +643,9 @@ private fun Results(
                 fun words() = part(ListPart.Words, found.words, Res.plurals.search_all_words, first = !found.expressionsFirst && !found.pointsFirst)
                 fun expressions() = part(ListPart.Expressions, found.expressions, Res.plurals.search_all_expressions, first = found.expressionsFirst && !found.pointsFirst)
                 val hits = found.content
-                fun <T> some(all: List<T>, name: String): List<T> = if (name in whole) all else all.take(SHOWN)
+                fun <T> some(all: List<T>, name: String): List<T> = if (name in whole) all else all.take(shownAtFirst(all.size, found.few))
                 fun rest(size: Int, name: String) {
-                    if (size > SHOWN && name !in whole) {
+                    if (size > shownAtFirst(size, found.few) && name !in whole) {
                         item(key = "all-$name") { SeeAll(stringResource(Res.string.search_show_all, size)) { whole += name } }
                     }
                 }
@@ -744,9 +773,6 @@ private fun PracticeHit.open(onOpenLink: (AppLink) -> Unit, onOpenPlace: (Search
     is PracticeHit.Tense -> onOpenLink(AppLink(LinkKind.Conjugation, Practice.tenseKey(listOf(tense)), ""))
     is PracticeHit.Slip -> onOpenLink(AppLink(LinkKind.Mistake, mistake.id, mistake.title))
 }
-
-/** How many of a group show before the rest are asked for. */
-private const val SHOWN = 5
 
 private fun LazyListScope.group(title: StringResource, first: Boolean = false) {
     item(key = "h:${title.key}") {

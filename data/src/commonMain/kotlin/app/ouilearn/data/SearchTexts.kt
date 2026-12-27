@@ -30,6 +30,7 @@ class SearchTexts internal constructor(private val db: OuiDatabase, kept: KeptLi
     private val accentedTexts = kept.list<AccentedSearchTexts>()
     private val explicitMeanings = kept.list<Map<String, ExplicitMeanings>>()
     private val cardPhrases = kept.list<CardPhrases>()
+    private val englishAnswers = kept.list<EnglishAnswers>()
 
     /** The explicit meanings of the words that have some, by id, for searches with **Show explicit meanings** on. */
     suspend fun explicit(): Map<String, ExplicitMeanings> = explicitMeanings.get {
@@ -42,6 +43,20 @@ class SearchTexts internal constructor(private val db: OuiDatabase, kept: KeptLi
      */
     suspend fun phrases(rows: List<EntryRow>): CardPhrases = cardPhrases.get(CardPhrases.fingerprint(rows)) { CardPhrases(rows) }
 
+    /** The cards by the English a learner may type for them that their search text doesn't have, kept until the cards change. */
+    suspend fun answers(): EnglishAnswers = englishAnswers.get {
+        coroutineScope {
+            val rows = db.entries().allJson()
+            val parts = rows.chunked(rows.size / PARTS + 1).map { part ->
+                async { part.map { row -> row.id to EnglishAnswers.keys(SEARCH_FIELDS_JSON.decodeFromString(AnswerFields.serializer(), row.json)) } }
+            }
+            EnglishAnswers(parts.awaitAll().flatten())
+        }
+    }
+
+    /** [answers] if they are read already, else null. */
+    fun answersIfRead(): EnglishAnswers? = englishAnswers.current()
+
     /**
      * Every entry's search text with its accents, by id, for Browse with **Strict accents in search**
      * on. The texts stored with the entries leave accents out. Read once, off the main thread, and
@@ -51,7 +66,7 @@ class SearchTexts internal constructor(private val db: OuiDatabase, kept: KeptLi
     suspend fun accented(): AccentedSearchTexts = accentedTexts.get {
         coroutineScope {
             val rows = db.entries().allJson()
-            val parts = rows.chunked(rows.size / ACCENTED_TEXT_PARTS + 1).map { part ->
+            val parts = rows.chunked(rows.size / PARTS + 1).map { part ->
                 async {
                     val texts = ArrayList<Pair<String, String>>(part.size)
                     val stored = ArrayList<Pair<String, String>>()
@@ -80,8 +95,8 @@ class SearchTexts internal constructor(private val db: OuiDatabase, kept: KeptLi
     fun dropAccented() = accentedTexts.clear()
 
     companion object {
-        /** How many pieces [accented] splits the entries into, to use the cores a phone has. */
-        private const val ACCENTED_TEXT_PARTS = 4
+        /** How many pieces the entries are read in, to use the cores a phone has. */
+        private const val PARTS = 4
 
         private val SEARCH_FIELDS_JSON = Json { ignoreUnknownKeys = true }
 

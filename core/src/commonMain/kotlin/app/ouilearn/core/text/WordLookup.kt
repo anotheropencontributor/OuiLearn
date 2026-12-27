@@ -75,6 +75,16 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
         val _ = sortedFormKeys.value
     }
 
+    /** See [WordMarker.withApostrophes]. */
+    fun withApostrophes(query: String): String? {
+        fun isWord(text: String) = words.candidates(text).isNotEmpty() || text in words.grammar || text in foldedKeys.value
+        val written = WITHOUT_APOSTROPHE.replace(query.lowercase()) { word ->
+            val (start, rest) = word.destructured
+            if (!isWord(word.value) && isWord(rest)) "$start'$rest" else word.value
+        }
+        return written.takeIf { it != query.lowercase() }
+    }
+
     /** What [query] can mean: see [WordMarker.lookup]. */
     fun matches(query: String, suggestions: Boolean = true, strictAccents: Boolean = false): LookupMatches {
         val tokens = tokens(query)
@@ -146,6 +156,8 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
                 addCandidate(w, if (' ' in tw.text) query.substring(tw.start, tw.end).lowercase() else tw.text)
             } else {
                 val folded = AnswerChecker.normalize(tw.text, accents = false)
+                // "The" before a word is English, and « thé » when a French word comes before it: « un the ».
+                if (folded in ENGLISH_IN_PHRASES && FRENCH_BEFORE.find(query.substring(0, tw.start)) == null) continue
                 foldedKeys.value[folded]?.forEach { accented ->
                     if (!allowed(accented, tw.text)) return@forEach
                     words.candidates(accented).firstOrNull { !it.grammar }?.let { addCandidate(it, tw.text) }
@@ -187,6 +199,13 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
     }
 
     private companion object {
+        /** A word that may start with « l' », « qu' », or the like, typed as one: « lhomme », « quil ». Not "my" and "man" as « m'y » and « m'an ». */
+        private val WITHOUT_APOSTROPHE = Regex("(?<![\\p{L}'’-])(qu|[cdjlmnst])(ai|il|on|(?=[aeiouyhàâéèêëîïôœ])[\\p{L}-]{3,})(?![\\p{L}'’-])")
+
+        /** Everyday English that reads as a French word without its accent, « thé » or « bé » (from « bouche bée »). */
+        private val ENGLISH_IN_PHRASES = setOf("the", "be")
+        private val FRENCH_BEFORE = Regex("(?<!\\p{L})(?:un|le|du|de|au|mon|ton|son|ce|ces|des|les|mes|petit|bon) $", RegexOption.IGNORE_CASE)
+
         private val BY_FOLDED_THEN_LENGTH = Comparator<Pair<String, String>> { a, b ->
             val byFolded = a.first.compareTo(b.first)
             if (byFolded != 0) byFolded else a.second.length - b.second.length

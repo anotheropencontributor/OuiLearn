@@ -65,6 +65,15 @@ class WordMarkerTest {
     }
 
     @Test
+    fun aLeftOutApostropheIsPutBack() {
+        for ((typed, written) in listOf(
+            "lecole" to "l'ecole", "Jaime lécole" to "j'aime l'école", "daujourdhui" to null, "l'école" to null, "tout" to null, "my" to null, "man" to null,
+        )) {
+            assertEquals(written, small.withApostrophes(typed), typed)
+        }
+    }
+
+    @Test
     fun longestExpressionWins() {
         assertEquals(listOf("tout à fait" to "tout-a-fait"), found("C'est tout à fait ça."))
         assertEquals(listOf("Tout" to "tout"), found("Tout va bien ?").take(1))

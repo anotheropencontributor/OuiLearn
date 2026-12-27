@@ -1,0 +1,51 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.text.BrowseSearch
+import kotlinx.serialization.Serializable
+
+/**
+ * The cards by the English a learner may type for them beside the meanings the page shows: the other answers a card
+ * takes ("blow dryer" for « sèche-cheveux »), and its meanings of several words however they are joined
+ * ("stomachache" for "stomach ache"). Only whole answers, and none of an unlisted word.
+ */
+class EnglishAnswers internal constructor(keys: List<Pair<String, List<String>>>) {
+    private val cards = HashMap<String, MutableList<String>>()
+
+    init {
+        for ((id, texts) in keys) for (key in texts) cards.getOrPut(key) { ArrayList(1) } += id
+    }
+
+    /** The IDs of the cards that take [typed] as an answer. */
+    fun of(typed: String): Set<String> = cards[BrowseSearch.answerKey(typed)].orEmpty().toSet()
+
+    internal companion object {
+        private val BETWEEN = Regex("[,;/]")
+
+        fun keys(entry: AnswerFields): List<String> {
+            if (entry.unlisted || entry.type == EntryType.Sentence) return emptyList()
+            val joined = entry.en.flatMap { it.split(BETWEEN) }.filter { meaning -> meaning.trim().removePrefix("to ").any { it == ' ' || it == '-' } }
+            return (entry.accept + joined).map(BrowseSearch::answerKey).filter { it.isNotEmpty() }.distinct()
+        }
+    }
+}
+
+/** The fields of an entry's json that [EnglishAnswers] reads. */
+@Serializable
+internal class AnswerFields(
+    val type: EntryType,
+    val en: List<String> = emptyList(),
+    val accept: List<String> = emptyList(),
+    val unlisted: Boolean = false,
+)

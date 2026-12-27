@@ -97,6 +97,12 @@ class WordMarker(
         lookup.matches(query, suggestions, strictAccents)
 
     /**
+     * [query] in lower case with the apostrophes that were left out of it: « s'il vous plait » for « sil vous plait »,
+     * « j'aime » for « jaime ». Only where what was typed is no word and what is left of it is one. Null if none is missing.
+     */
+    fun withApostrophes(query: String): String? = lookup.withApostrophes(query)
+
+    /**
      * The word that [term] is the dictionary form of, when a text's glossary writes it as one: « repartir »,
      * « se faner », « convenir de », or a past participle, « embaumé ». A glossary that lists a form as it
      * stands in the text (« fût », « trouvai ») gets null, so it never speaks for every form of être.

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -57,6 +56,7 @@ import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.LeaveLinksButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.Headword
@@ -66,6 +66,7 @@ import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.TagRow
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.addOwnWord
 import app.ouilearn.ui.components.appViewModel
@@ -249,9 +250,9 @@ fun GrammarWordScreen(
             ) {
                 val colors = MaterialTheme.colorScheme
                 Headword(word.term, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), titlesPage = true) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    TagRow {
+                        CardTags(level = word.level)
                         Tag(stringResource(Res.string.grammar_word_tag), colors.secondaryContainer, colors.onSecondaryContainer)
-                        Tag(word.level.name, colors.surfaceContainerHighest, colors.onSurfaceVariant)
                     }
                 }
                 if (word.gloss.isNotBlank()) {

@@ -77,11 +77,13 @@ import app.ouilearn.ui.res.register_neutral
 import app.ouilearn.ui.res.register_slang
 import app.ouilearn.ui.res.register_technical
 import app.ouilearn.ui.res.register_vulgar
+import app.ouilearn.ui.res.study_new
 import app.ouilearn.ui.res.type_connector
 import app.ouilearn.ui.res.type_construction
 import app.ouilearn.ui.res.type_expression
 import app.ouilearn.ui.res.type_sentence
 import app.ouilearn.ui.res.type_word
+import app.ouilearn.ui.res.word_my_card
 import app.ouilearn.ui.theme.LocalAccents
 import org.jetbrains.compose.resources.stringResource
 
@@ -95,6 +97,32 @@ fun Tag(text: String, container: Color, content: Color, modifier: Modifier = Mod
             .background(container, RoundedCornerShape(6.dp))
             .padding(horizontal = 6.dp, vertical = 2.dp),
     )
+}
+
+/**
+ * A card's tags, for a row that wraps. They come in the same order wherever a card is shown: whether it is
+ * [new], its [level], where and how it is said, and then what kind of word it is.
+ */
+@Composable
+fun CardTags(
+    new: Boolean = false,
+    level: Level? = null,
+    region: Region = Region.All,
+    register: Register? = null,
+    gender: Gender? = null,
+    pos: String? = null,
+    type: EntryType? = null,
+    own: Boolean = false,
+) {
+    val colors = MaterialTheme.colorScheme
+    if (new) Tag(stringResource(Res.string.study_new), colors.primaryContainer, colors.onPrimaryContainer)
+    level?.let { Tag(it.name, colors.surfaceContainerHighest, colors.onSurfaceVariant) }
+    RegionTag(region)
+    register?.let { RegisterTag(it) }
+    gender?.let { GenderTag(it) }
+    pos?.let { PosTag(it) }
+    type?.let { Tag(typeLabel(it), colors.surfaceContainerHighest, colors.onSurfaceVariant) }
+    if (own) Tag(stringResource(Res.string.word_my_card), colors.surfaceContainerHighest, colors.onSurfaceVariant)
 }
 
 /** A card's part of speech: the French name, with a short English one after it in the English interface. */

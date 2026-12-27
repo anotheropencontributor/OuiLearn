@@ -50,6 +50,7 @@ import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.Ask
+import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
@@ -58,8 +59,6 @@ import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.NextKeyHint
 import app.ouilearn.ui.components.PageScaffold
-import app.ouilearn.ui.components.RegionTag
-import app.ouilearn.ui.components.RegisterTag
 import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Swipe
@@ -241,8 +240,7 @@ fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     FrenchText(fr(phrase), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
-                                    RegisterTag(entry.register)
-                                    RegionTag(entry.region)
+                                    CardTags(region = entry.region, register = entry.register)
                                 }
                                 Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }

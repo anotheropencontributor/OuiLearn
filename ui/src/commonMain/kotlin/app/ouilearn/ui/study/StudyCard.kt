@@ -108,13 +108,13 @@ import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
-import app.ouilearn.core.deck.Register
 import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.core.text.SoundsLike
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.FootOfPage
@@ -129,11 +129,8 @@ import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.rememberAnswerInView
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LocalShowShortcuts
-import app.ouilearn.ui.components.RegionTag
-import app.ouilearn.ui.components.RegisterTag
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.PosTag
-import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.TagRow
 import app.ouilearn.ui.components.cornerOverview
 import app.ouilearn.ui.components.formatInterval
 import app.ouilearn.ui.components.isPlainPress
@@ -145,8 +142,8 @@ import app.ouilearn.ui.components.spokenInterval
 import app.ouilearn.ui.components.tabletScreen
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.registerShown
 import app.ouilearn.ui.components.sharedLabelSize
-import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteTooLong
 import app.ouilearn.ui.platform.setText
@@ -180,8 +177,6 @@ import app.ouilearn.ui.res.study_listening_play
 import app.ouilearn.ui.res.study_listening_homophone
 import app.ouilearn.ui.res.study_listening_prompt
 import app.ouilearn.ui.res.study_listening_show_word
-import app.ouilearn.ui.res.study_new_other
-import app.ouilearn.ui.res.study_new_word
 import app.ouilearn.ui.res.study_practice_label
 import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.res.study_sounds_like
@@ -303,27 +298,21 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                     CentredLine(stringResource(Res.string.study_practice_label), MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.height(WORD_GAP))
                 }
-                if (state.newWord && !state.easier) {
-                    Tag(
-                        stringResource(if (entry.type == EntryType.Word) Res.string.study_new_word else Res.string.study_new_other),
-                        MaterialTheme.colorScheme.primaryContainer,
-                        MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                    Spacer(Modifier.height(WORD_GAP))
-                }
                 val inView = rememberAnswerInView(state.cardToken) { scroll.viewportSize }
                 Spacer(inView.question())
+                val new = state.isNew()
                 when (card.direction) {
-                    Direction.Recognition -> Headword(entry, settings, vm::speak)
-                    Direction.Production -> ProductionPrompt(entry, settings, state.revealed)
+                    Direction.Recognition -> Headword(entry, settings, vm::speak, new = new)
+                    Direction.Production -> ProductionPrompt(entry, settings, state.revealed, new)
                     Direction.Listening -> ListeningPrompt(
                         key = "${card.entryId}/${state.cardToken}",
                         revealed = state.revealed,
-                        word = { Headword(entry, settings, vm::speak) },
+                        word = { Headword(entry, settings, vm::speak, new = new) },
                         onPlay = { vm.speak(entry.headwordFor(settings)) },
                         soundsLike = state.soundsLike,
                         sameSpelling = state.sameSpelling,
                         pos = entry.pos,
+                        new = new,
                     )
                 }
                 // Over the keyboard of a phone on its side, less room between them keeps the word in sight with the field.
@@ -357,7 +346,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                                 VerdictBanner(it.verdict, matched, state.typed, sentence = entry.term.takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
                             }
                             if (card.direction == Direction.Production) {
-                                Headword(entry, settings, vm::speak, Modifier.padding(top = Spacing.m))
+                                Headword(entry, settings, vm::speak, Modifier.padding(top = Spacing.m), new = state.isNew())
                                 Spacer(Modifier.height(16.dp))
                             }
                             EntryDetails(
@@ -512,6 +501,9 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
     }
 }
 
+/** Whether the card is marked as one never studied before. An easier word mixed in has a label of its own over the card. */
+private fun StudyUiState.isNew(): Boolean = newWord && !easier
+
 /**
  * The front of a listening card: the French is played when the card comes up, and again on the big
  * button. Without sound (no French voice, or somewhere quiet) the learner can read the word instead;
@@ -527,6 +519,7 @@ private fun ListeningPrompt(
     soundsLike: SoundsLike?,
     sameSpelling: Boolean,
     pos: String?,
+    new: Boolean,
 ) {
     var shown by rememberSaveable(key) { mutableStateOf(false) }
     if (revealed || shown) {
@@ -548,20 +541,15 @@ private fun ListeningPrompt(
         // A word with a homophone can't be told by ear alone, and neither can « avoir » the noun from
         // the verb, so the prompt says so and gives the part of speech to go on.
         if (soundsLike != null || sameSpelling) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                itemVerticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    stringResource(Res.string.study_listening_homophone),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-                pos?.let { PosTag(it) }
-            }
+            Text(
+                stringResource(Res.string.study_listening_homophone),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
         }
+        val kind = pos.takeIf { soundsLike != null || sameSpelling }
+        if (new || kind != null) TagRow { CardTags(new, pos = kind) }
         TonalIconButton(onClick = onPlay, modifier = Modifier.size(88.dp)) {
             Icon(
                 Icons.AutoMirrored.Outlined.VolumeUp,
@@ -575,9 +563,8 @@ private fun ListeningPrompt(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean) {
+private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean, new: Boolean) {
     val base = MaterialTheme.typography.headlineMedium
     val style = base.copy(fontSize = base.fontSize * settings.cardTextScale, lineHeight = base.lineHeight * settings.cardTextScale)
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(WORD_GAP)) {
@@ -586,18 +573,10 @@ private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean
         val asked = if (revealed) entry.en.take(PROMPT_GLOSSES) else remember(entry) { CardPrompt.meanings(entry, PROMPT_GLOSSES) }
         val meanings = asked.joinToString("; ") { en(it) }
         Text(meanings, style = style, textAlign = TextAlign.Center, modifier = Modifier.asTallAsLetters(meanings, style, balanced = true))
-        // A long part of speech (« loc. impersonnelle · impersonal phrase ») wraps rather than running off a phone.
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-            itemVerticalAlignment = Alignment.CenterVertically,
-        ) {
-            CentredLine(typeLabel(entry.type), MaterialTheme.typography.labelLarge)
-            // Says whether "patient" wants the noun or the adjective.
-            entry.pos?.let { PosTag(it) }
-            val register = entry.register
-            if (settings.showRegister && register != Register.Neutral) RegisterTag(register)
-            RegionTag(entry.region)
+        // The part of speech says whether "patient" wants the noun or the adjective. The gender would give the article
+        // away. Once the answer is there, all of them stand under it.
+        if (!revealed) TagRow {
+            CardTags(new, entry.level, entry.region, entry.registerShown(settings), pos = entry.pos, type = entry.type.takeIf { it != EntryType.Word })
         }
         CentredLine(stringResource(Res.string.study_in_french), MaterialTheme.typography.bodyMedium)
     }

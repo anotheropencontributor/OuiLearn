@@ -102,13 +102,13 @@ import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppSheet
+import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.FamilyChip
-import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LIST_PANE_WIDTH
 import app.ouilearn.ui.components.LevelChips
@@ -120,7 +120,6 @@ import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.NothingOpen
 import app.ouilearn.ui.components.PagePane
 import app.ouilearn.ui.components.PageScaffold
-import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
@@ -723,9 +722,8 @@ fun WordListScreen(
                                                     ListItem(
                                                         content = {
                                                             TermAndTags(fr(row.term), frenchRowStyle) {
-                                                                row.gender?.let { g -> Gender.entries.firstOrNull { it.name == g }?.let { GenderTag(it) } }
                                                                 // « fin de semaine » and « week-end » have the same meaning beside them.
-                                                                row.regional()?.let { RegionTag(it) }
+                                                                CardTags(region = row.regional() ?: Region.All, gender = Gender.entries.firstOrNull { it.name == row.gender })
                                                             }
                                                         },
                                                         supportingContent = {

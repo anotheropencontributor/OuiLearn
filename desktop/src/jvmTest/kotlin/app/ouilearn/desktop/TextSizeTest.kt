@@ -171,8 +171,7 @@ class TextSizeTest {
             val text = laidOut.single()
             val word = onNodeWithText(term).fetchSemanticsNode().boundsInRoot
             val end = word.top + text.lastBaseline + letters * text.layoutInput.style.fontSize.value
-            // 16, and 2 more to the letters of the tag.
-            assertEquals(18f, onNodeWithText("A1").fetchSemanticsNode().boundsInRoot.top - end, 2f, term)
+            assertEquals(16f, onNodeWithText("A1").fetchSemanticsNode().boundsInRoot.top - end, 2f, term)
             assertTrue(word.top + text.firstBaseline >= text.layoutInput.style.fontSize.value * 0.5f, "$term is cut at $word")
         }
         gap("un cri", letters = 0f)

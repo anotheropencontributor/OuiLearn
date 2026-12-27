@@ -42,6 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -50,6 +52,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.otherSpelling
 import app.ouilearn.core.deck.Alternative
@@ -84,7 +87,6 @@ import app.ouilearn.ui.res.section_my_note
 import app.ouilearn.ui.res.section_notes
 import app.ouilearn.ui.res.section_opposites
 import app.ouilearn.ui.res.section_other_ways
-import app.ouilearn.ui.res.word_my_card
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.HeadwordStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -94,9 +96,9 @@ import org.jetbrains.compose.resources.stringResource
 
 /** The word as large as it fits, with what reads it aloud and its tags. Where it [titlesPage], a screen reader can go to it as a heading. */
 @Composable
-fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false, titlesPage: Boolean = false) =
+fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false, new: Boolean = false, titlesPage: Boolean = false) =
     Headword(entry.headwordFor(settings), settings, onSpeak, modifier, if (entry.type == EntryType.Sentence) SentenceStyle else HeadwordStyle, titlesPage) {
-        EntryTags(entry, settings, centered = true, own = own)
+        EntryTags(entry, settings, own, new)
     }
 
 /** The same for a [term] without a card, with its own [tags]. */
@@ -158,23 +160,47 @@ private const val MIN_HEADWORD_SHRINK = 0.72f
 /** Where looking for a smaller size that fits stops, on a page with next to no room. */
 private const val MIN_SCALE = 0.1f
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun EntryTags(entry: Entry, settings: Settings, centered: Boolean = false, modifier: Modifier = Modifier, own: Boolean = false) {
-    FlowRow(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(6.dp, if (centered) Alignment.CenterHorizontally else Alignment.Start),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        val register = entry.register
-        entry.gender?.let { GenderTag(it) }
-        entry.pos?.let { PosTag(it) }
-        if (settings.showRegister && register != Register.Neutral) RegisterTag(register)
-        RegionTag(entry.region)
-        Tag(entry.level.name, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
-        if (own) Tag(stringResource(Res.string.word_my_card), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
+private fun EntryTags(entry: Entry, settings: Settings, own: Boolean, new: Boolean) = TagRow {
+    CardTags(new, entry.level, entry.region, entry.registerShown(settings), entry.gender, entry.pos, own = own)
+}
+
+/**
+ * The tags under a word in the middle of the page. Where they need more than one line, the lines are about as
+ * long as each other. A screen reader reads them in one go.
+ */
+@Composable
+fun TagRow(tags: @Composable () -> Unit) {
+    Layout(tags, Modifier.semantics(mergeDescendants = true) {}) { measurables, constraints ->
+        val gap = 6.dp.roundToPx()
+        val drawn = measurables.map { it.measure(Constraints(maxWidth = constraints.maxWidth)) }
+        fun lines(room: Int) = buildList<List<Placeable>> {
+            for (tag in drawn) {
+                val line = lastOrNull()
+                if (line != null && line.sumOf { it.width + gap } + tag.width <= room) set(lastIndex, line + tag) else add(listOf(tag))
+            }
+        }
+        fun List<Placeable>.wide() = sumOf { it.width } + gap * (size - 1)
+        val least = lines(constraints.maxWidth).size
+        val lines = lines(narrowest(constraints.maxWidth, drawn.maxOfOrNull { it.width } ?: 0) { lines(it).size <= least })
+        val width = lines.maxOfOrNull { it.wide() } ?: 0
+        val heights = lines.map { line -> line.maxOf { it.height } }
+        layout(width, heights.sum() + gap * (lines.size - 1).coerceAtLeast(0)) {
+            var y = 0
+            lines.forEachIndexed { n, line ->
+                var x = (width - line.wide()) / 2
+                for (tag in line) {
+                    tag.placeRelative(x, y)
+                    x += tag.width + gap
+                }
+                y += heights[n] + gap
+            }
+        }
     }
 }
+
+/** The register a tag names: none for an ordinary word, or where the learner has turned registers off. */
+fun Entry.registerShown(settings: Settings): Register? = register.takeIf { settings.showRegister && it != Register.Neutral }
 
 @Composable
 fun EntryDetails(
@@ -491,9 +517,7 @@ private fun AlternativeLine(
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 if (target == AlternativeTarget.Words) FrenchPhrase(fr(alt.term), style) else Text(saidInFrench(fr(alt.term)), style = style)
-                alt.gender?.let { GenderTag(it) }
-                if (settings.showRegister) alt.register?.let { RegisterTag(it) }
-                RegionTag(alt.region)
+                CardTags(region = alt.region, register = alt.register.takeIf { settings.showRegister }, gender = alt.gender)
             }
             wording?.let {
                 Text(stringResource(Res.string.alternative_for, fr(it)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

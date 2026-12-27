@@ -1391,8 +1391,7 @@
     <string name="settings_mix_easier">Mix easier words into new cards</string>
     <string name="settings_mix_easier_help">Each day, a few easier words you haven’t sorted yet take the place of new cards</string>
     <string name="study_type_answers">Type the answers</string>
-    <string name="study_new_word">New word</string>
-    <string name="study_new_other">New</string>
+    <string name="study_new">New</string>
     <string name="study_done_met">New in this session</string>
     <string name="study_done_slipping">Missed this time</string>
     <string name="study_done_mistake">A common mistake</string>

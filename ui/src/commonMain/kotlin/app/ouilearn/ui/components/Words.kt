@@ -747,13 +747,8 @@ fun WordSheet(
                 ui.other?.let { OtherReading(it, onOpenOther) }
                 val entry = ui.entry
                 if (entry != null) {
-                    val colors = MaterialTheme.colorScheme
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Tag(entry.level.name, colors.primaryContainer, colors.onPrimaryContainer)
-                        entry.gender?.let { GenderTag(it) }
-                        Tag(typeLabel(entry.type), colors.secondaryContainer, colors.onSecondaryContainer)
-                        entry.register.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
-                        RegionTag(entry.region)
+                        CardTags(level = entry.level, region = entry.region, register = entry.register.takeIf { it != Register.Neutral }, gender = entry.gender, type = entry.type)
                     }
                 }
                 // A note is English with French in it, so it is spaced as French is.

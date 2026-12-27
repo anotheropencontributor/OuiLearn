@@ -1405,8 +1405,7 @@
     <string name="settings_mix_easier">Mêler des mots plus faciles aux nouvelles cartes</string>
     <string name="settings_mix_easier_help">Chaque jour, quelques mots plus faciles que vous n’avez pas encore triés prennent la place de nouvelles cartes</string>
     <string name="study_type_answers">Taper les réponses</string>
-    <string name="study_new_word">Nouveau mot</string>
-    <string name="study_new_other">Nouveau</string>
+    <string name="study_new">Nouveau</string>
     <string name="study_done_met">Nouveau dans cette séance</string>
     <string name="study_done_slipping">Oubliés cette fois</string>
     <string name="study_done_mistake">Une erreur fréquente</string>

@@ -146,6 +146,8 @@ It shows every tense of `FrenchConjugator.conjugate`, then the forms that take n
 
 Tense names stay in French in every interface language. An English interface adds a short hint (`tenseHint`) under the tense chips on a word's page and on the question's tag. Parts of speech work the same way: `PosTag` shows *nom · noun* in English, from the names listed in `PartOfSpeech`. `BundledDeckTest` fails on a part of speech the list lacks.
 
+A card's tags come from `CardTags`, which keeps one order wherever they are shown: new, level, region, register, gender, and part of speech.
+
 ### Phrase trainers
 
 Code: `ui/phrases`, `core/phrases`.

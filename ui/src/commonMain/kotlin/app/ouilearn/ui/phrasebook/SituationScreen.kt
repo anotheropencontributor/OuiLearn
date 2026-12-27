@@ -95,6 +95,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -102,10 +103,7 @@ import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
-import app.ouilearn.ui.components.RegionTag
-import app.ouilearn.ui.components.RegisterTag
 import app.ouilearn.ui.components.RelatedLinks
-import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TextPart
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WordSheetHost
@@ -355,11 +353,8 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
             ) {
                 // Tags describe the word shown, which may be the learner's regional variant.
                 Text(saidInFrench(fr(entry.term)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.flowItem(width?.minus(16.dp + 4.dp + 48.dp)))
-                if (entry.level >= s.settings.startLevel && marks?.underline == true && entry.id in s.untouched) {
-                    Tag(entry.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
-                }
-                RegisterTag(entry.register)
-                RegionTag(entry.region)
+                val notMet = entry.level >= s.settings.startLevel && marks?.underline == true && entry.id in s.untouched
+                CardTags(level = entry.level.takeIf { notMet }, region = entry.region, register = entry.register)
             }
             Tip(stringResource(Res.string.action_listen)) {
                 IconButton(onClick = { vm.speak(entry.term) }) {
@@ -394,8 +389,7 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
                                     modifier = Modifier.flowItem(room),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
-                                alt.register?.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
-                                RegionTag(alt.region)
+                                CardTags(region = alt.region, register = alt.register?.takeIf { it != Register.Neutral })
                             }
                             if (open != null) Chevron(Modifier.padding(start = 8.dp))
                         }

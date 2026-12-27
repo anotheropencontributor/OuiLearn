@@ -189,9 +189,10 @@ internal fun AppearanceFolder(
     if (showPreview) {
         AppearancePreviewCard(s)
     }
-    // The ways to change it without coming here: the desktop window's, and a tablet's.
+    // The ways to change it without coming here: the desktop window's, a keyboard's and a mouse's, and a tablet's.
     val scrollHint = when {
         pointsWithMouse() -> stringResource(if (commandIsMeta()) Res.string.desktop_text_size_mac else Res.string.desktop_text_size_scroll)
+        hasHardwareKeyboard() && !commandIsMeta() -> stringResource(Res.string.desktop_text_size_scroll)
         tabletScreen() && !screenReaderOn() -> stringResource(Res.string.settings_ui_text_size_pinch)
         else -> null
     }

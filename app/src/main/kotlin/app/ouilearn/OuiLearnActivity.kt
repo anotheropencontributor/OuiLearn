@@ -261,11 +261,18 @@ class OuiLearnActivity : ComponentActivity() {
      * must not close the app.
      */
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_MENU) return true
         val esc = keyCode == KeyEvent.KEYCODE_ESCAPE && event.repeatCount == 0 && event.hasNoModifiers()
         if (!esc || !onBackPressedDispatcher.hasEnabledCallbacks()) return super.onKeyDown(keyCode, event)
         onBackPressedDispatcher.onBackPressed()
         return true
     }
+
+    /**
+     * The menu key opens the menu of a word or a card. Where nothing has one, Android would open the
+     * activity's own menu, which is empty and can't be seen, and which takes every key after it.
+     */
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean = keyCode == KeyEvent.KEYCODE_MENU || super.onKeyUp(keyCode, event)
 
     private fun systemDark(): Boolean =
         (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES

@@ -38,10 +38,9 @@ import androidx.compose.ui.unit.dp
 class MenuAction(val label: String, val onClick: () -> Unit)
 
 /**
- * On the desktop, a right-click on [content] opens a menu of [actions], as does the menu key or
- * Shift F10 while something in it has the keyboard focus, or wherever the focus is with [ofPage],
- * for the one thing a page is about. Elsewhere it is just [content]: on a
- * phone or tablet the same actions are on the page the row opens.
+ * A right-click on [content] opens a menu of [actions], as does the menu key or Shift F10 while
+ * something in it has the keyboard focus, or wherever the focus is with [ofPage], for the one thing a
+ * page is about. A finger opens nothing here on Android: the same actions are on the page the row opens.
  */
 @Composable
 expect fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean = false, content: @Composable () -> Unit)
@@ -58,7 +57,8 @@ expect fun KeyEvent.isFromKeyboard(): Boolean
 /**
  * On the desktop, the text in [content] can be selected with the mouse and copied. With [parts],
  * [content] is a whole part of a page, with headings and buttons of its own (see [selectableTextStop]).
- * A right-click offers to copy all of [copy], since a selection can't start on a word that opens its meaning.
+ * A right-click there and on Android offers to copy all of [copy], since a selection can't start on a
+ * word that opens its meaning.
  */
 @Composable
 expect fun SelectableText(parts: Boolean = false, copy: String? = null, content: @Composable () -> Unit)

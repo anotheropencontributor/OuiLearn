@@ -52,7 +52,7 @@ fun EntryRow.menuState(queued: Boolean = false): WordMenuState = WordMenuState(
 )
 
 /**
- * A word's row with its right-click menu on the desktop: open its page, add it to the new cards,
+ * A word's row with its right-click menu: open its page, add it to the new cards,
  * mark it as known well, set it aside or bring it back, and copy its French. They do what the same
  * buttons on the word's page do, through the one review queue.
  */

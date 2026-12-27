@@ -167,6 +167,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - On a phone that folds, pages split at the fold while it stands half open: the word, question, or text on one half, the answers and buttons on the other. Held like a book, a text has its English on the facing page. **Follow the fold when half open**, in **Settings** under **Appearance**, turns this off.
 - On a tablet held upright, the practice tiles on **Today** stand two to a row instead of tall and empty. Texts side by side in **Reading** are equally tall. The keys for letters with accents stand in even rows.
 - When you turn a tablet, or open or close a phone that folds, lists such as **Reading**, **Lessons**, **Topics**, and the words of a topic keep their place. So do the pages of **Settings** and the start of **Le or la?**.
+- With a mouse on an Android tablet, a right-click on a word, a study card, or a French paragraph opens the same menu as on a computer. Ctrl and scrolling, or a pinch on a trackpad, changes the text size. The menu key on a keyboard no longer stops the keys after it.
 - On a phone held sideways, the buttons at the end of a round stand beside the list, so that you see more of what you missed.
 - On a small phone, checking a typed answer in **Conjugation** could close the app. So could other pages with little height, such as **Easier words** on a phone held sideways.
 - With TalkBack, French is read with a French voice on every page, also when your phone is in English.

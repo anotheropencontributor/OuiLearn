@@ -51,6 +51,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.Headword
+import app.ouilearn.ui.components.ScrollZoom
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.pinchTextSize
 import app.ouilearn.ui.components.steppedTextScale

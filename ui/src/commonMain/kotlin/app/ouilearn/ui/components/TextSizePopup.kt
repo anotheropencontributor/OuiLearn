@@ -66,6 +66,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.platform.percent
+import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
@@ -105,15 +106,19 @@ fun rememberTextSizeStep(): (Int) -> Unit {
  * On a tablet's touch screen, a pinch anywhere on the page changes the App text size. A phone
  * keeps two fingers for scrolling alone, where a slip would resize the whole app; a screen reader
  * takes two fingers for its own scrolling; and the desktop window zooms with Ctrl and scrolling.
+ * A mouse or a trackpad on any Android device does too ([wheelTextSize]).
  */
 @Composable
 fun textSizePinch(): TextSizePinch {
     val step = rememberTextSizeStep()
     var changes by remember { mutableIntStateOf(0) }
-    val modifier = Modifier.pinchTextSize(enabled = tabletScreen() && !pointsWithMouse() && !screenReaderOn()) { steps ->
+    fun resize(steps: Int) {
         step(steps)
         changes++
     }
+    val modifier = Modifier
+        .pinchTextSize(enabled = tabletScreen() && !pointsWithMouse() && !screenReaderOn(), ::resize)
+        .wheelTextSize(enabled = !pointsWithMouse() && !commandIsMeta(), ::resize)
     return TextSizePinch(modifier, changes, step)
 }
 

@@ -211,7 +211,7 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The card's right-click menu on the desktop: the same marks as the ⋮ menu, the word's page, and,
+ * The card's right-click menu: the same marks as the ⋮ menu, the word's page, and,
  * once the answer shows, the French to copy. Before that, copying could give the answer away.
  */
 @Composable

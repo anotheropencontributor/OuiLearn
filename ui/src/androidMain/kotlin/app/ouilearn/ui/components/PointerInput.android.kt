@@ -39,6 +39,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
@@ -80,7 +81,10 @@ actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, cont
                     while (true) {
                         val press = awaitPointerEvent(PointerEventPass.Initial)
                         if (press.type != PointerEventType.Press || !press.buttons.isSecondaryPressed) continue
-                        openAt(press.changes.first().position.round())
+                        // The button on a pen's side counts as a right button too, and a pen taps as a finger does.
+                        val mouse = press.changes.first()
+                        if (mouse.type != PointerType.Mouse) continue
+                        openAt(mouse.position.round())
                         // Android's buttons and rows take the right button for a tap like any other.
                         var event = press
                         while (true) {

@@ -13,7 +13,10 @@ package app.ouilearn
 
 import android.content.ClipboardManager
 import android.content.Intent
+import android.os.SystemClock
+import android.view.InputDevice
 import android.view.KeyEvent
+import android.view.MotionEvent
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -85,6 +88,23 @@ class MouseTest {
         waitGone(copy)
         val clip = app.getSystemService(ClipboardManager::class.java).primaryClip
         assertEquals("à bientôt", clip?.getItemAt(0)?.text?.toString())
+    }
+
+    /** Android gives the button on a pen's side as a mouse's right button. */
+    @Test
+    fun aPenOpensTheWordWithItsButtonHeldToo() = inApp {
+        words()
+        val at = compose.onAllNodes(row).onFirst().fetchSemanticsNode().boundsInWindow.center
+        val pen = MotionEvent.PointerProperties().apply { toolType = MotionEvent.TOOL_TYPE_STYLUS }
+        val tip = MotionEvent.PointerCoords().apply { x = at.x; y = at.y; pressure = 1f; size = 1f }
+        val down = SystemClock.uptimeMillis()
+        for ((action, time) in listOf(MotionEvent.ACTION_DOWN to down, MotionEvent.ACTION_UP to down + 50)) {
+            val event = MotionEvent.obtain(down, time, action, 1, arrayOf(pen), arrayOf(tip), 0, MotionEvent.BUTTON_STYLUS_SECONDARY, 1f, 1f, 0, 0, InputDevice.SOURCE_STYLUS, 0)
+            scenario.onActivity { it.dispatchTouchEvent(event) }
+            compose.waitForIdle()
+        }
+        waitGone(row)
+        assertFalse("the pen opened the menu", shows(copy))
     }
 
     /** Both keys that ask for a menu, on the row that has the focus. Where nothing has a menu, Android would open an empty one of its own, which takes every key. */

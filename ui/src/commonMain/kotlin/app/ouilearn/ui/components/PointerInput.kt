@@ -40,7 +40,7 @@ class MenuAction(val label: String, val onClick: () -> Unit)
 /**
  * A right-click on [content] opens a menu of [actions], as does the menu key or Shift F10 while
  * something in it has the keyboard focus, or wherever the focus is with [ofPage], for the one thing a
- * page is about. A finger opens nothing here on Android: the same actions are on the page the row opens.
+ * page is about. A finger or a pen opens nothing here on Android: the same actions are on the page the row opens.
  */
 @Composable
 expect fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean = false, content: @Composable () -> Unit)

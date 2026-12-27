@@ -842,7 +842,7 @@ With a mouse, the main list's `Scrollbar` is drawn at the page's far edge instea
 
 On a tablet's touch screen (`tabletScreen`: shorter side from 600 dp, no mouse, no screen reader), a pinch changes `Settings.uiTextScale` in the slider's steps (`steppedTextScale`). `Modifier.pinchTextSize` reads two fingers before the page does: one step for each tenth their distance changes by, never for less than twice the touch slop. The Android host and each iOS page use it (`textSizePinch`), and the desktop window does the same from the mouse and the trackpad ([DESKTOP.md](DESKTOP.md#text-size)).
 
-A mouse or a trackpad on any Android device changes it as well (`Modifier.wheelTextSize`): Ctrl and scrolling, one step for each notch of the wheel (`ScrollZoom`, which the desktop window uses too), and a pinch on a trackpad from Android 14 on, which Compose reports as a change of scale. Settings names Ctrl and scrolling under **App text size** while a keyboard is attached.
+A mouse or a trackpad on any Android device changes it as well (`Modifier.wheelTextSize`): Ctrl and scrolling, one step for each notch of the wheel (`ScrollZoom`, which the desktop window uses too), and a pinch on a trackpad from Android 14 on, which Compose reports as a change of scale. The steps that come while a size is being saved are saved together (`TextSizeSteps`). Settings names Ctrl and scrolling under **App text size** while a keyboard is attached.
 
 `TextSizePopup` shows the setting's name and value over the page after each such change, with − and + buttons. It stays while the pointer or the focus is on it, and goes 1.6 seconds after either leaves.
 
@@ -868,7 +868,7 @@ Every shortcut is listed once, in `AppShortcuts`. The root's keys, the desktop m
 
 Code: `ui/components/PointerInput.kt`, with `android` and `jvm` versions.
 
-`RightClickMenu`, `SelectableText`, and `Scrollbar` use Compose's menus, selection, and scrollbars on the desktop. On Android, a right-click, Shift F10, or the menu key opens the same menus as Material's own, a finger opens none, and text can't be selected. The press of the right button is taken before the row sees it, since Android's rows count it as a tap. `WordMenu` puts the same word menu on Browse, a topic's words, and Progress's hardest words. `SelectableText` can take the whole of a paragraph (`copy`), which a right-click then offers to copy, since a selection can't start on a word that opens its meaning. This works on Android too. With `ofPage`, a `RightClickMenu` also opens on Shift F10 or the menu key when nothing on the page has the focus, as on a study card.
+`RightClickMenu`, `SelectableText`, and `Scrollbar` use Compose's menus, selection, and scrollbars on the desktop. On Android, a right-click, Shift F10, or the menu key opens the same menus as Material's own, a finger or a pen opens none, and text can't be selected. The press of the right button is taken before the row sees it, since Android's rows count it as a tap. `WordMenu` puts the same word menu on Browse, a topic's words, and Progress's hardest words. `SelectableText` can take the whole of a paragraph (`copy`), which a right-click then offers to copy, since a selection can't start on a word that opens its meaning. This works on Android too. With `ofPage`, a `RightClickMenu` also opens on Shift F10 or the menu key when nothing on the page has the focus, as on a study card.
 
 `Modifier.bleed` lets a row's frame and press reach a little past its text, and `Theme.kt` turns on Material's frame for the keyboard focus.
 

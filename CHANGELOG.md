@@ -164,13 +164,12 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - On a phone that folds, pages split at the fold while it stands half open: the word, question, or text on one half, the answers and buttons on the other. Held like a book, a text has its English on the facing page. **Follow the fold when half open**, in **Settings** under **Appearance**, turns this off.
 - On a tablet held upright, the practice tiles on **Today** stand two to a row instead of tall and empty. Texts side by side in **Reading** are equally tall. The keys for letters with accents stand in even rows.
-- Lists such as **Reading**, **Lessons**, and the words of a topic keep their place when you turn a tablet or open a folded phone.
+- When you turn a tablet, or open or close a phone that folds, lists such as **Reading**, **Lessons**, **Topics**, and the words of a topic keep their place. So do the pages of **Settings** and the start of **Le or la?**.
 - On a phone held sideways, the buttons at the end of a round stand beside the list, so that you see more of what you missed.
 - On a small phone, checking a typed answer in **Conjugation** could close the app. So could other pages with little height, such as **Easier words** on a phone held sideways.
 - With TalkBack, French is read with a French voice on every page, also when your phone is in English.
 - A card, a text, or a list you are writing stays as it is when you turn the phone, fold the device, or change the size of the window. The cursor and the keyboard stay too.
 - On Android, a page stays as it is when you connect or disconnect a keyboard, and Esc on the keyboard goes back.
-- When you turn or fold the device, **Topics**, the pages of **Settings**, and the start of **Le or la?** no longer go back to the top.
 - While you type an answer, the letters with accents and **Check** stay in sight above the keyboard, and the keyboard no longer suggests words, which gave answers away. It no longer corrects French words to English ones in what you write yourself.
 - On a phone, **Save** is at the foot of a new card, and more of a note stays in view while you write it. On a tablet held upright, the note shares the room with the page above it.
 - On a phone held sideways, the word list and the study card have more room, and **Today** no longer starts under the clock.

@@ -133,6 +133,7 @@ actuel
 actuelle	lx-actuel-adj
 actuellement	
 actuelles	lx-actuel-adj
+adaptant	lx-adapter-verb
 adapter	
 adaptées	lx-adapter-verb
 addition	
@@ -1866,7 +1867,6 @@ conclure
 conclusion	
 conclusions	lx-conclusion-noun
 conclut	lx-conclure-verb
-concordance	
 concourir	
 concéder	
 condamnant	lx-condamner-verb
@@ -2942,6 +2942,7 @@ dénégations	lx-denegation-noun
 dépanneur	
 départ	lx-depart-noun lx-departir-verb
 départements	lx-departement-noun
+départs	lx-depart-noun
 dépassait	lx-depasser-verb
 dépasse	lx-depasser-verb
 dépassés	lx-depasser-verb lx-depasse-adj
@@ -4573,6 +4574,7 @@ insiste	lx-insister-verb
 insister	
 insisterait	lx-insister-verb
 insisté	lx-insister-verb
+insolation	
 insouciance	
 inspecteur	
 inspection	
@@ -5644,7 +5646,6 @@ narine
 narrateur	
 narratif	
 narration	
-narrative	lx-narratif-adj
 narratrice	lx-narrateur-noun
 nasal	
 nasales	lx-nasal-adj
@@ -5933,6 +5934,7 @@ ordinateurs	lx-ordinateur-noun
 ordonnance	
 ordonne	lx-ordonner-verb
 ordonnent	lx-ordonner-verb
+ordonner	
 ordre	
 ordures	lx-ordure-noun
 oreille	
@@ -6415,6 +6417,7 @@ pile	lx-pile-noun lx-piler-verb *
 piles	lx-pile-noun lx-piler-verb
 pilote	lx-pilote-noun lx-piloter-verb
 pin	
+pinceau	
 pins	lx-pin-noun
 pioche	lx-pioche-noun lx-piocher-verb
 pipe	lx-pipe-noun lx-piper-verb
@@ -7606,6 +7609,7 @@ retourné	lx-retourner-verb
 retournée	lx-retourner-verb
 retournées	lx-retourner-verb
 retournés	lx-retourner-verb
+retours	lx-retour-noun
 retraite	lx-retraite-noun lx-retraiter-verb
 retrancher	
 retrousse	lx-retrousser-verb
@@ -8572,6 +8576,7 @@ suffocation
 suffrage	
 suggestion	
 suggère	lx-suggerer-verb
+suggérer	
 suis	lx-etre-verb lx-suivre-verb
 suisse	
 suit	lx-suivre-verb

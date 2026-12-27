@@ -271,10 +271,10 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `a1-ir-re-verbs` | More verbs in the présent | Conjugate finir, attendre, prendre, venir, and dire in the présent (present tense).
 - `a1-home` | Describe your home | Say where you live and what's in your home.
 - `a1-ce-cette` | This, that, these, those | Point to things and people with ce, cet, cette, and ces.
-- `a1-market` | Shop at the market | Ask for quantities of food and pay.
+- `a1-market` | Shop at the market | Ask for a kilo of tomatoes or a bottle of water, and pay.
 - `a1-moi-toi` | Moi, toi, lui, eux | Say with me, at your place, me too, and it's him.
 - `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
-- `a2-possessives` | Say whose it is | Use mon, ma, mes, and the other possessives, and tell ces from ses.
+- `a2-possessives` | Say whose it is | Say my, your, his, and her, and tell ces from ses.
 - `a1-free-time` | Talk about your free time | Say what you do in your free time and how often.
 - `a2-plans` | Talk about your plans | Say what you're going to do, with aller and an infinitive.
 - `a1-imperative` | Tell someone what to do | Tell someone what to do, and what not to do.
@@ -282,9 +282,9 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 
 ### A2 lessons
 
-- `a2-weekend` | Tell what you did | Talk about your weekend with the passé composé (past, a finished action).
-- `a2-went` | Say where you went | Use être in the passé composé (past, a finished action) with verbs of movement.
-- `a2-routine` | Describe your day | Talk about your daily routine with reflexive verbs.
+- `a2-weekend` | Tell what you did | Talk about your weekend and what happened.
+- `a2-went` | Say where you went | Talk about going, arriving, leaving, and coming back.
+- `a2-routine` | Describe your day | Talk about your daily routine, from waking up to going to bed.
 - `a2-restaurant` | Eat at a restaurant | Book a table, order a meal, and ask for what you need.
 - `a2-liaison` | Link your words: the liaison | Know when a silent letter comes back, and when it never does.
 - `a2-object-pronouns` | Use le, la, and les | Avoid repeating a noun with le, la, les, me, te, nous, and vous.
@@ -298,14 +298,14 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `a2-how-long` | How long: depuis, il y a, pendant, en, dans | Say how long something has lasted, how long ago it happened, and when it will happen.
 - `a2-doctor` | See a doctor | Say what hurts and understand simple advice.
 - `a2-compare` | Compare things | Say what is bigger, better, or the best.
-- `a2-adverbs` | Say how: bien, vite, lentement | Say how you do something, and put the adverb in the right place.
+- `a2-adverbs` | Say how: bien, vite, lentement | Say how you do something, and put these words in the right place.
 - `a2-describe-people` | Describe someone | Say what someone looks like and what they're like.
-- `b1-childhood` | Describe your childhood | Use the imparfait (past, a scene or a habit) to describe how things used to be.
+- `b1-childhood` | Describe your childhood | Say how things used to be and what you often did.
 - `a2-hotel` | Check in at a hotel | Book a room, check in, and ask about what's included.
 - `a2-obligation` | Must, have to, don't have to | Say what you must do, what you mustn't do, and what you don't have to do.
 - `a2-verbs-a-de` | Start to, try to: verbs with à or de | Say what you start, try, or forget to do, and what you ask others to do.
 - `a2-celebrations` | Wishes and holidays | Wish people well for birthdays and holidays, and talk about how you celebrate.
-- `b1-future` | Talk about the future | Use the futur simple (will do) for predictions and promises.
+- `b1-future` | Talk about the future | Make predictions and promises.
 - `a2-invite` | Invite, accept, decline | Suggest an outing and answer an invitation.
 - `b1-y-en` | Use y and en | Avoid repeating yourself with the pronouns y and en.
 - `a2-housing` | Rent a flat | Ask about a flat to rent, the rent, and what it includes.
@@ -315,14 +315,14 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 
 ### B1 lessons
 
-- `b1-story` | Tell a story | Set the scene with the imparfait, then say what happened with the passé composé.
+- `b1-story` | Tell a story | Set the scene, then say what happened.
 - `b1-errands` | The bank, the post office, and paperwork | Open an account, send a parcel, and get through an appointment with a form.
-- `b1-plus-que-parfait` | What had already happened | Use the plus-que-parfait (had done) to go one step further back in the past.
+- `b1-plus-que-parfait` | What had already happened | Go one step further back in the past.
 - `b1-recommend` | Recommend a film, a book, or a series | Say what a film, a book, or a series is about and whether it's worth it, without giving away the end.
 - `b1-subjunctive` | First steps with the subjonctif | Use the subjonctif (subjunctive) after il faut que, je veux que, pour que, and avant que.
 - `b1-opinion` | Give your opinion | Say what you think and ask others for their view.
 - `b1-agree` | Agree and disagree | Agree, disagree, and partly agree without sounding rude.
-- `b1-advice` | Give advice | Use the conditionnel (would do) to suggest what someone should do.
+- `b1-advice` | Give advice | Suggest what someone should do.
 - `b1-coup` | Expressions with « coup » | Use the everyday « coup de… » expressions that French speakers reach for all the time.
 - `b1-complain` | Make a complaint | Explain a problem firmly and politely and ask for a solution.
 - `b1-indefinites` | Some, several, each, none | Talk about a few, several, each one, or none at all.
@@ -344,18 +344,18 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b2-dont-lequel` | Use dont and lequel | Link ideas with dont, lequel, and its forms.
 - `b1-numbers` | Talk about amounts and figures | Say big numbers, rough amounts, fractions, and percentages, and write them the French way.
 - `b1-indirect-questions` | Asking indirectly | Ask questions politely with je voudrais savoir, tu sais, and je me demande, and report what you don't know.
-- `b2-reported` | Report what someone said | Use reported speech and shift the tenses.
+- `b2-reported` | Report what someone said | Pass on what someone told you, and change the tenses to fit.
 - `b1-proverbs` | Proverbs in conversation | Recognise common proverbs, even half said, and use one at the right moment.
 
 ### B2 lessons
 
-- `b2-regrets` | Regrets and reproaches | Talk about what you should have done with the conditionnel passé (would have done).
+- `b2-regrets` | Regrets and reproaches | Talk about what you should have done or could have done.
 - `c1-idioms` | Everyday idioms | Understand and use idioms that native speakers use daily.
 - `b2-doubt` | Wishes, doubts, and necessity | Use the subjonctif (subjunctive) after wanting, doubting, and needing.
-- `b2-debate` | Build an argument | Structure a point of view with connectors.
+- `b2-debate` | Build an argument | Put your points in order and answer the other side.
 - `b2-subjunctive-past` | The subjonctif passé | Use the subjonctif passé (past subjunctive) for something already done, after feelings, doubts, and bien que.
 - `b2-hedge` | Soften what you say | Hedge, soften, and avoid sounding blunt.
-- `b2-concession` | Concede a point | Say 'although' and 'even so' in several ways.
+- `b2-concession` | Concede a point | Admit that someone has a point, then answer it.
 - `b2-mood-idioms` | Moods and feelings | Say how you feel with the right verb, and with the right strength.
 - `c1-emphasis` | Add emphasis | Highlight what matters with cleft sentences and dislocation.
 - `b2-anecdote` | Tell an anecdote | Tell a short, lively story that keeps people listening.
@@ -372,8 +372,8 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b2-animal-idioms` | Animal idioms | Understand and use the animal idioms French speakers use in everyday conversation.
 - `b2-formal-letter` | Write a cover letter and a formal letter | Open, structure, and close a formal letter, such as a job application.
 - `b2-food-idioms` | Food and drink idioms | Use food idioms about work, prices, and fuss, and keep the small words that never change.
-- `b2-quebec-speech` | Understand spoken Québec French | Follow casual Québec conversation: questions with tu, là, pis, faque, and everyday casual words.
-- `c1-passe-simple` | Read literary tenses | Recognise the passé simple (past, in written stories) and other tenses of written narrative.
+- `b2-quebec-speech` | Understand spoken Québec French | Follow casual Québec conversation, with là, pis, faque, and everyday casual words.
+- `c1-passe-simple` | Read literary tenses | Recognise the tenses of novels and other written stories.
 - `b2-body-idioms` | Body idioms | Use everyday body idioms, and choose between « la tête » and « ma tête ».
 
 ### C1 lessons
@@ -396,7 +396,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `c1-feedback` | Give tactful criticism | Give critical feedback without offending.
 - `c1-collocations` | Words that go together | Pick the verb or the adverb a French reader expects.
 - `c1-adverb-phrases` | Say exactly how | Choose the phrase that says how something was done, when it was noticed, or how sure you are.
-- `c1-time-clauses` | Before, after, and as long as | Link two events in time, with the right mood.
+- `c1-time-clauses` | Before, after, and as long as | Say how two events follow each other or overlap, with the right mood.
 - `c1-official-language` | Read official letters | Understand and answer letters from administrations, landlords, and companies.
 - `b2-weather-colour-idioms` | Weather, nature, and colour idioms | Use colours, water, and fire to talk about moods, plans, and risks.
 - `c1-english-words` | English words in French | Know which English words are used in France, which in Québec, and which aren't really English.

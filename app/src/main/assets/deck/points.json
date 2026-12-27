@@ -207,12 +207,6 @@
      "quote": "Il a mangé un peu d'herbe, il a dormi, il a regardé le ciel.",
      "paragraph": 3
     }
-   ],
-   "said": [
-    "a2-weekend"
-   ],
-   "said_fr": [
-    "a2-weekend"
    ]
   },
   {
@@ -260,9 +254,6 @@
      "quote": "Ma maîtresse est revenue et elle a vu le panier vide.",
      "paragraph": 3
     }
-   ],
-   "said": [
-    "a2-went"
    ]
   },
   {
@@ -302,12 +293,6 @@
      "quote": "les toits étaient encapuchonnés de neige",
      "paragraph": 0
     }
-   ],
-   "said": [
-    "b1-childhood"
-   ],
-   "said_fr": [
-    "b1-childhood"
    ]
   },
   {
@@ -353,12 +338,6 @@
      "quote": "Un an plus tard, le roi chassait dans la forêt. Le loup est venu vers lui",
      "paragraph": 3
     }
-   ],
-   "said": [
-    "b1-story"
-   ],
-   "said_fr": [
-    "b1-story"
    ]
   },
   {
@@ -401,12 +380,6 @@
      "quote": "J'irai par la forêt, j'irai par la montagne.",
      "paragraph": 0
     }
-   ],
-   "said": [
-    "b1-future"
-   ],
-   "said_fr": [
-    "b1-future"
    ]
   },
   {
@@ -447,9 +420,6 @@
      "quote": "Fogg est arrivé à Londres cinq minutes trop tard. Il avait perdu son pari.",
      "paragraph": 4
     }
-   ],
-   "said": [
-    "b1-plus-que-parfait"
    ],
    "said_fr": [
     "b1-plus-que-parfait"
@@ -558,12 +528,6 @@
      "quote": "elle quitta sa maison de Saint-Melaine",
      "paragraph": 2
     }
-   ],
-   "said": [
-    "c1-passe-simple"
-   ],
-   "said_fr": [
-    "c1-passe-simple"
    ]
   },
   {
@@ -651,12 +615,6 @@
      "quote": "L'air serait plus propre, les rues moins bruyantes, et les enfants pourraient marcher sans danger.",
      "paragraph": 2
     }
-   ],
-   "said": [
-    "b1-advice"
-   ],
-   "said_fr": [
-    "b1-advice"
    ]
   },
   {
@@ -751,12 +709,6 @@
      "quote": "Elle aurait pu redescendre, mais elle a décidé de se battre",
      "paragraph": 5
     }
-   ],
-   "said": [
-    "b2-regrets"
-   ],
-   "said_fr": [
-    "b2-regrets"
    ]
   },
   {
@@ -1349,12 +1301,6 @@
      "quote": "Pendant la nuit, Valjean s'est réveillé.",
      "paragraph": 3
     }
-   ],
-   "said": [
-    "a2-routine"
-   ],
-   "said_fr": [
-    "a2-routine"
    ]
   },
   {
@@ -1971,9 +1917,6 @@
      "quote": "Ils descendent dans le puits et ils boivent beaucoup d'eau.",
      "paragraph": 1
     }
-   ],
-   "said_fr": [
-    "a1-market"
    ]
   },
   {
@@ -2142,12 +2085,6 @@
      "quote": "Un agneau buvait tranquillement dans une rivière.",
      "paragraph": 0
     }
-   ],
-   "said": [
-    "a2-adverbs"
-   ],
-   "said_fr": [
-    "a2-adverbs"
    ]
   },
   {
@@ -2238,12 +2175,6 @@
      "quote": "Renart le renard n'a plus rien à manger, et sa famille a faim.",
      "paragraph": 0
     }
-   ],
-   "said": [
-    "a2-possessives"
-   ],
-   "said_fr": [
-    "a2-possessives"
    ]
   },
   {
@@ -3138,11 +3069,7 @@
     }
    ],
    "said": [
-    "b2-reported",
     "c1-reporting-verbs"
-   ],
-   "said_fr": [
-    "b2-reported"
    ]
   },
   {
@@ -3254,12 +3181,6 @@
    ],
    "also": [
     "b1-quebec"
-   ],
-   "said": [
-    "b2-quebec-speech"
-   ],
-   "said_fr": [
-    "b2-quebec-speech"
    ]
   },
   {
@@ -3695,11 +3616,9 @@
     }
    ],
    "said": [
-    "b2-debate",
     "c1-connectors"
    ],
    "said_fr": [
-    "b2-debate",
     "c1-connectors"
    ]
   },
@@ -3757,9 +3676,6 @@
      "quote": "il va jusqu'à ce qu'il trouve des limites",
      "paragraph": 0
     }
-   ],
-   "said": [
-    "c1-time-clauses"
    ],
    "said_fr": [
     "c1-time-clauses"
@@ -3866,9 +3782,6 @@
      "quote": "bien qu'il ne l'eût point encore vue, il se prit à l'aimer si fort",
      "paragraph": 1
     }
-   ],
-   "said": [
-    "b2-concession"
    ],
    "said_fr": [
     "b2-concession",

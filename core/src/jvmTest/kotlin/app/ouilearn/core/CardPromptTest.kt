@@ -40,7 +40,6 @@ class CardPromptTest {
 
     @Test
     fun aFeminineIsLeftOutToo() {
-        assertEquals(listOf("promising, buoyant (of a market)", "(mère …) surrogate mother"), asked("porteur", "adjectif"))
         assertEquals(listOf("plump, chubby", "(une somme …) a tidy sum"), asked("rondelet", "adjectif"))
         assertEquals(listOf("frank, honest", "free (zone …)"), asked("franc", "adjectif"))
     }

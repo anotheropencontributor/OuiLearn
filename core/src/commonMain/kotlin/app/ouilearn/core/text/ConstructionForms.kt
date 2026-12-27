@@ -108,6 +108,7 @@ private val TENSES: Map<String, List<String>> = mapOf(
 /** Spellings no rule gives, by the card's term: another person, an agreement, or a word more in the middle. */
 internal val ALSO_WRITTEN: Map<String, List<String>> = mapOf(
     "a priori" to listOf("à priori"),
+    "c'est du pipeau" to listOf("c était du pipeau"),
     "à en croire + nom" to listOf("à l en croire", "à les en croire", "à vous en croire"),
     "à ta place, je + conditionnel" to listOf("à votre place je", "à sa place je", "à leur place je"),
     "après avoir / être + participe passé" to listOf("après être", "après m être", "après t être", "après s être", "après nous être", "après vous être"),
@@ -123,10 +124,12 @@ internal val ALSO_WRITTEN: Map<String, List<String>> = mapOf(
     "en ce qui concerne" to listOf("me", "te", "le", "la", "les", "nous", "vous").map { "en ce qui $it concerne" },
     "en fleur" to listOf("en fleurs"),
     "être à deux doigts de + infinitif" to listOf("passer à deux doigts de"),
+    "être mal barré" to listOf("être mal barrée", "être mal barrés", "être mal barrées"),
     "être le premier à + infinitif" to listOf("être la première à", "être les premiers à", "être les premières à"),
     "être sur ses gardes" to listOf("mes", "tes", "nos", "vos", "leurs").map { "être sur $it gardes" },
     "être sur son trente-six" to listOf("mon", "ton", "leur").map { "être sur $it trente-six" },
     "faire les courses" to listOf("mes", "tes", "ses", "nos", "vos", "leurs").map { "faire $it courses" },
+    "faire le zouave" to listOf("faire les zouaves"),
     "faire ses délices de" to listOf("mes", "tes", "nos", "vos", "leurs").map { "faire $it délices de" },
     "il appartient à… de + infinitif" to listOf("il m appartient de", "il lui appartient de", "il nous appartient de", "il vous appartient de", "il leur appartient de"),
     "il est hors de question de + infinitif / que + subjonctif" to listOf("hors de question", "hors de question de", "hors de question que"),
@@ -148,6 +151,11 @@ internal val ALSO_WRITTEN: Map<String, List<String>> = mapOf(
     "que ne + verbe" to listOf("que n"),
     "quel que soit + nom" to listOf("quelle que soit", "quels que soient", "quelles que soient", "quel que fût", "quelle que fût", "quels que fussent", "quelles que fussent"),
     "se rendre compte de / que" to listOf("se rendre compte"),
+    "la lanterne rouge" to listOf("être lanterne rouge"),
+    "les tenants et les aboutissants" to listOf("tenants et aboutissants", "tenants et les aboutissants"),
+    "mentir comme un arracheur de dents" to listOf("mentir comme des arracheurs de dents"),
+    "prendre un râteau" to listOf("se prendre un râteau"),
+    "prendre une gamelle" to listOf("se prendre une gamelle", "ramasser une gamelle"),
     "tu aurais pu + infinitif" to listOf("vous auriez pu"),
     "tu devrais + infinitif" to listOf("vous devriez"),
     "tu ferais mieux de + infinitif" to listOf(
@@ -156,6 +164,7 @@ internal val ALSO_WRITTEN: Map<String, List<String>> = mapOf(
     ),
     "un cercle vicieux" to listOf("cercles vicieux"),
     "un secret de Polichinelle" to listOf("secrets de polichinelle"),
+    "un coup de semonce" to listOf("coups de semonce"),
     "une brebis galeuse" to listOf("brebis galeuses"),
     "vivement + nom / que + subjonctif" to listOf("vivement que"),
 )

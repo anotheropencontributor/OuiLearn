@@ -60,6 +60,8 @@ internal class Expressions(private val words: WordIndex) {
             "santé" -> mark == '!'
             // « Allez les voir », « voyons voir », and « allons-y à pied » are the verbs, « allez hop ! » and « allez les Bleus ! » aren't.
             "allez", "voyons", "allons-y" -> (mark != null && mark in CLAUSE_MARKS) || (word == "allez" && (next == "hop" || cheers(text, tokens, i + 1)))
+            // « Stop ! », « stop, on arrête ! », « stop à la violence », but « stop ou encore » and « stop » looked up on its own are the noun.
+            "stop" -> (mark != null && mark in CLAUSE_MARKS && !listFollows(text, tokens, i + 1)) || next == "à" || next == "au" || next == "aux"
             // Looked up on its own, it is the noun.
             "attention" -> mark != null
             else -> true
@@ -823,12 +825,41 @@ internal class Expressions(private val words: WordIndex) {
             // « C'est pas mal », « pas mal du tout, ton gâteau », but « pas mal de monde », « je n'ai pas mal », « ça ne fait pas mal », and « je m'en fiche pas mal ».
             "pas mal" -> !isFormOf(before, setOf("avoir", "faire", "ficher", "foutre", "moquer")) && before != "même" &&
                 (next == null || next in AFTER_NOT_BAD || (next == "du" && following.getOrNull(1) == "tout") || (next in DETERMINERS && next !in OF))
+            // « Il s'est pris un râteau », « j'ai pris un râteau avec elle », but « prends un râteau » and « il prend un râteau, une pelle » are for the garden.
+            "prendre un râteau" -> before in ONLY_REFLEXIVE || tokens[i].text in ONLY_REFLEXIVE || !((opens || before in BEFORE_AN_ORDER) && tokens[i].text in TAKE_IT || listFollows(text, tokens, i + n))
+            // « C'est du nougat, cet exercice ! », « c'est du nougat pour toi », but « goûte, c'est du nougat » is the sweet.
+            "c'est du nougat" -> next == "pour" || (next == null && markAfter(text, last.end) == '!')
+            // « Être à la traîne », « à la traîne du peloton », but « pêcher à la traîne » and « à la traîne de la mariée ».
+            "à la traîne" -> !isFormOf(before, setOf("pêcher", "remorquer", "accrocher")) && before != "pêche" && before != "filet" &&
+                !(next in OF && following.drop(1).take(2).any { it in WITH_A_TRAIN })
+            // « Mettre un bémol à ses critiques », but « un bémol devant la note » and « à la clé » are music.
+            "mettre un bémol (à)" -> next != "devant" && following.take(3).none { it == "clé" || it == "clef" || it == "portée" }
+            // « Il a l'étoffe d'un chef », but « elle a l'étoffe de sa robe » is the fabric.
+            "avoir l'étoffe de" -> next !in OF_THEIRS && next !in OF_FABRIC
             // « À la tienne ! », but « je préfère ma voiture à la tienne ».
             "à la tienne ! / à la vôtre !" -> saidByItself(text, tokens, i, last.end)
             // « Merci, à la prochaine ! », but « on descend à la prochaine station ».
             "à la prochaine" -> next == null && (opens || before in BEFORE_BYE)
             // « Au voleur ! », « il a crié au voleur », but « le juge a parlé au voleur ».
             "au voleur !" -> next == null && (opens || isFormOf(before, setOf("crier")))
+            // « Au feu ! », « au feu, les pompiers ! », « il a crié au feu », but « au feu, tournez à gauche » is at the lights.
+            "au feu !" -> next == null && (isFormOf(before, setOf("crier", "hurler")) || (opens && (markRightAfter(text, last.end) == '!' || (listFollows(text, tokens, i + n) && markAfter(text, last.end) == '!'))))
+            // « Salut, à ce soir ! », but « de midi à ce soir » and « la réunion est reportée à ce soir ».
+            "à ce soir" -> opens || before in BEFORE_BYE
+            // « Du calme ! », « du calme, les enfants ! », « du calme, tout va bien », but « je veux du calme » and « du calme, de l'espace, une vue ».
+            "du calme !" -> saidByItself(text, tokens, i, last.end) &&
+                (markRightAfter(text, last.end) == '!' || (startsSentence(text, tokens[i].start) && (markAfter(text, last.end) == '!' || !listFollows(text, tokens, i + n))))
+            // « Il viendra, bien entendu », « il a bien entendu refusé », « c'est bien entendu un problème », but « j'ai bien entendu le bruit »
+            // and « c'est bien entendu ».
+            "bien entendu" -> when {
+                before == null -> true
+                isFormOf(before, setOf("avoir")) -> next != null && words.candidates(next).firstOrNull()?.hasParticiple(next) == true
+                isFormOf(before, setOf("être")) -> next != null && next !in QUE
+                else -> before !in NOT_HEARD
+            }
+            // « Tu parles ! », « tu parles, il dort ! », « tu parles d'une surprise ! », but « tu parles trop », « de quoi tu parles ? », and « je parle, tu parles ».
+            "tu parles !" -> opens && tokens.getOrNull(i - 1)?.text != "parle" && markRightAfter(text, last.end) != '?' &&
+                ((next == null && clauseEnds(text, last.end) && !text.substring(last.end).isBlank()) || (next == "d" && following.getOrNull(1) in A_OR_ONE && markAfter(text, last.end) == '!'))
             // « Bien joué ! », but « il a bien joué son rôle ».
             "bien joué !" -> opensWhatIsSaid(text, tokens, i)
             // « — Il est plus jeune que toi. — Et alors ? », but « et alors il est parti » and « et alors… ».
@@ -1257,6 +1288,8 @@ internal class Expressions(private val words: WordIndex) {
             "la vache !", "mon Dieu !", "ça alors !", "c'est pas vrai !", "voyons donc !", "pas question !", "dis donc / dites donc", "quel dommage !",
             "à table !", "pas mal", "à la tienne ! / à la vôtre !", "à la prochaine", "au voleur !", "bien joué !", "et alors ?", "pas de souci",
             "ne t'inquiète pas / ne vous inquiétez pas", "t'inquiète", "ça va aller", "c'est ça",
+            "au feu !", "à ce soir", "du calme !", "bien entendu", "tu parles !", "prendre un râteau", "c'est du nougat", "à la traîne",
+            "mettre un bémol (à)", "avoir l'étoffe de",
             "c'est tout", "où vas-tu ? / où allez-vous ?",
             "qu'est-ce que tu fais ? / qu'est-ce que vous faites ?", "tous les deux / toutes les deux",
         ) + GREETINGS
@@ -1313,6 +1346,8 @@ internal class Expressions(private val words: WordIndex) {
             "à la rigueur" to setOf("face", "grâce", "attaché", "attachée", "attachés", "attachées", "tient", "tiens", "tiennent", "tenait", "quant"),
             // « Du gibier à poil » is game with fur.
             "à poil" to setOf("gibier", "gibiers", "bête", "bêtes"),
+            // « On ne parle jamais de la vie en prison ».
+            "jamais de la vie !" to setOf("parle", "parles", "parlent", "parlons", "parlez", "parlait", "parler", "parlé"),
             // « Le navire mouille en rade »: at anchor in the bay.
             "en rade" to setOf("mouille", "mouillent", "mouillait", "mouiller", "mouillé", "mouillés", "ancré", "ancrés", "ancre", "ancrage"),
         )
@@ -1356,7 +1391,7 @@ internal class Expressions(private val words: WordIndex) {
         /** Words called out, by the card that has them. The same words are also a noun, an adjective, or a verb. */
         val CALLED_OUT = mapOf(
             "bravo" to "bravo", "pardon" to "pardon", "attention" to "attention", "coucou" to "coucou", "ciao" to "ciao", "tchao" to "ciao",
-            "mince" to "mince", "santé" to "sante", "allez" to "allez", "voyons" to "voyons", "allons-y" to "allons-y", "vive" to "vive",
+            "mince" to "mince", "stop" to "stop", "santé" to "sante", "allez" to "allez", "voyons" to "voyons", "allons-y" to "allons-y", "vive" to "vive",
         )
         private const val CLAUSE_MARKS = ",.:!?…"
         private const val CLOSING_MARKS = ";»”\")"
@@ -1364,6 +1399,11 @@ internal class Expressions(private val words: WordIndex) {
         /** Not « bien »: « fais bien attention ! ». */
         private val BEFORE_CALLED_OUT = BEFORE_SAID_ALONE - "bien" + setOf("ok", "merci", "ouais", "enfin")
         private val EH = setOf("eh", "hé")
+        /** Before « bien entendu », the ones that mean something was heard: « je n'ai pas bien entendu », « un intérêt bien entendu ». */
+        private val NOT_HEARD = setOf("pas", "plus", "jamais", "très", "trop", "si", "assez", "tous", "toutes", "tout", "ayant", "intérêt", "personnel", "mal")
+        private val TAKE_IT = setOf("prends", "prenez", "prenons", "prendre")
+        private val WITH_A_TRAIN = setOf("mariée", "robe", "reine", "princesse", "manteau", "voile", "jupe")
+        private val OF_FABRIC = setOf("laine", "soie", "coton", "lin", "velours", "rideau", "canapé", "robe")
         private val CRIES = setOf("ah", "oh", "eh", "hé", "zut")
         private val ABOUT_IT = setOf("qui", "dont", "dans", "sur", "sous", "avec")
         private val ARTICLES_OF_TEAMS = setOf("le", "la", "l", "les")
@@ -1531,6 +1571,20 @@ internal class Expressions(private val words: WordIndex) {
             // « Il a pris son pied gauche dans le tapis », « ça fait un bail de trois ans ».
             "prendre son pied" to setOf("gauche", "droit", "dans"),
             "ça fait un bail" to setOf("de", "d", "commercial"),
+            // « Prends un râteau pour les feuilles », « il a pris un râteau dans l'abri », « une gamelle d'eau » are the things.
+            "prendre un râteau" to setOf("pour", "et", "dans", "en", "à", "de", "neuf", "ou", "qui"),
+            "prendre une gamelle" to setOf("d", "de", "pour", "dans", "propre", "vide", "pleine"),
+            "avoir le bourdon" to setOf("de", "d", "du", "des", "dans", "qui"),
+            "c'est du pipeau" to setOf("que", "qu", "traditionnel"),
+            // « La lanterne rouge du jardin est cassée », « la lanterne rouge s'éteint ».
+            "la lanterne rouge" to setOf("qui", "s", "brille", "éclaire", "éclairait", "brillait", "accrochée", "suspendue", "allumée"),
+            // « Prendre la tangente au cercle » is geometry.
+            "prendre la tangente" to setOf("à", "au", "de", "d", "du", "des", "en", "commune"),
+            // « Le moustique, mère porteuse du virus ».
+            "mère porteuse" to setOf("du", "de", "d"),
+            "en trombe" to setOf("d", "de", "marine"),
+            // « Jamais de la vie privée ».
+            "jamais de la vie !" to setOf("privée", "publique", "quotidienne", "politique", "sociale", "éternelle", "active", "professionnelle", "de", "d", "des"),
         )
 
         /** The cards the rules above speak of. A rule for a term no card has would never apply. */

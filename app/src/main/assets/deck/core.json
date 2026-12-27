@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 47,
+ "version": 48,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2499,6 +2499,12 @@
      "register": "familier",
      "region": "qc",
      "card": "qc-avoir-les-bleus"
+    },
+    {
+     "term": "avoir le bourdon",
+     "register": "familier",
+     "region": "fr",
+     "card": "fr-avoir-le-bourdon"
     }
    ],
    "uses": [
@@ -3770,6 +3776,12 @@
     {
      "term": "c'est facile",
      "register": "courant"
+    },
+    {
+     "term": "c'est du nougat",
+     "register": "familier",
+     "region": "fr",
+     "card": "fr-c-est-du-nougat"
     }
    ],
    "antonyms": [
@@ -82366,6 +82378,12 @@
     "forget it",
     "it's out of the question",
     "over my dead body"
+   ],
+   "synonyms": [
+    {
+     "term": "jamais de la vie !",
+     "register": "familier"
+    }
    ]
   },
   {
@@ -88407,6 +88425,1020 @@
     "to be really angry",
     "to be livid",
     "to be hopping mad"
+   ]
+  },
+  {
+   "id": "pendre-la-cremaillere",
+   "type": "expression",
+   "level": "B2",
+   "term": "pendre la crémaillère",
+   "en": [
+    "to have a house-warming party"
+   ],
+   "examples": [
+    {
+     "fr": "On pend la crémaillère samedi, tu viens ?",
+     "en": "We're having a house-warming party on Saturday, are you coming?"
+    }
+   ],
+   "notes": "La crémaillère was the hook that held the cooking pot over the fire. Hanging it up meant that the home was ready.",
+   "uses": [
+    "invite"
+   ],
+   "tags": [
+    "object idioms",
+    "daily life"
+   ],
+   "accept": [
+    "to throw a house-warming party",
+    "to give a house-warming party",
+    "to celebrate moving in"
+   ]
+  },
+  {
+   "id": "fr-prendre-un-rateau",
+   "type": "expression",
+   "level": "B2",
+   "term": "prendre un râteau",
+   "en": [
+    "to get turned down, to get knocked back (by someone you fancy)"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Il a invité Léa au cinéma et il a pris un râteau.",
+     "en": "He asked Léa to the cinema and got turned down.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Also « se prendre un râteau ». Un râteau is a rake.",
+   "tags": [
+    "object idioms",
+    "love and quarrels"
+   ],
+   "accept": [
+    "to be turned down",
+    "to get rejected",
+    "to be rejected",
+    "to get shot down"
+   ]
+  },
+  {
+   "id": "fr-prendre-une-gamelle",
+   "type": "expression",
+   "level": "C1",
+   "term": "prendre une gamelle",
+   "en": [
+    "to fall flat on one's face, to take a tumble"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "J'ai pris une gamelle en descendant du bus.",
+     "en": "I fell flat on my face getting off the bus.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Also « se prendre une gamelle » and « ramasser une gamelle ». It can be a failure too, in an election for example.",
+   "tags": [
+    "object idioms",
+    "effort and trouble"
+   ],
+   "accept": [
+    "to fall over",
+    "to come a cropper",
+    "to have a fall",
+    "to fall down"
+   ]
+  },
+  {
+   "id": "fr-avoir-le-bourdon",
+   "type": "expression",
+   "level": "C1",
+   "term": "avoir le bourdon",
+   "en": [
+    "to feel down, to have the blues"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Quand il pleut comme ça, j'ai le bourdon.",
+     "en": "When it rains like this, I feel down.",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "avoir le cafard",
+     "register": "familier"
+    },
+    {
+     "term": "broyer du noir"
+    }
+   ],
+   "notes": "Un bourdon is a bumblebee.",
+   "uses": [
+    "feelings"
+   ],
+   "tags": [
+    "animal idioms",
+    "feelings"
+   ],
+   "accept": [
+    "to be down in the dumps",
+    "to feel blue",
+    "to feel low"
+   ]
+  },
+  {
+   "id": "fr-c-est-du-pipeau",
+   "type": "expression",
+   "level": "C1",
+   "term": "c'est du pipeau",
+   "en": [
+    "it's a load of rubbish, it's all lies"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Ses promesses, c'est du pipeau !",
+     "en": "His promises are a load of rubbish!",
+     "region": "fr"
+    }
+   ],
+   "notes": "Un pipeau is a reed pipe.",
+   "uses": [
+    "disagree"
+   ],
+   "tags": [
+    "reactions",
+    "talking and lies"
+   ],
+   "accept": [
+    "it's nonsense",
+    "it's rubbish",
+    "it's baloney",
+    "it's hogwash",
+    "it's not true"
+   ]
+  },
+  {
+   "id": "raton-laveur",
+   "type": "word",
+   "level": "B2",
+   "term": "raton laveur",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "raccoon"
+   ],
+   "examples": [
+    {
+     "fr": "Un raton laveur fouille dans nos poubelles.",
+     "en": "A raccoon is rummaging through our bins."
+    }
+   ],
+   "notes": "« Laveur » because it was thought to wash its food. Plural: des ratons laveurs.",
+   "accept": [
+    "racoon"
+   ]
+  },
+  {
+   "id": "jaune-d-oeuf",
+   "type": "word",
+   "level": "B1",
+   "term": "jaune d'œuf",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "egg yolk"
+   ],
+   "examples": [
+    {
+     "fr": "Mélangez le jaune d'œuf avec le sucre.",
+     "en": "Mix the egg yolk with the sugar."
+    }
+   ],
+   "notes": "The white is « le blanc d'œuf ». Plural: des jaunes d'œufs.",
+   "accept": [
+    "yolk",
+    "egg yellow"
+   ]
+  },
+  {
+   "id": "la-lanterne-rouge",
+   "type": "expression",
+   "level": "C1",
+   "term": "la lanterne rouge",
+   "en": [
+    "the one in last place, the bottom team"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Notre équipe est la lanterne rouge du championnat.",
+     "en": "Our team is in last place in the league."
+    }
+   ],
+   "notes": "From the red lamp on the back of a train's last carriage.",
+   "tags": [
+    "weather and colour idioms",
+    "object idioms"
+   ],
+   "accept": [
+    "last place",
+    "the last one",
+    "the tail-ender",
+    "the bottom of the table",
+    "the wooden spoon"
+   ]
+  },
+  {
+   "id": "etre-mal-barre",
+   "type": "expression",
+   "level": "C1",
+   "term": "être mal barré",
+   "en": [
+    "to be off to a bad start, not to look good"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il pleut et la voiture est en panne : le week-end est mal barré.",
+     "en": "It's raining and the car has broken down, so the weekend's off to a bad start."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être mal parti"
+    }
+   ],
+   "notes": "Often « c'est mal barré » (it's not looking good). A person can be mal barré too: in a bad position.",
+   "uses": [
+    "difficulty"
+   ],
+   "tags": [
+    "effort and trouble"
+   ],
+   "accept": [
+    "to look bad",
+    "to be in trouble",
+    "to be in a bad way"
+   ]
+  },
+  {
+   "id": "mettre-un-bemol",
+   "type": "expression",
+   "level": "C1",
+   "term": "mettre un bémol (à)",
+   "en": [
+    "to tone (something) down, to add a word of caution"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "L'auteure met un bémol à cette bonne nouvelle.",
+     "en": "The author adds a word of caution to this good news."
+    }
+   ],
+   "notes": "In music, un bémol is a flat, which lowers a note.",
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to tone it down",
+    "to qualify",
+    "to temper",
+    "to add a reservation"
+   ]
+  },
+  {
+   "id": "parler-chiffons",
+   "type": "expression",
+   "level": "C2",
+   "term": "parler chiffons",
+   "en": [
+    "to talk about clothes"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Mes sœurs peuvent parler chiffons pendant des heures.",
+     "en": "My sisters can talk about clothes for hours."
+    }
+   ],
+   "notes": "Un chiffon is a rag. It can sound condescending, since it is mostly said of women.",
+   "tags": [
+    "clothes idioms",
+    "talking and lies"
+   ],
+   "accept": [
+    "to talk clothes",
+    "to talk fashion"
+   ]
+  },
+  {
+   "id": "fr-prendre-la-tangente",
+   "type": "expression",
+   "level": "C1",
+   "term": "prendre la tangente",
+   "en": [
+    "to slip away, to make oneself scarce"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Dès qu'il faut faire la vaisselle, il prend la tangente.",
+     "en": "As soon as there are dishes to do, he slips away.",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "filer à l'anglaise"
+    }
+   ],
+   "notes": "In Québec, « prendre une tangente » is to take a direction: « le débat a pris une mauvaise tangente ».",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "to sneak off",
+    "to sneak away",
+    "to run off",
+    "to dodge the issue"
+   ]
+  },
+  {
+   "id": "faire-le-zouave",
+   "type": "expression",
+   "level": "C1",
+   "term": "faire le zouave",
+   "en": [
+    "to clown around, to play the fool"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Arrête de faire le zouave !",
+     "en": "Stop clowning around!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire le clown"
+    }
+   ],
+   "notes": "Les zouaves were soldiers of the French army in North Africa.",
+   "uses": [
+    "reproach"
+   ],
+   "tags": [
+    "looks and character"
+   ],
+   "accept": [
+    "to fool around",
+    "to mess about",
+    "to mess around",
+    "to act the fool",
+    "to goof around"
+   ]
+  },
+  {
+   "id": "fr-c-est-du-nougat",
+   "type": "expression",
+   "level": "C2",
+   "term": "c'est du nougat",
+   "en": [
+    "it's a piece of cake"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Cet exercice, c'est du nougat !",
+     "en": "This exercise is a piece of cake!",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'est du gâteau",
+     "register": "familier"
+    }
+   ],
+   "notes": "People say « c'est du gâteau » much more often.",
+   "tags": [
+    "food idioms",
+    "effort and trouble"
+   ],
+   "accept": [
+    "it's very easy",
+    "it's a doddle",
+    "it's a breeze"
+   ]
+  },
+  {
+   "id": "esprit-frappeur",
+   "type": "word",
+   "level": "C2",
+   "term": "esprit frappeur",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "poltergeist"
+   ],
+   "examples": [
+    {
+     "fr": "Des coups dans le mur ? C'est sûrement un esprit frappeur.",
+     "en": "Knocking in the wall? It must be a poltergeist."
+    }
+   ],
+   "notes": "A ghost that knocks: frapper is to knock. Plural: des esprits frappeurs."
+  },
+  {
+   "id": "mere-porteuse",
+   "type": "word",
+   "level": "B2",
+   "term": "mère porteuse",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "surrogate mother"
+   ],
+   "examples": [
+    {
+     "fr": "Une mère porteuse a donné naissance à leur fille.",
+     "en": "A surrogate mother gave birth to their daughter."
+    }
+   ],
+   "notes": "« Porter un enfant » is to carry a child. Plural: des mères porteuses.",
+   "accept": [
+    "surrogate"
+   ]
+  },
+  {
+   "id": "peine-capitale",
+   "type": "word",
+   "level": "B2",
+   "term": "peine capitale",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "capital punishment, death penalty"
+   ],
+   "examples": [
+    {
+     "fr": "La France a aboli la peine capitale en 1981.",
+     "en": "France abolished capital punishment in 1981."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "peine de mort"
+    }
+   ],
+   "notes": "« La peine de mort » is the more common name."
+  },
+  {
+   "id": "avoir-l-etoffe-de",
+   "type": "expression",
+   "level": "C1",
+   "term": "avoir l'étoffe de",
+   "en": [
+    "to have the makings of, to be cut out to be"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a l'étoffe d'une championne.",
+     "en": "She has the makings of a champion."
+    }
+   ],
+   "notes": "Une étoffe is a fabric: what someone is made of.",
+   "tags": [
+    "clothes idioms",
+    "looks and character"
+   ],
+   "accept": [
+    "to have what it takes to be",
+    "to be the stuff of"
+   ]
+  },
+  {
+   "id": "a-la-traine",
+   "type": "expression",
+   "level": "C1",
+   "term": "à la traîne",
+   "en": [
+    "lagging behind"
+   ],
+   "examples": [
+    {
+     "fr": "Attendez-moi, je suis encore à la traîne !",
+     "en": "Wait for me, I'm lagging behind again!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en retard"
+    }
+   ],
+   "notes": "Mostly after être or rester. La traîne is what drags behind, like the train of a dress.",
+   "tags": [
+    "effort and trouble",
+    "adverb phrases"
+   ],
+   "accept": [
+    "trailing behind",
+    "behind",
+    "falling behind"
+   ]
+  },
+  {
+   "id": "trouver-a-redire",
+   "type": "expression",
+   "level": "C1",
+   "term": "trouver à redire (à)",
+   "en": [
+    "to find fault (with)"
+   ],
+   "examples": [
+    {
+     "fr": "Il trouve toujours à redire à ce que je fais.",
+     "en": "He always finds fault with what I do."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "critiquer"
+    }
+   ],
+   "notes": "« Il n'y a rien à redire » says that everything is fine.",
+   "tags": [
+    "talking and lies"
+   ],
+   "accept": [
+    "to object to",
+    "to find something to criticise",
+    "to nitpick"
+   ]
+  },
+  {
+   "id": "les-tenants-et-les-aboutissants",
+   "type": "expression",
+   "level": "C1",
+   "term": "les tenants et les aboutissants",
+   "en": [
+    "the ins and outs"
+   ],
+   "examples": [
+    {
+     "fr": "Elle connaît les tenants et les aboutissants de l'affaire.",
+     "en": "She knows the ins and outs of the case."
+    }
+   ],
+   "notes": "Always plural. Said first of the plots of land that touch another one.",
+   "tags": [
+    "news and society",
+    "formal phrases"
+   ],
+   "accept": [
+    "the ins and the outs",
+    "the full details",
+    "the whys and wherefores"
+   ]
+  },
+  {
+   "id": "se-faire-mousser",
+   "type": "expression",
+   "level": "C1",
+   "term": "se faire mousser",
+   "en": [
+    "to blow one's own trumpet (UK), to blow one's own horn (US)"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il raconte ses exploits pour se faire mousser.",
+     "en": "He talks about his exploits to blow his own trumpet."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "se vanter"
+    }
+   ],
+   "notes": "Mousser is to foam, like soap or beer.",
+   "tags": [
+    "looks and character",
+    "talking and lies"
+   ],
+   "accept": [
+    "to show off",
+    "to boast",
+    "to brag",
+    "to toot one's own horn",
+    "to big oneself up"
+   ]
+  },
+  {
+   "id": "mentir-comme-un-arracheur-de-dents",
+   "type": "expression",
+   "level": "C1",
+   "term": "mentir comme un arracheur de dents",
+   "en": [
+    "to lie through one's teeth"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ne le crois pas, il ment comme un arracheur de dents.",
+     "en": "Don't believe him, he's lying through his teeth."
+    }
+   ],
+   "notes": "Those who pulled teeth at fairs used to promise that it wouldn't hurt.",
+   "tags": [
+    "body idioms",
+    "talking and lies"
+   ],
+   "accept": [
+    "to be a barefaced liar",
+    "to lie like a rug",
+    "to be a compulsive liar"
+   ]
+  },
+  {
+   "id": "pate-sablee",
+   "type": "word",
+   "level": "B2",
+   "term": "pâte sablée",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "shortcrust pastry (sweet and crumbly)"
+   ],
+   "examples": [
+    {
+     "fr": "Une tarte au citron se fait avec une pâte sablée.",
+     "en": "A lemon tart is made with sweet shortcrust pastry."
+    }
+   ],
+   "notes": "Made with sugar and a lot of butter. « Sablée » because it crumbles like sand. Plural: des pâtes sablées.",
+   "accept": [
+    "shortbread pastry",
+    "sweet pastry",
+    "shortbread crust",
+    "shortbread dough"
+   ]
+  },
+  {
+   "id": "un-coup-de-semonce",
+   "type": "expression",
+   "level": "C2",
+   "term": "un coup de semonce",
+   "en": [
+    "a warning shot"
+   ],
+   "examples": [
+    {
+     "fr": "Cette amende est un coup de semonce pour toute l'industrie.",
+     "en": "This fine is a warning shot for the whole industry."
+    }
+   ],
+   "notes": "At sea, a cannon shot that ordered a ship to show its flag or stop.",
+   "tags": [
+    "coup de",
+    "news and society"
+   ],
+   "accept": [
+    "a shot across the bows",
+    "a stern warning"
+   ]
+  },
+  {
+   "id": "en-trombe",
+   "type": "expression",
+   "level": "B2",
+   "term": "en trombe",
+   "en": [
+    "at top speed, like a whirlwind"
+   ],
+   "examples": [
+    {
+     "fr": "La voiture a démarré en trombe.",
+     "en": "The car set off at top speed."
+    }
+   ],
+   "notes": "Often with arriver, partir, or entrer. Une trombe is a waterspout.",
+   "tags": [
+    "weather and colour idioms",
+    "adverb phrases"
+   ],
+   "accept": [
+    "at full speed",
+    "in a rush",
+    "at breakneck speed"
+   ]
+  },
+  {
+   "id": "en-vadrouille",
+   "type": "expression",
+   "level": "B2",
+   "term": "en vadrouille",
+   "en": [
+    "out and about, wandering around"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Mes parents sont toujours en vadrouille.",
+     "en": "My parents are always out and about."
+    }
+   ],
+   "notes": "In Québec, une vadrouille is also a mop.",
+   "tags": [
+    "daily life",
+    "adverb phrases"
+   ],
+   "accept": [
+    "on the move",
+    "roaming around",
+    "out wandering",
+    "gallivanting"
+   ]
+  },
+  {
+   "id": "stop",
+   "type": "expression",
+   "level": "A2",
+   "term": "stop !",
+   "en": [
+    "stop!"
+   ],
+   "examples": [
+    {
+     "fr": "Stop ! La voiture arrive !",
+     "en": "Stop! The car's coming!"
+    }
+   ],
+   "notes": "« Un stop » is a stop sign.",
+   "uses": [
+    "help"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "halt",
+    "hold it"
+   ]
+  },
+  {
+   "id": "au-feu",
+   "type": "expression",
+   "level": "B1",
+   "term": "au feu !",
+   "en": [
+    "fire!"
+   ],
+   "examples": [
+    {
+     "fr": "Au feu ! Tout le monde dehors !",
+     "en": "Fire! Everybody out!"
+    }
+   ],
+   "notes": "« Au feu » can also be at the traffic lights: « au feu, tournez à gauche ».",
+   "uses": [
+    "help"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "there's a fire"
+   ]
+  },
+  {
+   "id": "a-ce-soir",
+   "type": "expression",
+   "level": "A1",
+   "term": "à ce soir",
+   "en": [
+    "see you tonight, see you this evening"
+   ],
+   "examples": [
+    {
+     "fr": "Je pars au travail, à ce soir !",
+     "en": "I'm off to work, see you tonight!"
+    }
+   ],
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "till tonight",
+    "until tonight",
+    "till this evening",
+    "until this evening"
+   ]
+  },
+  {
+   "id": "du-calme",
+   "type": "expression",
+   "level": "B1",
+   "term": "du calme !",
+   "en": [
+    "calm down!, take it easy!"
+   ],
+   "examples": [
+    {
+     "fr": "Du calme, les enfants ! On arrive bientôt.",
+     "en": "Calm down, children! We'll be there soon."
+    }
+   ],
+   "uses": [
+    "reproach"
+   ],
+   "tags": [
+    "reactions",
+    "feelings"
+   ],
+   "accept": [
+    "steady on",
+    "settle down",
+    "keep calm",
+    "easy"
+   ]
+  },
+  {
+   "id": "merci-d-avance",
+   "type": "expression",
+   "level": "A2",
+   "term": "merci d'avance",
+   "en": [
+    "thank you in advance, thanks in advance"
+   ],
+   "examples": [
+    {
+     "fr": "Pouvez-vous m'envoyer le document ? Merci d'avance.",
+     "en": "Could you send me the document? Thank you in advance."
+    }
+   ],
+   "notes": "Common at the end of a message in which you ask for something.",
+   "uses": [
+    "thank",
+    "politeness"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "many thanks in advance",
+    "thanking you in advance"
+   ]
+  },
+  {
+   "id": "bien-entendu",
+   "type": "expression",
+   "level": "B1",
+   "term": "bien entendu",
+   "en": [
+    "of course, naturally"
+   ],
+   "examples": [
+    {
+     "fr": "Vous pouvez, bien entendu, changer d'avis.",
+     "en": "You can, of course, change your mind."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bien sûr"
+    }
+   ],
+   "notes": "A little more formal than « bien sûr ». After avoir, it means heard properly: « j'ai bien entendu ».",
+   "uses": [
+    "agree"
+   ],
+   "tags": [
+    "reactions",
+    "adverb phrases"
+   ],
+   "accept": [
+    "obviously",
+    "certainly",
+    "needless to say"
+   ]
+  },
+  {
+   "id": "tu-parles",
+   "type": "expression",
+   "level": "B2",
+   "term": "tu parles !",
+   "en": [
+    "yeah, right!, you must be joking!"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Lui, t'aider ? Tu parles !",
+     "en": "Him, help you? Yeah, right!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mon œil !",
+     "register": "familier"
+    }
+   ],
+   "notes": "Said when you don't believe it. « Tu parles d'une surprise ! » (some surprise that was!).",
+   "uses": [
+    "disagree"
+   ],
+   "tags": [
+    "reactions",
+    "talking and lies"
+   ],
+   "accept": [
+    "as if",
+    "my foot",
+    "you're kidding",
+    "no way"
+   ]
+  },
+  {
+   "id": "jamais-de-la-vie",
+   "type": "expression",
+   "level": "B1",
+   "term": "jamais de la vie !",
+   "en": [
+    "not on your life!, never!"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Sauter en parachute ? Jamais de la vie !",
+     "en": "Do a parachute jump? Not on your life!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pas question !",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "disagree"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "no way",
+    "never ever",
+    "never in my life",
+    "over my dead body",
+    "absolutely not",
+    "never in a million years"
+   ]
+  },
+  {
+   "id": "n-importe-quoi",
+   "type": "expression",
+   "level": "A2",
+   "term": "n'importe quoi",
+   "en": [
+    "anything (at all)",
+    "nonsense, rubbish"
+   ],
+   "examples": [
+    {
+     "fr": "Mon chien mange n'importe quoi.",
+     "en": "My dog eats anything."
+    },
+    {
+     "fr": "Ne l'écoute pas, elle raconte n'importe quoi.",
+     "en": "Don't listen to her, she's talking nonsense."
+    }
+   ],
+   "notes": "As a reaction, « n'importe quoi ! » says that something is nonsense.",
+   "tags": [
+    "reactions",
+    "everyday idioms"
+   ],
+   "accept": [
+    "any old thing",
+    "just anything",
+    "whatever"
    ]
   }
  ]

@@ -13,6 +13,9 @@ package app.ouilearn.desktop
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
@@ -27,6 +30,8 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import app.ouilearn.core.reading.OwnParagraph
+import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
@@ -34,12 +39,17 @@ import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.BrowseRoute
 import app.ouilearn.ui.DrillRoute
 import app.ouilearn.ui.EntryRoute
+import app.ouilearn.ui.GenderDrillRoute
 import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.LessonRoute
+import app.ouilearn.ui.ListenRoute
 import app.ouilearn.ui.MistakeRoute
 import app.ouilearn.ui.Navigator
+import app.ouilearn.ui.OwnTextRoute
+import app.ouilearn.ui.PhrasebookRoute
 import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.RouteScreen
 import app.ouilearn.ui.RoutinePartRoute
@@ -51,6 +61,7 @@ import app.ouilearn.ui.TabState
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.RewardsBreakdownSheet
+import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
 import java.util.concurrent.CountDownLatch
@@ -80,8 +91,8 @@ class WhilePagesLoadTest : RoundTests() {
         override fun restart() = Unit
     }
 
-    private fun page(route: Any, wide: Boolean = false): @Composable () -> Unit = {
-        CompositionLocalProvider(LocalWideLayout provides wide) { RouteScreen(route, nav, TabState(learnTab = 0, onLearnTab = {})) }
+    private fun page(route: Any, wide: Boolean = false, learnTab: Int = 0): @Composable () -> Unit = {
+        CompositionLocalProvider(LocalWideLayout provides wide) { RouteScreen(route, nav, TabState(learnTab = learnTab, onLearnTab = {})) }
     }
 
     private val held = CountDownLatch(1)
@@ -246,18 +257,64 @@ class WhilePagesLoadTest : RoundTests() {
 
     private fun DesktopComposeUiTest.loading() = onAllNodesWithContentDescription("Loading…").fetchSemanticsNodes().isNotEmpty()
 
+    /** The page says that it is loading once the wait is long, and no longer when [shown] is there. */
+    private fun saysThatItIsLoading(page: @Composable () -> Unit, shown: String, width: Int = 400) = whileLoading(
+        page,
+        width = width,
+        before = {
+            assertFalse(loading(), "A short wait shows nothing")
+            assertFalse(shows(shown))
+            mainClock.advanceTimeBy(1_000)
+            assertTrue(loading())
+        },
+        loaded = { shows(shown) },
+        after = { assertFalse(loading()) },
+    )
+
     @Test
-    fun aSlowPageSaysThatItIsLoading() {
-        whileLoading(
-            page(EntryRoute("lx-voiture-noun")),
-            before = {
+    fun aSlowPageSaysThatItIsLoading() = saysThatItIsLoading(page(EntryRoute("lx-voiture-noun")), "une voiture")
+
+    @Test
+    fun theLessonsSayThatTheyAreLoading() = saysThatItIsLoading(page(PhrasebookRoute, learnTab = LearnSection.Lessons.ordinal), "Next lesson")
+
+    @Test
+    fun theTextsSayThatTheyAreLoading() = saysThatItIsLoading(page(PhrasebookRoute, learnTab = LearnSection.Reading.ordinal), "Search")
+
+    @Test
+    fun theTextsToListenToSayThatTheyAreLoading() = saysThatItIsLoading(page(ListenRoute), "Search")
+
+    @Test
+    fun practiceSaysThatItIsLoading() = saysThatItIsLoading(page(PhrasebookRoute, learnTab = LearnSection.Practice.ordinal), "Le or la?")
+
+    @Test
+    fun aRoundOfEndingsSaysThatItIsLoading() = saysThatItIsLoading(page(GenderDrillRoute(infinite = false, endingsMode = true)), "Is this ending masculine or feminine?")
+
+    @Test
+    fun aTextToChangeSaysThatItIsLoading() {
+        val id = runBlocking { container.texts.add(OwnText("La neige", listOf(OwnParagraph("Il neige ce matin.")))) }
+        saysThatItIsLoading(page(OwnTextRoute(id)), "La neige")
+    }
+
+    /** A window that has become large waits for the topics, which are counted only then. */
+    @Test
+    fun browseSaysThatItIsLoadingItsTopics() {
+        var wide by mutableStateOf(false)
+        try {
+            play({ page(BrowseRoute, wide)() }, width = 1400) {
+                waitUntil("the page is read", timeoutMillis = 60_000) { shows("Topics") }
+                holdReading()
+                wide = true
+                waitForIdle()
                 assertFalse(loading(), "A short wait shows nothing")
                 mainClock.advanceTimeBy(1_000)
                 assertTrue(loading())
-            },
-            loaded = { shows("une voiture") },
-            after = { assertFalse(loading()) },
-        )
+                held.countDown()
+                waitUntil("the topics are counted", timeoutMillis = 60_000) { shows("Topics") }
+                assertFalse(loading())
+            }
+        } finally {
+            held.countDown()
+        }
     }
 
     /** What another card says about the word is there with the page, once the first page has read all of them. */

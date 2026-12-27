@@ -13,6 +13,7 @@ package app.ouilearn.ui.lessons
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -92,6 +93,7 @@ import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.RowMotion
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchDoor
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
@@ -215,7 +217,7 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
     val offer by vm.offers.current.collectAsStateWithLifecycle()
     val ui by vm.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refresh() }
-    val data = ui ?: return
+    val data = ui ?: return Box(modifier) { StillReading(contentPadding) }
     val french = frenchUi()
     val next = data.next
     // A new level of the learner's shows its own lessons, not the ones looked at before.

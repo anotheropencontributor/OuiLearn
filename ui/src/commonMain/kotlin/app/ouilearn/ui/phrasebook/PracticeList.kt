@@ -12,6 +12,7 @@
 package app.ouilearn.ui.phrasebook
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -54,6 +55,7 @@ import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TileInColumn
@@ -100,7 +102,7 @@ private val PHRASES = listOf(SearchPlace.Expressions, SearchPlace.Constructions,
 fun PracticeList(onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier) {
     val vm = appViewModel { PracticeViewModel(it.content, it.lessonProgress) }
     val ui by vm.state.collectAsStateWithLifecycle()
-    val shown = ui ?: return
+    val shown = ui ?: return Box(modifier) { StillReading(contentPadding) }
     val scroll = rememberScrollState()
     ScrollToTopOnReselect(scroll)
     ScrollCueBox(

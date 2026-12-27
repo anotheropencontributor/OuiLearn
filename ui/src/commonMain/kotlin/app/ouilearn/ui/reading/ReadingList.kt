@@ -116,6 +116,7 @@ import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchDoor
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
@@ -258,7 +259,7 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
     val loaded by vm.state.collectAsStateWithLifecycle()
     // Listening opens as a page of its own, which slides in once there is something on it.
     if (listen) ComeInWith(ready = loaded != null)
-    val ui = loaded ?: return
+    val ui = loaded ?: return Box(modifier) { StillReading(contentPadding) }
     val container = appContainer()
     val totals by container.activityProgress.totals.collectAsStateWithLifecycle()
     val positions by container.readingPositions.current.collectAsStateWithLifecycle()

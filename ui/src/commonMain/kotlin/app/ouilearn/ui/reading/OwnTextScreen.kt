@@ -105,6 +105,7 @@ import app.ouilearn.ui.components.PastedErrors
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
@@ -414,7 +415,7 @@ private fun FormPage(vm: OwnTextViewModel, id: String?, onClose: () -> Unit, onD
         val columns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH * readingScale()
         PageColumn(if (columns) WIDEST else ReadableWidth) {
             PageScaffold(topBar = { CloseBar(stringResource(if (id == null) Res.string.own_add else Res.string.own_change), onClose) }) { padding ->
-                if (!vm.ready) return@PageScaffold
+                if (!vm.ready) return@PageScaffold StillReading(padding)
                 val modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()
                 FormPageLayout(
                     modifier,

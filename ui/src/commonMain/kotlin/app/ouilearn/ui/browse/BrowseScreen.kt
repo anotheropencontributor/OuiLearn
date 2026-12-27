@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -253,15 +254,16 @@ fun BrowseScreen(
                 Column(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()) { search(typed) }
                 return@PageScaffold
             }
-            // Read together, so nothing on the page moves once it shows.
-            val shown = ui ?: return@PageScaffold StillReading(padding)
             BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
                 val twoColumns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
                 // A phone on its side is wide too, but has no height for a list.
                 val meanings = LocalWideLayout.current && maxHeight >= LIST_HEIGHT
                 val large = twoColumns && meanings && maxWidth >= LARGE
-                // Counted only for a window that shows them, and before the page does, for the same reason.
-                val topicsUi = if (large) topicsVm.state.collectAsStateWithLifecycle().value ?: return@BoxWithConstraints else null
+                // Counted only for a window that shows them.
+                val topicsUi = if (large) topicsVm.state.collectAsStateWithLifecycle().value else null
+                // Read together, so nothing on the page moves once it shows.
+                val shown = ui
+                if (shown == null || large && topicsUi == null) return@BoxWithConstraints StillReading(PaddingValues())
                 val scroll = rememberScrollState()
                 ScrollToTopOnReselect(scroll)
                 ScrollCueBox(

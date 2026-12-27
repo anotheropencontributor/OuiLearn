@@ -369,7 +369,7 @@ private fun EndingsFlashcardScreen(
         },
     ) { padding ->
         val s = settings ?: return@PageScaffold
-        var turns by held ?: return@PageScaffold
+        var turns by held ?: return@PageScaffold StillReading(padding)
         CentredColumn(
             padding,
             overview = if (turns.done) null else { { RoundStatus(infinite, correctCount, answered, turns.index, turns.length) } },

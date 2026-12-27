@@ -122,7 +122,7 @@ fun ListPane(panes: Panes, split: Boolean, modifier: Modifier = Modifier, conten
             .focusRequester(panes.list)
             .keepsFocus(panes.row),
     ) {
-        CompositionLocalProvider(LocalPanes provides panes.takeIf { split }, content = content)
+        CompositionLocalProvider(LocalPanes provides panes.takeIf { split }, LocalFold provides if (split) null else LocalFold.current, content = content)
     }
 }
 
@@ -138,7 +138,8 @@ fun PagePane(panes: Panes, modifier: Modifier = Modifier, content: @Composable B
             .focusRequester(panes.page)
             .focusGroup(),
     ) {
-        CompositionLocalProvider(LocalPanes provides panes) { content() }
+        // The list and the page have a half each, with nothing more to split.
+        CompositionLocalProvider(LocalPanes provides panes, LocalFold provides null) { content() }
     }
 }
 

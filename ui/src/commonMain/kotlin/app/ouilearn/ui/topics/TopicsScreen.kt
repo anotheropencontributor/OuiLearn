@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -33,11 +32,15 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,7 +59,6 @@ import app.ouilearn.data.db.TopicCount
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
-import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.ListBesidePage
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PLACE_INSET
@@ -64,6 +66,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.StartedBar
+import app.ouilearn.ui.components.TabPageList
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TileGrid
 import app.ouilearn.ui.components.appViewModel
@@ -123,17 +126,27 @@ fun TopicsScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composable
         val inFront = first ?: data.inFocus.toList().also { first = it }
         val topics = remember(data.topics, inFront) { data.topics.sortedBy { it.id !in inFront } }
         val open = shown ?: topics.first().id
+        // The topic at the top, where the tiles and the rows both begin when the width changes.
+        val at = rememberSaveable { mutableIntStateOf(0) }
         Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {
             ListBesidePage(open, pane) { beside ->
-                if (beside) TopicRows(topics, data, open) { shown = it } else TopicTiles(topics, data, onOpen)
+                if (beside) TopicRows(topics, data, open, at) { shown = it } else TopicTiles(topics, data, at, onOpen)
             }
         }
     }
 }
 
 @Composable
-private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, onOpen: (String) -> Unit) {
+private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, at: MutableIntState, onOpen: (String) -> Unit) {
     val scroll = rememberScrollState()
+    LaunchedEffect(scroll) {
+        // The tiles have a height only once they are laid out.
+        val _ = snapshotFlow { scroll.viewportSize }.first { it > 0 }
+        fun height() = scroll.maxValue + scroll.viewportSize
+        // Rounded up, or the count below would land on the topic before, a further one at each turn.
+        if (scroll.value == 0 && at.intValue > 0) scroll.scrollTo((height() * at.intValue + topics.size - 1) / topics.size)
+        snapshotFlow { scroll.value }.collect { at.intValue = it * topics.size / height() }
+    }
     ScrollToTopOnReselect(scroll)
     ScrollCueBox(
         state = scroll,
@@ -182,25 +195,18 @@ internal fun TopicGrid(topics: List<Topic>, ui: TopicsUi, columns: Int, onOpen: 
 private val TILE_WIDTH = 190.dp
 
 @Composable
-private fun TopicRows(topics: List<Topic>, ui: TopicsUi, open: String, onOpen: (String) -> Unit) {
-    val list = rememberLazyListState()
+private fun TopicRows(topics: List<Topic>, ui: TopicsUi, open: String, at: MutableIntState, onOpen: (String) -> Unit) {
+    val list = rememberLazyListState(at.intValue)
+    LaunchedEffect(list) { snapshotFlow { list.firstVisibleItemIndex }.collect { at.intValue = it } }
     ScrollToTopOnReselect(list)
     // Once one topic has a bar, the others keep the room of one, so that the rows are even.
     val bars = ui.counts.values.any { it.progress != null }
-    LazyScrollCueBox(
+    TabPageList(
         state = list,
-        fadeColor = MaterialTheme.colorScheme.background,
-        modifier = Modifier.fillMaxSize(),
-        bottomInset = LocalTabBarClearance.current,
+        contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, bottom = tabPageBottom(Spacing.xl)),
     ) {
-        LazyColumn(
-            state = list,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, bottom = tabPageBottom(Spacing.xl)),
-        ) {
-            items(topics, key = { it.id }) { topic ->
-                TopicRow(topic, ui.counts[topic.id], bars, inFocus = topic.id in ui.inFocus, open = topic.id == open) { onOpen(topic.id) }
-            }
+        items(topics, key = { it.id }) { topic ->
+            TopicRow(topic, ui.counts[topic.id], bars, inFocus = topic.id in ui.inFocus, open = topic.id == open) { onOpen(topic.id) }
         }
     }
 }

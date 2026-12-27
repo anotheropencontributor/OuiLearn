@@ -67,6 +67,21 @@ class GrammarPointsTest {
     }
 
     @Test
+    fun aLessonNamesItsPointOnlyWhereThatSaysMore() {
+        assertEquals("présent de narration", points.beside("b2-anecdote", french = false))
+        assertEquals("conditionnel", points.beside("b1-advice", french = false))
+        assertNull(points.beside("c1-emphasis", french = false), "« Add emphasis » says it")
+        assertEquals("stressed pronouns", points.beside("a1-moi-toi", french = false))
+        assertNull(points.beside("a1-moi-toi", french = true), "the French title has « pronoms toniques »")
+        assertNull(points.beside("a1-cafe", french = false))
+        for (french in listOf(false, true)) lessons.forEach { lesson ->
+            val name = points.beside(lesson.id, french) ?: return@forEach
+            val text = "${lesson.title(french)} ${lesson.goal(french)}"
+            assertTrue(!text.contains(name, ignoreCase = true), "${lesson.id} says « $name » twice")
+        }
+    }
+
+    @Test
     fun theFirstLessonIsTheOneToOpenFirst() {
         val library = lessons.map { it.id }
         points.points.forEach { p ->

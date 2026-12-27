@@ -29,7 +29,7 @@ The bundled libraries are under the Apache License 2.0, apart from the last:
 
 - Kotlin standard library, kotlinx.coroutines, kotlinx.serialization, and kotlinx-datetime, by JetBrains
 - Compose Multiplatform resources, which hold the interface strings and fonts, by JetBrains
-- AndroidX: Activity, Core, Compose (UI, Foundation, Material 3), Material Icons, Lifecycle, Navigation, Room, DataStore, and WorkManager, by the Android Open Source Project
+- AndroidX: Activity, Core, Compose (UI, Foundation, Material 3), Material Icons, Lifecycle, Navigation, Room, DataStore, WorkManager, and Window, by the Android Open Source Project
 - Okio, which DataStore reads and writes its file with, by Square
 - Protocol Buffers (a repackaged copy inside DataStore, `androidx.datastore:datastore-preferences-external-protobuf`), by Google, under the BSD 3-Clause licence
 

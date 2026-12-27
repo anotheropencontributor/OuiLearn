@@ -13,11 +13,13 @@ package app.ouilearn.desktop
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
@@ -35,6 +37,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Entry
@@ -69,6 +72,21 @@ class NewCardTest {
             assertEquals("girouette", card.term)
             assertEquals(Gender.Feminine, card.gender)
             assertEquals(listOf("weathervane"), card.en)
+        }
+    }
+
+    @Test
+    fun aBookPastedInEveryFieldOfACardIsNoTrouble() = withApp { app ->
+        runDesktopComposeUiTest(width = 1_440, height = 3_120) {
+            setContent { CompositionLocalProvider(LocalDensity provides Density(3.5f)) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Add a card")
+            val book = "un mot\n".repeat(60_000)
+            type("French", book)
+            type("English", book)
+            click("More details")
+            type("Notes", "un\n".repeat(13_000))
+            type("Notes", book)
+            waitUntil("the note is too long", timeoutMillis = 30_000) { onAllNodes(hasText("That is too long for a note", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         }
     }
 

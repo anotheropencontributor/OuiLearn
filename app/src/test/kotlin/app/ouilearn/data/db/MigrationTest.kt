@@ -14,9 +14,16 @@ package app.ouilearn.data.db
 import android.app.Application
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
+import app.ouilearn.data.Opening
+import app.ouilearn.data.databaseFile
+import app.ouilearn.data.openData
+import app.ouilearn.data.openDatabase
 import java.io.File
+import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -83,6 +90,58 @@ class MigrationTest {
             }
             db.close()
         }
+    }
+
+    /**
+     * Before an update Android's own SQLite reads the whole file: a damaged one stays as it is, and in a
+     * sound one an index that doesn't fit its table is made again.
+     */
+    @Test
+    @Config(sdk = [26, 36])
+    fun theDatabaseIsCheckedBeforeAnUpdate() {
+        val app = RuntimeEnvironment.getApplication()
+        val databaseFile = databaseFile(app)
+        val file = app.getDatabasePath(OuiDatabase.NAME).apply { parentFile?.mkdirs() }
+        createAt(oldVersions.last(), file)
+        fun <R> onFile(use: (SQLiteDatabase) -> R): R = SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use(use)
+        fun made(name: String) = onFile { db -> db.rawQuery("SELECT sql, rootpage FROM sqlite_master WHERE name = '$name'", null).use { it.moveToFirst(); it.getString(0) to it.getLong(1) } }
+        fun version() = onFile { it.version }
+        // As the app keeps it.
+        onFile { db -> db.rawQuery("PRAGMA journal_mode = WAL", null).use { it.moveToFirst() } }
+        fun open(): Opening<Int> = openData(databaseFile, { 0 }) {
+            val db = openDatabase(app, databaseFile)
+            try {
+                runBlocking { db.reviews().all().size }
+            } finally {
+                db.close()
+            }
+        }
+
+        val sound = file.readBytes()
+        val page = made("reviews").second.toInt()
+        file.writeBytes(sound.copyOf().also { it.fill(0x2A, (page - 1) * 4096, page * 4096) })
+        val damaged = file.readBytes()
+        repeat(2) { assertEquals(Opening.Damaged, open()) }
+        assertArrayEquals(damaged, file.readBytes())
+        assertTrue(databaseFile.suspected)
+
+        file.writeBytes(sound)
+        val index = "index_reviews_entryId"
+        val (sql, root) = made(index)
+        onFile {
+            it.execSQL("PRAGMA writable_schema = ON")
+            it.execSQL("DELETE FROM sqlite_master WHERE name = '$index'")
+        }
+        onFile { it.execSQL("UPDATE reviews SET entryId = 'moved'") }
+        onFile {
+            it.execSQL("PRAGMA writable_schema = ON")
+            it.execSQL("INSERT INTO sqlite_master(type, name, tbl_name, rootpage, sql) VALUES ('index', '$index', 'reviews', $root, '$sql')")
+        }
+        assertEquals(oldVersions.last(), version())
+        assertEquals(1, (open() as Opening.Opened).data)
+        assertFalse(databaseFile.suspected)
+        assertEquals(OuiDatabase.VERSION, version())
+        assertEquals("ok", onFile { db -> db.rawQuery("PRAGMA integrity_check(1)", null).use { it.moveToFirst(); it.getString(0) } })
     }
 
     private fun schemaAt(version: Int) = JSONObject(File(schemaDir, "$version.json").readText()).getJSONObject("database")

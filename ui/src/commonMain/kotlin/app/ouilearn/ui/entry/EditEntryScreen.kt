@@ -80,6 +80,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.deck.TypedNoun
+import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.data.FormKind
 import app.ouilearn.ui.DraftBar
 import app.ouilearn.ui.FormKeeper
@@ -94,6 +95,7 @@ import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
@@ -115,6 +117,8 @@ import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.registerLabel
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.components.typeLabel
+import app.ouilearn.ui.components.within
+import app.ouilearn.ui.notes.NoteTooLong
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.reading.Foot
 import app.ouilearn.ui.rememberKeeping
@@ -393,13 +397,14 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
             val needed: @Composable ColumnScope.() -> Unit = {
                 DraftBar(keeper) { fill(saved) }
                 FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus).focusProperties { next = englishFocus }, onNext = { englishFocus.requestFocus() }) {
-                    termField = it
-                    typeTerm(it.text)
+                    termField = it.within(term)
+                    typeTerm(termField.text)
                 }
                 OutlinedTextField(
-                    english, { english = it }, Modifier.fillMaxWidth().focusRequester(englishFocus).tabLeavesField(),
+                    english, { english = it.within(english) }, Modifier.fillMaxWidth().focusRequester(englishFocus).tabLeavesField(),
                     label = { Text(stringResource(Res.string.edit_english)) },
                     supportingText = { Text(stringResource(Res.string.edit_english_help)) },
+                    maxLines = MOST_LINES,
                 )
                 Unfold(type == EntryType.Word && (gender != null || TypedNoun.mayBe(term, english))) {
                     // Chips have room of their own above the next heading, which the hint over this one lacks.
@@ -444,17 +449,29 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                     Region.entries.forEach { r -> ChoiceChip(usedIn == r, { usedIn = r }, { Text(regionLabel(r)) }) }
                 }
                 FrenchField(exampleField, Res.string.edit_example_fr, frenchHint, Modifier.focusRequester(exampleFocus).focusProperties { next = translationFocus }.tabLeavesField()) {
-                    exampleField = it
-                    exampleFr = it.text
+                    exampleField = it.within(exampleFr)
+                    exampleFr = exampleField.text
                 }
                 // A card shows an example by its French, so a translation alone has nowhere to go.
                 val alone = exampleEn.isNotBlank() && exampleFr.isBlank()
                 OutlinedTextField(
-                    exampleEn, { exampleEn = it }, Modifier.fillMaxWidth().focusRequester(translationFocus).tabLeavesField(),
+                    exampleEn, { exampleEn = it.within(exampleEn) }, Modifier.fillMaxWidth().focusRequester(translationFocus).tabLeavesField(),
                     label = { Text(stringResource(Res.string.edit_example_en)) },
                     supportingText = if (alone) ({ Text(stringResource(Res.string.edit_example_alone), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }) else null,
+                    maxLines = MOST_LINES,
                 )
-                OutlinedTextField(notes, { notes = it }, Modifier.fillMaxWidth().tabLeavesField(), label = { Text(stringResource(Res.string.edit_notes)) })
+                var tooLong by remember { mutableStateOf(false) }
+                OutlinedTextField(
+                    notes,
+                    {
+                        if (it != notes) tooLong = it.length > NoteLimits.TEXT && it.length > notes.length
+                        if (!tooLong) notes = it
+                    },
+                    Modifier.fillMaxWidth().tabLeavesField(),
+                    label = { Text(stringResource(Res.string.edit_notes)) },
+                    supportingText = if (tooLong) ({ NoteTooLong() }) else null,
+                    maxLines = MOST_LINES,
+                )
             }
             // Over the keyboard of a small phone it goes to the end of the form, or it would cover the English.
             val footStays = maxHeight / LocalDensity.current.fontScale >= FORM_AND_FOOT
@@ -567,6 +584,7 @@ private fun FrenchField(
             modifier.fillMaxWidth(),
             label = { Text(stringResource(label)) },
             singleLine = onNext != null,
+            maxLines = if (onNext != null) 1 else MOST_LINES,
             keyboardOptions = if (onNext != null) keyboard.copy(imeAction = ImeAction.Next) else keyboard,
             keyboardActions = KeyboardActions(onNext = { onNext?.invoke() }),
         )

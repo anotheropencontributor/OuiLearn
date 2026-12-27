@@ -29,6 +29,7 @@ import app.ouilearn.data.settingsStore
 import app.ouilearn.sound.AndroidSounds
 import app.ouilearn.speech.AndroidSpeaker
 import app.ouilearn.ui.platform.AppServices
+import app.ouilearn.ui.platform.StoreListing
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -63,6 +64,8 @@ class AppContainer private constructor(
     suspend fun addPassedLessonSentences() = data.addPassedLessonSentences()
 
     override val launcherIcons = AndroidLauncherIcons(context)
+
+    override val storeListing: StoreListing? by lazy { if (fromGooglePlay(context)) GooglePlayListing(context) else null }
 
     override suspend fun resetEverything() {
         data.resetEverything()

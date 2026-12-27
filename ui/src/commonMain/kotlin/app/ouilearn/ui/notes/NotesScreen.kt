@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -72,15 +71,14 @@ import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
-import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.ListBesidePage
-import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.MoreButton
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
 import app.ouilearn.ui.components.SearchInBar
+import app.ouilearn.ui.components.TabPageList
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
@@ -277,21 +275,18 @@ private fun NoteList(lines: List<NoteLine>, query: String, grouped: Boolean, ope
     val day = StudyDay(appContainer().settingsState.collectAsStateWithLifecycle().value?.dayStartHour ?: 0)
     val firstDay = weekStart()
     val groups = if (grouped) lines.groupBy { weekOf(it.changed, day, firstDay) } else emptyMap()
-    LazyScrollCueBox(list, MaterialTheme.colorScheme.background, Modifier.fillMaxSize(), bottomInset = LocalTabBarClearance.current) {
-        LazyColumn(
-            state = list,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = tabPageBottom(Spacing.xl)),
-            verticalArrangement = Arrangement.spacedBy(if (grouped) Spacing.xs else Spacing.s),
-        ) {
-            if (!grouped) {
-                items(lines, key = { it.id }) { NoteCard(it, search, yellow = true) { onOpen(it) } }
-                return@LazyColumn
-            }
-            for ((week, notes) in groups) {
-                item(key = "week-$week") { GroupHeading(stringResource(week.label), Modifier.padding(top = Spacing.s, bottom = Spacing.xs)) }
-                items(notes, key = { it.id }) { NoteCard(it, search, yellow = it.id == open, chosen = it.id == open) { onOpen(it) } }
-            }
+    TabPageList(
+        state = list,
+        contentPadding = PaddingValues(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = tabPageBottom(Spacing.xl)),
+        verticalArrangement = Arrangement.spacedBy(if (grouped) Spacing.xs else Spacing.s),
+    ) {
+        if (!grouped) {
+            items(lines, key = { it.id }) { NoteCard(it, search, yellow = true) { onOpen(it) } }
+            return@TabPageList
+        }
+        for ((week, notes) in groups) {
+            item(key = "week-$week") { GroupHeading(stringResource(week.label), Modifier.padding(top = Spacing.s, bottom = Spacing.xs)) }
+            items(notes, key = { it.id }) { NoteCard(it, search, yellow = it.id == open, chosen = it.id == open) { onOpen(it) } }
         }
     }
 }

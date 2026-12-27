@@ -22,6 +22,7 @@ import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.OwnDriver
 import java.io.File
+import java.io.IOException
 import java.io.RandomAccessFile
 import java.nio.file.Files
 import java.nio.file.Path
@@ -34,6 +35,7 @@ import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -49,7 +51,7 @@ class DatabaseFileTest {
     private fun open(driver: SQLiteDriver = BundledSQLiteDriver()): Opening<AppData> = openData(file, { 0 }) {
         AppData(
             database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(path.path))
-                .setDriver(OwnDriver(driver, file::suspect))
+                .setDriver(OwnDriver(driver, file::suspect, file::checkBeforeUpdate))
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .build(),
             settingsStore = settings,
@@ -373,6 +375,84 @@ class DatabaseFileTest {
         assertArrayEquals(before, path.readBytes())
         assertFalse(file.suspected)
         assertEquals(emptyList<Path>(), openFiles())
+    }
+
+    /** An update would write to it, and could fail halfway at each start or spoil what can still be read. */
+    @Test
+    fun aDamagedDatabaseIsNotUpdated() = runBlocking<Unit> {
+        val old = databaseAt(6) {
+            repeat(400) { execSQL("INSERT INTO notes (entryId, text, updatedAt) VALUES ('w$it', '${"note ".repeat(40)}', 1700)") }
+        }
+        old.copyTo(path)
+        val page = onFile { db -> db.prepare("SELECT rootpage FROM sqlite_master WHERE name = 'notes'").use { it.step(); it.getLong(0) } }
+        overwrite((page - 1) * 4096, 4096)
+        val before = path.readBytes()
+        repeat(2) { assertEquals(Opening.Damaged, open()) }
+        assertArrayEquals(before, path.readBytes())
+        assertTrue(file.suspected)
+    }
+
+    /** Once damage showed, an index that doesn't fit is made again if the pages are sound, and the update goes on. */
+    @Test
+    fun anUpdateMendsAnIndexFirst() = runBlocking<Unit> {
+        databaseAt(6) {
+            repeat(50) { execSQL("INSERT INTO reviews (entryId, direction, reviewedAt, rating, stateBefore, intervalMinutes, durationMs) VALUES ('w$it', 'Recognition', $it, 3, 'New', 1, 1)") }
+        }.copyTo(path)
+        val (sql, root) = onFile { db ->
+            db.prepare("SELECT sql, rootpage FROM sqlite_master WHERE name = 'index_reviews_entryId'").use { it.step(); it.getText(0) to it.getLong(1) }
+                .also { db.execSQL("PRAGMA writable_schema = ON"); db.execSQL("DELETE FROM sqlite_master WHERE name = 'index_reviews_entryId'") }
+        }
+        onFile { it.execSQL("UPDATE reviews SET entryId = 'moved' WHERE id = 7") }
+        onFile {
+            it.execSQL("PRAGMA writable_schema = ON")
+            it.execSQL("INSERT INTO sqlite_master (type, name, tbl_name, rootpage, sql) VALUES ('index', 'index_reviews_entryId', 'reviews', $root, '$sql')")
+        }
+        file.suspect()
+        open().data.close()
+        assertFalse(file.suspected)
+        onFile { db ->
+            db.prepare("PRAGMA integrity_check").use { it.step(); assertEquals("ok", it.getText(0)) }
+            db.prepare("PRAGMA user_version").use { it.step(); assertEquals(OuiDatabase.VERSION, it.getInt(0)) }
+        }
+    }
+
+    /** The indexes take most of the time to check, and Android shows nothing meanwhile. */
+    @Test
+    fun anUpdateOfASoundDatabaseWaitsOnlyForTheQuickCheck() {
+        val asked = mutableListOf<String>()
+        fun check(answer: (String) -> String) = file.checkBeforeUpdate { asked += it; answer(it) }
+        check { "ok" }
+        assertEquals(listOf("PRAGMA quick_check(1)"), asked)
+        asked.clear()
+        assertThrows(DamagedDatabaseException::class.java) { check { "Tree 5 page 7: btreeInitPage() returns error code 11" } }
+        assertEquals(listOf("PRAGMA quick_check(1)", "PRAGMA integrity_check(1)"), asked)
+        asked.clear()
+        check { "ok" }
+        assertEquals(listOf("PRAGMA integrity_check(1)"), asked)
+        assertFalse(file.suspected)
+    }
+
+    /** What stopped the update may be damage that the quick check doesn't see. */
+    @Test
+    fun anUpdateThatFailedIsFollowedByTheFullCheck() {
+        for (passing in listOf(IOException("Permission denied"), NewerDatabaseException(99))) {
+            assertThrows(passing::class.java) { openData<AppData>(file, { 5_000_000_000 }) { throw passing } }
+            assertFalse(file.suspected)
+        }
+        assertThrows(IllegalStateException::class.java) { openData<AppData>(file, { 0 }) { error("a row there twice") } }
+        assertTrue(file.suspected)
+    }
+
+    /** Android opens a database whose update failed once more, at the same start. A drive that was busy still gets its second start. */
+    @Test
+    fun aPageThatCantBeReadCountsOnceForEachStart() {
+        val unread = "Tree 5 page 7: failed to get page, error code=10"
+        fun start(): Opening<String> = openData(file, { 0 }) {
+            repeat(2) { file.checkBeforeUpdate { unread } }
+            "opened"
+        }
+        assertTrue(start() is Opening.Opened)
+        assertEquals(Opening.Damaged, start())
     }
 
     /** A full disk is said to be full, and not to have a file that can't be moved. */

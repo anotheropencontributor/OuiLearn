@@ -93,12 +93,14 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.keyAtTop
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
@@ -176,6 +178,7 @@ fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: 
         LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
             BoxWithConstraints {
                 val columns = if (LocalWideLayout.current && maxWidth > ReadableWidth) (maxWidth / (MISTAKE_WIDTH * readingScale())).toInt().coerceIn(1, MOST_COLUMNS) else 1
+                val atTop = cueList.keyAtTop(columns)
                 LazyColumn(
                     Modifier.fillMaxSize(), state = cueList,
                     contentPadding = PaddingValues(vertical = 8.dp),
@@ -190,7 +193,7 @@ fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: 
                                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 4.dp).semantics { heading() },
                             )
                         }
-                        itemsIndexed(data.mistakes.filter { it.category == category.id }.chunked(columns), key = { _, row -> row.first().id }) { i, row ->
+                        itemsIndexed(data.mistakes.filter { it.category == category.id }.chunked(columns), key = { _, row -> row.rowKey(atTop) { it.id } }) { i, row ->
                             if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
                             Row(Modifier.height(IntrinsicSize.Min)) {
                                 row.forEach { m -> MistakeRow(m, Modifier.weight(1f).fillMaxHeight().readWhole()) { onOpen(m.id) } }

@@ -18,8 +18,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - More than 400 expressions are new, such as « je t'aime », « tomber malade », « ça me va », and « bon rétablissement ! ».
 - About 1,300 words are new. Many are everyday words in several parts, such as « pomme de terre », « permis de conduire », « brosse à dents », and « roue de secours ». Others are countries and continents, each with its article and with « en », « au », or « aux ».
 - About 870 of these words and expressions stood only on other cards until now, such as « fermé », « pas encore », « vouloir dire », and « coloc ». More than 200 of them are rare. Those never come up as new words, but a tap or a search finds them.
-- More than 40 set phrases that were tucked away on a word's card have a card of their own, such as « tout de go » and « faire gaffe ».
-- What people call out has cards of its own: about 50 exclamations and short sayings, such as « bravo ! », « zut ! », « à table ! », « bonne année ! », and « pas question ! ». A tap on one in a text opens it, and « la vache » in a field is still the cow.
+- More than 70 set phrases that were tucked away on a word's card have a card of their own, such as « tout de go », « faire gaffe », and « pendre la crémaillère ».
+- What people call out has cards of its own: nearly 60 exclamations and short sayings, such as « bravo ! », « au feu ! », « à table ! », « à ce soir », and « pas question ! ». A tap on one in a text opens it, and « la vache » in a field is still the cow.
 - **Situations** has more than 200 more things to say, and three new situations: **On the phone**, **Being ill or hurt**, and **Inviting, accepting, and declining**.
 - Every expression and construction belongs to one or more families. Expressions go by what they mention or are about, such as animals, feelings, or work and money. Constructions go by what they do, such as comparing.
 - Topics hold about twice as many words and expressions, all from the word list. What you already know of them counts, but a topic you had finished may have new words to offer.
@@ -35,6 +35,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The page shows the constructions, linking words, and expressions that use the word, such as « avoir besoin de » on the page of « besoin ». It also leads to the word's topics, to its grammar points, and to any common mistake about it. From a verb, you can go on to practice on that verb.
 - An expression's page leads to its main words, its families, and the lessons that practise it.
 - Synonyms, opposites, and examples come before the sentences from lessons and texts, so you see them without scrolling.
+- A verb's conjugations are near the top of its page, right above the synonyms. They take the place of the line with the passé composé.
+- Nearly 60 verbs that are taught only with « se » have it in their title, such as « se réfugier » and « s’évaporer », and are conjugated with it. A search finds them with or without « se ».
 - What the other region says is now under **Synonyms**, with its label and the wording it stands for. With **Show region-specific equivalents** off, **Opposites** also leaves out the other region's words.
 - When OuiLearn has a card that says the same as one of your own, you can join the two on either page. The built-in card takes over your progress, and what you wrote is kept in its note.
 - A card of your own no longer has the button to report a problem, which would have made its text public.
@@ -44,6 +46,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Expressions have their own place in Browse and in the search. You can list set phrases, constructions, or linking words, choose one family, and practise that family.
 - The words you looked up in the last week are listed in Browse and in the search. You can also keep them until you clear them, or not at all. The list stays on your device and is never in a backup.
 - The search understands more English. "But" and "because" show « mais » and « parce que » at or near the top, and "went", "wolves", and "bigger" find « aller », « loup », and « grand ». Whole sentences such as "I love you" or "What is your name?" show how to say them in French first.
+- "Covid", « pcq », « dég », and "flashcards" find a card, and so do spellings from messages such as « koi » and « chuis ». One or two letters find only words that start with them, and "a cup of tea" no longer lists « avoir ».
 - You can search for a phrase as you say it, such as « casser les pieds à quelqu'un ». « Rendez vous » and « aujourdhui » find « rendez-vous » and « aujourd'hui ».
 - Numbers can be typed in figures: "4" finds « quatre », and « 2e » or "2nd" finds « deuxième ». For a number without a card, such as 47, the search shows how it is written and the cards it is made of.
 - A card is found by more English names than its page shows, such as "blow dryer" for « sèche-cheveux », and it doesn't matter whether you type "hair dryer" or "hairdryer". "Hair" shows « poil » before « haïr », and « jaime » and « sil vous plait » find « aimer » and « s'il vous plaît ».
@@ -65,7 +68,9 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Twelve lessons from B1 to C2 teach expressions. They cover proverbs, moods, work and money, love and quarrels, character, food, the body, weather and colours, numbers, the news, ways to say how something was done, and old words that live on in one phrase.
 - Eleven lessons are for the advanced levels (CEFR C1 and C2). They teach shades of cause, writing a synthesis, adjectives that change meaning with their place, verbs that take « à » or « de », words that go together, time clauses, English words in French, difficult agreements, giving a speech, leaving out the article, and free indirect speech.
 - **Grammar** in Browse has sixteen more points and a new group, **Sounds**. A point's page has **Practise this point**, a round of questions from its lessons and common mistakes. Your lesson scores stay as they are.
+- In the list of lessons and at the top of a lesson, a small label that starts with **Grammar** names the point of grammar. It shows only where the title and description don't say it already, and more descriptions now say what you'll be able to do.
 - The explanations in the lessons and common mistakes are clearer, and name every tense and mood in French, with a short hint in English the first time. The right choice no longer stands out because it is the longest.
+- The B1 lesson on « un coup » now compares it with the English "stroke", as in « un coup de chance » (a stroke of luck), and has one more question.
 - After a lesson, a round of common mistakes, or a round on a grammar point, **Practise what you missed** asks only the questions you got wrong. Your score stays as it is.
 - **Another round** has at least three pieces to put in order, and takes other good orders of the words.
 - A lesson you open through a link no longer takes the place of the unfinished one on **Today**.
@@ -136,8 +141,11 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### Backups and your data
 
 - A card, a text of your own, a word list, or a pasted routine that you haven't saved is kept as a draft when you leave the page or the app closes. The page has it when you open it again, and **Today** offers it if the app closed over it. **Discard** throws it away, and can be undone. Drafts stay on your device and aren't in your backups.
+- Pasting a very long text into a card, an answer, the note on a word, or a report no longer closes the app.
 - Several devices can save their automatic backups into one folder, such as a synced one. Each keeps its own seven. They used to replace each other's.
-- If the file with your progress is damaged, OuiLearn says so, keeps the file, and leads you to your backup. On Android it used to start again empty without a word, and on a computer it didn't open. Backups made before the damage stay.
+- If the file with your progress is damaged, OuiLearn says so, keeps the file, and shows what can still be read. You can continue with that, or restore a backup. Small damage often costs nothing at all. On Android it used to start again empty without a word, and on a computer it didn't open. Backups made before the damage stay.
+- Before an update changes how your progress is stored, OuiLearn checks that the file is sound.
+- If OuiLearn was closed while it first installed its words after a lost database, some of them could stay away. They are all installed now.
 - If only the settings are lost, the first page says that your cards and progress are still there. If a restore is interrupted, OuiLearn also brings back the backup's settings the next time it opens.
 - After a restore on a device you were already using, that day counts by the backup's daily goal, and no longer by the one the device had before.
 - On a device that is out of space, the first start, backups, and restores say so.
@@ -153,6 +161,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The panel that says what to do next has the same blue on every page. In dark mode, the button **Again** is a quieter red.
 - Study sessions, **Progress**, **Browse**, and **Le or la?** open faster, and pages change and scroll with fewer stutters. The first search after you open the app gives its results sooner.
 - With very large text, long words stay whole, also in short messages, and the button beside the words at the end of a round goes underneath them.
+- In your routine, the steps have square boxes and the days round ones, so you can tell them apart at a glance.
 - The tags of a card, such as New, its level, and Québec, stand together under the word, in the same order everywhere.
 - French words stand in the middle of the page, with the button that reads them aloud right after them and even gaps around them. **Easier words** shows the word on small phones with large text too.
 - Text in the middle of a page no longer leaves one word alone on its last line, and buttons at the end of rows line up with the edge of the page. The colour sets stand in even rows.
@@ -160,9 +169,15 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 ### On phones and tablets
 
+- On a phone that folds, pages split at the fold while it stands half open: the word, question, or text on one half, the answers and buttons on the other. Held like a book, a text has its English on the facing page. **Follow the fold when half open**, in **Settings** under **Appearance**, turns this off.
+- On a tablet held upright, the practice tiles on **Today** stand two to a row instead of tall and empty. Texts side by side in **Reading** are equally tall. The keys for letters with accents stand in even rows.
+- When you turn a tablet, or open or close a phone that folds, lists such as **Reading**, **Lessons**, **Topics**, and the words of a topic keep their place. So do the pages of **Settings** and the start of **Le or la?**.
+- With a mouse on an Android tablet, a right-click on a word, a study card, or a French paragraph opens the same menu as on a computer. Ctrl and scrolling, or a pinch on a trackpad, changes the text size. The menu key on a keyboard no longer stops the keys after it.
+- On a phone held sideways, the buttons at the end of a round stand beside the list, so that you see more of what you missed.
 - On a small phone, checking a typed answer in **Conjugation** could close the app. So could other pages with little height, such as **Easier words** on a phone held sideways.
 - With TalkBack, French is read with a French voice on every page, also when your phone is in English.
 - A card, a text, or a list you are writing stays as it is when you turn the phone, fold the device, or change the size of the window. The cursor and the keyboard stay too.
+- On Android, a page stays as it is when you connect or disconnect a keyboard, and Esc on the keyboard goes back.
 - While you type an answer, the letters with accents and **Check** stay in sight above the keyboard, and the keyboard no longer suggests words, which gave answers away. It no longer corrects French words to English ones in what you write yourself.
 - On a phone, **Save** is at the foot of a new card, and more of a note stays in view while you write it. On a tablet held upright, the note shares the room with the page above it.
 - On a phone held sideways, the word list and the study card have more room, and **Today** no longer starts under the clock.
@@ -174,6 +189,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - On Android, the first moment after you open OuiLearn is light or dark as chosen in **Settings**, and turning animations off in the phone's settings counts at once. **App text size** makes titles grow as much as the rest on Android 14 and newer.
 - On an iPhone or iPad, **Make it my own card** opens the card for a word you tapped in a text. A backup, an Anki file, or a picture counts as saved only once you have picked a place for it.
 - **What's new** in **Settings**, under **Help and about**, opens these notes in your browser.
+- In the copies from Google Play and the Microsoft Store, **Rate OuiLearn**, in the same place, opens the app's page there. After a week, a card in Settings says so once, and you can close it.
+- **Share OuiLearn**, beside it, sends a link to the app. On a computer it copies the link.
 
 ### Widget and reminders
 

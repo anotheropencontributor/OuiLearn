@@ -137,6 +137,7 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import app.ouilearn.ui.components.InterfaceLanguage
+import app.ouilearn.ui.components.ScrollZoom
 import app.ouilearn.ui.components.steppedTextScale
 
 private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
@@ -694,30 +695,6 @@ private fun Modifier.scrollZoom(onSteps: (Int) -> Unit): Modifier = pointerInput
 
 /** Whether these keys held while scrolling zoom: Cmd alone on a Mac, Ctrl elsewhere. */
 private fun PointerKeyboardModifiers.zooms(): Boolean = if (mac) isMetaPressed && !isCtrlPressed else isCtrlPressed
-
-/**
- * Turns scrolling into steps of text size: one for each notch of a wheel. A touchpad sends many
- * small moves, which add up to a notch; a pause or a turn the other way starts the count again, so
- * what was left of one gesture doesn't tip the next.
- */
-internal class ScrollZoom {
-    private var sum = 0f
-    private var last = 0L
-
-    /** The steps to take for a scroll of [delta] notches at [time] in milliseconds: scrolling up makes the text bigger. */
-    fun steps(delta: Float, time: Long): Int {
-        if (time - last > PAUSE_MS || delta * sum < 0f) sum = 0f
-        last = time
-        sum += delta
-        val whole = sum.toInt()
-        sum -= whole
-        return -whole
-    }
-
-    private companion object {
-        const val PAUSE_MS = 400L
-    }
-}
 
 /**
  * Goes back the way Esc does, by giving [window] an Esc press: a dialog, a panel or the question

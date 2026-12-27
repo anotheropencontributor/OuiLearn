@@ -36,6 +36,9 @@ interface AppServices : DataServices {
     /** The app icon choice in Settings, or null where the platform has no home-screen icon to change. */
     val launcherIcons: LauncherIcons? get() = null
 
+    /** The app's page in the store this copy came from, or null for a copy from anywhere else. */
+    val storeListing: StoreListing? get() = null
+
     /** True where reminders only come while the app is open, as on the desktop; Settings then says so. */
     val remindersNeedApp: Boolean get() = false
 

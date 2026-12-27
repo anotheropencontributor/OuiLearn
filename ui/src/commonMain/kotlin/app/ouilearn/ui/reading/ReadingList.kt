@@ -68,6 +68,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -76,6 +78,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -119,11 +123,13 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.keyAtTop
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberRowMotion
+import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.res.Res
@@ -303,6 +309,7 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                 }
             }
             val listState = rememberLazyGridState()
+            val atTop = listState.keyAtTop(columns)
             ScrollToTopOnReselect(listState)
             // A filter or a level moves the texts that stay and fades the rest, as in Browse, rather
             // than swapping the whole list in one frame.
@@ -321,6 +328,13 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                     verticalArrangement = Arrangement.spacedBy(CARD_GAP),
                     horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
                 ) {
+                    // Some say more than others, so a row of them is given one height.
+                    fun cards(texts: List<ReadingText>) = items(texts.chunked(columns), key = { row -> row.rowKey(atTop) { it.id } }, span = { FullLine() }) { row ->
+                        Row(moving(motion).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(CARD_GAP)) {
+                            for (text in row) ReadingCard(text, read = text.id in read, position = positions[text.id], Modifier.weight(1f).fillMaxHeight()) { onOpen(text.id) }
+                            repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
                     item(key = TOP_ROW, span = FullLine) {
                         Row(moving(motion), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
                             SearchDoor(stringResource(Res.string.sidebar_search), onSearch, Modifier.weight(1f), oneLine = true)
@@ -351,22 +365,12 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                     }
                     if (browsing && (own.isNotEmpty() || onAdd != null)) {
                         item(key = OWN_ROW, span = FullLine) { OwnHeader(ui.own.isEmpty(), onAdd, moving(motion)) }
-                        // Their cards differ more than the others, so a row of them is given one height.
-                        items(own.chunked(columns), key = { it.first().id }, span = { FullLine() }) { row ->
-                            Row(moving(motion).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(CARD_GAP)) {
-                                for (text in row) ReadingCard(text, read = text.id in read, position = positions[text.id], Modifier.weight(1f).fillMaxHeight()) { onOpen(text.id) }
-                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
-                            }
-                        }
+                        cards(own)
                     }
                     item(key = LEVEL_ROW, span = FullLine) {
                         LevelHeader(Level.valueOf(shownLevel), atLevel, read, matches = if (browsing) null else shown.size, moving(motion))
                     }
-                    items(shown, key = { it.id }) { text ->
-                        Box(moving(motion)) {
-                            ReadingCard(text, read = text.id in read, position = positions[text.id]) { onOpen(text.id) }
-                        }
-                    }
+                    cards(shown)
                     if (shown.isEmpty() && !browsing) {
                         item(span = FullLine) {
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -644,13 +648,7 @@ private fun ReadingCard(text: ReadingText, read: Boolean, position: ReadingPosit
                 Text(saidInFrench(fr(text.title)), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
                 if (text.titleEn.isNotEmpty()) Text(en(text.titleEn), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                 if (text.own != null) Text(ownMeta(text), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
-                else @OptIn(ExperimentalLayoutApi::class)
-                FlowRow(
-                    modifier = Modifier.padding(top = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    itemVerticalAlignment = Alignment.CenterVertically,
-                ) {
+                else TagsAndMeta(Modifier.padding(top = 4.dp)) {
                     Tag(stringResource(text.form.label), colors.secondaryContainer, colors.onSecondaryContainer)
                     if (text.region == Region.Quebec) Tag(stringResource(Res.string.reading_tag_quebec), colors.surfaceContainerHighest, colors.onSurfaceVariant)
                     if (text.paged) {
@@ -670,6 +668,39 @@ private fun ReadingCard(text: ReadingText, read: Boolean, position: ReadingPosit
                     modifier = Modifier.size(28.dp).semantics { contentDescription = where },
                     strokeWidth = 3.dp,
                 )
+            }
+        }
+    }
+}
+
+/** The tags of a card and the words after them, on as many lines as they need. A FlowRow can tell a row of cards one line too few. */
+@Composable
+private fun TagsAndMeta(modifier: Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier) { measurables, room ->
+        val gap = 8.dp.roundToPx()
+        val lines = mutableListOf(mutableListOf<Placeable>())
+        var used = 0
+        measurables.forEach {
+            val width = minOf(it.maxIntrinsicWidth(Constraints.Infinity), room.maxWidth)
+            if (used > 0 && used + width > room.maxWidth) {
+                lines += mutableListOf<Placeable>()
+                used = 0
+            }
+            lines.last() += it.measure(Constraints(maxWidth = width))
+            used += width + gap
+        }
+        val heights = lines.map { line -> line.maxOfOrNull { it.height } ?: 0 }
+        val between = 4.dp.roundToPx()
+        val widest = lines.maxOf { line -> line.sumOf { it.width + gap } } - gap
+        layout(room.constrainWidth(widest), heights.sum() + between * (lines.size - 1)) {
+            var y = 0
+            lines.forEachIndexed { i, line ->
+                var x = 0
+                line.forEach {
+                    it.placeRelative(x, y + (heights[i] - it.height) / 2)
+                    x += it.width + gap
+                }
+                y += heights[i] + between
             }
         }
     }

@@ -121,6 +121,7 @@ class InflectionsTest {
         assertEquals("il est allé", of("aller", "verbe")?.pastTense)
         assertEquals("il a pris", of("prendre", "verbe")?.pastTense)
         assertEquals("il a été", of("être", "verbe")?.pastTense)
+        assertEquals("il s’est mépris", of("se méprendre", "verbe")?.pastTense)
         assertNull(of("manger", "verbe"))
         assertNull(of("finir", "verbe"))
         assertNull(of("vendre", "verbe"))

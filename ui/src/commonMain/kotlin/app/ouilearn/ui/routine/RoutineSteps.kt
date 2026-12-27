@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Style
@@ -157,18 +157,23 @@ fun stepName(step: RoutineStep, titles: Map<RoutineStep, String>): StepName {
     }
 }
 
-/** The circle before a step, with a tick once it is [done], which a screen reader hears as a word of its row. */
+/**
+ * The square before a step, with a tick once it is [done], which a screen reader hears as a word of its row.
+ * The days of the week are circles, so that the two don't look alike where they stand together.
+ */
 @Composable
 fun StepMark(done: Boolean, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
     val said = stringResource(Res.string.action_done)
     Box(
-        modifier.size(26.dp).then(if (done) Modifier.background(scheme.primary, CircleShape) else Modifier.border(2.dp, scheme.outlineVariant, CircleShape)),
+        modifier.size(26.dp).then(if (done) Modifier.background(scheme.primary, STEP_SHAPE) else Modifier.border(2.dp, scheme.outlineVariant, STEP_SHAPE)),
         contentAlignment = Alignment.Center,
     ) {
         if (done) Icon(Icons.Outlined.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(16.dp).readAs(said))
     }
 }
+
+private val STEP_SHAPE = RoundedCornerShape(7.dp)
 
 /** The icon of a step on the pages of the routine. */
 val RoutineKind.stepIcon: ImageVector

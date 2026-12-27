@@ -22,6 +22,7 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -245,7 +246,6 @@ private val FADE_ROOM = 40.dp
  * content remains below the fold (ignoring tiny trailing padding). With a mouse it has a scrollbar
  * to drag instead of the chevron.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun LazyScrollCueBox(
     state: LazyListState,
@@ -254,85 +254,37 @@ fun LazyScrollCueBox(
     bottomInset: Dp = 0.dp,
     showArrow: Boolean = !pointsWithMouse(),
     content: @Composable BoxScope.() -> Unit,
-) {
-    val scope = rememberCoroutineScope()
-    val animate = LocalAnimations.current
-    val minOverflowPx = with(LocalDensity.current) { MinOverflow.roundToPx() }
-    val fallbackStepPx = with(LocalDensity.current) { 260.dp.toPx() }
-    val showMore by remember(state, minOverflowPx) {
-        derivedStateOf {
-            val info = state.layoutInfo
-            val total = info.totalItemsCount
-            if (total == 0) return@derivedStateOf false
-            val last = info.visibleItemsInfo.lastOrNull() ?: return@derivedStateOf false
-            if (last.index < total - 1) return@derivedStateOf true
-            val contentEnd = last.offset + last.size
-            val viewportContentEnd = info.viewportEndOffset - info.afterContentPadding
-            val threshold = maxOf(minOverflowPx, (info.viewportSize.height * MinOverflowFraction).toInt())
-            contentEnd - viewportContentEnd >= threshold
-        }
-    }
-    val scrolled by remember(state) {
-        derivedStateOf { state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > 0 }
-    }
-    reportTabScrollRoom(bottomInset > 0.dp) { state.roomToEnd() }
-    val kept = remember { KeptClear() }
-    val mouse = pointsWithMouse()
-    val bar = rememberScrollBarShown(state) { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
-    val onPage = rememberPageList(state, bar) { Scrollbar(state) }
-    val keys = rememberPageKeyArea(state)
-    val clear = rememberClearOfFades(bottomInset)
-    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys).watchesPresses(clear).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
-        CompositionLocalProvider(LocalKeptClear provides kept, LocalBringIntoViewSpec provides clear) { content() }
-        TopScrollFade(scrolled, fadeColor)
-        if (mouse && onPage?.showsOwnBar != false) ShownScrollBar(bar) { Scrollbar(state) }
-        BottomScrollFade(
-            visible = showMore,
-            fadeColor = fadeColor,
-            bottomInset = bottomInset,
-            showArrow = showArrow,
-            kept = kept,
-            onScrollDown = {
-                val vp = state.layoutInfo.viewportSize.height
-                val step = if (vp > 0) vp * 0.72f else fallbackStepPx
-                scope.launch { if (animate) state.animateScrollBy(step) else state.scrollBy(step) }
-            },
-        )
-    }
-}
-
-/** How far a lazy list can still scroll towards its end, in pixels; see [roomLeft]. */
-fun LazyListState.roomToEnd(): Float? {
-    val info = layoutInfo
-    val last = info.visibleItemsInfo.lastOrNull()
-    return roomLeft(info.totalItemsCount, last?.index, last?.let { it.offset + it.size }, info.afterContentPadding, info.viewportEndOffset)
-}
-
-/** How far a lazy grid can still scroll towards its end, in pixels; see [roomLeft]. */
-fun LazyGridState.roomToEnd(): Float? {
-    val info = layoutInfo
-    val last = info.visibleItemsInfo.lastOrNull()
-    return roomLeft(info.totalItemsCount, last?.index, last?.let { it.offset.y + it.size.height }, info.afterContentPadding, info.viewportEndOffset)
-}
-
-/**
- * How far a lazy list or grid can still scroll towards its end: unknown (null) while it has no
- * items, a long way while its last item is out of sight, otherwise to the end of its padding.
- */
-private fun roomLeft(total: Int, lastIndex: Int?, lastEnd: Int?, afterPadding: Int, viewportEnd: Int): Float? = when {
-    total == 0 || lastIndex == null || lastEnd == null -> null
-    lastIndex < total - 1 -> Float.POSITIVE_INFINITY
-    else -> (lastEnd + afterPadding - viewportEnd).coerceAtLeast(0).toFloat()
-}
+) = LazyCueBox(
+    state, state::place, { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }, { Scrollbar(state) }, rememberPageKeyArea(state),
+    fadeColor, modifier, bottomInset, showArrow, content,
+)
 
 /** [LazyScrollCueBox] for a [LazyVerticalGrid]. */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun LazyGridScrollCueBox(
     state: LazyGridState,
     fadeColor: Color,
     modifier: Modifier = Modifier,
     bottomInset: Dp = 0.dp,
+    content: @Composable BoxScope.() -> Unit,
+) = LazyCueBox(
+    state, state::place, { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }, { Scrollbar(state) }, rememberPageKeyArea(state),
+    fadeColor, modifier, bottomInset, showArrow = !pointsWithMouse(), content,
+)
+
+/** The box around a lazy list or grid. [top] is its first item in view and how far that has scrolled. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun LazyCueBox(
+    state: ScrollableState,
+    place: () -> LazyPlace,
+    top: () -> Pair<Int, Int>,
+    scrollbar: @Composable BoxScope.() -> Unit,
+    keys: PageKeyArea?,
+    fadeColor: Color,
+    modifier: Modifier,
+    bottomInset: Dp,
+    showArrow: Boolean,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -341,44 +293,69 @@ fun LazyGridScrollCueBox(
     val fallbackStepPx = with(LocalDensity.current) { 260.dp.toPx() }
     val showMore by remember(state, minOverflowPx) {
         derivedStateOf {
-            val info = state.layoutInfo
-            val total = info.totalItemsCount
-            if (total == 0) return@derivedStateOf false
-            val last = info.visibleItemsInfo.lastOrNull() ?: return@derivedStateOf false
-            if (last.index < total - 1) return@derivedStateOf true
-            val contentEnd = last.offset.y + last.size.height
-            val viewportContentEnd = info.viewportEndOffset - info.afterContentPadding
-            val threshold = maxOf(minOverflowPx, (info.viewportSize.height * MinOverflowFraction).toInt())
-            contentEnd - viewportContentEnd >= threshold
+            val at = place()
+            if (at.items == 0 || at.lastIndex == null || at.lastEnd == null) return@derivedStateOf false
+            if (at.lastIndex < at.items - 1) return@derivedStateOf true
+            val threshold = maxOf(minOverflowPx, (at.height * MinOverflowFraction).toInt())
+            at.lastEnd - (at.viewportEnd - at.afterPadding) >= threshold
         }
     }
     val scrolled by remember(state) {
-        derivedStateOf { state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > 0 }
+        derivedStateOf { top().let { (item, offset) -> item > 0 || offset > 0 } }
     }
-    reportTabScrollRoom(bottomInset > 0.dp) { state.roomToEnd() }
+    reportTabScrollRoom(bottomInset > 0.dp) { place().roomToEnd() }
     val kept = remember { KeptClear() }
     val mouse = pointsWithMouse()
-    val bar = rememberScrollBarShown(state) { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
-    val onPage = rememberPageList(state, bar) { Scrollbar(state) }
-    val keys = rememberPageKeyArea(state)
+    val bar = rememberScrollBarShown(state, top)
+    val onPage = rememberPageList(state, bar, scrollbar)
     val clear = rememberClearOfFades(bottomInset)
     Box(modifier = modifier.pageList(onPage).pageKeyArea(keys).watchesPresses(clear).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
         CompositionLocalProvider(LocalKeptClear provides kept, LocalBringIntoViewSpec provides clear) { content() }
         TopScrollFade(scrolled, fadeColor)
-        if (mouse && onPage?.showsOwnBar != false) ShownScrollBar(bar) { Scrollbar(state) }
+        if (mouse && onPage?.showsOwnBar != false) ShownScrollBar(bar) { scrollbar() }
         BottomScrollFade(
             visible = showMore,
             fadeColor = fadeColor,
             bottomInset = bottomInset,
+            showArrow = showArrow,
             kept = kept,
             onScrollDown = {
-                val vp = state.layoutInfo.viewportSize.height
-                val step = if (vp > 0) vp * 0.72f else fallbackStepPx
+                val height = place().height
+                val step = if (height > 0) height * 0.72f else fallbackStepPx
                 scope.launch { if (animate) state.animateScrollBy(step) else state.scrollBy(step) }
             },
         )
     }
 }
+
+/** What a lazy list or grid says about its end, in pixels: its last item in view, the padding after it, and the viewport. */
+private class LazyPlace(val items: Int, val lastIndex: Int?, val lastEnd: Int?, val afterPadding: Int, val viewportEnd: Int, val height: Int) {
+    /**
+     * How far it can still scroll towards its end: unknown (null) while it has no items, a long way
+     * while its last item is out of sight, otherwise to the end of its padding.
+     */
+    fun roomToEnd(): Float? = when {
+        items == 0 || lastIndex == null || lastEnd == null -> null
+        lastIndex < items - 1 -> Float.POSITIVE_INFINITY
+        else -> (lastEnd + afterPadding - viewportEnd).coerceAtLeast(0).toFloat()
+    }
+}
+
+private fun LazyListState.place(): LazyPlace = with(layoutInfo) {
+    val last = visibleItemsInfo.lastOrNull()
+    LazyPlace(totalItemsCount, last?.index, last?.let { it.offset + it.size }, afterContentPadding, viewportEndOffset, viewportSize.height)
+}
+
+private fun LazyGridState.place(): LazyPlace = with(layoutInfo) {
+    val last = visibleItemsInfo.lastOrNull()
+    LazyPlace(totalItemsCount, last?.index, last?.let { it.offset.y + it.size.height }, afterContentPadding, viewportEndOffset, viewportSize.height)
+}
+
+/** How far a lazy list can still scroll towards its end, in pixels; see [LazyPlace.roomToEnd]. */
+fun LazyListState.roomToEnd(): Float? = place().roomToEnd()
+
+/** How far a lazy grid can still scroll towards its end, in pixels; see [LazyPlace.roomToEnd]. */
+fun LazyGridState.roomToEnd(): Float? = place().roomToEnd()
 
 /**
  * Once the content has scrolled, it fades out just under the top edge, so it doesn't run straight
@@ -405,7 +382,7 @@ private fun BoxScope.BottomScrollFade(
     bottomInset: Dp,
     kept: KeptClear,
     onScrollDown: () -> Unit,
-    showArrow: Boolean = !pointsWithMouse(),
+    showArrow: Boolean,
 ) {
     val animate = LocalAnimations.current
     val ms = animMs(200)

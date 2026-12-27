@@ -70,7 +70,7 @@ Code: `ui/components`, `core/practice`, `TrainerResults` and the setup classes i
 - `Round` keeps the order of a round, the misses, and which of them were put right when they came back (`putRight`). A missed question comes back once at the end (three questions later in Conjugation), and only first tries count. A round never becomes part of the learner's progress, so there is no second queue.
 - **Practise what you missed** at the end of a round asks only the questions got wrong the first time, as a round of their own, and can be pressed again after that one. It leaves the kept result and a lesson's score as they were, and doesn't count as another lesson or set of drills practised. `Rounds` (`rememberRounds`) holds which round is on, and what it asks, for the pages that keep their round themselves. `EndChoices` draws the buttons, with what was missed first and another round after it.
 - Android can close the app in the middle of a round. One held on the page is saved by `rememberRound`, and one held in a view model by `KeepRound`, which writes it as text (`saved` and `restore`). It is built again from its seed and checked against what was saved.
-- `RoundBar` is the top bar of a round and of its end. `Ask` draws the question, `ShowAnswer` gives a typed one up, and `EndPage` with `MissedSentences` or `ReviewList` makes the end. `ReviewList` shows as many of the missed words as the page has room for, and at least three.
+- `RoundBar` is the top bar of a round and of its end. `Ask` draws the question, `TypedAnswer` takes a typed answer or gives it up with **Show answer**, and `EndPage` with `MissedSentences` or `ReviewList` makes the end. `ReviewList` shows as many of the missed words as the page has room for, and at least three.
 - Lists that fold use `shownAtFirst` (`ui/components/Few.kt`), so a button for the rest never hides only one or two rows.
 - `AppServices.keepResult` stores the last round of each trainer (`Trainer`) in `Settings.trainerResults` (key `trainer_results`). Only a round the card started is stored. A single tense, a single kind of question, one verb from the search, a link from a lesson, and one mistake's own drills leave both the result and the choice alone.
 
@@ -130,7 +130,7 @@ Up to A2, a new learner first chooses each French form from three (`ConjugationO
 
 #### Verbs with missing forms
 
-Verbs only used in the third person (*advenir*, *résulter*, *incomber*, *urger*, *boumer*, *échoir*, *éclore*, *seoir*, *s'ensuivre*), and *importer* as "to matter", are asked for il and ils alone, and never in the imperative. *Renaître* isn't asked in the compound tenses (`FrenchConjugator.compoundTensesUnused`). A verb that lacks some forms (*faillir*, *frire*, *clore*, *choir*, *paître*, *forfaire*) is asked only what it has, since `conjugate` leaves out a tense French doesn't use and blanks a person it doesn't use.
+Verbs only used in the third person (*advenir*, *résulter*, *incomber*, *urger*, *boumer*, *échoir*, *éclore*, *seoir*), and *importer* as "to matter", are asked for il and ils alone, and never in the imperative. *S'ensuivre*, which is hardly used but in *il s'ensuit que*, isn't asked. *Renaître* isn't asked in the compound tenses (`FrenchConjugator.compoundTensesUnused`). A verb that lacks some forms (*faillir*, *frire*, *clore*, *choir*, *paître*, *forfaire*) is asked only what it has, since `conjugate` leaves out a tense French doesn't use and blanks a person it doesn't use.
 
 #### Rounds
 
@@ -142,7 +142,7 @@ Verbs only used in the third person (*advenir*, *résulter*, *incomber*, *urger*
 
 #### A verb's page
 
-It shows every tense of `FrenchConjugator.conjugate`, then the forms that take no subject under **Other forms** (`VerbConjugation.otherForms`), with their English from `EnglishVerbGloss.otherForm`. A blanked person has no row, and a verb with no past participle in use (*seoir*, *paître*) says it has no compound tenses. A line above the tenses says when the verb takes the other auxiliary. The participle doesn't agree where *se* is an indirect object (*elle s'est coltiné la vaisselle*, `INVARIABLE_REFLEXIVE`). When the verb's adjective or noun is spelled unlike its present participle (*fatigant*, *fatiguant*; *président*, *présidant*), a row names it and opens its card, and that card links back. The pairs are a hand-checked list in `ParticipleWords`.
+The conjugations (`ConjugationSection`) are a folded panel above the synonyms. It shows every tense of `FrenchConjugator.conjugate`, then the forms that take no subject under **Other forms** (`VerbConjugation.otherForms`), with their English from `EnglishVerbGloss.otherForm`. A verb whose card only teaches it with *se* has that in its title (*se réfugier*) and is conjugated with it. So is one whose title stands without it because of another form, such as *gorger*, which also teaches *gorgé de* (`VerbSenses.conjugated`). A blanked person has no row, and a verb with no past participle in use (*seoir*, *paître*) says it has no compound tenses. A line above the tenses says when the verb takes the other auxiliary. The participle doesn't agree where *se* is an indirect object (*elle s'est coltiné la vaisselle*, `INVARIABLE_REFLEXIVE`). When the verb's adjective or noun is spelled unlike its present participle (*fatigant*, *fatiguant*; *président*, *présidant*), a row names it and opens its card, and that card links back. The pairs are a hand-checked list in `ParticipleWords`.
 
 Tense names stay in French in every interface language. An English interface adds a short hint (`tenseHint`) under the tense chips on a word's page and on the question's tag. Parts of speech work the same way: `PosTag` shows *nom · noun* in English, from the names listed in `PartOfSpeech`. `BundledDeckTest` fails on a part of speech the list lacks.
 
@@ -204,7 +204,7 @@ Code: `ui/lessons`, `core/lessons`.
 
 `ContentRepository.lessons()` reads `lessons.json` once.
 
-- The list (`LessonsList`) shows one level at a time, with how many of its lessons are done and the finished ones folded under a button. The next lesson stands in a panel above the others, on the level it belongs to. Each row has the lesson's grammar point.
+- The list (`LessonsList`) shows one level at a time, with how many of its lessons are done and the finished ones folded under a button. The next lesson stands in a panel above the others, on the level it belongs to. A row, like that panel, names the lesson's grammar point ("Grammar: présent de narration") only where the title and the goal don't say it already (`GrammarPoints.beside`). The top of the lesson's own page does the same.
 - `NextStep.lesson` picks the one next lesson that Learn and Today both show. `LessonLibrary` works out, for each lesson, the share of its words that aren't new to the learner. `Lessons.suggest` then orders them: the learner's level first, then what they left behind one level below, then the level above. Someone who has done less than a quarter of the level below, having started above it, goes straight on to the next level. A level goes in the order of the library. From A2 on, a lesson with more of its words started moves up, past about a third of the level at most; at A1 the words don't count. A lesson waits for those in its `after` that aren't done, unless they are below the learner's level. A lesson's page says how many of its words the learner knows, which is a stricter count ([STUDYING.md](STUDYING.md#words-known-and-words-started)).
 - The reading page has the idea, key phrases with audio, sections of examples, a conversation, and the lesson's words, which can be moved to the front of the new cards.
 - `Lessons.round` builds the practice round from the hand-written exercises. **Another round** takes four of them and up to ten build-the-sentence exercises made from the examples. These aren't typed translations, since an example lists only other orders of its own words (`accept` on the line), not every right answer.
@@ -316,7 +316,7 @@ Code: `ui/entry`, `data/WordSentences.kt`, `core/text/SentencePairs.kt`.
 
 The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its synonyms, opposites, and examples come next. Then come the common mistakes about it, the constructions, linking words, and expressions that use it, and **Where you'll meet it**. These are looked up in the decks, lessons, and texts and can take a moment longer, so nothing above them moves under a finger.
 
-The line under the translation (`core/text/Inflections.kt`) gives the forms a learner can't guess: *belle*, *yeux*, *il est né*. It leaves regular ones out. A plural in *-s* is there where the ending makes one expect *-x* (*fatals*, *festivals*, *pneus*), or where the *-s* is inside a compound (*arcs-en-ciel*). A few adjectives, such as *marron* and *orange*, and a few compound nouns, such as *tête-à-tête* and *pot-au-feu*, are said never to change (`INVARIABLE`, `INVARIABLE_NOUNS`). A compound with two plurals shows both (*nouveau-nés, nouveaux-nés*).
+The line under the translation (`core/text/Inflections.kt`) gives the forms a learner can't guess: *belle*, *yeux*, *il est né*. It leaves regular ones out. On a verb's own page, the conjugations give the past participle and auxiliary instead (`EntryMeaning(past = false)`). A plural in *-s* is there where the ending makes one expect *-x* (*fatals*, *festivals*, *pneus*), or where the *-s* is inside a compound (*arcs-en-ciel*). A few adjectives, such as *marron* and *orange*, and a few compound nouns, such as *tête-à-tête* and *pot-au-feu*, are said never to change (`INVARIABLE`, `INVARIABLE_NOUNS`). A compound with two plurals shows both (*nouveau-nés, nouveaux-nés*).
 
 #### Constructions and expressions
 
@@ -373,7 +373,7 @@ Code: `ui/wordlist`, `core/wordlist`, `data/WordLists.kt`.
 - `WordList.read` takes one word or expression to a line. The English comes after a tab, an equals sign, or an arrow, and failing those a semicolon, a dash between spaces, or a colon. When nearly every line has one comma and nothing else, the comma is what stands between them. Bullets and numbers in front are dropped. A line without French, or too long for a card, is listed with its number and the reason. A list of more than 500 lines or 40,000 characters is refused, with both numbers, and not cut.
 - `ListFile` reads text and CSV files as UTF-8, UTF-16, or Windows-1252, and the text files of Anki. Where the columns have names it takes the French and the English, and otherwise the first two that hold words. A column of genders is used, and the page says how many others were left out. A spreadsheet or a PDF isn't read, and the message says to save it as CSV or to copy the cells.
 - `ListedFrench` reads the gender from the article and from marks such as (f) or (pl), also in « valise, une » and « un/une élève ».
-- `ListMatcher` finds the cards with `WordMarker`. A card counts when the word is its dictionary form, whether masculine, feminine, or reflexive. Another form, such as a plural, or a word with an accent missing is only offered. It also tells which side is the French, and the page has a button to swap the two when most lines find no card.
+- `ListMatcher` finds the cards with `WordMarker`. A card counts when the word is its dictionary form, whether masculine, feminine, or reflexive. Another form, such as a plural, or a word with an accent missing is only offered. A number in figures finds its card, so "4 = four" is *quatre*. It also tells which side is the French, and the page has a button to swap the two when most lines find no card.
 - What is still to decide comes first, under **To look at**: several cards for one spelling, a near form, an English that the card doesn't have (OuiLearn's card is picked until the learner says otherwise), and a word without a card or an English. Any word can be left out. One marked **Ignored** starts left out, and one already among the learner's cards stays as it is.
 - `WordLists.add` saves everything in one transaction: the cards of the learner's own, the priority of each word (see [the order of new cards](STUDYING.md#the-order-of-new-cards)), and a note of the kind `Pasted` with the list as it was written and its words in `note_words`. The page then opens that note, which has **Practise these**. `undo` takes all of it back, except what has been studied or changed since.
 
@@ -405,7 +405,7 @@ Code: `ui/components/Links.kt`.
 | A common mistake | Its grammar points (`GrammarPoints.forMistake`) |
 | A text | Its lessons and topics, and up to three of the grammar points that quote it |
 | A word | Its topics, and every lesson and text that uses it |
-| A verb's conjugation | Questions on that verb. A verb whose card only has a meaning with *se* is asked that way (`ConjugationVerb.of`): the page of *réfugier* leads to *se réfugier* |
+| A verb's conjugation | Questions on that verb. A verb whose card only has a meaning with *se* is asked that way (`ConjugationVerb.of`): the page of *gorger* leads to *se gorger* |
 | Another way to say an expression, in a situation | Its card, when it has one (`DeckRepository.namedBeside`) |
 
 - The reverse links are worked out when a screen opens. For a word's lessons and texts (`WordFinder.lessonUses()` and `textUses()`), everything is read with the word finder once, on the first page that needs it, and the result is kept with that finder.
@@ -457,6 +457,8 @@ Equal matches go by level and frequency. A grammar word counts as A1, after the 
 #### Finding phrases and spellings
 
 - A phrase is found as it is said: *casser les pieds à quelqu'un* finds *casser les pieds à qqn*, and *ne jamais* finds *ne… jamais*. An expression typed whole comes before the words in it, also without its article, its reflexive pronoun, or its *à qqn* (`BrowseSearch.names`): *poser un lapin*, *casser la tête* for *se casser la tête*. So does a meaning with a bracket in it, "to give a hand" for "to give (someone) a hand" (`BrowseSearch.phraseMeanings`). These names and meanings are read from every card once (`CardPhrases`), and again only when the text of a card changes. A hyphen and a space are the same (*rendez vous*), and a name typed without its hyphen or apostrophe is found by its letters when nothing is written that way (*aujourdhui*, `BrowseSearch.letters`). "Far-fetched" lists *tiré par les cheveux* before *far*.
+- One or two letters are found only where a word starts: *a* isn't found in *chat*.
+- In an English phrase, its small words aren't read as French: "a cup of tea" doesn't list *avoir*. An everyday English word such as "of" or "the" tells that the phrase is English (`WordLookup`).
 - A number typed in figures finds its card (`Figures`): *4* finds *quatre* and then *quatrième*, and *2e* or *2nd* finds *deuxième*, *second*, and *deux*. *1000*, *1 000*, and *1,000* are the same. After them come the cards that have the same figures by themselves, so *4* finds neither *49.3* nor "14". A number without a card finds the cards it is made of, *quarante* and *sept* for *47*, and the search says how it is written.
 - An apostrophe that was left out is put back when what was typed is no word: *jaime* is *j'aime*, *lhomme* is *l'homme* (`WordMarker.withApostrophes`). A last word that may still be on its way stays as typed: *le mélan* finds *mélange*.
 - A word spelled as typed but for its accents gives way to a card whose first meaning is the English that was typed: "hair" finds *poil* before *haïr*. When an accent was typed, a form with that accent comes first: *porté* finds *porter* before *porte*.
@@ -464,7 +466,7 @@ Equal matches go by level and frequency. A grammar word counts as A1, after the 
 - An American word that British English spells another way in one sense finds both, so "check" finds *chèque* and "practice" *pratiquer* (`EnglishSpelling.otherReading`).
 - English is found in another form than the card's: a plural (*wolves*: *loup*, `EnglishPlurals`), a past or an "-ing" form (*went*: *aller*, *gave up*: *abandonner*), "bigger" and "biggest", and a sentence about oneself (*I'm late*: *être en retard*, *I'm working*: *travailler*). `EnglishInflections` has the regular endings as rules and the irregular verbs in a table. What it gives is compared with whole meanings only, because a rule also makes words that don't exist.
 - A whole English sentence leads to the French for it, in other words too: "what is your name" finds "What's your name?", and "how much does it cost" finds "How much is it?". `EnglishSayings.SAME` has those pairs. Commas and a "please" at the end make no difference. A card whose meaning is written as typed comes before one that says it in other words. A few everyday sentences have no card, but stand as an example on a word's page. The search then shows the sentence itself, with the word under it: "I'm thirsty" gives « j'ai soif », on the page of *soif* (`EnglishSayings.SAID`). `EnglishInflectionsTest` checks that each page still has its sentence.
-- A card is also found by the other English answers it takes (`Entry.accept`), after the cards that show that meaning: "blow dryer" finds *sèche-cheveux*. Only whole answers count. An English word may be typed together, apart, or with a hyphen: "hair dryer", "co-worker". `EnglishAnswers` is read from the cards once, after the page opens. A search made before that is made again.
+- A card is also found by the other English answers it takes (`Entry.accept`), after the cards that show that meaning: "blow dryer" finds *sèche-cheveux*. Only whole answers count. An English word may be typed together, apart, or with a hyphen: "hair dryer", "co-worker". The plural of an answer is found too, after the cards that show the word: "flashcards" finds *fiche*. `EnglishAnswers` is read from the cards once, after the page opens. A search made before that is made again.
 - The search field turns off autocorrection on Android and iOS, so a French word isn't corrected into an English one.
 
 #### Strict accents
@@ -620,6 +622,7 @@ The page leads with the words known. Everything that isn't about the next step i
 - **Still slipping** has the words answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words and those of a region the learner doesn't study. **Practise these** opens free practice with them (`StudyRoute.words`, `StudyRepository.practiceWords`), so no review is saved and the schedule stays as it is.
 - **Your routine**, or the name the routine has, comes second, at the top of the second column on a wide window. While it is only flashcards, it has a link to add a step, and for someone with fewer than 30 study days in the calendar (`Overview.isNew`) one to [the plan for the first two weeks](#the-first-two-weeks). It has the days of this week, the streak, up to six of today's steps with how far each one is, and the long-term goals. When there are more than six steps, four of them show, those still to do first, and a link to the routine page says how many are left out.
 - The week (`WeekRow`) has no dates, since a number in a circle reads as a count of the day's reviews. A tick is a day that is done, a tint one with something done, a dash one that went by, a dot a day of rest, and a pale ring a day to come or one before the first review. Today has a strong ring and its name in bold.
+- A step (`StepMark`, here and on Today) has a rounded square, filled with a tick once it is done and empty before that. The count in its row says how far it is.
 - While the routine is flashcards every day (`RoutineToday.followsGoal`), its week and streak are those of the daily goal, so Progress never shows two streaks that mean the same. With any other step, with rest days, or while a streak from a time with rest days is the longer one, the card shows the routine's own streak, and the row **Calendar and reviews** says how many days in a row the goal was met.
 - **Show my routine** on the routine page (`Routine.enabled`) takes the card away, here and on Today. **This week** then has its place on Progress, with the days the goal was met and the goal's streak, and a row at the end offers to set up a routine.
 - `ProgressPartRoute` opens one of two pages (`ProgressPart`): the study calendar with the charts, and the lessons and texts with stars and points. A wide layout has the calendar, the last 30 days, and the lessons of each level on the page as well.
@@ -650,6 +653,7 @@ English, France French, or Québec French.
 - The few strings Android shows itself (the app's name, notifications, launcher shortcuts, and the widget) are also needed as Android resources. `tools/build_android_strings.py` copies into `app/src/main/res` every string named as `R.string` or `R.plurals` in the app's code, or as `@string` in its resource files.
 - On Android 13+ the choice is stored by the system through `LocaleManager`, and it also appears in the app's system language settings (`res/xml/locales_config.xml`). On older versions it is kept in a small preferences file and applied in `attachBaseContext` of the application and the activity.
 - A change of language doesn't restart the screen. The activity handles `locale` configuration changes itself, and the `layoutDirection` and `screenLayout` changes Android sends with them (`android:configChanges`), sets the new default locale, and passes the tag to `InterfaceLanguage` (`ui/components/InterfaceLanguage.kt`). That provides a new `LocalResourceReader`, so every string under it loads again in the new language while the state stays. The desktop window does the same with `Languages.shown`, menu bar and tray included.
+- A change of size, a keyboard or a mouse that comes or goes, and a second screen with another density don't restart it either. The manifest names them all in `android:configChanges`, since only Android 17 leaves a page alone by itself when a keyboard is attached.
 - Setup and Settings offer the three languages by name, with no Default choice. Following the device (`AppLanguage.System`) shows as the language it gives, or English when the device's language is one the app doesn't have. Picking that language keeps following the device (`AppLanguage.shown` and `AppLanguage.choose`). `AppLanguage.fromTag` takes the same language and country, then the language alone.
 - Android 13+ keeps the choice outside the app's data. So the first setup after the data is cleared puts it back to following the device (`LanguageSettings.defaultOnFirstSetup`, marked in that same preferences file). **Reset OuiLearn** does the same with the English spelling.
 - Topics and situations carry optional `title_fr`, `summary_fr`, and `prompt_fr` fields, and `frenchUi()` picks them.
@@ -740,7 +744,7 @@ Code: `ui/components/Haptics.kt`, `ui/platform/Sounds.kt`, `sound/Sounds.kt` in 
 
 ### Wide screens
 
-Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`.
+Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`, `ui/components/Fold.kt`.
 
 `LocalWideLayout` is true from 600 dp wide (`WIDE_SCREEN_DP`), which takes in a phone turned on its side, while **Wide layout** is on (`Settings.wideLayout`, key `wide_layout`). Every layout below goes by the width, so a tablet and a computer show the same at the same size.
 
@@ -754,6 +758,27 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`.
 | 1280 dp | Progress has three columns |
 | 1400 dp | Conjugation shows all its tenses, the phrase trainers eight phrases, and **Le or la?** four columns of endings |
 | 1840 dp | A page grows no wider (`LargePageWidth`) and stands in the middle |
+
+#### A phone that folds, half open
+
+While a phone stands half open, a page splits at its fold: what is read goes on one half, and what is pressed on the other. **Follow the fold when half open** (`Settings.followFold`, key `follow_fold`, on by default) turns that off. Only a phone that folds has the switch, under **Settings** → **Appearance**.
+
+| Page | Fold across, as a phone stood on a table | Fold down the middle, as a book |
+| --- | --- | --- |
+| Study | The question above, the answer and its buttons below | Left and right |
+| A typed answer | The field above, the accents and buttons below. With less than 420 dp below the fold the keyboard fills that half, and everything stays above | In Study the card and its field on the left, the accents and buttons on the right. In drills, trainers, and a lesson's questions, the field is on the right too, with its accents and buttons |
+| Drills, trainers, and a lesson's questions | The question above, the choices and the feedback below | Left and right |
+| The end of a session or a round | How it went and what to look at again above, what to do next below | Left and right |
+| Easier words | The word above, the four choices below | Left and right |
+| A text | The word that was tapped, or the listening controls, below | The text on the left, and its overview, the word, or the controls on the right. With the English on, each paragraph faces its translation |
+| A lesson, a situation, a word's page | As on a flat screen | The overview takes the right half |
+| A list with a page beside it | As on a flat screen | The two meet at the fold |
+
+- The Android app asks `WindowInfoTracker` for the fold (`hinge` in `PhoneHinge.kt`) and hands it on as `LocalHinge`. On Android 12L it doesn't ask, since that version closes an app that listens when the phone is shut. The pages split only once the phone has stood half open for 400 ms (`HALF_OPEN_MS`), so opening it changes nothing on the way.
+- `LocalFold` is the fold a page splits at. It is null on a flat screen, with the switch off, and where a half has less than 216 dp, times the text size (`Fold.usable`).
+- 16 dp on each side of the fold stay empty (`Fold.margin`).
+- A word, or a short meaning, that has its half to itself is 1.25 times as large while it takes no more than a third of that half (`largerInHalf`). Sentences and questions keep their size. At any text size a word gets smaller before it breaks (`keepingWhole`).
+- Today, Progress, Settings, setup, and the lists with a fold across them stay as they are.
 
 #### The tabs on a phone
 
@@ -818,6 +843,8 @@ With a mouse, the main list's `Scrollbar` is drawn at the page's far edge instea
 
 On a tablet's touch screen (`tabletScreen`: shorter side from 600 dp, no mouse, no screen reader), a pinch changes `Settings.uiTextScale` in the slider's steps (`steppedTextScale`). `Modifier.pinchTextSize` reads two fingers before the page does: one step for each tenth their distance changes by, never for less than twice the touch slop. The Android host and each iOS page use it (`textSizePinch`), and the desktop window does the same from the mouse and the trackpad ([DESKTOP.md](DESKTOP.md#text-size)).
 
+A mouse or a trackpad on any Android device changes it as well (`Modifier.wheelTextSize`): Ctrl and scrolling, one step for each notch of the wheel (`ScrollZoom`, which the desktop window uses too), and a pinch on a trackpad from Android 14 on, which Compose reports as a change of scale. The steps that come while a size is being saved are saved together (`TextSizeSteps`). Settings names Ctrl and scrolling under **App text size** while a keyboard is attached.
+
 `TextSizePopup` shows the setting's name and value over the page after each such change, with − and + buttons. It stays while the pointer or the focus is on it, and goes 1.6 seconds after either leaves.
 
 ### Keyboard
@@ -826,7 +853,7 @@ Code: `ui/components/Shortcuts.kt`, `ui/components/ShortcutTable.kt`, `ui/compon
 
 Every shortcut is listed once, in `AppShortcuts`. The root's keys, the desktop menu bar, and the shortcut list on Ctrl / or F1 (`ShortcutSheet.kt`) all read that table, so they can't disagree. [DESKTOP.md](DESKTOP.md#menus-and-keys) has the keys that work everywhere.
 
-- The root of `OuiLearnNavHost` holds the keyboard focus whenever nothing else does. It passes each key to the `KeyHandlers` that screens register with `KeyHandler`, newest first. A text field with the focus keeps the keys it types. The keys for the search and the five pages are caught at the root before any screen. On a Mac they use Cmd: `commandIsMeta` is true and `commandKey` labels them ⌘.
+- The root of `OuiLearnNavHost` holds the keyboard focus whenever nothing else does. It passes each key to the `KeyHandlers` that screens register with `KeyHandler`, newest first. A text field with the focus keeps the keys it types. Android does nothing with Esc on a page, so `OuiLearnActivity` takes it as Back, except on the first page, where it would close the app. The keys for the search and the five pages are caught at the root before any screen. On a Mac they use Cmd: `commandIsMeta` is true and `commandKey` labels them ⌘.
 - Today registers Enter (start the cards). Study registers Space and Enter (show the answer), 1 to 4 (grade), and Ctrl Z (undo). The word list registers the up and down arrows beside a word, and also catches them while its search field has the focus. They start from the row with the focus and take it along.
 - `PageKeys.watch` sees every key first. It knows whether a key or the pointer was used last (`byKeys`), and whether Enter or Space is still held down (`repeats`). A held key doesn't reach the screens again, so the Enter that checks an answer doesn't also call Next.
 - A page left with a key keeps the place of the row or button that had the focus, and gives the focus back when the learner returns (`KeptFocus`, in `GivesFocusBack` at the root). A change of tab starts afresh.
@@ -842,7 +869,7 @@ Every shortcut is listed once, in `AppShortcuts`. The root's keys, the desktop m
 
 Code: `ui/components/PointerInput.kt`, with `android` and `jvm` versions.
 
-`RightClickMenu`, `SelectableText`, and `Scrollbar` leave the content as it is on Android. On the desktop they use Compose's menus, selection, and scrollbars. `WordMenu` puts the same word menu on Browse, a topic's words, and Progress's hardest words. `SelectableText` can take the whole of a paragraph (`copy`), which a right-click then offers to copy, since a selection can't start on a word that opens its meaning. With `ofPage`, a `RightClickMenu` also opens on Shift F10 or the menu key when nothing on the page has the focus, as on a study card.
+`RightClickMenu`, `SelectableText`, and `Scrollbar` use Compose's menus, selection, and scrollbars on the desktop. On Android, a right-click, Shift F10, or the menu key opens the same menus as Material's own, a finger or a pen opens none, and text can't be selected. The press of the right button is taken before the row sees it, since Android's rows count it as a tap. `WordMenu` puts the same word menu on Browse, a topic's words, and Progress's hardest words. `SelectableText` can take the whole of a paragraph (`copy`), which a right-click then offers to copy, since a selection can't start on a word that opens its meaning. This works on Android too. With `ofPage`, a `RightClickMenu` also opens on Shift F10 or the menu key when nothing on the page has the focus, as on a study card.
 
 `Modifier.bleed` lets a row's frame and press reach a little past its text, and `Theme.kt` turns on Material's frame for the keyboard focus.
 
@@ -894,6 +921,16 @@ Builds pre-filled GitHub issue URLs. The app itself sends nothing. Issue titles 
 - The learner chooses the problem before **Continue to GitHub** can be pressed, so no report goes out with the first one by mistake.
 - `ReportButton` (in `ui/entry/ReportDialog.kt`) is the flag that opens it. The learner's own cards have none, since a report would publish them, nor do questions about them in Le or la. It is on cards in review, a word's page, a grammar word, a lesson, a text, a situation and its practice, a common mistake and each of its questions, a topic's word list, and the current question in Le or la (word or ending rule) and Conjugation.
 - Every flag hides while **Report buttons** is off (`Settings.reportButtons`, key `report_buttons`).
+
+**Rate OuiLearn**, under **Settings → Help and about**, opens the app's page in the store the copy came from (`AppServices.storeListing`), and only a copy from a store has the row. If the store's app is turned off, the page opens in the browser.
+
+- There is one Android build for every store, so `GooglePlayListing.kt` asks Android who installed it. The row is there only when the answer is Google Play. A copy from GitHub or F-Droid gets it once Google Play installs an update over it.
+- On a computer, only the Microsoft Store copy has it (`MicrosoftStoreListing.kt`). It opens the Store where a review is written.
+- The iPhone and iPad app doesn't have it.
+
+`RateCard` says so once above the list in Settings, to someone whose copy has the row. `RateOffer` says when: seven study days after the first answer, with study on another day since. Closing the card, opening the store from it, and the row itself all count as the answer, kept as `rate` in `Settings.declinedOffers`. That set is in backups, so nobody who restores one is asked again. Settings draws its list together with the card. If the database takes longer than a second to answer, the list comes without it, and the card waits for another visit (`inTime` in `SettingsViewModel.kt`).
+
+**Share OuiLearn**, the row after it, is in every copy. It sends one sentence and a link through the device's share menu, or copies them on a computer. The link goes to the store the copy came from (`StoreListing.page`), and to GitHub from any other copy.
 
 ## Around the app
 

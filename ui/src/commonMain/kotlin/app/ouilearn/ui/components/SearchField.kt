@@ -54,7 +54,7 @@ fun SearchField(query: String, onQuery: (String) -> Unit, hint: String, modifier
     val keyboard = LocalSoftwareKeyboardController.current
     OutlinedTextField(
         value = query,
-        onValueChange = onQuery,
+        onValueChange = { onQuery(it.within(query)) },
         modifier = if (name == null) modifier else modifier.semantics { contentDescription = name },
         singleLine = true,
         // Its own text size, in a top bar too, which would give it a title's.

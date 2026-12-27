@@ -91,6 +91,9 @@ class AppData(
     /** Whether this start had to finish a restore. */
     private var restoreFinished = false
 
+    /** Whether the database had no words yet as it opened: a new one, or one made from what a damaged one still held. */
+    private var hadNoDecks = false
+
     init {
         // Read once here, before the routine follows it, so every screen has progress from its
         // first frame and the routine never sees an empty day that then fills up.
@@ -101,6 +104,7 @@ class AppData(
                 progress.load()
                 // Before any page reads the settings, or a restore made in setup would ask for everything again.
                 restoreFinished = finishRestore()
+                hadNoDecks = !database.entries().hasDecks()
             }
         } catch (e: Exception) {
             // Nothing else has read the database yet, so it can close, and be opened again later.
@@ -138,7 +142,7 @@ class AppData(
 
     override val routine = RoutineTracker(database, settings, activityProgress, lessonProgress, scope, log, looks = looks)
     override val routines = Routines(settings, activityProgress, weekOf = courses::weekOf)
-    private val breaks = BreakTracker(StudyRepository(database), settings, scope, log, looks = looks)
+    private val breaks = BreakTracker(StudyRepository(database), settings, scope, log, looks = looks, cardsAreThere = { if (hadNoDecks) deckReady.first { it } })
     override val share = ShareRepository(stats, settings, lessonProgress, activityProgress, content)
     override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
 
@@ -159,7 +163,7 @@ class AppData(
      * disk say, the learner studies the cards already there.
      */
     fun start(): Job = scope.launch {
-        tried("keep the backups of a lost database") { if (database.cards().count() == 0) settings.keepBackupsSoFar() }
+        tried("keep the backups of a lost database") { if (!database.entries().hasDecks()) settings.keepBackupsSoFar() }
         try {
             ids.update()
         } catch (e: Exception) {

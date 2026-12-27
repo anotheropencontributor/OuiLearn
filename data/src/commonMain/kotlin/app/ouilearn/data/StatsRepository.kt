@@ -284,6 +284,14 @@ class StatsRepository(
         return db.reviews().firstAfter(0)?.let { day.dayNumber(nowMillis()) - day.dayNumber(it) < days } != false
     }
 
+    /** Whether the learner began at least [days] study days ago and has studied on another day since. As quick as [isNew]. */
+    suspend fun hasStudiedSince(days: Int): Boolean {
+        val day = StudyDay(settings.current().dayStartHour)
+        val first = db.reviews().firstAfter(0) ?: return false
+        if (day.dayNumber(nowMillis()) - day.dayNumber(first) < days) return false
+        return db.reviews().firstAfter(day.end(first) - 1) != null
+    }
+
     fun overview(): Flow<Overview> = withDay { s, now ->
         val day = StudyDay(s.dayStartHour)
         val today = day.date(now)

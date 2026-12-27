@@ -386,10 +386,12 @@ class BrowseViewModel(
         val seen = HashSet<String>()
         val out = ArrayList<BrowseItem.VerbForm>()
         for (row in verbs) {
-            val conj = app.ouilearn.core.text.FrenchConjugator.conjugate(row.term, "verbe") ?: continue
+            // « réfugie » for « se réfugier », not « me réfugie ».
+            val verb = row.term.removePrefix("se ").removePrefix("s'")
+            val conj = app.ouilearn.core.text.FrenchConjugator.conjugate(verb, "verbe") ?: continue
             fun addForm(raw: String) {
                 val f = raw.trim()
-                if (f.isEmpty() || ' ' in f || f.equals(row.term, ignoreCase = true)) return
+                if (f.isEmpty() || ' ' in f || f.equals(verb, ignoreCase = true)) return
                 if (seen.add("${f.lowercase()}|${row.id}")) {
                     out += BrowseItem.VerbForm(form = f, row = row)
                 }
@@ -591,6 +593,8 @@ class BrowseViewModel(
             val withTo = if (asVerb) input.answers?.withTo(query).orEmpty() else emptySet()
             input.answers?.of(query).orEmpty().let { ids -> if (asVerb) ids.filterTo(HashSet()) { it in withTo || "to " in idx.byId[it]?.gloss.orEmpty() } else ids }
         }
+        // "Flashcards" is of "flashcard". The cards with the word itself in their meanings go first, as "teachers" has « professeur » before « maître ».
+        val answeredByPlural = if (search.isEmpty || figures != null || hasAccents || answered.isNotEmpty()) emptySet() else input.answers?.ofPlural(query).orEmpty()
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
 
@@ -668,7 +672,7 @@ class BrowseViewModel(
             val byName = named[row.id]
             val said = search.said?.takeIf { it.card == row.id }
             val number = numbers.indexOf(row.id)
-            if ((textMatch || form != null || byName != null || said != null || number >= 0 || row.id in answered) && matchesFilters(row) && listed(row)) {
+            if ((textMatch || form != null || byName != null || said != null || number >= 0 || row.id in answered || row.id in answeredByPlural) && matchesFilters(row) && listed(row)) {
                 if (row.isWord) words++ else expressions++
                 if (!inPart(row)) return@forEachIndexed
                 if (choices.isNotEmpty()) {
@@ -685,7 +689,13 @@ class BrowseViewModel(
                         !textMatch -> Int.MAX_VALUE
                         onlyByFamily(row, text) -> PLACE_FAMILY
                         else -> bestMatchPlace(text, search, row.gloss)
-                    }.let { if (row.id in answered) minOf(it, PLACE_ANSWER) else it }
+                    }.let {
+                        when (row.id) {
+                            in answered -> minOf(it, PLACE_ANSWER)
+                            in answeredByPlural -> minOf(it, PLACE_LATER_FORM)
+                            else -> it
+                        }
+                    }
                     val byForm = when {
                         form == null -> Int.MAX_VALUE
                         row.id in lookup.partial -> PLACE_FORM_START

@@ -17,6 +17,7 @@ entry a-bon-escient
 entry a-bout-de-souffle
 entry a-but-non-lucratif
 entry a-carreaux
+entry a-ce-soir
 entry a-chaque-jour-suffit-sa-peine
 entry a-condition-de
 entry a-condition-que
@@ -60,6 +61,7 @@ entry a-la-recherche-de
 entry a-la-rigueur
 entry a-la-suite-de
 entry a-la-tienne
+entry a-la-traine
 entry a-la-verite
 entry a-mesure-que
 entry a-mi-chemin
@@ -201,6 +203,7 @@ entry au-debut
 entry au-dedans
 entry au-demeurant
 entry au-fait
+entry au-feu
 entry au-fond
 entry au-lever-du-jour
 entry au-loin
@@ -257,6 +260,7 @@ entry avoir-hate-de
 entry avoir-honte-de
 entry avoir-interet-a
 entry avoir-l-air
+entry avoir-l-etoffe-de
 entry avoir-l-habitude-de
 entry avoir-l-impression
 entry avoir-l-intention-de
@@ -326,6 +330,7 @@ entry beuglement
 entry beurk
 entry beurre-dans-les-epinards
 entry beurre-et-argent-du-beurre
+entry bien-entendu
 entry bien-joue
 entry bien-que
 entry bien-se-passer
@@ -868,6 +873,7 @@ entry douze
 entry droits-humains
 entry drole-d-oiseau
 entry du-bout-des-levres
+entry du-calme
 entry du-coq-a-l-ane
 entry du-coup
 entry du-fait-que
@@ -969,9 +975,11 @@ entry en-stock
 entry en-supposant-que
 entry en-tant-que
 entry en-tout-cas
+entry en-trombe
 entry en-un-clin-d-oeil
 entry en-un-mot
 entry en-un-tour-de-main
+entry en-vadrouille
 entry en-vain
 entry en-venir-a
 entry en-vie
@@ -1006,6 +1014,7 @@ entry espagne
 entry espece
 entry esperer-que
 entry esprit-follet
+entry esprit-frappeur
 entry essayer-de
 entry essence-gaz
 entry est-ce-que
@@ -1063,6 +1072,7 @@ entry etre-en-retard
 entry etre-fait-pour
 entry etre-hors-de-prix
 entry etre-loin-de
+entry etre-mal-barre
 entry etre-oblige-de
 entry etre-pret-a
 entry etre-soupe-au-lait
@@ -1134,6 +1144,7 @@ entry faire-la-sourde-oreille
 entry faire-la-tete
 entry faire-le-pont
 entry faire-le-tour
+entry faire-le-zouave
 entry faire-les-boutiques
 entry faire-les-magasins
 entry faire-office-de
@@ -1216,6 +1227,7 @@ entry fr-assurance-chomage
 entry fr-auto-entrepreneur
 entry fr-avoir-la-dalle
 entry fr-avoir-la-patate
+entry fr-avoir-le-bourdon
 entry fr-avoir-les-boules
 entry fr-baby-sitting
 entry fr-bal-de-promo
@@ -1228,6 +1240,8 @@ entry fr-blette
 entry fr-boite-mail
 entry fr-bureau-de-tabac
 entry fr-c-est-carre
+entry fr-c-est-du-nougat
+entry fr-c-est-du-pipeau
 entry fr-car-scolaire
 entry fr-carte-bleue
 entry fr-carte-grise
@@ -1298,6 +1312,9 @@ entry fr-piquer-un-fard
 entry fr-pisse-froid
 entry fr-poser-un-lapin
 entry fr-premiers-secours
+entry fr-prendre-la-tangente
+entry fr-prendre-un-rateau
+entry fr-prendre-une-gamelle
 entry fr-professeur-des-ecoles
 entry fr-pv
 entry fr-rer
@@ -1535,11 +1552,13 @@ entry ivoirien
 entry ivrogne
 entry j-ai-faim
 entry j-arrive
+entry jamais-de-la-vie
 entry jamais-deux-sans-trois
 entry jambes-a-son-cou
 entry japon
 entry jardin-public
 entry jaser
+entry jaune-d-oeuf
 entry jaune-noun
 entry je-crois-que-oui
 entry je-dois-y-aller
@@ -1599,6 +1618,7 @@ entry la-facture
 entry la-gorge-serree
 entry la-goutte-d-eau
 entry la-langue-bien-pendue
+entry la-lanterne-rouge
 entry la-main-dans-le-sac
 entry la-moutarde-monte
 entry la-nuit-porte-conseil
@@ -1653,6 +1673,7 @@ entry les-doigts-dans-le-nez
 entry les-grands-esprits
 entry les-pendules-a-l-heure
 entry les-pieds-sur-terre
+entry les-tenants-et-les-aboutissants
 entry lettre-adj
 entry lettre-d-information
 entry lever-de-soleil
@@ -22690,10 +22711,13 @@ entry meme-longueur-d-onde
 entry memoire-d-elephant
 entry menager-la-chevre-et-le-chou
 entry mener-en-bateau
+entry mentir-comme-un-arracheur-de-dents
 entry mercatique
 entry merci
 entry merci-beaucoup
+entry merci-d-avance
 entry merci-infiniment
+entry mere-porteuse
 entry methanal
 entry mettre-a-l-epreuve
 entry mettre-a-sac
@@ -22724,6 +22748,7 @@ entry mettre-sa-main-au-feu
 entry mettre-son-grain-de-sel
 entry mettre-sur-le-marche
 entry mettre-sur-pied
+entry mettre-un-bemol
 entry mettre-un-point-d-honneur-a
 entry meuble-adj
 entry mexique
@@ -23008,6 +23033,7 @@ entry n-en-demeure-pas-moins
 entry n-etait
 entry n-importe-comment
 entry n-importe-qui
+entry n-importe-quoi
 entry naja
 entry natalite
 entry national-socialisme
@@ -23147,6 +23173,7 @@ entry parapente
 entry parc-d-attractions
 entry pardon
 entry pardonnable
+entry parler-chiffons
 entry parler-de-la-pluie-et-du-beau-temps
 entry parlez-vous-anglais
 entry participatif
@@ -23186,6 +23213,7 @@ entry pate-a-tartiner
 entry pate-charcuterie
 entry pate-feuilletee
 entry pate-imperial
+entry pate-sablee
 entry patere
 entry pays-bas
 entry pays-en-voie-de-developpement
@@ -23194,8 +23222,10 @@ entry peau-de-l-ours
 entry pecher-sin
 entry pecheur-sinner
 entry peigner-la-girafe
+entry peine-capitale
 entry pelargonium
 entry pendant-ce-temps
+entry pendre-la-cremaillere
 entry pensable
 entry penser-a-infinitif
 entry pension-complete
@@ -23664,6 +23694,7 @@ entry rappeler-a-l-ordre
 entry rasoir-adj
 entry rassis
 entry raticide
+entry raton-laveur
 entry ravigoter
 entry reactionnaire
 entry reassort
@@ -23794,6 +23825,7 @@ entry se-faire-avoir
 entry se-faire-fort-de
 entry se-faire-infinitif
 entry se-faire-mal
+entry se-faire-mousser
 entry se-faire-passer-un-sapin
 entry se-faire-rouler
 entry se-faire-une-raison
@@ -23886,6 +23918,7 @@ entry start-up
 entry station-d-essence
 entry stationnement
 entry steak-hache
+entry stop
 entry stresse
 entry stylo-a-bille
 entry subjectivement
@@ -24112,6 +24145,7 @@ entry tp-costume-de-bain
 entry tp-cotisation
 entry tp-coucher-de-soleil
 entry tp-cout-de-la-vie
+entry tp-covid
 entry tp-creme-solaire
 entry tp-cringe
 entry tp-crise-cardiaque
@@ -24124,6 +24158,7 @@ entry tp-date-de-naissance
 entry tp-date-limite
 entry tp-decouvert
 entry tp-deficit
+entry tp-deg
 entry tp-delai-de-retractation
 entry tp-deleguer
 entry tp-demandeur-d-asile
@@ -24289,6 +24324,7 @@ entry tp-pandemie
 entry tp-paperasse
 entry tp-passer-un-examen
 entry tp-patrimoine
+entry tp-pcq
 entry tp-peage
 entry tp-peche-fruit
 entry tp-pecher
@@ -24448,6 +24484,7 @@ entry trop-pour
 entry trop-tard
 entry trousse-de-premiers-soins
 entry trousse-de-secours
+entry trouver-a-redire
 entry trouver-que
 entry truchement
 entry tsigane
@@ -24455,6 +24492,7 @@ entry tu-aurais-pu
 entry tu-devrais
 entry tu-ferais-mieux-de
 entry tu-ou-vous
+entry tu-parles
 entry tube-a-essai
 entry tue-l-amour
 entry tunisie
@@ -24465,6 +24503,7 @@ entry tutoriel
 entry ubuesque
 entry ukraine
 entry ulna
+entry un-coup-de-semonce
 entry un-instant
 entry un-mal-de-chien
 entry un-max-de

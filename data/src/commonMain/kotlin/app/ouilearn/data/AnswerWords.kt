@@ -193,7 +193,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         val word = AnswerChecker.bareWord(typed)
         // forms.json leaves out a spelling that is only its own headword.
         val spellings = listOf(word, word.replace("oe", "œ"), word.removePrefix("se ").removePrefix("s'")).distinct()
-        val ids = (formsOf()(word) + db.entries().withTerms(spellings).map { it.id }).distinct()
+        val ids = (formsOf()(word) + cardsSpelled(spellings)).distinct()
         if (card.id in ids) return null
         val differences = content.wordDifferences()
         val kind = WordKind.of(card)
@@ -226,9 +226,13 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
     suspend fun readingsOf(typed: String): (String) -> List<String> {
         val answer = AnswerChecker.bareWord(typed)
         val forms = formsOf()
-        val readings = (forms(answer) + db.entries().withTerms(listOf(answer, answer.replace("oe", "œ")).distinct()).map { it.id }).distinct()
+        val readings = (forms(answer) + cardsSpelled(listOf(answer, answer.replace("oe", "œ")).distinct())).distinct()
         return { word -> if (word == answer) readings else forms(word) }
     }
+
+    /** The cards whose headword is one of [words], or else that word with « se »: « terrer » is « se terrer », and no typo for « terrier ». */
+    private suspend fun cardsSpelled(words: List<String>): List<String> =
+        db.entries().withTerms(words).ifEmpty { db.entries().withTerms(words.flatMap { listOf("se $it", "s'$it") }) }.map { it.id }
 
     /**
      * The gender of the nouns in the answer [typed], where its question repeats one as a pronoun: « les

@@ -32,7 +32,7 @@
 <ul>
 <li>French to English, English to French, or both. Flip the card, or type the answer and have gender and accents checked. Listening cards are optional</li>
 <li>See how many words you know at each level, and go over the ones that keep slipping</li>
-<li>Reminders, streaks, a home-screen widget, dark themes, and a wide layout for tablets</li>
+<li>Reminders, streaks, a widget, dark themes, and layouts for tablets and foldable phones</li>
 </ul>
 
 <p><b>Your data</b></p>

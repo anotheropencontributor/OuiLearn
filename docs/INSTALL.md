@@ -213,7 +213,7 @@ An older version of OuiLearn can’t open progress that a newer one has saved. O
 
 If a page says that your device or your disk is full, OuiLearn doesn’t have the 20 MB or so it needs to open your progress. Nothing is lost. Free up some space and choose **Try again**, but don’t uninstall the app or clear its data, since that can delete your progress.
 
-If a page says that your progress can’t be opened, the file it is kept in is damaged. OuiLearn hasn’t deleted it. Choose **Try again** first. If that doesn’t help, choose **Choose a backup** and pick your newest one. OuiLearn keeps the damaged file, as `ouilearn-damaged-` and the date. On a computer, it is in the folder with your progress.
+If a page says that your progress can’t be opened, the file it is kept in is damaged. OuiLearn hasn’t deleted it. Choose **Try again** first. If that doesn’t help, the page lists what can still be read. With **Continue with this progress**, you go on with that. If much is missing and you have a recent backup, choose **Choose a backup** instead. OuiLearn keeps the damaged file, as `ouilearn-damaged-` and the date. On a computer, it is in the folder with your progress.
 
 On a computer, OuiLearn can also say that it can’t use its folder, for example because it was once started with `sudo`. Give the folder back to your account, then choose **Try again**. Another program can also be using the files at that moment, such as one that makes backups. Wait until it has finished.
 

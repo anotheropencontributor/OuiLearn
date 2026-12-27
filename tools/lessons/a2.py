@@ -8,8 +8,8 @@ from model import lesson, section, gap, reply, build, translate
 LESSONS = [
     lesson(
         "a2-weekend", "Tell what you did", "Raconter ce qu'on a fait",
-        "Talk about your weekend with the passé composé (past, a finished action).",
-        "Parler de son week-end au passé composé.",
+        "Talk about your weekend and what happened.",
+        "Parler de son week-end et de ce qui s'est passé.",
         "The passé composé is the everyday past tense: « avoir » in the présent (present tense) + a past participle. -er verbs end in -é (j'ai mangé), many -ir "
         "verbs in -i (j'ai fini), and verbs like attendre in -u (j'ai attendu). Common irregular ones are worth learning by heart: fait, vu, pris, "
         "bu, lu, eu, été.",
@@ -72,9 +72,9 @@ LESSONS = [
     ),
     lesson(
         "a2-went", "Say where you went", "Dire où on est allé",
-        "Use être in the passé composé (past, a finished action) with verbs of movement.",
-        "Employer être au passé avec les verbes de mouvement.",
-        "About fifteen verbs take « être » in the passé composé, mostly verbs of coming and going: aller, venir, arriver, partir, entrer, sortir, "
+        "Talk about going, arriving, leaving, and coming back.",
+        "Parler de départs, d'arrivées et de retours.",
+        "About fifteen verbs take « être » in the passé composé (past, a finished action), mostly verbs of coming and going: aller, venir, arriver, partir, entrer, sortir, "
         "monter, descendre, naître, mourir, rester, tomber, retourner, rentrer, revenir, devenir. With « être », the participle agrees like an adjective: "
         "« elle est allée », « ils sont partis ».",
         "aller venir partir arriver rester tomber sortir",
@@ -147,8 +147,8 @@ LESSONS = [
     ),
     lesson(
         "a2-routine", "Describe your day", "Décrire sa journée",
-        "Talk about your daily routine with reflexive verbs.",
-        "Parler de sa routine avec les verbes pronominaux.",
+        "Talk about your daily routine, from waking up to going to bed.",
+        "Parler de sa routine, du réveil au coucher.",
         "Many routine verbs are reflexive: you wake yourself up (se réveiller), get yourself up (se lever), wash yourself (se laver). The small "
         "pronoun changes with the person: je me, tu te, il se, nous nous, vous vous, ils se. Before a vowel or a silent h, « me », « te », and « se "
         "» lose their « e »: je m'habille. In the negative, « ne » goes before the small pronoun: « je ne me lève pas tôt ».",
@@ -674,9 +674,9 @@ LESSONS = [
     ),
     lesson(
         "b1-future", "Talk about the future", "Parler de l'avenir",
-        "Use the futur simple (will do) for predictions and promises.",
-        "Employer le futur simple pour les prévisions et les promesses.",
-        "The futur simple is the infinitive + -ai, -as, -a, -ons, -ez, -ont: je parlerai, tu finiras. -re verbs drop their « e »: je prendrai. "
+        "Make predictions and promises.",
+        "Faire des prévisions et des promesses.",
+        "The futur simple (will do) is the infinitive + -ai, -as, -a, -ons, -ez, -ont: je parlerai, tu finiras. -re verbs drop their « e »: je prendrai. "
         "Irregular stems are worth knowing: être → ser-, avoir → aur-, aller → ir-, faire → fer-, venir → viendr-, pouvoir → pourr-, voir → verr-. "
         "After « quand » about the future, French uses the futur simple too: « quand je serai grand ».",
         "futur avenir demain bientôt promettre",
@@ -925,8 +925,8 @@ LESSONS = [
     ),
     lesson(
         "b1-childhood", "Describe your childhood", "Raconter son enfance",
-        "Use the imparfait (past, a scene or a habit) to describe how things used to be.",
-        "Employer l'imparfait pour décrire comment c'était avant.",
+        "Say how things used to be and what you often did.",
+        "Décrire comment c'était avant et ce qu'on faisait souvent.",
         "The imparfait describes the background: habits, descriptions, and situations in the past. Take the « nous » form of the présent (present "
         "tense), drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. « "
         "Quand j'étais petit… » is the classic way to start.",

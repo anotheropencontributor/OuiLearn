@@ -46,6 +46,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -320,8 +321,12 @@ internal data class Grid(val count: Int = 0, val columns: Int = 1, val across: I
 /**
  * The practice tiles, [columns] in a row, or one fewer when that would leave a tile alone in the last of
  * them. When a name would need a second line in [width] there are two, and with large text they are one
- * under the other. What is left at the end shares its row. In columns each is at least [tileHeight] high. Holding a tile lifts it, and from then on every tile can be dragged, taken off with its minus,
- * or moved from its menu until the learner is done. A mouse can also drag a tile by its handle at once,
+ * under the other. What is left at the end shares its row. In columns each is at least [tileHeight] high,
+ * and with [halves] there are two instead of more as soon as the board is high enough for them, since
+ * tiles as tall as that would be mostly empty.
+ *
+ * Holding a tile lifts it, and from then on every tile can be dragged, taken off with its minus, or
+ * moved from its menu until the learner is done. A mouse can also drag a tile by its handle at once,
  * and right-click it for the menu. A screen reader has the same moves as actions of each tile.
  */
 @Composable
@@ -337,6 +342,7 @@ internal fun TileBoard(
     onOrder: (List<TodayTile>) -> Unit,
     onTakeOff: (TodayTile) -> Unit,
     modifier: Modifier = Modifier,
+    halves: Boolean = false,
 ) {
     val order = state.order ?: tiles
     val named = order.map { it to it.shown(ui, onOpen) }
@@ -345,13 +351,18 @@ internal fun TileBoard(
     val large = largeText()
     val even = if (columns > PHONE_COLUMNS && names.size > 1 && names.size % columns == 1) columns - 1 else columns
     // As many across as fit. On a narrow phone two do with a little less room at their sides, unless the text is large.
-    val (inRow, inset) = listOfNotNull(
+    val (across, side) = listOfNotNull(
         even to if (even > PHONE_COLUMNS) Spacing.m else Spacing.l,
         PHONE_COLUMNS to Spacing.l,
         (PHONE_COLUMNS to Spacing.m).takeIf { !large },
     )
         .filter { (count, side) -> labelsFit(names, (width - TILE_GAP * (count - 1)) / count - side * 2, style, min = style.fontSize) }
         .firstOrNull() ?: (1 to Spacing.l)
+    // Only the height the board gets tells whether there are two after all. What the tiles say follows then.
+    val halved by remember(state) { derivedStateOf { state.grid.columns == PHONE_COLUMNS } }
+    val wider = halves && across > PHONE_COLUMNS && halved
+    val inRow = if (wider) PHONE_COLUMNS else across
+    val inset = if (wider) Spacing.l else side
     val inColumns = inRow > 1
     // Tenses that don't fit on the tile's one line are counted instead of cut off.
     val small = MaterialTheme.typography.bodySmall
@@ -484,15 +495,16 @@ internal fun TileBoard(
         },
     ) { measurables, constraints ->
         val gap = TILE_GAP.roundToPx()
-        val across = constraints.maxWidth
-        val cell = (across - gap * (inRow - 1)) / inRow
-        val rows = (measurables.size + inRow - 1) / inRow
-        val natural = measurables.maxOfOrNull { it.minIntrinsicHeight(cell) } ?: 0
-        val spread = if (rows == 0) 0 else (constraints.minHeight - gap * (rows - 1)) / rows
-        val height = maxOf(natural, spread, if (inColumns) tileHeight.roundToPx() else 0)
-        val grid = Grid(measurables.size, inRow, across, height, gap)
+        val width = constraints.maxWidth
+        fun natural(inRow: Int) = ((width - gap * (inRow - 1)) / inRow).let { cell -> measurables.maxOfOrNull { it.minIntrinsicHeight(cell) } ?: 0 }
+        fun rows(inRow: Int) = (measurables.size + inRow - 1) / inRow
+        fun spread(inRow: Int) = if (measurables.isEmpty()) 0 else (constraints.minHeight - gap * (rows(inRow) - 1)) / rows(inRow)
+        val inRow = if (halves && across > PHONE_COLUMNS && spread(PHONE_COLUMNS) >= natural(PHONE_COLUMNS)) PHONE_COLUMNS else across
+        val rows = rows(inRow)
+        val height = maxOf(natural(inRow), spread(inRow), if (inColumns) tileHeight.roundToPx() else 0)
+        val grid = Grid(measurables.size, inRow, width, height, gap)
         val placeables = measurables.mapIndexed { i, tile -> tile.measure(Constraints.fixed(grid.width(i), height)) }
-        layout(across, (height * rows + gap * (rows - 1)).coerceAtLeast(0)) {
+        layout(width, (height * rows + gap * (rows - 1)).coerceAtLeast(0)) {
             state.grid = grid
             placeables.forEachIndexed { i, tile -> tile.place(grid.place(i)) }
         }

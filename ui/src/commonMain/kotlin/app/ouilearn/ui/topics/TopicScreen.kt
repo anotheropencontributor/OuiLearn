@@ -108,11 +108,13 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.keyAtTop
 import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
+import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.entry.ReportButton
@@ -265,6 +267,7 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
         val list = rememberLazyListState()
         BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
             val columns = ((maxWidth / LocalDensity.current.fontScale + COLUMN_GAP) / COLUMN_WIDTH).toInt().coerceIn(1, MOST_COLUMNS)
+            val atTop = list.keyAtTop(columns)
             LazyScrollCueBox(
                 state = list,
                 fadeColor = MaterialTheme.colorScheme.background,
@@ -284,7 +287,7 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
                     listOf(Res.string.search_words to words, Res.string.search_expressions to expressions).forEach { (title, part) ->
                         if (part.isEmpty()) return@forEach
                         item(key = title.key) { WordsHeading(stringResource(title), part) { vm.add(it) } }
-                        items(part.chunked(columns), key = { it.first().row.id }) { pair ->
+                        items(part.chunked(columns), key = { row -> row.rowKey(atTop) { it.row.id } }) { pair ->
                             Row(horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP), modifier = Modifier.height(IntrinsicSize.Min)) {
                                 pair.forEach { word ->
                                     Column(Modifier.weight(1f).fillMaxHeight()) {

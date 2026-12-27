@@ -30,8 +30,10 @@ import app.ouilearn.ui.theme.effectsSpring
 import app.ouilearn.ui.theme.screenSpring
 import androidx.compose.ui.composed
 import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.PointerType
+import androidx.compose.ui.input.pointer.isCtrlPressed
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
@@ -221,5 +223,71 @@ class PinchSteps(private val slop: Float) {
             steps--
         }
         return steps
+    }
+}
+
+/**
+ * With a mouse or a trackpad on an Android device, Ctrl and scrolling changes the text's size, as in a
+ * browser, and so does a pinch on the trackpad, which Android 14 tells apart from two fingers on the
+ * screen. The page under the pointer stays where it is.
+ */
+internal fun Modifier.wheelTextSize(enabled: Boolean, onSteps: (Int) -> Unit): Modifier = composed {
+    val steps by rememberUpdatedState(onSteps)
+    if (!enabled) Modifier else Modifier.pointerInput(Unit) { detectWheelZoom { steps(it) } }
+}
+
+private suspend fun PointerInputScope.detectWheelZoom(onSteps: (Int) -> Unit) {
+    val wheel = ScrollZoom()
+    val pinch = PinchSteps(slop = 0f)
+    var scale = 1f
+    awaitPointerEventScope {
+        while (true) {
+            // Before the page under the pointer scrolls with it.
+            val event = awaitPointerEvent(PointerEventPass.Initial)
+            val change = event.changes.firstOrNull() ?: continue
+            val steps = when (event.type) {
+                PointerEventType.Scroll -> {
+                    if (!event.keyboardModifiers.isCtrlPressed) continue
+                    wheel.steps(change.scrollDelta.y, change.uptimeMillis)
+                }
+                PointerEventType.ScaleStart, PointerEventType.ScaleChange, PointerEventType.ScaleEnd -> {
+                    if (event.type == PointerEventType.ScaleStart) {
+                        pinch.rest()
+                        scale = 1f
+                        pinch.steps(scale)
+                    }
+                    change.historical.forEach { scale *= it.scaleFactor }
+                    scale *= change.scaleFactor
+                    pinch.steps(scale)
+                }
+                else -> continue
+            }
+            event.changes.forEach { it.consume() }
+            if (steps != 0) onSteps(steps)
+        }
+    }
+}
+
+/**
+ * Turns scrolling into steps of text size: one for each notch of a wheel. A touchpad sends many
+ * small moves, which add up to a notch; a pause or a turn the other way starts the count again, so
+ * what was left of one gesture doesn't tip the next.
+ */
+class ScrollZoom {
+    private var sum = 0f
+    private var last = 0L
+
+    /** The steps to take for a scroll of [delta] notches at [time] in milliseconds: scrolling up makes the text bigger. */
+    fun steps(delta: Float, time: Long): Int {
+        if (time - last > PAUSE_MS || delta * sum < 0f) sum = 0f
+        last = time
+        sum += delta
+        val whole = sum.toInt()
+        sum -= whole
+        return -whole
+    }
+
+    private companion object {
+        const val PAUSE_MS = 400L
     }
 }

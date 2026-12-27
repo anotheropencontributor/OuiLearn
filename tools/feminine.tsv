@@ -1066,6 +1066,7 @@ tatar	tatare	# tatar
 tp-abonne	abonnée	# abonné
 tp-chelou	cheloue	# chelou
 tp-cordonnier	cordonnière	# cordonnier
+tp-deg		# dég, « deg » in forms.json isn't a feminine
 tp-demandeur-d-asile	demandeuse d'asile	# demandeur d'asile
 tp-divorce-adj	divorcée	# divorcé
 tp-electricien	électricienne	# électricien

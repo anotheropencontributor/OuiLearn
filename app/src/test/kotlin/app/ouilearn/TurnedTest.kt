@@ -91,9 +91,12 @@ class TurnedTest {
         }
     }
 
-    /** A turn alone builds nothing anew: the same activity draws the page at the new size, with the cursor where it was. */
+    /**
+     * A turn, a keyboard that comes or goes, or a screen with another density builds nothing anew: the
+     * same activity draws the page again, with the cursor where it was.
+     */
     @Test
-    fun aTurnIsDrawnInPlace() {
+    fun aTurnOrAKeyboardIsDrawnInPlace() {
         val app = RuntimeEnvironment.getApplication()
         runBlocking { SettingsRepository(app.settingsStore).update { it.copy(onboarded = true, tutorialSeen = true, movedSeen = true, animations = false) } }
         Robolectric.buildActivity(OuiLearnActivity::class.java, Intent(Intent.ACTION_MAIN).setClass(app, OuiLearnActivity::class.java)).use { controller ->
@@ -102,11 +105,18 @@ class TurnedTest {
             click("Add a card")
             val french = hasSetTextAction() and hasText("French")
             compose.onNode(french).performTextInput("une valise")
-            for ((size, width) in listOf("w915dp-h412dp-land" to 915, "w412dp-h915dp-port" to 412)) {
-                RuntimeEnvironment.setQualifiers("+$size")
+            val changes = listOf(
+                "w915dp-h412dp-land" to 915,
+                "keysexposed-qwerty-navexposed-dpad" to 915,
+                "w412dp-h915dp-port" to 412,
+                "keyshidden-nokeys-navhidden-nonav" to 412,
+                "w802dp-h802dp-hdpi" to 802,
+            )
+            for ((change, width) in changes) {
+                RuntimeEnvironment.setQualifiers("+$change")
                 val _ = controller.configurationChange(Configuration(app.resources.configuration))
                 compose.waitForIdle()
-                assertSame(activity, controller.get())
+                assertSame(change, activity, controller.get())
                 assertEquals(width, activity.resources.configuration.screenWidthDp)
                 compose.onNode(french and isFocused()).assertTextContains("une valise")
             }

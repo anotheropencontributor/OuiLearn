@@ -155,6 +155,7 @@ class SettingsRepositoryTest {
             reportButtons = false,
             wideLayout = false,
             railSide = RailSide.Right,
+            followFold = false,
             hideTabsOnScroll = false,
             smallTabs = true,
             trainerResults = mapOf(Trainer.Conjugation to TrainerResult(8, 10, 20444)),

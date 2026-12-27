@@ -232,4 +232,35 @@ class BundledSearchTest {
     fun aLessonsSentenceIsLeftOutForACardThatSaysIt() = search {
         assertEquals(listOf("santé !"), found("santé").filter { it.startsWith("santé !", ignoreCase = true) })
     }
+
+    @Test
+    fun anotherSpellingOrAPluralFindsTheCard() = search {
+        for ((typed, term) in listOf(
+            "covid" to "COVID", "Covid-19" to "COVID", "coronavirus" to "COVID", "la covid" to "COVID", "pcq" to "pcq", "deg" to "dég",
+            "koi" to "quoi", "chuis" to "être", "min" to "minute", "10 min" to "minute", "flashcards" to "fiche", "index cards" to "fiche",
+        )) {
+            assertEquals(typed, term, found(typed).first().substringBefore(" / "))
+        }
+        // What a card shows still comes before what another only takes as an answer.
+        assertEquals("professeur", found("teachers").first().substringBefore(" / "))
+        assertTrue("mince" in found("min"))
+        assertEquals("allons-y !", found("let's").first())
+    }
+
+    @Test
+    fun oneOrTwoLettersOnlyStartAWord() = search {
+        assertFalse("chat" in found("a"))
+        assertTrue("avoir" in found("a"))
+        assertFalse("jour" in found("or"))
+        assertTrue("achat" in found("cha"))
+    }
+
+    @Test
+    fun theSmallWordsOfAnEnglishPhraseAreNotFrench() = search {
+        for (typed in listOf("a cup of tea", "a bottle of wine", "as soon as the")) assertFalse(typed, "avoir" in found(typed))
+        assertFalse("hâve" in found("to have a laugh"))
+        assertTrue("me" in found("from me"))
+        // « On a invité » and « il a hérité », on their way.
+        for (typed in listOf("on a in", "il a her", "il a", "tu as mangé", "a été mangé")) assertTrue(typed, found(typed).any { it == "avoir" || it == "manger" })
+    }
 }

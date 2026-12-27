@@ -22,6 +22,7 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -41,6 +42,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -66,11 +68,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
@@ -84,6 +88,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -93,6 +98,7 @@ import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextRange
@@ -114,12 +120,20 @@ import app.ouilearn.core.text.SoundsLike
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.components.AnswerInView
 import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.EntryDetails
+import app.ouilearn.ui.components.Fold
+import app.ouilearn.ui.components.FoldHalves
 import app.ouilearn.ui.components.FootOfPage
+import app.ouilearn.ui.components.HalfColumn
+import app.ouilearn.ui.components.HalfPanel
+import app.ouilearn.ui.components.Haptics
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.KeyHint
+import app.ouilearn.ui.components.LARGER_WORD_GAP
+import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.WORD_GAP
 import app.ouilearn.ui.components.asTallAsLetters
@@ -128,12 +142,17 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.rememberAnswerInView
 import app.ouilearn.ui.components.KeyHandler
+import app.ouilearn.ui.components.LocalCentredColumn
+import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.LocalShowShortcuts
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.TagRow
 import app.ouilearn.ui.components.cornerOverview
+import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.formatInterval
 import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.keepingWhole
+import app.ouilearn.ui.components.keyboardFillsHalf
 import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
@@ -142,10 +161,13 @@ import app.ouilearn.ui.components.spokenInterval
 import app.ouilearn.ui.components.tabletScreen
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.largerInHalf
 import app.ouilearn.ui.components.registerShown
+import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.sharedLabelSize
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteTooLong
+import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -189,7 +211,7 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The card's right-click menu on the desktop: the same marks as the ⋮ menu, the word's page, and,
+ * The card's right-click menu: the same marks as the ⋮ menu, the word's page, and,
  * once the answer shows, the French to copy. Before that, copying could give the answer away.
  */
 @Composable
@@ -270,58 +292,40 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
         settled = state.cardToken
         enter.animateTo(1f, motion.defaultSpatialSpec())
     }
+    val moves = Modifier.graphicsLayer {
+        alpha = replacingAlpha(enter.value)
+        translationX = (1f - enter.value) * 32.dp.toPx()
+    }
+    val inView = rememberAnswerInView(state.cardToken) { scroll.viewportSize }
+    val typed = if (state.asksTyping && !state.revealed) rememberTypedCardAnswer(state) else null
+    // The two sides move between the layouts as they are, with the word shown on a listening card or a note half written.
+    val openEntry by rememberUpdatedState(onOpenEntry)
+    val openGrammar by rememberUpdatedState(onOpenGrammar)
+    val front = remember(vm) { movableContentOf<StudyUiState, Boolean> { shown, larger -> CardFront(shown, vm, inView, larger) } }
+    val back = remember(vm, state.cardToken) { movableContentOf<StudyUiState> { shown -> CardBack(shown, vm, { openEntry(it) }, { openGrammar(it) }) } }
 
+    val fold = LocalFold.current
+    if (fold != null) {
+        FoldedCard(fold, state, vm, scroll, moves, inView, typed, front, back) { CardButtons(state, vm, haptics) }
+        return
+    }
     Column(Modifier.fillMaxSize().imePadding()) {
         ScrollCueBox(
             state = scroll,
             fadeColor = MaterialTheme.colorScheme.background,
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .graphicsLayer {
-                    alpha = replacingAlpha(enter.value)
-                    translationX = (1f - enter.value) * 32.dp.toPx()
-                },
+            modifier = Modifier.weight(1f).fillMaxWidth().then(moves),
         ) {
             Column(
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 CardLead(state, scroll, least = if (afloat && underSwitch) 0.dp else if (state.easier) 8.dp else 24.dp)
-                if (state.easier) {
-                    EasierWordLabel(onKnown = { vm.flag(Flag.Mastered) }, onStop = { vm.setMixEasier(false) })
-                    // A chip's touch area is 8 dp taller than the chip.
-                    Spacer(Modifier.height(WORD_GAP - 8.dp))
-                }
-                if (state.practice) {
-                    // Said on every card, so a learner who forgot turning the setting off isn't surprised.
-                    CentredLine(stringResource(Res.string.study_practice_label), MaterialTheme.typography.labelLarge)
-                    Spacer(Modifier.height(WORD_GAP))
-                }
-                val inView = rememberAnswerInView(state.cardToken) { scroll.viewportSize }
-                Spacer(inView.question())
-                val new = state.isNew()
-                when (card.direction) {
-                    Direction.Recognition -> Headword(entry, settings, vm::speak, new = new)
-                    Direction.Production -> ProductionPrompt(entry, settings, state.revealed, new)
-                    Direction.Listening -> ListeningPrompt(
-                        key = "${card.entryId}/${state.cardToken}",
-                        revealed = state.revealed,
-                        word = { Headword(entry, settings, vm::speak, new = new) },
-                        onPlay = { vm.speak(entry.headwordFor(settings)) },
-                        soundsLike = state.soundsLike,
-                        sameSpelling = state.sameSpelling,
-                        pos = entry.pos,
-                        new = new,
-                    )
-                }
+                front(state, false)
                 // Over the keyboard of a phone on its side, less room between them keeps the word in sight with the field.
                 val low by with(LocalDensity.current) { remember(this) { derivedStateOf { scroll.viewportSize > 0 && scroll.viewportSize.toDp() < LOW_CARD } } }
                 Spacer(Modifier.height(if (state.asksTyping && low) 4.dp else 24.dp))
 
-                if (state.asksTyping && !state.revealed) {
-                    TypedAnswer(state, vm, inView)
-                }
+                if (typed != null) TypedAnswer(typed, state, vm, inView)
 
                 var answerAt by remember { mutableFloatStateOf(0f) }
                 // One for each card: an answer still opening as its card is graded would show the next one's.
@@ -340,53 +344,14 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                             if (transition.isRunning || scroll.value >= least) return@LaunchedEffect
                             if (animate) scroll.animateScrollTo(least) else scroll.scrollTo(least)
                         }
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            state.answer?.let {
-                                val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry) else it.matched
-                                VerdictBanner(it.verdict, matched, state.typed, sentence = entry.term.takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
-                            }
-                            if (card.direction == Direction.Production) {
-                                Headword(entry, settings, vm::speak, Modifier.padding(top = Spacing.m), new = state.isNew())
-                                Spacer(Modifier.height(16.dp))
-                            }
-                            EntryDetails(
-                                entry, settings, vm::speak, Modifier.fillMaxWidth(),
-                                note = state.note,
-                                // The card asked with the first ones.
-                                meanings = if (card.direction == Direction.Production) entry.en.drop(PROMPT_GLOSSES) else entry.en,
-                                centred = true,
-                                // The answer above already said it.
-                                differences = state.typedWord?.difference == null,
-                                // Only here, below the answer. The view model keeps the card while the other word is open.
-                                onOpenEntry = { id, _ -> onOpenEntry(id) },
-                                onOpenGrammar = onOpenGrammar,
-                                ownPage = false,
-                            )
-                            val notes = LocalOpenNotes.current
-                            NoteButton(state.note, entry.id) { text -> vm.saveNote(text) { undo -> notes?.say(Res.string.note_deleted, undo) } }
-                            Spacer(Modifier.height(16.dp))
-                        }
+                        back(state)
                     }
                 }
             }
         }
 
         if (state.revealed || !state.asksTyping) {
-            val buttons: @Composable () -> Unit = {
-                Box(Modifier.pageFoot()) {
-                    if (!state.revealed) {
-                        Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                            Text(stringResource(Res.string.study_show_answer))
-                            KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 12.dp))
-                        }
-                    } else {
-                        RatingBar(state) { rating ->
-                            haptics.answer(rating != Rating.Again)
-                            vm.grade(rating)
-                        }
-                    }
-                }
-            }
+            val buttons = @Composable { CardButtons(state, vm, haptics) }
             if (afloat) {
                 // A phone on its side has little height for the card, so there the buttons keep the room the bar
                 // gave them. A window with the panel beside them keeps the margin the folded panel is level with.
@@ -410,6 +375,149 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                     FootOfPage()
                     Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp)) { buttons() }
                 }
+            }
+        }
+    }
+}
+
+/** The word or the meanings a card asks with, under what marks it as easier or only practised. */
+@Composable
+private fun CardFront(state: StudyUiState, vm: StudyViewModel, inView: AnswerInView, larger: Boolean) {
+    val entry = state.entry ?: return
+    val card = state.card ?: return
+    val settings = state.settings
+    val gap = if (larger) LARGER_WORD_GAP else WORD_GAP
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (state.easier) {
+            EasierWordLabel(onKnown = { vm.flag(Flag.Mastered) }, onStop = { vm.setMixEasier(false) })
+            // A chip's touch area is 8 dp taller than the chip.
+            Spacer(Modifier.height(gap - 8.dp))
+        }
+        if (state.practice) {
+            // Said on every card, so a learner who forgot turning the setting off isn't surprised.
+            CentredLine(stringResource(Res.string.study_practice_label), MaterialTheme.typography.labelLarge)
+            Spacer(Modifier.height(gap))
+        }
+        Spacer(inView.question())
+        val new = state.isNew()
+        when (card.direction) {
+            Direction.Recognition -> Headword(entry, settings, vm::speak, new = new, larger = larger)
+            Direction.Production -> ProductionPrompt(entry, settings, state.revealed, new, larger)
+            Direction.Listening -> ListeningPrompt(
+                key = "${card.entryId}/${state.cardToken}",
+                revealed = state.revealed,
+                word = { Headword(entry, settings, vm::speak, new = new, larger = larger) },
+                onPlay = { vm.speak(entry.headwordFor(settings)) },
+                soundsLike = state.soundsLike,
+                sameSpelling = state.sameSpelling,
+                pos = entry.pos,
+                new = new,
+            )
+        }
+    }
+}
+
+/** The answer: how a typed one did, and everything there is on the word. */
+@Composable
+private fun CardBack(state: StudyUiState, vm: StudyViewModel, onOpenEntry: (String) -> Unit, onOpenGrammar: (String) -> Unit) {
+    val entry = state.entry ?: return
+    val settings = state.settings
+    val production = state.card?.direction == Direction.Production
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        state.answer?.let {
+            val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry) else it.matched
+            VerdictBanner(it.verdict, matched, state.typed, sentence = entry.term.takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
+        }
+        if (production) {
+            Headword(entry, settings, vm::speak, Modifier.padding(top = Spacing.m), new = state.isNew())
+            Spacer(Modifier.height(16.dp))
+        }
+        EntryDetails(
+            entry, settings, vm::speak, Modifier.fillMaxWidth(),
+            note = state.note,
+            // The card asked with the first ones.
+            meanings = if (production) entry.en.drop(PROMPT_GLOSSES) else entry.en,
+            centred = true,
+            // The answer above already said it.
+            differences = state.typedWord?.difference == null,
+            // Only here, below the answer. The view model keeps the card while the other word is open.
+            onOpenEntry = { id, _ -> onOpenEntry(id) },
+            onOpenGrammar = onOpenGrammar,
+            ownPage = false,
+        )
+        val notes = LocalOpenNotes.current
+        NoteButton(state.note, entry.id) { text -> vm.saveNote(text) { undo -> notes?.say(Res.string.note_deleted, undo) } }
+        Spacer(Modifier.height(16.dp))
+    }
+}
+
+/** **Show answer**, and the ratings once it is shown. */
+@Composable
+private fun CardButtons(state: StudyUiState, vm: StudyViewModel, haptics: Haptics) {
+    Box(Modifier.pageFoot()) {
+        if (!state.revealed) {
+            Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                Text(stringResource(Res.string.study_show_answer))
+                KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 12.dp))
+            }
+        } else {
+            RatingBar(state) { rating ->
+                haptics.answer(rating != Rating.Again)
+                vm.grade(rating)
+            }
+        }
+    }
+}
+
+/**
+ * The card of a device that stands half open: what it asks in the half that is read, and the answer
+ * with its buttons in the half under the thumbs, where a tap anywhere turns the card over.
+ */
+@Composable
+private fun FoldedCard(
+    fold: Fold,
+    state: StudyUiState,
+    vm: StudyViewModel,
+    scroll: ScrollState,
+    moves: Modifier,
+    inView: AnswerInView,
+    typed: TypedCardAnswer?,
+    front: @Composable (StudyUiState, Boolean) -> Unit,
+    back: @Composable (StudyUiState) -> Unit,
+    buttons: @Composable () -> Unit,
+) {
+    val keysAbove = keyboardFillsHalf(fold)
+    val arrival = rememberArrival()
+    FoldHalves(fold, Modifier.imePadding().entrance(arrival, rise = 0.dp, inPlace = true), first = {
+        HalfColumn(scroll, moves) {
+            front(state, typed == null || !keysAbove)
+            if (typed != null) {
+                if (keysAbove) TypedAnswer(typed, state, vm, inView, oneRow = true) else TypedField(typed, state, vm, inView)
+            }
+        }
+    }) {
+        if (typed != null) {
+            if (!keysAbove) HalfColumn(rememberScrollState(), moves, middle = !fold.across) { TypedKeys(typed, state, vm) }
+            return@FoldHalves
+        }
+        val panel = MaterialTheme.colorScheme.surfaceContainerLow
+        HalfPanel(
+            Modifier
+                .fillMaxSize()
+                .navigationBarsPadding()
+                .padding(start = if (fold.across) 12.dp else 0.dp, end = 12.dp, bottom = 12.dp)
+                // Only for a finger. The button below is what a screen reader and the keyboard find.
+                .then(if (state.revealed) Modifier else Modifier.pointerInput(vm) { detectTapGestures { vm.reveal() } }),
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                    if (state.revealed) {
+                        key(state.cardToken) {
+                            HalfColumn(rememberScrollState(), Modifier.entrance(rememberArrival(), rise = 12.dp), middle = !fold.across, fadeColor = panel) { back(state) }
+                        }
+                    }
+                }
+                Box(Modifier.widthIn(max = LocalCentredColumn.current).fillMaxWidth().padding(12.dp)) { buttons() }
             }
         }
     }
@@ -482,6 +590,7 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
                     supportingText = if (tooLong) ({ NoteTooLong() }) else null,
                     placeholder = { Text(stringResource(Res.string.note_hint)) },
                     minLines = 3,
+                    maxLines = MOST_LINES,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false),
                 )
             },
@@ -564,15 +673,22 @@ private fun ListeningPrompt(
 }
 
 @Composable
-private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean, new: Boolean) {
-    val base = MaterialTheme.typography.headlineMedium
-    val style = base.copy(fontSize = base.fontSize * settings.cardTextScale, lineHeight = base.lineHeight * settings.cardTextScale)
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(WORD_GAP)) {
+private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean, new: Boolean, larger: Boolean) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(if (larger) LARGER_WORD_GAP else WORD_GAP)) {
         // The first meanings only: a list that runs to a watering can's nozzle makes a guessing game.
         // The rest are on the back with the answer.
-        val asked = if (revealed) entry.en.take(PROMPT_GLOSSES) else remember(entry) { CardPrompt.meanings(entry, PROMPT_GLOSSES) }
+        val answer = entry.en.take(PROMPT_GLOSSES)
+        val asked = if (revealed) answer else remember(entry) { CardPrompt.meanings(entry, PROMPT_GLOSSES) }
         val meanings = asked.joinToString("; ") { en(it) }
-        Text(meanings, style = style, textAlign = TextAlign.Center, modifier = Modifier.asTallAsLetters(meanings, style, balanced = true))
+        // A gap that the answer fills makes the text longer. Its size is right for both from the start.
+        val whole = answer.joinToString("; ") { en(it) }
+        val base = MaterialTheme.typography.headlineMedium
+        val usual = base.copy(fontSize = base.fontSize * settings.cardTextScale, lineHeight = base.lineHeight * settings.cardTextScale)
+        BoxWithConstraints(contentAlignment = Alignment.Center) {
+            val style = if (larger && whole.length <= SHORT_MEANING) usual.largerInHalf(whole, maxWidth) else usual
+            val fitting = style.keepingWhole(meanings, maxWidth)
+            Text(meanings, style = fitting, textAlign = TextAlign.Center, modifier = Modifier.asTallAsLetters(meanings, fitting, balanced = true))
+        }
         // The part of speech says whether "patient" wants the noun or the adjective. The gender would give the article
         // away. Once the answer is there, all of them stand under it.
         if (!revealed) TagRow {
@@ -602,6 +718,9 @@ private fun rememberSettled(): () -> Boolean {
 
 /** A card with less height than this has the keyboard under it on a phone on its side, or a very low window. */
 private val LOW_CARD = 200.dp
+
+/** A meaning up to this long is taken in at a glance, and drawn larger where it has half of the screen. */
+private const val SHORT_MEANING = 60
 
 /** How many meanings an English to French card asks with. */
 internal const val PROMPT_GLOSSES = 2

@@ -537,7 +537,7 @@
         <item quantity="other">%1$d révisions d’autres mots</item>
     </plurals>
     <string name="rewards_topics_none">Choisissez un thème pour voir ici les révisions de ses mots</string>
-    <string name="conjugation_summary">Auxiliaire : %1$s · Participe passé : %2$s</string>
+    <string name="conjugation_summary">Auxiliaire : %1$s · Participe passé : %2$s</string>
     <string name="conjugation_no_compound_tenses">Pas de temps composés : le participe passé ne s’emploie pas.</string>
     <string name="conjugation_aux_either">Il se conjugue aussi avec %1$s : %2$s.</string>
     <string name="conjugation_aux_object">Avec un complément d’objet direct, il prend avoir : j’ai %1$s quelque chose.</string>
@@ -1175,6 +1175,17 @@
     <string name="moved_open_spoken">Ouvrir : %1$s</string>
     <string name="moved_again">Vous pouvez relire cette page dans Réglages, sous Aide et à propos.</string>
     <string name="settings_moved_summary">Où trouver les choses depuis la version 2.0.0, si vous utilisiez déjà OuiLearn</string>
+    <string name="settings_rate">Noter OuiLearn</string>
+    <string name="settings_rate_google">Ouvre la page de OuiLearn sur Google Play</string>
+    <string name="settings_rate_microsoft">Ouvre la page de OuiLearn dans le Microsoft Store</string>
+    <string name="settings_rate_card_google">Vous pouvez laisser une note ou un avis sur Google Play. Le lien se trouve aussi dans Aide et à propos.</string>
+    <string name="settings_rate_card_microsoft">Vous pouvez laisser une note ou un avis dans le Microsoft Store. Le lien se trouve aussi dans Aide et à propos.</string>
+    <string name="settings_rate_open_google">Ouvrir Google Play</string>
+    <string name="settings_rate_open_microsoft">Ouvrir le Microsoft Store</string>
+    <string name="settings_share">Partager OuiLearn</string>
+    <string name="settings_share_sends">Envoie un message avec un lien vers l’application</string>
+    <string name="settings_share_copies">Copie un message avec un lien vers l’application</string>
+    <string name="settings_share_message">OuiLearn est une application gratuite pour apprendre le français : %1$s</string>
     <string name="settings_whats_new">Nouveautés</string>
     <string name="settings_whats_new_summary">Les notes de la version %1$s, en anglais, dans votre navigateur</string>
     <string name="settings_level_check_summary">Comparer des phrases d’exemple de A1 à C2 pour choisir ou ajuster votre niveau</string>
@@ -1219,6 +1230,8 @@
     <string name="settings_wide_layout_help">Sur un écran large, afficher les onglets sur le côté et profiter de la place : deux colonnes dans Aujourd’hui, et ce que vous ouvrez à côté de sa liste. Les pages gardent une largeur facile à lire.</string>
     <string name="settings_rail_side">Côté des onglets</string>
     <string name="settings_rail_side_help">Quand l’affichage large place les onglets sur le côté, ils se mettent de ce côté de l’écran. Choisissez le côté que votre main atteint le plus facilement.</string>
+    <string name="settings_follow_fold">S’adapter à la pliure</string>
+    <string name="settings_follow_fold_help">Quand vous posez le téléphone à moitié plié ou que vous le tenez comme un livre, les cartes, les questions et les textes se répartissent de part et d’autre de la pliure : ce qui se lit d’un côté, les boutons de l’autre. Sans cette option, les pages s’affichent comme sur un écran plat.</string>
     <string name="overview_show">Afficher la vue d’ensemble</string>
     <string name="round_question_of">Question %1$d sur %2$d</string>
     <string name="round_place">%1$d sur %2$d</string>
@@ -1616,6 +1629,7 @@
         <item quantity="other">%1$s résultats</item>
     </plurals>
     <string name="lessons_next">Prochaine leçon</string>
+    <string name="lessons_grammar">Grammaire : %1$s</string>
     <string name="lessons_start_next">Commencer la leçon</string>
     <string name="lessons_done">Terminée</string>
     <plurals name="lessons_show_done">
@@ -2867,6 +2881,28 @@
     <string name="damaged_trying">Vérification du fichier…</string>
     <string name="damaged_still">Le fichier est toujours illisible.</string>
     <string name="damaged_not_moved">Impossible de déplacer le fichier endommagé. Redémarrez votre appareil, puis réessayez.</string>
+    <string name="damaged_looking">Recherche de ce qui est encore lisible…</string>
+    <string name="damaged_found">Voici ce qui est encore lisible :</string>
+    <string name="damaged_nothing">OuiLearn n’y a plus rien trouvé de lisible.</string>
+    <string name="damaged_words">Mots étudiés ou marqués</string>
+    <string name="damaged_notes">Vos notes et vos textes</string>
+    <string name="damaged_last">Dernière : %1$s</string>
+    <string name="damaged_missing">Il en manque %1$s</string>
+    <string name="damaged_missing_more">Il en manque %1$s, peut-être plus</string>
+    <string name="damaged_maybe">Il en manque peut-être</string>
+    <string name="damaged_whole">Rien ne semble manquer.</string>
+    <string name="damaged_marks">Certaines des marques données à vos mots manquent peut-être.</string>
+    <string name="damaged_cut">Dans certaines notes, une partie du texte manque.</string>
+    <string name="damaged_links">Certains des liens de vos notes manquent peut-être.</string>
+    <string name="damaged_counts">Vos séries et vos résultats aux exercices sont peut-être incomplets.</string>
+    <string name="damaged_latest">Ce que vous avez fait en dernier manque peut-être.</string>
+    <string name="damaged_continue_advice">Vous pouvez continuer avec cette progression, ou choisir une sauvegarde si elle est plus complète. OuiLearn crée un nouveau fichier et conserve celui qui est endommagé.</string>
+    <string name="damaged_backups_last">Vos sauvegardes automatiques se trouvent dans %1$s. La dernière date du %2$s.</string>
+    <string name="damaged_continue">Continuer avec cette progression</string>
+    <string name="damaged_saving">Enregistrement de ce qui est lisible…</string>
+    <string name="damaged_no_room">Le nouveau fichier a besoin d’environ %1$d Mo d’espace libre. Rien n’a été modifié.</string>
+    <string name="damaged_read_less">Cette fois, une partie n’a pas pu être lue. Vérifiez la liste, puis réessayez.</string>
+    <string name="damaged_not_written">Impossible d’écrire le nouveau fichier. Redémarrez votre appareil, puis réessayez.</string>
     <string name="start_folder_title">OuiLearn n’a pas accès à son dossier</string>
     <string name="start_folder_body">Votre progression est conservée dans %1$s, mais OuiLearn ne peut ni y lire ni y écrire. Rien n’a été supprimé.</string>
     <string name="start_folder_advice">Vérifiez que ce dossier appartient à votre compte et que vous avez le droit d’en modifier les fichiers. Si un autre programme les utilise, par exemple pour les sauvegarder, attendez qu’il ait terminé.</string>

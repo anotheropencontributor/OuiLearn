@@ -14,8 +14,15 @@ package app.ouilearn.desktop
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -27,8 +34,11 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
@@ -48,6 +58,7 @@ import app.ouilearn.ui.res.study_mode_new_short
 import app.ouilearn.ui.res.today_due
 import app.ouilearn.ui.theme.ouiLearnTypography
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -144,6 +155,59 @@ class ConnectedChoicesTest {
                 assertTrue(it.multiParagraph.maxIntrinsicWidth <= it.layoutInput.constraints.maxWidth, "${counts[i]} is cut off at $width, text $scale")
             }
             assertEquals(1, drawn.map { it.layoutInput.style.fontSize }.distinct().size, "one size at $width, text $scale")
+        }
+    }
+
+    /** Until the counts are known, a bar stands in each one's place. The names, the icon, and the buttons stay where they are when counts come in or get shorter. */
+    @Test
+    fun aCountToComeHoldsItsPlace() {
+        val names = listOf("All", "Words", "Expressions")
+        for ((width, scale) in listOf(288.dp to 2f, 328.dp to 1.3f, 328.dp to 1f)) runComposeUiTest {
+            val icon = ImageVector.Builder("mark", 18.dp, 18.dp, 18f, 18f).path(fill = SolidColor(Color.Black)) { moveTo(0f, 0f); lineTo(18f, 0f); lineTo(18f, 18f); lineTo(0f, 18f); close() }.build()
+            var counts by mutableStateOf<List<Int>?>(null)
+            setContent {
+                CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
+                    Box(Modifier.width(width)) {
+                        ConnectedChoices(
+                            choices = names.mapIndexed { i, name -> ConnectedChoice(name, icon, counts?.get(i)) },
+                            selected = 0,
+                            onSelect = {},
+                            widestCount = 88_888,
+                        )
+                    }
+                }
+            }
+            fun places() = names.map { onNode(hasText(it), useUnmergedTree = true).fetchSemanticsNode().boundsInRoot }
+            fun buttons() = onAllNodes(isSelectable()).fetchSemanticsNodes().map { it.boundsInRoot }
+            fun iconEdge(): Int {
+                val chosen = buttons().first()
+                val drawn = onRoot().captureToImage().toPixelMap()
+                val y = chosen.center.y.toInt()
+                return (8 until chosen.right.toInt()).first { drawn[it, y] != drawn[7, y] }
+            }
+            val before = places()
+            val buttonsBefore = buttons()
+            val iconBefore = if (width == 328.dp) iconEdge() else null
+            val drawn = onRoot().captureToImage().toPixelMap()
+            before.zip(buttonsBefore).forEachIndexed { i, (name, button) ->
+                val x = name.center.x.toInt()
+                val face = drawn[x, button.bottom.toInt() - 4]
+                val marked = (name.bottom.toInt() until button.bottom.toInt() - 4).filter { drawn[x, it] != face }
+                assertTrue(marked.isNotEmpty(), "${names[i]} stands over an empty line at $width, text $scale")
+                val above = name.top - button.top
+                val below = button.bottom - marked.last()
+                assertTrue(abs(above - below) <= 8f * scale, "${names[i]}: $above above and $below below at $width, text $scale")
+            }
+            for (known in listOf(listOf(28_603, 23_691, 4_912), listOf(3, 2, 1), listOf(0, 0, 0))) {
+                counts = known
+                waitForIdle()
+                before.zip(places()).forEachIndexed { i, (old, new) ->
+                    // Centring rounds to a whole pixel.
+                    assertTrue(old.top == new.top && abs(old.left - new.left) <= 1f, "${names[i]} moved from $old to $new with $known at $width, text $scale")
+                }
+                assertEquals(buttonsBefore, buttons(), "the buttons with $known at $width, text $scale")
+                iconBefore?.let { assertEquals(it, iconEdge(), "the icon with $known, text $scale") }
+            }
         }
     }
 }

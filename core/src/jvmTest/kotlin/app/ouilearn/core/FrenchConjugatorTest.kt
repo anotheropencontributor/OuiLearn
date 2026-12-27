@@ -384,10 +384,11 @@ class FrenchConjugatorTest {
         // the plural of « pleuvoir » (« les coups pleuvent »), « tu ventas », three slips of its own, the passé simple of
         // « dépourvoir », which is only used in the infinitive and the compound tenses, and « sis », the
         // participle of « seoir » in its legal sense of « situé », not its sense of « convenir ».
+        // « Chuis » is « je suis » as it is said.
         val onlyInLexique = setOf(
             "eussé", "co-signons", "dépucèle", "dépucèles", "empaquète", "neigeasse", "pleuvaient", "pleuvent", "pleuvront",
             "re-contacte", "re-contactent", "re-contacter", "re-contacterai", "re-diffuses", "re-penser", "re-programmée",
-            "re-vérifier", "re-veux", "sousestimer", "dépourvut", "sis", "sise", "ventas",
+            "re-vérifier", "re-veux", "sousestimer", "dépourvut", "sis", "sise", "ventas", "chuis",
         )
         var supported = 0
         var checked = 0
@@ -575,9 +576,10 @@ class FrenchConjugatorTest {
         )
         val issues = mutableListOf<String>()
         for (entry in verbs) {
-            val conj = FrenchConjugator.conjugate(entry.term, entry.pos) ?: continue
+            val verb = app.ouilearn.core.conjugation.VerbSenses.conjugated(entry.en, entry.term)
+            val conj = FrenchConjugator.conjugate(verb, entry.pos) ?: continue
             // The verb's page shows the meaning the drill asks.
-            val en = app.ouilearn.core.conjugation.ConjugationVerb.glossFor(entry.en, entry.term) ?: continue
+            val en = app.ouilearn.core.conjugation.ConjugationVerb.glossFor(entry.en, verb) ?: continue
             for ((tense, rows) in conj.tenses) {
                 for (i in rows.indices) {
                     val gloss = app.ouilearn.core.text.EnglishVerbGloss.translate(en, tense, i)

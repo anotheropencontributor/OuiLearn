@@ -24,7 +24,8 @@ import kotlinx.coroutines.launch
 
 /**
  * Notes when a learner comes back from a break and when that break is over ([Settings.afterBreak]).
- * It follows the reviews from the start of the app, so a break is noted before its first answer.
+ * It follows the reviews from the start of the app, so a break is noted before its first answer. Until
+ * [cardsAreThere] returns it waits: without its words, a database has no cards due, which looks like the end of a break.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class BreakTracker(
@@ -34,9 +35,11 @@ class BreakTracker(
     private val log: (message: String, error: Throwable) -> Unit = { _, _ -> },
     private val clock: () -> Long = ::nowMillis,
     looks: Flow<Unit> = emptyFlow(),
+    cardsAreThere: suspend () -> Unit = {},
 ) {
     init {
         scope.launch {
+            cardsAreThere()
             settings.counted.flatMapLatest { s ->
                 if (!s.onboarded) emptyFlow() else studyDays(s.dayStartHour, clock, looks).flatMapLatest { (_, start) -> study.observeBreak(s, start).map { Standing(s, start, it) } }
             }.collectLatest(::note)

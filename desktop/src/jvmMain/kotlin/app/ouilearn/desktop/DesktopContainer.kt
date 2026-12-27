@@ -22,8 +22,10 @@ import app.ouilearn.data.AppData
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.DatabaseFile
 import app.ouilearn.data.FileKeyValueStore
+import app.ouilearn.data.checkBeforeUpdate
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.OwnDriver
+import app.ouilearn.data.rescue.Rescue
 import app.ouilearn.ui.platform.AppServices
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -66,6 +68,8 @@ class DesktopContainer private constructor(
     // Windows deletes the Microsoft Store copy's progress when it is uninstalled.
     override val backupOffer = if (storeCopy) StoredBackupOffer(store(folder, "backup_offer")) else null
 
+    override val storeListing = if (storeCopy) MicrosoftStoreListing() else null
+
     /** Keeps a backup from reading the database while a restore or reset replaces it. */
     suspend fun <T> withDataLock(block: suspend () -> T): T = data.withDataLock(block)
 
@@ -87,14 +91,20 @@ class DesktopContainer private constructor(
         /** The database in [folder] as a file. One set aside stays beside it, where the learner can find it. */
         fun databaseFile(folder: File) = DatabaseFile(File(folder, OuiDatabase.NAME).absolutePath, folder.absolutePath)
 
+        /** Saves what a damaged [file] in [folder] still holds. */
+        fun rescue(folder: File, file: DatabaseFile) = Rescue(file, { folder.usableSpace }) { path -> openDatabase(path, OwnDriver(BundledSQLiteDriver())) }
+
+        private fun openDatabase(path: String, driver: OwnDriver): OuiDatabase =
+            OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(path))
+                .setDriver(driver)
+                .setQueryCoroutineContext(Dispatchers.IO)
+                .build()
+
         private fun openData(folder: File, versionName: String, settingsStore: DataStore<Preferences>, file: DatabaseFile = databaseFile(folder)): AppData {
-            val driver = OwnDriver(BundledSQLiteDriver(), file::suspect)
+            val driver = OwnDriver(BundledSQLiteDriver(), file::suspect, file::checkBeforeUpdate)
             return try {
                 AppData(
-                    database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(File(folder, OuiDatabase.NAME).absolutePath))
-                        .setDriver(driver)
-                        .setQueryCoroutineContext(Dispatchers.IO)
-                        .build(),
+                    database = openDatabase(File(folder, OuiDatabase.NAME).absolutePath, driver),
                     settingsStore = settingsStore,
                     assets = ClasspathAssets,
                     files = PathFiles,

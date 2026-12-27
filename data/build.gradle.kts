@@ -61,10 +61,16 @@ kotlin {
     // Room generates an `actual object` for OuiDatabaseConstructor on each target.
     compilerOptions.freeCompilerArgs.add("-Xexpect-actual-classes")
 
+    // What Android and the desktop do the same way with Java's own classes is in javaMain, between them and commonMain.
+    applyDefaultHierarchyTemplate()
+
     sourceSets {
         all {
             languageSettings.optIn("kotlin.concurrent.atomics.ExperimentalAtomicApi")
         }
+        val javaMain = create("javaMain") { dependsOn(commonMain.get()) }
+        jvmMain { dependsOn(javaMain) }
+        androidMain { dependsOn(javaMain) }
         commonMain.dependencies {
             api(project(":core"))
             api(libs.androidx.room.runtime)

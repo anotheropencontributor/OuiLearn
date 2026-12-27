@@ -68,7 +68,6 @@ import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RuleLink
-import app.ouilearn.ui.components.ShowAnswer
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.centredPage
@@ -114,7 +113,7 @@ internal fun PractisePage(
 ) {
     val exercise = ui.exercise ?: return
     val corner = cornerOverview()
-    Column(Modifier.centredPage().imePadding()) {
+    Column(Modifier.centredPage(halves = true).imePadding()) {
         ExerciseCard(
             exercise = exercise,
             key = "${ui.roundSeed}-${ui.roundId}-${ui.round.index}",
@@ -191,46 +190,47 @@ internal fun ExerciseCard(
                 )
             }
         },
-    ) {
-        val gap = exercise.type == ExerciseType.Gap
-        val shown = when (exercise.type) {
-            ExerciseType.Gap -> fr(if (result != null) exercise.sentence else exercise.fr.orEmpty().replace(Lessons.GAP, "_____"))
-            ExerciseType.Reply -> fr(exercise.line.orEmpty())
-            ExerciseType.Build, ExerciseType.Translate -> en(exercise.en)
-        }
-        val rewarded = settings.lessonRewards && streak >= 2
-        val under = if (gap) exercise.en else if (exercise.type == ExerciseType.Reply) exercise.lineEn else null
-        Ask(
-            line = stringResource(
-                when (exercise.type) {
-                    ExerciseType.Gap -> Res.string.lesson_gap_prompt
-                    ExerciseType.Reply -> Res.string.lesson_reply_prompt
-                    ExerciseType.Build -> Res.string.lesson_build_prompt
-                    ExerciseType.Translate -> Res.string.lesson_translate_prompt
+        typed = typedGap || exercise.type == ExerciseType.Translate,
+        ask = {
+            val gap = exercise.type == ExerciseType.Gap
+            val shown = when (exercise.type) {
+                ExerciseType.Gap -> fr(if (result != null) exercise.sentence else exercise.fr.orEmpty().replace(Lessons.GAP, "_____"))
+                ExerciseType.Reply -> fr(exercise.line.orEmpty())
+                ExerciseType.Build, ExerciseType.Translate -> en(exercise.en)
+            }
+            val rewarded = settings.lessonRewards && streak >= 2
+            val under = if (gap) exercise.en else if (exercise.type == ExerciseType.Reply) exercise.lineEn else null
+            Ask(
+                line = stringResource(
+                    when (exercise.type) {
+                        ExerciseType.Gap -> Res.string.lesson_gap_prompt
+                        ExerciseType.Reply -> Res.string.lesson_reply_prompt
+                        ExerciseType.Build -> Res.string.lesson_build_prompt
+                        ExerciseType.Translate -> Res.string.lesson_translate_prompt
+                    },
+                ),
+                asked = shown,
+                filled = if (gap) exercise.sentence else shown,
+                onListen = if (exercise.type == ExerciseType.Reply) { { onSpeak(exercise.line.orEmpty()) } } else null,
+                tags = if (!repeat && !rewarded) null else {
+                    {
+                        if (repeat) Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
+                        if (rewarded) StreakBadge(streak)
+                    }
                 },
-            ),
-            asked = shown,
-            filled = if (gap) exercise.sentence else shown,
-            onListen = if (exercise.type == ExerciseType.Reply) { { onSpeak(exercise.line.orEmpty()) } } else null,
-            tags = if (!repeat && !rewarded) null else {
-                {
-                    if (repeat) Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
-                    if (rewarded) StreakBadge(streak)
-                }
-            },
-            under = under?.let { text ->
-                { CentredLine(en(text), MaterialTheme.typography.bodyMedium) }
-            },
-        ) { style ->
-            if (gap || exercise.type == ExerciseType.Reply) FrenchText(shown, style, answered = result != null) else Text(shown, style = style)
-        }
-
+                under = under?.let { text ->
+                    { CentredLine(en(text), MaterialTheme.typography.bodyMedium) }
+                },
+            ) { style ->
+                if (gap || exercise.type == ExerciseType.Reply) FrenchText(shown, style, answered = result != null) else Text(shown, style = style)
+            }
+        },
+    ) {
         when (exercise.type) {
             ExerciseType.Gap, ExerciseType.Reply -> if (typedGap) {
-                TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null) {
+                TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null, onShow = { answer("", DrillResult.Wrong) }) {
                     answer(it, Lessons.checkTyped(exercise, it, settings.strictAccents))
                 }
-                if (result == null) ShowAnswer { answer("", DrillResult.Wrong) }
             } else {
                 choices.forEachIndexed { index, choice ->
                     AnswerChoice(
@@ -312,10 +312,9 @@ internal fun ExerciseCard(
                 }
             }
             ExerciseType.Translate -> {
-                TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null, sentence = true) {
+                TypedAnswer(key, stringResource(Res.string.mistakes_type_here), open = result == null, onShow = { answer("", DrillResult.Wrong) }, sentence = true) {
                     answer(it, Lessons.check(exercise, it, settings.strictAccents))
                 }
-                if (result == null) ShowAnswer { answer("", DrillResult.Wrong) }
             }
         }
     }

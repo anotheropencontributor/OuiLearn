@@ -79,9 +79,13 @@ class SettingsSearch(query: String) {
             target cible = memory target, daily goal, taux de rappel, objectif quotidien
             limit maximum max limite = per day, par jour
             gender masculine feminine genre masculin feminin = gender, genre
-            bug bogue problem issue feedback contact email courriel error probleme erreur avis = report a bug, signaler un bug, signaler un bogue
+            bug bogue problem issue feedback contact email courriel error probleme erreur = report a bug, signaler un bug, signaler un bogue
+            avis = report a bug, signaler un bug, signaler un bogue, rate ouilearn, noter ouilearn
+            rate rating star play store noter evaluer evaluation etoile = rate ouilearn, noter ouilearn
+            share send partager envoyer recommend friend link recommander conseiller ami lien = share ouilearn, partager ouilearn
             version licence license privacy credit about confidentialite propos = about ouilearn, a propos de ouilearn
             icon logo icone = icon, icone
+            foldable hinge flip flex pliable plier charniere = the fold when, pliure
             awake sleep lock standby veille verrouiller = screen on, ecran allume
             accessibility eyes accessibilite yeux = contrast, text size, contraste, taille du texte
             order shuffle random ordre melanger hasard aleatoire = order, ordre

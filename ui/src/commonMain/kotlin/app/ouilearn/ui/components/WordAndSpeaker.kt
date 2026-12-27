@@ -69,6 +69,9 @@ internal fun WordAndSpeaker(text: String, style: TextStyle, onSpeak: () -> Unit,
 /** Between a word on a page and what stands over and under it. */
 internal val WORD_GAP = 16.dp
 
+/** The same where the word is larger, with half of the screen to itself. */
+internal val LARGER_WORD_GAP = 20.dp
+
 /** The height of the speaker that is drawn in its button. */
 private val SPEAKER_ICON = 18.dp
 

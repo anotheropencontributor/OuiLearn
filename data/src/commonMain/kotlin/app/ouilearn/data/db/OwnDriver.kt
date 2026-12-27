@@ -23,13 +23,18 @@ class NewerDatabaseException(version: Int) : Exception("The database has version
 
 /**
  * The bundled SQLite's [driver] as the desktop and iOS use it. [onDamage] runs whenever SQLite answers
- * that the database is damaged, whoever asked.
+ * that the database is damaged, whoever asked, and [beforeUpdate] before a database of an older version is
+ * changed. It gets a way to run a statement and read the first value of its result.
  *
  * Every connection gets [OuiDatabase.WAL_LIMIT_BYTES]. The limit belongs to each connection, and the
  * writer is the one that shrinks the log; Room's open callback only sees the first connection it opens,
  * which is a reader when the app's first query is a read.
  */
-class OwnDriver(private val driver: SQLiteDriver, private val onDamage: () -> Unit = {}) : SQLiteDriver by driver {
+class OwnDriver(
+    private val driver: SQLiteDriver,
+    private val onDamage: () -> Unit = {},
+    private val beforeUpdate: (ask: (sql: String) -> String) -> Unit = {},
+) : SQLiteDriver by driver {
     /** The connections that are open. Room opens and closes them on several threads. */
     private val connections = mutableSetOf<Connection>()
 
@@ -44,6 +49,8 @@ class OwnDriver(private val driver: SQLiteDriver, private val onDamage: () -> Un
             connection.execSQL("SELECT count(*) FROM sqlite_master")
             val version = connection.prepare("PRAGMA user_version").use { if (it.step()) it.getInt(0) else 0 }
             if (version > OuiDatabase.VERSION) throw NewerDatabaseException(version)
+            // Room updates the database on its first connection, before anyone else can look at it.
+            if (version in 1 until OuiDatabase.VERSION) beforeUpdate { sql -> connection.prepare(sql).use { if (it.step() && it.getColumnCount() > 0) it.getText(0) else "" } }
         } catch (e: Exception) {
             connection.close()
             throw e

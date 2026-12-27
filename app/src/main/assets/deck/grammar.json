@@ -310,7 +310,10 @@
   },
   {
    "term": "quoi",
-   "en": "what (on its own, or after a preposition: de quoi, à quoi)"
+   "en": "what (on its own, or after a preposition: de quoi, à quoi)",
+   "forms": [
+    "koi"
+   ]
   },
   {
    "term": "dont",

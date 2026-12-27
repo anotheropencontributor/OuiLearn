@@ -26,7 +26,8 @@ import app.ouilearn.core.english.EnglishVariant
  * with its article, « la maison » or « l'école », while nouns are stored without one, so the bare
  * noun is searched for too. English is found in any spelling: « color » finds "colour", and a word
  * the 1990 reform spells another way is found either way: « weekend » finds « week-end », « ognon » finds « oignon ».
- * A hyphen and a space are the same, so « rendez vous » finds « rendez-vous ».
+ * A hyphen and a space are the same, so « rendez vous » finds « rendez-vous ». One or two letters are found
+ * only where a word starts.
  *
  * Accents are left out on both sides, unless [strictAccents]: then the query keeps them, and the search
  * text it is matched against must keep them too (`SearchTexts.of` with accents).
@@ -100,6 +101,10 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
 
     val isEmpty get() = full.isEmpty()
 
+    /** One or two letters are inside most words, so they only count where a word starts: "a" isn't in « chat », nor the "p" of « la p ». */
+    private fun isIn(searchText: String, typed: String): Boolean =
+        if (typed.length < 3 && typed.any { it.isLetterOrDigit() }) startsAWord(searchText, typed) else typed in searchText
+
     /** Three letters or fewer, which may only be the start of what is being typed. */
     val isShort get() = full.length < 4
 
@@ -109,7 +114,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     }
 
     fun matches(searchText: String) = isEmpty || always in searchText && (
-        fulls.any { it in searchText } || bares.any { it in searchText } ||
+        fulls.any { isIn(searchText, it) } || bares.any { isIn(searchText, it) } ||
             otherReading != null && startsAWord(searchText, otherReading) || isForm(searchText) || isMeaning(searchText, nouns)
         ) || inOtherWords.isNotEmpty() && alwaysInOther in searchText && isMeaning(searchText, inOtherWords)
 

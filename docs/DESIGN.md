@@ -6,7 +6,7 @@ This page says what OuiLearn is for, how each part of it behaves, and why. [FEAT
 | --- | --- |
 | Studying | [Scheduling](#scheduling), [daily limits](#daily-limits-and-extra-cards), [after a break](#after-a-break), [marks](#cards-marked-i-know-it-or-not-sure), [directions](#card-directions), [levels](#levels), [answer checking](#answer-checking) |
 | Cards | [Where the content comes from](#where-the-content-comes-from), [homograph genders](#homograph-genders), [regional forms](#regional-forms), [explicit meanings](#explicit-meanings), [making a card](#making-a-card), [cards from a list](#cards-from-a-list), [personal notes](#personal-notes) |
-| Pages | [Today](#today), [topics](#topic-focus), [the trainers](#a-trainers-first-page), [lessons](#lessons), [reading](#reading), [tapping a word](#tapping-a-word-and-the-underline), [finding something](#finding-something), [progress](#progress-and-the-picture-to-share), [routines](#sharing-a-routine), [the first two weeks](#a-plan-for-the-first-two-weeks), [setup](#setup-and-the-tour) |
+| Pages | [Today](#today), [topics](#topic-focus), [the trainers](#a-trainers-first-page), [lessons](#lessons), [reading](#reading), [tapping a word](#tapping-a-word-and-the-underline), [finding something](#finding-something), [progress](#progress-and-the-picture-to-share), [routines](#sharing-a-routine), [the first two weeks](#a-plan-for-the-first-two-weeks), [setup](#setup-and-the-tour), [rating the app](#rating-the-app) |
 | Look and movement | [Appearance](#appearance), [tabs and motion](#tabs-and-motion), [wide screens and keyboards](#wide-screens-and-keyboards), [moving between screens](#moving-between-screens-vibration-and-sound) |
 | Underneath | [No server](#no-server), [backups](#backups), [updates and progress](#updates-and-progress), [every platform](#one-program-on-every-platform), [reproducible builds](#reproducible-builds) |
 
@@ -97,7 +97,7 @@ At A1 and A2, the text is the one with the largest share of words the learner kn
 
 **Your routine** stands right under the cards, for everyone, since a plan nobody sees isn't followed. Until it has steps of its own, one line says that it is only flashcards, with **Add** beside it. Steps left today take the place of **Next for you**: the learner has already chosen what comes next. Only a question the app has to ask goes before them.
 
-The practice tiles are the learner's to arrange, since they know best which exercises they come back to. On a tablet they grow into the room the day's cards and the next step leave, so the page fills the screen. On a computer they grow too, but to a quarter of the window's height at most, because taller ones would be mostly empty. Tiles left over at the end share the last row, and a wide window has a column less where one would stand alone, so no gap is left beside them. The topics and the tenses in Conjugation don't leave a tile beside an empty half either.
+The practice tiles are the learner's to arrange, since they know best which exercises they come back to. On a tablet they grow into the room the day's cards and the next step leave, so the page fills the screen. On one held upright they stand two to a row as soon as that room has the height for it, because four across would be tall and mostly empty. On a computer they grow too, but to a quarter of the window's height at most, because taller ones would be mostly empty. Tiles left over at the end share the last row, and a wide window has a column less where one would stand alone, so no gap is left beside them. The topics and the tenses in Conjugation don't leave a tile beside an empty half either.
 
 A tile held for a moment, or **Edit**, lets the tiles be dragged, taken off, or added, also with a keyboard and a screen reader. Until a learner changes them, they follow their level. Every exercise under **Practice** in Learn can be a tile. **Listen to a text** and **What would you say?** only become one when the learner adds them.
 
@@ -220,6 +220,10 @@ The dashed underline is on by default, and one switch turns it off in Settings o
 
 The app recognises a word in its other forms too, irregular verbs included. Where one spelling could be two words, the app goes by the words around it. For a participle that is also an adjective, such as « déplacé » (moved, or uncalled for), the sheet offers the other reading as well. An everyday word spelled like a rarer noun (« il est », « son livre ») is only taken as the noun after a determiner. A word used only in France or only in Québec never takes the spelling of a general word, because a wrong meaning is worse than none.
 
+### Conjugations on a verb's page
+
+The conjugations stand right under the buttons, above the synonyms. The page of a common verb goes on for several screens of examples, expressions, and texts, and a learner who opens it to check a form shouldn't have to scroll past them all. Folded, they take one row, so the synonyms stay on the first screen. That row names the auxiliary and the past participle, so the page has no separate line for an unusual passé composé, as a study card does.
+
 ### Expressions on a word's page
 
 A word is often learned for what it is said with: « besoin » matters mostly in « avoir besoin de ». So its page shows the constructions first, then the expressions, below its own examples. A very common verb is in so many that they say little about it, so « faire » shows only those with no other word to look up. An expression mostly used in the other region shows with its label, unless the learner has turned the other region's words off.
@@ -244,7 +248,7 @@ The look aims to be quiet and easy to read, closer to a notebook than a dashboar
 
 Related things sit together in panels on a slightly darker ground, with no outlines or shadows. **Higher contrast** gives every panel and every pale filled button an outline. Lists are rows with a chevron and a thin line between them. The choice between reviews and new cards is made on the study screen, in its ⋮ menu on a phone and as a switch on wider screens. Icons are plain, with no tinted discs, and there are no decorative illustrations or emoji outside the picture of progress to share. Charts use colour only to tell stages apart, and say what they show to screen readers. The colour of a word deepens as it settles.
 
-A long list shows its first rows, with a button for the rest. That button is about as tall as a row, so it comes only when it hides at least three of them. At the end of a round, the page fills with the words that were missed before it offers more.
+A long list shows its first rows, with a button for the rest. That button is about as tall as a row, so it comes only when it hides at least three of them. At the end of a round, the page fills with the words that were missed before it offers more. On a phone on its side, the buttons stand beside those words, not under them.
 
 One deep panel on a page says what to do next, and its button is the filled one. The paler blue is for what is chosen or open. Red marks what went wrong. **Again** is pressed many times a day, so in the dark its red is mixed with grey.
 
@@ -276,7 +280,7 @@ Material's spiky and bubbly shapes, its expressive fonts, its wavy progress bars
 
 A tablet should not look like a stretched phone. On a wide screen the tabs move to a rail down the side, with their names. From about a laptop's width they become a sidebar that also holds search and the day's progress, as in desktop apps. A page that fills a maximised window does it with more columns, larger panels, or an overview, and lines of text keep to a readable width. On an ultra-wide screen the page stands in the middle. Screens that ask one thing at a time (setup, studying, the drills, and the trainers) keep to a narrower column, so answers stay the size of a phone's rather than stretching across the screen.
 
-Today puts the study panel and the next step side by side. Under them, what was left unfinished and the words that keep slipping stand beside the practice tiles, and both columns end at the same height. One or two slipping words would leave most of a column empty, so they go under the tiles, unless the routine shares the column. A tablet held upright has them one under the other, with taller tiles, so the page doesn't stop halfway down. The search, the word list, Grammar, Situations, Topics, and Look up show what is chosen beside the list, so the list stays in view.
+Today puts the study panel and the next step side by side. Under them, what was left unfinished and the words that keep slipping stand beside the practice tiles, and both columns end at the same height. One or two slipping words would leave most of a column empty, so they go under the tiles, unless the routine shares the column. A tablet held upright has them one under the other, with the tiles two to a row where there is room, so the page doesn't stop halfway down. The search, the word list, Grammar, Situations, Topics, and Look up show what is chosen beside the list, so the list stays in view.
 
 #### The overview beside a page
 
@@ -303,6 +307,14 @@ The answer comes in one place too. A panel at the foot of the page says right or
 After a wrong answer in Common mistakes, a link opens the page that explains the mistake, and in Conjugation the lesson on the tense. Back returns to the same question. **Next** is the last thing on it, so it stays under the thumb from question to question. When the text is long it scrolls, and **Next** stays. Up to two smaller buttons, such as **Add to my cards** and **Open full entry**, share the line above it, or stand one above the other when their names don't fit. The rest are in the panel's ⋮ menu. A round ends on what was missed, since a score alone doesn't say what to look at again, and every trainer, drill, and lesson offers to practise just that. The button looks and works the same in all of them. That extra round leaves the trainer's last result and the lesson's score as they were.
 
 After a lesson or a round of Common mistakes, each missed sentence stands on a yellow panel of its own, whole, with the right word in colour, the reason, and what was answered. A sentence put right at the end of the round comes after the others and says so. When nothing was missed, the yellow panel holds the sentences that joined the learner's cards. The page scrolls under its buttons, so the next step is always in reach. Where the buttons would take half the page or more, as in landscape or at a large text size, they scroll with the rest instead.
+
+#### A phone that folds
+
+A phone that folds can stand on a table half open, or be held like a book. A page laid out over the bend then has a button or a line of text in it, and the half that lies on the table is where the hands are. So the page splits there: what is read stands on the upper or the left half, and what is pressed on the other. Nothing changes sides as an answer opens, and no control lies on the fold.
+
+A word on its own has half of the screen then, and is read from further away than a phone in the hand, so it is drawn larger. A text and a question keep their size, since a larger one would only show fewer lines.
+
+A page is split only where that helps. Today, Settings, and a list are scrolled and tapped all over, so they stay whole. So does every page at a text size that a half has no room for. Folding or opening the phone keeps what was typed, the answer that was open, and the place in a text.
 
 #### Titles, text size, and keys
 
@@ -379,6 +391,10 @@ A tour of six pages follows the tabs in order: Today (with how to grade), Learn,
 
 People who used the app before 2.0.0 see a page once, **A few things have moved**, the first time they open Today themselves. It names what changed place, with a button to each. It also says that Progress counts words known, which can be fewer than before, gives both numbers when they differ, and says that nothing was removed. Someone who opened the app from the reminder, the widget, a shortcut, or a shared word gets what they opened it for first, and the page waits. It can be read again in Settings, under **Help and about**.
 
+### Rating the app
+
+A copy from Google Play or the Microsoft Store can be rated there, and a learner who has had a week with the app is told so once. It is a card above the list in Settings and not a question over a page, because nothing should come between a learner and their cards. The card doesn't ask whether they like the app. It says where a rating can be left, and closing it is as good an answer as opening the store. The row under **Help and about** stays for later.
+
 ### Answer checking
 
 Typed answers are compared after normalising case, punctuation, and whitespace. Before that, characters that look alike are made the same (`plainCharacters`), and searches in Browse go through the same step:
@@ -446,6 +462,8 @@ Yellow is the colour of what the learner keeps: notes, the sentences they missed
 
 Progress answers one question first: how many French words do I know? A word being learned already counts for something, so it shows on the bar in a paler colour. The words that keep slipping come next, with a way to practise them, since that is the one part of the page a learner can act on. Charts and the calendar interest some learners a lot and others not at all, so they have a page of their own.
 
+In the routine, a circle is a day and a square is a step. The week stands right above the steps of today, and with one shape for both, the days would look like more things to do.
+
 The app is a supplement to other ways of learning and doesn't assess anyone. So the picture a learner can share says what they did and never how well: new words, lessons, and texts, with no level, score, streak, or comparison. A quiet week shows the words the learner is keeping. The picture is the one decorated thing in the app, since it is meant for other people to look at. Nothing in the app suggests sharing it.
 
 ### Sharing a routine
@@ -489,7 +507,9 @@ Android's own backup and device-to-device transfer also include the database, se
 
 The backup is the one form of progress every platform shares, so its format only grows. New fields come with a default and older versions skip them, and a backup from any version must restore in every later one. [DATA.md](DATA.md) has the format and the rules.
 
-A damaged database is moved aside, never deleted, and only when the learner has chosen to go on without it. Someone may be able to save something from it, and a file that can't be read today may be readable tomorrow, on a drive that was badly connected for example. So the app doesn't start afresh by itself: a new, empty app would look as if everything were gone. The page says what happened and leads to a backup.
+A damaged database is moved aside, never deleted, and only when the learner has chosen to go on without it. Someone may be able to save something from it, and a file that can't be read today may be readable tomorrow, on a drive that was badly connected for example. So the app doesn't start afresh by itself: a new, empty app would look as if everything were gone. The page says what happened and leads on.
+
+Small damage leaves nearly everything readable, while a backup lacks all that was done since. So the page offers both, and says what can still be read, what is missing, and when the last automatic backup was made. The learner chooses, since only they know how old their own backups are. The two aren't joined by themselves: restoring a backup later replaces the cards and joins the notes, as it always does.
 
 ### Updates and progress
 

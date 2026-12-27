@@ -13,16 +13,19 @@ package app.ouilearn.ui.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -34,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -55,6 +59,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.getTextLayoutResult
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
@@ -91,6 +96,7 @@ import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.word_action_meaning
 import app.ouilearn.ui.res.word_add
@@ -696,7 +702,7 @@ fun MarkedText(
 }
 
 /** What a tapped word means, how it is used, and a way to add it to the new cards. */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WordSheet(
     ui: WordSheetUi,
@@ -710,94 +716,113 @@ fun WordSheet(
     onOpenOther: () -> Unit = {},
 ) {
     AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
-        val cueScroll = androidx.compose.foundation.rememberScrollState()
-        ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
-            Column(
-                Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                // The text shows typographic apostrophes and the card's term has typed ones: « aujourd’hui » is not another form.
-                // Nor is « amie » on the card « ami / amie », which shows it already.
-                val shownForms = ui.entry?.takeIf { it.feminine.isNotEmpty() && ui.term != it.term }?.let { listOf(it.term) + it.feminine } ?: listOf(ui.term)
-                val formInText = ui.surface?.trim()?.takeIf { surface ->
-                    surface.isNotEmpty() && shownForms.none { surface.equals(Punctuation.typographic(it.trim()), ignoreCase = true) }
-                }
-                if (formInText != null) {
-                    Text(
-                        stringResource(Res.string.word_form_in_text, formInText),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        saidInFrench(fr(ui.term)),
-                        style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
-                        modifier = Modifier.weight(1f),
-                    )
-                    Tip(stringResource(Res.string.action_listen)) {
-                        IconButton(onClick = { onSpeak(ui.term) }, modifier = Modifier.pastEnd(Spacing.m)) {
-                            Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
-                        }
-                    }
-                }
-                // What it means here comes before what it can mean elsewhere.
-                ui.textNote?.let { Text(stringResource(Res.string.word_in_this_text, en(it)), style = MaterialTheme.typography.titleMedium) }
-                if (ui.gloss.isNotBlank()) Text(en(ui.gloss), style = MaterialTheme.typography.bodyLarge)
-                ExplicitMeanings(ui.explicit)
-                ui.other?.let { OtherReading(it, onOpenOther) }
-                val entry = ui.entry
-                if (entry != null) {
-                    FlowRow(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        CardTags(
-                            level = entry.level, region = entry.region, register = entry.register.takeIf { it != Register.Neutral }, gender = entry.gender, pos = entry.pos,
-                            type = entry.type.takeIf { it != EntryType.Word },
-                        )
-                    }
-                }
-                // A note is English with French in it, so it is spaced as French is.
-                ui.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                entry?.definition?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                entry?.examplesFor(region, includeOther = false)?.firstOrNull()?.let { ex ->
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(saidInFrench(fr(ex.fr)), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current))
-                        Text(en(ex.en), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-                val status = when {
-                    ui.added -> Res.string.word_added
-                    else -> when (ui.status) {
-                        WordStatus.New -> Res.string.word_status_new
-                        WordStatus.Queued -> Res.string.word_status_queued
-                        WordStatus.Learning -> Res.string.word_status_learning
-                        WordStatus.Mastered -> Res.string.word_status_mastered
-                        WordStatus.Ignored -> Res.string.word_status_ignored
-                        WordStatus.NotInDeck -> Res.string.word_not_in_deck
-                        WordStatus.Grammar -> Res.string.word_grammar
-                        WordStatus.Unknown -> Res.string.word_unknown
-                    }
-                }
+        WordMeaning(ui, region, onLearn, onSpeak, onOpenEntry, onMakeOwn, onOpenGrammar, onOpenOther)
+    }
+}
+
+/** What a [WordSheet] says, for a sheet or for a panel with a button of its own to [close] it. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WordMeaning(
+    ui: WordSheetUi,
+    region: Region,
+    onLearn: () -> Unit,
+    onSpeak: (String) -> Unit,
+    onOpenEntry: ((String) -> Unit)?,
+    onMakeOwn: ((String) -> Unit)?,
+    onOpenGrammar: ((String) -> Unit)?,
+    onOpenOther: () -> Unit,
+    modifier: Modifier = Modifier,
+    close: (@Composable () -> Unit)? = null,
+) {
+    val cueScroll = androidx.compose.foundation.rememberScrollState()
+    ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = modifier.fillMaxWidth()) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            // The text shows typographic apostrophes and the card's term has typed ones: « aujourd’hui » is not another form.
+            // Nor is « amie » on the card « ami / amie », which shows it already.
+            val shownForms = ui.entry?.takeIf { it.feminine.isNotEmpty() && ui.term != it.term }?.let { listOf(it.term) + it.feminine } ?: listOf(ui.term)
+            val formInText = ui.surface?.trim()?.takeIf { surface ->
+                surface.isNotEmpty() && shownForms.none { surface.equals(Punctuation.typographic(it.trim()), ignoreCase = true) }
+            }
+            if (formInText != null) {
                 Text(
-                    stringResource(status),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = if (ui.added) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    stringResource(Res.string.word_form_in_text, formInText),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
                 )
-                val canQuickAdd = (ui.status == WordStatus.New || ((ui.status == WordStatus.NotInDeck || ui.status == WordStatus.Grammar) && ui.gloss.isNotBlank())) && !ui.added
-                if (canQuickAdd) {
-                    Button(onClick = onLearn, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.word_add)) }
-                }
-                // A small word has no card, but a page with the lessons and the rules about it.
-                val open = if (ui.id != null) onOpenEntry?.let { go -> { go(ui.id) } } else if (ui.status == WordStatus.Grammar) onOpenGrammar?.let { go -> { go(ui.term) } } else null
-                if (open != null) {
-                    OutlinedButton(onClick = open, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text(stringResource(Res.string.word_open))
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    saidInFrench(fr(ui.term)),
+                    style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
+                    modifier = Modifier.weight(1f),
+                )
+                Tip(stringResource(Res.string.action_listen)) {
+                    IconButton(onClick = { onSpeak(ui.term) }, modifier = if (close == null) Modifier.pastEnd(Spacing.m) else Modifier) {
+                        Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
                     }
                 }
-                if (ui.id == null && ui.status != WordStatus.Grammar && !canQuickAdd && !ui.added && onMakeOwn != null) {
-                    Button(onClick = { onMakeOwn(ui.term) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text(stringResource(Res.string.word_make_own))
-                    }
+                close?.invoke()
+            }
+            // What it means here comes before what it can mean elsewhere.
+            ui.textNote?.let { Text(stringResource(Res.string.word_in_this_text, en(it)), style = MaterialTheme.typography.titleMedium) }
+            if (ui.gloss.isNotBlank()) Text(en(ui.gloss), style = MaterialTheme.typography.bodyLarge)
+            ExplicitMeanings(ui.explicit)
+            ui.other?.let { OtherReading(it, onOpenOther) }
+            val entry = ui.entry
+            if (entry != null) {
+                FlowRow(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    CardTags(
+                        level = entry.level, region = entry.region, register = entry.register.takeIf { it != Register.Neutral }, gender = entry.gender, pos = entry.pos,
+                        type = entry.type.takeIf { it != EntryType.Word },
+                    )
+                }
+            }
+            // A note is English with French in it, so it is spaced as French is.
+            ui.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            entry?.definition?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            entry?.examplesFor(region, includeOther = false)?.firstOrNull()?.let { ex ->
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(saidInFrench(fr(ex.fr)), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current))
+                    Text(en(ex.en), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            val status = when {
+                ui.added -> Res.string.word_added
+                else -> when (ui.status) {
+                    WordStatus.New -> Res.string.word_status_new
+                    WordStatus.Queued -> Res.string.word_status_queued
+                    WordStatus.Learning -> Res.string.word_status_learning
+                    WordStatus.Mastered -> Res.string.word_status_mastered
+                    WordStatus.Ignored -> Res.string.word_status_ignored
+                    WordStatus.NotInDeck -> Res.string.word_not_in_deck
+                    WordStatus.Grammar -> Res.string.word_grammar
+                    WordStatus.Unknown -> Res.string.word_unknown
+                }
+            }
+            Text(
+                stringResource(status),
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (ui.added) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            val canQuickAdd = (ui.status == WordStatus.New || ((ui.status == WordStatus.NotInDeck || ui.status == WordStatus.Grammar) && ui.gloss.isNotBlank())) && !ui.added
+            if (canQuickAdd) {
+                Button(onClick = onLearn, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.word_add)) }
+            }
+            // A small word has no card, but a page with the lessons and the rules about it.
+            val open = if (ui.id != null) onOpenEntry?.let { go -> { go(ui.id) } } else if (ui.status == WordStatus.Grammar) onOpenGrammar?.let { go -> { go(ui.term) } } else null
+            if (open != null) {
+                OutlinedButton(onClick = open, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text(stringResource(Res.string.word_open))
+                }
+            }
+            if (ui.id == null && ui.status != WordStatus.Grammar && !canQuickAdd && !ui.added && onMakeOwn != null) {
+                Button(onClick = { onMakeOwn(ui.term) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text(stringResource(Res.string.word_make_own))
                 }
             }
         }
@@ -850,6 +875,7 @@ private fun WordSheetUi.lookedUp(): LookedUp? = when {
 
 /**
  * The sheet for [tools], shown while a word is open. The word joins those looked up, if it is [recorded].
+ * A page that shows the word [in a panel][inPanel] of its own has a [WordPanel] for it.
  */
 @Composable
 fun WordSheetHost(
@@ -859,18 +885,52 @@ fun WordSheetHost(
     onMakeOwn: ((String) -> Unit)?,
     onOpenGrammar: ((String) -> Unit)?,
     recorded: Boolean = true,
+    inPanel: Boolean = false,
 ) {
     if (recorded) RecordLookUp(sheet?.lookedUp())
-    val open = sheet ?: return
+    val open = sheet?.takeIf { !inPanel } ?: return
     WordSheet(
         open,
         LocalRegion.current,
         onDismiss = tools::close,
         onLearn = tools::learn,
         onSpeak = tools::speak,
-        onOpenEntry = onOpenEntry?.let { go -> { id: String -> tools.close(); go(id) } },
-        onMakeOwn = onMakeOwn?.let { go -> { term: String -> tools.close(); go(term) } },
-        onOpenGrammar = onOpenGrammar?.let { go -> { term: String -> tools.close(); go(term) } },
+        onOpenEntry = tools.closing(onOpenEntry),
+        onMakeOwn = tools.closing(onMakeOwn),
+        onOpenGrammar = tools.closing(onOpenGrammar),
         onOpenOther = tools::openOther,
     )
 }
+
+/** The same [word] in a panel of the page, beside its text or under it. */
+@Composable
+internal fun WordPanel(
+    tools: WordTools,
+    word: WordSheetUi,
+    onOpenEntry: ((String) -> Unit)?,
+    onMakeOwn: ((String) -> Unit)?,
+    onOpenGrammar: ((String) -> Unit)?,
+) {
+    // Said by a screen reader as the panel comes up, since its focus stays on the text.
+    Box(Modifier.fillMaxSize().semantics { paneTitle = word.term }) {
+        key(word.term) {
+            WordMeaning(
+                word,
+                LocalRegion.current,
+                onLearn = tools::learn,
+                onSpeak = tools::speak,
+                onOpenEntry = tools.closing(onOpenEntry),
+                onMakeOwn = tools.closing(onMakeOwn),
+                onOpenGrammar = tools.closing(onOpenGrammar),
+                onOpenOther = tools::openOther,
+                modifier = Modifier.padding(top = 12.dp),
+            ) {
+                val label = stringResource(Res.string.action_close)
+                Tip(label) { IconButton(onClick = tools::close, modifier = Modifier.pastEnd(Spacing.m)) { Icon(Icons.Outlined.Close, contentDescription = label) } }
+            }
+        }
+    }
+}
+
+/** [go] once the word is closed, so that the way back leads to the page and not to its word. */
+private fun WordTools.closing(go: ((String) -> Unit)?): ((String) -> Unit)? = go?.let { { to: String -> close(); it(to) } }

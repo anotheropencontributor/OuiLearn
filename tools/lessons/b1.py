@@ -8,8 +8,8 @@ from model import lesson, section, gap, reply, build, translate
 LESSONS = [
     lesson(
         "b1-story", "Tell a story", "Raconter une histoire",
-        "Set the scene with the imparfait, then say what happened with the passé composé.",
-        "Planter le décor à l'imparfait, puis raconter les faits au passé composé.",
+        "Set the scene, then say what happened.",
+        "Planter le décor, puis raconter les faits.",
         "The imparfait sets the scene: how things were and what was going on. The passé composé says what happened next: « je "
         "dormais quand le téléphone a sonné » (I was sleeping when the phone rang). The English past doesn't always show the "
         "difference. In 'it was midnight' or 'I was twenty', 'was' describes the scene, so French says « il était minuit », "
@@ -288,9 +288,9 @@ LESSONS = [
     ),
     lesson(
         "b1-advice", "Give advice", "Donner des conseils",
-        "Use the conditionnel (would do) to suggest what someone should do.",
-        "Employer le conditionnel pour donner des conseils.",
-        "« Tu dois » means you must. To give advice, soften it with the conditionnel: « tu devrais » (you should), « vous pourriez » "
+        "Suggest what someone should do.",
+        "Suggérer à quelqu'un ce qu'il pourrait faire.",
+        "« Tu dois » means you must. To give advice, soften it with the conditionnel (would do): « tu devrais » (you should), « vous pourriez » "
         "(you could), « à ta place, je… » (if I were you, I'd…). Its endings are those of the imparfait (past, a scene or a habit) added to the future stem: "
         "je devrais, tu pourrais, il faudrait. « Il faudrait que » is followed by the subjonctif (subjunctive).",
         "conseil devoir pouvoir falloir essayer conseiller",
@@ -885,10 +885,10 @@ LESSONS = [
         "b1-coup", "Expressions with « coup »", "Les expressions avec « coup »",
         "Use the everyday « coup de… » expressions that French speakers reach for all the time.",
         "Employer les expressions en « coup de… » que les francophones utilisent tout le temps.",
-        "« Un coup » is a blow, but in most expressions it just means one quick go at something: « un coup de fil » is a quick call, "
-        "« un coup d'œil » a quick look, « un coup de main » a bit of help. Learn each one whole, with its verb: on donne un coup de main, "
-        "on passe un coup de fil, on jette un coup d'œil.",
-        "#coup-de-main #coup-de-fil #coup-d-oeil #coup-de-pouce #coup-de-soleil #tenir-le-coup #valoir-le-coup #tout-d-un-coup #coup-de-baguette",
+        "« Un coup » is a blow, or a stroke: « un coup de chance » is a stroke of luck, « un coup de génie » a stroke of genius. English has a few "
+        "of these, but French uses them far more, often for one quick go at something: « passer un coup de fil » (to make a quick call), "
+        "« jeter un coup d'œil » (to take a quick look), « donner un coup de main » (to lend a hand). Learn these with their verbs.",
+        "#coup-de-main #coup-de-fil #coup-d-oeil #coup-de-pouce #coup-de-soleil #coup-de-chance #tenir-le-coup #valoir-le-coup #tout-d-un-coup #coup-de-baguette",
         [
             ("Tu peux me donner un coup de main ?", "Can you give me a hand?"),
             ("Je te passe un coup de fil demain.", "I'll give you a call tomorrow."),
@@ -932,6 +932,9 @@ LESSONS = [
             build("Je ne suis pas sûr de gagner, mais je tente le coup.", "I'm not sure I'll win, but I'll give it a go.",
                   extra=["essaie"],
                   why="« Tenter le coup » is to give it a go. « Essayer » doesn't take « le coup »."),
+            gap("Tu as invité toute la famille ? C'était un coup de ___ !", "You invited the whole family? That was a stroke of genius!",
+                ["génie", "soleil", "balai"], "génie",
+                "« Un coup de génie » is a stroke of genius. « Un coup de soleil » is sunburn, and « un coup de balai » a quick sweep of the floor."),
             translate("Can you give me a hand? (with « coup »)", "Tu peux me donner un coup de main ?",
                 accept=["Peux-tu me donner un coup de main ?", "Vous pouvez me donner un coup de main ?",
                         "Pouvez-vous me donner un coup de main ?", "Est-ce que tu peux me donner un coup de main ?",
@@ -948,6 +951,16 @@ LESSONS = [
                         ("On va boire un coup après le travail ?", "Shall we have a drink after work?"),
                         ("Je donne un coup de balai et j'arrive.", "I'll give the floor a quick sweep and I'll be there."),
                         ("Je ne suis pas sûr de gagner, mais je tente le coup.", "I'm not sure I'll win, but I'll give it a go."),
+                    ]),
+            section("Coup as a stroke", "« Un coup » comme « stroke » en anglais",
+                    "Some others match an English stroke too: « un coup de maître » (a masterstroke), « un coup de pinceau » (a brushstroke), "
+                    "« un coup de chaleur » (heatstroke), and « sur le coup de midi » (on the stroke of noon, or around then). "
+                    "The sun is different: « un coup de soleil » is usually sunburn, and sunstroke is « une insolation ».",
+                    [
+                        ("Engager cette chanteuse, c'était un coup de maître.", "Hiring that singer was a masterstroke."),
+                        ("Encore quelques coups de pinceau, et le tableau est fini.", "A few more brushstrokes, and the painting is finished."),
+                        ("Bois beaucoup d'eau, sinon tu risques un coup de chaleur.", "Drink plenty of water, or you risk heatstroke."),
+                        ("On se retrouve au café sur le coup de midi ?", "Shall we meet at the café around noon?"),
                     ]),
             section("Coup in stories", "« Coup » dans les récits",
                     "Stories and tales use « coup » for sudden events: « tout d'un coup » (all of a sudden), « un coup de théâtre » "

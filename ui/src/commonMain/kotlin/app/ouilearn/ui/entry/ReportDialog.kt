@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
@@ -102,6 +103,7 @@ fun ReportDialog(
                         modifier = Modifier.fillMaxWidth(),
                         label = { Text(stringResource(Res.string.report_comment)) },
                         minLines = 2,
+                        maxLines = MOST_LINES,
                     )
                 }
             }

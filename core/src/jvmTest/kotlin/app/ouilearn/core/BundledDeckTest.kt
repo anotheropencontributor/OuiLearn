@@ -15,6 +15,7 @@ import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.answer.WordDifferences
+import app.ouilearn.core.conjugation.VerbSenses
 import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.AlternativeCards
@@ -334,6 +335,15 @@ class BundledDeckTest {
             }
         }
         assertEquals(emptyList(), wrong)
+    }
+
+    /** « se réfugier », not « réfugier ». « Gorger » stands without it because its card also teaches « gorgé de ». */
+    @Test
+    fun aVerbTaughtOnlyWithSeHasItInItsTitle() {
+        val bare = all.filter { it.type == EntryType.Word && it.pos == "verbe" }
+            .filter { VerbSenses.conjugated(it.en, it.term) != it.term }
+            .map { it.term }
+        assertEquals(listOf("gorger"), bare, "Add these to PRONOMINAL in tools/build_frequency_deck.py")
     }
 
     private val byKey by lazy {

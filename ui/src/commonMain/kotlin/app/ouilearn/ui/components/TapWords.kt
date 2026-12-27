@@ -112,5 +112,5 @@ fun FrenchText(text: String, style: TextStyle, answered: Boolean, modifier: Modi
 @Composable
 fun FrenchHeading(text: String) = BoxWithConstraints {
     val style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current)
-    FrenchText(text, style.keepingWhole(longestWord(listOf(text), style), maxWidth), answered = true)
+    FrenchText(text, style.keepingWhole(text, maxWidth), answered = true)
 }

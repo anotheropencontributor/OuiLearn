@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
 import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.Category
@@ -41,7 +42,6 @@ import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.SignalCellularAlt
-import androidx.compose.material.icons.outlined.SortByAlpha
 import androidx.compose.material.icons.outlined.Spellcheck
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.AssistChip
@@ -479,7 +479,7 @@ private fun places(ui: BrowseUi, topics: Boolean): List<Place> = listOfNotNull(
     Place(Icons.Outlined.Spellcheck, stringResource(Res.string.grammar_title), stringResource(Res.string.browse_grammar_line), GrammarRoute),
     Place(Icons.Outlined.QuestionAnswer, stringResource(Res.string.sayit_tab_situations), stringResource(Res.string.browse_situations_line), SituationsRoute),
     Place(Icons.Outlined.SignalCellularAlt, stringResource(Res.string.browse_filter_level), stringResource(Res.string.browse_level_line), WordsRoute(byLevel = true)),
-    Place(Icons.Outlined.SortByAlpha, stringResource(Res.string.browse_all_words), stringResource(Res.string.browse_all_words_line), WordsRoute()),
+    Place(Icons.AutoMirrored.Outlined.FormatListBulleted, stringResource(Res.string.browse_all_words), stringResource(Res.string.browse_all_words_line), WordsRoute()),
 )
 
 /** [places] in a list under their heading. */

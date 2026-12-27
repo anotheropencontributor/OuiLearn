@@ -665,7 +665,7 @@ class WordMarkerTest {
         assertEquals("fin-de-semaine", id("En fin de semaine, je dors.", "fin de semaine"))
         assertEquals("cellulaire", id("J'ai oublié mon cell à la maison.", "cell"))
         // The 1990 reform's spelling, with no hyphen.
-        assertEquals("week-end", id("Bon weekend !", "weekend"))
+        assertEquals("week-end", id("Un weekend calme.", "weekend"))
         assertEquals("week-end", id("Les weekends sont courts.", "weekends"))
         assertEquals("lx-pique-nique-noun", id("On fait un piquenique dimanche.", "piquenique"))
         assertEquals("lx-connaitre-verb", id("Je voudrais connaitre la réponse.", "connaitre"))
@@ -1055,6 +1055,39 @@ class WordMarkerTest {
             "C'est pas tes oignons !" to "C'est pas tes oignons=pas-tes-oignons",
             "C'est pas mes oignons." to "C'est pas mes oignons=pas-tes-oignons",
             "Ce n'est pas vos oignons." to "Ce n'est pas vos oignons=pas-tes-oignons",
+            "Il s'est pris un râteau." to "s'est pris un râteau=fr-prendre-un-rateau",
+            "Prends un râteau pour les feuilles." to "râteau=lx-rateau-noun",
+            "Il prend un râteau, une pelle et un seau." to "râteau=lx-rateau-noun",
+            "Prends une gamelle pour le chien." to "gamelle=lx-gamelle-noun",
+            "La lanterne rouge du championnat." to "La lanterne rouge=la-lanterne-rouge",
+            "La lanterne rouge éclaire la rue." to "lanterne=lx-lanterne-noun",
+            "Elle est mal barrée." to "est mal barrée=etre-mal-barre",
+            "La route est barrée." to "barrée=lx-barre-adj",
+            "Il met un bémol à la clé." to "bémol=lx-bemol-noun",
+            "Prenez la tangente au cercle." to "tangente=lx-tangente-noun",
+            "C'est du nougat, cet exercice !" to "C'est du nougat=fr-c-est-du-nougat",
+            "Goûte, c'est du nougat." to "nougat=lx-nougat-noun",
+            "Il a l'étoffe d'un chef." to "a l'étoffe d'=avoir-l-etoffe-de",
+            "Elle a l'étoffe de sa robe." to "étoffe=lx-etoffe-noun",
+            "Il est à la traîne." to "à la traîne=a-la-traine",
+            "Il pêche à la traîne." to "traîne=lx-traine-noun",
+            "Une trombe d'eau." to "trombe=lx-trombe-noun",
+            "Stop, on arrête tout !" to "Stop=stop",
+            "Il s'est arrêté au stop." to "stop=lx-stop-noun",
+            "Au feu, les pompiers !" to "Au feu=au-feu",
+            "Au feu, tournez à gauche." to "feu=lx-feu-noun",
+            "Salut, à ce soir !" to "à ce soir=a-ce-soir",
+            "La réunion est reportée à ce soir." to "ce soir=ce-soir",
+            "Du calme, les enfants !" to "Du calme=du-calme",
+            "Je veux du calme." to "calme=lx-calme-adj",
+            "Il viendra, bien entendu." to "bien entendu=bien-entendu",
+            "J'ai bien entendu le bruit." to "bien=lx-bien-adv",
+            "Son intérêt personnel bien entendu." to "bien=lx-bien-adv",
+            "Tu parles !" to "Tu parles=tu-parles",
+            "Tu parles trop." to "Tu=grammar:tu",
+            "Je parle, tu parles, il parle." to "tu=grammar:tu",
+            "Jamais de la vie !" to "Jamais de la vie=jamais-de-la-vie",
+            "On ne parle jamais de la vie en prison." to "jamais=lx-jamais-adv",
             "Un chat à poil blanc." to "à=grammar:à poil=lx-poil-noun",
             "Elle vend du gibier à poil." to "poil=lx-poil-noun",
             "Il tient à la rigueur scientifique." to "rigueur=lx-rigueur-noun",
@@ -2128,6 +2161,21 @@ class WordMarkerTest {
         assertEquals("a-croquer", opened("Elle est à croquer.", "à croquer"))
     }
 
+    @Test
+    fun aSpellingFromAMessageOrOfTheReformOpensItsCard() {
+        val marker = bundledMarker(topics = true)
+        fun opens(id: String, text: String) = assertTrue(marker.tappable(text).any { it.word?.id == id }, text)
+
+        opens("s-il-vous-plait", "Un café, s'il te plait.")
+        opens("bon-week-end", "Bon weekend !")
+        opens("tp-boite-de-nuit", "La boite de nuit est fermée.")
+        opens("lx-etre-verb", "Chuis fatigué.")
+        opens("lx-minute-noun", "J'arrive dans 10 min.")
+        opens("tp-deg", "C'est deg.")
+        opens("tp-covid", "Le Covid-19 a tout changé.")
+        opens("grammar:quoi", "C'est koi ?")
+    }
+
     /** « J'en ai ma claque », « elle est sur ses gardes » and « je suis sur mes gardes », « c'est plus fort qu'elle ». */
     @Test
     fun aSetPhraseOpensForEveryPerson() {
@@ -2206,6 +2254,33 @@ class WordMarkerTest {
         opens("s-en-faire", "s'en fait", "Elle s'en fait pour ses enfants.")
         leaves("s-en-faire", "Le journal s'en fait l'écho.")
         leaves("si-besoin", "Pourquoi as-tu si besoin de repos ?")
+        opens("sur-le-coup", "Sur le coup", "Sur le coup, je n'ai rien compris.")
+        leaves("sur-le-coup", "On se retrouve sur le coup de midi.", "Il a crié sur le coup de la colère.")
+        opens("fr-prendre-un-rateau", "prendre un râteau", "prendre un râteau")
+        leaves("fr-prendre-un-rateau", "Il prend un râteau et ratisse l'allée.", "Il a pris un râteau dans l'abri.")
+        opens("fr-prendre-une-gamelle", "ai pris une gamelle", "J'ai pris une gamelle dans l'escalier.", "J'ai pris une gamelle et je me suis relevé.")
+        leaves("fr-prendre-une-gamelle", "Prends une gamelle, on part camper.", "Le soldat prit une gamelle et une cuillère.", "J'ai pris une gamelle dans le placard.")
+        opens("fr-prendre-la-tangente", "ont pris la tangente", "Ils ont pris la tangente à la sortie de l'école.", "Ils ont pris la tangente en douce.")
+        leaves("fr-prendre-la-tangente", "Prenez la tangente à la courbe.")
+        opens("etre-mal-barre", "mal barrés", "On est plutôt mal barrés.")
+        opens("etre-mal-barre", "mal barré", "Ça a l'air mal barré.")
+        leaves("etre-mal-barre", "La porte est mal barrée avec cette planche.", "On a mal barré la porte.")
+        leaves("la-lanterne-rouge", "Une lanterne rouge pend devant la porte.", "La lanterne rouge du restaurant attire l'œil.")
+        opens("mettre-un-bemol", "mettre un petit bémol", "Il faut mettre un petit bémol.")
+        opens("pendre-la-cremaillere", "pendent leur crémaillère", "Ils pendent leur crémaillère samedi.")
+        leaves("a-la-traine", "Il est allé pêcher le thon à la traîne.")
+        opens("stop", "stop", "Il a crié stop.", "Dites stop quand il y en a assez.")
+        leaves("stop", "Tourne au stop.", "Il fait du stop.")
+        opens("au-feu", "Au feu", "Au feu les pompiers !")
+        leaves("au-feu", "Au feu, la première à droite !")
+        opens("a-ce-soir", "à ce soir", "Je te dis à ce soir.")
+        opens("du-calme", "Du calme", "Du calme les gars !")
+        opens("bien-entendu", "bien entendu", "Il y a bien entendu des exceptions.", "Il n'a bien entendu rien dit.", "Elle a bien entendu raison.")
+        leaves("bien-entendu", "Tu as bien entendu ?", "Je l'ai bien entendu chanter.")
+        opens("tu-parles", "tu parles", "Oh tu parles !")
+        leaves("tu-parles", "Tu parles, moi je travaille.")
+        opens("jamais-de-la-vie", "jamais de la vie", "Je n'irai jamais de la vie.")
+        leaves("jamais-de-la-vie", "Il ne se plaint jamais de la vie.", "On ne se lasse jamais de la vie à la campagne.")
     }
 
     @Test

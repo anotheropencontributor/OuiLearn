@@ -28,36 +28,26 @@ val LocalTabReselect = compositionLocalOf { 0 }
 
 /** Scrolls [state] back to the top when the learner taps the tab that is already open. */
 @Composable
-fun ScrollToTopOnReselect(state: LazyListState) {
-    val tick = LocalTabReselect.current
-    val shownWith = remember { tick }
-    val animate = LocalAnimations.current
-    LaunchedEffect(tick) {
-        if (tick == shownWith) return@LaunchedEffect
-        if (animate) state.animateScrollToItem(0) else state.scrollToItem(0)
-    }
+fun ScrollToTopOnReselect(state: LazyListState) = OnReselect { animate ->
+    if (animate) state.animateScrollToItem(0) else state.scrollToItem(0)
 }
 
 /** Scrolls [state] back to the top when the learner taps the tab that is already open. */
 @Composable
-fun ScrollToTopOnReselect(state: LazyGridState) {
-    val tick = LocalTabReselect.current
-    val shownWith = remember { tick }
-    val animate = LocalAnimations.current
-    LaunchedEffect(tick) {
-        if (tick == shownWith) return@LaunchedEffect
-        if (animate) state.animateScrollToItem(0) else state.scrollToItem(0)
-    }
+fun ScrollToTopOnReselect(state: LazyGridState) = OnReselect { animate ->
+    if (animate) state.animateScrollToItem(0) else state.scrollToItem(0)
 }
 
 /** Scrolls [state] back to the top when the learner taps the tab that is already open. */
 @Composable
-fun ScrollToTopOnReselect(state: ScrollState) {
+fun ScrollToTopOnReselect(state: ScrollState) = OnReselect { animate ->
+    if (animate) state.animateScrollTo(0) else state.scrollTo(0)
+}
+
+@Composable
+private fun OnReselect(toTop: suspend (animate: Boolean) -> Unit) {
     val tick = LocalTabReselect.current
     val shownWith = remember { tick }
     val animate = LocalAnimations.current
-    LaunchedEffect(tick) {
-        if (tick == shownWith) return@LaunchedEffect
-        if (animate) state.animateScrollTo(0) else state.scrollTo(0)
-    }
+    LaunchedEffect(tick) { if (tick != shownWith) toTop(animate) }
 }

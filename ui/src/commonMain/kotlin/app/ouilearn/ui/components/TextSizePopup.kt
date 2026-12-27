@@ -66,6 +66,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.platform.percent
+import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
@@ -74,6 +75,8 @@ import app.ouilearn.ui.res.desktop_text_smaller
 import app.ouilearn.ui.res.settings_ui_text_size
 import app.ouilearn.ui.theme.Spacing
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -91,13 +94,36 @@ fun steppedTextScale(scale: Float, steps: Int): Float =
  */
 class TextSizePinch(val modifier: Modifier, val changes: Int, val step: (Int) -> Unit)
 
+/**
+ * Saves steps of the text size with [save]. The first is saved at once. A turn of the wheel brings many
+ * more while that one is still being written, and they are then saved together.
+ */
+internal class TextSizeSteps(private val scope: CoroutineScope, private val save: suspend (change: (Float) -> Float) -> Unit) {
+    private val waiting = mutableListOf<Int>()
+    private var saving: Job? = null
+
+    /** Called where [scope] runs, on the screen's thread. */
+    fun take(steps: Int) {
+        waiting += steps
+        if (saving?.isActive == true) return
+        saving = scope.launch {
+            while (waiting.isNotEmpty()) {
+                val all = waiting.toList()
+                waiting.clear()
+                save { scale -> all.fold(scale, ::steppedTextScale) }
+            }
+        }
+    }
+}
+
 /** Moves the App text size by a number of steps, up or down below zero, as the slider's steps go. */
 @Composable
 fun rememberTextSizeStep(): (Int) -> Unit {
     val container = appContainer()
     val scope = rememberCoroutineScope()
     return remember(container, scope) {
-        { steps -> scope.launch { container.settings.update { it.copy(uiTextScale = steppedTextScale(it.uiTextScale, steps)) } } }
+        val sizes = TextSizeSteps(scope) { change -> container.settings.update { it.copy(uiTextScale = change(it.uiTextScale)) } }
+        sizes::take
     }
 }
 
@@ -105,15 +131,19 @@ fun rememberTextSizeStep(): (Int) -> Unit {
  * On a tablet's touch screen, a pinch anywhere on the page changes the App text size. A phone
  * keeps two fingers for scrolling alone, where a slip would resize the whole app; a screen reader
  * takes two fingers for its own scrolling; and the desktop window zooms with Ctrl and scrolling.
+ * A mouse or a trackpad on any Android device does too ([wheelTextSize]).
  */
 @Composable
 fun textSizePinch(): TextSizePinch {
     val step = rememberTextSizeStep()
     var changes by remember { mutableIntStateOf(0) }
-    val modifier = Modifier.pinchTextSize(enabled = tabletScreen() && !pointsWithMouse() && !screenReaderOn()) { steps ->
+    fun resize(steps: Int) {
         step(steps)
         changes++
     }
+    val modifier = Modifier
+        .pinchTextSize(enabled = tabletScreen() && !pointsWithMouse() && !screenReaderOn(), ::resize)
+        .wheelTextSize(enabled = !pointsWithMouse() && !commandIsMeta(), ::resize)
     return TextSizePinch(modifier, changes, step)
 }
 

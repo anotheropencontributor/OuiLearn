@@ -24,6 +24,8 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.openData
 import app.ouilearn.data.replace
+import app.ouilearn.data.rescue.RescueResult
+import app.ouilearn.data.rescue.Rescued
 import app.ouilearn.ui.IosLanguage
 import app.ouilearn.ui.components.DamagedPage
 import app.ouilearn.ui.components.DeviceFullPage
@@ -55,6 +57,7 @@ object OuiLearnApp {
     private var container: IosContainer? = null
     private val settingsStore by lazy { IosContainer.settingsStore() }
     private val file by lazy { IosContainer.databaseFile() }
+    private val rescue by lazy { IosContainer.rescue(file, ::freeSpace) }
     private val waiting = mutableListOf<() -> Unit>()
     private var damaged by mutableStateOf(false)
 
@@ -93,6 +96,13 @@ object OuiLearnApp {
         return take(file.replace(::freeSpace, ::tryOpening)) || !damaged
     }
 
+    /** Goes on with what a damaged database still holds, as the learner asked after they were [shown] it. */
+    private suspend fun openRescued(settings: Settings, shown: Rescued): RescueResult<IosContainer> {
+        container?.let { return RescueResult.Went(Opening.Opened(it)) }
+        chosen = null
+        return rescue.goOn(settings, shown, ::tryOpening).also { if (it is RescueResult.Went) take(it.opening) }
+    }
+
     private var chosen: String? = null
 
     /** Runs [work] once the learner's data is open, which is at once on nearly every start. */
@@ -107,7 +117,13 @@ object OuiLearnApp {
             InterfaceLanguage(IosLanguage.shown) {
                 OuiLearnTheme(s) {
                     if (damaged) {
-                        DamagedPage(s, retry = { open() }, replace = { openWithoutDamaged(it) })
+                        DamagedPage(
+                            settings = s,
+                            retry = { open() },
+                            replace = { openWithoutDamaged(it) },
+                            look = { again -> rescue.look(s, again) },
+                            goOn = { shown -> openRescued(s, shown) },
+                        )
                     } else {
                         DeviceFullPage(s, computer = false, warnOfUninstalling = true, retry = { open() }, first = remember { file.isMissing })
                     }

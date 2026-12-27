@@ -52,9 +52,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentWithReceiverOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -100,6 +103,12 @@ private val QUESTION_PADDING = 20.dp
 /** The most of the page the feedback takes. A longer explanation scrolls inside its panel. */
 private const val FEEDBACK_SHARE = 0.62f
 
+/** The same in the half of a page that has no question over it. */
+private const val FOLDED_FEEDBACK_SHARE = 0.66f
+
+/** True for a question that has a half of the page to itself, where a word on its own is drawn larger. */
+private val LocalAloneInHalf = compositionLocalOf { false }
+
 /** Where the right answer stands, told to its [QuestionPage] so it can keep it in view. */
 private val LocalRightAnswer = staticCompositionLocalOf<(LayoutCoordinates) -> Unit> { {} }
 
@@ -109,6 +118,11 @@ private val LocalRightAnswer = staticCompositionLocalOf<(LayoutCoordinates) -> U
  * in the same place every time. The panel takes room from the question instead of covering it, and
  * the page then scrolls to the right answer if that has gone out of sight. [key] names the
  * question. Once answered, a swipe to the left is the same as Next.
+ *
+ * What the question asks is in [ask], and what answers it in [content]. While a device stands half
+ * open, the two and the feedback go to the halves on either side of its fold. A question answered
+ * at the keyboard ([typed]) stays above a fold across the page, since the keyboard covers what is
+ * below, all but the accents and buttons next to the fold.
  */
 @Composable
 fun QuestionPage(
@@ -116,29 +130,70 @@ fun QuestionPage(
     answered: Boolean,
     onNext: () -> Unit,
     feedback: @Composable () -> Unit,
+    typed: Boolean = false,
+    ask: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val scroll = rememberScrollState()
+    // They move from one layout to the other as they are, with what was typed or picked in them.
+    val nowAsked by rememberUpdatedState(ask)
+    val nowOffered by rememberUpdatedState(content)
+    val asked = remember { movableContentWithReceiverOf<ColumnScope> { nowAsked() } }
+    val offered = remember { movableContentWithReceiverOf<ColumnScope> { nowOffered() } }
+    val fold = LocalFold.current
+    val typing = remember { booleanArrayOf(false) }
+    val cursor = remember(fold) { AnswerCursor(comesBack = typing[0]) { typing[0] = it } }
     var page by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var rightAnswer by remember(key) { mutableStateOf<IntRange?>(null) }
-    KeepInView(scroll, key, answered) { rightAnswer }
+    KeepInView(scroll, key, answered, low = LocalFold.current != null) { rightAnswer }
+    val tellRightAnswer: (LayoutCoordinates) -> Unit = { choice ->
+        page?.takeIf { it.isAttached && choice.isAttached }?.let {
+            val top = it.localPositionOf(choice).y.roundToInt()
+            rightAnswer = top..top + choice.size.height
+        }
+    }
+    val swipes = Modifier.sideSwipe(accepts = { it == Swipe.Next && answered }) { onNext() }
+    if (fold != null) {
+        val arrival = rememberArrival(key)
+        val together = typed && fold.across
+        val keys = remember { KeysUnderFold() }
+        val below = together && !keyboardFillsHalf(fold)
+        FoldHalves(fold, swipes, first = {
+            HalfColumn(if (together) scroll else rememberScrollState(), Modifier.entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { if (together) page = it }) {
+                CompositionLocalProvider(LocalAloneInHalf provides !typed) { asked() }
+                if (together) CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalKeysUnderFold provides keys.takeIf { below }, LocalAnswerCursor provides cursor) { offered() }
+            }
+        }) {
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                val most = if (together) maxHeight else maxHeight * FOLDED_FEEDBACK_SHARE
+                Column(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(1f).fillMaxWidth()) {
+                        if (!together) {
+                            // The arrow would stand on the answers in the little room the feedback leaves them.
+                            HalfColumn(scroll, arrow = !answered, modifier = Modifier.entrance(arrival, rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }) {
+                                CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor) { offered() }
+                            }
+                        } else if (!answered) {
+                            HalfColumn(rememberScrollState(), Modifier.entrance(arrival, rise = 16.dp, inPlace = true), middle = false) { keys.keys?.invoke() }
+                        }
+                    }
+                    if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { feedback() }
+                }
+            }
+        }
+        return
+    }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val most = maxHeight * FEEDBACK_SHARE
-        Column(Modifier.fillMaxSize().sideSwipe(accepts = { it == Swipe.Next && answered }) { onNext() }) {
+        Column(Modifier.fillMaxSize().then(swipes)) {
             ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
                 Box(Modifier.fillMaxSize().verticalScroll(scroll)) {
                     Column(
                         Modifier.fillMaxWidth().entrance(rememberArrival(key), rise = 16.dp, inPlace = true).onGloballyPositioned { page = it }.padding(QUESTION_PADDING),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        CompositionLocalProvider(
-                            LocalRightAnswer provides { choice ->
-                                page?.takeIf { it.isAttached && choice.isAttached }?.let {
-                                    val top = it.localPositionOf(choice).y.roundToInt()
-                                    rightAnswer = top..top + choice.size.height
-                                }
-                            },
-                        ) { content() }
+                        asked()
+                        CompositionLocalProvider(LocalRightAnswer provides tellRightAnswer, LocalAnswerCursor provides cursor) { offered() }
                     }
                 }
             }
@@ -147,9 +202,9 @@ fun QuestionPage(
     }
 }
 
-/** Once the question is answered, scrolls just far enough to show the [place] of the right answer. */
+/** Once the question is answered, scrolls just far enough to show the [place] of the right answer, or to the middle of a page with [low] room for it. */
 @Composable
-private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, place: () -> IntRange?) {
+private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, low: Boolean, place: () -> IntRange?) {
     val animate = LocalAnimations.current
     val spec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val margin = with(LocalDensity.current) { Spacing.m.roundToPx() }
@@ -161,6 +216,7 @@ private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, place:
         repeat(2) { withFrameNanos {} }
         shown = true
         val target = when {
+            low -> (span.first + span.last - scroll.viewportSize) / 2
             span.last + margin > scroll.value + scroll.viewportSize -> span.last + margin - scroll.viewportSize
             span.first - margin < scroll.value -> span.first - margin
             else -> return@LaunchedEffect
@@ -240,6 +296,8 @@ fun AnswerPanel(
     // Level with the corner panel's edge on a wide page.
     val margin = if (cornerOverview()) 20.dp else 12.dp
     val scroll = rememberScrollState()
+    // Half of a large phone that stands like a laptop is wide and low.
+    val inOneRow = LocalFold.current?.across == true && LocalWideLayout.current
     Surface(
         color = container,
         contentColor = ink,
@@ -265,7 +323,7 @@ fun AnswerPanel(
                         content = content,
                     )
                     if (rule != null) RuleRow(rule, Modifier.padding(top = Spacing.m))
-                    if (links.isNotEmpty()) {
+                    if (links.isNotEmpty() && !inOneRow) {
                         SideBySideOrStacked(Modifier.fillMaxWidth().padding(top = Spacing.m), uneven = true) {
                             links.take(LINKS_SHOWN).forEach { LinkButton(it, if (good) lerp(container, colors.primary, LINK_TINT) else colors.secondaryContainer) }
                         }
@@ -273,9 +331,19 @@ fun AnswerPanel(
                 }
             }
             Spacer(Modifier.height(Spacing.m))
-            Button(onClick = onNext, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().padding(end = Spacing.l).heightIn(min = 52.dp)) {
-                Text(next)
-                NextKeyHint(Modifier.padding(start = 10.dp))
+            val goOn: @Composable (Modifier) -> Unit = { modifier ->
+                Button(onClick = onNext, shapes = pressShapes(), modifier = modifier.heightIn(min = 52.dp)) {
+                    Text(next)
+                    NextKeyHint(Modifier.padding(start = 10.dp))
+                }
+            }
+            if (inOneRow) {
+                SideBySideOrStacked(Modifier.fillMaxWidth().padding(end = Spacing.l), uneven = true) {
+                    links.take(LINKS_SHOWN).forEach { LinkButton(it, if (good) lerp(container, colors.primary, LINK_TINT) else colors.secondaryContainer) }
+                    goOn(Modifier)
+                }
+            } else {
+                goOn(Modifier.fillMaxWidth().padding(end = Spacing.l))
             }
         }
     }
@@ -411,8 +479,9 @@ private const val HEADWORD_LETTERS = 20
 /**
  * What a question asks, in the middle of the page: a small [line] such as "What does it mean?" with
  * its [tags] over it, and under it the word or sentence, large, which [content] draws in the style it
- * is given, small enough for the longest word of [asked]. [onListen] reads it aloud. A sentence with a gap
- * gives [filled], the same with its answer, so that both have their lines broken alike.
+ * is given, small enough for the longest word of [asked]. [onListen] reads it aloud. A word taken in
+ * at a [glance] is larger where it has half of a folded page to itself. A sentence with a gap gives [filled],
+ * the same with its answer, so that both have their lines broken alike.
  */
 @Composable
 fun Ask(
@@ -420,23 +489,28 @@ fun Ask(
     asked: String,
     filled: String = asked,
     onListen: (() -> Unit)? = null,
+    glance: Boolean = true,
     tags: (@Composable () -> Unit)? = null,
     under: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable (TextStyle) -> Unit,
 ) {
     val sentence = asked.length > HEADWORD_LETTERS
-    val full = (if (sentence) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.displaySmall.copy(fontSize = 34.sp, lineHeight = 40.sp))
+    val usual = (if (sentence) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.displaySmall.copy(fontSize = 34.sp, lineHeight = 40.sp))
         .copy(fontFamily = LocalCardFont.current, textAlign = TextAlign.Center)
+    val larger = LocalAloneInHalf.current && !sentence && glance
+    val gap = if (larger) LARGER_WORD_GAP else WORD_GAP
     Column(
-        Modifier.fillMaxWidth().padding(vertical = Spacing.m),
-        verticalArrangement = Arrangement.spacedBy(WORD_GAP),
+        // In the middle of its half already, and there is none to spare where the keyboard has the other one.
+        Modifier.fillMaxWidth().padding(vertical = if (LocalFold.current == null) Spacing.m else 0.dp),
+        verticalArrangement = Arrangement.spacedBy(gap),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (tags != null) Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) { tags() }
         if (line != null) CentredLine(line, MaterialTheme.typography.bodyMedium)
         BoxWithConstraints(contentAlignment = Alignment.Center) {
-            val style = full.keepingWhole(longestWord(listOf(asked), full), maxWidth)
-            if (onListen != null) WordAndSpeaker(asked, style, onListen) { content(style) }
+            val full = if (larger) usual.largerInHalf(asked, maxWidth) else usual
+            val style = full.keepingWhole(asked, maxWidth)
+            if (onListen != null) WordAndSpeaker(asked, style, onListen, gap) { content(style) }
             else Box(Modifier.asTallAsLetters(asked, style, balanced = !keepsItsLines(filled))) { content(style) }
         }
         under?.invoke(this)

@@ -114,7 +114,7 @@ Room runs as Kotlin Multiplatform code in `data`. KSP generates the database for
 - The desktop app opens `ouilearn.db` in its data folder with the bundled driver (`DesktopContainer`).
 - The `data` tests use `Room.inMemoryDatabaseBuilder` with the bundled driver (`TestData.kt`).
 
-The desktop and iOS wrap the bundled driver in `OwnDriver`. It notices a [damaged database](DATA.md#when-the-database-is-damaged), and sets a 512 KB `journal_size_limit` (`WAL_LIMIT_BYTES`) on every connection it opens, so the write-ahead log shrinks back after the first install instead of staying at about 14 MB beside the database. The limit belongs to each connection, and Room's open callback sees only the first one, often a reader. Android's own SQLite has the same limit already.
+The desktop and iOS wrap the bundled driver in `OwnDriver`. It notices a [damaged database](DATA.md#when-the-database-is-damaged), has the file checked before an update changes its tables, and sets a 512 KB `journal_size_limit` (`WAL_LIMIT_BYTES`) on every connection it opens, so the write-ahead log shrinks back after the first install instead of staying at about 14 MB beside the database. The limit belongs to each connection, and Room's open callback sees only the first one, often a reader. Android's own SQLite has the same limit already.
 
 DAOs are `suspend` functions or return a `Flow`, as Room requires outside Android. A write of more than one statement goes through `OuiDatabase.writeTransaction` (`db/Transactions.kt`). It takes the writer connection and runs the block in one immediate transaction, and DAO calls inside it join that transaction.
 
@@ -182,7 +182,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Buttons and rows](FEATURES.md#buttons-and-rows) | `ui/components/Buttons.kt`, `ui/components/Chevron.kt` |
 | [Motion and gestures](FEATURES.md#motion-and-gestures) | `ui/OuiLearnNavHost.kt`, `ui/components/Gestures.kt` |
 | [Vibration and sounds](FEATURES.md#vibration-and-sounds) | `ui/components/Haptics.kt`, `ui/platform/Sounds.kt`, `sound/Sounds.kt` in the app |
-| [Wide screens](FEATURES.md#wide-screens) | `ui/components/WideLayout.kt`, `ui/Tabs.kt` |
+| [Wide screens](FEATURES.md#wide-screens) | `ui/components/WideLayout.kt`, `ui/Tabs.kt`, and `ui/components/Fold.kt` for phones that fold |
 | [Keyboard](FEATURES.md#keyboard) | `ui/components/Shortcuts.kt` |
 | [Mouse](FEATURES.md#mouse) | `ui/components/PointerInput.kt`, with `android` and `jvm` versions |
 | [Setup and tour](FEATURES.md#setup-and-tour) | `ui/onboarding`, `ui/tutorial` |
@@ -213,6 +213,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | Write shared code | `commonMain` has no Android or Java in it |
 | Write a pattern (`Regex`) in shared code | An iPhone has an engine of its own. Read no text from an optional group, `(-t)?`, since one that was tried and given up keeps its text there. Put no single character beside `\p{…}` in a negated class, `[^\p{L}«]`, where it is passed over: write `(?![\p{L}«])[\s\S]`. Repeat no group without a limit, `(?:…)*`, on what a learner writes, since each turn goes one call deeper and a long text ends the app: `[\s\S]*?` up to a lookahead doesn't. Use no `(?<=\p{L})` on a text of any length, since each one goes through all the text before it |
 | Give a page another layout at another width | Change sizes, paddings, and places around the page, never what stands above it. An `if (wide)` with the page in both halves makes a new page when the device is turned, and what was typed in it is gone. Android leaves the size to the app (`configChanges`), so nothing brings it back |
+| Split a page at a phone's fold | Ask `LocalFold`, and lay the page out with `FoldHalves`, `HalfColumn`, or `rememberFoldLine`. A part that moves from one half to the other needs `movableContentOf`, or what was typed in it is gone |
 | Pass a function declared inside a composable | Pass a lambda, `{ answer(it) }`. Compose takes `::answer` for unchanged when what it captured has changed, and keeps the old one |
 
 ## Builds and CI

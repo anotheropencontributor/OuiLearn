@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -252,7 +253,9 @@ class KeyboardWayTest {
 
     @Test
     fun aHeldEnterTurnsOnePageOfTheTour() = inApp(tour = true) {
-        waitFor("1 of 7")
+        waitUntil("the keyboard on the tour", timeoutMillis = 30_000) {
+            onAllNodes(isFocused() and hasAnyDescendant(hasText("1 of 7"))).fetchSemanticsNodes().isNotEmpty()
+        }
         onAllNodes(isRoot()).onLast().performKeyInput {
             keyDown(Key.Enter)
             advanceEventTime(2_000)

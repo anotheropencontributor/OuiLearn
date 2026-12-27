@@ -139,13 +139,51 @@ fun WholeText(text: AnnotatedString, style: TextStyle, modifier: Modifier = Modi
 /** Below this share of its size, a word is better broken. */
 private const val LEAST_WHOLE = 0.6f
 
-/** This style, made smaller where the [longest] word at its own size is wider than [room], though never by more than half. */
-internal fun TextStyle.keepingWhole(longest: Dp, room: Dp): TextStyle {
-    if (longest <= room) return this
-    // Letters don't narrow evenly with their size, so a little is left over.
-    val scale = (room / longest * 0.98f).coerceAtLeast(0.5f)
-    return copy(fontSize = fontSize * scale, lineHeight = lineHeight * scale)
+/** This style, made smaller where the longest word of [text] is wider than [room], down to a point where it is better broken. */
+@Composable
+internal fun TextStyle.keepingWhole(text: String, room: Dp): TextStyle {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val full = this
+    return remember(text, full, room, density, measurer) {
+        val width = with(density) { room.toPx() }
+        // A line may end after a hyphen too.
+        val words = text.replace("-", "- ").split(' ')
+        fun widest(style: TextStyle) = words.maxOf { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width }
+        val longest = widest(full)
+        var scale = if (longest > width) (width / longest).coerceAtLeast(LEAST_KEPT) else 1f
+        // Letters don't narrow evenly with their size.
+        while (scale < 1f && scale > LEAST_KEPT && widest(full.scaled(scale)) > width.toInt()) scale -= 0.01f
+        full.scaled(scale)
+    }
 }
+
+private const val LEAST_KEPT = 0.3f
+
+internal fun TextStyle.scaled(by: Float): TextStyle = if (by == 1f) this else copy(fontSize = fontSize * by, lineHeight = lineHeight * by)
+
+/**
+ * This style, larger for a [text] [room] wide that has half of a folded page to itself. A text that
+ * would then leave too little of its half for what stands around it keeps its size.
+ */
+@Composable
+internal fun TextStyle.largerInHalf(text: String, room: Dp): TextStyle {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val half = LocalHalfHeight.current
+    val usual = this
+    val larger = scaled(WORD_IN_HALF).keepingWhole(text, room)
+    return remember(text, usual, larger, room, half, density, measurer) {
+        val height = with(density) { measurer.measure(text, larger, constraints = Constraints(maxWidth = room.roundToPx().coerceAtLeast(0))).size.height.toDp() }
+        if (height <= half * WORD_SHARE) larger else usual
+    }
+}
+
+/** How much larger a word on its own is in its half of a page that splits at a fold. */
+private const val WORD_IN_HALF = 1.25f
+
+/** The most of its half that such a word takes. */
+private const val WORD_SHARE = 0.33f
 
 private fun TextMeasurer.fit(labels: List<String>, style: TextStyle, width: Float): Boolean =
     labels.all { measure(it, style, maxLines = 1, softWrap = false).size.width <= width }

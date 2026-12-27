@@ -96,7 +96,6 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.keepingWhole
 import app.ouilearn.ui.components.linesToSize
-import app.ouilearn.ui.components.longestWord
 import app.ouilearn.ui.components.smallestLabel
 import app.ouilearn.ui.platform.NotificationPermission
 import app.ouilearn.ui.platform.SystemSettings
@@ -426,7 +425,7 @@ fun ColoursRow(title: String, choices: List<ColourChoice>, selected: String, onS
             ) {
                 // One size for every name, set by the longest word at its boldest.
                 val label = MaterialTheme.typography.labelMedium
-                val size = label.keepingWhole(longestWord(choices.map { it.label }, label.copy(fontWeight = FontWeight.Bold)), SWATCH_WIDTH).fontSize
+                val size = label.copy(fontWeight = FontWeight.Bold).keepingWhole(choices.joinToString(" ") { it.label }, SWATCH_WIDTH).fontSize
                 choices.forEach { choice -> Swatch(choice, choice.key == selected, size) { onSelect(choice.key) } }
             }
         }

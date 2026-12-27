@@ -13,8 +13,9 @@
 A full rebuild needs the Lexique and Wiktionary downloads. This applies only the parts kept in the
 repository: the meanings in tools/frequency_fixes.tsv, the builder's register and region exceptions
 (NO_REGISTER, REGISTER_FIXES, NO_REGION, FRANCE_ONLY, QUEBEC_ONLY), the genders in EITHER_GENDER and
-USUAL_GENDER, the spellings in SPELLINGS, the notes in PLURAL_NOTES, WARNING_NOTES, and CARD_NOTES and
-those on cards spelled like a grammar word, and its synonym rules. Ids, levels and everything else stay.
+USUAL_GENDER, the spellings in SPELLINGS, the « se » of the verbs in PRONOMINAL, the notes in
+PLURAL_NOTES, WARNING_NOTES, and CARD_NOTES and those on cards spelled like a grammar word, and its
+synonym rules. Ids, levels and everything else stay.
 build_decks.py runs it once the levels, unlisted marks and feminines are in, since the synonym rules read
 them.
 
@@ -174,6 +175,8 @@ def differences(entries):
     for entry in entries:
         key = (lemma(entry), entry["pos"])
         spelling = builder.SPELLINGS.get(key[0], entry["term"])
+        if entry["pos"] == "verbe" and key[0] in builder.PRONOMINAL:
+            spelling = builder.with_pronoun(key[0])
         if entry["term"] != spelling:
             found.append((entry, "term", spelling))
         fix = builder.FIXES.get(key)

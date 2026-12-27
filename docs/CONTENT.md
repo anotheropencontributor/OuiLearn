@@ -246,7 +246,8 @@ Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.or
 | The gender, or a noun only used in the plural | `USUAL_GENDER` | *fiançailles*, *pourparlers* show *des* |
 | A noun for a person of either sex, given as masculine | `EITHER_GENDER` | *pilote*, *notaire*, *une coach* |
 | Two words of one spelling, where Wiktionary lists the rarer gender first, or whose note is too obscure (rebuild) | `MAIN_GENDER`, `NO_NOTE` | |
-| A verb only used with *se*, or with an aspirated *h* (rebuild) | `PRONOMINAL`, `H_ASPIRE` | *se souvenir* |
+| A verb that its card teaches only with *se*, which then stands in the title | `PRONOMINAL` | *se souvenir*, *se réfugier* |
+| A verb with an aspirated *h*, before which *se* stays whole | `H_ASPIRE` | *se hâter* |
 | A capital, or the spelling before 1990 | `CAPITALISED`, `RESPELLED` | *Noël*; *traîne*, *boîtier* |
 | A meaning that should keep its capital (rebuild) | `PLAIN_FIRST_WORDS` | "Monday", but "a mental representation" |
 | The level | `tools/cefr_overrides.tsv` | |
@@ -425,6 +426,7 @@ The file has `groups` (an `id`, a `title`, and a `title_fr`), in the order to li
 - `mistakes`: common mistakes about it
 - `tenses`: what Conjugation can ask for it, by the names in `VerbTense`
 - `texts`: reading texts that show it, the easiest first. Each has a text's `id`, a `quote`, and the number of its `paragraph`, counted from 0 over the whole text. You write the first two, and the script finds the paragraph.
+- `said` and `said_fr`: those of its lessons whose title and goal already say the point, in English and in French. The lesson list names the point beside the other lessons only. The script finds a lesson that has every word of the point's name, in any order and with any ending ("Add emphasis" says "adding emphasis"). One that says it in other words ("Ask the time" for "telling the time") goes in `SAID` or `SAID_FR` in `tools/lessons/points.py`. A term the learner may not know, such as "negation" beside "Say never, nothing, nobody", is worth naming. So write a goal that says what the learner will be able to do ("Suggest what someone should do.") and leave the name of the grammar ("conditionnel") to the label, unless the goal is unclear without it. The hint in English on a tense then goes in the tip.
 
 Fields with nothing in them are left out. The rules the script checks:
 

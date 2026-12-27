@@ -14,9 +14,13 @@ package app.ouilearn.desktop
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performScrollToNode
 import app.ouilearn.ui.platform.commandIsMeta
 import javax.swing.SwingUtilities
 import kotlinx.coroutines.CoroutineDispatcher
@@ -61,6 +65,19 @@ internal fun DesktopComposeUiTest.noteWith(text: String, exact: Boolean = false)
     val field = hasSetTextAction() and hasText(text, substring = !exact)
     waitUntil("the note", timeoutMillis = 30_000) { onAllNodes(field).fetchSemanticsNodes().isNotEmpty() }
     return onNode(field)
+}
+
+/**
+ * Scrolls a lesson to the [button] that starts its questions, once the lesson's words are there. They come a moment
+ * after the rest, above the button, and can move it from under a click.
+ */
+@OptIn(ExperimentalTestApi::class)
+internal fun DesktopComposeUiTest.scrollPastTheWords(button: SemanticsMatcher) {
+    val words = hasText("Words in this lesson")
+    waitUntil("the lesson's words", timeoutMillis = 60_000) {
+        runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(words) }.isSuccess
+    }
+    onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button)
 }
 
 /** The key that goes with a shortcut's letter: ⌘ on a Mac, Ctrl elsewhere. */

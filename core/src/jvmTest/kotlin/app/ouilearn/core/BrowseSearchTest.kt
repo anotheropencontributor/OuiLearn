@@ -28,6 +28,19 @@ class BrowseSearchTest {
     }
 
     @Test
+    fun oneOrTwoLettersAreFoundWhereAWordStarts() {
+        assertFalse(BrowseSearch("a").matches("chat | cat"))
+        assertTrue(BrowseSearch("a").matches("avoir | to have"))
+        assertTrue(BrowseSearch("ca").matches("chat | cat"))
+        assertFalse(BrowseSearch("at").matches("chat | cat"))
+        assertTrue(BrowseSearch("hat").matches("chat | cat"))
+        // Without its article too.
+        assertFalse(BrowseSearch("la p").matches("grippe | flu"))
+        assertTrue(BrowseSearch("la p").matches("porte | door"))
+        assertTrue(BrowseSearch("-er").matches("verbe en -er | verb in -er"))
+    }
+
+    @Test
     fun aHyphenAndASpaceAreTheSame() {
         assertEquals(0, BrowseSearch("rendez vous").rank("rendez-vous | appointment"))
         assertEquals(1, BrowseSearch("un petit déjeuner").rank("petit-dejeuner | breakfast"))

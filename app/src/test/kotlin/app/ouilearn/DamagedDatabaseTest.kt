@@ -97,6 +97,26 @@ class DamagedDatabaseTest {
         }
     }
 
+    /** The first page is lost, and the note stands on another. */
+    @Test
+    fun whatCanStillBeReadIsWhatTheAppGoesOnWith() {
+        val damaged = file.readBytes()
+        ActivityScenario.launch(OuiLearnActivity::class.java).use { scenario ->
+            compose.waitUntil(20_000) { shows("Nothing seems to be missing.") }
+            assertTrue(shows("Your notes and texts"))
+            scenario.recreate()
+            compose.waitUntil(10_000) { shows("Nothing seems to be missing.") }
+            assertArrayEquals(damaged, file.readBytes())
+            assertEquals(emptyList<File>(), kept())
+
+            compose.onNodeWithText("Continue with this progress").performClick()
+            compose.waitUntil(60_000) { app.opened.value != null && !shows("Nothing has been deleted.") }
+            assertArrayEquals(damaged, kept().single().readBytes())
+            assertEquals(emptyList<String>(), app.noBackupFilesDir.list()!!.filter { "rescu" in it || it.startsWith("damage-") })
+            runBlocking { assertEquals("à revoir", app.container.data.database.notes().all().single().text) }
+        }
+    }
+
     /** Room runs the check and the repair through Android's own SQLite here, and through the bundled one elsewhere. */
     @Test
     fun anIndexThatDoesNotFitItsTableIsMadeAgain() {

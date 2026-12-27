@@ -36,6 +36,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -68,13 +69,14 @@ class DraftAgainTest {
 
     private fun build(intent: Intent = Intent(Intent.ACTION_MAIN)) = Robolectric.buildActivity(OuiLearnActivity::class.java, intent.setClass(app, OuiLearnActivity::class.java))
 
-    private fun ActivityController<OuiLearnActivity>.closedAndOpened(): ActivityController<OuiLearnActivity> {
+    private fun ActivityController<OuiLearnActivity>.closedAndOpened(kept: (Int) -> Unit = {}): ActivityController<OuiLearnActivity> {
         compose.waitForIdle()
         val state = Bundle()
         pause().stop().saveInstanceState(state)
         // As Android does before it closes the app. The bundle itself still follows the pages as they go.
         val saved = Parcel.obtain().run {
             writeBundle(state)
+            kept(dataSize())
             setDataPosition(0)
             readBundle(OuiLearnActivity::class.java.classLoader)!!.also { it.size() }
         }
@@ -118,6 +120,38 @@ class DraftAgainTest {
         click("Cancel")
         assertEquals(listOf("une valise"), drafts())
         again.pause().stop().destroy()
+    }
+
+    /** Android closes an app that gives it more than about a megabyte to keep. */
+    @Test
+    fun morePagesThanAndroidKeepsLeaveTheDraft() {
+        val first = build().setup()
+        click("Browse")
+        click("Add a card")
+        val french = hasSetTextAction() and hasText("French")
+        compose.onNode(french).performTextInput("une valise")
+        first.get().savedStateRegistry.registerSavedStateProvider("long") { Bundle().apply { putString("text", "a".repeat(600_000)) } }
+        // A turned screen gives Android nothing, and keeps the page.
+        first.recreate()
+        waitFor("French")
+        compose.onNode(french).assertTextContains("une valise")
+        first.get().savedStateRegistry.registerSavedStateProvider("long") { Bundle().apply { putString("text", "a".repeat(600_000)) } }
+        val again = first.closedAndOpened { assertTrue("$it bytes", it < 10_000) }
+        waitFor("une valise")
+        assertFalse(shows("French"))
+        assertEquals(listOf("une valise"), drafts())
+        again.pause().stop().destroy()
+    }
+
+    @Test
+    fun aBookPastedIntoACardIsCut() {
+        val first = build().setup()
+        click("Browse")
+        click("Add a card")
+        compose.onNode(hasSetTextAction() and hasText("French")).performTextInput("mot ".repeat(100_000))
+        compose.onNode(hasSetTextAction() and hasText("English")).performTextInput("word ".repeat(100_000))
+        first.closedAndOpened { assertTrue("$it bytes", it in 1_000..100_000) }.pause().stop().destroy()
+        assertEquals(1_000, runBlocking { app.container.data.forms.waiting.first() }.single().fields.getValue("english").length)
     }
 
     /** On a tablet a page waits in its tab, and its draft can be gone on with from Today before that tab is opened again. */

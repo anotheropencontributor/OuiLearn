@@ -44,7 +44,8 @@ class ListeningTest {
     /** A voice that reads a paragraph until the test says how it ended. */
     private class Voice : Speaker {
         override val speaking = MutableStateFlow<String?>(null)
-        val speeds = mutableListOf<Float>()
+        /** The speed of each reading that began, oldest first. */
+        val speeds = MutableStateFlow(emptyList<Float>())
         private var end = CompletableDeferred<SpeechEnd>()
 
         override fun say(text: String, settings: Settings) = Unit
@@ -52,7 +53,7 @@ class ListeningTest {
         override fun stop() = Unit
 
         override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd {
-            speeds += settings.speechRate
+            speeds.value += settings.speechRate
             texts.forEachIndexed { i, text ->
                 end = CompletableDeferred()
                 onStart(i)
@@ -66,6 +67,9 @@ class ListeningTest {
             }
             return SpeechEnd.Finished
         }
+
+        /** Waits for reading number [count] to begin. The one before it can have been saying the same words. */
+        suspend fun begins(count: Int) = withTimeout(30_000) { speeds.first { it.size == count } }
 
         suspend fun says(text: String) = withTimeout(30_000) { speaking.first { it == text } }
 
@@ -116,11 +120,11 @@ class ListeningTest {
         voice.says("un")
         listening.setSlow(true)
         shows { it?.slow == true }
-        voice.says("un")
+        voice.begins(2)
         settings.update { it.copy(speechRate = 0.6f) }
         listening.play(1)
         voice.says("deux")
-        assertEquals(listOf(1f, 0.7f, 0.5f), voice.speeds)
+        assertEquals(listOf(1f, 0.7f, 0.5f), voice.speeds.value)
         // Closed and opened again on the same visit, it is still slow.
         listening.close()
         listening.start(text, from = 0)

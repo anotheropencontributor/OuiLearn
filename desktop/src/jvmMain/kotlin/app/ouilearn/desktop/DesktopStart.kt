@@ -15,13 +15,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.ouilearn.data.Opening
+import app.ouilearn.data.Settings
 import app.ouilearn.data.db.NewerDatabaseException
 import app.ouilearn.data.isStorageFailure
 import app.ouilearn.data.openData
 import app.ouilearn.data.replace
+import app.ouilearn.data.rescue.Rescue
+import app.ouilearn.data.rescue.RescueResult
+import app.ouilearn.data.rescue.Rescued
 import java.io.File
 import java.io.IOException
 import java.nio.channels.FileLock
+import kotlinx.coroutines.runBlocking
 
 /** What keeps the app from opening. A window says it in place of the app, which would otherwise end without a word. */
 sealed interface StartProblem {
@@ -94,6 +99,28 @@ class DesktopStart(
     fun openWithoutDamaged(backup: String?): DesktopApp? = app ?: run {
         chosen = backup
         take { file.replace(::freeSpace, ::tryOpening) }
+    }
+
+    private val rescue = DesktopContainer.rescue(folder, file)
+
+    /** What a damaged database still holds, or null if nothing; see [Rescue.look]. */
+    suspend fun look(settings: Settings, again: Boolean): Rescued? = rescue.look(settings, again)
+
+    /**
+     * Goes on with what a damaged database still holds, as the learner asked after they were [shown] it. [app]
+     * is there afterwards unless the result or [problem] says why not.
+     */
+    @Synchronized
+    fun openRescued(settings: Settings, shown: Rescued): RescueResult<DesktopApp> {
+        app?.let { return RescueResult.Went(Opening.Opened(it)) }
+        chosen = null
+        var result: RescueResult<DesktopApp>? = null
+        take {
+            val gone = runBlocking { rescue.goOn(settings, shown, ::tryOpening) }
+            result = gone
+            if (gone is RescueResult.Went) gone.opening else Opening.Damaged
+        }
+        return result ?: RescueResult.NotWritten
     }
 
     private fun findLock(): StartProblem? = try {

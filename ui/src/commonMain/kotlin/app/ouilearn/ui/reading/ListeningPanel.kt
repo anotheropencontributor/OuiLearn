@@ -16,9 +16,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -66,6 +70,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.ouilearn.ui.components.ChoiceChip
@@ -112,34 +118,77 @@ internal fun ListeningPanel(ui: ListeningUi, paragraphs: Int, short: Boolean, li
         modifier = modifier.fillMaxWidth(),
     ) {
         when {
-            ui.quiet -> NoVoice(listening)
+            ui.quiet -> NoVoice(listening, colors.surfaceContainerHigh)
             short -> Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.xs, bottom = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
                 if (ui.busy) Busy(Modifier.weight(1f)) else Place(ui, paragraphs, Modifier.weight(1f))
-                Controls(ui, paragraphs, listening, short)
+                Controls(ui, paragraphs, listening, PLAY_LOW)
                 Slow(ui, listening)
                 Close(listening)
             }
             else -> Column(Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.m)) {
-                // With large text Slow and the cross go under the place, which would break in the middle of a word beside them.
-                FlowRow(Modifier.fillMaxWidth().padding(top = Spacing.xs), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
-                    Place(ui, paragraphs, Modifier)
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                        Slow(ui, listening)
-                        Close(listening, Modifier.offset(x = Spacing.m))
-                    }
-                }
-                if (ui.busy) Busy() else Text(stringResource(pointerWording(Res.string.listen_tap)), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                LinearProgressIndicator(
-                    progress = springProgress((ui.at + 1f) / paragraphs),
-                    modifier = Modifier.padding(top = Spacing.m).fillMaxWidth().height(6.dp).clip(CircleShape).clearAndSetSemantics {},
-                    trackColor = colors.surfaceContainerHighest,
-                    gapSize = 0.dp,
-                    drawStopIndicator = {},
-                )
-                Controls(ui, paragraphs, listening, short, Modifier.padding(top = Spacing.s).align(Alignment.CenterHorizontally))
+                Spacer(Modifier.height(Spacing.xs))
+                PlaceAndEnd(ui, paragraphs, listening)
+                HintOrBusy(ui)
+                HowFar(ui, paragraphs, Modifier.padding(top = Spacing.m))
+                Controls(ui, paragraphs, listening, PLAY, Modifier.padding(top = Spacing.s).align(Alignment.CenterHorizontally))
             }
         }
     }
+}
+
+/** The same for a half of the page of its own, with buttons to find without looking at a phone that stands on a table. */
+@Composable
+internal fun ListeningHalf(ui: ListeningUi, paragraphs: Int, listening: Listening) {
+    if (ui.quiet) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { NoVoice(listening, MaterialTheme.colorScheme.surfaceContainerLow) }
+        return
+    }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val room = maxHeight
+        val scroll = rememberScrollState()
+        ScrollCueBox(scroll, MaterialTheme.colorScheme.surfaceContainerLow, Modifier.fillMaxSize()) {
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(scroll).heightIn(min = room).padding(horizontal = Spacing.l, vertical = Spacing.m),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceBetween,
+            ) {
+                PlaceAndEnd(ui, paragraphs, listening)
+                Controls(ui, paragraphs, listening, PLAY_LARGE, Modifier.padding(vertical = Spacing.m))
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    HowFar(ui, paragraphs)
+                    HintOrBusy(ui)
+                }
+            }
+        }
+    }
+}
+
+/** Which paragraph is read. With large text Slow and the cross go under it, which would break in the middle of a word beside them. */
+@Composable
+private fun PlaceAndEnd(ui: ListeningUi, paragraphs: Int, listening: Listening) {
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+        Place(ui, paragraphs, Modifier)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Slow(ui, listening)
+            Close(listening, Modifier.offset(x = Spacing.m))
+        }
+    }
+}
+
+@Composable
+private fun HintOrBusy(ui: ListeningUi) {
+    if (ui.busy) Busy() else Text(stringResource(pointerWording(Res.string.listen_tap)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun HowFar(ui: ListeningUi, paragraphs: Int, modifier: Modifier = Modifier) {
+    LinearProgressIndicator(
+        progress = springProgress((ui.at + 1f) / paragraphs),
+        modifier = modifier.fillMaxWidth().height(6.dp).clip(CircleShape).clearAndSetSemantics {},
+        trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        gapSize = 0.dp,
+        drawStopIndicator = {},
+    )
 }
 
 /** Why nothing is heard, during a call say. */
@@ -170,38 +219,46 @@ private fun Close(listening: Listening, modifier: Modifier = Modifier) {
     }
 }
 
+/** The button that plays, on a panel under the text, on one on a phone on its side, and on half of the page. */
+private val PLAY = DpSize(72.dp, 56.dp)
+private val PLAY_LOW = DpSize(72.dp, 48.dp)
+private val PLAY_LARGE = DpSize(120.dp, 88.dp)
+
 @Composable
-private fun Controls(ui: ListeningUi, paragraphs: Int, listening: Listening, short: Boolean, modifier: Modifier = Modifier) {
+private fun Controls(ui: ListeningUi, paragraphs: Int, listening: Listening, play: DpSize, modifier: Modifier = Modifier) {
     // At a keyboard the space bar pauses at once, and the keys on either side go back and forward.
     val focus = remember { FocusRequester() }
     val keyboard = hasHardwareKeyboard()
     LaunchedEffect(Unit) { if (keyboard) { val _ = runCatching { focus.requestFocus() } } }
+    val large = play == PLAY_LARGE
+    val icon = if (large) 44.dp else 28.dp
+    val step = if (large) Modifier.size(72.dp) else Modifier
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        Step(Icons.Outlined.SkipPrevious, Res.string.listen_previous, enabled = ui.at > 0) { listening.moveTo(ui.at - 1) }
+        Step(Icons.Outlined.SkipPrevious, Res.string.listen_previous, enabled = ui.at > 0, step, icon) { listening.moveTo(ui.at - 1) }
         // Without a tip: it would open over the text as the button takes the focus.
         FilledIconButton(
             onClick = { if (ui.playing) listening.pause() else listening.play() },
-            modifier = Modifier.size(width = 72.dp, height = if (short) 48.dp else 56.dp).focusRequester(focus),
+            modifier = Modifier.size(play).focusRequester(focus),
         ) {
             Icon(
                 if (ui.playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
                 contentDescription = stringResource(if (ui.playing) Res.string.listen_pause else Res.string.action_listen),
-                modifier = Modifier.size(28.dp),
+                modifier = Modifier.size(icon),
             )
         }
-        Step(Icons.Outlined.SkipNext, Res.string.listen_next, enabled = ui.at < paragraphs - 1) { listening.moveTo(ui.at + 1) }
+        Step(Icons.Outlined.SkipNext, Res.string.listen_next, enabled = ui.at < paragraphs - 1, step, icon) { listening.moveTo(ui.at + 1) }
     }
 }
 
 @Composable
-private fun Step(icon: ImageVector, name: StringResource, enabled: Boolean, onClick: () -> Unit) {
+private fun Step(icon: ImageVector, name: StringResource, enabled: Boolean, modifier: Modifier, size: Dp, onClick: () -> Unit) {
     val label = stringResource(name)
-    Tip(label) { IconButton(onClick = onClick, enabled = enabled) { Icon(icon, contentDescription = label, modifier = Modifier.size(28.dp)) } }
+    Tip(label) { IconButton(onClick = onClick, enabled = enabled, modifier = modifier) { Icon(icon, contentDescription = label, modifier = Modifier.size(size)) } }
 }
 
 /** Says how to add a French voice, and tries again once the learner is back from the settings. */
 @Composable
-private fun NoVoice(listening: Listening) {
+private fun NoVoice(listening: Listening, ground: Color) {
     val system = rememberSystemSettings()
     var away by rememberSaveable { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) {
@@ -211,7 +268,7 @@ private fun NoVoice(listening: Listening) {
     Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         // On a small screen with large text the words scroll, so that the buttons stay in reach.
         val scroll = rememberScrollState()
-        ScrollCueBox(scroll, MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.weight(1f, fill = false), showArrow = false) {
+        ScrollCueBox(scroll, ground, Modifier.weight(1f, fill = false), showArrow = false) {
             Row(Modifier.verticalScroll(scroll), horizontalArrangement = Arrangement.spacedBy(Spacing.l), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.AutoMirrored.Outlined.VolumeOff, contentDescription = null)
                 Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {

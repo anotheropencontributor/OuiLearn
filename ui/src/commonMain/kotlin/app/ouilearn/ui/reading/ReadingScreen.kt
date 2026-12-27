@@ -11,6 +11,9 @@
 
 package app.ouilearn.ui.reading
 
+import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -64,13 +68,17 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -78,6 +86,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -114,11 +123,13 @@ import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.HalfPanel
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.lowWindow
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.MenuItem
@@ -128,6 +139,7 @@ import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewButton
 import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.OverviewGroup
+import app.ouilearn.ui.components.OverviewPanel
 import app.ouilearn.ui.components.OverviewPlace
 import app.ouilearn.ui.components.OverviewProgress
 import app.ouilearn.ui.components.OverviewSection
@@ -144,9 +156,11 @@ import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.VerdictTitle
 import app.ouilearn.ui.components.WordAndMeaning
 import app.ouilearn.ui.components.WordMarks
+import app.ouilearn.ui.components.WordPanel
 import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.belowFold
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
@@ -160,6 +174,7 @@ import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberArrival
+import app.ouilearn.ui.components.rememberFoldLine
 import app.ouilearn.ui.components.roomToEnd
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sideStep
@@ -371,7 +386,7 @@ private fun ReadingPage(
     id: String,
     paragraph: Int?,
     listen: Boolean,
-    beside: Boolean,
+    roomBeside: Boolean,
     onBack: () -> Unit,
     onOpenEntry: (String) -> Unit,
     onMakeOwn: (String) -> Unit,
@@ -468,7 +483,22 @@ private fun ReadingPage(
     // A text deleted from another window, or by a backup that was restored, closes its page.
     LaunchedEffect(ui.gone) { if (ui.gone) onBack() }
 
-    WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn, onOpenGrammar = { onOpenLink(AppLink(LinkKind.GrammarWord, it, it)) })
+    // On a device that stands half open, a word and the voice's controls have the half that isn't read: under
+    // the text, or on the right page of a book in place of the overview.
+    val fold = LocalFold.current?.takeIf { it.across || roomBeside }
+    val under = fold?.across == true
+    val book = fold != null && !under
+    // There the English stands on the right page, each paragraph facing its French, and the overview gives way to it.
+    val facing = book && english && ui.text?.own?.hasEnglish != false
+    val beside = roomBeside && !facing
+    // One of the two at a time, and the word over the voice. It keeps what it said while it goes.
+    var lastHeard by remember { mutableStateOf(heard) }
+    var lastWord by remember { mutableStateOf(sheet) }
+    heard?.let { lastHeard = it }
+    if (sheet != null || heard != null) lastWord = sheet
+    val openGrammar: (String) -> Unit = { onOpenLink(AppLink(LinkKind.GrammarWord, it, it)) }
+    BackHandler(enabled = fold != null && sheet != null) { vm.words.close() }
+    WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn, onOpenGrammar = openGrammar, inPanel = fold != null)
     ComeInWith(ready = ui.text != null)
     PageScaffold(
         topBar = {
@@ -611,8 +641,28 @@ private fun ReadingPage(
                 }
             }
         }
+        val line = fold?.let { rememberFoldLine(it) }
+        val otherHalf: @Composable () -> Unit = {
+            val word = lastWord
+            if (word != null) WordPanel(vm.words, word, onOpenEntry, onMakeOwn, openGrammar) else lastHeard?.let { ListeningHalf(it, text.paragraphs.size, vm.listening) }
+        }
+        val halfTaken = fold != null && (sheet != null || heard != null)
+        // How far down the text it was touched last. A word below the fold comes up from under its own panel.
+        val touched = remember { floatArrayOf(0f) }
+        LaunchedEffect(under && sheet != null) {
+            val list = pageLists[shownPage]
+            if (!under || line == null || sheet == null || list == null) return@LaunchedEffect
+            val end = with(density) { line.pixels - line.fold.margin.toPx() }
+            val by = touched[0] - end * WORD_STANDS_AT
+            touched[0] = 0f
+            if (by <= end * (1f - WORD_STANDS_AT) / 2) return@LaunchedEffect
+            val moved = if (animate) list.animateScrollBy(by) else list.scrollBy(by)
+            // Near its end the text can go up only once the panel has taken its room.
+            snapshotFlow { list.layoutInfo.viewportSize.height }.first { it <= end + 1 }
+            if (moved < by - 1f) { if (animate) list.animateScrollBy(by - moved) else list.scrollBy(by - moved) }
+        }
         OverviewBox(Modifier.padding(padding)) {
-            Column(Modifier.fillMaxSize().overviewRoom(beside)) {
+            Column(Modifier.fillMaxSize().then(line?.modifier ?: Modifier).overviewRoom(beside)) {
                 ChangingContent(
                     shownPage,
                     label = "reading page",
@@ -620,6 +670,7 @@ private fun ReadingPage(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
+                        .pointerInput(Unit) { awaitEachGesture { touched[0] = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial).position.y } }
                         // Pages turn with a swipe; on the first page a swipe back still leaves the text.
                         .sideSwipe(accepts = { if (it == Swipe.Next) shownPage < pages.lastIndex else shownPage > 0 }) {
                             turnTo(if (it == Swipe.Next) shownPage + 1 else shownPage - 1)
@@ -631,7 +682,7 @@ private fun ReadingPage(
                     val startAt = restore?.takeIf { it.page == at }?.paragraph ?: 0
                     // The items above the paragraphs; beside the overview, only what it doesn't show.
                     val head = when {
-                        at == 0 -> if (beside) 1 else 2 + (if (text.note != null) 1 else 0)
+                        at == 0 -> if (beside) 1 else 2 + (if (text.note != null && !facing) 1 else 0)
                         beside && panel -> if (onPage.title != null) 1 else 0
                         else -> 1
                     }
@@ -744,8 +795,10 @@ private fun ReadingPage(
                         if (n !in onPage.paragraphs.indices) return@LaunchedEffect
                         // The controls have come up by the next frame, and taken their room.
                         withFrameNanos {}
+                        // Below a fold they are still on their way.
+                        val end = minOf(cueList.layoutInfo.viewportEndOffset, if (under && line != null) line.pixels - with(density) { line.fold.margin.roundToPx() } else Int.MAX_VALUE)
                         val item = cueList.layoutInfo.visibleItemsInfo.firstOrNull { it.index == head + n }
-                        val whole = item != null && item.offset >= 0 && item.offset + item.size <= cueList.layoutInfo.viewportEndOffset - above / 2
+                        val whole = item != null && item.offset >= 0 && item.offset + item.size <= end - above / 2
                         if (whole) return@LaunchedEffect
                         if (animate) cueList.animateScrollToItem(head + n, -above) else cueList.scrollToItem(head + n, -above)
                     }
@@ -756,17 +809,21 @@ private fun ReadingPage(
                             toQuestions = false
                         }
                     }
-                    ReaderColumn {
+                    // The right page of a book, and how much of it the English gets.
+                    val rightPage = if (facing && line != null) with(density) { (line.length - line.pixels).toDp() } else 0.dp
+                    val foldMargin = line?.fold?.margin ?: 0.dp
+                    val englishWidth = rightPage - foldMargin - 20.dp
+                    ReaderColumn(full = facing) {
                         LazyScrollCueBox(
                             state = cueList,
                             fadeColor = MaterialTheme.colorScheme.background,
                             modifier = Modifier.fillMaxSize(),
                             // The page number's bar has its place, and says as much.
-                            showArrow = heard == null && (!paged || panel) && !pointsWithMouse(),
+                            showArrow = heard == null && (!paged || panel) && !facing && !pointsWithMouse(),
                         ) {
                             LazyColumn(
                                 Modifier.fillMaxSize(), state = cueList,
-                                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = if (beside) 8.dp else 4.dp, bottom = if (paged && !panel && heard == null) 32.dp + PAGE_BAR_ROOM else 32.dp),
+                                contentPadding = PaddingValues(start = 20.dp, end = if (facing) rightPage + foldMargin else 20.dp, top = if (beside) 8.dp else 4.dp, bottom = if (paged && !panel && heard == null) 32.dp + PAGE_BAR_ROOM else 32.dp),
                                 verticalArrangement = Arrangement.spacedBy(16.dp),
                             ) {
                                 // The overview has the way to listen at its foot; without it the page has it at its top.
@@ -785,20 +842,15 @@ private fun ReadingPage(
                                     }
                                 } else if (at == 0) {
                                     item(key = "head") {
-                                        Column {
-                                            TextHead(text)
-                                            listenTop()
-                                        }
-                                    }
-                                    text.note?.let { note ->
-                                        item(key = "note") {
-                                            Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
-                                                SelectableText {
-                                                    Text(fr(note), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth().padding(16.dp))
-                                                }
+                                        val note: (@Composable () -> Unit)? = text.note?.takeIf { facing }?.let { { AboutText(it, Modifier.width(englishWidth).hiddenIf(halfTaken)) } }
+                                        TwoPages(note, foldMargin * 2) {
+                                            Column {
+                                                TextHead(text)
+                                                listenTop()
                                             }
                                         }
                                     }
+                                    if (!facing) text.note?.let { note -> item(key = "note") { AboutText(note) } }
                                     item(key = "hint") { Column(content = hint) }
                                 } else if (beside && panel) {
                                     onPage.title?.let { title -> item(key = "page-head") { PartTitle(title) } }
@@ -816,13 +868,16 @@ private fun ReadingPage(
                                         if (at == 0 && paged && i == 0) onPage.title?.let { PartTitle(it) }
                                         if (heard?.quiet == false) {
                                             val n = onPage.firstParagraph + i
-                                            HeardParagraph(p.fr, p.footnote, p.en.takeIf { english }, current = heard?.at == n) { vm.listening.play(n) }
+                                            HeardParagraph(p.fr, p.footnote, p.en.takeIf { english && !facing }, current = heard?.at == n) { vm.listening.play(n) }
                                         } else {
                                             ParagraphRow(
                                                 p.fr, p.en, p.footnote, english, marks,
                                                 playing = speaking == Speaker.paragraph(p.fr),
                                                 onWord = vm.words::open,
                                                 onSpeak = { vm.speak(p.fr) },
+                                                facing = englishWidth.takeIf { facing },
+                                                gap = foldMargin * 2,
+                                                covered = halfTaken,
                                             )
                                         }
                                     }
@@ -876,10 +931,15 @@ private fun ReadingPage(
                     // Brought here once, so the saved spot is used for this one page only.
                     androidx.compose.runtime.LaunchedEffect(Unit) { if (restore?.page == at) restore = null }
                 }
-                // The panel keeps what it said while it goes.
-                var lastHeard by remember { mutableStateOf(heard) }
-                heard?.let { lastHeard = it }
-                Unfold(heard != null) {
+                Unfold(if (under) halfTaken else heard != null && !book) {
+                    if (under && line != null) {
+                        Box(Modifier.belowFold(line)) { HalfPanel(Modifier.fillMaxSize().padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
+                                // As wide as the text above it.
+                                Box(contentAlignment = Alignment.TopCenter) { Box(Modifier.widthIn(max = READER_WIDTH * readingScale()).fillMaxSize()) { otherHalf() } }
+                            }
+                        }
+                        return@Unfold
+                    }
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         lastHeard?.let {
                             ListeningPanel(
@@ -894,10 +954,11 @@ private fun ReadingPage(
             // text short enough to show whole isn't finished the moment it opens.
             val steps = text.paragraphs.size + pages.sumOf { it.questions.size }
             val taken = reached + answeredQuestions.split(',').count { it.isNotEmpty() }
-            Overview(beside, foot = if (heard == null) { { ListenButton(::listenHere, Modifier.fillMaxWidth()) } } else null) {
+            if (book && halfTaken) OverviewPanel(true, readFirst = false) { Box(Modifier.fillMaxSize()) { otherHalf() } }
+            else Overview(beside, foot = if (heard == null) { { ListenButton(::listenHere, Modifier.fillMaxWidth()) } } else null) {
                 TextOverview(text, pages, shownPage, progress = if (read) 1f else taken.toFloat() / steps.coerceAtLeast(1), read = read, onPage = { turnTo(it) })
             }
-            if (paged && !panel && heard == null) {
+            if (paged && !panel && heard == null && !(under && sheet != null)) {
                 val away by androidx.compose.animation.core.animateFloatAsState(
                     if (hideControls && controlsScroll.hidden) 1f else 0f,
                     if (animate) screenSpring(speed) else androidx.compose.animation.core.snap(),
@@ -908,7 +969,8 @@ private fun ReadingPage(
                     page = shownPage,
                     onPage = { turnTo(it) },
                     modifier = Modifier
-                        .align(Alignment.BottomCenter)
+                        .align(if (facing) Alignment.BottomStart else Alignment.BottomCenter)
+                        .then(if (facing && line != null) Modifier.width(with(density) { line.pixels.toDp() }).wrapContentWidth() else Modifier)
                         .padding(bottom = PILL_GAP_BELOW)
                         .graphicsLayer {
                             translationY = away * (size.height + PILL_GAP_BELOW.toPx())
@@ -956,16 +1018,19 @@ private fun nextUnread(levelTexts: List<ReadingText>, id: String, done: Set<Stri
     return (1 until levelTexts.size).map { levelTexts[(at + it) % levelTexts.size] }.firstOrNull { it.id !in done }
 }
 
-/** Keeps the text to a comfortable line length on a wide screen, centred in the space. */
+/** Keeps the text to a comfortable line length on a wide screen, centred in the space, unless it has two pages and is [full]. */
 @Composable
-private fun ReaderColumn(content: @Composable () -> Unit) {
+private fun ReaderColumn(full: Boolean, content: @Composable () -> Unit) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        Box(Modifier.widthIn(max = READER_WIDTH * readingScale()).fillMaxSize()) { content() }
+        Box(Modifier.widthIn(max = if (full) Dp.Unspecified else READER_WIDTH * readingScale()).fillMaxSize()) { content() }
     }
 }
 
 /** Lines of text read best at around 70 characters; the cards and buttons keep to the same width. */
 private val READER_WIDTH = 680.dp
+
+/** How far down the half above a fold a word stands whose panel has come up under it. */
+private const val WORD_STANDS_AT = 0.6f
 
 /** Down to the foot of the title at the head of a text or a page of one. */
 private val TITLE_ROOM = 56.dp
@@ -1117,6 +1182,9 @@ private fun ParagraphRow(
     playing: Boolean,
     onWord: (MarkWord) -> Unit,
     onSpeak: () -> Unit,
+    facing: Dp?,
+    gap: Dp,
+    covered: Boolean,
 ) {
     val style = readerStyle()
     FirstLineRow(
@@ -1135,7 +1203,7 @@ private fun ParagraphRow(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    if (showEnglish && english.isNotEmpty()) {
+                    if (showEnglish && facing == null && english.isNotEmpty()) {
                         Text(en(english), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -1150,27 +1218,73 @@ private fun ParagraphRow(
                 }
             }
         },
+        gap = gap,
+        // Under a panel it keeps its height, so that the French stays where it is.
+        facing = facing?.let { width ->
+            {
+                Text(
+                    en(english),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 2.dp).width(width).hiddenIf(covered),
+                )
+            }
+        },
     )
+}
+
+/** Out of sight under a panel, at its usual height. */
+private fun Modifier.hiddenIf(covered: Boolean): Modifier = if (covered) alpha(0f).clearAndSetSemantics {} else this
+
+/** [left] on the left page of a book, with [right] level with it on the other side of the fold, a [gap] beyond its own width. */
+@Composable
+private fun TwoPages(right: (@Composable () -> Unit)?, gap: Dp, left: @Composable () -> Unit) {
+    Layout(content = {
+        Box { left() }
+        right?.let { Box { it() } }
+    }) { measurables, constraints ->
+        val own = measurables[0].measure(constraints)
+        val across = measurables.getOrNull(1)?.measure(Constraints())
+        layout(own.width, maxOf(own.height, across?.height ?: 0)) {
+            own.placeRelative(0, 0)
+            across?.placeRelative(constraints.maxWidth + gap.roundToPx(), 0)
+        }
+    }
+}
+
+/** The note on a text, before it. */
+@Composable
+private fun AboutText(note: String, modifier: Modifier = Modifier) {
+    Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
+        SelectableText {
+            Text(fr(note), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth().padding(16.dp))
+        }
+    }
 }
 
 /**
  * Text with a button at its end, the button level with the text's first line however many lines
- * follow. A single line is centred in the button's height.
+ * follow. A single line is centred in the button's height. What is [facing] it starts level with it on
+ * the other side of the fold, a [gap] beyond the row's own width.
  */
 @Composable
-private fun FirstLineRow(line: TextUnit, text: @Composable () -> Unit, button: @Composable () -> Unit) {
+private fun FirstLineRow(line: TextUnit, text: @Composable () -> Unit, button: @Composable () -> Unit, gap: Dp, facing: (@Composable () -> Unit)? = null) {
     Layout(content = {
         Box { text() }
         Box { button() }
+        facing?.let { Box { it() } }
     }) { measurables, constraints ->
         val side = measurables[1].measure(Constraints())
         val body = measurables[0].measure(Constraints(maxWidth = (constraints.maxWidth - side.width).coerceAtLeast(0)))
-        val height = maxOf(body.height, side.height)
-        val top = (height - body.height) / 2
+        val across = measurables.getOrNull(2)?.measure(Constraints())
+        val own = maxOf(body.height, side.height)
+        val top = (own - body.height) / 2
+        val height = maxOf(own, top + (across?.height ?: 0))
         val buttonTop = top + (line.roundToPx() - side.height) / 2
         layout(constraints.maxWidth, height) {
             body.placeRelative(0, top)
             side.placeRelative(constraints.maxWidth - side.width, buttonTop)
+            across?.placeRelative(constraints.maxWidth + gap.roundToPx(), top)
         }
     }
 }

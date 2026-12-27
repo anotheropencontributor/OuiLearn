@@ -64,6 +64,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.conjugation.ConjugationVerb
+import app.ouilearn.core.conjugation.VerbSenses
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.notes.NoteLimits
@@ -93,11 +94,13 @@ import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.ConfirmDialog
+import app.ouilearn.ui.components.ConjugationSection
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.EntryMeaning
 import app.ouilearn.ui.components.FoldRow
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
@@ -231,7 +234,7 @@ class EntryViewModel(
     val participleLink: StateFlow<ParticipleLink?> = _participleLink.asStateFlow()
 
     private val _askedAs = MutableStateFlow<String?>(null)
-    /** The infinitive Conjugation asks this verb as, « se réfugier » for réfugier, or null when it doesn't. */
+    /** The infinitive Conjugation asks this verb as, « se gorger » for gorger, or null when it doesn't. */
     val askedAs: StateFlow<String?> = _askedAs.asStateFlow()
 
     var deleted = false
@@ -536,10 +539,12 @@ private fun EntryPage(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     val narrow = !overviewShown(beside)
+                    val verb = remember(entry) { VerbSenses.conjugated(entry.en, entry.term) }
+                    val conjugation = remember(verb, entry.pos) { FrenchConjugator.conjugate(verb, entry.pos) }
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom, titlesPage = true)
-                            EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true, onExplicitSetting = onExplicitSetting)
+                            EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true, past = conjugation == null, onExplicitSetting = onExplicitSetting)
                         }
                     }
                     EntryStanding(state, entry, own = vm.custom, onAdd = { vm.learn() }, onMark = { vm.flag(it) })
@@ -567,6 +572,19 @@ private fun EntryPage(
                             french = { Text(stringResource(Res.string.notes_on_page), style = MaterialTheme.typography.titleMedium) },
                             under = { WordNoteRows(notes, onOpenNote) },
                         )
+                    }
+                    if (conjugation != null) {
+                        SelectableText(parts = true) {
+                            ConjugationSection(
+                                conjugation = conjugation,
+                                settings = state.settings,
+                                onSpeak = { vm.speak(it) },
+                                // A word only the other region uses still gets its English.
+                                englishGloss = ConjugationVerb.glossFor(entry.en, verb, state.settings.region)
+                                    ?: ConjugationVerb.glossFor(entry.en, verb),
+                                onPractise = askedAs?.let { asked -> ({ onOpenLink(AppLink(LinkKind.Verb, asked, asked)) }) },
+                            )
+                        }
                     }
                     // What is read from the lessons and texts comes later than the word on a slow phone. Everything it
                     // brings stands under the synonyms and opposites, so none of them moves away from a finger.
@@ -618,21 +636,6 @@ private fun EntryPage(
                             RelatedLinks(stringResource(Res.string.family_title), familyLinks(entry.tags), onOpenLink)
                             if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs) { onOpenLink(AppLink(LinkKind.Word, it.id, it.term)) }
                             participleLink?.let { link -> ParticipleRow(link) { onOpenLink(AppLink(LinkKind.Word, link.linkId, link.term)) } }
-                            val headTerm = entry.term
-                            val conjugation = remember(headTerm, entry.pos) {
-                                app.ouilearn.core.text.FrenchConjugator.conjugate(headTerm, entry.pos)
-                            }
-                            if (conjugation != null) {
-                                app.ouilearn.ui.components.ConjugationSection(
-                                    conjugation = conjugation,
-                                    settings = state.settings,
-                                    onSpeak = { vm.speak(it) },
-                                    // A word only the other region uses still gets its English.
-                                    englishGloss = ConjugationVerb.glossFor(entry.en, headTerm, state.settings.region)
-                                        ?: ConjugationVerb.glossFor(entry.en, headTerm),
-                                    onPractise = askedAs?.let { verb -> ({ onOpenLink(AppLink(LinkKind.Verb, verb, verb)) }) },
-                                )
-                            }
                         }
                     }
                 }
@@ -838,6 +841,7 @@ fun EntryNote(
             placeholder = { Text(stringResource(Res.string.note_hint)) },
             supportingText = if (tooLong) ({ NoteTooLong() }) else null,
             minLines = 2,
+            maxLines = MOST_LINES,
         )
         if (focused) {
             TextButton(onClick = {

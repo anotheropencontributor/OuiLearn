@@ -16,10 +16,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,15 +31,14 @@ import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.InfoButton
-import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.ListBesidePage
-import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.TabPageList
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.tabPageBottom
@@ -76,28 +73,20 @@ private fun PointList(points: GrammarPoints, open: String?, onOpen: (String) -> 
     val french = frenchUi()
     val list = rememberLazyListState()
     ScrollToTopOnReselect(list)
-    LazyScrollCueBox(
+    TabPageList(
         state = list,
-        fadeColor = MaterialTheme.colorScheme.background,
-        modifier = Modifier.fillMaxSize(),
-        bottomInset = LocalTabBarClearance.current,
+        contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, bottom = tabPageBottom(Spacing.xl)),
     ) {
-        LazyColumn(
-            state = list,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, bottom = tabPageBottom(Spacing.xl)),
-        ) {
-            points.byGroup().forEachIndexed { i, (group, inGroup) ->
-                item(key = "g:${group.id}") {
-                    GroupHeading(
-                        fr(group.title(french)),
-                        Modifier.padding(start = PLACE_INSET, end = PLACE_INSET, top = if (i == 0) Spacing.s else Spacing.xl, bottom = Spacing.xs),
-                    )
-                }
-                itemsIndexed(inGroup, key = { _, it -> it.id }) { n, point ->
-                    if (n > 0) PlaceDivider()
-                    PlaceRow(null, point.title(french), point.line(french), { onOpen(point.id) }, open = point.id == open)
-                }
+        points.byGroup().forEachIndexed { i, (group, inGroup) ->
+            item(key = "g:${group.id}") {
+                GroupHeading(
+                    fr(group.title(french)),
+                    Modifier.padding(start = PLACE_INSET, end = PLACE_INSET, top = if (i == 0) Spacing.s else Spacing.xl, bottom = Spacing.xs),
+                )
+            }
+            itemsIndexed(inGroup, key = { _, it -> it.id }) { n, point ->
+                if (n > 0) PlaceDivider()
+                PlaceRow(null, point.title(french), point.line(french), { onOpen(point.id) }, open = point.id == open)
             }
         }
     }

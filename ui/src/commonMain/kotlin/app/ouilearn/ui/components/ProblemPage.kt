@@ -76,14 +76,17 @@ class Attempts internal constructor(private val scope: CoroutineScope) {
         private set
 
     /** Makes a try for a button that was pressed. [attempt] says whether it worked, and [failed] is what to say if not. */
-    fun make(failed: String, attempt: suspend () -> Boolean) {
+    fun make(failed: String, attempt: suspend () -> Boolean) = make { if (attempt()) null else failed }
+
+    /** The same for one that can fail in several ways: [attempt] gives what to say of it, or null if it worked. */
+    fun make(attempt: suspend () -> String?) {
         if (running) return
         running = true
         scope.launch {
             try {
                 val shown = launch { delay(TRYING_MILLIS) }
-                val worked = turn.withLock { attempt() }
-                if (!worked) {
+                val failed = turn.withLock { attempt() }
+                if (failed != null) {
                     shown.join()
                     answer = failed
                 }
@@ -113,9 +116,17 @@ fun rememberAttempts(): Attempts {
 /**
  * Stands in for the whole app when the learner's data can't be opened: what happened, in [lines], and
  * what to do, in [foot]. It needs neither the data nor readable settings; [settings] can be the defaults.
+ * [more] is for what a line can't say, and stands under them.
  */
 @Composable
-fun ProblemPage(settings: Settings, icon: ImageVector, title: String, lines: List<String>, foot: @Composable ColumnScope.() -> Unit) {
+fun ProblemPage(
+    settings: Settings,
+    icon: ImageVector,
+    title: String,
+    lines: List<String>,
+    more: @Composable ColumnScope.() -> Unit = {},
+    foot: @Composable ColumnScope.() -> Unit,
+) {
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         val wide = settings.wideLayout && maxWidth >= WIDE_SCREEN_DP.dp
         CompositionLocalProvider(LocalWideLayout provides wide, LocalContentColor provides MaterialTheme.colorScheme.onBackground) {
@@ -131,6 +142,7 @@ fun ProblemPage(settings: Settings, icon: ImageVector, title: String, lines: Lis
                             )
                         }
                         for (line in lines) Text(line, style = MaterialTheme.typography.bodyLarge)
+                        more()
                     }
                 }
             }
@@ -157,8 +169,8 @@ fun AttemptLine(attempts: Attempts, trying: String) {
 
 /** The page's one filled button. It stays enabled during a try, so the keyboard and a screen reader keep their place on it. */
 @Composable
-fun AttemptButton(label: String, trying: Boolean, onClick: () -> Unit) {
-    EndButton(onClick) {
+fun AttemptButton(label: String, trying: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
+    EndButton(onClick, enabled = enabled) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (trying && LocalAnimations.current) {
                 CircularProgressIndicator(

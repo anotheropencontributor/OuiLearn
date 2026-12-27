@@ -14,6 +14,7 @@ package app.ouilearn.desktop
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -28,6 +29,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.Density
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.core.routine.Course
@@ -154,6 +156,17 @@ class CoursePagesTest {
                 waitFor("Paste a routine")
                 assertEquals(emptyList(), app.courses)
             }
+        }
+    }
+
+    /** Texts can come with a routine, which are far longer than the routine is. */
+    @Test
+    fun aLongMessageOpensBesideItsErrors() = withApp { app ->
+        runDesktopComposeUiTest(width = 2_880, height = 2_000) {
+            val long = wrong + "\n\n" + "Il pleut.\n".repeat(10_000)
+            setContent { CompositionLocalProvider(LocalDensity provides Density(2f)) { Screens(app, launch = Launch.Received(long), onLaunchHandled = {}) } }
+            waitFor("1 thing to correct")
+            waitFor("The message")
         }
     }
 

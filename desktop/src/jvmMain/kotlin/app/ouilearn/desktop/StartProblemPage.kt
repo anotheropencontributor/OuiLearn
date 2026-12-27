@@ -15,8 +15,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import app.ouilearn.data.Opening
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.rescue.RescueResult
 import app.ouilearn.ui.components.DamagedPage
 import app.ouilearn.ui.components.DeviceFullPage
 import app.ouilearn.ui.components.FolderProblemPage
@@ -60,6 +62,12 @@ fun StartProblemPage(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
                     retry = { open(start::open) },
                     replace = { backup ->
                         open { start.openWithoutDamaged(backup) } || start.problem != StartProblem.Damaged
+                    },
+                    look = { again -> start.look(s, again) },
+                    goOn = { shown ->
+                        withContext(Dispatchers.IO) { start.openRescued(s, shown) }.also { result ->
+                            ((result as? RescueResult.Went)?.opening as? Opening.Opened)?.let { onOpened(it.data) }
+                        }
                     },
                 )
                 StartProblem.Newer -> FolderPage(s, start.folder, Res.string.start_newer_title, Res.string.start_newer_body, Res.string.start_newer_advice)

@@ -15,7 +15,9 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.room.Room
+import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import androidx.sqlite.execSQL
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.OwnDriver
 import java.io.File
@@ -26,6 +28,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.job
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 /** A database that lives only for one test, on the same SQLite the desktop build would use. */
 fun memoryDatabase(): OuiDatabase =
@@ -102,3 +109,25 @@ object PathFiles : DocumentFiles<String> {
 
     override fun write(file: String, bytes: ByteArray) = PlainFiles.write(File(file), bytes)
 }
+
+/** A database as [version] of the schema left it, with what [fill] puts in. */
+fun databaseAt(version: Int, fill: SQLiteConnection.() -> Unit): File {
+    val file = File(tempDir(), OuiDatabase.NAME)
+    val schema = Json.parseToJsonElement(File(schemas(), "$version.json").readText()).jsonObject.getValue("database").jsonObject
+    BundledSQLiteDriver().open(file.absolutePath).apply {
+        for (entity in schema.getValue("entities").jsonArray.map { it.jsonObject }) {
+            val table = entity.string("tableName")
+            execSQL(entity.string("createSql").replace("\${TABLE_NAME}", table))
+            entity["indices"]?.jsonArray?.forEach { execSQL(it.jsonObject.string("createSql").replace("\${TABLE_NAME}", table)) }
+        }
+        schema.getValue("setupQueries").jsonArray.forEach { execSQL(it.jsonPrimitive.content) }
+        fill()
+        execSQL("PRAGMA user_version = $version")
+        close()
+    }
+    return file
+}
+
+private fun JsonObject.string(key: String) = getValue(key).jsonPrimitive.content
+
+private fun schemas(): File = listOf(File("schemas"), File("data/schemas")).map { File(it, "app.ouilearn.data.db.OuiDatabase") }.first { it.isDirectory }

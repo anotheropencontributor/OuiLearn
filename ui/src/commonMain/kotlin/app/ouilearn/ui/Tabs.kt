@@ -89,17 +89,20 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
+import app.ouilearn.ui.components.LocalPagePlace
 import app.ouilearn.ui.components.OpenBook
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.LocalTabScrollRoom
+import app.ouilearn.ui.components.PagePlace
 import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TipPlace
 import app.ouilearn.ui.components.commandKey
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.isPage
 import app.ouilearn.ui.components.withKeys
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.nav_browse
@@ -169,15 +172,18 @@ internal class TabFrame(val padding: PaddingValues, val clearance: Dp, val scrol
 /** A tab's screen in its [frame]. On a wide layout it keeps to [width], unless it lays itself out for the width of the window. */
 @Composable
 internal fun TabBox(frame: TabFrame, reselect: Int, width: Dp = Dp.Unspecified, content: @Composable () -> Unit) {
+    val place = remember { PagePlace() }
     CompositionLocalProvider(
         app.ouilearn.ui.components.LocalTabReselect provides reselect,
         LocalTabBarClearance provides frame.clearance,
         app.ouilearn.ui.components.LocalTabBarDrop provides frame.drop,
         LocalTabScrollRoom provides frame.room,
+        LocalPagePlace provides place,
     ) {
         Box(
             Modifier
                 .fillMaxSize()
+                .isPage(place)
                 .padding(frame.padding)
                 .consumeWindowInsets(frame.padding)
                 // The page adds the clearance itself, inside what it scrolls, so it shows under the tabs.

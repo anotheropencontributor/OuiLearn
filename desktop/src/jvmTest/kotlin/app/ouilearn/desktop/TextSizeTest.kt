@@ -51,11 +51,13 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.Headword
+import app.ouilearn.ui.components.ScrollZoom
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.pinchTextSize
 import app.ouilearn.ui.components.steppedTextScale
 import app.ouilearn.ui.theme.LocalAppTextScale
 import app.ouilearn.ui.theme.TabsTextSize
+import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -135,6 +137,16 @@ class TextSizeTest {
     /** The button that reads it aloud comes right after the word or under it, and doesn't push it off the middle. */
     @Test
     fun aHeadwordStandsInTheMiddle() {
+        // The serif of a Mac or of Windows is almost a quarter narrower than the one on Linux, so these pages take their width from the word.
+        fun wide(term: String): Float {
+            var wide = 0f
+            runDesktopComposeUiTest(width = 2000, height = 900) {
+                val card = Entry(id = "", type = EntryType.Expression, level = Level.A1, term = term, en = emptyList())
+                setContent { CompositionLocalProvider(LocalDensity provides Density(1f)) { Headword(card, Settings(), onSpeak = {}) } }
+                wide = onNodeWithText(term).fetchSemanticsNode().boundsInRoot.width
+            }
+            return wide
+        }
         fun check(term: String, width: Int, size: Float, under: Boolean, inLines: Int? = null) = runDesktopComposeUiTest(width = width, height = 900) {
             val card = Entry(id = "", type = EntryType.Expression, level = Level.A1, term = term, en = emptyList())
             setContent { CompositionLocalProvider(LocalDensity provides Density(1f, size)) { Headword(card, Settings(), onSpeak = {}) } }
@@ -153,10 +165,11 @@ class TextSizeTest {
             assertTrue(button.right <= width)
         }
         check("un jardin", 412, 1f, under = false)
-        check("faire la grasse matinée", 380, 1f, under = false)
+        check("faire la grasse matinée", (wide("faire la grasse matinée") * 0.7f).roundToInt(), 1f, under = false, inLines = 2)
         check("faire la grasse matinée", 280, 2f, under = true)
-        // One line with the button under it is better than a line for each word.
-        check("une destination", 340, 1f, under = true, inLines = 1)
+        // One line with the button under it is better than a line for each word. At its smallest, 0.72 of its
+        // size, the word leaves room here for one button of 48 dp but not for one on both sides.
+        check("une destination", (wide("une destination") * 0.72f + 72f).roundToInt(), 1f, under = true, inLines = 1)
         check("consciencieux/consciencieuse", 288, 1f, under = true)
     }
 

@@ -67,7 +67,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
-import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.LessonRecord
@@ -98,17 +97,20 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.keyAtTop
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberRowMotion
+import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.unfolds
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.lesson_stars
 import app.ouilearn.ui.res.lessons_done
+import app.ouilearn.ui.res.lessons_grammar
 import app.ouilearn.ui.res.lessons_hide_done
 import app.ouilearn.ui.res.lessons_level_complete
 import app.ouilearn.ui.res.lessons_level_progress
@@ -237,6 +239,7 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
         BoxWithConstraints {
             val room = maxWidth - contentPadding.calculateLeftPadding(LayoutDirection.Ltr) - contentPadding.calculateRightPadding(LayoutDirection.Ltr)
             val columns = if (wide) ((room + CARD_GAP) / (LESSON_MIN_WIDTH + CARD_GAP)).toInt().coerceAtLeast(1) else 1
+            val atTop = listState.keyAtTop(columns)
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
@@ -252,11 +255,11 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                 if (done.isNotEmpty() && open.isNotEmpty()) {
                     item(key = "done") { DoneFold(done.size, doneShown, moving(motion)) { doneShown = !doneShown } }
                 }
-                if (doneShown || open.isEmpty()) cards(done, columns, motion) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
+                if (doneShown || open.isEmpty()) cards(done, columns, atTop, motion) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
                 if (next != null && next.level == level) {
                     item(key = "next") { NextLesson(next, data, french, moving(motion), onOpen) }
                 }
-                cards(open.filter { it != next }, columns, motion) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
+                cards(open.filter { it != next }, columns, atTop, motion) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
             }
         }
     }
@@ -267,8 +270,8 @@ private val LESSON_MIN_WIDTH = 300.dp
 private val CARD_GAP = 12.dp
 
 /** Cards side by side, those of a row as tall as the tallest, which a lazy grid can't do. */
-private fun LazyListScope.cards(lessons: List<Lesson>, columns: Int, motion: RowMotion?, card: @Composable (Lesson, Modifier) -> Unit) {
-    items(lessons.chunked(columns), key = { it.first().id }) { row ->
+private fun LazyListScope.cards(lessons: List<Lesson>, columns: Int, atTop: Any?, motion: RowMotion?, card: @Composable (Lesson, Modifier) -> Unit) {
+    items(lessons.chunked(columns), key = { row -> row.rowKey(atTop) { it.id } }) { row ->
         Row(if (columns > 1) moving(motion).height(IntrinsicSize.Min) else moving(motion), horizontalArrangement = Arrangement.spacedBy(CARD_GAP)) {
             row.forEach { card(it, Modifier.weight(1f).fillMaxHeight()) }
             repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -335,7 +338,7 @@ private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, modifie
             Text(stringResource(Res.string.lessons_next), style = MaterialTheme.typography.labelLarge)
             Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyLarge)
-            data.points.of(lesson.id)?.let { PointTag(it, french, colors.surface, colors.onSurface) }
+            data.points.beside(lesson.id, french)?.let { GrammarTag(it, colors.surface, colors.onSurface) }
             PanelButtons(Modifier.padding(top = Spacing.s)) {
                 Button(onClick = { onOpen(lesson.id) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff()) {
                     Text(stringResource(Res.string.lessons_start_next), textAlign = TextAlign.Center)
@@ -346,8 +349,8 @@ private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, modifie
 }
 
 @Composable
-private fun PointTag(point: GrammarPoint, french: Boolean, container: Color, content: Color) {
-    Tag(fr(point.name(french)), container, content, Modifier.padding(top = 4.dp))
+internal fun GrammarTag(point: String, container: Color, content: Color) {
+    Tag(stringResource(Res.string.lessons_grammar, fr(point)), container, content, Modifier.padding(top = 4.dp))
 }
 
 @Composable
@@ -359,7 +362,7 @@ private fun LessonCard(lesson: Lesson, data: LessonsUi, french: Boolean, onOpen:
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleMedium)
                 Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-                data.points.of(lesson.id)?.let { PointTag(it, french, colors.secondaryContainer, colors.onSecondaryContainer) }
+                data.points.beside(lesson.id, french)?.let { GrammarTag(it, colors.secondaryContainer, colors.onSecondaryContainer) }
                 val stars = data.records[lesson.id]?.stars
                 if (stars != null && data.settings.lessonRewards) Stars(stars, Modifier.padding(top = 2.dp), size = 16.dp)
             }

@@ -30,7 +30,9 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
@@ -45,6 +47,19 @@ val LIST_PANE_WIDTH = 400.dp
 /** The widest a page of rows or a note gets beside its list. Only an ultra-wide window has more room. */
 val BesideListWidth = 1280.dp
 
+/** The fold a list and what is open from it meet at, on a wide device held half open like a book. */
+@Composable
+internal fun rememberListFold(): FoldLine? = LocalFold.current?.takeIf { !it.across && LocalWideLayout.current }?.let { rememberFoldLine(it) }
+
+/** How wide a list stands beside what is open from it: up to the [fold], or as usual with [room] for both. Null without it. */
+@Composable
+internal fun listWidth(room: Dp, fold: FoldLine?): Dp? = when {
+    !LocalWideLayout.current -> null
+    fold != null -> with(LocalDensity.current) { fold.pixels.toDp() }
+    room >= TWO_PANE_WIDTH -> LIST_PANE_WIDTH
+    else -> null
+}
+
 /**
  * A list, and on a wide window what is [open] from it on the right, or [nothing] in words while
  * nothing is. [list] is told whether it has the page beside it: then a press shows the item there,
@@ -53,12 +68,14 @@ val BesideListWidth = 1280.dp
  */
 @Composable
 fun ListBesidePage(open: String?, page: @Composable (String) -> Unit, nothing: String = "", empty: Boolean = false, list: @Composable (beside: Boolean) -> Unit) {
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val beside = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
+    val fold = rememberListFold()
+    BoxWithConstraints(Modifier.fillMaxSize().then(fold?.modifier ?: Modifier)) {
+        val width = listWidth(maxWidth, fold)
+        val beside = width != null
         val split = beside && (open != null || !empty)
         val panes = rememberPanes(split)
         Row(Modifier.fillMaxSize()) {
-            ListPane(panes, split, if (split) Modifier.width(LIST_PANE_WIDTH).fillMaxHeight() else Modifier.fillMaxSize()) { list(beside) }
+            ListPane(panes, split, if (split) Modifier.width(width).fillMaxHeight() else Modifier.fillMaxSize()) { list(beside) }
             if (split) {
                 VerticalDivider()
                 PagePane(panes, Modifier.weight(1f).fillMaxHeight()) {

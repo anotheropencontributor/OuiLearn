@@ -17,7 +17,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -28,6 +30,9 @@ import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
+import app.ouilearn.data.rescue.RescueResult
+import app.ouilearn.data.rescue.Rescued
+import app.ouilearn.data.rescue.Share
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.components.DamagedPage
 import app.ouilearn.ui.platform.LocalOpenedBackup
@@ -74,6 +79,9 @@ class StartProblemTest {
     private fun ComposeUiTest.waitFor(text: String) =
         waitUntil(timeoutMillis = 60_000) { onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
 
+    /** Until the list of what can be read is there. In a wide window it moves the buttons down as it comes. */
+    private fun ComposeUiTest.waitForList() = waitFor("This can still be read:")
+
     /** A learner with a note and a backup of it, whose database is then damaged. */
     private fun damagedLearner(): File = learner().also { RandomAccessFile(database, "rw").use { it.write(ByteArray(4096) { 7 }) } }
 
@@ -116,6 +124,7 @@ class StartProblemTest {
             }
         }
         waitFor("Nothing has been deleted.")
+        waitForList()
         onNodeWithText("Try again").performClick()
         waitFor("The file still can’t be read.")
         assertContentEquals(damaged, database.readBytes())
@@ -141,7 +150,7 @@ class StartProblemTest {
         assertNull(start.open())
         var app by mutableStateOf<DesktopApp?>(null)
         setContent { if (app == null) StartProblemPage(start) { app = it } }
-        waitFor("Start without a backup")
+        waitForList()
         onNodeWithText("Start without a backup").performClick()
         onNodeWithText("Cancel").performClick()
         waitForIdle()
@@ -156,6 +165,58 @@ class StartProblemTest {
         waitUntil(timeoutMillis = 60_000) { app!!.container.deckReady.value }
         app!!.close()
         start.release()
+    }
+
+    /** Everything is still in the pages after the first, so the learner goes on with all of it and the file is kept as it was. */
+    @Test
+    fun whatCanStillBeReadOpensInPlaceOfTheDamagedDatabase() = runComposeUiTest {
+        damagedLearner()
+        val damaged = database.readBytes()
+        val start = DesktopStart(data, "test", storeCopy = false)
+        assertNull(start.open())
+        var app by mutableStateOf<DesktopApp?>(null)
+        setContent { if (app == null) StartProblemPage(start) { app = it } }
+        waitFor("Nothing seems to be missing.")
+        onNodeWithText("Reviews", substring = true).assertTextContains("1")
+        onNodeWithText("Your notes and texts").assertTextContains("1")
+        // Nothing the learner never had is listed.
+        onNodeWithText("Texts read").assertDoesNotExist()
+        onNodeWithText("Continue with this progress").performClick()
+        waitUntil(timeoutMillis = 60_000) { app != null }
+        val opened = app!!
+        waitUntil(timeoutMillis = 60_000) { opened.container.deckReady.value }
+        runBlocking {
+            assertEquals("à revoir", opened.container.data.database.notes().all().single().text)
+            assertEquals(1, opened.container.data.database.reviews().all().size)
+        }
+        assertContentEquals(damaged, data.listFiles()!!.single { it.name.startsWith("ouilearn-damaged-") && it.name.endsWith(".db") }.readBytes())
+        assertEquals(emptyList(), data.list()!!.filter { "rescu" in it })
+        opened.close()
+        start.release()
+    }
+
+    @Test
+    fun whatIsMissingIsSaidAndSoIsWhyItCannotGoOn() = runComposeUiTest {
+        val some = Rescued(
+            answers = Share(12_345, lost = 140), lastAnswer = 1_735_732_800_000, words = Share(900, lost = 2, unsure = true), ownCards = Share(0),
+            notes = Share(8, unsure = true), cutNotes = 1, lessons = Share(20), texts = Share(0), marks = Share(0, lost = 3), noteLinksWhole = false, countsWhole = false, latestLost = true,
+        )
+        val results = ArrayDeque(listOf(RescueResult.NoRoom(53), RescueResult.ReadLess, RescueResult.NotWritten))
+        val looks = mutableListOf<Boolean>()
+        setContent { DamagedPage(Settings(), retry = { false }, replace = { false }, look = { again -> looks += again; some }, goOn = { results.removeFirst() }) }
+        waitFor("12,345")
+        for (line in listOf("Last one: 1 Jan 2025", "140 missing", "2 missing, maybe more", "Some may be missing", "part of the text is missing", "Some of the marks", "Some of the links", "Your streaks", "What you did last")) {
+            onNodeWithText(line, substring = true).assertExists()
+        }
+        onNodeWithContentDescription("Reviews, 12,345, Last one: 1 Jan 2025, 140 missing").assertExists()
+        onNodeWithText("Nothing seems to be missing.").assertDoesNotExist()
+        onNodeWithText("Your own cards").assertDoesNotExist()
+        for (answer in listOf("The new file needs about 53 MB of free space.", "Less could be read this time.", "The new file couldn’t be written.")) {
+            onNodeWithText("Continue with this progress").performClick()
+            waitFor(answer)
+        }
+        // Only a file that gave less than before is read again.
+        assertEquals(listOf(false, true), looks)
     }
 
     /** The backup chosen first is forgotten once the learner starts without one, or Settings would ask about it later. */
@@ -268,7 +329,7 @@ class StartProblemTest {
 
     @Test
     fun aFileThatCannotBeMovedIsSaid() = runComposeUiTest {
-        setContent { DamagedPage(Settings(autoBackupFolder = "/home/lea/OuiLearn"), retry = { false }, replace = { false }) }
+        setContent { DamagedPage(Settings(autoBackupFolder = "/home/lea/OuiLearn"), retry = { false }, replace = { false }, look = { null }, goOn = { RescueResult.NotWritten }) }
         onNodeWithText("Your automatic backups are in /home/lea/OuiLearn.").assertExists()
         onNodeWithText("Start without a backup").performClick()
         onNodeWithText("Start").performClick()

@@ -38,7 +38,8 @@ class DeckInstaller(private val db: OuiDatabase) {
 
     /**
      * [regions] are those the learner studies, by name. [finish] gets the entries the deck had before, and is
-     * saved with it or not at all.
+     * saved with it or not at all. In a database made from what a damaged one still held, only the cards
+     * were there before, and they stand for their entries.
      */
     suspend fun install(
         deck: Deck,
@@ -60,6 +61,7 @@ class DeckInstaller(private val db: OuiDatabase) {
             val left = known.filter { stored.getValue(it.id).region in regions && it.region !in regions }.map { it.id }
             if (left.isNotEmpty()) db.cards().keepIncluded(left)
         }
+        val cards = if (before.isEmpty()) incoming.chunked(CHUNK).flatMapTo(HashSet()) { chunk -> db.cards().presentAmong(chunk.map { it.id }) } else emptySet()
         incoming.chunked(CHUNK).forEach { chunk -> db.cards().insertIfMissing(chunk.flatMap { newCards(it.id) }) }
 
         if (deck.topics.isNotEmpty()) {
@@ -80,7 +82,7 @@ class DeckInstaller(private val db: OuiDatabase) {
                 db.entries().delete(untouched)
             }
         }
-        finish(before)
+        finish(before.ifEmpty { cards })
     }
 
     companion object {

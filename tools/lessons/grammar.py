@@ -378,8 +378,8 @@ A1 = [
     ),
     lesson(
         "a2-possessives", "Say whose it is", "Dire à qui c'est",
-        "Use mon, ma, mes, and the other possessives, and tell ces from ses.",
-        "Employer correctement mon, ma, mes et les autres possessifs, et distinguer ces et ses.",
+        "Say my, your, his, her, our, and their, and tell ces from ses.",
+        "Employer correctement mon, ton, son, notre, votre et leur, et distinguer ces et ses.",
         "Possessives agree with the thing owned, not with the owner: « sa mère » is his mother or her mother. Before a feminine word "
         "starting with a vowel or a silent h, use « mon, ton, son » to make it easier to say: « mon amie ». « Ses » (his, "
         "her) sounds the same as « ces » (these, those): « ses chaussures » says whose the shoes are, and « ces chaussures » points to them.",
@@ -1727,8 +1727,8 @@ A2 = [
     ),
     lesson(
         "a2-adverbs", "Say how: bien, vite, lentement", "Dire comment : bien, vite, lentement",
-        "Say how you do something, and put the adverb in the right place.",
-        "Dire comment on fait quelque chose et bien placer l'adverbe.",
+        "Say how you do something, and put these words in the right place.",
+        "Dire comment on fait quelque chose et bien placer ces mots dans la phrase.",
         "Many adverbs are the feminine of an adjective + -ment, as English adds -ly: lente, « lentement »; facile, « facilement ». The most "
         "common ones have a form of their own: « bien » (well), « mal » (badly), and « vite » (fast, quickly). In French the adverb usually comes right "
         "after the verb, and never between the subject and the verb: 'I often read' is « je lis souvent ». The ending of these adverbs never changes: "
@@ -2209,7 +2209,7 @@ B1 = [
     ),
     lesson(
         "b1-plus-que-parfait", "What had already happened", "Ce qui s'était déjà passé : le plus-que-parfait",
-        "Use the plus-que-parfait (had done) to go one step further back in the past.",
+        "Say what happened before another moment in the past.",
         "Employer le plus-que-parfait pour remonter encore plus loin dans le passé.",
         "The plus-que-parfait is had done: « j'avais fini », « elle était partie ». It's made like the passé composé (past, a finished action), with "
         "avoir or être in the imparfait (past, a scene or a habit): « j'avais mangé », « nous étions arrivés ». Use it for something that happened "

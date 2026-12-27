@@ -207,7 +207,7 @@ private fun StepRow(status: ItemStatus, name: StepName, muted: Boolean, onOpen: 
             }
         }
         val share = @Composable {
-            // One lesson or text is done or not, and the circle says so.
+            // One lesson or text is done or not, and the mark before it says so.
             if (!status.item.kind.named && status.item.target > 0) {
                 Text(stringResource(Res.string.progress_share, grouped(status.done), grouped(status.item.target)), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
             }

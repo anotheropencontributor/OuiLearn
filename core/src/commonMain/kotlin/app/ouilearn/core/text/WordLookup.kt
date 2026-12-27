@@ -149,7 +149,10 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
         val found = find(query)
         val exactGrammar = words.grammar[tokens.joinToString(" ") { it.text }]
         if (exactGrammar != null) addCandidate(exactGrammar, query.trim())
+        val isEnglish = isEnglish(tokens.map { it.text })
         for (tw in found) {
+            // The "a" of "a cup of tea" is no form of « avoir ».
+            if (isEnglish && tw.text.lowercase() in SMALL_ENGLISH) continue
             val w = tw.word
             if (w != null) {
                 // An expression as it was typed, with its apostrophes: « s'est cassé la tête ».
@@ -166,6 +169,13 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
         }
         return LookupMatches(entries.values.toList(), grammarHits.values.toList())
     }
+
+    /**
+     * Whether [words] are English for their small words too. Not with a French word such as « il », nor after « on a » while
+     * the next word is being typed: « on a in » is on its way to « on a invité ».
+     */
+    private fun isEnglish(words: List<String>): Boolean =
+        words.any { it in ONLY_ENGLISH } && words.none { it in ONLY_FRENCH } && !(words.size == 3 && words[0] == "on" && words[1] == "a")
 
     /**
      * Finds deck entries whose conjugated or inflected form starts with [prefix] (accent-folded),
@@ -205,6 +215,16 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
         /** Everyday English that reads as a French word without its accent, « thé » or « bé » (from « bouche bée »). */
         private val ENGLISH_IN_PHRASES = setOf("the", "be")
         private val FRENCH_BEFORE = Regex("(?<!\\p{L})(?:un|le|du|de|au|mon|ton|son|ce|ces|des|les|mes|petit|bon) $", RegexOption.IGNORE_CASE)
+
+        /** Everyday English words that no French text has: with one of them, what was typed is English. */
+        private val ONLY_ENGLISH = setOf(
+            "the", "of", "and", "is", "are", "was", "were", "it", "it's", "at", "my", "your", "his", "her", "our", "their", "this", "that",
+            "he", "she", "we", "you", "they", "with", "for", "from", "upon", "to", "by", "in", "not", "well", "soon", "how", "what", "where", "when",
+        )
+        /** Small French words that no English phrase has. « Il me for » is on its way to « il me force ». */
+        private val ONLY_FRENCH = setOf("je", "tu", "il", "elle", "ils", "elles", "nous", "vous", "ça", "une", "le", "les", "du", "des")
+        /** Small English words that are French ones too, « a », « on », and « as », or are without their accent, « hé » and « hâve ». */
+        private val SMALL_ENGLISH = setOf("a", "an", "as", "on", "or", "he", "have", "if", "but")
 
         private val BY_FOLDED_THEN_LENGTH = Comparator<Pair<String, String>> { a, b ->
             val byFolded = a.first.compareTo(b.first)

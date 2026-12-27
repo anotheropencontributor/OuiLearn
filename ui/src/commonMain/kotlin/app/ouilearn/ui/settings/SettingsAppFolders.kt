@@ -20,26 +20,32 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalClipboard
 import app.ouilearn.data.AnimationSpeed
 import app.ouilearn.data.AutoBackupSchedule
 import app.ouilearn.data.CardFont
 import app.ouilearn.data.Palette
 import app.ouilearn.data.RailSide
+import app.ouilearn.data.RateOffer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.about.releaseNotes
 import app.ouilearn.ui.about.rememberLinkOpener
+import app.ouilearn.ui.components.LocalHinge
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.tabletScreen
+import app.ouilearn.ui.feedback.Feedback
 import app.ouilearn.ui.notes.TakeNotesDialogs
 import app.ouilearn.ui.notes.TakenNotice
 import app.ouilearn.ui.notes.rememberTakeNotes
 import app.ouilearn.ui.platform.Launcher
 import app.ouilearn.ui.platform.LauncherIcon
 import app.ouilearn.ui.platform.LauncherIcons
+import app.ouilearn.ui.platform.Store
 import app.ouilearn.ui.platform.appVersion
 import app.ouilearn.ui.platform.deviceVibrates
 import app.ouilearn.ui.platform.folderLabel
@@ -47,7 +53,9 @@ import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.percent
 import app.ouilearn.ui.platform.pointsWithMouse
+import app.ouilearn.ui.platform.rememberShareText
 import app.ouilearn.ui.platform.screenReaderOn
+import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_summary
@@ -110,11 +118,20 @@ import app.ouilearn.ui.res.settings_pure_black_help
 import app.ouilearn.ui.res.settings_rail_side
 import app.ouilearn.ui.res.settings_rail_side_help
 import app.ouilearn.ui.res.moved_title
+import app.ouilearn.ui.res.settings_follow_fold
+import app.ouilearn.ui.res.settings_follow_fold_help
 import app.ouilearn.ui.res.settings_moved_summary
+import app.ouilearn.ui.res.settings_rate
+import app.ouilearn.ui.res.settings_rate_google
+import app.ouilearn.ui.res.settings_rate_microsoft
 import app.ouilearn.ui.res.settings_replay_tour
 import app.ouilearn.ui.res.settings_replay_tour_summary
 import app.ouilearn.ui.res.settings_report_buttons
 import app.ouilearn.ui.res.settings_report_buttons_help
+import app.ouilearn.ui.res.settings_share
+import app.ouilearn.ui.res.settings_share_copies
+import app.ouilearn.ui.res.settings_share_message
+import app.ouilearn.ui.res.settings_share_sends
 import app.ouilearn.ui.res.settings_small_tabs
 import app.ouilearn.ui.res.settings_small_tabs_help
 import app.ouilearn.ui.res.settings_tabs_text_size
@@ -172,9 +189,10 @@ internal fun AppearanceFolder(
     if (showPreview) {
         AppearancePreviewCard(s)
     }
-    // The ways to change it without coming here: the desktop window's, and a tablet's.
+    // The ways to change it without coming here: the desktop window's, a keyboard's and a mouse's, and a tablet's.
     val scrollHint = when {
         pointsWithMouse() -> stringResource(if (commandIsMeta()) Res.string.desktop_text_size_mac else Res.string.desktop_text_size_scroll)
+        hasHardwareKeyboard() && !commandIsMeta() -> stringResource(Res.string.desktop_text_size_scroll)
         tabletScreen() && !screenReaderOn() -> stringResource(Res.string.settings_ui_text_size_pinch)
         else -> null
     }
@@ -247,6 +265,14 @@ internal fun AppearanceFolder(
             { stringResource(if (it == RailSide.Right) Res.string.rail_side_right else Res.string.rail_side_left) },
             help = stringResource(Res.string.settings_rail_side_help),
         ) { side -> update { it.copy(railSide = side) } }
+    }
+    if (LocalHinge.current.folds) {
+        SwitchRow(
+            stringResource(Res.string.settings_follow_fold),
+            s.followFold,
+            { v -> update { it.copy(followFold = v) } },
+            stringResource(Res.string.settings_follow_fold_help),
+        )
     }
     appContainer().launcherIcons?.let { AppIconRow(it) }
 }
@@ -395,6 +421,21 @@ internal fun DataFolder(
     ActionRow(stringResource(Res.string.reset_title), stringResource(Res.string.reset_summary)) { resetDialog = true }
 }
 
+/** Sends a line about the app with the address of its page: in the store this copy came from, or else on GitHub. */
+@Composable
+private fun ShareAppRow(vm: SettingsViewModel) {
+    val message = stringResource(Res.string.settings_share_message, appContainer().storeListing?.page ?: Feedback.REPO)
+    val share = rememberShareText()
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
+    ActionRow(
+        stringResource(Res.string.settings_share),
+        stringResource(if (share == null) Res.string.settings_share_copies else Res.string.settings_share_sends),
+    ) {
+        if (share?.invoke(message) != true) scope.launch { if (clipboard.setText(message)) vm.showMessage(SettingsMessage.MessageCopied) }
+    }
+}
+
 /** Help, the tour and feedback. */
 @Composable
 internal fun AboutFolder(
@@ -411,6 +452,17 @@ internal fun AboutFolder(
     ActionRow(stringResource(Res.string.feedback_bug), stringResource(Res.string.feedback_help)) {
         feedbackDialog = false
     }
+    appContainer().storeListing?.let { listing ->
+        val where = when (listing.store) {
+            Store.GooglePlay -> Res.string.settings_rate_google
+            Store.MicrosoftStore -> Res.string.settings_rate_microsoft
+        }
+        ActionRow(stringResource(Res.string.settings_rate), stringResource(where)) {
+            vm.update(RateOffer::answered)
+            listing.rate()
+        }
+    }
+    ShareAppRow(vm)
     ActionRow(stringResource(Res.string.settings_replay_tour), pluralStringResource(Res.plurals.settings_replay_tour_summary, TOUR_PAGES, TOUR_PAGES)) {
         vm.update { it.copy(tutorialSeen = false) }
         onTutorial()

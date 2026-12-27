@@ -129,29 +129,32 @@ sealed interface Offer {
     }
 }
 
+/** The scheduler as [settings] have it. */
+internal fun schedulerFor(settings: Settings): Fsrs {
+    val retention = settings.desiredRetention.toDouble().coerceIn(0.7, 0.99)
+    val day = StudyDay(settings.dayStartHour)
+    return Fsrs(
+        desiredRetention = retention,
+        elapsedDays = { from, to ->
+            when {
+                // An answer from while the clock had lost its date is no older than the app. Taken for
+                // years ago, a word just learned would look as if it had been remembered all that time.
+                from < LookUps.CLOCK_LOST && to >= LookUps.CLOCK_LOST -> 1.0
+                settings.studyDayIntervals -> (day.dayNumber(to) - day.dayNumber(from)).toDouble()
+                else -> (to - from) / StudyRepository.DAY_MILLIS
+            }
+        },
+        dueAfter = day::after,
+    )
+}
+
 /**
  * The day's queue and the answers to it. Every change goes through [saver], so one that can't be
  * saved is kept and tried again rather than lost.
  */
 class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Saver.Once) {
 
-    fun scheduler(settings: Settings): Fsrs {
-        val retention = settings.desiredRetention.toDouble().coerceIn(0.7, 0.99)
-        val day = StudyDay(settings.dayStartHour)
-        return Fsrs(
-            desiredRetention = retention,
-            elapsedDays = { from, to ->
-                when {
-                    // An answer from while the clock had lost its date is no older than the app. Taken for
-                    // years ago, a word just learned would look as if it had been remembered all that time.
-                    from < LookUps.CLOCK_LOST && to >= LookUps.CLOCK_LOST -> 1.0
-                    settings.studyDayIntervals -> (day.dayNumber(to) - day.dayNumber(from)).toDouble()
-                    else -> (to - from) / DAY_MILLIS
-                }
-            },
-            dueAfter = day::after,
-        )
-    }
+    fun scheduler(settings: Settings): Fsrs = schedulerFor(settings)
 
     suspend fun buildQueue(
         settings: Settings,
@@ -700,7 +703,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         const val MISTAKE_TAG = "mistake:"
         private const val MAX_COUNTED_MS = 120_000L
         private const val QUERY_CHUNK = 500
-        private const val DAY_MILLIS = 86_400_000.0
+        internal const val DAY_MILLIS = 86_400_000.0
 
         /** [card] with the [memory] that [rating] left, and without a mark that the answer has settled. */
         internal fun answered(card: CardEntity, memory: Memory, rating: Rating): CardEntity {

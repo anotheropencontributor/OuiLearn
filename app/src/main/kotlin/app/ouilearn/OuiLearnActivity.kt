@@ -19,8 +19,10 @@ import android.graphics.drawable.ColorDrawable
 import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Parcel
 import android.os.SystemClock
 import android.provider.Settings as AndroidSettings
+import android.view.KeyEvent
 import android.view.View
 import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
@@ -55,7 +57,9 @@ import app.ouilearn.ui.Launch
 import app.ouilearn.ui.applyDefault
 import app.ouilearn.ui.components.DamagedPage
 import app.ouilearn.ui.components.DeviceFullPage
+import app.ouilearn.ui.components.Hinge
 import app.ouilearn.ui.components.InterfaceLanguage
+import app.ouilearn.ui.components.LocalHinge
 import app.ouilearn.ui.OuiLearnNavHost
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.followPhone
@@ -114,7 +118,9 @@ class OuiLearnActivity : ComponentActivity() {
         setContent {
             val opened by app.opened.collectAsStateWithLifecycle()
             val container = opened
-            if (container != null) Pages(container) else NotOpen()
+            val bends = remember { hinge(this@OuiLearnActivity) }
+            val hinge by bends.collectAsStateWithLifecycle(Hinge())
+            if (container != null) CompositionLocalProvider(LocalHinge provides hinge) { Pages(container) } else NotOpen()
         }
     }
 
@@ -196,7 +202,13 @@ class OuiLearnActivity : ComponentActivity() {
             val damaged by app.damaged.collectAsStateWithLifecycle()
             InterfaceLanguage(tag) {
                 if (damaged) {
-                    DamagedPage(s, retry = { app.openAgain() != null }, replace = ::goOnWith)
+                    DamagedPage(
+                        settings = s,
+                        retry = { app.openAgain() != null },
+                        replace = ::goOnWith,
+                        look = { again -> app.look(s, again) },
+                        goOn = { shown -> app.openedBackup.file = null; app.openRescued(s, shown) },
+                    )
                 } else {
                     DeviceFullPage(
                         settings = s,
@@ -242,6 +254,25 @@ class OuiLearnActivity : ComponentActivity() {
         // The name the system's notification settings show for the reminders.
         Reminders.createChannel(fresh)
     }
+
+    /**
+     * Esc goes back a page, as on a computer. Android sends it on as an ordinary key that nothing
+     * answers, except in a dialog or a menu. On the first page nothing is left to go back to, and it
+     * must not close the app.
+     */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_MENU) return true
+        val esc = keyCode == KeyEvent.KEYCODE_ESCAPE && event.repeatCount == 0 && event.hasNoModifiers()
+        if (!esc || !onBackPressedDispatcher.hasEnabledCallbacks()) return super.onKeyDown(keyCode, event)
+        onBackPressedDispatcher.onBackPressed()
+        return true
+    }
+
+    /**
+     * The menu key opens the menu of a word or a card. Where nothing has one, Android would open the
+     * activity's own menu, which is empty and can't be seen, and which takes every key after it.
+     */
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean = keyCode == KeyEvent.KEYCODE_MENU || super.onKeyUp(keyCode, event)
 
     private fun systemDark(): Boolean =
         (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
@@ -310,10 +341,27 @@ class OuiLearnActivity : ComponentActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        // Android closes an app that gives it more than about a megabyte to keep. It starts on Today
+        // again instead, which offers what was being written. A turned screen keeps it all here.
+        if (!isChangingConfigurations && outState.length() > MOST_KEPT) outState.clear()
         outState.putBoolean(WAITING, app.opened.value == null || reading?.isActive == true)
     }
 
+    /** How many bytes this takes on its way to Android. */
+    private fun Bundle.length(): Int {
+        val parcel = Parcel.obtain()
+        try {
+            parcel.writeBundle(this)
+            return parcel.dataSize()
+        } finally {
+            parcel.recycle()
+        }
+    }
+
     private companion object {
+        /** Half of what Android takes, since other messages to it share the room. */
+        const val MOST_KEPT = 500_000
+
         /** Whether the request the activity was opened with still waits for the learner's data, or for the file in it. */
         const val WAITING = "waiting_for_room"
         const val LONGEST_WAIT_MS = 1_500L

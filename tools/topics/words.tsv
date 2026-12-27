@@ -1755,6 +1755,7 @@ law	fr-pv	# PV
 law	huissier	# huissier
 law	tutelle	# tutelle
 law	casier-judiciaire	# casier judiciaire
+law	peine-capitale	# peine capitale
 tech	lx-appeler-verb	# appeler
 tech	lx-telephoner-verb	# téléphoner
 tech	lx-television-noun	# télévision
@@ -2922,6 +2923,8 @@ food	mettre-la-table	# mettre la table
 food	clou-de-girofle	# clou de girofle
 food	chausson-aux-pommes	# chausson aux pommes
 food	pate-feuilletee	# pâte feuilletée
+food	pate-sablee	# pâte sablée
+food	jaune-d-oeuf	# jaune d'œuf
 daily	mettre-la-table	# mettre la table
 daily	porte-cles	# porte-clés
 housing	porte-cles	# porte-clés
@@ -2967,6 +2970,7 @@ animals	poisson-rouge	# poisson rouge
 animals	ours-polaire	# ours polaire
 environment	ours-polaire	# ours polaire
 animals	etoile-de-mer	# étoile de mer
+animals	raton-laveur	# raton laveur
 leisure	ski-de-fond	# ski de fond
 weather	ski-de-fond	# ski de fond
 leisure	marquer-un-but	# marquer un but
@@ -3013,6 +3017,7 @@ travel	au-bord-de-la-mer	# au bord de la mer
 daily	prendre-une-douche	# prendre une douche
 daily	se-brosser-les-dents	# se brosser les dents
 health	se-brosser-les-dents	# se brosser les dents
+health	mere-porteuse	# mère porteuse
 leisure	faire-la-fete	# faire la fête
 emotions	faire-la-fete	# faire la fête
 leisure	prendre-une-photo	# prendre une photo

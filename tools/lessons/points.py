@@ -13,6 +13,8 @@ GROUPS: the groups in the order the app lists them, and the points in each, thos
     side by side.
 NO_POINT: the lessons that teach words, phrases, or situations and no grammar of their own.
     Every lesson is either in one point's `lessons` or here, so a new lesson needs a decision.
+SAID, SAID_FR: the lessons whose title and goal already say the point in other words. The lesson list
+    then leaves the point out. build_points.py finds those that say it in the same words.
 
 A point has:
 name: in French, as French grammar books and courses call it. In lower case, 32 characters at most.
@@ -670,4 +672,17 @@ NO_POINT = {
     "b2-weather-colour-idioms", "c1-adverb-phrases", "c1-number-idioms", "c1-news-idioms", "c2-one-phrase-words",
     "c2-press", "c2-legal", "c2-figures", "c2-famous-lines", "c2-precise-words", "c2-older-french", "c1-collocations",
     "c1-english-words",
+}
+
+# « Ask the time » says "telling the time". A term the learner may not know, such as "negation" beside « Say never,
+# nothing, nobody », is new, and stays.
+SAID = {
+    "a1-counting", "a1-silent-letters", "a1-time", "a1-plurals", "a2-times-dates", "a2-how-long",
+    "b1-subjunctive", "b1-if", "b2-cause", "b2-passive", "c1-connectors", "c1-subjunctive",
+    "c1-cause-shades", "c1-reporting-verbs", "c2-hard-agreement", "c2-no-article", "c2-literary-subjunctive",
+}
+SAID_FR = {
+    "a1-counting", "a1-questions", "b1-subjunctive", "b1-if", "b2-dont-lequel", "b1-indirect-questions",
+    "c1-emphasis", "b2-purpose", "c1-connectors", "c1-subjunctive", "c1-cause-shades",
+    "c1-verb-prepositions", "c2-nuance", "c2-hard-agreement",
 }

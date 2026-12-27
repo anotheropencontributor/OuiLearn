@@ -37,12 +37,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
 import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material.icons.outlined.SortByAlpha
 import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -110,7 +110,6 @@ import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.FamilyChip
 import app.ouilearn.ui.components.KeyHandler
-import app.ouilearn.ui.components.LIST_PANE_WIDTH
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LinkKind
@@ -124,7 +123,6 @@ import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
 import app.ouilearn.ui.components.SearchInBar
-import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.WordMenuState
@@ -135,6 +133,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.listWidth
 import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.pressInList
@@ -142,6 +141,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
+import app.ouilearn.ui.components.rememberListFold
 import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.rememberPanes
 import app.ouilearn.ui.components.rowColors
@@ -282,8 +282,10 @@ fun WordListScreen(
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedRow by rememberSaveable { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val twoPane = wordPane != null && maxWidth >= TWO_PANE_WIDTH
+    val fold = rememberListFold()
+    BoxWithConstraints(Modifier.fillMaxSize().then(fold?.modifier ?: Modifier)) {
+        val listWidth = listWidth(maxWidth, fold)
+        val twoPane = wordPane != null && listWidth != null
         val short = maxHeight / LocalDensity.current.fontScale < SHORT_LIST || filter.activeCount > MOST_FIXED
         val pick: (BrowseItem, String) -> Unit = { item, name ->
             wordPane?.lookUp(name)
@@ -353,7 +355,7 @@ fun WordListScreen(
             ListPane(
                 panes,
                 twoPane,
-                if (twoPane) Modifier.width(LIST_PANE_WIDTH).fillMaxHeight().onPreviewKeyEvent(arrowKey) else Modifier.fillMaxSize(),
+                if (twoPane) Modifier.width(listWidth).fillMaxHeight().onPreviewKeyEvent(arrowKey) else Modifier.fillMaxSize(),
             ) {
                 PageScaffold(
                     topBar = {
@@ -406,7 +408,7 @@ fun WordListScreen(
                                         selected = filter.part.ordinal,
                                         onSelect = { vm.part(ListPart.entries[it]) },
                                         padding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp),
-                                        counted = true,
+                                        widestCount = WIDEST_COUNT,
                                     )
                                 }
                                 // They wrap, since what is off the edge of a row that scrolls sideways is missed, and a mouse wheel doesn't move it.
@@ -971,6 +973,9 @@ private fun RowTags(row: EntryRow, settings: Settings?) {
     }
 }
 
+/** As wide as a count of cards gets: tens of thousands, in a wide digit. With the verb forms listed too it can be longer, and then takes the room it needs. */
+private const val WIDEST_COUNT = 88_888
+
 internal val ListPart.label: StringResource
     get() = when (this) {
         ListPart.All -> Res.string.study_mode_all
@@ -980,7 +985,7 @@ internal val ListPart.label: StringResource
 
 internal val ListPart.icon: ImageVector
     get() = when (this) {
-        ListPart.All -> Icons.Outlined.SortByAlpha
+        ListPart.All -> Icons.AutoMirrored.Outlined.FormatListBulleted
         ListPart.Words -> Icons.Outlined.Style
         ListPart.Expressions -> Icons.Outlined.FormatQuote
     }

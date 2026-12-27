@@ -11,6 +11,13 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -136,3 +143,27 @@ fun Modifier.followsTabs(): Modifier = composed {
 /** Space below the end of a tab's page: [base], or the floating tabs' reach where that is more. */
 @Composable
 fun tabPageBottom(base: Dp): Dp = maxOf(base, LocalTabBarClearance.current)
+
+/** The list of a page that can be a tab's: with the fade and arrow over what is below, clear of the floating tabs. */
+@Composable
+fun TabPageList(
+    state: LazyListState,
+    contentPadding: PaddingValues,
+    verticalArrangement: Arrangement.Vertical = Arrangement.Top,
+    content: LazyListScope.() -> Unit,
+) {
+    LazyScrollCueBox(
+        state = state,
+        fadeColor = MaterialTheme.colorScheme.background,
+        modifier = Modifier.fillMaxSize(),
+        bottomInset = LocalTabBarClearance.current,
+    ) {
+        LazyColumn(
+            state = state,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = contentPadding,
+            verticalArrangement = verticalArrangement,
+            content = content,
+        )
+    }
+}

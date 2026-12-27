@@ -18,7 +18,8 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - App text size can also be changed from any page:
   - with a two-finger pinch on a tablet, but not on a phone, and not while TalkBack or VoiceOver is on, since they keep two fingers for scrolling
   - with Ctrl + and Ctrl − in the desktop window (⌘ on a Mac)
-  - with Ctrl and scrolling in the desktop window on Linux and Windows
+  - with Ctrl and scrolling on Android, and in the desktop window on Linux and Windows
+  - with a pinch on a trackpad on Android 14 and later
   - on a Mac, with a pinch on the trackpad or with ⌘ and scrolling (Ctrl and scrolling stays the Mac's own zoom)
 - When the size changes, a card at the top names the setting and its value, and a screen reader is told the new value. The card stays while the pointer is over it or the keyboard focus is in it. Its − and + buttons (Smaller text and Bigger text, 48 dp each) change the size from there.
 - On a wide screen, the tabs down the side follow the text size too, and the sidebar widens so their names fit. **Resize the tabs with the text** (Settings, Appearance) turns that off, for someone who wants the tabs to stay as they are while a page is zoomed.
@@ -50,6 +51,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
   - while studying, in a trainer, or in a lesson's questions, after the top bar and before the card or the question
 
   The panel's list of pages or sections says which one is open, and the buttons that hide or fold a panel say whether it is showing. While studying, the choice between all cards, reviews, and new cards is a set of radio buttons. The empty sides of a page that scroll it with a wheel or a drag add nothing for a screen reader.
+- While a phone that folds stands half open, a screen reader goes through the upper half and then the lower one, or the left half and then the right one. **Follow the fold when half open** (Settings, Appearance) turns the split off.
 - In a long read, the page number tells TalkBack the new page as it turns, and it lists the pages.
 - Controls are at least 48 × 48 dp. The days of the study calendar are 48 dp high and share the width of the page.
 - In a drill, the right choice has a tick and a wrong one a cross, and both are read out. The panel with the answer is announced when it opens.
@@ -67,7 +69,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 
 [DESKTOP.md](docs/DESKTOP.md#menus-and-keys) has every shortcut, and Ctrl / or F1 (⌘/ on a Mac or an iPad) lists them in the app, each read as one line by a screen reader.
 
-- Tab reaches every button and link on a page. On the desktop, every menu opens with Alt and its first letter (File, View, Go, Help), and a right-click menu also opens with Shift F10 or the menu key.
+- Tab reaches every button and link on a page. On the desktop, every menu opens with Alt and its first letter (File, View, Go, Help), and a right-click menu also opens with Shift F10 or the menu key. On Android these menus take a mouse or a keyboard. A finger finds the same marks on the word's page.
 - A frame shows which button, row, or field the keyboard is on. It isn't there after a click or a tap.
 - A page left with the keyboard has it on the same row or button when you come back.
 - Where a page opens beside its list, the up and down arrows go from row to row, Enter goes into the page, and Esc comes back to the list. F6 goes from one to the other from anywhere.

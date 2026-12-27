@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -54,9 +55,12 @@ import app.ouilearn.ui.components.CardTags
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FoldHalves
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.HalfColumn
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.KeyHint
+import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.NextKeyHint
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RoundBar
@@ -178,7 +182,7 @@ class PractiseViewModel(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
     val vm = appViewModel { PractiseViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.settings, it.speaker, situation) }
@@ -199,74 +203,93 @@ fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
         // Space or Enter shows the answers, and again brings another situation.
         KeyHandler { event -> event.isNextKey().also { if (it) { if (d.revealed) vm.next() else vm.reveal() } } }
         val cueScroll = rememberScrollState()
+        val fold = LocalFold.current
+        if (fold != null) {
+            FoldHalves(fold, Modifier.padding(padding).consumeWindowInsets(padding), first = { HalfColumn(rememberScrollState()) { SituationAsked(d) } }) {
+                HalfColumn(cueScroll) { SituationAnswers(d, vm) }
+            }
+            return@PageScaffold
+        }
         ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).centredPage()) {
             Column(
                 Modifier.fillMaxSize().verticalScroll(cueScroll).padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                val prompt = fr(d.situation.prompt(frenchUi()))
-                Ask(
-                    line = fr(d.situation.title(frenchUi())),
-                    asked = prompt,
-                    under = {
-                        CentredLine(
-                            stringResource(
-                                Res.string.practise_question,
-                                stringResource(
-                                    when (d.register) {
-                                        Register.Formal -> Res.string.practise_register_formal
-                                        Register.Neutral -> Res.string.practise_register_neutral
-                                        Register.Informal -> Res.string.practise_register_informal
-                                        Register.Slang -> Res.string.practise_register_slang
-                                        Register.Vulgar -> Res.string.practise_register_vulgar
-                                        Register.Literary -> Res.string.practise_register_literary
-                                        Register.Technical -> Res.string.practise_register_technical
-                                    },
-                                ),
-                            ),
-                            MaterialTheme.typography.bodyLarge,
-                        )
-                    },
-                ) { style -> Text(prompt, style = style) }
-                if (!d.revealed) {
-                    Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                        Text(stringResource(Res.string.practise_reveal))
-                        KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 10.dp))
-                    }
-                } else {
-                    d.answers.forEach { entry ->
-                        val phrase = entry.term
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    FrenchText(fr(phrase), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
-                                    CardTags(region = entry.region, register = entry.register)
-                                }
-                                Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                            Tip(stringResource(Res.string.action_listen)) {
-                                IconButton(onClick = { vm.speak(phrase) }, modifier = Modifier.pastEnd(Spacing.m)) {
-                                    Icon(
-                                        Icons.AutoMirrored.Outlined.VolumeUp,
-                                        contentDescription = stringResource(Res.string.action_listen),
-                                    )
-                                }
-                            }
-                        }
-                    }
-                    Button(onClick = vm::next, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                        Text(stringResource(Res.string.practise_next))
-                        NextKeyHint(Modifier.padding(start = 10.dp))
-                    }
-                }
-                Text(
-                    stringResource(if (d.revealed) Res.string.practise_hint_browse else Res.string.practise_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                SituationAsked(d)
+                SituationAnswers(d, vm)
             }
         }
     }
+}
+
+/** What to say, and to whom. */
+@Composable
+private fun SituationAsked(d: Drill) {
+    val prompt = fr(d.situation.prompt(frenchUi()))
+    Ask(
+        line = fr(d.situation.title(frenchUi())),
+        asked = prompt,
+        under = {
+            CentredLine(
+                stringResource(
+                    Res.string.practise_question,
+                    stringResource(
+                        when (d.register) {
+                            Register.Formal -> Res.string.practise_register_formal
+                            Register.Neutral -> Res.string.practise_register_neutral
+                            Register.Informal -> Res.string.practise_register_informal
+                            Register.Slang -> Res.string.practise_register_slang
+                            Register.Vulgar -> Res.string.practise_register_vulgar
+                            Register.Literary -> Res.string.practise_register_literary
+                            Register.Technical -> Res.string.practise_register_technical
+                        },
+                    ),
+                ),
+                MaterialTheme.typography.bodyLarge,
+            )
+        },
+    ) { style -> Text(prompt, style = style) }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SituationAnswers(d: Drill, vm: PractiseViewModel) {
+    if (!d.revealed) {
+        Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(stringResource(Res.string.practise_reveal))
+            KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 10.dp))
+        }
+    } else {
+        d.answers.forEach { entry ->
+            val phrase = entry.term
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        FrenchText(fr(phrase), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
+                        CardTags(region = entry.region, register = entry.register)
+                    }
+                    Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Tip(stringResource(Res.string.action_listen)) {
+                    IconButton(onClick = { vm.speak(phrase) }, modifier = Modifier.pastEnd(Spacing.m)) {
+                        Icon(
+                            Icons.AutoMirrored.Outlined.VolumeUp,
+                            contentDescription = stringResource(Res.string.action_listen),
+                        )
+                    }
+                }
+            }
+        }
+        Button(onClick = vm::next, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(stringResource(Res.string.practise_next))
+            NextKeyHint(Modifier.padding(start = 10.dp))
+        }
+    }
+    Text(
+        stringResource(if (d.revealed) Res.string.practise_hint_browse else Res.string.practise_hint),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }

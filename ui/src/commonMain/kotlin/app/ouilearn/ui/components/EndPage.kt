@@ -12,11 +12,13 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -48,9 +50,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentWithReceiverOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -60,6 +64,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -98,12 +103,44 @@ import org.jetbrains.compose.resources.stringResource
  * The end of a round or a session: how it went and what to look at again in [content], which scrolls
  * over what to do next in [foot]. The foot keeps to the bottom of the page, within reach of a thumb.
  * In a wide window it follows a short page instead, so the two don't drift apart. A foot that would
- * take most of the page, as in landscape or at a large text size, scrolls along at the end of [content].
- * A page that never has more than a few lines is [centred] in a wide window.
+ * take most of the page, as at a large text size, scrolls along at the end of [content]. A page that
+ * never has more than a few lines is [centred] in a wide window. Where the page splits at a fold,
+ * [foot] has the half under the thumbs, and on a phone on its side it stands beside [content].
  */
 @Composable
 fun EndPage(foot: @Composable ColumnScope.() -> Unit, centred: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val scroll = rememberScrollState()
+    // It moves from one layout to the other with the rows it has opened.
+    val nowSaid by rememberUpdatedState(content)
+    val said = remember { movableContentWithReceiverOf<ColumnScope> { nowSaid() } }
+    val read: @Composable () -> Unit = {
+        HalfColumn(scroll, middle = false) { CompositionLocalProvider(LocalEndHeight provides LocalHalfHeight.current / LocalDensity.current.fontScale) { said() } }
+    }
+    val next: @Composable () -> Unit = {
+        HalfColumn(rememberScrollState()) { Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.m), content = foot) }
+    }
+    val fold = LocalFold.current
+    if (fold != null && !centred) {
+        FoldHalves(fold, first = { read() }) { next() }
+        return
+    }
+    val low = !centred && LocalWideLayout.current && lowWindow()
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (low && maxWidth >= BESIDE * readingScale()) {
+            Row(Modifier.fillMaxSize()) {
+                // A screen reader goes through one side and then the other.
+                Box(Modifier.weight(1f - NEXT_BESIDE).semantics { isTraversalGroup = true }) { read() }
+                Box(Modifier.weight(NEXT_BESIDE).semantics { isTraversalGroup = true }) { next() }
+            }
+        } else {
+            EndColumn(foot, centred, scroll, said)
+        }
+    }
+}
+
+/** An [EndPage] in one column, the [foot] under what was [said]. */
+@Composable
+private fun BoxWithConstraintsScope.EndColumn(foot: @Composable ColumnScope.() -> Unit, centred: Boolean, scroll: ScrollState, said: @Composable ColumnScope.() -> Unit) {
     var page by remember { mutableIntStateOf(0) }
     var footHeight by remember { mutableIntStateOf(0) }
     val scrollsAlong = footHeight > page * MOST_FOOT
@@ -114,24 +151,22 @@ fun EndPage(foot: @Composable ColumnScope.() -> Unit, centred: Boolean = false, 
             content = foot,
         )
     }
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalEndHeight provides maxHeight / LocalDensity.current.fontScale) {
-            Column(
-                Modifier.fillMaxSize().onSizeChanged { page = it.height },
-                verticalArrangement = if (centred && LocalWideLayout.current) Arrangement.Center else Arrangement.Top,
-            ) {
-                ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f, fill = !LocalWideLayout.current).fillMaxWidth()) {
-                    Column(Modifier.fillMaxWidth().verticalScroll(scroll)) {
-                        Column(
-                            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = Spacing.s, bottom = Spacing.xl),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.m),
-                            content = content,
-                        )
-                        if (scrollsAlong) end()
-                    }
+    CompositionLocalProvider(LocalEndHeight provides maxHeight / LocalDensity.current.fontScale) {
+        Column(
+            Modifier.fillMaxSize().onSizeChanged { page = it.height },
+            verticalArrangement = if (centred && LocalWideLayout.current) Arrangement.Center else Arrangement.Top,
+        ) {
+            ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f, fill = !LocalWideLayout.current).fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth().verticalScroll(scroll)) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = Spacing.s, bottom = Spacing.xl),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.m),
+                        content = said,
+                    )
+                    if (scrollsAlong) end()
                 }
-                if (!scrollsAlong) end()
             }
+            if (!scrollsAlong) end()
         }
     }
 }
@@ -146,13 +181,17 @@ private fun rowsThatFit(row: Dp, others: Dp): Int = ((LocalEndHeight.current - o
 /** The part of an [EndPage] its foot may take and still stay on screen. */
 private const val MOST_FOOT = 0.5f
 
+/** From this width a low [EndPage] has its foot at the side, which gets the [NEXT_BESIDE] part. */
+private val BESIDE = 520.dp
+private const val NEXT_BESIDE = 0.42f
+
 /** What an [EndPage] offers first: the page's one filled button. */
 @Composable
 fun EndButton(label: String, onClick: () -> Unit) = EndButton(onClick) { Text(label, textAlign = TextAlign.Center) }
 
 @Composable
-internal fun EndButton(onClick: () -> Unit, content: @Composable RowScope.() -> Unit) {
-    Button(onClick = onClick, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(), content = content)
+internal fun EndButton(onClick: () -> Unit, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) {
+    Button(onClick = onClick, enabled = enabled, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(), content = content)
 }
 
 /** The other ways on from an [EndPage], paler than its [EndButton] and side by side where they fit. */

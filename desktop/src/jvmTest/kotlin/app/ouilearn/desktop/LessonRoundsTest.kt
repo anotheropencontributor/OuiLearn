@@ -14,14 +14,12 @@ package app.ouilearn.desktop
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import app.ouilearn.core.lessons.Exercise
 import app.ouilearn.core.lessons.ExerciseType
@@ -48,9 +46,7 @@ class LessonRoundsTest : RoundTests() {
     /** Answers the lesson's questions, those at [missed] wrong the first time, and stops on the end page. */
     private fun DesktopComposeUiTest.practise(lesson: Lesson, missed: Set<Int>, onAnswered: (place: Int) -> Unit = {}) {
         val start = "Practise (${lesson.exercises.size} questions)"
-        waitUntil(timeoutMillis = 60_000) { onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().isNotEmpty() }
-        onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText(start))
-        press(start)
+        startLesson(start)
         waitForIdle()
         round(lesson.exercises, missed, onAnswered)
     }
@@ -192,9 +188,7 @@ class LessonRoundsTest : RoundTests() {
         assertEquals(listOf("annulé", "retard", "raté"), gaps.map { it.answer })
         play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
             val start = "Practise (${lesson.exercises.size} questions)"
-            waitUntil(timeoutMillis = 60_000) { onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().isNotEmpty() }
-            onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText(start))
-            press(start)
+            startLesson(start)
             waitForIdle()
             fun type(text: String) {
                 onAllNodes(hasSetTextAction()).onFirst().performTextInput(text)
@@ -226,9 +220,7 @@ class LessonRoundsTest : RoundTests() {
         val words = Lessons.tiles(lesson.exercises[at].answer)
         play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
             val start = "Practise (${lesson.exercises.size} questions)"
-            waitUntil(timeoutMillis = 60_000) { onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().isNotEmpty() }
-            onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText(start))
-            press(start)
+            startLesson(start)
             waitForIdle()
             lesson.exercises.take(at).forEach {
                 answer(it, right = true)

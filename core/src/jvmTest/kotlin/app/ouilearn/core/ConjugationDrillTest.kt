@@ -344,6 +344,8 @@ class ConjugationDrillTest {
         assertEquals(null, verb("boumer", "(ça boume ?, informal) how's things?"))
         assertEquals(null, verb("réputer", "(être réputé) to be reputed"))
         assertEquals(null, verb("rendre", "(se rendre compte) to realise"))
+        assertEquals(null, verb("s'ensuivre", "to follow, to ensue (il s'ensuit que: it follows that)"))
+        assertEquals("advenir", verb("advenir", "to happen, to come about")?.infinitive)
 
         val senses = listOf("(se soucier de) to worry about, to care about")
         val drill = ConjugationDrill(
@@ -354,6 +356,16 @@ class ConjugationDrillTest {
         assertEquals("se soucier", question.infinitive)
         assertTrue("worr" in question.english, question.english)
         assertTrue(question.otherGlosses.any { "care about" in it }, question.otherGlosses.toString())
+    }
+
+    /** What a verb's page conjugates. */
+    @Test
+    fun aVerbOnlyUsedWithSeIsConjugatedWithIt() {
+        assertEquals("se réfugier", VerbSenses.conjugated(listOf("(se réfugier) to take refuge, to shelter"), "réfugier"))
+        assertEquals("s'aliter", VerbSenses.conjugated(listOf("(s'aliter) to take to one's bed", "(alité) bedridden"), "aliter"))
+        assertEquals("taire", VerbSenses.conjugated(listOf("(se taire) to be quiet", "to keep quiet about"), "taire"))
+        assertEquals("se lever", VerbSenses.conjugated(listOf("to get up"), "se lever"))
+        assertEquals("rendre", VerbSenses.conjugated(listOf("(se rendre compte) to realise"), "rendre"))
     }
 
     @Test

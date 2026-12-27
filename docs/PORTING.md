@@ -13,7 +13,7 @@ The content is JSON in `app/src/main/assets/deck`, and every platform ships the 
 | Module | Targets | What each platform gives it |
 | --- | --- | --- |
 | `core` | JVM, for Android and the desktop alike, and iOS | `Accents`, which removes and joins accents, and `BackupCodec`, which compresses and encrypts backups. `foldAccents` handles plain text and the usual accented letters itself, and only calls the platform for the rest |
-| `data` | Android, JVM, and iOS | In `Platform.kt`: a lock, the first day of the week, a blocking read at start-up, and reading and replacing a small file. The platform also opens the database and the settings file, and hands `AppData` an `AssetLoader`, a `DocumentFiles`, and a `KeyValueStore` for small preferences |
+| `data` | Android, JVM, and iOS | In `Platform.kt`: a lock, the first day of the week, a blocking read at start-up, and reading and replacing a small file. The platform also opens the database and the settings file, and hands `AppData` an `AssetLoader`, a `DocumentFiles`, and a `KeyValueStore` for small preferences. Android and the desktop share the code in `javaMain`, which uses Java's own classes |
 | `ui` | Android, JVM, and iOS | In `ui/platform`: dates and times in the interface's locale, file and folder pickers, sharing, the notification permission, system settings, keeping the screen on, and the back gesture. Elsewhere in `ui`: the interface language, the wallpaper's colours, the system's animation setting, vibration, and what a mouse does |
 
 The iOS targets are only set up with `-Pouilearn.ios=true`. Without it, no Kotlin/Native toolchain is downloaded, and the F-Droid build works as before.
@@ -28,7 +28,7 @@ The iOS targets are only set up with `-Pouilearn.ios=true`. Without it, no Kotli
 | Small preferences | Preference files (`AndroidKeyValueStore`) | JSON files (`FileKeyValueStore`) | JSON files (`FileKeyValueStore`) |
 | Speech | The system's speech engine | A separate process: Speech Dispatcher or eSpeak NG, `say`, or `System.Speech` | `AVSpeechSynthesizer` |
 | Reminders | WorkManager, with an alarm for the next one | Notifications while the app is open | Local notifications for the coming two weeks |
-| Also | The widget, launcher shortcuts, and text from other apps | Right-click menus, scrollbars, and text that can be selected | The Today widget, the actions under the icon, and the Shortcuts actions |
+| Also | The widget, launcher shortcuts, text from other apps, and right-click menus with a mouse | Right-click menus, scrollbars, and text that can be selected | The Today widget, the actions under the icon, and the Shortcuts actions |
 
 Android's own backup and the packed copy it can take of a large database are in `app` too ([DATA.md](DATA.md#where-it-is-stored)).
 

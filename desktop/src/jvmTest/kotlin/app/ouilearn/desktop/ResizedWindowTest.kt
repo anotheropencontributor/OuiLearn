@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
@@ -170,6 +171,57 @@ class ResizedWindowTest {
         waitFor("My class")
     }
 
+    /** These pages are laid out anew at another width, each in its own way. None may start again from its top. */
+    @Test
+    fun aPageScrolledDownStaysThereWhenAPhoneIsTurned() = window { _, resize ->
+        val pages = listOf(
+            listOf("Settings", "Appearance") to "Higher contrast",
+            listOf("Browse", "Topics") to "Work and careers",
+            listOf("Learn", "Practice", "Le or la?") to "-d",
+        )
+        for ((way, text) in pages) {
+            resize(412, 915)
+            way.forEach { click(it) }
+            waitFor(text)
+            mainClock.advanceTimeBy(1_000)
+            waitForIdle()
+            val page = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).fetchSemanticsNodes().maxBy { it.config[SemanticsProperties.VerticalScrollAxisRange].maxValue() }
+            val _ = runOnUiThread { page.config[SemanticsActions.ScrollBy].action?.invoke(0f, 600f) }
+            waitUntil("$text scrolled") { scrolled() > 300 }
+            for ((width, height) in listOf(915 to 412, 412 to 915, 1280 to 700, 412 to 915)) {
+                resize(width, height)
+                mainClock.advanceTimeBy(500)
+                waitForIdle()
+                assertTrue(scrolled() > 0, "$text: back at the top at $width dp")
+            }
+            if (way.last() != "Appearance") click("Back")
+        }
+    }
+
+    /** Opening and closing a phone over and over doesn't move Topics on by a topic each time. */
+    @Test
+    fun topicsKeepTheirPlaceHoweverOftenAPhoneIsOpened() = window { _, resize ->
+        resize(412, 915)
+        listOf("Browse", "Topics").forEach { click(it) }
+        waitFor("Work and careers")
+        mainClock.advanceTimeBy(1_000)
+        waitForIdle()
+        val page = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).fetchSemanticsNodes().maxBy { it.config[SemanticsProperties.VerticalScrollAxisRange].maxValue() }
+        val _ = runOnUiThread { page.config[SemanticsActions.ScrollBy].action?.invoke(0f, 900f) }
+        waitForIdle()
+        val places = List(5) {
+            resize(1280, 700)
+            mainClock.advanceTimeBy(500)
+            resize(412, 915)
+            mainClock.advanceTimeBy(500)
+            waitForIdle()
+            scrolled()
+        }
+        // The first time the tiles may still be coming in, so their height isn't final.
+        assertTrue(places.last() > 0f, "back at the top: $places")
+        assertEquals(places[1], places.last(), "$places")
+    }
+
     @Test
     fun aLowWindowReachesEveryTab() = window { _, resize ->
         resize(1000, 300)
@@ -199,6 +251,10 @@ class ResizedWindowTest {
                 }
             }
         }
+
+    /** How far down the page is, whichever of its areas scrolls. */
+    private fun DesktopComposeUiTest.scrolled(): Float =
+        onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).fetchSemanticsNodes().maxOf { it.config[SemanticsProperties.VerticalScrollAxisRange].value() }
 
     private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(text, 30_000) {
         onAllNodes(hasText(text, substring = true) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()

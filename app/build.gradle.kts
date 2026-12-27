@@ -110,8 +110,11 @@ android {
         unitTests.isIncludeAndroidResources = true
         // A failing test prints its message in the CI log, which is the only place it runs.
         unitTests.all { test ->
-            // Nine layout-check runs draw the whole app in one JVM; Gradle's default 512 MB runs out.
+            // What a test has drawn stays in memory for long, much of it outside the heap, so a new JVM takes over
+            // before it fills the machine: CI runs these tests beside the desktop's, lint, and the release build.
+            // The layout check's nine runs are one class and stay together.
             test.maxHeapSize = "2g"
+            test.forkEvery = 8
             test.testLogging {
                 events("failed")
                 exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
@@ -144,6 +147,7 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.work.runtime)
+    implementation(libs.androidx.window)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
@@ -152,8 +156,10 @@ dependencies {
     debugImplementation(libs.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    testImplementation(libs.androidx.window.testing)
     testImplementation(libs.robolectric)
     testImplementation(libs.kotlinx.coroutines.core)
+    testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.androidx.work.testing)

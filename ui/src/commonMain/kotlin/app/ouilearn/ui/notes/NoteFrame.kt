@@ -83,6 +83,7 @@ import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.NoteRoute
 import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.LocalFold
 import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.OverviewPageWidth
@@ -208,7 +209,9 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
         val room = if (shown && place == NotePlace.Below) leaves.consumeWindowInsets(WindowInsets.ime) else leaves
         val whole = maxWidth
         val beside = remember(shown, place, whole) { NoteBeside(shown, whole).takeIf { place == NotePlace.Beside } }
-        CompositionLocalProvider(LocalNoteFrame provides state, LocalNoteBeside provides beside) {
+        // Beside a note the page has less than the window, and the fold is no longer in the middle of it.
+        val fold = LocalFold.current.takeUnless { shown }
+        CompositionLocalProvider(LocalNoteFrame provides state, LocalNoteBeside provides beside, LocalFold provides fold) {
             Box(Modifier.fillMaxSize().then(room)) { content() }
         }
         val note = held ?: return@BoxWithConstraints

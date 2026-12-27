@@ -1,5 +1,5 @@
 {
- "version": 17,
+ "version": 18,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -222,8 +222,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-disparition-noun",
-   "term": "disparition",
+   "id": "lx-arriere-adj",
+   "term": "arrière",
    "level": "B1"
   },
   {
@@ -232,8 +232,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-repandre-verb",
-   "term": "répandre",
+   "id": "lx-harceler-verb",
+   "term": "harceler",
    "level": "B1"
   },
   {
@@ -242,8 +242,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-soudain-adv",
-   "term": "soudain",
+   "id": "lx-plaie-noun",
+   "term": "plaie",
    "level": "B1"
   },
   {
@@ -282,8 +282,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-phoque-noun",
-   "term": "phoque",
+   "id": "lx-tablier-noun",
+   "term": "tablier",
    "level": "B1"
   },
   {
@@ -327,13 +327,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-lointain-adj",
-   "term": "lointain",
+   "id": "lx-dissimuler-verb",
+   "term": "dissimuler",
    "level": "B2"
   },
   {
-   "id": "lx-emeute-noun",
-   "term": "émeute",
+   "id": "lx-moeurs-noun",
+   "term": "mœurs",
    "level": "B2"
   },
   {
@@ -342,8 +342,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-tacher-verb",
-   "term": "tâcher",
+   "id": "lx-fourgon-noun",
+   "term": "fourgon",
    "level": "B2"
   },
   {
@@ -352,8 +352,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-coque-noun",
-   "term": "coque",
+   "id": "lx-prelever-verb",
+   "term": "prélever",
    "level": "B2"
   },
   {
@@ -362,8 +362,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-berceau-noun",
-   "term": "berceau",
+   "id": "lx-sommer-verb",
+   "term": "sommer",
    "level": "B2"
   },
   {
@@ -427,18 +427,18 @@
    "level": "C1"
   },
   {
-   "id": "lx-assignation-noun",
-   "term": "assignation",
+   "id": "lx-piratage-noun",
+   "term": "piratage",
    "level": "C1"
   },
   {
-   "id": "lx-harceleur-noun",
-   "term": "harceleur",
+   "id": "lx-oeuvrer-verb",
+   "term": "œuvrer",
    "level": "C1"
   },
   {
-   "id": "lx-delier-verb",
-   "term": "délier",
+   "id": "lx-eclaire-adj",
+   "term": "éclairé",
    "level": "C1"
   },
   {
@@ -447,28 +447,28 @@
    "level": "C1"
   },
   {
-   "id": "lx-loulou-noun",
-   "term": "loulou",
+   "id": "lx-remontant-noun",
+   "term": "remontant",
    "level": "C1"
   },
   {
-   "id": "lx-avancement-noun",
-   "term": "avancement",
+   "id": "lx-envol-noun",
+   "term": "envol",
    "level": "C1"
   },
   {
-   "id": "lx-eclore-verb",
-   "term": "éclore",
+   "id": "lx-plomber-verb",
+   "term": "plomber",
    "level": "C1"
   },
   {
-   "id": "lx-retenu-adj",
-   "term": "retenu",
+   "id": "lx-gravure-noun",
+   "term": "gravure",
    "level": "C1"
   },
   {
-   "id": "lx-enoncer-verb",
-   "term": "énoncer",
+   "id": "lx-sortant-adj",
+   "term": "sortant",
    "level": "C1"
   },
   {
@@ -517,8 +517,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-moisi-adj",
-   "term": "moisi",
+   "id": "lx-rameau-noun",
+   "term": "rameau",
    "level": "C2"
   },
   {
@@ -527,8 +527,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-deraciner-verb",
-   "term": "déraciner",
+   "id": "lx-emmenagement-noun",
+   "term": "emménagement",
    "level": "C2"
   },
   {
@@ -537,8 +537,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-novateur-adj",
-   "term": "novateur",
+   "id": "lx-rainure-noun",
+   "term": "rainure",
    "level": "C2"
   },
   {
@@ -567,8 +567,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-rapatriement-noun",
-   "term": "rapatriement",
+   "id": "lx-reveche-adj",
+   "term": "revêche",
    "level": "C2"
   },
   {
@@ -582,8 +582,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-lechage-noun",
-   "term": "léchage",
+   "id": "lx-hochement-noun",
+   "term": "hochement",
    "level": "C2"
   },
   {
@@ -597,8 +597,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-luminaire-noun",
-   "term": "luminaire",
+   "id": "lx-ondulant-adj",
+   "term": "ondulant",
    "level": "C2"
   }
  ]

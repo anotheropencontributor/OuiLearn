@@ -34,6 +34,10 @@ Windows makes the package family name, `OuiLearn.OuiLearn_efbhvh75cr4ta`, from t
 
 The Store copy keeps its progress apart from an installed `.msi` copy, in `%APPDATA%\OuiLearn-Store` as the app sees it. Windows keeps that folder inside the package, at `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and deletes it when the app is uninstalled, without running anything from the app at that moment. So once setup and the tour are done, the Store copy offers daily automatic backups, once, and Settings says that uninstalling deletes its progress. [DESKTOP.md](DESKTOP.md) has the details.
 
+### Ratings
+
+**Rate OuiLearn**, under **Settings → Help and about**, opens the Store where a review is written, with the [address Microsoft gives for it](https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-store-app). Only the Store copy has the row, and the card that points to it once, above the list in Settings ([FEATURES.md](FEATURES.md#feedback)). The [Store policies](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies) forbid manipulating ratings and don't limit asking for one. Microsoft's [page on asking](https://learn.microsoft.com/en-us/windows/uwp/monetize/request-ratings-and-reviews) wants everyone sent to the Store, whatever rating they have in mind, and feedback to the developer kept apart from it.
+
 ### Capability
 
 The package asks for `runFullTrust`, which every desktop app packaged this way needs. OuiLearn uses it to read and write its own files and the backups the user chooses. It is a restricted capability, so Partner Center asks why it is used when the package is uploaded.

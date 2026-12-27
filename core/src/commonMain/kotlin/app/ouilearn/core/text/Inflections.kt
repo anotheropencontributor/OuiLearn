@@ -11,6 +11,7 @@
 
 package app.ouilearn.core.text
 
+import app.ouilearn.core.conjugation.VerbSenses
 import app.ouilearn.core.deck.Entry
 
 /**
@@ -120,7 +121,7 @@ object Inflections {
     private fun singularParts(word: String): String = word.split('-').joinToString("-") { if (isPlural(it)) it.dropLast(1) else it }
 
     private fun verb(entry: Entry): Inflection? {
-        val verb = FrenchConjugator.conjugate(entry.term, entry.pos) ?: return null
+        val verb = FrenchConjugator.conjugate(VerbSenses.conjugated(entry.en, entry.term), entry.pos) ?: return null
         val base = entry.term.substringAfterLast(' ').substringAfterLast('\'').substringAfterLast('’')
         val regular = when {
             base.endsWith("er") -> base.dropLast(2) + "é"

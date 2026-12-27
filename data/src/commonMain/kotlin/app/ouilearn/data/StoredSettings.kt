@@ -94,6 +94,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("report_buttons", { reportButtons }) { copy(reportButtons = it) },
     flag("wide_layout", { wideLayout }) { copy(wideLayout = it) },
     choice("rail_side", { railSide }) { copy(railSide = it) },
+    flag("follow_fold", { followFold }) { copy(followFold = it) },
     flag("hide_tabs_on_scroll", { hideTabsOnScroll }) { copy(hideTabsOnScroll = it) },
     flag("small_tabs", { smallTabs }) { copy(smallTabs = it) },
     flag("key_hints", { keyHints }) { copy(keyHints = it) },

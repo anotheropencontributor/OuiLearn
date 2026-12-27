@@ -68,7 +68,7 @@ kotlin {
         all {
             languageSettings.optIn("kotlin.concurrent.atomics.ExperimentalAtomicApi")
         }
-        val javaMain by creating { dependsOn(commonMain.get()) }
+        val javaMain = create("javaMain") { dependsOn(commonMain.get()) }
         jvmMain { dependsOn(javaMain) }
         androidMain { dependsOn(javaMain) }
         commonMain.dependencies {

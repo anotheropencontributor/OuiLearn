@@ -56,6 +56,7 @@ import app.ouilearn.ui.components.OverviewButton
 import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.OverviewGroup
 import app.ouilearn.ui.components.OverviewProgress
+import app.ouilearn.ui.components.StaysAtTop
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keyAtTop
@@ -286,6 +287,7 @@ private fun SituationPage(
                 BoxWithConstraints {
                     val columns = LocalPairedColumns.current
                     val atTop = cueList.keyAtTop(columns)
+                    cueList.StaysAtTop(beside)
                     LazyColumn(
                         Modifier.fillMaxSize(), state = cueList,
                         // Beside the overview the first card starts level with it.

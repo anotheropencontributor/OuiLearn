@@ -135,6 +135,7 @@ import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.StaysAtTop
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.answerStyle
@@ -421,6 +422,7 @@ private fun LearnPage(
     Box {
         val columns = LocalPairedColumns.current
         val atTop = cueList.keyAtTop(columns)
+        cueList.StaysAtTop(beside)
         val parts = lessonParts(lesson, ui, french, beside, columns)
         LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
             val readable = Modifier.widthIn(max = ReadableWidth * readingScale())

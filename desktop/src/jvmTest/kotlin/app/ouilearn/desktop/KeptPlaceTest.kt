@@ -69,8 +69,38 @@ class KeptPlaceTest {
     @Test
     fun aLesson() = keepsItsPlace { LessonScreen("a1-modals", {}, {}) }
 
+    /** What the overview takes over in a wide window is in sight again without it. */
+    @Test
+    fun aLessonOpensAndClosesAtItsTop() = comesBackToItsTop { LessonScreen("a1-modals", {}, {}) }
+
+    @Test
+    fun aSituationOpensAndClosesAtItsTop() = comesBackToItsTop { SituationScreen("opinion", {}, {}) }
+
+    private fun comesBackToItsTop(page: @Composable () -> Unit) = widened(page) { resize ->
+        val top = topRow().first()
+        resize(1500)
+        assertTrue(top !in topRow(), "the overview has it at 1500")
+        resize(NARROW)
+        assertTrue(top in topRow(), "\"$top\" is above the page: ${topRow()}")
+    }
+
     /** Whatever stands at the top is still in the top row with more and with fewer columns. */
-    private fun keepsItsPlace(page: @Composable () -> Unit) =
+    private fun keepsItsPlace(page: @Composable () -> Unit) = widened(page) { resize ->
+        for (row in 3..12) {
+            resize(NARROW)
+            onNode(hasScrollToIndexAction()).performScrollToIndex(row)
+            waitForIdle()
+            val top = topRow().first()
+            for (room in listOf(840, 1500, NARROW, 1100)) {
+                resize(room)
+                val now = topRow()
+                assertTrue(top in now, "\"$top\" left the top at $room: $now")
+            }
+        }
+    }
+
+    /** Runs [test] on [page], narrow at first, with a way to give it another width. */
+    private fun widened(page: @Composable () -> Unit, test: DesktopComposeUiTest.(resize: (Int) -> Unit) -> Unit) =
         withDesktopApp({ pastSetup(it).copy(startLevel = Level.B1) }, EnglishChoice.UK) { app ->
             val settings = runBlocking { app.container.settings.current() }
             val life = object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() }
@@ -82,18 +112,9 @@ class KeptPlaceTest {
                     }
                 }
                 waitUntil("the list", 30_000) { onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().isNotEmpty() }
-                for (row in 3..12) {
-                    width = NARROW
+                test {
+                    width = it
                     waitForIdle()
-                    onNode(hasScrollToIndexAction()).performScrollToIndex(row)
-                    waitForIdle()
-                    val top = topRow().first()
-                    for (room in listOf(840, 1500, NARROW, 1100)) {
-                        width = room
-                        waitForIdle()
-                        val now = topRow()
-                        assertTrue(top in now, "\"$top\" left the top at $room: $now")
-                    }
                 }
             }
         }

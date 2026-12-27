@@ -82,7 +82,11 @@ class SetupTest {
         val toAnswer: DesktopComposeUiTest.() -> Unit = { toWord(); click("Show answer"); waitFor("How well did you know it?") }
         withApp { app ->
             for (way in listOf({ }, toLevel, toCheck, toWord, toAnswer)) {
-                runBlocking { app.container.settings.update { Settings(animations = false, deckVersions = it.deckVersions) } }
+                runBlocking {
+                    app.container.settings.update { Settings(animations = false, deckVersions = it.deckVersions) }
+                    // The first page follows this copy, which gets a change a moment after it is saved.
+                    app.container.settingsState.first { it?.onboarded == false }
+                }
                 runDesktopComposeUiTest(width = 412, height = 867) {
                     setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                     waitFor("Bienvenue")

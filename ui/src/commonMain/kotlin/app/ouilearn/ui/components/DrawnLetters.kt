@@ -16,6 +16,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.layout.LastBaseline
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
@@ -27,7 +29,8 @@ import kotlin.math.roundToInt
 /**
  * Makes a text as tall as the letters it draws, so that the gaps around it look as wide as they are. A line of
  * large text has a lot of empty height of its own, and how much depends on its letters: « voix » has none that
- * hang below the line, and « grasse » has one. [text] and [style] are what the text draws.
+ * hang below the line, and « grasse » has one. [text] and [style] are what the text draws. It may draw a longer
+ * text, such as a sentence whose blank is filled in: where its last line stands is taken from what is drawn.
  */
 @Composable
 internal fun Modifier.asTallAsLetters(text: String, style: TextStyle): Modifier {
@@ -36,7 +39,9 @@ internal fun Modifier.asTallAsLetters(text: String, style: TextStyle): Modifier 
         val drawn = measurable.measure(constraints)
         val lines = measurer.measure(text, style, constraints = Constraints(maxWidth = constraints.maxWidth))
         val top = lines.lettersTop()
-        layout(drawn.width, (lines.lettersBottom() - top).coerceAtLeast(0)) { drawn.place(0, -top) }
+        val last = drawn[LastBaseline]
+        val further = if (last == AlignmentLine.Unspecified) 0 else last - lines.lastBaseline.roundToInt()
+        layout(drawn.width, (lines.lettersBottom() + further - top).coerceAtLeast(0)) { drawn.place(0, -top) }
     }
 }
 

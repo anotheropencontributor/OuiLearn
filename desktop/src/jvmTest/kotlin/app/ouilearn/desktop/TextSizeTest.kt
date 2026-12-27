@@ -181,6 +181,19 @@ class TextSizeTest {
         gap("y a pas", letters = 0.23f)
     }
 
+    /** An expression can be longer than the blank it stood behind, and take one more line than the question did. */
+    @Test
+    fun aLongerAnswerDoesNotLieOverWhatIsUnderIt() = runDesktopComposeUiTest(width = 360, height = 600) {
+        val answer = "Il a tout de suite accepté, d’autant plus que c’était gratuit."
+        setContent {
+            Ask(line = null, asked = "Il a tout de suite accepté, _____ c’était gratuit.", under = { Text("under it") }) { Text(answer, style = it) }
+        }
+        val laidOut = mutableListOf<TextLayoutResult>()
+        onNodeWithText(answer).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { val _ = it(laidOut) }
+        val end = onNodeWithText(answer).fetchSemanticsNode().boundsInRoot.top + laidOut.single().lastBaseline
+        assertTrue(onNodeWithText("under it").fetchSemanticsNode().boundsInRoot.top >= end + 8f)
+    }
+
     /** The same for what a question asks, such as a verb to conjugate. */
     @Test
     fun aVerbToConjugateStandsInTheMiddle() = runDesktopComposeUiTest(width = 360, height = 600) {

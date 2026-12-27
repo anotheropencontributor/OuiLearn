@@ -61,8 +61,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -389,12 +392,14 @@ fun TutorialDialog(
                 BesideTab(tab, sidebarRight, constraints.maxWidth, constraints.maxHeight, animate) { card(it, textMax) }
             } else {
                 // On a wide layout the tabs are on the side, so the card can sit lower, and it keeps to a
-                // readable width instead of stretching across a tablet.
+                // readable width instead of stretching across a tablet. The taskbar of a large screen is
+                // taller than the buttons of a phone.
                 val wide = LocalWideLayout.current
+                val bars = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(start = 16.dp, end = 16.dp, bottom = if (wide) 32.dp else 92.dp),
+                        .padding(start = 16.dp, end = 16.dp, bottom = if (wide) maxOf(32.dp, bars + 8.dp) else 92.dp),
                     contentAlignment = Alignment.BottomCenter,
                 ) {
                     // Room for the longest page, with the top of the tab it is about still in sight.

@@ -88,7 +88,7 @@ Nouns are written without their article (*courriel*, not *un courriel*), and the
 
 - A name takes le, la, or l' (*le Sénat*, *l'Assemblée nationale*, *le 49.3*). `Articles.isName` tells one by a capital at the start (but not initials such as *CV*), or by a number alone.
 - So do common nouns that French only uses that way (*le président de la République*, *les urgences*, *le nord*), and languages (*l'anglais*, since *un anglais* is an Englishman).
-- A noun takes le or la when un or une isn't said in the first meaning of its card, or names something else on it: *le lendemain*, *le cloud*, *la presse* (*une presse* is a machine), *le présent* (*un présent* is a gift). These are in `TITLED_WITH_LE_OR_LA`, and Le or la asks them. A noun that would take l' keeps un or une there (*une informatique*), since l' hides the gender. A noun that is only said less often with un keeps it too (*un soleil*).
+- A noun takes le or la when un or une isn't said in the first meaning of its card, or names something else on it: *le lendemain*, *le cloud*, *la presse* (*une presse* is a machine), *le présent* (*un présent* is a gift). So do sports and subjects (*le tennis*, *la chimie*). These are in `TITLED_WITH_LE_OR_LA`, and Le or la asks them. A noun that would take l' keeps un or une there (*une informatique*), since l' hides the gender. A noun that is only said less often with un keeps it too (*un soleil*).
 - The months, *minuit*, and *vrac* (*en vrac*) are shown alone.
 
 Le or la leaves the last of these out, and the ones that only take l'.

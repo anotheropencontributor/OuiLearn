@@ -52,6 +52,7 @@ import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
@@ -155,7 +156,7 @@ fun GrammarPointScreen(
     val french = frenchUi()
     if (onBack != null) ComeInWith(ready = ui != null)
     PageScaffold(topBar = { BackBar(ui?.point?.title(french).orEmpty(), onBack) { LeaveLinksButton() } }) { padding ->
-        val shown = ui ?: return@PageScaffold
+        val shown = ui ?: return@PageScaffold StillReading(padding)
         val scroll = rememberScrollState()
         ScrollCueBox(
             state = scroll,

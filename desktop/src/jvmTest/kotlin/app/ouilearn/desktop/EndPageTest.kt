@@ -23,6 +23,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -99,6 +100,20 @@ class EndPageTest {
         }
         waitForIdle()
         test()
+    }
+
+    @Test
+    fun aWordWithoutAPageKeepsItsButtonInLine() = runDesktopComposeUiTest(width = 400, height = 800) {
+        setContent {
+            OuiLearnTheme(Settings()) {
+                ReviewList(
+                    "Look at these again",
+                    listOf<(() -> Unit)?>({}, null, {}).mapIndexed { i, open -> ReviewItem(AnnotatedString("mot $i"), if (open == null) "word $i · no card yet" else "word $i", open, end = { AddButton(false) {} }) },
+                )
+            }
+        }
+        waitForIdle()
+        assertEquals(1, onAllNodesWithText("Add").fetchSemanticsNodes().map { it.boundsInRoot.right }.also { assertEquals(3, it.size) }.distinct().size)
     }
 
     private fun DesktopComposeUiTest.words() = onAllNodes(hasText("word ", substring = true)).fetchSemanticsNodes().size

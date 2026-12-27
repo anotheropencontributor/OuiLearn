@@ -57,6 +57,7 @@ import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.OverviewGroup
 import app.ouilearn.ui.components.OverviewProgress
 import app.ouilearn.ui.components.StaysAtTop
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keyAtTop
@@ -279,7 +280,7 @@ private fun SituationPage(
             }
         },
     ) { padding ->
-        val s = ui ?: return@PageScaffold
+        val s = ui ?: return@PageScaffold StillReading(padding)
         val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
         val panel = overviewShown(beside)
         OverviewBox(Modifier.padding(padding)) {

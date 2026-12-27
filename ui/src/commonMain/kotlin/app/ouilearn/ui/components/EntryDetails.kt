@@ -66,6 +66,7 @@ import app.ouilearn.core.deck.Register
 import app.ouilearn.core.text.Inflection
 import app.ouilearn.data.Settings
 import app.ouilearn.data.WordBeside
+import app.ouilearn.ui.entry.WordsBeside
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_open_entry
@@ -228,6 +229,8 @@ fun EntryDetails(
     onOpenGrammar: ((term: String) -> Unit)? = null,
     /** Whether this is the word's own page, which also names the regional words that point to it and links the ones it is mixed up with. */
     ownPage: Boolean = onOpenEntry != null,
+    /** What the word's page has already read, so that nothing is added to it once it is open. */
+    beside: WordsBeside? = null,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (forms || meanings.isNotEmpty()) EntryMeaning(entry, settings, Modifier.fillMaxWidth(), meanings, centred)
@@ -246,13 +249,13 @@ fun EntryDetails(
         val opposites = entry.antonyms.filter(::shown)
         // « avoir la flemme » names « ne pas avoir le goût de »: on the page of « avoir le goût de » it is an opposite.
         val named = entry.variants + entry.synonyms + entry.antonyms
-        val beside = (if (ownPage) regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
+        val taught = (if (ownPage) beside?.taught ?: regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
         // A synonym that only names the word gives way to the line that opens its card.
-        val besideTerms = beside.mapTo(HashSet()) { it.word.term }
-        val targets = if (onOpenEntry != null) namedCards(entry) else emptyMap()
+        val taughtTerms = taught.mapTo(HashSet()) { it.word.term }
+        val targets = if (onOpenEntry != null) beside?.named ?: namedCards(entry) else emptyMap()
         // The learner's own region first and the other last. Each word of one region has its label.
-        val listed = (entry.variants + entry.synonyms).filter { shown(it) && it.term !in besideTerms }.map { it to null }
-        val synonyms = (listed + beside.map { it.word to it.wording }).sortedBy { (alt) ->
+        val listed = (entry.variants + entry.synonyms).filter { shown(it) && it.term !in taughtTerms }.map { it to null }
+        val synonyms = (listed + taught.map { it.word to it.wording }).sortedBy { (alt) ->
             when (alt.region) {
                 settings.region -> 0
                 Region.All -> 1

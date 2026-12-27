@@ -64,6 +64,7 @@ import app.ouilearn.ui.components.ListBesidePage
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TabPageList
 import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.appViewModel
@@ -139,7 +140,7 @@ fun SituationsScreen(
             BackBar(stringResource(Res.string.sayit_tab_situations), onBack) { InfoButton(FeatureInfo.Situations) }
         },
     ) { padding ->
-        val b = book ?: return@PageScaffold
+        val b = book ?: return@PageScaffold StillReading(padding)
         Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {
             // The first situation opens beside the list, so that half of the window is never empty.
             val first = b.groups.firstNotNullOfOrNull { g -> b.situations.firstOrNull { it.group == g.id } }

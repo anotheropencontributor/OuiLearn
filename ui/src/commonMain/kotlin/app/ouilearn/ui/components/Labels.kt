@@ -12,11 +12,14 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -88,15 +91,15 @@ import app.ouilearn.ui.theme.LocalAccents
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun Tag(text: String, container: Color, content: Color, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelMedium,
-        color = content,
-        modifier = modifier
-            .background(container, RoundedCornerShape(6.dp))
-            .padding(horizontal = 6.dp, vertical = 2.dp),
-    )
+fun Tag(text: String, container: Color, content: Color, modifier: Modifier = Modifier, icon: (@Composable () -> Unit)? = null) {
+    Row(
+        modifier.background(container, RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        icon?.invoke()
+        Text(text, style = MaterialTheme.typography.labelMedium, color = content)
+    }
 }
 
 /**

@@ -132,6 +132,7 @@ import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.SelectableText
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.components.Tip
@@ -369,7 +370,7 @@ private fun LessonPage(
             }
         },
     ) { padding ->
-        if (lesson == null) return@PageScaffold
+        if (lesson == null) return@PageScaffold StillReading(padding)
         // The Scaffold's padding already clears the navigation bar, which the questions' keyboard padding then leaves alone.
         val reading = ui.stage == LessonStage.Learn
         if (reading) FocusComesBack(kept)

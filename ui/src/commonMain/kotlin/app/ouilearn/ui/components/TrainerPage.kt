@@ -220,12 +220,12 @@ fun AppServices.keepResult(trainer: Trainer, right: Int, asked: Int) {
 
 private const val LARGEST_TEXT = 1.5f
 
-/** A heading on a trainer's page, with a [link] at its end. */
+/** A heading on a trainer's page, with a [link] at its end. While what is under it is still [waiting] to be read, the link only keeps its room. */
 @Composable
-fun TrainerHeading(text: String, link: String? = null, top: Dp = Spacing.m, onLink: () -> Unit = {}) {
+fun TrainerHeading(text: String, link: String? = null, top: Dp = Spacing.m, waiting: Boolean = false, onLink: () -> Unit = {}) {
     EndOrUnder(
         // Its words, and not its edge, stand over the end of what is under it.
-        end = { if (link != null) TextButton(onClick = onLink, contentPadding = PaddingValues(horizontal = Spacing.s)) { Text(link) } },
+        end = { if (link != null) TextButton(onClick = onLink, enabled = !waiting, modifier = Modifier.heldBack(waiting), contentPadding = PaddingValues(horizontal = Spacing.s)) { Text(link) } },
         modifier = Modifier.fillMaxWidth().padding(top = top).heightIn(min = 48.dp),
         gap = 0.dp,
         under = 0.dp,

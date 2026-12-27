@@ -599,6 +599,7 @@
     <string name="status_shaky">À vérifier</string>
     <string name="status_mastered">Je connais</string>
     <string name="status_ignored">Ignorée</string>
+    <string name="status_marked">Marquée par vous</string>
     <string name="maturity_young">Connue (récente)</string>
     <string name="maturity_mature">Connue (ancrée)</string>
 
@@ -1601,6 +1602,7 @@
     <string name="gender_comes_back">Ce nom reviendra plus tard.</string>
     <string name="review_show_more">En voir %1$d de plus</string>
     <string name="gender_empty">Aucun nom ne correspond encore à vos niveaux. Ajoutez-en dans les réglages.</string>
+    <string name="gender_no_card">pas encore de carte</string>
     <!-- Looking up a word selected or shared in another app, launcher shortcuts and the widget -->
     <string name="lookup_title">Chercher</string>
     <string name="browse_add_own">Créer ma carte pour « %1$s »</string>
@@ -1617,7 +1619,7 @@
     <string name="browse_sort_status_help">Nouvelles d’abord, puis en cours, connues, à vérifier, « Je connais » et ignorées</string>
     <string name="browse_sort_order">Tri : %1$s</string>
     <string name="browse_filter_status">Votre progression</string>
-    <string name="browse_filter_status_help">Où en est chaque carte dans votre apprentissage : pas commencée, en cours, ou connue d’après vos révisions. « Je connais », « À vérifier » et « Ignorée » sont celles que vous avez marquées vous-même.</string>
+    <string name="browse_filter_status_help">Où en est chaque carte dans votre apprentissage : pas commencée, en cours, ou connue d’après vos révisions. Une petite silhouette signale ce que vous avez marqué vous-même : « Je connais », « À vérifier » ou « Ignorée ».</string>
     <string name="browse_filter_level">Niveau</string>
     <string name="browse_kind_all">Toutes les catégories</string>
     <string name="browse_kind_shown">Catégorie : %1$s</string>

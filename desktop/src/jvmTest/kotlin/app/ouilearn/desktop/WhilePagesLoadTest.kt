@@ -21,14 +21,21 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.DrillRoute
+import app.ouilearn.ui.EntryRoute
+import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.LessonRoute
 import app.ouilearn.ui.MistakeRoute
 import app.ouilearn.ui.Navigator
@@ -40,6 +47,7 @@ import app.ouilearn.ui.RoutinesRoute
 import app.ouilearn.ui.SituationRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
+import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.RewardsBreakdownSheet
 import java.util.concurrent.CountDownLatch
@@ -194,6 +202,49 @@ class WhilePagesLoadTest : RoundTests() {
             val first = buttons()
             waitUntil(timeoutMillis = 30_000) { texts().count { " of " in it } == 2 }
             assertEquals(first, buttons())
+        }
+    }
+
+    @Test
+    fun aSlowPageSaysThatItIsLoading() {
+        fun DesktopComposeUiTest.loading() = onAllNodesWithContentDescription("Loading…").fetchSemanticsNodes().isNotEmpty()
+        whileLoading(
+            page(EntryRoute("lx-voiture-noun")),
+            before = {
+                assertFalse(loading(), "A short wait shows nothing")
+                mainClock.advanceTimeBy(1_000)
+                assertTrue(loading())
+            },
+            loaded = { shows("une voiture") },
+            after = { assertFalse(loading()) },
+        )
+    }
+
+    /** What another card says about the word is there with the page, once the first page has read all of them. */
+    @Test
+    fun aWordsPageOpensWithItsRegionalWords() {
+        runBlocking { container.deck.get("lx-voiture-noun")!!.let { container.deck.taughtBeside(it.id) + container.deck.namedBeside(it) } }
+        whileLoading(
+            page(EntryRoute("lx-voiture-noun")),
+            before = {},
+            loaded = { shows("une voiture").also { if (it) assertTrue("char" in texts()) } },
+            after = {},
+        )
+    }
+
+    @Test
+    fun theEndingOfTheDayHasItsPlace() {
+        val heading = "An ending and its exceptions"
+        var top = 0f
+        fun DesktopComposeUiTest.top() = onNodeWithText(heading).fetchSemanticsNode().boundsInRoot.top
+        whileLoading(page(GenderRoute), before = { top = top() }, loaded = { shows("See its words") }, after = { assertEquals(top, top()) })
+    }
+
+    @Test
+    fun aMarkInTheWordListSaysWhoseItIs() {
+        runBlocking { container.study.setFlag("lx-voiture-noun", Flag.Mastered, container.settings.current()) }
+        play(page(WordsRoute(show = "Known"))) {
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("I know it") and hasContentDescription("Marked by you"), useUnmergedTree = false).fetchSemanticsNodes().isNotEmpty() }
         }
     }
 

@@ -636,7 +636,7 @@ class TodayTest {
             val (french, english) = row.config[SemanticsProperties.Text].map { it.text }
             onAllNodes(hasText(french) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
             waitFor("Back")
-            assertTrue(shows(french) && shows(english, substring = true), "$french opens its card")
+            waitUntil("$french opens its card", timeoutMillis = 30_000) { shows(french) && shows(english, substring = true) }
             click("Back")
             waitFor("Expressions at your level")
         }

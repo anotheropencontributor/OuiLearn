@@ -65,6 +65,7 @@ import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.conjugation.VerbSenses
+import app.ouilearn.core.deck.AlternativeTarget
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.notes.NoteLimits
@@ -84,6 +85,7 @@ import app.ouilearn.data.SameCards
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.WordBeside
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.FreeNoteEntity
@@ -113,6 +115,7 @@ import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SelectableText
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appViewModel
@@ -179,6 +182,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
 
 data class EntryLink(val kind: LinkKind, val id: String, val title: String, val titleFr: String?)
@@ -188,7 +192,19 @@ data class WordNotes(val from: List<FreeNoteEntity> = emptyList(), val beside: L
     val isEmpty: Boolean get() = from.isEmpty() && beside.isEmpty()
 }
 
-data class EntryUi(val entry: Entry?, val cards: List<CardEntity>, val settings: Settings, val note: String?, val lastReview: Long? = null, val same: SameCards? = null)
+/** The regional words [taught] beside a word, and the cards that the words [named] on its page open. */
+data class WordsBeside(val taught: List<WordBeside>, val named: Map<String, AlternativeTarget>)
+
+data class EntryUi(
+    val entry: Entry?,
+    val cards: List<CardEntity>,
+    val settings: Settings,
+    val note: String?,
+    val lastReview: Long? = null,
+    val same: SameCards? = null,
+    /** Null if it takes too long to wait for: the page then reads it itself. */
+    val beside: WordsBeside? = null,
+)
 
 /**
  * A card made from a verb's present participle but spelled differently from it, or the verb it is
@@ -196,6 +212,9 @@ data class EntryUi(val entry: Entry?, val cards: List<CardEntity>, val settings:
  * [linkId] is the card the row opens, [term] the word it shows, [participle] the verb's present participle.
  */
 data class ParticipleLink(val linkId: String, val term: String, val adjective: Boolean, val noun: Boolean, val participle: String, val toVerb: Boolean)
+
+/** How long a word's page waits for the words beside it. Only the first page after a start can take longer. */
+private const val BESIDE_WAIT_MS = 250L
 
 class EntryViewModel(
     private val content: ContentRepository,
@@ -218,6 +237,13 @@ class EntryViewModel(
     ) { entry, cards, settings, note, last -> EntryUi(entry, cards, settings, note, last) }
         // Looking for the other card can take a moment, and the page doesn't wait for it.
         .combine(deck.observeSame(id).onStart { emit(null) }) { ui, same -> ui.copy(same = same) }
+        .combine(
+            deck.observe(id).map { entry ->
+                // It goes on after the wait, so that the page has it soon.
+                val beside = entry?.let { viewModelScope.async { WordsBeside(deck.taughtBeside(id), deck.namedBeside(it)) } }
+                withTimeoutOrNull(BESIDE_WAIT_MS) { beside?.await() }
+            },
+        ) { ui, beside -> ui.copy(beside = beside) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val custom = id.startsWith(DeckRepository.CUSTOM_PREFIX)
@@ -529,7 +555,7 @@ private fun EntryPage(
             }
         },
     ) { padding ->
-        val state = ui ?: return@PageScaffold
+        val state = ui ?: return@PageScaffold StillReading(padding)
         val entry = state.entry ?: return@PageScaffold
         val cueScroll = rememberScrollState()
         OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding)) {
@@ -590,7 +616,7 @@ private fun EntryPage(
                     // brings stands under the synonyms and opposites, so none of them moves away from a finger.
                     SelectableText(parts = true) {
                         EntryDetails(
-                            entry, state.settings, { vm.speak(it) }, meanings = emptyList(), forms = false,
+                            entry, state.settings, { vm.speak(it) }, meanings = emptyList(), forms = false, beside = state.beside,
                             onOpenEntry = { id, term -> onOpenLink(AppLink(LinkKind.Word, id, term)) },
                             onOpenGrammar = { onOpenLink(AppLink(LinkKind.GrammarWord, it, it)) },
                         )

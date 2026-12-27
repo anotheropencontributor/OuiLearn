@@ -361,7 +361,7 @@ fun ReviewList(title: String, items: List<ReviewItem>, modifier: Modifier = Modi
         Panel(Modifier.fillMaxWidth()) {
             shown.forEachIndexed { i, item ->
                 if (i > 0) HorizontalDivider(Modifier.padding(horizontal = Spacing.l))
-                ReviewRow(item)
+                ReviewRow(item, arrows = items.any { it.onOpen != null })
             }
             if (shown.size < items.size) {
                 HorizontalDivider(Modifier.padding(horizontal = Spacing.l))
@@ -374,7 +374,7 @@ fun ReviewList(title: String, items: List<ReviewItem>, modifier: Modifier = Modi
 }
 
 @Composable
-private fun ReviewRow(item: ReviewItem) {
+private fun ReviewRow(item: ReviewItem, arrows: Boolean) {
     val presses = remember { MutableInteractionSource() }
     val open = item.onOpen
     Row(
@@ -394,6 +394,9 @@ private fun ReviewRow(item: ReviewItem) {
         if (open != null) {
             Spacer(Modifier.width(Spacing.s))
             CompositionLocalProvider(LocalRowPresses provides presses) { Chevron() }
+        } else if (arrows) {
+            // What stands at the end of the rows stays in line.
+            Spacer(Modifier.width(Spacing.s + CHEVRON_SIZE))
         }
     }
 }

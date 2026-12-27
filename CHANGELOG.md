@@ -58,6 +58,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The search finds topics by their name or by what is in them, such as "pharmacy", and a situation by what it is for: "walk into a shop" leads to **Saying hello**. The name of a grammar point, such as « subjonctif », shows the point first.
 - A topic's page also has its lessons and reading texts. Lessons, common mistakes, and the end of a reading text lead to the grammar they show.
 - In **Progress**, the number of words you know and each level open the words they count.
+- In the word list, a small figure shows which words you marked yourself, such as **I know it**, so you can tell them from those known from your reviews.
 - « En » and other small words that the word list left out are back.
 - The search in **Settings** finds a setting by more of the names people give it, in English or French, such as "font size", "dark mode", "mute", or « langue ».
 
@@ -165,7 +166,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Study sessions, **Progress**, **Browse**, and **Le or la?** open faster, and pages change and scroll with fewer stutters. The first search after you open the app gives its results sooner.
 - With very large text, long words stay whole, also in short messages, and the button beside the words at the end of a round goes underneath them.
 - In your routine, the steps have square boxes and the days round ones, so you can tell them apart at a glance.
-- **Today** and other pages no longer rearrange as they open, and the buttons at the top of a page keep their places. **Stars and points** no longer shows a total without your reviews for a moment.
+- **Today** and other pages no longer rearrange as they open, and the buttons at the top of a page keep their places. A page that takes a while to open says that it is loading. **Stars and points** no longer shows a total without your reviews for a moment.
 - Under the week in **Progress**, a word says what a day with a pale tint means. In **Calendar and reviews**, ignored cards no longer have nearly the colour of new ones.
 - A lesson no longer mentions marked words when none of its words is marked.
 - The tags of a card, such as New, its level, and Québec, stand together under the word, in the same order everywhere.

@@ -127,6 +127,7 @@ import app.ouilearn.ui.components.HalfPanel
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.lowWindow
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalFold
@@ -539,7 +540,7 @@ private fun ReadingPage(
             }
         },
     ) { padding ->
-        val text = ui.text ?: return@PageScaffold
+        val text = ui.text ?: return@PageScaffold if (ui.gone) Unit else StillReading(padding)
         val pages = text.pages
         var placed by rememberSaveable(id) { mutableStateOf(paragraph == null) }
         if (!placed && paragraph != null) {

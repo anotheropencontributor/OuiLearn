@@ -60,7 +60,9 @@ fun Chevron(
         contentDescription = contentDescription,
         tint = tint,
         modifier = modifier
-            .size(20.dp)
+            .size(CHEVRON_SIZE)
             .graphicsLayer { translationX = nudge * way * 2.dp.toPx() },
     )
 }
+
+val CHEVRON_SIZE = 20.dp

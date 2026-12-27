@@ -12,6 +12,7 @@
 package app.ouilearn.ui.conjugation
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -45,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -82,6 +84,7 @@ import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NotePanel
+import app.ouilearn.ui.components.NotePanelToCome
 import app.ouilearn.ui.components.OptionRow
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
@@ -208,15 +211,20 @@ internal fun ConjugationStart(vm: ConjugationViewModel, padding: PaddingValues, 
         choices = { layout -> SingleTenses(level, layout, allTenses, { allTenses = !allTenses }, enabled = verbs?.isEmpty() != true) { vm.start(setOf(it)) } },
         worth = { layout ->
             val columns = layout != TrainerLayout.One
-            written?.let { verb ->
+            val verb = written
+            if (verb != null) {
                 TrainerHeading(
                     stringResource(if (verb.own) Res.string.conj_verb_own else Res.string.conj_verb_common),
                     stringResource(Res.string.conj_look_up),
                 ) { lookingUp = true }
                 VerbPanel(verb, VerbOfTheDay.tense(tenses, day), if (columns) VerbOfTheDay.secondTense(tenses, day) else null, settings, if (columns) spare else 0)
+            } else if (verbs?.isEmpty() != true) {
+                // Whether it is a verb of the learner's own isn't known yet either.
+                Box(Modifier.clearAndSetSemantics {}) { TrainerHeading("") }
+                NotePanelToCome(if (columns) TWO_TENSES_HEIGHT else TENSE_HEIGHT)
             }
         },
-        onHeights = { left, right -> if (!allTenses) spare = (spare + right - left).coerceIn(0, mostSpare) },
+        onHeights = { left, right -> if (!allTenses && written != null) spare = (spare + right - left).coerceIn(0, mostSpare) },
     )
     if (lookingUp) {
         VerbSheet(vm.everyVerb, onDismiss = { lookingUp = false }) {
@@ -225,6 +233,10 @@ internal fun ConjugationStart(vm: ConjugationViewModel, padding: PaddingValues, 
         }
     }
 }
+
+/** About how high the panel of a verb is with one tense, and with two beside each other. */
+private val TENSE_HEIGHT = 310.dp
+private val TWO_TENSES_HEIGHT = 440.dp
 
 /** « Présent and passé composé », « Présent, imparfait, and 4 more ». */
 @Composable

@@ -66,6 +66,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.StartedBar
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TabPageList
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TileGrid
@@ -122,7 +123,7 @@ fun TopicsScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composable
     var first by rememberSaveable { mutableStateOf<List<String>?>(null) }
     ComeInWith(ready = ui != null)
     PageScaffold(topBar = { BackBar(stringResource(Res.string.topics_title), onBack) { InfoButton(FeatureInfo.Topics) } }) { padding ->
-        val data = ui ?: return@PageScaffold
+        val data = ui ?: return@PageScaffold StillReading(padding)
         val inFront = first ?: data.inFocus.toList().also { first = it }
         val topics = remember(data.topics, inFront) { data.topics.sortedBy { it.id !in inFront } }
         val open = shown ?: topics.first().id

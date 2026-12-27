@@ -61,6 +61,7 @@ import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.RuleLink
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.answerStyle
@@ -145,7 +146,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
             )
         },
     ) { padding ->
-        var turns by held ?: return@PageScaffold
+        var turns by held ?: return@PageScaffold StillReading(padding)
         CentredColumn(
             padding,
             Modifier.imePadding(),

@@ -65,6 +65,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TagRow
 import app.ouilearn.ui.components.Tip
@@ -240,7 +241,7 @@ fun GrammarWordScreen(
             }
         },
     ) { padding ->
-        val state = ui ?: return@PageScaffold
+        val state = ui ?: return@PageScaffold StillReading(padding)
         val word = state.word
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {

@@ -156,7 +156,7 @@ class LinkedPagesTest {
             }
             setContent { Screens(app, launch = Launch.LookUp("zibouille"), onLaunchHandled = {}) }
             click("zibouille")
-            waitFor("Edit")
+            waitFor("first of my own")
             follow("Zabouille", "second of my own")
             follow("Zibouille", "first of my own")
             click("Delete")

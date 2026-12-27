@@ -610,6 +610,7 @@
     <string name="status_shaky">Not sure</string>
     <string name="status_mastered">I know it</string>
     <string name="status_ignored">Ignored</string>
+    <string name="status_marked">Marked by you</string>
     <string name="maturity_young">Known (recent)</string>
     <string name="maturity_mature">Known (settled)</string>
 
@@ -1578,6 +1579,7 @@
     <string name="gender_comes_back">This one comes back later.</string>
     <string name="review_show_more">Show %1$d more</string>
     <string name="gender_empty">No nouns match your levels yet. Add levels in Settings.</string>
+    <string name="gender_no_card">no card yet</string>
     <string name="gender_pick_m" translatable="false">le · un</string>
     <string name="gender_pick_f" translatable="false">la · une</string>
     <!-- Looking up a word selected or shared in another app, launcher shortcuts and the widget -->
@@ -1596,7 +1598,7 @@
     <string name="browse_sort_status_help">New first, then learning, known, not sure, I know it, and ignored</string>
     <string name="browse_sort_order">Sort order: %1$s</string>
     <string name="browse_filter_status">Your progress</string>
-    <string name="browse_filter_status_help">Where each card is in your study: not started, being learned, or known from your reviews. “I know it”, “Not sure”, and “Ignored” are the ones you marked yourself.</string>
+    <string name="browse_filter_status_help">Where each card is in your study: not started, being learned, or known from your reviews. A small figure shows what you marked yourself: “I know it”, “Not sure”, or “Ignored”.</string>
     <string name="browse_filter_level">Level</string>
     <string name="browse_kind_all">All kinds</string>
     <string name="browse_kind_shown">Kind: %1$s</string>

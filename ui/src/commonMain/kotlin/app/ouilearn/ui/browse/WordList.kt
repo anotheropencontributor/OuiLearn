@@ -43,9 +43,11 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -88,7 +90,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
@@ -207,6 +211,7 @@ import app.ouilearn.ui.res.status_excluded
 import app.ouilearn.ui.res.status_ignored
 import app.ouilearn.ui.res.status_known
 import app.ouilearn.ui.res.status_learning
+import app.ouilearn.ui.res.status_marked
 import app.ouilearn.ui.res.status_mastered
 import app.ouilearn.ui.res.status_new
 import app.ouilearn.ui.res.status_shaky
@@ -831,6 +836,7 @@ private fun BrowseFilterSheet(
                             selected = s in filter.statuses,
                             onClick = { onStatus(s) },
                             label = { Text(statusLabel(s)) },
+                            leadingIcon = markedIcon(s, FilterChipDefaults.IconSize),
                         )
                     }
                     if (hasCustom || filter.customOnly) {
@@ -959,6 +965,7 @@ private fun RowTags(row: EntryRow, settings: Settings?) {
                 statusLabel(s),
                 MaterialTheme.colorScheme.surfaceContainerHighest,
                 MaterialTheme.colorScheme.onSurfaceVariant,
+                icon = markedIcon(s, with(LocalDensity.current) { 14.sp.toDp() }),
             )
         }
         // The other region's words stay listed; the tag says they're left out of study.
@@ -1018,6 +1025,12 @@ private fun sortLabel(sort: BrowseSort) = stringResource(
         BrowseSort.Status -> Res.string.browse_sort_status
     },
 )
+
+/** The figure before a status that the learner gave a word themselves, so that « I know it » isn't taken for what the reviews say. */
+private fun markedIcon(status: Status, size: Dp): (@Composable () -> Unit)? = when (status) {
+    Status.New, Status.Learning, Status.Known -> null
+    Status.Shaky, Status.Mastered, Status.Ignored -> { { Icon(Icons.Outlined.Person, stringResource(Res.string.status_marked), Modifier.size(size)) } }
+}
 
 @Composable
 fun statusLabel(status: Status) = stringResource(

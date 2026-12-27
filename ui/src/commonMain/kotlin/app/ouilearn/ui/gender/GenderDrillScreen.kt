@@ -86,6 +86,7 @@ import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.infoItem
@@ -122,6 +123,7 @@ import app.ouilearn.ui.res.gender_masculine
 import app.ouilearn.ui.res.gender_mode_endings
 import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.gender_no_rule
+import app.ouilearn.ui.res.gender_no_card
 import app.ouilearn.ui.res.gender_pick_f
 import app.ouilearn.ui.res.gender_pick_m
 import app.ouilearn.ui.res.gender_question
@@ -270,7 +272,8 @@ fun GenderDrillScreen(
                         val id = if (q.kind == GenderQuestion.Kind.Word) q.id else nounCards[q.term to q.gender]
                         ReviewItem(
                             AnnotatedString(GenderTrainer.withArticle(q.term, q.gender)),
-                            en(q.meaning).ifBlank { null },
+                            // Without a card the noun has no page, and its row no arrow.
+                            detailLine(en(q.meaning).ifBlank { null }, if (id == null) stringResource(Res.string.gender_no_card) else null).ifEmpty { null },
                             onOpen = id?.let { { onOpenEntry(it) } },
                             end = { AddButton(q.id in added || (id != null && id in inQueue)) { add(q, id) } },
                         )

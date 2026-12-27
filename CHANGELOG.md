@@ -18,8 +18,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - More than 400 expressions are new, such as « je t'aime », « tomber malade », « ça me va », and « bon rétablissement ! ».
 - About 1,300 words are new. Many are everyday words in several parts, such as « pomme de terre », « permis de conduire », « brosse à dents », and « roue de secours ». Others are countries and continents, each with its article and with « en », « au », or « aux ».
 - About 870 of these words and expressions stood only on other cards until now, such as « fermé », « pas encore », « vouloir dire », and « coloc ». More than 200 of them are rare. Those never come up as new words, but a tap or a search finds them.
-- More than 40 set phrases that were tucked away on a word's card have a card of their own, such as « tout de go » and « faire gaffe ».
-- What people call out has cards of its own: about 50 exclamations and short sayings, such as « bravo ! », « zut ! », « à table ! », « bonne année ! », and « pas question ! ». A tap on one in a text opens it, and « la vache » in a field is still the cow.
+- More than 70 set phrases that were tucked away on a word's card have a card of their own, such as « tout de go », « faire gaffe », and « pendre la crémaillère ».
+- What people call out has cards of its own: nearly 60 exclamations and short sayings, such as « bravo ! », « au feu ! », « à table ! », « à ce soir », and « pas question ! ». A tap on one in a text opens it, and « la vache » in a field is still the cow.
 - **Situations** has more than 200 more things to say, and three new situations: **On the phone**, **Being ill or hurt**, and **Inviting, accepting, and declining**.
 - Every expression and construction belongs to one or more families. Expressions go by what they mention or are about, such as animals, feelings, or work and money. Constructions go by what they do, such as comparing.
 - Topics hold about twice as many words and expressions, all from the word list. What you already know of them counts, but a topic you had finished may have new words to offer.

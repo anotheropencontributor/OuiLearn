@@ -20,11 +20,12 @@ package app.ouilearn.core.deck
 object Articles {
     /**
      * A noun with one gender a learner can be asked to give an article for. Homographs like livre
-     * (m. book, f. pound) are [Gender.Both]. Nouns that take the definite article, such as « Sénat »,
+     * (m. book, f. pound) are [Gender.Both]. Nouns that only take the definite article, such as « Sénat »,
      * or none, such as « août », are left out: typing one bare or with an article of its gender is right.
+     * The ones in [TITLED_WITH_LE_OR_LA] stay in, since le or la is part of learning them.
      */
     fun hasGender(entry: Entry): Boolean =
-        isNoun(entry) && !takesDefinite(entry) && !takesNone(entry) &&
+        isNoun(entry) && (entry.id in TITLED_WITH_LE_OR_LA || !takesDefinite(entry)) && !takesNone(entry) &&
             entry.gender.let { it == Gender.Masculine || it == Gender.Feminine }
 
     /**
@@ -62,10 +63,11 @@ object Articles {
      * though « des vacances de rêve » is right too. « Des lunettes » and « des gens » are as usual as with les.
      * So are the points of the compass, languages (« l'anglais », where « un anglais » is an Englishman),
      * and a noun whose card teaches it only in a phrase with le, la or les: « battre la chamade »,
-     * « rentrer au bercail », « à l'insu de ».
+     * « rentrer au bercail », « à l'insu de ». So are those in [TITLED_WITH_LE_OR_LA].
      */
     fun takesDefinite(entry: Entry): Boolean =
-        isNoun(entry) && !takesNone(entry) && entry.id !in COMMON_WITH_A_CAPITAL && (isName(entry.term) || entry.id in MAINLY_DEFINITE)
+        isNoun(entry) && !takesNone(entry) && entry.id !in COMMON_WITH_A_CAPITAL &&
+            (isName(entry.term) || entry.id in MAINLY_DEFINITE || entry.id in TITLED_WITH_LE_OR_LA)
 
     /**
      * A noun French uses with no article: « en août », « il est minuit », « virer à tribord », « jouer à
@@ -122,13 +124,16 @@ object Articles {
         "lx-babine-noun",
         "lx-beaux-arts-noun",
         "lx-bercail-noun",
+        "lx-casse-pipe-noun",
         "lx-catacombe-noun",
         "lx-centuple-noun",
         "lx-chamade-noun",
         "lx-chiotte-noun",
         "lx-confins-noun",
         "lx-coulisse-noun",
+        "lx-creve-noun",
         "lx-dam-noun",
+        "lx-deche-noun",
         "lx-depens-noun",
         "lx-embrun-noun",
         "lx-envi-noun",
@@ -161,11 +166,35 @@ object Articles {
         "lx-vacance-noun",
         "lx-vepres-noun",
         "lx-water-noun",
+        "truchement",
         "lx-albanais-noun", "lx-anglais-noun", "lx-apache-noun", "lx-arabe-noun", "lx-bengali-noun", "lx-cantonais-noun",
         "lx-catalan-noun", "lx-cherokee-noun", "lx-espagnol-noun", "lx-flamand-noun", "lx-gaelique-noun", "lx-gallo-noun",
         "lx-gaulois-noun", "lx-haitien-noun", "lx-hebreu-noun", "lx-hindi-noun", "lx-klingon-noun", "lx-latin-noun",
         "lx-mandarin-noun", "lx-mandchou-noun", "lx-navajo-noun", "lx-portugais-noun", "lx-sanskrit-noun", "lx-serbe-noun",
         "lx-swahili-noun", "lx-tchetchene-noun", "lx-wu-noun", "lx-xiang-noun",
+        "qc-joual",
+    )
+
+    /**
+     * Nouns that can take un or une, but not in the first meaning of their card, or hardly ever: « le
+     * lendemain », « le cloud ». For some, un or une names another thing on the card: « un présent » is a
+     * gift, « une droite » a line, and « une presse » a machine. Only nouns with le or la are here. With l'
+     * the title would hide the gender (« l'informatique »), so those keep un or une.
+     */
+    private val TITLED_WITH_LE_OR_LA = setOf(
+        "lx-lendemain-noun", "lx-surlendemain-noun", "lx-veille-noun", "lx-gauche-noun",
+        "lx-droite-noun", "lx-principal-noun", "lx-mieux-noun", "lx-present-noun",
+        "lx-dehors-noun", "lx-dedans-noun", "lx-cloud-noun", "lx-moi-noun",
+        "lx-gros-noun", "lx-positif-noun", "lx-necessaire-noun", "lx-bac-noun",
+        "demie-noun", "lx-baille-noun", "lx-tombee-noun", "lx-police-noun",
+        "lx-presse-noun", "lx-marine-noun", "lx-dalai-lama-noun", "lx-papaute-noun",
+        "francophonie", "lx-secu-noun", "fr-rsa", "fr-smic",
+        "lx-braille-noun", "lx-stratosphere-noun", "lx-zodiaque-noun", "lx-ramadan-noun",
+        "lx-box-office-noun", "qu-en-dira-t-on", "lx-bien-fonde-noun", "haute-mer",
+        "qc-fee-des-dents", "fr-petite-souris", "troisieme-age", "qc-temps-des-fetes",
+        "qc-temps-des-sucres", "point-du-jour", "tombee-de-la-nuit", "lever-du-jour",
+        "tp-cout-de-la-vie", "tp-rechauffement-climatique", "changement-climatique", "tp-transition-energetique",
+        "tp-fonction-publique", "restauration-rapide", "mal-de-mer",
     )
 
     private val NO_ARTICLE = setOf(
@@ -191,6 +220,12 @@ object Articles {
         "lx-verse-noun",
         "lx-vrac-noun",
         "hanoukka",
+        "lx-amont-noun",
+        "lx-aval-noun",
+        "lx-surnombre-noun",
+        "perpette",
+        "qc-roche-papier-ciseaux",
+        "fr-pierre-feuille-ciseaux",
     )
 
     private fun withDefiniteArticle(term: String, gender: Gender?): String? {

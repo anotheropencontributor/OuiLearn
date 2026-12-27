@@ -408,7 +408,7 @@
     <string name="verdict_correct">Correct</string>
     <string name="verdict_accents">Right word, check the accents: %1$s</string>
     <string name="verdict_gender">Right word, wrong gender</string>
-    <string name="verdict_article">Right word. Learn it with un or une: %1$s</string>
+    <string name="verdict_article">Right word. Learn it with its article: %1$s</string>
     <string name="verdict_alternative">That works too. The card was looking for: %1$s</string>
     <string name="verdict_same_english">Same English, another word. This card is: %1$s</string>
     <string name="verdict_same_sound">Same sound, another word. This card is: %1$s</string>

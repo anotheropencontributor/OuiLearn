@@ -862,6 +862,62 @@ class BundledDeckTest {
                 "lx-tchetchene-noun" to "le tchétchène",
                 "lx-wu-noun" to "le wu",
                 "lx-xiang-noun" to "le xiang",
+                "lx-creve-noun" to "la crève",
+                "lx-deche-noun" to "la dèche",
+                "truchement" to "le truchement",
+                "lx-casse-pipe-noun" to "le casse-pipe",
+                "qc-joual" to "le joual",
+                "lx-lendemain-noun" to "le lendemain",
+                "lx-surlendemain-noun" to "le surlendemain",
+                "lx-veille-noun" to "la veille",
+                "lx-gauche-noun" to "la gauche",
+                "lx-droite-noun" to "la droite",
+                "lx-principal-noun" to "le principal",
+                "lx-mieux-noun" to "le mieux",
+                "lx-present-noun" to "le présent",
+                "lx-dehors-noun" to "le dehors",
+                "lx-dedans-noun" to "le dedans",
+                "lx-cloud-noun" to "le cloud",
+                "lx-moi-noun" to "le moi",
+                "lx-gros-noun" to "le gros",
+                "lx-positif-noun" to "le positif",
+                "lx-necessaire-noun" to "le nécessaire",
+                "lx-bac-noun" to "le bac",
+                "demie-noun" to "la demie",
+                "lx-baille-noun" to "la baille",
+                "lx-tombee-noun" to "la tombée",
+                "lx-police-noun" to "la police",
+                "lx-presse-noun" to "la presse",
+                "lx-marine-noun" to "la marine",
+                "lx-dalai-lama-noun" to "le dalaï-lama",
+                "lx-papaute-noun" to "la papauté",
+                "francophonie" to "la francophonie",
+                "lx-secu-noun" to "la sécu",
+                "fr-rsa" to "le RSA",
+                "fr-smic" to "le SMIC",
+                "lx-braille-noun" to "le braille",
+                "lx-stratosphere-noun" to "la stratosphère",
+                "lx-zodiaque-noun" to "le zodiaque",
+                "lx-ramadan-noun" to "le ramadan",
+                "lx-box-office-noun" to "le box-office",
+                "qu-en-dira-t-on" to "le qu'en-dira-t-on",
+                "lx-bien-fonde-noun" to "le bien-fondé",
+                "haute-mer" to "la haute mer",
+                "qc-fee-des-dents" to "la fée des dents",
+                "fr-petite-souris" to "la petite souris",
+                "troisieme-age" to "le troisième âge",
+                "qc-temps-des-fetes" to "le temps des fêtes",
+                "qc-temps-des-sucres" to "le temps des sucres",
+                "point-du-jour" to "le point du jour",
+                "tombee-de-la-nuit" to "la tombée de la nuit",
+                "lever-du-jour" to "le lever du jour",
+                "tp-cout-de-la-vie" to "le coût de la vie",
+                "tp-rechauffement-climatique" to "le réchauffement climatique",
+                "changement-climatique" to "le changement climatique",
+                "tp-transition-energetique" to "la transition énergétique",
+                "tp-fonction-publique" to "la fonction publique",
+                "restauration-rapide" to "la restauration rapide",
+                "mal-de-mer" to "le mal de mer",
             ),
             shown,
         )
@@ -874,6 +930,7 @@ class BundledDeckTest {
             "midi", "minuit", "bâbord", "tribord", "cache-cache", "colin-maillard", "internet", "antan", "berne", "cesse", "confesse",
             "conteste", "encombre", "guise", "main-forte", "partance", "passe-passe", "venant", "verse", "vrac",
             "Pâques", "Halloween", "Haïti", "Hanoukka",
+            "amont", "aval", "surnombre", "perpette", "roche-papier-ciseaux", "pierre-feuille-ciseaux",
         )
         val alone = all.filter { Articles.takesNone(it) }
         assertEquals((months + others).sorted(), alone.map { it.term }.sorted())
@@ -888,7 +945,7 @@ class BundledDeckTest {
     fun leOrLaLeavesOutNounsWhoseArticleIsAlwaysElided() {
         fun asked(id: String) = GenderTrainer.asks(all.single { it.id == id }, Region.France, emptySet())
         for (id in listOf("lx-est-noun", "lx-ouest-noun", "lx-anglais-noun", "lx-hebreu-noun")) assertFalse(asked(id), id)
-        for (id in listOf("lx-nord-noun", "lx-portugais-noun", "lx-arbre-noun")) assertTrue(asked(id), id)
+        for (id in listOf("lx-nord-noun", "lx-portugais-noun", "lx-arbre-noun", "lx-police-noun", "lx-lendemain-noun")) assertTrue(asked(id), id)
     }
 
     /** Learners typed « un août » and « un nord » while the cards showed them that way, so those answers stay right. */
@@ -903,7 +960,9 @@ class BundledDeckTest {
             }
             for (article in articles + listOf("l'").filter { Articles.hidesGender(entry) }) {
                 val typed = article + entry.term
-                assertEquals(Verdict.Correct, checker.checkFrench(typed, entry, Region.France).verdict, typed)
+                // « Lendemain » alone still lacks its article: the card shows le or la to teach it.
+                val wanted = if (article.isEmpty() && Articles.hasGender(entry)) Verdict.MissingArticle else Verdict.Correct
+                assertEquals(wanted, checker.checkFrench(typed, entry, Region.France).verdict, typed)
             }
         }
         val august = all.single { it.id == "lx-aout-noun" }

@@ -471,7 +471,7 @@
     <string name="verdict_correct">Juste</string>
     <string name="verdict_accents">Bon mot, vérifiez les accents : %1$s</string>
     <string name="verdict_gender">Bon mot, mauvais genre</string>
-    <string name="verdict_article">Bon mot. Retenez-le avec un ou une : %1$s</string>
+    <string name="verdict_article">Bon mot. Retenez-le avec son article : %1$s</string>
     <string name="verdict_alternative">Ça marche aussi. La carte attendait : %1$s</string>
     <string name="verdict_same_english">Même traduction anglaise, autre mot. Cette carte est : %1$s</string>
     <string name="verdict_same_sound">Même son, autre mot. Cette carte est : %1$s</string>

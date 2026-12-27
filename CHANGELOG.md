@@ -391,7 +391,7 @@ The beta kept its progress apart, so 2.0.0 opens on what you had in 1.2.0, or on
 
 - Every example uses the word on its card.
 - An English to French card no longer shows the French word it asks for. About 1,600 cards named it in brackets, as in « (appartenir à) to belong to ». The word now shows with the answer.
-- With **Nouns with un or une** on, nouns French doesn't use that way are no longer shown with one. The months, « minuit », « internet », and nouns from phrases such as « en vrac » stand alone, and « le nord », « les échecs », « la chamade », and languages such as « l'anglais » have their own article. An answer typed with un or une still counts. Le or la no longer asks the nouns that stand alone or only take l'.
+- With **Nouns with un or une** on, nouns French doesn't use that way are no longer shown with one. The months, « minuit », « internet », and nouns from phrases such as « en vrac » stand alone, and « le nord », « les échecs », « la chamade », and languages such as « l'anglais » have their own article. So do nouns that are hardly ever said with un or une, such as « le lendemain », « la police », and « le cloud ». An answer typed with un or une still counts. Le or la no longer asks the nouns that stand alone or only take l'.
 - More nouns for people show their feminine beside the masculine.
 - Fixed some inaccuracies in word cards and their examples, topic cards, lessons, Common mistakes, grammar notes, and reading texts. Some lesson exercises offered a word that made a second right sentence, which was then marked wrong.
 

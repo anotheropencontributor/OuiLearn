@@ -202,7 +202,12 @@ class SharedLookTest {
     }
 
     private fun DesktopComposeUiTest.change(app: DesktopApp, to: (Settings) -> Settings) {
-        runBlocking { app.container.settings.update(to) }
+        runBlocking {
+            app.container.settings.update(to)
+            // The pages follow this copy, which gets a change a moment after it is saved.
+            val saved = app.container.settings.current()
+            app.container.settingsState.first { it == saved }
+        }
         waitForIdle()
     }
 

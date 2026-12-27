@@ -95,6 +95,10 @@ object VerbSenses {
         return senses.asSequence().filter(::isVerbMeaning).mapNotNull(::otherVerb).firstNotNullOfOrNull { reflexiveOf(it, verb) }
     }
 
+    /** The verb a card with these [senses] conjugates: « se réfugier » for réfugier, whose meanings all belong to it, and otherwise [infinitive] itself. */
+    fun conjugated(senses: List<String>, infinitive: String): String =
+        if (gloss(senses, infinitive, Region.All) != null) infinitive else reflexiveOnly(senses, infinitive) ?: infinitive
+
     /** « se soucier » for « se soucier » and « se soucier de » on the card for soucier; null when [other] is anything else. */
     private fun reflexiveOf(other: String, verb: String): String? {
         val se = REFLEXIVE.find(other)?.value ?: return null

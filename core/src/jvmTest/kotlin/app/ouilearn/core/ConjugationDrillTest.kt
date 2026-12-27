@@ -356,6 +356,16 @@ class ConjugationDrillTest {
         assertTrue(question.otherGlosses.any { "care about" in it }, question.otherGlosses.toString())
     }
 
+    /** What a verb's page conjugates. */
+    @Test
+    fun aVerbOnlyUsedWithSeIsConjugatedWithIt() {
+        assertEquals("se réfugier", VerbSenses.conjugated(listOf("(se réfugier) to take refuge, to shelter"), "réfugier"))
+        assertEquals("s'aliter", VerbSenses.conjugated(listOf("(s'aliter) to take to one's bed", "(alité) bedridden"), "aliter"))
+        assertEquals("taire", VerbSenses.conjugated(listOf("(se taire) to be quiet", "to keep quiet about"), "taire"))
+        assertEquals("se lever", VerbSenses.conjugated(listOf("to get up"), "se lever"))
+        assertEquals("rendre", VerbSenses.conjugated(listOf("(se rendre compte) to realise"), "rendre"))
+    }
+
     @Test
     fun aReflexiveVerbIsFoundWithOrWithoutSe() {
         val verbs = listOf("se réfugier", "s'évaporer", "se marier", "marier").map { ConjugationVerb(it, it, "", Level.B1) }

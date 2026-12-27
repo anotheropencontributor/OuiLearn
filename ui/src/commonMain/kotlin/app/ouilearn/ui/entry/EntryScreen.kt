@@ -64,6 +64,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.conjugation.ConjugationVerb
+import app.ouilearn.core.conjugation.VerbSenses
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.notes.NoteLimits
@@ -538,8 +539,8 @@ private fun EntryPage(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     val narrow = !overviewShown(beside)
-                    val headTerm = entry.term
-                    val conjugation = remember(headTerm, entry.pos) { FrenchConjugator.conjugate(headTerm, entry.pos) }
+                    val verb = remember(entry) { VerbSenses.conjugated(entry.en, entry.term) }
+                    val conjugation = remember(verb, entry.pos) { FrenchConjugator.conjugate(verb, entry.pos) }
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom, titlesPage = true)
@@ -579,9 +580,9 @@ private fun EntryPage(
                                 settings = state.settings,
                                 onSpeak = { vm.speak(it) },
                                 // A word only the other region uses still gets its English.
-                                englishGloss = ConjugationVerb.glossFor(entry.en, headTerm, state.settings.region)
-                                    ?: ConjugationVerb.glossFor(entry.en, headTerm),
-                                onPractise = askedAs?.let { verb -> ({ onOpenLink(AppLink(LinkKind.Verb, verb, verb)) }) },
+                                englishGloss = ConjugationVerb.glossFor(entry.en, verb, state.settings.region)
+                                    ?: ConjugationVerb.glossFor(entry.en, verb),
+                                onPractise = askedAs?.let { asked -> ({ onOpenLink(AppLink(LinkKind.Verb, asked, asked)) }) },
                             )
                         }
                     }

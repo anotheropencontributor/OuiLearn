@@ -576,9 +576,10 @@ class FrenchConjugatorTest {
         )
         val issues = mutableListOf<String>()
         for (entry in verbs) {
-            val conj = FrenchConjugator.conjugate(entry.term, entry.pos) ?: continue
+            val verb = app.ouilearn.core.conjugation.VerbSenses.conjugated(entry.en, entry.term)
+            val conj = FrenchConjugator.conjugate(verb, entry.pos) ?: continue
             // The verb's page shows the meaning the drill asks.
-            val en = app.ouilearn.core.conjugation.ConjugationVerb.glossFor(entry.en, entry.term) ?: continue
+            val en = app.ouilearn.core.conjugation.ConjugationVerb.glossFor(entry.en, verb) ?: continue
             for ((tense, rows) in conj.tenses) {
                 for (i in rows.indices) {
                     val gloss = app.ouilearn.core.text.EnglishVerbGloss.translate(en, tense, i)

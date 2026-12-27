@@ -37,12 +37,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
 import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material.icons.outlined.SortByAlpha
 import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -408,7 +408,7 @@ fun WordListScreen(
                                         selected = filter.part.ordinal,
                                         onSelect = { vm.part(ListPart.entries[it]) },
                                         padding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp),
-                                        counted = true,
+                                        widestCount = WIDEST_COUNT,
                                     )
                                 }
                                 // They wrap, since what is off the edge of a row that scrolls sideways is missed, and a mouse wheel doesn't move it.
@@ -973,6 +973,9 @@ private fun RowTags(row: EntryRow, settings: Settings?) {
     }
 }
 
+/** As wide as a count of cards gets: tens of thousands, in a wide digit. With the verb forms listed too it can be longer, and then takes the room it needs. */
+private const val WIDEST_COUNT = 88_888
+
 internal val ListPart.label: StringResource
     get() = when (this) {
         ListPart.All -> Res.string.study_mode_all
@@ -982,7 +985,7 @@ internal val ListPart.label: StringResource
 
 internal val ListPart.icon: ImageVector
     get() = when (this) {
-        ListPart.All -> Icons.Outlined.SortByAlpha
+        ListPart.All -> Icons.AutoMirrored.Outlined.FormatListBulleted
         ListPart.Words -> Icons.Outlined.Style
         ListPart.Expressions -> Icons.Outlined.FormatQuote
     }

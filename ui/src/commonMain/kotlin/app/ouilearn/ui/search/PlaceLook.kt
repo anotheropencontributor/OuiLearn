@@ -12,6 +12,7 @@
 package app.ouilearn.ui.search
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
 import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoStories
@@ -34,7 +35,6 @@ import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.SortByAlpha
 import androidx.compose.material.icons.outlined.Spellcheck
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Translate
@@ -143,7 +143,7 @@ val SearchPlace.look: PlaceLook
         SearchPlace.Topics -> PlaceLook(Icons.Outlined.Category, Res.string.topics_title, null, TopicsRoute)
         SearchPlace.Grammar -> PlaceLook(Icons.Outlined.Spellcheck, Res.string.grammar_title, Res.string.browse_grammar_line, GrammarRoute)
         SearchPlace.Situations -> PlaceLook(Icons.Outlined.QuestionAnswer, Res.string.sayit_tab_situations, Res.string.browse_situations_line, SituationsRoute)
-        SearchPlace.Words -> PlaceLook(Icons.Outlined.SortByAlpha, Res.string.browse_all_words, Res.string.browse_all_words_line, WordsRoute())
+        SearchPlace.Words -> PlaceLook(Icons.AutoMirrored.Outlined.FormatListBulleted, Res.string.browse_all_words, Res.string.browse_all_words_line, WordsRoute())
         SearchPlace.ExpressionList ->
             PlaceLook(Icons.Outlined.FormatQuote, Res.string.search_expressions, Res.string.browse_expressions_line, WordsRoute(part = ListPart.Expressions.name))
         SearchPlace.Proverbs ->

@@ -33,7 +33,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.selection.selectableGroup
@@ -65,7 +64,6 @@ import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
@@ -189,8 +187,9 @@ class ConnectedChoice(val label: String, val icon: ImageVector, val count: Int? 
  * a button ever gets, so no name is smaller than another or changes size when chosen. A count sits
  * on its own line under its name, so it never makes the names smaller, and the counts share one size
  * too. With [everyIcon] each button shows its icon, as long as that leaves every name its full size.
- * Buttons that are [counted] show a pale bar where the count goes while it isn't known yet. [role] is
- * what a screen reader calls each button: tabs for sections, radio buttons for a mode.
+ * With a [widestCount] each button keeps room for a count that long and shows a pale bar there while
+ * its own isn't known yet, so nothing moves when counts come in or change. [role] is what a screen
+ * reader calls each button: tabs for sections, radio buttons for a mode.
  */
 @Composable
 fun ConnectedChoices(
@@ -200,7 +199,7 @@ fun ConnectedChoices(
     padding: PaddingValues = PaddingValues(0.dp),
     role: Role = Role.Tab,
     everyIcon: Boolean = false,
-    counted: Boolean = choices.any { it.count != null },
+    widestCount: Int? = null,
 ) {
     val animate = LocalAnimations.current
     val motion = MaterialTheme.motionScheme
@@ -226,8 +225,11 @@ fun ConnectedChoices(
         // One size for the counts too, and never larger than the names over them: 13,482 broke inside the number.
         val countStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal)
         val countRoom = if (allIcons) iconNameRoom(maxWidth, choices.size) else choiceNameRoom(maxWidth, choices.size)
-        val fitting = sharedLabelSize(choices.mapNotNull { choice -> choice.count?.let { grouped(it) } }, countRoom, countStyle, min = smallestLabel())
+        val widest = widestCount?.let { grouped(it) }
+        val fitting = sharedLabelSize(choices.mapNotNull { choice -> choice.count?.let { grouped(it) } } + listOfNotNull(widest), countRoom, countStyle, min = smallestLabel())
         val countSize = minOf(fitting.value, nameSize.value).sp
+        val countWidth = minOf(countRoom, labelWidths(listOfNotNull(widest), countStyle.copy(fontSize = countSize)).firstOrNull() ?: 0.dp)
+        val counted = widest != null || choices.any { it.count != null }
         val chosenWidth = if (allIcons) CHOSEN_WIDTH_ICONS else if (chosenIcon) CHOSEN_WIDTH else 1f
         Row(
             horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
@@ -283,9 +285,12 @@ fun ConnectedChoices(
                                 style = countStyle,
                                 fontSize = countSize,
                                 lineHeight = countStyle.lineHeightAt(countSize),
+                                textAlign = TextAlign.Center,
                                 maxLines = 1,
                                 softWrap = false,
-                                modifier = if (choice.count == null) Modifier.countToCome(LocalContentColor.current, with(LocalDensity.current) { countSize.toDp() }) else Modifier,
+                                modifier = Modifier
+                                    .widthIn(min = countWidth)
+                                    .then(if (choice.count == null) Modifier.countToCome(LocalContentColor.current) else Modifier),
                             )
                         }
                     }
@@ -298,13 +303,13 @@ fun ConnectedChoices(
 /** The line height that goes with [size], so letters made smaller to fit stay in the middle of their button. */
 private fun TextStyle.lineHeightAt(size: TextUnit): TextUnit = lineHeight * (size.value / fontSize.value)
 
-/** A bar about as wide as a count in letters of [size], on its empty line. Without it the name looks too high in its button. */
-private fun Modifier.countToCome(color: Color, size: Dp): Modifier = width(size * 3).drawBehind {
-    val height = this.size.height / 2
+/** A bar on the empty line of a count. Without it the name looks too high in its button. */
+private fun Modifier.countToCome(color: Color): Modifier = drawBehind {
+    val height = size.height / 2
     drawRoundRect(
         color.copy(alpha = 0.25f),
         topLeft = Offset(0f, height / 2),
-        size = Size(this.size.width, height),
+        size = Size(size.width, height),
         cornerRadius = CornerRadius(height / 2),
     )
 }

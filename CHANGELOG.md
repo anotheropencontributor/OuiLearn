@@ -182,6 +182,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - On Android, the first moment after you open OuiLearn is light or dark as chosen in **Settings**, and turning animations off in the phone's settings counts at once. **App text size** makes titles grow as much as the rest on Android 14 and newer.
 - On an iPhone or iPad, **Make it my own card** opens the card for a word you tapped in a text. A backup, an Anki file, or a picture counts as saved only once you have picked a place for it.
 - **What's new** in **Settings**, under **Help and about**, opens these notes in your browser.
+- In the copies from Google Play and the Microsoft Store, **Rate OuiLearn**, in the same place, opens the app's page there. After a week, a card in Settings says so once, and you can close it.
+- **Share OuiLearn**, beside it, sends a link to the app. On a computer it copies the link.
 
 ### Widget and reminders
 

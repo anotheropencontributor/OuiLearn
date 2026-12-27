@@ -1,5 +1,5 @@
 {
- "version": 31,
+ "version": 32,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -13123,7 +13123,7 @@
     },
     {
      "term": "lys",
-     "en": "lily (also spelled lis)"
+     "en": "lily (also spelt lis)"
     },
     {
      "term": "voyage",

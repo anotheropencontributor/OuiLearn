@@ -1,5 +1,5 @@
 {
- "version": 18,
+ "version": 19,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -268,7 +268,7 @@
   },
   {
    "id": "lx-ciseau-noun",
-   "term": "ciseau",
+   "term": "ciseaux",
    "level": "B1"
   },
   {
@@ -308,7 +308,7 @@
   },
   {
    "id": "lx-menotte-noun",
-   "term": "menotte",
+   "term": "menottes",
    "level": "B2"
   },
   {
@@ -327,13 +327,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-dissimuler-verb",
-   "term": "dissimuler",
+   "id": "lx-lointain-adj",
+   "term": "lointain",
    "level": "B2"
   },
   {
-   "id": "lx-moeurs-noun",
-   "term": "mœurs",
+   "id": "lx-emeute-noun",
+   "term": "émeute",
    "level": "B2"
   },
   {
@@ -352,8 +352,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-prelever-verb",
-   "term": "prélever",
+   "id": "lx-coque-noun",
+   "term": "coque",
    "level": "B2"
   },
   {
@@ -432,8 +432,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-oeuvrer-verb",
-   "term": "œuvrer",
+   "id": "lx-harceleur-noun",
+   "term": "harceleur",
    "level": "C1"
   },
   {
@@ -447,8 +447,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-remontant-noun",
-   "term": "remontant",
+   "id": "lx-daigner-verb",
+   "term": "daigner",
    "level": "C1"
   },
   {
@@ -467,8 +467,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-sortant-adj",
-   "term": "sortant",
+   "id": "lx-paperasserie-noun",
+   "term": "paperasserie",
    "level": "C1"
   },
   {
@@ -477,8 +477,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-grossierete-noun",
-   "term": "grossièreté",
+   "id": "lx-eveil-noun",
+   "term": "éveil",
    "level": "C1"
   },
   {
@@ -507,18 +507,18 @@
    "level": "C2"
   },
   {
-   "id": "lx-retrousser-verb",
-   "term": "retrousser",
+   "id": "lx-volage-adj",
+   "term": "volage",
    "level": "C2"
   },
   {
-   "id": "lx-etinceler-verb",
-   "term": "étinceler",
+   "id": "lx-griffonner-verb",
+   "term": "griffonner",
    "level": "C2"
   },
   {
-   "id": "lx-rameau-noun",
-   "term": "rameau",
+   "id": "lx-rapetisser-verb",
+   "term": "rapetisser",
    "level": "C2"
   },
   {
@@ -527,8 +527,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-emmenagement-noun",
-   "term": "emménagement",
+   "id": "lx-encastrer-verb",
+   "term": "encastrer",
    "level": "C2"
   },
   {
@@ -542,8 +542,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-mesquinerie-noun",
-   "term": "mesquinerie",
+   "id": "lx-outrageant-adj",
+   "term": "outrageant",
    "level": "C2"
   },
   {
@@ -557,18 +557,18 @@
    "level": "C2"
   },
   {
-   "id": "lx-recoupement-noun",
-   "term": "recoupement",
+   "id": "lx-tonus-noun",
+   "term": "tonus",
    "level": "C2"
   },
   {
-   "id": "lx-narquois-adj",
-   "term": "narquois",
+   "id": "lx-telepherique-noun",
+   "term": "téléphérique",
    "level": "C2"
   },
   {
-   "id": "lx-reveche-adj",
-   "term": "revêche",
+   "id": "lx-santal-noun",
+   "term": "santal",
    "level": "C2"
   },
   {

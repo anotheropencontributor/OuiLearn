@@ -1,5 +1,5 @@
 {
- "version": 11,
+ "version": 12,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -746,7 +746,7 @@
    "title_fr": "Compter jusqu'à soixante",
    "goal": "Count to sixty and say how many there are.",
    "goal_fr": "Compter jusqu'à soixante et dire combien il y en a.",
-   "tip": "Up to sixteen, each number has its own word. After that French adds up: « dix-sept » is ten-seven, « vingt-deux » twenty-two. Only « un » needs care: it joins the tens with « et » (« vingt et un »), and it becomes « une » with a feminine noun: « un café », « une baguette ».",
+   "tip": "Up to sixteen, each number has its own word. After that French adds up: « dix-sept » is ten-seven, « vingt-deux » twenty-two. In writing, only « un » needs care: it joins the tens with « et » (« vingt et un »), and it becomes « une » with a feminine noun: « un café », « une baguette ».",
    "words": [
     "lx-zero-noun",
     "deux",
@@ -1002,7 +1002,7 @@
     },
     {
      "fr": "Ça s'écrit avec un t à la fin.",
-     "en": "It's spelled with a t at the end."
+     "en": "It's spelt with a t at the end."
     },
     {
      "fr": "On ne dit pas le t.",
@@ -1126,7 +1126,7 @@
     {
      "speaker": "Réceptionniste",
      "fr": "Thibaud ? Ça s'écrit avec un t à la fin ?",
-     "en": "Thibaud? Is it spelled with a t at the end?"
+     "en": "Thibaud? Is it spelt with a t at the end?"
     },
     {
      "speaker": "M. Thibaud",
@@ -1204,7 +1204,7 @@
     },
     {
      "type": "build",
-     "en": "It's spelled with a t at the end.",
+     "en": "It's spelt with a t at the end.",
      "answer": "Ça s'écrit avec un t à la fin.",
      "extra": [
       "une"
@@ -2957,7 +2957,7 @@
    "title_fr": "Les nombres et les prix",
    "goal": "Ask how much something costs and understand the answer.",
    "goal_fr": "Demander combien coûte quelque chose et comprendre la réponse.",
-   "tip": "French counts in twenties after sixty: 70 is « soixante-dix » (sixty-ten), 80 « quatre-vingts » (four twenties), and 90 « quatre-vingt-dix ». Belgium and Switzerland say « septante » and « nonante ». Prices are read with the currency in the middle: 3,50 € is « trois euros cinquante ».",
+   "tip": "French counts in twenties after sixty: 70 is « soixante-dix » (sixty-ten), 80 « quatre-vingts » (four twenties), and 90 « quatre-vingt-dix ». English once counted in twenties too: 'four score and seven' is 87, like « quatre-vingt-sept ». Belgium and Switzerland say « septante » and « nonante ». Prices are read with the currency in the middle: 3,50 € is « trois euros cinquante ».",
    "words": [
     "lx-combien-adv",
     "lx-couter-verb",
@@ -8816,7 +8816,7 @@
    "title_fr": "La liaison",
    "goal": "Know when a silent letter comes back, and when it never does.",
    "goal_fr": "Savoir quand une consonne muette se prononce, et quand elle reste muette.",
-   "tip": "Many words end in a consonant you don't say. When the next word starts with a vowel or a silent h, that consonant may come back and join the two words: « vous » ends in a vowel sound, but in « vous avez » you hear a z. Words that belong closely together always link: « les amis », « ils ont », « un petit hôtel », « dans une heure ». After « et », and after a noun in the singular, there is never a link.",
+   "tip": "Many words end in a consonant you don't say. When the next word starts with a vowel or a silent h, that consonant may come back and join the two words: « vous » ends in a vowel sound, but in « vous avez » you hear a z. Words that belong closely together always link: « les amis », « ils ont », « un petit hôtel », « dans une heure ». After « et », there is never a link. After a noun in the singular, there is none either, apart from set phrases.",
    "words": [
     "lx-voyelle-noun",
     "lx-ensemble-adv",
@@ -10888,7 +10888,7 @@
    "title_fr": "Prendre le train",
    "goal": "Buy a ticket and find your train.",
    "goal_fr": "Acheter un billet et trouver son train.",
-   "tip": "« Un aller simple » is a single (one-way) ticket, « un aller-retour » a return. Trains leave from « la voie » (the track) or « le quai » (the platform). You may still see « composter », to stamp a paper ticket in a yellow machine. On most trains you no longer need to, but a few regional lines may still ask for it.",
+   "tip": "« Un aller simple » is a single (one-way) ticket, « un aller-retour » a return. Trains leave from « la voie » (the track) or « le quai » (the platform). Boards and announcements give the track, so « voie B » is 'platform B' in English. You may still see « composter », to stamp a paper ticket in a yellow machine. On most trains you no longer need to, but a few regional lines may still ask for it.",
    "words": [
     "lx-train-noun",
     "lx-gare-noun",
@@ -11146,7 +11146,7 @@
     {
      "title": "Ça fait… que",
      "title_fr": "Ça fait… que",
-     "text": "« Ça fait » + a length of time + « que » means the same as « depuis », and it's very common in speech: « ça fait deux ans que j'habite ici ». For something still going on, the verb is in the présent. For something that hasn't happened since, use the passé composé: « je ne l'ai pas vu depuis lundi ».",
+     "text": "« Ça fait » + a length of time + « que » means the same as « depuis », and it's very common in speech: « ça fait deux ans que j'habite ici ». For something still going on, the verb is in the présent. For something that hasn't happened since, both take the passé composé: « ça fait trois jours que je ne l'ai pas vu », « je ne l'ai pas vu depuis lundi ».",
      "examples": [
       {
        "fr": "Ça fait une heure que je t'attends !",
@@ -14830,7 +14830,7 @@
    "title_fr": "Parler de son travail et de ses études",
    "goal": "Say what you do, where you work or study, and your hours.",
    "goal_fr": "Dire ce qu'on fait, où l'on travaille ou étudie, et ses horaires.",
-   "tip": "With a job, there's no « un » after « être »: « je suis infirmière ». You work « dans » a sector or a kind of place (« dans une banque ») and « chez » a company or a person (« chez un architecte »).",
+   "tip": "With a job, there's no « un » after « être »: « je suis infirmière ». You work « dans » a sector or a kind of place (« dans une banque ») and « chez » a company or a person (« chez un architecte »). For a particular place, use « à »: « à l'hôpital ».",
    "words": [
     "lx-travailler-verb",
     "lx-metier-noun",
@@ -23865,7 +23865,7 @@
    "title": "Concede a point",
    "title_fr": "Faire une concession",
    "goal": "Admit one thing, then say what is true all the same.",
-   "goal_fr": "Dire « bien que » et « quand même » de plusieurs façons.",
+   "goal_fr": "Admettre une chose, puis dire ce qui reste vrai malgré tout.",
    "tip": "« Bien que » and « quoique » (although) take the subjonctif (subjunctive): « bien qu'il soit tard ». « Même si » (even if, even though) takes the indicatif (the usual form). « Malgré » (despite) goes before a noun: « malgré la pluie ». « Avoir beau » and an infinitive says that an effort changes nothing: « j'ai beau essayer, je n'y arrive pas » (however hard I try, I can't do it). It comes first, and no « mais » follows. In conversation, « quand même » (anyway, even so) usually goes after the verb: « il pleut, mais on sort quand même ».",
    "words": [
     "pourtant",
@@ -37800,7 +37800,7 @@
    "title_fr": "Le subjonctif littéraire",
    "goal": "Understand the subjonctif imparfait (imperfect subjunctive) and plus-que-parfait on their own: eût-il su, fût-ce, dût-il, qui l'eût cru.",
    "goal_fr": "Comprendre l'imparfait et le plus-que-parfait du subjonctif employés seuls : eût-il su, fût-ce, dût-il, qui l'eût cru.",
-   "tip": "You have already met « qu'il fût » after a main verb in the past. In literature, the same forms also turn up on their own. With inversion, the subjonctif plus-que-parfait (pluperfect subjunctive) means 'had…' or 'even if…': « eût-il su la vérité » (had he known the truth). « Fût-ce » means 'even if it were': « ne fût-ce qu'un instant » (if only for a moment). « Dût-il » means 'even if he should': « dût-il se fâcher ». The subjonctif plus-que-parfait can also stand for the conditionnel passé (would have done): « il eût fallu » (it would have been necessary). Speech uses the conditionnel (would do), so you need these mainly to read, and to recognise a few set phrases.",
+   "tip": "You have already met « qu'il fût » after a main verb in the past. In literature, the same forms also turn up on their own. With inversion, the subjonctif plus-que-parfait (pluperfect subjunctive) means 'had…' or 'even if…': « eût-il su la vérité » (had he known the truth). English drops 'if' and puts 'had' first in the same way. « Fût-ce » means 'even if it were': « ne fût-ce qu'un instant » (if only for a moment). « Dût-il » means 'even if he should': « dût-il se fâcher ». The subjonctif plus-que-parfait can also stand for the conditionnel passé (would have done): « il eût fallu » (it would have been necessary). Speech uses the conditionnel (would do), so you need these mainly to read, and to recognise a few set phrases.",
    "words": [
     "lx-falloir-verb",
     "lx-devoir-verb",

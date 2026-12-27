@@ -58,9 +58,11 @@ import app.ouilearn.ui.components.OverviewGroup
 import app.ouilearn.ui.components.OverviewProgress
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.infoItem
+import app.ouilearn.ui.components.keyAtTop
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.readWhole
+import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.mistakes.BackBar
@@ -283,6 +285,7 @@ private fun SituationPage(
             LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
                 BoxWithConstraints {
                     val columns = LocalPairedColumns.current
+                    val atTop = cueList.keyAtTop(columns)
                     LazyColumn(
                         Modifier.fillMaxSize(), state = cueList,
                         // Beside the overview the first card starts level with it.
@@ -310,14 +313,14 @@ private fun SituationPage(
                             items(s.entries, key = { it.id }) { entry -> ExpressionCard(entry, s, vm, marks, onOpenEntry, onOpenGrammar, Modifier.fillMaxWidth()) }
                         } else {
                             val card = (this@BoxWithConstraints.maxWidth - 32.dp - 12.dp * (columns - 1)) / columns
-                            items(s.entries.chunked(columns), key = { it.first().id }) { row ->
+                            items(s.entries.chunked(columns), key = { row -> row.rowKey(atTop) { it.id } }) { row ->
                                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                     row.forEach { entry -> ExpressionCard(entry, s, vm, marks, onOpenEntry, onOpenGrammar, Modifier.width(card).fillMaxHeight().readWhole(), card) }
                                 }
                             }
                         }
                         if (s.lessons.isNotEmpty() && !panel) {
-                            item {
+                            item(key = "lessons") {
                                 RelatedLinks(
                                     stringResource(Res.string.links_lessons),
                                     s.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) },

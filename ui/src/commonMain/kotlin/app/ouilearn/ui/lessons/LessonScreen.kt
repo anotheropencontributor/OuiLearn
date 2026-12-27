@@ -149,6 +149,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepsFocus
 import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.keyAtTop
 import app.ouilearn.ui.components.leavesFocus
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.overviewRoom
@@ -163,6 +164,7 @@ import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberKeptFocus
+import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.components.sideSwipe
@@ -418,13 +420,14 @@ private fun LearnPage(
     val panel = overviewShown(beside)
     Box {
         val columns = LocalPairedColumns.current
+        val atTop = cueList.keyAtTop(columns)
         val parts = lessonParts(lesson, ui, french, beside, columns)
         LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
             val readable = Modifier.widthIn(max = ReadableWidth * readingScale())
-            fun LazyListScope.examples(lines: List<LessonLine>) = lines.chunked(columns).forEach { row ->
-                item {
+            fun LazyListScope.examples(part: String, lines: List<LessonLine>) = lines.withIndex().chunked(columns).forEach { row ->
+                item(key = row.rowKey(atTop) { "$part ${it.index}" }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(PairedGap)) {
-                        row.forEach { Box(Modifier.weight(1f).readWhole()) { Example(it, onSpeak, marks, onWord, ui.settings.lessonTranslations) } }
+                        row.forEach { (_, line) -> Box(Modifier.weight(1f).readWhole()) { Example(line, onSpeak, marks, onWord, ui.settings.lessonTranslations) } }
                         repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
@@ -435,8 +438,8 @@ private fun LearnPage(
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 // Beside the overview, the goal and the way into the questions are there.
-                if (!beside) item { LessonHead(lesson, ui, french) }
-                item {
+                if (!beside) item(key = "head") { LessonHead(lesson, ui, french) }
+                item(key = "tip") {
                     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(stringResource(Res.string.lesson_tip), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { heading() })
@@ -444,7 +447,7 @@ private fun LearnPage(
                         }
                     }
                 }
-                item {
+                item(key = "phrases") {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         SectionTitle(stringResource(Res.string.lesson_phrases))
                         Text(
@@ -454,18 +457,18 @@ private fun LearnPage(
                         )
                     }
                 }
-                examples(lesson.phrases)
-                lesson.sections.forEach { section ->
-                    item {
+                examples("phrase", lesson.phrases)
+                lesson.sections.forEachIndexed { i, section ->
+                    item(key = "section $i") {
                         Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             SectionTitle(fr(section.title(french)))
                             SelectableText { Text(fr(section.text), style = MaterialTheme.typography.bodyMedium, modifier = readable) }
                         }
                     }
-                    examples(section.examples)
+                    examples("example $i", section.examples)
                 }
                 if (lesson.dialogue.isNotEmpty()) {
-                    item {
+                    item(key = "dialogue") {
                         // The button sits under the title: side by side, a long label squeezes the title at large font sizes.
                         Column(Modifier.padding(top = 8.dp)) {
                             SectionTitle(stringResource(Res.string.lesson_dialogue))
@@ -482,7 +485,7 @@ private fun LearnPage(
                             }
                         }
                     }
-                    item {
+                    item(key = "lines") {
                         Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = MaterialTheme.shapes.large, border = panelOutline()) {
                             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 lesson.dialogue.forEachIndexed { i, line ->
@@ -502,7 +505,7 @@ private fun LearnPage(
                     }
                 }
                 if (ui.words.isNotEmpty()) {
-                    item {
+                    item(key = "words") {
                         Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             SectionTitle(stringResource(Res.string.lesson_words))
                             val known = ui.words.count { it.known }
@@ -537,7 +540,7 @@ private fun LearnPage(
                     }
                 }
                 if (lesson.exercises.isNotEmpty()) {
-                    item {
+                    item(key = "start") {
                         Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             val count = lesson.exercises.size
                             Button(
@@ -560,7 +563,7 @@ private fun LearnPage(
                     }
                 }
                 if (ui.point != null || ui.before.isNotEmpty() || (ui.done && hasLinks(ui))) {
-                    item {
+                    item(key = "links") {
                         Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             RelatedLinks(stringResource(Res.string.grammar_title), listOfNotNull(ui.point?.let { AppLink(LinkKind.Grammar, it.id, it.title(french)) }), onOpenLink)
                             RelatedLinks(stringResource(Res.string.grammar_builds_on), ui.before.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, onOpenLink)

@@ -65,7 +65,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -124,11 +123,13 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.keyAtTop
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberRowMotion
+import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.res.Res
@@ -308,11 +309,7 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                 }
             }
             val listState = rememberLazyGridState()
-            // The list keeps its place by the key of its top row. As the number of columns changes, that text may
-            // no longer be the first of its row, and the row then goes by it all the same.
-            val atTop = remember(columns) {
-                Snapshot.withoutReadObservation { listState.layoutInfo.visibleItemsInfo.find { it.index == listState.firstVisibleItemIndex }?.key }
-            }
+            val atTop = listState.keyAtTop(columns)
             ScrollToTopOnReselect(listState)
             // A filter or a level moves the texts that stay and fades the rest, as in Browse, rather
             // than swapping the whole list in one frame.
@@ -332,7 +329,7 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                     horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
                 ) {
                     // Some say more than others, so a row of them is given one height.
-                    fun cards(texts: List<ReadingText>) = items(texts.chunked(columns), key = { row -> (row.find { it.id == atTop } ?: row.first()).id }, span = { FullLine() }) { row ->
+                    fun cards(texts: List<ReadingText>) = items(texts.chunked(columns), key = { row -> row.rowKey(atTop) { it.id } }, span = { FullLine() }) { row ->
                         Row(moving(motion).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(CARD_GAP)) {
                             for (text in row) ReadingCard(text, read = text.id in read, position = positions[text.id], Modifier.weight(1f).fillMaxHeight()) { onOpen(text.id) }
                             repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }

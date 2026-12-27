@@ -94,9 +94,11 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.keyAtTop
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
@@ -348,6 +350,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
             LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
                 BoxWithConstraints {
                     val columns = if (LocalWideLayout.current && maxWidth > ReadableWidth) (maxWidth / (WORD_WIDTH * readingScale())).toInt().coerceIn(1, MOST_COLUMNS) else 1
+                    val atTop = cueList.keyAtTop(columns)
                     LazyColumn(Modifier.fillMaxSize(), state = cueList, contentPadding = PaddingValues(bottom = 24.dp)) {
                         item {
                             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -391,7 +394,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                                 )
                             }
                         }
-                        items(shown.chunked(columns), key = { it.first().id }) { row ->
+                        items(shown.chunked(columns), key = { row -> row.rowKey(atTop) { it.id } }) { row ->
                             Row(if (columns > 1) Modifier.height(IntrinsicSize.Min) else Modifier) {
                                 row.forEach { w ->
                                     Column(Modifier.weight(1f).then(if (columns > 1) Modifier.fillMaxHeight().readWhole() else Modifier)) {

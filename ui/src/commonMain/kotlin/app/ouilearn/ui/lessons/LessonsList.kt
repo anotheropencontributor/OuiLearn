@@ -98,11 +98,13 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.keyAtTop
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberRowMotion
+import app.ouilearn.ui.components.rowKey
 import app.ouilearn.ui.components.unfolds
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
@@ -237,6 +239,7 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
         BoxWithConstraints {
             val room = maxWidth - contentPadding.calculateLeftPadding(LayoutDirection.Ltr) - contentPadding.calculateRightPadding(LayoutDirection.Ltr)
             val columns = if (wide) ((room + CARD_GAP) / (LESSON_MIN_WIDTH + CARD_GAP)).toInt().coerceAtLeast(1) else 1
+            val atTop = listState.keyAtTop(columns)
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
@@ -252,11 +255,11 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                 if (done.isNotEmpty() && open.isNotEmpty()) {
                     item(key = "done") { DoneFold(done.size, doneShown, moving(motion)) { doneShown = !doneShown } }
                 }
-                if (doneShown || open.isEmpty()) cards(done, columns, motion) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
+                if (doneShown || open.isEmpty()) cards(done, columns, atTop, motion) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
                 if (next != null && next.level == level) {
                     item(key = "next") { NextLesson(next, data, french, moving(motion), onOpen) }
                 }
-                cards(open.filter { it != next }, columns, motion) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
+                cards(open.filter { it != next }, columns, atTop, motion) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
             }
         }
     }
@@ -267,8 +270,8 @@ private val LESSON_MIN_WIDTH = 300.dp
 private val CARD_GAP = 12.dp
 
 /** Cards side by side, those of a row as tall as the tallest, which a lazy grid can't do. */
-private fun LazyListScope.cards(lessons: List<Lesson>, columns: Int, motion: RowMotion?, card: @Composable (Lesson, Modifier) -> Unit) {
-    items(lessons.chunked(columns), key = { it.first().id }) { row ->
+private fun LazyListScope.cards(lessons: List<Lesson>, columns: Int, atTop: Any?, motion: RowMotion?, card: @Composable (Lesson, Modifier) -> Unit) {
+    items(lessons.chunked(columns), key = { row -> row.rowKey(atTop) { it.id } }) { row ->
         Row(if (columns > 1) moving(motion).height(IntrinsicSize.Min) else moving(motion), horizontalArrangement = Arrangement.spacedBy(CARD_GAP)) {
             row.forEach { card(it, Modifier.weight(1f).fillMaxHeight()) }
             repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }

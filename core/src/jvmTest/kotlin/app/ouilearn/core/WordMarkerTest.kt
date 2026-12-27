@@ -1552,6 +1552,16 @@ class WordMarkerTest {
     }
 
     @Test
+    fun theDottedCapitalOfATurkishKeyboardIsAnI() {
+        val marker = bundledMarker()
+        assertEquals(listOf(null), marker.tappable("İ").map { it.word })
+        assertEquals("grammar:il", marker.tappable("İl").single().word?.id)
+        val text = "Je pars pour İzmir-là"
+        for (word in marker.tappable(text)) assertTrue(word.end <= text.length, "$word")
+        assertEquals(listOf(null), marker.tappable("À İ").drop(1).map { it.word })
+    }
+
+    @Test
     fun aWordTypedWithoutItsAccentOrLigatureIsFound() {
         val marker = bundledMarker()
         fun id(text: String, word: String): String? = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == word }?.word?.id

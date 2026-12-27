@@ -20,8 +20,9 @@ private val WORD = Regex("""\p{L}+(?:-\p{L}+)*+""")
 /** What a capital may follow without being a name: the end of a sentence, an opening quotation mark or a dash. */
 private const val SENTENCE_OPENERS = "\n.!?…«“\"(—–-"
 
+/** The dotted İ of a Turkish keyboard is read as I: its own lower case has two characters, and the word would outgrow its place in the [text]. */
 internal fun tokens(text: String): List<Token> =
-    WORD.findAll(text).map { Token(it.value.lowercase(), it.range.first, it.range.last + 1) }.toList()
+    WORD.findAll(text).map { Token(it.value.replace('İ', 'I').lowercase(), it.range.first, it.range.last + 1) }.toList()
 
 /** Tokens [i] to [i]+[n] form one expression only if nothing but spaces or apostrophes separate them. */
 internal fun joinable(text: String, tokens: List<Token>, i: Int, n: Int): Boolean {

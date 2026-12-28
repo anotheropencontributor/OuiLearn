@@ -192,14 +192,32 @@ internal fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (C
 /** The typed password as characters, without making a String of it. */
 private fun TextFieldState.chars(): CharArray = CharArray(text.length) { text[it] }
 
-/** Asks before a backup takes the place of the progress here. */
+/**
+ * Asks before a backup takes the place of the progress here, and offers to back that up first where
+ * [onBackUpFirst] can. The file to restore is then picked again.
+ */
 @Composable
-internal fun ConfirmRestore(onConfirm: () -> Unit, onCancel: () -> Unit) = ConfirmDialog(
-    title = stringResource(Res.string.backup_confirm_title),
-    text = stringResource(Res.string.backup_confirm_body),
-    confirm = stringResource(Res.string.backup_replace),
-    cancel = stringResource(Res.string.action_cancel),
-    onConfirm = onConfirm,
-    onCancel = onCancel,
-    destructive = true,
-)
+internal fun ConfirmRestore(onConfirm: () -> Unit, onCancel: () -> Unit, onBackUpFirst: (() -> Unit)? = null) {
+    val title = stringResource(Res.string.backup_confirm_title)
+    val body = stringResource(Res.string.backup_confirm_body)
+    val replace = stringResource(Res.string.backup_replace)
+    val cancel = stringResource(Res.string.action_cancel)
+    if (onBackUpFirst == null) return ConfirmDialog(title, body, replace, cancel, onConfirm, onCancel, destructive = true)
+    AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text(title) },
+        text = {
+            val cueScroll = rememberScrollState()
+            ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                Column(Modifier.verticalScroll(cueScroll), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(body)
+                    OutlinedButton(onClick = onBackUpFirst, shapes = pressShapes(), modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(Res.string.reset_backup_first))
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(replace) } },
+        dismissButton = { TextButton(onClick = onCancel) { Text(cancel) } },
+    )
+}

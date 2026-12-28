@@ -627,7 +627,14 @@ fun SettingsScreen(
             onDismiss = vm::dismissPrompt,
             onConfirm = { vm.confirmPassword(p.uri, it) },
         )
-        is BackupPrompt.ConfirmImport -> ConfirmRestore(onConfirm = { vm.import(p.uri, p.password) }, onCancel = vm::dismissPrompt)
+        is BackupPrompt.ConfirmImport -> ConfirmRestore(
+            onConfirm = { vm.import(p.uri, p.password) },
+            onCancel = vm::dismissPrompt,
+            onBackUpFirst = {
+                vm.dismissPrompt()
+                exportDialog = true
+            },
+        )
         null -> Unit
     }
 }

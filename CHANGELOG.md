@@ -32,6 +32,10 @@ This version makes the word list smoother. Your progress stays as it is.
 - When the device's French voice fails at a word, a message now says so, where a tap did nothing before. **Test the voice** in Settings no longer says that there is no French voice then.
 - On a Mac without a French voice, a tapped word is no longer read by a voice of another language.
 
+### Backups
+
+- The question before a restore in **Settings** has a button to export a backup of your current progress first.
+
 ### Setup
 
 - The first page keeps still when you pick another interface language.

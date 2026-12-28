@@ -268,11 +268,13 @@ class DeckRepositoryTest {
         val waste = noun("lx-dechet-noun", "déchet", "waste", gender = Gender.Masculine).copy(synonyms = listOf(Alternative("ordures")))
         val scope = noun("lx-telescope-noun", "télescope", "telescope", gender = Gender.Masculine)
         val glasses = noun("lx-lunette-noun", "lunettes", "glasses", "(une lunette) telescope", gender = Gender.FemininePlural)
+        val petticoat = noun("lx-jupon-noun", "jupon", "petticoat", gender = Gender.Masculine)
+        val streamers = noun("lx-cotillon-noun", "cotillons", "party novelties", "(dated, un cotillon) petticoat", gender = Gender.MasculinePlural)
         val fresh = memoryDatabase()
         try {
             val sweet = noun("lx-bonbon-noun", "bonbon", "sweet", gender = Gender.Masculine)
             val sweets = noun("lx-sucrerie-noun", "sucreries", "sweets", gender = Gender.FemininePlural).copy(accept = listOf("sweet"))
-            val words = listOf(waste, scope, glasses, sweet, sweets, noun("lx-ordure-noun", "ordures", "rubbish", gender = Gender.FemininePlural))
+            val words = listOf(waste, scope, glasses, petticoat, streamers, sweet, sweets, noun("lx-ordure-noun", "ordures", "rubbish", gender = Gender.FemininePlural))
             DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
             val answers = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets())).answers
             suspend fun check(typed: String, card: Entry) =
@@ -281,6 +283,8 @@ class DeckRepositoryTest {
             assertEquals(Verdict.SameEnglish, check("une ordure", waste))
             assertEquals(Verdict.SameEnglish, check("une lunette", scope))
             assertEquals(Verdict.Wrong, check("des lunettes", scope))
+            // A label may come before the singular.
+            assertEquals(Verdict.SameEnglish, check("un cotillon", petticoat))
             assertEquals(Verdict.Correct, check("les lunettes", glasses))
             // The card's own singular isn't another word with its meaning.
             assertEquals(Verdict.Close, check("sucrerie", sweets))

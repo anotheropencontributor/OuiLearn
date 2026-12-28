@@ -307,7 +307,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         private const val LONGEST_QUESTION = 300
         private val REPEATED = Regex("-(?:il|elle)s?(?!\\p{L})", RegexOption.IGNORE_CASE)
         private val BRACKETED = Regex("\\(.*?\\)")
-        private val SINGULAR = Regex("^\\((?:une?|l[ea]|du) \\p{L}+\\) ")
+        private val SINGULAR = Regex("^\\((?:[^():]+, )?(?:une?|l[ea]|du) \\p{L}+\\) ")
 
         private fun meaningKey(gloss: String) =
             EnglishSpelling.canonical(gloss).substringBefore(',').substringBefore(';').replace(BRACKETED, "").trim().lowercase().removePrefix("to ").trim()

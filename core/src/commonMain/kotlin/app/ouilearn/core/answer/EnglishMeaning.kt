@@ -63,14 +63,17 @@ class EnglishMeaning private constructor(val word: String, private val sense: Se
          * the word itself. As its [first] meaning, a verb is taught with its pronoun: "(se dépêcher) to hurry" is « dépêcher ».
          */
         fun isOfPhrase(gloss: String, term: String, first: Boolean = false): Boolean {
-            val named = NAMED.find(gloss)?.groupValues?.get(1)?.lowercase() ?: return false
-            if (first && (named == "se $term" || named == "s'$term")) return false
-            // « menottes » isn't the word in "(une menotte) little hand".
+            val named = NAMED.find(gloss)?.groupValues?.get(1)?.lowercase()?.split(',')?.map { it.trim() } ?: return false
+            if (first && ("se $term" in named || "s'$term" in named)) return false
+            // « menottes » isn't the word in "(une menotte) little hand", but « aide » is in "(un aide, une aide) helper".
+            if (named.any { it.replace(FRENCH_ARTICLE, "") == term }) return false
             val words = listOf(term) + uninflected(term).filterNot { it.second }.map { it.first }
-            return named != term && named.split(' ', '\'').any { it in words }
+            return named.any { phrase -> phrase.split(' ', '\'').any { it in words } }
         }
 
-        private val NAMED = Regex("^\\(([^):,]+)\\)")
+        /** The first bracket: the labels, and then the French the meaning belongs to, "(Québec, informal, se brancher)". */
+        private val NAMED = Regex("^\\(([^):]+)\\)")
+        private val FRENCH_ARTICLE = Regex("^(?:une?|des|l[ea]s?) |^l'")
         private val BRACKETED = Regex("\\(.*?\\)")
         private val SPACES = Regex("\\s+")
         private val WORD = Regex("\\p{L}+")
@@ -79,7 +82,7 @@ class EnglishMeaning private constructor(val word: String, private val sense: Se
 
         /** Words of a bracket that don't say which sense is meant: labels, someone and something, the French articles, and small words. */
         private val NO_SENSE = setOf(
-            "informal", "slang", "formal", "literary", "old", "dated", "vulgar", "rare", "regional", "historical", "figurative", "uk", "us", "british",
+            "informal", "very", "slang", "coarse", "humorous", "formal", "literary", "old", "dated", "vulgar", "rare", "regional", "historical", "figurative", "uk", "us", "british",
             "american", "canada", "canadian", "france", "québec", "quebec", "especially", "someone", "somebody", "something", "one", "oneself", "eg",
             "etc", "the", "an", "of", "in", "on", "at", "to", "for", "with", "by", "from", "off", "about", "as", "or", "and", "that", "its",
             "do", "doing", "done", "having", "be", "being", "general", "le", "la", "les", "un", "une", "des", "se",

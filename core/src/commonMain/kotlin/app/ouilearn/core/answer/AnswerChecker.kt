@@ -228,7 +228,7 @@ class AnswerChecker(
 
     /** The phrases a card names in the brackets of its meanings: « se lever » in "(se lever) to get up", « avoir envie de » in "urge (avoir envie de: to feel like)". */
     private fun namedPhrases(entry: Entry): List<String> = entry.en.flatMap { meaning ->
-        NAMED_FIRST.findAll(meaning).map { it.groupValues[1] } + NAMED_WITH_MEANING.findAll(meaning).map { it.groupValues[1] }
+        NAMED_FIRST.findAll(meaning).flatMap { it.groupValues[1].split(',') } + NAMED_WITH_MEANING.findAll(meaning).map { it.groupValues[1] }
     }.map { it.trim() }.filter { phrase ->
         phrase != entry.term && phrase.split(' ', '\'').any { it == entry.term || entry.id in formsOf(it.lowercase()) }
     }
@@ -454,7 +454,7 @@ class AnswerChecker(
         private val FREE_CA = Regex("(?<!\\p{L})ça (?!va\\b|y est|alors|marche|caille|roule|gaze|passe|a pas)", RegexOption.IGNORE_CASE)
         /** Not after a « + » or a gap, where the word is the card's notation and has to be the right one. */
         private val WHAT_FOLLOWS = Regex("(?<![+….]) (?:faire(?: qqch| quelque chose)?|(?:l'|un )?(?:infinitif|subjonctif|indicatif)|(?:un )?(?:nom|verbe|adjectif))$", RegexOption.IGNORE_CASE)
-        private val NAMED_FIRST = Regex("(?:^|[,;] ?)\\(([^):,]+)\\)")
+        private val NAMED_FIRST = Regex("(?:^|[,;] ?)\\(([^):]+)\\)")
         private val NAMED_WITH_MEANING = Regex("[(;,] ?([^():;,]+?) ?: ")
         private val SE = Regex("^(?:se |s')")
         private val LINK = Regex(" (?:de|à)$")

@@ -357,6 +357,22 @@ class AnswerFormsTest {
         assertFalse(EnglishMeaning.isOfPhrase("(se dépêcher) to hurry", "dépêcher", first = true))
         assertTrue(EnglishMeaning.isOfPhrase("(se tenir) to stand, to behave", "tenir"))
         assertTrue(EnglishMeaning.isOfPhrase("(s'habituer à) to get used to", "habituer", first = true))
+        // The French form comes after the labels.
+        assertFalse(EnglishMeaning.isOfPhrase("(informal, se pointer) to show up", "pointer", first = true))
+        assertTrue(EnglishMeaning.isOfPhrase("(Québec, informal, se brancher) to make up one's mind", "brancher"))
+        // An article is no phrase.
+        assertFalse(EnglishMeaning.isOfPhrase("(un aide, une aide) helper", "aide"))
+    }
+
+    /** A label before the French form or before the meaning changes nothing about what is right. */
+    @Test
+    fun aLabelDoesNotHideAnAnswer() {
+        val checker = AnswerChecker()
+        val show = card("pointer", "to point", "(informal, se pointer) to show up", type = EntryType.Word, pos = "verbe")
+        assertEquals(Verdict.Alternative, checker.checkFrench("se pointer", show, Region.France).verdict)
+        val annoy = card("gonfler", "to inflate", "(informal) to get on (someone's) nerves", type = EntryType.Word, pos = "verbe")
+        assertEquals(Verdict.Correct, checker.checkEnglish("to get on someone's nerves", annoy).verdict)
+        assertEquals(Verdict.Correct, checker.checkEnglish("to get on nerves", annoy).verdict)
     }
 
     /** "To the right" is no verb, so « à droite » isn't compared with verbs. */
@@ -365,5 +381,8 @@ class AnswerFormsTest {
         assertEquals(WordKind.Other, WordKind.of("on the right, to the right", noun = false))
         assertEquals(WordKind.Other, WordKind.of("so much so that, to such an extent that", noun = false))
         assertEquals(WordKind.Verb, WordKind.of("can, to be able to", noun = false))
+        assertEquals(WordKind.Noun, WordKind.of("damage (to a ship, to cargo)", noun = true))
+        assertEquals(WordKind.Other, WordKind.of("passionately, to distraction", noun = false))
+        assertEquals(WordKind.Verb, WordKind.of("(Québec, informal) to cry", noun = false))
     }
 }

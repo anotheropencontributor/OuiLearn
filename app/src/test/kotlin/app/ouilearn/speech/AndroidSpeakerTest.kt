@@ -261,6 +261,7 @@ class AndroidSpeakerTest {
         tells { onDone(it) }
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
         speaker.speak("demain", Settings())
+        idle()
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(3))
         assertNull("still low while the second is read", audio.lastAbandonedAudioFocusRequest)
         tells { onDone(it) }

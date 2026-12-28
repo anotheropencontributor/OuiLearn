@@ -286,6 +286,30 @@ class BundledDeckTest {
         assertEquals(emptyList(), wrong)
     }
 
+    /** « ça te dit ? / ça vous dit ? » is one title. The other form listed as a synonym would look like another phrase. */
+    @Test
+    fun theTuAndVousFormsOfAPhraseShareItsTitle() {
+        val tu = setOf("tu", "te", "t", "toi", "ton", "ta", "tes")
+        val vous = setOf("vous", "votre", "vos")
+        val irregular = setOf("faites", "dites")
+        fun words(side: String) = side.substringBefore(" +").lowercase().split(' ', '-', '\'', '’').map { it.trim(',', '…', '?', '!') }.filter { it.isNotEmpty() }
+        /** The same words, but for who is spoken to. */
+        fun samePhrase(a: List<String>, b: List<String>): Boolean {
+            val differing = a.zip(b).filter { (x, y) -> x != y }
+            return a.size == b.size && differing.isNotEmpty() && differing.all { (x, y) -> (x in tu && y in vous) || (x !in vous && x[0] == y[0] && (y.endsWith("ez") || y in irregular)) }
+        }
+        fun pair(a: String, b: String) = words(a).let { x -> words(b).let { y -> samePhrase(x, y) || samePhrase(y, x) } }
+        assertTrue(pair("ça te dit ?", "ça vous dit ?") && pair("excusez-moi", "excuse-moi") && pair("vous devriez + infinitif", "tu devrais + infinitif"))
+        assertFalse(pair("à demain", "à ce soir") || pair("tu devrais + infinitif", "tu pourrais + infinitif"))
+        val apart = all.filter { it.type != EntryType.Sentence }.flatMap { e ->
+            val others = (e.variants + e.synonyms).map { it.term }
+            val sides = e.term.split(" / ")
+            others.filter { other -> sides.any { pair(it, other) } }.map { "${e.id}: « $it » belongs in the title" } +
+                others.flatMapIndexed { i, a -> others.drop(i + 1).filter { pair(a, it) }.map { "${e.id}: « $a » and « $it » are one synonym" } }
+        }
+        assertEquals(emptyList(), apart)
+    }
+
     /** Read from either card. Nor is a word listed twice, where a page would show it on two lines. */
     @Test
     fun aWordIsNeverBothTheSameAndTheOpposite() {

@@ -440,6 +440,10 @@ Many will notice the second card only when it comes up as a new word, and answer
 
 The app never joins them by itself. The learner may want both, and only they know what their card was for. So the offer is a quiet panel on the two pages, never on Today or during study, and leaving it alone changes nothing. It stands there only when the French is the same and one card's English is right on the other: « poêle » as "stove" gets no offer to join the frying pan.
 
+### Tu and vous in a title
+
+A phrase with a tu form and a vous form is one card with both in its title, « ça te dit ? / ça vous dit ? ». Under **Synonyms**, the other form would look like a different phrase, and an answer with it would be marked as a synonym. In the title both are simply right, the list shows them at a glance, and a tap on either in a text opens the card. Two cards would teach the same thing twice. The titles are longer, and some take two lines on a phone.
+
 ### Cards from a list
 
 A class or a textbook hands out its words as a list, and typing thirty cards one by one is work that has nothing to do with French. So a list can be pasted or opened as a file, and each line gives a card.

@@ -317,7 +317,7 @@ class PhraseDrillTest {
             Triple(PhraseKind.LinkingWords, "après tout", "puisque"),
             Triple(PhraseKind.LinkingWords, "alors que", "lorsque"),
             Triple(PhraseKind.LinkingWords, "alors que", "pendant que"),
-            Triple(PhraseKind.Constructions, "avoir intérêt à + infinitif", "tu devrais + infinitif"),
+            Triple(PhraseKind.Constructions, "avoir intérêt à + infinitif", "tu devrais / vous devriez + infinitif"),
             Triple(PhraseKind.Expressions, "c'est dommage", "tant pis"),
             Triple(PhraseKind.Expressions, "trop bien", "c'est trop bien"),
             Triple(PhraseKind.Expressions, "à la longue", "petit à petit"),

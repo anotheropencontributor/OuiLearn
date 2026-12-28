@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 40,
+ "version": 41,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -477,7 +477,7 @@
    "id": "tp-quelle-taille",
    "type": "expression",
    "level": "A2",
-   "term": "vous faites quelle taille ?",
+   "term": "vous faites quelle taille ? / tu fais quelle taille ?",
    "en": [
     "what size are you?"
    ],
@@ -485,11 +485,6 @@
     {
      "fr": "— Vous faites quelle taille ? — Du 38.",
      "en": "'What size are you?' 'A 38.'"
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "tu fais quelle taille ?"
     }
    ],
    "notes": "For shoes, ask about la pointure: vous faites quelle pointure ?",

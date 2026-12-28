@@ -84,6 +84,14 @@ After the first *+*, a part after a slash is grammar (*faute de + nom / infiniti
 
 A term typed exactly as the card writes it, notation and all, is right. So is what the voice reads for it (`Punctuation.spoken`: *quelqu'un* for *qqn*, a comma for the slash), since a dictation is typed from that. `AnswerCheckerTest` has each case, and `BundledDeckTest.aWordCardTypedAsItIsShownOrReadIsRight` types every word card each of these ways.
 
+A phrase that changes with the person spoken to has both forms in its title, the usual one first: *ça te dit ? / ça vous dit ?*, *excusez-moi / excuse-moi*. With a *+*, what follows is written once, at the end (*tu devrais / vous devriez + infinitif*). The other form is never a synonym, on this card or as a second entry on another one, and `BundledDeckTest.theTuAndVousFormsOfAPhraseShareItsTitle` fails if it is. A few phrases keep one form:
+
+- those hardly said any other way (*tu parles !*, *je t'aime*, *je me permets de vous relancer*, *vous n'êtes pas sans savoir que…*)
+- those where any person fits, when the note says so (*c'est pas tes oignons*)
+- a bracket that only shows what may follow (*je suis d'accord (avec toi)*)
+
+If either form fits the card's example sentences, add the title to `SAME_SIDES` in `PhraseDrill.kt`, so that a gap to fill in takes both.
+
 Nouns are written without their article (*courriel*, not *un courriel*), and the gender tag shows it. A noun phrase that starts with its article (*un coup de soleil*) has that article's gender. In a linking word or a construction, the first article is part of the phrase (*une fois que*, *le plus*). The app adds un or une, with these exceptions, listed in `Articles`, `NounsWithoutUn`, and `BundledDeckTest`, so a new one is a deliberate choice:
 
 - A name takes le, la, or l' (*le Sénat*, *l'Assemblée nationale*, *le 49.3*). `Articles.isName` tells one by a capital at the start (but not initials such as *CV*), or by a number alone.

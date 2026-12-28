@@ -554,6 +554,7 @@ class PhraseDrill(
             // Someone called « madame » isn't greeted with « salut ».
             "Bonjour madame, comment allez-vous ?" to setOf("salut"),
             // An invitation to come in, not an answer to thanks, and « entrez » is for vous.
+            "Tu devrais en parler à ton médecin." to setOf("vous devriez + infinitif"),
             "Je vous en prie, entrez." to setOf("de rien", "il n'y a pas de quoi", "avec plaisir", "bienvenue", "pas de souci", "je t'en prie"),
             // The card teaches the polite way to order, and « je veux » isn't one.
             "Je voudrais une baguette, s'il vous plaît." to setOf("je veux…"),
@@ -591,6 +592,12 @@ class PhraseDrill(
             "cela dit / ceci dit", "il n'empêche que / n'empêche que", "de manière à / de façon à + infinitif",
             "de peur que / de crainte que + (ne) subjonctif", "s'il vous plaît / s'il te plaît",
             "je vous en prie / je t'en prie", "à tes souhaits / à vos souhaits", "à plus / A+",
+            "tire-toi une bûche / tirez-vous une bûche", "vous n'avez pas tort, mais… / tu n'as pas tort, mais…",
+            "ne t'en fais pas / ne vous en faites pas", "tu devrais / vous devriez + infinitif",
+            "à ta place, je / à votre place, je + conditionnel", "tu aurais pu / vous auriez pu + infinitif",
+            "je vous tiendrai au courant / je te tiendrai au courant", "excusez-moi / excuse-moi", "ça te dit ? / ça vous dit ?",
+            "c'est à toi de / c'est à vous de + infinitif", "tu ferais mieux de / vous feriez mieux de + infinitif",
+            "ne quittez pas / ne quitte pas", "appelez la police ! / appelle la police !", "vous faites quelle taille ? / tu fais quelle taille ?",
         )
         private val SLOTS = setOf("qqn", "qqch", "quelqu'un", "quelque", "infinitif", "nom", "subjonctif")
         private val NOTATION = Regex("""\+\s*([^)]*)""")

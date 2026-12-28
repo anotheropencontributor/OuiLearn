@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 49,
+ "version": 50,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -4617,7 +4617,7 @@
    "id": "attache-ta-tuque",
    "type": "expression",
    "level": "B2",
-   "term": "attache ta tuque (avec de la broche)",
+   "term": "attache ta tuque (avec de la broche) / attachez vos tuques",
    "en": [
     "hold on to your hat",
     "brace yourself"
@@ -5313,7 +5313,7 @@
    "id": "se-tirer-une-buche",
    "type": "expression",
    "level": "B2",
-   "term": "tire-toi une bûche",
+   "term": "tire-toi une bûche / tirez-vous une bûche",
    "en": [
     "pull up a chair",
     "have a seat"
@@ -13468,7 +13468,7 @@
    "id": "je-suis-desole-pour-toi",
    "type": "expression",
    "level": "B1",
-   "term": "je suis désolé(e) pour toi",
+   "term": "je suis désolé(e) pour toi / je suis désolé(e) pour vous",
    "en": [
     "I'm sorry to hear that",
     "I'm sorry for you"
@@ -13480,9 +13480,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "je suis désolé(e) pour vous"
-    },
     {
      "term": "ça me fait de la peine pour toi"
     },
@@ -14109,7 +14106,7 @@
    "id": "vous-n-avez-pas-tort",
    "type": "expression",
    "level": "B2",
-   "term": "vous n'avez pas tort, mais…",
+   "term": "vous n'avez pas tort, mais… / tu n'as pas tort, mais…",
    "en": [
     "you have a point, but…"
    ],
@@ -14120,9 +14117,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "tu n'as pas tort, mais…"
-    },
     {
      "term": "c'est vrai, mais…"
     },
@@ -14528,7 +14522,7 @@
    "id": "ne-t-en-fais-pas",
    "type": "expression",
    "level": "B1",
-   "term": "ne t'en fais pas",
+   "term": "ne t'en fais pas / ne vous en faites pas",
    "en": [
     "don't worry"
    ],
@@ -14539,9 +14533,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "ne vous en faites pas"
-    },
     {
      "term": "t'inquiète",
      "register": "familier",
@@ -14554,7 +14545,7 @@
      "region": "qc"
     },
     {
-     "term": "ne vous inquiétez pas"
+     "term": "ne t'inquiète pas / ne vous inquiétez pas"
     },
     {
      "term": "rassure-toi"
@@ -14628,7 +14619,7 @@
    "id": "tu-devrais",
    "type": "construction",
    "level": "A2",
-   "term": "tu devrais + infinitif",
+   "term": "tu devrais / vous devriez + infinitif",
    "en": [
     "you should",
     "you ought to"
@@ -14644,9 +14635,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "vous devriez + infinitif"
-    },
     {
      "term": "à ta place, je…"
     },
@@ -14677,7 +14665,7 @@
    "id": "a-ta-place",
    "type": "construction",
    "level": "B1",
-   "term": "à ta place, je + conditionnel",
+   "term": "à ta place, je / à votre place, je + conditionnel",
    "en": [
     "if I were you, I'd…"
    ],
@@ -14692,9 +14680,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "à votre place, je + conditionnel"
-    },
     {
      "term": "si j'étais toi, je…"
     },
@@ -14721,7 +14706,7 @@
    "id": "tu-aurais-pu",
    "type": "construction",
    "level": "B2",
-   "term": "tu aurais pu + infinitif",
+   "term": "tu aurais pu / vous auriez pu + infinitif",
    "en": [
     "you could have (done something)"
    ],
@@ -14736,9 +14721,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "vous auriez pu + infinitif"
-    },
     {
      "term": "tu aurais dû + infinitif",
      "note": "You should have: only for a reproach."
@@ -14761,7 +14743,7 @@
    "id": "je-vous-tiendrai-au-courant",
    "type": "expression",
    "level": "B1",
-   "term": "je vous tiendrai au courant",
+   "term": "je vous tiendrai au courant / je te tiendrai au courant",
    "en": [
     "I'll keep you posted"
    ],
@@ -14772,9 +14754,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "je te tiendrai au courant"
-    },
     {
      "term": "je ne manquerai pas de vous informer",
      "register": "soutenu"
@@ -15415,14 +15394,11 @@
    ],
    "synonyms": [
     {
-     "term": "comment allez-vous ?"
+     "term": "comment allez-vous ? / comment vas-tu ?"
     },
     {
      "term": "ça va ?",
      "register": "familier"
-    },
-    {
-     "term": "comment vas-tu ?"
     },
     {
      "term": "ça roule ?",
@@ -15731,7 +15707,7 @@
    "type": "expression",
    "level": "A1",
    "rank": 17,
-   "term": "excusez-moi",
+   "term": "excusez-moi / excuse-moi",
    "en": [
     "excuse me",
     "sorry"
@@ -15747,14 +15723,11 @@
      "term": "pardon"
     },
     {
-     "term": "excuse-moi",
-     "note": "With someone you call tu."
-    },
-    {
      "term": "désolé(e)",
      "note": "I'm sorry."
     }
    ],
+   "notes": "« Excuse-moi » is for someone you call tu.",
    "uses": [
     "apologise",
     "help",
@@ -15856,7 +15829,7 @@
    "type": "expression",
    "level": "A1",
    "rank": 45,
-   "term": "pouvez-vous répéter, s'il vous plaît ?",
+   "term": "pouvez-vous répéter, s'il vous plaît ? / tu peux répéter ?",
    "en": [
     "could you repeat that, please?"
    ],
@@ -15872,10 +15845,6 @@
     },
     {
      "term": "comment ?"
-    },
-    {
-     "term": "tu peux répéter ?",
-     "register": "familier"
     },
     {
      "term": "quoi ?",
@@ -15943,7 +15912,7 @@
    "type": "expression",
    "level": "A1",
    "rank": 39,
-   "term": "vous parlez anglais ?",
+   "term": "vous parlez anglais ? / tu parles anglais ?",
    "en": [
     "do you speak English?"
    ],
@@ -15957,10 +15926,6 @@
     {
      "term": "parlez-vous anglais ?",
      "register": "soutenu"
-    },
-    {
-     "term": "tu parles anglais ?",
-     "register": "familier"
     }
    ],
    "uses": [
@@ -16377,15 +16342,11 @@
      "term": "pardon"
     },
     {
-     "term": "excusez-moi"
+     "term": "excusez-moi / excuse-moi"
     },
     {
      "term": "désolé !",
      "register": "familier"
-    },
-    {
-     "term": "excuse-moi",
-     "note": "With someone you call tu."
     },
     {
      "term": "je te demande pardon"
@@ -20989,7 +20950,7 @@
    "id": "occupe-toi-de-tes-oignons",
    "type": "expression",
    "level": "B2",
-   "term": "occupe-toi de tes oignons",
+   "term": "occupe-toi de tes oignons / occupez-vous de vos oignons",
    "en": [
     "mind your own business"
    ],
@@ -21001,10 +20962,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "occupez-vous de vos oignons",
-     "register": "familier"
-    },
     {
      "term": "mêle-toi de tes oignons",
      "register": "familier"
@@ -22952,7 +22909,7 @@
    "id": "ca-te-dit",
    "type": "expression",
    "level": "A2",
-   "term": "ça te dit ?",
+   "term": "ça te dit ? / ça vous dit ?",
    "en": [
     "do you feel like it?, are you up for it?"
    ],
@@ -22961,12 +22918,6 @@
     {
      "fr": "On va au cinéma ce soir, ça te dit ?",
      "en": "We're going to the cinema tonight, are you up for it?"
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "ça vous dit ?",
-     "register": "familier"
     }
    ],
    "tags": [
@@ -40276,7 +40227,7 @@
    "id": "c-est-a-toi-de",
    "type": "construction",
    "level": "B1",
-   "term": "c'est à toi de + infinitif",
+   "term": "c'est à toi de / c'est à vous de + infinitif",
    "en": [
     "it's your turn to",
     "it's up to you to"
@@ -40290,11 +40241,6 @@
     {
      "fr": "C'est à toi de décider, pas à moi.",
      "en": "It's up to you to decide, not me."
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "c'est à vous de + infinitif"
     }
    ],
    "notes": "Any person can follow à: c'est à moi de, c'est à Paul de. C'est à toi alone also says who owns something: it's yours.",
@@ -40313,7 +40259,7 @@
    "id": "tu-ferais-mieux-de",
    "type": "construction",
    "level": "B1",
-   "term": "tu ferais mieux de + infinitif",
+   "term": "tu ferais mieux de / vous feriez mieux de + infinitif",
    "en": [
     "you'd better",
     "you would do better to"
@@ -40330,9 +40276,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "vous feriez mieux de + infinitif"
-    },
     {
      "term": "tu devrais + infinitif"
     },
@@ -45943,7 +45886,7 @@
    "id": "ne-quittez-pas",
    "type": "expression",
    "level": "A2",
-   "term": "ne quittez pas",
+   "term": "ne quittez pas / ne quitte pas",
    "en": [
     "hold the line (please)"
    ],
@@ -45958,7 +45901,7 @@
      "term": "restez en ligne"
     }
    ],
-   "notes": "Said on the phone. To someone you call tu: « ne quitte pas ».",
+   "notes": "Said on the phone.",
    "uses": [
     "phone"
    ],
@@ -47496,7 +47439,7 @@
    "id": "appelez-la-police",
    "type": "expression",
    "level": "A2",
-   "term": "appelez la police !",
+   "term": "appelez la police ! / appelle la police !",
    "en": [
     "call the police!"
    ],
@@ -75488,7 +75431,7 @@
    "id": "comment-allez-vous",
    "type": "expression",
    "level": "A1",
-   "term": "comment allez-vous ?",
+   "term": "comment allez-vous ? / comment vas-tu ?",
    "en": [
     "how are you?"
    ],
@@ -75503,7 +75446,7 @@
      "term": "comment ça va ?"
     }
    ],
-   "notes": "The polite question, with vous. To a friend: comment vas-tu ?, or simply ça va ?",
+   "notes": "More polite than « comment ça va ? », also with tu. To a friend, « ça va ? » is enough.",
    "uses": [
     "greet"
    ],

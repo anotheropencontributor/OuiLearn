@@ -627,8 +627,12 @@ internal class Expressions(private val words: WordIndex) {
             "d'ailleurs" -> next in OF || !isFormOf(before, setOf("venir")) || ',' in text.substring(tokens[i - 1].end, tokens[i].start)
             // « Je ne sais pas », « je ne sais pas comment faire », but « je ne sais pas nager » can't.
             "je ne sais pas" -> next == "comment" || !infinitiveSoon(following)
-            // « Ne quittez pas, je vous la passe », but « ne quittez pas la salle ».
-            "ne quittez pas" -> next == null || following.take(3) == listOf("s", "il", "vous")
+            // « Ne quittez pas, je vous la passe », but « ne quittez pas la salle » and « il ne quitte pas ».
+            "ne quittez pas / ne quitte pas" -> opens && (next == null || following.take(3) == listOf("s", "il", "vous") || following.take(3) == listOf("s", "il", "te"))
+            // « Vite, appelle la police ! », but « mon voisin appelle la police ».
+            "appelez la police ! / appelle la police !" -> opens
+            // « Comment vas-tu ? », but « comment vas-tu faire ? » and « comment vas-tu à l'école ? ».
+            "comment allez-vous ? / comment vas-tu ?" -> !infinitiveSoon(following) && next !in setOf("à", "au", "aux", "en", "chez")
             // « Non, c'est beau, j'ai fini » in Québec, but « c'est beau, la neige », « oui, c'est beau », and « c'est trop beau ».
             "c'est beau" -> n == 3 && tokens.getOrNull(i - 1)?.text in REFUSALS
             // « Tu es dans le champ » is wrong, but « les vaches sont dans le champ » in a field, and « on est dans le champ de
@@ -1287,7 +1291,7 @@ internal class Expressions(private val words: WordIndex) {
         /** Constructions [constructionFits] knows a lookalike of. */
         private val OWN_CHECK = setOf(
             "ça va ?", "et toi ? / et vous ?", "qu'est-ce qu'il y a ?", "qu'est-ce que c'est ?", "je dois y aller", "j'arrive !",
-            "je ne sais pas", "ne quittez pas", "c'est beau", "être dans le champ", "comme tu veux / comme vous voulez",
+            "je ne sais pas", "ne quittez pas / ne quitte pas", "appelez la police ! / appelle la police !", "comment allez-vous ? / comment vas-tu ?", "c'est beau", "être dans le champ", "comme tu veux / comme vous voulez",
             "et si + imparfait", "que de + nom", "que ne + verbe", "des plus + adjectif", "n'était / n'eût été + nom", "c'est à qui + futur",
             "pour avoir / être + participe passé", "il reste + nom", "il faut + infinitif / nom", "il y a", "il y avait",
             "faute de + nom / infinitif", "en être à + infinitif / nom", "le temps de + infinitif / que + subjonctif",
@@ -1403,6 +1407,7 @@ internal class Expressions(private val words: WordIndex) {
         )
         /** Words called out, by the card that has them. The same words are also a noun, an adjective, or a verb. */
         val CALLED_OUT = mapOf(
+            "excusez-moi" to "excusez-moi", "excuse-moi" to "excusez-moi",
             "bravo" to "bravo", "pardon" to "pardon", "attention" to "attention", "coucou" to "coucou", "ciao" to "ciao", "tchao" to "ciao",
             "mince" to "mince", "stop" to "stop", "santé" to "sante", "allez" to "allez", "voyons" to "voyons", "allons-y" to "allons-y", "vive" to "vive",
         )

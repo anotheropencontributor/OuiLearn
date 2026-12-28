@@ -101,7 +101,7 @@ class ExpressionWordsTest {
     @Test
     fun theNotationOfACardIsNotRead() {
         assertEquals(listOf("falloir", "peu"), of("il s'en est fallu de peu (que + subjonctif)"))
-        assertTrue("attache ta tuque (avec de la broche)" in using("broche", "nom"))
+        assertTrue("attache ta tuque (avec de la broche) / attachez vos tuques" in using("broche", "nom"))
         for (e in listed) assertTrue(words.of(e.id).none { it.term in setOf("infinitif", "subjonctif", "adjectif", "nom") }, e.term)
     }
 

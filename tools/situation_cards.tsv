@@ -73,10 +73,10 @@ reproach	en-faire-tout-un-fromage	# en faire tout un fromage
 reproach	en-faire-tout-un-plat	# en faire tout un plat
 reproach	faire-la-sourde-oreille	# faire la sourde oreille
 reproach	mettre-son-grain-de-sel	# mettre son grain de sel
-reproach	occupe-toi-de-tes-oignons	# occupe-toi de tes oignons
+reproach	occupe-toi-de-tes-oignons	# occupe-toi de tes oignons / occupez-vous de vos oignons
 reproach	tourner-autour-du-pot	# tourner autour du pot
 promise	faire-de-son-mieux	# faire de son mieux
-invite	ca-te-dit	# ça te dit ?
+invite	ca-te-dit	# ça te dit ? / ça vous dit ?
 invite	et-si-imparfait	# et si + imparfait
 invite	pourquoi-ne-pas	# pourquoi ne pas + infinitif
 invite	avoir-envie-de	# avoir envie de
@@ -85,7 +85,7 @@ invite	ca-marche	# ça marche
 invite	lx-volontiers-adv	# volontiers
 phone	coup-de-fil	# passer un coup de fil (à qqn)
 phone	excusez-moi-de-vous-deranger	# excusez-moi de vous déranger / excuse-moi de te déranger
-phone	pouvez-vous-repeter	# pouvez-vous répéter, s'il vous plaît ?
+phone	pouvez-vous-repeter	# pouvez-vous répéter, s'il vous plaît ? / tu peux répéter ?
 unwell	tp-avoir-mal-a	# avoir mal à…
 unwell	tp-se-sentir-mal	# ne pas se sentir bien
 unwell	tp-attraper-froid	# attraper froid

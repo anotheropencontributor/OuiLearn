@@ -14,6 +14,7 @@ package app.ouilearn.core
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.EnglishMeaning
 import app.ouilearn.core.answer.Verdict
+import app.ouilearn.core.answer.WordKind
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -350,5 +351,19 @@ class AnswerFormsTest {
         assertTrue(EnglishMeaning.isOfPhrase("(s'habituer à) to get used to", "habituer"))
         assertFalse(EnglishMeaning.isOfPhrase("(informal) cop", "flic"))
         assertTrue(EnglishMeaning.isOfPhrase("(une lunette) telescope", "lunettes"))
+        // Nor does the French form a meaning belongs to: « la manche » is a round as « la tournée » is.
+        assertTrue(alike("(la) round, set", "round (of drinks)"))
+        // A verb whose first meaning has its pronoun answers for that meaning, a later one doesn't.
+        assertFalse(EnglishMeaning.isOfPhrase("(se dépêcher) to hurry", "dépêcher", first = true))
+        assertTrue(EnglishMeaning.isOfPhrase("(se tenir) to stand, to behave", "tenir"))
+        assertTrue(EnglishMeaning.isOfPhrase("(s'habituer à) to get used to", "habituer", first = true))
+    }
+
+    /** "To the right" is no verb, so « à droite » isn't compared with verbs. */
+    @Test
+    fun toTheRightIsNoVerb() {
+        assertEquals(WordKind.Other, WordKind.of("on the right, to the right", noun = false))
+        assertEquals(WordKind.Other, WordKind.of("so much so that, to such an extent that", noun = false))
+        assertEquals(WordKind.Verb, WordKind.of("can, to be able to", noun = false))
     }
 }

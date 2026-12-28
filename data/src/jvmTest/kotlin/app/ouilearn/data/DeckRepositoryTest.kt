@@ -139,6 +139,8 @@ class DeckRepositoryTest {
             Entry(id = "mener", type = EntryType.Word, level = Level.B1, term = "mener", en = listOf("to take, to lead"), pos = "verbe"),
             Entry(id = "la", type = EntryType.Word, level = Level.A1, term = "là", en = listOf("there", "here"), pos = "adverbe"),
             Entry(id = "ci", type = EntryType.Word, level = Level.A2, term = "ci", en = listOf("here"), pos = "adverbe", antonyms = listOf(Alternative("là"))),
+            Entry(id = "depecher", type = EntryType.Word, level = Level.A2, term = "dépêcher", en = listOf("(se dépêcher) to hurry", "to dispatch"), pos = "verbe"),
+            Entry(id = "hater", type = EntryType.Word, level = Level.C1, term = "hâter", en = listOf("to hasten", "(se hâter) to hurry"), pos = "verbe"),
             Entry(id = "user-1", type = EntryType.Word, level = Level.A1, term = "bibine", en = listOf("drink")),
         )
         val fresh = memoryDatabase()
@@ -155,6 +157,9 @@ class DeckRepositoryTest {
             assertEquals(emptySet<String>(), alsoRight("canette"))
             assertEquals(setOf("influer"), alsoRight("influencer"))
             assertEquals(emptySet<String>(), alsoRight("influence"))
+            // « Dépêcher » is taught as « se dépêcher », while « se hâter » comes second on its card.
+            assertEquals(setOf("dépêcher"), alsoRight("hater"))
+            assertEquals(emptySet<String>(), alsoRight("depecher"))
             // Opposites can share an English word.
             assertEquals(emptySet<String>(), alsoRight("suivre"))
             assertEquals("only the other card lists it", emptySet<String>(), alsoRight("la"))

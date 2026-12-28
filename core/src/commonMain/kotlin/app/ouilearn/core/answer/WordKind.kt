@@ -26,8 +26,8 @@ enum class WordKind {
     ;
 
     companion object {
-        /** A meaning given with "to": "to speak", "can, to be able to", "(se taire) to be quiet", "not to care". */
-        private val VERB_MEANING = Regex("(^|[,;)] ?)(not )?to ")
+        /** A meaning given with "to": "to speak", "can, to be able to", "(se taire) to be quiet", "not to care", but not "to the right". */
+        private val VERB_MEANING = Regex("(^|[,;)] ?)(not )?to (?!the |such )")
 
         /** The kind of a word known only by its first meaning and by whether it has a gender, as a [noun] does. */
         fun of(meaning: String, noun: Boolean): WordKind = when {

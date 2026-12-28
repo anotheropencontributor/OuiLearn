@@ -69,7 +69,7 @@ object AnkiExporter {
         val alternatives = entry.variants + entry.synonyms
         if (alternatives.isNotEmpty()) {
             parts += "≈ " + alternatives.joinToString(", ") { alt ->
-                escape(alt.term) + (alt.register?.let { " <small>(${label(it)})</small>" } ?: "")
+                escape(alt.term) + (alt.register?.takeIf { it != Register.Neutral }?.let { " <small>(${label(it)})</small>" } ?: "")
             }
         }
         if (entry.antonyms.isNotEmpty()) parts += "≠ " + entry.antonyms.joinToString(", ") { escape(it.term) }

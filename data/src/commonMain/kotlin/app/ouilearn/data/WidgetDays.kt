@@ -37,7 +37,7 @@ object WidgetDays {
     }
 
     /** When the study day of [now] and each of the following ones starts. */
-    fun starts(now: Long, dayStartHour: Int, zone: TimeZone = TimeZone.currentSystemDefault()): List<Long> {
+    fun starts(now: Long, dayStartHour: Int, zone: TimeZone = currentZone()): List<Long> {
         val studyDay = StudyDay(dayStartHour, zone)
         val today = studyDay.date(now)
         return (0 until DAYS).map { studyDay.startOf(today.plus(it, DateTimeUnit.DAY)) }

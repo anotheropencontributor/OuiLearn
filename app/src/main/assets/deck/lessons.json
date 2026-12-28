@@ -1,5 +1,5 @@
 {
- "version": 12,
+ "version": 14,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -25319,7 +25319,6 @@
      "passer-l-eponge",
      "chien-et-chat",
      "dire-du-mal-de",
-     "s-en-prendre-a",
      "se-serrer-les-coudes",
      "taper-dans-l-oeil",
      "loin-des-yeux"
@@ -37314,14 +37313,17 @@
      "maille-a-partir",
      "sans-ambages",
      "a-bon-escient",
-     "a-l-insu-de",
      "jeter-son-devolu-sur",
-     "faire-fi-de",
      "faire-amende-honorable",
      "de-guerre-lasse",
      "avoir-voix-au-chapitre",
      "de-charybde-en-scylla",
      "tant-s-en-faut"
+    ],
+    "constructions": [
+     "a-l-insu-de",
+     "aux-depens-de",
+     "faire-fi-de"
     ]
    }
   },
@@ -38013,10 +38015,15 @@
     "c2-older-french"
    ],
    "practice": {
-    "expressions": [
+    "constructions": [
      "ne-serait-ce-que",
+     "ne-fut-ce-que",
+     "fut-ce"
+    ],
+    "expressions": [
      "coute-que-coute",
-     "vaille-que-vaille"
+     "vaille-que-vaille",
+     "quoi-qu-il-en-coute"
     ]
    }
   },

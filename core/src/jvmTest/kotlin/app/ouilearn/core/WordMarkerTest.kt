@@ -1170,6 +1170,7 @@ class WordMarkerTest {
             "À plus !" to "À plus=tp-a-plus",
             "Tant qu'il pleut, je reste." to "Tant qu'=tant-que",
             "Lâche pas !" to "Lâche pas=lache-pas",
+            "Lâchez pas, vous êtes presque rendus !" to "Lâchez pas=lache-pas",
             "Pour finir, on a mangé un dessert." to "Pour finir=pour-finir",
             "Au fait, tu viens ?" to "Au fait=au-fait",
             "Au pire, on prendra un taxi." to "Au pire=au-pire",
@@ -1852,6 +1853,14 @@ class WordMarkerTest {
             Triple("je-ne-sais-pas", "Je ne sais pas comment faire.", "Je ne sais pas mentir."),
             Triple("ne-quittez-pas", "Ne quittez pas, je vous la passe.", "Ne quittez pas la salle."),
             Triple("ne-quittez-pas", "Ne quittez pas s'il vous plaît.", "Ne quittez pas s'il pleut."),
+            Triple("ne-quittez-pas", "Ne quitte pas, je te la passe.", "Il ne quitte pas."),
+            Triple("comment-allez-vous", "Salut Paul, comment vas-tu ?", "Comment vas-tu faire ?"),
+            Triple("comment-allez-vous", "Comment vas-tu en ce moment ?", "Comment vas-tu en ville ?"),
+            Triple("ca-te-dit", "Un café, ça vous dit ?", "Ça vous dit quelque chose ?"),
+            Triple("ca-me-dit-quelque-chose", "Ça te dit quelque chose ?", "Ça te dit de venir ?"),
+            Triple("appelez-la-police", "Vite, appelle la police !", "Mon voisin appelle la police."),
+            Triple("excusez-moi", "Excusez-moi pour le dérangement.", "Elle s'est excusée."),
+            Triple("excusez-moi", "Excuse-moi, tu as l'heure ?", "Il faut excuser son retard."),
             Triple("c-est-beau", "Non, c'est beau, j'ai fini.", "C'est beau, la neige, le soir !"),
             Triple("c-est-beau", "OK, c'est beau.", "Oui, c'est beau, la mer."),
             Triple("etre-dans-le-champ", "Tu es dans le champ.", "Les vaches sont dans le champ."),
@@ -2173,7 +2182,7 @@ class WordMarkerTest {
         fun opened(text: String, form: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(form, ignoreCase = true) }?.word?.id
 
         assertEquals("et-comment", opened("Tu viens ? Et comment !", "et comment"))
-        assertEquals("lx-comment-adv", opened("Et comment vas-tu ?", "comment"))
+        assertEquals("lx-comment-adv", opened("Et comment fait-on ?", "comment"))
         assertEquals("a-l-avenir", opened("À l'avenir, préviens-moi.", "à l'avenir"))
         assertEquals("lx-avenir-noun", opened("Il pense à l'avenir.", "avenir"))
         assertEquals("lx-avenir-noun", opened("On réfléchit à l'avenir de la ville.", "avenir"))

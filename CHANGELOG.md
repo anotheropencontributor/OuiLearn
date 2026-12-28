@@ -2,6 +2,23 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 2.2.0 (versionCode 31)
+
+This version makes the word list smoother. Your progress stays as it is.
+
+### Words and expressions
+
+- Expressions with a tu and a vous form now show both in their title, such as « ça te dit ? / ça vous dit ? » and « excusez-moi / excuse-moi ». A tap on either one in a text opens the card.
+- Cards are now written the same way. Labels such as *informal* come first, each sense has a line of its own, and British and American words are marked where they stand side by side. Nouns of several words give their plural, and abbreviations their full form.
+- About 30 phrases that need something after them, such as « faire partie de », moved from the expressions to the constructions.
+- More answers count as another way to say it, among them reflexive verbs such as « se précipiter ».
+- Fixed some inaccuracies in the notes and levels.
+
+### Browse and search
+
+- The word list opens more smoothly, and so does a change between **All**, **Words**, and **Expressions**.
+- The level stands at the same height in every row of the word list.
+
 ## 2.1.0 (versionCode 30)
 
 Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). There are 37 new lessons, 22 new texts, about 1,300 new words, and more than 600 new expressions, constructions, and linking phrases. The lessons are in a new order, so that each one builds on those before it. A word's page leads to its synonyms, to the expressions that use it, and to the lessons and texts where it comes up. You can also paste a word list from class and turn it into cards.

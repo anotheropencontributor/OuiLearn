@@ -171,7 +171,7 @@ def labelled(entry, alternative, cards):
 HOMOGRAPH_NOTE = re.compile(r"\s*(Also the (grammar word|number) « [^»]+ »: |With a noun or a pronoun after it, « [^»]+ » is the grammar word: ).*?\.$")
 
 # The note build_frequency_deck.other_note writes. A card marked m./f. has both words in its meanings.
-OTHER_GENDER_NOTE = re.compile(r"^Also (feminine|masculine): [^.]*”\.\s*")
+OTHER_GENDER_NOTE = re.compile(r"^Also (feminine|masculine): [^.]*'\.\s*")
 
 
 def differences(entries):
@@ -191,6 +191,8 @@ def differences(entries):
         if entry["term"] != spelling:
             found.append((entry, "term", spelling))
         fix = builder.FIXES.get(key)
+        if fix and len(fix) > 4:
+            sys.exit(f"tools/frequency_fixes.tsv: {key[0]} has {len(fix)} meanings, and a card shows four. Join two, or leave one out.")
         if fix and entry["en"] != fix[:4]:
             found.append((entry, "en", fix[:4]))
         register = builder.REGISTER_FIXES.get(key)
@@ -216,6 +218,8 @@ def differences(entries):
         notes = current if note and note in current else HOMOGRAPH_NOTE.sub("", current).strip()
         # A note from these tables is all the card says, but for a grammar word's: it takes the place of an older one.
         own_note = builder.CARD_NOTES.get(key) or builder.PLURAL_NOTES.get(key[0]) or builder.WARNING_NOTES.get(key[0])
+        # A gloss stands in single quotes in every note.
+        notes = re.sub("“([^”]*)”", r"'\1'", notes)
         if own_note and own_note not in notes:
             notes = own_note
         # « For glasses, French uses the plural » is what the title says by itself.

@@ -65,6 +65,18 @@ internal object FrenchNotation {
     }
 
     /**
+     * Each half of « tu devrais / vous devriez + infinitif » with what follows, as a card for it alone would write
+     * it: « tu devrais + infinitif ». None for a term without both a slash and, after it, a single +.
+     */
+    fun halves(term: String): List<String> {
+        val plus = PLUS.find(term) ?: return emptyList()
+        val head = term.substring(0, plus.range.first)
+        val tail = term.substring(plus.range.first)
+        if (!SLASH.containsMatchIn(head) || PLUS.findAll(tail).count() > 1) return emptyList()
+        return slashParts(head, sharedStart = true).map { it + tail }
+    }
+
+    /**
      * The parts of « a / b ». A link word alone after the slash replaces the one before it, and the
      * phrase is right without either: « avoir envie de / que ». With [sharedStart], in a term that
      * goes on with a +, or has a gap, any single word does the same: « après avoir / être + participe

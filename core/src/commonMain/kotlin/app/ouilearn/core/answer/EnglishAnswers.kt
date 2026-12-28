@@ -113,7 +113,7 @@ internal object EnglishAnswers {
     private fun englishOptions(meaning: String, word: Boolean, whole: Boolean = false): List<String> =
         (listOf(meaning) + if (whole) emptyList() else answersIn(meaning, word)).flatMap { part ->
             val spelled = withLettersInWord(part)
-            listOf(part) + spelled.map { it.replace(ANY_BRACKET, " ") } + spelled.flatMap { withBracketWords(it) }
+            listOf(part) + spelled.map { it.replace(ANY_BRACKET, " ") } + spelled.flatMap { withBracketWords(it) + withBracketWords(it.replace(FIRST_BRACKET, "")) }
         }.flatMap { if (ANY_BRACKET.containsMatchIn(it)) listOf(it) else listOf(it) + slashed(it) }.flatMap { option ->
             val either = if (word) EITHER.matchEntire(option.trim()) else null
             if (either == null) listOf(option) else {
@@ -210,6 +210,8 @@ internal object EnglishAnswers {
         normalize(plainCharacters(text).replace(GAP, " ").replace(ENGLISH_CLOCK, "$1 $2 $3m").replace(ENGLISH_MARKS, " "), accents = false)
 
     private val ANY_BRACKET = Regex("\\([^)]*\\)|\\[[^\\]]*]")
+    /** The labels and the French form before a meaning: "to get on someone's nerves" is typed without the (informal) of its card. */
+    private val FIRST_BRACKET = Regex("^\\([^)]*\\) ")
     private val LETTERS_IN_WORD = Regex("(?<=\\p{L})\\((\\p{L}{1,2})\\)")
     private val AND_SO_ON = Regex("\\b(?:etc\\.?|e\\.g\\.,?)|…")
     private val SPACED_SLASH = Regex("\\s+/\\s+")

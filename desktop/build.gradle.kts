@@ -125,6 +125,8 @@ val testClassesPerJvm = 5
 tasks.withType<Test>().configureEach {
     maxHeapSize = testHeap
     forkEvery = testClassesPerJvm.toLong()
+    // Each JVM needs its heap, so there is only one unless the machine has nothing else to do, as in CI.
+    maxParallelForks = providers.gradleProperty("ouilearn.desktopTestForks").map { it.toInt() }.getOrElse(1)
     jvmArgs(macGestureTests)
     systemProperty("ouilearn.test.version", appVersion)
     systemProperty("ouilearn.test.installerVersion", installerVersion)

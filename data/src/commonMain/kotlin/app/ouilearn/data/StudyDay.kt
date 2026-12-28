@@ -25,6 +25,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
@@ -40,7 +41,7 @@ private const val DAY_MS = 86_400_000L
  * The hour is read on the clock, so on the night the clocks change the day still starts at 4 AM,
  * not an hour early or late: the study day around the change is 23 or 25 hours long instead.
  */
-class StudyDay(dayStartHour: Int, private val zone: TimeZone = TimeZone.currentSystemDefault()) {
+class StudyDay(dayStartHour: Int, private val zone: TimeZone = currentZone()) {
     private val hour = dayStartHour.coerceIn(0, 23)
 
     fun date(time: Long): LocalDate {
@@ -64,7 +65,7 @@ class StudyDay(dayStartHour: Int, private val zone: TimeZone = TimeZone.currentS
     }
 
     /** When [date]'s study day starts. An hour the clocks skip starts it at the first moment after. */
-    fun startOf(date: LocalDate): Long = LocalDateTime(date, LocalTime(hour, 0)).toInstant(zone).toEpochMilliseconds()
+    fun startOf(date: LocalDate): Long = LocalDateTime(date, LocalTime(hour, 0)).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE).toEpochMilliseconds()
 
     /** Adds up quarter-hour review counts by study day, keyed by epoch day. */
     fun byDay(quarters: List<DayCount>): Map<Long, DayCount> =

@@ -36,43 +36,56 @@ class EnglishMeaning private constructor(val word: String, private val sense: Se
      */
     fun mayMatch(other: EnglishMeaning): Boolean = word == other.word && if (sense.isEmpty()) takes && other.sense.isNotEmpty() else other.sense.isEmpty()
 
-    /** "Colours" and "colour", but not "cards" and "car". */
-    private fun String.isFormOf(word: String) = startsWith(word) && drop(word.length) in ENDINGS
-
     companion object {
         private val ENDINGS = setOf("s", "es", "d", "ed", "ing", "al", "ly", "er", "y")
 
+        /** "Colours" and "colour", but not "cards" and "car". */
+        private fun String.isFormOf(word: String) = startsWith(word) && drop(word.length) in ENDINGS
+
         /** The meanings in a [gloss] such as "to get back (an object), to recover", in its order. */
-        fun of(gloss: String): List<EnglishMeaning> = EnglishAnswers.answersIn(EnglishSpelling.canonical(gloss)).mapNotNull { part ->
-            val word = part.replace(BRACKETED, " ").replace(SPACES, " ").trim().removePrefix("to ").replace(ARTICLE, "").trim()
-            if (word.length < 3) return@mapNotNull null
+        fun of(gloss: String): List<EnglishMeaning> = of(gloss, emptySet())
+
+        /** The card's own word in a bracket doesn't tell its meanings from another card's: "(les vieux) old people" on « vieux ». */
+        fun of(entry: Entry): List<EnglishMeaning> {
+            val own = WORD.findAll(entry.term.lowercase()).map { it.value }.filter { it.length > 1 }.toSet()
+            return entry.en.flatMap { of(it, own) }
+        }
+
+        private fun of(gloss: String, own: Set<String>): List<EnglishMeaning> = EnglishAnswers.answersIn(EnglishSpelling.canonical(gloss)).mapNotNull { part ->
+            val meaning = part.replace(BRACKETED, " ").replace(SPACES, " ").trim().removePrefix("to ").replace(ARTICLE, "").trim()
+            if (meaning.length < 3) return@mapNotNull null
             val inside = BRACKETED.findAll(part).flatMap { WORD.findAll(it.value) }.map { it.value }.toList()
-            EnglishMeaning(word, inside.filter { it.length > 1 && it !in NO_SENSE }.toSet(), takes = inside.any { it in OBJECTS })
+            EnglishMeaning(meaning, inside.filter { word -> word.length > 1 && word !in NO_SENSE && own.none { word == it || word.isFormOf(it) } }.toSet(), takes = inside.any { it in OBJECTS })
         }
 
-        fun of(entry: Entry): List<EnglishMeaning> = entry.en.flatMap(::of)
-
-        /** [gloss] is the meaning of a phrase with [term] in it, "(s'habituer à) to get used to" for « habituer », not of the word itself. */
-        fun isOfPhrase(gloss: String, term: String): Boolean {
-            val named = NAMED.find(gloss)?.groupValues?.get(1)?.lowercase() ?: return false
-            // « menottes » isn't the word in "(une menotte) little hand".
+        /**
+         * [gloss] is the meaning of a phrase with [term] in it, "(s'habituer à) to get used to" for « habituer », not of
+         * the word itself. As its [first] meaning, a verb is taught with its pronoun: "(se dépêcher) to hurry" is « dépêcher ».
+         */
+        fun isOfPhrase(gloss: String, term: String, first: Boolean = false): Boolean {
+            val named = NAMED.find(gloss)?.groupValues?.get(1)?.lowercase()?.split(',')?.map { it.trim() } ?: return false
+            if (first && ("se $term" in named || "s'$term" in named)) return false
+            // « menottes » isn't the word in "(une menotte) little hand", but « aide » is in "(un aide, une aide) helper".
+            if (named.any { it.replace(FRENCH_ARTICLE, "") == term }) return false
             val words = listOf(term) + uninflected(term).filterNot { it.second }.map { it.first }
-            return named != term && named.split(' ', '\'').any { it in words }
+            return named.any { phrase -> phrase.split(' ', '\'').any { it in words } }
         }
 
-        private val NAMED = Regex("^\\(([^):,]+)\\)")
+        /** The first bracket: the labels, and then the French the meaning belongs to, "(Québec, informal, se brancher)". */
+        private val NAMED = Regex("^\\(([^):]+)\\)")
+        private val FRENCH_ARTICLE = Regex("^(?:une?|des|l[ea]s?) |^l'")
         private val BRACKETED = Regex("\\(.*?\\)")
         private val SPACES = Regex("\\s+")
         private val WORD = Regex("\\p{L}+")
         private val OBJECTS = setOf("someone", "somebody", "something", "doing", "do")
         private val ARTICLE = Regex("^an? (?!(?:little|few|lot|bit)$)")
 
-        /** Words of a bracket that don't say which sense is meant: labels, someone and something, and small words. */
+        /** Words of a bracket that don't say which sense is meant: labels, someone and something, the French articles, and small words. */
         private val NO_SENSE = setOf(
-            "informal", "slang", "formal", "literary", "old", "dated", "vulgar", "rare", "regional", "historical", "figurative", "uk", "us", "british",
+            "informal", "very", "slang", "coarse", "humorous", "formal", "literary", "old", "dated", "vulgar", "rare", "regional", "historical", "figurative", "uk", "us", "british",
             "american", "canada", "canadian", "france", "québec", "quebec", "especially", "someone", "somebody", "something", "one", "oneself", "eg",
             "etc", "the", "an", "of", "in", "on", "at", "to", "for", "with", "by", "from", "off", "about", "as", "or", "and", "that", "its",
-            "do", "doing", "done", "having", "be", "being", "general",
+            "do", "doing", "done", "having", "be", "being", "general", "le", "la", "les", "un", "une", "des", "se",
         )
     }
 }

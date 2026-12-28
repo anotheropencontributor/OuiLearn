@@ -46,6 +46,7 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.StudyDay
+import app.ouilearn.data.currentZone
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.NoteRoute
 import app.ouilearn.ui.StudyRoute
@@ -82,7 +83,6 @@ import app.ouilearn.ui.theme.LocalAccents
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import kotlin.time.Instant
-import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -241,6 +241,6 @@ internal fun lastChanged(changed: Long, pasted: Boolean): String {
     val today = day.date(changed) == day.date(nowMillis())
     if (pasted) return if (today) stringResource(Res.string.note_pasted_today) else stringResource(Res.string.note_pasted, noteDay(changed, alone = false))
     if (!today) return stringResource(Res.string.note_changed, noteDay(changed, alone = false))
-    val time = Instant.fromEpochMilliseconds(changed).toLocalDateTime(TimeZone.currentSystemDefault())
+    val time = Instant.fromEpochMilliseconds(changed).toLocalDateTime(currentZone())
     return stringResource(Res.string.note_changed_today, timeOfDay(time.hour * 60 + time.minute))
 }

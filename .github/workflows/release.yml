@@ -25,7 +25,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    # Long enough to wait for CI, which stops at 45 minutes, plus a queue.
+    # Long enough to wait for CI, whose jobs stop after 50 minutes in all, plus a queue.
     timeout-minutes: 70
     permissions:
       contents: read

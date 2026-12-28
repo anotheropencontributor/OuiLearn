@@ -25,7 +25,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import org.junit.After
 import org.junit.Assert.assertFalse
@@ -62,7 +62,7 @@ class StreakTripTest {
         db.close()
     }
 
-    private fun at(hour: Int): Long = LocalDateTime(date.year, date.month, date.day, hour, 0).toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds()
+    private fun at(hour: Int): Long = LocalDateTime(date.year, date.month, date.day, hour, 0).toInstant(currentZone(), TransitionHandler.USE_OFFSET_BEFORE).toEpochMilliseconds()
 
     private suspend fun reviews(hour: Int, count: Int = 2): List<Long> = List(count) {
         db.reviews().insert(

@@ -225,6 +225,7 @@ def check_alternative_labels(entries: dict[str, dict], errors: list[tuple[str, s
         errors.append(("Labels", f"check_repo.py OTHER_LABELS: ({entry_id}, « {term} ») is no longer needed"))
 
 
+IN_GUILLEMETS = re.compile("«[^»]*»")
 BRACKETS = re.compile(r"\([^()]*\)")
 VERB_START = re.compile(r"(not )?to\b|(can|could|may|must|shall|should|will)\b", re.IGNORECASE)
 
@@ -238,6 +239,9 @@ def bare_verbs(entry: dict, gloss: str) -> list[str]:
 
 
 def check_decks(errors: list[tuple[str, str]]) -> None:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import card_standards
+
     index = json.loads((DECK_DIR / "index.json").read_text(encoding="utf-8"))
     all_entries: dict[str, dict] = {}
     core_terms: set[str] = set()
@@ -256,8 +260,10 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
                     errors.append(("English style", f"{meta['file']}:{entry['id']} English gloss contains an em dash (—)"))
                 for part in bare_verbs(entry, gloss):
                     errors.append(("Verb meanings", f"{meta['file']}:{entry['id']} « {gloss} » needs \"to\" before \"{part}\", or Conjugation practice refuses it"))
-            note = entry.get("note") or ""
-            if "—" in note:
+            for fault in card_standards.faults(entry):
+                errors.append(("Card standards", f"{meta['file']}:{entry['id']} {fault}"))
+            # In a French dialogue, the dash opens an answer.
+            if "—" in IN_GUILLEMETS.sub("", entry.get("notes") or ""):
                 errors.append(("English style", f"{meta['file']}:{entry['id']} note contains an em dash (—)"))
 
     # Check grammar.json does not duplicate core.json terms (unless it adds elided forms not in forms.json, e.g. puisqu').

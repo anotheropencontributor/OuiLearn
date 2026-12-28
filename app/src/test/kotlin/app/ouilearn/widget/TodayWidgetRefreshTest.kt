@@ -31,7 +31,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -52,9 +53,9 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], application = Application::class)
 class TodayWidgetRefreshTest {
-    private val zone = TimeZone.of("Europe/Paris")
+    private val zone = TimeZoneContext.System.get("Europe/Paris")
 
-    private fun at(text: String) = LocalDateTime.parse(text).toInstant(zone).toEpochMilliseconds()
+    private fun at(text: String) = LocalDateTime.parse(text).toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE).toEpochMilliseconds()
 
     @Test
     fun theAlarmNeverWakesThePhoneAndGoesToTheWidget() {

@@ -179,6 +179,8 @@ sudo apt install ./OuiLearn-Linux-*-amd64.deb     # Debian, Ubuntu, Linux Mint
 sudo dnf install ./OuiLearn-Linux-*-x86_64.rpm    # Fedora
 ```
 
+KDE’s software centre, Discover, says “Full Access: Can access everything on the system” about every package of this kind, because a `.deb` or `.rpm` isn’t kept apart from the rest of the system (sandboxed). Once installed, OuiLearn runs with the rights of your own account, not as an administrator, and makes no network connections. If you’d rather have it sandboxed, take the [Flatpak](#flatpak). It sees only the files in your home folder and has no network access.
+
 On Ubuntu 24.04 and Linux Mint 22, a fault in the system’s input method (IBus 1.5.29) can lose the ^ and ¨ you type before a letter, in OuiLearn and in other Java apps. The accent buttons under each field still work. To get the keys back, start OuiLearn with `XMODIFIERS=@im=none /opt/ouilearn/bin/OuiLearn`.
 
 #### Updating

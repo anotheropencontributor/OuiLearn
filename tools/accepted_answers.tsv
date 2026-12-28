@@ -410,6 +410,7 @@ aller-droit-au-but	to cut to the chase
 aller-droit-au-but	to come straight to the point
 aller-infinitif	going to
 aller-infinitif	to be gonna
+aller-infinitif	near future
 allez	go
 allez	go on
 allez	go for it
@@ -2880,7 +2881,6 @@ en-faire-tout-un-plat	to make a mountain out of a molehill
 en-faire-tout-un-plat	to make a fuss about something
 en-faire-tout-un-plat	to make a fuss
 en-faire-tout-un-plat	to make a song and dance about something
-en-faire-tout-un-plat	to make a big fuss
 en-faire-tout-un-plat	to make a big deal of something
 en-faire-tout-un-plat	to make a big deal of it
 en-faire-toute-une-histoire	to make a song and dance about it
@@ -5821,7 +5821,6 @@ lx-bronzer-verb	to get a suntan
 lx-bronzer-verb	to get tanned
 lx-bronzer-verb	to sunbathe
 lx-bronzer-verb	to suntan
-lx-brosser-verb	to brush your teeth
 lx-brouillon-noun	rough draft
 lx-brouter-verb	to browse
 lx-bruitage-noun	sound effect
@@ -9220,6 +9219,7 @@ lx-occuper-verb	to look after
 lx-odeur-noun	scent
 lx-odorat-noun	smell
 lx-oeil-noun	eyes
+lx-oeillere-noun	blinker
 lx-offrir-verb	to gift
 lx-offrir-verb	to give a present
 lx-offusquer-verb	to be offended
@@ -10575,10 +10575,10 @@ lx-seance-noun	screening
 lx-sec-adj	skinny
 lx-seche-cheveux-noun	blow dryer
 lx-seche-cheveux-noun	hairdrier
-lx-seche-linge-noun	tumble dryer
 lx-seche-linge-noun	dryer
 lx-seche-linge-noun	clothes dryer
 lx-seche-linge-noun	drier
+lx-seche-linge-noun	tumble drier
 lx-secher-verb	to dry off
 lx-secher-verb	to skip class
 lx-secher-verb	to skip school
@@ -10804,6 +10804,7 @@ lx-stock-noun	inventory
 lx-stopper-verb	to halt
 lx-store-noun	awning
 lx-store-noun	blinds
+lx-strass-noun	rhinestone
 lx-strategique-adj	strategical
 lx-stresser-verb	to stress
 lx-stresser-verb	to be stressed
@@ -11204,7 +11205,6 @@ lx-trucage-noun	special effects
 lx-trucider-verb	to murder
 lx-trucmuche-noun	thingamajig
 lx-truffe-noun	chocolate truffle
-lx-tube-noun	hit song
 lx-tuile-noun	bad luck
 lx-tuile-noun	misfortune
 lx-tumulte-noun	turmoil
@@ -14733,12 +14733,12 @@ tp-boite-de-nuit	disco
 tp-bon-marche	low-cost
 tp-brancher	to connect
 tp-brancher	to disconnect
-tp-bras-de-fer	a showdown
-tp-bras-de-fer	a power struggle
-tp-bras-de-fer	a trial of strength
-tp-bras-de-fer	a battle of wills
-tp-bras-de-fer	a test of strength
-tp-bras-de-fer	an arm wrestle
+tp-bras-de-fer	showdown
+tp-bras-de-fer	power struggle
+tp-bras-de-fer	trial of strength
+tp-bras-de-fer	battle of wills
+tp-bras-de-fer	test of strength
+tp-bras-de-fer	arm wrestle
 tp-c-est-chaud	it's difficult
 tp-c-est-chaud	it's hard
 tp-c-est-chaud	it's dicey
@@ -15155,9 +15155,9 @@ tp-langue-de-bois	political speak
 tp-langue-maternelle	native tongue
 tp-langue-maternelle	mother language
 tp-lettre-de-motivation	application letter
-tp-levee-de-boucliers	an uproar
-tp-levee-de-boucliers	a public outcry
-tp-levee-de-boucliers	a strong protest
+tp-levee-de-boucliers	uproar
+tp-levee-de-boucliers	public outcry
+tp-levee-de-boucliers	strong protest
 tp-levee-de-boucliers	widespread protest
 tp-machine-a-laver	washer
 tp-maillot-de-bain	bathing suit
@@ -15320,12 +15320,12 @@ tp-remplir-un-formulaire	to fill a form
 tp-remplir-un-formulaire	to fill out the form
 tp-remplir-un-formulaire	to complete the form
 tp-remplir-un-formulaire	to fill a form in
-tp-rentree-litteraire	the autumn publishing launch
-tp-rentree-litteraire	the literary season
-tp-rentree-litteraire	the publishing season
-tp-rentree-litteraire	the autumn literary season
-tp-rentree-litteraire	the start of the literary season
-tp-rentree-litteraire	the autumn book season
+tp-rentree-litteraire	autumn publishing launch
+tp-rentree-litteraire	literary season
+tp-rentree-litteraire	publishing season
+tp-rentree-litteraire	autumn literary season
+tp-rentree-litteraire	start of the literary season
+tp-rentree-litteraire	autumn book season
 tp-reseaux-sociaux	social networking sites
 tp-reseaux-sociaux	social networks
 tp-retraite-personne	pensioner

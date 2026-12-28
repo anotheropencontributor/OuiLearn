@@ -14,6 +14,7 @@ package app.ouilearn.core
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.EnglishMeaning
 import app.ouilearn.core.answer.Verdict
+import app.ouilearn.core.answer.WordKind
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -146,7 +147,7 @@ class AnswerFormsTest {
         construction("décider de + infinitif", "to decide to").takes("to decide to", "to decide", "decide", "to decide to do")
         construction("aimer + infinitif", "to like (doing)").takes("to like doing", "to like to", "to like")
         construction("avoir peur (de)", "to be afraid of").takes("to be afraid")
-        construction("beaucoup de + nom", "a lot of").takes("a lot")
+        construction("beaucoup de", "a lot of").takes("a lot")
         construction("arrêter de + infinitif", "to stop (doing)").run { takes("to stop doing", "to stop"); refuses("to stop to") }
         construction("en raison de", "because of").refuses("because")
         construction("être sur le point de + infinitif", "to be about to").refuses("to be about", "to be")
@@ -350,5 +351,38 @@ class AnswerFormsTest {
         assertTrue(EnglishMeaning.isOfPhrase("(s'habituer à) to get used to", "habituer"))
         assertFalse(EnglishMeaning.isOfPhrase("(informal) cop", "flic"))
         assertTrue(EnglishMeaning.isOfPhrase("(une lunette) telescope", "lunettes"))
+        // Nor does the French form a meaning belongs to: « la manche » is a round as « la tournée » is.
+        assertTrue(alike("(la) round, set", "round (of drinks)"))
+        // A verb whose first meaning has its pronoun answers for that meaning, a later one doesn't.
+        assertFalse(EnglishMeaning.isOfPhrase("(se dépêcher) to hurry", "dépêcher", first = true))
+        assertTrue(EnglishMeaning.isOfPhrase("(se tenir) to stand, to behave", "tenir"))
+        assertTrue(EnglishMeaning.isOfPhrase("(s'habituer à) to get used to", "habituer", first = true))
+        // The French form comes after the labels.
+        assertFalse(EnglishMeaning.isOfPhrase("(informal, se pointer) to show up", "pointer", first = true))
+        assertTrue(EnglishMeaning.isOfPhrase("(Québec, informal, se brancher) to make up one's mind", "brancher"))
+        // An article is no phrase.
+        assertFalse(EnglishMeaning.isOfPhrase("(un aide, une aide) helper", "aide"))
+    }
+
+    /** A label before the French form or before the meaning changes nothing about what is right. */
+    @Test
+    fun aLabelDoesNotHideAnAnswer() {
+        val checker = AnswerChecker()
+        val show = card("pointer", "to point", "(informal, se pointer) to show up", type = EntryType.Word, pos = "verbe")
+        assertEquals(Verdict.Alternative, checker.checkFrench("se pointer", show, Region.France).verdict)
+        val annoy = card("gonfler", "to inflate", "(informal) to get on (someone's) nerves", type = EntryType.Word, pos = "verbe")
+        assertEquals(Verdict.Correct, checker.checkEnglish("to get on someone's nerves", annoy).verdict)
+        assertEquals(Verdict.Correct, checker.checkEnglish("to get on nerves", annoy).verdict)
+    }
+
+    /** "To the right" is no verb, so « à droite » isn't compared with verbs. */
+    @Test
+    fun toTheRightIsNoVerb() {
+        assertEquals(WordKind.Other, WordKind.of("on the right, to the right", noun = false))
+        assertEquals(WordKind.Other, WordKind.of("so much so that, to such an extent that", noun = false))
+        assertEquals(WordKind.Verb, WordKind.of("can, to be able to", noun = false))
+        assertEquals(WordKind.Noun, WordKind.of("damage (to a ship, to cargo)", noun = true))
+        assertEquals(WordKind.Other, WordKind.of("passionately, to distraction", noun = false))
+        assertEquals(WordKind.Verb, WordKind.of("(Québec, informal) to cry", noun = false))
     }
 }

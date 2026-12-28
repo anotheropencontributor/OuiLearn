@@ -533,7 +533,7 @@ private fun AlternativeLine(
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 if (target == AlternativeTarget.Words) FrenchPhrase(fr(alt.term), style) else Text(saidInFrench(fr(alt.term)), style = style)
-                CardTags(region = alt.region, register = alt.register.takeIf { settings.showRegister }, gender = alt.gender)
+                CardTags(region = alt.region, register = alt.register.takeIf { settings.showRegister && it != Register.Neutral }, gender = alt.gender)
             }
             wording?.let {
                 Text(stringResource(Res.string.alternative_for, fr(it)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

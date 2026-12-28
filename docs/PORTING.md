@@ -49,7 +49,7 @@ The Free Software Foundation holds that the App Store's terms conflict with the 
 ## Rules for shared code
 
 - Logic that isn't about one platform goes in `core/src/commonMain`, or in `data/src/commonMain` when it reads or writes learner data.
-- In `commonMain`, use only Kotlin's standard library and kotlinx libraries, plus Room and DataStore in `data` and Compose Multiplatform in `ui`. Time and dates go through `kotlin.time` and kotlinx-datetime.
+- In `commonMain`, use only Kotlin's standard library and kotlinx libraries, plus Room and DataStore in `data` and Compose Multiplatform in `ui`. Time and dates go through `kotlin.time` and kotlinx-datetime. The device's time zone comes from `currentZone()` in `data`, which also takes the short names a computer can be set to, such as `EST`; the library's own way fails on those.
 - Tests go in `commonTest`, which every platform runs, or in `jvmTest` when they read the repository's files. A new `expect` function in `core` gets a test in `commonTest`.
 - Read and write backups through `BackupFile`, and move progress from renamed IDs through `IdUpdater`, so both work the same everywhere.
 - Learner data follows [DATA.md](DATA.md): stable IDs, [stable stored names](DATA.md#stored-names), and a backup format that only grows.

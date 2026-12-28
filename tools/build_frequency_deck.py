@@ -151,7 +151,8 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                ("raffut", "nom"), ("gonflant", "adjectif"), ("buller", "verbe"), ("retaper", "verbe"),
                ("dépourvoir", "verbe")}
 # Wiktionary has no label, or a stronger one than the word carries today.
-REGISTER_FIXES = {("truc", "nom"): "familier",
+REGISTER_FIXES = {("truc", "nom"): "familier", ("goal", "nom"): "familier", ("pécore", "nom"): "familier",
+                  ("allant", "adjectif"): "littéraire", ("logis", "nom"): "littéraire", ("présente", "nom"): "soutenu",
                   ("dépuceler", "verbe"): "familier", ("grognasse", "nom"): "vulgaire",
                   ("crevure", "nom"): "populaire", ("engrosser", "verbe"): "populaire",
                   ("tapin", "nom"): "populaire",
@@ -364,7 +365,7 @@ NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravo
 # which rest on other descriptions of Québec French. Wiktionary's labels give no region, so without
 # this they would be listed for both. A word with the mark on only some of its meanings stays out
 # (« basket », « moufle »), and so does one Québec's own media use (« parking », « pull », « shopping »).
-FRANCE_ONLY = {("grognasse", "nom"), ("mec", "nom"), ("pote", "nom"), ("frangin", "nom"), ("clope", "nom"),
+FRANCE_ONLY = {("pécore", "nom"), ("grognasse", "nom"), ("mec", "nom"), ("pote", "nom"), ("frangin", "nom"), ("clope", "nom"),
                ("toubib", "nom"), ("nana", "nom"), ("bosser", "verbe"), ("môme", "nom"), ("mouflet", "nom"),
                ("flingue", "nom"), ("enfoiré", "nom"), ("salopard", "nom"), ("nichon", "nom"),
                ("gonzesse", "nom"), ("kiné", "nom"), ("tonton", "nom"), ("branleur", "nom"), ("emmerde", "nom"), ("keum", "nom"),
@@ -3819,7 +3820,7 @@ def other_note(lemma, main, ranked):
             article = "la" if other[0].startswith("f") else "le"
             if lemma[0] in "aeiouéèêhâîôû":
                 article = "l’"
-            note = f"Also {'feminine' if other[0].startswith('f') else 'masculine'}: {article}{'' if article.endswith('’') else ' '}{lemma} means “{gloss}”."
+            note = f"Also {'feminine' if other[0].startswith('f') else 'masculine'}: {article}{'' if article.endswith('’') else ' '}{lemma} means '{gloss}'."
     return note
 
 
@@ -3867,7 +3868,7 @@ WARNING_NOTES = {
     "gosse": "In Québec, say « enfant » or « jeune ».",
     "tapette": "Said of a person, « tapette » is a homophobic slur, and a strong one in Québec. "
                "For the tool, « une tapette à mouches » is always safe.",
-    "bamboula": "Also feminine: la bamboula means “a wild party” (informal). Said of a person, « bamboula » is a racist slur.",
+    "bamboula": "Also feminine: la bamboula means 'a wild party' (informal). Said of a person, « bamboula » is a racist slur.",
     "chien": "« Une chienne » is a female dog; said of a woman, it is a vulgar insult.",
     "chatte": "« Un chat » is the usual word for any cat.",
     "handicapé": "« Personne handicapée » is preferred today: the noun on its own can offend.",
@@ -3893,6 +3894,7 @@ WARNING_NOTES = {
 }
 # Notes on one card of a word that has several, such as the adjective « marron » beside the noun.
 CARD_NOTES = {
+    ("das", "nom"): "Short for « débit d'absorption spécifique ».",
     ("bogue", "nom"): "« Un bogue » is a bug in a computer or a program.",
     ("crêpe", "nom"): "« Le crêpe » is a light fabric with a crinkled surface.",
     ("micro-onde", "nom"): "The oven is « le micro-ondes », also spelt « le micro-onde ».",
@@ -3902,6 +3904,12 @@ CARD_NOTES = {
     ("demi", "adjectif"): "Before a noun, it never changes: une demi-heure. After « et », it takes an e with a feminine "
                           "noun: une heure et demie, but un an et demi.",
     ("comédien", "nom"): "A comedian, who makes people laugh, is « un comique » or « un humoriste ».",
+    ("assister", "verbe"): "False friend: 'to assist' is most often aider.",
+    ("actuel", "adjectif"): "False friend: 'actual' is réel or véritable.",
+    ("déception", "nom"): "False friend: 'deception' is une tromperie.",
+    ("éventuel", "adjectif"): "False friend: 'eventual' is final.",
+    ("renoi", "nom"): "Verlan of « noir ».",
+    ("ripou", "adjectif"): "Verlan of « pourri ».",
     ("cuisinier", "nom"): "« Une cuisinière » is also the cooker in a kitchen.",
     ("fermer", "verbe"): "« Fermer la lumière » and « fermer la télé » are informal. The usual verb is « éteindre ».",
     ("ouvrir", "verbe"): "« Ouvrir la lumière » and « ouvrir la télé » are informal. The usual verb is « allumer ».",

@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 40,
+ "version": 47,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -37,7 +37,7 @@
      "en": "I was born in Lyon in 1998."
     }
    ],
-   "notes": "From naître. Feminine: née. Être né is used for the date and place of birth.",
+   "notes": "From naître. Être né is used for the date and place of birth.",
    "feminine": [
     "née"
    ]
@@ -85,6 +85,7 @@
     }
    ],
    "notes": "French uses avoir, not être, for age: not « je suis vingt-cinq ».",
+   "pos": "loc. verbale",
    "tags": [
     "everyday basics"
    ]
@@ -371,7 +372,7 @@
    "level": "A2",
    "term": "baskets",
    "en": [
-    "trainers, sneakers"
+    "trainers (UK), sneakers (US)"
    ],
    "gender": "fpl",
    "pos": "nom",
@@ -477,7 +478,7 @@
    "id": "tp-quelle-taille",
    "type": "expression",
    "level": "A2",
-   "term": "vous faites quelle taille ?",
+   "term": "vous faites quelle taille ? / tu fais quelle taille ?",
    "en": [
     "what size are you?"
    ],
@@ -485,11 +486,6 @@
     {
      "fr": "— Vous faites quelle taille ? — Du 38.",
      "en": "'What size are you?' 'A 38.'"
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "tu fais quelle taille ?"
     }
    ],
    "notes": "For shoes, ask about la pointure: vous faites quelle pointure ?",
@@ -589,7 +585,7 @@
      "card": "tp-centre-commercial"
     }
    ],
-   "notes": "Also written « centre d'achat ». « Centre commercial » is used in Québec too. Plural: des centres d'achats.",
+   "notes": "Also spelt « centre d'achat ». « Centre commercial » is used in Québec too. Plural: des centres d'achats.",
    "accept": [
     "mall"
    ]
@@ -821,7 +817,7 @@
   },
   {
    "id": "tp-il-fait-beau",
-   "type": "construction",
+   "type": "expression",
    "level": "A1",
    "term": "il fait beau",
    "en": [
@@ -839,7 +835,7 @@
    ],
    "notes": "Weather uses il fait: il fait chaud, froid, mauvais, il fait 20 degrés. But il pleut, il neige, il y a du vent.",
    "tags": [
-    "everyday basics"
+    "weather and colour idioms"
    ],
    "accept": [
     "it's a nice day",
@@ -1013,7 +1009,7 @@
   },
   {
    "id": "tp-faire-du-sport",
-   "type": "construction",
+   "type": "expression",
    "level": "A1",
    "term": "faire du sport",
    "en": [
@@ -1031,7 +1027,7 @@
    ],
    "notes": "Faire de + a sport (faire du vélo, de la natation); jouer à + a game (jouer au foot, aux cartes); jouer de + an instrument (jouer du piano).",
    "tags": [
-    "everyday basics"
+    "daily life"
    ],
    "accept": [
     "to do exercise",
@@ -1169,7 +1165,7 @@
    "level": "A2",
    "term": "maillot de bain",
    "en": [
-    "swimsuit, swimming costume",
+    "swimsuit, swimming costume (UK)",
     "swimming trunks"
    ],
    "gender": "m",
@@ -1281,7 +1277,6 @@
      "en": "The company has two hundred employees."
     }
    ],
-   "notes": "Feminine: salariée.",
    "synonyms": [
     {
      "term": "employé"
@@ -1301,11 +1296,10 @@
    "level": "A2",
    "term": "CV",
    "en": [
-    "CV",
-    "résumé"
+    "CV (UK), résumé (US)"
    ],
    "gender": "m",
-   "pos": "nom",
+   "pos": "abréviation",
    "examples": [
     {
      "fr": "Envoyez votre CV et une lettre de motivation.",
@@ -1318,7 +1312,8 @@
      "gender": "m",
      "register": "soutenu"
     }
-   ]
+   ],
+   "definition": "curriculum vitæ"
   },
   {
    "id": "tp-horaires",
@@ -1391,6 +1386,7 @@
      "card": "qc-lettre-de-presentation"
     }
    ],
+   "notes": "Plural: des lettres de motivation.",
    "accept": [
     "application letter"
    ]
@@ -1460,8 +1456,7 @@
    "level": "B1",
    "term": "poser un jour de congé",
    "en": [
-    "to take a day off",
-    "to book a day off"
+    "to take a day off, to book a day off"
    ],
    "examples": [
     {
@@ -1492,10 +1487,9 @@
    "id": "tp-etre-debordee",
    "type": "expression",
    "level": "B1",
-   "term": "être débordé(e)",
+   "term": "être débordé",
    "en": [
-    "to be swamped",
-    "to be snowed under"
+    "to be swamped, to be snowed under"
    ],
    "examples": [
     {
@@ -1584,7 +1578,8 @@
     }
    ],
    "gender": "m",
-   "pos": "nom"
+   "pos": "nom",
+   "notes": "Plural: des ordres du jour."
   },
   {
    "id": "tp-je-me-permets-de-vous-relancer",
@@ -1592,8 +1587,7 @@
    "level": "B2",
    "term": "je me permets de vous relancer",
    "en": [
-    "I'm following up on my previous message",
-    "just a gentle reminder"
+    "I'm following up on my previous message, just a gentle reminder"
    ],
    "examples": [
     {
@@ -1625,8 +1619,7 @@
    "level": "A2",
    "term": "cordialement",
    "en": [
-    "kind regards",
-    "best regards"
+    "kind regards, best regards"
    ],
    "examples": [
     {
@@ -1664,8 +1657,7 @@
    "level": "B1",
    "term": "poser sa candidature",
    "en": [
-    "to apply (for a job)",
-    "to put oneself forward"
+    "to apply (for a job), to put oneself forward"
    ],
    "examples": [
     {
@@ -1713,7 +1705,7 @@
      "card": "qc-entrevue-d-emploi"
     }
    ],
-   "notes": "In Québec, the usual word is une entrevue d'emploi."
+   "notes": "In Québec, the usual word is une entrevue d'emploi. Plural: des entretiens d'embauche."
   },
   {
    "id": "tp-compte-rendu",
@@ -1732,6 +1724,7 @@
      "en": "Who is writing up the minutes of the meeting?"
     }
    ],
+   "notes": "Plural: des comptes rendus.",
    "accept": [
     "account",
     "review",
@@ -1907,7 +1900,6 @@
      "en": "My father has been retired since last year."
     }
    ],
-   "notes": "Feminine: retraitée.",
    "feminine": [
     "retraitée"
    ],
@@ -2010,7 +2002,7 @@
      "en": "She's a very busy businesswoman."
     }
    ],
-   "notes": "Feminine: femme d'affaires. Plural: des hommes d'affaires, des femmes d'affaires.",
+   "notes": "Plural: des hommes d'affaires, des femmes d'affaires.",
    "feminine": [
     "femme d'affaires"
    ],
@@ -2113,6 +2105,14 @@
    ],
    "gender": "fpl",
    "pos": "nom",
+   "variants": [
+    {
+     "term": "urgence",
+     "gender": "f",
+     "region": "qc",
+     "card": "lx-urgence-noun"
+    }
+   ],
    "notes": "In Québec it is often singular: « aller à l'urgence ».",
    "accept": [
     "ER",
@@ -2173,7 +2173,8 @@
      "en": "Her back hurts."
     }
    ],
-   "notes": "à + le = au, à + les = aux: j'ai mal au ventre, aux dents.",
+   "notes": "« À » and « le » become « au », and « à » and « les » become « aux »: j'ai mal au ventre, aux dents.",
+   "pos": "loc. verbale",
    "tags": [
     "everyday basics"
    ],
@@ -2200,8 +2201,7 @@
    "level": "A2",
    "term": "ne pas se sentir bien",
    "en": [
-    "to feel unwell",
-    "not to feel well"
+    "to feel unwell, not to feel well"
    ],
    "examples": [
     {
@@ -2270,7 +2270,8 @@
      "gender": "m",
      "card": "tp-conge-de-maladie"
     }
-   ]
+   ],
+   "notes": "Plural: des arrêts maladie."
   },
   {
    "id": "tp-conge-de-maladie",
@@ -2295,7 +2296,8 @@
      "region": "fr",
      "card": "tp-arret-maladie"
     }
-   ]
+   ],
+   "notes": "Plural: des congés de maladie."
   },
   {
    "id": "tp-generaliste",
@@ -2324,7 +2326,8 @@
     {
      "term": "généraliste"
     }
-   ]
+   ],
+   "notes": "Plural: des médecins généralistes."
   },
   {
    "id": "tp-medecin-de-famille",
@@ -2349,6 +2352,7 @@
      "card": "tp-generaliste"
     }
    ],
+   "notes": "Plural: des médecins de famille.",
    "accept": [
     "family physician",
     "general practitioner"
@@ -2386,6 +2390,7 @@
      "card": "qc-carte-soleil"
     }
    ],
+   "notes": "Plural: des cartes Vitale.",
    "accept": [
     "French health insurance card",
     "health card"
@@ -2426,6 +2431,7 @@
      "card": "qc-carte-soleil"
     }
    ],
+   "notes": "Plural: des cartes d'assurance maladie.",
    "accept": [
     "health card"
    ]
@@ -2436,8 +2442,7 @@
    "level": "A2",
    "term": "attraper froid",
    "en": [
-    "to catch a cold",
-    "to catch a chill"
+    "to catch a cold, to catch a chill"
    ],
    "examples": [
     {
@@ -2509,7 +2514,8 @@
     }
    ],
    "gender": "f",
-   "pos": "nom"
+   "pos": "nom",
+   "notes": "Plural: des prises de sang."
   },
   {
    "id": "tp-se-casser",
@@ -2927,8 +2933,7 @@
    "level": "B1",
    "term": "faire escale",
    "en": [
-    "to stop over",
-    "to have a layover"
+    "to stop over, to have a layover"
    ],
    "examples": [
     {
@@ -3060,8 +3065,7 @@
    "level": "A1",
    "term": "tout droit",
    "en": [
-    "straight ahead",
-    "straight on"
+    "straight ahead, straight on"
    ],
    "examples": [
     {
@@ -3069,7 +3073,7 @@
      "en": "Keep going straight, then turn left."
     }
    ],
-   "pos": "adverbe",
+   "pos": "loc. adverbiale",
    "tags": [
     "daily life",
     "adverb phrases"
@@ -3100,6 +3104,7 @@
    ],
    "gender": "f",
    "pos": "nom",
+   "notes": "Plural: des heures de pointe.",
    "accept": [
     "busy time",
     "peak hour",
@@ -3134,7 +3139,7 @@
    "level": "A2",
    "term": "tramway",
    "en": [
-    "tram, streetcar"
+    "tram (UK), streetcar (US)"
    ],
    "gender": "m",
    "pos": "nom",
@@ -3195,7 +3200,7 @@
    "level": "A2",
    "term": "rond-point",
    "en": [
-    "roundabout, traffic circle"
+    "roundabout (UK), traffic circle (US)"
    ],
    "gender": "m",
    "pos": "nom",
@@ -3212,7 +3217,7 @@
    "level": "A2",
    "term": "sac à dos",
    "en": [
-    "backpack, rucksack"
+    "backpack, rucksack (UK)"
    ],
    "gender": "m",
    "pos": "nom",
@@ -3384,7 +3389,7 @@
      "en": "The travel agency booked our tickets."
     }
    ],
-   "notes": "Also written agence de voyage. Plural: des agences de voyages.",
+   "notes": "Also spelt agence de voyage. Plural: des agences de voyages.",
    "accept": [
     "travel agent",
     "travel bureau"
@@ -3571,8 +3576,7 @@
    "level": "A1",
    "term": "faire les courses",
    "en": [
-    "to do the shopping",
-    "to go grocery shopping"
+    "to do the shopping, to go grocery shopping"
    ],
    "examples": [
     {
@@ -3678,8 +3682,7 @@
    "level": "A2",
    "term": "à emporter",
    "en": [
-    "to take away",
-    "to go"
+    "to take away (UK), to go (US)"
    ],
    "examples": [
     {
@@ -3721,8 +3724,7 @@
    "level": "A2",
    "term": "pour emporter",
    "en": [
-    "to take away",
-    "to go"
+    "to take away (UK), to go (US)"
    ],
    "examples": [
     {
@@ -4114,7 +4116,7 @@
      "card": "tp-beurre-d-arachide"
     }
    ],
-   "notes": "Also written beurre de cacahuètes or cacahouète."
+   "notes": "Also spelt beurre de cacahuètes or cacahouète."
   },
   {
    "id": "tp-micro-ondes",
@@ -4132,7 +4134,7 @@
      "en": "Heat your plate up in the microwave."
     }
    ],
-   "notes": "Short for un four à micro-ondes. The spelling stays the same in the plural."
+   "notes": "Short for un four à micro-ondes. The plural doesn't change: des micro-ondes."
   },
   {
    "id": "tp-salle-de-bains",
@@ -4150,7 +4152,7 @@
      "en": "The bathroom is at the end of the corridor."
     }
    ],
-   "notes": "In France the toilet is often in a separate room: les toilettes, les WC."
+   "notes": "In France the toilet is often in a separate room: les toilettes, les WC. Plural: des salles de bains."
   },
   {
    "id": "tp-meuble",
@@ -4262,6 +4264,7 @@
    "gender": "m",
    "pos": "nom",
    "region": "fr",
+   "notes": "Plural: des états des lieux.",
    "accept": [
     "inventory check",
     "inventory of fixtures",
@@ -4327,7 +4330,7 @@
      "card": "tp-trois-pieces"
     }
    ],
-   "notes": "Also written « 4 1/2 ». Québec counts every room, the kitchen included, plus « et demie » for the bathroom.",
+   "notes": "Also spelt « 4 1/2 ». Québec counts every room, the kitchen included, plus « et demie » for the bathroom.",
    "accept": [
     "2-bedroom apartment"
    ]
@@ -4338,8 +4341,7 @@
    "level": "A2",
    "term": "faire le ménage",
    "en": [
-    "to do the cleaning",
-    "to clean the house"
+    "to do the cleaning, to clean the house"
    ],
    "examples": [
     {
@@ -4620,7 +4622,8 @@
      "region": "qc",
      "card": "qc-carte-de-debit"
     }
-   ]
+   ],
+   "notes": "Plural: des cartes bancaires."
   },
   {
    "id": "tp-especes",
@@ -4775,6 +4778,7 @@
      "card": "lx-hypotheque-noun"
     }
    ],
+   "notes": "Plural: des prêts immobiliers.",
    "accept": [
     "housing loan"
    ]
@@ -4828,9 +4832,10 @@
     }
    ],
    "gender": "m",
-   "pos": "nom",
+   "pos": "abréviation",
    "region": "fr",
-   "notes": "Relevé d'identité bancaire. In Québec you'd give « un spécimen de chèque » or your « numéro de compte »."
+   "notes": "In Québec you'd give « un spécimen de chèque » or your « numéro de compte ».",
+   "definition": "relevé d'identité bancaire"
   },
   {
    "id": "tp-trente-sous",
@@ -4856,7 +4861,7 @@
      "gender": "f"
     }
    ],
-   "notes": "Also written « trente sous ». It doesn't change in the plural: deux trente-sous. The name dates from when a piastre was worth 120 sous, so a quarter of it was worth thirty.",
+   "notes": "Also spelt « trente sous ». The plural doesn't change: deux trente-sous. The name dates from when a piastre was worth 120 sous, so a quarter of it was worth thirty.",
    "accept": [
     "25 cents",
     "twenty-five cents"
@@ -4963,8 +4968,7 @@
    "level": "B2",
    "term": "porter plainte",
    "en": [
-    "to press charges",
-    "to file a complaint (with the police)"
+    "to press charges, to file a complaint (with the police)"
    ],
    "examples": [
     {
@@ -5003,6 +5007,7 @@
    ],
    "gender": "f",
    "pos": "nom",
+   "notes": "Plural: des pièces d'identité.",
    "accept": [
     "identification",
     "identity document",
@@ -5027,7 +5032,7 @@
    "gender": "m",
    "pos": "nom",
    "region": "fr",
-   "notes": "Canada has no single equivalent: people talk about « un permis de travail », « un permis d'études », or « la résidence permanente ».",
+   "notes": "Canada has no single equivalent: people talk about « un permis de travail », « un permis d'études », or « la résidence permanente ». Plural: des titres de séjour.",
    "accept": [
     "residence card",
     "residency permit"
@@ -5117,6 +5122,7 @@
     }
    ],
    "notes": "For permission. Pouvoir says it too, but can also mean 'to be able to'. Avoir droit à + nom is to be entitled to something.",
+   "pos": "loc. verbale",
    "tags": [
     "can and may"
    ],
@@ -5136,8 +5142,7 @@
    "level": "B2",
    "term": "en vigueur",
    "en": [
-    "in force",
-    "in effect"
+    "in force, in effect"
    ],
    "examples": [
     {
@@ -5172,7 +5177,8 @@
    ],
    "gender": "m",
    "pos": "nom",
-   "register": "technique"
+   "register": "technique",
+   "notes": "Plural: des délais de rétractation."
   },
   {
    "id": "tp-nationalite",
@@ -5230,6 +5236,7 @@
      "en": "Do you have an identity card or a passport?"
     }
    ],
+   "notes": "Plural: des cartes d'identité.",
    "accept": [
     "ID",
     "ID card",
@@ -5280,7 +5287,8 @@
      "fr": "J'ai encore oublié mon mot de passe.",
      "en": "I've forgotten my password again."
     }
-   ]
+   ],
+   "notes": "Plural: des mots de passe."
   },
   {
    "id": "tp-mise-a-jour",
@@ -5298,6 +5306,7 @@
      "en": "An update is available."
     }
    ],
+   "notes": "Plural: des mises à jour.",
    "accept": [
     "updating"
    ]
@@ -5318,7 +5327,7 @@
      "en": "Please find the contract attached."
     }
    ],
-   "notes": "« Ci-joint » is the usual way to say 'attached' in an email.",
+   "notes": "« Ci-joint » is the usual way to say 'attached' in an email. Plural: des pièces jointes.",
    "accept": [
     "attached document",
     "attached file"
@@ -5445,7 +5454,7 @@
   },
   {
    "id": "tp-cliquer-sur",
-   "type": "expression",
+   "type": "construction",
    "level": "A2",
    "term": "cliquer sur",
    "en": [
@@ -5457,8 +5466,9 @@
      "en": "Click the link to confirm."
     }
    ],
+   "pos": "verbe",
    "tags": [
-    "daily life"
+    "everyday basics"
    ],
    "accept": [
     "to click"
@@ -5480,7 +5490,7 @@
      "en": "What's the Wi-Fi password?"
     }
    ],
-   "notes": "Also written wi-fi."
+   "notes": "Also spelt wi-fi."
   },
   {
    "id": "tp-identifiant",
@@ -5519,7 +5529,6 @@
      "en": "My brother works in IT at a bank."
     }
    ],
-   "notes": "Feminine: informaticienne.",
    "feminine": [
     "informaticienne"
    ],
@@ -5544,7 +5553,8 @@
      "fr": "J'ai mis le fichier sur une clé USB.",
      "en": "I put the file on a USB stick."
     }
-   ]
+   ],
+   "notes": "Plural: des clés USB."
   },
   {
    "id": "tp-mettre-a-jour",
@@ -5713,7 +5723,8 @@
     }
    ],
    "gender": "f",
-   "pos": "nom"
+   "pos": "nom",
+   "notes": "Plural: des empreintes carbone."
   },
   {
    "id": "tp-transition-ecologique",
@@ -6034,8 +6045,7 @@
    "level": "B2",
    "term": "se présenter (à une élection)",
    "en": [
-    "to run (for office)",
-    "to stand (in an election)"
+    "to run (for office), to stand (in an election)"
    ],
    "examples": [
     {
@@ -6112,7 +6122,7 @@
   },
   {
    "id": "tp-langue-de-bois",
-   "type": "expression",
+   "type": "word",
    "level": "C1",
    "term": "langue de bois",
    "en": [
@@ -6126,11 +6136,7 @@
     }
    ],
    "gender": "f",
-   "tags": [
-    "body idioms",
-    "talking and lies",
-    "news and society"
-   ],
+   "pos": "nom",
    "accept": [
     "double talk",
     "doublespeak",
@@ -6301,7 +6307,7 @@
      "en": "The Prime Minister presented his government."
     }
    ],
-   "notes": "In France the Prime Minister is appointed by the President and leads the government. In Québec, « le premier ministre » heads the provincial government and Canada's leads the federal one; Québec usage writes it in lower case. Feminine: Première ministre.",
+   "notes": "In France the Prime Minister is appointed by the President and leads the government. In Québec, « le premier ministre » heads the provincial government and Canada's leads the federal one; Québec usage writes it in lower case. Plural: des Premiers ministres, des Premières ministres.",
    "feminine": [
     "Première ministre"
    ]
@@ -6324,7 +6330,7 @@
     }
    ],
    "region": "fr",
-   "notes": "Elected directly, in two rounds. Feminine: présidente.",
+   "notes": "Elected directly, in two rounds. Plural: des présidents de la République, des présidentes de la République.",
    "feminine": [
     "présidente de la République"
    ]
@@ -6345,7 +6351,7 @@
      "en": "The government has tabled a housing bill."
     }
    ],
-   "notes": "In France a bill from the government is a « projet de loi » and one from members a « proposition de loi ». In Québec bills are numbered: « le projet de loi 96 »."
+   "notes": "In France a bill from the government is a « projet de loi » and one from members a « proposition de loi ». In Québec bills are numbered: « le projet de loi 96 ». Plural: des projets de loi."
   },
   {
    "id": "tp-adopter-une-loi",
@@ -6420,7 +6426,8 @@
      "fr": "L'opposition a déposé une motion de censure.",
      "en": "The opposition tabled a motion of no confidence."
     }
-   ]
+   ],
+   "notes": "Plural: des motions de censure."
   },
   {
    "id": "tp-scrutin",
@@ -6447,7 +6454,7 @@
    "level": "B2",
    "term": "législatives",
    "en": [
-    "parliamentary elections (France)"
+    "parliamentary elections"
    ],
    "gender": "fpl",
    "pos": "nom",
@@ -6496,7 +6503,7 @@
      "en": "A minority government has to negotiate every vote."
     }
    ],
-   "notes": "A familiar term in Canada. In France, a government without a majority is said to have « une majorité relative »."
+   "notes": "A familiar term in Canada. In France, a government without a majority is said to have « une majorité relative ». Plural: des gouvernements minoritaires."
   },
   {
    "id": "tp-remaniement",
@@ -6691,7 +6698,7 @@
   },
   {
    "id": "tp-s-entendre-bien",
-   "type": "expression",
+   "type": "construction",
    "level": "B1",
    "term": "bien s'entendre avec",
    "en": [
@@ -6715,8 +6722,9 @@
      "register": "familier"
     }
    ],
+   "pos": "verbe pronominal",
    "tags": [
-    "love and quarrels"
+    "wanting and feeling"
    ],
    "accept": [
     "to get along well with",
@@ -6772,8 +6780,7 @@
    "level": "B2",
    "term": "se réconcilier",
    "en": [
-    "to make up",
-    "to be reconciled"
+    "to make up, to be reconciled"
    ],
    "examples": [
     {
@@ -6893,7 +6900,7 @@
      "en": "She introduced us to her boyfriend."
     }
    ],
-   "notes": "Feminine: petite amie. In Québec, people say mon chum and ma blonde.",
+   "notes": "In Québec, people say mon chum and ma blonde. Plural: des petits amis, des petites amies.",
    "feminine": [
     "petite amie"
    ]
@@ -6990,8 +6997,7 @@
    "level": "A2",
    "term": "passer un examen",
    "en": [
-    "to take an exam",
-    "to sit an exam"
+    "to take an exam, to sit an exam (UK)"
    ],
    "examples": [
     {
@@ -7021,8 +7027,7 @@
    "level": "B1",
    "term": "sécher un cours",
    "en": [
-    "to skip a class",
-    "to bunk off"
+    "to skip a class, to bunk off (UK)"
    ],
    "examples": [
     {
@@ -7067,8 +7072,7 @@
    "level": "B1",
    "term": "foxer un cours",
    "en": [
-    "to skip a class",
-    "to bunk off"
+    "to skip a class, to bunk off (UK)"
    ],
    "examples": [
     {
@@ -7188,7 +7192,7 @@
    "level": "A1",
    "term": "maths",
    "en": [
-    "maths, math"
+    "maths (UK), math (US)"
    ],
    "gender": "fpl",
    "pos": "nom",
@@ -7223,7 +7227,7 @@
    "level": "A2",
    "term": "récréation",
    "en": [
-    "break, recess (at school)"
+    "break (UK), recess (US) (at school)"
    ],
    "gender": "f",
    "pos": "nom",
@@ -7306,7 +7310,7 @@
    "level": "A2",
    "term": "école primaire",
    "en": [
-    "primary school, elementary school"
+    "primary school, elementary school (US)"
    ],
    "gender": "f",
    "pos": "nom",
@@ -7345,7 +7349,7 @@
      "gender": "f"
     }
    ],
-   "notes": "In France, for children from three to six, and compulsory. In Québec, people say la maternelle: it's usually the year at five, and it's taught in a primary school.",
+   "notes": "In France, for children from three to six, and compulsory. In Québec, people say la maternelle: it's usually the year at five, and it's taught in a primary school. Plural: des écoles maternelles.",
    "accept": [
     "kindergarten",
     "nursery"
@@ -7417,6 +7421,9 @@
    "register": "familier",
    "region": "fr",
    "synonyms": [
+    {
+     "term": "fou"
+    },
     {
      "term": "dingue",
      "register": "familier"
@@ -7768,8 +7775,7 @@
    "level": "B2",
    "term": "c'est mort",
    "en": [
-    "no way, it's not happening",
-    "it's a lost cause"
+    "no way, it's not happening, it's a lost cause"
    ],
    "examples": [
     {
@@ -7806,8 +7812,7 @@
    "level": "A2",
    "term": "c'est trop bien",
    "en": [
-    "it's so good",
-    "it's great"
+    "it's so good, it's great"
    ],
    "examples": [
     {
@@ -7855,7 +7860,7 @@
    "examples": [
     {
      "fr": "— T'as aimé le film ? — Grave !",
-     "en": "\"Did you like the film?\" \"Totally!\"",
+     "en": "'Did you like the film?' 'Totally!'",
      "region": "fr"
     },
     {
@@ -7925,6 +7930,7 @@
    ],
    "register": "familier",
    "notes": "« En mode vacances », « en mode pro ». Common since the 2010s.",
+   "pos": "structure",
    "tags": [
     "everyday basics"
    ],
@@ -8220,11 +8226,11 @@
   },
   {
    "id": "tp-avoir-de-la-misere",
-   "type": "expression",
+   "type": "construction",
    "level": "B1",
-   "term": "avoir de la misère à",
+   "term": "avoir de la misère à + infinitif",
    "en": [
-    "to have trouble (doing something)"
+    "to have trouble (doing)"
    ],
    "examples": [
     {
@@ -8241,8 +8247,9 @@
      "card": "avoir-du-mal-a"
     }
    ],
+   "pos": "loc. verbale",
    "tags": [
-    "effort and trouble"
+    "trying and habits"
    ],
    "uses": [
     "difficulty"
@@ -8389,7 +8396,7 @@
    "examples": [
     {
      "fr": "— On se voit à huit heures ? — Tiguidou !",
-     "en": "\"See you at eight?\" \"Perfect!\"",
+     "en": "'See you at eight?' 'Perfect!'",
      "region": "qc"
     }
    ],
@@ -8823,7 +8830,7 @@
      "register": "familier"
     }
    ],
-   "notes": "Also written « dac » in texts.",
+   "notes": "Also spelt « dac » in texts.",
    "tags": [
     "reactions"
    ],
@@ -8846,8 +8853,7 @@
    "level": "A2",
    "term": "à plus / A+",
    "en": [
-    "see you later",
-    "later!"
+    "see you later, later"
    ],
    "examples": [
     {
@@ -8977,7 +8983,8 @@
      "region": "fr",
      "card": "tp-smartphone"
     }
-   ]
+   ],
+   "notes": "Plural: des téléphones intelligents."
   },
   {
    "id": "tp-ia",
@@ -9061,7 +9068,7 @@
      "en": "Her channel has passed a hundred thousand subscribers."
     }
    ],
-   "notes": "Feminine: abonnée. Also the word for a subscriber to a newspaper or a season ticket.",
+   "notes": "Also the word for a subscriber to a newspaper or a season ticket.",
    "feminine": [
     "abonnée"
    ]
@@ -9082,7 +9089,6 @@
      "en": "This brand pays influencers to talk about its products."
     }
    ],
-   "notes": "Feminine: influenceuse.",
    "feminine": [
     "influenceuse"
    ]
@@ -9234,7 +9240,7 @@
    "term": "spoiler",
    "en": [
     "to spoil (a plot)",
-    "(nom) a spoiler"
+    "(as a noun) a spoiler"
    ],
    "pos": "verbe",
    "examples": [
@@ -9345,7 +9351,8 @@
      "term": "envolée des prix",
      "gender": "f"
     }
-   ]
+   ],
+   "notes": "Plural: des flambées des prix."
   },
   {
    "id": "tp-recession",
@@ -9380,6 +9387,7 @@
      "en": "The central bank cut its interest rates."
     }
    ],
+   "notes": "The plural doesn't change: des taux d'intérêt.",
    "accept": [
     "interest rates"
    ]
@@ -9461,6 +9469,7 @@
      "card": "fr-smic"
     }
    ],
+   "notes": "Plural: des salaires minimums.",
    "accept": [
     "minimum salary"
    ]
@@ -9499,7 +9508,7 @@
      "region": "fr"
     }
    ],
-   "notes": "A recurring and much-debated subject in France, where the retirement age is set by law."
+   "notes": "A recurring and much-debated subject in France, where the retirement age is set by law. Plural: des réformes des retraites."
   },
   {
    "id": "tp-systeme-de-sante",
@@ -9517,6 +9526,7 @@
      "en": "The healthcare system is short of staff."
     }
    ],
+   "notes": "Plural: des systèmes de santé.",
    "accept": [
     "health system"
    ]
@@ -9536,7 +9546,8 @@
      "fr": "Les temps d'attente aux urgences s'allongent.",
      "en": "Waiting times in emergency departments are getting longer."
     }
-   ]
+   ],
+   "notes": "The plural doesn't change: des temps d'attente."
   },
   {
    "id": "tp-deserts-medicaux",
@@ -9634,7 +9645,7 @@
      "en": "The number of asylum seekers has risen."
     }
    ],
-   "notes": "Feminine: demandeuse d'asile.",
+   "notes": "Plural: des demandeurs d'asile, des demandeuses d'asile.",
    "feminine": [
     "demandeuse d'asile"
    ]
@@ -9655,7 +9666,7 @@
      "en": "Undocumented migrants protested outside the prefecture."
     }
    ],
-   "notes": "Invariable: un sans-papiers, des sans-papiers. Official texts say « étranger en situation irrégulière »."
+   "notes": "The plural doesn't change: des sans-papiers. Official texts say « étranger en situation irrégulière »."
   },
   {
    "id": "tp-integration",
@@ -9867,7 +9878,7 @@
   },
   {
    "id": "tp-levee-de-boucliers",
-   "type": "expression",
+   "type": "word",
    "level": "C1",
    "term": "levée de boucliers",
    "en": [
@@ -9881,20 +9892,17 @@
    ],
    "gender": "f",
    "pos": "nom",
-   "tags": [
-    "object idioms",
-    "news and society"
-   ],
+   "notes": "Plural: des levées de boucliers.",
    "accept": [
-    "an uproar",
-    "a public outcry",
-    "a strong protest",
+    "uproar",
+    "public outcry",
+    "strong protest",
     "widespread protest"
    ]
   },
   {
    "id": "tp-bras-de-fer",
-   "type": "expression",
+   "type": "word",
    "level": "C1",
    "term": "bras de fer",
    "en": [
@@ -9909,17 +9917,14 @@
    ],
    "gender": "m",
    "pos": "nom",
-   "tags": [
-    "body idioms",
-    "news and society"
-   ],
+   "notes": "The plural doesn't change: des bras de fer.",
    "accept": [
-    "a showdown",
-    "a power struggle",
-    "a trial of strength",
-    "a battle of wills",
-    "a test of strength",
-    "an arm wrestle"
+    "showdown",
+    "power struggle",
+    "trial of strength",
+    "battle of wills",
+    "test of strength",
+    "arm wrestle"
    ]
   },
   {
@@ -9996,6 +10001,7 @@
    "uses": [
     "sequence"
    ],
+   "pos": "loc. conjonctive",
    "accept": [
     "at a time where",
     "in an age when",
@@ -10100,7 +10106,6 @@
      "en": "She's a novelist and lives in Montréal."
     }
    ],
-   "notes": "Feminine: romancière.",
    "feminine": [
     "romancière"
    ]
@@ -10162,7 +10167,7 @@
      "gender": "f"
     }
    ],
-   "notes": "Called « le neuvième art » in France and Belgium, where it is taken very seriously.",
+   "notes": "Called « le neuvième art » in France and Belgium, where it is taken very seriously. Plural: des bandes dessinées.",
    "accept": [
     "comic",
     "comic strip",
@@ -10185,6 +10190,7 @@
      "en": "The staging is modern, but the text hasn't changed."
     }
    ],
+   "notes": "Plural: des mises en scène.",
    "accept": [
     "production"
    ]
@@ -10205,7 +10211,7 @@
      "en": "The director chose unknown actors."
     }
    ],
-   "notes": "Feminine: metteuse en scène. For films, « réalisateur » is more common.",
+   "notes": "For films, « réalisateur » is more common. Plural: des metteurs en scène, des metteuses en scène.",
    "feminine": [
     "metteuse en scène"
    ],
@@ -10259,7 +10265,7 @@
   },
   {
    "id": "tp-conte-de-fees",
-   "type": "expression",
+   "type": "word",
    "level": "B1",
    "term": "conte de fées",
    "en": [
@@ -10273,9 +10279,7 @@
    ],
    "gender": "m",
    "pos": "nom",
-   "tags": [
-    "news and society"
-   ],
+   "notes": "Plural: des contes de fées.",
    "accept": [
     "fairy story"
    ]
@@ -10342,7 +10346,7 @@
   },
   {
    "id": "tp-rentree-litteraire",
-   "type": "expression",
+   "type": "word",
    "level": "C1",
    "term": "rentrée littéraire",
    "en": [
@@ -10357,16 +10361,13 @@
    "gender": "f",
    "pos": "nom",
    "notes": "In France, late August to October, when most new novels come out, ahead of the big literary prizes of October and November. Québec's new books come out in the autumn too.",
-   "tags": [
-    "news and society"
-   ],
    "accept": [
-    "the autumn publishing launch",
-    "the literary season",
-    "the publishing season",
-    "the autumn literary season",
-    "the start of the literary season",
-    "the autumn book season"
+    "autumn publishing launch",
+    "literary season",
+    "publishing season",
+    "autumn literary season",
+    "start of the literary season",
+    "autumn book season"
    ]
   },
   {
@@ -10408,7 +10409,7 @@
      "en": "This castle dates from the Middle Ages."
     }
    ],
-   "notes": "Also written Moyen-Âge or moyen âge. « Au Moyen Âge » means in the Middle Ages."
+   "notes": "Also spelt Moyen-Âge or moyen âge. « Au Moyen Âge » means in the Middle Ages."
   }
  ],
  "topics": [

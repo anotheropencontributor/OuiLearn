@@ -31,10 +31,10 @@ ne-pas-pouvoir-s-empecher	ne pas pouvoir s'empêcher de + infinitif	trying and h
 se-rendre-compte	se rendre compte de / que	opinion and doubt, everyday basics
 avoir-le-gout-de	avoir le goût de + infinitif	wanting and feeling
 il-me-semble	il me semble que	opinion and doubt
-tu-devrais	tu devrais + infinitif	must and should
-a-ta-place	à ta place, je + conditionnel	must and should, if and although
+tu-devrais	tu devrais / vous devriez + infinitif	must and should
+a-ta-place	à ta place, je / à votre place, je + conditionnel	must and should, if and although
 ca-te-derange-si	ça te dérange si… ? / ça vous dérange si… ?	can and may
-tu-aurais-pu	tu aurais pu + infinitif	must and should, can and may, opinion and doubt
+tu-aurais-pu	tu aurais pu / vous auriez pu + infinitif	must and should, can and may, opinion and doubt
 il-y-a	il y a	time and stages, everyday basics
 est-ce-que	est-ce que… ?	stress and questions, everyday basics
 se-mettre-a	se mettre à	time and stages
@@ -87,7 +87,7 @@ ne-aucun	ne… aucun / aucune	no and only
 ne-ni-ni	ne… ni… ni…	no and only
 quoi-que-subjonctif	quoi que + subjonctif	if and although
 rien-ne-sert-de	rien ne sert de + infinitif	must and should, no and only
-mieux-vaut	mieux vaut	must and should
+mieux-vaut	mieux vaut + infinitif	must and should
 s-habituer-a	s'habituer à	trying and habits
 servir-de	servir de	everyday basics
 en-tant-que	en tant que + nom	everyday basics
@@ -102,7 +102,7 @@ prendre-le-temps-de	prendre le temps de + infinitif	trying and habits, time and 
 quel-que-soit	quel que soit + nom	if and although
 ou-que	où que + subjonctif	if and although
 aimer-infinitif	aimer + infinitif	wanting and feeling
-beaucoup-de	beaucoup de + nom	everyday basics
+beaucoup-de	beaucoup de	everyday basics
 il-faut-infinitif	il faut + infinitif / nom	must and should
 plus-que	plus… que	comparing
 moins-que	moins… que	comparing
@@ -117,7 +117,7 @@ aider-a	aider (qqn) à + infinitif	making things happen
 demander-de	demander (à qqn) de + infinitif	making things happen
 quelque-chose-de	quelque chose de + adjectif	everyday basics
 ca-fait-que-duree	ça fait… que	time and stages
-changer-de	changer de + nom	everyday basics
+changer-de	changer de	everyday basics
 pour-infinitif	pour + infinitif	cause and result
 sans-infinitif	sans + infinitif	no and only
 il-reste	il reste + nom	everyday basics
@@ -139,8 +139,8 @@ mettre-du-temps-a	mettre du temps à + infinitif	time and stages
 en-avoir-pour	en avoir pour…	time and stages
 si-seulement	si seulement + imparfait	if and although
 et-si-imparfait	et si + imparfait	if and although
-c-est-a-toi-de	c'est à toi de + infinitif	must and should
-tu-ferais-mieux-de	tu ferais mieux de + infinitif	must and should
+c-est-a-toi-de	c'est à toi de / c'est à vous de + infinitif	must and should
+tu-ferais-mieux-de	tu ferais mieux de / vous feriez mieux de + infinitif	must and should
 il-m-arrive-de	il m'arrive de + infinitif	trying and habits
 rendre-adjectif	rendre + adjectif	making things happen
 servir-a	servir à + infinitif	cause and result
@@ -232,11 +232,11 @@ etre-en-passe-de	être en passe de + infinitif	time and stages
 etre-voue-a	être voué à + nom / infinitif	opinion and doubt
 mettre-un-point-d-honneur-a	mettre un point d'honneur à + infinitif	trying and habits
 se-targuer-de	se targuer de	opinion and doubt
-faire-figure-de	faire figure de + nom	opinion and doubt
+faire-figure-de	faire figure de	opinion and doubt
 avoir-beau-jeu-de	avoir beau jeu de + infinitif	can and may
 il-n-est-pas-exclu-que	il n'est pas exclu que + subjonctif	opinion and doubt
 nul-doute-que	nul doute que	opinion and doubt
-fort-de	fort de + nom	cause and result
+fort-de	fort de	cause and result
 savoir-gre	savoir gré (à qqn) de	wanting and feeling
 se-faire-fort-de	se faire fort de + infinitif	can and may
 tout-adj-que	tout + adjectif + que + indicatif	if and although
@@ -245,7 +245,7 @@ quelque-que	quelque + adjectif / nom + que + subjonctif	if and although
 se-piquer-de	se piquer de	opinion and doubt
 il-incombe-a	il incombe à… de + infinitif	must and should
 n-avoir-de-cesse	n'avoir de cesse que + (ne) subjonctif	trying and habits
-c-en-est-fait-de	c'en est fait de + nom	time and stages
+c-en-est-fait-de	c'en est fait de	time and stages
 il-n-est-pas-jusqu-a	il n'est pas jusqu'à… qui ne + subjonctif	stress and questions
 peu-s-en-faut-que	peu s'en faut que + subjonctif	time and stages
 n-etait	n'était / n'eût été + nom	if and although
@@ -259,21 +259,51 @@ n-avoir-garde-de	n'avoir garde de + infinitif	no and only
 il-n-est-que-de	il n'est que de + infinitif	no and only
 c-est-a-qui	c'est à qui + futur	comparing
 tp-avoir-ans	avoir … ans	everyday basics
-tp-il-fait-beau	il fait beau	everyday basics
-tp-faire-du-sport	faire du sport	everyday basics
 tp-avoir-mal-a	avoir mal à…	everyday basics
 tp-avoir-le-droit-de	avoir le droit de + infinitif	can and may
 tp-en-mode	en mode…	everyday basics
 etre-suppose	être supposé + infinitif	must and should, opinion and doubt
 manquer-de-infinitif	manquer de + infinitif	time and stages
 aussi-adj-que	aussi + adjectif + que + subjonctif	if and although
-a-coups-de	à coups de + nom	cause and result
+a-coups-de	à coups de	cause and result
 au-risque-de	au risque de + infinitif	cause and result
 avoir-a-coeur-de	avoir à cœur de + infinitif	wanting and feeling
 avoir-de-la-peine-a	avoir de la peine à + infinitif	trying and habits
 avoir-tot-fait-de	avoir tôt fait de + infinitif	time and stages
-en-qualite-de	en qualité de + nom	everyday basics
+en-qualite-de	en qualité de	everyday basics
 il-ne-fait-aucun-doute-que	il ne fait aucun doute que	opinion and doubt
 on-dirait-que	on dirait que	opinion and doubt
 passer-pour	passer pour	opinion and doubt
-vis-a-vis-de	vis-à-vis de + nom	opinion and doubt
+vis-a-vis-de	vis-à-vis de	opinion and doubt
+attention-a	attention à	must and should
+un-max-de	un max de	everyday basics
+des-tonnes-de	des tonnes de	everyday basics
+avoir-droit-a	avoir droit à	everyday basics
+etre-tente-de	être tenté de + infinitif	wanting and feeling
+etre-a-court-de	être à court de	no and only
+faire-partie-de	faire partie de	everyday basics
+faire-face-a	faire face à	trying and habits
+faire-fi-de	faire fi de	no and only
+faire-office-de	faire office de	everyday basics
+faire-ses-delices-de	faire ses délices de	wanting and feeling
+se-rire-de	se rire de	opinion and doubt
+s-en-prendre-a	s'en prendre à	wanting and feeling
+avoir-l-etoffe-de	avoir l'étoffe de	opinion and doubt
+etre-allergique-a	être allergique à	everyday basics
+tirer-profit-de	tirer profit de	trying and habits
+porter-atteinte-a	porter atteinte à	cause and result
+au-bout-de	au bout de	time and stages
+au-sein-de	au sein de	everyday basics
+aux-depens-de	aux dépens de	cause and result
+dans-le-cadre-de	dans le cadre de	everyday basics
+a-l-insu-de	à l'insu de	no and only
+a-la-recherche-de	à la recherche de	wanting and feeling
+pour-l-amour-de	pour l'amour de	cause and result
+a-grands-coups-de	à grands coups de	cause and result
+en-conformite-avec	en conformité avec	must and should
+mettre-la-main-sur	mettre la main sur	trying and habits
+tp-cliquer-sur	cliquer sur	everyday basics
+tp-s-entendre-bien	bien s'entendre avec	wanting and feeling
+tp-avoir-de-la-misere	avoir de la misère à + infinitif	trying and habits
+ne-serait-ce-que	ne serait-ce que	no and only, if and although
+ne-fut-ce-que	ne fût-ce que	no and only, if and although

@@ -35,7 +35,7 @@ object VerbSenses {
     private val VERB_MEANING = Regex("""^(to |can\b|must\b|not to )""", RegexOption.IGNORE_CASE)
     private val LABELS = setOf(
         "informal", "very informal", "slang", "coarse", "vulgar", "humorous", "literary", "formal", "old", "dated",
-        "rare", "figurative", "law", "in law", "sport", "climbing", "cosmetics", "wound", "québec", "france",
+        "rare", "figurative", "law", "in law", "sport", "climbing", "cosmetics", "wound", "québec", "france", "uk", "us",
     )
 
     /** "(of the sun) to rise": who or what the English is about. */
@@ -44,7 +44,7 @@ object VerbSenses {
 
     /** Brackets that leave a wording as wide as it was: "to escape (from)", "to call (someone)". */
     private val OPEN = setOf(
-        "someone", "somebody", "something", "from", "at", "to", "for", "on", "up", "off", "out", "down", "with", "into",
+        "someone", "someone's", "somebody", "something", "from", "at", "to", "for", "on", "up", "off", "out", "down", "with", "into",
         "in", "of", "over", "about", "away", "to be",
     )
 

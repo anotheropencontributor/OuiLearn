@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.Opening
 import app.ouilearn.data.Settings
+import app.ouilearn.data.currentZone
 import app.ouilearn.data.rescue.RescueResult
 import app.ouilearn.data.rescue.Rescued
 import app.ouilearn.data.rescue.Share
@@ -86,7 +87,6 @@ import app.ouilearn.ui.res.stats_reviews
 import app.ouilearn.ui.res.unsaved_retry
 import app.ouilearn.ui.theme.Spacing
 import kotlin.time.Instant
-import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
@@ -199,7 +199,7 @@ private fun backups(settings: Settings): String {
 
 @Composable
 private fun day(at: Long): String =
-    rememberDateFormatter(DateStyle.Medium)(Instant.fromEpochMilliseconds(at).toLocalDateTime(TimeZone.currentSystemDefault()).date)
+    rememberDateFormatter(DateStyle.Medium)(Instant.fromEpochMilliseconds(at).toLocalDateTime(currentZone()).date)
 
 /** What was read of the damaged file and what is missing, for the learner to weigh against a backup. */
 @Composable

@@ -24,7 +24,7 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 sys.path.insert(0, str(Path(__file__).resolve().parent / "idioms"))
 from data import FAMILIES  # noqa: E402
 
-KEYS = ("id", "type", "level", "rank", "term", "en", "register", "examples", "synonyms", "antonyms", "variants", "notes", "region", "uses")
+KEYS = ("id", "type", "pos", "level", "rank", "term", "en", "register", "examples", "synonyms", "antonyms", "variants", "notes", "region", "uses")
 
 APPLIED = ("tags", "unlisted", "rare", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept")
 

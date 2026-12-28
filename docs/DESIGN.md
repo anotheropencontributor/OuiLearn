@@ -73,6 +73,20 @@ When another common word sounds the same (*vert*, *verre*, *vers*), the card say
 - Modern French: two topics cover current slang and texting abbreviations. These cards have a register and a note on how casual, dated, or regional each one is, so a learner can recognise *avoir le seum* and know where not to say it.
 - Only CC BY-SA or more permissive data is bundled. Each source is credited in `NOTICE.md` and in the app's About screen, with a description of what was changed. [LICENSING.md](LICENSING.md) shows which part comes from where.
 
+### One way to write a card
+
+A learner sees thousands of cards, and soon reads their form as well as their words. If one card puts *informal* before the meaning and the next one after it, or parts two senses with a comma here and a semicolon there, the difference looks as if it meant something. So each habit has one rule, listed in [CONTENT.md](CONTENT.md#one-way-to-write-a-card).
+
+- Wordings of one sense share a line, because a card that lists "victory" and "win" as two meanings says that the word has two.
+- A label comes first, so that nobody learns "to die" and finds out afterwards that the word is slang. It isn't repeated when the tag under the word says it.
+- *Dated* is the only word for old words. *Old* beside "old man" or "old ship" reads as part of the meaning.
+- The British and the American word are marked where they stand together. Alone, each follows the English the learner chose.
+- A preposition stands last where the English needs none, because the conjugation drills and the search for words of the same meaning read what stands first as a phrase of its own.
+- A phrase that ends on *de* or *à* can't be said as it stands. The trainer for constructions asks what goes in the gap, and the one for expressions asks for the whole phrase, so the type follows from the title.
+- The full form of an abbreviation isn't a meaning. As one, it would be taken as an English answer.
+
+Some differences are kept. Proverbs keep each English version whole. A title keeps both forms where people say both (*sain et sauf / saine et sauve*).
+
 ### Homograph genders
 
 Lexique marks words like *poêle* or *poste* as epicene because it does not separate homographs. Showing "m/f" for *la banque* would teach the wrong thing. So the frequency builder takes the gender from Wiktionary's headword line, picks the entry with the most senses as the main one, and adds a note for the other meaning (*la poêle* is a pan, *le poêle* a stove). A short override list in the builder handles the few words where that guess is wrong.
@@ -439,6 +453,10 @@ A learner makes a card for a word that OuiLearn lacks, and a later update brings
 Many will notice the second card only when it comes up as a new word, and answer it before they join the two. So the joined card doesn't simply go on with the answer given last, which would make a word known for months start again. The card remembered longer goes on, as if it had been given the later answers too. A word forgotten on either card comes back soon.
 
 The app never joins them by itself. The learner may want both, and only they know what their card was for. So the offer is a quiet panel on the two pages, never on Today or during study, and leaving it alone changes nothing. It stands there only when the French is the same and one card's English is right on the other: « poêle » as "stove" gets no offer to join the frying pan.
+
+### Tu and vous in a title
+
+A phrase with a tu form and a vous form is one card with both in its title, « ça te dit ? / ça vous dit ? ». Under **Synonyms**, the other form would look like a different phrase, and an answer with it would be marked as a synonym. In the title both are simply right, the list shows them at a glance, and a tap on either in a text opens the card. Two cards would teach the same thing twice. The titles are longer, and some take two lines on a phone.
 
 ### Cards from a list
 

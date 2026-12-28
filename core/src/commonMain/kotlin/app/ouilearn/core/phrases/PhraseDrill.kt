@@ -351,8 +351,13 @@ class PhraseDrill(
         val needs = notation(side) ?: notation(sides.last())
         val misfits = SYNONYM_MISFITS[example.fr].orEmpty()
         val next = example.fr.substring(example.gapEnd).trimStart().lowercase()
+        // « comment allez-vous ? / comment vas-tu ? » is two ways to say « comment ça va ? ». On a card for two
+        // phrases, « je crois que oui / je crois que non », only one of the synonym's may fit.
+        val splits = sides.size == 1 || item.term in SAME_SIDES
         return item.others.asSequence()
-            .filter { (notation(it) == needs || key(bare(it)) in sameSides) && it !in misfits && it !in item.elsewhere }
+            .filter { it !in item.elsewhere }
+            .flatMap { other -> if (splits && other.none { it in "…+" }) other.split(" / ") else listOf(other) }
+            .filter { (notation(it) == needs || key(bare(it)) in sameSides) && it !in misfits }
             .map { bare(it) }
             .filter { it.isNotEmpty() && it.none { c -> c in "…/+" } && SLOTS.none { slot -> slot in it.split(' ') } }
             .filter { key(it).let { k -> k in sameSides || (k != key(bare(side)) && k !in otherSides) } }
@@ -553,6 +558,13 @@ class PhraseDrill(
             "Ce film était trop bien !" to setOf("c'est trop bien"),
             // Someone called « madame » isn't greeted with « salut ».
             "Bonjour madame, comment allez-vous ?" to setOf("salut"),
+            // The rest of the sentence says tu.
+            "Tu devrais en parler à ton médecin." to setOf("vous devriez + infinitif"),
+            "Tu as trois examens demain ? Bon courage !" to setOf("lâchez pas !"),
+            "Je suis désolé, je ne voulais pas te vexer." to setOf("excusez-moi"),
+            "Tu ne dis rien. Qu'est-ce qu'il y a ?" to setOf("qu'est-ce que vous avez ?"),
+            "Tu es tout pâle. Ça va ?" to setOf("vous allez bien ?"),
+            "Range ton portefeuille, c'est moi qui invite !" to setOf("je vous invite"),
             // An invitation to come in, not an answer to thanks, and « entrez » is for vous.
             "Je vous en prie, entrez." to setOf("de rien", "il n'y a pas de quoi", "avec plaisir", "bienvenue", "pas de souci", "je t'en prie"),
             // The card teaches the polite way to order, and « je veux » isn't one.
@@ -590,7 +602,13 @@ class PhraseDrill(
         internal val SAME_SIDES: Set<String> = setOf(
             "cela dit / ceci dit", "il n'empêche que / n'empêche que", "de manière à / de façon à + infinitif",
             "de peur que / de crainte que + (ne) subjonctif", "s'il vous plaît / s'il te plaît",
-            "je vous en prie / je t'en prie", "à tes souhaits / à vos souhaits", "à plus / A+",
+            "je vous en prie / je t'en prie", "à tes souhaits ! / à vos souhaits !", "à plus / A+",
+            "tire-toi une bûche / tirez-vous une bûche", "vous n'avez pas tort, mais… / tu n'as pas tort, mais…",
+            "ne t'en fais pas / ne vous en faites pas", "tu devrais / vous devriez + infinitif",
+            "à ta place, je / à votre place, je + conditionnel", "tu aurais pu / vous auriez pu + infinitif",
+            "je vous tiendrai au courant / je te tiendrai au courant", "excusez-moi / excuse-moi", "ça te dit ? / ça vous dit ?",
+            "c'est à toi de / c'est à vous de + infinitif", "tu ferais mieux de / vous feriez mieux de + infinitif",
+            "ne quittez pas / ne quitte pas", "appelez la police ! / appelle la police !", "vous faites quelle taille ? / tu fais quelle taille ?",
         )
         private val SLOTS = setOf("qqn", "qqch", "quelqu'un", "quelque", "infinitif", "nom", "subjonctif")
         private val NOTATION = Regex("""\+\s*([^)]*)""")

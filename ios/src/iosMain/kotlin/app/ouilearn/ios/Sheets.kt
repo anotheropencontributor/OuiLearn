@@ -41,7 +41,11 @@ import platform.UIKit.addChildViewController
 import platform.UIKit.didMoveToParentViewController
 import platform.UIKit.presentationController
 import platform.UIKit.sheetPresentationController
+import platform.darwin.DISPATCH_TIME_NOW
 import platform.darwin.NSObject
+import platform.darwin.dispatch_after
+import platform.darwin.dispatch_get_main_queue
+import platform.darwin.dispatch_time
 
 /**
  * Sheets as iOS shows them, over [page]: the grabber, half and full heights, the page behind
@@ -51,8 +55,24 @@ import platform.darwin.NSObject
 internal class IosSheets(private val page: Page) : NativeSheets {
     private val open = mutableListOf<Sheet>()
 
-    /** Closes the page's sheets at once, telling each screen as the close button would. */
-    fun closeAll() = open.toList().asReversed().forEach { it.close(animated = false) }
+    /**
+     * Closes the page's sheets at once, telling each screen as the close button would, and then goes on with
+     * [then], once. UIKit may never say that a sheet has gone, such as one it was still bringing up, so
+     * [then] doesn't wait for longer than [LONGEST_CLOSING].
+     */
+    fun closeAll(then: () -> Unit) {
+        val sheets = open.toList().asReversed()
+        if (sheets.isEmpty()) return then()
+        var left = sheets.size
+        var done = false
+        fun goOn() {
+            if (done) return
+            done = true
+            then()
+        }
+        sheets.forEach { sheet -> sheet.close(animated = false) { if (--left == 0) goOn() } }
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, LONGEST_CLOSING), dispatch_get_main_queue()) { goOn() }
+    }
 
     override fun present(fullHeight: Boolean, onDismiss: () -> Unit, content: @Composable () -> Unit): NativeSheet {
         // The shared content sits in a plain controller, so the close button can lie over it:
@@ -104,11 +124,16 @@ internal class IosSheets(private val page: Page) : NativeSheets {
         var button: UIButton? = null
 
         /** The close button: the system only reports a dismissal the learner swiped, so this one is told here. */
-        fun close(animated: Boolean = true) {
-            if (gone) return
+        fun close(animated: Boolean = true, then: () -> Unit = {}) {
+            if (gone) return then()
             finish()
-            controller.presentingViewController?.dismissViewControllerAnimated(animated) { Keys.toFront() }
+            val under = controller.presentingViewController
+            under?.dismissViewControllerAnimated(animated) {
+                Keys.toFront()
+                then()
+            }
             onDismiss()
+            if (under == null) then()
         }
 
         val watcher: UIAdaptivePresentationControllerDelegateProtocol = object : NSObject(), UIAdaptivePresentationControllerDelegateProtocol {
@@ -135,6 +160,9 @@ internal class IosSheets(private val page: Page) : NativeSheets {
         }
     }
 }
+
+/** In nanoseconds. A sheet taken away without its slide is gone in far less. */
+private const val LONGEST_CLOSING = 1_000_000_000L
 
 /** The controller in front of [controller]: what it presents, and what that presents, and so on. */
 private fun front(controller: UIViewController): UIViewController {

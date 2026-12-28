@@ -317,7 +317,7 @@ class PhraseDrillTest {
             Triple(PhraseKind.LinkingWords, "après tout", "puisque"),
             Triple(PhraseKind.LinkingWords, "alors que", "lorsque"),
             Triple(PhraseKind.LinkingWords, "alors que", "pendant que"),
-            Triple(PhraseKind.Constructions, "avoir intérêt à + infinitif", "tu devrais + infinitif"),
+            Triple(PhraseKind.Constructions, "avoir intérêt à + infinitif", "tu devrais / vous devriez + infinitif"),
             Triple(PhraseKind.Expressions, "c'est dommage", "tant pis"),
             Triple(PhraseKind.Expressions, "trop bien", "c'est trop bien"),
             Triple(PhraseKind.Expressions, "à la longue", "petit à petit"),
@@ -433,7 +433,7 @@ class PhraseDrillTest {
             return drill.question(item.copy(examples = listOf(example)), PhraseExercise.Gap, Random(1))!!.alsoRight
         }
         // The indicative is no condition: « lorsque » takes it without saying so.
-        assertEquals(setOf("lorsqu'"), alsoRight("au moment où + indicatif", setOf("lorsque"), "Au moment où il est entré, on riait.", "Au moment où"))
+        assertEquals(setOf("lorsqu'"), alsoRight("au moment où", setOf("lorsque"), "Au moment où il est entré, on riait.", "Au moment où"))
         assertEquals(setOf("à défaut de"), alsoRight("faute de + nom / infinitif", setOf("à défaut de"), "Faute de temps, on annule.", "Faute de"))
         // The … at the end of a card only says that the sentence goes on.
         assertEquals(setOf("j'aimerais"), alsoRight("je voudrais…", setOf("j'aimerais…"), "Je voudrais un café.", "Je voudrais"))
@@ -478,8 +478,7 @@ class PhraseDrillTest {
         val france = items(PhraseKind.Expressions, Region.France)
         // The person of « à qqn » is a pronoun before the verb, so the gap stops at the verb.
         assertEquals(listOf("en veux", "en veux"), gaps(france, "en-vouloir-a"))
-        // « Ne t'en prends pas à moi »: with the person after it, the « à » is part of the phrase.
-        assertEquals(listOf("t'en prends pas à"), gaps(france, "s-en-prendre-a"))
+        assertEquals(listOf("t'en prends pas à"), gaps(items(PhraseKind.Constructions, Region.France), "s-en-prendre-a"))
         assertEquals(listOf("tirer les vers du nez"), gaps(france, "tirer-les-vers-du-nez"))
         // « tu / vous » is in most sentences without being the phrase.
         assertTrue(france.filter { it.term == "tu / vous" }.all { item -> item.examples.none { it.hasGap } })
@@ -513,9 +512,9 @@ class PhraseDrillTest {
     fun aTypedGapLeavesOutSynonymsThatDoNotFitTheSentence() {
         val examples = (core + topics).flatMap { it.examples }.map { it.fr }.toSet()
         assertEquals(emptySet(), PhraseDrill.SYNONYM_MISFITS.keys - examples, "sentences that are no longer in the decks")
-        // A misfit is compared with the synonyms as the cards write them, « sans parler de + nom ».
+        // A misfit is compared with the synonyms as the cards write them, « sans parler de + nom », or with one half of « je t'invite / je vous invite ».
         val synonyms = listOf(Region.France, Region.Quebec).flatMap { region -> PhraseKind.entries.flatMap { items(it, region) } }
-            .flatMap { item -> item.examples.map { it.fr to item.others } }.groupBy({ it.first }, { it.second }).mapValues { it.value.flatten().toSet() }
+            .flatMap { item -> item.examples.map { it.fr to item.others + item.others.flatMap { other -> other.split(" / ") } } }.groupBy({ it.first }, { it.second }).mapValues { it.value.flatten().toSet() }
         val unmatched = PhraseDrill.SYNONYM_MISFITS.mapValues { (sentence, misfits) -> misfits - synonyms[sentence].orEmpty() }.filterValues { it.isNotEmpty() }
         assertEquals(emptyMap(), unmatched, "misfits that are no synonym on the sentence's card")
         fun alsoRight(kind: PhraseKind, region: Region, id: String, sentence: String): Set<String> {
@@ -527,9 +526,15 @@ class PhraseDrillTest {
         // « Je suis arrivé il existe deux jours » is not French.
         assertFalse("il existe" in alsoRight(PhraseKind.Constructions, Region.France, "il-y-a", "Je suis arrivé il y a deux jours."))
         assertFalse("bien que" in alsoRight(PhraseKind.LinkingWords, Region.France, "quoique", "C'était bien. Quoique… un peu long."))
+        // A synonym with a tu and a vous form is two answers, where the sentence allows both.
+        assertTrue(alsoRight(PhraseKind.Expressions, Region.France, "comment-ca-va", "Salut ! Comment ça va ?").containsAll(listOf("comment allez-vous ?", "comment vas-tu ?")))
+        assertTrue("ne vous inquiétez pas" in alsoRight(PhraseKind.Expressions, Region.France, "ne-t-en-fais-pas", "Ne t'en fais pas, on va trouver une solution."))
+        val sorry = alsoRight(PhraseKind.Expressions, Region.France, "je-suis-desole", "Je suis désolé, je ne voulais pas te vexer.")
+        assertTrue("excuse-moi" in sorry && "excusez-moi" !in sorry)
+        assertFalse("je pense que non" in alsoRight(PhraseKind.Expressions, Region.France, "je-crois-que-oui", "— La poste est ouverte ? — Je crois que oui."))
         assertEquals(setOf("en plus"), alsoRight(PhraseKind.LinkingWords, Region.France, "sans-compter-que", "On ne peut pas partir maintenant, sans compter qu'il pleut à verse."))
         assertFalse("je veux" in alsoRight(PhraseKind.Expressions, Region.France, "je-voudrais", "Je voudrais une baguette, s'il vous plaît."))
-        assertEquals(setOf("plein de", "des tonnes de"), alsoRight(PhraseKind.Expressions, Region.France, "un-max-de", "T'inquiète, on a un max de temps."))
+        assertEquals(setOf("plein de", "des tonnes de"), alsoRight(PhraseKind.Constructions, Region.France, "un-max-de", "T'inquiète, on a un max de temps."))
         assertEquals(emptySet(), alsoRight(PhraseKind.Expressions, Region.Quebec, "en-masse", "Inquiète-toi pas, on a du temps en masse."))
         // « Arrête de se tâter » needs « te ».
         assertEquals(emptySet(), alsoRight(PhraseKind.Expressions, Region.Quebec, "niaiser-avec-la-puck", "Arrête de niaiser avec la puck et décide-toi !"))
@@ -558,7 +563,7 @@ class PhraseDrillTest {
         for (term in listOf("bonsoir", "fier comme un paon", "genre (tic de langage)", "en chair et en os")) {
             assertEquals(PhraseShape.Other, expressions.first { it.term == term }.shape, term)
         }
-        assertEquals(PhraseShape.Verb, expressions.first { it.term == "bien s'entendre avec" }.shape)
+        assertEquals(PhraseShape.Verb, items(PhraseKind.Constructions, Region.France).first { it.term == "bien s'entendre avec" }.shape)
         assertEquals(PhraseShape.Other, items(PhraseKind.Constructions, Region.France).first { it.term == "ne… guère" }.shape)
         val linking = items(PhraseKind.LinkingWords, Region.France)
         assertEquals(PhraseShape.Clause, linking.first { it.term == "même si" }.shape)

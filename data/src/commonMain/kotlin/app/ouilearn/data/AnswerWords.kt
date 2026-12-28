@@ -104,7 +104,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
     }
 
     private fun mayMean(other: Entry, entry: Entry): Boolean {
-        val gloss = other.en.firstOrNull()?.takeUnless { EnglishMeaning.isOfPhrase(it, other.term) } ?: return false
+        val gloss = other.en.firstOrNull()?.takeUnless { EnglishMeaning.isOfPhrase(it, other.term, first = true) } ?: return false
         return sameKind(kindOf(entry), kindOf(other)) && EnglishMeaning.of(entry).any { own -> EnglishMeaning.of(gloss).any(own::mayMatch) }
     }
 
@@ -114,7 +114,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         val rows = db.entries().glosses()
         Index(
             byMeaning = rows.mapNotNull { row ->
-                val first = EnglishMeaning.of(row.gloss).firstOrNull()?.takeUnless { EnglishMeaning.isOfPhrase(row.gloss, row.term) } ?: return@mapNotNull null
+                val first = EnglishMeaning.of(row.gloss).firstOrNull()?.takeUnless { EnglishMeaning.isOfPhrase(row.gloss, row.term, first = true) } ?: return@mapNotNull null
                 Meaning(row.term, if (row.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(row.gloss, noun = row.gender != null), first)
             }.groupBy { it.meaning.word },
             idsOf = rows.groupBy({ AnswerChecker.normalize(it.term, accents = false) }, { it.id }),
@@ -307,7 +307,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         private const val LONGEST_QUESTION = 300
         private val REPEATED = Regex("-(?:il|elle)s?(?!\\p{L})", RegexOption.IGNORE_CASE)
         private val BRACKETED = Regex("\\(.*?\\)")
-        private val SINGULAR = Regex("^\\((?:une?|l[ea]|du) \\p{L}+\\) ")
+        private val SINGULAR = Regex("^\\((?:[^():]+, )?(?:une?|l[ea]|du) \\p{L}+\\) ")
 
         private fun meaningKey(gloss: String) =
             EnglishSpelling.canonical(gloss).substringBefore(',').substringBefore(';').replace(BRACKETED, "").trim().lowercase().removePrefix("to ").trim()

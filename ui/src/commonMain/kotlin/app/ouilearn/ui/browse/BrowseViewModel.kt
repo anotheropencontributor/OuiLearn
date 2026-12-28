@@ -586,7 +586,7 @@ class BrowseViewModel(
             return accented?.of(row.id, row.searchText) ?: BrowseSearch.normalize("${row.term} | ${row.gloss}", strictAccents = true)
         }
         fun textOf(row: EntryRow): String = ownText(row) + explicit[row.id]?.text(strict).orEmpty()
-        // « Poser un lapin » is « poser un lapin à qqn », and goes before « poser » and « lapin ».
+        // « Poser un lapin » is « poser un lapin (à qqn) », and goes before « poser » and « lapin ».
         val byLetters = !search.isEmpty && (!lookup.singleWord || lookup.whole.isEmpty() && lookup.grammar.isEmpty())
         val named = if (search.isEmpty) emptyMap() else idx.phrases(deck.search).named(search, strict, byLetters)
         val hasAccents = BrowseSearch.normalize(query, strictAccents = true) != BrowseSearch.normalize(query, strictAccents = false)

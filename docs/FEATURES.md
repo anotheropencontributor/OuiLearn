@@ -742,6 +742,7 @@ On Android every animation runs by `SteadyClock` (`SteadyClock.kt` in the app). 
 - What a page can do without at first waits for the slide to end: the marks under words, the links to lessons and texts, and any change to what the page came in with. Pages read it with `collectOnceInPlace` instead of `collectAsStateWithLifecycle`. `OnceInPlaceTest` checks that.
 - A page inside Progress takes its numbers from `StatsRepository.overviewNow`, which has them for as long as another page shows them, so it doesn't count them all again before it opens.
 - The navigation composes the page around its content again as a slide starts and as it ends. What `RouteScreen` is given stays the same then, so the page itself is skipped. `PageLeftAloneTest` checks that.
+- The navigation tidies up in the moment after a slide's last frame, and a page opened before that would have no slide of its own. So `Navigator.open` and `replace` let it finish first when the page may only just be in place (`onceSlidIn`). `TapAsASlideEndsTest` checks that.
 
 ### Vibration and sounds
 

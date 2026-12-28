@@ -148,6 +148,7 @@ import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.screenSpring
 import app.ouilearn.ui.tutorial.tourPageAbout
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -408,7 +409,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     LaunchedEffect(rootHasFocus) { if (!rootHasFocus) rootTakesFocus() }
 
     fun navigatorFor(back: NavBackStackEntry, here: Any, leave: (() -> Boolean)? = null) = object : Navigator {
-        override fun open(route: Any) = nav.push(back, here, route)
+        override fun open(route: Any) = back.onceSlidIn(pageScope) { nav.push(back, here, route) }
 
         override val linked = back.linked(here)
 
@@ -419,7 +420,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 
         override fun close(): Boolean = leave?.invoke() ?: nav.pop(back)
 
-        override fun replace(route: Any) {
+        override fun replace(route: Any) = back.onceSlidIn(pageScope) {
             if (nav.currentBackStackEntry?.id == back.id) nav.navigate(route) { popUpTo(back.destination.id) { inclusive = true } }
         }
 
@@ -845,6 +846,15 @@ private fun GivesFocusBack(keys: PageKeys, wanted: () -> Boolean, content: @Comp
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { if (keys.byKeys && shouldKeep()) kept.keep() else kept.forget() }
     FocusComesBack(kept, keys)
     Box(Modifier.keepsFocus(kept)) { content() }
+}
+
+/**
+ * Runs [navigate] after what was already due to run, if this page's slide may only just have ended. The
+ * navigation tidies up right after a slide, and a page opened before that would be there at once,
+ * without a slide of its own.
+ */
+private fun NavBackStackEntry.onceSlidIn(scope: CoroutineScope, navigate: () -> Unit) {
+    if (lifecycle.currentState == Lifecycle.State.RESUMED) navigate() else scope.launch { navigate() }
 }
 
 /**

@@ -36,6 +36,7 @@ This version makes the word list smoother. Your progress stays as it is.
 - Pages slide in and out more evenly, and one slow moment no longer stops a slide half-way.
 - On a 90 or 120 Hz screen a slide no longer trembles or jumps.
 - What a word, a lesson, or a text adds to its page a little later no longer makes the page stutter as it slides in, and **Progress** and **Browse** come in with what they show. The pages inside **Progress** open faster.
+- A page opened just as the last one finishes sliding now slides in too, instead of being there at once.
 - A study session opens faster.
 - The tour after setup shows each tab at once.
 

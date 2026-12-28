@@ -202,6 +202,29 @@ class SetupTest {
     }
 
     @Test
+    fun theFirstCardSlidesInWithoutALoadingPage() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(animations = true) } }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Continue")
+            click("I’m comfortable")
+            waitForIdle()
+            mainClock.autoAdvance = false
+            click("Try a first card")
+            // Longer than the slide, and shorter than a wait that says so.
+            repeat(20) {
+                assertFalse(shows("Getting your cards ready"), "frame $it")
+                mainClock.advanceTimeByFrame()
+            }
+            mainClock.autoAdvance = true
+            waitFor("Show answer")
+            click("Show answer")
+            waitFor("How well did you know it?")
+            assertTrue(shows("un enjeu", substring = true))
+        }
+    }
+
+    @Test
     fun closingHalfwaySavesNothing() = withApp { app ->
         runDesktopComposeUiTest(width = 412, height = 867) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }

@@ -64,6 +64,10 @@ fun HeldPlace(waiting: Boolean, modifier: Modifier = Modifier, content: @Composa
     }
 }
 
+/** Whether the wait has been long enough for a sign that it goes on. */
+@Composable
+internal fun waitedLong(): Boolean = waitedFor(SLOW_MS)
+
 @Composable
 private fun waitedFor(millis: Long): Boolean {
     var waited by remember { mutableStateOf(false) }

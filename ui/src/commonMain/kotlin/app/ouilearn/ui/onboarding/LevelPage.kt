@@ -14,6 +14,7 @@ package app.ouilearn.ui.onboarding
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -32,6 +33,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TextInfoButton
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.levelSummary
@@ -95,33 +97,32 @@ internal fun LevelPage(level: Level, suggested: Level?, enabled: Boolean, onLeve
 /** A page of the level check: the words the learner knows are picked, and [known] holds their ids. */
 @Composable
 internal fun CheckPage(words: List<WordToKnow>, page: Int, pages: Int, known: List<String>, enabled: Boolean, onKnown: (List<String>) -> Unit, onContinue: () -> Unit) {
-    SetupColumns(
-        about = {
-            SetupHeading(stringResource(Res.string.setup_check))
-            SetupLine(stringResource(Res.string.setup_check_body))
-        },
-        foot = { MainButton(stringResource(Res.string.action_next), enabled, onContinue) },
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            words.forEach { (word, shown) ->
-                val picked = word.id in known
-                ChoiceBox(
-                    picked,
-                    Modifier.fillMaxWidth().toggleable(picked, enabled = enabled, role = Role.Checkbox) { onKnown(if (picked) known - word.id else known + word.id) },
-                ) {
-                    Row(
-                        Modifier.fillMaxWidth().heightIn(min = 56.dp + LocalChoiceRoom.current).padding(horizontal = Spacing.l, vertical = Spacing.s),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+    OnceThere(words.isNotEmpty(), coming = { StillReading(PaddingValues()) }) {
+        SetupColumns(
+            about = {
+                SetupHeading(stringResource(Res.string.setup_check))
+                SetupLine(stringResource(Res.string.setup_check_body))
+            },
+            foot = { MainButton(stringResource(Res.string.action_next), enabled, onContinue) },
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                words.forEach { (word, shown) ->
+                    val picked = word.id in known
+                    ChoiceBox(
+                        picked,
+                        Modifier.fillMaxWidth().toggleable(picked, enabled = enabled, role = Role.Checkbox) { onKnown(if (picked) known - word.id else known + word.id) },
                     ) {
-                        Text(saidInFrench(fr(shown)), style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current, fontWeight = FontWeight.Normal), modifier = Modifier.weight(1f))
-                        if (picked) Icon(Icons.Outlined.Check, contentDescription = null)
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 56.dp + LocalChoiceRoom.current).padding(horizontal = Spacing.l, vertical = Spacing.s),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+                        ) {
+                            Text(saidInFrench(fr(shown)), style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current, fontWeight = FontWeight.Normal), modifier = Modifier.weight(1f))
+                            if (picked) Icon(Icons.Outlined.Check, contentDescription = null)
+                        }
                     }
                 }
             }
-        }
-        // Until the words are read there are no pages to count.
-        if (pages > 0) {
             Text(
                 stringResource(Res.string.setup_check_page, page + 1, pages),
                 style = MaterialTheme.typography.bodySmall,

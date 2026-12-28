@@ -179,6 +179,8 @@ sudo apt install ./OuiLearn-Linux-*-amd64.deb     # Debian, Ubuntu, Linux Mint
 sudo dnf install ./OuiLearn-Linux-*-x86_64.rpm    # Fedora
 ```
 
+Discover, la logithèque de KDE, indique « Accès total » et « Peut accéder à la totalité du système » pour tous les paquets de ce type, car un `.deb` ou un `.rpm` n’est pas isolé du reste du système (dans un bac à sable). Une fois installé, OuiLearn s’exécute avec les droits de votre propre compte, pas comme administrateur, et n’établit aucune connexion réseau. Si vous préférez une application isolée, prenez le [Flatpak](#flatpak) : il ne voit que les fichiers de votre dossier personnel et n’a pas accès au réseau.
+
 Sous Ubuntu 24.04 et Linux Mint 22, un défaut de la méthode de saisie du système (IBus 1.5.29) peut faire disparaître le ^ et le ¨ tapés avant une lettre, dans OuiLearn comme dans d’autres applications Java. Les boutons d’accents sous chaque champ fonctionnent toujours. Pour retrouver ces touches, lancez OuiLearn avec `XMODIFIERS=@im=none /opt/ouilearn/bin/OuiLearn`.
 
 #### Mettre à jour

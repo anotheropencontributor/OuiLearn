@@ -46,15 +46,21 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SharedKind
 import app.ouilearn.data.WaitingText
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalOpenDialog
 import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.OpenedBackup
+import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -221,6 +227,96 @@ class SetupTest {
             click("Show answer")
             waitFor("How well did you know it?")
             assertTrue(shows("un enjeu", substring = true))
+        }
+    }
+
+    /** Keeps what it is asked to say. */
+    private class Voice : Speaker {
+        val said = CopyOnWriteArrayList<String>()
+        override val speaking = MutableStateFlow<String?>(null)
+
+        override fun say(text: String, settings: Settings) {
+            said += text
+        }
+
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
+
+        override fun stop() = Unit
+    }
+
+    private fun DesktopApp.with(voice: Speaker, ready: StateFlow<Boolean> = container.deckReady) = object : AppServices by container {
+        override val speaker = voice
+        override val deckReady = ready
+    }
+
+    @Test
+    fun theFirstWordIsReadOnceForEachChoice() = withApp { app ->
+        val voice = Voice()
+        val services = app.with(voice)
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { AppScreens(services, launch = null, onLaunchHandled = {}) }
+            click("Continue")
+            click("I’m comfortable")
+            click("None yet")
+            waitForIdle()
+            assertEquals(emptyList(), voice.said, "nothing is read while the level is being chosen")
+            click("Try a first card")
+            waitUntil(timeoutMillis = 30_000) { voice.said.isNotEmpty() }
+            click("Back")
+            click("Try a first card")
+            waitFor("Show answer")
+            waitForIdle()
+            assertEquals(listOf("bonjour"), voice.said, "going back and on again is no new word")
+            click("Back")
+            waitFor("How much French do you know?")
+            click("Back")
+            click("Québec")
+            click("Continue")
+            click("Try a first card")
+            waitFor("Show answer")
+            waitUntil("the other French has a voice of its own", timeoutMillis = 30_000) { voice.said.size == 2 }
+        }
+    }
+
+    @Test
+    fun aCardLeftBeforeItIsThereIsNotRead() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(animations = true) } }
+        val voice = Voice()
+        val services = app.with(voice)
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { AppScreens(services, launch = null, onLaunchHandled = {}) }
+            click("Continue")
+            waitFor("Try a first card")
+            waitForIdle()
+            mainClock.autoAdvance = false
+            click("Try a first card")
+            mainClock.advanceTimeBy(100)
+            click("Back")
+            mainClock.advanceTimeBy(2_000)
+            mainClock.autoAdvance = true
+            waitForIdle()
+            assertTrue(shows("How much French do you know?"))
+            assertEquals(emptyList(), voice.said)
+        }
+    }
+
+    @Test
+    fun theCardOfTheLastLevelChosenComesOnceTheDecksAreIn() = withApp { app ->
+        val voice = Voice()
+        val ready = MutableStateFlow(false)
+        val services = app.with(voice, ready)
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { AppScreens(services, launch = null, onLaunchHandled = {}) }
+            click("Continue")
+            click("I can get by")
+            click("I’m comfortable")
+            click("Try a first card")
+            waitFor("Getting your cards ready")
+            ready.value = true
+            waitFor("Show answer")
+            assertTrue(shows("un enjeu", substring = true))
+            waitUntil(timeoutMillis = 30_000) { voice.said.isNotEmpty() }
+            assertEquals(1, voice.said.size)
         }
     }
 

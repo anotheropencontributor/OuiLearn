@@ -95,6 +95,8 @@ internal class SetupViewModel(private val data: DataServices, private val speake
         finding?.cancel()
         _word.value = null
         _none.value = false
+        // The same word in the other French is read again, in its voice.
+        heard = null
         finding = viewModelScope.launch {
             data.deckReady.first { it }
             val settings = data.settings.current().setUp(level, region)

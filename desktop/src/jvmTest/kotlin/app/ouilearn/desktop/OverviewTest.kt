@@ -81,6 +81,8 @@ class OverviewTest {
             leaveToLearn()
             openLesson()
             waitFor(outline)
+            // Until the words are there the page ends with the conversation, which can't come to its top.
+            waitFor("Words in this lesson")
             // A part in the panel brings its section to the top of the lesson and is marked as the open one.
             val part = hasText("In conversation") and isSelectable()
             onNode(part).performClick()

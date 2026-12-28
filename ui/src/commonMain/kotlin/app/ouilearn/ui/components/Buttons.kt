@@ -11,18 +11,10 @@
 
 package app.ouilearn.ui.components
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
-import androidx.compose.animation.expandHorizontally
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -49,6 +41,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,7 +56,10 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
@@ -79,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalHighContrast
+import kotlin.math.roundToInt
 
 /**
  * A button's [shape] and the slightly squarer one it takes while pressed, which Material's buttons
@@ -231,19 +228,19 @@ fun ConnectedChoices(
         val countWidth = minOf(countRoom, labelWidths(listOfNotNull(widest), countStyle.copy(fontSize = countSize)).firstOrNull() ?: 0.dp)
         val counted = widest != null || choices.any { it.count != null }
         val chosenWidth = if (allIcons) CHOSEN_WIDTH_ICONS else if (chosenIcon) CHOSEN_WIDTH else 1f
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-            modifier = Modifier.selectableGroup(),
-        ) {
+        // The chosen button widens into its neighbours to make room for its icon, so the names keep their size.
+        val widths = List(choices.size) { i ->
+            animateFloatAsState(
+                targetValue = if (i == selected) chosenWidth else 1f,
+                animationSpec = if (animate) motion.fastSpatialSpec() else snap(),
+                label = "choice width",
+            )
+        }
+        val nameRoom = if (allIcons) countRoom else room
+        SharedWidth(widths, Modifier.selectableGroup()) {
             choices.forEachIndexed { i, choice ->
                 val isChosen = i == selected
                 val spoken = choice.count?.let { "${choice.label} ${grouped(it)}" } ?: choice.label
-                // The chosen button widens into its neighbours to make room for its icon, so the names keep their size.
-                val width by animateFloatAsState(
-                    targetValue = if (isChosen) chosenWidth else 1f,
-                    animationSpec = if (animate) motion.fastSpatialSpec() else snap(),
-                    label = "choice width",
-                )
                 ToggleButton(
                     checked = isChosen,
                     onCheckedChange = { onSelect(i) },
@@ -256,7 +253,6 @@ fun ConnectedChoices(
                     border = if (isChosen) null else panelOutline(),
                     contentPadding = PaddingValues(horizontal = CHOICE_PADDING),
                     modifier = Modifier
-                        .weight(width)
                         .heightIn(min = 48.dp)
                         // Read as chosen or not, rather than as switches that are on or off.
                         .saysInstead {
@@ -267,17 +263,13 @@ fun ConnectedChoices(
                         },
                 ) {
                     // Where there isn't room for all of them, only the chosen button shows its icon.
-                    AnimatedVisibility(
-                        visible = allIcons || isChosen && chosenIcon,
-                        enter = if (animate) expandHorizontally(motion.fastSpatialSpec()) + fadeIn(motion.fastEffectsSpec()) else EnterTransition.None,
-                        exit = if (animate) shrinkHorizontally(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec()) else ExitTransition.None,
-                    ) {
-                        Row {
+                    if (allIcons || chosenIcon) {
+                        Row(if (allIcons) Modifier else Modifier.comesIn { (widths[i].value - 1f) / (chosenWidth - 1f) }) {
                             Icon(choice.icon, contentDescription = null, modifier = Modifier.size(CHOICE_ICON))
                             Spacer(Modifier.size(ToggleButtonDefaults.IconSpacing))
                         }
                     }
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(Modifier.roomFor(nameRoom), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(choice.label, fontSize = nameSize, lineHeight = style.lineHeightAt(nameSize), textAlign = TextAlign.Center, maxLines = 2)
                         if (counted) {
                             Text(
@@ -298,6 +290,51 @@ fun ConnectedChoices(
             }
         }
     }
+}
+
+/**
+ * Buttons in a row that share its width by [shares]. The shares are read as the row is laid out, so a
+ * button that widens or narrows is only measured again on each frame, and not built again.
+ */
+@Composable
+private fun SharedWidth(shares: List<State<Float>>, modifier: Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier) { buttons, constraints ->
+        val gap = ButtonGroupDefaults.ConnectedSpaceBetween.roundToPx()
+        val room = constraints.maxWidth - gap * (buttons.size - 1)
+        val total = shares.sumOf { it.value.toDouble() }
+        var before = 0.0
+        val edges = shares.map { share ->
+            before += share.value
+            (room * before / total).roundToInt()
+        }
+        val placed = buttons.mapIndexed { i, button ->
+            val width = (edges[i] - if (i == 0) 0 else edges[i - 1]).coerceAtLeast(0)
+            button.measure(constraints.copy(minWidth = width, maxWidth = width, minHeight = 0))
+        }
+        layout(constraints.maxWidth, placed.maxOf { it.height }) {
+            placed.forEachIndexed { i, button -> button.placeRelative(if (i == 0) 0 else edges[i - 1] + gap * i, 0) }
+        }
+    }
+}
+
+/** Grows from nothing to its full width and fades in as [shown] goes from 0 to 1, without being built again on the way. */
+private fun Modifier.comesIn(shown: () -> Float): Modifier = graphicsLayer {
+    alpha = shown().coerceIn(0f, 1f)
+    clip = true
+}.layout { measurable, constraints ->
+    val whole = measurable.measure(constraints)
+    val width = (whole.width * shown().coerceIn(0f, 1f)).roundToInt()
+    layout(width, whole.height) { whole.placeRelative(width - whole.width, 0) }
+}
+
+/**
+ * Always gives a name the [room] it has in a button at rest. The spring takes a button that is no longer
+ * chosen a little under its width before it settles, and the name would break in the middle of the word.
+ */
+private fun Modifier.roomFor(room: Dp): Modifier = layout { measurable, constraints ->
+    val name = measurable.measure(constraints.copy(minWidth = 0, maxWidth = maxOf(constraints.maxWidth, room.roundToPx())))
+    val width = minOf(name.width, constraints.maxWidth)
+    layout(width, name.height) { name.placeRelative((width - name.width) / 2, 0) }
 }
 
 /** The line height that goes with [size], so letters made smaller to fit stay in the middle of their button. */

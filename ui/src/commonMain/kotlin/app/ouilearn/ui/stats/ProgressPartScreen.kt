@@ -49,6 +49,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.RewardsBreakdownSheet
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.rememberEntrance
@@ -91,7 +92,7 @@ enum class ProgressPart { History, LessonsAndReading }
 @Composable
 fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem: (RoutineKind) -> Unit) {
     val vm = statsViewModel()
-    val data by vm.overview.collectAsStateWithLifecycle()
+    val data by vm.overview.collectOnceInPlace { it != null }
     val settings by vm.settings.collectAsStateWithLifecycle()
     val o = data
     val s = settings
@@ -142,8 +143,9 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
             },
         ))
         ProgressPart.LessonsAndReading -> {
-            val lessons by vm.lessons.collectAsStateWithLifecycle()
-            val texts by vm.texts.collectAsStateWithLifecycle()
+            val lessons by vm.lessons.collectOnceInPlace { it != null }
+            val texts by vm.texts.collectOnceInPlace { it != null }
+            ComeInWith(ready = lessons != null && texts != null)
             ProgressFrame(
                 bar,
                 tab = false,

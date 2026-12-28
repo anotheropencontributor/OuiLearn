@@ -71,6 +71,7 @@ import app.ouilearn.ui.components.TagRow
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.addOwnWord
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pressShapes
@@ -200,7 +201,7 @@ fun GrammarWordScreen(
     onOpenText: (id: String, paragraph: Int) -> Unit = { _, _ -> },
 ) {
     val vm = appViewModel(key = "grammar:$term") { GrammarWordViewModel(it.content, it.deck, it.deckReady, it.settings, it.speaker, it.study, term) }
-    val ui by vm.state.collectAsStateWithLifecycle()
+    val ui by vm.state.collectOnceInPlace { it != null }
     LaunchedEffect(Unit) { vm.refreshOwnCard() }
     val french = frenchUi()
     val feedback = rememberFeedback()

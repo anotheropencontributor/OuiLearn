@@ -19,6 +19,11 @@ import app.ouilearn.data.db.WordCounts
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.update
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
@@ -292,7 +297,19 @@ class StatsRepository(
         return db.reviews().firstAfter(day.end(first) - 1) != null
     }
 
-    fun overview(): Flow<Overview> = withDay { s, now ->
+    private class Followed(val by: Int = 0, val overview: Overview? = null)
+
+    private val followed = MutableStateFlow(Followed())
+
+    /** What [overview] says now, if a page follows it already: one opened from there has it at once. */
+    val overviewNow: Overview? get() = followed.value.overview
+
+    fun overview(): Flow<Overview> = countOverview()
+        .onEach { new -> followed.update { Followed(it.by, new) } }
+        .onStart { followed.update { Followed(it.by + 1, it.overview) } }
+        .onCompletion { followed.update { f -> Followed(f.by - 1, f.overview.takeIf { f.by > 1 }) } }
+
+    private fun countOverview(): Flow<Overview> = withDay { s, now ->
         val day = StudyDay(s.dayStartHour)
         val today = day.date(now)
         val monthAgo = day.startOf(today.minus(29, DateTimeUnit.DAY))

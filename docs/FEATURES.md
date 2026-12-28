@@ -739,6 +739,8 @@ On Android every animation runs by `SteadyClock` (`SteadyClock.kt` in the app). 
 - At 90 or 120 Hz a frame can be missed without being late enough to wait for, and the slide would go two or three steps at once. The clock learns how long a frame of the screen takes and counts such a frame as one step too. It leaves out 50 milliseconds at most in this way, then such frames count in full.
 - A spring cuts its time to whole milliseconds, so at 120 Hz its steps would be 8, 8, and 9 long, and the slide would tremble. The clock counts every ordinary frame as the same whole number of milliseconds: 17 at 60 Hz, 11 at 90, 8 at 120. The navigation keeps the time of a slide as a rounded fraction, so each step is a microsecond longer, or some would fall just short of their millisecond.
 - It also stands still while the page is reading what it shows, for up to 0.3 seconds. A page says so with `ComeInWith`. The word lists take longer to read, so they slide in first and show their words once they are in place.
+- What a page can do without at first waits for the slide to end: the marks under words, the links to lessons and texts, and any change to what the page came in with. Pages read it with `collectOnceInPlace` instead of `collectAsStateWithLifecycle`. `OnceInPlaceTest` checks that.
+- A page inside Progress takes its numbers from `StatsRepository.overviewNow`, which has them for as long as another page shows them, so it doesn't count them all again before it opens.
 - The navigation composes the page around its content again as a slide starts and as it ends. What `RouteScreen` is given stays the same then, so the page itself is skipped. `PageLeftAloneTest` checks that.
 
 ### Vibration and sounds

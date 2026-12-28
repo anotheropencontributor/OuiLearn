@@ -61,6 +61,7 @@ import app.ouilearn.data.StatsRepository
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
@@ -76,6 +77,7 @@ import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
@@ -117,7 +119,7 @@ class StatsViewModel(
     stats: StatsRepository,
 ) : ViewModel() {
     val overview: StateFlow<Overview?> = stats.overview()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), stats.overviewNow)
 
     val settings: StateFlow<Settings?> = settingsRepo.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -180,13 +182,16 @@ fun StatsScreen(
     onShare: () -> Unit,
 ) {
     val vm = statsViewModel()
-    val data by vm.overview.collectAsStateWithLifecycle()
+    val data by vm.overview.collectOnceInPlace { it != null }
     val settings by vm.settings.collectAsStateWithLifecycle()
-    val slipping by vm.slipping.collectAsStateWithLifecycle()
-    val lessons by vm.lessons.collectAsStateWithLifecycle()
-    val texts by vm.texts.collectAsStateWithLifecycle()
-    val routine by vm.routine.collectAsStateWithLifecycle()
-    val goals by vm.goals.collectAsStateWithLifecycle()
+    val slipping by vm.slipping.collectOnceInPlace { it != null }
+    val lessons by vm.lessons.collectOnceInPlace { it != null }
+    val texts by vm.texts.collectOnceInPlace { it != null }
+    val routine by vm.routine.collectOnceInPlace { it != null }
+    val goals by vm.goals.collectOnceInPlace { it != null }
+    // The goals come last. Each of these stands above something that it would push down.
+    val ready = data != null && settings != null && slipping != null && texts != null && goals != null
+    ComeInWith(ready)
     val routineOrWeek: @Composable (Overview) -> Unit = { o ->
         val r = routine
         val arrives = Modifier.entrance(rememberEntrance(1))
@@ -254,8 +259,7 @@ fun StatsScreen(
             ) { actions -> TopAppBar(title = { BarTitle(title) }, actions = actions) }
         },
         tab = true,
-        // The goals come last. Each of these stands above something that it would push down.
-        ready = data != null && settings != null && texts != null && goals != null,
+        ready = ready,
         left = { twoColumns ->
             val o = data ?: return@ProgressFrame
             val s = settings ?: return@ProgressFrame

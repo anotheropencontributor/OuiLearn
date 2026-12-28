@@ -146,6 +146,19 @@ class GoalStreakTest {
         }
     }
 
+    /** A page opened from Progress has its numbers at once, and nothing is kept once no page shows them. */
+    @Test
+    fun theNumbersAreThereWhileAPageShowsThem() = runBlocking {
+        assertNull(stats.overviewNow)
+        stats.overview().first { first ->
+            assertEquals(first, stats.overviewNow)
+            stats.overview().first()
+            assertEquals(first, stats.overviewNow)
+            true
+        }
+        assertNull(stats.overviewNow)
+    }
+
     /** Someone who goes back to the calendar's oldest month sees all of it. */
     @Test
     fun theOldestMonthOfTheCalendarIsWhole() = runBlocking {

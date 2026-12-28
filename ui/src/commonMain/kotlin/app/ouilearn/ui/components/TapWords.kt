@@ -100,7 +100,7 @@ private fun TappedText(text: AnnotatedString, style: TextStyle, answered: Boolea
     val words = LocalPageWords.current.takeIf { answered }
     if (words != null) LaunchedEffect(words) { words.need() }
     val tools = words?.tools
-    val marks = tools?.marks?.collectAsStateWithLifecycle()?.value
+    val marks = tools?.marks?.collectOnceInPlace()?.value
     MarkedText(text, remember(marks, part) { marks?.copy(underline = false, part = part) }, style, onWord = { tools?.open(it) }, modifier, color, french = part != TextPart.Quotes)
 }
 

@@ -119,6 +119,7 @@ import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.familyLinks
 import app.ouilearn.ui.components.fr
@@ -481,12 +482,12 @@ private fun EntryPage(
     barBack: (() -> Unit)?,
 ) {
     val vm = appViewModel(key = id) { EntryViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, it.lookUps, it.genderHistory, id) }
-    val ui by vm.state.collectAsStateWithLifecycle()
-    val places by vm.places.collectAsStateWithLifecycle()
-    val verbHomographs by vm.verbHomographs.collectAsStateWithLifecycle()
+    val ui by vm.state.collectOnceInPlace { it != null }
+    val places by vm.places.collectOnceInPlace()
+    val verbHomographs by vm.verbHomographs.collectOnceInPlace()
     val french = frenchUi()
-    val askedAs by vm.askedAs.collectAsStateWithLifecycle()
-    val participleLink by vm.participleLink.collectAsStateWithLifecycle()
+    val askedAs by vm.askedAs.collectOnceInPlace()
+    val participleLink by vm.participleLink.collectOnceInPlace()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     var reportOpen by rememberSaveable { mutableStateOf(false) }

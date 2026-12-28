@@ -57,12 +57,14 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animMs
 import app.ouilearn.ui.theme.animSpring
 import app.ouilearn.ui.theme.screenSpring
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -100,10 +102,38 @@ fun slidIn(): Boolean {
     var done by rememberSaveable { mutableStateOf(false) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(lifecycle) {
-        withTimeoutOrNull(SLIDE_LIMIT_MS) { lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.RESUMED) } }
+        lifecycle.waitUntilInPlace()
         done = true
     }
     return done
+}
+
+/**
+ * This flow as [androidx.lifecycle.compose.collectAsStateWithLifecycle] has it, but what comes while the
+ * page slides waits until the page is in place, since building it would hold the slide up. The wait
+ * starts once the value [shows] something, so what the page comes in with is taken at once.
+ */
+@Composable
+fun <T> StateFlow<T>.collectOnceInPlace(shows: (T) -> Boolean = { true }): State<T> {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val state = remember(this) { mutableStateOf(value) }
+    LaunchedEffect(this, lifecycle) {
+        var inPlace = false
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            collect {
+                if (!inPlace && shows(state.value)) {
+                    lifecycle.waitUntilInPlace()
+                    inPlace = true
+                }
+                state.value = value
+            }
+        }
+    }
+    return state
+}
+
+private suspend fun Lifecycle.waitUntilInPlace() {
+    withTimeoutOrNull(SLIDE_LIMIT_MS) { currentStateFlow.first { it.isAtLeast(Lifecycle.State.RESUMED) } }
 }
 
 private const val SLIDE_LIMIT_MS = 2_000L

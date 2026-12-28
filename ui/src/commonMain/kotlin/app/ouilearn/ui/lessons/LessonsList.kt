@@ -80,6 +80,7 @@ import app.ouilearn.data.Offer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
@@ -217,6 +218,7 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
     val offer by vm.offers.current.collectAsStateWithLifecycle()
     val ui by vm.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refresh() }
+    ComeInWith(ready = ui != null)
     val data = ui ?: return Box(modifier) { StillReading(contentPadding) }
     val french = frenchUi()
     val next = data.next

@@ -240,7 +240,13 @@ class EntryViewModel(
         .combine(
             deck.observe(id).map { entry ->
                 // It goes on after the wait, so that the page has it soon.
-                val beside = entry?.let { viewModelScope.async { WordsBeside(deck.taughtBeside(id), deck.namedBeside(it)) } }
+                val beside = entry?.let {
+                    viewModelScope.async {
+                        // From a large file, read once: the line of forms would push the rest of the page down.
+                        val forms = async { deck.answers.inflection(it) }
+                        WordsBeside(deck.taughtBeside(id), deck.namedBeside(it)).also { forms.await() }
+                    }
+                }
                 withTimeoutOrNull(BESIDE_WAIT_MS) { beside?.await() }
             },
         ) { ui, beside -> ui.copy(beside = beside) }

@@ -164,6 +164,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - An answer opens from its first line down, so the meaning is there at once. The word list keeps still while you type a search.
 - Parts of a page that come or go slide into place, and a page no longer jumps to the side as you go back in a wide window. With animations off, a page no longer shows the one before it for an instant.
 - In setup, the first card slides in smoothly, where a loading page could flash up half-way.
+- A page you open right after starting the app no longer stops as it slides in, not even when it reads a word aloud. Study sessions, **Easier words**, the lessons, and the pages behind **Progress** slide in with what they show.
 - The panel that says what to do next has the same blue on every page. In dark mode, the button **Again** is a quieter red.
 - Study sessions, **Progress**, **Browse**, and **Le or la?** open faster, and pages change and scroll with fewer stutters. The first search after you open the app gives its results sooner.
 - With very large text, long words stay whole, also in short messages, and the button beside the words at the end of a round goes underneath them.

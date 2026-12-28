@@ -206,6 +206,8 @@ class StudyViewModel(
             admit(first)
             if (startWithMore && !cards.hasReady(nowMillis())) admit(nextBatch())
             showNext()
+            // The first answer shows its word's forms from a large file, and would move once they are read.
+            _state.value.entry?.let { deck.answers.inflection(it) }
             if (settings.answerMode == AnswerMode.Type) deck.answers.prepare()
         }
         viewModelScope.launch {

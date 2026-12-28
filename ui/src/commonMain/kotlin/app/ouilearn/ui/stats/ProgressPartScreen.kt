@@ -44,6 +44,7 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.Overview
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.RewardsBreakdownSheet
 import app.ouilearn.ui.components.ScreenBar
@@ -112,6 +113,7 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
         }
     }
     val ready = o != null && s != null
+    ComeInWith(ready)
     when (part) {
         ProgressPart.History -> ProgressFrame(bar, tab = false, ready, left = {
             if (o != null) {

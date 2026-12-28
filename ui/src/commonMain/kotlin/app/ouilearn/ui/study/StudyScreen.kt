@@ -91,6 +91,7 @@ import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.ChangingContent
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
@@ -219,6 +220,7 @@ private fun StudyPage(
     var menuOpen by remember { mutableStateOf(false) }
     var reportOpen by rememberSaveable { mutableStateOf(false) }
     val feedback = rememberFeedback()
+    ComeInWith(ready = !state.loading)
     KeepScreenOn(state.settings.keepScreenOn)
     // With a keyboard, Ctrl Z takes back the last answer or mark, like the undo button above.
     KeyHandler { event ->

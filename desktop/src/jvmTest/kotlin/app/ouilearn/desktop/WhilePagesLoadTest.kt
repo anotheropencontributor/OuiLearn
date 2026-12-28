@@ -37,6 +37,7 @@ import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.BrowseRoute
@@ -50,20 +51,25 @@ import app.ouilearn.ui.MistakeRoute
 import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.OwnTextRoute
 import app.ouilearn.ui.PhrasebookRoute
+import app.ouilearn.ui.ProgressPartRoute
 import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.RouteScreen
 import app.ouilearn.ui.RoutinePartRoute
 import app.ouilearn.ui.RoutineRoute
 import app.ouilearn.ui.RoutinesRoute
+import app.ouilearn.ui.ShareProgressRoute
 import app.ouilearn.ui.SituationRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
+import app.ouilearn.ui.TriageRoute
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.PagesReading
 import app.ouilearn.ui.components.RewardsBreakdownSheet
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.stats.ProgressPart
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.test.Test
@@ -379,6 +385,40 @@ class WhilePagesLoadTest : RoundTests() {
     /** The total over the list, as a screen reader finds it. The rows below it that count no review are right from the start. */
     private fun DesktopComposeUiTest.totals(): List<String> = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)).fetchSemanticsNodes()
         .flatMap { it.config[SemanticsProperties.Text] }.map { it.text }.takeWhile { !it.startsWith("You earn these") }.filter { it.matches(Regex("[\\d,]+ points")) }
+
+    /** On Android the slide waits for a page that is being read, which would otherwise be built half-way through it. */
+    private fun comesInWhole(route: Any, shown: String) {
+        whileLoading(
+            page(route),
+            before = { assertTrue(PagesReading.any, "the page asks the slide to wait") },
+            loaded = { shows(shown) },
+            after = { assertFalse(PagesReading.any) },
+        )
+    }
+
+    @Test
+    fun aSessionComesInWithItsCard() = comesInWhole(StudyRoute(), "Show answer")
+
+    @Test
+    fun theDetailsOfProgressComeInWhole() = comesInWhole(ProgressPartRoute(ProgressPart.History.name), "Cards")
+
+    @Test
+    fun thePictureOfTheProgressComesInWithItsPage() {
+        runBlocking {
+            val settings = container.settings.current()
+            container.study.buildQueue(settings).take(3).forEach { container.study.grade(it, Rating.Good, settings, 1_000) }
+        }
+        comesInWhole(ShareProgressRoute, "The same in words")
+    }
+
+    @Test
+    fun theLessonsComeInWhole() = comesInWhole(PhrasebookRoute, "Next lesson")
+
+    @Test
+    fun aWordToSortComesInWithItsPage() {
+        runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
+        comesInWhole(TriageRoute, "I know it")
+    }
 
     private companion object {
         /** As many as [Dispatchers.IO] runs at once. */

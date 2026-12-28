@@ -86,6 +86,7 @@ import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.ChoiceKeyHint
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.CentredLine
 import app.ouilearn.ui.components.ExplicitPart
@@ -300,6 +301,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
     }
     // Back from the list, the words just sorted there shouldn't come up again here.
     LaunchedEffect(Unit) { vm.dropSorted() }
+    ComeInWith(ready = !ui.loading)
 
     PageScaffold(
         topBar = {

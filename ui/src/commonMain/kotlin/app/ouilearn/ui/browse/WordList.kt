@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -63,11 +64,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -591,14 +594,16 @@ fun WordListScreen(
                         val motion = rememberRowMotion().takeIf { animate && filter.query.isEmpty() && results?.filter?.query.isNullOrEmpty() }
                         app.ouilearn.ui.components.ScrollToTopOnReselect(listState)
                         // A new search, filter or order starts at the top of its list, once that list is shown.
-                        var scrolledFor by remember { mutableStateOf(filter) }
-                        LaunchedEffect(results) {
-                            val madeFor = results?.filter ?: return@LaunchedEffect
-                            if (madeFor != scrolledFor) {
-                                scrolledFor = madeFor
-                                listState.scrollToItem(0)
+                        val scrolledFor = remember { arrayOf(filter) }
+                        // Asked for before the list is laid out: it would keep to the row it was at first, and build the rows there for nothing.
+                        remember(results) {
+                            val madeFor = results?.filter
+                            if (madeFor != null && madeFor != scrolledFor[0]) {
+                                scrolledFor[0] = madeFor
+                                listState.requestScrollToItem(0)
                             }
                         }
+                        val builtRows = builtInSteps(items.orEmpty(), results?.filter?.takeIf { it.query.isEmpty() && motion == null }, listState)
                         app.ouilearn.ui.components.LazyScrollCueBox(
                             state = listState,
                             fadeColor = MaterialTheme.colorScheme.background,
@@ -671,7 +676,7 @@ fun WordListScreen(
                                         }
                                     }
                                 }
-                                items(items.orEmpty(), key = { it.key }) { item ->
+                                items(builtRows, key = { it.key }) { item ->
                                     when (item) {
                                         is BrowseItem.Grammar -> {
                                             val g = item.word
@@ -792,6 +797,42 @@ fun WordListScreen(
         )
     }
 }
+
+/**
+ * [rows], with those on screen put in a few on each frame whenever [list] is another one: a screenful at once
+ * is more than one frame has time for. The rows of the list before stay under them until their turn comes, so
+ * the page is never empty in between. A list that is there from the start, as on coming back to it, or that has
+ * no [list] is whole at once.
+ */
+@Composable
+private fun builtInSteps(rows: List<BrowseItem>, list: Any?, state: LazyListState): List<BrowseItem> {
+    val last = remember { arrayOf<List<BrowseItem>?>(null) }
+    val before = remember(list) {
+        val shown = last[0]
+        if (shown == null || list == null) null else Snapshot.withoutReadObservation { state.rowsOnScreen(shown) }
+    }
+    var built by remember(list) { mutableIntStateOf(if (before == null) Int.MAX_VALUE else ROWS_AT_ONCE) }
+    LaunchedEffect(list) {
+        while (built < Int.MAX_VALUE) {
+            withFrameNanos {}
+            built = if (built > state.layoutInfo.visibleItemsInfo.size) Int.MAX_VALUE else built + ROWS_AT_ONCE
+        }
+    }
+    val now = if (before == null || built >= rows.size) rows else {
+        val new = rows.subList(0, built)
+        new + before.drop(built).filter { old -> new.none { it.key == old.key } }
+    }
+    last[0] = now
+    return now
+}
+
+/** Those of [rows] that are on screen. What stands above the words in their list has places of its own. */
+private fun LazyListState.rowsOnScreen(rows: List<BrowseItem>): List<BrowseItem> {
+    val above = layoutInfo.totalItemsCount - rows.size
+    return layoutInfo.visibleItemsInfo.mapNotNull { rows.getOrNull(it.index - above) }
+}
+
+private const val ROWS_AT_ONCE = 2
 
 /** A press on a row of the list. [focused] is the row with the keyboard focus, and [stepTo] moves it to the one [open] beside the list. */
 @Composable

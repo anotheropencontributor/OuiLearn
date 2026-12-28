@@ -24,6 +24,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
@@ -231,6 +232,42 @@ class LearnAndBrowseTest {
             // Another search starts at the top, with the choices back in view.
             onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("lapin")
             waitFor("Kind: All kinds")
+        }
+    }
+
+    /** The rows of another list come in over a few frames, in place of those before: the page is never empty, and it starts at the top. */
+    @Test
+    fun anotherPartOfTheListTakesThePlaceOfTheOneBefore() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Words and expressions")
+            val row = hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())
+            fun rows() = onAllNodes(row).fetchSemanticsNodes().map { it.config.getOrNull(SemanticsProperties.Text)?.joinToString() }
+            fun part(name: String) = onAllNodes(hasContentDescription(name, substring = true) and isSelectable()).onFirst().performClick()
+            waitUntil(timeoutMillis = 30_000) { rows().size > 4 }
+            part("Words")
+            waitForIdle()
+            waitUntil(timeoutMillis = 30_000) { "à bientôt" !in rows().joinToString() }
+            val words = rows()
+            onAllNodes(hasScrollToIndexAction()).onLast().performScrollToIndex(300)
+            waitForIdle()
+            assertTrue(rows().first() != words.first(), "further down")
+            part("Expressions")
+            waitUntil(timeoutMillis = 30_000) { "à bientôt" in rows().joinToString() }
+            waitForIdle()
+            mainClock.autoAdvance = false
+            part("Words")
+            val full = words.size / 2
+            var changing = 0
+            waitUntil(timeoutMillis = 30_000) {
+                mainClock.advanceTimeByFrame()
+                val now = rows()
+                assertTrue(now.size >= full, "$now")
+                if (now.first() == words.first() && now.last() != words.last()) changing++
+                now == words
+            }
+            assertTrue(changing > 0, "the rows come in over some frames")
         }
     }
 

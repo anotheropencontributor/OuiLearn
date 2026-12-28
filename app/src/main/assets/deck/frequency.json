@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 63,
+ "version": 64,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -14072,7 +14072,7 @@
    "term": "certain",
    "en": [
     "certain, sure",
-    "some, particular (before the noun)"
+    "(before the noun) some, particular"
    ],
    "pos": "adjectif",
    "rank": 471,
@@ -17774,7 +17774,7 @@
    "level": "A2",
    "term": "ancien",
    "en": [
-    "former (before the noun)",
+    "(before the noun) former",
     "old, ancient"
    ],
    "pos": "adjectif",
@@ -19540,9 +19540,8 @@
    "level": "A1",
    "term": "dîner",
    "en": [
-    "(France) dinner",
-    "(Québec) lunch",
-    "evening meal"
+    "(France) dinner, evening meal",
+    "(Québec) lunch"
    ],
    "pos": "nom",
    "rank": 662,
@@ -25427,9 +25426,8 @@
    "level": "A1",
    "term": "dîner",
    "en": [
-    "(France) to have dinner",
-    "(Québec) to have lunch",
-    "to dine"
+    "(France) to have dinner, to dine",
+    "(Québec) to have lunch"
    ],
    "pos": "verbe",
    "rank": 876,
@@ -55022,7 +55020,8 @@
    "level": "B1",
    "term": "secteur",
    "en": [
-    "sector, area, district"
+    "sector",
+    "area, district"
    ],
    "pos": "nom",
    "rank": 1993,
@@ -87745,7 +87744,7 @@
    "level": "B1",
    "term": "cinglé",
    "en": [
-    "(informal) nutter, nutcase, madman",
+    "nutter, nutcase, madman",
     "(as an adjective) crazy, nuts"
    ],
    "pos": "nom",
@@ -98231,7 +98230,7 @@
    "level": "A2",
    "term": "maïs",
    "en": [
-    "sweetcorn, corn",
+    "sweetcorn (UK), corn",
     "maize"
    ],
    "pos": "nom",
@@ -99190,7 +99189,7 @@
    "level": "B2",
    "term": "came",
    "en": [
-    "(informal) drugs, dope",
+    "drugs, dope",
     "stuff, junk"
    ],
    "pos": "nom",
@@ -112798,7 +112797,7 @@
    "level": "B2",
    "term": "tronche",
    "en": [
-    "(informal) face, mug",
+    "face, mug",
     "head"
    ],
    "pos": "nom",
@@ -121077,7 +121076,7 @@
    "term": "flinguer",
    "en": [
     "to gun down, to shoot",
-    "(informal) to wreck"
+    "to wreck"
    ],
    "pos": "verbe",
    "rank": 4611,
@@ -145388,7 +145387,8 @@
    "level": "C1",
    "term": "strictement",
    "en": [
-    "strictly, absolutely, utterly"
+    "strictly",
+    "absolutely, utterly"
    ],
    "pos": "adverbe",
    "rank": 5606,
@@ -160155,7 +160155,7 @@
    "level": "C1",
    "term": "soja",
    "en": [
-    "soya, soy"
+    "soya (UK), soy (US)"
    ],
    "pos": "nom",
    "rank": 6202,
@@ -172403,7 +172403,8 @@
    "level": "C1",
    "term": "ouvrage",
    "en": [
-    "work, book, piece of work",
+    "work, book",
+    "piece of work",
     "work, labour"
    ],
    "pos": "nom",
@@ -175026,7 +175027,7 @@
    "level": "C1",
    "term": "stup",
    "en": [
-    "(informal) narcotic",
+    "narcotic",
     "(France, les stups) the drug squad"
    ],
    "pos": "nom",
@@ -191662,7 +191663,7 @@
    "level": "C1",
    "term": "minet",
    "en": [
-    "(informal) pussycat, kitty",
+    "pussycat, kitty",
     "(dated) pretty boy, trendy young man"
    ],
    "pos": "nom",
@@ -210771,7 +210772,7 @@
    "level": "C1",
    "term": "chrono",
    "en": [
-    "(informal) stopwatch",
+    "stopwatch",
     "time (recorded)"
    ],
    "pos": "nom",
@@ -218448,7 +218449,7 @@
    "level": "C1",
    "term": "rouquin",
    "en": [
-    "(informal) redhead",
+    "redhead",
     "(as an adjective) red-haired, ginger"
    ],
    "pos": "nom",
@@ -219039,7 +219040,7 @@
    "level": "C1",
    "term": "rigolade",
    "en": [
-    "(informal) fun, laugh",
+    "fun, laugh",
     "(c'est de la rigolade) it's a joke, it's child's play"
    ],
    "pos": "nom",
@@ -220387,7 +220388,7 @@
    "level": "C1",
    "term": "rafler",
    "en": [
-    "(informal) to swipe, to make off with",
+    "to swipe, to make off with",
     "to scoop, to walk off with (prizes)"
    ],
    "pos": "verbe",
@@ -224890,7 +224891,7 @@
    "level": "C1",
    "term": "perf",
    "en": [
-    "(informal) drip (perfusion)",
+    "drip (perfusion)",
     "performance"
    ],
    "pos": "nom",
@@ -239399,7 +239400,7 @@
    "level": "C1",
    "term": "recaler",
    "en": [
-    "(informal) to fail (a candidate)",
+    "to fail (a candidate)",
     "(être recalé à) to fail (an exam)"
    ],
    "pos": "verbe",
@@ -240653,7 +240654,7 @@
    "level": "C1",
    "term": "gaga",
    "en": [
-    "(informal) gaga, doddering",
+    "gaga, doddering",
     "(être gaga de) to be crazy about"
    ],
    "pos": "adjectif",
@@ -243105,7 +243106,7 @@
    "level": "C1",
    "term": "cabot",
    "en": [
-    "(informal) dog, mutt",
+    "dog, mutt",
     "ham (actor)"
    ],
    "pos": "nom",
@@ -255040,7 +255041,7 @@
    "level": "C1",
    "term": "rab",
    "en": [
-    "(informal) extra, seconds, more (food)",
+    "extra, seconds, more (food)",
     "(en rab) extra, left over"
    ],
    "pos": "nom",
@@ -262518,7 +262519,7 @@
    "level": "C1",
    "term": "comics",
    "en": [
-    "comics (US), comic books"
+    "American comics, comic books"
    ],
    "pos": "nom",
    "rank": 10434,
@@ -263565,7 +263566,7 @@
    "level": "C1",
    "term": "se bananer",
    "en": [
-    "(informal) to fall flat on one's face",
+    "to fall flat on one's face",
     "to fail, to come a cropper"
    ],
    "pos": "verbe",
@@ -266691,7 +266692,7 @@
    "level": "C1",
    "term": "rencarder",
    "en": [
-    "(informal) to tip off, to fill in",
+    "to tip off, to fill in",
     "(se rencarder) to find out"
    ],
    "pos": "verbe",
@@ -274549,7 +274550,7 @@
    "level": "C1",
    "term": "charcuter",
    "en": [
-    "(informal) to butcher, to hack about (in an operation)",
+    "to butcher, to hack about (in an operation)",
     "to mangle"
    ],
    "pos": "verbe",
@@ -282257,7 +282258,7 @@
    "term": "same",
    "en": [
     "Sami",
-    "Sami (language)",
+    "(le) Sami (language)",
     "(as an adjective) Sami"
    ],
    "pos": "nom",
@@ -288293,7 +288294,7 @@
    "level": "B1",
    "term": "piastre",
    "en": [
-    "(informal) dollar, buck",
+    "(Québec, informal) dollar, buck",
     "piastre"
    ],
    "pos": "nom",
@@ -288953,7 +288954,7 @@
    "level": "C1",
    "term": "travelo",
    "en": [
-    "transvestite (offensive slur)"
+    "(offensive slur) transvestite"
    ],
    "pos": "nom",
    "rank": 11545,
@@ -295262,8 +295263,8 @@
    "level": "C1",
    "term": "occase",
    "en": [
-    "(informal) bargain",
-    "(informal) opportunity",
+    "bargain",
+    "opportunity",
     "(d'occase) second-hand"
    ],
    "pos": "nom",
@@ -305919,7 +305920,7 @@
    "level": "C2",
    "term": "tacot",
    "en": [
-    "old banger, jalopy"
+    "old banger (UK), jalopy (US)"
    ],
    "pos": "nom",
    "rank": 12262,
@@ -307502,7 +307503,8 @@
    "level": "C2",
    "term": "intenable",
    "en": [
-    "unbearable, untenable",
+    "unbearable",
+    "untenable",
     "uncontrollable (child)"
    ],
    "pos": "adjectif",
@@ -326858,7 +326860,7 @@
    "level": "C2",
    "term": "pipelet",
    "en": [
-    "(informal) chatterbox, gossip",
+    "chatterbox, gossip",
     "concierge"
    ],
    "pos": "nom",
@@ -334340,7 +334342,7 @@
    "level": "C2",
    "term": "vacherie",
    "en": [
-    "(informal) nasty remark, dirty trick",
+    "nasty remark, dirty trick",
     "nastiness"
    ],
    "pos": "nom",
@@ -337087,7 +337089,7 @@
    "level": "C2",
    "term": "plombe",
    "en": [
-    "(informal) hour",
+    "hour",
     "(des plombes) ages"
    ],
    "pos": "nom",
@@ -339876,7 +339878,7 @@
    "level": "C2",
    "term": "pieuter",
    "en": [
-    "(informal, se pieuter) to hit the sack, to go to bed",
+    "(se pieuter) to hit the sack, to go to bed",
     "to crash, to sleep (somewhere)"
    ],
    "pos": "verbe",
@@ -342186,7 +342188,7 @@
    "level": "C2",
    "term": "rabibocher",
    "en": [
-    "(informal) to patch things up between, to reconcile",
+    "to patch things up between, to reconcile",
     "(se rabibocher) to make it up"
    ],
    "pos": "verbe",
@@ -350898,6 +350900,7 @@
    "level": "C2",
    "term": "obtus",
    "en": [
+    "obtuse (angle)",
     "obtuse, narrow-minded"
    ],
    "pos": "adjectif",
@@ -362853,7 +362856,7 @@
    "level": "C2",
    "term": "mocheté",
    "en": [
-    "(informal) ugliness",
+    "ugliness",
     "ugly person, ugly thing, eyesore"
    ],
    "pos": "nom",
@@ -366244,8 +366247,7 @@
    "level": "C2",
    "term": "gribouillis",
    "en": [
-    "scribble, scrawl",
-    "doodle"
+    "scribble, scrawl, doodle"
    ],
    "pos": "nom",
    "rank": 14779,
@@ -368939,7 +368941,7 @@
    "level": "C2",
    "term": "bastonner",
    "en": [
-    "(informal) to beat up",
+    "to beat up",
     "(se bastonner) to fight"
    ],
    "pos": "verbe",
@@ -371714,7 +371716,7 @@
    "level": "C2",
    "term": "moumoute",
    "en": [
-    "(informal) wig, toupee",
+    "wig, toupee",
     "sheepskin jacket"
    ],
    "pos": "nom",
@@ -377806,7 +377808,7 @@
    "level": "C2",
    "term": "mariole",
    "en": [
-    "(informal, faire le mariole) to show off, to clown around",
+    "(faire le mariole) to show off, to clown around",
     "smart alec"
    ],
    "pos": "nom",
@@ -391337,7 +391339,7 @@
    "level": "C2",
    "term": "chiqué",
    "en": [
-    "(informal) sham, put-on",
+    "sham, put-on",
     "(c'est du chiqué) it's all an act"
    ],
    "pos": "nom",
@@ -397348,7 +397350,7 @@
    "level": "C2",
    "term": "crevant",
    "en": [
-    "(informal) exhausting",
+    "exhausting",
     "hilarious, killing"
    ],
    "pos": "adjectif",
@@ -400659,7 +400661,7 @@
    "level": "C2",
    "term": "désaper",
    "en": [
-    "(informal) to undress",
+    "to undress",
     "(se désaper) to get undressed"
    ],
    "pos": "verbe",
@@ -405404,7 +405406,7 @@
    "level": "C1",
    "term": "déambulateur",
    "en": [
-    "walking frame, Zimmer frame (UK), walker (US)"
+    "walking frame (UK), Zimmer frame (UK), walker (US)"
    ],
    "pos": "nom",
    "rank": 16446,
@@ -412183,7 +412185,7 @@
    "level": "C2",
    "term": "matheux",
    "en": [
-    "(informal) maths whizz",
+    "maths whizz",
     "maths student"
    ],
    "pos": "nom",
@@ -418250,7 +418252,7 @@
    "level": "C2",
    "term": "cador",
    "en": [
-    "(informal) big shot, ace",
+    "big shot, ace",
     "dog, mutt"
    ],
    "pos": "nom",
@@ -422615,7 +422617,7 @@
    "level": "C2",
    "term": "cafouiller",
    "en": [
-    "(informal) to get in a muddle, to flounder",
+    "to get in a muddle, to flounder",
     "to misfire"
    ],
    "pos": "verbe",
@@ -423444,7 +423446,7 @@
    "level": "C2",
    "term": "touiller",
    "en": [
-    "(informal) to stir",
+    "to stir",
     "to toss (a salad)"
    ],
    "pos": "verbe",
@@ -425357,7 +425359,7 @@
    "level": "C2",
    "term": "pétoche",
    "en": [
-    "(informal) fright, the jitters",
+    "fright, the jitters",
     "(avoir la pétoche) to be scared stiff"
    ],
    "pos": "nom",
@@ -433644,7 +433646,7 @@
    "level": "C2",
    "term": "calé",
    "en": [
-    "(informal) knowledgeable, good (at)",
+    "knowledgeable, good (at)",
     "(France) tricky"
    ],
    "pos": "adjectif",
@@ -440502,7 +440504,7 @@
    "level": "C2",
    "term": "taulier",
    "en": [
-    "(informal) boss",
+    "boss",
     "owner (of a hotel, a bar)"
    ],
    "pos": "nom",
@@ -441084,7 +441086,7 @@
    "level": "C2",
    "term": "daron",
    "en": [
-    "(informal) dad, old man",
+    "dad, old man",
     "(daronne) mum",
     "(les darons) parents"
    ],
@@ -446068,7 +446070,7 @@
    "level": "C2",
    "term": "tintouin",
    "en": [
-    "(informal) bother, hassle",
+    "bother, hassle",
     "racket, din"
    ],
    "pos": "nom",
@@ -447802,7 +447804,7 @@
    "level": "C2",
    "term": "gnon",
    "en": [
-    "(informal) blow, bash",
+    "blow, bash",
     "dent"
    ],
    "pos": "nom",
@@ -450572,7 +450574,7 @@
    "level": "C2",
    "term": "fourbi",
    "en": [
-    "(informal) gear, stuff",
+    "gear, stuff",
     "junk, mess"
    ],
    "pos": "nom",
@@ -458677,7 +458679,7 @@
    "level": "C2",
    "term": "cafarder",
    "en": [
-    "(informal) to tell tales, to sneak",
+    "to tell tales, to sneak",
     "to feel down"
    ],
    "pos": "verbe",
@@ -470989,7 +470991,7 @@
    "level": "C2",
    "term": "pékin",
    "en": [
-    "(informal) bloke, ordinary guy",
+    "bloke, ordinary guy",
     "civilian"
    ],
    "pos": "nom",
@@ -474376,7 +474378,7 @@
    "level": "C2",
    "term": "pinter",
    "en": [
-    "(informal, se pinter) to get plastered",
+    "(se pinter) to get plastered",
     "to booze"
    ],
    "pos": "verbe",
@@ -474641,7 +474643,7 @@
    "level": "C2",
    "term": "resquiller",
    "en": [
-    "(informal) to dodge the fare, to sneak in",
+    "to dodge the fare, to sneak in",
     "to jump the queue"
    ],
    "pos": "verbe",
@@ -476794,7 +476796,7 @@
    "level": "C2",
    "term": "trucmuche",
    "en": [
-    "(informal) thingy, whatsit",
+    "thingy, whatsit",
     "what's-his-name"
    ],
    "pos": "nom",
@@ -480201,8 +480203,7 @@
    "level": "C2",
    "term": "truander",
    "en": [
-    "(informal) to con, to swindle",
-    "to cheat"
+    "to con, to swindle, to cheat"
    ],
    "pos": "verbe",
    "rank": 19668,
@@ -482117,7 +482118,7 @@
    "level": "C2",
    "term": "tripotée",
    "en": [
-    "(informal) hiding, thrashing",
+    "hiding, thrashing",
     "whole load (of)"
    ],
    "pos": "nom",
@@ -482380,7 +482381,7 @@
    "level": "C2",
    "term": "bastringue",
    "en": [
-    "(informal) racket, din",
+    "racket, din",
     "paraphernalia",
     "(dated) dance hall"
    ],
@@ -484332,7 +484333,7 @@
    "level": "C2",
    "term": "tripotage",
    "en": [
-    "(informal) fiddling, shady dealing",
+    "fiddling, shady dealing",
     "groping"
    ],
    "pos": "nom",
@@ -487686,7 +487687,7 @@
    "level": "C2",
    "term": "récup",
    "en": [
-    "(informal) salvage, reuse (of old things)",
+    "salvage, reuse (of old things)",
     "time off in lieu"
    ],
    "pos": "nom",
@@ -488165,7 +488166,7 @@
    "level": "C2",
    "term": "abdo",
    "en": [
-    "(informal, abdos) abs",
+    "(abdos) abs",
     "sit-ups"
    ],
    "pos": "nom",
@@ -489986,7 +489987,7 @@
    "level": "C2",
    "term": "rabe",
    "en": [
-    "(informal, du rabe) extra, seconds, more (food)",
+    "(du rabe) extra, seconds, more (food)",
     "(en rabe) extra, left over"
    ],
    "pos": "nom",

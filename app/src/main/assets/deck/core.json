@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 53,
+ "version": 54,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1048,8 +1048,7 @@
    "level": "C1",
    "term": "ne… guère",
    "en": [
-    "hardly, scarcely",
-    "not much"
+    "hardly, scarcely, not much"
    ],
    "pos": "négation",
    "register": "soutenu",
@@ -10235,8 +10234,7 @@
    "level": "B1",
    "term": "stationnement",
    "en": [
-    "car park",
-    "parking lot",
+    "car park (UK), parking lot (US)",
     "parking"
    ],
    "gender": "m",
@@ -10332,8 +10330,7 @@
    "level": "B1",
    "term": "piasse",
    "en": [
-    "buck",
-    "dollar"
+    "buck, dollar"
    ],
    "register": "familier",
    "region": "qc",
@@ -16951,7 +16948,7 @@
      "en": "Drop it, he won't change his mind."
     }
    ],
-   "notes": "Verlan for laisser tomber, made famous by Renaud's song « Laisse béton » (1977). Everyone knows it, but it now sounds dated or jokey.",
+   "notes": "Verlan of « laisser tomber », made famous by Renaud's song « Laisse béton » (1977). Everyone knows it, but it now sounds dated or jokey.",
    "tags": [
     "reactions",
     "effort and trouble"
@@ -17237,7 +17234,7 @@
    "level": "B1",
    "term": "gant de toilette",
    "en": [
-    "face flannel, washcloth"
+    "face flannel (UK), washcloth (US)"
    ],
    "region": "fr",
    "gender": "m",
@@ -17298,7 +17295,7 @@
    "gender": "m",
    "region": "qc",
    "en": [
-    "soya, soy"
+    "soya (UK), soy (US)"
    ],
    "variants": [
     {
@@ -38668,8 +38665,7 @@
    "level": "A1",
    "term": "beaucoup de + nom",
    "en": [
-    "a lot of",
-    "many, much"
+    "a lot of, many, much"
    ],
    "pos": "structure",
    "examples": [
@@ -68251,7 +68247,7 @@
      "term": "formaldéhyde"
     }
    ],
-   "notes": "The official name in chemistry. The plural is méthanals.",
+   "notes": "The official name in chemistry. Plural: des méthanals.",
    "unlisted": true,
    "rare": true
   },
@@ -70587,7 +70583,7 @@
      "en": "A police officer is directing traffic."
     }
    ],
-   "notes": "Plural: des agents de police. Often just un agent.",
+   "notes": "Plural: des agents de police, des agentes de police. Often just un agent.",
    "feminine": [
     "agente de police"
    ],
@@ -71602,7 +71598,7 @@
      "en": "Domestic workers are entitled to paid leave."
     }
    ],
-   "notes": "The current, neutral term. Un domestique now sounds dated. Plural: des employés de maison.",
+   "notes": "The current, neutral term. Un domestique now sounds dated. Plural: des employés de maison, des employées de maison.",
    "feminine": [
     "employée de maison"
    ]
@@ -84090,7 +84086,7 @@
      "en": "The estate agent showed us round three houses."
     }
    ],
-   "notes": "Plural: des agents immobiliers.",
+   "notes": "Plural: des agents immobiliers, des agentes immobilières.",
    "feminine": [
     "agente immobilière"
    ],
@@ -84150,7 +84146,7 @@
      "en": "A social worker is helping the family."
     }
    ],
-   "notes": "Plural: des assistants sociaux.",
+   "notes": "Plural: des assistants sociaux, des assistantes sociales.",
    "feminine": [
     "assistante sociale"
    ],
@@ -85149,7 +85145,7 @@
      "region": "qc"
     }
    ],
-   "notes": "Plural: des travailleurs sociaux. In France, « un travailleur social » is anyone who works in social care.",
+   "notes": "Plural: des travailleurs sociaux, des travailleuses sociales. In France, « un travailleur social » is anyone who works in social care.",
    "feminine": [
     "travailleuse sociale"
    ]
@@ -85240,7 +85236,7 @@
      "region": "qc"
     }
    ],
-   "notes": "Plural: des courtiers immobiliers.",
+   "notes": "Plural: des courtiers immobiliers, des courtières immobilières.",
    "feminine": [
     "courtière immobilière"
    ],

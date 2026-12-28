@@ -159,6 +159,7 @@ import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -229,6 +230,15 @@ class TopicViewModel(
     ) { topic, counts, words, settings -> topic.copy(count = counts[id], words = words, settings = settings) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    init {
+        // The next thing opened here is often a word's page, which would show its links seconds late after a start.
+        viewModelScope.launch {
+            deckReady.first { it }
+            delay(USES_AFTER_MS)
+            deck.finder.prepareUses()
+        }
+    }
+
     /** Focuses the topic, with its words either before every other new card or mixed in with them. */
     fun focus(first: Boolean) = viewModelScope.launch {
         settingsRepo.update { s -> s.copy(topics = s.topics + id, firstTopics = if (first) s.firstTopics + id else s.firstTopics - id) }
@@ -245,6 +255,11 @@ class TopicViewModel(
 
     /** In the app's scope, so leaving the page straight away still adds every one. */
     fun add(entryIds: List<String>) = appScope.launch { study.prioritiseAll(entryIds) }
+
+    private companion object {
+        /** Once the page is in place and its first words have been read. */
+        const val USES_AFTER_MS = 1_000L
+    }
 }
 
 /**

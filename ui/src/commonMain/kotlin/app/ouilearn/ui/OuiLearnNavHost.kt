@@ -445,15 +445,18 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             }
         }
     }
-    // Read when each page composes, so a page sees the latest state.
-    val tabState = {
-        TabState(
-            learnTab = learnTab,
-            onLearnTab = { learnTab = it },
-            settingsResetTick = settingsResetTick,
-            settingsFolder = settingsFolder,
-            searchTicks = searchTicks,
-        )
+    // Read when each page composes, so a page sees the latest state. The same one until something in it
+    // changes, or a page would be composed all over again each time the navigation around it is.
+    val tabState = remember {
+        derivedStateOf {
+            TabState(
+                learnTab = learnTab,
+                onLearnTab = { learnTab = it },
+                settingsResetTick = settingsResetTick,
+                settingsFolder = settingsFolder,
+                searchTicks = searchTicks,
+            )
+        }
     }
     val page: @Composable (Any, NavBackStackEntry) -> Unit = { route, back ->
         // A look-up that opened the app (another app's text menu, a share, the launcher shortcut) goes
@@ -462,8 +465,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         val navigator = remember(back) {
             navigatorFor(back, route, leave = closeApp?.let { close -> { if (nav.previousBackStackEntry == null) { close(); true } else nav.pop(back) } })
         }
+        // The navigation composes this again as a slide starts and as it ends. With the same four in hand
+        // the page itself is left alone, which would otherwise be late for a frame just then.
+        val same = remember(route) { route }
+        val swipe: SwipeFrame = remember(nav, back) { { enabled, content -> SwipeBack(nav, back, enabled, content) } }
         GivesFocusBack(pageKeys, wanted = { tabIndex(nav.currentDestination) < 0 }) {
-            RouteScreen(route, navigator, tabState(), swipe = { enabled, content -> SwipeBack(nav, back, enabled, content) })
+            RouteScreen(same, navigator, tabState.value, swipe)
         }
     }
 

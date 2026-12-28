@@ -168,6 +168,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The panel that says what to do next has the same blue on every page. In dark mode, the button **Again** is a quieter red.
 - Study sessions, **Progress**, **Browse**, and **Le or la?** open faster, and pages change and scroll with fewer stutters. The first search after you open the app gives its results sooner.
 - With very large text, long words stay whole, also in short messages, and the button beside the words at the end of a round goes underneath them.
+- In **Learn**, the word list, and wherever buttons sit side by side for a choice, a name no longer breaks onto two lines for a moment when you choose another.
 - In your routine, the steps have square boxes and the days round ones, so you can tell them apart at a glance.
 - **Today** and other pages no longer rearrange as they open, and the buttons at the top of a page keep their places. A page that takes a while to open says that it is loading. **Stars and points** no longer shows a total without your reviews for a moment.
 - Under the week in **Progress**, a word says what a day with a pale tint means. In **Calendar and reviews**, ignored cards no longer have nearly the colour of new ones.

@@ -274,7 +274,7 @@ private fun NoVoice(listening: Listening, ground: Color) {
                 Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
                     Text(stringResource(Res.string.listen_no_voice), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        stringResource(pointerWording(Res.string.listen_no_voice_help)),
+                        stringResource(system.voiceSteps, system.voiceCommand) + "\n" + stringResource(Res.string.listen_no_voice_help),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -284,7 +284,10 @@ private fun NoVoice(listening: Listening, ground: Color) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             val open = system.hasSpeechSettings
             FilledTonalButton(
-                onClick = { if (open) away = system.openSpeechSettings() else listening.play() },
+                onClick = {
+                    away = open && system.openSpeechSettings()
+                    if (!away) listening.play()
+                },
                 shapes = pressShapes(),
                 border = panelOutline(),
                 modifier = Modifier.heightIn(min = 48.dp),

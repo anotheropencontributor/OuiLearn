@@ -58,7 +58,7 @@ class MessageOverButtonsTest {
             setContent { AppScreens(mute, launch = Launch.Study, onLaunchHandled = {}) }
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Show answer") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
             voice.say("chien", Settings())
-            val said = hasText("No French voice on this device")
+            val said = hasText("No French voice on this device", substring = true)
             waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
             val show = hasText("Show answer") and hasClickAction()
             // The ratings say more to a screen reader than they show.
@@ -111,7 +111,7 @@ class MessageOverButtonsTest {
             val learn = hasText("Learn it", substring = true) and hasClickAction()
             waitUntil(timeoutMillis = 30_000) { onAllNodes(learn).fetchSemanticsNodes().isNotEmpty() }
             voice.say("chien", Settings())
-            val said = hasText("No French voice on this device")
+            val said = hasText("No French voice on this device", substring = true)
             waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
             waitForIdle()
             val edge = onNode(learn).fetchSemanticsNode().boundsInRoot.top
@@ -134,7 +134,7 @@ class MessageOverButtonsTest {
             onNode(button("Make cards")).performClick()
             waitUntil(timeoutMillis = 30_000) { onAllNodes(button("Add ")).fetchSemanticsNodes().isNotEmpty() }
             voice.say("chien", Settings())
-            val said = hasText("No French voice on this device")
+            val said = hasText("No French voice on this device", substring = true)
             waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
             for (name in listOf("Add ", "Check the list")) {
                 waitUntil(name, timeoutMillis = 30_000) { onAllNodes(button(name)).fetchSemanticsNodes().isNotEmpty() }

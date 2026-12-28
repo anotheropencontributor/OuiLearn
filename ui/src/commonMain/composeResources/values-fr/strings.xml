@@ -1002,7 +1002,7 @@
     <string name="voice_follow_region">Selon ma région (%1$s)</string>
     <string name="settings_speech_rate">Vitesse</string>
     <string name="settings_test_voice">Tester la voix</string>
-    <string name="settings_test_voice_help">Les voix françaises viennent des réglages de l’ordinateur, ou d’eSpeak NG sous Linux</string>
+    <string name="settings_add_voice">Ajouter une voix française</string>
     <string name="settings_test_sound">Tester le son</string>
     <string name="settings_tts_system">Moteur de synthèse vocale</string>
     <string name="settings_tts_system_help">Installer des voix françaises ou changer de moteur dans les réglages du système</string>
@@ -2172,7 +2172,17 @@
     <string name="listen_stop">Arrêter l’écoute</string>
     <string name="listen_no_voice">Aucune voix française sur cet appareil</string>
     <string name="listen_voice_failed">La voix française de cet appareil n’a pas fonctionné</string>
-    <string name="listen_no_voice_help">Ajoutez-en une dans les réglages de l’appareil, puis revenez. Tout le reste fonctionne sans elle.</string>
+    <string name="voice_steps">Ajoutez-en une dans les réglages de l’appareil.</string>
+    <string name="voice_steps_android">Dans les réglages de la synthèse vocale, ouvrez ceux de votre moteur, puis choisissez « Installer les données vocales » et le français. S’il n’y a pas de moteur, installez-en d’abord un, comme eSpeak NG.</string>
+    <string name="voice_steps_windows">Dans les paramètres vocaux de Windows, choisissez « Ajouter des voix » sous « Gérer les voix », puis le français (France) ou le français (Canada).</string>
+    <string name="voice_steps_mac">Dans les réglages du Mac, ouvrez Accessibilité, puis « Lire et énoncer » (« Contenu énoncé » dans les versions plus anciennes). Sous « Voix système », téléchargez une voix française, comme Thomas ou Amélie.</string>
+    <string name="voice_steps_linux">Pour une voix naturelle, installez l’application gratuite Pied (pied.mikeasoft.com) et choisissez-y une voix française. Elle devient la voix de tout l’ordinateur. eSpeak NG a une voix robotique, mais s’installe plus vite, le plus souvent avec le paquet espeak-ng.</string>
+    <string name="voice_steps_linux_command">Pour une voix naturelle, installez l’application gratuite Pied (pied.mikeasoft.com) et choisissez-y une voix française. Elle devient la voix de tout l’ordinateur. eSpeak NG a une voix robotique, mais s’installe plus vite. Dans un terminal, tapez : %1$s</string>
+    <string name="voice_steps_flatpak">Le Flatpak lit avec eSpeak NG, dont la voix est robotique. Les paquets .deb et .rpm de OuiLearn peuvent aussi utiliser une voix naturelle de l’application gratuite Pied (pied.mikeasoft.com).</string>
+    <string name="listen_no_voice_windows">Aucune voix française sur cet appareil. Ajoutez-en une sous « Gérer les voix ».</string>
+    <string name="listen_no_voice_mac">Aucune voix française sur cet appareil. Ajoutez-en une sous « Voix système ».</string>
+    <string name="listen_no_voice_linux">Aucune voix française sur cet appareil. Installez Pied ou eSpeak NG pour en ajouter une.</string>
+    <string name="listen_no_voice_help">Revenez ensuite ici. Tout le reste fonctionne sans elle.</string>
     <string name="listen_busy">Votre appareil utilise le son pour autre chose, un appel par exemple. Réessayez ensuite.</string>
     <string name="conj_title">Conjugaison</string>
     <string name="conj_mode_title">Exercice</string>
@@ -2766,7 +2776,6 @@
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>
     <string name="note_word_hint_click">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>
     <string name="listen_tap_click">Cliquez sur un paragraphe pour écouter à partir de là</string>
-    <string name="listen_no_voice_help_click">Ajoutez-en une dans les réglages de l’ordinateur, ou installez eSpeak NG sous Linux, puis revenez. Tout le reste fonctionne sans elle.</string>
     <string name="settings_folder_general_click">Langue, votre français et rappels</string>
     <string name="settings_sounds_help_click">Des sons doux pour les bonnes réponses, les leçons terminées et l’objectif du jour</string>
     <string name="settings_reminder_help_open">Une notification, seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>

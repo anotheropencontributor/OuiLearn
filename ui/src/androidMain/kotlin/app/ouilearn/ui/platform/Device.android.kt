@@ -40,6 +40,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import app.ouilearn.ui.findActivity
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.voice_steps_android
 import java.util.WeakHashMap
 
 @Composable
@@ -62,6 +64,8 @@ actual fun rememberSystemSettings(): SystemSettings {
             override val hasSpeechSettings = true
 
             override fun openSpeechSettings(): Boolean = start(context, Intent("com.android.settings.TTS_SETTINGS"))
+
+            override val voiceSteps = Res.string.voice_steps_android
         }
     }
 }

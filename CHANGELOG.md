@@ -31,6 +31,9 @@ This version makes the word list smoother. Your progress stays as it is.
 
 - When the device's French voice fails at a word, a message now says so, where a tap did nothing before. **Test the voice** in Settings no longer says that there is no French voice then.
 - On a Mac without a French voice, a tapped word is no longer read by a voice of another language.
+- Where there is no French voice, OuiLearn now says how to add one on your system: Android, Windows, Mac, or Linux. On Windows and Mac a button opens the system's settings, and on Linux you are pointed to Pied, a free app with natural voices, or to the command that installs eSpeak NG.
+- On Linux, OuiLearn notices when Speech Dispatcher has no French voice, where a tap did nothing before. It then uses eSpeak NG if that is installed.
+- On Linux, a natural voice from Pied now reads words with œ correctly, such as « sœur » and « cœur ».
 
 ### Backups
 

@@ -60,6 +60,7 @@ import app.ouilearn.ui.res.deck_frequency
 import app.ouilearn.ui.res.order_level
 import app.ouilearn.ui.res.order_random
 import app.ouilearn.ui.res.selfcheck_title
+import app.ouilearn.ui.res.settings_add_voice
 import app.ouilearn.ui.res.settings_answer_mode
 import app.ouilearn.ui.res.settings_auto_mark_readings
 import app.ouilearn.ui.res.settings_auto_mark_readings_help
@@ -146,7 +147,6 @@ import app.ouilearn.ui.res.settings_swipe
 import app.ouilearn.ui.res.settings_swipe_help
 import app.ouilearn.ui.res.settings_test_sound
 import app.ouilearn.ui.res.settings_test_voice
-import app.ouilearn.ui.res.settings_test_voice_help
 import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_topics_summary
@@ -546,10 +546,12 @@ internal fun PronunciationFolder(
     }
     ActionRow(
         stringResource(Res.string.settings_test_voice),
-        if (pointsWithMouse()) stringResource(Res.string.settings_test_voice_help) else null,
+        if (pointsWithMouse() && !system.hasSpeechSettings) stringResource(system.voiceSteps, system.voiceCommand) else null,
     ) { vm.testVoice() }
     if (system.hasSpeechSettings) {
-        ActionRow(stringResource(Res.string.settings_tts_system), stringResource(Res.string.settings_tts_system_help)) {
+        // A computer has no engine to choose.
+        val (title, help) = if (pointsWithMouse()) Res.string.settings_add_voice to system.voiceSteps else Res.string.settings_tts_system to Res.string.settings_tts_system_help
+        ActionRow(stringResource(title), stringResource(help)) {
             if (!system.openSpeechSettings()) vm.showMessage(SettingsMessage.VoiceUnavailable)
         }
     }

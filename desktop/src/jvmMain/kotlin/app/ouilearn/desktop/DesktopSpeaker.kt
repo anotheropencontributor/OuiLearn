@@ -19,6 +19,7 @@ import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
+import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
@@ -210,19 +211,28 @@ sealed class SpeechEngine {
 
     /**
      * Speech Dispatcher, which KDE and GNOME both use; it picks the French voice of its own engine. It can be
-     * installed without starting, and then eSpeak NG reads if it is there ([otherwise]).
+     * installed without starting, and then eSpeak NG reads if it is there ([otherwise]). It can also have no
+     * French voice, and then says that it has read.
      */
-    data class SpeechDispatcher(val path: String, override val otherwise: ESpeak? = null) : SpeechEngine() {
+    data class SpeechDispatcher(val path: String, override val otherwise: ESpeak? = null, override val french: Boolean = true) : SpeechEngine() {
         override fun command(text: String, accent: VoiceAccent, rate: Float) =
             listOf(path, "--pipe-mode", "--wait", "--language", "fr", "--rate", (((rate - 1f) * 100).roundToInt().coerceIn(-100, 100)).toString())
 
         // It reads each line on its own, and among arguments a computer without a locale would lose the accents.
         // A line of more than 16 KB would be cut anywhere, also inside a letter, so a very long text gets lines.
-        override fun input(text: String) = text.replace('\n', ' ').replace(LONG_LINE) { it.value.dropLast(1) + "\n" } + "\n"
+        override fun input(text: String) = text.replace('\n', ' ').inLatin1().replace(LONG_LINE) { it.value.dropLast(1) + "\n" } + "\n"
 
         override fun stopCommand() = listOf(path, "--cancel")
 
+        /**
+         * It hands the text to a voice such as Pied's in Latin-1, with a question mark for each letter that isn't
+         * in it: « sœur » was read as « sur ». The voices say oe and œ alike.
+         */
+        private fun String.inLatin1() = replace(NOT_LATIN_1) { INSTEAD.getValue(it.value) }
+
         private companion object {
+            val INSTEAD = mapOf("œ" to "oe", "Œ" to "Oe", "’" to "'", "…" to "...", "–" to "-", "—" to "-", "\u202F" to "\u00A0", "“" to "\"", "”" to "\"")
+            val NOT_LATIN_1 = Regex(INSTEAD.keys.joinToString("", "[", "]"))
             val LONG_LINE = Regex("""[^\n]{4000}[^\n ]{0,1000} """)
         }
     }
@@ -287,15 +297,46 @@ sealed class SpeechEngine {
         fun find(
             os: String = System.getProperty("os.name").orEmpty(),
             onPath: (String) -> String? = ::onPath,
+            ask: (List<String>) -> String? = ::printed,
             macVoices: () -> String = { runCatching { ProcessBuilder("say", "-v", "?").start().inputStream.bufferedReader().readText() }.getOrDefault("") },
         ): SpeechEngine? = when {
             os.startsWith("Windows") -> WindowsSpeech
             os.startsWith("Mac") -> macVoices().let { list -> Say(voiceFor(list, "fr_FR"), voiceFor(list, "fr_CA")) }
             else -> {
                 val espeak = (onPath("espeak-ng") ?: onPath("espeak"))?.let(::ESpeak)
-                onPath("spd-say")?.let { SpeechDispatcher(it, espeak) } ?: espeak
+                val dispatcher = onPath("spd-say")?.let { SpeechDispatcher(it, espeak, dispatcherSpeaksFrench(it, ask)) }
+                dispatcher?.takeIf { it.french || espeak == null } ?: espeak
             }
         }
+
+        /**
+         * Whether one of the programs that Speech Dispatcher reads with has a French voice. It is no when it
+         * doesn't start, as without any such program, and yes when one doesn't list its voices.
+         */
+        private fun dispatcherSpeaksFrench(path: String, ask: (List<String>) -> String?): Boolean = runCatching {
+            // Each list has a line of titles first.
+            fun list(vararg options: String) = ask(listOf(path, *options))?.lines()?.drop(1)?.filter { it.isNotBlank() }
+            val programs = list("--list-output-modules") ?: return false
+            programs.isEmpty() || programs.any { program ->
+                val voices = list("--output-module", program.trim(), "--list-synthesis-voices")
+                voices.isNullOrEmpty() || voices.any { FRENCH_VOICE.containsMatchIn(it) }
+            }
+        }.getOrDefault(true)
+
+        /** French in a voice's name or language, however its program writes it: a wrong no would leave a French voice silent. */
+        private val FRENCH_VOICE = Regex("""(?<![a-z])(fr|fra|fre|french|français)(?![a-z])""", RegexOption.IGNORE_CASE)
+
+        /** What [command] prints, or null when it fails. The list of voices can be longer than a pipe holds, so it is read as it comes. */
+        private fun printed(command: List<String>): String? {
+            val process = ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.DISCARD).start()
+            val late = CompletableFuture.runAsync({ process.destroyForcibly() }, CompletableFuture.delayedExecutor(LIST_WAIT_S, TimeUnit.SECONDS))
+            val text = process.inputStream.bufferedReader().use { it.readText() }
+            val exit = process.waitFor()
+            if (!late.cancel(false)) throw IOException("${command.first()} didn't answer in time")
+            return text.takeIf { exit == 0 }
+        }
+
+        private const val LIST_WAIT_S = 3L
 
         /**
          * The best voice in `say -v ?`'s list for [locale]: one the learner downloaded in a better quality,

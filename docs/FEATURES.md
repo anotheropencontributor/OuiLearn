@@ -263,7 +263,7 @@ Code: `ui/reading`, `core/reading`.
 - The panel has pause, back, forward, and **Slow** (0.7 times the learner's own speed, never under 0.5, until the text is closed). The L key starts it, pauses it, and goes on, since Tab reaches the button only after every word of the page. A pause goes on from the start of the paragraph. The screen stays on while the voice plays.
 - The paragraph being read is the place kept. A text heard to its end counts like one read to its end, and the panel closes on the questions. Until then, having the end in view marks nothing. After the voice is stopped with the end in view, the text is marked once the learner scrolls.
 - It pauses when the page closes, the app goes to the background, or another sound starts, and plays on when an Android phone turns (`rememberIsRecreated`). When the device keeps its sound for something else, such as a call, the panel says so (`SpeechEnd.Busy`), and so does **Test the voice** in Settings.
-- « […] », where a passage is left out, isn't read (`Speaker.paragraph`). Without a French voice, the panel says how to add one. A computer's voice is looked for again each time until there is a French one, so one installed while OuiLearn is open works at once.
+- « […] », where a passage is left out, isn't read (`Speaker.paragraph`). Without a French voice, the panel says how to add one on the system it runs on (`SystemSettings.voiceSteps`). A computer's voice is looked for again each time until there is a French one, so one installed while OuiLearn is open works at once.
 
 #### The learner's own texts
 

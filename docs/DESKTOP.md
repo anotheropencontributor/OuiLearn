@@ -117,13 +117,13 @@ On Linux and Windows, clicking a notification opens OuiLearn (on Linux through t
 
 ### Speech
 
-Speech uses the computer's own voices. When there is no French voice, nothing is read, and **Listen** on a text says how to add one. When a word can't be read, a message says so once each time the app is opened.
+Speech uses the computer's own voices. When there is no French voice, nothing is read. **Listen** on a text and **Settings** say how to add one: on Windows and a Mac a button opens the system's settings, and on Linux the text gives the command for `apt`, `dnf`, `zypper`, or `pacman` (`ComputerSettings`). When a word can't be read, a message says so once each time the app is opened.
 
 | System | Voices |
 | --- | --- |
-| Linux | Speech Dispatcher, or eSpeak NG where Speech Dispatcher isn't installed or doesn't start. The Flatpak brings eSpeak NG, which sounds robotic and has no Québec accent |
+| Linux | Speech Dispatcher, or eSpeak NG where Speech Dispatcher isn't installed, doesn't start, or lists no French voice, since it reads nothing then and reports no error. [Pied](https://pied.mikeasoft.com) adds a natural voice from Piper to Speech Dispatcher, for the whole computer. Speech Dispatcher gives that voice its text in Latin-1, so OuiLearn writes œ as oe for it. The Flatpak brings eSpeak NG, which sounds robotic and has no Québec accent, and can't reach the computer's own voices |
 | macOS | The French voices, such as Thomas for France and Amélie for Québec, when they are installed. One downloaded in a better quality (Premium or Enhanced) comes first. The robotic ones macOS 13 added, such as Eddy and Flo, are used only when there is no other |
-| Windows | The Windows speech voices, with a French language pack installed. The Québec voices are in Windows' newer list (OneCore), which the app asks when the older one has none for the accent |
+| Windows | The Windows speech voices, once a French one is added. An installer can't bring one: an MSIX package installs only itself, and the MSI asks for no administrator. The Québec voices are in Windows' newer list (OneCore), which the app asks when the older one has none for the accent |
 
 ### Clock and time zone
 

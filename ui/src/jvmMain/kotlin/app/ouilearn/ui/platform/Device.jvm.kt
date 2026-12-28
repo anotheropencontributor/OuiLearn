@@ -27,11 +27,23 @@ import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import app.ouilearn.ui.components.interfaceLocale
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.listen_no_voice_linux
+import app.ouilearn.ui.res.listen_no_voice_mac
+import app.ouilearn.ui.res.listen_no_voice_windows
+import app.ouilearn.ui.res.voice_steps_flatpak
+import app.ouilearn.ui.res.voice_steps_linux
+import app.ouilearn.ui.res.voice_steps_linux_command
+import app.ouilearn.ui.res.voice_steps_mac
+import app.ouilearn.ui.res.voice_steps_windows
 import app.ouilearn.ui.theme.SystemDarkTheme
+import java.awt.Desktop
+import java.io.File
+import java.net.URI
 import java.util.TimeZone
 
-// The desktop has no notification permission and no settings screens to open; these keep the shared
-// screens working there.
+// The desktop has no notification permission and no notification settings to open; these keep the
+// shared screens working there.
 
 @Composable
 actual fun appVersion(): String = System.getProperty("ouilearn.version") ?: "dev"
@@ -40,15 +52,59 @@ actual fun appVersion(): String = System.getProperty("ouilearn.version") ?: "dev
 actual fun systemName(): String = "${System.getProperty("os.name").replace("Mac OS X", "macOS")} ${System.getProperty("os.version")}"
 
 @Composable
-actual fun rememberSystemSettings(): SystemSettings = remember {
-    object : SystemSettings {
-        override fun openNotificationSettings() = Unit
+actual fun rememberSystemSettings(): SystemSettings = remember { ComputerSettings() }
 
-        override val hasSpeechSettings = false
+/** Where voices are added on Windows and on a Mac. On Linux they are programs to install, and no page is the same everywhere. */
+internal class ComputerSettings(
+    os: String = System.getProperty("os.name").orEmpty(),
+    private val installed: (String) -> Boolean = ::onPath,
+    flatpak: Boolean = File("/.flatpak-info").exists(),
+    private val open: (URI) -> Unit = { Desktop.getDesktop().browse(it) },
+) : SystemSettings {
+    private val windows = os.startsWith("Windows")
+    private val mac = os.startsWith("Mac")
 
-        override fun openSpeechSettings(): Boolean = false
+    override fun openNotificationSettings() = Unit
+
+    override val hasSpeechSettings = windows || mac
+
+    override fun openSpeechSettings(): Boolean = hasSpeechSettings && runCatching { open(URI(if (windows) WINDOWS_SPEECH else MAC_SPEECH)) }.isSuccess
+
+    override val noVoice = when {
+        windows -> Res.string.listen_no_voice_windows
+        mac -> Res.string.listen_no_voice_mac
+        else -> Res.string.listen_no_voice_linux
+    }
+
+    // A Fedora whose system can't be changed by dnf has rpm-ostree. OuiLearn reaches Pied's voice through spd-say.
+    override val voiceCommand = INSTALL.firstOrNull { !hasSpeechSettings && !flatpak && !installed("rpm-ostree") && installed(it.program) }
+        ?.let { "sudo ${it.install} espeak-ng" + if (installed("spd-say")) "" else " ${it.spdSay}" }.orEmpty()
+
+    override val voiceSteps = when {
+        windows -> Res.string.voice_steps_windows
+        mac -> Res.string.voice_steps_mac
+        flatpak -> Res.string.voice_steps_flatpak
+        voiceCommand.isNotEmpty() -> Res.string.voice_steps_linux_command
+        else -> Res.string.voice_steps_linux
+    }
+
+    private companion object {
+        class Packages(val program: String, val install: String, val spdSay: String = "speech-dispatcher")
+
+        val INSTALL = listOf(
+            Packages("apt", "apt install"),
+            Packages("dnf", "dnf install", "speech-dispatcher-utils"),
+            Packages("zypper", "zypper install"),
+            Packages("pacman", "pacman -S"),
+        )
+
+        const val WINDOWS_SPEECH = "ms-settings:speech"
+        const val MAC_SPEECH = "x-apple.systempreferences:com.apple.preference.universalaccess?SpokenContent"
     }
 }
+
+private fun onPath(program: String): Boolean =
+    System.getenv("PATH").orEmpty().split(File.pathSeparatorChar).any { File(it, program).canExecute() }
 
 @Composable
 actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit): NotificationPermission = remember {

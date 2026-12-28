@@ -12,6 +12,7 @@
 package app.ouilearn.desktop
 
 import app.ouilearn.data.VoiceAccent
+import java.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -26,6 +27,8 @@ class SpeechEngineTest {
         assertTrue("-ence" !in command)
         // One line, since it reads each line on its own.
         assertEquals("Un texte de deux lignes.\n", engine.input("Un texte\nde deux lignes."))
+        // A letter that isn't in Latin-1 would reach some voices as a question mark.
+        assertEquals("« L'oeuf de ma soeur... »\n", engine.input("« L’œuf de ma sœur… »"))
         // It cuts a line of more than 16 KB, so a very long text has shorter ones, between words.
         val long = "été ".repeat(6_000).trim()
         val lines = engine.input(long).trimEnd().lines()
@@ -110,8 +113,37 @@ class SpeechEngineTest {
     @Test
     fun linuxPrefersSpeechDispatcherThenESpeak() {
         val both = mapOf("spd-say" to "/usr/bin/spd-say", "espeak-ng" to "/usr/bin/espeak-ng")
-        assertIs<SpeechEngine.SpeechDispatcher>(SpeechEngine.find("Linux", onPath = { both[it] }))
+        assertIs<SpeechEngine.SpeechDispatcher>(SpeechEngine.find("Linux", onPath = { both[it] }, ask = { "" }))
         assertIs<SpeechEngine.ESpeak>(SpeechEngine.find("Linux", onPath = { if (it == "espeak-ng") "/app/bin/espeak-ng" else null }))
         assertNull(SpeechEngine.find("Linux", onPath = { null }))
+    }
+
+    /** Without a French voice it reads nothing and says that all went well. */
+    @Test
+    fun speechDispatcherIsAskedForItsFrenchVoices() {
+        val titles = "                     NAME                 LANGUAGE                  VARIANT\n"
+        val voices = mapOf(
+            "openjtalk" to titles + "                  Default                       ja                     none\n",
+            "espeak-ng" to titles + "                Afrikaans                       af                     none\n         French (France)                    fr-FR                     none\n",
+            "festival" to titles + "                   siwis                   french                     none\n",
+            "rhvoice" to titles + "                    Marie                 fr-FR-x-siwis                     none",
+            "generic" to titles,
+        )
+
+        fun find(vararg programs: String, espeak: Boolean = false) = SpeechEngine.find(
+            "Linux",
+            onPath = { if (it == "spd-say" || espeak && it == "espeak-ng") "/usr/bin/$it" else null },
+            ask = { command -> if ("--list-output-modules" in command) "OUTPUT MODULES\n" + programs.joinToString("\n") else voices[command[2]] },
+        )
+        assertEquals(false, find("openjtalk")?.french)
+        assertIs<SpeechEngine.ESpeak>(find("openjtalk", espeak = true))
+        assertIs<SpeechEngine.SpeechDispatcher>(find("openjtalk", "espeak-ng", espeak = true))
+        for (program in listOf("festival", "rhvoice")) assertEquals(true, find(program)?.french, program)
+        // One that doesn't list its voices may have a French one.
+        assertEquals(true, find("openjtalk", "generic")?.french)
+
+        fun answers(ask: (List<String>) -> String?) = SpeechEngine.find("Linux", onPath = { if (it == "spd-say") it else null }, ask = ask)?.french
+        assertEquals(false, answers { null }, "it doesn't start")
+        assertEquals(true, answers { throw IOException("too late") })
     }
 }

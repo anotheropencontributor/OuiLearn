@@ -251,7 +251,7 @@ val linuxPackageFiles = tasks.register("linuxPackageFiles") {
         val depends = "\nDepends: PACKAGE_DEFAULT_DEPENDENCIES PACKAGE_CUSTOM_DEPENDENCIES\n"
         control.change(depends, "${depends}Recommends: speech-dispatcher | espeak-ng, libgtk-3-0t64 | libgtk-3-0\n")
         val spec = template("template.spec")
-        spec.change("\nAutoreq: 0\n", "\nAutoreq: 0\nRecommends: (speech-dispatcher or espeak-ng)\nRecommends: gtk3\n")
+        spec.change("\nAutoreq: 0\n", "\nAutoreq: 0\nRecommends: (/usr/bin/spd-say or espeak-ng)\nRecommends: gtk3\n")
         spec.change("\nDESKTOP_COMMANDS_INSTALL\n", "\n")
         spec.change("\n%pre\n", "\n%posttrans\npackage_type=rpm\nDESKTOP_COMMANDS_INSTALL\n\n%pre\n")
         spec.change("\nDESKTOP_COMMANDS_UNINSTALL\n", "\nif [ \"$1\" = 0 ]; then\n  true; DESKTOP_COMMANDS_UNINSTALL\nfi\n")

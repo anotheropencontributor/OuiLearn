@@ -33,7 +33,6 @@ import app.ouilearn.ui.res.action_allow_notifications
 import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.auto_backup_failed
 import app.ouilearn.ui.res.backup_folder_lost
-import app.ouilearn.ui.res.listen_no_voice
 import app.ouilearn.ui.res.listen_voice_failed
 import app.ouilearn.ui.res.reminder_permission_denied
 import app.ouilearn.ui.res.reminders_not_allowed
@@ -61,7 +60,7 @@ internal fun StartNotices(settings: Settings?, ready: Boolean, notes: OpenNotes)
         container.speaker.unread.collect { why ->
             if (voiceSaid) return@collect
             voiceSaid = true
-            val message = if (why == SpeechEnd.Failed) Res.string.listen_voice_failed else Res.string.listen_no_voice
+            val message = if (why == SpeechEnd.Failed) Res.string.listen_voice_failed else system.noVoice
             notes.say(
                 if (system.hasSpeechSettings) {
                     NoteMessage(message, Res.string.action_open_settings) { system.openSpeechSettings() }

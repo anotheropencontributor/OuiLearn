@@ -325,6 +325,7 @@ class ListeningPageTest {
         voice.french = false
         page(MILKMAID, listen = true) {
             waitFor("No French voice on this device")
+            assertTrue(onAllNodes(hasText("eSpeak NG sounds robotic", substring = true)).fetchSemanticsNodes().isNotEmpty())
             voice.french = true
             press("Try again")
             waitFor("Paragraph 1 of 5")

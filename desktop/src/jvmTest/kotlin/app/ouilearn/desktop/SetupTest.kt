@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -32,6 +33,7 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.Density
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.reading.OwnParagraph
@@ -227,6 +229,61 @@ class SetupTest {
             click("Show answer")
             waitFor("How well did you know it?")
             assertTrue(shows("un enjeu", substring = true))
+        }
+    }
+
+    /** At widths and text sizes at which one of the texts takes more lines in one language than in another, also where the page scrolls. */
+    @Test
+    fun nothingMovesWhenTheLanguageIsChanged() = withApp { app ->
+        val sizes = listOf(
+            Triple(320, 640, 1f), Triple(360, 800, 1f), Triple(393, 852, 1f), Triple(360, 800, 1.3f), Triple(412, 915, 1.5f),
+            Triple(360, 800, 2f), Triple(800, 1280, 1f), Triple(1280, 800, 1f), Triple(840, 480, 1.5f),
+        )
+        for ((width, height, scale) in sizes) {
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { CompositionLocalProvider(LocalDensity provides Density(1f, scale)) { Screens(app, launch = null, onLaunchHandled = {}) } }
+                staysInPlace("$width by $height at $scale")
+            }
+        }
+    }
+
+    @Test
+    fun whatIsSaidOnTheFirstPageStaysInPlaceToo() = withApp { app ->
+        val file = File(Files.createTempDirectory("backup").toFile(), "notes.txt").apply { writeText("bonjour") }
+        runBlocking { learn(app, 1) }
+        var launch by mutableStateOf<Launch?>(Launch.shared(sharedText))
+        for (width in listOf(320, 360, 412)) {
+            runDesktopComposeUiTest(width = width, height = 867) {
+                setContent { CompositionLocalProvider(LocalOpenDialog provides { file.absolutePath }) { Screens(app, launch = launch, onLaunchHandled = { launch = null }) } }
+                waitFor("What you shared will open once setup is done.")
+                waitFor("Your cards and progress are still here. Only your settings need choosing again.")
+                click("I have a backup")
+                click("Replace")
+                waitFor("That isn’t an OuiLearn backup, or it was made by a newer version")
+                staysInPlace("$width")
+            }
+        }
+    }
+
+    /** Picks each language in turn, from English and back to it, and compares where every text of the page starts. */
+    private fun DesktopComposeUiTest.staysInPlace(size: String) {
+        waitFor("Bienvenue")
+        waitForIdle()
+        fun tops() = onAllNodes(hasText("", substring = true), useUnmergedTree = true).fetchSemanticsNodes().map { it.positionInRoot.y }
+        val english = tops()
+        // The label of the language, that of the French, and the button at the foot are among them.
+        assertTrue(english.size >= 14, "$size: ${english.size} texts")
+        for (language in listOf("Français (France)", "Français (Québec)", "English")) {
+            click(language)
+            waitFor(if (language == "English") "Continue" else "Continuer")
+            // A label on fewer lines stands at the foot of its room, beside what it names.
+            val labels = listOf("Interface language", "Langue de l’interface", "Which French", "Quel français")
+            val texts = onAllNodes(hasText("", substring = true), useUnmergedTree = true).fetchSemanticsNodes()
+                .map { it.config[SemanticsProperties.Text].joinToString() }
+            tops().zip(english).forEachIndexed { i, (now, before) ->
+                if (labels.none { texts[i].startsWith(it) }) assertEquals(before, now, 0.5f, "$size, $language: “${texts[i]}” moved")
+            }
+            assertEquals(english.size, texts.size, "$size, $language")
         }
     }
 

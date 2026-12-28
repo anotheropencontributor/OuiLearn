@@ -19,6 +19,10 @@ This version makes the word list smoother. Your progress stays as it is.
 - The word list opens more smoothly, and so does a change between **All**, **Words**, and **Expressions**.
 - The level stands at the same height in every row of the word list.
 
+### Setup
+
+- The first page keeps still when you pick another interface language.
+
 ## 2.1.0 (versionCode 30)
 
 Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). There are 37 new lessons, 22 new texts, about 1,300 new words, and more than 600 new expressions, constructions, and linking phrases. The lessons are in a new order, so that each one builds on those before it. A word's page leads to its synonyms, to the expressions that use it, and to the lessons and texts where it comes up. You can also paste a word list from class and turn it into cards.

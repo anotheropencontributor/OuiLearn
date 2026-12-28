@@ -360,7 +360,7 @@ Selecting a word in any app and choosing OuiLearn (or sharing it) opens the app'
 
 ### Interface language
 
-The interface is in English, France French, or Québec French. The language is picked on the first page of setup, or in Settings. That page starts with Bienvenue in every language and names the choice in both, as the interface language. The three are offered by name, with the one that matches the device selected, and that choice keeps following the device. The theme and the English spelling follow the device too. A line under the button says so, and that these and the colours can be changed in Settings. Changing the language redraws the app in place, without restarting the screen.
+The interface is in English, France French, or Québec French. The language is picked on the first page of setup, or in Settings. That page starts with Bienvenue in every language and names the choice in both, as the interface language. The three are offered by name, with the one that matches the device selected, and that choice keeps following the device. The theme and the English spelling follow the device too. A line under the button says so, and that these and the colours can be changed in Settings. Changing the language redraws the app in place, without restarting the screen, and the first page of setup keeps every button where it was.
 
 Card meanings and explanations stay in English in every interface language, on purpose. The app is for English speakers, and a gloss in French would teach nothing at the levels where it matters. Topic and situation titles have French versions because they are part of the navigation. Another interface language needs its strings and one line of code ([MAINTAINING.md](../MAINTAINING.md#adding-an-interface-language)).
 

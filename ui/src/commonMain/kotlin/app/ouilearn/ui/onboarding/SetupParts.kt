@@ -42,6 +42,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -60,6 +61,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -67,7 +69,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
@@ -104,13 +108,15 @@ internal val setupTitle: TextStyle
 /**
  * A page of setup: [about] says what it is for, then its [choices], over its button and what stands with it
  * ([foot]). The first two scroll when they are taller than the page. Each is told whether the page is in two
- * columns. On a page of one, a [note] stands under the button, and at least [gap] is over the choices.
+ * columns. On a page of one, a [note] stands under the button, with room for each of [notes], and at least
+ * [gap] is over the choices.
  */
 @Composable
 internal fun SetupColumns(
     about: @Composable ColumnScope.(twoColumns: Boolean) -> Unit,
     foot: @Composable ColumnScope.() -> Unit,
     note: String? = null,
+    notes: List<String> = emptyList(),
     gap: Dp = Spacing.xl,
     choices: @Composable ColumnScope.(twoColumns: Boolean) -> Unit,
 ) {
@@ -128,7 +134,7 @@ internal fun SetupColumns(
                 }
             }
         } else {
-            SetupColumn(foot, note) {
+            SetupColumn(foot, note, notes) {
                 about(false)
                 SetupGap(gap)
                 choices(false)
@@ -142,12 +148,17 @@ internal fun SetupColumns(
  * [SetupGap]s in [content] and the one over the button, and half as much to the top.
  */
 @Composable
-internal fun SetupColumn(foot: @Composable ColumnScope.() -> Unit, note: String? = null, content: @Composable ColumnScope.() -> Unit) {
+internal fun SetupColumn(
+    foot: @Composable ColumnScope.() -> Unit,
+    note: String? = null,
+    notes: List<String> = emptyList(),
+    content: @Composable ColumnScope.() -> Unit,
+) {
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         val height = maxHeight
         Column(Modifier.setupPage()) {
             val scroll = rememberScrollState()
-            val noteScrolls = note != null && scrollsAt(height, scroll, note)
+            val noteScrolls = note != null && scrollsAt(height, scroll, notes.ifEmpty { listOf(note) })
             ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth(), endsBare = true) {
                 BoxWithConstraints {
                     val page = maxHeight
@@ -156,7 +167,7 @@ internal fun SetupColumn(foot: @Composable ColumnScope.() -> Unit, note: String?
                             Spacer(Modifier.height(Spacing.s))
                             Spacer(Modifier.weight(0.5f))
                             content()
-                            if (note != null && noteScrolls) SetupNote(note, Modifier.padding(top = Spacing.xl))
+                            if (note != null && noteScrolls) SetupNote(note, Modifier.padding(top = Spacing.xl), notes)
                             Spacer(Modifier.height(Spacing.m))
                             Spacer(Modifier.weight(1f))
                         }
@@ -168,7 +179,7 @@ internal fun SetupColumn(foot: @Composable ColumnScope.() -> Unit, note: String?
                 verticalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
                 foot()
-                if (note != null && !noteScrolls) SetupNote(note)
+                if (note != null && !noteScrolls) SetupNote(note, room = notes)
             }
         }
     }
@@ -198,14 +209,15 @@ private fun Scrolling(modifier: Modifier, content: @Composable ColumnScope.() ->
 }
 
 /**
- * Whether a page [height] tall has to scroll. Then its [note] goes into what scrolls, so that it doesn't take
- * room at the foot. The page may fit once the note is there, so the answer holds until the page is taller.
+ * Whether a page [height] tall has to scroll. Then its note goes into what scrolls, so that it doesn't take
+ * room at the foot. The page may fit once the note is there, so the answer holds until the page is taller, or
+ * has another of the [notes] it keeps room for.
  */
 @Composable
-internal fun scrollsAt(height: Dp, scroll: ScrollState, note: String): Boolean {
+internal fun scrollsAt(height: Dp, scroll: ScrollState, notes: List<String>): Boolean {
     val density = LocalDensity.current
-    var tooLow by remember(density, note) { mutableStateOf(0.dp) }
-    LaunchedEffect(height, density, note) {
+    var tooLow by remember(density, notes) { mutableStateOf(0.dp) }
+    LaunchedEffect(height, density, notes) {
         // What is measured now may still be the page before the change.
         withFrameNanos {}
         snapshotFlow { scroll.maxValue }.first { it in 1 until Int.MAX_VALUE }
@@ -214,14 +226,30 @@ internal fun scrollsAt(height: Dp, scroll: ScrollState, note: String): Boolean {
     return height <= tooLow
 }
 
+/**
+ * As much height as the tallest of [texts] takes in [style] at this width, so that one can take another's place
+ * and nothing around it moves. What is to spare is under the text, or over it [atFoot].
+ */
 @Composable
-internal fun SetupNote(text: String, modifier: Modifier = Modifier) {
+private fun Modifier.roomFor(texts: List<String>, style: TextStyle, atFoot: Boolean = false): Modifier {
+    if (texts.isEmpty()) return this
+    val measurer = rememberTextMeasurer()
+    return layout { text, constraints ->
+        val shown = text.measure(constraints)
+        val height = maxOf(shown.height, texts.maxOf { measurer.measure(it, style, constraints = Constraints(maxWidth = constraints.maxWidth)).size.height })
+        layout(shown.width, height) { shown.placeRelative(0, if (atFoot) height - shown.height else 0) }
+    }
+}
+
+@Composable
+internal fun SetupNote(text: String, modifier: Modifier = Modifier, room: List<String> = emptyList()) {
+    val style = MaterialTheme.typography.bodySmall
     Text(
         text,
-        style = MaterialTheme.typography.bodySmall,
+        style = style,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().roomFor(room, style),
     )
 }
 
@@ -231,25 +259,28 @@ internal fun SetupHeading(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-internal fun SetupLine(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = MaterialTheme.typography.bodyLarge, modifier = modifier.padding(top = Spacing.s))
+internal fun SetupLine(text: String, modifier: Modifier = Modifier, room: List<String> = emptyList()) {
+    val style = MaterialTheme.typography.bodyLarge
+    Text(text, style = style, modifier = modifier.padding(top = Spacing.s).roomFor(room, style))
 }
 
 /** What is chosen, or went wrong, said under a title. */
 @Composable
-internal fun SetupNews(text: String, wrong: Boolean = false) {
+internal fun SetupNews(text: String, wrong: Boolean = false, room: List<String> = emptyList()) {
+    val style = MaterialTheme.typography.bodyMedium
     Text(
         text,
-        style = MaterialTheme.typography.bodyMedium,
+        style = style,
         color = if (wrong) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = Spacing.s).semantics { liveRegion = LiveRegionMode.Polite },
+        modifier = Modifier.padding(top = Spacing.s).semantics { liveRegion = LiveRegionMode.Polite }.roomFor(room, style),
     )
 }
 
 /** The name of a group of choices. */
 @Composable
-internal fun SetupLabel(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = MaterialTheme.typography.titleSmall, modifier = modifier.padding(bottom = Spacing.s).semantics { heading() })
+internal fun SetupLabel(text: String, modifier: Modifier = Modifier, room: List<String> = emptyList()) {
+    val style = MaterialTheme.typography.titleSmall
+    Text(text, style = style, modifier = modifier.padding(bottom = Spacing.s).semantics { heading() }.roomFor(room, style, atFoot = true))
 }
 
 /**
@@ -278,7 +309,14 @@ internal fun MainButton(label: String, enabled: Boolean, onClick: () -> Unit) {
 
 /** Another way on from a page, in words with an [icon]. Its words stand level with the page's text. */
 @Composable
-internal fun SetupLink(icon: ImageVector, label: String, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun SetupLink(
+    icon: ImageVector,
+    label: String,
+    enabled: Boolean,
+    modifier: Modifier = Modifier,
+    room: List<String> = emptyList(),
+    onClick: () -> Unit,
+) {
     TextButton(
         onClick = onClick,
         // Round on one line. A full round on the six lines of the largest text cut into its first and last words.
@@ -289,13 +327,21 @@ internal fun SetupLink(icon: ImageVector, label: String, enabled: Boolean, modif
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(Spacing.s))
-        Text(label)
+        Text(label, Modifier.roomFor(room, LocalTextStyle.current))
     }
 }
 
-/** One of several choices, each with a line about it. */
+/** One of several choices, each with a line about it, which has [room] for others in its place. */
 @Composable
-internal fun <T> SetupOptions(options: List<T>, selected: T, enabled: Boolean, onSelect: (T) -> Unit, text: @Composable (T) -> Pair<String, String>) {
+internal fun <T> SetupOptions(
+    options: List<T>,
+    selected: T,
+    enabled: Boolean,
+    onSelect: (T) -> Unit,
+    room: @Composable (T) -> List<String> = { emptyList() },
+    text: @Composable (T) -> Pair<String, String>,
+) {
+    val lineStyle = MaterialTheme.typography.bodySmall
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         options.forEach { option ->
             val (title, line) = text(option)
@@ -308,7 +354,12 @@ internal fun <T> SetupOptions(options: List<T>, selected: T, enabled: Boolean, o
                     RadioButton(selected = option == selected, onClick = null)
                     Column {
                         Text(title, style = MaterialTheme.typography.titleSmall)
-                        Text(line, style = MaterialTheme.typography.bodySmall, color = if (option == selected) LocalContentColor.current else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            line,
+                            style = lineStyle,
+                            color = if (option == selected) LocalContentColor.current else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.roomFor(room(option), lineStyle),
+                        )
                     }
                 }
             }

@@ -61,19 +61,31 @@ import app.ouilearn.ui.platform.rememberOpenDocument
 import app.ouilearn.ui.rememberLanguageSettings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_continue
+import app.ouilearn.ui.res.backup_unreadable_languages
+import app.ouilearn.ui.res.backup_unsupported_languages
 import app.ouilearn.ui.res.onboarding_language
+import app.ouilearn.ui.res.onboarding_language_languages
 import app.ouilearn.ui.res.onboarding_region
+import app.ouilearn.ui.res.onboarding_region_languages
 import app.ouilearn.ui.res.onboarding_title
 import app.ouilearn.ui.res.region_france
 import app.ouilearn.ui.res.region_quebec
+import app.ouilearn.ui.res.restore_not_saved_languages
 import app.ouilearn.ui.res.setup_backup
 import app.ouilearn.ui.res.setup_backup_busy
+import app.ouilearn.ui.res.setup_backup_languages
 import app.ouilearn.ui.res.setup_body
+import app.ouilearn.ui.res.setup_body_languages
 import app.ouilearn.ui.res.setup_france_summary
+import app.ouilearn.ui.res.setup_france_summary_languages
 import app.ouilearn.ui.res.setup_look
+import app.ouilearn.ui.res.setup_look_languages
 import app.ouilearn.ui.res.setup_progress_here
+import app.ouilearn.ui.res.setup_progress_here_languages
 import app.ouilearn.ui.res.setup_quebec_summary
+import app.ouilearn.ui.res.setup_quebec_summary_languages
 import app.ouilearn.ui.res.setup_shared
+import app.ouilearn.ui.res.setup_shared_languages
 import app.ouilearn.ui.settings.BackupPrompt
 import app.ouilearn.ui.settings.ConfirmRestore
 import app.ouilearn.ui.settings.PasswordDialog
@@ -81,12 +93,16 @@ import app.ouilearn.ui.settings.SettingsMessage
 import app.ouilearn.ui.settings.settingsViewModel
 import app.ouilearn.ui.settings.text
 import app.ouilearn.ui.theme.Spacing
+import org.jetbrains.compose.resources.StringArrayResource
+import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * The first page: the interface language, the French to learn, and a way back in for someone with a backup.
  * It says so when something [shared] from another app waits for setup to be done, and when there is
  * [progress] here already: the settings were lost, and only they are asked for again.
+ *
+ * Every text has room for its longest language, so nothing moves when another one is picked.
  */
 @Composable
 internal fun WelcomePage(
@@ -108,22 +124,36 @@ internal fun WelcomePage(
                 modifier = Modifier.semantics { heading() },
                 autoSize = WholeWords(min = 20.sp, max = MaterialTheme.typography.headlineMedium.fontSize),
             )
-            SetupLine(stringResource(Res.string.setup_body))
-            if (progress) SetupNews(stringResource(Res.string.setup_progress_here))
-            if (shared) SetupNews(stringResource(Res.string.setup_shared))
-            SetupLink(Icons.Outlined.SettingsBackupRestore, stringResource(Res.string.setup_backup), enabled, Modifier.padding(top = Spacing.s), restore.pick)
+            SetupLine(stringResource(Res.string.setup_body), room = stringArrayResource(Res.array.setup_body_languages))
+            if (progress) SetupNews(stringResource(Res.string.setup_progress_here), room = stringArrayResource(Res.array.setup_progress_here_languages))
+            if (shared) SetupNews(stringResource(Res.string.setup_shared), room = stringArrayResource(Res.array.setup_shared_languages))
+            SetupLink(
+                Icons.Outlined.SettingsBackupRestore,
+                stringResource(Res.string.setup_backup),
+                enabled,
+                Modifier.padding(top = Spacing.s),
+                room = stringArrayResource(Res.array.setup_backup_languages),
+                onClick = restore.pick,
+            )
             RestoreProgress(restore)
         },
         foot = { MainButton(stringResource(Res.string.action_continue), enabled, onContinue) },
         note = stringResource(Res.string.setup_look),
+        notes = stringArrayResource(Res.array.setup_look_languages),
         // The link over it already has room under its words.
         gap = Spacing.m,
     ) {
-        SetupLabel(stringResource(Res.string.onboarding_language))
+        SetupLabel(stringResource(Res.string.onboarding_language), room = stringArrayResource(Res.array.onboarding_language_languages))
         LanguagePicker(enabled, onLanguage)
         SetupGap()
-        SetupLabel(stringResource(Res.string.onboarding_region))
-        SetupOptions(listOf(Region.France, Region.Quebec), region, enabled, onRegion) { r ->
+        SetupLabel(stringResource(Res.string.onboarding_region), room = stringArrayResource(Res.array.onboarding_region_languages))
+        SetupOptions(
+            listOf(Region.France, Region.Quebec),
+            region,
+            enabled,
+            onRegion,
+            room = { r -> stringArrayResource(if (r == Region.France) Res.array.setup_france_summary_languages else Res.array.setup_quebec_summary_languages) },
+        ) { r ->
             if (r == Region.France) stringResource(Res.string.region_france) to stringResource(Res.string.setup_france_summary)
             else stringResource(Res.string.region_quebec) to stringResource(Res.string.setup_quebec_summary)
         }
@@ -221,6 +251,15 @@ internal fun rememberRestore(progress: Boolean?, onRestored: () -> Unit): Restor
     )
 }
 
+/** What a restore can come to here, in each language. */
+private val SettingsMessage.languages: StringArrayResource?
+    get() = when (this) {
+        SettingsMessage.BackupUnreadable -> Res.array.backup_unreadable_languages
+        SettingsMessage.BackupUnsupported -> Res.array.backup_unsupported_languages
+        SettingsMessage.RestoreNotSaved -> Res.array.restore_not_saved_languages
+        else -> null
+    }
+
 @Composable
 private fun RestoreProgress(restore: Restore) {
     if (restore.busy) {
@@ -230,6 +269,6 @@ private fun RestoreProgress(restore: Restore) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
         }
     } else if (restore.problem != null) {
-        SetupNews(stringResource(restore.problem.text), wrong = true)
+        SetupNews(stringResource(restore.problem.text), wrong = true, room = restore.problem.languages?.let { stringArrayResource(it) }.orEmpty())
     }
 }

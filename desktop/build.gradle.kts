@@ -212,6 +212,8 @@ tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(li
 // Both packages recommend a voice and GTK 3, which shows the desktop's own dialogs for files. They run
 // without either.
 //
+// The .rpm is packed with zstd as Fedora's own packages are, where Ubuntu's rpm would take gzip.
+//
 // jpackage's .rpm adds OuiLearn to the applications menu once installed and takes it out before
 // uninstalling. An update runs the new package's install scripts first and the old one's uninstall
 // scripts after, so every update took OuiLearn out of the menu. (A .deb runs them the other way
@@ -253,6 +255,7 @@ val linuxPackageFiles = tasks.register("linuxPackageFiles") {
         val spec = template("template.spec")
         spec.change("\nAutoreq: 0\n", "\nAutoreq: 0\nRecommends: (/usr/bin/spd-say or espeak-ng)\nRecommends: gtk3\n")
         spec.change("\nDESKTOP_COMMANDS_INSTALL\n", "\n")
+        spec.change("\n%define _build_id_links none\n", "\n%define _build_id_links none\n%define _binary_payload w19.zstdio\n")
         spec.change("\n%pre\n", "\n%posttrans\npackage_type=rpm\nDESKTOP_COMMANDS_INSTALL\n\n%pre\n")
         spec.change("\nDESKTOP_COMMANDS_UNINSTALL\n", "\nif [ \"$1\" = 0 ]; then\n  true; DESKTOP_COMMANDS_UNINSTALL\nfi\n")
         // Named after the launcher, and after the package.

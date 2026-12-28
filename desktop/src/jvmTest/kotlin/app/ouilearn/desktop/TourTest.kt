@@ -31,7 +31,7 @@ import kotlin.test.assertTrue
 /** The tabs the tour opens behind its card. */
 @OptIn(ExperimentalTestApi::class)
 class TourTest {
-    /** The tab follows its page a moment later, and saving that the tour is over takes a moment too. */
+    /** The tab follows its page a frame later, and saving that the tour is over takes a moment. */
     @Test
     fun noTabOpensOnceTheTourIsOver() = runDesktopComposeUiTest(width = 412, height = 867) {
         val opened = mutableListOf<Int>()
@@ -42,10 +42,9 @@ class TourTest {
         mainClock.advanceTimeBy(1_000)
         assertEquals(listOf(0, 0), opened)
         onNode(hasText("Next")).performClick()
-        mainClock.advanceTimeByFrame()
         onNode(hasContentDescription("Skip the tour")).performClick()
         mainClock.advanceTimeBy(1_000)
-        assertEquals(listOf(0, 0, 0), opened)
+        assertEquals(listOf(0, 0, 1, 0), opened)
     }
 
     /** Whatever moment the tour ends in, the one a tab opens in too, it ends on Today. */

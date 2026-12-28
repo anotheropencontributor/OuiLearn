@@ -36,6 +36,7 @@ This version makes the word list smoother. Your progress stays as it is.
 - Pages slide in and out more evenly, and one slow moment no longer stops a slide half-way.
 - On a 90 or 120 Hz screen a slide no longer trembles or jumps.
 - A study session opens faster.
+- The tour after setup shows each tab at once.
 
 ## 2.1.0 (versionCode 30)
 

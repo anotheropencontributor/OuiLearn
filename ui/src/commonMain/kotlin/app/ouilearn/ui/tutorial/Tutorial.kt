@@ -135,7 +135,6 @@ import app.ouilearn.ui.res.tour_today_title
 import app.ouilearn.ui.tabIcon
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
-import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -189,9 +188,6 @@ private fun TabName(index: Int, label: String) {
     }
 }
 
-/** How long after its page the tour shows the tab, in milliseconds, at the normal animation speed. */
-private const val TAB_AFTER = 250
-
 /** The tour card's widest size: about a phone's width, so lines stay short on a tablet or desktop. */
 private val TOUR_MAX_WIDTH = 560.dp
 
@@ -241,8 +237,6 @@ fun TutorialDialog(
     var over by remember { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(page, over) {
         if (over) return@LaunchedEffect
-        // A tab takes a moment to build the first time, so the card's step to the next page comes first.
-        if (animate && page > 0) delay((TAB_AFTER * speed).toLong())
         // The tour can have ended in the frame just before.
         if (!over && pages[page].tabIndex >= 0) showTab(pages[page].tabIndex)
     }

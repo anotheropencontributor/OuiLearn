@@ -63,6 +63,22 @@ class SteadyClockTest {
     fun whatStartsWaitsForTheLateFrames() = assertEquals(listOf(0L, 0L, 0L, 8L, 8L), afterACalm(300, 120, 40, 8, 8))
 
     @Test
+    fun whatIsOnItsWayDoesNotStopForALateFrame() {
+        // At 120 Hz: a page is built, slides for a moment, and one frame comes late.
+        assertEquals(listOf(0L, 0L, 8L, 8L, 8L, 8L, 8L, 8L), afterACalm(120, 40, 8, 8, 8, 8, 40, 8))
+        assertEquals("still building", listOf(0L, 8L, 0L, 0L, 8L), afterACalm(120, 8, 60, 40, 8))
+        assertEquals("the next page", 0L, afterACalm(120, 8, 8, 8, 8, 40, 8, 600, 80).last())
+    }
+
+    @Test
+    fun aMissedFrameOfAFastScreenDoesNotLeap() {
+        assertEquals("at 120 Hz", listOf(8L, 8L, 8L, 8L, 8L, 8L, 8L), steps(8, 8, 8, 16, 8, 24, 8))
+        assertEquals("at 90 Hz", listOf(11L, 11L, 11L, 11L, 11L), steps(11, 11, 11, 22, 11))
+        assertEquals("a screen that goes down to 60 Hz", listOf(8L, 8L, 8L, 8L, 8L, 17L, 17L), steps(8, 8, 8, 17, 17, 17, 17))
+        assertEquals("one that keeps missing them", listOf(16L, 8L, 16L, 8L), steps(8, 8, 8, *IntArray(20) { if (it % 2 == 0) 16 else 8 }).takeLast(4))
+    }
+
+    @Test
     fun aLateFrameCountsAsOneAfterHalfASecondOfWaiting() {
         val waiting = IntArray(5) { 100 }
         assertEquals(List(5) { 0L } + listOf(16L, 8L, 16L), afterACalm(*waiting, 60, 8, 60))

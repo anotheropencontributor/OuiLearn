@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 66,
+ "version": 67,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -9234,7 +9234,7 @@
     },
     {
      "fr": "J'ai promis à mon père de ne rien dire à ma mère.",
-     "en": "I promised my dad not to tell my mom."
+     "en": "I promised my dad not to tell my mum."
     }
    ],
    "tags": [
@@ -13846,7 +13846,8 @@
    "level": "B1",
    "term": "courant",
    "en": [
-    "current"
+    "current (of water, air, electricity)",
+    "power, electricity"
    ],
    "pos": "nom",
    "rank": 463,
@@ -13857,12 +13858,8 @@
    "examples": [
     {
      "fr": "Le courant est coupé dans tout le quartier.",
-     "en": "The current is off in the whole neighbourhood."
+     "en": "The power is off in the whole neighbourhood."
     }
-   ],
-   "accept": [
-    "electricity",
-    "power"
    ]
   },
   {
@@ -16169,7 +16166,7 @@
    "term": "craindre",
    "en": [
     "to fear",
-    "(informal) to suck"
+    "(informal, ça craint) to be rubbish, to suck"
    ],
    "pos": "verbe",
    "rank": 545,
@@ -18959,7 +18956,7 @@
    "examples": [
     {
      "fr": "Mon plat est froid.",
-     "en": "My dish is cold."
+     "en": "My food is cold."
     },
     {
      "fr": "Tu n'as pas froid ?",
@@ -22919,7 +22916,7 @@
    "en": [
     "warm, hot",
     "heated, fierce",
-    "(informal) up for it, keen",
+    "(informal) keen, game",
     "(Québec, informal) drunk"
    ],
    "pos": "adjectif",
@@ -22947,6 +22944,9 @@
    "explicitWarning": true,
    "explicitAnswers": [
     "(informal) turned on, horny"
+   ],
+   "accept": [
+    "up for it"
    ]
   },
   {
@@ -31278,7 +31278,7 @@
    "term": "allumer",
    "en": [
     "to light",
-    "to turn on, to switch on"
+    "to turn on, to switch on (a light, a device)"
    ],
    "pos": "verbe",
    "rank": 1092,
@@ -33168,7 +33168,7 @@
    "examples": [
     {
      "fr": "La mère donne le sein à son bébé.",
-     "en": "The mother is giving her baby the breast."
+     "en": "The mother is breastfeeding her baby."
     }
    ],
    "accept": [
@@ -41359,7 +41359,7 @@
    "term": "bien",
    "en": [
     "good, all right, great",
-    "good looking, nice"
+    "good-looking, nice"
    ],
    "pos": "adjectif",
    "rank": 1466,
@@ -43227,7 +43227,7 @@
    "level": "A2",
    "term": "commande",
    "en": [
-    "order"
+    "order (for goods, in a restaurant)"
    ],
    "pos": "nom",
    "rank": 1537,
@@ -44502,7 +44502,7 @@
    "level": "A2",
    "term": "repos",
    "en": [
-    "rest"
+    "rest (from work, from effort)"
    ],
    "pos": "nom",
    "rank": 1585,
@@ -53004,7 +53004,7 @@
    "examples": [
     {
      "fr": "Mon grand-père joue au go tous les dimanches.",
-     "en": "My grandfather plays go every Sunday."
+     "en": "My grandfather plays Go every Sunday."
     }
    ]
   },
@@ -53259,7 +53259,7 @@
    "level": "A2",
    "term": "fichier",
    "en": [
-    "file"
+    "file (on a computer)"
    ],
    "pos": "nom",
    "rank": 1923,
@@ -53519,7 +53519,7 @@
    "level": "A2",
    "term": "degré",
    "en": [
-    "degree"
+    "degree (of temperature, of an angle)"
    ],
    "pos": "nom",
    "rank": 1932,
@@ -58577,7 +58577,7 @@
    "level": "A2",
    "term": "phrase",
    "en": [
-    "sentence"
+    "sentence (group of words)"
    ],
    "pos": "nom",
    "rank": 2133,
@@ -60933,7 +60933,7 @@
    "en": [
     "grant, scholarship",
     "stock exchange",
-    "purse",
+    "purse (for money)",
     "(les bourses) scrotum"
    ],
    "pos": "nom",
@@ -60998,7 +60998,7 @@
    "level": "B1",
    "term": "actuel",
    "en": [
-    "current"
+    "current, present"
    ],
    "pos": "adjectif",
    "rank": 2226,
@@ -61015,7 +61015,6 @@
     }
    ],
    "accept": [
-    "present",
     "present-day"
    ],
    "notes": "False friend: 'actual' is réel or véritable."
@@ -63518,7 +63517,7 @@
    "level": "A2",
    "term": "vague",
    "en": [
-    "wave"
+    "wave (in the sea)"
    ],
    "pos": "nom",
    "rank": 2324,
@@ -66478,7 +66477,7 @@
    "level": "B2",
    "term": "pouls",
    "en": [
-    "pulse"
+    "pulse (heartbeat)"
    ],
    "pos": "nom",
    "rank": 2439,
@@ -80373,8 +80372,8 @@
    "level": "B1",
    "term": "envers",
    "en": [
-    "reverse, inverse",
-    "back"
+    "reverse, wrong side (of a fabric)",
+    "back (of a page, a coin)"
    ],
    "pos": "nom",
    "rank": 2989,
@@ -80388,6 +80387,9 @@
      "fr": "L'envers du tissu est plus clair.",
      "en": "The reverse side of the fabric is lighter."
     }
+   ],
+   "accept": [
+    "inverse"
    ]
   },
   {
@@ -85329,8 +85331,7 @@
    "term": "flotter",
    "en": [
     "to float",
-    "to flutter, to wave",
-    "to mill about"
+    "to flutter, to wave"
    ],
    "pos": "verbe",
    "rank": 3183,
@@ -87228,7 +87229,7 @@
    "en": [
     "swimsuit (maillot de bain)",
     "shirt, jersey (in sport)",
-    "vest"
+    "vest (UK), undershirt (US)"
    ],
    "pos": "nom",
    "rank": 3256,
@@ -91440,7 +91441,7 @@
    "level": "A2",
    "term": "pourboire",
    "en": [
-    "tip"
+    "tip (money for service)"
    ],
    "pos": "nom",
    "rank": 3418,
@@ -97561,7 +97562,7 @@
    "level": "B2",
    "term": "batte",
    "en": [
-    "bat"
+    "bat (for baseball, cricket)"
    ],
    "pos": "nom",
    "rank": 3663,
@@ -100490,7 +100491,7 @@
    "level": "B2",
    "term": "balance",
    "en": [
-    "scales",
+    "scales (for weighing)",
     "Libra",
     "balance (la balance commerciale: the balance of trade)",
     "(France, informal) informer, snitch"
@@ -110068,7 +110069,7 @@
    "level": "B1",
    "term": "maquiller",
    "en": [
-    "to make up, to put make-up on",
+    "to put make-up on, to make up (someone's face)",
     "(se maquiller) to put on make-up",
     "to disguise, to fake, to doctor"
    ],
@@ -114159,7 +114160,7 @@
    "level": "B2",
    "term": "escorte",
    "en": [
-    "escort, suite"
+    "escort (for protection, as an honour), retinue"
    ],
    "pos": "nom",
    "rank": 4329,
@@ -114178,6 +114179,9 @@
    ],
    "explicitAnswers": [
     "escort (sex worker)"
+   ],
+   "accept": [
+    "suite"
    ]
   },
   {
@@ -114478,7 +114482,7 @@
    "level": "B2",
    "term": "joint",
    "en": [
-    "seal, joint",
+    "seal, joint (between two parts)",
     "(informal) joint, spliff"
    ],
    "pos": "nom",
@@ -132612,7 +132616,7 @@
    "term": "franchise",
    "en": [
     "frankness, honesty",
-    "excess (on insurance)",
+    "excess (UK), deductible (US) (on insurance)",
     "franchise"
    ],
    "pos": "nom",
@@ -132627,7 +132631,6 @@
     "fréquence"
    ],
    "accept": [
-    "deductible",
     "openness"
    ],
    "antonyms": [
@@ -133948,7 +133951,7 @@
    "level": "B2",
    "term": "coffre-fort",
    "en": [
-    "safe"
+    "safe (for valuables)"
    ],
    "pos": "nom",
    "rank": 5138,
@@ -137352,7 +137355,7 @@
    "examples": [
     {
      "fr": "Les électeurs sont venus en grand nombre.",
-     "en": "The voters came in large numbers."
+     "en": "The voters turned out in large numbers."
     }
    ]
   },
@@ -150173,7 +150176,7 @@
    "examples": [
     {
      "fr": "Dans le noir, la pupille s'agrandit.",
-     "en": "In the dark, the pupil gets bigger."
+     "en": "In the dark, the pupil of the eye gets bigger."
     }
    ]
   },
@@ -152071,7 +152074,7 @@
    "examples": [
     {
      "fr": "Mon cadet a trois ans de moins que moi.",
-     "en": "My younger brother is three years younger than me."
+     "en": "My little brother is three years younger than me."
     }
    ]
   },
@@ -152295,7 +152298,7 @@
    "level": "C1",
    "term": "firme",
    "en": [
-    "firm"
+    "firm (company)"
    ],
    "pos": "nom",
    "rank": 5880,
@@ -158891,7 +158894,7 @@
    "level": "C1",
    "term": "costard",
    "en": [
-    "suit"
+    "suit (clothes)"
    ],
    "pos": "nom",
    "rank": 6151,
@@ -171245,7 +171248,7 @@
    "level": "C1",
    "term": "plaine",
    "en": [
-    "plain"
+    "plain (flat land)"
    ],
    "pos": "nom",
    "rank": 6652,
@@ -175712,7 +175715,7 @@
    "term": "oriental",
    "en": [
     "eastern",
-    "oriental (of the East)"
+    "oriental (of the East, can offend if said of people)"
    ],
    "pos": "adjectif",
    "rank": 6829,
@@ -189518,7 +189521,7 @@
    "level": "B1",
    "term": "adolescence",
    "en": [
-    "adolescence, teenage years, teenagehood"
+    "adolescence, teenage years"
    ],
    "pos": "nom",
    "rank": 7385,
@@ -189531,6 +189534,9 @@
      "fr": "J'ai passé mon adolescence à la campagne.",
      "en": "I spent my teenage years in the country."
     }
+   ],
+   "accept": [
+    "teenagehood"
    ]
   },
   {
@@ -196116,7 +196122,7 @@
    "level": "C1",
    "term": "dentelle",
    "en": [
-    "lace"
+    "lace (fabric)"
    ],
    "pos": "nom",
    "rank": 7650,
@@ -207837,7 +207843,7 @@
    "level": "C1",
    "term": "carpe",
    "en": [
-    "carp"
+    "carp (fish)"
    ],
    "pos": "nom",
    "rank": 8106,
@@ -213175,7 +213181,7 @@
    "level": "C1",
    "term": "relaxe",
    "en": [
-    "(in law) discharge, acquittal",
+    "(in law) acquittal, discharge",
     "(informal) relaxation"
    ],
    "pos": "nom",
@@ -213192,7 +213198,7 @@
    "examples": [
     {
      "fr": "L'avocat a obtenu la relaxe de son client.",
-     "en": "The lawyer secured his client's discharge."
+     "en": "The lawyer secured his client's acquittal."
     }
    ]
   },
@@ -220833,7 +220839,7 @@
    "level": "C1",
    "term": "bûche",
    "en": [
-    "log"
+    "log (of wood)"
    ],
    "pos": "nom",
    "rank": 8659,
@@ -227827,7 +227833,7 @@
    "level": "C1",
    "term": "bit",
    "en": [
-    "bit"
+    "bit (unit of data)"
    ],
    "pos": "nom",
    "rank": 8970,
@@ -231834,7 +231840,7 @@
    "level": "C1",
    "term": "mégot",
    "en": [
-    "cigarette butt, fag end"
+    "cigarette butt, cigarette end"
    ],
    "pos": "nom",
    "rank": 9139,
@@ -231847,6 +231853,9 @@
      "fr": "Ne jette pas ton mégot par terre !",
      "en": "Don't throw your cigarette butt on the ground!"
     }
+   ],
+   "accept": [
+    "fag end"
    ]
   },
   {
@@ -233760,7 +233769,7 @@
    "level": "C1",
    "term": "infirme",
    "en": [
-    "disabled, crippled"
+    "disabled, infirm"
    ],
    "pos": "adjectif",
    "rank": 9219,
@@ -233768,7 +233777,7 @@
     "fréquence"
    ],
    "accept": [
-    "infirm"
+    "crippled"
    ],
    "antonyms": [
     {
@@ -243965,7 +243974,7 @@
    "level": "C1",
    "term": "tee",
    "en": [
-    "tee"
+    "tee (in golf)"
    ],
    "pos": "nom",
    "rank": 9651,
@@ -252745,7 +252754,7 @@
    "level": "C1",
    "term": "doudou",
    "en": [
-    "comforter, cuddly toy, security blanket"
+    "cuddly toy, security blanket, comforter (UK)"
    ],
    "pos": "nom",
    "rank": 10021,
@@ -253668,7 +253677,7 @@
    "examples": [
     {
      "fr": "Recoupe un peu la frange, elle est trop longue.",
-     "en": "Cut the fringe again a little, it's too long."
+     "en": "Cut the fringe a little more, it's too long."
     }
    ]
   },
@@ -253970,7 +253979,7 @@
    "examples": [
     {
      "fr": "Ta tarte est un vrai régal !",
-     "en": "Your tart is a real treat!"
+     "en": "The tart you made is a real treat!"
     }
    ]
   },
@@ -258624,7 +258633,7 @@
    "examples": [
     {
      "fr": "Le métro londonien est très ancien.",
-     "en": "The London underground is very old."
+     "en": "The London Underground is very old."
     }
    ]
   },
@@ -259857,7 +259866,7 @@
    "level": "C1",
    "term": "caucasien",
    "en": [
-    "of the Caucasus, Caucasian"
+    "of the Caucasus, Caucasian (from the Caucasus)"
    ],
    "pos": "adjectif",
    "rank": 10321,
@@ -264146,7 +264155,7 @@
    "examples": [
     {
      "fr": "C'était une rencontre tout à fait fortuite.",
-     "en": "It was a completely chance meeting."
+     "en": "It was a purely chance meeting."
     }
    ]
   },
@@ -270767,7 +270776,7 @@
    "examples": [
     {
      "fr": "Son imitation du chat est tordante.",
-     "en": "His impression of the cat is hilarious."
+     "en": "His cat impression is hilarious."
     }
    ]
   },
@@ -271166,7 +271175,7 @@
    "level": "C1",
    "term": "embrayage",
    "en": [
-    "clutch"
+    "clutch (of a vehicle)"
    ],
    "pos": "nom",
    "rank": 10799,
@@ -279563,7 +279572,7 @@
    "level": "C1",
    "term": "estropier",
    "en": [
-    "to cripple, to maim",
+    "to maim, to cripple",
     "to mangle (a word, a name)"
    ],
    "pos": "verbe",
@@ -279579,7 +279588,7 @@
    "examples": [
     {
      "fr": "Un accident de chasse l'a estropié.",
-     "en": "A hunting accident crippled him."
+     "en": "A hunting accident left him maimed."
     }
    ]
   },
@@ -283023,7 +283032,7 @@
    "examples": [
     {
      "fr": "Le confort du refuge est rudimentaire.",
-     "en": "The comfort in the mountain hut is basic."
+     "en": "The mountain hut offers only basic comfort."
     }
    ]
   },
@@ -283928,7 +283937,7 @@
    "level": "B1",
    "term": "brouillon",
    "en": [
-    "draft"
+    "draft (rough version)"
    ],
    "pos": "nom",
    "rank": 11334,
@@ -305981,7 +305990,8 @@
    "level": "C2",
    "term": "chipie",
    "en": [
-    "little minx, spiteful girl"
+    "mischievous girl, little madam (UK)",
+    "spiteful woman, spiteful girl"
    ],
    "pos": "nom",
    "rank": 12264,
@@ -305993,8 +306003,12 @@
    "examples": [
     {
      "fr": "Ma nièce est une vraie petite chipie.",
-     "en": "My niece is a real little minx."
+     "en": "My niece is a real little madam."
     }
+   ],
+   "accept": [
+    "little minx",
+    "minx"
    ]
   },
   {
@@ -306187,7 +306201,7 @@
    "examples": [
     {
      "fr": "Ce village karen se trouve près de la frontière.",
-     "en": "This Karen village is near the border."
+     "en": "This village of the Karen people is near the border."
     }
    ]
   },
@@ -309254,7 +309268,7 @@
    "level": "C2",
    "term": "limer",
    "en": [
-    "to file"
+    "to file (nails, metal)"
    ],
    "pos": "verbe",
    "rank": 12406,
@@ -312289,7 +312303,7 @@
    "examples": [
     {
      "fr": "Le vétérinaire endort l'animal avec de la kétamine.",
-     "en": "The vet puts the animal to sleep with ketamine."
+     "en": "The vet sedates the animal with ketamine."
     }
    ]
   },
@@ -320070,7 +320084,7 @@
    "examples": [
     {
      "fr": "Quand j'étais petit, on m'appelait le gamin binoclard.",
-     "en": "When I was little, they called me the four-eyed kid."
+     "en": "When I was little, they called me four-eyes."
     }
    ]
   },
@@ -334482,7 +334496,7 @@
    "level": "C2",
    "term": "bâillon",
    "en": [
-    "gag"
+    "gag (over the mouth)"
    ],
    "pos": "nom",
    "rank": 13455,
@@ -336832,7 +336846,7 @@
    "examples": [
     {
      "fr": "Les boissons énergisantes m'empêchent de dormir.",
-     "en": "Energising drinks stop me from sleeping."
+     "en": "Energy drinks keep me awake."
     }
    ]
   },
@@ -336942,7 +336956,7 @@
    "examples": [
     {
      "fr": "Ce film n'est pas pour les enfants impressionnables.",
-     "en": "This film isn't for easily upset children."
+     "en": "This film isn't suitable for children who are easily upset."
     }
    ]
   },
@@ -341125,7 +341139,7 @@
    "level": "C2",
    "term": "doigter",
    "en": [
-    "to finger (a piece of music)"
+    "to work out the fingering (of a piece of music)"
    ],
    "pos": "verbe",
    "rank": 13733,
@@ -341142,7 +341156,7 @@
    "examples": [
     {
      "fr": "Mon professeur m'a aidé à doigter ce passage.",
-     "en": "My teacher helped me finger this passage."
+     "en": "My teacher helped me work out the fingering for this passage."
     }
    ]
   },
@@ -345328,7 +345342,7 @@
    "level": "C2",
    "term": "vibromasseur",
    "en": [
-    "vibrator"
+    "massager (vibrating device)"
    ],
    "pos": "nom",
    "rank": 13902,
@@ -345339,8 +345353,15 @@
    "examples": [
     {
      "fr": "Ce petit vibromasseur détend les muscles du dos.",
-     "en": "This little vibrator relaxes the back muscles."
+     "en": "This little massager relaxes the back muscles."
     }
+   ],
+   "explicit": [
+    "vibrator (sex toy)"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "vibrator (sex toy)"
    ]
   },
   {
@@ -358705,7 +358726,7 @@
    "level": "B1",
    "term": "ventilo",
    "en": [
-    "fan"
+    "fan (for moving air)"
    ],
    "pos": "nom",
    "rank": 14465,
@@ -380892,7 +380913,7 @@
    "level": "C2",
    "term": "proxénétisme",
    "en": [
-    "procuring, pimping"
+    "pimping, procuring"
    ],
    "pos": "nom",
    "rank": 15400,
@@ -380903,7 +380924,7 @@
    "examples": [
     {
      "fr": "Il a été condamné pour proxénétisme.",
-     "en": "He was convicted of procuring."
+     "en": "He was convicted of pimping."
     }
    ]
   },
@@ -383810,7 +383831,7 @@
    "examples": [
     {
      "fr": "La fécondation de l'ovule a lieu dans la trompe.",
-     "en": "Fertilisation of the egg takes place in the tube."
+     "en": "Fertilisation of the egg takes place in the fallopian tube."
     }
    ]
   },
@@ -385359,7 +385380,7 @@
     },
     {
      "fr": "Le déductible est de cinq cents dollars.",
-     "en": "The excess is five hundred dollars.",
+     "en": "The insurance excess is five hundred dollars.",
      "region": "qc"
     }
    ]
@@ -394692,7 +394713,7 @@
    "level": "C2",
    "term": "cacheter",
    "en": [
-    "to seal"
+    "to seal (an envelope)"
    ],
    "pos": "verbe",
    "rank": 15993,
@@ -396206,7 +396227,7 @@
    "examples": [
     {
      "fr": "Il se moque d'elle avec sadisme.",
-     "en": "He makes fun of her with sadism."
+     "en": "There's sadism in the way he makes fun of her."
     }
    ]
   },
@@ -398544,7 +398565,7 @@
    "examples": [
     {
      "fr": "Le chevreau tète sa mère.",
-     "en": "The kid is suckling from its mother."
+     "en": "The goat kid is suckling from its mother."
     }
    ]
   },
@@ -411739,7 +411760,7 @@
    "term": "brassière",
    "en": [
     "crop top, sports bra",
-    "(France, baby's) vest",
+    "(France, baby's) vest (UK), undershirt (US)",
     "(Québec, informal) bra",
     "life jacket"
    ],
@@ -432752,7 +432773,7 @@
    "level": "C2",
    "term": "étole",
    "en": [
-    "stole"
+    "stole (shawl)"
    ],
    "pos": "nom",
    "rank": 17596,
@@ -435844,7 +435865,7 @@
    "level": "C2",
    "term": "câpre",
    "en": [
-    "caper"
+    "caper (condiment)"
    ],
    "pos": "nom",
    "rank": 17731,
@@ -436015,7 +436036,7 @@
    "level": "C2",
    "term": "guimbarde",
    "en": [
-    "Jew's harp",
+    "jaw harp, Jew's harp",
     "(informal) banger, old car"
    ],
    "pos": "nom",
@@ -436024,13 +436045,10 @@
    "tags": [
     "fréquence"
    ],
-   "accept": [
-    "jaw harp"
-   ],
    "examples": [
     {
      "fr": "Il joue un petit air à la guimbarde.",
-     "en": "He's playing a little tune on the Jew's harp."
+     "en": "He's playing a little tune on the jaw harp."
     }
    ]
   },
@@ -457055,7 +457073,7 @@
    "level": "C2",
    "term": "vibrateur",
    "en": [
-    "vibrator"
+    "vibrator (vibrating machine, used on concrete)"
    ],
    "pos": "nom",
    "rank": 18657,
@@ -487884,7 +487902,7 @@
    "examples": [
     {
      "fr": "La gynécologue lui a posé un stérilet.",
-     "en": "The gynaecologist fitted her with a coil."
+     "en": "The gynaecologist fitted her with an IUD."
     }
    ],
    "accept": [

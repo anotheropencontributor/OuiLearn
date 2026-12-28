@@ -229,8 +229,8 @@ a-mon-avis	as I see it
 a-mon-avis	in my judgement
 a-mon-avis	from my point of view
 a-mort	mortally
-a-mourir-de-rire	hysterically funny
 a-mourir-de-rire	side-splitting
+a-mourir-de-rire	killingly funny
 a-nouveau	once again
 a-nouveau	anew
 a-nouveau	afresh
@@ -2674,6 +2674,7 @@ doux-comme-un-agneau	mild as a lamb
 douze	12
 drole-d-oiseau	odd bird
 drole-d-oiseau	weirdo
+drole-d-oiseau	queer fish
 du-bout-des-levres	grudgingly
 du-bout-des-levres	without conviction
 du-bout-des-levres	unwillingly
@@ -4983,7 +4984,8 @@ ls-b2-purpose-range-tes-affaires-de-facon-a	Put your things away so as to leave 
 ls-c1-connectors-il-est-fatigue-en-effet-il	He's tired; indeed, he hasn't slept.
 ls-c1-emphasis-c-est-demain-que-je-pars	It's tomorrow that I'm leaving.
 ls-c1-possessive-pronouns-a-chacun-le-sien	Each to their own.
-ls-c1-possessive-pronouns-a-chacun-le-sien	To each their own.
+ls-c1-possessive-pronouns-a-chacun-le-sien	To each what is theirs.
+ls-c1-possessive-pronouns-a-chacun-le-sien	Everyone gets their own.
 lunette-astronomique	refracting telescope
 lunette-astronomique	rear windscreen
 lunette-astronomique	rear windshield
@@ -5114,7 +5116,6 @@ lx-activer-verb	to turn on
 lx-activite-noun	profession
 lx-actualite-noun	current events
 lx-actualite-noun	topical issue
-lx-actuel-adj	present
 lx-actuel-adj	present-day
 lx-additionner-verb	to add together
 lx-additionner-verb	to sum
@@ -5124,6 +5125,7 @@ lx-adherer-verb	to belong to
 lx-adjuger-verb	to auction
 lx-admettre-verb	to let in
 lx-ado-noun	adolescent
+lx-adolescence-noun	teenagehood
 lx-adolescent-noun	teen
 lx-adonner-verb	to devote oneself
 lx-adorer-verb	to really like
@@ -6073,6 +6075,7 @@ lx-chatain-adj	chestnut
 lx-chatain-adj	chestnut-coloured
 lx-chatier-verb	to castigate
 lx-chatouille-noun	tickle
+lx-chaud-adj	up for it
 lx-chauffer-verb	to heat up
 lx-chauffer-verb	to warm
 lx-chaussee-noun	causeway
@@ -6114,6 +6117,8 @@ lx-chimerique-adj	unrealistic
 lx-chimpanze-noun	chimp
 lx-chiper-verb	to steal
 lx-chiper-verb	to filch
+lx-chipie-noun	little minx
+lx-chipie-noun	minx
 lx-choisir-verb	to pick
 lx-choix-noun	option
 lx-chomage-noun	joblessness
@@ -6469,8 +6474,6 @@ lx-coupure-noun	power outage
 lx-cour-noun	playground
 lx-cour-noun	schoolyard
 lx-courageux-adj	bold
-lx-courant-noun	electricity
-lx-courant-noun	power
 lx-courbature-noun	aches
 lx-courbature-noun	muscle ache
 lx-courbette-noun	bow
@@ -7426,6 +7429,7 @@ lx-entrevoir-verb	to glimpse
 lx-entrevoir-verb	to anticipate
 lx-entrevoir-verb	to catch sight of
 lx-envergure-noun	magnitude
+lx-envers-noun	inverse
 lx-envie-noun	wish
 lx-environ-adv	approximately
 lx-environ-adv	roughly
@@ -7504,6 +7508,7 @@ lx-escamoter-verb	to evade
 lx-escargot-noun	escargot
 lx-esclaffer-verb	to laugh out loud
 lx-esclavagiste-noun	slaver
+lx-escorte-noun	suite
 lx-escroc-noun	con man
 lx-escroc-noun	fraudster
 lx-escroc-noun	scammer
@@ -7902,7 +7907,6 @@ lx-franc-adj	straightforward
 lx-franchement-adv	honestly
 lx-franchement-adv	to be honest
 lx-franchir-verb	to get over
-lx-franchise-noun	deductible
 lx-franchise-noun	openness
 lx-frange-noun	bangs
 lx-frappeur-noun	hitter
@@ -8175,7 +8179,6 @@ lx-guichet-noun	ticket window
 lx-guidon-noun	handlebar
 lx-guigne-noun	rotten luck
 lx-guignol-noun	fool
-lx-guimbarde-noun	jaw harp
 lx-guinde-adj	stuffy
 lx-guirlande-noun	fairy lights
 lx-guirlande-noun	string of lights
@@ -8394,7 +8397,7 @@ lx-infernal-adj	terrible
 lx-infidele-adj	adulterous
 lx-infini-adj	unending
 lx-infini-adj	never-ending
-lx-infirme-adj	infirm
+lx-infirme-adj	crippled
 lx-infirmerie-noun	nurse's office
 lx-infirmier-noun	male nurse
 lx-inflexible-adj	unbending
@@ -8939,6 +8942,7 @@ lx-mefier-verb	to be wary
 lx-mefier-verb	to beware
 lx-mefier-verb	to not trust
 lx-mefier-verb	to watch out
+lx-megot-noun	fag end
 lx-melanger-verb	to blend
 lx-melanger-verb	to mix together
 lx-melee-noun	brawl

@@ -1290,7 +1290,7 @@ FAMILIES = {
          {"examples": [{"fr": "Le cerf était blessé à mort.", "en": "The stag was fatally wounded."},
                        {"fr": "Il a freiné à mort pour éviter le chien.", "en": "He slammed on the brakes to avoid the dog."}],
           "synonyms": [{"term": "mortellement"}]}),
-        ("a-mourir-de-rire", "expression", "B2", "à mourir de rire", "hilarious, killingly funny", "Sa façon de raconter l'histoire était à mourir de rire.",
+        ("a-mourir-de-rire", "expression", "B2", "à mourir de rire", "hilarious, hysterically funny", "Sa façon de raconter l'histoire était à mourir de rire.",
          "The way she told the story was hilarious.",
          {"register": F, "synonyms": [{"term": "crevant", "register": F}, {"term": "hilarant", "register": "courant"}],
           "notes": "The verb is « mourir de rire » (to die laughing): on était morts de rire."}),

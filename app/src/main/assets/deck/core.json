@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 57,
+ "version": 58,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -6087,7 +6087,7 @@
    "examples": [
     {
      "fr": "L'été, on joue à la pétanque sur la place du village.",
-     "en": "In summer, we play petanque on the village square."
+     "en": "In summer, we play petanque in the village square."
     }
    ],
    "notes": "Players throw metal balls as close as they can to a small wooden one, le cochonnet.",
@@ -71550,7 +71550,7 @@
    "gender": "m",
    "register": "familier",
    "en": [
-    "odd character, oddball, queer fish (UK)"
+    "odd character, oddball"
    ],
    "synonyms": [
     {
@@ -71568,7 +71568,8 @@
    "notes": "Plural: de drôles d'oiseaux.",
    "accept": [
     "odd bird",
-    "weirdo"
+    "weirdo",
+    "queer fish"
    ]
   },
   {
@@ -74114,7 +74115,7 @@
    "level": "B2",
    "term": "à mourir de rire",
    "en": [
-    "hilarious, killingly funny"
+    "hilarious, hysterically funny"
    ],
    "register": "familier",
    "examples": [
@@ -74138,8 +74139,8 @@
     "feelings"
    ],
    "accept": [
-    "hysterically funny",
-    "side-splitting"
+    "side-splitting",
+    "killingly funny"
    ]
   },
   {
@@ -82775,7 +82776,7 @@
    "pos": "abréviation",
    "gender": "m",
    "en": [
-    "stroke"
+    "stroke (in the brain)"
    ],
    "examples": [
     {

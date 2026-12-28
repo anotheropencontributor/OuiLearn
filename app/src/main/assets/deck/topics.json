@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 48,
+ "version": 49,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -808,7 +808,7 @@
    "examples": [
     {
      "fr": "Le temps est lourd et orageux.",
-     "en": "The weather is close and thundery."
+     "en": "The weather is muggy and thundery."
     }
    ],
    "feminine": [
@@ -2340,7 +2340,7 @@
    "examples": [
     {
      "fr": "Mon médecin de famille me suit depuis dix ans.",
-     "en": "My family doctor has been seeing me for ten years."
+     "en": "I've had the same family doctor for ten years."
     }
    ],
    "gender": "mf",
@@ -2634,7 +2634,7 @@
    "examples": [
     {
      "fr": "La sage-femme a suivi toute la grossesse.",
-     "en": "The midwife followed the whole pregnancy."
+     "en": "The midwife looked after her throughout the pregnancy."
     }
    ],
    "notes": "Plural: sages-femmes. The word is also used for men who do the job."
@@ -6255,7 +6255,7 @@
    "examples": [
     {
      "fr": "Chaque circonscription élit un député.",
-     "en": "Each constituency elects one member."
+     "en": "Each constituency elects one MP."
     }
    ],
    "synonyms": [
@@ -6328,7 +6328,7 @@
    "examples": [
     {
      "fr": "Le gouvernement a déposé un projet de loi sur le logement.",
-     "en": "The government has tabled a housing bill."
+     "en": "The government has introduced a housing bill."
     }
    ],
    "notes": "In France a bill from the government is a « projet de loi » and one from members a « proposition de loi ». In Québec bills are numbered: « le projet de loi 96 ». Plural: des projets de loi."
@@ -6404,7 +6404,7 @@
    "examples": [
     {
      "fr": "L'opposition a déposé une motion de censure.",
-     "en": "The opposition tabled a motion of no confidence."
+     "en": "The opposition brought a motion of no confidence."
     }
    ],
    "notes": "Plural: des motions de censure."

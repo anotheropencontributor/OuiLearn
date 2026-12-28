@@ -1,5 +1,5 @@
 {
- "version": 14,
+ "version": 15,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -20823,7 +20823,7 @@
     },
     {
      "fr": "À chacun le sien.",
-     "en": "To each what is theirs."
+     "en": "To each their own."
     },
     {
      "fr": "Je ne parle pas de votre projet, je parle du nôtre.",

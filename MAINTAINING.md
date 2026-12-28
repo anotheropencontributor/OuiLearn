@@ -139,8 +139,19 @@ Some things Dependabot does not handle well:
 | XcodeGen | `.github/actions/ios/action.yml` | [Its releases](https://github.com/yonaskolb/XcodeGen/releases). Change the version and the checksum together: `shasum -a 256 xcodegen.zip` on the downloaded file. |
 | Linux build system | `ubuntu-24.04` in `.github/workflows/desktop.yml` | The `.deb` asks for the libraries of the Ubuntu it was built on, so it installs on that version or later. When moving it up, change the systems named in `docs/INSTALL.md`, `docs/INSTALL.fr.md`, and the downloads table in `.github/workflows/release.yml`. |
 | Flatpak runtime and eSpeak NG | `desktop/packaging/flatpak/` and the `flatpak install` line in `desktop.yml` | The Freedesktop runtime's version is in both files. eSpeak NG and pcaudiolib are pinned by tag and commit; take the commit from `git ls-remote` when changing a tag. |
+| Piper and ONNX Runtime, for the French voice on Linux | `desktop/packaging/french-voice/build.sh` | [Piper's releases](https://github.com/OHF-Voice/piper1-gpl/releases). Take Piper's commit from `git ls-remote`, and from its `libpiper/CMakeLists.txt` the commits of eSpeak NG and Open JTalk and the version of ONNX Runtime. Download ONNX Runtime and put in its new `sha256sum`. The Desktop packages workflow makes the `.deb` speak, but nothing checks how it sounds: listen to it. |
+| Siwis, the French voice on Linux | `desktop/packaging/french-voice/siwis/` | See [Updating the French voice](#updating-the-french-voice). |
 
 After updating, read the deprecation warnings in the CI log as well as the result.
+
+### Updating the French voice
+
+Now and then, look for a newer Siwis in the [history of its folder](https://huggingface.co/rhasspy/piper-voices/commits/main/fr/fr_FR/siwis/medium). Each new model stays in the repository's history with its full size, about 63 MB, so take one only when it sounds better or fixes something.
+
+1. Read the new `MODEL_CARD`. The recordings have to be under a licence that lets anyone share them, and so do those of the voice it was trained from, back to one that was trained from scratch. A voice that goes back to `lessac` or `ryan` can't be shipped. Piper's [Commercial use](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md) page lists the voices that pass.
+2. Download the `.onnx`, the `.onnx.json`, and the `MODEL_CARD` from one fixed revision, not from `main`, and put them in place of the old ones.
+3. In the folder's `README.md`, change the revision, the dates, and the checksums (`sha256sum`), and check that what it says about the makers and the licences is still true. If the base voice changed, change the credits in `NOTICE.md` and the About screen too.
+4. Build the voice with `desktop/packaging/french-voice/build.sh desktop/build/french-voice`, and listen to it: single words, long sentences, numbers, and words with œ and accents.
 
 ## Once a year: Android SDK
 
@@ -295,7 +306,7 @@ The interface uses Google's Material icons. Those in `material-icons-core` come 
 
 ## Source file notices
 
-Every Kotlin and Python file of ours starts with a notice. It has the copyright, the SPDX licence identifier (`GPL-3.0-only`, matching "GNU GPL v3" everywhere else), and a paragraph that reserves text and data mining in the EU. `python3 tools/license_headers.py` writes it into new files and rewrites it everywhere when its text changes, so change the wording there, never by hand. Files that hold card content or public-domain texts are listed in `CONTENT` and get a CC BY-SA 4.0 notice, which says whether the text was written for OuiLearn, is partly adapted from Lexique and Wiktionary, or stands beside original texts. Code that implements someone else's published work is listed in `CREDITS`. Generated Kotlin gets the notice from its generator (`tools/make_palettes.py` does this).
+Every source file of ours starts with a notice. It has the copyright, the SPDX licence identifier (`GPL-3.0-only`, matching "GNU GPL v3" everywhere else), and a paragraph that reserves text and data mining in the EU. `python3 tools/license_headers.py` writes it into new files and rewrites it everywhere when its text changes, so change the wording there, never by hand. Files that hold card content or public-domain texts are listed in `CONTENT` and get a CC BY-SA 4.0 notice, which says whether the text was written for OuiLearn, is partly adapted from Lexique and Wiktionary, or stands beside original texts. Code that implements someone else's published work is listed in `CREDITS`. Generated Kotlin gets the notice from its generator (`tools/make_palettes.py` does this).
 
 The same check fails when nothing says which licence a new file is under. A table in `tools/` goes in `CONTENT` or `CHECK_LISTS`, and a Python file beside the lessons, topics, idioms, or texts in `CONTENT` or `SCRIPTS_THERE`. A new deck file has to be named in the decks' `LICENSE`, in `NOTICE.md`, and in [docs/LICENSING.md](docs/LICENSING.md).
 

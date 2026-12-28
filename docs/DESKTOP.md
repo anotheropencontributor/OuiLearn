@@ -188,7 +188,7 @@ Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `
 
 The `.rpm` keeps OuiLearn in the applications menu through an update, which takes some work. As jpackage writes it, the package adds the menu entry after installing and removes it before uninstalling, and since an update runs the old version's removal last, the entry would be lost each time. So `linuxPackageFiles` in `desktop/build.gradle.kts` writes the spec from jpackage's own template with two changes: the entry is added once the whole update is done (`%posttrans`), and removed only when the package is uninstalled. The Desktop packages workflow installs the `.rpm`, installs it again over itself, and checks that the entry is still there. The `.deb` runs its scripts the other way round and needs no change.
 
-The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It also has them recommend the voices to fall back on (Speech Dispatcher or eSpeak NG) and GTK 3.
+The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It packs the `.rpm` with zstd. It also has them recommend PulseAudio's library, which the French voice plays through, the voices to fall back on (Speech Dispatcher or eSpeak NG), and GTK 3.
 
 On Linux the launcher limits Java's heap to 768 MB and has Java and the system's allocator hand back what is free while the app rests (`linuxMemory`). SQLite's library unpacks itself into the temporary folder at each start, and Windows can't delete it while it is in use, so the app deletes there what earlier starts left (`OldLibraries.kt`).
 

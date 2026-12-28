@@ -96,7 +96,7 @@ private enum class Page { Welcome, Level, Check, Word, Pace }
 @Composable
 fun OnboardingScreen(onDone: () -> Unit) {
     val container = appContainer()
-    val vm = appViewModel { c -> SetupViewModel(c, c.speaker) }
+    val vm = appViewModel { c -> SetupViewModel(c, c.speaker, c.answerClock) }
     val scope = rememberCoroutineScope()
     var page by rememberSaveable { mutableStateOf(Page.Welcome) }
     // People in Canada most likely want Québec French; everyone else starts on France. Either can be changed.

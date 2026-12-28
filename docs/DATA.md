@@ -504,7 +504,7 @@ A **card** has these fields:
 - `flag`
 - `priority`: 0, or more when the learner asked for the word: 1 when it came with a list, 2 when it was added by itself. Moving up a level also gives 1 to the English to French card of each word started. Before 2.1.0 all of these were 1, and `EarlierAsks` turns those of the words asked for into 2, once
 
-A **review** has `entryId`, `direction`, `reviewedAt`, `rating`, `stateBefore` (the card's state just before it), `intervalMinutes` (the interval it gave), and `durationMs` (how long the answer took).
+A **review** has `entryId`, `direction`, `reviewedAt`, `rating`, `stateBefore` (the card's state just before it), `intervalMinutes` (the interval it gave), and `durationMs` (how long the answer took, up to two minutes, and from 2.1.1 without the time the app was in the background).
 
 A **lesson** has `id`, `correct` and `total` (the best run), `runs`, `lastRun`, and, from 2.0.0, `doneAt`: when the first run good enough to finish it ended.
 

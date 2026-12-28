@@ -36,6 +36,10 @@ This version makes the word list smoother. Your progress stays as it is.
 
 - The question before a restore in **Settings** has a button to export a backup of your current progress first.
 
+### Progress
+
+- **Minutes in all** no longer counts the time a card stays open while the app is in the background, or its window is minimised. Minutes already counted stay.
+
 ### Setup
 
 - The first page keeps still when you pick another interface language.

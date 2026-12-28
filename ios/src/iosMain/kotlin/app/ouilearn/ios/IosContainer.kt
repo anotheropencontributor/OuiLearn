@@ -27,6 +27,7 @@ import app.ouilearn.data.checkBeforeUpdate
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.OwnDriver
 import app.ouilearn.data.rescue.Rescue
+import app.ouilearn.ui.platform.AnswerClock
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.IosDocumentFiles
 import app.ouilearn.ui.platform.LauncherIcons
@@ -62,6 +63,7 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
 
     override val speaker = IosSpeaker()
     override val sounds = IosSounds()
+    override val answerClock = AnswerClock()
     val autoBackups = IosBackups(this)
     val reminders = IosReminders(this)
     val widget = IosWidget(this)
@@ -74,6 +76,9 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
         scope.launch {
             settings.settings.map { it.soundEffects }.distinctUntilChanged().collect { on -> if (on) sounds.prepare() }
         }
+        val events = NSNotificationCenter.defaultCenter
+        events.addObserverForName(UIApplicationWillEnterForegroundNotification, null, NSOperationQueue.mainQueue) { _ -> answerClock.goOn() }
+        events.addObserverForName(UIApplicationDidEnterBackgroundNotification, null, NSOperationQueue.mainQueue) { _ -> answerClock.stop() }
     }
 
     fun start() {

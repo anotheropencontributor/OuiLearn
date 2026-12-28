@@ -234,6 +234,13 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         textSizeChanges++
     }
 
+    // Behind another window a card can still be read, but not in the taskbar or the tray.
+    LaunchedEffect(Unit) {
+        snapshotFlow { visible && !state.isMinimized }.collect { seen ->
+            if (seen) app.container.answerClock.goOn() else app.container.answerClock.stop()
+        }
+    }
+
     // A click on a reminder brings the window back, from the tray or the taskbar.
     DisposableEffect(app.notifier) {
         app.notifier.onClick = ::show

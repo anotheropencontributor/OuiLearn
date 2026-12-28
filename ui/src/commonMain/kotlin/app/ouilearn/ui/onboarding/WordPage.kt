@@ -69,7 +69,6 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.waitedLong
-import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.res.setup_tip_back
@@ -102,7 +101,8 @@ internal fun WordPage(first: FirstWord?, saving: Boolean, keys: Boolean, onSpeak
 private fun WordCard(first: FirstWord, saving: Boolean, keys: Boolean, onSpeak: (String) -> Unit, onAnswer: (Rating, shownAt: Long) -> Unit) {
     val (entry, card, settings, intervals) = first
     var revealed by rememberSaveable(entry.id) { mutableStateOf(false) }
-    val shownAt by rememberSaveable(entry.id) { mutableLongStateOf(nowMillis()) }
+    val clock = appContainer().answerClock
+    val shownAt by rememberSaveable(entry.id) { mutableLongStateOf(clock.now()) }
     val haptics = rememberHaptics(settings.haptics)
     // The buttons only stop answering while the grade is saved. Greyed out for that instant, they flickered.
     fun answer(rating: Rating) {

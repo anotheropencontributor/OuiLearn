@@ -24,6 +24,9 @@ interface AppServices : DataServices {
     val speaker: Speaker
     val sounds: Sounds
 
+    /** Times the answers to cards. Each platform stops it while the app is in the background. */
+    val answerClock: AnswerClock
+
     /** Writes a backup to the automatic backup folder now; false when it couldn't. */
     suspend fun autoBackupNow(): Boolean
 

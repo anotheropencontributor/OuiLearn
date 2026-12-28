@@ -28,6 +28,7 @@ import kotlin.math.abs
  * rather than with its edge showing. Once it has been [going] for [BEGINS], a late frame counts as a usual
  * one: the slide has already stood still for as long as that frame took, and must not wait for another.
  * Another page [opened] is a new start, since a button that is pressed is on its way before its page.
+ * Any other start comes after a calm, which doesn't end the slide of a page.
  *
  * A missed frame of a fast screen is no [late] one, since it is over too soon to be worth a wait. But the
  * slide would go twice as far in it, so it counts as a usual one as well. After [SLIP] of what was left
@@ -54,7 +55,7 @@ internal class SteadyClock(
     private var steady = 0L
     private var late = 0
 
-    /** How long a frame of this screen takes, once [SAME] in a row have agreed. Screens change their rate as they go. */
+    /** How long a frame of this screen takes, once [SAME] in a row that weren't late have agreed. Screens change their rate as they go. */
     private var usual = STEP
     private var even = whole(STEP)
     private var before = 0L
@@ -71,6 +72,9 @@ internal class SteadyClock(
     private var going = 0L
     private var pages = 0
 
+    /** For how long what moves has moved since a page opened. For [SLIDE], that page may still be on its way. */
+    private var sincePage = SLIDE
+
     /** How long they have waited for what the page reads. */
     private var read = 0L
 
@@ -83,7 +87,7 @@ internal class SteadyClock(
         if (passed > LATE) late++ else late = 0
         same = if (abs(passed - before) < before / 4) same + 1 else 1
         before = passed
-        if (same >= SAME) usual = passed.coerceAtMost(STEP)
+        if (same >= SAME && late == 0) usual = passed.coerceAtMost(STEP)
         // Frames come a little early or late, which must not turn 8 into 9 and back.
         if (abs(usual - even) > MILLI * 3 / 4) even = whole(usual)
         val missed = passed > usual * 3 / 2
@@ -92,10 +96,13 @@ internal class SteadyClock(
         if (calm >= CALM || passed >= IDLE) {
             still = 0
             slipped = 0
-            going = 0
+            if (sincePage >= SLIDE || passed >= IDLE) going = 0
         }
         opened().let {
-            if (it != pages) going = 0
+            if (it != pages) {
+                going = 0
+                sincePage = 0
+            }
             pages = it
         }
         read = if (reading()) read + passed.coerceAtMost(LONGEST) else 0
@@ -115,6 +122,7 @@ internal class SteadyClock(
             else -> STEP
         }
         if (step > 0 && !missed) going += passed
+        sincePage += step
         steady += step
         real = frame
         return steady
@@ -137,6 +145,7 @@ internal class SteadyClock(
         const val LONGEST = 100_000_000L
         const val BEGINS = 25_000_000L
         const val CALM = 200_000_000L
+        const val SLIDE = 1_000_000_000L
         const val IDLE = 500_000_000L
     }
 }

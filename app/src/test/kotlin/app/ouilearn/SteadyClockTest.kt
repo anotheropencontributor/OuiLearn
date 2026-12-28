@@ -94,6 +94,20 @@ class SteadyClockTest {
     }
 
     @Test
+    fun aSlideIsOnItsWayUntilItEnds() {
+        for ((frame, step) in listOf(8 to 8L, 11 to 11L, 17 to 17L)) for (after in listOf(4, 200 / frame + 1, 400 / frame)) {
+            val waits = intArrayOf(800, 120, 40, *IntArray(after) { frame }, 40, frame)
+            assertEquals("$after frames of $frame ms", listOf(step, step), steps(*waits, opened = { if (it > 1) 1 else 0 }).takeLast(2))
+        }
+        val later = intArrayOf(800, 120, 40, *IntArray(130) { 8 }, 40)
+        assertEquals("what starts long after the page", 0L, steps(*later, opened = { if (it > 1) 1 else 0 }).last())
+    }
+
+    @Test
+    fun lateFramesDoNotTeachTheRateOfTheScreen() =
+        assertEquals(listOf(8L, 8L, 8L), steps(8, 8, 8, 40, 40, 40, 8, 16, 8).takeLast(3))
+
+    @Test
     fun aMissedFrameOfAFastScreenDoesNotLeap() {
         assertEquals("at 120 Hz", listOf(8L, 8L, 8L, 8L, 8L, 8L, 8L), steps(8, 8, 8, 16, 8, 24, 8))
         assertEquals("at 90 Hz", listOf(11L, 11L, 11L, 11L, 11L), steps(11, 11, 11, 22, 11))

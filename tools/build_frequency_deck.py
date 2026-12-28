@@ -3894,6 +3894,7 @@ WARNING_NOTES = {
 }
 # Notes on one card of a word that has several, such as the adjective « marron » beside the noun.
 CARD_NOTES = {
+    ("das", "nom"): "Short for « débit d'absorption spécifique ».",
     ("bogue", "nom"): "« Un bogue » is a bug in a computer or a program.",
     ("crêpe", "nom"): "« Le crêpe » is a light fabric with a crinkled surface.",
     ("micro-onde", "nom"): "The oven is « le micro-ondes », also spelt « le micro-onde ».",

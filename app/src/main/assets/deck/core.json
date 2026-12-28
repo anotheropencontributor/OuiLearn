@@ -721,9 +721,9 @@
   },
   {
    "id": "s-en-prendre-a",
-   "type": "expression",
+   "type": "construction",
    "level": "B2",
-   "term": "s'en prendre (à qqn)",
+   "term": "s'en prendre à",
    "en": [
     "to have a go at (someone), to attack (someone)",
     "to take it out on (someone)"
@@ -751,7 +751,7 @@
     "annoyance"
    ],
    "tags": [
-    "love and quarrels"
+    "wanting and feeling"
    ],
    "accept": [
     "to lash out at someone",
@@ -38667,7 +38667,7 @@
    "id": "beaucoup-de",
    "type": "construction",
    "level": "A1",
-   "term": "beaucoup de + nom",
+   "term": "beaucoup de",
    "en": [
     "a lot of, many, much"
    ],
@@ -38684,11 +38684,11 @@
    ],
    "synonyms": [
     {
-     "term": "plein de + nom",
+     "term": "plein de",
      "register": "familier"
     },
     {
-     "term": "énormément de + nom"
+     "term": "énormément de"
     }
    ],
    "notes": "De or d' before the noun, not des: beaucoup d'amis. The same goes for trop de (too much), assez de (enough), peu de (little, few), and combien de (how much, how many).",

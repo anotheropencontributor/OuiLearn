@@ -158,7 +158,7 @@ A proverb and a wording with a comma of its own stay whole, each a meaning. A ca
 Titles and types:
 
 - A phrase that ends where something has to follow is a construction (*faire partie de*, *au bout de*). With the rest in brackets it is an expression (*tomber amoureux (de qqn)*).
-- A title says what follows only when that isn't clear: *+ infinitif* where only a verb can, and *+ subjonctif* always. A bare *de*, *à*, or *avec* takes a noun. A bare *que* takes the indicative, which is named only where learners expect the subjunctive (*trouver que + indicatif*).
+- A title says what follows only when that isn't clear: *+ infinitif* where only a verb can, and *+ subjonctif* always. A bare *de*, *à*, or *avec* takes a noun, which is named only where another construction starts the same way (*manquer de + nom* beside *manquer de + infinitif*, *que de + nom*). A bare *que* takes the indicative, which is named only where learners expect the subjunctive (*trouver que + indicatif*).
 - A wish, and anything called out, ends with an exclamation mark, in French and in English (*bonne soirée !*). A greeting, a reply, a calm request, and an invitation have none (*bonjour*, *asseyez-vous*).
 - After *être*, an adjective is in the masculine (*être débordé*). What someone says of themselves has both forms (*je suis perdu(e)*).
 - An abbreviation has the part of speech `abréviation`, and its full form in `definition`.

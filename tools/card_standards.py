@@ -131,7 +131,7 @@ def note_faults(entry: dict) -> list[str]:
     if any(re.search(rf"Feminine: {re.escape(form)}\.", note) for form in entry.get("feminine", [])):
         faults.append("the title shows the feminine, so the note doesn't give it again")
     for wrong, right in ((r"\bAlso written(?! with a capital)", "Also spelt"), (r"Not the English '", "False friend: '…' is …"), (r"\bA false friend", "False friend: '…' is …"),
-                         (r"\b[Tt]he plural is des ", "Plural: des …"), (r"(?:doesn't change|(?<!often )stays the same) in the plural", "The plural doesn't change: des …"),
+                         (r"\b[Tt]he plural is ", "Plural: des …"), (r"\bVerlan (?:for|of (?!«))", "Verlan of « … »"), (r"(?:doesn't change|(?<!often )stays the same) in the plural", "The plural doesn't change: des …"),
                          (r"The plural doesn't change\.", "The plural doesn't change: des …"), (r"\bLiterally\b", "Word for word, '…'")):
         if re.search(wrong, note):
             faults.append(f"the note words this as the others do: {right}")

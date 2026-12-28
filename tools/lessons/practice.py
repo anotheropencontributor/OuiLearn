@@ -122,7 +122,7 @@ PHRASES = {
                              "jeter l'argent par les fenêtres", "fauché comme les blés", "être dans le rouge",
                              "connaître (qqch) sur le bout des doigts", "c'est en forgeant qu'on devient forgeron", "poser une colle (à qqn)"],
     "b2-love-quarrels": ["tomber amoureux (de qqn)", "avoir le coup de foudre (pour qqn / qqch)", "en vouloir (à qqn)", "passer l'éponge",
-                         "s'entendre comme chien et chat", "dire du mal (de qqn)", "s'en prendre (à qqn)", "se serrer les coudes",
+                         "s'entendre comme chien et chat", "dire du mal (de qqn)", "se serrer les coudes",
                          "taper dans l'œil (à qqn)", "loin des yeux, loin du cœur"],
     "b2-character-idioms": ["avoir le cœur sur la main", "avoir les pieds sur terre", "avoir la tête sur les épaules", "avoir la langue bien pendue",
                             "avoir un cœur de pierre", "une bonne pâte", "avoir la tête dans les nuages", "haut comme trois pommes",

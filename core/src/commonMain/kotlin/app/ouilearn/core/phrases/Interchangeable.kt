@@ -215,7 +215,7 @@ internal object Interchangeable {
         listOf("quelque + adjectif / nom + que + subjonctif", "quel que soit + nom", "quoi que + subjonctif"),
         listOf("tellement… que", "un tel… que / une telle… que"),
         listOf("que ce soit… ou…", "que + subjonctif + ou non"),
-        listOf("beaucoup de + nom", "que de + nom", "plus d'un + nom"),
+        listOf("beaucoup de", "que de + nom", "plus d'un + nom"),
         listOf("avoir honte de", "s'en vouloir de + infinitif"),
         listOf("avoir envie de", "il me tarde de + infinitif / que + subjonctif", "vivement + nom / que + subjonctif"),
         listOf("avoir du mal à + infinitif", "avoir peine à + infinitif"),

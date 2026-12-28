@@ -147,7 +147,7 @@ class AnswerFormsTest {
         construction("décider de + infinitif", "to decide to").takes("to decide to", "to decide", "decide", "to decide to do")
         construction("aimer + infinitif", "to like (doing)").takes("to like doing", "to like to", "to like")
         construction("avoir peur (de)", "to be afraid of").takes("to be afraid")
-        construction("beaucoup de + nom", "a lot of").takes("a lot")
+        construction("beaucoup de", "a lot of").takes("a lot")
         construction("arrêter de + infinitif", "to stop (doing)").run { takes("to stop doing", "to stop"); refuses("to stop to") }
         construction("en raison de", "because of").refuses("because")
         construction("être sur le point de + infinitif", "to be about to").refuses("to be about", "to be")

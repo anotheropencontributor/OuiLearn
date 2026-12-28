@@ -285,6 +285,6 @@ fun tabsTextScale(follow: Boolean): Float {
     return if (follow) scale else scale / LocalAppTextScale.current
 }
 
-/** How much smaller than the pages a computer draws the tabs, 1 while they [follow] the App size. */
+/** How much smaller than the pages a computer draws the tabs, below 1 for larger, and 1 while they [follow] the App size. */
 @Composable
 fun tabsShrink(follow: Boolean): Float = if (follow) 1f else LocalPageZoom.current?.chosen ?: 1f

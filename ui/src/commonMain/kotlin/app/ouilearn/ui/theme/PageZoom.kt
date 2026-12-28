@@ -36,7 +36,7 @@ data class PageZoom(val zoom: Float, val text: Float, val chosen: Float) {
             val wanted = fit * size
             val room = minOf(window.width / LEAST.width, window.height / LEAST.height).coerceAtLeast(1f)
             val zoom = minOf(wanted, room)
-            return PageZoom(zoom, (wanted / zoom).coerceAtMost(LARGEST_TEXT), zoom / minOf(fit, zoom))
+            return PageZoom(zoom, (wanted / zoom).coerceAtMost(LARGEST_TEXT), zoom / fit)
         }
 
         /**

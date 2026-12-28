@@ -47,6 +47,14 @@ class PageZoomTest {
         }
     }
 
+    /** What the tabs take out again to stay as they are. The part that comes from the window is theirs too. */
+    @Test
+    fun theChosenPartIsTheSizeWithoutTheWindows() {
+        for ((width, height) in listOf(1280 to 761, 1920 to 1021, 3840 to 2100)) {
+            for (size in listOf(SMALLEST_TEXT, 0.95f, 1f, 1.2f)) assertEquals(size, zoom(width, height, size).chosen, 0.001f, "$width by $height at $size")
+        }
+    }
+
     @Test
     fun lettersMadeLargerBeforeStayAboutAsLarge() {
         val full = DpSize(1920.dp, 1021.dp)

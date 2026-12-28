@@ -252,6 +252,7 @@ class TextSizeTest {
             assertEquals(52f * 1.75f, large, 1f)
             assertEquals(tab, same, 1f)
         }
+        assertEquals(tab, sizes(0.85f, follow = false).second, 1f)
     }
 
     /** Someone who made the text larger before the pages grew with the window doesn't get it enlarged twice, and only the first start changes it. */

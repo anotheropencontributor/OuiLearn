@@ -1736,7 +1736,7 @@ saucisse	nom	sausage
 concombre	nom	cucumber
 tarte	nom	tart, pie; (France, informal) slap
 assis	adjectif	sitting, seated, sat
-vaisselle	nom	dishes, crockery; (faire la vaisselle) to do the washing-up, to do the dishes
+vaisselle	nom	dishes, crockery; (faire la vaisselle) to do the washing-up (UK), to do the dishes
 peser	verbe	to weigh; to weigh up, to consider; (Québec, peser sur) to press (a button)
 élevé	adjectif	high; (bien élevé) well brought up; noble, lofty
 informatique	nom	computing, computer science, IT
@@ -1762,7 +1762,7 @@ libération	nom	liberation, freeing, release
 navré	adjectif	sorry, deeply sorry; upset, distressed
 entraîneur	nom	coach, trainer
 québécois	adjectif	Québécois, from Québec
-betterave	nom	beetroot, beet
+betterave	nom	beetroot (UK), beet (US)
 endive	nom	chicory, endive, Belgian endive
 clignotant	nom	indicator (UK), turn signal (US), blinker (US)
 langage	nom	language, way of speaking; programming language
@@ -2847,7 +2847,7 @@ découdre	verbe	to unstitch, to unpick
 manitou	nom	(informal, grand manitou) big shot, top dog; manitou (spirit)
 verse	nom	(à verse) in torrents (il pleut à verse: it's pouring)
 enclave	nom	enclave
-fève	nom	broad bean, fava bean; bean (coffee, cocoa); charm (hidden in a galette des rois); (Québec) bean
+fève	nom	broad bean (UK), fava bean (US); bean (coffee, cocoa); charm (hidden in a galette des rois); (Québec) bean
 gigot	nom	leg (of lamb, mutton)
 agrément	nom	approval, accreditation; pleasure, charm; (d'agrément) for pleasure
 confiné	adjectif	confined; stale (air)
@@ -3265,7 +3265,7 @@ pareil	adjectif	the same, alike, like; such, like that
 canot	nom	dinghy, small boat; (Québec) canoe
 toutou	nom	(informal) doggie, bow-wow; (Québec) soft toy, stuffed animal
 maîtrise	nom	mastery, control; (Québec) master's degree; (France, formerly) fourth-year university degree
-bette	nom	chard, Swiss chard; (Québec) beet, beetroot; (Québec, informal) face
+bette	nom	chard, Swiss chard; (Québec) beetroot (UK), beet (US); (Québec, informal) face
 vaillant	adjectif	brave, valiant; (Québec) hard-working
 pensionnat	nom	boarding school; (Québec) residential school
 manette	nom	controller (of a games console), joystick; lever, handle; (Québec) remote control
@@ -3330,7 +3330,9 @@ usure	nom	wear and tear, wear; usury
 flip	nom	back handspring; flip (skating jump); (informal) fit of panic, bad trip
 glisse	nom	glide; (sports de glisse) board sports (skiing, surfing, skating)
 pelote	nom	ball (of wool, string); pelota (Basque sport)
-luge	nom	sledge, sled; luge
+luge	nom	sledge (UK), sled (US); luge
+traîneau	nom	sledge (UK), sled (US), sleigh
+télé	nom	TV, telly (UK)
 suçon	nom	(France, informal) love bite, hickey; (Québec) lollipop
 jouissif	adjectif	hugely enjoyable, delightful, thrilling
 ornement	nom	ornament, embellishment, decoration
@@ -5611,7 +5613,7 @@ sommaire	adjectif	brief, basic, rudimentary; summary (exécution sommaire: summa
 kiki	nom	throat, neck (serrer le kiki: to throttle)
 frime	nom	showing off, show (pour la frime: for show)
 hargneux	adjectif	aggressive, belligerent, snappy
-incontournable	adjectif	unavoidable, essential, not to be missed
+incontournable	adjectif	unavoidable, essential; not to be missed
 missionnaire	adjectif	missionary
 paysagiste	nom	landscape gardener; landscape painter
 prédilection	nom	predilection, partiality (de prédilection: favourite)
@@ -5881,7 +5883,7 @@ chaudement	adverbe	warmly, heartily
 consacré	adjectif	consecrated; devoted, dedicated (to); established, accepted
 controverser	verbe	to dispute, to debate
 enquérir	verbe	(s'enquérir de) to enquire about
-recommandable	adjectif	reputable, to be recommended
+recommandable	adjectif	reputable; to be recommended
 augurer	verbe	to augur, to bode; to foresee
 concerter	verbe	to plan together; (se concerter) to consult each other
 coronaire	adjectif	coronary
@@ -6349,7 +6351,7 @@ imposition	nom	taxation; imposition; laying on (of hands)
 incommensurable	adjectif	immeasurable; incommensurable
 lampion	nom	paper lantern; (Québec) votive candle, tealight
 ouaille	nom	flock (of a priest)
-prout	nom	(childish) fart
+prout	nom	(child's word) fart
 retransmission	nom	broadcast; rebroadcast
 rétrospective	nom	retrospective
 tif	nom	hair
@@ -8626,7 +8628,7 @@ murmurer	verbe	to murmur, to whisper
 cerner	verbe	to surround; to figure out, to grasp
 gain	nom	gain; (les gains) winnings, earnings
 primaire	adjectif	primary; simplistic
-dodo	nom	sleep (child's word); dodo (bird)
+dodo	nom	(child's word) sleep; dodo (bird)
 prélever	verbe	to take (a sample); to debit, to deduct
 coque	nom	hull; shell; case (of a phone); cockle
 master	nom	(France) master's degree; master copy
@@ -9074,7 +9076,7 @@ chuter	verbe	to fall, to drop
 promouvoir	verbe	to promote
 corruption	nom	corruption
 avancé	adjectif	advanced
-break	nom	(informal) break; (France) estate car, station wagon
+break	nom	(informal) break; (France) estate car (UK), station wagon (US)
 bouillir	verbe	to boil; to seethe
 annuel	adjectif	annual, yearly
 éponge	nom	sponge
@@ -9140,7 +9142,7 @@ rénover	verbe	to renovate, to modernise
 informateur	nom	informant, informer
 kid	nom	kid
 cerise	nom	cherry
-cornichon	nom	gherkin, pickle; (informal) nitwit, idiot
+cornichon	nom	gherkin (UK), pickle (US); (informal) nitwit, idiot
 pointure	nom	shoe size; (informal) big name, expert
 vif	adjectif	lively, brisk; vivid, bright; alive
 diversion	nom	diversion, distraction
@@ -9436,7 +9438,7 @@ calomnier	verbe	to slander, to libel
 récurer	verbe	to scrub, to scour
 contrecarrer	verbe	to thwart, to stymie
 affûter	verbe	to sharpen, to whet (e.g. a tool); to hone (a skill)
-tresser	verbe	to plait, to braid
+tresser	verbe	to plait (UK), to braid
 déconcerter	verbe	to disconcert, to baffle, to confound, to bewilder
 entremêler	verbe	to interlock, to interweave; (s'entremêler) to interweave, to intertwine
 dépeindre	verbe	to depict, to portray

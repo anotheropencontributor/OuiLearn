@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 54,
+ "version": 55,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -25036,7 +25036,8 @@
    "level": "B1",
    "term": "à vrai dire",
    "en": [
-    "to tell the truth, actually, frankly"
+    "to tell the truth",
+    "actually, frankly"
    ],
    "pos": "loc. adverbiale",
    "examples": [
@@ -28122,7 +28123,8 @@
    "level": "B2",
    "term": "sans parler de",
    "en": [
-    "not to mention, let alone"
+    "not to mention",
+    "let alone"
    ],
    "examples": [
     {
@@ -29608,7 +29610,8 @@
    "level": "B2",
    "term": "sans compter que",
    "en": [
-    "not to mention that, and besides"
+    "not to mention that",
+    "and besides"
    ],
    "pos": "loc. conjonctive",
    "examples": [
@@ -34723,7 +34726,8 @@
    "level": "C1",
    "term": "ne faire ni une ni deux",
    "en": [
-    "not to think twice, without a moment's hesitation"
+    "not to think twice",
+    "without a moment's hesitation"
    ],
    "register": "familier",
    "examples": [
@@ -61134,7 +61138,8 @@
    "term": "infréquentable",
    "pos": "adjectif",
    "en": [
-    "disreputable, not to be associated with"
+    "disreputable",
+    "not to be associated with"
    ],
    "antonyms": [
     {

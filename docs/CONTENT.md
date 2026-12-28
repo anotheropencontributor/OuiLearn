@@ -146,14 +146,14 @@ Meanings:
 | A label | First, in brackets: the region, the tone, *dated*, then the French form it goes with | "(Québec, informal, se brancher) to make up one's mind" |
 | A label that every meaning would have | The card's `register` or `region`, and not the meanings | |
 | A field | "in law", "in sport", "in computing" | "(in computing) server" |
-| The French form of a reflexive | First | "(se reposer) to rest" |
+| The French form of a reflexive | First, and a meaning of its own beside other meanings | "(se reposer) to rest" |
 | A preposition | First if the verb has the meaning only with it, last if its English needs none | "(compter sur) to count on", "to give up (renoncer à)" |
 | French that would change with the English spelling | In guillemets, so that "honorable" stays as it is | "(« un score honorable »: a decent score)" |
 | A British and an American word side by side | Each marked, unless both countries use it | "lorry (UK), truck (US)", "nail polish, nail varnish (UK)" |
 | Who or what the verb acts on | In brackets, unless the words left would mean something else | "to get on (someone's) nerves", but "to stand someone up" |
 | A question or an exclamation | Each wording has its own mark, also before a comma | "how's things?, all good?" |
 
-A proverb and a wording with a comma of its own stay whole, each a meaning.
+A proverb and a wording with a comma of its own stay whole, each a meaning. A card of `frequency.json` has at most four meanings, so two of a verb's French forms sometimes share one: "(charger de) to put in charge of, (se charger de) to take care of".
 
 Titles and types:
 
@@ -167,7 +167,7 @@ Notes and examples:
 
 - English inside a note is in 'single' quotes, and French in guillemets.
 - The same thing is said the same way: *Plural: des …*, *The plural doesn't change: des …*, *Also spelt …*, *False friend: '…' is …*, *Word for word, '…'*, and *Verlan of « … ».*
-- A noun of several words gives its plural.
+- A noun of several words that can be counted gives its plural.
 - A note doesn't repeat the feminine, which the title shows.
 - In the English of an example, what someone says is in 'single' quotes, and a word talked about in "double" ones.
 - An example is a whole sentence. Texting is the exception.

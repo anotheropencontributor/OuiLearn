@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 64,
+ "version": 65,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -21073,7 +21073,7 @@
    "level": "A1",
    "term": "télé",
    "en": [
-    "TV, telly"
+    "TV, telly (UK)"
    ],
    "pos": "nom",
    "rank": 718,
@@ -67467,9 +67467,6 @@
      "fr": "Il range son affiche dans un tube en carton.",
      "en": "He keeps his poster in a cardboard tube."
     }
-   ],
-   "accept": [
-    "hit song"
    ]
   },
   {
@@ -98152,7 +98149,7 @@
    "term": "vaisselle",
    "en": [
     "dishes, crockery",
-    "(faire la vaisselle) to do the washing-up, to do the dishes"
+    "(faire la vaisselle) to do the washing-up (UK), to do the dishes"
    ],
    "pos": "nom",
    "rank": 3688,
@@ -112525,7 +112522,7 @@
    "term": "break",
    "en": [
     "(informal) break",
-    "(France) estate car, station wagon"
+    "(France) estate car (UK), station wagon (US)"
    ],
    "pos": "nom",
    "rank": 4264,
@@ -118332,9 +118329,6 @@
      "fr": "Il se brosse les dents.",
      "en": "He brushes his teeth."
     }
-   ],
-   "accept": [
-    "to brush your teeth"
    ]
   },
   {
@@ -123494,7 +123488,7 @@
    "level": "B2",
    "term": "dodo",
    "en": [
-    "sleep (child's word)",
+    "(child's word) sleep",
     "dodo (bird)"
    ],
    "pos": "nom",
@@ -146318,7 +146312,7 @@
    "level": "A2",
    "term": "cornichon",
    "en": [
-    "gherkin, pickle",
+    "gherkin (UK), pickle (US)",
     "(informal) nitwit, idiot"
    ],
    "pos": "nom",
@@ -175290,7 +175284,7 @@
    "term": "bette",
    "en": [
     "chard, Swiss chard",
-    "(Québec) beet, beetroot",
+    "(Québec) beetroot (UK), beet (US)",
     "(Québec, informal) face"
    ],
    "pos": "nom",
@@ -213336,7 +213330,7 @@
    "level": "C1",
    "term": "traîneau",
    "en": [
-    "sled, sledge, sleigh"
+    "sledge (UK), sled (US), sleigh"
    ],
    "pos": "nom",
    "rank": 8345,
@@ -235402,7 +235396,7 @@
    "level": "B1",
    "term": "betterave",
    "en": [
-    "beetroot, beet"
+    "beetroot (UK), beet (US)"
    ],
    "pos": "nom",
    "rank": 9291,
@@ -278351,7 +278345,7 @@
    "level": "C1",
    "term": "tresser",
    "en": [
-    "to plait, to braid"
+    "to plait (UK), to braid"
    ],
    "pos": "verbe",
    "rank": 11096,
@@ -278850,7 +278844,7 @@
    "level": "C1",
    "term": "luge",
    "en": [
-    "sledge, sled",
+    "sledge (UK), sled (US)",
     "luge"
    ],
    "pos": "nom",
@@ -325264,7 +325258,7 @@
    "level": "B2",
    "term": "fève",
    "en": [
-    "broad bean, fava bean",
+    "broad bean (UK), fava bean (US)",
     "bean (coffee, cocoa)",
     "charm (hidden in a galette des rois)",
     "(Québec) bean"
@@ -332968,7 +332962,8 @@
    "level": "C2",
    "term": "incontournable",
    "en": [
-    "unavoidable, essential, not to be missed"
+    "unavoidable, essential",
+    "not to be missed"
    ],
    "pos": "adjectif",
    "rank": 13393,
@@ -351694,7 +351689,8 @@
    "level": "C2",
    "term": "recommandable",
    "en": [
-    "reputable, to be recommended"
+    "reputable",
+    "to be recommended"
    ],
    "pos": "adjectif",
    "rank": 14173,
@@ -393408,7 +393404,7 @@
    "level": "C2",
    "term": "prout",
    "en": [
-    "(childish) fart"
+    "(child's word) fart"
    ],
    "pos": "nom",
    "rank": 15937,

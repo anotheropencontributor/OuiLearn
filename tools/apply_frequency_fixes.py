@@ -191,6 +191,8 @@ def differences(entries):
         if entry["term"] != spelling:
             found.append((entry, "term", spelling))
         fix = builder.FIXES.get(key)
+        if fix and len(fix) > 4:
+            sys.exit(f"tools/frequency_fixes.tsv: {key[0]} has {len(fix)} meanings, and a card shows four. Join two, or leave one out.")
         if fix and entry["en"] != fix[:4]:
             found.append((entry, "en", fix[:4]))
         register = builder.REGISTER_FIXES.get(key)

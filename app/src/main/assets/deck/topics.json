@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 46,
+ "version": 47,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2105,6 +2105,14 @@
    ],
    "gender": "fpl",
    "pos": "nom",
+   "variants": [
+    {
+     "term": "urgence",
+     "gender": "f",
+     "region": "qc",
+     "card": "lx-urgence-noun"
+    }
+   ],
    "notes": "In Québec it is often singular: « aller à l'urgence ».",
    "accept": [
     "ER",
@@ -9884,6 +9892,7 @@
    ],
    "gender": "f",
    "pos": "nom",
+   "notes": "Plural: des levées de boucliers.",
    "accept": [
     "uproar",
     "public outcry",
@@ -9908,6 +9917,7 @@
    ],
    "gender": "m",
    "pos": "nom",
+   "notes": "The plural doesn't change: des bras de fer.",
    "accept": [
     "showdown",
     "power struggle",
@@ -10269,6 +10279,7 @@
    ],
    "gender": "m",
    "pos": "nom",
+   "notes": "Plural: des contes de fées.",
    "accept": [
     "fairy story"
    ]

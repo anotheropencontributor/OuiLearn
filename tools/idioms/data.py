@@ -620,7 +620,7 @@ FAMILIES = {
          "Il s'est cogné la tête et a vu trente-six chandelles.", "He banged his head and saw stars.", {}),
         ("trente-six-du-mois", "expression", "C1", "tous les trente-six du mois", "once in a blue moon",
          "Il ne m'appelle que tous les trente-six du mois.", "He only calls me once in a blue moon.", {"register": F}),
-        ("ni-une-ni-deux", "expression", "C1", "ne faire ni une ni deux", "not to think twice, without a moment's hesitation",
+        ("ni-une-ni-deux", "expression", "C1", "ne faire ni une ni deux", "not to think twice; without a moment's hesitation",
          "Elle n'a fait ni une ni deux et a sauté dans le premier train.", "She didn't think twice and jumped on the first train.", {"register": F}),
         ("remuer-ciel-et-terre", "expression", "C1", "remuer ciel et terre", "to move heaven and earth",
          "Ses parents ont remué ciel et terre pour le retrouver.", "His parents moved heaven and earth to find him.", {}),

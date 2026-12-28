@@ -15,13 +15,13 @@ so that the next thousand cards read like the first.
 import re
 
 REGIONS = ("France", "Québec", "regional")
-TONES = ("informal", "very informal", "slang", "coarse", "vulgar", "childish", "humorous", "pejorative", "offensive", "literary", "formal", "rare")
+TONES = ("informal", "very informal", "slang", "coarse", "vulgar", "child's word", "humorous", "pejorative", "offensive", "literary", "formal", "rare")
 LABELS = (*REGIONS, *TONES, "dated")
 # What the card's own tag says, so that a meaning needn't.
 SAID_BY_TAG = {"familier": {"informal", "slang"}, "populaire": {"informal", "slang"}, "vulgaire": {"vulgar"},
                "littéraire": {"literary"}, "soutenu": {"formal"}, "fr": {"France"}, "qc": {"Québec"}}
 # A label that is written one way only.
-ONE_LABEL = {"old": "dated", "old-fashioned": "dated", "archaic": "dated", "UK only": "UK", "British": "UK", "American": "US", "law": "in law",
+ONE_LABEL = {"old": "dated", "old-fashioned": "dated", "archaic": "dated", "childish": "child's word", "UK only": "UK", "British": "UK", "American": "US", "law": "in law",
              "legal": "in law", "sport": "in sport", "computing": "in computing", "grammar": "in grammar", "music": "in music",
              "in France": "France", "in Québec": "Québec", "nom": "as a noun", "somebody": "someone"}
 # The British word and the American one for the same thing. Side by side, each says whose it is, but for one that
@@ -36,6 +36,8 @@ BRITISH_AMERICAN = {
     ("trainers", "sneakers"), ("trousers", "pants"), ("aeroplane", "airplane"), ("candyfloss", "cotton candy"), ("ice lolly", "popsicle"),
     ("number plate", "license plate"), ("indicator", "turn signal"), ("handbag", "purse"), ("off-licence", "liquor store"),
     ("to tick", "to check off"), ("to post", "to mail"), ("nail varnish", "=nail polish"), ("rucksack", "=backpack"),
+    ("estate car", "station wagon"), ("beetroot", "beet"), ("broad bean", "fava bean"), ("sledge", "sled"), ("gherkin", "pickle"),
+    ("telly", "=TV"), ("plait", "=braid"), ("to plait", "=to braid"), ("to do the washing-up", "=to do the dishes"),
 }
 # Letters said one by one with no French words behind them, or none that anyone would know.
 NO_FULL_FORM = {"dm", "wc"}
@@ -44,6 +46,9 @@ TEXTING = "slang and texting"
 
 BRACKET = re.compile(r"\(([^()]*)\)")
 LEADING = re.compile(r"^\(([^()]*)\)\s*")
+# "To the right" and "to death" have no verb (WordKind.kt).
+INFINITIVE = re.compile(r"(?:not )?to (?!the |such |death\b|distraction\b)")
+WISH = re.compile(r"(bon|bonne|bons|bonnes|joyeux|joyeuses?) ")
 
 
 def wordings(meaning: str) -> list[str]:
@@ -63,6 +68,7 @@ def meaning_faults(entry: dict) -> list[str]:
     register, region = entry.get("register"), entry.get("region")
     said = SAID_BY_TAG.get(register, set()) | SAID_BY_TAG.get(region, set())
     leading = []
+    pos = entry.get("pos") or "verbe"
     for meaning in meanings:
         if ";" in meaning:
             faults.append(f"« {meaning} » has a semicolon: a comma parts two wordings, and another sense is a meaning of its own")
@@ -74,6 +80,9 @@ def meaning_faults(entry: dict) -> list[str]:
             # "You (informal) / you (formal or plural)": the labels tell the two apart.
             if bracket.start() > 0 and " / " not in meaning and all(x in LABELS for x in items) and not opens_a_wording(meaning, bracket.start()):
                 faults.append(f"« {meaning} »: the label ({bracket[1]}) comes first")
+        bare = [BRACKET.sub("", w).strip() for w in wordings(meaning)]
+        if not pos.startswith(("verbe", "loc. verbale", "structure")) and len({bool(INFINITIVE.match(w)) for w in bare}) > 1:
+            faults.append(f"« {meaning} »: on a card that is no verb, an infinitive is a meaning of its own")
         first = LEADING.match(meaning)
         items = [x.strip() for x in first[1].split(",")] if first else []
         leading.append(set(items))
@@ -105,9 +114,9 @@ def title_faults(entry: dict) -> list[str]:
     if entry["type"] == "expression" and any(re.search(r" (de|à|que|avec|sur|pour|par)$", side.strip()) for side in term.split(" / ")):
         faults.append("the title ends where something has to follow, so this is a construction (or the last word goes in brackets: « tomber amoureux (de qqn) »)")
     # "Have a good evening!" is called out in both languages.
-    if any(re.match(r"(have a|enjoy) .*", m) for m in entry["en"]) and re.match(r"(bon|bonne|joyeux|joyeuses?) ", term) and not term.rstrip().endswith("!"):
+    if any(re.match(r"(have a|enjoy) .*", m) for m in entry["en"]) and WISH.match(term) and not term.rstrip().endswith("!"):
         faults.append("a wish ends with an exclamation mark")
-    if term.rstrip().endswith("!") != any("!" in m for m in entry["en"]) and re.match(r"(bon|bonne|joyeux|joyeuses?) ", term):
+    if term.rstrip().endswith("!") != any("!" in m for m in entry["en"]) and WISH.match(term):
         faults.append("a wish has its exclamation mark in French and in English")
     if entry.get("pos") == "abréviation" and not entry.get("definition") and entry["id"] not in NO_FULL_FORM and TEXTING not in entry.get("tags", []):
         faults.append("an abbreviation gives its full form in definition")

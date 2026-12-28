@@ -18,6 +18,7 @@ import java.nio.file.Files
 import java.util.Collections
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
@@ -193,6 +194,26 @@ class DesktopSpeakerTest {
         withTimeout(10_000) { while ("--pipe-mode" !in log.readText()) delay(20) }
         speaker.stop()
         withTimeout(10_000) { while ("--cancel" !in log.readText()) delay(20) }
+    }
+
+    @Test
+    fun theVoiceChosenInSettingsReadsFromTheNextWordOn() = runBlocking {
+        val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
+        val siwis = SpeechEngine.Siwis(script("echo Siwis >> \"$log\"").path)
+        var computers = SpeechEngine.ESpeak(script("echo computer >> \"$log\"").path, siwis)
+        val speaker = DesktopSpeaker({ if (it) computers else siwis })
+        suspend fun read(computerVoice: Boolean) =
+            assertEquals(SpeechEnd.Finished, speaker.read(listOf("un"), Settings(computerVoice = computerVoice)) {})
+        for (choice in listOf(false, true, false)) read(choice)
+        // One that fails gives way to Siwis.
+        computers = SpeechEngine.ESpeak(script("exit 1").path, siwis)
+        read(true)
+        assertEquals(listOf("Siwis", "computer", "Siwis", "Siwis"), log.readLines())
+
+        assertTrue(speaker.offersComputerVoice())
+        for (only in listOf(siwis, SpeechEngine.ESpeak("espeak-ng"), SpeechEngine.WindowsSpeech, null)) {
+            assertFalse(DesktopSpeaker({ only }).offersComputerVoice(), "$only")
+        }
     }
 
     /** The learner adds a voice as the page says, comes back, and tries again. */

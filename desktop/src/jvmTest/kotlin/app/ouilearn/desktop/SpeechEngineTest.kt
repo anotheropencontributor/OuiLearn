@@ -128,6 +128,15 @@ class SpeechEngineTest {
         assertEquals(SpeechEngine.WindowsSpeech, SpeechEngine.find("Windows 11", own = "/app/voice"))
     }
 
+    /** The eSpeak NG that the Flatpak brings isn't the computer's voice. */
+    @Test
+    fun theFlatpakHasNoVoiceToChoose() {
+        for (flatpak in listOf(false, true)) {
+            val engine = SpeechEngine.find("Linux", onPath = { it.takeIf { it == "espeak-ng" } }, own = "/app/voice", computerVoice = true, flatpak = flatpak)
+            assertEquals(flatpak, engine is SpeechEngine.Siwis)
+        }
+    }
+
     /** Without a French voice it reads nothing and says that all went well. */
     @Test
     fun speechDispatcherIsAskedForItsFrenchVoices() {
@@ -140,11 +149,12 @@ class SpeechEngineTest {
             "generic" to titles,
         )
 
-        fun find(vararg programs: String, espeak: Boolean = false, own: String? = null) = SpeechEngine.find(
+        fun find(vararg programs: String, espeak: Boolean = false, own: String? = null, computerVoice: Boolean = false) = SpeechEngine.find(
             "Linux",
             onPath = { if (it == "spd-say" || espeak && it == "espeak-ng") "/usr/bin/$it" else null },
             ask = { command -> if ("--list-output-modules" in command) "OUTPUT MODULES\n" + programs.joinToString("\n") else voices[command[2]] },
             own = own,
+            computerVoice = computerVoice,
         )
         assertEquals(false, find("openjtalk")?.french)
         assertIs<SpeechEngine.ESpeak>(find("openjtalk", espeak = true))
@@ -153,12 +163,16 @@ class SpeechEngineTest {
         // One that doesn't list its voices may have a French one.
         assertEquals(true, find("openjtalk", "generic")?.french)
 
-        // The voice of the packages stands back only for one that the learner has added.
+        // Siwis reads whatever the computer has, until the learner chooses the computer's voice.
         val siwis = "/opt/ouilearn/lib/app/resources/french-voice/ouilearn-french-voice"
-        for (programs in listOf(listOf("espeak-ng"), listOf("espeak-ng", "rhvoice"), listOf("openjtalk"), listOf("generic"))) {
+        for (programs in listOf(listOf("espeak-ng"), listOf("espeak-ng", "rhvoice"), listOf("rhvoice"), listOf("openjtalk"), listOf("generic"))) {
             assertEquals(siwis, assertIs<SpeechEngine.Siwis>(find(*programs.toTypedArray(), own = siwis), "$programs").path)
         }
-        assertIs<SpeechEngine.Siwis>(assertIs<SpeechEngine.SpeechDispatcher>(find("openjtalk", "rhvoice", own = siwis)).otherwise)
+        val chosen = assertIs<SpeechEngine.SpeechDispatcher>(find("espeak-ng", "rhvoice", espeak = true, own = siwis, computerVoice = true))
+        assertIs<SpeechEngine.ESpeak>(assertIs<SpeechEngine.Siwis>(chosen.otherwise).otherwise)
+        assertIs<SpeechEngine.Siwis>(assertIs<SpeechEngine.ESpeak>(find("openjtalk", espeak = true, own = siwis, computerVoice = true)).otherwise)
+        // A computer that can't read French has no voice to choose, nor one that could read for Siwis.
+        assertEquals(SpeechEngine.Siwis(siwis), find("openjtalk", own = siwis, computerVoice = true))
         assertIs<SpeechEngine.SpeechDispatcher>(find("espeak-ng", espeak = true, own = siwis)?.otherwise)
         assertIs<SpeechEngine.ESpeak>(find("openjtalk", espeak = true, own = siwis)?.otherwise)
         assertNull(find("openjtalk", own = siwis)?.otherwise, "it would say that it has read")

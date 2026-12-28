@@ -998,6 +998,9 @@
     <string name="autoplay_never">Jamais</string>
     <string name="autoplay_shown">Quand le français s’affiche</string>
     <string name="autoplay_reveal">Après avoir vu la réponse</string>
+    <string name="settings_voice_source">Voix</string>
+    <string name="settings_voice_source_help">La voix Siwis est fournie avec OuiLearn et a un accent de France. Aucune voix québécoise gratuite de bonne qualité n’a été trouvée. La voix de cet ordinateur est la voix française installée sur votre système, qui peut sembler robotique.</string>
+    <string name="voice_computer">La voix de cet ordinateur</string>
     <string name="settings_voice">Accent</string>
     <string name="voice_follow_region">Selon ma région (%1$s)</string>
     <string name="settings_speech_rate">Vitesse</string>

@@ -225,6 +225,8 @@ class SettingsViewModel(
         _prompt.value = null
     }
 
+    suspend fun offersComputerVoice(): Boolean = speaker.offersComputerVoice()
+
     /** Says a sentence, or why it can't. Asked for again meanwhile, it stops. */
     fun testVoice() {
         if (speaker.speaking.value != null) return speaker.stop()

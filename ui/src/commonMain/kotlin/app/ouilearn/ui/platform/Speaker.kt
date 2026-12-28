@@ -61,6 +61,9 @@ interface Speaker {
 
     fun stop()
 
+    /** Whether the learner can choose the computer's voice ([Settings.computerVoice]) over the one the app brings. */
+    suspend fun offersComputerVoice(): Boolean = false
+
     companion object {
         /** [text] as it is read aloud, which is also what a dictation is checked against. */
         fun speakable(text: String): String = Punctuation.said(text)

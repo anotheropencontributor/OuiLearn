@@ -984,6 +984,10 @@
     <string name="autoplay_never">Never</string>
     <string name="autoplay_shown">When the French appears</string>
     <string name="autoplay_reveal">After showing the answer</string>
+    <string name="settings_voice_source">Voice</string>
+    <string name="settings_voice_source_help">Siwis comes with OuiLearn and has an accent from France. No free Québec voice of good quality was found. This computer’s voice is the French one set up on your system, which can sound robotic.</string>
+    <string name="voice_siwis" translatable="false">Siwis</string>
+    <string name="voice_computer">This computer’s voice</string>
     <string name="settings_voice">Accent</string>
     <string name="voice_follow_region">Match my region (%1$s)</string>
     <string name="settings_speech_rate">Speed</string>

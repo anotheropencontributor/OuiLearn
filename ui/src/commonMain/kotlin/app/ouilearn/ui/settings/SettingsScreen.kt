@@ -86,6 +86,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -282,6 +283,9 @@ fun SettingsScreen(
     val prompt by vm.prompt.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
     val resetDone by vm.resetDone.collectAsStateWithLifecycle()
+    // Asked each time Settings opens, as a voice can be added while the app runs. The answer takes a moment. It
+    // is read here and not in the row, so that a search which found nothing before it looks again.
+    val offersComputerVoice = produceState(false, vm) { value = vm.offersComputerVoice() }.value
     val snackbar = remember { SnackbarHostState() }
     val languages = rememberLanguageSettings()
     val system = rememberSystemSettings()
@@ -410,7 +414,7 @@ fun SettingsScreen(
         Folder(SettingsFolder.Study, nav) { StudyFolder(s, vm) }
         Folder(SettingsFolder.Content, nav) { ContentFolder(s, vm, onTopics, onTriage, levelCheckDialogState) }
         Folder(SettingsFolder.Cards, nav) { CardsFolder(s, vm) }
-        Folder(SettingsFolder.Pronunciation, nav) { PronunciationFolder(system, s, vm) }
+        Folder(SettingsFolder.Pronunciation, nav) { PronunciationFolder(system, offersComputerVoice, s, vm) }
         Folder(SettingsFolder.Appearance, nav) { AppearanceFolder(s, { vm.update(it) }, showPreview = nav.query.isEmpty()) }
         Folder(SettingsFolder.Effects, nav) { EffectsFolder(s, vm) }
         Folder(SettingsFolder.Data, nav) { DataFolder(s, vm, ankiLauncher, folderLauncher, importLauncher, exportDialogState, resetDialogState) }

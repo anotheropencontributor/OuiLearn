@@ -156,8 +156,12 @@ import app.ouilearn.ui.res.settings_tts_system_help
 import app.ouilearn.ui.res.settings_types
 import app.ouilearn.ui.res.settings_types_help
 import app.ouilearn.ui.res.settings_voice
+import app.ouilearn.ui.res.settings_voice_source
+import app.ouilearn.ui.res.settings_voice_source_help
 import app.ouilearn.ui.res.today_triage_title
 import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.res.voice_computer
+import app.ouilearn.ui.res.voice_siwis
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 
@@ -525,6 +529,7 @@ internal fun CardsFolder(
 @Composable
 internal fun PronunciationFolder(
     system: SystemSettings,
+    offersComputerVoice: Boolean,
     s: Settings,
     vm: SettingsViewModel,
 ) {
@@ -534,6 +539,15 @@ internal fun PronunciationFolder(
         Autoplay.entries,
         { autoplayLabel(it) },
     ) { a -> vm.update { it.copy(autoplay = a) } }
+    if (offersComputerVoice) {
+        ChoiceRow(
+            stringResource(Res.string.settings_voice_source),
+            s.computerVoice,
+            listOf(false, true),
+            { stringResource(if (it) Res.string.voice_computer else Res.string.voice_siwis) },
+            help = stringResource(Res.string.settings_voice_source_help),
+        ) { v -> vm.update { it.copy(computerVoice = v) } }
+    }
     ChoiceRow(
         stringResource(Res.string.settings_voice),
         s.voiceAccent,

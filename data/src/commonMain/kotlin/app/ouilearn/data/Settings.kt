@@ -173,6 +173,8 @@ data class Settings(
     val declinedOffers: Set<String> = emptySet(),
     val autoplay: Autoplay = Autoplay.WhenShown,
     val voiceAccent: VoiceAccent = VoiceAccent.FollowRegion,
+    /** On Linux, reads with this computer's voice instead of the one the app brings. It stays with the device. */
+    val computerVoice: Boolean = false,
     val speechRate: Float = 1.0f,
     val showExamples: Boolean = true,
     val showRegister: Boolean = true,
@@ -285,6 +287,7 @@ data class Settings(
         studyOverviewFolded = DEFAULTS.studyOverviewFolded,
         autoplay = DEFAULTS.autoplay,
         voiceAccent = DEFAULTS.voiceAccent,
+        computerVoice = DEFAULTS.computerVoice,
         speechRate = DEFAULTS.speechRate,
         cardTextScale = DEFAULTS.cardTextScale,
         theme = DEFAULTS.theme,

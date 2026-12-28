@@ -39,7 +39,8 @@ This version makes the word list and the way from page to page smoother, and the
 - When the device's French voice fails at a word, a message now says so, where a tap did nothing before. **Test the voice** in Settings no longer says that there is no French voice then.
 - On a Mac without a French voice, a tapped word is no longer read by a voice of another language.
 - Where there is no French voice, OuiLearn now says how to add one on Android, Windows, and Mac. On Windows and Mac a button opens the system's settings.
-- OuiLearn for Linux now comes with a natural French voice, Siwis, in place of the robotic one of most systems. There is nothing to install or set up. If you have set up another voice for your computer in place of eSpeak NG, for example with the app Pied, OuiLearn uses that one, and now reads words with œ correctly with it, such as « sœur » and « cœur ».
+- OuiLearn for Linux now comes with a natural French voice, Siwis, in place of the robotic one of most systems. There is nothing to install or set up. It has an accent from France, as no free Québec voice of good quality was found.
+- On Linux, **Voice** in **Settings > Audio and sound** changes to your computer's own voice, for example one you added with the app Pied, which now reads words with œ correctly, such as « sœur » and « cœur ». The Flatpak can't reach that voice, so it always uses Siwis.
 
 ### Backups
 

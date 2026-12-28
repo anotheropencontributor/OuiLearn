@@ -12,6 +12,7 @@
 package app.ouilearn.desktop
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -45,6 +46,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.choiceNameRoom
@@ -56,6 +58,8 @@ import app.ouilearn.ui.res.sayit_tab_reading
 import app.ouilearn.ui.res.study_mode_all
 import app.ouilearn.ui.res.study_mode_new_short
 import app.ouilearn.ui.res.today_due
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.OuiLearnTheme
 import app.ouilearn.ui.theme.ouiLearnTypography
 import java.util.Locale
 import kotlin.math.abs
@@ -207,6 +211,48 @@ class ConnectedChoicesTest {
                 }
                 assertEquals(buttonsBefore, buttons(), "the buttons with $known at $width, text $scale")
                 iconBefore?.let { assertEquals(it, iconEdge(), "the icon with $known, text $scale") }
+            }
+        }
+    }
+
+    /** The spring takes the button left behind a little under its width before it settles. « Expressions » broke in two there for a moment. */
+    @Test
+    fun noNameBreaksWhileTheChoiceMoves() {
+        val groups = listOf(
+            listOf("All", "Words", "Expressions"),
+            listOf("Leçons", "Lecture", "S’entraîner"),
+            listOf("Tout", "À revoir", "Nouvelles"),
+            listOf("Week", "Month", "Year", "So far"),
+        )
+        for (names in groups) for ((width, scale) in listOf(328.dp to 1f, 328.dp to 1.3f, 361.dp to 1.5f, 396.dp to 2f)) runComposeUiTest {
+            val icon = ImageVector.Builder("mark", 18.dp, 18.dp, 18f, 18f).build()
+            var selected by mutableStateOf(names.lastIndex)
+            mainClock.autoAdvance = false
+            setContent {
+                CompositionLocalProvider(LocalDensity provides Density(2.625f, scale)) {
+                    OuiLearnTheme(Settings()) {
+                        CompositionLocalProvider(LocalAnimations provides true) {
+                            Box(Modifier.requiredWidth(width)) { ConnectedChoices(names.map { ConnectedChoice(it, icon) }, selected, onSelect = {}) }
+                        }
+                    }
+                }
+            }
+            fun lines() = names.map { name ->
+                val layouts = mutableListOf<TextLayoutResult>()
+                onNode(hasText(name), useUnmergedTree = true).fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(layouts)
+                layouts.single().lineCount
+            }
+            fun chosenWidth() = onAllNodes(isSelectable()).fetchSemanticsNodes()[selected].boundsInRoot.width
+            val atRest = lines()
+            for (next in listOf(0, names.lastIndex, 1)) {
+                selected = next
+                val widths = HashSet<Float>()
+                repeat(40) { frame ->
+                    mainClock.advanceTimeByFrame()
+                    widths += chosenWidth()
+                    assertEquals(atRest, lines(), "$names to ${names[next]}, frame $frame, at $width, text $scale")
+                }
+                if (names.first() == "All" && scale == 1f) assertTrue(widths.size > 5, "the button widens in steps")
             }
         }
     }

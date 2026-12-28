@@ -268,14 +268,6 @@ fun WordListScreen(
     val busy by vm.busy.collectAsStateWithLifecycle()
     // Shown only when the list takes a moment, so a quick search doesn't flash a bar.
     var showBusy by remember { mutableStateOf(false) }
-    LaunchedEffect(busy) {
-        if (busy) {
-            kotlinx.coroutines.delay(250)
-            showBusy = true
-        } else {
-            showBusy = false
-        }
-    }
     val filter by vm.filter.collectAsStateWithLifecycle()
     val lessons by vm.lessons.collectAsStateWithLifecycle()
     val hasCustom by vm.hasCustom.collectAsStateWithLifecycle()
@@ -300,6 +292,16 @@ fun WordListScreen(
         val lists = rememberTurns(made, atOnce = short)
         val results = lists.shown
         val listState = lists.state
+        // Once shown, it stays until the list is on the page: gone while the first rows are built, it would leave the page empty.
+        val arriving = loaded != null && results !== loaded
+        LaunchedEffect(busy, arriving) {
+            if (busy) {
+                kotlinx.coroutines.delay(250)
+                showBusy = true
+            } else if (!arriving) {
+                showBusy = false
+            }
+        }
         // Moving thousands of rows at once costs more than it shows: long lists change without the slide.
         val animate = LocalAnimations.current && results.slides
         // What only the expressions have above them comes and goes with them. A moment sooner, it would move the rows that are about to go.
@@ -620,6 +622,8 @@ fun WordListScreen(
                                     // Those of the family listed before stay with it until its words go.
                                     val ownLessons = remember { arrayOf(emptyList<Lesson>()) }
                                     if (list == null || list.filter.family == filter.family) ownLessons[0] = lessons
+                                    // Read here, or lessons that arrive after their list wouldn't be put into it.
+                                    val taughtIn = ownLessons[0]
                                     // scroll-cue: the box around both lists shows the cue of the one in sight.
                                     LazyColumn(state = turn.state, modifier = Modifier.fillMaxSize().placedIf(turn.shown), contentPadding = PaddingValues(bottom = tabPageBottom(16.dp))) {
                                         if (short) item(key = "list:choices") { choices() }
@@ -654,12 +658,12 @@ fun WordListScreen(
                                             }
                                         }
                                         // Read before the cards, they would stand at the top alone, and the count would then come in out of sight above them.
-                                        if (items != null && ownLessons[0].isNotEmpty()) {
+                                        if (items != null && taughtIn.isNotEmpty()) {
                                             item(key = "list:lessons") {
                                                 val french = frenchUi()
                                                 RelatedLinks(
                                                     stringResource(Res.string.links_lessons),
-                                                    ownLessons[0].map { AppLink(LinkKind.Lesson, it.id, it.title(french)) },
+                                                    taughtIn.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) },
                                                     onOpenLink,
                                                     Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
                                                 )
@@ -774,7 +778,7 @@ fun WordListScreen(
                                 }
                             }
                             // The first list gets the spinner above; a list being remade keeps its rows, and they stay where they are under a thin bar.
-                            if (showBusy && results != null) {
+                            if (showBusy && (busy || arriving) && results != null) {
                                 LinearProgressIndicator(
                                     modifier = Modifier
                                         .align(Alignment.TopCenter)

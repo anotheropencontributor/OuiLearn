@@ -34,6 +34,7 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.viewModelScope
@@ -117,9 +118,12 @@ class WhilePagesLoadTest : RoundTests() {
 
     private val held = CountDownLatch(1)
 
-    /** Keeps every thread that reads for the app busy until [held] is let go, so a page opened now stays as it is before anything is read. */
-    private fun holdReading() {
-        val lanes = Runtime.getRuntime().availableProcessors().coerceAtLeast(2) + IO_THREADS
+    /**
+     * Keeps every thread that reads for the app busy until [held] is let go, so a page opened now stays as it is
+     * before anything is read. With [filesOnly], what is read already can still be searched.
+     */
+    private fun holdReading(filesOnly: Boolean = false) {
+        val lanes = IO_THREADS + if (filesOnly) 0 else Runtime.getRuntime().availableProcessors().coerceAtLeast(2)
         val busy = CountDownLatch(lanes)
         val scope = CoroutineScope(Job())
         repeat(lanes) { i ->
@@ -400,6 +404,49 @@ class WhilePagesLoadTest : RoundTests() {
         play(page(WordsRoute(show = "Known"))) {
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("I know it") and hasContentDescription("Marked by you"), useUnmergedTree = false).fetchSemanticsNodes().isNotEmpty() }
         }
+    }
+
+    private fun DesktopComposeUiTest.wordRows() = onAllNodes(hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())).fetchSemanticsNodes()
+
+    /** The first rows are built out of sight. The ring stays until they are there, or the page would be empty again after it. */
+    @Test
+    fun theWordListIsNeverEmptyAfterItsRing() {
+        fun DesktopComposeUiTest.ring() = onAllNodesWithContentDescription("Looking through the words…").fetchSemanticsNodes().isNotEmpty()
+        whileLoading(
+            page(WordsRoute()),
+            before = {
+                mainClock.advanceTimeBy(1_000)
+                assertTrue(ring())
+                mainClock.autoAdvance = false
+            },
+            loaded = {
+                mainClock.advanceTimeByFrame()
+                val rows = wordRows().size
+                assertTrue(rows > 0 || ring())
+                rows > 0
+            },
+            after = {},
+        )
+    }
+
+    /** The lessons of a family are in a file of their own, which can be read after its cards were found. */
+    @Test
+    fun theLessonsOfAFamilyComeAfterItsCardsToo() = play(page(WordsRoute(part = "Expressions"))) {
+        waitUntil(timeoutMillis = 30_000) { wordRows().size > 4 }
+        waitForIdle()
+        holdReading(filesOnly = true)
+        try {
+            onNodeWithContentDescription("Family: All families").performClick()
+            val animals = hasContentDescription("Animals, ", substring = true) and hasClickAction()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(animals).fetchSemanticsNodes().isNotEmpty() }
+            onNode(animals).performClick()
+            waitUntil(timeoutMillis = 30_000) { "appeler un chat un chat" in texts() }
+            waitForIdle()
+            assertFalse(shows("Lessons on this"))
+        } finally {
+            held.countDown()
+        }
+        waitUntil(timeoutMillis = 30_000) { shows("Lessons on this") }
     }
 
     /** The rows of a short list slide when it changes. A letter typed stops that, which isn't another list yet. */

@@ -235,6 +235,70 @@ class LearnAndBrowseTest {
         }
     }
 
+    /** A tap on another part while the last one's rows are still built out of sight, at any moment of that: the page is always one of the three, whole. */
+    @Test
+    fun aSecondTapWhileTheListChangesLeavesNoMixedPage() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Words and expressions")
+            val row = hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())
+            // Those built ahead below the page have no place yet.
+            fun rows() = onAllNodes(row).fetchSemanticsNodes().filter { it.boundsInRoot.height > 0 }.map { it.config.getOrNull(SemanticsProperties.Text)?.joinToString() to it.boundsInRoot.top }
+            fun tap(name: String) = onAllNodes(hasContentDescription(name, substring = true) and isSelectable()).onFirst().performClick()
+            waitUntil("the list", 30_000) { rows().size > 4 }
+            val parts = listOf("Words", "Expressions", "All")
+            val whole = parts.associateWith { name ->
+                val before = rows()
+                tap(name)
+                waitUntil(name, 30_000) { rows() != before }
+                waitForIdle()
+                rows()
+            }
+            mainClock.autoAdvance = false
+            for (frames in 0..12) for (second in parts) {
+                tap(parts[(parts.indexOf(second) + 1) % 3])
+                repeat(frames) {
+                    mainClock.advanceTimeByFrame()
+                    Thread.sleep(3)
+                    assertTrue(rows() in whole.values, "$second after $frames frames: ${rows()}")
+                }
+                tap(second)
+                waitUntil("$second after $frames frames", 30_000) {
+                    mainClock.advanceTimeByFrame()
+                    assertTrue(rows() in whole.values, "$second after $frames frames: ${rows()}")
+                    rows() == whole[second]
+                }
+            }
+        }
+    }
+
+    /** Whichever of its two places the list is at, coming back from a word finds it where it was. */
+    @Test
+    fun comingBackToAnotherPartFindsItsPlace() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Words and expressions")
+            val row = hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())
+            fun rows() = onAllNodes(row).fetchSemanticsNodes().map { it.config.getOrNull(SemanticsProperties.Text)?.joinToString() to it.boundsInRoot.top }
+            waitUntil("the list", 30_000) { rows().size > 4 }
+            for (part in listOf("Words", "Expressions")) {
+                val top = rows()
+                onAllNodes(hasContentDescription(part, substring = true) and isSelectable()).onFirst().performClick()
+                waitUntil(part, 30_000) { rows() != top }
+                waitForIdle()
+                onAllNodes(hasScrollToIndexAction()).onLast().performScrollToIndex(300)
+                waitForIdle()
+                val before = rows()
+                onAllNodes(row)[3].performClick()
+                waitUntil("the word", 30_000) { rows() != before }
+                click("Back")
+                waitUntil("$part again", 30_000) { rows() == before }
+            }
+        }
+    }
+
     /**
      * All, words, and expressions change places in one frame: the rows, the choices for expressions alone, and the
      * line with their number. Whichever went first would move the others.

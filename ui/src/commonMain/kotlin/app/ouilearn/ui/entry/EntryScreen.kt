@@ -213,7 +213,7 @@ data class EntryUi(
  */
 data class ParticipleLink(val linkId: String, val term: String, val adjective: Boolean, val noun: Boolean, val participle: String, val toVerb: Boolean)
 
-/** How long a word's page waits for the words beside it. Only the first page after a start can take longer. */
+/** How long a word's page waits for the words beside it and its forms. Only the first page after a start can take longer. */
 private const val BESIDE_WAIT_MS = 250L
 
 class EntryViewModel(
@@ -239,15 +239,16 @@ class EntryViewModel(
         .combine(deck.observeSame(id).onStart { emit(null) }) { ui, same -> ui.copy(same = same) }
         .combine(
             deck.observe(id).map { entry ->
-                // It goes on after the wait, so that the page has it soon.
-                val beside = entry?.let {
-                    viewModelScope.async {
-                        // From a large file, read once: the line of forms would push the rest of the page down.
-                        val forms = async { deck.answers.inflection(it) }
-                        WordsBeside(deck.taughtBeside(id), deck.namedBeside(it)).also { forms.await() }
-                    }
+                // Both go on after the wait, so that the page has them soon.
+                val beside = entry?.let { viewModelScope.async { WordsBeside(deck.taughtBeside(id), deck.namedBeside(it)) } }
+                // From a large file, read once: the line of forms would push the rest of the page down.
+                val forms = entry?.let { viewModelScope.async { deck.answers.inflection(it) } }
+                withTimeoutOrNull(BESIDE_WAIT_MS) {
+                    beside?.await()
+                    forms?.await()
                 }
-                withTimeoutOrNull(BESIDE_WAIT_MS) { beside?.await() }
+                // The words beside it are there at once, also where the forms take longer.
+                beside?.takeIf { it.isCompleted }?.await()
             },
         ) { ui, beside -> ui.copy(beside = beside) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

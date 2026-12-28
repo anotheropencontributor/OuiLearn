@@ -30,6 +30,8 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.reading.OwnParagraph
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.routine.GoalKind
@@ -37,8 +39,9 @@ import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
-import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.BrowseRoute
 import app.ouilearn.ui.DrillRoute
@@ -66,6 +69,7 @@ import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PagesReading
 import app.ouilearn.ui.components.RewardsBreakdownSheet
+import app.ouilearn.ui.entry.EntryViewModel
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
@@ -80,9 +84,12 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 
 /** Pages before what they show is read: they say nothing that isn't so, and nothing moves once the rest is there. */
 @OptIn(ExperimentalTestApi::class)
@@ -333,6 +340,30 @@ class WhilePagesLoadTest : RoundTests() {
             loaded = { shows("une voiture").also { if (it) assertTrue("char" in texts()) } },
             after = {},
         )
+    }
+
+    /** A page opened before the file of forms is read, as from the widget. */
+    @Test
+    fun theWordsBesideAWordDoNotWaitForItsForms() {
+        val formsRead = CountDownLatch(1)
+        val content = ContentRepository { path ->
+            if (path == ContentRepository.FORMS_ASSET) formsRead.await(60, TimeUnit.SECONDS)
+            ClasspathAssets.read(path)
+        }
+        val deck = DeckRepository(container.data.database, container.settings, content)
+        val id = "lx-voiture-noun"
+        try {
+            val vm = EntryViewModel(content, deck, container.deckReady, container.scope, container.settings, container.speaker, container.study, container.lookUps, container.genderHistory, id)
+            runBlocking {
+                // The page on screen before this one has read the spellings.
+                deck.taughtBeside(id)
+                deck.namedBeside(assertNotNull(deck.get(id)))
+                assertNotNull(withTimeout(30_000) { vm.state.first { it != null } }?.beside)
+            }
+            vm.viewModelScope.cancel()
+        } finally {
+            formsRead.countDown()
+        }
     }
 
     @Test

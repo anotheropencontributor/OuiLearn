@@ -89,6 +89,7 @@ A phrase that changes with the person spoken to has both forms in its title, the
 - those hardly said any other way (*tu parles !*, *je t'aime*, *je me permets de vous relancer*, *vous n'êtes pas sans savoir que…*)
 - those where any person fits, when the note says so (*c'est pas tes oignons*)
 - a bracket that only shows what may follow (*je suis d'accord (avec toi)*)
+- a request that only ends in *s'il vous plaît* (*l'addition, s'il vous plaît*), since an answer with *s'il te plaît* is taken as another way to say it
 
 If either form fits the card's example sentences, add the title to `SAME_SIDES` in `PhraseDrill.kt`, so that a gap to fill in takes both.
 

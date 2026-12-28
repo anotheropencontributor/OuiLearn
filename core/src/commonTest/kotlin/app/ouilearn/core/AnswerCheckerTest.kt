@@ -551,6 +551,11 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Correct, verdict("à ta place je", "à ta place, je / à votre place, je + conditionnel"))
         assertEquals(Verdict.Correct, verdict("à votre place, je", "à ta place, je / à votre place, je + conditionnel"))
         assertEquals(Verdict.Correct, verdict("vous feriez mieux de", "tu ferais mieux de / vous feriez mieux de + infinitif"))
+        // One half with what follows, as a card for it alone would write it.
+        assertEquals(Verdict.Correct, verdict("tu devrais + infinitif", "tu devrais / vous devriez + infinitif"))
+        assertEquals(Verdict.Correct, verdict("à votre place, je + conditionnel", "à ta place, je / à votre place, je + conditionnel"))
+        assertEquals(Verdict.Correct, verdict("après être + participe passé", "après avoir / être + participe passé"))
+        assertEquals(Verdict.Wrong, verdict("être + participe passé", "après avoir / être + participe passé"))
         assertEquals(Verdict.Correct, verdict("après la pluie le beau temps", "après la pluie, le beau temps"))
         assertEquals(Verdict.Correct, verdict("merci, beaucoup", "merci beaucoup"))
         assertEquals(Verdict.Correct, verdict("« tomber amoureux »", "tomber amoureux"))

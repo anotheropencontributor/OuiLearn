@@ -74,7 +74,7 @@ internal object Interchangeable {
         ),
         listOf("bravo !", "bien joué !", "félicitations !", "chapeau !", "trop bien"),
         listOf("bravo !", "félicitations !", "vive… !"),
-        listOf("allez !", "voyons !", "dis donc / dites donc", "bon courage !", "lâche pas !"),
+        listOf("allez !", "voyons !", "dis donc / dites donc", "bon courage !", "lâche pas ! / lâchez pas !"),
         listOf("attention !", "dis donc / dites donc", "oh là là !", "mince !"),
         listOf("pas question !", "jamais de la vie !", "tu parles !", "pas du tout", "mon œil !", "ben voyons !", "n'importe quoi"),
         listOf("et alors ?", "ah bon ?", "sans blague ?", "tant pis", "tant mieux"),

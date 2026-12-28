@@ -513,9 +513,9 @@ class PhraseDrillTest {
     fun aTypedGapLeavesOutSynonymsThatDoNotFitTheSentence() {
         val examples = (core + topics).flatMap { it.examples }.map { it.fr }.toSet()
         assertEquals(emptySet(), PhraseDrill.SYNONYM_MISFITS.keys - examples, "sentences that are no longer in the decks")
-        // A misfit is compared with the synonyms as the cards write them, « sans parler de + nom ».
+        // A misfit is compared with the synonyms as the cards write them, « sans parler de + nom », or with one half of « je t'invite / je vous invite ».
         val synonyms = listOf(Region.France, Region.Quebec).flatMap { region -> PhraseKind.entries.flatMap { items(it, region) } }
-            .flatMap { item -> item.examples.map { it.fr to item.others } }.groupBy({ it.first }, { it.second }).mapValues { it.value.flatten().toSet() }
+            .flatMap { item -> item.examples.map { it.fr to item.others + item.others.flatMap { other -> other.split(" / ") } } }.groupBy({ it.first }, { it.second }).mapValues { it.value.flatten().toSet() }
         val unmatched = PhraseDrill.SYNONYM_MISFITS.mapValues { (sentence, misfits) -> misfits - synonyms[sentence].orEmpty() }.filterValues { it.isNotEmpty() }
         assertEquals(emptyMap(), unmatched, "misfits that are no synonym on the sentence's card")
         fun alsoRight(kind: PhraseKind, region: Region, id: String, sentence: String): Set<String> {
@@ -527,6 +527,12 @@ class PhraseDrillTest {
         // « Je suis arrivé il existe deux jours » is not French.
         assertFalse("il existe" in alsoRight(PhraseKind.Constructions, Region.France, "il-y-a", "Je suis arrivé il y a deux jours."))
         assertFalse("bien que" in alsoRight(PhraseKind.LinkingWords, Region.France, "quoique", "C'était bien. Quoique… un peu long."))
+        // A synonym with a tu and a vous form is two answers, where the sentence allows both.
+        assertTrue(alsoRight(PhraseKind.Expressions, Region.France, "comment-ca-va", "Salut ! Comment ça va ?").containsAll(listOf("comment allez-vous ?", "comment vas-tu ?")))
+        assertTrue("ne vous inquiétez pas" in alsoRight(PhraseKind.Expressions, Region.France, "ne-t-en-fais-pas", "Ne t'en fais pas, on va trouver une solution."))
+        val sorry = alsoRight(PhraseKind.Expressions, Region.France, "je-suis-desole", "Je suis désolé, je ne voulais pas te vexer.")
+        assertTrue("excuse-moi" in sorry && "excusez-moi" !in sorry)
+        assertFalse("je pense que non" in alsoRight(PhraseKind.Expressions, Region.France, "je-crois-que-oui", "— La poste est ouverte ? — Je crois que oui."))
         assertEquals(setOf("en plus"), alsoRight(PhraseKind.LinkingWords, Region.France, "sans-compter-que", "On ne peut pas partir maintenant, sans compter qu'il pleut à verse."))
         assertFalse("je veux" in alsoRight(PhraseKind.Expressions, Region.France, "je-voudrais", "Je voudrais une baguette, s'il vous plaît."))
         assertEquals(setOf("plein de", "des tonnes de"), alsoRight(PhraseKind.Expressions, Region.France, "un-max-de", "T'inquiète, on a un max de temps."))

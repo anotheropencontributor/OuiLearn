@@ -252,7 +252,7 @@ class AnswerChecker(
         val withArticle = Articles.withArticle(entry)
         val strict = shownKey(typed, accents = true)
         val loose = shownKey(typed, accents = false)
-        for (text in (listOfNotNull(withArticle, entry.shownTerm()) + terms).distinct()) {
+        for (text in (listOfNotNull(withArticle, entry.shownTerm()) + terms + terms.flatMap(FrenchNotation::halves)).distinct()) {
             for (form in listOf(text, Punctuation.spoken(text)).distinct()) {
                 if (shownKey(form, accents = false) != loose) continue
                 val verdict = verdict(strict, shownKey(form, accents = true))

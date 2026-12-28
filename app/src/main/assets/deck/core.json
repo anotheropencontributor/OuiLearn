@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 50,
+ "version": 51,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -4660,7 +4660,7 @@
    "id": "lache-pas",
    "type": "expression",
    "level": "B1",
-   "term": "lâche pas !",
+   "term": "lâche pas ! / lâchez pas !",
    "en": [
     "hang in there!, don't give up!, keep it up!"
    ],
@@ -14585,7 +14585,7 @@
      "term": "courage !"
     },
     {
-     "term": "lâche pas !",
+     "term": "lâche pas ! / lâchez pas !",
      "register": "familier",
      "region": "qc",
      "card": "lache-pas"
@@ -63179,7 +63179,7 @@
      "card": "tenir-bon"
     },
     {
-     "term": "lâche pas !",
+     "term": "lâche pas ! / lâchez pas !",
      "register": "familier",
      "region": "qc",
      "card": "lache-pas"

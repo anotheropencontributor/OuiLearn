@@ -631,8 +631,9 @@ internal class Expressions(private val words: WordIndex) {
             "ne quittez pas / ne quitte pas" -> opens && (next == null || following.take(3) == listOf("s", "il", "vous") || following.take(3) == listOf("s", "il", "te"))
             // « Vite, appelle la police ! », but « mon voisin appelle la police ».
             "appelez la police ! / appelle la police !" -> opens
-            // « Comment vas-tu ? », but « comment vas-tu faire ? » and « comment vas-tu à l'école ? ».
-            "comment allez-vous ? / comment vas-tu ?" -> !infinitiveSoon(following) && next !in setOf("à", "au", "aux", "en", "chez")
+            // « Comment vas-tu ? », « comment vas-tu en ce moment ? », but « comment vas-tu faire ? » and « comment vas-tu à l'école ? ».
+            "comment allez-vous ? / comment vas-tu ?" ->
+                !infinitiveSoon(following) && (next !in setOf("à", "au", "aux", "en", "chez") || following.getOrNull(1) in setOf("ce", "présent"))
             // « Non, c'est beau, j'ai fini » in Québec, but « c'est beau, la neige », « oui, c'est beau », and « c'est trop beau ».
             "c'est beau" -> n == 3 && tokens.getOrNull(i - 1)?.text in REFUSALS
             // « Tu es dans le champ » is wrong, but « les vaches sont dans le champ » in a field, and « on est dans le champ de
@@ -737,7 +738,7 @@ internal class Expressions(private val words: WordIndex) {
             // much), « j'en ai tant que je m'y perds » (so many), and « tant que faire se peut ».
             "tant que" -> before != "en" && next != "faire" && (next !in THAT || clauseFollows(following.drop(1))) && !(before in AVOIR_AUX && tokens.getOrNull(i - 2)?.text == "en")
             // « Lâche pas ! », « lâche pas la patate ! » cheer someone on. « Il ne te lâche pas » and « ne lâche pas la corde » don't let go.
-            "lâche pas !" -> (next == null || (next == "la" && following.getOrNull(1) == "patate")) && (opens || before in BEFORE_LETS_GO || (before in NE && subject == before))
+            "lâche pas ! / lâchez pas !" -> (next == null || (next == "la" && following.getOrNull(1) == "patate")) && (opens || before in BEFORE_LETS_GO || (before in NE && subject == before))
             // « Pour finir, on a mangé un dessert », « pour finir il a dit oui », but « pour finir à temps » and « une heure pour finir ».
             "pour finir" -> opens && (next == null || next in SUBJECTS || next == "j")
             // « Au fait, tu viens ? », but « au fait des dangers », « grâce au fait que », « venons-en au fait », and « vous voilà au fait ».
@@ -1297,7 +1298,7 @@ internal class Expressions(private val words: WordIndex) {
             "faute de + nom / infinitif", "en être à + infinitif / nom", "le temps de + infinitif / que + subjonctif",
             "se faire à", "se passer de", "changer de + nom", "manquer de + nom", "quelque chose de + adjectif", "en avoir pour…",
             "servir de", "on ne peut plus + adjectif", "ce n'est pas que + subjonctif", "se mettre à", "tenir à + infinitif / nom", "être à + infinitif",
-            "il n'est pas question de + infinitif / que + subjonctif", "venir de", "rien à faire", "de nouveau", "de rien", "à plus / A+", "tant que", "lâche pas !", "pour finir", "au fait", "au pire", "être brûlé", "c'est chaud", "en vouloir à qqn",
+            "il n'est pas question de + infinitif / que + subjonctif", "venir de", "rien à faire", "de nouveau", "de rien", "à plus / A+", "tant que", "lâche pas ! / lâchez pas !", "pour finir", "au fait", "au pire", "être brûlé", "c'est chaud", "en vouloir à qqn",
             "casser les pieds à qqn", "d'ailleurs",
             "où est… ? / où sont… ?", "même si", "ainsi que", "plutôt que (de)", "trop bien", "vu que", "attention à",
             "tout le temps", "on y va !", "ça suffit !", "pleuvoir", "plaire",

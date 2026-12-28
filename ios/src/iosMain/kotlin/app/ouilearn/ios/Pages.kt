@@ -295,8 +295,9 @@ class Page internal constructor(
         override fun open(route: Any) {
             if (route.isLinkedPage && route == this@Page.route) return
             val host = pages.host ?: return
-            // SwiftUI can't show a task over a page that still shows a sheet, such as a word's.
-            if (isTaskRoute(route)) closePresented()
+            // SwiftUI can't show a task over a page that still shows a sheet, such as a word's,
+            // so the task waits until the sheet has gone.
+            if (isTaskRoute(route)) return closePresented { host.open(this@Page, Page(route, pages, linkedPlace(route, linked), this@Page)) }
             if (route.isLinkedPage && linked == MOST_LINKED) {
                 host.replace(this@Page, Page(route, pages, linked, before))
             } else {
@@ -365,10 +366,10 @@ class Page internal constructor(
         }
     }
 
-    /** Closes the sheets and alerts over the page, as if the learner had closed each. */
-    internal fun closePresented() {
+    /** Closes the sheets and alerts over the page, as if the learner had closed each. [then] runs once the sheets are gone. */
+    internal fun closePresented(then: () -> Unit = {}) {
         alerts.cancelAll()
-        sheets.closeAll()
+        sheets.closeAll(then)
     }
 
     /** Lets go of the page's view models; Swift calls it once the page is gone for good. */
@@ -715,8 +716,9 @@ class Pages internal constructor(private val services: IosContainer) {
         // Already there: a second study session or drill over the first would only be in the way.
         // A message is handed over beside its route, so a second one has the same.
         if ((there == route && launch !is Launch.Received) || (there is StudyRoute && route is StudyRoute) || (there is GenderDrillRoute && route == GenderRoute)) return
-        front.closePresented()
-        if ((there is LookUpRoute && route is LookUpRoute) || (there is RoutineGetRoute && route is RoutineGetRoute)) host.replace(front, Page(route, this)) else host.open(front, Page(route, this))
+        front.closePresented {
+            if ((there is LookUpRoute && route is LookUpRoute) || (there is RoutineGetRoute && route is RoutineGetRoute)) host.replace(front, Page(route, this)) else host.open(front, Page(route, this))
+        }
     }
 
     /** The widget or a reminder opened the app, so Today stays as it is until the learner comes back to it. */

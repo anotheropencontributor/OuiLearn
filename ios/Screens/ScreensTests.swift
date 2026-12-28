@@ -310,6 +310,7 @@ final class ScreensTests: XCTestCase {
         app.tabBars.buttons.element(boundBy: 0).tap()
         sleep(2)
         XCTAssertTrue(tap(labelStartingWith: "Study"), "Today still leads to a session")
+        shoot("study-after-card")
         XCTAssertTrue(app.navigationBars.buttons["More options"].waitForExistence(timeout: 10), "a session opens after the card")
     }
 

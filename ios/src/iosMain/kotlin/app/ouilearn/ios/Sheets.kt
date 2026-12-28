@@ -51,8 +51,12 @@ import platform.darwin.NSObject
 internal class IosSheets(private val page: Page) : NativeSheets {
     private val open = mutableListOf<Sheet>()
 
-    /** Closes the page's sheets at once, telling each screen as the close button would. */
-    fun closeAll() = open.toList().asReversed().forEach { it.close(animated = false) }
+    /** Closes the page's sheets at once, telling each screen as the close button would, and then goes on with [then]. */
+    fun closeAll(then: () -> Unit) {
+        val sheets = open.toList().asReversed()
+        var left = sheets.size
+        if (left == 0) then() else sheets.forEach { sheet -> sheet.close(animated = false) { if (--left == 0) then() } }
+    }
 
     override fun present(fullHeight: Boolean, onDismiss: () -> Unit, content: @Composable () -> Unit): NativeSheet {
         // The shared content sits in a plain controller, so the close button can lie over it:
@@ -104,11 +108,16 @@ internal class IosSheets(private val page: Page) : NativeSheets {
         var button: UIButton? = null
 
         /** The close button: the system only reports a dismissal the learner swiped, so this one is told here. */
-        fun close(animated: Boolean = true) {
-            if (gone) return
+        fun close(animated: Boolean = true, then: () -> Unit = {}) {
+            if (gone) return then()
             finish()
-            controller.presentingViewController?.dismissViewControllerAnimated(animated) { Keys.toFront() }
+            val under = controller.presentingViewController
+            under?.dismissViewControllerAnimated(animated) {
+                Keys.toFront()
+                then()
+            }
             onDismiss()
+            if (under == null) then()
         }
 
         val watcher: UIAdaptivePresentationControllerDelegateProtocol = object : NSObject(), UIAdaptivePresentationControllerDelegateProtocol {

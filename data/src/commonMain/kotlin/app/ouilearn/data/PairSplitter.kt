@@ -41,7 +41,11 @@ class PairSplitter(
     private val triage: TriageHistory,
     private val changes: suspend () -> IdChanges,
 ) {
-    suspend fun run(): Unit = withContext(Dispatchers.IO) {
+    /**
+     * [notes] is false after a restore: the notes of the backup are on both cards by then
+     * ([LearnerNotes.withSecondHalves]), and any other was written since the split, about one phrase.
+     */
+    suspend fun run(notes: Boolean = true): Unit = withContext(Dispatchers.IO) {
         val ids = changes()
         val done = progress.activity.pairsSplit()
         val pairs = ids.pairsAfter(done)
@@ -52,7 +56,7 @@ class PairSplitter(
             db.writeTransaction {
                 for ((from, to) in pairs) {
                     if (copyCards(from, to, today)) sorted += from to to
-                    copyNotes(from, to)
+                    if (notes) copyNotes(from, to)
                 }
                 progress.activity.markPairsSplit(ids.pairs.size)
             }

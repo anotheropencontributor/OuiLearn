@@ -197,8 +197,8 @@ class AppData(
     }
 
     /** Copies from the cards that taught two phrases first: one of them has a new ID, and once it is moved nothing says what it was. */
-    private suspend fun moveProgress() {
-        pairs.run()
+    private suspend fun moveProgress(restored: Boolean = false) {
+        pairs.run(notes = !restored)
         ids.update()
     }
 
@@ -229,7 +229,7 @@ class AppData(
             backups.import(source, password, replaced = ::forgetPlaces) {
                 // The backup is in by now, so a step that fails is left to the next start.
                 // A backup from an older version can use IDs that have been renamed since.
-                val moved = tried("move progress to renamed IDs") { moveProgress() }
+                val moved = tried("move progress to renamed IDs") { moveProgress(restored = true) }
                 val raised = tried("put the words asked for first") { earlierAsks.run() }
                 // One from before 2.0.0 has two words on one card.
                 val split = tried("copy progress to the cards that were split") { splitter.run() }

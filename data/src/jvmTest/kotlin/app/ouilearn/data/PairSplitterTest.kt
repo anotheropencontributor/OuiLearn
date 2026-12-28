@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import androidx.room.useWriterConnection
 import app.ouilearn.core.backup.Backup
 import app.ouilearn.core.backup.BackupActivity
 import app.ouilearn.core.backup.BackupCodec
@@ -39,6 +40,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -202,6 +204,27 @@ class PairSplitterTest {
         assertEquals(setOf("plug", "unplug"), db.freeNotes().links().map { it.targetId }.toSet())
     }
 
+    /** Stopped at its last step, it leaves everything as it was, and a later start does all of it. */
+    @Test
+    fun aCopyThatIsCutShortIsDoneOnTheNextStart() = runBlocking {
+        suspend fun sql(text: String) = db.useWriterConnection { it.usePrepared(text) { row -> row.step() } }
+        val before = learn("plug-unplug")
+        db.notes().upsert(listOf(NoteEntity("plug-unplug", "la prise", 6L)))
+        sql("CREATE TRIGGER broken BEFORE INSERT ON activity_counts WHEN NEW.name = 'pairs_split' BEGIN SELECT RAISE(ABORT, 'broken'); END")
+        assertThrows(Exception::class.java) { runBlocking { update() } }
+        // The decks are installed all the same.
+        install("hot", "cold", "plug", "unplug")
+        assertEquals(before, card("plug-unplug"))
+        assertEquals(CardState.New, card("unplug").state)
+        assertEquals(listOf("plug-unplug"), db.notes().all().map { it.entryId })
+        assertEquals(0, progress.activity.pairsSplit())
+
+        sql("DROP TRIGGER broken")
+        update()
+        assertEquals(listOf(20.0, 20.0), listOf("plug", "unplug").map { card(it).stability })
+        assertEquals(setOf("plug", "unplug"), db.notes().all().map { it.entryId }.toSet())
+    }
+
     @Test
     fun aNoteTheLearnerDeletedDoesNotComeBack() = runBlocking {
         db.notes().upsert(listOf(NoteEntity("plug-unplug", "la prise", 6L)))
@@ -286,9 +309,14 @@ class PairSplitterTest {
                 notes = mapOf("tp-brancher" to "la prise"), activity = BackupActivity(emptyList(), 40, 2, 1, 21, cardsSplit = true, asksRaised = true),
             )
             File(file("old.ouilearn")).writeBytes(BackupCodec().encode(old))
+            // Written since the split, so they are about this phrase alone.
+            app.database.notes().upsert(listOf(NoteEntity("avoir-chaud", "en été", now)))
+            app.database.freeNotes().upsert(listOf(FreeNoteEntity("note-1", "Lundi", "J'ai chaud.", "Written", 1L, 1L)))
+            app.database.freeNotes().addWords(listOf(NoteWordEntity("note-1", "avoir-chaud", 1L)))
             app.restore(file("old.ouilearn"), null)
             assertEquals(halves.flatMap { it.toList() }.associateWith { CardState.Review }, app.states())
-            assertEquals(mapOf("lx-brancher-verb" to "la prise", "lx-debrancher-verb" to "la prise"), app.database.notes().all().associate { it.entryId to it.text })
+            assertEquals(listOf("avoir-chaud"), app.database.freeNotes().words().map { it.entryId })
+            assertEquals(mapOf("avoir-chaud" to "en été", "lx-brancher-verb" to "la prise", "lx-debrancher-verb" to "la prise"), app.database.notes().all().associate { it.entryId to it.text })
             assertEquals(40, app.progress.activity.export().genderRight)
 
             // The learner forgets one on purpose. A backup made now brings back just that.

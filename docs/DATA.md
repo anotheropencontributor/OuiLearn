@@ -306,7 +306,7 @@ Until 2.2.0, a few cards taught two phrases at once, such as *avoir chaud / avoi
 - The second phrase's card gets the same memory state, direction by direction, in the way described [above](#cards-split-by-region): it is first due between a day and two months after the first, and a card still in its first steps isn't copied. Reviews aren't copied either, so the calendar, the streak, and the day's counts stay as they were.
 - A direction the learner has already studied or marked on the second phrase's own card (*débrancher*) stays as it is.
 - The marks and the priority go to both. A word marked on the easier-words screen is in its history twice, so **Undo** takes back one card after the other.
-- The note goes to the second card too, unless that has one or had one that was deleted. Free notes, kept sentences, and links to the old card lead to both, since either phrase may be the one that was meant.
+- The note goes to the second card too, unless that has one or had one that was deleted. Free notes, kept sentences, and links to the old card lead to both, since either phrase may be the one that was meant. A restore does this with the notes of an older backup only. A note written on the device since the split is about one phrase, and stays on its card.
 
 The number of pairs done (`pairs_split`) is saved in the same transaction. A pair added to the end of the list by a later version is then done by itself, and the earlier ones aren't done again. So a pair is never taken off the list or put anywhere but at its end, which `IdRegistryTest` checks. A reset sets the number to the length of the list. When a damaged database has lost it, the copy runs again, and changes only cards that are still new.
 

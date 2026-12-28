@@ -943,6 +943,7 @@ The screens use the `Speaker` interface. The app's `AndroidSpeaker` is Android t
 
 - `speak` reads a word or a line, and the same one again stops it. On Android and iOS other apps' sound is lowered meanwhile. Android keeps it low for a second longer, in case another word follows.
 - Without a French voice nothing is read, since any other would say the French as its own language. `unread` tells the nav host, which says so once each time the app is opened (`StartNotices`). iOS always has a French voice.
+- Android's voice belongs to another app, and starting it for the first word takes a while. `AndroidSpeaker` makes every call to it on a thread of its own, so the page on screen isn't held up.
 - `read` reads several paragraphs one after the other, as they are written, and says how that ended (`SpeechEnd`): finished, stopped, no French voice, or failed. It holds other apps' audio back for the whole of it. On Android and iOS a call or headphones pulled out ends it.
 
 ### Reminders

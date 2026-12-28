@@ -19,6 +19,7 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
@@ -38,20 +39,32 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 
+/**
+ * Reads French aloud with Android's voice. Each call to the engine waits for another app, up to half a
+ * second for the first word after a start, so all of them are made on a thread of their own ([voice]).
+ * What the app asks for and shows stays on the main thread.
+ */
 class AndroidSpeaker(private val context: Context) : Speaker {
     private val main = Handler(Looper.getMainLooper())
+    private val voice by lazy { Handler(HandlerThread("voice").apply { start() }.looper) }
+
+    // These five are only for the voice's thread.
     private var tts: TextToSpeech? = null
     private var ready = false
-    private var pending: (() -> Unit)? = null
+    private var pending: Request? = null
     private var currentLocale: Locale? = null
+
+    /** False once the engine has said it can't read [currentLocale] nor any other French. */
+    private var french = true
+
     private var utteranceCounter = 0L
+
+    /** What is being read, or waits for the engine. Written on the main thread. */
+    @Volatile
     private var activeUtteranceId: String? = null
 
     /** What the active utterance owes its answer to, when it is part of a text being [read]. */
     private var ending: CompletableDeferred<SpeechEnd>? = null
-
-    /** False once the engine has said it can't read [currentLocale] nor any other French. */
-    private var french = true
 
     private val _speaking = MutableStateFlow<String?>(null)
     /** The normalized text currently being read aloud, or null when idle. */
@@ -66,6 +79,7 @@ class AndroidSpeaker(private val context: Context) : Speaker {
     private val overOthers = soundRequest(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).build()
     private val letOthersBack = Runnable { val _ = audio.abandonAudioFocusRequest(overOthers) }
 
+    @Volatile
     var available: Boolean = true
         private set
 
@@ -110,16 +124,17 @@ class AndroidSpeaker(private val context: Context) : Speaker {
         ending = end
         before?.complete(SpeechEnd.Stopped)
         _speaking.value = spoken
-        activeUtteranceId = null
-        whenReady { say(spoken, settings, end, again = true) }
+        val request = Request("u-${++utteranceCounter}", spoken, settings)
+        activeUtteranceId = request.id
+        voice.post { whenReady(request) }
     }
 
-    /** Reads [spoken] with the engine there is. When that one no longer answers, [again] starts another in its place. */
-    private fun say(spoken: String, settings: Settings, end: CompletableDeferred<SpeechEnd>?, again: Boolean) {
+    private class Request(val id: String, val text: String, val settings: Settings, val again: Boolean = true)
+
+    /** Reads [request] with the engine there is. When that one no longer answers, another is started in its place, once. */
+    private fun say(request: Request) {
         val engine = tts ?: return
-        val utteranceId = "u-${++utteranceCounter}"
-        activeUtteranceId = utteranceId
-        val locale = localeFor(settings)
+        val locale = localeFor(request.settings)
         if (locale != currentLocale) {
             french = engine.setLanguage(locale) >= TextToSpeech.LANG_AVAILABLE ||
                 engine.setLanguage(Locale.FRENCH) >= TextToSpeech.LANG_AVAILABLE
@@ -128,27 +143,29 @@ class AndroidSpeaker(private val context: Context) : Speaker {
         if (!french) {
             // Any other voice would read the French as its own language. One may be there by the next try.
             currentLocale = null
-            return finish(SpeechEnd.NoVoice)
+            return finishIfCurrent(request.id, SpeechEnd.NoVoice)
         }
-        engine.setSpeechRate(settings.speechRate)
-        val parts = spokenParts(spoken, TextToSpeech.getMaxSpeechInputLength() - 1)
+        engine.setSpeechRate(request.settings.speechRate)
+        val parts = spokenParts(request.text, TextToSpeech.getMaxSpeechInputLength() - 1)
+        // It may have been stopped while the voice was being set.
+        if (activeUtteranceId != request.id) return
         // The last part tells how the whole of it ended.
         val taken = parts.withIndex().all { (i, part) ->
             val last = i == parts.lastIndex
             val queue = if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-            engine.speak(part, queue, null, if (last) utteranceId else "$utteranceId-$i") == TextToSpeech.SUCCESS
+            engine.speak(part, queue, null, if (last) request.id else "${request.id}-$i") == TextToSpeech.SUCCESS
         }
-        if (taken || activeUtteranceId != utteranceId) return
-        if (!again) return finish(SpeechEnd.Failed)
+        if (taken || activeUtteranceId != request.id) return
+        if (!request.again) return finishIfCurrent(request.id, SpeechEnd.Failed)
         // Android can let go of a voice whose app was stopped, and not come back to it by itself.
-        activeUtteranceId = null
         letGo()
-        whenReady { say(spoken, settings, end, again = false) }
+        whenReady(Request(request.id, request.text, request.settings, again = false))
     }
 
-    private fun whenReady(action: () -> Unit) {
-        if (ready) return action()
-        pending = action
+    private fun whenReady(request: Request) {
+        if (activeUtteranceId != request.id) return
+        if (ready) return say(request)
+        pending = request
         ensureEngine()
     }
 
@@ -164,16 +181,20 @@ class AndroidSpeaker(private val context: Context) : Speaker {
     }
 
     override fun stop() {
-        // A word asked for while the engine was still starting must not play after the screen closed.
-        pending = null
         finish(SpeechEnd.Stopped)
-        tts?.stop()
+        voice.post {
+            // A word asked for while the engine was still starting must not play after the screen closed.
+            pending = null
+            tts?.stop()
+        }
     }
 
     fun shutdown() {
-        pending = null
         finish(SpeechEnd.Stopped)
-        letGo()
+        voice.post {
+            pending = null
+            letGo()
+        }
     }
 
     private fun letGo() {
@@ -187,38 +208,37 @@ class AndroidSpeaker(private val context: Context) : Speaker {
         if (tts != null) return
         lateinit var engine: TextToSpeech
         engine = TextToSpeech(context.applicationContext) { status ->
-            // Post to the main thread so tts is always assigned first and stop()/shutdown() can't race.
-            main.post {
-                if (tts !== engine) return@post
-                ready = status == TextToSpeech.SUCCESS
-                available = ready
-                if (ready) {
-                    engine.setOnUtteranceProgressListener(
-                        object : UtteranceProgressListener() {
-                            override fun onStart(utteranceId: String?) = Unit
-                            override fun onDone(utteranceId: String?) = finishIfCurrent(utteranceId, SpeechEnd.Finished)
-                            @Deprecated("Deprecated in Java")
-                            override fun onError(utteranceId: String?) = finishIfCurrent(utteranceId, SpeechEnd.Failed)
-                            override fun onError(utteranceId: String?, errorCode: Int) = finishIfCurrent(
-                                utteranceId,
-                                if (errorCode == TextToSpeech.ERROR_NOT_INSTALLED_YET) SpeechEnd.NoVoice else SpeechEnd.Failed,
-                            )
-                            override fun onStop(utteranceId: String?, interrupted: Boolean) = finishIfCurrent(utteranceId, SpeechEnd.Stopped)
-                        },
-                    )
-                    val waiting = pending
-                    pending = null
-                    waiting?.invoke()
-                } else {
-                    // No engine yet (still installing, or none set): let the next tap try again.
-                    engine.shutdown()
-                    tts = null
-                    pending = null
-                    finish(SpeechEnd.NoVoice)
-                }
-            }
+            // Posted, so that tts is always assigned first and stop() and shutdown() can't race.
+            voice.post { if (tts === engine) started(engine, status == TextToSpeech.SUCCESS) }
         }
         tts = engine
+    }
+
+    private fun started(engine: TextToSpeech, works: Boolean) {
+        ready = works
+        available = works
+        val waiting = pending
+        pending = null
+        if (!works) {
+            // No engine yet (still installing, or none set): let the next tap try again.
+            letGo()
+            waiting?.let { finishIfCurrent(it.id, SpeechEnd.NoVoice) }
+            return
+        }
+        engine.setOnUtteranceProgressListener(
+            object : UtteranceProgressListener() {
+                override fun onStart(utteranceId: String?) = Unit
+                override fun onDone(utteranceId: String?) = finishIfCurrent(utteranceId, SpeechEnd.Finished)
+                @Deprecated("Deprecated in Java")
+                override fun onError(utteranceId: String?) = finishIfCurrent(utteranceId, SpeechEnd.Failed)
+                override fun onError(utteranceId: String?, errorCode: Int) = finishIfCurrent(
+                    utteranceId,
+                    if (errorCode == TextToSpeech.ERROR_NOT_INSTALLED_YET) SpeechEnd.NoVoice else SpeechEnd.Failed,
+                )
+                override fun onStop(utteranceId: String?, interrupted: Boolean) = finishIfCurrent(utteranceId, SpeechEnd.Stopped)
+            },
+        )
+        waiting?.let(::whenReady)
     }
 
     private fun finishIfCurrent(utteranceId: String?, how: SpeechEnd) {

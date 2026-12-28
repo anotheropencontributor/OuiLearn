@@ -31,6 +31,12 @@ This version makes the word list smoother. Your progress stays as it is.
 
 - The first page keeps still when you pick another interface language.
 
+### Look and speed
+
+- Pages slide in and out more evenly, and one slow moment no longer stops a slide half-way.
+- On a 90 or 120 Hz screen a slide no longer trembles or jumps.
+- A study session opens faster.
+
 ## 2.1.0 (versionCode 30)
 
 Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). There are 37 new lessons, 22 new texts, about 1,300 new words, and more than 600 new expressions, constructions, and linking phrases. The lessons are in a new order, so that each one builds on those before it. A word's page leads to its synonyms, to the expressions that use it, and to the lessons and texts where it comes up. You can also paste a word list from class and turn it into cards.

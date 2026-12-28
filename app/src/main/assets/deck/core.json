@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 56,
+ "version": 57,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -45067,7 +45067,7 @@
    "level": "A1",
    "term": "avoir chaud",
    "en": [
-    "to be hot (a person)"
+    "to feel hot"
    ],
    "examples": [
     {
@@ -45085,7 +45085,7 @@
     "health and sleep"
    ],
    "accept": [
-    "to feel hot",
+    "to be hot",
     "to be warm"
    ]
   },
@@ -89320,7 +89320,7 @@
    "level": "A1",
    "term": "avoir froid",
    "en": [
-    "to be cold (a person)"
+    "to feel cold"
    ],
    "examples": [
     {
@@ -89338,7 +89338,7 @@
     "health and sleep"
    ],
    "accept": [
-    "to feel cold"
+    "to be cold"
    ]
   }
  ]

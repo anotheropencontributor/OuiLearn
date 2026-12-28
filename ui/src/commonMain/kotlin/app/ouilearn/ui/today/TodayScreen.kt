@@ -44,9 +44,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -56,6 +58,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
@@ -372,6 +375,7 @@ internal fun TodayScreen(
                             onTakeOff = { takeOff(shown, it) },
                             modifier = modifier,
                             halves = layout == TodayLayout.Tall,
+                            iconAtEnd = layout == TodayLayout.Wide && pointsWithMouse(),
                         )
                     }
                 }
@@ -379,12 +383,31 @@ internal fun TodayScreen(
                     snackbar.currentSnackbarData?.dismiss()
                     vm.addTile(shown, tile)
                 }
+                val bottom = tabPageBottom(if (wide) Spacing.xl else Spacing.l)
+                // How high the panels over the tiles are, once they are laid out.
+                val over = remember { mutableStateMapOf<Int, Int>() }
+                // A row of tiles needs little of a computer's window. With nothing else to list, expressions to read take what is left.
+                val readUnder = !early && !largeText() && growing && layout == TodayLayout.Wide && pointsWithMouse() && listed.isEmpty() && over.isNotEmpty()
+                val expressions = if (readUnder) vm.expressions.collectAsStateWithLifecycle().value else emptyList()
+                val underPanels = window - Spacing.xs - bottom - HEADING - with(LocalDensity.current) { over.values.filter { it > 0 }.fold(0.dp) { sum, height -> sum + height.toDp() + gap } }
+                val expressionRows = { tileRows: Int ->
+                    fun left(tile: Dp) = ((underPanels - (tile + TILE_GAP) * tileRows + TILE_GAP - gap - WORDS_HEADING) / WORD_ROW).toInt()
+                    // Taller tiles first, as long as a few rows still fit under them.
+                    val rows = left(ROOMY_TILE).takeIf { it >= EXPRESSION_ROWS } ?: left(LOWEST_TILE)
+                    // Their room is kept from the start, so that the tiles don't move once they are read.
+                    if (expressions?.isEmpty() == true || rows < 2) 0 else minOf(rows, MOST_EXPRESSION_ROWS)
+                }
                 val practice: @Composable (Modifier, columns: Int, width: Dp, count: Int) -> Unit = { modifier, columns, width, count ->
                     if (tiles != null) {
                         val shown = TodayTiles.shown(saved, studying.settings.startLevel, count, notes = true)
                         val rows = (shown.size + columns - 1) / columns
                         // Upright they are two across wherever the page has this much room.
-                        val highest = if (layout == TodayLayout.Tall) HIGHEST_OF_TWO * ((shown.size + 1) / 2) else highestTile * rows
+                        val under = expressionRows(rows)
+                        val highest = when {
+                            layout == TodayLayout.Tall -> HIGHEST_OF_TWO * ((shown.size + 1) / 2)
+                            under > 0 -> minOf(highestTile * rows + TILE_GAP * (rows - 1), underPanels - gap - WORDS_HEADING - WORD_ROW * under)
+                            else -> highestTile * rows
+                        }
                         PracticeSection(
                             shown, board,
                             onAdd = { addTile(shown, it) },
@@ -393,13 +416,17 @@ internal fun TodayScreen(
                             val fill = growing || width == half
                             tileBoard(shown, if (fill) Modifier.fillMaxWidth().weight(1f, fill = true) else if (phone) Modifier.fillMaxWidth().roomyHeight(0.dp, 0.dp, TILE_GIVES * rows) else Modifier.fillMaxWidth(), columns, width, if (growing) LOWEST_TILE else tileHeight, null)
                         }
+                        if (under > 0 && !expressions.isNullOrEmpty()) {
+                            FirstWordsPanel(stringResource(Res.string.today_expressions), expressions.take(under * 2), columns = true, actions.openWord, Modifier.entrance(rememberEntrance(4)))
+                        }
                     }
                 }
                 val resumeSection: @Composable () -> Unit = {
                     val ui = steps
                     val resume = chosen?.resume
                     if (ui != null && resume != null) {
-                        Column(Modifier.entrance(rememberEntrance(2))) {
+                        DisposableEffect(Unit) { onDispose { over.remove(2) } }
+                        Column(Modifier.onSizeChanged { over[2] = it.height }.entrance(rememberEntrance(2))) {
                             SectionHeading(stringResource(Res.string.today_continue))
                             ResumePanel(resume, ui, onOpen)
                         }
@@ -432,7 +459,6 @@ internal fun TodayScreen(
                     bottomInset = LocalTabBarClearance.current,
                     modifier = Modifier.fillMaxSize().then(if (board.moving) Modifier.endsMoving { board.moving = false } else Modifier),
                 ) {
-                    val bottom = tabPageBottom(if (wide) Spacing.xl else Spacing.l)
                     Column(
                         Modifier
                             .fillMaxSize()
@@ -445,7 +471,7 @@ internal fun TodayScreen(
                         val spare = rememberRoomToSpare().takeIf { phone }
                         GrowingColumn(window - Spacing.xs - bottom, gap, Modifier.fillMaxWidth(), spare, awaited, scrolling = if (tight) 0f else RoomToSpare.HALFWAY) {
                             if (beside) {
-                                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(columnGap)) {
+                                Row(Modifier.onSizeChanged { over[0] = it.height }.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(columnGap)) {
                                     studyPanel(Modifier.weight(1f).fillMaxHeight())
                                     if (stepsFirst) routineCard(Modifier.weight(1f).fillMaxHeight())
                                     else if (steps == null) Spacer(Modifier.weight(1f)) else nextPanel(chosen, Modifier.weight(1f).fillMaxHeight())
@@ -483,7 +509,10 @@ internal fun TodayScreen(
                                 }
                             }
                             // With something to continue it stands in a column of a large window, which isn't known until the steps are read.
-                            if (beside && !stepsFirst && !columnsBelow && (steps != null || layout == TodayLayout.Side)) routineCard(Modifier)
+                            if (beside && !stepsFirst && !columnsBelow && (steps != null || layout == TodayLayout.Side)) {
+                                routineCard(Modifier.onSizeChanged { over[1] = it.height })
+                                DisposableEffect(Unit) { onDispose { over.remove(1) } }
+                            }
                             val firstSteps: @Composable () -> Unit = {
                                 // Read before the tiles show, since they can stand under them. Tiles that show already, in a window made larger, don't go away for it.
                                 val expressions = if (layout == TodayLayout.Wide && studying.firstDays == 0) vm.expressions.collectAsStateWithLifecycle().value else emptyList()
@@ -715,6 +744,7 @@ private const val SETTLED = 1_500L
 private val LOWEST_TILE = 98.dp
 private val HIGHEST_TILE = 320.dp
 private val HIGHEST_ON_A_COMPUTER = 220.dp
+private val ROOMY_TILE = 116.dp
 private val HIGHEST_OF_TWO = 200.dp
 private val HEADING = 48.dp
 
@@ -734,6 +764,9 @@ private const val LINES_OVER_THE_WORDS = 10
 
 /** With fewer rows than this, expressions to read aren't worth the lines they take from the text. */
 private const val EXPRESSION_ROWS = 3
+
+/** How many rows of them stand under the tiles after the first days. */
+private const val MOST_EXPRESSION_ROWS = 5
 
 /** How many of the first words an upright tablet lists. */
 private const val WORDS_ON_A_TABLET = 8

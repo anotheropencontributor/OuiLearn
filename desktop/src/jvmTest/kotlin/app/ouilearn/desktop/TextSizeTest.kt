@@ -31,6 +31,8 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -44,6 +46,7 @@ import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -55,11 +58,14 @@ import app.ouilearn.ui.components.ScrollZoom
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.pinchTextSize
 import app.ouilearn.ui.components.steppedTextScale
+import app.ouilearn.ui.theme.LARGEST_PAGES
 import app.ouilearn.ui.theme.LocalAppTextScale
 import app.ouilearn.ui.theme.TabsTextSize
+import kotlinx.coroutines.runBlocking
 import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
@@ -220,6 +226,44 @@ class TextSizeTest {
         assertEquals(1.4f, steppedTextScale(1.35f, 3))
         assertEquals(0.85f, steppedTextScale(0.9f, -11))
         assertEquals(1f, steppedTextScale(1.3f, 0))
+        // A computer's window goes further, and a phone that gets its size from there starts at its own largest.
+        assertEquals(1.75f, steppedTextScale(1.7f, 3, LARGEST_PAGES))
+        assertEquals(1.35f, steppedTextScale(1.75f, -1))
+    }
+
+    /** In the app's window the size enlarges tiles as well as text, and the tabs stay as they are for someone who asked for that. */
+    @Test
+    fun inAComputersWindowTheWholePageGrows() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        fun sizes(size: Float, follow: Boolean): Pair<Float, Float> {
+            runBlocking { app.container.settings.update { it.copy(uiTextScale = size, tabsFollowTextSize = follow) } }
+            var found = 0f to 0f
+            runDesktopComposeUiTest(width = 1920, height = 1021) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}, zooms = true) }
+                fun high(text: String) = onAllNodes(hasText(text) and hasClickAction()).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull()?.boundsInRoot?.height
+                waitUntil("Today shows", 60_000) { high("Study") != null && high("Browse") != null }
+                waitForIdle()
+                found = high("Study")!! to high("Browse")!!
+            }
+            return found
+        }
+        val (button, tab) = sizes(1f, follow = true)
+        assertEquals(52f * 1.25f, button, 1f)
+        sizes(1.4f, follow = false).let { (large, same) ->
+            assertEquals(52f * 1.75f, large, 1f)
+            assertEquals(tab, same, 1f)
+        }
+    }
+
+    /** Someone who made the text larger before the pages grew with the window doesn't get it enlarged twice, and only the first start changes it. */
+    @Test
+    fun aSizeFromBeforeStaysAboutTheSame() = withDesktopApp({ it.copy(uiTextScale = 1.4f) }) { app ->
+        val room = DpSize(1920.dp, 1021.dp)
+        runBlocking {
+            assertFalse(app.sizeKept)
+            app.keepTextSize(room)
+            assertTrue(app.sizeKept)
+            assertEquals(1.1f, app.container.settings.current().uiTextScale)
+        }
     }
 
     @Test

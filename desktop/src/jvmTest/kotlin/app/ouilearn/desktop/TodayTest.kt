@@ -814,6 +814,29 @@ class TodayTest {
         }
     }
 
+    /** A large window lists expressions under low tiles, whole and to the foot of the page. A smaller one has no room for them. */
+    @Test
+    fun expressionsFillALargeWindowUnderTheTiles() = withApp({ it.copy(firstDays = false, startLevel = Level.B2) }) { app ->
+        for ((width, height) in listOf(1536 to 817, 1920 to 1080, 1280 to 720)) {
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Common mistakes")
+                if (height < 800) {
+                    waitForIdle()
+                    assertFalse(shows("Expressions at your level"))
+                    return@runDesktopComposeUiTest
+                }
+                waitFor("Expressions at your level")
+                waitForIdle()
+                assertEquals(0f, scrollRoom(), "$width by $height")
+                val tile = onAllNodes(hasText("Common mistakes") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+                assertTrue(tile.height in 98f..160f, "$width by $height has tiles ${tile.height} dp high")
+                val last = onAllNodes(hasClickAction()).fetchSemanticsNodes().maxOf { it.boundsInRoot.bottom }
+                assertTrue(height - last in 0f..100f, "$width by $height leaves ${height - last} dp empty")
+            }
+        }
+    }
+
     /** Whatever the window, everything on the page can be scrolled clear of the tabs. */
     @Test
     fun nothingStaysUnderTheTabs() = withApp({ it.copy(firstDays = false) }) { app ->

@@ -142,6 +142,7 @@ import app.ouilearn.ui.platform.rememberSystemBack
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.platform.windowWidthDp
 import app.ouilearn.ui.theme.TabsTextSize
+import app.ouilearn.ui.theme.tabsShrink
 import app.ouilearn.ui.theme.tabsTextScale
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
@@ -221,7 +222,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     // A tablet, or a phone on its side: the tabs go down the side, where a bar would take height.
     val wide = wideOn && windowWidthDp() >= WIDE_SCREEN_DP
     // From about a laptop's width, the rail becomes a sidebar with names, search and today's progress.
-    val sidebar = wide && windowWidthDp() >= SIDEBAR_SCREEN_DP
+    val tabsFollow = layoutSettings?.tabsFollowTextSize != false
+    // In a computer's window the tabs can be drawn smaller than the pages, and then they have more room than those.
+    val shrink = tabsShrink(tabsFollow)
+    val sidebar = wide && windowWidthDp() * shrink >= SIDEBAR_SCREEN_DP
     val hinge = LocalHinge.current
     val window = with(density) { LocalWindowInfo.current.containerSize.toSize().toDpSize() }
     val fold = hinge.fold?.within(window)?.takeIf { layoutSettings?.followFold != false && it.usable(density.fontScale) }
@@ -295,18 +299,17 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val sidebarShown = sidebar && (showBar || !inSetup)
     val sidebarFolded = sidebarShown && !showBar
     // The open sidebar is as much wider as its names are bigger, so they fit beside their shortcuts.
-    val tabsFollow = layoutSettings?.tabsFollowTextSize != false
     val sidebarWidth = SIDEBAR_WIDTH * tabsTextScale(tabsFollow).coerceIn(1f, SIDEBAR_WIDEST)
     // The same while the sidebar opens again, so a page on its way out keeps its place.
     val sidebarPadding = when {
         !sidebarShown -> PaddingValues()
-        railRight -> PaddingValues.Absolute(right = SIDEBAR_FOLDED)
-        else -> PaddingValues.Absolute(left = SIDEBAR_FOLDED)
+        railRight -> PaddingValues.Absolute(right = SIDEBAR_FOLDED / shrink)
+        else -> PaddingValues.Absolute(left = SIDEBAR_FOLDED / shrink)
     }
     val tabBarPadding = with(density) {
         when {
-            sidebar && railRight -> PaddingValues.Absolute(right = sidebarWidth)
-            sidebar -> PaddingValues.Absolute(left = sidebarWidth)
+            sidebar && railRight -> PaddingValues.Absolute(right = sidebarWidth / shrink)
+            sidebar -> PaddingValues.Absolute(left = sidebarWidth / shrink)
             !wide -> PaddingValues()
             railRight -> PaddingValues.Absolute(right = barSize.width.toDp())
             else -> PaddingValues.Absolute(left = barSize.width.toDp())

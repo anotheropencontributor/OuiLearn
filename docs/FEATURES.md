@@ -49,7 +49,7 @@ Two questions come over the page instead, each once: the one about [the plan for
 
 - The tiles are in `Settings.todayTiles` (key `today_tiles`), as names of `TodayTile` in order. While that is empty, `TodayTiles.forLevel` picks them: four on a phone, with My notes as the fourth, and eight on a wide window. It never picks `ShortText`, `Listening`, or `SituationDrill`, which the learner can add. A name that this version doesn't know isn't shown, and is kept for a version that does.
 - `TileBoard` moves the tiles, and saves the order when one is dropped. A screen reader's actions, and a menu for the keyboard and the right mouse button, move a tile one place or take it off. Back, or a tap beside the tiles, ends it. A swipe doesn't change tabs meanwhile.
-- On a wide window and a tablet the tiles take the height the other panels leave (`GrowingColumn`, `growsTo`), up to 320 dp a row. In two columns on a computer, a row takes at most a quarter of the window's height, and never over 220 dp. An upright tablet has two columns of tiles instead of four when only a lesson or a question stands above them and nothing below.
+- On a wide window and a tablet the tiles take the height the other panels leave (`GrowingColumn`, `growsTo`), up to 320 dp a row. In two columns on a computer, a row takes at most a quarter of the window's height, and never over 220 dp. After the first days, a computer's window that has room for two rows or more under tiles of 98 dp lists expressions there (`TodayViewModel.expressions`), up to ten, and the tiles take only what that leaves. An upright tablet has two columns of tiles instead of four when only a lesson or a question stands above them and nothing below.
 - When a tile's name would need a second line, at a large text size, the tiles become rows.
 - Once Today has been left alone for a moment, `TodayViewModel.prepare` works out the lists that the pages behind its tiles start from, such as every phrase of a trainer or the word finder. They are kept (`KeptLists`), so those pages open with them.
 
@@ -808,7 +808,7 @@ They float at the bottom in `TabPill` (`ui/TabPill.kt`): five icons with their n
 - The tab a page was opened from goes back to that tab's own page. When that drops a card with unsaved changes, its [draft](#drafts) stays. Another tab keeps the page for later, except Browse.
 - Browse opens on its own page again after another tab (`changeTab` in `OuiLearnNavHost`). What was open inside it is dropped as the learner leaves, with its search and filters, and a card, a text, or a list half written there stays as a draft. Its own page keeps its place. Back from a page over it, turning the phone, and Android closing the app all keep the page that was open. On iPhones and iPads the tabs are the system's own, and keep their pages as in other apps there.
 - `TabChange` says which two pages a change of tab goes between, since either can be a page inside its tab. So every change takes the short step of the tabs (`tabStep`), and never the slide of a page that opens.
-- While **Resize the tabs with the text** is on (`Settings.tabsFollowTextSize`, key `tabs_follow_text_size`, on by default), the rail and the sidebar follow the App text size (`TabsTextSize`). The open sidebar is then up to 1.4 times as wide (`tabsTextScale`), and the five pages are padded by that width.
+- While **Resize the tabs with the text** is on (`Settings.tabsFollowTextSize`, key `tabs_follow_text_size`, on by default), the rail and the sidebar follow the App text size (`TabsTextSize`). The open sidebar is then up to 1.4 times as wide (`tabsTextScale`), and the five pages are padded by that width. In a computer's window, where the size is a zoom (`PageZoom`), the tabs are drawn smaller than the pages while the setting is off (`tabsShrink`).
 
 #### Page widths
 
@@ -849,6 +849,15 @@ In a round:
 On a wide layout, each scroll cue box (`ScrollCueBox`, `LazyScrollCueBox`, `LazyGridScrollCueBox`) tells its page's `PageScaffold` where it is (`PageList`), and the largest one in the column is the page's main list. `PageSides` lays a `scrollable` for that list under the page at each side, so a wheel or a drag there scrolls it. The sides carry no semantics.
 
 With a mouse, the main list's `Scrollbar` is drawn at the page's far edge instead of at the list's own, as long as the list ends near the column's end and no corner panel stands there (`HoldsPageCorner`). A list in a dialog or a sheet keeps its own scrollbar. A page that centres its own column reports it through `centredPage`.
+
+#### The size of the pages on a computer
+
+The desktop window draws its pages at a zoom of its own (`PageZoom`, in `ui/theme`), which `OuiLearnTheme` puts into the density. Phones and tablets have none, and there the setting enlarges the text alone.
+
+- A window larger than 1536 × 816 dp has its pages enlarged to fit, in steps of 5% and by 50% at most.
+- **App size** multiplies that. It is `Settings.uiTextScale`, the same setting as **App text size** elsewhere, but goes to 175% instead of 140%. A phone that restores a backup with more uses 140%.
+- The first start with the zoom lowers a size over 100% that was set before it, so that the letters stay about as large (`DesktopApp.keepTextSize`). `desktop.json` keeps that this was done.
+- The zoom leaves the page at least 360 × 500 dp. What it can't take goes to the text, up to 140%.
 
 #### Changing the text size on the page
 

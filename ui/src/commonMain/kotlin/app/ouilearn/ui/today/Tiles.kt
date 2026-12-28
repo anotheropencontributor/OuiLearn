@@ -94,16 +94,20 @@ import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.ui.ConjugationRoute
 import app.ouilearn.ui.ReadingRoute
+import app.ouilearn.ui.components.TILE_END_GAP
+import app.ouilearn.ui.components.TILE_END_ICON
 import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TileInColumn
 import app.ouilearn.ui.components.TileInRow
+import app.ouilearn.ui.components.TileWithIconAtEnd
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.inWords
 import app.ouilearn.ui.components.isMenuPress
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.nameBesideIcon
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.tenseLabel
@@ -323,7 +327,8 @@ internal data class Grid(val count: Int = 0, val columns: Int = 1, val across: I
  * them. When a name would need a second line in [width] there are two, and with large text they are one
  * under the other. What is left at the end shares its row. In columns each is at least [tileHeight] high,
  * and with [halves] there are two instead of more as soon as the board is high enough for them, since
- * tiles as tall as that would be mostly empty.
+ * tiles as tall as that would be mostly empty. With [iconAtEnd] the text is larger and has the icon beside
+ * it instead of above it, as long as every name fits there.
  *
  * Holding a tile lifts it, and from then on every tile can be dragged, taken off with its minus, or
  * moved from its menu until the learner is done. A mouse can also drag a tile by its handle at once,
@@ -343,6 +348,7 @@ internal fun TileBoard(
     onTakeOff: (TodayTile) -> Unit,
     modifier: Modifier = Modifier,
     halves: Boolean = false,
+    iconAtEnd: Boolean = false,
 ) {
     val order = state.order ?: tiles
     val named = order.map { it to it.shown(ui, onOpen) }
@@ -366,8 +372,13 @@ internal fun TileBoard(
     val inColumns = inRow > 1
     // Tenses that don't fit on the tile's one line are counted instead of cut off.
     val small = MaterialTheme.typography.bodySmall
-    val inTile = (width - TILE_GAP * (inRow - 1)) / inRow - inset * 2
-    val cut = inColumns && !labelsFit(named.filter { it.first == TodayTile.Conjugation }.mapNotNull { it.second.line }, inTile, small, min = small.fontSize)
+    val whole = (width - TILE_GAP * (inRow - 1)) / inRow
+    val larger = nameBesideIcon()
+    val besideIcon = whole - Spacing.l * 2 - TILE_END_GAP - TILE_END_ICON
+    val atEnd = iconAtEnd && inColumns && !large && labelsFit(names, besideIcon, larger, min = larger.fontSize)
+    val inTile = if (atEnd) besideIcon else whole - inset * 2
+    val lineStyle = if (atEnd) MaterialTheme.typography.bodyMedium else small
+    val cut = inColumns && !labelsFit(named.filter { it.first == TodayTile.Conjugation }.mapNotNull { it.second.line }, inTile, lineStyle, min = lineStyle.fontSize)
     val counted = tenseCount(ui)
     val shown = if (cut) named.map { (tile, look) -> tile to if (tile == TodayTile.Conjugation) look.copy(line = counted) else look } else named
     // Large text may need a second line. Every tile then keeps room for one, so that the names stay level.
@@ -484,6 +495,7 @@ internal fun TileBoard(
                         inColumn = inColumns,
                         inset = inset,
                         lines = lines,
+                        iconAtEnd = atEnd,
                         moving = state.moving,
                         held = { state.at.takeIf { state.held == tile } },
                         moved = { state.moving || state.held != null },
@@ -520,6 +532,7 @@ private fun BoardTile(
     inColumn: Boolean,
     inset: Dp,
     lines: Int,
+    iconAtEnd: Boolean,
     moving: Boolean,
     held: () -> Offset?,
     moved: () -> Boolean,
@@ -589,7 +602,11 @@ private fun BoardTile(
             customActions = actions
             if (moving) stateDescription = place
         }
-        if (inColumn) TileInColumn(shown, semantics.fillMaxSize(), inset, lines) else TileInRow(shown, semantics.fillMaxSize(), chevron = !moving)
+        when {
+            iconAtEnd -> TileWithIconAtEnd(shown, semantics.fillMaxSize(), Spacing.l)
+            inColumn -> TileInColumn(shown, semantics.fillMaxSize(), inset, lines)
+            else -> TileInRow(shown, semantics.fillMaxSize(), chevron = !moving)
+        }
         if (hovered && !moving && pointsWithMouse()) {
             Icon(
                 Icons.Outlined.DragIndicator,

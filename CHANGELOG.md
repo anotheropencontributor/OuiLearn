@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.2.0 (versionCode 31)
 
-This version makes the word list smoother. Your progress stays as it is.
+This version makes the word list and the way from page to page smoother, and the cards easier to read, since all of them now follow the same rules. On a computer, the pages now fit a large screen. Your progress stays as it is.
 
 ### Words and expressions
 
@@ -26,6 +26,12 @@ This version makes the word list smoother. Your progress stays as it is.
 - The level stands at the same height in every row of the word list.
 - **Browse** opens on its first page when you come back to it from another tab. A card, a text, or a list you were writing stays as a draft.
 - Fixed pages sliding across each other when you left the word list, or another page in **Browse**, for another tab.
+
+### Large windows on a computer
+
+- In a large window everything on the pages is larger, icons and spacing included. Before, a maximised window on a full HD screen had small text and a lot of empty room.
+- **App text size** is now **App size** on a computer. It enlarges the whole page, as zooming does in a browser, and goes up to 175%. If the pages are now larger than you like, Ctrl and − (⌘ on a Mac) makes them smaller. If you had made the text larger, it stays about as large as it was.
+- The practice tiles in **Today** have larger text, with the icon to the right. In a large window, expressions at your level stand under them, where the page was empty.
 
 ### Listening
 

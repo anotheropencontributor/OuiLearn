@@ -355,7 +355,7 @@ data class Settings(
             speechRate = speechRate.clamp(0.5f, 1.5f, d.speechRate),
             soundVolume = soundVolume.clamp(0.1f, 1f, d.soundVolume),
             cardTextScale = cardTextScale.clamp(0.8f, 1.5f, d.cardTextScale),
-            uiTextScale = uiTextScale.clamp(0.85f, 1.4f, d.uiTextScale),
+            uiTextScale = uiTextScale.clamp(0.85f, 1.75f, d.uiTextScale),
             dayStartHour = dayStartHour.coerceIn(0, 23),
             reminderMinutes = cleanTimes.first(),
             reminderTimes = cleanTimes,

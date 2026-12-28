@@ -1252,8 +1252,12 @@
     <string name="settings_key_hints">Afficher les touches du clavier</string>
     <string name="settings_key_hints_help">Avec un clavier, les boutons montrent la touche qui fait la même chose, comme 1 à 4 pour choisir une réponse. Les touches marchent aussi quand c’est désactivé.</string>
     <string name="settings_ui_text_size">Taille du texte de l’application</string>
+    <string name="settings_app_size">Taille de l’application</string>
+    <string name="settings_app_size_help">Agrandit ou réduit le texte et tout ce qui l’entoure, comme le zoom d’un navigateur.</string>
     <string name="settings_tabs_text_size">Adapter les onglets à la taille du texte</string>
     <string name="settings_tabs_text_size_help">Les noms des onglets sur le côté grandissent et rétrécissent avec la taille du texte de l’application. Désactivez cette option pour qu’ils restent tels quels quand le texte des pages change.</string>
+    <string name="settings_tabs_size">Adapter les onglets à la taille des pages</string>
+    <string name="settings_tabs_size_help">Les onglets sur le côté grandissent et rétrécissent avec la taille de l’application. Désactivez cette option pour qu’ils restent tels quels quand les pages changent.</string>
     <string name="settings_ui_text_size_pinch">Écartez ou rapprochez deux doigts pour la changer depuis n’importe quelle page.</string>
     <string name="settings_card_font">Police du texte français</string>
     <string name="font_serif">Avec empattements</string>

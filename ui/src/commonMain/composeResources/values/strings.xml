@@ -1249,8 +1249,12 @@
     <string name="settings_key_hints">Show keyboard hints</string>
     <string name="settings_key_hints_help">With a keyboard attached, buttons show the key that does the same thing, such as 1 to 4 to pick an answer. The keys work with this off too.</string>
     <string name="settings_ui_text_size">App text size</string>
+    <string name="settings_app_size">App size</string>
+    <string name="settings_app_size_help">Makes the text and everything around it larger or smaller, as zooming does in a browser.</string>
     <string name="settings_tabs_text_size">Resize the tabs with the text</string>
     <string name="settings_tabs_text_size_help">The names of the tabs down the side grow and shrink with App text size. Turn this off to keep them as they are while the pages’ text changes.</string>
+    <string name="settings_tabs_size">Resize the tabs with the pages</string>
+    <string name="settings_tabs_size_help">The tabs down the side grow and shrink with App size. Turn this off to keep them as they are while the pages change.</string>
     <string name="settings_ui_text_size_pinch">Pinch with two fingers to change it from any page.</string>
     <string name="settings_card_font">Font for French text</string>
     <string name="font_serif">Serif</string>

@@ -54,8 +54,8 @@ class SettingsSearch(query: String) {
             notification notif alarm alert alarme alerte remind reminder rappel = reminder, rappel quotidien, heure du rappel, rappels
             language langue langage lang = language, langue
             translate translation traduire traduction = english under, anglais sous
-            font typeface letter police caractere lettre = font, text size, police, taille du texte
-            size bigger larger smaller big large small zoom scale taille grand petit gros agrandir grossir = text size, taille du texte
+            font typeface letter police caractere lettre = font, text size, police, taille du texte, app size, taille de l application
+            size bigger larger smaller big large small zoom scale taille grand petit gros agrandir grossir = text size, taille du texte, app size, taille de l application
             dark night black sombre nuit noir = dark, black, sombre, noir
             light bright clair lumineux = light, clair
             appearance apparence = appearance, apparence
@@ -87,7 +87,7 @@ class SettingsSearch(query: String) {
             icon logo icone = icon, icone
             foldable hinge flip flex pliable plier charniere = the fold when, pliure
             awake sleep lock standby veille verrouiller = screen on, ecran allume
-            accessibility eyes accessibilite yeux = contrast, text size, contraste, taille du texte
+            accessibility eyes accessibilite yeux = contrast, text size, contraste, taille du texte, app size, taille de l application
             order shuffle random ordre melanger hasard aleatoire = order, ordre
             typing write writing taper ecrire = type the answer, taper la reponse
             fsrs algorithm retention forget algorithme oublier = memory target, taux de rappel

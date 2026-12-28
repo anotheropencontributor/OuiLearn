@@ -97,11 +97,13 @@ Java names some keys of a French or a Canadian keyboard by its own rules, so `Wi
 
 ### Text size
 
-On Linux and Windows, Ctrl and scrolling changes the app's text size in the slider's 5% steps, one for each notch of a wheel. Windows sends a pinch on a touchpad the same way.
+The size setting enlarges the whole page here, and a large window starts out with larger pages ([The size of the pages on a computer](FEATURES.md#the-size-of-the-pages-on-a-computer)).
+
+On Linux and Windows, Ctrl and scrolling changes **App size** in the slider's 5% steps, one for each notch of a wheel. Windows sends a pinch on a touchpad the same way.
 
 On a Mac, Ctrl and scrolling is the system's own zoom, and the app leaves it alone. There, ⌘ and scrolling changes the size, one step for each scroll Java reports and at most ten a second (`MacScrollZoom`). The limit is needed because a trackpad and a Magic Mouse send many small scrolls that run on after the fingers lift. A pinch on the trackpad works too, with a tablet's steps (`MagnifySteps`, `PinchSteps`). macOS hands a pinch only to Java's own gesture listeners in `com.apple.eawt.event`, which Compose doesn't use, so `listenForPinch` (`MacGestures.kt`) adds one by name to the window's root pane. A build made on a Mac gives the launcher `--add-exports=java.desktop/com.apple.eawt.event=ALL-UNNAMED` for it. Without that, the pinch does nothing and the rest of the app is unchanged.
 
-Each change, also from the View menu or with Ctrl + and Ctrl − (⌘ on a Mac), shows the new value in a small card at the top of the window (`TextSizePopup`). The card stays while the mouse is over it, and its − and + buttons change the size further. The sidebar's names follow the size, and the sidebar widens to fit them, unless **Resize the tabs with the text** is off in Settings, Appearance.
+Each change, also from the View menu or with Ctrl + and Ctrl − (⌘ on a Mac), shows the new value in a small card at the top of the window (`TextSizePopup`). The card stays while the mouse is over it, and its − and + buttons change the size further. The sidebar's names follow the size, and the sidebar widens to fit them, unless **Resize the tabs with the pages** is off in Settings, Appearance.
 
 ### The tray icon and reminders
 

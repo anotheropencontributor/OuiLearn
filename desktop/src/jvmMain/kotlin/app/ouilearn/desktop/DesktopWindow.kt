@@ -75,6 +75,7 @@ import app.ouilearn.ui.platform.AutoBackupResult
 import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.autoBackupResult
 import app.ouilearn.ui.platform.deviceInDarkTheme
+import app.ouilearn.ui.theme.LARGEST_PAGES
 import app.ouilearn.ui.theme.colorScheme
 import app.ouilearn.ui.theme.isDark
 import app.ouilearn.ui.res.Res
@@ -184,6 +185,11 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     val setTitle = remember { { page: String -> title = page } }
     val place = remember { openingPlace(app.prefs) }
     val state = rememberPlace(place)
+    var sized by remember { mutableStateOf(app.sizeKept) }
+    LaunchedEffect(Unit) {
+        if (!sized) app.keepTextSize(place.pageRoom(screens(), LinuxScale.rest))
+        sized = true
+    }
     val scope = rememberCoroutineScope()
 
     fun show() {
@@ -394,7 +400,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             CompositionLocalProvider(LocalWindowTitle provides setTitle, LocalOpenedBackup provides app.openedBackup) {
                 AtFullScale {
                     Box(Modifier.fillMaxSize().scrollZoom(::textSize)) {
-                        Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges) {
+                        if (sized) Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges, zooms = true) {
                             if (asksToClose) CloseQuestion(onClose = ::exitApplication, onCancel = { asksToClose = false })
                         }
                     }
@@ -665,9 +671,9 @@ internal fun Shortcut.menuKey(): KeyShortcut? = keys.firstOrNull { it.key != Key
 internal fun isBackButton(button: Int, os: String = System.getProperty("os.name").orEmpty()): Boolean =
     if (os.startsWith("Windows") || os.startsWith("Mac")) button == 4 else button == 6
 
-/** Makes the app's text [steps] sizes bigger, or smaller below zero; zero is the default size again. */
+/** Makes the pages [steps] sizes bigger, or smaller below zero; zero is the default size again. */
 private fun DesktopContainer.stepTextSize(steps: Int) = scope.launch {
-    settings.update { it.copy(uiTextScale = steppedTextScale(it.uiTextScale, steps)) }
+    settings.update { it.copy(uiTextScale = steppedTextScale(it.uiTextScale, steps, LARGEST_PAGES)) }
 }
 
 /**

@@ -116,7 +116,8 @@ class RelatedPagesTest : RoundTests() {
     /** Each leads to its opposite. */
     @Test
     fun avoirChaudLeadsToAvoirFroid() = play({ EntryScreen("avoir-chaud", onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {
-        waitFor("avoir froid")
+        // On the first page after a start, the word can show a moment before a press opens its card.
+        waitUntil("« avoir froid » opens", timeoutMillis = 30_000) { onAllNodes(hasText("avoir froid") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
         press("avoir froid")
         assertEquals("avoir-froid", opened.single().id)
     }

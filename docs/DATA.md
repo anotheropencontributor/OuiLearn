@@ -45,7 +45,7 @@ The tests that enforce this are listed at the end of the page.
 | The study days on which the routine asked for nothing, from 2.1.0 also those of a week off, and the last day they are complete for (`rest_checked`) | `rest_days`, `activity_counts` tables | `activity.restDays`, `activity.restDaysThrough` (from 2.0.0) | Yes, from 2.0.0 |
 | Whether progress has been copied to the cards that were split in 2.0.0 (`cards_split`) | `activity_counts` table | `activity.cardsSplit` (from 2.0.0) | Yes, from 2.0.0 |
 | Whether the words asked for before 2.1.0 come before those of a list (`asks_raised`) | `activity_counts` table | `activity.asksRaised` (from 2.1.0) | Yes, from 2.1.0 |
-| How many cards of two phrases have had their progress copied to the second phrase's card (`pairs_split`) | `activity_counts` table | `activity.pairsSplit` (from 2.2.0) | Yes, from 2.2.0 |
+| How many cards of two phrases have had their progress copied to the second phrase's card (`pairs_split`) | `activity_counts` table | `activity.pairsSplit` (from 2.1.1) | Yes, from 2.1.1 |
 | When the last restore began (`restored`, from 2.1.0), which tells the next start whether a restore that was cut short had replaced the cards | `activity_counts` table | No | No |
 | Conjugation practice choices: exercise, direction, answer style, tenses, whether the tenses were picked by hand or follow the level (`tenses_picked`), more of the common verbs (`common_verbs`, unset until the learner chooses), the questions in a round (`length`, from 2.0.0: 10, 20, or 0 for no end), whether forms are chosen before they are typed (`choosing`, from 2.1.0: `on`, `off`, or `beginner` for a new learner who hasn't chosen, unset until the first round), and the right answers in each tense, up to 20 (`right_by_tense`, from 2.1.0) | `conjugation_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.11 |
 | Phrase trainer choices, one set per trainer with keys starting `Expressions_`, `Constructions_`, or `LinkingWords_`: questions (`_exercises`), typed gaps (`_type_gaps`), levels (`_levels`), whether the levels were picked by hand (`_levels_picked`), round size (`_round`), and whether the questions and the typed gaps were picked by hand (`_exercises_picked`, `_type_gaps_picked`, from 1.0.0-rc.18; without them, saved questions that differ from the old defaults, or typed gaps turned on, count as picked) | `phrase_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.17 |
@@ -290,7 +290,7 @@ The copy and its mark (`cards_split`) are saved in one transaction, so a stop ha
 
 ### Cards of two phrases
 
-Until 2.2.0, a few cards taught two phrases at once, such as *avoir chaud / avoir froid*. Each phrase has its own card now. `pairs` in `ids.json` lists the old cards, each with the card of its second phrase:
+Until 2.1.1, a few cards taught two phrases at once, such as *avoir chaud / avoir froid*. Each phrase has its own card now. `pairs` in `ids.json` lists the old cards, each with the card of its second phrase:
 
 | Old card | Keeps the old ID | Second phrase |
 | --- | --- | --- |
@@ -416,7 +416,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Setting choices | The names of the enums in `Settings.kt`, such as `FrenchToEnglish` |
 | Tiles on Today (the `today_tiles` setting, backups) | From 2.0.0, the names of `TodayTile`, such as `LinkingWords`, in the learner's order |
 | Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
-| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); `rest_checked` and `cards_split` (from 2.0.0); `restored` and `asks_raised` (from 2.1.0); and `pairs_split` (from 2.2.0) |
+| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); `rest_checked` and `cards_split` (from 2.0.0); `restored` and `asks_raised` (from 2.1.0); and `pairs_split` (from 2.1.1) |
 | Codes of shared routines | `OuiLearn-routine:1:` and `:end`, the letter for each `RoutineKind`, and the order of the fields (`RoutineCode`). `RoutineCodeTest` pins them |
 | Routines in weeks (`free_notes.text`, backups, and shared messages) | `OuiLearn-routine:2:` and `:end` around a message, and the words before and between the strokes: `course`, `week`, `every day`, `from`, `Mon` to `Sun`, `again`, `my text`, and the word for each `RoutineKind` (`CourseForm`). It also reads `semaine`, the French names of days, `tous les jours`, and `chaque jour`. `CourseFormTest` pins them |
 | The learner's own texts (`free_notes.text`, backups, and shared messages) | `OuiLearn-text:1:` and `:end` around a message, and the words before the strokes: `title`, `title in English`, `level`, `from`, `fr`, and `en` (`OwnTextForm`). `OwnTextFormTest` pins them |
@@ -533,7 +533,7 @@ The **activity** object has these fields:
 - `readingDates`, from 2.0.0: when each passage in `readingsDone` was marked read, where that is known
 - `cardsSplit`, from 2.0.0: true once progress has been copied to the cards that were split by region. A backup without it is from before the split, so the copy runs after the restore.
 - `asksRaised`, from 2.1.0: true once the words asked for have the priority 2. A backup without it has 1 for them, so `EarlierAsks` runs after the restore.
-- `pairsSplit`, from 2.2.0: how many of the cards of two phrases have had their progress copied. A backup without it has 0, so the copy runs after the restore.
+- `pairsSplit`, from 2.1.1: how many of the cards of two phrases have had their progress copied. A backup without it has 0, so the copy runs after the restore.
 
 `goalDays` and `goalDaysThrough` are left out until the app has gone through its reviews once. A backup without `goalDays` has them worked out from its reviews after the restore, with the restored daily goal, as earlier versions did for every day. Counts below zero are read as zero. A backup made before 1.0.0-rc.11 has no `activity`, and restoring it leaves the counts on the phone as they are; before that version a restore set them to zero.
 

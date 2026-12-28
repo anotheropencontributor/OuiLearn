@@ -45,7 +45,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
-/** « avoir chaud / avoir froid » was one card until 2.2.0. Whoever learnt it knows both, and starts neither over. */
+/** « avoir chaud / avoir froid » was one card until 2.1.1. Whoever learnt it knows both, and starts neither over. */
 class PairSplitterTest {
     private lateinit var db: OuiDatabase
     private lateinit var settings: SettingsRepository

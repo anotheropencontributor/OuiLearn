@@ -2,7 +2,7 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
-## 2.2.0 (versionCode 31)
+## 2.1.1 (versionCode 31)
 
 This version makes the word list and the way from page to page smoother, and the cards easier to read, since all of them now follow the same rules. On a computer, the pages now fit a large screen. Your progress stays as it is.
 

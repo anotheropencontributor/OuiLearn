@@ -60,7 +60,7 @@ class ListMatcherTest {
         assertEquals("rater son train", one("rater son train = to miss one’s train").term)
     }
 
-    /** As a list has them side by side, and as the card and the export for Anki had them until 2.2.0. */
+    /** As a list has them side by side, and as the card and the export for Anki had them until 2.1.1. */
     @Test
     fun twoPhrasesOnOneLineLeadToBothCards() {
         for ((line, cards) in mapOf(

@@ -228,7 +228,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | `codeql.yml` | Runs CodeQL, GitHub's code scanner, over the workflows and the actions in `.github/actions` | Pull requests, pushes to `main`, and once a week |
 | `release.yml` | Builds everything, signs the Android files, and saves a draft release | By hand from the Actions tab, or on a pushed tag |
 
-`ci.yml` goes through these steps in order:
+`ci.yml` has two jobs that run side by side, `app` and `desktop`. A third, `build`, passes when both have passed, and is the check that `main` requires. `desktop` runs the `desktop` tests, two JVMs at a time. `app` goes through these steps in order:
 
 1. The quick checks:
    - the generated Québec, Android, and iOS strings are current (`build_quebec_strings.py --check`, `build_android_strings.py --check`, `build_ios_strings.py --check`)
@@ -237,7 +237,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
    - every source file has its notice, and every content file and deck a stated licence (`license_headers.py --check`)
    - the store text fits the stores' length limits, and the French has its no-break spaces (`check_store_text.py`)
    - the repository rules hold (`check_repo.py`)
-2. The `core`, `data`, `ui`, and `desktop` tests on the JVM.
+2. The `core`, `data`, and `ui` tests on the JVM.
 3. The app's unit tests, under Robolectric. They include the layout check: English, French, and Québec French on a phone at two text sizes, and tablets held both ways, some in the dark theme. Its reports are printed into the log, and its screenshots are in the run's `layout-check` artifact.
 4. A debug build, an unsigned release build so that R8 problems show up before a release, and lint.
 5. A check that no Kotlin/Native toolchain was downloaded, that the Room schema in `data/schemas` is committed, and that every shipped library is GPL-compatible.

@@ -24,6 +24,8 @@ import app.ouilearn.ui.components.DeviceFullPage
 import app.ouilearn.ui.components.FolderProblemPage
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.start_blocked_advice
+import app.ouilearn.ui.res.start_blocked_body
 import app.ouilearn.ui.res.start_folder_advice
 import app.ouilearn.ui.res.start_folder_body
 import app.ouilearn.ui.res.start_folder_title
@@ -74,6 +76,7 @@ fun StartProblemPage(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
                 StartProblem.Folder -> FolderPage(s, start.folder, Res.string.start_folder_title, Res.string.start_folder_body, Res.string.start_folder_advice) { open(start::open) }
                 StartProblem.NoLocks -> FolderPage(s, start.folder, Res.string.start_locks_title, Res.string.start_locks_body, Res.string.start_locks_advice) { open(start::open) }
                 is StartProblem.Library -> FolderPage(s, problem.temporary, Res.string.start_library_title, Res.string.start_library_body, Res.string.start_library_advice) { open(start::open) }
+                is StartProblem.Blocked -> FolderPage(s, problem.folder, Res.string.start_library_title, Res.string.start_blocked_body, Res.string.start_blocked_advice)
                 else -> DeviceFullPage(
                     settings = s,
                     computer = true,

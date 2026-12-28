@@ -2840,6 +2840,8 @@
     <string name="start_library_title">OuiLearn can’t open its database</string>
     <string name="start_library_body">Part of the app has to run from %1$s, and this computer doesn’t allow programs there. Nothing has been deleted.</string>
     <string name="start_library_advice">Allow programs in that folder, then try again.</string>
+    <string name="start_blocked_body">Part of the app has to run from %1$s, and this computer didn’t let it. Nothing has been deleted.</string>
+    <string name="start_blocked_advice">Security software can be the reason. Allow OuiLearn in its settings, then open the app again. If the computer belongs to a school or an employer, ask whoever looks after it.</string>
     <string name="settings_small_tabs">Small tabs</string>
     <string name="settings_small_tabs_help">The tabs at the bottom of a phone show only their icons, in a smaller bar. At large text sizes, when the names don’t fit, they do that anyway.</string>
     <string name="mistake_rule_lesson">See the rule and its lesson</string>

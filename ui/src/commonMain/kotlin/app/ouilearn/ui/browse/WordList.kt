@@ -689,6 +689,7 @@ fun WordListScreen(
                                                         Text(g.level.name, style = MaterialTheme.typography.labelMedium)
                                                     },
                                                     colors = rowColors(twoPane && item.key == selectedRow),
+                                                    verticalAlignment = Alignment.Top,
                                                     modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openGrammar(item) },
                                                 )
                                                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
@@ -720,6 +721,7 @@ fun WordListScreen(
                                                         // The verb's level and tags: a form of an excluded verb is excluded too.
                                                         trailingContent = { RowTags(item.row, settings) },
                                                         colors = rowColors(twoPane && item.key == selectedRow),
+                                                        verticalAlignment = Alignment.Top,
                                                         modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openEntry(item, item.entryId) },
                                                     )
                                                 }
@@ -752,6 +754,7 @@ fun WordListScreen(
                                                         },
                                                         trailingContent = { RowTags(row, settings) },
                                                         colors = rowColors(twoPane && item.key == selectedRow),
+                                                        verticalAlignment = Alignment.Top,
                                                         modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openEntry(item, row.id) },
                                                     )
                                                 }

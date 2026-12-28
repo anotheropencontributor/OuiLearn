@@ -132,6 +132,46 @@ Each wording of a verb's meaning has its own "to": "to finish, to end", not "to 
 - Leave out explanations, dated senses, senses used only outside France and Québec, the meaning of a look-alike word (*inclination* for *inclinaison*), and crude slang, which goes in `tools/explicit_meanings.tsv`.
 - `check_repo.py` fails on an ID no deck has, a row that isn't applied, a row that holds two answers, and a slang answer. `BundledDeckTest` fails on an answer the card's meanings already take, so an answer that a reworded meaning now covers has to leave the table.
 
+### One way to write a card
+
+Cards come from several sources and were written at different times, so each habit has one rule. `tools/card_standards.py` checks most of them, and `check_repo.py` runs it on every card. The reasons are in [DESIGN.md](DESIGN.md#one-way-to-write-a-card).
+
+Meanings:
+
+| What | How it is written | Example |
+| --- | --- | --- |
+| Two wordings of one sense | One meaning, with a comma | "to finish, to end" |
+| Another sense | A meaning of its own, never a semicolon | "sleeve" and "round, set" on *la manche* |
+| An infinitive beside other wordings, on a card that is no verb | A meaning of its own, since "to" makes the app read the meaning as a verb's | "in short" and "to sum up" on *en résumé* |
+| A label | First, in brackets: the region, the tone, *dated*, then the French form it goes with | "(Québec, informal, se brancher) to make up one's mind" |
+| A label that every meaning would have | The card's `register` or `region`, and not the meanings | |
+| A field | "in law", "in sport", "in computing" | "(in computing) server" |
+| The French form of a reflexive | First | "(se reposer) to rest" |
+| A preposition | First if the verb has the meaning only with it, last if its English needs none | "(compter sur) to count on", "to give up (renoncer à)" |
+| French that would change with the English spelling | In guillemets, so that "honorable" stays as it is | "(« un score honorable »: a decent score)" |
+| A British and an American word side by side | Each marked, unless both countries use it | "lorry (UK), truck (US)", "nail polish, nail varnish (UK)" |
+| Who or what the verb acts on | In brackets, unless the words left would mean something else | "to get on (someone's) nerves", but "to stand someone up" |
+| A question or an exclamation | Each wording has its own mark, also before a comma | "how's things?, all good?" |
+
+A proverb and a wording with a comma of its own stay whole, each a meaning.
+
+Titles and types:
+
+- A phrase that ends where something has to follow is a construction (*faire partie de*, *au bout de*). With the rest in brackets it is an expression (*tomber amoureux (de qqn)*).
+- A title says what follows only when that isn't clear: *+ infinitif* where only a verb can, and *+ subjonctif* always. A bare *de*, *à*, or *avec* takes a noun. A bare *que* takes the indicative, which is named only where learners expect the subjunctive (*trouver que + indicatif*).
+- A wish, and anything called out, ends with an exclamation mark, in French and in English (*bonne soirée !*). A greeting, a reply, a calm request, and an invitation have none (*bonjour*, *asseyez-vous*).
+- After *être*, an adjective is in the masculine (*être débordé*). What someone says of themselves has both forms (*je suis perdu(e)*).
+- An abbreviation has the part of speech `abréviation`, and its full form in `definition`.
+
+Notes and examples:
+
+- English inside a note is in 'single' quotes, and French in guillemets.
+- The same thing is said the same way: *Plural: des …*, *The plural doesn't change: des …*, *Also spelt …*, *False friend: '…' is …*, *Word for word, '…'*, and *Verlan of « … ».*
+- A noun of several words gives its plural.
+- A note doesn't repeat the feminine, which the title shows.
+- In the English of an example, what someone says is in 'single' quotes, and a word talked about in "double" ones.
+- An example is a whole sentence. Texting is the exception.
+
 ### One word, two regions
 
 A card teaches one word or expression, the same one in both regions. When France and Québec use different words for one thing (*week-end* and *fin de semaine*, *être sous l'eau* and *avoir de la broue dans le toupet*), each has a card of its own, marked with its region, and the two are linked. Another spelling, form, or gender of the same word stays on one card.
@@ -281,7 +321,7 @@ Some of these need a closer look:
 - Nouns in `EITHER_GENDER` are marked *m/f* like *journaliste*. Where the card also has a sense that is a thing (*guide*, *mime*), its meaning in `tools/frequency_fixes.tsv` marks that sense *(le)*, or *(la)* (*garde*). Nouns that keep one gender whoever they name (*victime*, *témoin*, *membre*) are not listed.
 - A noun with a plural title keeps its ID and the singular as its key in the other tables, and the singular still opens it (`build_forms.py`). *Des* and *les* don't show the gender, so the card's *f. pl.* or *m. pl.* does. The title has *des*, or *les* where French mostly names the thing as one known whole (*les toilettes*, *les vacances*, *les réseaux sociaux*), from the list in `Articles.kt`. When the singular is in real use for something else (*une vacance*, a vacancy; *la toilette*, washing), it has a card of its own in `core.json`, and a line in `differences.json` leads from each of the two to the other. A rarer meaning stays on the card and starts with the singular: *(un tourtereau) young turtle dove*. A noun whose singular is ordinary French in the same sense keeps it (*un déchet*, *une instruction*), and `BundledDeckTest` lists those.
 - The IDs and the keys of the other tables keep the lower-case lemma for a word in `CAPITALISED`. A noun with a capital is shown as a name, with *le* or *la*; `Articles.kt` lists the ones that keep *un* or *une*.
-- A bracket that only rewords a meaning is better as a meaning of its own (*haleter*: "to pant; to breathe heavily"), since a typed answer is checked against meanings and not against brackets.
+- A bracket that only rewords a meaning is better as a wording of its own (*haleter*: "to pant, to breathe heavily"), since a typed answer is checked against meanings and not against brackets.
 
 #### Merged cards
 
@@ -320,7 +360,7 @@ Lexique's ranks come from film subtitles. Subtitles make crime and fantasy words
 - A1 is what a beginner needs to talk about themselves and their day (family, home, food and drink, clothes, the body, colours, the time and the date, the weather, the town, transport, and school), the commonest verbs and adverbs, and the words the A1 lessons use.
 - A2 is everyday life more widely (travel, health, shopping, work and studies, hobbies, and feelings), and the common general words a beginner can wait for (*devenir*, *façon*, *cas*).
 - B1 has abstract and formal words (*subir*, *procédure*), familiar ones (*mec*, *boulot*), and what a learner needs to follow a film or the news. The jargon of crime series (*homicide*, *munition*) is B2.
-- Words that belong together sit at the same level or next to each other: a pair of opposites (*régulier*, *irrégulier*), a set (nationalities, ordinals, sports, instruments), and the words of one family (*manifester*, *manifestation*, *manifestant*). An exception needs a reason, such as a member few people use.
+- Words that belong together sit at the same level or next to each other: a pair of opposites (*régulier*, *irrégulier*), a set (nationalities, ordinals, sports, instruments), the words of one family (*manifester*, *manifestation*, *manifestant*), and the France and the Québec word for one thing (*vide-grenier*, *vente-débarras*). An exception needs a reason, such as a member few people use.
 - A card for a rarer part of speech of a common word (*nouveau* as a newcomer) sits where its own meaning belongs. So does a card whose rank comes from another word (*are*, the unit of area, is counted with the English word in subtitles).
 
 When a lesson, a text, or a topic for the first levels uses a word, check the word's level against it. Each change is a line in `tools/cefr_overrides.tsv` (`entry_id`, level, and the term with its old level). A level change keeps the learner's progress, since cards are stored by ID.

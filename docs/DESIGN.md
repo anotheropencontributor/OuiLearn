@@ -73,6 +73,20 @@ When another common word sounds the same (*vert*, *verre*, *vers*), the card say
 - Modern French: two topics cover current slang and texting abbreviations. These cards have a register and a note on how casual, dated, or regional each one is, so a learner can recognise *avoir le seum* and know where not to say it.
 - Only CC BY-SA or more permissive data is bundled. Each source is credited in `NOTICE.md` and in the app's About screen, with a description of what was changed. [LICENSING.md](LICENSING.md) shows which part comes from where.
 
+### One way to write a card
+
+A learner sees thousands of cards, and soon reads their form as well as their words. If one card puts *informal* before the meaning and the next one after it, or parts two senses with a comma here and a semicolon there, the difference looks as if it meant something. So each habit has one rule, listed in [CONTENT.md](CONTENT.md#one-way-to-write-a-card).
+
+- Wordings of one sense share a line, because a card that lists "victory" and "win" as two meanings says that the word has two.
+- A label comes first, so that nobody learns "to die" and finds out afterwards that the word is slang. It isn't repeated when the tag under the word says it.
+- *Dated* is the only word for old words. *Old* beside "old man" or "old ship" reads as part of the meaning.
+- The British and the American word are marked where they stand together. Alone, each follows the English the learner chose.
+- A preposition stands last where the English needs none, because the conjugation drills and the search for words of the same meaning read what stands first as a phrase of its own.
+- A phrase that ends on *de* or *à* can't be said as it stands. The trainer for constructions asks what goes in the gap, and the one for expressions asks for the whole phrase, so the type follows from the title.
+- The full form of an abbreviation isn't a meaning. As one, it would be taken as an English answer.
+
+Some differences are kept. Proverbs keep each English version whole. A title keeps both forms where people say both (*sain et sauf / saine et sauve*).
+
 ### Homograph genders
 
 Lexique marks words like *poêle* or *poste* as epicene because it does not separate homographs. Showing "m/f" for *la banque* would teach the wrong thing. So the frequency builder takes the gender from Wiktionary's headword line, picks the entry with the most senses as the main one, and adds a note for the other meaning (*la poêle* is a pan, *le poêle* a stove). A short override list in the builder handles the few words where that guess is wrong.

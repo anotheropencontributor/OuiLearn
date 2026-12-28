@@ -111,6 +111,7 @@ import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TileInColumn
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.collectOnceInPlace
@@ -237,8 +238,10 @@ fun BrowseScreen(
 ) {
     val vm = appViewModel { BrowseHomeViewModel(it.stats, it.deck, it.content, it.deckReady, it.lookUps) }
     val topicsVm = appViewModel { TopicsViewModel(it.content, it.deck, it.settings) }
-    val ui by vm.state.collectOnceInPlace { it != null }
-    ComeInWith(ready = ui != null)
+    val ui by vm.state.collectOnceInPlace(saved = false) { it != null }
+    // The words are being installed right after setup, which takes longer than a page can wait.
+    val installing = !appContainer().deckReady.value
+    ComeInWith(ready = ui != null || installing)
     var typed by rememberSaveable { mutableStateOf("") }
     // The topics in focus come first, as on their own page, and stay where they are while it is open.
     var topicsInFront by rememberSaveable { mutableStateOf<List<String>?>(null) }

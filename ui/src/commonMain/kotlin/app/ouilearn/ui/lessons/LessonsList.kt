@@ -96,6 +96,7 @@ import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchDoor
 import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
@@ -218,7 +219,9 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
     val offer by vm.offers.current.collectAsStateWithLifecycle()
     val ui by vm.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refresh() }
-    ComeInWith(ready = ui != null)
+    // The words are being installed right after setup, which takes longer than a page can wait.
+    val installing = !appContainer().deckReady.value
+    ComeInWith(ready = ui != null || installing)
     val data = ui ?: return Box(modifier) { StillReading(contentPadding) }
     val french = frenchUi()
     val next = data.next

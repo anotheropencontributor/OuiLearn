@@ -112,18 +112,26 @@ fun slidIn(): Boolean {
  * This flow as [androidx.lifecycle.compose.collectAsStateWithLifecycle] has it, but what comes while the
  * page slides waits until the page is in place, since building it would hold the slide up. The wait
  * starts once the value [shows] something, so what the page comes in with is taken at once.
+ *
+ * A page the learner comes back to has been in place, so what has changed meanwhile, such as an edited
+ * card, shows at once. That is [saved] with the page. Progress and Browse wait again instead: new
+ * numbers there build a third of the page, and the old ones do no harm until then. So does each sentence.
  */
 @Composable
-fun <T> StateFlow<T>.collectOnceInPlace(shows: (T) -> Boolean = { true }): State<T> {
+fun <T> StateFlow<T>.collectOnceInPlace(saved: Boolean = true, shows: (T) -> Boolean = { true }): State<T> {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val state = remember(this) { mutableStateOf(value) }
+    val inPlace = if (saved) rememberSaveable { mutableStateOf(false) } else remember { mutableStateOf(false) }
+    LaunchedEffect(lifecycle) {
+        lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.RESUMED) }
+        inPlace.value = true
+    }
     LaunchedEffect(this, lifecycle) {
-        var inPlace = false
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             collect {
-                if (!inPlace && shows(state.value)) {
+                if (!inPlace.value && shows(state.value)) {
                     lifecycle.waitUntilInPlace()
-                    inPlace = true
+                    inPlace.value = true
                 }
                 state.value = value
             }

@@ -92,7 +92,7 @@ enum class ProgressPart { History, LessonsAndReading }
 @Composable
 fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem: (RoutineKind) -> Unit) {
     val vm = statsViewModel()
-    val data by vm.overview.collectOnceInPlace { it != null }
+    val data by vm.overview.collectOnceInPlace(saved = false) { it != null }
     val settings by vm.settings.collectAsStateWithLifecycle()
     val o = data
     val s = settings
@@ -143,8 +143,8 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
             },
         ))
         ProgressPart.LessonsAndReading -> {
-            val lessons by vm.lessons.collectOnceInPlace { it != null }
-            val texts by vm.texts.collectOnceInPlace { it != null }
+            val lessons by vm.lessons.collectOnceInPlace(saved = false) { it != null }
+            val texts by vm.texts.collectOnceInPlace(saved = false) { it != null }
             ComeInWith(ready = lessons != null && texts != null)
             ProgressFrame(
                 bar,

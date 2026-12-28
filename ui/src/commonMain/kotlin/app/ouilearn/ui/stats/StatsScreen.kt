@@ -182,13 +182,13 @@ fun StatsScreen(
     onShare: () -> Unit,
 ) {
     val vm = statsViewModel()
-    val data by vm.overview.collectOnceInPlace { it != null }
+    val data by vm.overview.collectOnceInPlace(saved = false) { it != null }
     val settings by vm.settings.collectAsStateWithLifecycle()
-    val slipping by vm.slipping.collectOnceInPlace { it != null }
-    val lessons by vm.lessons.collectOnceInPlace { it != null }
-    val texts by vm.texts.collectOnceInPlace { it != null }
-    val routine by vm.routine.collectOnceInPlace { it != null }
-    val goals by vm.goals.collectOnceInPlace { it != null }
+    val slipping by vm.slipping.collectOnceInPlace(saved = false) { it != null }
+    val lessons by vm.lessons.collectOnceInPlace(saved = false) { it != null }
+    val texts by vm.texts.collectOnceInPlace(saved = false) { it != null }
+    val routine by vm.routine.collectOnceInPlace(saved = false) { it != null }
+    val goals by vm.goals.collectOnceInPlace(saved = false) { it != null }
     // The goals come last. Each of these stands above something that it would push down.
     val ready = data != null && settings != null && slipping != null && texts != null && goals != null
     ComeInWith(ready)

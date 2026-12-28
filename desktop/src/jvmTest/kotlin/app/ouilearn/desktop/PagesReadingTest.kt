@@ -46,6 +46,26 @@ class PagesReadingTest {
         }
     }
 
+    /** Right after setup that takes seconds, and the tour goes through both tabs meanwhile. */
+    @Test
+    fun aTabDoesNotWaitForWordsStillBeingInstalled() = withDesktopApp({ s -> pastSetup(s).copy(animations = true) }) { app ->
+        app.container.data.deckReady.value = false
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            for (tab in listOf("Browse", "Learn")) {
+                waitFor(tab)
+                mainClock.autoAdvance = false
+                click(tab)
+                repeat(40) {
+                    mainClock.advanceTimeByFrame()
+                    waitForIdle()
+                    assertFalse(PagesReading.any, "$tab waits")
+                }
+                mainClock.autoAdvance = true
+            }
+        }
+    }
+
     /** Opens a page, which must be seen to read and then to be done. */
     private fun DesktopComposeUiTest.open(name: String) {
         waitFor(name)

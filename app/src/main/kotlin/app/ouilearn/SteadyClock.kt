@@ -35,6 +35,10 @@ import kotlin.math.abs
  * It waits as well while the page that was opened is [reading] what it shows, for up to [READ]: the slide
  * would stop half-way to build that.
  *
+ * A spring reads its time in whole milliseconds, cut off. At 120 Hz it would take steps of 8, 8, and 9,
+ * and a slide would tremble all the way. So a usual frame counts as whole milliseconds, the same each
+ * time, which makes the animations up to a twentieth slower or faster than the real time.
+ *
  * On a phone where every frame is late, that would be slow motion, so after [MOST_HELD] in a row
  * the real time counts again.
  */
@@ -86,8 +90,9 @@ internal class SteadyClock(private val clock: MonotonicFrameClock, private val r
             read in 1..READ -> 0
             missed && slipped < SLIP && (late == 0 || begun) -> {
                 slipped += passed - usual
-                usual
+                whole(usual)
             }
+            abs(passed - usual) < MILLI -> whole(usual)
             late !in 1..MOST_HELD -> passed
             still < STILL && !begun -> {
                 // The first frame after a shorter rest looks late too, so none counts for more than this.
@@ -100,7 +105,11 @@ internal class SteadyClock(private val clock: MonotonicFrameClock, private val r
         return steady
     }
 
+    private fun whole(time: Long) = (time + MILLI / 2) / MILLI * MILLI
+
     private companion object {
+        const val MILLI = 1_000_000L
+
         /** One frame of a 60 Hz screen, and one and a half, in nanoseconds. */
         const val STEP = 16_666_667L
         const val LATE = 25_000_000L

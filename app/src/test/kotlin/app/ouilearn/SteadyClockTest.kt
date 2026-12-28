@@ -33,8 +33,8 @@ import org.robolectric.shadows.ShadowSystemClock
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], application = Application::class)
 class SteadyClockTest {
-    /** How far the clock moves on, in milliseconds, for frames that come this many milliseconds after each other. */
-    private fun steps(vararg waits: Int, reading: () -> Boolean = { false }): List<Long> {
+    /** How far the clock moves on, in nanoseconds, for frames that come this long after each other. */
+    private fun nanos(waits: LongArray, reading: () -> Boolean = { false }): List<Long> {
         var now = 1_000_000_000L
         val clock = SteadyClock(
             object : MonotonicFrameClock {
@@ -45,13 +45,17 @@ class SteadyClockTest {
         return runBlocking {
             var last = clock.withFrameNanos { it }
             waits.map { wait ->
-                now += wait * 1_000_000L
+                now += wait
                 val time = clock.withFrameNanos { it }
                 assertEquals("another animation in the same frame", time, clock.withFrameNanos { it })
-                ((time - last) / 1_000_000).also { last = time }
+                (time - last).also { last = time }
             }
         }
     }
+
+    /** The same in milliseconds. */
+    private fun steps(vararg waits: Int, reading: () -> Boolean = { false }): List<Long> =
+        nanos(LongArray(waits.size) { waits[it] * 1_000_000L }, reading).map { it / 1_000_000 }
 
     /** A quarter of a second of ordinary frames, and what the clock does after them. */
     private fun afterACalm(vararg waits: Int): List<Long> = steps(*IntArray(25) { 10 }, *waits).drop(25)
@@ -76,6 +80,16 @@ class SteadyClockTest {
         assertEquals("at 90 Hz", listOf(11L, 11L, 11L, 11L, 11L), steps(11, 11, 11, 22, 11))
         assertEquals("a screen that goes down to 60 Hz", listOf(8L, 8L, 8L, 8L, 8L, 17L, 17L), steps(8, 8, 8, 17, 17, 17, 17))
         assertEquals("one that keeps missing them", listOf(16L, 8L, 16L, 8L), steps(8, 8, 8, *IntArray(20) { if (it % 2 == 0) 16 else 8 }).takeLast(4))
+    }
+
+    /** Springs cut their time to whole milliseconds. */
+    @Test
+    fun aSpringTakesEvenSteps() {
+        for ((rate, step) in listOf(60 to 17L, 90 to 11L, 120 to 8L, 144 to 7L)) {
+            val waits = LongArray(200) { frame -> (frame + 1) * 1_000_000_000L / rate - frame * 1_000_000_000L / rate + if (frame % 2 == 0) 60_000 else -60_000 }
+            val steps = nanos(waits).drop(3)
+            assertEquals("$rate Hz", setOf(step * 1_000_000), steps.toSet())
+        }
     }
 
     @Test

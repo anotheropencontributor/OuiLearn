@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -307,7 +308,7 @@ internal fun MainButton(label: String, enabled: Boolean, onClick: () -> Unit) {
     }
 }
 
-/** Another way on from a page, in words with an [icon]. Its words stand level with the page's text. */
+/** Another way on from a page, in words with an [icon] beside the first line. Its words stand level with the page's text. */
 @Composable
 internal fun SetupLink(
     icon: ImageVector,
@@ -325,9 +326,15 @@ internal fun SetupLink(
         contentPadding = ButtonDefaults.TextButtonWithIconContentPadding,
         modifier = modifier.offset(x = -Spacing.m).heightIn(min = 48.dp),
     ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(Spacing.s))
-        Text(label, Modifier.roomFor(room, LocalTextStyle.current))
+        val style = LocalTextStyle.current
+        val line = with(LocalDensity.current) { style.lineHeight.toDp() }
+        Row {
+            Box(Modifier.height(line), contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = null, modifier = Modifier.requiredSize(20.dp))
+            }
+            Spacer(Modifier.width(Spacing.s))
+            Text(label, Modifier.roomFor(room, style))
+        }
     }
 }
 

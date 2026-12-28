@@ -12,6 +12,7 @@
 package app.ouilearn.ui
 
 import androidx.compose.animation.AnimatedContentScope
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -238,35 +239,51 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var cameForToday by rememberSaveable { mutableStateOf(false) }
     val waiting by container.waitingTexts.current.collectAsStateWithLifecycle()
     val opensWaiting = waiting.isNotEmpty() && !cameForToday
+    // While the tabs slide away, the one the page was opened from stays marked. Below 0 until one was open.
+    var lastTab by remember { mutableIntStateOf(tabNow) }
+    SideEffect { if (tabNow >= 0) lastTab = tabNow }
     fun isOpen(tab: Tab) = runCatching { nav.getBackStackEntry(tab.route) }.isSuccess
-    fun goToTab(tab: Tab) {
-        settingsFolder = null
+    var tabChange by remember { mutableStateOf<TabChange?>(null) }
+    fun AnimatedContentTransitionScope<NavBackStackEntry>.tabStep() = tabStep(tabChange)
+    /** Whether another tab took the page's place. */
+    fun changeTab(tab: Tab): Boolean {
         if (nav.currentDestination?.let(tab.matches) == true) {
             if (tab.route == SettingsRoute) settingsResetTick++
             val i = tabs.indexOf(tab)
             reselectTicks = reselectTicks.mapIndexed { j, n -> if (j == i) n + 1 else n }
-            return
+            return false
         }
         // A page opened from another tab waits there until that tab is opened again. Any other would be
-        // gone. A half-written card or text then stays as a draft, and one under the search comes back into view.
-        val waits = tabs.any { it !== tab && it.route != TodayRoute && isOpen(it) }
-        if (!waits && (nav.popBackStack<EditRoute>(inclusive = false) || nav.popBackStack<OwnTextRoute>(inclusive = false) || nav.popBackStack<WordListRoute>(inclusive = false))) return
+        // gone. Browse keeps none either, since it opens on its own page again. A half-written card or text
+        // then stays as a draft, and one under the search comes back into view.
+        val waits = tabs.any { it !== tab && it.route != TodayRoute && it.route != BrowseRoute && isOpen(it) }
+        if (!waits && (nav.popBackStack<EditRoute>(inclusive = false) || nav.popBackStack<OwnTextRoute>(inclusive = false) || nav.popBackStack<WordListRoute>(inclusive = false))) return false
         if (!waits) leaving.leave()
         haptics.tick()
         if (tab.route == SettingsRoute) settingsResetTick++
         // The tab a page was opened from takes it back to that tab's own page.
-        if (tab.route != TodayRoute && nav.popBackStack(tab.route, inclusive = false)) return
-        // The search, or another page of Browse, opened over a different tab goes now, rather than being
-        // what that tab comes back to.
-        if (!isOpen(tabs[TAB_BROWSE])) {
+        if (tab.route != TodayRoute && nav.popBackStack(tab.route, inclusive = false)) return true
+        if (isOpen(tabs[TAB_BROWSE])) {
+            // What was open inside Browse goes, and only its own page is kept, with the place it was scrolled to.
+            nav.popBackStack(BrowseRoute, inclusive = false)
+        } else {
+            // The search, or another page of Browse, opened over a different tab goes now, rather than being
+            // what that tab comes back to.
             while (nav.currentDestination?.let(::inBrowse) == true) if (!nav.popBackStack()) break
-            if (nav.currentDestination?.let(tab.matches) == true) return
+            if (nav.currentDestination?.let(tab.matches) == true) return true
         }
         nav.navigate(tab.route) {
             popUpTo<TodayRoute> { saveState = true }
             launchSingleTop = true
             restoreState = tab.route != TodayRoute
         }
+        return true
+    }
+    fun goToTab(tab: Tab) {
+        settingsFolder = null
+        val from = nav.currentBackStackEntry
+        val marked = tabShown(from?.destination).takeIf { it >= 0 } ?: lastTab
+        if (changeTab(tab)) tabChange = TabChange(from?.id, nav.currentBackStackEntry?.id, step = if (marked < 0) 0 else tabs.indexOf(tab) - marked)
     }
 
     // On a laptop-wide window the sidebar stays on every screen once setup is done: full on the five
@@ -322,9 +339,6 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         label = "tabs away",
     )
     val tabsGone by remember { derivedStateOf { tabsAway.value == 1f } }
-    // While the tabs slide away, the one the page was opened from stays marked. Below 0 until one was open.
-    var lastTab by remember { mutableIntStateOf(tabNow) }
-    SideEffect { if (tabNow >= 0) lastTab = tabNow }
     val pillReach = with(density) { (pill.height + PILL_GAP + PILL_BREATHING).toPx() }
     val tabFrame = TabFrame(
         padding = tabBarPadding,
@@ -413,7 +427,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             // the one asked for. A half-written card or text stays.
             val writing = runCatching { nav.getBackStackEntry<EditRoute>() }.isSuccess || runCatching { nav.getBackStackEntry<OwnTextRoute>() }.isSuccess ||
                 runCatching { nav.getBackStackEntry<WordListRoute>() }.isSuccess
-            if (!writing) nav.popBackStack(tabs[index].route, inclusive = false)
+            if (!writing && nav.popBackStack(tabs[index].route, inclusive = false)) tabChange = tabChange?.copy(to = nav.currentBackStackEntry?.id)
         }
 
         override fun openSettings(folder: String) {

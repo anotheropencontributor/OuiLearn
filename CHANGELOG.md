@@ -20,6 +20,8 @@ This version makes the word list smoother. Your progress stays as it is.
 
 - The word list opens more smoothly, and so does a change between **All**, **Words**, and **Expressions**.
 - The level stands at the same height in every row of the word list.
+- **Browse** opens on its first page when you come back to it from another tab. A card, a text, or a list you were writing stays as a draft.
+- Fixed pages sliding across each other when you left the word list, or another page in **Browse**, for another tab.
 
 ### Setup
 

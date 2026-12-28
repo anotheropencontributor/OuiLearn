@@ -157,26 +157,28 @@ class DraftAgainTest {
     /** On a tablet a page waits in its tab, and its draft can be gone on with from Today before that tab is opened again. */
     @Test
     @Config(qualifiers = "en-rGB-w1280dp-h800dp-xhdpi")
-    fun aCardThatWaitsInItsTabHasWhatWasWrittenLast() {
+    fun aTextThatWaitsInItsTabHasWhatWasWrittenLast() {
         val first = build().setup()
-        click("Browse")
-        click("Add a card")
-        val french = hasSetTextAction() and hasText("French")
-        compose.onNode(french).performTextInput("une valise")
         click("Learn")
+        click("Reading")
+        click("Add a text")
+        val field = hasSetTextAction() and hasText("The text")
+        waitFor("The text")
+        compose.onNode(field).performTextInput("Il pleut.")
+        click("Browse")
         val again = first.closedAndOpened()
-        waitFor("Browse")
-        app.container.data.forms.open(FormKind.Card).run {
-            assertEquals("une valise", found?.name)
-            write("une valise rouge", found!!.fields + ("term" to "une valise rouge"))
+        waitFor("Learn")
+        app.container.data.forms.open(FormKind.Text).run {
+            assertEquals("Il pleut.", found?.fields?.get("text"))
+            write("Il a plu.", found!!.fields + ("text" to "Il a plu."))
             leave()
             close()
         }
-        click("Browse")
-        waitFor("French")
-        compose.onNode(french).assertTextContains("une valise rouge")
-        click("Cancel")
-        assertEquals(listOf("une valise rouge"), drafts())
+        click("Learn")
+        waitFor("The text")
+        compose.onNode(field).assertTextContains("Il a plu.")
+        click("Close")
+        assertEquals(1, drafts().size)
         again.pause().stop().destroy()
     }
 

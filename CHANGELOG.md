@@ -16,6 +16,10 @@ This version makes the word list smoother. Your progress stays as it is.
 - More answers count as another way to say it, among them reflexive verbs such as « se précipiter ».
 - Fixed some inaccuracies in the notes and levels.
 
+### Reviews
+
+- **Hard**, **Good**, or **Easy** could now and then bring a card back sooner than the time before, because a day or more is taken off at random to spread the reviews out. That no longer happens. Cards already scheduled keep their dates.
+
 ### Browse and search
 
 - The word list opens more smoothly, and so does a change between **All**, **Words**, and **Expressions**.

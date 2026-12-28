@@ -1177,6 +1177,29 @@ class StudyRepositoryTest {
     }
 
     @Test
+    fun aRightAnswerIsNeverFollowedByAShorterWait() = runBlocking {
+        for (retention in listOf(0.9f, 0.95f)) {
+            val chosen = settings.copy(desiredRetention = retention)
+            for (n in 1..20) {
+                makeReview("w$n", Direction.Recognition, noon)
+                var card = card("w$n", Direction.Recognition)
+                var last = 1L
+                repeat(8) { round ->
+                    // On the day, or some days late, through the changes of the clocks.
+                    val at = card.due + (round % 3) * day
+                    val rating = if ((n + round) % 4 == 0) Rating.Hard else Rating.Good
+                    val shown = repo.preview(card, chosen, now = at).getValue(rating)
+                    card = repo.grade(card, rating, chosen, 1_000, now = at).first
+                    assertEquals(shown.memory.due, card.due)
+                    val given = shown.interval.inWholeDays
+                    assertTrue("w$n, $rating at $retention: $given days after $last", given >= last)
+                    last = given
+                }
+            }
+        }
+    }
+
+    @Test
     fun studyDaysCountALateReviewAndTheNextMorningAsADayApart() = runBlocking {
         val evening = LocalDate.of(2026, 3, 9).atTime(22, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val morning = LocalDate.of(2026, 3, 10).atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()

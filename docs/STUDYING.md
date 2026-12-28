@@ -142,6 +142,8 @@ Either way, a card given three days comes back on the third study day after its 
 
 FSRS adds some fuzz to each interval. It is seeded from the card's ID, direction, and review count (`StudyRepository.seed`), so the interval under each button is the one the card then gets. The three passing buttons share one draw, which keeps Hard no longer than Good and Good no longer than Easy.
 
+Fuzz never takes back what a card has gained, as in Anki. After Hard, Good, or Easy, an interval longer than the last one stays at least a day longer. One that is the same or a little shorter doesn't go below the last one, if the fuzz can reach it. An interval well below the last one, as after a higher target retention, stays shorter. The last interval is the time from the card's last review to its due date (`Fsrs.daysGiven`), so nothing more is stored. The rule applies as a card is answered and moves no card that is already scheduled.
+
 Flags are applied in `StudyRepository.setFlag`:
 
 | Flag | What it does | When it goes |

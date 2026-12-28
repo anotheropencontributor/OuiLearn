@@ -602,7 +602,7 @@ class PhraseDrill(
         internal val SAME_SIDES: Set<String> = setOf(
             "cela dit / ceci dit", "il n'empêche que / n'empêche que", "de manière à / de façon à + infinitif",
             "de peur que / de crainte que + (ne) subjonctif", "s'il vous plaît / s'il te plaît",
-            "je vous en prie / je t'en prie", "à tes souhaits / à vos souhaits", "à plus / A+",
+            "je vous en prie / je t'en prie", "à tes souhaits ! / à vos souhaits !", "à plus / A+",
             "tire-toi une bûche / tirez-vous une bûche", "vous n'avez pas tort, mais… / tu n'as pas tort, mais…",
             "ne t'en fais pas / ne vous en faites pas", "tu devrais / vous devriez + infinitif",
             "à ta place, je / à votre place, je + conditionnel", "tu aurais pu / vous auriez pu + infinitif",

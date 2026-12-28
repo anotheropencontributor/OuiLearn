@@ -419,7 +419,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         /**
          * What a learner types for the whole of a phrase, whatever it is stored with: « casser la tête » and
          * « me casser la tête » for « se casser la tête », « coup de bol » for « un coup de bol », « poser un lapin »
-         * for « poser un lapin à qqn », and « rouler qqn dans la farine » with or without its « (qqn) ». Every reflexive
+         * for « poser un lapin (à qqn) », and « rouler qqn dans la farine » with or without its « (qqn) ». Every reflexive
          * pronoun is « se » here. None for a single word, which has its own rules, unless it is reflexive. One with
          * hyphens is also what it is with spaces, « rendez vous ».
          */

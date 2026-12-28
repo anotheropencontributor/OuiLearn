@@ -433,7 +433,7 @@ class PhraseDrillTest {
             return drill.question(item.copy(examples = listOf(example)), PhraseExercise.Gap, Random(1))!!.alsoRight
         }
         // The indicative is no condition: « lorsque » takes it without saying so.
-        assertEquals(setOf("lorsqu'"), alsoRight("au moment où + indicatif", setOf("lorsque"), "Au moment où il est entré, on riait.", "Au moment où"))
+        assertEquals(setOf("lorsqu'"), alsoRight("au moment où", setOf("lorsque"), "Au moment où il est entré, on riait.", "Au moment où"))
         assertEquals(setOf("à défaut de"), alsoRight("faute de + nom / infinitif", setOf("à défaut de"), "Faute de temps, on annule.", "Faute de"))
         // The … at the end of a card only says that the sentence goes on.
         assertEquals(setOf("j'aimerais"), alsoRight("je voudrais…", setOf("j'aimerais…"), "Je voudrais un café.", "Je voudrais"))
@@ -535,7 +535,7 @@ class PhraseDrillTest {
         assertFalse("je pense que non" in alsoRight(PhraseKind.Expressions, Region.France, "je-crois-que-oui", "— La poste est ouverte ? — Je crois que oui."))
         assertEquals(setOf("en plus"), alsoRight(PhraseKind.LinkingWords, Region.France, "sans-compter-que", "On ne peut pas partir maintenant, sans compter qu'il pleut à verse."))
         assertFalse("je veux" in alsoRight(PhraseKind.Expressions, Region.France, "je-voudrais", "Je voudrais une baguette, s'il vous plaît."))
-        assertEquals(setOf("plein de", "des tonnes de"), alsoRight(PhraseKind.Expressions, Region.France, "un-max-de", "T'inquiète, on a un max de temps."))
+        assertEquals(setOf("plein de", "des tonnes de"), alsoRight(PhraseKind.Constructions, Region.France, "un-max-de", "T'inquiète, on a un max de temps."))
         assertEquals(emptySet(), alsoRight(PhraseKind.Expressions, Region.Quebec, "en-masse", "Inquiète-toi pas, on a du temps en masse."))
         // « Arrête de se tâter » needs « te ».
         assertEquals(emptySet(), alsoRight(PhraseKind.Expressions, Region.Quebec, "niaiser-avec-la-puck", "Arrête de niaiser avec la puck et décide-toi !"))
@@ -564,7 +564,7 @@ class PhraseDrillTest {
         for (term in listOf("bonsoir", "fier comme un paon", "genre (tic de langage)", "en chair et en os")) {
             assertEquals(PhraseShape.Other, expressions.first { it.term == term }.shape, term)
         }
-        assertEquals(PhraseShape.Verb, expressions.first { it.term == "bien s'entendre avec" }.shape)
+        assertEquals(PhraseShape.Verb, items(PhraseKind.Constructions, Region.France).first { it.term == "bien s'entendre avec" }.shape)
         assertEquals(PhraseShape.Other, items(PhraseKind.Constructions, Region.France).first { it.term == "ne… guère" }.shape)
         val linking = items(PhraseKind.LinkingWords, Region.France)
         assertEquals(PhraseShape.Clause, linking.first { it.term == "même si" }.shape)

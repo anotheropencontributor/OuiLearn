@@ -214,7 +214,7 @@ daily	lx-dejeuner-verb	# déjeuner
 daily	lx-diner-verb	# dîner
 daily	breakfast	# petit-déjeuner
 daily	lx-rendez-vous-noun	# rendez-vous
-daily	bonne-journee	# bonne journée
+daily	bonne-journee	# bonne journée !
 daily	tous-les-jours	# tous les jours
 daily	a-quelle-heure	# à quelle heure ?
 daily	etre-en-retard	# être en retard
@@ -948,7 +948,7 @@ health	lx-sain-adj	# sain
 health	lx-soin-noun	# soin
 health	lx-eternuer-verb	# éternuer
 health	coup-de-soleil	# un coup de soleil
-health	a-tes-souhaits	# à tes souhaits / à vos souhaits
+health	a-tes-souhaits	# à tes souhaits ! / à vos souhaits !
 health	lx-accoucher-verb	# accoucher
 health	lx-bien-etre-noun	# bien-être
 health	lx-cardiaque-adj	# cardiaque

@@ -71,7 +71,7 @@ class RegionalWordsTest {
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = Launch.LookUp("avoir le goût de"), onLaunchHandled = {}) }
             click("avoir le goût de + infinitif")
-            waitFor("to feel like (doing something)")
+            waitFor("to feel like (doing)")
             waitFor("Opposites")
             waitFor("avoir la flemme (de + infinitif)")
             onAllNodes(hasText("avoir la flemme (de + infinitif)")).assertCountEquals(1)

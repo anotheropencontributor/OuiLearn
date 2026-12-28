@@ -1,5 +1,5 @@
 {
- "version": 19,
+ "version": 20,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -252,8 +252,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-abimer-verb",
-   "term": "abîmer",
+   "id": "lx-endormi-adj",
+   "term": "endormi",
    "level": "B1"
   },
   {
@@ -267,18 +267,18 @@
    "level": "B1"
   },
   {
-   "id": "lx-ciseau-noun",
-   "term": "ciseaux",
+   "id": "lx-auberge-noun",
+   "term": "auberge",
    "level": "B1"
   },
   {
-   "id": "lx-sourcil-noun",
-   "term": "sourcil",
+   "id": "lx-menton-noun",
+   "term": "menton",
    "level": "B1"
   },
   {
-   "id": "lx-emballage-noun",
-   "term": "emballage",
+   "id": "lx-demarche-noun",
+   "term": "démarche",
    "level": "B1"
   },
   {
@@ -287,13 +287,13 @@
    "level": "B1"
   },
   {
-   "id": "lx-moineau-noun",
-   "term": "moineau",
+   "id": "lx-expres-adv",
+   "term": "exprès",
    "level": "B1"
   },
   {
-   "id": "lx-bijoutier-noun",
-   "term": "bijoutier",
+   "id": "lx-largeur-noun",
+   "term": "largeur",
    "level": "B1"
   },
   {
@@ -317,18 +317,18 @@
    "level": "B2"
   },
   {
-   "id": "lx-redonner-verb",
-   "term": "redonner",
+   "id": "lx-pelle-noun",
+   "term": "pelle",
    "level": "B2"
   },
   {
-   "id": "lx-affamer-verb",
-   "term": "affamer",
+   "id": "lx-afficher-verb",
+   "term": "afficher",
    "level": "B2"
   },
   {
-   "id": "lx-lointain-adj",
-   "term": "lointain",
+   "id": "lx-trafiquer-verb",
+   "term": "trafiquer",
    "level": "B2"
   },
   {
@@ -337,68 +337,68 @@
    "level": "B2"
   },
   {
-   "id": "lx-fouetter-verb",
-   "term": "fouetter",
+   "id": "lx-morsure-noun",
+   "term": "morsure",
    "level": "B2"
   },
   {
-   "id": "lx-fourgon-noun",
-   "term": "fourgon",
+   "id": "lx-miette-noun",
+   "term": "miette",
    "level": "B2"
   },
   {
-   "id": "lx-engendrer-verb",
-   "term": "engendrer",
+   "id": "lx-sondage-noun",
+   "term": "sondage",
    "level": "B2"
   },
   {
-   "id": "lx-coque-noun",
-   "term": "coque",
+   "id": "lx-lavage-noun",
+   "term": "lavage",
    "level": "B2"
   },
   {
-   "id": "lx-devise-noun",
-   "term": "devise",
+   "id": "lx-depit-noun",
+   "term": "dépit",
    "level": "B2"
   },
   {
-   "id": "lx-sommer-verb",
-   "term": "sommer",
+   "id": "lx-avorter-verb",
+   "term": "avorter",
    "level": "B2"
   },
   {
-   "id": "lx-doyen-noun",
-   "term": "doyen",
+   "id": "lx-courtoisie-noun",
+   "term": "courtoisie",
    "level": "B2"
   },
   {
-   "id": "lx-eveque-noun",
-   "term": "évêque",
+   "id": "lx-etaler-verb",
+   "term": "étaler",
    "level": "B2"
   },
   {
-   "id": "lx-portant-adj",
-   "term": "portant",
+   "id": "lx-gorgee-noun",
+   "term": "gorgée",
    "level": "B2"
   },
   {
-   "id": "lx-selectionner-verb",
-   "term": "sélectionner",
+   "id": "lx-oubli-noun",
+   "term": "oubli",
    "level": "B2"
   },
   {
-   "id": "lx-delice-noun",
-   "term": "délice",
+   "id": "lx-enfler-verb",
+   "term": "enfler",
    "level": "B2"
   },
   {
-   "id": "lx-visser-verb",
-   "term": "visser",
+   "id": "lx-conjoint-noun",
+   "term": "conjoint",
    "level": "B2"
   },
   {
-   "id": "lx-estival-adj",
-   "term": "estival",
+   "id": "lx-lenteur-noun",
+   "term": "lenteur",
    "level": "B2"
   },
   {
@@ -427,8 +427,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-piratage-noun",
-   "term": "piratage",
+   "id": "lx-assignation-noun",
+   "term": "assignation",
    "level": "C1"
   },
   {
@@ -437,13 +437,13 @@
    "level": "C1"
   },
   {
-   "id": "lx-eclaire-adj",
-   "term": "éclairé",
+   "id": "lx-affichage-noun",
+   "term": "affichage",
    "level": "C1"
   },
   {
-   "id": "lx-appater-verb",
-   "term": "appâter",
+   "id": "lx-ravage-noun",
+   "term": "ravages",
    "level": "C1"
   },
   {
@@ -452,13 +452,13 @@
    "level": "C1"
   },
   {
-   "id": "lx-envol-noun",
-   "term": "envol",
+   "id": "lx-fougueux-adj",
+   "term": "fougueux",
    "level": "C1"
   },
   {
-   "id": "lx-plomber-verb",
-   "term": "plomber",
+   "id": "lx-divertissant-adj",
+   "term": "divertissant",
    "level": "C1"
   },
   {
@@ -467,8 +467,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-paperasserie-noun",
-   "term": "paperasserie",
+   "id": "lx-sortant-adj",
+   "term": "sortant",
    "level": "C1"
   },
   {
@@ -477,28 +477,28 @@
    "level": "C1"
   },
   {
-   "id": "lx-eveil-noun",
-   "term": "éveil",
+   "id": "lx-grossierete-noun",
+   "term": "grossièreté",
    "level": "C1"
   },
   {
-   "id": "lx-bourde-noun",
-   "term": "bourde",
+   "id": "lx-envisageable-adj",
+   "term": "envisageable",
    "level": "C1"
   },
   {
-   "id": "lx-grosseur-noun",
-   "term": "grosseur",
+   "id": "lx-nuisible-adj",
+   "term": "nuisible",
    "level": "C1"
   },
   {
-   "id": "lx-vieillissement-noun",
-   "term": "vieillissement",
+   "id": "lx-urinoir-noun",
+   "term": "urinoir",
    "level": "C1"
   },
   {
-   "id": "lx-entremetteur-noun",
-   "term": "entremetteur",
+   "id": "lx-scintillant-adj",
+   "term": "scintillant",
    "level": "C1"
   },
   {
@@ -512,13 +512,13 @@
    "level": "C2"
   },
   {
-   "id": "lx-griffonner-verb",
-   "term": "griffonner",
+   "id": "lx-etinceler-verb",
+   "term": "étinceler",
    "level": "C2"
   },
   {
-   "id": "lx-rapetisser-verb",
-   "term": "rapetisser",
+   "id": "lx-plaisantin-noun",
+   "term": "plaisantin",
    "level": "C2"
   },
   {
@@ -527,8 +527,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-encastrer-verb",
-   "term": "encastrer",
+   "id": "lx-emmenagement-noun",
+   "term": "emménagement",
    "level": "C2"
   },
   {
@@ -542,8 +542,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-outrageant-adj",
-   "term": "outrageant",
+   "id": "lx-mesquinerie-noun",
+   "term": "mesquinerie",
    "level": "C2"
   },
   {
@@ -567,8 +567,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-santal-noun",
-   "term": "santal",
+   "id": "lx-reveche-adj",
+   "term": "revêche",
    "level": "C2"
   },
   {
@@ -592,13 +592,13 @@
    "level": "C2"
   },
   {
-   "id": "lx-decrochage-noun",
-   "term": "décrochage",
+   "id": "lx-debouillir-verb",
+   "term": "débouillir",
    "level": "C2"
   },
   {
-   "id": "lx-ondulant-adj",
-   "term": "ondulant",
+   "id": "lx-luminaire-noun",
+   "term": "luminaire",
    "level": "C2"
   }
  ]

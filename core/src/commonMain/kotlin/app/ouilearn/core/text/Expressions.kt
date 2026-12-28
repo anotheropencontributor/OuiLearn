@@ -663,7 +663,7 @@ internal class Expressions(private val words: WordIndex) {
             // « J'arrive ! », « oui, j'arrive », but « quand j'arrive » and « j'arrive à Lyon ».
             "j'arrive !" -> clauseEnds(text, last.end) && (before == null || before in BEFORE_SAID_ALONE)
             // « Changer de train », but « changer des pneus »; « manquer de temps », but « manquer des cours ».
-            "changer de + nom" -> last.text !in CONTRACTED && next != "la" && next != "l"
+            "changer de" -> last.text !in CONTRACTED && next != "la" && next != "l"
             // « Ce mur sert de limite », but « servir des fruits », « il sert de la soupe », and « il sert de plus en plus ».
             "servir de" -> last.text !in CONTRACTED && next !in AFTER_SERVIR && !infinitiveSoon(following)
             // « On ne peut manquer de voir » is « fail to ».
@@ -684,7 +684,7 @@ internal class Expressions(private val words: WordIndex) {
             // « Se mettre à l'aise », « à l'abri », « à sa place » say where or how, not what is started.
             "se mettre à" -> !isPlace(following) && next !in setOf("côté", "part", "plat", "nu")
             // « Il me casse les pieds », « il casse les pieds de tout le monde », but « il a cassé les pieds de la table ».
-            "casser les pieds à qqn" -> next !in OF || following.none { it in WITH_FEET }
+            "casser les pieds (à qqn)" -> next !in OF || following.none { it in WITH_FEET }
             // « Je tiens à vous remercier », « elle tient à toi », « je tiens à mes amis », but « il tient à la main », « je le tiens à distance », and
             // « s'en tenir à la loi » (to keep to it).
             "tenir à + infinitif / nom" -> before != "en" && last.text !in CONTRACTED && (tokens[i].text == "tenir" || ((before !in OBJECTS || weOrYou(text, tokens, i, before)) && (next in STRONG_PRONOUNS || (next in POSSESSIVES && (subject in SPEAKING || subject in ONLY_JE) && !isPlace(following)) || infinitiveSoon(following))))
@@ -755,7 +755,7 @@ internal class Expressions(private val words: WordIndex) {
             // « C'est chaud ! », « c'est chaud de finir à temps » (it's tricky), but « ne touche pas, c'est chaud » speaks of heat.
             "c'est chaud" -> n == 3 && startsSentence(text, tokens[i].start) && (next == null || next in OF)
             // « J'en veux à mon frère », « tu m'en veux ? », but « je m'en veux » is « s'en vouloir », and « t'en veux un ? » wants one.
-            "en vouloir à qqn" -> {
+            "en vouloir (à qqn)" -> {
                 // « Il ne peut pas m'en vouloir », but « il ne faut pas t'en vouloir » is « s'en vouloir » too.
                 val infinitive = last.text == "vouloir"
                 val reach = if (infinitive) i - 3 downTo i - WISH_REACH - 2 else i - 2 downTo i - SUBJECT_REACH
@@ -1196,7 +1196,7 @@ internal class Expressions(private val words: WordIndex) {
         /** Phrases that start a clause: « De plus, … » is « moreover », « rien de plus » is not. */
         private val CLAUSE_START = setOf(
             "de plus", "de même", "que ce soit… ou…", "n'était / n'eût été + nom", "le temps de + infinitif / que + subjonctif",
-            "à la vérité", "du reste", "cela dit / ceci dit", "fort de + nom", "et si + imparfait", "si seulement + imparfait", "non que + subjonctif", "vivement + nom / que + subjonctif",
+            "à la vérité", "du reste", "cela dit / ceci dit", "fort de", "et si + imparfait", "si seulement + imparfait", "non que + subjonctif", "vivement + nom / que + subjonctif",
         )
         /** Halves that mean something else without their « que »: « le même mot », « ça fait trois euros », « un tel homme ». */
         private val NEEDS_QUE = setOf("le même… que", "ça fait… que", "un tel… que / une telle… que")
@@ -1206,8 +1206,8 @@ internal class Expressions(private val words: WordIndex) {
         )
         /** What people say to wish someone something: after « une », most often the thing itself. */
         private val GREETINGS = setOf(
-            "bonne journée", "bonne soirée", "bonne nuit", "bon week-end", "bonne fin de semaine", "bonnes vacances !", "bon voyage !", "bonne chance !", "bon courage !", "bon appétit !",
-            "bonne année !", "joyeux Noël !", "joyeuses fêtes !", "bon après-midi", "bonne route !", "bonne continuation !", "bon retour !",
+            "bonne journée !", "bonne soirée !", "bonne nuit !", "bon week-end !", "bonne fin de semaine !", "bonnes vacances !", "bon voyage !", "bonne chance !", "bon courage !", "bon appétit !",
+            "bonne année !", "joyeux Noël !", "joyeuses fêtes !", "bon après-midi !", "bonne route !", "bonne continuation !", "bon retour !",
         )
         private val PASS_IT = setOf("passe", "passez")
         /** How far back « souhaiter » can stand: « je vous souhaite à tous une bonne journée ». */
@@ -1296,10 +1296,10 @@ internal class Expressions(private val words: WordIndex) {
             "et si + imparfait", "que de + nom", "que ne + verbe", "des plus + adjectif", "n'était / n'eût été + nom", "c'est à qui + futur",
             "pour avoir / être + participe passé", "il reste + nom", "il faut + infinitif / nom", "il y a", "il y avait",
             "faute de + nom / infinitif", "en être à + infinitif / nom", "le temps de + infinitif / que + subjonctif",
-            "se faire à", "se passer de", "changer de + nom", "manquer de + nom", "quelque chose de + adjectif", "en avoir pour…",
+            "se faire à", "se passer de", "changer de", "manquer de + nom", "quelque chose de + adjectif", "en avoir pour…",
             "servir de", "on ne peut plus + adjectif", "ce n'est pas que + subjonctif", "se mettre à", "tenir à + infinitif / nom", "être à + infinitif",
-            "il n'est pas question de + infinitif / que + subjonctif", "venir de", "rien à faire", "de nouveau", "de rien", "à plus / A+", "tant que", "lâche pas ! / lâchez pas !", "pour finir", "au fait", "au pire", "être brûlé", "c'est chaud", "en vouloir à qqn",
-            "casser les pieds à qqn", "d'ailleurs",
+            "il n'est pas question de + infinitif / que + subjonctif", "venir de", "rien à faire", "de nouveau", "de rien", "à plus / A+", "tant que", "lâche pas ! / lâchez pas !", "pour finir", "au fait", "au pire", "être brûlé", "c'est chaud", "en vouloir (à qqn)",
+            "casser les pieds (à qqn)", "d'ailleurs",
             "où est… ? / où sont… ?", "même si", "ainsi que", "plutôt que (de)", "trop bien", "vu que", "attention à",
             "tout le temps", "on y va !", "ça suffit !", "pleuvoir", "plaire",
             "cinq à sept", "petite souris", "la carte / le menu", "et comment !",

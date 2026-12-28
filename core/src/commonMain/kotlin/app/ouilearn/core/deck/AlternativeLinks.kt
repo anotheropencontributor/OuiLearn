@@ -57,7 +57,6 @@ internal val LINKS: Map<String, String> = mapOf(
     "en vue de + infinitif" to "en-vue-de",
     "énormément de + nom" to "lx-enormement-adv",
     "érigé" to "lx-eriger-verb",
-    "être débordé" to "tp-etre-debordee",
     "être déprimé" to "lx-deprime-adj",
     "être distrait" to "lx-distrait-adj",
     "être donné" to "lx-donne-adj",

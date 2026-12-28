@@ -115,7 +115,7 @@ internal val ALSO_WRITTEN: Map<String, List<String>> = mapOf(
     "ça me dit quelque chose" to listOf("te", "lui", "nous", "vous", "leur").map { "ça $it dit quelque chose" },
     "ça n'a pas de sens" to listOf("ça a pas de sens", "ça n a aucun sens", "cela n a pas de sens", "cela n a aucun sens"),
     "c'est plus fort que moi" to listOf("que toi", "que lui", "qu elle", "que nous", "que vous", "qu eux", "qu elles").map { "c est plus fort $it" },
-    "bon après-midi" to listOf("bonne après-midi"),
+    "bon après-midi !" to listOf("bonne après-midi"),
     "ce n'est que" to listOf("ce ne sont que", "ce n étaient que", "ce ne seront que", "ce ne furent que"),
     "c'est pas tes oignons / ce ne sont pas tes oignons" to listOf("mes", "tes", "ses", "nos", "vos", "leurs").flatMap {
         listOf("c est pas $it oignons", "ce sont pas $it oignons", "ce ne sont pas $it oignons", "ce n est pas $it oignons")

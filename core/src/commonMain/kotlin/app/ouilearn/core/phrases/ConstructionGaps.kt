@@ -102,7 +102,7 @@ internal object ConstructionGaps {
                     i++
                 }
                 token in NOTATION -> {
-                    // « en vouloir à qqn » is « tu m'en veux »: the person is often a pronoun before
+                    // « en vouloir (à qqn) » is « tu m'en veux »: the person is often a pronoun before
                     // the verb, so the « à » that brings it in is not part of the gap.
                     if (token == "qqn" && afterWord && parts.size > 1 && "à" in parts.last().forms) parts.removeAt(parts.lastIndex)
                     skip = WIDE

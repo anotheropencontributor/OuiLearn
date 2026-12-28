@@ -66,7 +66,8 @@ def problems(entries: dict[str, dict], listed: dict[str, list[str]]) -> list[str
                 found.append(f"tools/accepted_answers.tsv: {entry_id} « {answer} » is two answers; give each its own row")
             if not phrase and answer.lower().startswith(("a ", "an ", "the ")):
                 found.append(f"tools/accepted_answers.tsv: {entry_id} « {answer} » starts with an article")
-            if entry.get("pos") == "verbe" and not answer.startswith("to "):
+            # « Il s'avère que » is "it turns out", with no infinitive in English.
+            if entry.get("pos") == "verbe" and not answer.startswith(("to ", "it ")):
                 found.append(f"tools/accepted_answers.tsv: {entry_id} « {answer} » is a verb's answer without \"to\"")
     return found
 

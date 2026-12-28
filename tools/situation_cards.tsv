@@ -14,6 +14,7 @@ order	tp-ca-fait-combien	# ça fait combien ?
 opinion	tasse-de-the	# ce n'est pas ma tasse de thé
 opinion	valoir-la-peine	# valoir la peine
 opinion	ca-depend	# ça dépend
+opinion	pas-pire	# pas pire
 agree	avoir-raison	# avoir raison
 agree	bien-sur	# bien sûr
 agree	tp-d-acc	# d'acc
@@ -25,6 +26,7 @@ disagree	mon-oeil	# mon œil !
 disagree	pas-du-tout	# pas du tout
 disagree	tire-par-les-cheveux	# tiré par les cheveux
 hesitate	ca-depend	# ça dépend
+hesitate	si-je-ne-m-abuse	# si je ne m'abuse
 surprise	le-monde-a-l-envers	# c'est le monde à l'envers
 good-news	avoir-de-la-chance	# avoir de la chance
 good-news	bonne-fete	# bonne fête !
@@ -41,6 +43,7 @@ annoyance	il-ne-faut-pas-pousser	# il ne faut pas pousser (mémé dans les ortie
 annoyance	la-goutte-d-eau	# la goutte d'eau qui fait déborder le vase
 feelings	etre-sur-le-gros-nerf	# être sur le gros nerf
 annoyance	etre-a-bout	# être à bout
+annoyance	peter-un-cable	# péter un câble
 feelings	avoir-hate-de	# avoir hâte (de)
 feelings	avoir-la-banane	# avoir la banane
 feelings	avoir-la-peche	# avoir la pêche
@@ -49,7 +52,7 @@ feelings	broyer-du-noir	# broyer du noir
 feelings	fou-de-joie	# fou de joie / folle de joie
 feelings	coup-de-blues	# un coup de blues
 feelings	papillons-dans-l-estomac	# avoir des papillons dans l'estomac
-difficulty	tp-avoir-de-la-misere	# avoir de la misère à
+difficulty	tp-avoir-de-la-misere	# avoir de la misère à + infinitif
 difficulty	tp-fin-du-mois	# avoir du mal à boucler les fins de mois
 difficulty	pain-sur-la-planche	# avoir du pain sur la planche
 difficulty	une-autre-paire-de-manches	# c'est une autre paire de manches
@@ -58,16 +61,19 @@ difficulty	ne-pas-etre-sorti-de-l-auberge	# ne pas être sorti de l'auberge
 difficulty	ne-pas-etre-sorti-du-bois	# ne pas être sorti du bois
 difficulty	dans-de-beaux-draps	# être dans de beaux draps
 difficulty	de-la-broue-dans-le-toupet	# avoir de la broue dans le toupet
-difficulty	tp-etre-debordee	# être débordé(e)
+difficulty	tp-etre-debordee	# être débordé
 difficulty	etre-sous-l-eau	# être sous l'eau
 encourage	c-est-parti	# c'est parti !
 encourage	tenir-bon	# tenir bon
 encourage	tenir-le-coup	# tenir le coup
 encourage	valoir-la-peine	# valoir la peine
+encourage	courage-interj	# courage !
 reassure	en-faire-tout-un-fromage	# en faire tout un fromage
 reassure	pas-de-probleme	# pas de problème
+reassure	s-en-faire	# s'en faire
+reassure	c-est-du-gateau	# c'est du gâteau
 advise	garder-la-tete-froide	# garder la tête froide
-advise	mieux-vaut	# mieux vaut
+advise	mieux-vaut	# mieux vaut + infinitif
 advise	prendre-du-recul	# prendre du recul
 reproach	en-faire-tout-un-fromage	# en faire tout un fromage
 reproach	en-faire-tout-un-plat	# en faire tout un plat
@@ -95,3 +101,5 @@ unwell	tp-prendre-rendez-vous	# prendre rendez-vous
 unwell	pas-dans-son-assiette	# ne pas être dans son assiette
 unwell	malade-comme-un-chien	# malade comme un chien
 unwell	fievre-de-cheval	# une fièvre de cheval
+unwell	prendre-froid	# prendre froid
+greet	pas-pire	# pas pire

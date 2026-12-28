@@ -1008,6 +1008,13 @@ class WordMarkerTest {
             "Il est souvent en retard." to "est=etre-en-retard souvent=lx-souvent-adv en retard=etre-en-retard",
             "Es-tu sûr ?" to "Es-tu sûr=etre-sur-de",
             "Avez-vous faim ?" to "Avez-vous faim=j-ai-faim",
+            "Vous avez soif ?" to "avez soif=avoir-soif",
+            "Tu as froid ?" to "as froid=avoir-froid",
+            "J'ai eu très chaud." to "ai eu=avoir-chaud très=lx-tres-adv chaud=avoir-chaud",
+            "Il fait trop froid." to "Il fait=il-fait-froid trop=lx-trop-adv froid=il-fait-froid",
+            "Elle est de mauvaise humeur." to "est de mauvaise humeur=de-mauvaise-humeur",
+            "Débranche-le." to "Débranche=lx-debrancher-verb",
+            "C'est une amie anglaise." to "anglaise=lx-anglais-noun",
             "A-t-elle raison ?" to "A-t-elle raison=avoir-raison",
             "Tu m'en veux ?" to "m'=grammar:me en veux=en-vouloir-a",
             "Il va m'en vouloir." to "m'=grammar:me en vouloir=en-vouloir-a",
@@ -1815,7 +1822,7 @@ class WordMarkerTest {
         val texts = Reading.parse(File(deckDir(), "reading.json").readText()).texts.associateBy { it.id }
         val expected = mapOf(
             "corbeau-renard-simple" to listOf("a faim" to "j-ai-faim", "suis sûr" to "etre-sur-de", "Attention aux" to "attention-a", "La prochaine fois" to "la-prochaine-fois"),
-            "cigale-fourmi-simple" to listOf("Il fait chaud" to "il-fait-chaud", "tous les jours" to "tous-les-jours", "Il fait froid" to "il-fait-chaud", "ai faim" to "j-ai-faim"),
+            "cigale-fourmi-simple" to listOf("Il fait chaud" to "il-fait-chaud", "tous les jours" to "tous-les-jours", "Il fait froid" to "il-fait-froid", "ai faim" to "j-ai-faim"),
             "lion-rat-simple" to listOf("s'en va" to "s-en-aller", "plus tard" to "plus-tard"),
             "chaperon-rouge-simple" to listOf("n'importe qui" to "n-importe-qui"),
             "lievre-tortue-simple" to listOf("était sûr de" to "etre-sur-de", "avait le temps" to "avoir-le-temps", "Trop tard" to "trop-tard", "Rien ne sert de" to "rien-ne-sert-de", "partir à point" to "partir-a-point"),

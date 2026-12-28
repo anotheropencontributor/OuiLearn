@@ -226,4 +226,10 @@ data class BackupActivity(
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val asksRaised: Boolean = false,
+    /**
+     * How many of the cards that taught two phrases have had their progress copied to the card of the
+     * second one (`IdChanges.pairs`). 0 in every backup made before 2.2.0, so a restore copies it then.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val pairsSplit: Int = 0,
 )

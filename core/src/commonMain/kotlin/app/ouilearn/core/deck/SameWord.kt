@@ -51,7 +51,7 @@ object SameWord {
     /** The meanings of [own] that [card] doesn't have. */
     fun ownMeanings(own: Entry, card: Entry): List<String> = own.en.filterNot { mine -> parts(mine).all { right(card, it) } }
 
-    /** « avoir chaud / avoir froid » teaches two expressions, each with its English, so half of it isn't the same card. */
+    /** « moi aussi / moi non plus » teaches two phrases, each with its English, so half of it isn't the same card. */
     private fun keys(card: Entry): Set<String> {
         val pair = SLASH in card.term && card.en.any { SLASH in it }
         return AlternativeCards.keys(card.term).let { keys -> if (pair) keys.filterTo(HashSet()) { SLASH in it } else keys }

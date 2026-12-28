@@ -14,7 +14,8 @@ a search for the feminine finds it and a typed answer may give either form.
 Nouns get theirs from tools/feminine.tsv, checked by hand, and the gender mf: Lexique files the
 feminine of a person noun under the masculine, so the deck has one card for both. Adjectives get the
 singular forms forms.json files under them other than the word itself (petite, belle, vieille), or the
-one tools/feminine.tsv gives where forms.json has none. A synonym that is the card's own feminine is
+one tools/feminine.tsv gives where forms.json has none. A card for a language that has the adjective
+as a meaning (anglais) gets the adjective's in the same way, and stays masculine. A synonym that is the card's own feminine is
 dropped, since the card shows it already. build_decks.py runs it after the
 frequency and topics decks are built. --check only reports.
 """
@@ -50,12 +51,17 @@ def adjective_forms() -> dict[str, list[str]]:
     return by_id
 
 
+def is_language(entry) -> bool:
+    """Whether the card is a language, and the adjective of its people as well: « l'anglais », « une amie anglaise »."""
+    return entry.get("pos") == "nom" and any("(language)" in m for m in entry["en"]) and any("(as an adjective)" in m for m in entry["en"])
+
+
 def feminine_of(entry, listed, forms) -> tuple[list[str], bool]:
     """The entry's feminine forms, and whether it is a noun that takes either gender."""
     if entry["id"] in listed:
         return listed[entry["id"]], entry.get("pos") == "nom"
     term = entry["term"]
-    if entry.get("pos") != "adjectif" or entry.get("unlisted") or " " in term:
+    if not (entry.get("pos") == "adjectif" or is_language(entry)) or entry.get("unlisted") or " " in term:
         return [], False
     found = [f for f in forms.get(entry["id"], [])
              if f != term and f not in BEFORE_VOWEL and not f.endswith(("s", "x")) and ("-" in f) == ("-" in term)]

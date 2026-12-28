@@ -504,7 +504,7 @@ lx-alarmant-adj	alarmant	adjectif	C1		alarmante				alarming	inquiétant	rassuran
 lx-alarme-noun	alarme	nom	A2	f					alarm			
 lx-alarmer-verb	alarmer	verbe	C1						to alarm (alert)	inquiéter	rassurer	
 lx-alarmiste-adj	alarmiste	adjectif	C2						alarmist		rassurant	
-lx-albanais-noun	albanais	nom	C2	m					Albanian (language) | (as an adjective) Albanian			
+lx-albanais-noun	albanais	nom	C2	m	albanaise				Albanian (language) | (as an adjective) Albanian			
 lx-albatre-noun	albâtre	nom	C2	m					alabaster			
 lx-albatros-noun	albatros	nom	C2	m					albatross			
 lx-albinos-noun	albinos	nom	C2	mf					albino			
@@ -786,7 +786,7 @@ lx-anevrisme-noun	anévrisme	nom	C1	m					aneurysm
 lx-ange-noun	ange	nom	A2	m					angel		démon	
 lx-angelique-adj	angélique	adjectif	C2						angelic		diabolique	
 lx-angiographie-noun	angiographie	nom	C2	f					angiography			
-lx-anglais-noun	anglais	nom	A1	m					English (language) | (as an adjective) English			
+lx-anglais-noun	anglais	nom	A1	m	anglaise				English (language) | (as an adjective) English			
 lx-angle-noun	angle	nom	B1	m					angle | corner (of a street, a room)	coin		
 lx-anglican-adj	anglican	adjectif	C2		anglicane				Anglican			
 lx-anglo-saxon-adj	anglo-saxon	adjectif	C2		anglo-saxonne				Anglo-Saxon | English, English-speaking, Anglo-American			
@@ -2419,7 +2419,7 @@ lx-brancardier-noun	brancardier	nom	C2	mf	brancardière				stretcher-bearer
 lx-branche-adj	branché	adjectif	C1		branchée				(informal) trendy, hip | plugged in, connected		ringard (region: fr; register: familier)	
 lx-branche-noun	branche	nom	B1	f					branch | branch, field (of activity) | arm (of glasses)	rameau		
 lx-branchement-noun	branchement	nom	C2	m					connection, plugging in, linking up		débranchement	
-lx-brancher-verb	brancher	verbe	B1						to plug in, to connect | (informal) to chat up | (Québec, informal, se brancher) to make up one's mind		débrancher	
+lx-brancher-verb	brancher	verbe	A2						to plug in, to connect | (informal) to chat up | (Québec, informal, se brancher) to make up one's mind		débrancher	
 lx-branchie-noun	branchie	nom	C2	f					gill	ouïe		
 lx-brandir-verb	brandir	verbe	B2						to brandish, to wave			
 lx-brandy-noun	brandy	nom	C1	m					brandy	eau-de-vie		
@@ -3027,7 +3027,7 @@ lx-cata-noun	cata	nom	C2	f		familier			disaster (short for catastrophe)
 lx-cataclysme-noun	cataclysme	nom	C2	m					cataclysm	catastrophe		
 lx-cataclysmique-adj	cataclysmique	adjectif	C2						cataclysmic	catastrophique		
 lx-catacombe-noun	catacombes	nom	C1	fpl					catacombs			
-lx-catalan-noun	catalan	nom	C1	m					Catalan (language) | (as an adjective) Catalan			
+lx-catalan-noun	catalan	nom	C1	m	catalane				Catalan (language) | (as an adjective) Catalan			
 lx-catalogue-noun	catalogue	nom	B1	m					catalogue			
 lx-cataloguer-verb	cataloguer	verbe	C1						to catalogue | to pigeonhole	ranger dans une case | répertorier		
 lx-catalyseur-noun	catalyseur	nom	C2	m					catalyst			
@@ -5037,7 +5037,7 @@ lx-debouter-verb	débouter	verbe	C2						to dismiss, to reject (a plaintiff, a c
 lx-deboutonner-verb	déboutonner	verbe	C1						to unbutton		boutonner	
 lx-debraille-adj	débraillé	adjectif	C2		débraillée				untidy, slovenly, dishevelled	négligé	soigné	
 lx-debrailler-verb	se débrailler	verbe	C2						to loosen one's clothing, to become slovenly			
-lx-debrancher-verb	débrancher	verbe	B1						to unplug, to disconnect		brancher	
+lx-debrancher-verb	débrancher	verbe	A2						to unplug, to disconnect		brancher	
 lx-debrayer-verb	débrayer	verbe	C2						to declutch | to stop work, to walk out		embrayer	
 lx-debride-adj	débridé	adjectif	C2		débridée				unrestrained, unbridled	effréné		
 lx-debrider-verb	débrider	verbe	C2						to derestrict (an engine) | to jailbreak (a phone) | to unbridle		brider	
@@ -6104,7 +6104,7 @@ lx-divorce-noun	divorce	nom	A2	m					divorce		mariage
 lx-divorcer-verb	divorcer	verbe	A2						to divorce, to get divorced			
 lx-divulgation-noun	divulgation	nom	C2	f					disclosure, divulging	révélation		
 lx-divulguer-verb	divulguer	verbe	B2						to disclose, to reveal, to divulge	révéler		
-lx-dixieme-noun	dixième	nom	A2	m					tenth			
+lx-dixieme-adj	dixième	adjectif	A2						tenth			
 lx-dizaine-noun	dizaine	nom	A2	f					about ten, ten or so | ten (in arithmetic)			
 lx-djihad-noun	djihad	nom	C2	m					jihad			
 lx-djinn-noun	djinn	nom	C2	m					jinn, genie	génie		
@@ -7226,7 +7226,7 @@ lx-espacer-verb	espacer	verbe	C2						to space out, to leave gaps between | (s'e
 lx-espada-noun	espada	nom	C2	mf					matador	matador		
 lx-espadon-noun	espadon	nom	C2	m					swordfish			
 lx-espadrille-noun	espadrille	nom	C2	f					espadrille | (Québec) trainer (UK), sneaker (US)	basket (card: tp-baskets; region: fr)		
-lx-espagnol-noun	espagnol	nom	A1	m					Spanish (language) | (as an adjective) Spanish			
+lx-espagnol-noun	espagnol	nom	A1	m	espagnole				Spanish (language) | (as an adjective) Spanish			
 lx-esperance-noun	espérance	nom	C1	f					hope | (espérance de vie) life expectancy | expected value (in mathematics)	espoir	désespérance (register: littéraire) | désespoir	
 lx-esperer-verb	espérer	verbe	A2						to hope, to hope for		désespérer	
 lx-espiegle-adj	espiègle	adjectif	C2						mischievous, playful	malicieux | taquin		
@@ -8037,7 +8037,7 @@ lx-flageolet-noun	flageolet	nom	C2	m					flageolet bean | flageolet (small flute
 lx-flagrant-adj	flagrant	adjectif	C1		flagrante				flagrant, blatant, glaring, obvious, evident	évident		
 lx-flair-noun	flair	nom	C1	m					sense of smell | intuition, sixth sense	odorat		
 lx-flairer-verb	flairer	verbe	C1						to sniff, to scent | to sense, to smell (danger, a bargain)	renifler		
-lx-flamand-noun	flamand	nom	C2	m					Flemish (language) | (as an adjective) Flemish			
+lx-flamand-noun	flamand	nom	C2	m	flamande				Flemish (language) | (as an adjective) Flemish			
 lx-flamant-noun	flamant	nom	C2	m					flamingo	flamant rose		
 lx-flambant-adj	flambant	adjectif	C2		flambante				(flambant neuf) brand new | flaming, blazing			
 lx-flambeau-noun	flambeau	nom	C1	m					torch (passer le flambeau: to pass on the torch) | candlestick	torche		
@@ -8651,7 +8651,7 @@ lx-gaufrette-noun	gaufrette	nom	C2	f					wafer
 lx-gaufrier-noun	gaufrier	nom	C2	m					waffle iron			
 lx-gaule-noun	gaule	nom	C2	f					long pole | fishing rod	perche | canne à pêche		
 lx-gauler-verb	gauler	verbe	C2						to beat down (fruit, with a pole) | (informal) to catch, to nab			
-lx-gaulois-noun	gaulois	nom	C1	m					Gaulish (language) | Gaul | (as an adjective) Gaulish			
+lx-gaulois-noun	gaulois	nom	C1	m	gauloise				Gaulish (language) | Gaul | (as an adjective) Gaulish			
 lx-gaver-verb	gaver	verbe	C1						to force-feed | to stuff | (se gaver) to stuff oneself | (informal) to get on (someone's) nerves			
 lx-gay-noun	gay	nom	B1	m					gay (homosexual person) | (as an adjective) gay			
 lx-gaz-noun	gaz	nom	A2	m					gas | flatulence | (Québec, informal) petrol (UK), gasoline (US)			
@@ -9303,7 +9303,7 @@ lx-hebdomadaire-adj	hebdomadaire	adjectif	B1						weekly
 lx-hebdomadaire-noun	hebdomadaire	nom	C2	m					weekly (magazine, newspaper)	hebdo (register: familier)		
 lx-heberger-verb	héberger	verbe	B2						to put up, to accommodate | to host (a website)	loger		
 lx-hebraique-adj	hébraïque	adjectif	C2						Hebrew, Hebraic			
-lx-hebreu-noun	hébreu	nom	C1	m					Hebrew (language) | (as an adjective) Hebrew			
+lx-hebreu-noun	hébreu	nom	C1	m					Hebrew (language) | (as an adjective) Hebrew			The adjective has no feminine of its own. French uses « hébraïque » instead: la langue hébraïque.
 lx-hecatombe-noun	hécatombe	nom	C2	f					slaughter, bloodbath | hecatomb	massacre | carnage		
 lx-hectare-noun	hectare	nom	C1	m					hectare			
 lx-heler-verb	héler	verbe	C2						to hail (call out loudly)			
@@ -11589,7 +11589,7 @@ lx-mandarine-noun	mandarine	nom	B1	f					mandarin orange
 lx-mandat-noun	mandat	nom	B2	m					mandate, term of office | warrant | money order			
 lx-mandataire-noun	mandataire	nom	C2	mf					proxy, representative, agent	représentant		
 lx-mandater-verb	mandater	verbe	C2						to commission, to appoint, to give a mandate to			
-lx-mandchou-noun	mandchou	nom	C2	m					Manchu (language) | (as an adjective) Manchu			
+lx-mandchou-noun	mandchou	nom	C2	m	mandchoue				Manchu (language) | (as an adjective) Manchu			
 lx-mander-verb	mander	verbe	C1			soutenu			(dated) to summon | to send word	convoquer		
 lx-mandibule-noun	mandibule	nom	C2	f					mandible			
 lx-mandoline-noun	mandoline	nom	C2	f					mandolin | vegetable slicer, mandoline			
@@ -14498,7 +14498,7 @@ lx-portrait-noun	portrait	nom	B1	m					portrait | description
 lx-portrait-robot-noun	portrait-robot	nom	C1	m					identikit picture, composite sketch			
 lx-portraitiste-noun	portraitiste	nom	C2	mf					portraitist			
 lx-portuaire-adj	portuaire	adjectif	C2						port, harbour (zone portuaire: port area)			
-lx-portugais-noun	portugais	nom	A2	m					Portuguese (language) | (as an adjective) Portuguese			
+lx-portugais-noun	portugais	nom	A2	m	portugaise				Portuguese (language) | (as an adjective) Portuguese			
 lx-pose-noun	pose	nom	B1	f					pose (for a photo) | installation, fitting			
 lx-poser-verb	poser	verbe	A2						to put down | to ask (a question) | to pose			
 lx-poseur-adj	poseur	adjectif	C2		poseuse				affected, pretentious	prétentieux		

@@ -11,6 +11,8 @@ This version makes the word list smoother. Your progress stays as it is.
 - Expressions with a tu and a vous form now show both in their title, such as « ça te dit ? / ça vous dit ? » and « excusez-moi / excuse-moi ». A tap on either one in a text opens the card.
 - Cards are now written the same way. Labels such as *informal* come first, each sense has a line of its own, and British and American words are marked where they stand side by side. Nouns of several words give their plural, and abbreviations their full form.
 - About 30 phrases that need something after them, such as « faire partie de », moved from the expressions to the constructions.
+- Five cards that held two phrases, such as « avoir chaud / avoir froid » and « brancher / débrancher », are now two cards each. If you knew the old card, you know both new ones, and your notes on it are on both.
+- The cards of languages such as « l'anglais » and « l'espagnol » also show the feminine of the adjective: « anglaise », « espagnole ».
 - More answers count as another way to say it, among them reflexive verbs such as « se précipiter ».
 - Fixed some inaccuracies in the notes and levels.
 

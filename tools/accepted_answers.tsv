@@ -696,6 +696,8 @@ avoir-beau-jeu-de	to have an easy job
 avoir-besoin-de	to have need of
 avoir-besoin-de	to require
 avoir-besoin-de	to be in need of
+avoir-chaud	to feel hot
+avoir-chaud	to be warm
 avoir-de-la-chance	to be fortunate
 avoir-de-la-chance	to be in luck
 avoir-de-la-chance	to get lucky
@@ -734,6 +736,7 @@ avoir-envie-de	to crave
 avoir-envie-de	to desire
 avoir-envie-de	to have the urge to
 avoir-envie-de	to feel like having
+avoir-froid	to feel cold
 avoir-gain-de-cause	to win the case
 avoir-gain-de-cause	to be proven right
 avoir-gain-de-cause	to be proved right
@@ -2344,7 +2347,6 @@ de-bonne-humeur	to be in a good humour
 de-bonne-humeur	to be cheerful
 de-bonne-humeur	to be in a good temper
 de-bonne-humeur	to be in good humour
-de-bonne-humeur	to be in a foul mood
 de-charybde-en-scylla	to jump from the frying pan into the fire
 de-charybde-en-scylla	out of the frying pan and into the fire
 de-charybde-en-scylla	out of the frying pan into the fire
@@ -2398,6 +2400,8 @@ de-maniere-a	so that
 de-maniere-a	in such a manner as to
 de-maniere-a	in such a way that
 de-maniere-a	in a manner that
+de-mauvaise-humeur	to be in a foul mood
+de-mauvaise-humeur	to be in a bad temper
 de-meme	in like manner
 de-meme	equally
 de-meme	by the same token
@@ -4283,15 +4287,15 @@ il-fait-bon	it's good to
 il-fait-bon	it feels good to
 il-fait-bon	it's lovely to
 il-fait-bon	it's enjoyable to
-il-fait-chaud	it's cold out
 il-fait-chaud	it's hot out
 il-fait-chaud	it's warm
 il-fait-chaud	the weather is hot
 il-fait-chaud	it's warm out
 il-fait-chaud	it's hot outside
-il-fait-chaud	it's cold outside
-il-fait-chaud	the weather is cold
 il-fait-chaud	the weather is warm
+il-fait-froid	it's cold out
+il-fait-froid	it's cold outside
+il-fait-froid	the weather is cold
 il-fait-nuit	it gets dark
 il-fait-nuit	it's dark outside
 il-fait-nuit	it is night
@@ -14731,8 +14735,6 @@ tp-baskets	tennis shoes
 tp-bcp	great deal
 tp-boite-de-nuit	disco
 tp-bon-marche	low-cost
-tp-brancher	to connect
-tp-brancher	to disconnect
 tp-bras-de-fer	showdown
 tp-bras-de-fer	power struggle
 tp-bras-de-fer	trial of strength

@@ -255,6 +255,7 @@ entry avoir-droit-a
 entry avoir-du-front
 entry avoir-du-mal-a
 entry avoir-envie-de
+entry avoir-froid
 entry avoir-gain-de-cause
 entry avoir-hate-de
 entry avoir-honte-de
@@ -292,6 +293,7 @@ entry avoir-peur-de
 entry avoir-plus-d-une-corde-a-son-arc
 entry avoir-raison
 entry avoir-raison-de
+entry avoir-soif
 entry avoir-soin-de
 entry avoir-sommeil
 entry avoir-son-voyage
@@ -737,6 +739,7 @@ entry de-la-part-de-qui
 entry de-luxe
 entry de-malheur
 entry de-maniere-a
+entry de-mauvaise-humeur
 entry de-meme
 entry de-nouveau
 entry de-peur-que
@@ -1454,6 +1457,7 @@ entry il-est-question-de
 entry il-est-temps-de
 entry il-fait-bon
 entry il-fait-chaud
+entry il-fait-froid
 entry il-fait-nuit
 entry il-faut-infinitif
 entry il-faut-que

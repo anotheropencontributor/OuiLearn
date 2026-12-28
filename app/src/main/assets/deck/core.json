@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 55,
+ "version": 56,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -16101,9 +16101,9 @@
    "id": "j-ai-faim",
    "type": "expression",
    "level": "A1",
-   "term": "avoir faim / avoir soif",
+   "term": "avoir faim",
    "en": [
-    "to be hungry / to be thirsty"
+    "to be hungry"
    ],
    "examples": [
     {
@@ -16122,6 +16122,32 @@
      "register": "familier",
      "region": "fr",
      "card": "fr-avoir-la-dalle"
+    }
+   ],
+   "notes": "French uses avoir, not être: j'ai faim, j'ai soif, j'ai chaud, j'ai froid, j'ai peur, j'ai 30 ans.",
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "avoir-soif",
+   "type": "expression",
+   "level": "A1",
+   "term": "avoir soif",
+   "en": [
+    "to be thirsty"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai soif, tu as de l'eau ?",
+     "en": "I'm thirsty, do you have any water?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mourir de soif",
+     "register": "familier",
+     "note": "To be dying of thirst."
     }
    ],
    "notes": "French uses avoir, not être: j'ai faim, j'ai soif, j'ai chaud, j'ai froid, j'ai peur, j'ai 30 ans.",
@@ -27022,14 +27048,51 @@
    "id": "il-fait-chaud",
    "type": "expression",
    "level": "A1",
-   "term": "il fait chaud / il fait froid",
+   "term": "il fait chaud",
    "en": [
-    "it's hot / it's cold (the weather)"
+    "it's hot (the weather)"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait trop chaud pour courir aujourd'hui.",
+     "en": "It's too hot to run today."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "il fait froid"
+    }
+   ],
+   "notes": "For the weather, French uses faire: il fait beau, il fait mauvais. For how you feel, it uses avoir: j'ai chaud, j'ai froid.",
+   "tags": [
+    "weather and colour idioms"
+   ],
+   "accept": [
+    "it's hot out",
+    "it's warm",
+    "the weather is hot",
+    "it's warm out",
+    "it's hot outside",
+    "the weather is warm"
+   ]
+  },
+  {
+   "id": "il-fait-froid",
+   "type": "expression",
+   "level": "A1",
+   "term": "il fait froid",
+   "en": [
+    "it's cold (the weather)"
    ],
    "examples": [
     {
      "fr": "Il fait froid ce matin, prends ton manteau.",
      "en": "It's cold this morning, take your coat."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "il fait chaud"
     }
    ],
    "notes": "For the weather, French uses faire: il fait beau, il fait mauvais. For how you feel, it uses avoir: j'ai chaud, j'ai froid.",
@@ -27038,14 +27101,8 @@
    ],
    "accept": [
     "it's cold out",
-    "it's hot out",
-    "it's warm",
-    "the weather is hot",
-    "it's warm out",
-    "it's hot outside",
     "it's cold outside",
-    "the weather is cold",
-    "the weather is warm"
+    "the weather is cold"
    ]
   },
   {
@@ -44573,14 +44630,19 @@
    "id": "de-bonne-humeur",
    "type": "expression",
    "level": "B1",
-   "term": "être de bonne humeur / être de mauvaise humeur",
+   "term": "être de bonne humeur",
    "en": [
-    "to be in a good mood / to be in a bad mood"
+    "to be in a good mood"
    ],
    "examples": [
     {
-     "fr": "Ne lui parle pas avant son café, il est de mauvaise humeur.",
-     "en": "Don't talk to him before he's had his coffee, he's in a bad mood."
+     "fr": "Elle chante toujours quand elle est de bonne humeur.",
+     "en": "She always sings when she's in a good mood."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "être de mauvaise humeur"
     }
    ],
    "uses": [
@@ -44594,8 +44656,7 @@
     "to be in a good humour",
     "to be cheerful",
     "to be in a good temper",
-    "to be in good humour",
-    "to be in a foul mood"
+    "to be in good humour"
    ]
   },
   {
@@ -45004,23 +45065,28 @@
    "id": "avoir-chaud",
    "type": "expression",
    "level": "A1",
-   "term": "avoir chaud / avoir froid",
+   "term": "avoir chaud",
    "en": [
-    "to be hot / to be cold (a person)"
+    "to be hot (a person)"
    ],
    "examples": [
-    {
-     "fr": "Tu as froid ? Prends mon pull.",
-     "en": "Are you cold? Take my jumper."
-    },
     {
      "fr": "J'ai trop chaud, j'ouvre la fenêtre.",
      "en": "I'm too hot, I'm opening the window."
     }
    ],
-   "notes": "French says « avoir » for how a person feels and « faire » for the weather: « il fait froid ».",
+   "antonyms": [
+    {
+     "term": "avoir froid"
+    }
+   ],
+   "notes": "French says « avoir » for how a person feels and « faire » for the weather: « il fait chaud ».",
    "tags": [
     "health and sleep"
+   ],
+   "accept": [
+    "to feel hot",
+    "to be warm"
    ]
   },
   {
@@ -89216,6 +89282,63 @@
    ],
    "accept": [
     "tailcoat"
+   ]
+  },
+  {
+   "id": "de-mauvaise-humeur",
+   "type": "expression",
+   "level": "B1",
+   "term": "être de mauvaise humeur",
+   "en": [
+    "to be in a bad mood"
+   ],
+   "examples": [
+    {
+     "fr": "Ne lui parle pas avant son café, il est de mauvaise humeur.",
+     "en": "Don't talk to him before he's had his coffee, he's in a bad mood."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "être de bonne humeur"
+    }
+   ],
+   "uses": [
+    "feelings"
+   ],
+   "tags": [
+    "feelings"
+   ],
+   "accept": [
+    "to be in a foul mood",
+    "to be in a bad temper"
+   ]
+  },
+  {
+   "id": "avoir-froid",
+   "type": "expression",
+   "level": "A1",
+   "term": "avoir froid",
+   "en": [
+    "to be cold (a person)"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as froid ? Prends mon pull.",
+     "en": "Are you cold? Take my jumper."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "avoir chaud"
+    }
+   ],
+   "notes": "French says « avoir » for how a person feels and « faire » for the weather: « il fait froid ».",
+   "tags": [
+    "health and sleep"
+   ],
+   "accept": [
+    "to feel cold"
    ]
   }
  ]

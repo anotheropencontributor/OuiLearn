@@ -45,7 +45,7 @@ View models don't read platform resources. A message for the screen is an enum, 
 | `mistakes.json` | Common mistakes, their explanations and drills | by hand |
 | `gender.json` | Endings, exceptions, and words that change meaning, for Le or la | by hand |
 | `vocabulary_check.json` | The words of the vocabulary check in setup | `tools/build_vocabulary_check.py` |
-| `ids.json` | Content IDs that were renamed or retired, and cards that an update gave to one region | by hand |
+| `ids.json` | Content IDs that were renamed or retired, cards that became two, and cards that an update gave to one region | by hand |
 
 The format and the build steps are in [CONTENT.md](CONTENT.md).
 
@@ -53,7 +53,7 @@ The format and the build steps are in [CONTENT.md](CONTENT.md).
 
 `AppData.start()` runs these steps in the background on every start:
 
-1. `IdUpdater.update()` moves progress from renamed IDs ([below](#learner-data-and-ids)).
+1. `PairSplitter` copies progress from the cards that taught two phrases to the card of the second one, once for each ([DATA.md](DATA.md#cards-of-two-phrases)). Then `IdUpdater.update()` moves progress from renamed IDs ([below](#learner-data-and-ids)).
 2. `DeckRepository.installBundledDecks()` installs or updates the decks. If that fails, on a full disk for example, the cards already there stay in use and the next start tries again.
 3. A restore that was cut short is finished ([DATA.md](DATA.md#restoring-and-taking-only-the-notes)).
 4. `CardSplitter` copies progress to the cards that were split by region, once ([DATA.md](DATA.md#cards-split-by-region)).
@@ -102,7 +102,7 @@ What matters only on one device, such as the choices in a trainer, places in tex
 
 `ProgressWriter` is also the `Saver` that `StudyRepository`, `DeckRepository`, and `SettingsRepository` save the learner's changes through. It keeps a change that can't be saved and tries it again ([DATA.md](DATA.md#when-a-change-cant-be-saved)). A new kind of change goes through `saver.save` too. Its block may run a second time, so one that adds a row first looks whether it is there. What the app notes for itself, such as the time of the last backup, uses `SettingsRepository.record`, which fails at once instead.
 
-A restore, a reset, `IdUpdater`, or `CardSplitter` writes the stores' tables inside its own transaction through `Progress.replacing`. That waits for earlier saves and reads the stores back afterwards.
+A restore, a reset, `IdUpdater`, `PairSplitter`, or `CardSplitter` writes the stores' tables inside its own transaction through `Progress.replacing`. That waits for earlier saves and reads the stores back afterwards.
 
 `RouteScreen` shows every page under `UnsavedNotice`, on every platform. The notice reads `DataServices.unsaved`, and its **Try again** calls `retryUnsaved`.
 

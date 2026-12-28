@@ -437,8 +437,8 @@ class PhraseDrillTest {
         assertEquals(setOf("à défaut de"), alsoRight("faute de + nom / infinitif", setOf("à défaut de"), "Faute de temps, on annule.", "Faute de"))
         // The … at the end of a card only says that the sentence goes on.
         assertEquals(setOf("j'aimerais"), alsoRight("je voudrais…", setOf("j'aimerais…"), "Je voudrais un café.", "Je voudrais"))
-        // « il fait chaud » shares its card with « il fait froid » and says the opposite.
-        assertEquals(setOf("on gèle"), alsoRight("il fait chaud / il fait froid", setOf("il fait chaud", "il fait froid", "on gèle"), "Il fait froid ce matin.", "Il fait froid"))
+        // « moi aussi » shares its card with « moi non plus » and says the opposite.
+        assertEquals(setOf("moi itou"), alsoRight("moi aussi / moi non plus", setOf("moi aussi", "moi non plus", "moi itou"), "Tu pars ? Moi aussi.", "Moi aussi"))
         assertEquals(
             setOf("ceci dit", "malgré tout"),
             alsoRight("cela dit / ceci dit", setOf("cela dit", "ceci dit", "malgré tout"), "C'était lent. Cela dit, c'était bon.", "Cela dit"),

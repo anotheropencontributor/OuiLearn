@@ -90,7 +90,6 @@ class Figures private constructor(private val value: Long, private val ending: S
             1L -> listOf("lx-premier-adj", "lx-premier-noun")
             // « Second » is the other word for « deuxième ».
             2L -> listOf("lx-deuxieme-adj", "lx-second-adj")
-            10L -> listOf("lx-dixieme-noun")
             in HAND_WRITTEN -> listOf(ordinal(n).replace('è', 'e'))
             else -> listOf("lx-${ordinal(n).replace('è', 'e')}-adj")
         }

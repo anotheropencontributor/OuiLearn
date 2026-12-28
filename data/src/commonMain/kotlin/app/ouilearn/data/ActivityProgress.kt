@@ -117,6 +117,8 @@ class ActivityProgress(
         val cardsSplit: Boolean = false,
         /** Whether [EarlierAsks] has been through the cards, saved and restored in the same way. */
         val asksRaised: Boolean = false,
+        /** How many of `IdChanges.pairs` [PairSplitter] has been through, saved and restored in the same way. */
+        val pairsSplit: Int = 0,
         /** The last restore whose cards are here, by the time it began; see [SettingsRepository.finishRestore]. */
         val restored: Long = Long.MIN_VALUE,
     ) {
@@ -403,6 +405,7 @@ class ActivityProgress(
             readingDates = it.readingDates,
             cardsSplit = now.cardsSplit,
             asksRaised = now.asksRaised,
+            pairsSplit = now.pairsSplit,
         )
     }
 
@@ -420,6 +423,12 @@ class ActivityProgress(
 
     /** Notes that [EarlierAsks] is done, in the database only; see [replace]. */
     internal suspend fun markAsksRaised() = save(read().copy(asksRaised = true))
+
+    /** How many pairs [PairSplitter] has done, from the database. */
+    internal suspend fun pairsSplit(): Int = read().pairsSplit
+
+    /** Notes that [PairSplitter] has done the first [pairs], in the database only; see [replace]. */
+    internal suspend fun markPairsSplit(pairs: Int) = save(read().copy(pairsSplit = pairs))
 
     /**
      * Takes the counts from a backup, in the database only: call it through [Progress.replacing].
@@ -440,6 +449,7 @@ class ActivityProgress(
             restChecked = backup?.restDaysThrough?.takeIf { restDays != null && it >= 0 } ?: Long.MIN_VALUE,
             cardsSplit = backup?.cardsSplit == true,
             asksRaised = backup?.asksRaised == true,
+            pairsSplit = backup?.pairsSplit?.coerceAtLeast(0) ?: 0,
             restored = restore,
         )
         if (backup == null) return save(days)
@@ -484,8 +494,11 @@ class ActivityProgress(
         }
     }
 
-    /** Clears everything, in the database only; see [replace]. The cards are new again, so none is left to split or to raise. */
-    suspend fun clear() = save(State(cardsSplit = true, asksRaised = true))
+    /**
+     * Clears everything, in the database only; see [replace]. The cards are new again, so none is left to
+     * split or to raise, not even of the [pairs] there are.
+     */
+    suspend fun clear(pairs: Int) = save(State(cardsSplit = true, asksRaised = true, pairsSplit = pairs))
 
     /** One more of [kind] today, and of the one tense, topic, lesson, or text [of] when given. */
     private fun counted(s: State, kind: RoutineKind, day: Long = today(), of: String? = null): State {
@@ -543,12 +556,13 @@ class ActivityProgress(
         const val REST_CHECKED = "rest_checked"
         const val CARDS_SPLIT = "cards_split"
         const val ASKS_RAISED = "asks_raised"
+        const val PAIRS_SPLIT = "pairs_split"
         const val RESTORED = "restored"
 
         /** All of them, apart from those that begin with [DAY_PREFIX]. */
         internal val COUNTS = setOf(
             GENDER, MISTAKES, SITUATIONS, CONJUGATION, EXPRESSIONS, CONSTRUCTIONS, LINKING, DAY, READ_TODAY_DAY,
-            CELEBRATED, GOAL_CHECKED, REST_CHECKED, CARDS_SPLIT, ASKS_RAISED, RESTORED,
+            CELEBRATED, GOAL_CHECKED, REST_CHECKED, CARDS_SPLIT, ASKS_RAISED, PAIRS_SPLIT, RESTORED,
         )
 
         internal suspend fun save(db: OuiDatabase, s: State) {
@@ -596,6 +610,7 @@ class ActivityProgress(
             if (s.restChecked != Long.MIN_VALUE) put(REST_CHECKED, s.restChecked)
             if (s.cardsSplit) put(CARDS_SPLIT, 1)
             if (s.asksRaised) put(ASKS_RAISED, 1)
+            if (s.pairsSplit > 0) put(PAIRS_SPLIT, s.pairsSplit.toLong())
             if (s.restored != Long.MIN_VALUE) put(RESTORED, s.restored)
         }
 
@@ -626,6 +641,7 @@ class ActivityProgress(
                 restChecked = counts[REST_CHECKED] ?: Long.MIN_VALUE,
                 cardsSplit = CARDS_SPLIT in counts,
                 asksRaised = ASKS_RAISED in counts,
+                pairsSplit = int(PAIRS_SPLIT),
                 restored = counts[RESTORED] ?: Long.MIN_VALUE,
             )
         }

@@ -106,6 +106,21 @@ class RelatedPagesTest : RoundTests() {
         assertFalse(shown.any { it.startsWith("passé composé il") }, "$shown")
     }
 
+    /** The language is masculine, so the title has one article, and the adjective's feminine stands under it. */
+    @Test
+    fun aLanguageShowsTheFeminineOfItsAdjective() = play({ EntryScreen("lx-anglais-noun", onBack = {}, onEdit = {}) }) {
+        waitUntil("shows the feminine", timeoutMillis = 30_000) { texts().any { it.startsWith("feminine anglaise") } }
+        assertTrue(texts().any { it == "l’anglais" }, "${texts()}")
+    }
+
+    /** Each leads to its opposite. */
+    @Test
+    fun avoirChaudLeadsToAvoirFroid() = play({ EntryScreen("avoir-chaud", onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {
+        waitFor("avoir froid")
+        press("avoir froid")
+        assertEquals("avoir-froid", opened.single().id)
+    }
+
     /** « En raison de » is a linking word in Browse and in the trainer of that name, and no idiom here. */
     @Test
     fun linkingWordsHaveAHeadingOfTheirOwn() = play({ EntryScreen("lx-raison-noun", onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {

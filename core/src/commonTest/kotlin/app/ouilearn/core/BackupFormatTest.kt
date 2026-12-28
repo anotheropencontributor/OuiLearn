@@ -355,6 +355,17 @@ class BackupFormatTest {
         assertEquals(true, BackupFile.decodeJson(json).activity?.cardsSplit)
     }
 
+    /** A backup without it is from before cards of two phrases were split, so its progress is copied. */
+    @Test
+    fun splitPairsAreCountedOnceTheyHaveBeenSplit() {
+        val backup = read("1.0.0-rc.12.ouilearn")
+        val activity = assertNotNull(backup.activity)
+        assertEquals(0, activity.pairsSplit)
+        assertTrue("pairsSplit" !in BackupFile.encodeJson(backup))
+        val json = BackupFile.encodeJson(backup.copy(activity = activity.copy(pairsSplit = 5)))
+        assertEquals(5, BackupFile.decodeJson(json).activity?.pairsSplit)
+    }
+
     /** A backup without it is from before lists of words, so the words it has waiting were asked for one by one. */
     @Test
     fun raisedAsksAreNotedOnlyOnceTheyHaveBeenRaised() {

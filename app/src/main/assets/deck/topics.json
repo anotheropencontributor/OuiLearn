@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 47,
+ "version": 48,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -5430,26 +5430,6 @@
    ],
    "accept": [
     "to freeze"
-   ]
-  },
-  {
-   "id": "tp-brancher",
-   "type": "word",
-   "level": "A2",
-   "term": "brancher / débrancher",
-   "en": [
-    "to plug in / to unplug"
-   ],
-   "examples": [
-    {
-     "fr": "Tu peux brancher mon téléphone ?",
-     "en": "Can you plug my phone in?"
-    }
-   ],
-   "pos": "verbe",
-   "accept": [
-    "to connect",
-    "to disconnect"
    ]
   },
   {
@@ -10968,7 +10948,7 @@
     "million",
     "milliard",
     "billion",
-    "lx-dixieme-noun",
+    "lx-dixieme-adj",
     "lx-virgule-noun",
     "lx-pourcentage-noun",
     "lx-kilo-noun",
@@ -11664,6 +11644,7 @@
     "tp-lunettes-de-soleil",
     "tp-coucher-de-soleil",
     "il-fait-chaud",
+    "il-fait-froid",
     "lx-mouille-adj",
     "coup-de-soleil",
     "lx-arc-en-ciel-noun",
@@ -13343,6 +13324,7 @@
     "lx-manger-verb",
     "lx-soif-noun",
     "j-ai-faim",
+    "avoir-soif",
     "lx-alcool-noun",
     "lx-appetit-noun",
     "lx-boucher-noun",
@@ -14294,7 +14276,6 @@
     "tp-reseaux-sociaux",
     "tp-en-ligne",
     "tp-planter",
-    "tp-brancher",
     "tp-cliquer-sur",
     "tp-wifi",
     "tp-identifiant",
@@ -14411,7 +14392,9 @@
     "qc-adresse-courriel",
     "carte-sim",
     "au-telephone",
-    "laisser-un-message"
+    "laisser-un-message",
+    "lx-brancher-verb",
+    "lx-debrancher-verb"
    ],
    "title_fr": "Technologie et Internet",
    "summary_fr": "Téléphones, ordinateurs, applis, comptes et vie en ligne."

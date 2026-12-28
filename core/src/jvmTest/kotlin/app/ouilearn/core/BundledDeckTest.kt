@@ -911,11 +911,36 @@ class BundledDeckTest {
             val card = cards.getValue(id)
             // One gender and no feminine, or the title and the typed answer have nothing to agree with.
             assertTrue(Articles.hasGender(card), id)
-            assertTrue(card.feminine.isEmpty(), id)
+            assertTrue(card.feminine.isEmpty() || card.hasFeminineAsAdjective, id)
             val masculine = card.gender == Gender.Masculine
             val articles = if (id in NounsWithoutUn.WITH_DU) listOf(if (masculine) "du " else "de la ", "de l'") else listOf(if (masculine) "le " else "la ", "l'")
             assertTrue(Articles.withArticle(card) in articles.map { it + card.term }, "$id: ${Articles.withArticle(card)}")
         }
+    }
+
+    /** « Français » is an adjective with its feminine, and « l'anglais » has the adjective's beside it. */
+    @Test
+    fun aLanguageShowsTheFeminineOfItsAdjective() {
+        val cards = all.associateBy { it.id }
+        assertEquals(
+            mapOf(
+                "lx-albanais-noun" to "albanaise", "lx-anglais-noun" to "anglaise", "lx-catalan-noun" to "catalane", "lx-espagnol-noun" to "espagnole",
+                "lx-flamand-noun" to "flamande", "lx-gaulois-noun" to "gauloise", "lx-mandchou-noun" to "mandchoue", "lx-portugais-noun" to "portugaise",
+            ),
+            all.filter { it.hasFeminineAsAdjective }.associate { it.id to it.feminine.single() },
+        )
+        val anglais = cards.getValue("lx-anglais-noun")
+        assertEquals("l'anglais", Articles.withArticle(anglais))
+        assertEquals("anglais / anglaise", anglais.shownTerm())
+        for (typed in listOf("anglais", "l'anglais", "anglaise")) assertEquals(Verdict.Correct, AnswerChecker().checkFrench(typed, anglais, Region.France).verdict, typed)
+        assertFalse(GenderTrainer.asks(anglais, Region.France, emptySet()))
+    }
+
+    @Test
+    fun everyOrdinalIsAnAdjective() {
+        val ordinals = all.filter { it.en.first() in setOf("second", "third", "fifth", "ninth", "tenth", "eleventh", "twentieth") && it.term.endsWith("ième") }
+        assertEquals(setOf("deuxième", "troisième", "cinquième", "neuvième", "dixième", "onzième", "vingtième"), ordinals.map { it.term }.toSet())
+        assertTrue(ordinals.all { it.pos == "adjectif" && it.gender == null }, ordinals.toString())
     }
 
     @Test

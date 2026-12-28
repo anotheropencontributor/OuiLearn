@@ -136,6 +136,33 @@ class IdRegistryTest {
         assertEquals(changes.split.keys, changes.split.keys.filter { it in known.getValue("entry") }.toSet())
     }
 
+    /**
+     * What a device has copied is saved as a number of these pairs, so one taken out or put in between
+     * would leave a learner without what they know. Add a new pair at the end, here as well.
+     */
+    @Test
+    fun aCardOfTwoPhrasesHasACardForEach() {
+        val pairs = changes.pairs.map { it.from to it.to }
+        assertEquals(
+            listOf(
+                "avoir-chaud" to "avoir-froid",
+                "j-ai-faim" to "avoir-soif",
+                "il-fait-chaud" to "il-fait-froid",
+                "de-bonne-humeur" to "de-mauvaise-humeur",
+                "tp-brancher" to "lx-debrancher-verb",
+            ),
+            pairs,
+        )
+        val entries = index.flatMap { DeckParser.parse(File(deckDir, it.file).readText()).entries }.associateBy { it.id }
+        for ((from, to) in pairs) {
+            val first = entries[changes.entries.current(from)] ?: error("$from has gone")
+            val second = entries[changes.entries.current(to)] ?: error("$to isn't in the content")
+            assertTrue(first.id != second.id && " / " !in first.term && " / " !in second.term, "${first.term}, ${second.term}")
+            assertEquals(first.level, second.level, "someone who learnt both at one level finds both there")
+        }
+        assertTrue(pairs.none { (_, to) -> pairs.any { it.first == to } }, "No copy may be copied again")
+    }
+
     /** A learner is asked about these by name, so each has to be a card that belongs to a region or did. */
     @Test
     fun cardsThatBecameRegionalAreStillThere() {

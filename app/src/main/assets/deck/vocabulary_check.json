@@ -1,5 +1,5 @@
 {
- "version": 20,
+ "version": 21,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -122,8 +122,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-nourriture-noun",
-   "term": "nourriture",
+   "id": "lx-sonner-verb",
+   "term": "sonner",
    "level": "A2"
   },
   {
@@ -222,8 +222,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-arriere-adj",
-   "term": "arrière",
+   "id": "lx-disparition-noun",
+   "term": "disparition",
    "level": "B1"
   },
   {
@@ -267,13 +267,13 @@
    "level": "B1"
   },
   {
-   "id": "lx-auberge-noun",
-   "term": "auberge",
+   "id": "lx-ciseau-noun",
+   "term": "ciseaux",
    "level": "B1"
   },
   {
-   "id": "lx-menton-noun",
-   "term": "menton",
+   "id": "lx-sourcil-noun",
+   "term": "sourcil",
    "level": "B1"
   },
   {

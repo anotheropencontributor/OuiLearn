@@ -99,7 +99,7 @@ class AlternativeCardsTest {
         assertEquals("compte", open("se rendre compte", realise, card))
         assertNull(open("se rendre compte", word("calculer", "calculer", "to count", "verbe"), card), "the English says something else")
         assertEquals("devoir", open("devoir + infinitif", word("falloir", "il faut que", "must"), word("devoir", "devoir", "must", "verbe")))
-        assertTrue("avoir soif" in AlternativeCards.keys("avoir faim / avoir soif"))
+        assertTrue("moi non plus" in AlternativeCards.keys("moi aussi / moi non plus"))
     }
 
     @Test

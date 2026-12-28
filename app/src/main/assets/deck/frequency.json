@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 65,
+ "version": 66,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -34155,6 +34155,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "anglaise"
    ]
   },
   {
@@ -64425,7 +64428,7 @@
   {
    "id": "lx-brancher-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "brancher",
    "en": [
     "to plug in, to connect",
@@ -80450,6 +80453,9 @@
      "fr": "J'apprends l'espagnol.",
      "en": "I'm learning Spanish."
     }
+   ],
+   "feminine": [
+    "espagnole"
    ]
   },
   {
@@ -121433,7 +121439,7 @@
   {
    "id": "lx-debrancher-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "débrancher",
    "en": [
     "to unplug, to disconnect"
@@ -216510,6 +216516,9 @@
      "fr": "J'apprends le portugais avec une amie.",
      "en": "I'm learning Portuguese with a friend."
     }
+   ],
+   "feminine": [
+    "portugaise"
    ]
   },
   {
@@ -226306,23 +226315,22 @@
    ]
   },
   {
-   "id": "lx-dixieme-noun",
+   "id": "lx-dixieme-adj",
    "type": "word",
    "level": "A2",
    "term": "dixième",
    "en": [
     "tenth"
    ],
-   "pos": "nom",
+   "pos": "adjectif",
    "rank": 8903,
-   "gender": "m",
    "tags": [
     "fréquence"
    ],
    "examples": [
     {
-     "fr": "C'est un dixième du prix normal.",
-     "en": "It's a tenth of the normal price."
+     "fr": "C'est la dixième fois que tu me le demandes.",
+     "en": "That's the tenth time you've asked me."
     }
    ]
   },
@@ -266615,7 +266623,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "The adjective has no feminine of its own. French uses « hébraïque » instead: la langue hébraïque."
   },
   {
    "id": "lx-parabole-noun",
@@ -289117,6 +289126,9 @@
      "fr": "Elle parle le catalan depuis l'enfance.",
      "en": "She has spoken Catalan since childhood."
     }
+   ],
+   "feminine": [
+    "catalane"
    ]
   },
   {
@@ -299291,6 +299303,9 @@
      "fr": "Certains mots français viennent du gaulois.",
      "en": "Some French words come from Gaulish."
     }
+   ],
+   "feminine": [
+    "gauloise"
    ]
   },
   {
@@ -305564,6 +305579,9 @@
      "fr": "Elle parle albanais avec ses parents.",
      "en": "She speaks Albanian with her parents."
     }
+   ],
+   "feminine": [
+    "albanaise"
    ]
   },
   {
@@ -388020,6 +388038,9 @@
      "fr": "À Bruges, on parle le flamand.",
      "en": "In Bruges, people speak Flemish."
     }
+   ],
+   "feminine": [
+    "flamande"
    ]
   },
   {
@@ -438677,6 +438698,9 @@
      "fr": "Très peu de gens parlent encore le mandchou.",
      "en": "Very few people still speak Manchu."
     }
+   ],
+   "feminine": [
+    "mandchoue"
    ]
   },
   {

@@ -60,6 +60,22 @@ class ListMatcherTest {
         assertEquals("rater son train", one("rater son train = to miss one’s train").term)
     }
 
+    /** As a list has them side by side, and as the card and the export for Anki had them until 2.2.0. */
+    @Test
+    fun twoPhrasesOnOneLineLeadToBothCards() {
+        for ((line, cards) in mapOf(
+            "avoir chaud / avoir froid = to be hot / to be cold (a person)" to listOf("avoir-chaud", "avoir-froid"),
+            "avoir faim/avoir soif" to listOf("j-ai-faim", "avoir-soif"),
+            "il fait chaud / il fait froid = it's hot / it's cold (the weather)" to listOf("il-fait-chaud", "il-fait-froid"),
+            "être de bonne humeur / être de mauvaise humeur" to listOf("de-bonne-humeur", "de-mauvaise-humeur"),
+            "brancher / débrancher = to plug in / to unplug" to listOf("lx-brancher-verb", "lx-debrancher-verb"),
+        )) assertEquals(cards, assertIs<ListMatch.Near>(match(line), line).entries.map { it.id }, line)
+        assertEquals("avoir-froid", one("avoir froid = to be cold").id)
+        assertEquals("lx-dixieme-adj", one("dixième = tenth").id)
+        for (line in listOf("l'anglais", "anglais / anglaise = English", "anglaise = English")) assertEquals("lx-anglais-noun", one(line).id, line)
+        assertEquals(ListMatch.None, match("avoir chaud / avoir zzz"))
+    }
+
     @Test
     fun aFeminineFindsTheCardItIsOn() {
         val actor = one("un acteur = actor")

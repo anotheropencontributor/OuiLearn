@@ -295,7 +295,7 @@ class RestDaysTest {
         // Kept in the database and in a backup.
         progress.flush()
         val backup = activity.export()
-        progress.replacing { activity.clear() }
+        progress.replacing { activity.clear(pairs = 0) }
         progress.replacing { activity.replace(backup) }
         activity.catchUpRestDays(today, routine)
         assertEquals(counted(today), streak(today, routine))

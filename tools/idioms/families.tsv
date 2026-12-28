@@ -113,9 +113,10 @@ autres-chats-a-fouetter	avoir d'autres chats à fouetter	animal idioms
 avaler-des-couleuvres	avaler des couleuvres	animal idioms, talking and lies
 avec-le-recul	avec le recul	time phrases
 avec-plaisir	avec plaisir	greetings, reactions
-avoir-chaud	avoir chaud / avoir froid	health and sleep
+avoir-chaud	avoir chaud	health and sleep
 avoir-de-la-chance	avoir de la chance	everyday idioms
 avoir-du-front	avoir du front tout le tour de la tête	body idioms, looks and character
+avoir-froid	avoir froid	health and sleep
 avoir-gain-de-cause	avoir gain de cause	news and society, formal phrases
 avoir-hate-de	avoir hâte (de)	feelings
 avoir-la-banane	avoir la banane	food idioms, feelings
@@ -141,6 +142,7 @@ avoir-lieu	avoir lieu	time phrases
 avoir-mal-aux-cheveux	avoir mal aux cheveux	body idioms, food idioms, health and sleep
 avoir-plus-d-une-corde-a-son-arc	avoir plus d'une corde à son arc	object idioms
 avoir-raison	avoir raison	reactions
+avoir-soif	avoir soif	food idioms
 avoir-soin-de	avoir soin (de)	formal phrases
 avoir-sommeil	avoir sommeil	health and sleep
 avoir-son-voyage	avoir son voyage	feelings
@@ -338,7 +340,7 @@ dans-le-besoin	dans le besoin	work and money
 de-bon-coeur	de bon cœur	body idioms, adverb phrases
 de-bon-gre	de bon gré	adverb phrases
 de-bonne-heure	de bonne heure	time phrases
-de-bonne-humeur	être de bonne humeur / être de mauvaise humeur	feelings
+de-bonne-humeur	être de bonne humeur	feelings
 de-charybde-en-scylla	tomber de Charybde en Scylla	effort and trouble, formal phrases
 de-coutume	de coutume	time phrases
 de-fil-en-aiguille	de fil en aiguille	object idioms, time phrases, adverb phrases
@@ -350,6 +352,7 @@ de-la-broue-dans-le-toupet	avoir de la broue dans le toupet	body idioms, work an
 de-la-part-de-qui	c'est de la part de qui ?	talking and lies
 de-luxe	de luxe	work and money
 de-malheur	de malheur	reactions
+de-mauvaise-humeur	être de mauvaise humeur	feelings
 de-nouveau	de nouveau	time phrases
 de-propos-delibere	de propos délibéré	formal phrases, adverb phrases
 de-renom	de renom	news and society
@@ -589,7 +592,8 @@ honteux-et-confus	honteux et confus	feelings
 hors-d-haleine	hors d'haleine	health and sleep
 hors-ligne	hors ligne	adverb phrases
 huile-sur-le-feu	jeter de l'huile sur le feu	food idioms, weather and colour idioms, love and quarrels
-il-fait-chaud	il fait chaud / il fait froid	weather and colour idioms
+il-fait-chaud	il fait chaud	weather and colour idioms
+il-fait-froid	il fait froid	weather and colour idioms
 il-fait-nuit	il fait nuit	weather and colour idioms, time phrases
 il-mouille	il mouille	weather and colour idioms
 il-n-y-a-pas-de-quoi	il n'y a pas de quoi	greetings, reactions
@@ -599,7 +603,7 @@ il-pleut	il pleut	weather and colour idioms
 il-pleut-a-verse	il pleut à verse	weather and colour idioms
 il-va-de-soi	il va de soi (que)	reactions, formal phrases
 il-y-a-belle-lurette	il y a belle lurette	time phrases
-j-ai-faim	avoir faim / avoir soif	food idioms
+j-ai-faim	avoir faim	food idioms
 j-arrive	j'arrive !	reactions, time phrases
 jamais-de-la-vie	jamais de la vie !	reactions
 jamais-deux-sans-trois	jamais deux sans trois	number idioms, proverbs

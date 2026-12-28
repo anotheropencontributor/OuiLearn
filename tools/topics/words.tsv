@@ -556,7 +556,8 @@ shopping	vintage	# vintage
 shopping	fromagerie	# fromagerie
 shopping	petite-annonce	# petite annonce
 shopping	service-apres-vente	# service après-vente
-weather	il-fait-chaud	# il fait chaud / il fait froid
+weather	il-fait-chaud	# il fait chaud
+weather	il-fait-froid	# il fait froid
 weather	lx-mouille-adj	# mouillé
 weather	coup-de-soleil	# un coup de soleil
 weather	lx-arc-en-ciel-noun	# arc-en-ciel
@@ -1225,7 +1226,8 @@ food	lx-eau-noun	# eau
 food	lx-faim-noun	# faim
 food	lx-manger-verb	# manger
 food	lx-soif-noun	# soif
-food	j-ai-faim	# avoir faim / avoir soif
+food	j-ai-faim	# avoir faim
+food	avoir-soif	# avoir soif
 food	lx-alcool-noun	# alcool
 food	lx-appetit-noun	# appétit
 food	lx-boucher-noun	# boucher
@@ -3028,6 +3030,8 @@ money	gagner-de-l-argent	# gagner de l'argent
 work	gagner-de-l-argent	# gagner de l'argent
 education	poser-une-question	# poser une question
 tech	laisser-un-message	# laisser un message
+tech	lx-brancher-verb	# brancher
+tech	lx-debrancher-verb	# débrancher
 daily	venir-chercher	# venir chercher
 travel	venir-chercher	# venir chercher
 travel	bon-retour	# bon retour !

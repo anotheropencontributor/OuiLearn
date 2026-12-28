@@ -220,7 +220,7 @@ class RoutineStepsTest {
         progress.activity.recordGenderRight()
         withTimeout(10_000) { progress.activity.routineDays.first { it.isNotEmpty() } }
         tracker.whileErasing {
-            progress.replacing(all = true) { progress.activity.clear() }
+            progress.replacing(all = true) { progress.activity.clear(pairs = 0) }
             progress.activity.recordGenderRight()
             delay(300)
             settings.reset()

@@ -18,3 +18,7 @@ is plain JSON.
 
 `2.0.0-beta.2.ouilearn` has a text of the learner's own and a routine in weeks with its first week in
 use, which are free notes of the kinds `Text` and `Course`. It is plain JSON too.
+
+`2.1.1.ouilearn` has the cards of « avoir chaud » and « avoir froid », and says that cards of two
+phrases have been split (`pairsSplit`). It also holds what 2.1.0 added: `asksRaised` and the settings
+`show_explicit_meanings`, `easier_follows_pace`, and `follow_fold`. It is plain JSON.

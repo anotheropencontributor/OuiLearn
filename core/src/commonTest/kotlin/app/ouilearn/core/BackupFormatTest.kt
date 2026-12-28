@@ -224,6 +224,18 @@ class BackupFormatTest {
         assertEquals(note.id to 1, routine.course to routine.week)
     }
 
+    /** With what an update has already done once, so that a restore doesn't do it again. */
+    @Test
+    fun backupsFrom211HoldWhatTheUpdateHasDone() {
+        val backup = read("2.1.1.ouilearn")
+        assertEquals(setOf("avoir-chaud", "avoir-froid"), backup.cards.map { it.entryId }.filter { it.startsWith("avoir-") }.toSet())
+        val activity = assertNotNull(backup.activity)
+        assertTrue(activity.cardsSplit && activity.asksRaised)
+        assertEquals(5, activity.pairsSplit)
+        assertEquals(mapOf("show_explicit_meanings" to "false", "easier_follows_pace" to "true", "follow_fold" to "true"), backup.settings - read("2.0.0-notes.ouilearn").settings.keys)
+        assertEquals(bytes("2.1.1.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
+    }
+
     /** One without free notes keeps the format that every version since 0.1.0 reads. */
     @Test
     fun onlyFreeNotesRaiseTheVersion() {

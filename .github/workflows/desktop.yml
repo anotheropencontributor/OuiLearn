@@ -331,7 +331,7 @@ jobs:
           # Without sound, the French voice exits with 4 once it has made speech. Any other answer says that
           # it can't run in the Flatpak, which then falls back on eSpeak NG without a word.
           code=0
-          flatpak-builder --user --run flatpak-build "desktop/packaging/flatpak/$id.yml" \
+          flatpak-builder --run flatpak-build "desktop/packaging/flatpak/$id.yml" \
             /app/lib/ouilearn/lib/app/resources/french-voice/ouilearn-french-voice 1 <<< 'ma sœur a mal au cœur' || code=$?
           [ "$code" = 4 ] || echo "::warning::The French voice answered $code instead of 4 in the Flatpak. Install the bundle and listen to it."
           # With the runtime's repository named in the bundle, installing it also works on a system

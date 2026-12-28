@@ -26,6 +26,8 @@ import app.ouilearn.data.db.PART_ALL
 import app.ouilearn.data.db.PART_PHRASES
 import app.ouilearn.data.db.PART_SENTENCES
 import app.ouilearn.data.db.PART_WORDS
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 
 /**
  * Reads the new cards that can come on the study day from [dayStart] to [dayEnd], in the order they come,
@@ -59,8 +61,12 @@ internal class NewCardReader(
      */
     suspend fun read(topic: String?): List<CardEntity> {
         if (random) return part(PART_ALL, topic)
-        val words = openingFirst(part(PART_WORDS, topic), topic)
-        val phrases = part(PART_PHRASES, topic)
+        // Each goes through every new card. Both at once is most of what a learner waits for when a session opens.
+        val (first, phrases) = coroutineScope {
+            val phrases = async { part(PART_PHRASES, topic) }
+            part(PART_WORDS, topic) to phrases.await()
+        }
+        val words = openingFirst(first, topic)
         return if (words.isEmpty() || phrases.isEmpty()) words + phrases else mixed(words, phrases)
     }
 

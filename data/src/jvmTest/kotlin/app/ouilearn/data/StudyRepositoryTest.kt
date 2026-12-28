@@ -1185,7 +1185,7 @@ class StudyRepositoryTest {
                 var card = card("w$n", Direction.Recognition)
                 var last = 1L
                 repeat(8) { round ->
-                    // On the day, or some days late, through the changes of the clocks.
+                    // On the day, or some days late.
                     val at = card.due + (round % 3) * day
                     val rating = if ((n + round) % 4 == 0) Rating.Hard else Rating.Good
                     val shown = repo.preview(card, chosen, now = at).getValue(rating)

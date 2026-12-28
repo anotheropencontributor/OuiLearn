@@ -113,7 +113,7 @@ class SteadyClockTest {
     /** Springs cut their time to whole milliseconds. */
     @Test
     fun aSpringTakesEvenSteps() {
-        for ((rate, step) in listOf(60 to 17L, 90 to 11L, 120 to 8L, 144 to 7L)) {
+        for ((rate, step) in listOf(60 to 17L, 75 to 13L, 90 to 11L, 120 to 8L, 144 to 7L, 165 to 6L, 240 to 4L)) {
             // Frames come up to a fifth of a millisecond early or late.
             val early = Random(rate)
             val waits = LongArray(200) { 1_000_000_000L / rate + early.nextLong(-200_000, 200_000) }
@@ -125,7 +125,7 @@ class SteadyClockTest {
     /** The navigation keeps how far a slide has come as a fraction of it, and works the time out from that again. */
     @Test
     fun aPageTakesEvenSteps() {
-        for ((rate, step) in listOf(60 to 17, 90 to 11, 120 to 8, 144 to 7)) {
+        for ((rate, step) in listOf(60 to 17, 75 to 13, 90 to 11, 120 to 8, 144 to 7, 165 to 6, 240 to 4)) {
             val times = playTimes(rate)
             assertTrue("$rate Hz: $times", times.size > rate / 4)
             assertEquals("$rate Hz: $times", setOf(step), times.zipWithNext { a, b -> b - a }.toSet())

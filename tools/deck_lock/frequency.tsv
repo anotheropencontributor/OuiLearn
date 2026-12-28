@@ -1596,7 +1596,7 @@ lx-bagel-noun	bagel	nom	C1	m					bagel
 lx-bagnard-noun	bagnard	nom	C2	mf	bagnarde				convict	forçat		
 lx-bagne-noun	bagne	nom	C2	m					penal colony, convict prison | (c'est le bagne) it's slave labour			
 lx-bagnole-noun	bagnole	nom	B1	f		familier			car, wheels	caisse (region: fr; register: familier) | voiture | auto		
-lx-bague-noun	bague	nom	A2	f					ring			
+lx-bague-noun	bague	nom	A2	f					ring (for the finger)			
 lx-baguer-verb	baguer	verbe	C2						to ring (a bird), to tag | to put a ring on			
 lx-baguette-noun	baguette	nom	A1	f					baguette, French stick | stick, wand | chopstick			
 lx-bahut-noun	bahut	nom	C1	m					(informal) school | sideboard, chest | (informal) lorry, big car			
@@ -3055,7 +3055,7 @@ lx-catho-noun	catho	nom	C2	mf		familier			Catholic
 lx-catholicisme-noun	catholicisme	nom	C2	m					Catholicism			
 lx-catholique-adj	catholique	adjectif	B1						Catholic			
 lx-catin-noun	catin	nom	C1	f		littéraire		yes	harlot, slattern, whore | (Québec, informal, dated) doll, mannequin, dummy			
-lx-caucasien-adj	caucasien	adjectif	C1		caucasienne				of the Caucasus, Caucasian (from the Caucasus)			
+lx-caucasien-adj	caucasien	adjectif	C1		caucasienne				of the Caucasus			
 lx-cauchemar-noun	cauchemar	nom	A2	m					nightmare		rêve	
 lx-cauchemardesque-adj	cauchemardesque	adjectif	C2						nightmarish			
 lx-causalite-noun	causalité	nom	C2	f					causality			
@@ -3309,7 +3309,7 @@ lx-chatoyant-adj	chatoyant	adjectif	C2		chatoyante				shimmering, iridescent
 lx-chatrer-verb	châtrer	verbe	C2						to castrate	castrer | émasculer		
 lx-chatte-noun	chatte	nom	C1	f					she-cat, female cat			« Un chat » is the usual word for any cat.
 lx-chatterton-noun	chatterton	nom	C2	m					insulating tape			
-lx-chaud-adj	chaud	adjectif	A1		chaude				warm, hot | heated, fierce | (informal) keen, game | (Québec, informal) drunk		froid	
+lx-chaud-adj	chaud	adjectif	A1		chaude				warm, hot | heated, fierce | (informal) keen, eager | (Québec, informal) drunk		froid	
 lx-chaud-noun	chaud	nom	B2	m					heat, warmth		froid	
 lx-chaudement-adv	chaudement	adverbe	C2						warmly, heartily	vivement		
 lx-chaudiere-noun	chaudière	nom	C1	f					boiler | (Québec) bucket, pail	seau		
@@ -3423,7 +3423,7 @@ lx-chinook-noun	chinook	nom	C2	m					chinook (warm wind of the Rockies) | Chinoo
 lx-chiot-noun	chiot	nom	A2	m					puppy			
 lx-chiotte-noun	chiottes	nom	B2	fpl		vulgaire		yes	bog, toilet | (slang, une chiotte) car			
 lx-chiper-verb	chiper	verbe	C2			familier			to pinch, to swipe	piquer		
-lx-chipie-noun	chipie	nom	C2	f		familier			mischievous girl, little madam (UK) | spiteful woman, spiteful girl			
+lx-chipie-noun	chipie	nom	C2	f		familier			mischievous girl, little pest | spiteful woman, spiteful girl			
 lx-chipoter-verb	chipoter	verbe	C2			familier			to quibble | to pick at one's food | to haggle			
 lx-chique-noun	chiqué	nom	C2	m		familier	fr		sham, put-on | (c'est du chiqué) it's all an act	comédie		
 lx-chiquer-verb	chiquer	verbe	C2						to chew (tobacco)			
@@ -4509,7 +4509,7 @@ lx-cosmonaute-noun	cosmonaute	nom	C1	mf					cosmonaut	astronaute
 lx-cosmopolite-adj	cosmopolite	adjectif	C2						cosmopolitan			
 lx-cosmos-noun	cosmos	nom	C1	m					cosmos, universe	univers		
 lx-cosse-noun	cosse	nom	C2	f					pod (seed case)	gousse		
-lx-costard-noun	costard	nom	C1	m		familier	fr		suit (clothes)			
+lx-costard-noun	costard	nom	C1	m		familier	fr		suit (worn by a man)			
 lx-costaud-adj	costaud	adjectif	B2		costaude	familier			strong, sturdy, strapping	fort | robuste		
 lx-costume-noun	costume	nom	A2	m					suit (worn by a man) | costume, fancy dress | traditional dress	habit (region: qc)		
 lx-costumer-verb	costumer	verbe	C2						to dress (someone) up | (se costumer en) to dress up as (costumé: in fancy dress)			
@@ -4658,7 +4658,7 @@ lx-crache-adj	craché	adjectif	C1		crachée	familier			(tout craché) the spitti
 lx-cracher-verb	cracher	verbe	B1						to spit			
 lx-cracheur-noun	cracheur	nom	C2	mf	cracheuse				spitter | (cracheur de feu) fire-eater			
 lx-crachoir-noun	crachoir	nom	C2	m					spittoon			
-lx-crack-noun	crack	nom	B2	m		familier			champion, ace, expert | crack	champion		
+lx-crack-noun	crack	nom	B2	m		familier			champion, ace, expert | crack (drug)	champion		
 lx-crade-adj	crade	adjectif	C1			familier			filthy, grotty	dégueulasse (register: populaire)	nickel (region: fr; register: familier)	
 lx-crado-adj	crado	adjectif	C2			familier			filthy, grubby	crados | sale | dégueulasse (register: populaire)	propre	
 lx-craie-noun	craie	nom	B1	f					chalk			
@@ -5292,7 +5292,7 @@ lx-degradation-noun	dégradation	nom	C1	f					damage, deterioration | degradatio
 lx-degrader-verb	dégrader	verbe	C1						to damage, to deface | to degrade | to demote (a soldier) | (se dégrader) to deteriorate	endommager	réparer	
 lx-degrafer-verb	dégrafer	verbe	C2						to unfasten, to unhook, to undo	détacher	agrafer	
 lx-degraisser-verb	dégraisser	verbe	C2						to remove the fat from, to degrease | (informal) to slim down (staff)			
-lx-degre-noun	degré	nom	A2	m					degree (of temperature, of an angle)			
+lx-degre-noun	degré	nom	A2	m					degree (of temperature, of an angle, of difficulty)			
 lx-degringoler-verb	dégringoler	verbe	C1						(informal) to tumble down | (informal) to plummet, to collapse | to rush down (the stairs)	dévaler	grimper	
 lx-degriser-verb	dégriser	verbe	C2						to sober up	dessaouler	enivrer	
 lx-deguerpir-verb	déguerpir	verbe	C1						to clear off, to scram, to run off			
@@ -7020,7 +7020,7 @@ lx-enveloppe-noun	enveloppe	nom	A2	f					envelope
 lx-envelopper-verb	envelopper	verbe	B2						to wrap, to wrap up | to envelop, to surround	emballer	déballer	
 lx-envenimer-verb	envenimer	verbe	C1						to inflame, to aggravate (a quarrel, a situation) | (s'envenimer) to turn nasty, to fester	aggraver	apaiser	
 lx-envergure-noun	envergure	nom	C1	f					wingspan | scale, scope | calibre, stature (of a person)			
-lx-envers-noun	envers	nom	B1	m					reverse, wrong side (of a fabric) | back (of a page, a coin)			Also the grammar word « envers »: towards, to.
+lx-envers-noun	envers	nom	B1	m					reverse, wrong side (of a fabric) | back (of a page, a card)			Also the grammar word « envers »: towards, to.
 lx-envi-noun	envi	nom	C2	m					(à l'envi) each trying to outdo the other			
 lx-enviable-adj	enviable	adjectif	C2						enviable			
 lx-envie-noun	envie	nom	A1	f					desire, urge (avoir envie de: to feel like) | craving | envy	désir		
@@ -7275,7 +7275,7 @@ lx-estomac-noun	estomac	nom	A2	m					stomach
 lx-estomper-verb	estomper	verbe	C1						to blur, to dim, to soften | (s'estomper) to fade, to become blurred		accentuer	
 lx-estrade-noun	estrade	nom	C1	f					platform, podium | (Québec, les estrades) stands, bleachers			
 lx-estragon-noun	estragon	nom	C2	m					tarragon			
-lx-estropie-adj	estropié	adjectif	C1		estropiée				maimed, crippled	infirme		
+lx-estropie-adj	estropié	adjectif	C1		estropiée				maimed, crippled	infirme		Said of a person, this word can offend. « Handicapé » is preferred today.
 lx-estropier-verb	estropier	verbe	C1						to maim, to cripple | to mangle (a word, a name)	mutiler		
 lx-estuaire-noun	estuaire	nom	C2	m					estuary			
 lx-esturgeon-noun	esturgeon	nom	C2	m					sturgeon			
@@ -8102,7 +8102,7 @@ lx-flot-noun	flot	nom	B2	m					stream, flood | (à flot) afloat
 lx-flottant-adj	flottant	adjectif	C1		flottante				floating | loose, flowing (clothes, hair) | vague, wavering			
 lx-flotte-noun	flotte	nom	B1	f					fleet | (informal) water | (informal) rain			
 lx-flottement-noun	flottement	nom	C2	m					wavering, hesitation | flapping, fluttering | floating (of a currency)	hésitation		
-lx-flotter-verb	flotter	verbe	B1						to float | to flutter, to wave		couler	
+lx-flotter-verb	flotter	verbe	B1						to float | to flutter, to wave (in the wind)		couler	
 lx-flotteur-noun	flotteur	nom	C2	m					float			
 lx-flou-adj	flou	adjectif	B2		floue				fuzzy, blurred, blurry, unclear		net	
 lx-flouer-verb	flouer	verbe	C2						to swindle, to con	duper		
@@ -8332,7 +8332,7 @@ lx-franc-tireur-noun	franc-tireur	nom	C2	m					irregular (soldier), sniper | mav
 lx-francais-adj	français	adjectif	A1		française				French | (le français) French (language)			
 lx-franchement-adv	franchement	adverbe	B1						frankly, sincerely | firmly, without hesitation | really, downright, outright	sincèrement		
 lx-franchir-verb	franchir	verbe	B1						to clear, to cross (a line), to pass (an obstacle etc.) | to cover (a distance)			
-lx-franchise-noun	franchise	nom	B2	f					frankness, honesty | excess (UK), deductible (US) (on insurance) | franchise	honnêteté	hypocrisie	
+lx-franchise-noun	franchise	nom	B2	f					frankness, honesty | excess (UK), deductible (US) (in insurance) | franchise	honnêteté	hypocrisie	
 lx-franchiser-verb	franchiser	verbe	C2						to franchise			
 lx-frange-noun	frange	nom	B1	f					fringe (of hair, on fabric) | edge			
 lx-frangin-noun	frangin	nom	B1	mf	frangine	familier	fr		brother, bro | (frangine) sister, sis	frérot (register: familier) | frère		
@@ -8853,7 +8853,7 @@ lx-gnole-noun	gnôle	nom	C1	f		populaire	fr		hooch, firewater
 lx-gnome-noun	gnome	nom	C1	m					gnome			
 lx-gnon-noun	gnon	nom	C2	m		populaire			blow, bash | dent			
 lx-gnou-noun	gnou	nom	C2	m					gnu (large antelope)			
-lx-go-noun	go	nom	C1	m					go (board game)	jeu de go		
+lx-go-noun	go	nom	C1	m					Go (board game)	jeu de go		
 lx-goal-noun	goal	nom	C2	m		familier			goalkeeper	gardien de but | gardien | portier		
 lx-gobelet-noun	gobelet	nom	B1	m					cup, tumbler, beaker			
 lx-gobelin-noun	gobelin	nom	C1	m					goblin | Gobelins tapestry	farfadet | lutin		
@@ -9029,7 +9029,7 @@ lx-grenouille-noun	grenouille	nom	A2	f					frog
 lx-gres-noun	grès	nom	C2	m					sandstone | stoneware			
 lx-gresillement-noun	grésillement	nom	C2	m					sizzling | crackling (radio interference)			
 lx-gresiller-verb	grésiller	verbe	C2						to sizzle, to crackle	crépiter		
-lx-greve-noun	grève	nom	B1	f					strike | shore, bank (of a river)			
+lx-greve-noun	grève	nom	B1	f					strike (by workers) | shore, bank (of a river)			
 lx-greviste-noun	gréviste	nom	C2	mf					striker, someone on strike			
 lx-gribouillage-noun	gribouillage	nom	C2	m					scribble, scrawl, doodle	gribouillis		
 lx-gribouiller-verb	gribouiller	verbe	C2						to scribble, to scrawl, to doodle	griffonner		
@@ -10118,11 +10118,11 @@ lx-infini-adj	infini	adjectif	B2		infinie				infinite, endless		limité
 lx-infini-noun	infini	nom	C1	m					infinity | (à l'infini) endlessly			
 lx-infiniment-adv	infiniment	adverbe	B2						infinitely, immensely			
 lx-infinite-noun	infinité	nom	C2	f					infinity, endlessness | (une infinité de) an endless number of	multitude		
-lx-infirme-adj	infirme	adjectif	C1						disabled, infirm		valide	
+lx-infirme-adj	infirme	adjectif	C1						(physically) disabled		valide	« Handicapé » is preferred today: this word can offend.
 lx-infirmer-verb	infirmer	verbe	C2						to invalidate, to disprove | (in law) to quash, to overturn	réfuter	confirmer	
 lx-infirmerie-noun	infirmerie	nom	B2	f					sick bay, infirmary, medical room (in a school, a barracks)			
 lx-infirmier-noun	infirmier	nom	A1	mf	infirmière				nurse			
-lx-infirmite-noun	infirmité	nom	C2	f					disability, impairment, infirmity	handicap | invalidité		
+lx-infirmite-noun	infirmité	nom	C2	f					disability, impairment, infirmity	handicap | invalidité		« Handicap » is preferred today: this word can offend.
 lx-inflammable-adj	inflammable	adjectif	C1						flammable, inflammable	enflammable	ininflammable	
 lx-inflammation-noun	inflammation	nom	C1	f					inflammation			
 lx-inflexible-adj	inflexible	adjectif	C1						inflexible	intransigeant	souple	
@@ -12046,7 +12046,7 @@ lx-metro-noun	métro	nom	A1	m					underground (UK), subway (US), metro
 lx-metronome-noun	métronome	nom	C2	m					metronome			
 lx-metropole-noun	métropole	nom	C2	f					metropolis, big city | (la métropole) mainland France			
 lx-metropolitain-adj	métropolitain	adjectif	C2		métropolitaine				metropolitan | (France) of mainland France			
-lx-mets-noun	mets	nom	B2	m					dish			
+lx-mets-noun	mets	nom	B2	m					dish (of food)			
 lx-metteur-noun	metteur	nom	C1	mf	metteuse				(metteur en scène) director (of a play or film), stage director | (metteur en pages) layout artist	metteur en scène		
 lx-mettre-verb	mettre	verbe	A1						to put, to place | to put on | to set		enlever	
 lx-meuble-noun	meuble	nom	A2	m					piece of furniture | (les meubles) furniture			
@@ -14016,7 +14016,7 @@ lx-photomaton-noun	photomaton	nom	C2	m					photo booth
 lx-photon-noun	photon	nom	C1	m					photon			
 lx-photonique-adj	photonique	adjectif	C2						photonic			
 lx-photosynthese-noun	photosynthèse	nom	C2	f					photosynthesis			
-lx-phrase-noun	phrase	nom	A2	f					sentence (group of words)			
+lx-phrase-noun	phrase	nom	A2	f					sentence (in grammar)			
 lx-phreatique-adj	phréatique	adjectif	C2						phreatic, groundwater (nappe phréatique: water table)			
 lx-physicien-noun	physicien	nom	B2	mf	physicienne				physicist			
 lx-physiologie-noun	physiologie	nom	C1	f					physiology			
@@ -18378,7 +18378,7 @@ lx-terroriste-noun	terroriste	nom	B2	mf					terrorist
 lx-tertiaire-adj	tertiaire	adjectif	C2						tertiary			
 lx-tesson-noun	tesson	nom	C2	m					shard, fragment (of glass, pottery)			
 lx-test-noun	test	nom	A2	m					test | trial, tryout	examen		
-lx-testament-noun	testament	nom	B2	m					will | testament			
+lx-testament-noun	testament	nom	B2	m					will (legal document) | testament			
 lx-testamentaire-adj	testamentaire	adjectif	C2						testamentary			
 lx-tester-verb	tester	verbe	A2						to test, to try out	essayer		
 lx-testeur-noun	testeur	nom	C2	mf	testeuse				tester			

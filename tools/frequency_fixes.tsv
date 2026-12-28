@@ -197,7 +197,7 @@ crevé	adjectif	(informal) exhausted, knackered; punctured, flat (tyre), burst; 
 bosser	verbe	to work; to study hard, to work on
 ordi	nom	computer
 bouffer	verbe	to eat; to eat up, to take up (time, space)
-grève	nom	strike; shore, bank (of a river)
+grève	nom	strike (by workers); shore, bank (of a river)
 chômage	nom	unemployment
 bilan	nom	assessment, review; toll; balance sheet
 # 0.3.0 review: first meanings a learner needs, and the œ words
@@ -259,7 +259,7 @@ couillon	nom	idiot, fool; coward
 chien	nom	dog
 membre	nom	member; limb
 mignon	adjectif	cute; sweet, kind
-chaud	adjectif	warm, hot; heated, fierce; (informal) keen, game; (Québec, informal) drunk
+chaud	adjectif	warm, hot; heated, fierce; (informal) keen, eager; (Québec, informal) drunk
 sexe	nom	sex; genitals
 couple	nom	couple
 viande	nom	meat
@@ -423,7 +423,7 @@ pose	nom	pose (for a photo); installation, fitting
 ressort	nom	spring (coil); energy, drive; (être du ressort de) to be the responsibility of
 trouvé	adjectif	found; (bien trouvé) clever, well thought-up
 ci	adverbe	here, this (after a noun or pronoun: ce livre-ci, this book, or celui-ci, this one)
-go	nom	go (board game)
+go	nom	Go (board game)
 présente	nom	(la présente) this letter
 toucher	nom	touch, sense of touch; feel
 plus	nom	plus (the symbol +); advantage, bonus (un plus)
@@ -778,7 +778,7 @@ guimbarde	nom	jaw harp, Jew's harp; (informal) banger, old car
 magot	nom	nest egg, stash, loot
 gousse	nom	pod (of peas, beans); clove (of garlic)
 sourd-muet	nom	(dated, can offend) deaf-mute
-infirme	adjectif	disabled, infirm
+infirme	adjectif	(physically) disabled
 aliéné	nom	(dated) insane person
 schizo	nom	(can offend) schizophrenic
 bigot	nom	excessively devout person, religious zealot
@@ -1033,7 +1033,7 @@ regard	nom	look, glance; gaze, eyes
 rat	nom	rat
 cri	nom	cry, shout, scream
 singe	nom	monkey; ape
-bague	nom	ring
+bague	nom	ring (for the finger)
 titre	nom	title; headline; (à titre de) as, by way of
 étude	nom	study; (les études) studies, education
 tester	verbe	to test, to try out
@@ -5192,7 +5192,7 @@ harpie	nom	harpy; shrew
 joute	nom	joust; contest, sparring (joute oratoire: verbal sparring); (Québec) match, game
 piteux	adjectif	pitiful, sorry (en piteux état: in a sorry state)
 tacot	nom	old banger (UK), jalopy (US)
-chipie	nom	mischievous girl, little madam (UK); spiteful woman, spiteful girl
+chipie	nom	mischievous girl, little pest; spiteful woman, spiteful girl
 débardeur	nom	(France) vest top (UK), tank top (US); (dated in France) docker
 engrenage	nom	gears, gearing; spiral, vicious circle (être pris dans l'engrenage)
 fringuer	verbe	to get dressed, to dress up
@@ -8324,7 +8324,7 @@ trône	nom	throne
 détention	nom	detention, custody; possession
 braquer	verbe	to point, to aim; (informal) to hold up, to rob; to turn the wheel
 assassinat	nom	murder, assassination
-testament	nom	will; testament
+testament	nom	will (legal document); testament
 inculper	verbe	to charge (with a crime)
 enchère	nom	bid; (les enchères) auction
 confesser	verbe	to confess, to admit; (se confesser) to go to confession
@@ -8731,7 +8731,7 @@ corvée	nom	chore; (military) fatigue duty; (Québec) volunteer work party
 agacer	verbe	to annoy, to irritate
 pieu	nom	post, stake; (France, informal) bed, sack
 rampe	nom	banister, handrail; ramp
-franchise	nom	frankness, honesty; excess (UK), deductible (US) (on insurance); franchise
+franchise	nom	frankness, honesty; excess (UK), deductible (US) (in insurance); franchise
 multiplier	verbe	to multiply
 savourer	verbe	to savour
 vicieux	adjectif	depraved, lecherous; tricky
@@ -10677,7 +10677,7 @@ captivant	adjectif	captivating, fascinating, absorbing
 caresse	nom	caress, stroke
 cataracte	nom	cataract (eye disease); cataract (waterfall)
 catch	nom	wrestling, professional wrestling
-caucasien	adjectif	of the Caucasus, Caucasian (from the Caucasus)
+caucasien	adjectif	of the Caucasus
 cécité	nom	blindness
 cèdre	nom	cedar; (Québec) thuja, white cedar (une haie de cèdres: a thuja hedge)
 censure	nom	censorship; (motion de censure) no confidence, censure
@@ -11754,7 +11754,7 @@ ténèbres	nom	darkness, the shadows, obscurity
 déborder	verbe	to overflow (exceed the brim), to spill over; to overshoot (shoot too far), to outflank
 compétence	nom	competence, ability, skill, talent, capability
 rétablir	verbe	to restore, to reestablish
-envers	nom	reverse, wrong side (of a fabric); back (of a page, a coin)
+envers	nom	reverse, wrong side (of a fabric); back (of a page, a card)
 scotch	nom	scotch (whisky); Scotch tape (US), sticky tape (UK)
 punition	nom	punishment, penalty
 sous-estimer	verbe	to underestimate, to undervalue
@@ -11941,7 +11941,7 @@ ambivalence	nom	ambivalence, ambiguity
 vague	nom	wave (in the sea)
 bien	adjectif	good, all right, great; good-looking, nice
 adolescence	nom	adolescence, teenage years
-flotter	verbe	to float; to flutter, to wave
+flotter	verbe	to float; to flutter, to wave (in the wind)
 mégot	nom	cigarette butt, cigarette end
 escorte	nom	escort (for protection, as an honour), retinue
 actuel	adjectif	current, present
@@ -11950,13 +11950,13 @@ vibrateur	nom	vibrator (vibrating machine, used on concrete)
 plaine	nom	plain (flat land)
 bit	nom	bit (unit of data)
 dentelle	nom	lace (fabric)
-degré	nom	degree (of temperature, of an angle)
-phrase	nom	sentence (group of words)
+degré	nom	degree (of temperature, of an angle, of difficulty)
+phrase	nom	sentence (in grammar)
 courant	nom	current (of water, air, electricity); power, electricity
 brouillon	nom	draft (rough version)
 ventilo	nom	fan (for moving air)
 pouls	nom	pulse (heartbeat)
-costard	nom	suit (clothes)
+costard	nom	suit (worn by a man)
 carpe	nom	carp (fish)
 bûche	nom	log (of wood)
 tee	nom	tee (in golf)
@@ -11967,3 +11967,5 @@ cacheter	verbe	to seal (an envelope)
 coffre-fort	nom	safe (for valuables)
 commande	nom	order (for goods, in a restaurant)
 pourboire	nom	tip (money for service)
+mets	nom	dish (of food)
+crack	nom	champion, ace, expert; crack (drug)

@@ -14,6 +14,7 @@ This version makes the word list and the way from page to page smoother, and the
 - Five cards that held two phrases, such as « avoir chaud / avoir froid » and « brancher / débrancher », are now two cards each. If you knew the old card, you know both new ones, and your notes on it are on both.
 - The cards of languages such as « l'anglais » and « l'espagnol » also show the feminine of the adjective: « anglaise », « espagnole ».
 - More answers count as another way to say it, among them reflexive verbs such as « se précipiter ».
+- The English of about 100 cards is clearer where it could be misread or sounded unnatural.
 - Fixed some inaccuracies in the notes and levels.
 
 ### Reviews

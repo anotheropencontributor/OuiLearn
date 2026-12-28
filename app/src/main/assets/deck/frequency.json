@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 67,
+ "version": 68,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -22916,7 +22916,7 @@
    "en": [
     "warm, hot",
     "heated, fierce",
-    "(informal) keen, game",
+    "(informal) keen, eager",
     "(Québec, informal) drunk"
    ],
    "pos": "adjectif",
@@ -22946,7 +22946,8 @@
     "(informal) turned on, horny"
    ],
    "accept": [
-    "up for it"
+    "up for it",
+    "game"
    ]
   },
   {
@@ -37936,7 +37937,7 @@
    "level": "B2",
    "term": "mets",
    "en": [
-    "dish"
+    "dish (of food)"
    ],
    "pos": "nom",
    "rank": 1340,
@@ -39162,7 +39163,7 @@
    "level": "A2",
    "term": "bague",
    "en": [
-    "ring"
+    "ring (for the finger)"
    ],
    "pos": "nom",
    "rank": 1385,
@@ -52988,7 +52989,7 @@
    "level": "C1",
    "term": "go",
    "en": [
-    "go (board game)"
+    "Go (board game)"
    ],
    "pos": "nom",
    "rank": 1913,
@@ -53519,7 +53520,7 @@
    "level": "A2",
    "term": "degré",
    "en": [
-    "degree (of temperature, of an angle)"
+    "degree (of temperature, of an angle, of difficulty)"
    ],
    "pos": "nom",
    "rank": 1932,
@@ -58577,7 +58578,7 @@
    "level": "A2",
    "term": "phrase",
    "en": [
-    "sentence (group of words)"
+    "sentence (in grammar)"
    ],
    "pos": "nom",
    "rank": 2133,
@@ -80373,7 +80374,7 @@
    "term": "envers",
    "en": [
     "reverse, wrong side (of a fabric)",
-    "back (of a page, a coin)"
+    "back (of a page, a card)"
    ],
    "pos": "nom",
    "rank": 2989,
@@ -85331,7 +85332,7 @@
    "term": "flotter",
    "en": [
     "to float",
-    "to flutter, to wave"
+    "to flutter, to wave (in the wind)"
    ],
    "pos": "verbe",
    "rank": 3183,
@@ -85872,7 +85873,7 @@
    "level": "B2",
    "term": "testament",
    "en": [
-    "will",
+    "will (legal document)",
     "testament"
    ],
    "pos": "nom",
@@ -85990,7 +85991,7 @@
    "level": "B1",
    "term": "grève",
    "en": [
-    "strike",
+    "strike (by workers)",
     "shore, bank (of a river)"
    ],
    "pos": "nom",
@@ -105089,7 +105090,7 @@
    "term": "crack",
    "en": [
     "champion, ace, expert",
-    "crack"
+    "crack (drug)"
    ],
    "pos": "nom",
    "rank": 3965,
@@ -132616,7 +132617,7 @@
    "term": "franchise",
    "en": [
     "frankness, honesty",
-    "excess (UK), deductible (US) (on insurance)",
+    "excess (UK), deductible (US) (in insurance)",
     "franchise"
    ],
    "pos": "nom",
@@ -150176,7 +150177,7 @@
    "examples": [
     {
      "fr": "Dans le noir, la pupille s'agrandit.",
-     "en": "In the dark, the pupil of the eye gets bigger."
+     "en": "In the dark, your pupils get bigger."
     }
    ]
   },
@@ -158894,7 +158895,7 @@
    "level": "C1",
    "term": "costard",
    "en": [
-    "suit (clothes)"
+    "suit (worn by a man)"
    ],
    "pos": "nom",
    "rank": 6151,
@@ -170850,7 +170851,7 @@
    "examples": [
     {
      "fr": "Tu me prêtes ta gomme ?",
-     "en": "Will you lend me your rubber?",
+     "en": "Will you lend me your eraser?",
      "region": "fr"
     },
     {
@@ -233769,7 +233770,7 @@
    "level": "C1",
    "term": "infirme",
    "en": [
-    "disabled, infirm"
+    "(physically) disabled"
    ],
    "pos": "adjectif",
    "rank": 9219,
@@ -233777,6 +233778,7 @@
     "fréquence"
    ],
    "accept": [
+    "infirm",
     "crippled"
    ],
    "antonyms": [
@@ -233789,7 +233791,8 @@
      "fr": "Un accident l'a laissé infirme.",
      "en": "An accident left him disabled."
     }
-   ]
+   ],
+   "notes": "« Handicapé » is preferred today: this word can offend."
   },
   {
    "id": "lx-hongrois-adj",
@@ -259866,7 +259869,7 @@
    "level": "C1",
    "term": "caucasien",
    "en": [
-    "of the Caucasus, Caucasian (from the Caucasus)"
+    "of the Caucasus"
    ],
    "pos": "adjectif",
    "rank": 10321,
@@ -259881,6 +259884,9 @@
      "fr": "Ces montagnes caucasiennes dépassent cinq mille mètres.",
      "en": "These mountains of the Caucasus rise above five thousand metres."
     }
+   ],
+   "accept": [
+    "Caucasian"
    ]
   },
   {
@@ -264880,7 +264886,8 @@
      "fr": "Le soldat est rentré estropié de la guerre.",
      "en": "The soldier came home from the war maimed."
     }
-   ]
+   ],
+   "notes": "Said of a person, this word can offend. « Handicapé » is preferred today."
   },
   {
    "id": "lx-etouffant-adj",
@@ -305990,7 +305997,7 @@
    "level": "C2",
    "term": "chipie",
    "en": [
-    "mischievous girl, little madam (UK)",
+    "mischievous girl, little pest",
     "spiteful woman, spiteful girl"
    ],
    "pos": "nom",
@@ -306003,10 +306010,11 @@
    "examples": [
     {
      "fr": "Ma nièce est une vraie petite chipie.",
-     "en": "My niece is a real little madam."
+     "en": "My niece is a real little pest."
     }
    ],
    "accept": [
+    "little madam",
     "little minx",
     "minx"
    ]
@@ -356612,7 +356620,8 @@
      "fr": "Son infirmité l'oblige à marcher avec une canne.",
      "en": "His disability means he has to walk with a stick."
     }
-   ]
+   ],
+   "notes": "« Handicap » is preferred today: this word can offend."
   },
   {
    "id": "lx-intendance-noun",

@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 58,
+ "version": 59,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -7370,7 +7370,7 @@
    "pos": "nom",
    "gender": "m",
    "en": [
-    "iron"
+    "iron (for clothes)"
    ],
    "synonyms": [
     {
@@ -47561,7 +47561,7 @@
    "examples": [
     {
      "fr": "As-tu une efface ? Je me suis trompé.",
-     "en": "Have you got a rubber? I've made a mistake.",
+     "en": "Have you got an eraser? I've made a mistake.",
      "region": "qc"
     }
    ],
@@ -72075,7 +72075,7 @@
    "examples": [
     {
      "fr": "Tu peux me prêter ta gomme à effacer ?",
-     "en": "Can you lend me your rubber?"
+     "en": "Can you lend me your eraser?"
     }
    ],
    "notes": "In France, people usually just say une gomme. In Québec, une gomme is chewing gum. Plural: des gommes à effacer."

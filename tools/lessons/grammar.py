@@ -2556,7 +2556,7 @@ B2 = [
             ("Mon idée rejoint la vôtre sur un point.", "My idea agrees with yours on one point.",
              ["Mon idée rejoint sur un point la vôtre."]),
             ("Je préfère ma méthode à celle de mon collègue.", "I prefer my method to my colleague's."),
-            ("À chacun le sien.", "To each their own."),
+            ("À chacun le sien.", "Everyone gets their own."),
             ("Je ne parle pas de votre projet, je parle du nôtre.", "I'm not talking about your project, I'm talking about ours."),
         ],
         [

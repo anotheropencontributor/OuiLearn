@@ -27,6 +27,11 @@ This version makes the word list smoother. Your progress stays as it is.
 - **Browse** opens on its first page when you come back to it from another tab. A card, a text, or a list you were writing stays as a draft.
 - Fixed pages sliding across each other when you left the word list, or another page in **Browse**, for another tab.
 
+### Listening
+
+- When the device's French voice fails at a word, a message now says so, where a tap did nothing before. **Test the voice** in Settings no longer says that there is no French voice then.
+- On a Mac without a French voice, a tapped word is no longer read by a voice of another language.
+
 ### Setup
 
 - The first page keeps still when you pick another interface language.

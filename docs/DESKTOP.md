@@ -117,7 +117,7 @@ On Linux and Windows, clicking a notification opens OuiLearn (on Linux through t
 
 ### Speech
 
-Speech uses the computer's own voices. When there is no French voice, **Listen** on a text says how to add one.
+Speech uses the computer's own voices. When there is no French voice, nothing is read, and **Listen** on a text says how to add one. When a word can't be read, a message says so once each time the app is opened.
 
 | System | Voices |
 | --- | --- |

@@ -2171,6 +2171,7 @@
     <string name="listen_next">Paragraphe suivant</string>
     <string name="listen_stop">Arrêter l’écoute</string>
     <string name="listen_no_voice">Aucune voix française sur cet appareil</string>
+    <string name="listen_voice_failed">La voix française de cet appareil n’a pas fonctionné</string>
     <string name="listen_no_voice_help">Ajoutez-en une dans les réglages de l’appareil, puis revenez. Tout le reste fonctionne sans elle.</string>
     <string name="listen_busy">Votre appareil utilise le son pour autre chose, un appel par exemple. Réessayez ensuite.</string>
     <string name="conj_title">Conjugaison</string>

@@ -71,6 +71,9 @@ enum class SettingsMessage {
     /** Nothing on the device can read French aloud. */
     NoFrenchVoice,
 
+    /** There is a French voice, and it didn't read. */
+    VoiceFailed,
+
     /** The device keeps its sound for something else, such as a call. */
     SoundInUse,
 }
@@ -227,7 +230,8 @@ class SettingsViewModel(
         if (speaker.speaking.value != null) return speaker.stop()
         viewModelScope.launch {
             when (speaker.read(listOf("Bonjour ! On se voit demain matin."), settingsRepo.current()) {}) {
-                SpeechEnd.NoVoice, SpeechEnd.Failed -> _message.value = SettingsMessage.NoFrenchVoice
+                SpeechEnd.NoVoice -> _message.value = SettingsMessage.NoFrenchVoice
+                SpeechEnd.Failed -> _message.value = SettingsMessage.VoiceFailed
                 SpeechEnd.Busy -> _message.value = SettingsMessage.SoundInUse
                 SpeechEnd.Finished, SpeechEnd.Stopped -> Unit
             }

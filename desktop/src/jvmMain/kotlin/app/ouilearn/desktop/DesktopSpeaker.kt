@@ -45,8 +45,8 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _speaking = MutableStateFlow<String?>(null)
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
-    private val _unread = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    override val unread: Flow<Unit> = _unread.asSharedFlow()
+    private val _unread = MutableSharedFlow<SpeechEnd>(extraBufferCapacity = 1)
+    override val unread: Flow<SpeechEnd> = _unread.asSharedFlow()
     private var process: Process? = null
 
     @Volatile
@@ -97,10 +97,9 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
         asked = request
         // Off the screen's thread: finding or starting a command and handing it a long paragraph can take a moment.
         scope.launch {
-            when (val voice = voice()) {
-                null -> finished(request, NO_FRENCH_VOICE)
-                else -> run(request, voice, settings)
-            }
+            val voice = voice()
+            // A Mac without a French voice would read the word with its own language's.
+            if (voice?.french == true) run(request, voice, settings) else finished(request, SpeechEnd.NoVoice)
         }
     }
 
@@ -116,9 +115,7 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
             try {
                 ProcessBuilder(command).redirectErrorStream(true).start()
             } catch (_: Exception) {
-                asked = null
-                request.end?.complete(SpeechEnd.Failed)
-                return
+                return finished(request, SpeechEnd.Failed)
             }.also {
                 process = it
                 _speaking.value = request.text
@@ -136,7 +133,14 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
         }
         val exit = started.waitFor()
         val other = voice.otherwise
-        if (exit == 0 || other == null || !replace(request, other)) return finished(request, exit)
+        if (exit == 0 || other == null || !replace(request, other)) {
+            val how = when (exit) {
+                0 -> SpeechEnd.Finished
+                NO_FRENCH_VOICE -> SpeechEnd.NoVoice
+                else -> SpeechEnd.Failed
+            }
+            return finished(request, how)
+        }
         run(request, other, settings)
     }
 
@@ -163,21 +167,12 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
     }
 
     @Synchronized
-    private fun finished(request: Request, exit: Int) {
+    private fun finished(request: Request, how: SpeechEnd) {
         if (asked !== request) return
         asked = null
         process = null
         _speaking.value = null
-        val how = when (exit) {
-            0 -> SpeechEnd.Finished
-            NO_FRENCH_VOICE -> SpeechEnd.NoVoice
-            else -> SpeechEnd.Failed
-        }
-        if (request.end == null) {
-            if (how == SpeechEnd.NoVoice) _unread.tryEmit(Unit)
-        } else {
-            request.end.complete(how)
-        }
+        if (request.end != null) request.end.complete(how) else if (how != SpeechEnd.Finished) _unread.tryEmit(how)
     }
 
     private fun accent(settings: Settings): VoiceAccent = when (settings.voiceAccent) {

@@ -235,20 +235,46 @@ class AndroidSpeakerTest {
     /** An English voice would read « pain » as the English word. */
     @Test
     fun aWordStaysUnreadWithoutAFrenchVoiceAndThePageHearsOfIt() {
-        var unread = 0
-        val listening = CoroutineScope(Dispatchers.Unconfined).launch { speaker.unread.collect { unread++ } }
+        val unread = mutableListOf<SpeechEnd>()
+        val listening = CoroutineScope(Dispatchers.Unconfined).launch { speaker.unread.collect { unread += it } }
         ShadowTextToSpeech.reset()
         ShadowTextToSpeech.addLanguageAvailability(Locale.US)
         speaker.speak("pain", Settings())
         settle()
         assertEquals(emptyList<String>(), said)
         assertNull(speaker.speaking.value)
-        assertEquals(1, unread)
+        assertEquals(listOf(SpeechEnd.NoVoice), unread)
         // It has been installed since.
         ShadowTextToSpeech.addLanguageAvailability(Locale.FRANCE)
         speaker.speak("pain", Settings())
         settle()
-        assertEquals(listOf("pain") to 1, said to unread)
+        assertEquals(listOf("pain"), said)
+        assertEquals(listOf(SpeechEnd.NoVoice), unread)
+        listening.cancel()
+    }
+
+    @Test
+    fun aWordTheVoiceFailsAtIsToldAndOneThatIsReadOrStoppedIsNot() {
+        reading = true
+        val unread = mutableListOf<SpeechEnd>()
+        val listening = CoroutineScope(Dispatchers.Unconfined).launch { speaker.unread.collect { unread += it } }
+        speaker.speak("pain", Settings())
+        settle()
+        tells { onDone(it) }
+        speaker.speak("chat", Settings())
+        settle()
+        speaker.stop()
+        idle()
+        assertEquals(emptyList<SpeechEnd>(), unread)
+        speaker.speak("chien", Settings())
+        settle()
+        tells { onError(it, TextToSpeech.ERROR_NETWORK) }
+        assertEquals(listOf(SpeechEnd.Failed), unread)
+        // Nor does it take the text, and neither does the engine started in its place.
+        lost += 1..10
+        speaker.speak("pain", Settings())
+        settle()
+        assertEquals(listOf(SpeechEnd.Failed, SpeechEnd.Failed), unread)
         listening.cancel()
     }
 

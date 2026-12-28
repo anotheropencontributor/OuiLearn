@@ -24,6 +24,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.notes.NoteMessage
 import app.ouilearn.ui.notes.OpenNotes
+import app.ouilearn.ui.platform.SpeechEnd
 import app.ouilearn.ui.platform.rememberBackupFolderPicker
 import app.ouilearn.ui.platform.rememberNotificationPermission
 import app.ouilearn.ui.platform.rememberSystemSettings
@@ -33,6 +34,7 @@ import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.auto_backup_failed
 import app.ouilearn.ui.res.backup_folder_lost
 import app.ouilearn.ui.res.listen_no_voice
+import app.ouilearn.ui.res.listen_voice_failed
 import app.ouilearn.ui.res.reminder_permission_denied
 import app.ouilearn.ui.res.reminders_not_allowed
 import app.ouilearn.ui.res.store_backup_choose
@@ -56,14 +58,15 @@ internal fun StartNotices(settings: Settings?, ready: Boolean, notes: OpenNotes)
     val system = rememberSystemSettings()
     var voiceSaid by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(container) {
-        container.speaker.unread.collect {
+        container.speaker.unread.collect { why ->
             if (voiceSaid) return@collect
             voiceSaid = true
+            val message = if (why == SpeechEnd.Failed) Res.string.listen_voice_failed else Res.string.listen_no_voice
             notes.say(
                 if (system.hasSpeechSettings) {
-                    NoteMessage(Res.string.listen_no_voice, Res.string.action_open_settings) { system.openSpeechSettings() }
+                    NoteMessage(message, Res.string.action_open_settings) { system.openSpeechSettings() }
                 } else {
-                    NoteMessage(Res.string.listen_no_voice)
+                    NoteMessage(message)
                 },
             )
         }

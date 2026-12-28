@@ -74,12 +74,15 @@ class SettingsExportTest {
         override fun preview(volume: Float) = Unit
     }
 
-    private object NoSpeech : Speaker {
+    /** How the voice does when it is tried. */
+    private var voice = SpeechEnd.NoVoice
+
+    private inner class Mute : Speaker {
         override val speaking: StateFlow<String?> = MutableStateFlow(null)
 
         override fun say(text: String, settings: Settings) = Unit
 
-        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = voice
 
         override fun stop() = Unit
     }
@@ -107,7 +110,7 @@ class SettingsExportTest {
         vm = main.model(SettingsViewModel(
             settingsRepo = settings,
             backups = backups,
-            speaker = NoSpeech,
+            speaker = Mute(),
             sounds = NoSounds,
             autoBackup = { folderBackup.await() },
             // Opens the file with the password. A whole restore needs the decks, and is tested with the data.
@@ -163,9 +166,13 @@ class SettingsExportTest {
     }
 
     @Test
-    fun aVoiceThatIsntThereSaysSo() = runBlocking(Dispatchers.Main) {
+    fun aVoiceThatIsntThereOrFailsSaysSo() = runBlocking(Dispatchers.Main) {
         vm.testVoice()
         assertEquals(SettingsMessage.NoFrenchVoice, withTimeout(10_000) { vm.message.first { it != null } })
+        vm.messageShown()
+        voice = SpeechEnd.Failed
+        vm.testVoice()
+        assertEquals(SettingsMessage.VoiceFailed, withTimeout(10_000) { vm.message.first { it != null } })
     }
 
     @Test

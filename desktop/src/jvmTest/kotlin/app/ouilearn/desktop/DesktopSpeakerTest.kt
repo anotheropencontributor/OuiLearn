@@ -23,6 +23,8 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assume.assumeTrue
@@ -116,6 +118,37 @@ class DesktopSpeakerTest {
         assertEquals(SpeechEnd.NoVoice, end(SpeechEngine.ESpeak(script("exit 3").path)))
         assertEquals(SpeechEnd.Failed, end(SpeechEngine.ESpeak(script("exit 1").path)))
         assertEquals(SpeechEnd.Failed, end(SpeechEngine.ESpeak("/nowhere/espeak-ng")))
+    }
+
+    /** The page says so, as nothing else shows that a tap on a word came to nothing. */
+    @Test
+    fun aWordThatStaysUnreadSaysWhy() = runBlocking {
+        val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
+        suspend fun why(engine: SpeechEngine?): SpeechEnd {
+            val speaker = DesktopSpeaker({ engine })
+            val heard = async(Dispatchers.Unconfined) { speaker.unread.first() }
+            speaker.speak("chat", Settings())
+            return withTimeout(30_000) { heard.await() }.also { assertNull(speaker.speaking.value) }
+        }
+        assertEquals(SpeechEnd.NoVoice, why(null))
+        assertEquals(SpeechEnd.NoVoice, why(SpeechEngine.Say(france = null, canada = null)))
+        assertEquals(SpeechEnd.NoVoice, why(SpeechEngine.ESpeak(script("exit 3").path)))
+        assertEquals(SpeechEnd.Failed, why(SpeechEngine.ESpeak(script("exit 1").path)))
+        assertEquals(SpeechEnd.Failed, why(SpeechEngine.ESpeak("/nowhere/espeak-ng")))
+
+        // One that is read, or stopped, has nothing to say.
+        val speaker = DesktopSpeaker({ SpeechEngine.ESpeak(script("cat >> \"$log\"; echo >> \"$log\"; exec sleep 0.2").path) })
+        val told = mutableListOf<SpeechEnd>()
+        val listening = launch(Dispatchers.Unconfined) { speaker.unread.collect { told += it } }
+        speaker.speak("chat", Settings())
+        waitFor { speaker.speaking.value == "chat" }
+        waitFor { speaker.speaking.value == null }
+        speaker.speak("chien", Settings())
+        waitFor { speaker.speaking.value == "chien" }
+        speaker.stop()
+        Thread.sleep(300)
+        listening.cancel()
+        assertEquals(emptyList(), told)
     }
 
     /** Speech Dispatcher is there and its server isn't. */

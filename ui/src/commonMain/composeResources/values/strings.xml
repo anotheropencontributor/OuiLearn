@@ -2113,6 +2113,7 @@
     <string name="listen_next">Next paragraph</string>
     <string name="listen_stop">Stop listening</string>
     <string name="listen_no_voice">No French voice on this device</string>
+    <string name="listen_voice_failed">The French voice on this device didn’t work</string>
     <string name="listen_no_voice_help">Add one in the device’s settings, then come back. Everything else works without it.</string>
     <string name="listen_busy">Your device is using its sound for something else, such as a call. Try again afterwards.</string>
     <string name="conj_title">Conjugation</string>

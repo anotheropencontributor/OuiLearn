@@ -40,8 +40,11 @@ interface Speaker {
     /** The normalized text currently being read aloud, or null when idle. */
     val speaking: StateFlow<String?>
 
-    /** Tells each time a word from [speak] or [say] stays unread for want of a French voice, which [read] returns instead. */
-    val unread: Flow<Unit> get() = emptyFlow()
+    /**
+     * Tells each time a word from [speak] or [say] stays unread, and why: [SpeechEnd.NoVoice] or
+     * [SpeechEnd.Failed]. [read] returns that instead.
+     */
+    val unread: Flow<SpeechEnd> get() = emptyFlow()
 
     /** Reads [text], a word or a sentence as a card writes it; the same text again stops it. */
     fun speak(text: String, settings: Settings) = say(speakable(text), settings)

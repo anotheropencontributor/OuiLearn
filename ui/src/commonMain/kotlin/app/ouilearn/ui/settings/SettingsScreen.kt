@@ -170,6 +170,7 @@ import app.ouilearn.ui.res.backup_exported
 import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.listen_busy
 import app.ouilearn.ui.res.listen_no_voice
+import app.ouilearn.ui.res.listen_voice_failed
 import app.ouilearn.ui.res.restore_not_saved
 import app.ouilearn.ui.res.backup_failed
 import app.ouilearn.ui.res.backup_imported
@@ -907,5 +908,6 @@ internal val SettingsMessage.text: StringResource
         SettingsMessage.AutoBackupKept -> Res.string.auto_backup_kept
         SettingsMessage.VoiceUnavailable -> Res.string.settings_tts_unavailable
         SettingsMessage.NoFrenchVoice -> Res.string.listen_no_voice
+        SettingsMessage.VoiceFailed -> Res.string.listen_voice_failed
         SettingsMessage.SoundInUse -> Res.string.listen_busy
     }

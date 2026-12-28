@@ -73,10 +73,16 @@ import app.ouilearn.ui.res.setup_skip
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.theme.animMs
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+
+/** By then a page of setup has slid in. */
+private const val SLIDE_MS = 350
 
 private enum class Page { Welcome, Level, Check, Word, Pace }
 
@@ -161,7 +167,8 @@ fun OnboardingScreen(onDone: () -> Unit) {
 
     // A device that dropped the page keeps where setup was, but not the words.
     LaunchedEffect(page, checkSeed) { if (page == Page.Check && check.isEmpty()) vm.startCheck(checkSeed, region) }
-    LaunchedEffect(page) { if (page == Page.Word) vm.find(level, region) }
+    // Looked up while the level is being chosen, so that the card slides in whole.
+    LaunchedEffect(page, level, region) { if (page == Page.Level || page == Page.Word) vm.find(level, region) }
     LaunchedEffect(noWord, page) { if (noWord && page == Page.Word) skip() }
 
     fun next() {
@@ -207,6 +214,14 @@ fun OnboardingScreen(onDone: () -> Unit) {
 
     val animate = LocalAnimations.current
     val speed = LocalAnimationSpeed.current
+    // Starting the phone's voice takes a moment, which would stop the slide half-way.
+    val slide = if (animate) animMs(SLIDE_MS).toLong() else 0L
+    LaunchedEffect(page) {
+        if (page != Page.Word) return@LaunchedEffect
+        delay(slide)
+        vm.word.first { it != null }
+        vm.sayWord()
+    }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.safeDrawingPadding().fillMaxSize()) {
             // Its room stays on the last page, so nothing jumps.

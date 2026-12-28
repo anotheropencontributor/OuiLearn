@@ -26,6 +26,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.listedFor
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.nowMillis
 import kotlin.random.Random
@@ -87,12 +88,15 @@ internal class SetupViewModel(private val data: DataServices, private val speake
     private var finding: Job? = null
     private var foundFor: Pair<Level, Region>? = null
 
-    /** Gets the card of the first word at [level], and reads it aloud. */
+    /** Gets the card of the first word at [level], while the learner is still choosing one. */
     fun find(level: Level, region: Region) {
         if (foundFor == level to region) return
         foundFor = level to region
         finding?.cancel()
         _word.value = null
+        _none.value = false
+        // The same word in the other French is read again, in its voice.
+        heard = null
         finding = viewModelScope.launch {
             data.deckReady.first { it }
             val settings = data.settings.current().setUp(level, region)
@@ -103,11 +107,24 @@ internal class SetupViewModel(private val data: DataServices, private val speake
                 return@launch
             }
             _word.value = FirstWord(entry, card, settings, data.study.preview(card, settings).mapValues { it.value.interval })
-            if (settings.autoplay == Autoplay.WhenShown) speak(entry.headwordFor(settings))
+            // The forms shown with the answer come from a large file, and the line would push the example down.
+            data.deck.answers.inflection(entry)
         }
     }
 
-    fun speak(text: String) = speaker.speak(text, _word.value?.settings ?: Settings())
+    private var heard: String? = null
+
+    /** Reads the first word aloud as its card is shown, unless the learner has listened to it already. */
+    fun sayWord() {
+        val (entry, _, settings) = _word.value ?: return
+        if (settings.autoplay == Autoplay.WhenShown && heard != entry.id) speak(entry.headwordFor(settings))
+    }
+
+    fun speak(text: String) {
+        val first = _word.value
+        heard = first?.entry?.id
+        speaker.speak(text, first?.settings ?: Settings())
+    }
 
     private var answered = false
 
@@ -139,14 +156,21 @@ internal class SetupViewModel(private val data: DataServices, private val speake
     /** The pages of the level check, once they are read. */
     val check: StateFlow<List<List<WordToKnow>>> = _check.asStateFlow()
 
+    private var checking: Job? = null
+    private var checkingFor: Pair<Int, Region>? = null
+
     /** Picks the words of a check. The same [seed] gives the same words, so they stay when the app comes back to them. */
     fun startCheck(seed: Int, region: Region) {
-        viewModelScope.launch {
+        if (checkingFor == seed to region) return
+        checkingFor = seed to region
+        checking?.cancel()
+        _check.value = emptyList()
+        checking = viewModelScope.launch {
             val pages = VocabularyCheck.pages(data.content.vocabularyCheck(), Random(seed))
             // A noun has its article, as on its card. The words come before the cards on a first start, and then do without.
             val entries = if (data.deckReady.value) data.deck.getAll(pages.flatten().map { it.id }) else emptyMap()
             val settings = data.settings.current().copy(region = region)
-            _check.value = pages.map { page -> page.map { WordToKnow(it, entries[it.id]?.headwordFor(settings) ?: it.term) } }
+            _check.value = pages.map { page -> page.map { WordToKnow(it, entries[it.id]?.listedFor(settings) ?: it.term) } }
         }
     }
 

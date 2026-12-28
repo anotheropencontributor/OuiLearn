@@ -43,7 +43,10 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.junit.After
@@ -248,6 +251,39 @@ class DeckRepositoryTest {
             assertEquals(null, repo.answers.typedWord("bonne", bon))
             assertEquals(null, repo.answers.typedWord("la situation", bon))
             assertEquals(null, repo.answers.typedWord("bonx", bon))
+        } finally {
+            fresh.close()
+        }
+    }
+
+    @Test
+    fun theSingularOfAPluralTitleIsStillItsWord() = runBlocking {
+        fun noun(id: String, term: String, vararg en: String, gender: Gender) =
+            Entry(id = id, type = EntryType.Word, level = Level.B1, term = term, en = en.toList(), pos = "nom", gender = gender)
+        val waste = noun("lx-dechet-noun", "déchet", "waste", gender = Gender.Masculine).copy(synonyms = listOf(Alternative("ordures")))
+        val scope = noun("lx-telescope-noun", "télescope", "telescope", gender = Gender.Masculine)
+        val glasses = noun("lx-lunette-noun", "lunettes", "glasses", "(une lunette) telescope", gender = Gender.FemininePlural)
+        val fresh = memoryDatabase()
+        try {
+            val sweet = noun("lx-bonbon-noun", "bonbon", "sweet", gender = Gender.Masculine)
+            val sweets = noun("lx-sucrerie-noun", "sucreries", "sweets", gender = Gender.FemininePlural).copy(accept = listOf("sweet"))
+            val words = listOf(waste, scope, glasses, sweet, sweets, noun("lx-ordure-noun", "ordures", "rubbish", gender = Gender.FemininePlural))
+            DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
+            val answers = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets())).answers
+            suspend fun check(typed: String, card: Entry) =
+                AnswerChecker(formsOf = answers.readingsOf(typed)).checkFrench(typed, card, Region.France, answers.sameMeaning(card, typed), answers.mixedUp(card, typed)).verdict
+            assertEquals(Verdict.Alternative, check("des ordures", waste))
+            assertEquals(Verdict.SameEnglish, check("une ordure", waste))
+            assertEquals(Verdict.SameEnglish, check("une lunette", scope))
+            assertEquals(Verdict.Wrong, check("des lunettes", scope))
+            assertEquals(Verdict.Correct, check("les lunettes", glasses))
+            // The card's own singular isn't another word with its meaning.
+            assertEquals(Verdict.Close, check("sucrerie", sweets))
+            assertEquals(Verdict.Close, check("lunette", glasses))
+            assertEquals(Verdict.Close, check("un lunette", glasses))
+            assertEquals(Verdict.SameEnglish, check("une sucrerie", sweet))
+            assertEquals(Verdict.SameEnglish, check("un bonbon", sweets))
+            assertEquals("lunettes", answers.typedWord("une lunette", waste)!!.term)
         } finally {
             fresh.close()
         }
@@ -711,6 +747,27 @@ class DeckRepositoryTest {
 
         assertEquals(listOf("zorgler"), decks.answers.sameMeaning(finish))
         slow.close()
+    }
+
+    /** Pages ask on the main thread. With all the threads for longer work taken, a card that comes anyway was decoded there. */
+    @Test
+    fun noCardIsDecodedByTheThreadThatAsks() = runBlocking {
+        val held = CountDownLatch(1)
+        val busy = CountDownLatch(Runtime.getRuntime().availableProcessors().coerceAtLeast(2))
+        val lanes = List(busy.count.toInt()) {
+            launch(Dispatchers.Default) {
+                busy.countDown()
+                held.await(30, TimeUnit.SECONDS)
+            }
+        }
+        busy.await(5, TimeUnit.SECONDS)
+        val asked = listOf(async { deck.get("maison") }, async { deck.getAll(listOf("maison", "none"))["maison"] }, async { deck.observe("maison").first() })
+        delay(300)
+        val early = asked.count { it.isCompleted }
+        held.countDown()
+        lanes.joinAll()
+        assertEquals(List(3) { "house" }, asked.awaitAll().map { it?.en?.single() })
+        assertEquals("cards that came meanwhile", 0, early)
     }
 
     /** Calls [atEnd] once the first query that starts with [sql] has read its last row. */

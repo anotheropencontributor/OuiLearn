@@ -70,6 +70,7 @@ import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
@@ -124,25 +125,31 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse:
     // The one being renamed, by the ID of one in weeks or the [renameKey] of another. The dialog stands
     // outside the columns, or a phone turned while a name is typed would empty it.
     var renamed by rememberSaveable { mutableStateOf<String?>(null) }
-    ComeInWith(ready = settings != null && courses != null)
+    // The page waits for the names of topics, lessons, and texts, rather than changing them under the eyes.
+    val plans = remember(settings?.savedRoutines, settings?.startLevel) {
+        settings?.let { s -> Routine(items = s.savedRoutines.flatMap { it.items } + ReadyMade.of(s.startLevel).flatMap { it.routine(s.startLevel, "").items }) }
+    }
+    val titles = plans?.let { rememberStepTitles(it) }
+    ComeInWith(ready = settings != null && courses != null && titles != null)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val columns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH * readingScale()
         PageColumn(if (columns) WIDEST else ReadableWidth) {
             PageScaffold(topBar = { BackBar(stringResource(Res.string.routines_title), onBack) }) { padding ->
                 val s = settings ?: return@PageScaffold
-                val weeks = courses ?: return@PageScaffold
+                val weeks = courses ?: return@PageScaffold StillReading(padding)
+                val names = titles ?: return@PageScaffold StillReading(padding)
                 val scroll = rememberScrollState()
                 ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
                     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                         InUseNow(s.routine)
                         if (columns) {
                             Row(Modifier.padding(top = Spacing.xl), horizontalArrangement = Arrangement.spacedBy(Spacing.xxl)) {
-                                Saved(s, weeks, vm, columns, onBack, onOpen, onCourse, onPaste, { renamed = it }, Modifier.weight(1f))
-                                Ready(s, weeks, columns, onOpen, onFirstWeeks, Modifier.weight(1f))
+                                Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, { renamed = it }, Modifier.weight(1f))
+                                Ready(s, weeks, names, columns, onOpen, onFirstWeeks, Modifier.weight(1f))
                             }
                         } else {
-                            Saved(s, weeks, vm, columns, onBack, onOpen, onCourse, onPaste, { renamed = it }, Modifier.padding(top = Spacing.xl))
-                            Ready(s, weeks, columns, onOpen, onFirstWeeks, Modifier.padding(top = Spacing.l))
+                            Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, { renamed = it }, Modifier.padding(top = Spacing.xl))
+                            Ready(s, weeks, names, columns, onOpen, onFirstWeeks, Modifier.padding(top = Spacing.l))
                         }
                         Quiet(stringResource(Res.string.routines_note), Modifier.padding(top = Spacing.l))
                     }
@@ -185,6 +192,7 @@ private fun InUseNow(routine: Routine) {
 private fun Saved(
     s: Settings,
     courses: List<KeptCourse>,
+    titles: Map<RoutineStep, String>,
     vm: RoutineViewModel,
     panels: Boolean,
     onBack: () -> Unit,
@@ -201,7 +209,7 @@ private fun Saved(
         // Those in weeks come first: the learner goes back to them every week.
         Plans(courses.map { SavedOne(it, null) } + s.savedRoutines.map { SavedOne(null, it) }, panels) { one ->
             if (one.course != null) SavedCourse(one.course, panels, vm, notes, onRename = { onRename(one.course.id) }) { onCourse(one.course.id) }
-            else if (one.routine != null) SavedPlan(one.routine, panels, vm, notes, onRename = { onRename(one.routine.renameKey) }) { onOpen(RoutineCode.write(one.routine)) }
+            else if (one.routine != null) SavedPlan(one.routine, titles, panels, vm, notes, onRename = { onRename(one.routine.renameKey) }) { onOpen(RoutineCode.write(one.routine)) }
         }
         if (s.savedRoutines.size >= Routine.MAX_SAVED) {
             Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), Modifier.padding(vertical = Spacing.m))
@@ -219,7 +227,7 @@ private fun Saved(
 
 /** The routines that come with the app, for the learner's level. */
 @Composable
-private fun Ready(s: Settings, courses: List<KeptCourse>, panels: Boolean, onOpen: (code: String) -> Unit, onFirstWeeks: () -> Unit, modifier: Modifier) {
+private fun Ready(s: Settings, courses: List<KeptCourse>, titles: Map<RoutineStep, String>, panels: Boolean, onOpen: (code: String) -> Unit, onFirstWeeks: () -> Unit, modifier: Modifier) {
     val plan = stringResource(Res.string.routine_first_weeks)
     Column(modifier) {
         GroupHeading(stringResource(Res.string.routines_ready, s.startLevel.name), Modifier.padding(bottom = Spacing.xs))
@@ -228,7 +236,7 @@ private fun Ready(s: Settings, courses: List<KeptCourse>, panels: Boolean, onOpe
         Plans(plans, panels) { ready ->
             if (ready == null) return@Plans InWeeks(fr(plan), listOf(stringResource(Res.string.routine_first_weeks_line)), panels, onFirstWeeks) { Chevron() }
             val routine = ready.routine(s.startLevel, fr(stringResource(ready.label)))
-            Plan(routine, panels, onOpen = { onOpen(RoutineCode.write(routine)) }) { Chevron() }
+            Plan(routine, titles, panels, onOpen = { onOpen(RoutineCode.write(routine)) }) { Chevron() }
         }
     }
 }
@@ -264,8 +272,8 @@ private class SavedOne(val course: KeptCourse?, val routine: Routine?)
 
 /** A saved routine: a tap shows it, and the menu renames or deletes it. */
 @Composable
-private fun SavedPlan(saved: Routine, panel: Boolean, vm: RoutineViewModel, notes: OpenNotes?, onRename: () -> Unit, onOpen: () -> Unit) =
-    Plan(saved, panel, onOpen) { SavedMenu(saved.name, onRename, onDelete = { vm.delete(saved, notes) }) }
+private fun SavedPlan(saved: Routine, titles: Map<RoutineStep, String>, panel: Boolean, vm: RoutineViewModel, notes: OpenNotes?, onRename: () -> Unit, onOpen: () -> Unit) =
+    Plan(saved, titles, panel, onOpen) { SavedMenu(saved.name, onRename, onDelete = { vm.delete(saved, notes) }) }
 
 /** A routine in weeks: its name, how many weeks it has, and the one to use now. */
 @Composable
@@ -331,8 +339,7 @@ private fun SavedMenu(name: String?, onRename: () -> Unit, onDelete: () -> Unit)
 
 /** A routine that isn't in use, as a panel or as a row. [end] stands at the right of its name. */
 @Composable
-private fun Plan(plan: Routine, panel: Boolean, onOpen: () -> Unit, end: @Composable () -> Unit) {
-    val titles = rememberStepTitles(plan)
+private fun Plan(plan: Routine, titles: Map<RoutineStep, String>, panel: Boolean, onOpen: () -> Unit, end: @Composable () -> Unit) {
     if (panel) PlanPanel(plan, titles, onOpen, end) else PlanLine(plan, titles, onOpen, end)
 }
 

@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 39,
+ "version": 40,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -8474,7 +8474,7 @@
     }
    ],
    "definition": "s'il te plaît / s'il vous plaît",
-   "notes": "« svp » is fine in polite written French, signs, and emails; « stp » is for people you say « tu » to.",
+   "notes": "Read aloud as « s'il te plaît » and « s'il vous plaît ». « svp » is fine in polite written French, signs, and emails; « stp » is for people you say « tu » to.",
    "accept": [
     "pls",
     "plz"
@@ -8496,7 +8496,8 @@
     }
    ],
    "definition": "je (ne) sais pas",
-   "register": "familier"
+   "register": "familier",
+   "notes": "Read aloud as « je sais pas »."
   },
   {
    "id": "tp-tkt",
@@ -8515,7 +8516,7 @@
    ],
    "definition": "t'inquiète (pas)",
    "register": "familier",
-   "notes": "« T'inquiète » is also said aloud, without the « pas »."
+   "notes": "Read aloud as « t'inquiète », without the « pas »."
   },
   {
    "id": "tp-bcp",
@@ -8533,7 +8534,7 @@
     }
    ],
    "definition": "beaucoup",
-   "notes": "Also common in notes and quick emails.",
+   "notes": "Read aloud as « beaucoup ». Also common in notes and quick emails.",
    "accept": [
     "great deal"
    ]
@@ -8555,6 +8556,7 @@
    ],
    "definition": "salut",
    "register": "familier",
+   "notes": "Read aloud as « salut ».",
    "accept": [
     "hey"
    ]
@@ -8576,7 +8578,7 @@
    ],
    "definition": "coucou",
    "register": "familier",
-   "notes": "In an email header, Cc is read « copie carbone » or « copie conforme » (the OQLF's term): a carbon copy, as in English."
+   "notes": "Read aloud as « coucou ». In an email header, Cc is read « copie carbone » or « copie conforme » (the OQLF's term): a carbon copy, as in English."
   },
   {
    "id": "tp-dsl",
@@ -8594,7 +8596,8 @@
     }
    ],
    "definition": "désolé(e)",
-   "register": "familier"
+   "register": "familier",
+   "notes": "Read aloud as « désolé » or « désolée »."
   },
   {
    "id": "tp-pk",
@@ -8612,7 +8615,8 @@
     }
    ],
    "definition": "pourquoi",
-   "register": "familier"
+   "register": "familier",
+   "notes": "Read aloud as « pourquoi »."
   },
   {
    "id": "tp-pcq",
@@ -8630,7 +8634,8 @@
     }
    ],
    "definition": "parce que",
-   "register": "familier"
+   "register": "familier",
+   "notes": "Read aloud as « parce que »."
   },
   {
    "id": "tp-mtn",
@@ -8648,7 +8653,8 @@
     }
    ],
    "definition": "maintenant",
-   "register": "familier"
+   "register": "familier",
+   "notes": "Read aloud as « maintenant »."
   },
   {
    "id": "tp-jpp",
@@ -8669,7 +8675,7 @@
    "definition": "j'en peux plus",
    "register": "familier",
    "region": "fr",
-   "notes": "Used for exhaustion and for laughing too hard."
+   "notes": "Read aloud as « j'en peux plus ». Used for exhaustion and for laughing too hard."
   },
   {
    "id": "tp-jtm",
@@ -8688,6 +8694,7 @@
    ],
    "definition": "je t'aime",
    "register": "familier",
+   "notes": "Read aloud as « je t'aime ».",
    "accept": [
     "I love you"
    ]
@@ -8749,7 +8756,7 @@
     }
    ],
    "definition": "rendez-vous",
-   "notes": "Used well beyond texting: on websites, in emails, and on signs."
+   "notes": "Read aloud as « rendez-vous ». Used well beyond texting: on websites, in emails, and on signs."
   },
   {
    "id": "tp-bd",

@@ -480,8 +480,8 @@ private const val HEADWORD_LETTERS = 20
  * What a question asks, in the middle of the page: a small [line] such as "What does it mean?" with
  * its [tags] over it, and under it the word or sentence, large, which [content] draws in the style it
  * is given, small enough for the longest word of [asked]. [onListen] reads it aloud. A word taken in
- * at a [glance] is larger where it has half of a folded page to itself. A sentence with a gap gives [filled],
- * the same with its answer, so that both have their lines broken alike.
+ * at a [glance] is larger where it has half of a folded page to itself, and what isn't is no larger than a
+ * sentence. A sentence with a gap gives [filled], the same with its answer, so that both have their lines broken alike.
  */
 @Composable
 fun Ask(
@@ -494,10 +494,10 @@ fun Ask(
     under: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable (TextStyle) -> Unit,
 ) {
-    val sentence = asked.length > HEADWORD_LETTERS
+    val sentence = asked.length > HEADWORD_LETTERS || !glance
     val usual = (if (sentence) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.displaySmall.copy(fontSize = 34.sp, lineHeight = 40.sp))
         .copy(fontFamily = LocalCardFont.current, textAlign = TextAlign.Center)
-    val larger = LocalAloneInHalf.current && !sentence && glance
+    val larger = LocalAloneInHalf.current && !sentence
     val gap = if (larger) LARGER_WORD_GAP else WORD_GAP
     Column(
         // In the middle of its half already, and there is none to spare where the keyboard has the other one.

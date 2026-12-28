@@ -530,6 +530,17 @@ class BrowseSortTest {
         assertTrue(forms.any { it.form == "glombons" })
     }
 
+    /** The first search of a new page doesn't say that nothing is found before it has read what else the cards take. */
+    @Test
+    fun aFirstSearchFoundOnlyByAnotherAnswerIsNeverEmpty() = browse {
+        this@BrowseSortTest.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "vrazonnette", en = listOf("microhouse"), accept = listOf("snorgledome")))
+        val vm = main.model(BrowseViewModel(this@BrowseSortTest.deck, MutableStateFlow(true), this@BrowseSortTest.settings, NoSpeech, StudyRepository(db), BrowseFilter(query = "snorgledome")))
+        val first = withTimeout(20_000) { vm.results.filterNotNull().first() }
+        assertEquals(listOf("vrazonnette"), first.items.map { it.displayTerm })
+        vm.query("snorgledomo")
+        assertEquals(emptyList<BrowseItem>(), withTimeout(20_000) { vm.results.filterNotNull().first { it.filter.query == "snorgledomo" } }.items)
+    }
+
     @Test
     fun aVerbWithSeIsListedByItsFormsWithoutIt() = browse {
         deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B2, term = "se glapucher", en = listOf("to hide")))

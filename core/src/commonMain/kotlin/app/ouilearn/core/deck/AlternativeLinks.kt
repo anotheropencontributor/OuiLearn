@@ -19,11 +19,13 @@ package app.ouilearn.core.deck
  */
 internal val LINKS: Map<String, String> = mapOf(
     "à plus" to "tp-a-plus",
+    "abat" to "lx-abat-noun",
     "accepter de + infinitif" to "lx-accepter-verb",
     "accoutumé" to "lx-accoutumer-verb",
     "affaires" to "lx-affaire-noun",
     "agacer qqn" to "lx-agacer-verb",
     "aïeule" to "lx-aieul-noun",
+    "antécédent" to "lx-antecedent-noun",
     "arriver à + infinitif" to "lx-arriver-verb",
     "asocial" to "lx-asocial-adj",
     "atterrant" to "lx-atterrer-verb",
@@ -109,7 +111,6 @@ internal val LINKS: Map<String, String> = mapOf(
     "précipité" to "lx-precipiter-verb",
     "profiter à" to "lx-profiter-verb",
     "profiter de" to "lx-profiter-verb",
-    "provisions" to "lx-provision-noun",
     "râlant" to "lx-raler-verb",
     "ravi(e) de faire votre connaissance" to "lx-ravi-adj",
     "ravi(e) de vous rencontrer" to "lx-ravi-adj",
@@ -144,6 +145,5 @@ internal val LINKS: Map<String, String> = mapOf(
     "taxé" to "lx-taxer-verb",
     "tenter de + infinitif" to "lx-tenter-verb",
     "tiens bon !" to "tenir-bon",
-    "toilettes" to "lx-toilette-noun",
     "trippant" to "qc-tripper",
 )

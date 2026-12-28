@@ -127,6 +127,7 @@ import app.ouilearn.ui.components.HalfPanel
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.lowWindow
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalFold
@@ -504,12 +505,14 @@ private fun ReadingPage(
         topBar = {
             BackBar(if (heard?.quiet == false && !beside && titleGone) ui.text?.let { fr(it.title) }.orEmpty() else "", onBack) {
                 val own = ui.text?.own
+                // The ID says whose it is before the text is read, so its bar has the right buttons from the start.
+                val mine = isOwnText(id)
                 // Beside the title of a text being read aloud there is no room for it.
-                if ((own == null && heard?.quiet != false) || beside) WriteNoteButton(NotePage(NoteLinkKind.Reading, id))
+                if ((!mine && heard?.quiet != false) || beside) WriteNoteButton(NotePage(NoteLinkKind.Reading, id))
                 OverviewButton()
                 val englishLabel = stringResource(Res.string.reading_show_english)
                 // A text of the learner's own often has no English to show.
-                if (own == null || own.hasEnglish) BarButton(englishLabel, "translate", onClick = { english = !english }, on = english) {
+                if (!mine || own?.hasEnglish == true) BarButton(englishLabel, "translate", onClick = { english = !english }, on = english) {
                     Tip(englishLabel) {
                         IconToggleButton(checked = english, onCheckedChange = { english = it }) {
                             Icon(Icons.Outlined.Translate, contentDescription = englishLabel)
@@ -517,7 +520,7 @@ private fun ReadingPage(
                     }
                 }
                 // Beside the title there is room for one button, the one that helps to follow the voice.
-                if (own != null && (heard?.quiet != false || beside)) OwnButtons(id, read, beside, ::markRead, onChange, onShare)
+                if (mine && (heard?.quiet != false || beside)) OwnButtons(id, read, beside, ::markRead, onChange, onShare)
                 else if (heard?.quiet != false || beside) {
                     val readLabel = stringResource(Res.string.reading_read)
                     BarButton(readLabel, if (read) "checkmark.circle.fill" else "checkmark.circle", onClick = { markRead(!read) }, on = read) {
@@ -531,13 +534,13 @@ private fun ReadingPage(
                             }
                         }
                     }
-                    ui.text?.let { ReportButton("Reading", it.title, it.id, Res.string.report_title_text) }
+                    ReportButton("Reading", ui.text?.title, id, Res.string.report_title_text)
                     InfoButton(FeatureInfo.Reading)
                 }
             }
         },
     ) { padding ->
-        val text = ui.text ?: return@PageScaffold
+        val text = ui.text ?: return@PageScaffold if (ui.gone) Unit else StillReading(padding)
         val pages = text.pages
         var placed by rememberSaveable(id) { mutableStateOf(paragraph == null) }
         if (!placed && paragraph != null) {

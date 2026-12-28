@@ -74,6 +74,10 @@ class EnglishSpellingTest {
         assertEquals("practice", uk("practice"))
         assertEquals("a TV program", us("a TV programme"))
         assertEquals("a gas meter", uk("a gas meter"))
+        assertEquals("Also spelled emoji.", us("Also spelt emoji."))
+        assertEquals("It's spelled with an s.", ca("It's spelt with an s."))
+        assertEquals("It's spelt with an s.", uk("It's spelt with an s."))
+        assertEquals("It's spelled with an s.", uk("It's spelled with an s."))
         // "analyses" is also a plural noun.
         assertEquals("analyses", us("analyses"))
     }

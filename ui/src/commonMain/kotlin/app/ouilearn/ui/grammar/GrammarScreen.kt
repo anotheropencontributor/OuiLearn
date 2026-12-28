@@ -38,6 +38,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TabPageList
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.fr
@@ -57,7 +58,7 @@ fun GrammarScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composabl
     var shown by rememberSaveable { mutableStateOf<String?>(null) }
     ComeInWith(ready = points != null)
     PageScaffold(topBar = { BackBar(stringResource(Res.string.grammar_title), onBack) { InfoButton(FeatureInfo.Grammar) } }) { padding ->
-        val all = points ?: return@PageScaffold
+        val all = points ?: return@PageScaffold StillReading(padding)
         // The first point opens beside the list, so that half of the window is never empty.
         val open = shown ?: all.byGroup().first().second.first().id
         Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {

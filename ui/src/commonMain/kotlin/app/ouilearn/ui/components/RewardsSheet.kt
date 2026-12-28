@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.data.DataServices
 import app.ouilearn.data.LessonProgress
 import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.res.Res
@@ -66,6 +67,12 @@ import app.ouilearn.ui.res.rewards_sheet_intro
 import app.ouilearn.ui.res.rewards_topics_none
 import app.ouilearn.ui.res.stats_rewards_title
 import app.ouilearn.ui.routine.activity
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -90,8 +97,7 @@ fun RewardsButton() {
 /** The same as an entry of a page's ⋮ menu, or null while stars and points are off. It shows the sheet itself. */
 @Composable
 fun rewardsItem(): MenuItem? {
-    val container = appContainer()
-    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    val settings by appContainer().settingsState.collectAsStateWithLifecycle()
     if (settings?.lessonRewards != true) return null
     var open by rememberSaveable { mutableStateOf(false) }
     if (open) RewardsBreakdownSheet(onDismiss = { open = false })
@@ -103,21 +109,19 @@ fun rewardsItem(): MenuItem? {
 @Composable
 fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
     val container = appContainer()
-    val overview by remember { container.stats.overview() }.collectAsStateWithLifecycle(null)
     val records by container.lessonProgress.records.collectAsStateWithLifecycle()
     val activity by container.activityProgress.totals.collectAsStateWithLifecycle()
-    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
-    val topics = settings?.topics.orEmpty().sorted()
-    val topicReviews by remember(topics) { container.stats.observeTopicReviews(topics) }.collectAsStateWithLifecycle(0)
-
-    val fsrsReviews = overview?.totalReviews ?: 0
-    val fsrsPoints = fsrsReviews * 2
-    val otherReviews = (fsrsReviews - topicReviews).coerceAtLeast(0)
+    // Counting the reviews takes a moment. Until all of them are, no points that depend on them show.
+    val counted by remember { reviewsCounted(container) }.collectAsStateWithLifecycle(null)
+    val counting = counted == null
+    val reviews = counted ?: ReviewsCounted(0, 0, topics = false)
+    val otherReviews = (reviews.all - reviews.ofTopics).coerceAtLeast(0)
+    val topicReviews = reviews.all - otherReviews
     val marks by container.lessonProgress.marks.collectAsStateWithLifecycle()
     val lessonsDone = LessonProgress.done(records, marks).size
     val lessonPoints = records.values.sumOf { it.points }
     val lessonStars = records.values.sumOf { it.stars }
-    val totalPoints = fsrsPoints + lessonPoints + activity.practicePoints
+    val totalPoints = reviews.all * 2 + lessonPoints + activity.practicePoints
     val totalStars = lessonStars + activity.practiceStars
 
     AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
@@ -145,10 +149,9 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                         Icon(Icons.Outlined.EmojiEvents, contentDescription = null, modifier = Modifier.size(32.dp))
                         Spacer(Modifier.width(14.dp))
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(
-                                pluralStringResource(Res.plurals.lessons_points, totalPoints, grouped(totalPoints)),
-                                style = MaterialTheme.typography.titleLarge,
-                            )
+                            HeldPlace(counting, Modifier.fillMaxWidth()) {
+                                Text(pluralStringResource(Res.plurals.lessons_points, totalPoints, grouped(totalPoints)), style = MaterialTheme.typography.titleLarge)
+                            }
                             Text(
                                 pluralStringResource(Res.plurals.lessons_stars_total, totalStars, grouped(totalStars)),
                                 style = MaterialTheme.typography.bodyMedium,
@@ -164,23 +167,25 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                 HorizontalDivider()
                 RewardRow(
                     label = stringResource(Res.string.rewards_row_reviews),
-                    detail = if (topics.isEmpty()) {
+                    detail = if (!reviews.topics) {
                         pluralStringResource(Res.plurals.rewards_count_reviews, otherReviews, grouped(otherReviews))
                     } else {
                         pluralStringResource(Res.plurals.rewards_count_other_reviews, otherReviews, grouped(otherReviews))
                     },
                     points = otherReviews * 2,
                     stars = 0,
+                    counting = counting,
                 )
                 RewardRow(
                     label = stringResource(Res.string.rewards_row_topics),
-                    detail = if (topics.isEmpty()) {
+                    detail = if (!reviews.topics) {
                         stringResource(Res.string.rewards_topics_none)
                     } else {
-                        pluralStringResource(Res.plurals.rewards_count_topic_reviews, fsrsReviews - otherReviews, grouped(fsrsReviews - otherReviews))
+                        pluralStringResource(Res.plurals.rewards_count_topic_reviews, topicReviews, grouped(topicReviews))
                     },
-                    points = (fsrsReviews - otherReviews) * 2,
+                    points = topicReviews * 2,
                     stars = 0,
+                    counting = counting,
                 )
                 RewardRow(
                     label = stringResource(RoutineKind.Lessons.activity.title),
@@ -243,17 +248,27 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
     }
 }
 
+/** The reviews in all, how many of them were [ofTopics] in focus, and whether there are any [topics]. */
+private data class ReviewsCounted(val all: Int, val ofTopics: Int, val topics: Boolean)
+
+@OptIn(ExperimentalCoroutinesApi::class)
+private fun reviewsCounted(container: DataServices): Flow<ReviewsCounted> {
+    val ofTopics = container.settings.settings.map { it.topics.sorted() }.distinctUntilChanged()
+        .flatMapLatest { topics -> container.stats.observeTopicReviews(topics).map { it to topics.isNotEmpty() } }
+    return combine(container.stats.overview(), ofTopics) { overview, (reviews, topics) -> ReviewsCounted(overview.totalReviews, reviews, topics) }
+}
+
 @Composable
-private fun RewardRow(label: String, detail: String, points: Int, stars: Int) {
+private fun RewardRow(label: String, detail: String, points: Int, stars: Int, counting: Boolean = false) {
     Row(
         Modifier.fillMaxWidth().padding(vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(label, style = MaterialTheme.typography.titleSmall)
-            Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            HeldPlace(counting, Modifier.fillMaxWidth()) { Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
-        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.heldBack(counting), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 pluralStringResource(Res.plurals.lessons_points, points, grouped(points)),
                 style = MaterialTheme.typography.labelLarge,

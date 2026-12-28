@@ -96,7 +96,7 @@ people	lx-chatain-adj	# châtain
 people	lx-cil-noun	# cil
 people	lx-coiffure-noun	# coiffure
 people	lx-compagnon-noun	# compagnon
-people	lx-coordonnee-noun	# coordonnée
+people	lx-coordonnee-noun	# coordonnées
 people	lx-cubain-adj	# cubain
 people	lx-curiosite-noun	# curiosité
 people	lx-celebrite-noun	# célébrité
@@ -1329,7 +1329,7 @@ food	lx-collation-noun	# collation
 food	lx-craquelin-noun	# craquelin
 food	qc-cretons	# cretons
 food	lx-croquette-noun	# croquette
-food	lx-crudite-noun	# crudité
+food	lx-crudite-noun	# crudités
 food	lx-en-cas-noun	# en-cas
 food	lx-farce-noun	# farce
 food	lx-fume-adj	# fumé
@@ -1348,7 +1348,7 @@ food	lx-mug-noun	# mug
 food	lx-paille-noun	# paille
 food	lx-poivrer-verb	# poivrer
 food	lx-potable-adj	# potable
-food	lx-provision-noun	# provision
+food	lx-provision-noun	# provisions
 food	lx-prechauffer-verb	# préchauffer
 food	lx-rhum-noun	# rhum
 food	lx-raper-verb	# râper
@@ -1715,7 +1715,7 @@ law	lx-jury-noun	# jury
 law	lx-jure-noun	# juré
 law	lx-kidnapper-verb	# kidnapper
 law	lx-mafia-noun	# mafia
-law	lx-menotte-noun	# menotte
+law	lx-menotte-noun	# menottes
 law	lx-menotter-verb	# menotter
 law	lx-meurtrier-noun	# meurtrier
 law	lx-otage-noun	# otage
@@ -1888,7 +1888,7 @@ environment	lx-detruire-verb	# détruire
 environment	lx-falaise-noun	# falaise
 environment	lx-grain-noun	# grain
 environment	lx-nucleaire-adj	# nucléaire
-environment	lx-ordure-noun	# ordure
+environment	lx-ordure-noun	# ordures
 environment	lx-oxygene-noun	# oxygène
 environment	lx-paysage-noun	# paysage
 environment	lx-plastique-noun	# plastique
@@ -2246,7 +2246,7 @@ emotions	lx-insulter-verb	# insulter
 emotions	lx-jalousie-noun	# jalousie
 emotions	lx-mecontent-adj	# mécontent
 emotions	lx-navre-adj	# navré
-emotions	lx-noce-noun	# noce
+emotions	lx-noce-noun	# noces
 emotions	lx-nostalgie-noun	# nostalgie
 emotions	lx-panique-noun	# panique
 emotions	lx-pitie-noun	# pitié
@@ -2302,7 +2302,7 @@ emotions	lx-larguer-verb	# larguer
 emotions	lx-mepris-noun	# mépris
 emotions	lx-mepriser-verb	# mépriser
 emotions	lx-orgueil-noun	# orgueil
-emotions	lx-pleur-noun	# pleur
+emotions	lx-pleur-noun	# pleurs
 emotions	lx-rancune-noun	# rancune
 emotions	lx-remords-noun	# remords
 emotions	lx-reconcilier-verb	# réconcilier
@@ -2406,7 +2406,7 @@ education	lx-alphabetique-adj	# alphabétique
 education	lx-bilingue-adj	# bilingue
 education	lx-calculer-verb	# calculer
 education	lx-campus-noun	# campus
-education	lx-ciseau-noun	# ciseau
+education	lx-ciseau-noun	# ciseaux
 education	lx-colle-noun	# colle
 education	lx-compas-noun	# compas
 education	lx-concentrer-verb	# concentrer
@@ -2519,7 +2519,7 @@ slang	lx-engueuler-verb	# engueuler
 slang	flic	# flic
 slang	lx-flipper-verb	# flipper
 slang	lx-frangin-noun	# frangin
-slang	lx-fringue-noun	# fringue
+slang	lx-fringue-noun	# fringues
 slang	fr-galerer	# galérer
 slang	lx-gars-noun	# gars
 slang	lx-gosse-noun	# gosse
@@ -2534,7 +2534,7 @@ slang	lx-rencard-noun	# rencard
 slang	fr-reuf	# reuf
 slang	lx-rigoler-verb	# rigoler
 slang	fr-taf	# taf
-slang	qc-tannant	# tannant(e)
+slang	qc-tannant	# tannant
 slang	fr-teuf	# teuf
 slang	qc-toune	# toune
 slang	achaler	# achaler
@@ -2559,7 +2559,7 @@ slang	fr-reum	# reum
 slang	fr-reup	# reup
 slang	lx-tronche-noun	# tronche
 slang	fr-zarbi	# zarbi
-slang	qc-ecoeurant	# écœurant(e)
+slang	qc-ecoeurant	# écœurant
 slang	avoir-la-banane	# avoir la banane
 slang	fr-c-est-carre	# c'est carré
 slang	fr-laisser-beton	# laisser béton
@@ -2767,14 +2767,14 @@ culture	lx-tube-noun	# tube
 culture	lx-vedette-noun	# vedette
 culture	lx-violoniste-noun	# violoniste
 culture	lx-ecriture-noun	# écriture
-culture	lx-applaudissement-noun	# applaudissement
+culture	lx-applaudissement-noun	# applaudissements
 culture	lx-artisanat-noun	# artisanat
 culture	lx-artistique-adj	# artistique
 culture	lx-caricature-noun	# caricature
 culture	lx-choeur-noun	# chœur
 culture	lx-citation-noun	# citation
 culture	lx-compositeur-noun	# compositeur
-culture	lx-coulisse-noun	# coulisse
+culture	lx-coulisse-noun	# coulisses
 culture	lx-coutume-noun	# coutume
 culture	le-la-critique	# critique
 culture	lx-createur-noun	# créateur

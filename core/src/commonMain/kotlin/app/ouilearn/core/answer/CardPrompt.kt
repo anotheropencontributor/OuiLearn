@@ -44,7 +44,9 @@ object CardPrompt {
         val answers = words.filterNot { it.size == 1 && it.single() in said }
         val single = answers.filter { it.size == 1 }.flatMapTo(mutableSetOf()) { (word) ->
             val forms = if (entry.pos.orEmpty().startsWith("verbe")) FrenchConjugator.wordForms(word) else inflections(word, "adjectif") + feminines(word) + (word + "x")
-            listOf(word) + forms.filterNot { it in said || it.removeSuffix("s") in said }
+            // « menotte » for « menottes », in "(une menotte) little hand".
+            val singulars = if (entry.gender?.plural == true) uninflected(word).filterNot { it.second }.map { it.first } else emptyList()
+            listOf(word) + singulars + forms.filterNot { it in said || it.removeSuffix("s") in said }
         }
         val phrases = answers.filter { it.size > 1 }
         return meanings.map { m -> BRACKET.replace(m) { without(it.value, single, phrases, said.toSet()) } }

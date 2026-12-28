@@ -86,6 +86,7 @@ import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
 import app.ouilearn.ui.components.RuleLink
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TrainerColumn
@@ -236,7 +237,7 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
             },
         ) { padding ->
             val s = settings ?: return@PageScaffold
-            if (starting) return@PageScaffold
+            if (starting) return@PageScaffold StillReading(padding)
             if (!started && !changing) {
                 ConjugationStart(vm, padding, s, onChange = { changing = true }, onOpenEntry)
                 return@PageScaffold

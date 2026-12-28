@@ -667,10 +667,16 @@ class AnswerCheckerTest {
             assertEquals(Verdict.WrongGender, checker.checkFrench("de la pain", bread, Region.France).verdict)
             assertEquals(Verdict.WrongGender, checker.checkFrench("du farine", flour, Region.France).verdict)
         }
-        // « de l' » shows no gender, like « l' ».
-        assertEquals(Verdict.Correct, checker.checkFrench("de l'eau", water, Region.France).verdict)
-        assertEquals(Verdict.Correct, checker.checkFrench("de l’eau", water, Region.France).verdict)
-        assertEquals(Verdict.MissingArticle, gender.checkFrench("de l'eau", water, Region.France).verdict)
+        // « de l' » shows no gender, like « l' », but it is enough where the card itself shows it.
+        val school = oasis.copy(id = "lx-ecole-noun", term = "école", pos = "nom")
+        for (typed in listOf("de l'eau", "de l’eau", "l'eau", "une eau", "la eau")) {
+            assertEquals(Verdict.Correct, checker.checkFrench(typed, water, Region.France).verdict, typed)
+            assertEquals(Verdict.Correct, gender.checkFrench(typed, water, Region.France).verdict, typed)
+        }
+        assertEquals(Verdict.WrongGender, gender.checkFrench("un eau", water, Region.France).verdict)
+        assertEquals(Verdict.MissingArticle, gender.checkFrench("eau", water, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("l'école", school, Region.France).verdict)
+        assertEquals(Verdict.MissingArticle, gender.checkFrench("l'école", school, Region.France).verdict)
         // Only a noun takes one, and a phrase that starts with « du » is typed whole.
         val so = inLove.copy(id = "du-coup", type = EntryType.Connector, term = "du coup")
         assertEquals(Verdict.Correct, checker.checkFrench("du coup", so, Region.France).verdict)
@@ -688,6 +694,26 @@ class AnswerCheckerTest {
         assertEquals(Verdict.WrongGender, checker.checkFrench("la gens", people, Region.France).verdict)
         assertEquals(Verdict.Correct, checker.checkFrench("la vacances", holidays, Region.France).verdict)
         assertEquals(Verdict.WrongGender, checker.checkFrench("un vacances", holidays, Region.France).verdict)
+    }
+
+    @Test
+    fun theSingularOfAPluralTitleIsNearAndRightWhereTheCardNamesIt() {
+        val glasses = oasis.copy(id = "lx-lunette-noun", term = "lunettes", gender = Gender.FemininePlural, pos = "nom", en = listOf("glasses", "(une lunette) telescope"))
+        val toilet = glasses.copy(
+            id = "lx-toilette-noun", term = "toilettes", en = listOf("toilet", "(la toilette) washing"),
+            variants = listOf(Alternative("toilette", region = Region.Quebec, gender = Gender.Feminine)),
+        )
+        val forms = mapOf("lunette" to listOf("lx-lunette-noun"), "toilette" to listOf("lx-toilette-noun"))
+        val checker = AnswerChecker(formsOf = { forms[it].orEmpty() })
+        fun check(typed: String, card: Entry, region: Region = Region.France) = checker.checkFrench(typed, card, region).verdict
+        for (typed in listOf("lunettes", "des lunettes", "les lunettes")) assertEquals(Verdict.Correct, check(typed, glasses), typed)
+        assertEquals(Verdict.WrongGender, check("un lunettes", glasses))
+        assertEquals(Verdict.Alternative, check("une lunette", glasses))
+        for (typed in listOf("lunette", "la lunette", "un lunette")) assertEquals(Verdict.Close, check(typed, glasses), typed)
+        for (typed in listOf("la toilette", "toilette", "les toilettes")) assertEquals(Verdict.Correct, check(typed, toilet, Region.Quebec), typed)
+        assertEquals(Verdict.WrongGender, check("le toilette", toilet, Region.Quebec))
+        assertEquals(Verdict.Alternative, check("la toilette", toilet))
+        assertEquals(Verdict.WrongGender, check("un toilette", toilet))
     }
 
     @Test
@@ -743,8 +769,31 @@ class AnswerCheckerTest {
         assertEquals("un ami, une amie", Punctuation.spoken("un ami / une amie"))
         assertEquals("auteur, autrice", Punctuation.spoken("auteur / autrice (auteure)"))
         assertEquals("ne jamais", Punctuation.spoken("ne… jamais"))
+        assertEquals("soit, soit", Punctuation.spoken("soit… soit…"))
+        assertEquals("avoir, ans", Punctuation.spoken("avoir … ans"))
+        assertEquals("Ne pas", Punctuation.spoken("Ne… pas"))
+        assertEquals("ne jamais", Punctuation.spoken("ne … jamais"))
+        assertEquals("où est ?, où sont ?", Punctuation.spoken("où est… ? / où sont… ?"))
+        assertEquals("49 3", Punctuation.spoken("49.3"))
         assertEquals("afin de", Punctuation.spoken("afin de + infinitif / afin que + subjonctif"))
         assertEquals("Il fait beau.", Punctuation.spoken("Il fait beau."))
+        assertEquals("salut, ça va ?", Punctuation.said("slt, ça va ?"))
+        assertEquals("pourquoi", Punctuation.said("pk / pq"))
+        assertEquals("s'il te plaît, s'il vous plaît", Punctuation.said("stp / svp"))
+        assertEquals("un rendez-vous", Punctuation.said("un RDV"))
+        for (spelt in listOf("mdr", "une BD", "un scooter de 50 cc", "un scooter de 50\u00a0cc")) assertEquals(spelt, Punctuation.said(spelt))
+    }
+
+    @Test
+    fun anAbbreviationHeardInFullIsCheckedLikeAnyWord() {
+        fun heard(typed: String, term: String) =
+            checker.checkHeard(typed, Entry(id = term, type = EntryType.Word, term = term, level = Level.A2, en = listOf("x"), pos = "abréviation"), Region.France, emptyList()).verdict
+        for (typed in listOf("dsl", "désolé", "désolée")) assertEquals(Verdict.Correct, heard(typed, "dsl"), typed)
+        for (typed in listOf("stp", "s'il te plaît", "s'il te plait", "s'il te plaît, s'il vous plaît")) assertEquals(Verdict.Correct, heard(typed, "stp / svp"), typed)
+        assertEquals(Verdict.CorrectWithAccentSlip, heard("desole", "dsl"))
+        assertEquals(Verdict.Close, heard("t'inquète", "tkt"))
+        assertEquals(Verdict.Wrong, heard("bonjour", "slt"))
+        assertEquals(Verdict.Wrong, heard("mort de rire", "mdr"))
     }
 
     @Test

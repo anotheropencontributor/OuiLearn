@@ -139,9 +139,9 @@ suspend fun DataServices.reminderItem(left: ItemStatus, french: Boolean): String
     }
 }
 
-/** The titles of the topics, lessons, and texts [routine] names. Those not read yet, or no longer in the app, are missing. */
+/** The titles of the topics, lessons, and texts [routine] names, without those no longer in the app. Null until they are read. */
 @Composable
-fun rememberStepTitles(routine: Routine): Map<RoutineStep, String> = rememberNamed(routine).orEmpty().mapValues { it.value.title }
+fun rememberStepTitles(routine: Routine): Map<RoutineStep, String>? = rememberNamed(routine)?.mapValues { it.value.title }
 
 /** The name of [step] on a card, with the [titles] from [rememberStepTitles]. */
 @Composable

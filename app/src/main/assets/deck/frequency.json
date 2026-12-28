@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 61,
+ "version": 62,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -14820,7 +14820,7 @@
    "gender": "m",
    "synonyms": [
     {
-     "term": "tif",
+     "term": "tifs",
      "register": "familier",
      "region": "fr"
     }
@@ -23506,14 +23506,13 @@
    "id": "lx-toilette-noun",
    "type": "word",
    "level": "A1",
-   "term": "toilette",
+   "term": "toilettes",
    "en": [
-    "(les toilettes, or la toilette in Québec) toilet, restroom",
-    "washing and getting ready"
+    "toilet, restroom"
    ],
    "pos": "nom",
    "rank": 805,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -23521,6 +23520,19 @@
     {
      "fr": "Où sont les toilettes ?",
      "en": "Where's the toilet?"
+    },
+    {
+     "fr": "Je dois aller à la toilette.",
+     "en": "I need to go to the toilet.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "toilette",
+     "region": "qc",
+     "note": "« Où est la toilette ? », in the singular.",
+     "gender": "f"
     }
    ]
   },
@@ -23890,13 +23902,13 @@
    "id": "lx-felicitation-noun",
    "type": "word",
    "level": "A2",
-   "term": "félicitation",
+   "term": "félicitations",
    "en": [
-    "(les félicitations) congratulations"
+    "congratulations"
    ],
    "pos": "nom",
    "rank": 820,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -24583,6 +24595,7 @@
    "term": "briser",
    "en": [
     "to break, to smash",
+    "(se briser) to break",
     "to shatter, to ruin (hopes, a career)"
    ],
    "pos": "verbe",
@@ -25356,7 +25369,7 @@
    "gender": "m",
    "synonyms": [
     {
-     "term": "fringue",
+     "term": "fringues",
      "register": "familier"
     },
     {
@@ -25514,7 +25527,7 @@
    "examples": [
     {
      "fr": "Le mot « chat » s'écrit avec un a.",
-     "en": "The word \"chat\" is spelled with the letter A."
+     "en": "The word \"chat\" is spelt with the letter A."
     }
    ]
   },
@@ -28418,14 +28431,13 @@
    "id": "lx-vacance-noun",
    "type": "word",
    "level": "A1",
-   "term": "vacance",
+   "term": "vacances",
    "en": [
-    "holidays, vacation (les vacances)",
-    "vacancy (a post or seat to fill)"
+    "holidays, vacation"
    ],
    "pos": "nom",
    "rank": 982,
-   "gender": "f",
+   "gender": "fpl",
    "examples": [
     {
      "fr": "Je pars en vacances demain.",
@@ -30074,6 +30086,7 @@
    "term": "rompre",
    "en": [
     "to break, to snap",
+    "(se rompre) to snap",
     "to break off",
     "to break up (with someone)"
    ],
@@ -34295,8 +34308,8 @@
    "level": "A2",
    "term": "superbe",
    "en": [
-    "superb; excellent, impressive",
-    "haughty"
+    "superb, excellent, impressive",
+    "(literary) haughty"
    ],
    "pos": "adjectif",
    "rank": 1203,
@@ -43728,18 +43741,16 @@
    "id": "lx-lunette-noun",
    "type": "word",
    "level": "A1",
-   "term": "lunette",
+   "term": "lunettes",
    "en": [
-    "(les lunettes) glasses, spectacles",
-    "telescope"
+    "glasses, spectacles"
    ],
    "pos": "nom",
    "rank": 1555,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
-   "notes": "For glasses, French uses the plural: des lunettes, mes lunettes de soleil.",
    "examples": [
     {
      "fr": "Où sont mes lunettes ?",
@@ -49001,15 +49012,15 @@
    "id": "lx-ordure-noun",
    "type": "word",
    "level": "B1",
-   "term": "ordure",
+   "term": "ordures",
    "en": [
-    "(les ordures) rubbish (UK), garbage (US), refuse",
+    "rubbish (UK), garbage (US), refuse",
     "filth, obscenity",
-    "(insult) scumbag, swine"
+    "(une ordure) scumbag, swine (insult)"
    ],
    "pos": "nom",
    "rank": 1757,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -57079,11 +57090,11 @@
    "level": "B1",
    "term": "frais",
    "en": [
-    "(les frais) costs, expenses, fees"
+    "costs, expenses, fees"
    ],
    "pos": "nom",
    "rank": 2070,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -57517,7 +57528,8 @@
    "level": "B1",
    "term": "raser",
    "en": [
-    "to shave",
+    "to shave (someone, a beard)",
+    "(se raser) to shave",
     "to skim past, to graze",
     "to raze (level to the ground)"
    ],
@@ -65426,16 +65438,13 @@
    "id": "lx-habit-noun",
    "type": "word",
    "level": "B1",
-   "term": "habit",
+   "term": "habits",
    "en": [
-    "(les habits) clothes",
-    "habit (of a monk or nun)",
-    "tails, evening dress",
-    "(Québec) suit (for a man)"
+    "clothes"
    ],
    "pos": "nom",
    "rank": 2395,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -65448,11 +65457,6 @@
     {
      "fr": "Il a mis ses plus beaux habits.",
      "en": "He put on his best clothes."
-    },
-    {
-     "fr": "Il a loué un habit pour le mariage.",
-     "en": "He rented a suit for the wedding.",
-     "region": "qc"
     }
    ],
    "accept": [
@@ -79368,13 +79372,13 @@
    "id": "lx-munition-noun",
    "type": "word",
    "level": "B2",
-   "term": "munition",
+   "term": "munitions",
    "en": [
-    "ammunition (usually plural: des munitions)"
+    "ammunition"
    ],
    "pos": "nom",
    "rank": 2945,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -79961,14 +79965,14 @@
    "id": "lx-coordonnee-noun",
    "type": "word",
    "level": "B1",
-   "term": "coordonnée",
+   "term": "coordonnées",
    "en": [
-    "(les coordonnées) contact details",
-    "coordinate"
+    "contact details",
+    "coordinates (of a point)"
    ],
    "pos": "nom",
    "rank": 2969,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -79981,7 +79985,8 @@
    "accept": [
     "contact info",
     "contact information",
-    "details"
+    "details",
+    "coordinate"
    ]
   },
   {
@@ -81652,15 +81657,13 @@
    "id": "lx-pate-noun",
    "type": "word",
    "level": "A1",
-   "term": "pâte",
+   "term": "pâtes",
    "en": [
-    "(les pâtes) pasta, noodles",
-    "dough, pastry, batter",
-    "paste"
+    "pasta, noodles"
    ],
    "pos": "nom",
    "rank": 3036,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -82778,14 +82781,14 @@
    "id": "lx-menotte-noun",
    "type": "word",
    "level": "B2",
-   "term": "menotte",
+   "term": "menottes",
    "en": [
-    "(les menottes) handcuffs",
-    "little hand"
+    "handcuffs",
+    "(une menotte) little hand"
    ],
    "pos": "nom",
    "rank": 3080,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -84208,13 +84211,13 @@
    "id": "lx-condoleance-noun",
    "type": "word",
    "level": "B1",
-   "term": "condoléance",
+   "term": "condoléances",
    "en": [
-    "sympathy, condolence"
+    "condolences, sympathy"
    ],
    "pos": "nom",
    "rank": 3136,
-   "gender": "f",
+   "gender": "fpl",
    "examples": [
     {
      "fr": "Toutes mes condoléances.",
@@ -84225,7 +84228,7 @@
     "fréquence"
    ],
    "accept": [
-    "condolences"
+    "condolence"
    ]
   },
   {
@@ -89259,13 +89262,13 @@
    "id": "lx-fringue-noun",
    "type": "word",
    "level": "B1",
-   "term": "fringue",
+   "term": "fringues",
    "en": [
-    "(les fringues) clothes, gear"
+    "clothes, gear"
    ],
    "pos": "nom",
    "rank": 3329,
-   "gender": "f",
+   "gender": "fpl",
    "register": "familier",
    "examples": [
     {
@@ -92022,7 +92025,7 @@
    ],
    "synonyms": [
     {
-     "term": "ordure"
+     "term": "ordures"
     }
    ],
    "accept": [
@@ -95387,14 +95390,14 @@
    "id": "lx-antecedent-noun",
    "type": "word",
    "level": "B2",
-   "term": "antécédent",
+   "term": "antécédents",
    "en": [
-    "(les antécédents) medical history, past record",
-    "antecedent"
+    "medical history, past record",
+    "(un antécédent) antecedent"
    ],
    "pos": "nom",
    "rank": 3570,
-   "gender": "m",
+   "gender": "mpl",
    "antonyms": [
     {
      "term": "conséquent"
@@ -96567,7 +96570,8 @@
    "accept": [
     "in",
     "to be up for it"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-decharge-noun",
@@ -100528,13 +100532,13 @@
    "id": "lx-applaudissement-noun",
    "type": "word",
    "level": "B2",
-   "term": "applaudissement",
+   "term": "applaudissements",
    "en": [
-    "(les applaudissements) applause, clapping"
+    "applause, clapping"
    ],
    "pos": "nom",
    "rank": 3778,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -100783,14 +100787,14 @@
    "id": "lx-noce-noun",
    "type": "word",
    "level": "B1",
-   "term": "noce",
+   "term": "noces",
    "en": [
-    "(les noces) wedding",
+    "wedding",
     "(informal, faire la noce) to party, to live it up"
    ],
    "pos": "nom",
    "rank": 3789,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -103865,21 +103869,15 @@
    "id": "lx-ciseau-noun",
    "type": "word",
    "level": "B1",
-   "term": "ciseau",
+   "term": "ciseaux",
    "en": [
-    "(les ciseaux) scissors",
-    "chisel"
+    "scissors"
    ],
    "pos": "nom",
    "rank": 3912,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "ciseaux"
-    }
    ],
    "examples": [
     {
@@ -104891,14 +104889,14 @@
    "id": "lx-tripe-noun",
    "type": "word",
    "level": "B2",
-   "term": "tripe",
+   "term": "tripes",
    "en": [
-    "(les tripes) tripe",
+    "tripe",
     "guts"
    ],
    "pos": "nom",
    "rank": 3952,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -105246,11 +105244,11 @@
    "register": "familier",
    "synonyms": [
     {
-     "term": "baliverne",
+     "term": "balivernes",
      "register": "familier"
     },
     {
-     "term": "fadaise"
+     "term": "fadaises"
     }
    ],
    "examples": [
@@ -106538,13 +106536,13 @@
    "id": "lx-environ-noun",
    "type": "word",
    "level": "B2",
-   "term": "environ",
+   "term": "environs",
    "en": [
-    "(les environs) the surrounding area, the outskirts"
+    "the surrounding area, the outskirts"
    ],
    "pos": "nom",
    "rank": 4019,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -109199,14 +109197,14 @@
    "id": "lx-pleur-noun",
    "type": "word",
    "level": "B2",
-   "term": "pleur",
+   "term": "pleurs",
    "en": [
-    "(les pleurs) tears, crying",
+    "tears, crying",
     "(en pleurs) in tears"
    ],
    "pos": "nom",
    "rank": 4125,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -110271,14 +110269,14 @@
    "id": "lx-chiotte-noun",
    "type": "word",
    "level": "B2",
-   "term": "chiotte",
+   "term": "chiottes",
    "en": [
-    "(les chiottes) bog, toilet",
-    "(slang) car"
+    "bog, toilet",
+    "(slang, une chiotte) car"
    ],
    "pos": "nom",
    "rank": 4170,
-   "gender": "f",
+   "gender": "fpl",
    "register": "vulgaire",
    "examples": [
     {
@@ -116902,13 +116900,13 @@
    "id": "lx-parage-noun",
    "type": "word",
    "level": "B2",
-   "term": "parage",
+   "term": "parages",
    "en": [
     "(dans les parages) around here, in the area"
    ],
    "pos": "nom",
    "rank": 4437,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -118402,15 +118400,15 @@
    "id": "lx-provision-noun",
    "type": "word",
    "level": "B2",
-   "term": "provision",
+   "term": "provisions",
    "en": [
-    "(les provisions) food, supplies",
-    "supply, stock",
+    "food, supplies",
+    "(une provision) supply, stock",
     "(chèque sans provision) bad cheque"
    ],
    "pos": "nom",
    "rank": 4498,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -130222,7 +130220,7 @@
    "pos": "nom",
    "rank": 4983,
    "gender": "f",
-   "notes": "Also masculine: le crêpe means “crepe”.",
+   "notes": "« Le crêpe » is a light fabric with a crinkled surface.",
    "tags": [
     "fréquence"
    ],
@@ -133761,15 +133759,15 @@
    "id": "lx-coulisse-noun",
    "type": "word",
    "level": "B2",
-   "term": "coulisse",
+   "term": "coulisses",
    "en": [
-    "(les coulisses) the wings, backstage",
+    "the wings, backstage",
     "(en coulisse) behind the scenes",
-    "slide, runner"
+    "(une coulisse) slide, runner"
    ],
    "pos": "nom",
    "rank": 5124,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -136333,7 +136331,8 @@
      "fr": "Depuis sa défaite, le champion a perdu de sa superbe.",
      "en": "Since his defeat, the champion has lost some of his arrogance."
     }
-   ]
+   ],
+   "register": "littéraire"
   },
   {
    "id": "lx-gronder-verb",
@@ -144741,7 +144740,7 @@
      "term": "commérage"
     },
     {
-     "term": "potin",
+     "term": "potins",
      "register": "familier"
     }
    ],
@@ -150585,7 +150584,8 @@
    "level": "C1",
    "term": "dissoudre",
    "en": [
-    "to dissolve",
+    "to dissolve (something)",
+    "(se dissoudre) to dissolve",
     "to disband, to break up (a group, a parliament)"
    ],
    "pos": "verbe",
@@ -157230,22 +157230,19 @@
    "id": "lx-water-noun",
    "type": "word",
    "level": "C1",
-   "term": "water",
+   "term": "waters",
    "en": [
-    "toilet, loo (les waters)"
+    "toilet, loo"
    ],
    "pos": "nom",
    "rank": 6076,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
    "synonyms": [
     {
      "term": "toilettes"
-    },
-    {
-     "term": "waters"
     },
     {
      "term": "WC"
@@ -169978,7 +169975,8 @@
    "level": "C1",
    "term": "emplir",
    "en": [
-    "to fill"
+    "to fill",
+    "(s'emplir de) to fill with"
    ],
    "pos": "verbe",
    "rank": 6592,
@@ -173956,7 +173954,7 @@
    ],
    "synonyms": [
     {
-     "term": "sucrerie"
+     "term": "sucreries"
     }
    ],
    "examples": [
@@ -175029,13 +175027,13 @@
    "id": "lx-preparatif-noun",
    "type": "word",
    "level": "C1",
-   "term": "préparatif",
+   "term": "préparatifs",
    "en": [
-    "preparation, arrangement (usually plural: les préparatifs)"
+    "preparations, arrangements"
    ],
    "pos": "nom",
    "rank": 6793,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -175044,6 +175042,10 @@
      "fr": "Les préparatifs du mariage avancent bien.",
      "en": "The wedding preparations are coming along well."
     }
+   ],
+   "accept": [
+    "preparation",
+    "arrangement"
    ]
   },
   {
@@ -177638,20 +177640,20 @@
    "id": "lx-baliverne-noun",
    "type": "word",
    "level": "C1",
-   "term": "baliverne",
+   "term": "balivernes",
    "en": [
-    "nonsense, twaddle (usually plural)"
+    "nonsense, twaddle"
    ],
    "pos": "nom",
    "rank": 6902,
-   "gender": "f",
+   "gender": "fpl",
    "register": "familier",
    "tags": [
     "fréquence"
    ],
    "synonyms": [
     {
-     "term": "sornette"
+     "term": "sornettes"
     }
    ],
    "examples": [
@@ -182576,20 +182578,21 @@
    "id": "lx-sucrerie-noun",
    "type": "word",
    "level": "C1",
-   "term": "sucrerie",
+   "term": "sucreries",
    "en": [
-    "sweet, candy (des sucreries)",
-    "sugar refinery",
-    "(Québec) maple sugar house"
+    "sweets, candy",
+    "(une sucrerie) sugar refinery",
+    "(Québec, une sucrerie) maple sugar house"
    ],
    "pos": "nom",
    "rank": 7099,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
    "accept": [
-    "confection"
+    "confection",
+    "sweet"
    ],
    "synonyms": [
     {
@@ -186826,7 +186829,8 @@
      "fr": "L'avion s'est crashé dans un champ.",
      "en": "The plane crashed in a field."
     }
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-discrimination-noun",
@@ -189192,13 +189196,13 @@
    "id": "lx-retrouvaille-noun",
    "type": "word",
    "level": "C1",
-   "term": "retrouvaille",
+   "term": "retrouvailles",
    "en": [
-    "(les retrouvailles) reunion, getting back together"
+    "reunion, getting back together"
    ],
    "pos": "nom",
    "rank": 7365,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -199879,7 +199883,8 @@
    "level": "C1",
    "term": "désintégrer",
    "en": [
-    "to disintegrate"
+    "to disintegrate (something), to break up",
+    "(se désintégrer) to disintegrate"
    ],
    "pos": "verbe",
    "rank": 7790,
@@ -205361,12 +205366,11 @@
    "term": "retaper",
    "en": [
     "(informal) to do up, to fix up",
-    "(informal) to get back on one's feet",
+    "(informal, se retaper) to get back on one's feet",
     "to retype"
    ],
    "pos": "verbe",
    "rank": 8008,
-   "register": "familier",
    "tags": [
     "fréquence"
    ],
@@ -205494,8 +205498,7 @@
    "level": "C1",
    "term": "écœurant",
    "en": [
-    "sickening, nauseating",
-    "(Québec, informal) awesome, great"
+    "sickening, nauseating"
    ],
    "pos": "adjectif",
    "rank": 7020,
@@ -205515,6 +205518,10 @@
      "fr": "Ce mélange a une odeur écœurante.",
      "en": "This mixture has a sickening smell."
     }
+   ],
+   "accept": [
+    "awesome",
+    "great"
    ]
   },
   {
@@ -209214,15 +209221,15 @@
    "id": "lx-claquette-noun",
    "type": "word",
    "level": "C1",
-   "term": "claquette",
+   "term": "claquettes",
    "en": [
-    "(les claquettes) tap dancing",
-    "flip-flop, slide (footwear)",
-    "clapperboard"
+    "tap dancing",
+    "(une claquette) flip-flop, slide (footwear)",
+    "(une claquette) clapperboard"
    ],
    "pos": "nom",
    "rank": 8155,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -214899,7 +214906,7 @@
    ],
    "synonyms": [
     {
-     "term": "retombée"
+     "term": "retombées"
     },
     {
      "term": "conséquence"
@@ -215340,14 +215347,14 @@
    "id": "lx-ravage-noun",
    "type": "word",
    "level": "C1",
-   "term": "ravage",
+   "term": "ravages",
    "en": [
-    "(les ravages) devastation, havoc",
+    "devastation, havoc",
     "(faire des ravages) to wreak havoc"
    ],
    "pos": "nom",
    "rank": 8422,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -215543,13 +215550,13 @@
    "id": "lx-epinard-noun",
    "type": "word",
    "level": "A2",
-   "term": "épinard",
+   "term": "épinards",
    "en": [
-    "(les épinards) spinach"
+    "spinach"
    ],
    "pos": "nom",
    "rank": 8430,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -216168,14 +216175,14 @@
    "id": "lx-potin-noun",
    "type": "word",
    "level": "C1",
-   "term": "potin",
+   "term": "potins",
    "en": [
-    "(informal) gossip (usually plural)",
-    "(France, informal) din, racket"
+    "(informal) gossip",
+    "(France, informal, du potin) din, racket"
    ],
    "pos": "nom",
    "rank": 8456,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -217656,14 +217663,14 @@
    "id": "lx-tourtereau-noun",
    "type": "word",
    "level": "C1",
-   "term": "tourtereau",
+   "term": "tourtereaux",
    "en": [
-    "(les tourtereaux) lovebirds",
-    "young turtle dove"
+    "lovebirds",
+    "(un tourtereau) young turtle dove"
    ],
    "pos": "nom",
    "rank": 8516,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -227936,7 +227943,7 @@
    ],
    "antonyms": [
     {
-     "term": "huée"
+     "term": "huées"
     }
    ],
    "examples": [
@@ -230256,7 +230263,6 @@
    "tags": [
     "fréquence"
    ],
-   "register": "littéraire",
    "synonyms": [
     {
      "term": "priver"
@@ -234688,14 +234694,13 @@
    "id": "lx-festivite-noun",
    "type": "word",
    "level": "C1",
-   "term": "festivité",
+   "term": "festivités",
    "en": [
-    "(festivités) festivities, celebrations",
-    "festivity, merrymaking"
+    "festivities, celebrations"
    ],
    "pos": "nom",
    "rank": 9250,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -234704,6 +234709,10 @@
      "fr": "Les festivités commencent à midi.",
      "en": "The festivities start at noon."
     }
+   ],
+   "accept": [
+    "festivity",
+    "merrymaking"
    ]
   },
   {
@@ -244071,7 +244080,6 @@
    "pos": "nom",
    "rank": 9647,
    "gender": "m",
-   "register": "familier",
    "tags": [
     "fréquence"
    ],
@@ -244122,14 +244130,14 @@
    "id": "lx-retombee-noun",
    "type": "word",
    "level": "C1",
-   "term": "retombée",
+   "term": "retombées",
    "en": [
-    "(les retombées) fallout, consequences, repercussions",
+    "fallout, consequences, repercussions",
     "spin-offs"
    ],
    "pos": "nom",
    "rank": 9649,
-   "gender": "f",
+   "gender": "fpl",
    "examples": [
     {
      "fr": "Les retombées de la crise se font encore sentir.",
@@ -244303,7 +244311,7 @@
    ],
    "synonyms": [
     {
-     "term": "haillon"
+     "term": "haillons"
     }
    ],
    "examples": [
@@ -244882,7 +244890,8 @@
    "level": "C1",
    "term": "reformer",
    "en": [
-    "to re-form, to form again"
+    "to re-form, to form again",
+    "(se reformer) to re-form, to get back together"
    ],
    "pos": "verbe",
    "rank": 9681,
@@ -248164,9 +248173,6 @@
    "tags": [
     "fréquence"
    ],
-   "feminine": [
-    "offrante"
-   ],
    "examples": [
     {
      "fr": "Le tableau sera vendu au plus offrant.",
@@ -251434,13 +251440,13 @@
    "id": "lx-sornette-noun",
    "type": "word",
    "level": "C1",
-   "term": "sornette",
+   "term": "sornettes",
    "en": [
-    "nonsense, twaddle (usually plural)"
+    "nonsense, twaddle"
    ],
    "pos": "nom",
    "rank": 9954,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -256848,7 +256854,7 @@
    ],
    "synonyms": [
     {
-     "term": "broussaille"
+     "term": "broussailles"
     }
    ],
    "examples": [
@@ -270104,7 +270110,7 @@
    ],
    "synonyms": [
     {
-     "term": "sucrerie"
+     "term": "sucreries"
     }
    ],
    "examples": [
@@ -280874,7 +280880,8 @@
    "level": "C1",
    "term": "entremêler",
    "en": [
-    "to interlock, to interweave"
+    "to interlock, to interweave",
+    "(s'entremêler) to interweave, to intertwine"
    ],
    "pos": "verbe",
    "rank": 11199,
@@ -287158,13 +287165,13 @@
    "id": "lx-abysse-noun",
    "type": "word",
    "level": "C1",
-   "term": "abysse",
+   "term": "abysses",
    "en": [
-    "(les abysses) the ocean depths, the abyss"
+    "the ocean depths, the abyss"
    ],
    "pos": "nom",
    "rank": 11459,
-   "gender": "m",
+   "gender": "mpl",
    "synonyms": [
     {
      "term": "abîme"
@@ -287947,15 +287954,15 @@
    "id": "lx-chichi-noun",
    "type": "word",
    "level": "C1",
-   "term": "chichi",
+   "term": "chichis",
    "en": [
-    "(les chichis, informal) fuss, airs and graces",
+    "(informal) fuss, airs and graces",
     "(faire des chichis, informal) to make a fuss",
-    "churro-like fritter"
+    "(un chichi) churro-like fritter"
    ],
    "pos": "nom",
    "rank": 11493,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -292900,7 +292907,7 @@
    ],
    "antonyms": [
     {
-     "term": "huée"
+     "term": "huées"
     }
    ],
    "examples": [
@@ -293101,13 +293108,13 @@
    "id": "lx-catacombe-noun",
    "type": "word",
    "level": "C1",
-   "term": "catacombe",
+   "term": "catacombes",
    "en": [
-    "(les catacombes) catacombs"
+    "catacombs"
    ],
    "pos": "nom",
    "rank": 11707,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -296210,14 +296217,14 @@
    "id": "lx-limbe-noun",
    "type": "word",
    "level": "C1",
-   "term": "limbe",
+   "term": "limbes",
    "en": [
-    "(les limbes) limbo",
-    "limb (of a leaf, of the sun)"
+    "limbo",
+    "(un limbe) limb (of a leaf, of the sun)"
    ],
    "pos": "nom",
    "rank": 11835,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -297171,13 +297178,13 @@
    "id": "lx-chatouille-noun",
    "type": "word",
    "level": "C1",
-   "term": "chatouille",
+   "term": "chatouilles",
    "en": [
-    "(les chatouilles, informal) tickling, tickle"
+    "(informal) tickling, tickles"
    ],
    "pos": "nom",
    "rank": 11878,
-   "gender": "f",
+   "gender": "fpl",
    "register": "familier",
    "tags": [
     "fréquence"
@@ -297187,6 +297194,9 @@
      "fr": "Mon fils rit dès qu'on lui fait des chatouilles.",
      "en": "My son laughs as soon as you give him a tickle."
     }
+   ],
+   "accept": [
+    "tickle"
    ]
   },
   {
@@ -306724,14 +306734,14 @@
    "id": "lx-ebat-noun",
    "type": "word",
    "level": "C2",
-   "term": "ébat",
+   "term": "ébats",
    "en": [
-    "(les ébats) frolicking",
+    "frolicking",
     "(ébats amoureux) lovemaking"
    ],
    "pos": "nom",
    "rank": 12288,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -310737,7 +310747,7 @@
    "pos": "nom",
    "rank": 12459,
    "gender": "f",
-   "notes": "Also masculine: le micro-onde means “microwave oven”.",
+   "notes": "The oven is « le micro-ondes », also spelt « le micro-onde ».",
    "tags": [
     "fréquence"
    ],
@@ -324054,13 +324064,13 @@
    "id": "lx-jeremiade-noun",
    "type": "word",
    "level": "C2",
-   "term": "jérémiade",
+   "term": "jérémiades",
    "en": [
-    "(les jérémiades) moaning, whining"
+    "moaning, whining"
    ],
    "pos": "nom",
    "rank": 13016,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -326938,7 +326948,7 @@
    "id": "lx-integrant-adj",
    "type": "word",
    "level": "C2",
-   "term": "intégrant",
+   "term": "intégrante",
    "en": [
     "(faire partie intégrante de) to be an integral part of"
    ],
@@ -326946,9 +326956,6 @@
    "rank": 13134,
    "tags": [
     "fréquence"
-   ],
-   "feminine": [
-    "intégrante"
    ],
    "accept": [
     "integral"
@@ -331077,19 +331084,19 @@
    "id": "lx-meninge-noun",
    "type": "word",
    "level": "C2",
-   "term": "méninge",
+   "term": "méninges",
    "en": [
     "(se creuser les méninges) to rack one's brains",
-    "meninx"
+    "meninges"
    ],
    "pos": "nom",
    "rank": 13304,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
    "accept": [
-    "meninges"
+    "meninx"
    ],
    "examples": [
     {
@@ -331102,13 +331109,13 @@
    "id": "lx-oubliette-noun",
    "type": "word",
    "level": "C2",
-   "term": "oubliette",
+   "term": "oubliettes",
    "en": [
-    "(les oubliettes) dungeon, oubliette (tomber dans les oubliettes: to be forgotten)"
+    "dungeon, oubliette (tomber dans les oubliettes: to be forgotten)"
    ],
    "pos": "nom",
    "rank": 13305,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -331384,7 +331391,7 @@
    "id": "lx-be-adj",
    "type": "word",
    "level": "C2",
-   "term": "bé",
+   "term": "bée",
    "en": [
     "(bouche bée) open-mouthed, agape"
    ],
@@ -331392,9 +331399,6 @@
    "rank": 13316,
    "tags": [
     "fréquence"
-   ],
-   "feminine": [
-    "bée"
    ],
    "examples": [
     {
@@ -331868,15 +331872,15 @@
    "id": "lx-abat-noun",
    "type": "word",
    "level": "C2",
-   "term": "abat",
+   "term": "abats",
    "en": [
-    "(les abats) offal",
+    "offal",
     "giblets",
-    "(Québec) strike (in bowling)"
+    "(Québec, un abat) strike (in bowling)"
    ],
    "pos": "nom",
    "rank": 13336,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -333595,13 +333599,13 @@
    "id": "lx-cachotterie-noun",
    "type": "word",
    "level": "C2",
-   "term": "cachotterie",
+   "term": "cachotteries",
    "en": [
     "(faire des cachotteries) to be secretive, to keep little secrets"
    ],
    "pos": "nom",
    "rank": 13410,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -333748,14 +333752,14 @@
    "id": "lx-foufoune-noun",
    "type": "word",
    "level": "C2",
-   "term": "foufoune",
+   "term": "foufounes",
    "en": [
-    "(Québec, informal, les foufounes) bum, buttocks",
-    "(France, informal) female genitals"
+    "(Québec, informal) bum, buttocks",
+    "(France, informal, une foufoune) female genitals"
    ],
    "pos": "nom",
    "rank": 13416,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -339211,14 +339215,14 @@
    "id": "lx-haillon-noun",
    "type": "word",
    "level": "C2",
-   "term": "haillon",
+   "term": "haillons",
    "en": [
     "(en haillons) in rags",
-    "rag"
+    "rags"
    ],
    "pos": "nom",
    "rank": 13640,
-   "gender": "m",
+   "gender": "mpl",
    "synonyms": [
     {
      "term": "guenille"
@@ -339238,6 +339242,9 @@
      "fr": "Un vieil homme en haillons mendiait à la porte.",
      "en": "An old man in rags was begging at the door."
     }
+   ],
+   "accept": [
+    "rag"
    ]
   },
   {
@@ -343399,7 +343406,7 @@
    "level": "C2",
    "term": "partial",
    "en": [
-    "partial, biased"
+    "biased, partial (taking sides)"
    ],
    "pos": "adjectif",
    "rank": 13815,
@@ -344140,13 +344147,13 @@
    "id": "lx-pectoral-noun",
    "type": "word",
    "level": "C2",
-   "term": "pectoral",
+   "term": "pectoraux",
    "en": [
-    "(les pectoraux) pectorals, chest muscles"
+    "pectorals, chest muscles"
    ],
    "pos": "nom",
    "rank": 13846,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -346945,14 +346952,14 @@
    "id": "lx-divagation-noun",
    "type": "word",
    "level": "C2",
-   "term": "divagation",
+   "term": "divagations",
    "en": [
-    "(les divagations) ramblings, ravings",
-    "straying, wandering"
+    "ramblings, ravings",
+    "(la divagation) straying, wandering"
    ],
    "pos": "nom",
    "rank": 13960,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -347455,13 +347462,13 @@
    "id": "lx-babine-noun",
    "type": "word",
    "level": "C2",
-   "term": "babine",
+   "term": "babines",
    "en": [
-    "(les babines) chops, lips (of an animal: se lécher les babines: to lick one's chops)"
+    "chops, lips (of an animal: se lécher les babines: to lick one's chops)"
    ],
    "pos": "nom",
    "rank": 13981,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -351710,7 +351717,8 @@
    "level": "C2",
    "term": "dévêtir",
    "en": [
-    "to undress"
+    "to undress (someone)",
+    "(se dévêtir) to undress, to get undressed"
    ],
    "pos": "verbe",
    "rank": 14163,
@@ -356347,7 +356355,7 @@
    "id": "lx-philosophal-adj",
    "type": "word",
    "level": "C2",
-   "term": "philosophal",
+   "term": "philosophale",
    "en": [
     "philosopher's, alchemist's"
    ],
@@ -356355,9 +356363,6 @@
    "rank": 14354,
    "tags": [
     "fréquence"
-   ],
-   "feminine": [
-    "philosophale"
    ],
    "examples": [
     {
@@ -367252,13 +367257,13 @@
    "id": "lx-doleance-noun",
    "type": "word",
    "level": "C2",
-   "term": "doléance",
+   "term": "doléances",
    "en": [
-    "grievance, complaint"
+    "grievances, complaints"
    ],
    "pos": "nom",
    "rank": 14808,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -367275,6 +367280,10 @@
      "fr": "Le maire écoute les doléances des habitants.",
      "en": "The mayor listens to the residents' grievances."
     }
+   ],
+   "accept": [
+    "grievance",
+    "complaint"
    ]
   },
   {
@@ -368092,7 +368101,7 @@
    "id": "lx-gamme-adj",
    "type": "word",
    "level": "C2",
-   "term": "gammé",
+   "term": "gammée",
    "en": [
     "(croix gammée) swastika"
    ],
@@ -368100,9 +368109,6 @@
    "rank": 14845,
    "tags": [
     "fréquence"
-   ],
-   "feminine": [
-    "gammée"
    ],
    "examples": [
     {
@@ -375165,13 +375171,13 @@
    "id": "lx-huee-noun",
    "type": "word",
    "level": "C2",
-   "term": "huée",
+   "term": "huées",
    "en": [
-    "(les huées) boos, booing"
+    "boos, booing"
    ],
    "pos": "nom",
    "rank": 15149,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -381227,13 +381233,13 @@
    "id": "lx-simagree-noun",
    "type": "word",
    "level": "C2",
-   "term": "simagrée",
+   "term": "simagrées",
    "en": [
-    "play-acting, fuss (usually plural)"
+    "play-acting, fuss"
    ],
    "pos": "nom",
    "rank": 15404,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -382417,13 +382423,13 @@
    "id": "lx-broussaille-noun",
    "type": "word",
    "level": "C2",
-   "term": "broussaille",
+   "term": "broussailles",
    "en": [
     "undergrowth, scrub, bushes"
    ],
    "pos": "nom",
    "rank": 15456,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -384744,14 +384750,14 @@
    "id": "lx-cotillon-noun",
    "type": "word",
    "level": "C2",
-   "term": "cotillon",
+   "term": "cotillons",
    "en": [
-    "party novelties (usually plural)",
-    "petticoat (old)"
+    "party novelties",
+    "(un cotillon) petticoat (old)"
    ],
    "pos": "nom",
    "rank": 15556,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -391386,14 +391392,14 @@
    "id": "lx-singerie-noun",
    "type": "word",
    "level": "C2",
-   "term": "singerie",
+   "term": "singeries",
    "en": [
-    "antics, clowning (usually plural)",
-    "monkey house"
+    "antics, clowning",
+    "(une singerie) monkey house"
    ],
    "pos": "nom",
    "rank": 15842,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -393660,13 +393666,13 @@
    "id": "lx-ouaille-noun",
    "type": "word",
    "level": "C2",
-   "term": "ouaille",
+   "term": "ouailles",
    "en": [
-    "(ouailles) flock (of a priest)"
+    "flock (of a priest)"
    ],
    "pos": "nom",
    "rank": 15936,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -393835,13 +393841,13 @@
    "id": "lx-tif-noun",
    "type": "word",
    "level": "C2",
-   "term": "tif",
+   "term": "tifs",
    "en": [
-    "(informal) hair (usually plural)"
+    "(informal) hair"
    ],
    "pos": "nom",
    "rank": 15944,
-   "gender": "m",
+   "gender": "mpl",
    "register": "familier",
    "examples": [
     {
@@ -394130,13 +394136,13 @@
    "id": "lx-deboire-noun",
    "type": "word",
    "level": "C2",
-   "term": "déboire",
+   "term": "déboires",
    "en": [
-    "(usually plural) setbacks, disappointments, troubles"
+    "setbacks, disappointments, troubles"
    ],
    "pos": "nom",
    "rank": 15957,
-   "gender": "m",
+   "gender": "mpl",
    "examples": [
     {
      "fr": "C'est une affaire qui ne lui a donné que des déboires.",
@@ -395201,7 +395207,8 @@
    "level": "C2",
    "term": "effilocher",
    "en": [
-    "to fray"
+    "to fray (cloth)",
+    "(s'effilocher) to fray, to become frayed"
    ],
    "pos": "verbe",
    "rank": 16002,
@@ -396397,7 +396404,7 @@
    ],
    "synonyms": [
     {
-     "term": "singerie"
+     "term": "singeries"
     }
    ],
    "examples": [
@@ -400818,13 +400825,13 @@
    "id": "lx-atour-noun",
    "type": "word",
    "level": "C2",
-   "term": "atour",
+   "term": "atours",
    "en": [
-    "(atours) finery, attire"
+    "finery, attire"
    ],
    "pos": "nom",
    "rank": 16237,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -402602,15 +402609,15 @@
    "id": "lx-crudite-noun",
    "type": "word",
    "level": "B2",
-   "term": "crudité",
+   "term": "crudités",
    "en": [
-    "(les crudités) raw vegetables (as a starter)",
-    "rawness",
-    "crudeness"
+    "raw vegetables (as a starter)",
+    "(la crudité) rawness",
+    "(la crudité) crudeness"
    ],
    "pos": "nom",
    "rank": 16314,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -413035,14 +413042,14 @@
    "id": "lx-sape-noun",
    "type": "word",
    "level": "C2",
-   "term": "sape",
+   "term": "sapes",
    "en": [
-    "(informal, usually plural) clothes, gear",
-    "sap, undermining"
+    "(informal) clothes, gear",
+    "(la sape) sap, undermining"
    ],
    "pos": "nom",
    "rank": 16758,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -415693,13 +415700,13 @@
    "id": "lx-racontar-noun",
    "type": "word",
    "level": "C2",
-   "term": "racontar",
+   "term": "racontars",
    "en": [
-    "gossip, tittle-tattle (usually plural)"
+    "gossip, tittle-tattle"
    ],
    "pos": "nom",
    "rank": 16869,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -416507,19 +416514,19 @@
    "id": "lx-fadaise-noun",
    "type": "word",
    "level": "C2",
-   "term": "fadaise",
+   "term": "fadaises",
    "en": [
-    "nonsense, twaddle (usually plural)"
+    "nonsense, twaddle"
    ],
    "pos": "nom",
    "rank": 16901,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
    "synonyms": [
     {
-     "term": "sornette"
+     "term": "sornettes"
     },
     {
      "term": "niaiserie"
@@ -418981,7 +418988,7 @@
    "gender": "f",
    "synonyms": [
     {
-     "term": "haillon"
+     "term": "haillons"
     },
     {
      "term": "lambeau"
@@ -420069,7 +420076,8 @@
      "fr": "D'un coup de pied, il a envoyé dinguer la balle.",
      "en": "With one kick, he sent the ball flying."
     }
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-exigu-adj",
@@ -420409,13 +420417,13 @@
    "id": "lx-intemperie-noun",
    "type": "word",
    "level": "C2",
-   "term": "intempérie",
+   "term": "intempéries",
    "en": [
-    "(intempéries) bad weather"
+    "bad weather"
    ],
    "pos": "nom",
    "rank": 17064,
-   "gender": "f",
+   "gender": "fpl",
    "examples": [
     {
      "fr": "Le toit protège le bois des intempéries.",
@@ -425004,12 +425012,12 @@
    "term": "bogue",
    "en": [
     "chestnut burr",
-    "(computing) bug"
+    "(un bogue, computing) bug"
    ],
    "pos": "nom",
    "rank": 17259,
    "gender": "f",
-   "notes": "Also masculine: le bogue means “bug”.",
+   "notes": "« Un bogue » is a bug in a computer or a program.",
    "tags": [
     "fréquence"
    ],
@@ -427281,13 +427289,13 @@
    "id": "lx-dejection-noun",
    "type": "word",
    "level": "C2",
-   "term": "déjection",
+   "term": "déjections",
    "en": [
-    "(usually plural) excrement, droppings"
+    "excrement, droppings"
    ],
    "pos": "nom",
    "rank": 17356,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -435265,7 +435273,6 @@
    ],
    "pos": "adjectif",
    "rank": 17692,
-   "register": "familier",
    "tags": [
     "fréquence"
    ],
@@ -438263,7 +438270,6 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier",
    "examples": [
     {
      "fr": "Dimanche, on a bullé toute la journée au bord du lac.",
@@ -439499,14 +439505,14 @@
    "id": "lx-arcane-noun",
    "type": "word",
    "level": "C2",
-   "term": "arcane",
+   "term": "arcanes",
    "en": [
-    "(les arcanes) mysteries, inner workings",
-    "arcanum (in alchemy)"
+    "mysteries, inner workings",
+    "(un arcane) arcanum (in alchemy)"
    ],
    "pos": "nom",
    "rank": 17887,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -441587,7 +441593,8 @@
    "level": "C2",
    "term": "fossiliser",
    "en": [
-    "to fossilise"
+    "to fossilise (something)",
+    "(se fossiliser) to fossilise, to become fossilised"
    ],
    "pos": "verbe",
    "rank": 17977,
@@ -442341,13 +442348,13 @@
    "id": "lx-victuaille-noun",
    "type": "word",
    "level": "C2",
-   "term": "victuaille",
+   "term": "victuailles",
    "en": [
-    "(victuailles) provisions, victuals"
+    "provisions, victuals"
    ],
    "pos": "nom",
    "rank": 18008,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -448136,13 +448143,13 @@
    "id": "lx-immondice-noun",
    "type": "word",
    "level": "C2",
-   "term": "immondice",
+   "term": "immondices",
    "en": [
-    "(immondices) refuse, rubbish, filth"
+    "refuse, rubbish, filth"
    ],
    "pos": "nom",
    "rank": 18263,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -469596,20 +469603,20 @@
    "id": "lx-papouille-noun",
    "type": "word",
    "level": "C2",
-   "term": "papouille",
+   "term": "papouilles",
    "en": [
-    "(informal) tickle, cuddle (usually plural)"
+    "(informal) tickles, cuddles"
    ],
    "pos": "nom",
    "rank": 19189,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
    "register": "familier",
    "synonyms": [
     {
-     "term": "chatouille",
+     "term": "chatouilles",
      "register": "familier"
     }
    ],
@@ -469618,6 +469625,10 @@
      "fr": "Le bébé rit quand on lui fait des papouilles.",
      "en": "The baby laughs when you tickle him."
     }
+   ],
+   "accept": [
+    "tickle",
+    "cuddle"
    ]
   },
   {
@@ -469791,13 +469802,13 @@
    "id": "lx-rudiment-noun",
    "type": "word",
    "level": "C2",
-   "term": "rudiment",
+   "term": "rudiments",
    "en": [
-    "(rudiments) rudiments, basics"
+    "rudiments, basics"
    ],
    "pos": "nom",
    "rank": 19198,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -470794,14 +470805,14 @@
    "id": "lx-fripe-noun",
    "type": "word",
    "level": "C2",
-   "term": "fripe",
+   "term": "fripes",
    "en": [
-    "(fripes) second-hand clothes",
+    "second-hand clothes",
     "old clothes"
    ],
    "pos": "nom",
    "rank": 19240,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -471901,19 +471912,20 @@
    "id": "lx-auspice-noun",
    "type": "word",
    "level": "C2",
-   "term": "auspice",
+   "term": "auspices",
    "en": [
     "(sous les auspices de) under the auspices of",
-    "omen"
+    "omens"
    ],
    "pos": "nom",
    "rank": 19289,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
    "accept": [
-    "auspices"
+    "auspices",
+    "omen"
    ],
    "examples": [
     {
@@ -475794,13 +475806,13 @@
    "id": "lx-embrun-noun",
    "type": "word",
    "level": "C2",
-   "term": "embrun",
+   "term": "embruns",
    "en": [
-    "(embruns) sea spray"
+    "sea spray"
    ],
    "pos": "nom",
    "rank": 19459,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -476529,13 +476541,13 @@
    "id": "lx-palabre-noun",
    "type": "word",
    "level": "C2",
-   "term": "palabre",
+   "term": "palabres",
    "en": [
-    "palaver, endless discussion (usually plural)"
+    "palaver, endless discussion"
    ],
    "pos": "nom",
    "rank": 19490,
-   "gender": "mf",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -476544,7 +476556,8 @@
      "fr": "Après d'interminables palabres, ils ont signé.",
      "en": "After endless discussions, they signed."
     }
-   ]
+   ],
+   "notes": "Also masculine: de longs palabres."
   },
   {
    "id": "lx-palindrome-noun",
@@ -490892,13 +490905,13 @@
    "id": "lx-aboutissant-noun",
    "type": "word",
    "level": "C2",
-   "term": "aboutissant",
+   "term": "aboutissants",
    "en": [
     "(les tenants et les aboutissants) the ins and outs"
    ],
    "pos": "nom",
    "rank": 20126,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
@@ -493954,13 +493967,13 @@
    "id": "lx-etrenne-noun",
    "type": "word",
    "level": "C2",
-   "term": "étrenne",
+   "term": "étrennes",
    "en": [
-    "(étrennes) New Year's gift, Christmas box"
+    "New Year's gifts, Christmas box"
    ],
    "pos": "nom",
    "rank": 20258,
-   "gender": "f",
+   "gender": "fpl",
    "examples": [
     {
      "fr": "Et que veux-tu pour tes étrennes ?",
@@ -493969,6 +493982,11 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "New Year's gift",
+    "New Year's present",
+    "New Year's presents"
    ]
   },
   {

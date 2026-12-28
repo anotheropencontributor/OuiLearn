@@ -89,21 +89,49 @@ object Punctuation {
     private val whatFollows = Regex("\\s*\\+\\s*[^,;]*")
     private val someone = Regex("\\bqqn\\b")
     private val something = Regex("\\bqqch\\b")
+    /** A gap with a word after it: « soit… soit… », « il y a… et… ». « Ne… jamais » is said in one go. */
+    private val gap = Regex("(?<!\\b[Nn]e)(?<!\\s)\\s*…\\s*(?=\\p{L})")
+    /** « le 49.3 » is said « le quarante-neuf trois ». */
+    private val pointInNumber = Regex("(?<=\\d)\\.(?=\\d)")
     private val spaces = Regex("\\s+")
 
     /**
      * [text] as the voice reads it: without notes in brackets or what follows a +, with « qqn » and
-     * « qqch » in full and a pause between two ways to say it. A dictation is checked against it.
+     * « qqch » in full and a pause between two ways to say it and at a gap.
      */
     fun spoken(text: String): String = text
         .replace(bracketed, "")
         .replace(whatFollows, "")
         .replace(someone, "quelqu'un")
         .replace(something, "quelque chose")
+        .replace(gap, ", ")
         .replace("…", "")
+        .replace(pointInNumber, " ")
         .replace(spacedSlash, ", ")
         .replace(spaces, " ")
         .trim()
+
+    /**
+     * What people say where a message has only letters: « slt » is said « salut ». Those that are spelt
+     * out in speech too, such as « mdr », « BD » and « MP », aren't here.
+     */
+    private val saidInFull = mapOf(
+        "slt" to "salut", "cc" to "coucou", "bcp" to "beaucoup", "tkt" to "t'inquiète", "jsp" to "je sais pas",
+        "dsl" to "désolé(e)", "pk" to "pourquoi", "pq" to "pourquoi", "pcq" to "parce que", "mtn" to "maintenant",
+        "jpp" to "j'en peux plus", "jtm" to "je t'aime", "stp" to "s'il te plaît", "svp" to "s'il vous plaît",
+        "rdv" to "rendez-vous", "RDV" to "rendez-vous",
+    )
+
+    /** As a word of its own, and not a unit: « 50 cc ». */
+    private val shortened = Regex("(?<![\\p{L}\\d'’-])(?<!\\d[ \u00a0\u202f])(?:${saidInFull.keys.joinToString("|")})(?![\\p{L}\\d'’-])")
+
+    /** [text] with the abbreviations of messages as the words they stand for, written like a card's: « désolé(e) ». */
+    fun inFull(text: String): String =
+        // Two ways to write one word are said once.
+        shortened.replace(text.replace("pk / pq", "pk")) { saidInFull.getValue(it.value) }
+
+    /** [spoken], with the abbreviations of messages [inFull]. A dictation takes both. */
+    fun said(text: String): String = spoken(inFull(text))
 
     /**
      * Typed apostrophes and quotation marks as the typographic ones: « l'école » becomes « l’école »,

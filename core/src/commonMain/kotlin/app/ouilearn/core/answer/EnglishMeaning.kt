@@ -13,6 +13,7 @@ package app.ouilearn.core.answer
 
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.english.EnglishSpelling
+import app.ouilearn.core.text.uninflected
 
 /**
  * One English meaning of a card, as another card's is compared with it: the [word], and the words in
@@ -54,7 +55,9 @@ class EnglishMeaning private constructor(val word: String, private val sense: Se
         /** [gloss] is the meaning of a phrase with [term] in it, "(s'habituer à) to get used to" for « habituer », not of the word itself. */
         fun isOfPhrase(gloss: String, term: String): Boolean {
             val named = NAMED.find(gloss)?.groupValues?.get(1)?.lowercase() ?: return false
-            return named != term && named.split(' ', '\'').any { it == term }
+            // « menottes » isn't the word in "(une menotte) little hand".
+            val words = listOf(term) + uninflected(term).filterNot { it.second }.map { it.first }
+            return named != term && named.split(' ', '\'').any { it in words }
         }
 
         private val NAMED = Regex("^\\(([^):,]+)\\)")

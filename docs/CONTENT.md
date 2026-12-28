@@ -84,13 +84,19 @@ After the first *+*, a part after a slash is grammar (*faute de + nom / infiniti
 
 A term typed exactly as the card writes it, notation and all, is right. So is what the voice reads for it (`Punctuation.spoken`: *quelqu'un* for *qqn*, a comma for the slash), since a dictation is typed from that. `AnswerCheckerTest` has each case, and `BundledDeckTest.aWordCardTypedAsItIsShownOrReadIsRight` types every word card each of these ways.
 
-Nouns are written without their article (*courriel*, not *un courriel*), and the gender tag shows it. A noun phrase that starts with its article (*un coup de soleil*) has that article's gender. In a linking word or a construction, the first article is part of the phrase (*une fois que*, *le plus*). The app adds un or une, with these exceptions, listed in `Articles` and in `BundledDeckTest`, so a new one is a deliberate choice:
+Nouns are written without their article (*courriel*, not *un courriel*), and the gender tag shows it. A noun phrase that starts with its article (*un coup de soleil*) has that article's gender. In a linking word or a construction, the first article is part of the phrase (*une fois que*, *le plus*). The app adds un or une, with these exceptions, listed in `Articles`, `NounsWithoutUn`, and `BundledDeckTest`, so a new one is a deliberate choice:
 
 - A name takes le, la, or l' (*le Sénat*, *l'Assemblée nationale*, *le 49.3*). `Articles.isName` tells one by a capital at the start (but not initials such as *CV*), or by a number alone.
 - So do common nouns that French only uses that way (*le président de la République*, *les urgences*, *le nord*), and languages (*l'anglais*, since *un anglais* is an Englishman).
+- Food, drinks, and materials take du, de la, or de l' (*du beurre*, *de la laine*, *de l'eau*). These are in `NounsWithoutUn.WITH_DU`.
+- Ideas, qualities, illnesses, sports, subjects, and things there is one of take le, la, or l' (*la santé*, *le tennis*, *l'informatique*, *le soleil*). So does a noun that un or une would turn into something else on its card: *la presse* (*une presse* is a machine), *le présent* (*un présent* is a gift). These are in `NounsWithoutUn.WITH_LE`.
 - The months, *minuit*, and *vrac* (*en vrac*) are shown alone.
 
-Le or la leaves the last of these out, and the ones that only take l'.
+The first meaning of the card decides. A noun that is as usual with un or une in that meaning keeps it: *un café*, *un fromage*, *une aspirine*.
+
+L' and de l' hide the gender. A page or a card shows it in the tag under the word, and a list without tags adds it (*de l'eau (f.)*, `Articles.inList`).
+
+Le or la asks the nouns in `NounsWithoutUn` like any other. It leaves out the ones that stand alone, and those of the first two groups that take l'. In a typed answer, un, une, le, and la are right for all of these if the gender is, and so is the article on the card.
 
 ### The English meanings
 
@@ -246,6 +252,8 @@ Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.or
 | The gender, or a noun only used in the plural | `USUAL_GENDER` | *fiançailles*, *pourparlers* show *des* |
 | A noun for a person of either sex, given as masculine | `EITHER_GENDER` | *pilote*, *notaire*, *une coach* |
 | Two words of one spelling, where Wiktionary lists the rarer gender first, or whose note is too obscure (rebuild) | `MAIN_GENDER`, `NO_NOTE` | |
+| A noun that its card teaches first in the plural, which is then its title | `FEMININE_PLURAL_TITLES`, `MASCULINE_PLURAL_TITLES` | *vacances*, *lunettes*; *épinards* |
+| Another form of the word, right in one region | `VARIANTS` | Québec's *la toilette* |
 | A verb that its card teaches only with *se*, which then stands in the title | `PRONOMINAL` | *se souvenir*, *se réfugier* |
 | A verb with an aspirated *h*, before which *se* stays whole | `H_ASPIRE` | *se hâter* |
 | A capital, or the spelling before 1990 | `CAPITALISED`, `RESPELLED` | *Noël*; *traîne*, *boîtier* |
@@ -262,6 +270,7 @@ Some of these need a closer look:
 - `SYNONYM_FIXES` also drops a synonym that isn't French or that comes from a region the app doesn't cover, and an opposite that isn't one (*prêter* for *louer*) or that goes with a technical sense (*vivace* for *annuel*). It can give a synonym the region label it lacks (*sécheuse*).
 - A synonym goes in `tools/own_alternatives.tsv` only if it can stand for the word in its first meanings, because a typed answer that uses it counts as right. Two words whose difference `differences.json` explains don't belong there. Each word needs a listed card, and takes its label from it.
 - Nouns in `EITHER_GENDER` are marked *m/f* like *journaliste*. Where the card also has a sense that is a thing (*guide*, *mime*), its meaning in `tools/frequency_fixes.tsv` marks that sense *(le)*, or *(la)* (*garde*). Nouns that keep one gender whoever they name (*victime*, *témoin*, *membre*) are not listed.
+- A noun with a plural title keeps its ID and the singular as its key in the other tables, and the singular still opens it (`build_forms.py`). *Des* and *les* don't show the gender, so the card's *f. pl.* or *m. pl.* does. The title has *des*, or *les* where French mostly names the thing as one known whole (*les toilettes*, *les vacances*, *les réseaux sociaux*), from the list in `Articles.kt`. When the singular is in real use for something else (*une vacance*, a vacancy; *la toilette*, washing), it has a card of its own in `core.json`, and a line in `differences.json` leads from each of the two to the other. A rarer meaning stays on the card and starts with the singular: *(un tourtereau) young turtle dove*. A noun whose singular is ordinary French in the same sense keeps it (*un déchet*, *une instruction*), and `BundledDeckTest` lists those.
 - The IDs and the keys of the other tables keep the lower-case lemma for a word in `CAPITALISED`. A noun with a capital is shown as a name, with *le* or *la*; `Articles.kt` lists the ones that keep *un* or *une*.
 - A bracket that only rewords a meaning is better as a meaning of its own (*haleter*: "to pant; to breathe heavily"), since a typed answer is checked against meanings and not against brackets.
 
@@ -641,7 +650,7 @@ The listening card shows that another word sounds the same and its part of speec
 
 ### differences.json
 
-What tells words with the same English apart, in one or two sentences, for a learner who types one for the other. Edit it by hand. Each line has the IDs of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this).
+What tells words with the same English apart, or a plural and a singular that mean different things (*les vacances*, *une vacance*), in one or two sentences, for a learner who takes one for the other. Edit it by hand. Each line has the IDs of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this).
 
 Typing one of its words for another is a near miss when the two cards share an English meaning, or one lists the other as a synonym (*temps* and *fois*, *matin* and *matinée*). Otherwise the answer is wrong (*prêter* for *emprunter*). `either` gives the exceptions, for each card the others that say the same in most sentences (*endroit* and *lieu*), spelled as they are typed: those count as right. The line shows every time. Words that need no line, such as *débuter* and *commencer*, don't belong here. Check the difference in a dictionary or on the OQLF's site first.
 

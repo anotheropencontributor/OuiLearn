@@ -78,6 +78,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
 import app.ouilearn.ui.components.SearchInBar
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TabPageList
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
@@ -239,7 +240,7 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: WordPane?) 
             // iOS keeps the field in its bar for as long as the page is open, so it needs its name before the first note too.
             val hint = stringResource(Res.string.notes_search)
             val inBar = SearchInBar(query, hint, vm::search)
-            val now = ui ?: return@PageScaffold
+            val now = ui ?: return@PageScaffold StillReading(padding)
             Column(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()) {
                 TakenNotice(taking, Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s))
                 if (now.total == 0) {

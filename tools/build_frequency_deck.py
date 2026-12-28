@@ -77,8 +77,8 @@ EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste"
                  "rabat-joie", "casse-cou", "grippe-sou",
                  # Wiktionnaire gives both: « un sitcom », « une sitcom ».
                  "sitcom", "météorite", "baston",
-                 # Usito gives both: « la semaine de relâche », and « le » or « la palabre ».
-                 "relâche", "palabre",
+                 # Usito gives both: « la semaine de relâche », « le relâche ».
+                 "relâche",
                  # Two words of about the same weight on one card: « le physique » and « la physique ».
                  "physique",
                  # « La poêle » is the pan, « le poêle » the stove.
@@ -146,7 +146,10 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                ("monté", "adjectif"),
                ("dépanner", "verbe"), ("incollable", "adjectif"), ("courante", "nom"), ("fourrer", "verbe"),
                ("sape", "nom"), ("piger", "verbe"), ("sou", "nom"), ("toutou", "nom"), ("kawa", "nom"),
-               ("filou", "nom")}
+               ("filou", "nom"),
+               # One meaning is informal or literary, and says so.
+               ("raffut", "nom"), ("gonflant", "adjectif"), ("buller", "verbe"), ("retaper", "verbe"),
+               ("dépourvoir", "verbe")}
 # Wiktionary has no label, or a stronger one than the word carries today.
 REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("dépuceler", "verbe"): "familier", ("grognasse", "nom"): "vulgaire",
@@ -295,7 +298,7 @@ REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("recru", "adjectif"): "littéraire", ("muser", "verbe"): "littéraire",
                   ("geôle", "nom"): "littéraire", ("preux", "adjectif"): "littéraire",
                   ("courroucer", "verbe"): "littéraire", ("laurer", "verbe"): "littéraire",
-                  ("fleurer", "verbe"): "littéraire", ("dépourvoir", "verbe"): "littéraire",
+                  ("fleurer", "verbe"): "littéraire",
                   ("lacs", "nom"): "littéraire", ("amène", "adjectif"): "littéraire",
                   ("loufoque", "adjectif"): "familier", ("époustoufler", "verbe"): "familier",
                   ("chouchouter", "verbe"): "familier", ("rabibocher", "verbe"): "familier",
@@ -308,7 +311,7 @@ REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("faiblard", "adjectif"): "familier", ("éméché", "adjectif"): "familier",
                   ("casse-cou", "nom"): "familier", ("demi-portion", "nom"): "familier",
                   ("trépasser", "verbe"): "littéraire",
-                  ("buller", "verbe"): "familier", ("bidonner", "verbe"): "familier",
+                  ("bidonner", "verbe"): "familier",
                   ("pékin", "nom"): "familier", ("bastringue", "nom"): "familier",
                   ("arnaqueur", "nom"): "familier", ("bâcler", "verbe"): "familier",
                   ("geek", "nom"): "familier", ("latino", "nom"): "familier", ("jacques", "nom"): "familier",
@@ -344,7 +347,10 @@ REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("tiquer", "verbe"): "familier", ("bafouiller", "verbe"): "familier", ("infortune", "nom"): "littéraire",
                   ("infortuné", "adjectif"): "littéraire", ("firmament", "nom"): "littéraire",
                   # Everyday speech in Québec, like « char » and « truckeur »; camion is the neutral word.
-                  ("truck", "nom"): "familier"}
+                  ("truck", "nom"): "familier",
+                  # Every meaning says so: Usito, the TLFi, or Larousse.
+                  ("partant", "adjectif"): "familier", ("crasher", "verbe"): "familier",
+                  ("dinguer", "verbe"): "familier", ("superbe", "nom"): "littéraire"}
 # Said in France too.
 NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
              # Said in France: « le running », « un drugstore ».
@@ -426,7 +432,44 @@ CAPITALISED = {"noël": "Noël", "das": "DAS"}
 # Lexique writes these in the 1990 spelling only, while the deck keeps to the traditional one
 # (« chaîne », « boîte »). Typed answers take both.
 RESPELLED = {"traine": "traîne", "boitier": "boîtier"}
-SPELLINGS = CAPITALISED | RESPELLED
+# Adjectives said of one feminine noun only: « bouche bée », « croix gammée », « partie intégrante »,
+# « pierre philosophale ». Like « moelle épinière », the card has the feminine as its title.
+FEMININE_ADJECTIVES = {"bé": "bée", "gammé": "gammée", "intégrant": "intégrante", "philosophal": "philosophale"}
+SPELLINGS = CAPITALISED | RESPELLED | FEMININE_ADJECTIVES
+# Nouns that name what their card teaches first in the plural: « les vacances », « des lunettes ». The card has
+# the plural as its title. A singular in real use for something else has its own card in core.json, and
+# differences.json links the two (« une vacance », a vacancy). A rarer meaning stays: « (un tourtereau) young turtle dove ».
+# A noun whose singular is ordinary French in the same sense keeps it (« un déchet », « une instruction »).
+FEMININE_PLURAL_TITLES = {
+    "toilette": "toilettes", "vacance": "vacances", "lunette": "lunettes", "pâte": "pâtes",
+    "félicitation": "félicitations", "fringue": "fringues", "ordure": "ordures", "coordonnée": "coordonnées",
+    "noce": "noces", "condoléance": "condoléances", "menotte": "menottes", "tripe": "tripes",
+    "chiotte": "chiottes", "crudité": "crudités", "coulisse": "coulisses", "munition": "munitions",
+    "provision": "provisions", "retrouvaille": "retrouvailles", "claquette": "claquettes",
+    "festivité": "festivités", "retombée": "retombées", "sornette": "sornettes", "baliverne": "balivernes",
+    "catacombe": "catacombes", "chatouille": "chatouilles", "sucrerie": "sucreries", "jérémiade": "jérémiades",
+    "oubliette": "oubliettes", "babine": "babines", "huée": "huées", "simagrée": "simagrées",
+    "ouaille": "ouailles", "fadaise": "fadaises", "intempérie": "intempéries", "déjection": "déjections",
+    "victuaille": "victuailles", "immondice": "immondices", "fripe": "fripes", "palabre": "palabres",
+    "étrenne": "étrennes", "papouille": "papouilles", "cachotterie": "cachotteries", "singerie": "singeries",
+    "sape": "sapes", "divagation": "divagations", "foufoune": "foufounes", "méninge": "méninges",
+    "broussaille": "broussailles", "doléance": "doléances",
+}
+MASCULINE_PLURAL_TITLES = {
+    "épinard": "épinards", "frais": "frais", "habit": "habits", "ciseau": "ciseaux", "environ": "environs",
+    "parage": "parages", "pleur": "pleurs", "applaudissement": "applaudissements", "antécédent": "antécédents",
+    "water": "waters", "préparatif": "préparatifs", "ravage": "ravages", "tourtereau": "tourtereaux",
+    "abysse": "abysses", "chichi": "chichis", "limbe": "limbes", "potin": "potins", "ébat": "ébats",
+    "abat": "abats", "pectoral": "pectoraux", "cotillon": "cotillons", "tif": "tifs", "déboire": "déboires",
+    "atour": "atours", "arcane": "arcanes", "rudiment": "rudiments", "auspice": "auspices", "embrun": "embruns",
+    "aboutissant": "aboutissants", "racontar": "racontars", "haillon": "haillons",
+}
+PLURAL_TITLES = FEMININE_PLURAL_TITLES | MASCULINE_PLURAL_TITLES
+# Another form of the card's own word, right where its region says it.
+VARIANTS = {
+    "toilette": [{"term": "toilette", "region": "qc", "note": "« Où est la toilette ? », in the singular.", "gender": "f"}],
+}
+SINGULARS = {plural: lemma for lemma, plural in PLURAL_TITLES.items()}
 # Wiktionary usage examples with a mistake in the French: the fixed sentence and its English, or None
 # to leave the example out (book quotations that came in untagged, garbled or old dictionary text).
 EXAMPLE_FIXES = {
@@ -2022,7 +2065,7 @@ SYNONYM_FIXES = {
     ("bizarre", "chelou"): {"term": "chelou", "register": "familier", "region": "fr"},
     ("lit", "plumard"): {"term": "plumard", "register": "familier", "region": "fr"},
     ("visage", "tronche"): {"term": "tronche", "register": "familier", "region": "fr"},
-    ("cheveu", "tif"): {"term": "tif", "register": "familier", "region": "fr"},
+    ("cheveu", "tif"): {"term": "tifs", "register": "familier", "region": "fr"},
     ("rendez-vous", "rencard"): {"term": "rencard", "register": "familier", "region": "fr"},
     ("gamin", "gosse"): {"term": "gosse", "register": "familier", "region": "fr"},
     ("chaussure", "godasse"): {"term": "godasse", "register": "familier", "region": "fr"},
@@ -2538,6 +2581,11 @@ SYNONYM_FIXES = {
     ("placard", "garde-robe"): {"term": "garde-robe", "region": "qc"},
     ("poivron", "piment"): {"term": "piment", "region": "qc"},
     ("batte", "bâton"): {"term": "bâton", "region": "qc"},
+    # The card's own word, as its title has it.
+    ("ciseau", "ciseaux"): None,
+    ("water", "waters"): None,
+    # One of these is singular: « un habit », « un ciseau » (a chisel).
+    ("burin", "ciseau"): {"term": "ciseau"},
     ("costume", "habit"): {"term": "habit", "region": "qc"},
     ("plateau", "cabaret"): {"term": "cabaret", "region": "qc"},
     ("profond", "creux"): {"term": "creux", "region": "qc"},
@@ -3811,7 +3859,7 @@ def examples_for(senses, keep=lambda example: True):
 
 # Notes for nouns whose everyday meaning is the plural one, kept with the gloss fixes in frequency_fixes.tsv.
 PLURAL_NOTES = {
-    "lunette": "For glasses, French uses the plural: des lunettes, mes lunettes de soleil.",
+    "palabre": "Also masculine: de longs palabres.",
     "économie": "Faire des économies: to save money.",
 }
 # Notes on a card that teaches a harmless meaning of a word that is an insult elsewhere, or on usage.
@@ -3845,6 +3893,9 @@ WARNING_NOTES = {
 }
 # Notes on one card of a word that has several, such as the adjective « marron » beside the noun.
 CARD_NOTES = {
+    ("bogue", "nom"): "« Un bogue » is a bug in a computer or a program.",
+    ("crêpe", "nom"): "« Le crêpe » is a light fabric with a crinkled surface.",
+    ("micro-onde", "nom"): "The oven is « le micro-ondes », also spelt « le micro-onde ».",
     ("poêle", "nom"): "« Une poêle » is the pan, and « un poêle » is the stove.",
     ("lourd", "adjectif"): "« Lourd de » means loaded with: une phrase lourde de sens.",
     ("marron", "adjectif"): "In Québec, « brun » is more common.",
@@ -3907,11 +3958,20 @@ def grammar_note(entry, meanings):
         entry["notes"] = f"{entry['notes']} {note}" if entry.get("notes") else note
 
 
+def noun_title(lemma):
+    return PLURAL_TITLES.get(lemma) or SPELLINGS.get(lemma, lemma)
+
+
+def plural_gender(lemma):
+    """« fpl » or « mpl » for a noun of PLURAL_TITLES: « des » hides the gender, so the card has to say it."""
+    return "fpl" if lemma in FEMININE_PLURAL_TITLES else "mpl" if lemma in MASCULINE_PLURAL_TITLES else None
+
+
 def build_entry(lemma, cgram, rank, kaikki, genders):
     gender, note = None, None
     if cgram == "NOM":
         gender, note, kaikki = noun_gender(lemma, kaikki, genders.get(lemma, set()))
-        gender = USUAL_GENDER.get(lemma, gender)
+        gender = plural_gender(lemma) or USUAL_GENDER.get(lemma, gender)
     senses = [s for d in kaikki for s in d.get("senses", []) if usable(s)]
     if not senses:
         return None
@@ -3937,7 +3997,7 @@ def build_entry(lemma, cgram, rank, kaikki, genders):
         # Lexique lists a few set phrases as one lemma (à l'improviste, d'ores et déjà).
         "type": "expression" if " " in lemma else "word",
         "level": level_for(rank),
-        "term": pronominal(lemma, kaikki) if cgram == "VER" else SPELLINGS.get(lemma, lemma),
+        "term": pronominal(lemma, kaikki) if cgram == "VER" else noun_title(lemma) if cgram == "NOM" else SPELLINGS.get(lemma, lemma),
         "en": glosses,
         "pos": POS[cgram][1],
         "rank": rank,
@@ -3971,6 +4031,8 @@ def build_entry(lemma, cgram, rank, kaikki, genders):
     if examples:
         entry["examples"] = examples
 
+    if cgram == "NOM" and lemma in VARIANTS:
+        entry["variants"] = VARIANTS[lemma]
     syn = alternatives([x for s in senses for x in s.get("synonyms", [])] + [x for d in kaikki for x in d.get("synonyms", [])], lemma, 4)
     ant = alternatives([x for s in senses for x in s.get("antonyms", [])] + [x for d in kaikki for x in d.get("antonyms", [])], lemma, 3)
     if syn and lemma not in NO_SYNONYMS:
@@ -3993,8 +4055,9 @@ def main():
 
     ranked, genders = read_lexique(args.lexique)
     core = json.loads((DECK_DIR / "core.json").read_text(encoding="utf-8"))
-    # A number card doesn't keep out a word spelled like it: « neuf » is also new, « mille » a mile.
-    core_terms = {e["term"] for e in core["entries"] if e.get("pos") != "numéral"}
+    # A number card doesn't keep out a word spelled like it: « neuf » is also new, « mille » a mile. Nor
+    # does the singular of a plural title that has a card of its own: « une vacance » beside « les vacances ».
+    core_terms = {e["term"] for e in core["entries"] if e.get("pos") != "numéral"} - PLURAL_TITLES.keys()
 
     out = DECK_DIR / "frequency.json"
     shipped = json.loads(out.read_text(encoding="utf-8"))["entries"] if args.extend else []

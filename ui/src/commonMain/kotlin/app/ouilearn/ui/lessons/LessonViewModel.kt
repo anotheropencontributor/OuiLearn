@@ -77,6 +77,8 @@ data class LessonUi(
     val done: Boolean = false,
     val newBest: Boolean = false,
     val words: List<LessonWord> = emptyList(),
+    /** Whether the page has [words], or no longer waits for them. A lesson may have none. */
+    val wordsRead: Boolean = false,
     val wordsAdded: Boolean = false,
     /** The lesson's sentences the passing run just added to the new cards. */
     val joined: List<LessonLine> = emptyList(),
@@ -147,6 +149,11 @@ class LessonViewModel(
             val point = content.grammarPoints().of(id)
             _state.update { it.copy(lesson = lesson, point = point) }
             kept?.let(::goOn)
+            // The first start and an update put the word list in place, which takes a while. The questions don't need it.
+            launch {
+                delay(WAIT_FOR_WORDS_MS)
+                _state.update { it.copy(wordsRead = true) }
+            }
             loadLinks(lesson)
             loadWords(lesson)
         }
@@ -170,7 +177,7 @@ class LessonViewModel(
         val words = lesson.words.mapNotNull { wid ->
             entries[wid]?.let { LessonWord(wid, it.shownTerm(), wid in startedWords, wid in known, wid in touched) }
         }
-        _state.update { it.copy(words = words) }
+        _state.update { it.copy(words = words, wordsRead = true) }
         // A page brought back after Android closed the app has no next lesson yet.
         if (_state.value.let { it.stage == LessonStage.Finished && it.next == null }) suggestNext(lesson)
     }
@@ -395,3 +402,6 @@ class LessonViewModel(
 private const val SAVED_PARTS = 8
 private const val SPEECH_START_MS = 3_000L
 private const val LINE_PAUSE_MS = 400L
+
+/** How long a lesson's page waits for its words before it shows the rest without them. */
+private const val WAIT_FOR_WORDS_MS = 2_000L

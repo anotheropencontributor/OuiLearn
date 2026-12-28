@@ -69,7 +69,7 @@ class AnswerChecker(
         askedAnotherWay(typed, entry, region)?.let { return it }
         // « Se lever » for a card « lever » that gives "(se lever) to get up".
         val body = splitArticle(typed.replace(BRACKET, "")).second
-        if (namedPhrases(entry).any { named -> listOf(named, named.replace(LINK, "")).any { said -> listOf(body, withoutPlaceholders(body)).any { compare(it, said, keepArticle = false)?.verdict == Verdict.Correct } } }) {
+        if (namedPhrases(entry).filterNot { isSingular(it, entry) && compare(typed, it, keepArticle = true)?.verdict != Verdict.Correct }.any { named -> listOf(named, named.replace(LINK, "")).any { said -> listOf(body, withoutPlaceholders(body)).any { compare(it, said, keepArticle = false)?.verdict == Verdict.Correct } } }) {
             return AnswerResult(Verdict.Alternative, entry.term)
         }
         // « Cela dépend » is « ça dépend » as it is written, though nobody says « comment cela va ».
@@ -157,14 +157,19 @@ class AnswerChecker(
                 if (typedArticle != null && shownGender != null && !articleMatches(typedArticle, shownGender)) {
                     return AnswerResult(Verdict.WrongGender, candidate)
                 }
-                // l', les and de l' don't show the gender, so they count as no article.
-                if (requireArticle && match.verdict != Verdict.Wrong && Articles.hasGender(entry) && typedArticle !in GENDERED_ARTICLES) {
+                // l', les and de l' don't show the gender, so they count as no article, unless the card itself shows one of them.
+                val enough = typedArticle in GENDERED_ARTICLES || (typedArticle in ELIDED_ARTICLES && Articles.hidesGender(entry))
+                if (requireArticle && match.verdict != Verdict.Wrong && Articles.hasGender(entry) && !enough) {
                     return AnswerResult(Verdict.MissingArticle, candidate)
                 }
                 return AnswerResult(match.verdict, candidate, accentsOnly = match.verdict == Verdict.Wrong)
             }
         }
         val bodies = readings.flatMap { bodiesOf(it.second, entry) }.distinct()
+        // « Un toilette » is no better in France than in Québec, where « une toilette » is the card's own word.
+        entry.variants.filter { it.card == null && it.gender != null }.firstOrNull { variant ->
+            readings.any { (article, body) -> article != null && !articleMatches(article, variant.gender!!) && compare(body, variant.term, keepArticle = false)?.verdict == Verdict.Correct }
+        }?.let { return AnswerResult(Verdict.WrongGender, it.term) }
         others.firstOrNull { (_, terms) ->
             terms.any { other ->
                 bodies.any { val v = compare(it, other, keepArticle = false)?.verdict; v == Verdict.Correct || v == Verdict.CorrectWithAccentSlip }
@@ -228,6 +233,10 @@ class AnswerChecker(
         phrase != entry.term && phrase.split(' ', '\'').any { it == entry.term || entry.id in formsOf(it.lowercase()) }
     }
 
+    /** « Une menotte » in "(une menotte) little hand" of « menottes »: right with its article, while « menotte » alone is only near the plural asked for. */
+    private fun isSingular(phrase: String, entry: Entry): Boolean =
+        entry.gender?.plural == true && splitArticle(phrase).let { (article, word) -> article != null && ' ' !in word }
+
     /** [candidate] without the « se » it starts with, or without the small word it ends in. */
     private fun unfinished(candidate: String, phrase: Boolean): List<String> = FrenchNotation.ways(candidate, keepArticle = phrase).flatMap { (_, form) ->
         listOf(form.replace(SE, ""), form.replace(LINK, "")).filter { it != form && it.isNotBlank() }
@@ -269,6 +278,12 @@ class AnswerChecker(
         withCapitalAccent(tidy(input), entry)?.let { return slipped(checkHeard(it, entry, region, soundsLike, ruledOut)) }
         val result = asWritten(tidy(input), entry, region)
         if (result.verdict != Verdict.Close && result.verdict != Verdict.Wrong) return result
+        // « slt » is read « salut », and either is what was heard.
+        val inFull = Punctuation.inFull(entry.term)
+        if (inFull != entry.term) {
+            val said = asWritten(tidy(input), entry.copy(term = inFull), region)
+            if (said.verdict != Verdict.Wrong || said.accentsOnly) return said
+        }
         val body = splitArticle(tidy(input)).second
         fun among(words: List<String>) = words.any { normalize(it, accents = true) == normalize(body, accents = true) }
         return when {
@@ -392,6 +407,7 @@ class AnswerChecker(
         private val ARTICLES = listOf("le ", "la ", "l'", "les ", "un ", "une ", "des ")
         private val PARTITIVES = listOf("du ", "de la ", "de l'")
         private val GENDERED_ARTICLES = setOf("le", "la", "un", "une", "du", "de la")
+        private val ELIDED_ARTICLES = setOf("l", "de l")
         private const val ADJECTIVE = "adjectif"
 
         /** How much longer than twice the card's question another order of it may be: room for « est-ce que » and a few spaces. */

@@ -139,6 +139,11 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         data.scope.launch { data.settings.update(FirstWeeksOffer::answered) }
     }
 
+    /** What was being written on a page when the app closed, while Today still offers it. */
+    val draft: StateFlow<FormDraft?> = data.forms.waiting.map(::offered).shared()
+
+    private fun offered(drafts: List<FormDraft>): FormDraft? = drafts.firstOrNull { !it.left && nowMillis() - it.changedAt < OFFERED_MILLIS }
+
     /** Whether to change to [perDay] new cards a day, or keep the number for null ([FewerNew]). */
     fun answerFewerNew(perDay: Int?) {
         data.scope.launch { data.settings.update { FewerNew.choose(it, perDay) } }
@@ -211,7 +216,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             StepsUi(
                 it, finished, texts, own, totals, positions, unfinished,
                 left?.id, textIsLater = left != null && textDay != null && textDay > left.day,
-                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known, drafts.firstOrNull { draft -> !draft.left && nowMillis() - draft.changedAt < OFFERED_MILLIS },
+                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known, offered(drafts),
             )
         }
     }.shared()
@@ -250,7 +255,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             .map { learned ->
                 val last = learned.takeLast(WORDS).map { it.id }
                 val entries = data.deck.getAll(last)
-                last.mapNotNull { id -> entries[id]?.let { SlippingWord(id, Articles.withArticle(it) ?: it.term, it.en.firstOrNull().orEmpty()) } }
+                last.mapNotNull { id -> entries[id]?.let { SlippingWord(id, Articles.inList(it) ?: it.term, it.en.firstOrNull().orEmpty()) } }
             }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
@@ -264,12 +269,13 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     }.shared()
 
     /**
-     * Works out the lists that the pages behind [tiles] start from, for those that aren't kept already.
+     * Works out the lists that a word's page and those behind [tiles] start from, for those that aren't kept already.
      * The first time takes up to a second or two, which the page would otherwise be opened with.
      */
     fun prepare(tiles: List<TodayTile>) {
         data.scope.launch {
             data.deckReady.first { it }
+            data.deck.prepareWordPage()
             val trainers = data.deck.trainers
             val now = settings.first()
             for (tile in tiles) when (tile) {

@@ -192,8 +192,10 @@ class ConjugationDrill(
         val thirdOnly = thirdPersonOnly(verb)
         // « je suis rené » is hardly used any more.
         val noCompound = FrenchConjugator.compoundTensesUnused(verb.infinitive)
+        val noRecent = verb.infinitive in HARDLY_JUST_DONE
         return tenses.filter {
-            !table.tenses[it].isNullOrEmpty() && !(thirdOnly && it == VerbTense.Imperatif) && !(noCompound && it in COMPOUND)
+            !table.tenses[it].isNullOrEmpty() && !(thirdOnly && it == VerbTense.Imperatif) && !(noCompound && it in COMPOUND) &&
+                !(noRecent && it == VerbTense.PasseRecent)
         }
     }
 
@@ -285,6 +287,9 @@ class ConjugationDrill(
         private const val TRIES_FOR_ANOTHER_VERB = 30
         private const val TRIES_FOR_NEW = 50
         internal val THIRD_PERSONS = listOf(2, 5)
+
+        /** « Je viens de pouvoir » is correct and next to never said, so only the table has it. */
+        private val HARDLY_JUST_DONE = setOf("pouvoir", "devoir", "vouloir", "savoir")
         private val THINGS_ONLY = mapOf("importer" to "to matter")
 
         /** With common verbs first: how often a question uses one of the most frequent verbs. */

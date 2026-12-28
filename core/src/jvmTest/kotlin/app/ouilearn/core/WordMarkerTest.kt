@@ -251,6 +251,16 @@ class WordMarkerTest {
     }
 
     @Test
+    fun aNounOpensItsCardAfterTheArticleItIsShownWith() {
+        val marker = bundledMarker()
+        fun ids(text: String) = marker.tappable(text).mapNotNull { it.word?.id }
+        assertTrue("lx-eau-noun" in ids("Je voudrais de l'eau, s'il vous plaît."))
+        assertTrue("lx-beurre-noun" in ids("Il reste du beurre."))
+        assertTrue("lx-laine-noun" in ids("C'est de la laine."))
+        assertTrue("lx-informatique-noun" in ids("Elle étudie l'informatique."))
+    }
+
+    @Test
     fun bundledFormsAndGrammarGiveTheRightMeaning() {
         val marker = bundledMarker()
         fun id(text: String, word: String): String? {
@@ -739,6 +749,7 @@ class WordMarkerTest {
         assertTrue(ids("Elle se mit à rire.").any { it.second == "se-mettre-a" })
         assertTrue(ids("Je ne pense pas que ce soit possible.").none { it.second == "que-ce-soit" })
         assertTrue(ids("Que ce soit en train ou en avion, c'est long.").any { it.second == "que-ce-soit" })
+        assertTrue(("écœurante" to "lx-ecoeurant-adj") in ids("Ce mélange a une odeur écœurante."))
         assertTrue(ids("Je te tiens au courant.").none { it.second == "tenir-a" })
         assertTrue(ids("Quel rapport peut-il avoir à ma situation ?").none { it.second == "avoir-a-infinitif" })
         assertTrue(ids("En allant à la poste, j'ai vu Paul.").none { it.second == "s-en-aller" })
@@ -1464,6 +1475,26 @@ class WordMarkerTest {
         // A feminine that Lexique files under no card opens the card that shows it.
         assertEquals("lx-auteur-noun", id("Une autrice québécoise.", "autrice"))
         assertEquals("lx-mou-adj", id("Une pâte molle.", "molle"))
+    }
+
+    @Test
+    fun aPluralAndItsSingularOpenTheirOwnCards() {
+        val marker = bundledMarker()
+        fun id(text: String, word: String): String? = marker.marks(text).firstOrNull { text.substring(it.start, it.end) == word }?.word?.id
+        assertEquals("vacance-poste", id("Une vacance de poste est à pourvoir.", "vacance"))
+        assertEquals("lx-vacance-noun", id("Les vacances sont finies.", "vacances"))
+        assertEquals("toilette-soins", id("Le chat fait sa toilette.", "toilette"))
+        assertEquals("lx-toilette-noun", id("Les toilettes sont occupées.", "toilettes"))
+        // Québec says « la toilette » for the toilet.
+        for (text in listOf("Où est la toilette ?", "C'est où la toilette ?", "Je peux aller à la toilette ?", "Je vais à la toilette.")) assertEquals("lx-toilette-noun", id(text, "toilette"), text)
+        assertEquals("pate-a-cuire", id("Étale la pâte.", "pâte"))
+        assertEquals("lx-pate-noun", id("Des pâtes au fromage.", "pâtes"))
+        assertEquals("lunette-astronomique", id("Il observe la lune avec une lunette.", "lunette"))
+        assertEquals("lx-lunette-noun", id("J'ai perdu mes lunettes.", "lunettes"))
+        assertEquals("ciseau-outil", id("Il prend un ciseau.", "ciseau"))
+        assertEquals("lx-ciseau-noun", id("Une paire de ciseaux.", "ciseaux"))
+        assertEquals("habit-tenue", id("Le chef d'orchestre porte l'habit.", "habit"))
+        assertEquals("lx-habit-noun", id("Ses habits sont sales.", "habits"))
     }
 
     @Test

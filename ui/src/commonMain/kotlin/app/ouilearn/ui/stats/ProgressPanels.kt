@@ -83,7 +83,7 @@ import app.ouilearn.ui.components.WordMenuState
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.listedFor
 import app.ouilearn.ui.components.inWords
 import app.ouilearn.ui.components.labelWidths
 import app.ouilearn.ui.components.largeText
@@ -351,7 +351,7 @@ internal fun SlippingPanel(words: List<Entry>, settings: Settings, onOpen: (Stri
             // Each chip takes 48 dp to touch, which already sets the lines apart.
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 words.forEach { word ->
-                    val term = fr(word.headwordFor(settings))
+                    val term = fr(word.listedFor(settings))
                     // Forgotten often, so studied already: nothing to add, but it can be set aside.
                     WordMenu(word = { WordMenuState(word.id, term, canAdd = false, flag = Flag.None) }, onOpen = { onOpen(word.id) }) {
                         AssistChip(onClick = { onOpen(word.id) }, label = { Text(saidInFrench(term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 4.dp)) })
@@ -424,15 +424,20 @@ internal fun WeekRow(today: LocalDate, modifier: Modifier = Modifier, day: @Comp
     BoxWithConstraints(modifier.fillMaxWidth()) {
         // Large text on a narrow phone has room for one letter only.
         val short = (maxOf(widest, DAY_CIRCLE) + Spacing.xs) * 7 <= maxWidth + Spacing.xs
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            dates.forEachIndexed { i, date ->
-                DayCircle(
-                    name = if (short) names[i] else dayName(date.dayOfWeek, DayNameStyle.Narrow),
-                    isToday = date == today,
-                    day = day(date, dayName(date.dayOfWeek, DayNameStyle.Full)),
-                    modifier = Modifier.width(if (short) maxOf(widest, DAY_CIRCLE) else DAY_CIRCLE),
-                )
+        val days = dates.map { day(it, dayName(it.dayOfWeek, DayNameStyle.Full)) }
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                dates.forEachIndexed { i, date ->
+                    DayCircle(
+                        name = if (short) names[i] else dayName(date.dayOfWeek, DayNameStyle.Narrow),
+                        isToday = date == today,
+                        day = days[i],
+                        modifier = Modifier.width(if (short) maxOf(widest, DAY_CIRCLE) else DAY_CIRCLE),
+                    )
+                }
             }
+            // The tint needs its word only where there is one. A tick says what it means.
+            if (days.any { it.begun }) StudiedKey(Modifier.clearAndSetSemantics {})
         }
     }
 }
@@ -440,7 +445,7 @@ internal fun WeekRow(today: LocalDate, modifier: Modifier = Modifier, day: @Comp
 private val DAY_CIRCLE = 36.dp
 
 /**
- * A tick on a day that is done, a tint on one begun, a dash on one gone by, and a dot on a day of rest.
+ * A tick on a day that is done, a ringed tint on one begun, as in the calendar, a dash on one gone by, and a dot on a day of rest.
  * A day to come is a pale ring, and today a strong one.
  */
 @Composable
@@ -468,6 +473,7 @@ private fun DayCircle(name: String, isToday: Boolean, day: WeekDay, modifier: Mo
         val ring = when {
             day.mark == DayMark.Done -> Modifier
             isToday -> Modifier.border(2.dp, scheme.primary, CircleShape)
+            day.begun -> Modifier.border(STUDIED_RING, scheme.outline, CircleShape)
             day.mark == DayMark.Open || day.mark == DayMark.Missed -> Modifier.border(1.dp, scheme.outlineVariant, CircleShape)
             else -> Modifier
         }

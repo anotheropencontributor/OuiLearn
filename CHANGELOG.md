@@ -37,6 +37,10 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Synonyms, opposites, and examples come before the sentences from lessons and texts, so you see them without scrolling.
 - A verb's conjugations are near the top of its page, right above the synonyms. They take the place of the line with the passé composé.
 - Nearly 60 verbs that are taught only with « se » have it in their title, such as « se réfugier » and « s’évaporer », and are conjugated with it. A search finds them with or without « se ».
+- Eighty nouns that are taught in the plural have it as their title, such as « les vacances », « des lunettes », and « des épinards », with their gender beside it. The article is the one you meet them with most. A search or a tap on the singular still finds them.
+- A few cards now show the form people say: « bée », as in « bouche bée », and « il s’est assis » under « asseoir ». The voice pauses at the gap in « soit… soit… », and says « salut » where a message has « slt ».
+- Nouns that are hardly ever said with un or une are shown with the article you meet them with. Food, drinks, and materials have du, de la, or de l': « de l'eau », « du beurre ». Ideas, illnesses, sports, and subjects have le, la, or l': « la santé », « le foot », « l'informatique ». Where l' hides the gender, it stands beside the word. The search finds them with that article, and an answer typed with un or une still counts. The setting is now called **Nouns with their article**.
+- Six singulars that mean something else have a card of their own: « une vacance » (a vacancy), « la toilette » (washing and getting ready), « une pâte » (dough), « une lunette », « un ciseau », and « un habit ». Each page leads to the other.
 - What the other region says is now under **Synonyms**, with its label and the wording it stands for. With **Show region-specific equivalents** off, **Opposites** also leaves out the other region's words.
 - When OuiLearn has a card that says the same as one of your own, you can join the two on either page. The built-in card takes over your progress, and what you wrote is kept in its note.
 - A card of your own no longer has the button to report a problem, which would have made its text public.
@@ -55,6 +59,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The search finds topics by their name or by what is in them, such as "pharmacy", and a situation by what it is for: "walk into a shop" leads to **Saying hello**. The name of a grammar point, such as « subjonctif », shows the point first.
 - A topic's page also has its lessons and reading texts. Lessons, common mistakes, and the end of a reading text lead to the grammar they show.
 - In **Progress**, the number of words you know and each level open the words they count.
+- In the word list, a small figure shows which words you marked yourself, such as **I know it**, so you can tell them from those known from your reviews.
 - « En » and other small words that the word list left out are back.
 - The search in **Settings** finds a setting by more of the names people give it, in English or French, such as "font size", "dark mode", "mute", or « langue ».
 
@@ -158,10 +163,15 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - An answer opens from its first line down, so the meaning is there at once. The word list keeps still while you type a search.
 - Parts of a page that come or go slide into place, and a page no longer jumps to the side as you go back in a wide window. With animations off, a page no longer shows the one before it for an instant.
+- In setup, the first card slides in smoothly, where a loading page could flash up half-way.
+- A page you open right after starting the app no longer stops as it slides in, not even when it reads a word aloud. Study sessions, **Easier words**, the lessons, and the pages behind **Progress** slide in with what they show.
 - The panel that says what to do next has the same blue on every page. In dark mode, the button **Again** is a quieter red.
 - Study sessions, **Progress**, **Browse**, and **Le or la?** open faster, and pages change and scroll with fewer stutters. The first search after you open the app gives its results sooner.
 - With very large text, long words stay whole, also in short messages, and the button beside the words at the end of a round goes underneath them.
 - In your routine, the steps have square boxes and the days round ones, so you can tell them apart at a glance.
+- **Today** and other pages no longer rearrange as they open, and the buttons at the top of a page keep their places. A page that takes a while to open says that it is loading. **Stars and points** no longer shows a total without your reviews for a moment.
+- Under the week in **Progress**, a word says what a day with a pale tint means. In **Calendar and reviews**, ignored cards no longer have nearly the colour of new ones.
+- A lesson no longer mentions marked words when none of its words is marked.
 - The tags of a card, such as New, its level, and Québec, stand together under the word, in the same order everywhere.
 - French words stand in the middle of the page, with the button that reads them aloud right after them and even gaps around them. **Easier words** shows the word on small phones with large text too.
 - Text in the middle of a page no longer leaves one word alone on its last line, and buttons at the end of rows line up with the edge of the page. The colour sets stand in even rows.

@@ -101,6 +101,10 @@ object VerbSenses {
     fun conjugated(senses: List<String>, infinitive: String): String =
         if (gloss(senses, infinitive, Region.All) != null) infinitive else reflexiveOnly(senses, infinitive) ?: infinitive
 
+    /** The verb of a card's first meaning: « s'asseoir » for asseoir, taught as "(s'asseoir) to sit down" before "to seat". */
+    fun taughtFirst(senses: List<String>, infinitive: String): String =
+        senses.firstOrNull()?.let(::otherVerb)?.let { reflexiveOf(it, infinitive.trim()) } ?: conjugated(senses, infinitive)
+
     /** « se soucier » for « se soucier » and « se soucier de » on the card for soucier; null when [other] is anything else. */
     private fun reflexiveOf(other: String, verb: String): String? {
         val se = REFLEXIVE.find(other)?.value ?: return null

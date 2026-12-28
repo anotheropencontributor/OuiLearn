@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -61,10 +62,13 @@ import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.Unfold
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.waitedLong
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.key_space
@@ -89,10 +93,13 @@ private const val LEAD = 0.2f
 /** The first word, on a card like the ones to come, with a tip for each of its sides. */
 @Composable
 internal fun WordPage(first: FirstWord?, saving: Boolean, keys: Boolean, onSpeak: (String) -> Unit, onAnswer: (Rating, shownAt: Long) -> Unit) {
-    if (first == null) {
-        Preparing()
-        return
-    }
+    var last by remember { mutableStateOf(first) }
+    if (first != null) last = first
+    OnceThere(first != null, coming = { Preparing() }) { last?.let { WordCard(it, saving, keys && first != null, onSpeak, onAnswer) } }
+}
+
+@Composable
+private fun WordCard(first: FirstWord, saving: Boolean, keys: Boolean, onSpeak: (String) -> Unit, onAnswer: (Rating, shownAt: Long) -> Unit) {
     val (entry, card, settings, intervals) = first
     var revealed by rememberSaveable(entry.id) { mutableStateOf(false) }
     val shownAt by rememberSaveable(entry.id) { mutableLongStateOf(nowMillis()) }
@@ -133,11 +140,12 @@ internal fun WordPage(first: FirstWord?, saving: Boolean, keys: Boolean, onSpeak
                     ) {
                         Spacer(Modifier.height(lead))
                         Headword(entry, settings, onSpeak, new = true)
-                        if (revealed) {
-                            Spacer(Modifier.height(Spacing.xl))
-                            // The rest of a card's back waits for the cards to come.
-                            EntryMeaning(entry, settings, Modifier.fillMaxWidth(), centred = true)
-                            entry.examplesFor(settings.region, settings.showOtherRegion).firstOrNull()?.let { ExampleQuote(it, settings, onSpeak, Modifier.padding(top = Spacing.xl)) }
+                        Unfold(revealed) {
+                            Column(Modifier.padding(top = Spacing.xl)) {
+                                // The rest of a card's back waits for the cards to come.
+                                EntryMeaning(entry, settings, Modifier.fillMaxWidth(), centred = true)
+                                entry.examplesFor(settings.region, settings.showOtherRegion).firstOrNull()?.let { ExampleQuote(it, settings, onSpeak, Modifier.padding(top = Spacing.xl)) }
+                            }
                         }
                     }
                 }
@@ -160,9 +168,15 @@ internal fun WordPage(first: FirstWord?, saving: Boolean, keys: Boolean, onSpeak
     }
 }
 
-/** The cards are still being put in place, which a slow phone takes some seconds for on its first start. */
+/**
+ * The cards are still being put in place, which a slow phone takes some seconds for on its first start.
+ * Once they are, one card is there so soon that saying so would only flicker.
+ */
 @Composable
 private fun Preparing() {
+    val deckReady = appContainer().deckReady
+    val installing = remember { !deckReady.value }
+    if (!installing && !waitedLong()) return
     Column(
         Modifier.fillMaxSize().padding(SETUP_EDGE),
         verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),

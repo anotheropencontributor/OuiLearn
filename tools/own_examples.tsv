@@ -16,7 +16,7 @@ lx-a-cote-noun	Le salaire est bas, mais il y a des à-côtés.	The pay is low, b
 lx-a-coup-noun	La voiture avance par à-coups.	The car is moving in jerks.
 lx-a-l-aveuglette-adv	J'ai cherché l'interrupteur à l'aveuglette.	I felt around blindly for the light switch.
 lx-a-l-improviste-adv	Ils sont arrivés à l'improviste pour le repas.	They turned up unexpectedly for the meal.
-lx-a-noun	Le mot « chat » s'écrit avec un a.	The word "chat" is spelled with the letter A.
+lx-a-noun	Le mot « chat » s'écrit avec un a.	The word "chat" is spelt with the letter A.
 lx-a-tue-tete-adv	Les supporters chantaient à tue-tête.	The supporters were singing at the top of their voices.
 lx-aa-noun	Le volcan hawaïen produit de l'aa.	The Hawaiian volcano produces aa.
 lx-abaisser-verb	La banque va abaisser ses taux.	The bank is going to lower its rates.
@@ -9364,7 +9364,6 @@ lx-habillement-noun	L'habillement représente une grosse dépense pour les famil
 lx-habiller-verb	Elle s'habille toujours en noir.	She always dresses in black.
 lx-habilleur-noun	L'habilleuse aide l'actrice entre deux scènes.	The dresser helps the actress between two scenes.
 lx-habit-noun	Il a mis ses plus beaux habits.	He put on his best clothes.
-lx-habit-noun	Il a loué un habit pour le mariage.	He rented a suit for the wedding.	qc
 lx-habitable-adj	La maison n'est pas encore habitable.	The house isn't fit to live in yet.
 lx-habitacle-noun	Une odeur d'essence a envahi l'habitacle.	A smell of petrol filled the car's passenger compartment.
 lx-habitat-noun	La déforestation détruit l'habitat du tigre.	Deforestation is destroying the tiger's habitat.
@@ -18895,6 +18894,8 @@ lx-tofu-noun	Fais dorer le tofu dans un peu d'huile.	Brown the tofu in a little 
 lx-toge-noun	Les sénateurs romains portaient une toge.	Roman senators wore a toga.
 lx-toile-noun	Ce sac en toile est très solide.	This canvas bag is very strong.
 lx-toilettage-noun	Le toilettage du caniche coûte assez cher.	Grooming the poodle is quite expensive.
+lx-toilette-noun	Où sont les toilettes ?	Where's the toilet?
+lx-toilette-noun	Je dois aller à la toilette.	I need to go to the toilet.	qc
 lx-toiletter-verb	Elle toilette son caniche tous les mois.	She grooms her poodle every month.
 lx-toiser-verb	Le videur nous a toisés sans un mot.	The bouncer looked us up and down without a word.
 lx-toison-noun	On tond la toison des moutons au printemps.	The sheep's fleece is sheared in spring.

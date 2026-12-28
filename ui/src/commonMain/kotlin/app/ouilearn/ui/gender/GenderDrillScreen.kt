@@ -84,8 +84,10 @@ import app.ouilearn.ui.components.ReviewList
 import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.RoundPlace
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.infoItem
@@ -122,6 +124,7 @@ import app.ouilearn.ui.res.gender_masculine
 import app.ouilearn.ui.res.gender_mode_endings
 import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.gender_no_rule
+import app.ouilearn.ui.res.gender_no_card
 import app.ouilearn.ui.res.gender_pick_f
 import app.ouilearn.ui.res.gender_pick_m
 import app.ouilearn.ui.res.gender_question
@@ -250,7 +253,7 @@ fun GenderDrillScreen(
         },
     ) { padding ->
         val s = settings ?: return@PageScaffold
-        val questions = first ?: return@PageScaffold
+        val questions = first ?: return@PageScaffold StillReading(padding)
         if (questions.isEmpty()) {
             Text(stringResource(Res.string.gender_empty), Modifier.padding(padding).padding(20.dp), style = MaterialTheme.typography.bodyLarge)
             return@PageScaffold
@@ -270,7 +273,8 @@ fun GenderDrillScreen(
                         val id = if (q.kind == GenderQuestion.Kind.Word) q.id else nounCards[q.term to q.gender]
                         ReviewItem(
                             AnnotatedString(GenderTrainer.withArticle(q.term, q.gender)),
-                            en(q.meaning).ifBlank { null },
+                            // Without a card the noun has no page, and its row no arrow.
+                            detailLine(en(q.meaning).ifBlank { null }, if (id == null) stringResource(Res.string.gender_no_card) else null).ifEmpty { null },
                             onOpen = id?.let { { onOpenEntry(it) } },
                             end = { AddButton(q.id in added || (id != null && id in inQueue)) { add(q, id) } },
                         )
@@ -365,7 +369,7 @@ private fun EndingsFlashcardScreen(
         },
     ) { padding ->
         val s = settings ?: return@PageScaffold
-        var turns by held ?: return@PageScaffold
+        var turns by held ?: return@PageScaffold StillReading(padding)
         CentredColumn(
             padding,
             overview = if (turns.done) null else { { RoundStatus(infinite, correctCount, answered, turns.index, turns.length) } },

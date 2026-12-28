@@ -100,6 +100,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.StartedBar
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WordMenu
@@ -207,7 +208,7 @@ class TopicViewModel(
     /** The French of each word as a card shows it, with its article: « une maison ». */
     private val shownTerms = rows.map { all -> all.map { it.id } }.distinctUntilChanged().map { ids ->
         deckReady.first { it }
-        deck.getAll(ids).mapValues { (_, entry) -> Articles.withArticle(entry) ?: entry.shownTerm() }
+        deck.getAll(ids).mapValues { (_, entry) -> Articles.inList(entry) ?: entry.shownTerm() }
     }.flowOn(Dispatchers.Default)
 
     private val words = combine(rows, shownTerms, study.observeInQueue(), settingsRepo.settings) { rows, terms, inQueue, settings ->
@@ -262,7 +263,7 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
             if (onBack != null) BackBar(fr(ui?.topic?.title(french).orEmpty()), onBack) { ui?.let { ReportTopic(it.topic) } }
         },
     ) { padding ->
-        val shown = ui ?: return@PageScaffold
+        val shown = ui ?: return@PageScaffold StillReading(padding)
         val parts = remember(shown.words) { shown.words.partition { it.row.isWord } }
         val list = rememberLazyListState()
         BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {

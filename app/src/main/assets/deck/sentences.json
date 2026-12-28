@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 23,
+ "version": 24,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -397,7 +397,7 @@
    "level": "A1",
    "term": "Ça s'écrit avec un t à la fin.",
    "en": [
-    "It's spelled with a t at the end."
+    "It's spelt with a t at the end."
    ],
    "tags": [
     "a1-silent-letters"

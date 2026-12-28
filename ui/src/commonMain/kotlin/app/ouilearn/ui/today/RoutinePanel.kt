@@ -54,6 +54,7 @@ import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.EndOrUnder
+import app.ouilearn.ui.components.HeldPlace
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.fr
@@ -177,9 +178,10 @@ private fun crowded(width: Dp): Boolean = largeText() && width < maxOf(440.dp, 3
 @Composable
 internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier, started: Int? = null) {
     val name = routine.name ?: stringResource(Res.string.routine_title)
-    val titles = rememberStepTitles(routine)
+    val named = rememberStepTitles(routine)
+    val titles = named.orEmpty()
     if (listed && state is RoutineState.StepsLeft) {
-        StepsPanel(name, state, titles, width, actions, modifier, started)
+        StepsPanel(name, state, named, width, actions, modifier, started)
         return
     }
     val line = when (state) {
@@ -224,7 +226,8 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
                 val style = MaterialTheme.typography.bodySmall
                 // Beside a button there is only room for the news.
                 val said = started?.let { weekStarted(it, line.takeIf { button == null }, style, width - Spacing.l * 2 - Spacing.m * 2 - 26.dp - CHEVRON) } ?: line
-                Text(fr(said), style = style, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val nameless = named == null && (state as? RoutineState.NoSteps)?.next?.kind?.needsOf == true
+                HeldPlace(nameless) { Text(fr(said), style = style, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 if (under && button != null) Box(Modifier.padding(top = Spacing.s)) { button() }
             }
             if (button == null) Chevron() else if (!under) button()
@@ -242,7 +245,7 @@ private fun weekStarted(week: Int, line: String?, style: TextStyle, room: Dp): S
 }
 
 @Composable
-private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<RoutineStep, String>, width: Dp, actions: RoutineActions, modifier: Modifier, started: Int?) {
+private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<RoutineStep, String>?, width: Dp, actions: RoutineActions, modifier: Modifier, started: Int?) {
     val first = state.shown.first()
     val large = crowded(width)
     val row = Modifier.roomyHeight(48.dp, 50.dp, 52.dp)
@@ -282,15 +285,19 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
 
 /** A step with its mark, its name, and how far it is. */
 @Composable
-private fun StepText(status: ItemStatus, titles: Map<RoutineStep, String>, modifier: Modifier) {
-    val name = stepName(status.item.step, titles)
+private fun StepText(status: ItemStatus, titles: Map<RoutineStep, String>?, modifier: Modifier) {
+    val name = stepName(status.item.step, titles.orEmpty())
     val count = if (status.item.kind.named || status.done == 0) null else stringResource(Res.string.today_count_of, grouped(minOf(status.done, status.item.target)), grouped(status.item.target)).replace(' ', '\u00a0')
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    val nameless = titles == null && status.item.kind.needsOf
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         StepMark(status.complete)
-        Column {
-            Text(name.title, style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = if (largeText()) 4 else 2, overflow = TextOverflow.Ellipsis)
-            Detail(name.detail, count)
+        HeldPlace(nameless) {
+            Column {
+                Text(name.title, style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = if (largeText()) 4 else 2, overflow = TextOverflow.Ellipsis)
+                // A lesson or text takes two lines once its name is there.
+                Detail(name.detail ?: name.title.takeIf { nameless && status.item.kind.named }, count)
+            }
         }
     }
 }

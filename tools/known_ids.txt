@@ -550,6 +550,7 @@ entry ciao
 entry cinq
 entry cinquante
 entry cinquantieme
+entry ciseau-outil
 entry clapotement
 entry classe-adj
 entry cle-anglaise
@@ -1401,6 +1402,7 @@ entry grosso-modo
 entry groupe-de-pression
 entry guerissable
 entry gym
+entry habit-tenue
 entry hachis-parmentier
 entry haiti
 entry haliotide
@@ -2643,6 +2645,7 @@ entry ls-c2-speech-je-tiens-a-saluer-le-travail
 entry ls-c2-speech-levons-nos-verres-a-votre-avenir
 entry ls-c2-speech-mesdames-messieurs-je-vous-remercie-d
 entry ls-c2-speech-qui-aurait-cru-que-nous-serions
+entry lunette-astronomique
 entry lunette-d-approche
 entry lunettes-fumees
 entry luxembourg
@@ -23209,6 +23212,7 @@ entry passer-pour
 entry passer-son-temps-a
 entry passif-noun
 entry patate-douce
+entry pate-a-cuire
 entry pate-a-tartiner
 entry pate-charcuterie
 entry pate-feuilletee
@@ -24005,6 +24009,7 @@ entry tirer-les-vers-du-nez
 entry tirer-profit-de
 entry tirer-son-epingle-du-jeu
 entry toi-aussi
+entry toilette-soins
 entry tombee-de-la-nuit
 entry tomber-a-l-eau
 entry tomber-a-pic
@@ -24520,6 +24525,7 @@ entry une-langue-de-vipere
 entry universellement
 entry univoque
 entry usite
+entry vacance-poste
 entry vache-de-mer
 entry vague-de-chaleur
 entry vague-de-froid

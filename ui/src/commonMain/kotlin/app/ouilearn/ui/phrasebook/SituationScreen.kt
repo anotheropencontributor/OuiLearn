@@ -57,6 +57,7 @@ import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.OverviewGroup
 import app.ouilearn.ui.components.OverviewProgress
 import app.ouilearn.ui.components.StaysAtTop
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keyAtTop
@@ -271,7 +272,7 @@ private fun SituationPage(
                 OverviewButton()
                 val situation = ui?.situation
                 if (LocalWideLayout.current) {
-                    situation?.let { ReportButton("Situation", it.title(false), it.id, Res.string.report_title_situation) }
+                    ReportButton("Situation", situation?.title(false), id, Res.string.report_title_situation)
                     InfoButton(FeatureInfo.Situations)
                 } else {
                     MoreButton(listOfNotNull(situation?.let { reportItem("Situation", it.title(false), it.id, Res.string.report_title_situation) }, infoItem(FeatureInfo.Situations)))
@@ -279,7 +280,7 @@ private fun SituationPage(
             }
         },
     ) { padding ->
-        val s = ui ?: return@PageScaffold
+        val s = ui ?: return@PageScaffold StillReading(padding)
         val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
         val panel = overviewShown(beside)
         OverviewBox(Modifier.padding(padding)) {
@@ -374,7 +375,8 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
             val more = alternatives(entry, s.settings)
             if (more.isNotEmpty()) {
                 val room = width?.minus(32.dp)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                // Those without an arrow between them have only the gap to keep them from reading as one sentence.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     more.forEach { alt ->
                         val target = alt.card?.let(AlternativeTarget::Card) ?: s.beside[entry.id]?.get(alt.term)
                         val open: (() -> Unit)? = when (target) {

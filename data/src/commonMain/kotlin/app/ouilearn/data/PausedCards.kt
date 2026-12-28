@@ -33,7 +33,7 @@ class PausedCards internal constructor(private val db: OuiDatabase, private val 
         val ids = waiting()
         if (ids.isEmpty()) return null
         val entries = deck.getAll(ids).values.sortedBy { AnswerChecker.normalize(it.term, accents = false) }
-        return Offer.PausedCards(entries.map { PausedCard(it.id, Articles.withArticle(it) ?: it.term, it.en.firstOrNull().orEmpty()) })
+        return Offer.PausedCards(entries.map { PausedCard(it.id, Articles.inList(it) ?: it.term, it.en.firstOrNull().orEmpty()) })
     }
 
     /** They come back in the reviews, with the memory they had. */

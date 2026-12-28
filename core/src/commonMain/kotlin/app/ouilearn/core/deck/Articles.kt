@@ -14,17 +14,20 @@ package app.ouilearn.core.deck
 /**
  * Nouns shown and spoken with un or une, the way a learner should remember them: « une maison »
  * says the gender, « maison » doesn't. Un and une are used rather than le and la because they never
- * elide (« l'arbre » hides the gender). Names, and the nouns French only uses with le, la or les,
- * are shown with that article instead, and those it uses with no article, such as « août », stand alone.
+ * elide (« l'arbre » hides the gender). A noun French hardly uses with un or une has the article it is
+ * met with instead: le, la or les for names, ideas and the like, du or de la for food and materials
+ * (« du beurre »), and none for those such as « août ». Where that is l' or de l', the gender is shown
+ * beside it.
  */
 object Articles {
     /**
      * A noun with one gender a learner can be asked to give an article for. Homographs like livre
-     * (m. book, f. pound) are [Gender.Both]. Nouns that take the definite article, such as « Sénat »,
+     * (m. book, f. pound) are [Gender.Both]. Nouns that only take the definite article, such as « Sénat »,
      * or none, such as « août », are left out: typing one bare or with an article of its gender is right.
+     * The ones in [NounsWithoutUn] stay in, since their gender is part of learning them.
      */
     fun hasGender(entry: Entry): Boolean =
-        isNoun(entry) && !takesDefinite(entry) && !takesNone(entry) &&
+        isNoun(entry) && (entry.id in NounsWithoutUn.WITH_LE || !takesDefinite(entry)) && !takesNone(entry) &&
             entry.gender.let { it == Gender.Masculine || it == Gender.Feminine }
 
     /**
@@ -33,6 +36,7 @@ object Articles {
      * A noun with a [Entry.feminine] has both: « un ami / une amie ».
      * A noun that [takesDefinite] gets le, la, l' or les instead: there is one Sénat and one 49.3, so
      * French says « le Sénat », « l'Assemblée nationale » and « le 49.3 », never « un Sénat ».
+     * One that [takesPartitive] gets du, de la or de l': « du beurre », « de l'eau ».
      */
     fun withArticle(entry: Entry): String? {
         if (!isNoun(entry) || takesNone(entry)) return null
@@ -46,6 +50,7 @@ object Articles {
                 entry.feminine.drop(1).joinToString("") { " ($it)" }
         }
         if (takesDefinite(entry)) return withDefiniteArticle(term, entry.gender)
+        if (takesPartitive(entry)) return withDefiniteArticle(term, entry.gender)?.let { if (it.startsWith("le ")) "du $term" else "de $it" }
         val article = when (entry.gender) {
             Gender.Masculine -> "un"
             Gender.Feminine -> "une"
@@ -58,12 +63,15 @@ object Articles {
     /**
      * A name, or a noun French uses with le, la or les: there is one président de la République, one
      * political left, and « aller aux urgences » or « faire les soldes » are never with un or des.
+     * So is a plural that is mostly met as one known thing, « aller aux toilettes », « pendant les vacances »,
+     * though « des vacances de rêve » is right too. « Des lunettes » and « des gens » are as usual as with les.
      * So are the points of the compass, languages (« l'anglais », where « un anglais » is an Englishman),
      * and a noun whose card teaches it only in a phrase with le, la or les: « battre la chamade »,
-     * « rentrer au bercail », « à l'insu de ».
+     * « rentrer au bercail », « à l'insu de ». So are those in [NounsWithoutUn.WITH_LE].
      */
     fun takesDefinite(entry: Entry): Boolean =
-        isNoun(entry) && !takesNone(entry) && entry.id !in COMMON_WITH_A_CAPITAL && (isName(entry.term) || entry.id in DEFINITE_ONLY)
+        isNoun(entry) && !takesNone(entry) && entry.id !in COMMON_WITH_A_CAPITAL &&
+            (isName(entry.term) || entry.id in MAINLY_DEFINITE || entry.id in NounsWithoutUn.WITH_LE)
 
     /**
      * A noun French uses with no article: « en août », « il est minuit », « virer à tribord », « jouer à
@@ -72,14 +80,27 @@ object Articles {
      */
     fun takesNone(entry: Entry): Boolean = entry.id in NO_ARTICLE
 
-    /** Whether the noun's own article is l', which doesn't show the gender: « l'est », « l'anglais ». */
+    /** Food, drinks, and materials, which French mostly has some of: « du pain », « de la laine », « de l'or ». */
+    fun takesPartitive(entry: Entry): Boolean = isNoun(entry) && entry.id in NounsWithoutUn.WITH_DU
+
+    /** Whether the article the noun is shown with is l' or de l', which doesn't tell the gender: « l'est », « de l'eau ». */
     fun hidesGender(entry: Entry): Boolean =
-        takesDefinite(entry) && withArticle(entry)?.startsWith("l'") == true
+        (takesDefinite(entry) || takesPartitive(entry)) && withArticle(entry)?.let { it.startsWith("l'") || it.startsWith("de l'") } == true
+
+    /**
+     * [withArticle] for a list that has no tag for the gender, which is added where the article hides it:
+     * « de l'eau (f.) ».
+     */
+    fun inList(entry: Entry): String? {
+        val shown = withArticle(entry) ?: return null
+        if (!hidesGender(entry) || !hasGender(entry)) return shown
+        return "$shown (${if (entry.gender == Gender.Masculine) "m." else "f."})"
+    }
 
     // « un Noël en famille », « un joyeux Noël »: a capital, but un like any other noun.
     private val COMMON_WITH_A_CAPITAL = setOf("lx-noel-noun")
 
-    private val DEFINITE_ONLY = setOf(
+    private val MAINLY_DEFINITE = setOf(
         "tp-president-republique",
         "tp-la-gauche",
         "tp-la-droite",
@@ -96,34 +117,81 @@ object Articles {
         "lx-nord-est-noun", "lx-nord-ouest-noun", "lx-sud-est-noun", "lx-sud-ouest-noun",
         "lx-occident-noun", "ponant",
         "petite-reine",
+        "wc",
+        "fr-grandes-vacances",
+        "tp-maths",
+        "decombres",
+        "tp-legislatives",
+        "tp-droits-de-l-homme",
+        "droits-humains",
+        "qc-droits-de-la-personne",
+        "tp-reseaux-sociaux",
+        "arts-plastiques",
+        "ressources-humaines",
+        "pompes-funebres",
+        "premiers-soins",
+        "fr-premiers-secours",
+        "fetes-de-fin-d-annee",
+        "lx-aboutissant-noun",
+        "lx-abysse-noun",
+        "lx-affres-noun",
+        "lx-annales-noun",
+        "lx-arcane-noun",
+        "lx-auspice-noun",
+        "lx-babine-noun",
         "lx-beaux-arts-noun",
         "lx-bercail-noun",
+        "lx-casse-pipe-noun",
+        "lx-catacombe-noun",
         "lx-centuple-noun",
         "lx-chamade-noun",
+        "lx-chiotte-noun",
         "lx-confins-noun",
+        "lx-coulisse-noun",
+        "lx-creve-noun",
         "lx-dam-noun",
+        "lx-deche-noun",
         "lx-depens-noun",
+        "lx-embrun-noun",
         "lx-envi-noun",
+        "lx-environ-noun",
         "lx-etouffee-noun",
         "lx-fisc-noun",
         "lx-gent-noun",
         "lx-haute-noun",
         "lx-insu-noun",
+        "lx-intemperie-noun",
         "lx-jacques-noun",
+        "lx-limbe-noun",
         "lx-marechaussee-noun",
+        "lx-meninge-noun",
         "lx-normale-noun",
+        "lx-oubliette-noun",
+        "lx-parage-noun",
+        "lx-premices-noun",
         "lx-presente-noun",
         "lx-quadruple-noun",
         "lx-rancart-noun",
         "lx-reel-noun",
         "lx-rescousse-noun",
+        "lx-rudiment-noun",
         "lx-sauvette-noun",
         "lx-sortir-noun",
+        "lx-tenebres-noun",
+        "lx-toilette-noun",
+        "lx-tourtereau-noun",
+        "lx-vacance-noun",
+        "lx-vepres-noun",
+        "lx-water-noun",
+        "truchement",
         "lx-albanais-noun", "lx-anglais-noun", "lx-apache-noun", "lx-arabe-noun", "lx-bengali-noun", "lx-cantonais-noun",
         "lx-catalan-noun", "lx-cherokee-noun", "lx-espagnol-noun", "lx-flamand-noun", "lx-gaelique-noun", "lx-gallo-noun",
         "lx-gaulois-noun", "lx-haitien-noun", "lx-hebreu-noun", "lx-hindi-noun", "lx-klingon-noun", "lx-latin-noun",
         "lx-mandarin-noun", "lx-mandchou-noun", "lx-navajo-noun", "lx-portugais-noun", "lx-sanskrit-noun", "lx-serbe-noun",
         "lx-swahili-noun", "lx-tchetchene-noun", "lx-wu-noun", "lx-xiang-noun",
+        "qc-joual",
+        // Shown with both forms: « le premier / la première ».
+        "lx-premier-noun", "lx-suivant-noun", "lx-bienvenu-noun",
     )
 
     private val NO_ARTICLE = setOf(
@@ -149,6 +217,12 @@ object Articles {
         "lx-verse-noun",
         "lx-vrac-noun",
         "hanoukka",
+        "lx-amont-noun",
+        "lx-aval-noun",
+        "lx-surnombre-noun",
+        "perpette",
+        "qc-roche-papier-ciseaux",
+        "fr-pierre-feuille-ciseaux",
     )
 
     private fun withDefiniteArticle(term: String, gender: Gender?): String? {
@@ -172,10 +246,19 @@ object Articles {
         return (start.isUpperCase() && first.any { it.isLowerCase() }) || term.none { it.isLetter() }
     }
 
-    private val VOWELS = "aàâeéèêëiîïoôuùûüyœæ".toSet()
+    // No y: « le yoga », « le yaourt ».
+    private val VOWELS = "aàâeéèêëiîïoôuùûüœæ".toSet()
 
-    /** The nouns shown with le or la that start with a silent h: « l'hébreu », but « la haute » and « le hindi ». */
-    private val SILENT_H = setOf("haïtien", "hébreu")
+    /** The nouns shown with le, la, du or de la that start with a silent h: « l'hébreu » and « de l'huile », but « la haine » and « le hindi ». */
+    private val SILENT_H = setOf(
+        "haïtien", "hébreu", "habileté", "habillement", "hameçonnage", "harmonie", "herbe", "heure avancée", "heure d'été",
+        "hibernation", "hilarité", "histoire-géo", "homophobie", "homosexualité", "honneur", "honnêteté",
+        "horticulture", "hospitalité", "hostilité", "huile", "huile de chauffage", "humanisme", "humanité",
+        "humidité", "humilité", "humour", "humus", "hydratation", "hydrate", "hydraulique", "hydrogène", "hydromel",
+        "hydroxyde", "hygiène", "hyperactivité", "hyperespace", "hypertension", "hypnose", "hypnotisme",
+        "hypocrisie", "hypophyse", "hypothalamus", "hypothermie", "hypoxie", "hystérie", "hébergement", "hélium",
+        "hémoglobine", "héparine", "héroïsme", "hérédité", "hétérosexualité", "hôtellerie",
+    )
 
     private fun isNoun(entry: Entry): Boolean = when (entry.pos) {
         "nom", "abréviation" -> true

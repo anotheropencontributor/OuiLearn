@@ -471,7 +471,7 @@
     <string name="verdict_correct">Juste</string>
     <string name="verdict_accents">Bon mot, vérifiez les accents : %1$s</string>
     <string name="verdict_gender">Bon mot, mauvais genre</string>
-    <string name="verdict_article">Bon mot. Retenez-le avec un ou une : %1$s</string>
+    <string name="verdict_article">Bon mot. Retenez-le avec son article : %1$s</string>
     <string name="verdict_alternative">Ça marche aussi. La carte attendait : %1$s</string>
     <string name="verdict_same_english">Même traduction anglaise, autre mot. Cette carte est : %1$s</string>
     <string name="verdict_same_sound">Même son, autre mot. Cette carte est : %1$s</string>
@@ -599,6 +599,7 @@
     <string name="status_shaky">À vérifier</string>
     <string name="status_mastered">Je connais</string>
     <string name="status_ignored">Ignorée</string>
+    <string name="status_marked">Marquée par vous</string>
     <string name="maturity_young">Connue (récente)</string>
     <string name="maturity_mature">Connue (ancrée)</string>
 
@@ -764,7 +765,8 @@
     <string name="stats_best_streak">Objectif : record</string>
     <string name="stats_retention">Taux de rappel</string>
     <string name="stats_reviews">Révisions</string>
-    <string name="stats_minutes">Minutes</string>
+    <string name="stats_reviews_all">Révisions au total</string>
+    <string name="stats_minutes_all">Minutes au total</string>
     <string name="stats_last_30">30 derniers jours</string>
     <string name="stats_forecast">14 prochains jours</string>
     <string name="stats_30_days_ago">Il y a 30 jours</string>
@@ -926,6 +928,7 @@
     <string name="action_decrease">Diminuer</string>
     <string name="action_increase">Augmenter</string>
     <string name="stats_cards">Cartes</string>
+    <string name="stats_cards_each">Chaque mot a au moins deux cartes, une en français et une en anglais.</string>
     <plurals name="stats_chart_summary">
         <item quantity="one">%1$d révision</item>
         <item quantity="many">%1$d révisions</item>
@@ -952,9 +955,9 @@
     <string name="settings_strict_accents_search">Accents stricts dans la recherche</string>
     <string name="settings_strict_accents_search_help">Ne trouver un mot qu’avec les accents tapés : pâte ne trouve pas pâté, et ete ne trouve pas été. L’orthographe rectifiée de 1990, comme boite pour boîte, est toujours trouvée.</string>
     <string name="settings_gender_typing">Le genre compte à l’écrit</string>
-    <string name="settings_gender_typing_help">Un nom tapé en français doit avoir un, une, le ou la. Sans article, la réponse montre le nom avec son article et propose Difficile.</string>
-    <string name="settings_show_articles">Noms avec un ou une</string>
-    <string name="settings_show_articles_help">Les cartes affichent et prononcent « une maison » plutôt que « maison », pour retenir chaque nom avec son genre</string>
+    <string name="settings_gender_typing_help">Un nom tapé en français doit avoir un, une, le, la ou l’article de sa carte. Sans article, la réponse montre le nom avec son article et propose Difficile.</string>
+    <string name="settings_show_articles">Noms avec leur article</string>
+    <string name="settings_show_articles_help">Les cartes affichent et prononcent « une maison » et « du beurre » plutôt que « maison » et « beurre », pour retenir chaque nom avec son genre</string>
     <string name="settings_new_per_day">Nouvelles cartes par jour</string>
     <string name="settings_max_reviews">Révisions maximum par jour</string>
     <string name="settings_daily_goal">Objectif quotidien</string>
@@ -1347,7 +1350,7 @@
     <string name="practise_register_formal">une tournure soutenue</string>
     <string name="practise_register_neutral">une tournure courante</string>
     <string name="practise_register_informal">une tournure familière</string>
-    <string name="practise_register_slang">une tournure argotique</string>
+    <string name="practise_register_slang">une tournure populaire</string>
     <string name="practise_register_vulgar">une tournure vulgaire</string>
     <string name="practise_register_literary">une tournure littéraire</string>
     <string name="practise_register_technical">une tournure technique</string>
@@ -1580,7 +1583,7 @@
     <string name="gender_doubles">Un mot, deux genres</string>
     <string name="gender_doubles_body">Ces mots changent de sens selon leur genre.</string>
     <string name="gender_elision">Devant une voyelle ou un h muet</string>
-    <string name="gender_elision_body">Le et la deviennent tous les deux l’ (l’arbre, l’heure), ce qui cache le genre. Apprenez ces noms avec un ou une : un arbre, une heure.</string>
+    <string name="gender_elision_body">Le et la deviennent tous les deux l’ (l’arbre, l’heure), ce qui cache le genre. Un ou une le montre : un arbre, une heure.</string>
     <string name="gender_masculine">Masculin</string>
     <string name="gender_feminine">Féminin</string>
     <string name="gender_rule_always_m">Les noms en -%1$s sont presque toujours masculins.</string>
@@ -1595,10 +1598,11 @@
     <string name="gender_double_question">Quel genre donne ce sens ?</string>
     <string name="gender_question">Masculin ou féminin ?</string>
     <string name="gender_double_hint">%1$s change de sens selon le genre. Le %1$s : %2$s. La %1$s : %3$s.</string>
-    <string name="gender_elision_hint">Retenez-le avec un ou une (%1$s) : le ou la deviendrait l’ et cacherait le genre.</string>
+    <string name="gender_elision_hint">Un ou une montre son genre (%1$s). Le ou la deviendrait l’ et le cacherait.</string>
     <string name="gender_comes_back">Ce nom reviendra plus tard.</string>
     <string name="review_show_more">En voir %1$d de plus</string>
     <string name="gender_empty">Aucun nom ne correspond encore à vos niveaux. Ajoutez-en dans les réglages.</string>
+    <string name="gender_no_card">pas encore de carte</string>
     <!-- Looking up a word selected or shared in another app, launcher shortcuts and the widget -->
     <string name="lookup_title">Chercher</string>
     <string name="browse_add_own">Créer ma carte pour « %1$s »</string>
@@ -1615,7 +1619,7 @@
     <string name="browse_sort_status_help">Nouvelles d’abord, puis en cours, connues, à vérifier, « Je connais » et ignorées</string>
     <string name="browse_sort_order">Tri : %1$s</string>
     <string name="browse_filter_status">Votre progression</string>
-    <string name="browse_filter_status_help">Où en est chaque carte dans votre apprentissage : pas commencée, en cours, ou connue d’après vos révisions. « Je connais », « À vérifier » et « Ignorée » sont celles que vous avez marquées vous-même.</string>
+    <string name="browse_filter_status_help">Où en est chaque carte dans votre apprentissage : pas commencée, en cours, ou connue d’après vos révisions. Une petite silhouette signale ce que vous avez marqué vous-même : « Je connais », « À vérifier » ou « Ignorée ».</string>
     <string name="browse_filter_level">Niveau</string>
     <string name="browse_kind_all">Toutes les catégories</string>
     <string name="browse_kind_shown">Catégorie : %1$s</string>
@@ -1713,6 +1717,7 @@
         <item quantity="many">%1$d questions tirées de ses leçons et de ses erreurs fréquentes. Vos résultats aux leçons ne changent pas.</item>
         <item quantity="other">%1$d questions tirées de ses leçons et de ses erreurs fréquentes. Vos résultats aux leçons ne changent pas.</item>
     </plurals>
+    <string name="grammar_practise_round">Des questions de ses leçons et de ses erreurs fréquentes, %1$d à la fois sur un total de %2$d. Vos résultats aux leçons ne changent pas.</string>
     <string name="grammar_practise_few">Il y a trop peu de questions sur ce point pour en faire une série.</string>
     <string name="grammar_practise_all">Vous avez vu toutes les questions sur ce point.</string>
     <string name="grammar_also">Aussi dans</string>

@@ -69,6 +69,7 @@ import app.ouilearn.ui.components.ListBesidePage
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.WordSheetHost
@@ -142,7 +143,7 @@ fun LookedUpScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, onMakeOwn: (String
                 }
             },
         ) { padding ->
-            val words = rows ?: return@PageScaffold
+            val words = rows ?: return@PageScaffold StillReading(padding)
             val keeping = kept ?: return@PageScaffold
             val hour = appContainer().settingsState.collectAsStateWithLifecycle().value?.dayStartHour ?: return@PageScaffold
             val days = remember(words, hour) { StudyDay(hour).let { day -> words.groupBy { day.date(it.at) } }.values }

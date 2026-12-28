@@ -91,6 +91,7 @@ import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ChoiceChip
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -172,6 +173,7 @@ fun ShareProgressScreen(onBack: () -> Unit) {
     val content = state.content
     val today = state.today
     val shown = if (content != null && today != null) shareContent(content, state.parts, today) else null
+    ComeInWith(ready = shown != null || state.empty)
     val picture = shown?.let { rememberSharePicture(it, shareColors()) }
     val words = shown?.let { inPlainWords(it) }
     // The place on the picture whose word is being changed: a card's, or -1 for the note.

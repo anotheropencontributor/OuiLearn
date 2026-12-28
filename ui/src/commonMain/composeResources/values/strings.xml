@@ -408,7 +408,7 @@
     <string name="verdict_correct">Correct</string>
     <string name="verdict_accents">Right word, check the accents: %1$s</string>
     <string name="verdict_gender">Right word, wrong gender</string>
-    <string name="verdict_article">Right word. Learn it with un or une: %1$s</string>
+    <string name="verdict_article">Right word. Learn it with its article: %1$s</string>
     <string name="verdict_alternative">That works too. The card was looking for: %1$s</string>
     <string name="verdict_same_english">Same English, another word. This card is: %1$s</string>
     <string name="verdict_same_sound">Same sound, another word. This card is: %1$s</string>
@@ -610,6 +610,7 @@
     <string name="status_shaky">Not sure</string>
     <string name="status_mastered">I know it</string>
     <string name="status_ignored">Ignored</string>
+    <string name="status_marked">Marked by you</string>
     <string name="maturity_young">Known (recent)</string>
     <string name="maturity_mature">Known (settled)</string>
 
@@ -767,7 +768,8 @@
     <string name="stats_best_streak">Best goal streak</string>
     <string name="stats_retention">Remembered</string>
     <string name="stats_reviews">Reviews</string>
-    <string name="stats_minutes">Minutes</string>
+    <string name="stats_reviews_all">Reviews in all</string>
+    <string name="stats_minutes_all">Minutes in all</string>
     <string name="stats_last_30">Last 30 days</string>
     <string name="stats_forecast">Next 14 days</string>
     <string name="stats_30_days_ago">30 days ago</string>
@@ -913,6 +915,7 @@
     <string name="action_decrease">Decrease</string>
     <string name="action_increase">Increase</string>
     <string name="stats_cards">Cards</string>
+    <string name="stats_cards_each">Each word has at least two cards, one in French and one in English.</string>
     <plurals name="stats_chart_summary">
         <item quantity="one">%1$d review</item>
         <item quantity="other">%1$d reviews</item>
@@ -938,9 +941,9 @@
     <string name="settings_strict_accents_search">Strict accents in search</string>
     <string name="settings_strict_accents_search_help">Find words only with the accents you type: pâte doesn’t find pâté, and ete doesn’t find été. Spellings from the 1990 reform, such as boite for boîte, are still found.</string>
     <string name="settings_gender_typing">Gender counts when typing</string>
-    <string name="settings_gender_typing_help">A noun typed in French needs un, une, le, or la. Without one, the answer shows the noun with its article and suggests Hard.</string>
-    <string name="settings_show_articles">Nouns with un or une</string>
-    <string name="settings_show_articles_help">Cards show and say “une maison” rather than “maison”, so each noun is learned with its gender</string>
+    <string name="settings_gender_typing_help">A noun typed in French needs un, une, le, la, or the article on its card. Without one, the answer shows the noun with its article and suggests Hard.</string>
+    <string name="settings_show_articles">Nouns with their article</string>
+    <string name="settings_show_articles_help">Cards show and say “une maison” and “du beurre” rather than “maison” and “beurre”, so each noun is learned with its gender</string>
     <string name="settings_new_per_day">New cards per day</string>
     <string name="settings_max_reviews">Maximum reviews per day</string>
     <string name="settings_daily_goal">Daily goal</string>
@@ -1557,7 +1560,7 @@
     <string name="gender_doubles">Same word, two genders</string>
     <string name="gender_doubles_body">These words change meaning with their gender.</string>
     <string name="gender_elision">Before a vowel or a silent h</string>
-    <string name="gender_elision_body">Le and la both become l’ (l’arbre, l’heure), which hides the gender. Learn these nouns with un or une instead: un arbre, une heure.</string>
+    <string name="gender_elision_body">Le and la both become l’ (l’arbre, l’heure), which hides the gender. Un or une shows it: un arbre, une heure.</string>
     <string name="gender_masculine">Masculine</string>
     <string name="gender_feminine">Feminine</string>
     <string name="gender_rule_always_m">Nouns ending in -%1$s are almost always masculine.</string>
@@ -1572,10 +1575,11 @@
     <string name="gender_double_question">Which gender gives this meaning?</string>
     <string name="gender_question">Masculine or feminine?</string>
     <string name="gender_double_hint">%1$s changes meaning with its gender. Le %1$s: %2$s. La %1$s: %3$s.</string>
-    <string name="gender_elision_hint">Learn it with un or une (%1$s): le or la would become l’ and hide the gender.</string>
+    <string name="gender_elision_hint">Un or une shows its gender (%1$s). Le or la would become l’ and hide it.</string>
     <string name="gender_comes_back">This one comes back later.</string>
     <string name="review_show_more">Show %1$d more</string>
     <string name="gender_empty">No nouns match your levels yet. Add levels in Settings.</string>
+    <string name="gender_no_card">no card yet</string>
     <string name="gender_pick_m" translatable="false">le · un</string>
     <string name="gender_pick_f" translatable="false">la · une</string>
     <!-- Looking up a word selected or shared in another app, launcher shortcuts and the widget -->
@@ -1594,7 +1598,7 @@
     <string name="browse_sort_status_help">New first, then learning, known, not sure, I know it, and ignored</string>
     <string name="browse_sort_order">Sort order: %1$s</string>
     <string name="browse_filter_status">Your progress</string>
-    <string name="browse_filter_status_help">Where each card is in your study: not started, being learned, or known from your reviews. “I know it”, “Not sure”, and “Ignored” are the ones you marked yourself.</string>
+    <string name="browse_filter_status_help">Where each card is in your study: not started, being learned, or known from your reviews. A small figure shows what you marked yourself: “I know it”, “Not sure”, or “Ignored”.</string>
     <string name="browse_filter_level">Level</string>
     <string name="browse_kind_all">All kinds</string>
     <string name="browse_kind_shown">Kind: %1$s</string>
@@ -1686,6 +1690,7 @@
         <item quantity="one">%1$d question from its lessons and common mistakes. Your lesson scores stay as they are.</item>
         <item quantity="other">%1$d questions from its lessons and common mistakes. Your lesson scores stay as they are.</item>
     </plurals>
+    <string name="grammar_practise_round">Questions from its lessons and common mistakes, %1$d at a time out of %2$d. Your lesson scores stay as they are.</string>
     <string name="grammar_practise_few">There are too few questions on this point for a round.</string>
     <string name="grammar_practise_all">You’ve now had every question on this point.</string>
     <string name="grammar_also">Also in</string>

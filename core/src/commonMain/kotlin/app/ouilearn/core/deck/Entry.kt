@@ -84,7 +84,10 @@ enum class Gender {
     @SerialName("f") Feminine,
     @SerialName("mf") Both,
     @SerialName("mpl") MasculinePlural,
-    @SerialName("fpl") FemininePlural,
+    @SerialName("fpl") FemininePlural;
+
+    /** Whether the noun's title is a plural: « les vacances ». */
+    val plural: Boolean get() = this == MasculinePlural || this == FemininePlural
 }
 
 @Serializable

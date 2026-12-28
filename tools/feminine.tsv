@@ -7,7 +7,8 @@
 # The feminine of a card's word where it has no card of its own: person and animal nouns (ami, amie),
 # and adjectives that forms.json doesn't give one for. Applied by apply_feminines.py, which also gives
 # every other listed adjective the feminine forms.json files under it. A noun listed here has the
-# gender mf; a row with no feminine only sets that (flic, médecin généraliste). A second feminine,
+# gender mf; a row with no feminine only sets that (flic, médecin généraliste), and leaves an adjective with
+# its title alone (bée, offrant). A second feminine,
 # after a comma, is shown in brackets: auteur/autrice (auteure). Words whose feminine has a card of
 # its own (princesse, serveuse, chatte) are not listed.
 # After changing a row, apply it and run tools/lock_deck.py --update, which records the change in tools/deck_lock/ (MAINTAINING.md).
@@ -165,6 +166,7 @@ lx-batisseur-noun	bâtisseuse	# bâtisseur
 lx-battant-noun	battante	# battant
 lx-batteur-noun	batteuse	# batteur
 lx-baveux-noun	baveuse	# baveux
+lx-be-adj		# bée
 lx-becheur-noun	bêcheuse	# bêcheur
 lx-benjamin-noun	benjamine	# benjamin
 lx-berger-noun	bergère	# berger
@@ -491,6 +493,7 @@ lx-gagnant-noun	gagnante	# gagnant
 lx-gagneur-noun	gagneuse	# gagneur
 lx-galopin-noun	galopine	# galopin
 lx-gamin-noun	gamine	# gamin
+lx-gamme-adj		# gammée
 lx-garant-noun	garante	# garant
 lx-gardien-noun	gardienne	# gardien
 lx-gele-adj	gelée	# gelé
@@ -555,6 +558,7 @@ lx-instigateur-noun	instigatrice	# instigateur
 lx-instituteur-noun	institutrice	# instituteur
 lx-instructeur-noun	instructrice	# instructeur
 lx-insurge-noun	insurgée	# insurgé
+lx-integrant-adj		# intégrante
 lx-intendant-noun	intendante	# intendant
 lx-interdimensionnel-adj	interdimensionnelle	# interdimensionnel
 lx-interlocuteur-noun	interlocutrice	# interlocuteur
@@ -690,6 +694,7 @@ lx-observateur-noun	observatrice	# observateur
 lx-obstetricien-noun	obstétricienne	# obstétricien
 lx-occupant-noun	occupante	# occupant
 lx-officier-noun	officière	# officier
+lx-offrant-adj		# offrant
 lx-ogre-noun	ogresse	# ogre
 lx-operateur-noun	opératrice	# opérateur
 lx-opposant-noun	opposante	# opposant
@@ -737,6 +742,7 @@ lx-pestifere-noun	pestiférée	# pestiféré
 lx-petit-noun	petite	# petit
 lx-pharaon-noun	pharaonne	# pharaon
 lx-pharmacien-noun	pharmacienne	# pharmacien
+lx-philosophal-adj		# philosophale
 lx-physicien-noun	physicienne	# physicien
 lx-pillard-noun	pillarde	# pillard
 lx-pilleur-noun	pilleuse	# pilleur
@@ -1039,6 +1045,7 @@ qc-conjoint-de-fait	conjointe de fait	# conjoint de fait
 qc-courtier-immobilier	courtière immobilière	# courtier immobilier
 qc-dietetiste		# diététiste
 qc-dispendieux	dispendieuse	# dispendieux
+qc-ecoeurant	écœurante	# écœurant
 qc-epeurant	épeurante	# épeurant
 qc-gossant	gossante	# gossant
 qc-malcommode		# malcommode
@@ -1046,6 +1053,7 @@ qc-physiotherapeute		# physiothérapeute
 qc-prepose-aux-beneficiaires	préposée aux bénéficiaires	# préposé aux bénéficiaires
 qc-quetaine		# quétaine
 qc-smatte		# smatte
+qc-tannant	tannante	# tannant
 qc-travailleur-autonome	travailleuse autonome	# travailleur autonome
 qc-travailleur-social	travailleuse sociale	# travailleur social
 qc-truckeur	truckeuse	# truckeur

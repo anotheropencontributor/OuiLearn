@@ -44,7 +44,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_forms import DECK_POS, columns, number, open_text  # noqa: E402
+from build_forms import DECK_POS, PLURAL_TITLES, columns, number, open_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
@@ -178,7 +178,9 @@ def main(path):
             as_noun[(phon, form)] += number(row[cols["films"]])
         reading[(form, cgram)].add(phon)
         lemma_of[(form, cgram)].add(row[cols["lemma"]].lower().replace("oe", "œ"))
-        if row[islem_col] == "1" and form == row[cols["lemma"]].lower().replace("oe", "œ"):
+        lemma = row[cols["lemma"]].lower().replace("oe", "œ")
+        # « Auspices » is the title of its card.
+        if (row[islem_col] == "1" and form == lemma) or (cgram == "NOM" and form == PLURAL_TITLES.get(lemma)):
             said_as[(form, cgram)].add(phon)
 
     # Unlisted cards (crude words among them) are never named, only accepted in dictation.

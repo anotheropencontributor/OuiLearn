@@ -68,6 +68,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.detailLine
@@ -217,7 +218,7 @@ internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<Rout
     }
     PageScaffold(topBar = { BackBar(stringResource(title), onBack) }) { padding ->
         val s = settings ?: return@PageScaffold
-        val all = choices ?: return@PageScaffold
+        val all = choices ?: return@PageScaffold StillReading(padding)
         val shownLevel = level ?: s.startLevel
         val typed = query.trim()
         val found = remember(all, typed, shownLevel, s.strictAccentsSearch) {

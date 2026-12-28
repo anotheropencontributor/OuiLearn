@@ -90,6 +90,7 @@ import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.NotePanel
+import app.ouilearn.ui.components.NotePanelToCome
 import app.ouilearn.ui.components.OptionRow
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
@@ -331,6 +332,9 @@ fun GenderScreen(
                     if (rule != null) {
                         TrainerHeading(stringResource(Res.string.gender_ending_today), stringResource(Res.string.gender_ending_words)) { browsingEnding = rule.ending }
                         EndingPanel(rule, s)
+                    } else if (file == null) {
+                        TrainerHeading(stringResource(Res.string.gender_ending_today), stringResource(Res.string.gender_ending_words), waiting = true)
+                        NotePanelToCome(ENDING_HEIGHT)
                     }
                 },
                 rest = { layout -> if (file != null) Endings(file, layout, endingsShown) { browsingEnding = it } },
@@ -394,6 +398,9 @@ private fun practiceHelp(practice: GenderPractice) = stringResource(
         GenderPractice.Endings -> Res.string.gender_mode_endings_help
     },
 )
+
+/** About how high the panel of an ending is. */
+private val ENDING_HEIGHT = 152.dp
 
 /** One ending with its nouns and its exceptions. The speaker reads them all. */
 @Composable

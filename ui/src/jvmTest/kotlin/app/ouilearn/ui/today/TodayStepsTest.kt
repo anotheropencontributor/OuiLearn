@@ -126,6 +126,19 @@ class TodayStepsTest {
         assertIs<Step.ToText>(todaySteps(ui(day = TEXT_DAY), wide = false).next)
     }
 
+    /** Today puts the routine where it will stay before the steps are read, so the two have to agree. */
+    @Test
+    fun whatGoesBeforeTheRoutineIsKnownBeforeTheSteps() {
+        val offer = Offer.HigherLevel(NextLevel(Level.A1, Level.A2, 90))
+        val draft = FormDraft("draft", FormKind.Card)
+        val asking = back(away = false, ask = true)
+        for (wide in listOf(false, true)) for (after in listOf(null, asking, asking.copy(askNewWait = false), asking.copy(askNewWait = false, askNewBack = true)))
+            for (offered in listOf(null, offer)) for (written in listOf(null, draft)) {
+                val next = todaySteps(ui(offer = offered, draft = written), wide, after).next
+                assertEquals(next?.activity == null, asksFirst(after, offered, written, wide), "wide $wide, $after, $offered, $written")
+            }
+    }
+
     @Test
     fun aBeginnerGetsLessonsUntilThreeThingsAreDone() {
         for (day in 0L..9L) assertIs<Step.ToLesson>(todaySteps(ui(day = day, earlier = setOf("first", "second")), wide = false).next, "day $day")

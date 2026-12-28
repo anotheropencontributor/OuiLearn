@@ -839,7 +839,7 @@ aéroport
 aéroports	lx-aeroport-noun
 aînée	lx-aine-noun
 aïe	
-babines	lx-babine-noun
+babines	
 baby	
 bac	
 bagage	
@@ -1617,7 +1617,7 @@ cinéma
 circonstances	lx-circonstance-noun
 circulation	
 cire	lx-cire-noun lx-cirer-verb
-ciseaux	lx-ciseau-noun
+ciseaux	ciseau-outil lx-ciseau-noun
 citait	lx-citer-verb
 citant	lx-citer-verb
 citation	
@@ -1874,7 +1874,7 @@ condamné	lx-condamner-verb lx-condamne-noun lx-condamne-adj
 condition	
 conditionnel	
 conditions	lx-condition-noun
-condoléances	lx-condoleance-noun
+condoléances	
 conduiraient	lx-conduire-verb
 conduire	
 conduis	lx-conduire-verb
@@ -3095,8 +3095,8 @@ embrasser
 embrassé	lx-embrasser-verb
 embrouiller	
 embrouillé	lx-embrouiller-verb
-embrun	
-embruns	lx-embrun-noun
+embrun	lx-embrun-noun
+embruns	
 embusquer	
 embêtes	lx-embeter-verb
 embêtez	lx-embeter-verb
@@ -3326,7 +3326,7 @@ envient	lx-envier-verb
 envier	
 envies	lx-envie-noun lx-envier-verb
 envieux	
-environ	
+environ	lx-environ-adv lx-environ-noun
 envisagé	lx-envisager-verb
 envièrent	lx-envier-verb
 enviée	lx-envier-verb
@@ -3931,7 +3931,7 @@ fécondité
 fédéral	
 fée	
 fées	lx-fee-noun
-félicitations	lx-felicitation-noun
+félicitations	
 félicite	lx-feliciter-verb
 féliciter	
 félicité	lx-feliciter-verb lx-felicite-noun
@@ -4196,7 +4196,7 @@ habiller
 habillez	lx-habiller-verb
 habillé	lx-habiller-verb lx-habille-adj
 habillée	lx-habiller-verb lx-habille-adj
-habit	
+habit	habit-tenue lx-habit-noun
 habitais	lx-habiter-verb
 habitait	lx-habiter-verb
 habitante	lx-habitant-noun
@@ -4208,7 +4208,7 @@ habiteras	lx-habiter-verb
 habites	lx-habiter-verb
 habitez	lx-habiter-verb
 habitons	lx-habiter-verb
-habits	lx-habit-noun
+habits	habit-tenue lx-habit-noun
 habitude	
 habitue	lx-habituer-verb
 habituer	
@@ -4216,8 +4216,8 @@ habituerait	lx-habituer-verb
 habité	lx-habiter-verb
 hachette	
 haie	
-haillon	
-haillons	lx-haillon-noun
+haillon	lx-haillon-noun
+haillons	
 haine	
 hais	lx-hair-verb
 hait	lx-hair-verb
@@ -5059,7 +5059,7 @@ lunch
 lundi	
 lundis	lx-lundi-noun
 lune	
-lunettes	lx-lunette-noun
+lunettes	lunette-astronomique lx-lunette-noun
 lus	lx-lire-verb
 lustre	lx-lustre-noun lx-lustrer-verb
 lut	lx-lut-noun lx-lire-verb
@@ -5705,8 +5705,8 @@ nié	lx-nier-verb
 noble	
 nobles	lx-noble-adj
 noblesse	
-noce	
-noces	lx-noce-noun
+noce	lx-noce-noun
+noces	
 noie	lx-noyer-verb
 noir	
 noire	lx-noir-adj lx-noire-noun
@@ -5933,7 +5933,7 @@ ordonne	lx-ordonner-verb
 ordonnent	lx-ordonner-verb
 ordonner	
 ordre	
-ordures	lx-ordure-noun
+ordures	
 oreille	
 oreilles	lx-oreille-noun
 orfèvres	lx-orfevre-noun
@@ -5962,7 +5962,7 @@ osait	lx-oser-verb
 ose	lx-oser-verb
 oser	
 oses	lx-oser-verb
-ouailles	lx-ouaille-noun
+ouailles	
 oubli	
 oubliai	lx-oublier-verb
 oublie	lx-oublier-verb lx-oublie-noun
@@ -6507,7 +6507,7 @@ pleurait	lx-pleurer-verb
 pleure	lx-pleurer-verb
 pleurer	
 pleurez	lx-pleurer-verb
-pleurs	lx-pleur-noun
+pleurs	
 pleuré	lx-pleurer-verb
 pleut	lx-pleuvoir-verb
 pleuvait	lx-pleuvoir-verb
@@ -6899,8 +6899,8 @@ province
 provinces	lx-province-noun
 provincial	
 provinciale	lx-provincial-adj
-provision	
-provisions	lx-provision-noun
+provision	lx-provision-noun
+provisions	
 provocant	
 provoquant	lx-provoquer-verb
 provoque	lx-provoquer-verb
@@ -7054,8 +7054,8 @@ pâle
 pâli	lx-palir-verb
 pâlie	lx-palir-verb
 pâques	
-pâte	
-pâtes	lx-pate-noun
+pâte	lx-pate-noun pate-a-cuire
+pâtes	lx-pate-noun pate-a-cuire
 pâtissier	
 pâtissière	lx-patissier-noun
 père	
@@ -8069,6 +8069,7 @@ sciemment
 science	
 sciences	lx-science-noun
 scolaire	
+score	
 scratch	
 script	
 scrupule	
@@ -8830,8 +8831,8 @@ titres	lx-titre-noun lx-titrer-verb
 tiède	
 toast	
 toile	
-toilette	lx-toilette-noun lx-toiletter-verb
-toilettes	lx-toilette-noun lx-toiletter-verb
+toilette	lx-toilette-noun toilette-soins lx-toiletter-verb
+toilettes	lx-toilette-noun toilette-soins lx-toiletter-verb
 toit	
 toits	lx-toit-noun
 tollé	
@@ -9161,7 +9162,7 @@ utilisez	lx-utiliser-verb
 utilité	
 utopique	
 va	lx-aller-verb
-vacances	lx-vacance-noun
+vacances	lx-vacance-noun vacance-poste
 vache	lx-vache-noun lx-vache-adj
 vaches	lx-vache-noun lx-vache-adj
 vague	lx-vague-noun lx-vague-adj
@@ -9501,7 +9502,7 @@ vêtus	lx-vetir-verb lx-vetu-adj
 vînt	lx-venir-verb
 vœux	lx-voeu-noun
 wagon	
-water	
+water	lx-water-noun
 wc	
 web	
 week-end	
@@ -9697,7 +9698,7 @@ zéro
 épicé	lx-epice-adj lx-epicer-verb
 épie	lx-epier-verb
 épier	
-épinards	lx-epinard-noun
+épinards	
 épingle	lx-epingle-noun lx-epingler-verb
 épingles	lx-epingle-noun lx-epingler-verb
 épié	lx-epier-verb

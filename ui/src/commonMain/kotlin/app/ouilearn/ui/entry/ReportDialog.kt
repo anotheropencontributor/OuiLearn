@@ -141,30 +141,31 @@ fun GitHubAccountNote() {
     }
 }
 
-/** Whether the learner wants report flags on pages. False until the settings have loaded, so a hidden flag never flashes. */
+/** Whether the learner wants report flags on pages. False until the settings have loaded at the start of the app, so a hidden flag never flashes. */
 @Composable
 fun reportButtonsOn(): Boolean {
-    val settings by appContainer().settings.settings.collectAsStateWithLifecycle(null)
+    val settings by appContainer().settingsState.collectAsStateWithLifecycle()
     return settings?.reportButtons == true
 }
 
 /**
  * A flag that opens [ReportDialog], then a pre-filled GitHub issue about a piece of content: [kind]
  * is what it is in English (Lesson, Reading…), [title] its name for the maintainer, [id] what they
- * look it up by. Hidden while **Report buttons** is off.
+ * look it up by. Hidden while **Report buttons** is off. Until the content is read [title] is null, and
+ * the flag keeps its place without doing anything, so that the buttons before it don't move under a finger.
  */
 @Composable
 fun ReportButton(
     kind: String,
-    title: String,
+    title: String?,
     id: String,
     dialogTitle: StringResource,
     problems: List<CardProblem> = CardProblem.forTexts,
 ) {
-    val item = reportItem(kind, title, id, dialogTitle, problems) ?: return
-    BarButton(item.label, item.symbol, onClick = item.onClick) {
+    val item = reportItem(kind, title.orEmpty(), id, dialogTitle, problems) ?: return
+    BarButton(item.label, item.symbol, onClick = item.onClick, enabled = title != null) {
         Tip(item.label) {
-            IconButton(onClick = item.onClick) {
+            IconButton(onClick = item.onClick, enabled = title != null) {
                 Icon(Icons.Outlined.Flag, contentDescription = item.label)
             }
         }

@@ -150,11 +150,41 @@ class BundledSearchTest {
     }
 
     @Test
+    fun aSingularFindsTheCardWithItsPluralFirst() = search {
+        val typed = listOf(
+            "menotte" to "menottes", "sape" to "sapes", "retombée" to "retombées", "un épinard" to "épinards", "environ" to "environ",
+        )
+        for ((singular, first) in typed) assertEquals(singular, first, found(singular).first())
+    }
+
+    /** « Une vacance » is a vacancy and « les vacances » are holidays: each search has its own card first and the other close by. */
+    @Test
+    fun aSingularWithItsOwnCardComesBeforeThePlural() = search {
+        val pairs = listOf(
+            "une vacance" to "les vacances", "la toilette" to "les toilettes", "la pâte" to "des pâtes",
+            "une lunette" to "des lunettes", "un ciseau" to "des ciseaux", "un habit" to "des habits",
+        )
+        for ((singular, plural) in pairs) {
+            val (one, many) = listOf(singular, plural).map { it.substringAfter(' ') }
+            for (typed in listOf(singular, one)) assertEquals(typed, one, found(typed).first())
+            for (typed in listOf(plural, many)) assertEquals(typed, many, found(typed).first())
+            assertTrue(one, found(one).indexOf(many) in 1..2)
+        }
+        for ((typed, first) in listOf("vacancy" to "vacance", "holidays" to "vacances", "toilet" to "toilettes", "chisel" to "ciseau", "scissors" to "ciseaux")) {
+            assertEquals(typed, first, found(typed).first())
+        }
+    }
+
+    @Test
     fun theAccentsTypedCount() = search {
-        for ((typed, first) in listOf("fermé" to "fermé", "porté" to "porter", "gâché" to "gâcher", "pâté" to "pâté", "pate" to "pâte")) {
+        for ((typed, first) in listOf("fermé" to "fermé", "porté" to "porter", "gâché" to "gâcher", "pâté" to "pâté", "pate" to "pâtes")) {
             assertEquals(typed, first, found(typed).first().substringBefore(" / "))
         }
         assertTrue("ferme" in found("fermé"))
+        // With an article too.
+        for ((typed, first) in listOf("la pâte" to "pâte", "un pâté" to "pâté", "la côte" to "côte", "le côté" to "côté")) {
+            assertEquals(typed, first, found(typed).first())
+        }
     }
 
     @Test
@@ -245,6 +275,24 @@ class BundledSearchTest {
         assertEquals("professeur", found("teachers").first().substringBefore(" / "))
         assertTrue("mince" in found("min"))
         assertEquals("allons-y !", found("let's").first())
+    }
+
+    @Test
+    fun aNounIsFoundWithTheArticleItIsShownWith() = search {
+        for ((typed, term) in listOf(
+            "de l'eau" to "eau", "l'eau" to "eau", "du beurre" to "beurre", "de la laine" to "laine", "la santé" to "santé",
+            "l'informatique" to "informatique", "le sida" to "sida", "une eau" to "eau",
+        )) {
+            assertEquals(typed, term, found(typed).first())
+        }
+        // The phrases that have it with its article come next.
+        for ((typed, phrase) in listOf("de la chance" to "avoir de la chance", "du tout" to "pas du tout", "du mal" to "avoir du mal à + infinitif", "du jour" to "plat du jour")) {
+            assertTrue("$typed: ${found(typed).take(8)}", phrase in found(typed).take(8))
+        }
+        // A phrase that starts with one of them is still itself.
+        for (typed in listOf("du coup", "du jour au lendemain")) {
+            assertTrue("$typed: ${found(typed).take(3)}", found(typed).first().startsWith(typed))
+        }
     }
 
     @Test

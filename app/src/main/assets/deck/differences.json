@@ -276,6 +276,20 @@
   {"words": ["lx-pres-adv", "lx-presque-adv"],
    "text": "« Près » is near: « tout près d'ici ». « Presque » is almost: « presque fini »."},
   {"words": ["lx-dessus-adv", "lx-dessous-adv"],
-   "text": "« Dessus » is on top, « dessous » is underneath. Listen for the u in « dessus » and the ou in « dessous »."}
+   "text": "« Dessus » is on top, « dessous » is underneath. Listen for the u in « dessus » and the ou in « dessous »."},
+  {"words": ["lx-vacance-noun", "vacance-poste"],
+   "text": "« Les vacances » are holidays, always in the plural. « Une vacance » is a post that nobody holds."},
+  {"words": ["lx-toilette-noun", "toilette-soins"],
+   "text": "« Les toilettes » are the toilet. « La toilette » is washing and getting ready: « faire sa toilette ». In Québec, « la toilette » is the toilet too."},
+  {"words": ["lx-pate-noun", "pate-a-cuire"],
+   "text": "« Des pâtes » are pasta. « La pâte » is dough, batter, or paste."},
+  {"words": ["lx-lunette-noun", "lunette-astronomique"],
+   "text": "« Des lunettes » are glasses. « Une lunette » is a telescope."},
+  {"words": ["lx-ciseau-noun", "ciseau-outil"],
+   "text": "« Des ciseaux » are scissors, even one pair. « Un ciseau » is a chisel."},
+  {"words": ["lx-habit-noun", "habit-tenue"],
+   "text": "« Des habits » are clothes. « Un habit » is one kind: a man's tails, a monk's habit, or in Québec a suit."},
+  {"words": ["lx-ecoeurant-adj", "qc-ecoeurant"],
+   "text": "« Écœurant » is sickening. In Québec, it is also high praise, and the tone tells which: « Le spectacle était vraiment écœurant ! »"}
  ]
 }

@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 48,
+ "version": 49,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -17693,7 +17693,7 @@
    "id": "qc-tannant",
    "type": "word",
    "level": "B1",
-   "term": "tannant(e)",
+   "term": "tannant",
    "pos": "adjectif",
    "register": "familier",
    "region": "qc",
@@ -17712,13 +17712,16 @@
      "fr": "Ce petit chien est mignon mais un peu tannant.",
      "en": "That little dog is cute but a bit mischievous."
     }
+   ],
+   "feminine": [
+    "tannante"
    ]
   },
   {
    "id": "qc-ecoeurant",
    "type": "word",
    "level": "B2",
-   "term": "écœurant(e)",
+   "term": "écœurant",
    "pos": "adjectif",
    "register": "familier",
    "region": "qc",
@@ -17742,6 +17745,9 @@
     "gross",
     "nauseating",
     "sickening"
+   ],
+   "feminine": [
+    "écœurante"
    ]
   },
   {
@@ -25030,8 +25036,8 @@
    "pos": "loc. adverbiale",
    "examples": [
     {
-     "fr": "Il a été poli ; de même, sa femme a été très gentille.",
-     "en": "He was polite; likewise, his wife was very kind."
+     "fr": "Les prix ont augmenté ; de même, les loyers sont plus élevés qu'avant.",
+     "en": "Prices have gone up; likewise, rents are higher than before."
     }
    ],
    "synonyms": [
@@ -43161,7 +43167,8 @@
    ],
    "synonyms": [
     {
-     "term": "non pas que + subjonctif"
+     "term": "non pas que + subjonctif",
+     "register": "soutenu"
     },
     {
      "term": "ce n'est pas que + subjonctif",
@@ -57308,7 +57315,7 @@
    ],
    "synonyms": [
     {
-     "term": "toilette"
+     "term": "toilettes"
     }
    ],
    "examples": [
@@ -79027,6 +79034,7 @@
     "not that",
     "it's not that"
    ],
+   "register": "soutenu",
    "examples": [
     {
      "fr": "J'ai refusé, non pas que l'idée soit mauvaise, mais je manque de temps.",
@@ -89433,6 +89441,157 @@
    "accept": [
     "any old thing",
     "just anything"
+   ]
+  },
+  {
+   "id": "vacance-poste",
+   "type": "word",
+   "level": "B2",
+   "term": "vacance",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "vacancy (a post that nobody holds)",
+    "vacuum (of power)"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une vacance de poste au service comptable.",
+     "en": "There's a vacancy in the accounts department."
+    },
+    {
+     "fr": "Son départ a laissé une vacance du pouvoir.",
+     "en": "Their departure left a power vacuum."
+    }
+   ],
+   "notes": "Often « une vacance de poste » or « la vacance du pouvoir ».",
+   "accept": [
+    "vacant post",
+    "job vacancy",
+    "vacant position",
+    "power vacuum"
+   ]
+  },
+  {
+   "id": "toilette-soins",
+   "type": "word",
+   "level": "B1",
+   "term": "toilette",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "washing and getting ready",
+    "(dated) woman's outfit, gown"
+   ],
+   "examples": [
+    {
+     "fr": "Elle fait sa toilette avant le petit-déjeuner.",
+     "en": "She washes and gets ready before breakfast."
+    },
+    {
+     "fr": "Le chat fait sa toilette au soleil.",
+     "en": "The cat is washing itself in the sun."
+    }
+   ],
+   "notes": "Mostly in « faire sa toilette », to wash and get ready.",
+   "accept": [
+    "washing",
+    "getting washed",
+    "washing and dressing"
+   ]
+  },
+  {
+   "id": "pate-a-cuire",
+   "type": "word",
+   "level": "B1",
+   "term": "pâte",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "dough, pastry, batter",
+    "paste"
+   ],
+   "examples": [
+    {
+     "fr": "Laisse reposer la pâte pendant une heure.",
+     "en": "Let the dough rest for an hour."
+    },
+    {
+     "fr": "Mélangez la farine et l'eau pour obtenir une pâte épaisse.",
+     "en": "Mix the flour and water to get a thick paste."
+    }
+   ]
+  },
+  {
+   "id": "lunette-astronomique",
+   "type": "word",
+   "level": "C1",
+   "term": "lunette",
+   "pos": "nom",
+   "gender": "f",
+   "en": [
+    "telescope",
+    "(la lunette arrière) rear window (of a car)"
+   ],
+   "examples": [
+    {
+     "fr": "Galilée observait les étoiles avec une lunette.",
+     "en": "Galileo observed the stars with a telescope."
+    },
+    {
+     "fr": "La lunette arrière est couverte de givre.",
+     "en": "The rear window is covered in frost."
+    }
+   ],
+   "notes": "« Une lunette » has lenses. « Un télescope » works with mirrors.",
+   "accept": [
+    "refracting telescope",
+    "rear windscreen",
+    "rear windshield"
+   ]
+  },
+  {
+   "id": "ciseau-outil",
+   "type": "word",
+   "level": "C1",
+   "term": "ciseau",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "chisel"
+   ],
+   "examples": [
+    {
+     "fr": "Le sculpteur taille la pierre au ciseau.",
+     "en": "The sculptor carves the stone with a chisel."
+    }
+   ]
+  },
+  {
+   "id": "habit-tenue",
+   "type": "word",
+   "level": "B2",
+   "term": "habit",
+   "pos": "nom",
+   "gender": "m",
+   "en": [
+    "tails, evening dress (for a man)",
+    "habit (of a monk or nun)",
+    "(Québec) suit (for a man)"
+   ],
+   "examples": [
+    {
+     "fr": "Le chef d'orchestre porte l'habit.",
+     "en": "The conductor is wearing tails."
+    },
+    {
+     "fr": "Il a loué un habit pour le mariage.",
+     "en": "He rented a suit for the wedding.",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "tailcoat"
    ]
   }
  ]

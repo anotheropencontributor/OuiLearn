@@ -44,6 +44,7 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.Overview
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.RewardsBreakdownSheet
 import app.ouilearn.ui.components.ScreenBar
@@ -70,9 +71,9 @@ import app.ouilearn.ui.res.stats_forecast
 import app.ouilearn.ui.res.stats_in_14_days
 import app.ouilearn.ui.res.stats_last_30
 import app.ouilearn.ui.res.stats_lessons
-import app.ouilearn.ui.res.stats_minutes
+import app.ouilearn.ui.res.stats_minutes_all
 import app.ouilearn.ui.res.stats_retention
-import app.ouilearn.ui.res.stats_reviews
+import app.ouilearn.ui.res.stats_reviews_all
 import app.ouilearn.ui.res.stats_rewards_breakdown
 import app.ouilearn.ui.res.stats_rewards_title
 import app.ouilearn.ui.res.stats_streak
@@ -112,6 +113,7 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
         }
     }
     val ready = o != null && s != null
+    ComeInWith(ready)
     when (part) {
         ProgressPart.History -> ProgressFrame(bar, tab = false, ready, left = {
             if (o != null) {
@@ -145,12 +147,12 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
             ProgressFrame(
                 bar,
                 tab = false,
-                ready,
+                ready && lessons != null && texts != null,
                 left = {
-                    SharesPanel(stringResource(Res.string.stats_lessons), lessons, onOpen = { onOpenRoutineItem(RoutineKind.Lessons) }, Modifier.entrance(rememberEntrance(0)))
+                    SharesPanel(stringResource(Res.string.stats_lessons), lessons.orEmpty(), onOpen = { onOpenRoutineItem(RoutineKind.Lessons) }, Modifier.entrance(rememberEntrance(0)))
                 },
                 right = {
-                    SharesPanel(stringResource(Res.string.info_reading_title), texts, onOpen = { onOpenRoutineItem(RoutineKind.Readings) }, Modifier.entrance(rememberEntrance(1)))
+                    SharesPanel(stringResource(Res.string.info_reading_title), texts.orEmpty(), onOpen = { onOpenRoutineItem(RoutineKind.Readings) }, Modifier.entrance(rememberEntrance(1)))
                     if (o != null && s?.lessonRewards == true) RewardsPanel(vm, o.totalReviews, Modifier.entrance(rememberEntrance(2)))
                 },
             )
@@ -166,8 +168,8 @@ private fun Figures(o: Overview) {
         Figure(stringResource(Res.string.stats_retention), o.retention?.let { percent(it) } ?: "–", Modifier.weight(1f).fillMaxHeight())
     }
     Row(Modifier.height(IntrinsicSize.Min).entrance(rememberEntrance(1)), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Figure(stringResource(Res.string.stats_reviews), grouped(o.totalReviews), Modifier.weight(1f).fillMaxHeight())
-        Figure(stringResource(Res.string.stats_minutes), grouped(o.minutesStudied.toInt()), Modifier.weight(1f).fillMaxHeight())
+        Figure(stringResource(Res.string.stats_reviews_all), grouped(o.totalReviews), Modifier.weight(1f).fillMaxHeight())
+        Figure(stringResource(Res.string.stats_minutes_all), grouped(o.minutesStudied.toInt()), Modifier.weight(1f).fillMaxHeight())
     }
 }
 

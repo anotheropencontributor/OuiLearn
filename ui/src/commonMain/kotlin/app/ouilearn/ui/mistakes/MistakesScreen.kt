@@ -85,6 +85,7 @@ import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerChoice
@@ -173,7 +174,7 @@ fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: 
             }
         },
     ) { padding ->
-        val data = file ?: return@PageScaffold
+        val data = file ?: return@PageScaffold StillReading(padding)
         val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
         LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
             BoxWithConstraints {
@@ -293,11 +294,11 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
             BackBar("", onBack) {
                 WriteNoteButton(NotePage(NoteLinkKind.Mistake, id))
                 OverviewButton()
-                m?.let { ReportButton("Common mistake", it.title, it.id, Res.string.report_title_mistake) }
+                ReportButton("Common mistake", m?.title, id, Res.string.report_title_mistake)
             }
         },
     ) { padding ->
-        if (m == null) return@PageScaffold
+        if (m == null) return@PageScaffold StillReading(padding)
         val cueScroll = rememberScrollState()
         OverviewBox(Modifier.padding(padding)) {
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {

@@ -89,6 +89,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.Unfold
@@ -166,6 +167,8 @@ internal fun TodayScreen(
     val vm = appViewModel { TodayViewModel(it) }
     val study by vm.study.collectAsStateWithLifecycle()
     val steps by vm.steps.collectAsStateWithLifecycle()
+    val offer by vm.offers.current.collectAsStateWithLifecycle()
+    val draft by vm.draft.collectAsStateWithLifecycle()
     val tiles by vm.tiles.collectAsStateWithLifecycle()
     val slipping by vm.slipping.collectAsStateWithLifecycle()
     val words by vm.words.collectAsStateWithLifecycle()
@@ -218,7 +221,7 @@ internal fun TodayScreen(
             },
             snackbarHost = { MessageHost(snackbar, Modifier.padding(bottom = LocalTabBarClearance.current).followsTabs()) },
         ) { padding ->
-            val studying = study ?: return@PageScaffold
+            val studying = study ?: return@PageScaffold StillReading(padding)
             BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
                 val wide = LocalWideLayout.current
                 val layout = when {
@@ -245,10 +248,13 @@ internal fun TodayScreen(
                 val columnGap = if (layout == TodayLayout.Side) Spacing.m else COLUMN_GAP
                 val half = (room - columnGap) / 2
 
-                val chosen = steps?.let { todaySteps(it, wide = layout == TodayLayout.Wide || layout == TodayLayout.Tall, back = studying.today.back) }
+                val resumes = layout == TodayLayout.Wide || layout == TodayLayout.Tall
+                val chosen = steps?.let { todaySteps(it, wide = resumes, back = studying.today.back) }
                 val early = studying.firstDays != null
                 // The steps left today are what comes next. Only a question the app asks goes before them.
-                val stepsFirst = routineNow is RoutineState.StepsLeft && chosen?.next?.activity != null
+                // They stand in their place from the start, though what else there is takes longer to read.
+                val stepsFirst = routineNow is RoutineState.StepsLeft &&
+                    (if (chosen != null) chosen.next?.activity != null else !asksFirst(studying.today.back, offer, draft, resumes))
                 // Two columns have room for the steps even then, under the panel that asks.
                 val stepsListed = stepsFirst || (beside && routineNow is RoutineState.StepsLeft)
                 // The words that slip have a panel of their own where there is room, at any hour of the day.
@@ -412,7 +418,7 @@ internal fun TodayScreen(
                 val awaited = { share: Float ->
                     val rows = (loading + 1) / 2
                     (if (card) RoomToSpare.between(68.dp, ROUTINE_CARD, 92.dp, share) else 0.dp) +
-                        (if (steps == null) RoomToSpare.between(NEXT_ON_A_PHONE, NEXT_ON_A_PHONE + 4.dp, NEXT_ON_A_PHONE + 32.dp, share) else 0.dp) +
+                        (if (steps == null && !stepsFirst) RoomToSpare.between(NEXT_ON_A_PHONE, NEXT_ON_A_PHONE + 4.dp, NEXT_ON_A_PHONE + 32.dp, share) else 0.dp) +
                         (if (rows > 0) HEADING - TILE_GAP + (LOWEST_TILE + TILE_GAP + RoomToSpare.between(0.dp, 0.dp, TILE_GIVES, share)) * rows else 0.dp)
                 }
 
@@ -476,7 +482,8 @@ internal fun TodayScreen(
                                     }
                                 }
                             }
-                            if (beside && !stepsFirst && !columnsBelow) routineCard(Modifier)
+                            // With something to continue it stands in a column of a large window, which isn't known until the steps are read.
+                            if (beside && !stepsFirst && !columnsBelow && (steps != null || layout == TodayLayout.Side)) routineCard(Modifier)
                             val firstSteps: @Composable () -> Unit = {
                                 // Read before the tiles show, since they can stand under them. Tiles that show already, in a window made larger, don't go away for it.
                                 val expressions = if (layout == TodayLayout.Wide && studying.firstDays == 0) vm.expressions.collectAsStateWithLifecycle().value else emptyList()

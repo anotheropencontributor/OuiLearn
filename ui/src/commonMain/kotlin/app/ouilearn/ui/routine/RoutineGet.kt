@@ -12,7 +12,6 @@
 package app.ouilearn.ui.routine
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,7 +24,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -33,7 +31,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -86,6 +83,7 @@ import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
@@ -101,7 +99,6 @@ import app.ouilearn.ui.reading.CloseBar
 import app.ouilearn.ui.rememberKeeping
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_close
-import app.ouilearn.ui.res.phrase_loading
 import app.ouilearn.ui.res.routine_add_to_mine
 import app.ouilearn.ui.res.routine_again_lesson
 import app.ouilearn.ui.res.routine_again_text
@@ -131,7 +128,6 @@ import app.ouilearn.ui.res.routine_texts_missing
 import app.ouilearn.ui.res.routine_use
 import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.theme.Spacing
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -292,7 +288,7 @@ fun RoutineGetScreen(
     }
     if (code != null && asked != null && got == null) {
         // Just after the app starts this takes a moment, and the page to paste a message would look as if none had come.
-        PageColumn(ReadableWidth) { StillReading(close) }
+        PageColumn(ReadableWidth) { NotReadYet(close) }
         return
     }
     BackHandler(enabled = resumed && message.unsaved != null, onBack = close)
@@ -321,24 +317,8 @@ fun RoutineGetScreen(
 
 /** The page of a routine until it has been read. */
 @Composable
-private fun StillReading(onClose: () -> Unit) {
-    var slow by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        delay(SLOW_MS)
-        slow = true
-    }
-    PageScaffold(topBar = { CloseBar(stringResource(Res.string.routine_new), onClose) }) { padding ->
-        if (slow) {
-            val loading = stringResource(Res.string.phrase_loading)
-            Box(Modifier.padding(padding).fillMaxWidth().padding(Spacing.xl), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(Modifier.semantics { contentDescription = loading })
-            }
-        }
-    }
-}
-
-/** A shorter wait shows no spinner, which would only flicker. */
-private const val SLOW_MS = 300L
+private fun NotReadYet(onClose: () -> Unit) =
+    PageScaffold(topBar = { CloseBar(stringResource(Res.string.routine_new), onClose) }) { padding -> StillReading(padding) }
 
 @Composable
 private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringResource?, onShow: (String) -> Unit, onBack: () -> Unit, draft: @Composable () -> Unit) {

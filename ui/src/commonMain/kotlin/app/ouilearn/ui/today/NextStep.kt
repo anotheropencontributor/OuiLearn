@@ -313,6 +313,10 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySt
     return TodaySteps(named, resume, others)
 }
 
+/** Whether something the app asks, or a [draft] on a narrow window, goes before all else. Unlike the steps themselves, this is known at once. */
+internal fun asksFirst(back: BackFromBreak?, offer: Offer?, draft: FormDraft?, wide: Boolean): Boolean =
+    back?.askSpread != null || back?.askNewWait == true || back?.askNewBack == true || offer != null || draft != null && !wide
+
 /** The longest a text to get back into French takes. */
 private const val SHORT_MINUTES = 2
 

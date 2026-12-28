@@ -85,6 +85,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.GoalProgress
+import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.KeptCourse
@@ -93,6 +94,7 @@ import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.ComingBar
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
@@ -222,8 +224,9 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
                 val shares = s.routine.items.isNotEmpty()
                 Row(Modifier.padding(padding).fillMaxSize()) {
                     Scrolling(Modifier.weight(1f).fillMaxHeight()) {
-                        RoutineBody(s, vm, if (beside) open.copy(step = { key = it.key }) else open, panels = beside, shown = step)
-                        if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
+                        RoutineBody(s, vm, if (beside) open.copy(step = { key = it.key }) else open, panels = beside, shown = step) {
+                            if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
+                        }
                     }
                     if (beside && (shares || step != null)) {
                         // Each side scrolls by itself, so a step from the end of a long routine opens in sight.
@@ -263,7 +266,7 @@ internal val SIDE_WIDTH = 388.dp
 private val DAYS_IN_LIST = 640.dp
 
 @Composable
-private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, panels: Boolean, shown: RoutineStep?) {
+private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, panels: Boolean, shown: RoutineStep?, foot: @Composable () -> Unit) {
     val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay)
     val named = rememberNamed(routine)
     val done by vm.done.collectAsStateWithLifecycle()
@@ -273,8 +276,8 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
     Column {
         InUse(s, open.all)
         // The steps' names and whether they are done come with the page, rather than changing under the eyes.
-        val finished = done ?: return@Column
-        val names = named ?: return@Column
+        val finished = done ?: return@Column ComingBar(Modifier.padding(vertical = Spacing.l))
+        val names = named ?: return@Column ComingBar(Modifier.padding(vertical = Spacing.l))
         val week = weekInUse(s, courses.orEmpty(), today?.today)
         if (!AllDone(s, finished, week, vm)) week?.started?.let { WeekStarted(s, week.kept, it, vm) }
         if (week != null) {
@@ -323,6 +326,7 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
         RowDivider()
         SwitchRow(stringResource(Res.string.routine_enabled), routine.enabled, line = stringResource(Res.string.routine_enabled_help)) { on -> vm.routine { it.copy(enabled = on) } }
         SwitchRow(stringResource(Res.string.routine_confetti), routine.confetti) { on -> vm.routine { it.copy(confetti = on) } }
+        foot()
     }
 }
 
@@ -498,9 +502,8 @@ private fun AllDone(s: Settings, done: Set<RoutineStep>, week: WeekInUse?, vm: R
 private fun Parts(s: Settings, goals: List<GoalProgress>, onOpen: (RoutinePart) -> Unit, panels: Boolean) {
     val goalLines = when {
         s.routine.goals.isEmpty() -> stringResource(Res.string.routine_goals_none)
-        // Counting how far they are takes a moment.
-        goals.isEmpty() -> s.routine.goals.map { goalLabel(it.kind) }.joinToString("\n")
-        else -> goals.map { goalSoFar(it) }.joinToString("\n")
+        // Counting how far they are takes a moment, and the page keeps its lines meanwhile.
+        else -> s.routine.goals.map { goal -> goals.firstOrNull { it.goal.kind == goal.kind }?.let { goalSoFar(it) } ?: goalLine(goal, "…") }.joinToString("\n")
     }
     val times = s.reminderTimes.map { formatReminderTime(it) }.joinToString(", ")
     val reminder = if (s.remindersEnabled) stringResource(Res.string.routine_reminder_at, times) else stringResource(Res.string.routine_reminders)
@@ -538,7 +541,10 @@ private fun PartPanel(icon: ImageVector, title: String, detail: String, modifier
 }
 
 @Composable
-internal fun goalSoFar(p: GoalProgress): String = stringResource(Res.string.routine_goal_so_far, goalLabel(p.goal.kind), grouped(p.value), grouped(p.goal.target))
+internal fun goalSoFar(p: GoalProgress): String = goalLine(p.goal, grouped(p.value))
+
+@Composable
+private fun goalLine(goal: LongGoal, soFar: String): String = stringResource(Res.string.routine_goal_so_far, goalLabel(goal.kind), soFar, grouped(goal.target))
 
 /** A pale button of the routine's pages. */
 @Composable

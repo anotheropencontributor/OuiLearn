@@ -636,7 +636,7 @@ class TodayTest {
             val (french, english) = row.config[SemanticsProperties.Text].map { it.text }
             onAllNodes(hasText(french) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
             waitFor("Back")
-            assertTrue(shows(french) && shows(english, substring = true), "$french opens its card")
+            waitUntil("$french opens its card", timeoutMillis = 30_000) { shows(french) && shows(english, substring = true) }
             click("Back")
             waitFor("Expressions at your level")
         }
@@ -753,6 +753,25 @@ class TodayTest {
             assertFalse(shows("Something else"))
             click("Start")
             waitUntil(timeoutMillis = 30_000) { !shows("0 of 1 done") }
+        }
+    }
+
+    /** What comes next takes longer to read than the routine, whose card used to be put somewhere else until then. */
+    @Test
+    fun theRoutineShowsWhereItStays() {
+        for ((width, height) in listOf(1280 to 800, 412 to 867, 800 to 1280)) {
+            // A new app each time, since the second start of one has everything at hand.
+            withApp({ it.copy(firstDays = false, routine = Routine(items = listOf(RoutineItem(RoutineKind.Conjugation, 10)))) }) { app ->
+                runDesktopComposeUiTest(width = width, height = height) {
+                    setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                    waitFor("Your routine")
+                    fun card() = listOf("Your routine", "0 of 1 done", "Start").map { text -> onAllNodes(named(text)).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull()?.boundsInRoot }
+                    val first = card()
+                    waitFor("Le or la?")
+                    waitForIdle()
+                    assertEquals(first, card(), "$width by $height")
+                }
+            }
         }
     }
 

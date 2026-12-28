@@ -29,6 +29,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.withContext
@@ -61,12 +62,16 @@ class DeckRepository(
     val paused = PausedCards(db, settings, saver, this)
     val search = SearchTexts(db, kept)
 
-    fun observe(id: String): Flow<Entry?> = db.entries().observe(id).map { it?.let { e -> decodeEntry(e.json) } }
+    // Pages ask for cards while they slide in, so none is decoded on the main thread. The first one after a start
+    // also builds the table of English spellings, which takes far longer than a frame.
+    fun observe(id: String): Flow<Entry?> =
+        db.entries().observe(id).map { it?.let { e -> decodeEntry(e.json) } }.flowOn(Dispatchers.Default)
 
-    suspend fun get(id: String): Entry? = db.entries().get(id)?.let { decodeEntry(it.json) }
+    suspend fun get(id: String): Entry? = withContext(Dispatchers.Default) { db.entries().get(id)?.let { decodeEntry(it.json) } }
 
-    suspend fun getAll(ids: Collection<String>): Map<String, Entry> =
+    suspend fun getAll(ids: Collection<String>): Map<String, Entry> = withContext(Dispatchers.Default) {
         ids.chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }.associate { it.id to decodeEntry(it.json) }
+    }
 
     /** Every entry, decoded off the main thread: there are thousands. */
     suspend fun allEntries(): List<Entry> = withContext(Dispatchers.Default) {
@@ -98,13 +103,23 @@ class DeckRepository(
      * broue dans le toupet » for « être débordé ». A card lists what its own word has beside it, and
      * its page adds these, so the way back is there without every everyday word listing its regional ones.
      */
-    suspend fun taughtBeside(id: String): List<WordBeside> = taughtBeside.get {
+    suspend fun taughtBeside(id: String): List<WordBeside> = regionalLinks()[id].orEmpty()
+
+    private suspend fun regionalLinks(): Map<String, List<WordBeside>> = taughtBeside.get {
         val regional = db.entries().withLinks().map { DeckParser.decodeEntry(it.json) }.filter { it.region != Region.All && !it.unlisted }
         val named = getAll(regional.flatMap { entry -> entry.variants.mapNotNull { it.card } }.distinct())
         regional.flatMap { entry ->
             entry.variants.groupBy { it.card }.mapNotNull { (card, names) -> named[card]?.let { it.id to WordBeside.of(entry, names, it) } }
         }.groupBy({ it.first }, { it.second })
-    }[id].orEmpty()
+    }
+
+    /** Reads what the first word page after a start would otherwise wait for: the words beside it and its forms. */
+    suspend fun prepareWordPage() {
+        regionalLinks()
+        bundledSpellings()
+        grammarSpellings()
+        content.wordForms()
+    }
 
     /**
      * What [entry]'s variants, synonyms, and opposites open, by the word as it is written there. Only

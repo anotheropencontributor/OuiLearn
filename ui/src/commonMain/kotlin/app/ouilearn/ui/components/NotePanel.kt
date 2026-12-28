@@ -16,8 +16,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.Icon
@@ -31,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
@@ -40,6 +43,13 @@ import app.ouilearn.ui.theme.LocalAccents
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
+
+/** The place of a [NotePanel] about as high as [height] at the usual text size, while what it says is still being read. */
+@Composable
+fun NotePanelToCome(height: Dp, modifier: Modifier = Modifier) =
+    Surface(modifier.fillMaxWidth().height(height * readingScale()), MaterialTheme.shapes.large, LocalAccents.current.note, border = panelOutline()) {
+        ComingBar(Modifier.padding(Spacing.l).wrapContentHeight(Alignment.Top))
+    }
 
 /**
  * French worth keeping: a missed sentence, a verb from the learner's cards, a note of their own.

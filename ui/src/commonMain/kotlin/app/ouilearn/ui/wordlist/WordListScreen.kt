@@ -397,7 +397,7 @@ private fun reason(problem: ListProblem): String = when (problem) {
 /** The card of a word whose line leaves no question. */
 private val ListItem.found: Entry get() = (match as ListMatch.One).entry
 
-private fun Entry.withArticle(): String = Articles.withArticle(this) ?: shownTerm()
+private fun Entry.withArticle(): String = Articles.inList(this) ?: shownTerm()
 
 /** A card to add or leave out. The whole row takes the tick, and a screen reader hears it as one. */
 @Composable

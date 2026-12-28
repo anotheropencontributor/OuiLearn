@@ -161,7 +161,7 @@ object GenderTrainer {
         if (entry.region != Region.All && entry.region != region) return false
         if (entry.register in setOf(Register.Slang, Register.Vulgar)) return false
         if (entry.notes?.contains("also accepted", ignoreCase = true) == true) return false
-        if (entry.term in SKIPPED_NOUNS || entry.term in PERSON_NOUNS || Articles.takesNone(entry) || Articles.hidesGender(entry)) return false
+        if (entry.term in SKIPPED_NOUNS || entry.term in PERSON_NOUNS || Articles.takesNone(entry) || (Articles.hidesGender(entry) && !Articles.hasGender(entry))) return false
         return when (entry.gender) {
             Gender.Masculine -> entry.term !in variableAdjectives || entry.term in THING_NOUNS
             Gender.Feminine -> true

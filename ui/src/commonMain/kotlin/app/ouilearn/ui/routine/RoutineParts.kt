@@ -131,7 +131,8 @@ private fun Goals(routine: Routine, vm: RoutineViewModel) {
         val so = progress.firstOrNull { it.goal.kind == goal.kind }
         Row(Modifier.fillMaxWidth().padding(vertical = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Amount(label, so?.let { if (it.complete) stringResource(Res.string.routine_goal_reached) else stringResource(Res.string.progress_share, grouped(it.value), grouped(goal.target)) }, goal.target, by, least = GOAL_ROOM) { up -> vm.nudge(goal.kind, up) }
+                // An empty line keeps the place of the count, which takes a moment.
+                Amount(label, if (so == null) "" else so.let { if (it.complete) stringResource(Res.string.routine_goal_reached) else stringResource(Res.string.progress_share, grouped(it.value), grouped(goal.target)) }, goal.target, by, least = GOAL_ROOM) { up -> vm.nudge(goal.kind, up) }
             }
             val remove = stringResource(Res.string.routine_remove, label)
             Tip(remove) {

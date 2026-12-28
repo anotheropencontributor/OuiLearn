@@ -59,6 +59,9 @@ object Inflections {
     /** « des chauffe-eau », and « des chauffe-eaux » in the 1990 spelling: books have both. */
     private val PLURAL_WITH_OR_WITHOUT_X = setOf("chauffe-eau", "coupe-feu", "hors-jeu", "pare-feu")
 
+    /** Plurals forms.json files under a word that is spelt another way: « tsigane » has « tsiganes », « crémerie » « crémeries ». */
+    private val OTHER_SPELLINGS = setOf("tziganes", "crèmeries")
+
     /** « Une Suissesse » is a woman; the adjective has one form, « une montre suisse ». */
     private const val NOUN_ONLY = "suissesse"
 
@@ -83,7 +86,8 @@ object Inflections {
         if (term in INVARIABLE) return Inflection(invariable = true)
         val singular = forms.filterNot(::isPlural)
         val beforeVowel = BEFORE_VOWEL[term]
-        val feminine = singular.filter { it != term + "e" && it != beforeVowel && it != NOUN_ONLY }
+        // « bée », « gammée »: a title in the feminine doesn't get its masculine here, which nobody says.
+        val feminine = singular.filter { it != term + "e" && it + "e" != term && it != beforeVowel && it != NOUN_ONLY }
         val plural = forms.filter { it == term + "x" || it == term.removeSuffix("al") + "aux" || (it == term + "s" && surprisingS(term, forms)) }
         return Inflection(feminine = feminine.sorted(), plural = plural.sorted(), beforeVowel = beforeVowel)
     }
@@ -104,6 +108,7 @@ object Inflections {
         val feminine = entry.feminine.map(::singularParts)
         val plural = forms.filter {
             when {
+                it in OTHER_SPELLINGS -> false
                 it == term + "s" -> surprisingS(term, forms)
                 // « arcs-en-ciel », « chauves-souris »: the s can be on any part.
                 '-' in term && it.length > term.length && singularParts(it) == singularParts(term) -> true
@@ -121,7 +126,8 @@ object Inflections {
     private fun singularParts(word: String): String = word.split('-').joinToString("-") { if (isPlural(it)) it.dropLast(1) else it }
 
     private fun verb(entry: Entry): Inflection? {
-        val verb = FrenchConjugator.conjugate(VerbSenses.conjugated(entry.en, entry.term), entry.pos) ?: return null
+        if (FrenchConjugator.compoundTensesUnused(entry.term)) return null
+        val verb = FrenchConjugator.conjugate(VerbSenses.taughtFirst(entry.en, entry.term), entry.pos) ?: return null
         val base = entry.term.substringAfterLast(' ').substringAfterLast('\'').substringAfterLast('’')
         val regular = when {
             base.endsWith("er") -> base.dropLast(2) + "é"

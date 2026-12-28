@@ -27,6 +27,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.LINKS
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.NounsWithoutUn
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
@@ -51,6 +52,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.fail
@@ -346,6 +348,57 @@ class BundledDeckTest {
         assertEquals(listOf("gorger"), bare, "Add these to PRONOMINAL in tools/build_frequency_deck.py")
     }
 
+    /** « des lunettes », not « une lunette »: the first meaning says so in its bracket. The singular of the ones listed is as usual, « un déchet ». */
+    @Test
+    fun aNounTaughtInThePluralHasItAsItsTitle() {
+        val plural = Regex("""^\([^)]*\b[ld]es |\([ld]es [^):]*\)$|usually plural""")
+        val singular = all.filter { it.type == EntryType.Word && it.pos == "nom" && it.gender?.plural == false && plural.containsMatchIn(it.en.first()) }.map { it.term }
+        val asUsual = listOf(
+            "acclamation", "actualité", "arrivant", "déchet", "der", "donnée", "effluve", "frasque", "guenille", "instruction", "manigance",
+            "on-dit", "remerciement", "remontrance", "récrimination", "sou", "séquelle",
+        )
+        assertEquals(asUsual.toSet(), singular.toSet(), "Add these to a list of PLURAL_TITLES in tools/build_frequency_deck.py")
+    }
+
+    /** The singular leads to « vacances » too, whose gender the card says, since « les » and « des » don't. */
+    @Test
+    fun aPluralTitleKeepsItsGenderAndItsSingular() {
+        val forms = WordForms.parse(File(dir, "forms.json").readText())
+        val titles = mapOf(
+            "vacance" to ("les vacances" to Gender.FemininePlural), "lunette" to ("des lunettes" to Gender.FemininePlural),
+            "toilette" to ("les toilettes" to Gender.FemininePlural), "épinard" to ("des épinards" to Gender.MasculinePlural),
+            "pectoral" to ("des pectoraux" to Gender.MasculinePlural), "environ" to ("les environs" to Gender.MasculinePlural),
+        )
+        for ((singular, title) in titles) {
+            val card = all.single { it.id == "lx-${singular.replace('é', 'e')}-noun" }
+            assertEquals(title, Articles.withArticle(card) to card.gender)
+            assertTrue(card.id in forms.forms[singular].orEmpty(), singular)
+        }
+    }
+
+    /** « La toilette » is washing, « les toilettes » are the toilet: two cards, each with a line that opens the other. */
+    @Test
+    fun aSingularThatMeansSomethingElseHasACardLinkedToThePlural() {
+        val differences = WordDifferences.parse(File(dir, "differences.json").readText())
+        val plurals = all.filter { it.id.startsWith("lx-") && it.pos == "nom" && it.gender?.plural == true }
+        val pairs = plurals.mapNotNull { many ->
+            all.firstOrNull { it.pos == "nom" && it.gender?.plural == false && (it.term + "s" == many.term || it.term + "x" == many.term) }?.let { many to it }
+        }.filter { (many, one) -> many.synonyms.none { it.term == one.term } }
+        assertEquals(
+            setOf("vacance-poste", "toilette-soins", "pate-a-cuire", "lunette-astronomique", "ciseau-outil", "habit-tenue"),
+            pairs.map { it.second.id }.toSet(),
+        )
+        for ((many, one) in pairs) {
+            assertNotNull(differences.between(many.id, one.id), one.id)
+            assertTrue(many.en.none { "(un" in it || "(la " in it }, "${many.id}: ${one.id} has the meaning of the singular")
+        }
+        // Québec's « la toilette », on the page of « les toilettes », is not the washing.
+        val toilets = all.single { it.id == "lx-toilette-noun" }
+        assertNull(AlternativeCards.opens(toilets.variants.single(), toilets, candidates("toilette"), emptyMap()))
+        assertEquals("habit-tenue", opened("lx-costume-noun")["habit"])
+        assertEquals("ciseau-outil", opened("lx-burin-noun")["ciseau"])
+    }
+
     private val byKey by lazy {
         all.flatMap { e -> AlternativeCards.keys(e.term).map { it to e } }.groupBy({ it.first }, { it.second })
     }
@@ -461,7 +514,7 @@ class BundledDeckTest {
         val unneeded = AlternativeCards.OTHER_SENSES.flatMap { (id, terms) ->
             val entry = byId[id]
             terms.filter { term ->
-                val alt = entry?.let { e -> (e.synonyms + e.antonyms).firstOrNull { it.term == term && it.card == null } }
+                val alt = entry?.let { e -> (e.variants + e.synonyms + e.antonyms).firstOrNull { it.term == term && it.card == null } }
                 // Under an ID that isn't on the list, only the rules decide.
                 alt == null || AlternativeCards.cardFor(alt, entry.copy(id = "$id-unlisted"), candidates(term).filter { it.id != id }) == null
             }.map { "$id: $it" }
@@ -636,7 +689,8 @@ class BundledDeckTest {
 
     @Test
     fun nounsShownWithTheDefiniteArticleExist() {
-        val definite = all.filter { Articles.takesDefinite(it) }
+        // The longer list has a test of its own, below.
+        val definite = all.filter { Articles.takesDefinite(it) && it.id !in NounsWithoutUn.WITH_LE }
         val shown = definite.associate { it.id to Articles.withArticle(it) }
         assertEquals(
             mapOf(
@@ -719,6 +773,43 @@ class BundledDeckTest {
                 "lx-occident-noun" to "l'occident",
                 "ponant" to "le ponant",
                 "petite-reine" to "la petite reine",
+                "lx-toilette-noun" to "les toilettes",
+                "lx-vacance-noun" to "les vacances",
+                "lx-coulisse-noun" to "les coulisses",
+                "lx-babine-noun" to "les babines",
+                "lx-meninge-noun" to "les méninges",
+                "lx-arcane-noun" to "les arcanes",
+                "lx-catacombe-noun" to "les catacombes",
+                "lx-water-noun" to "les waters",
+                "lx-chiotte-noun" to "les chiottes",
+                "lx-oubliette-noun" to "les oubliettes",
+                "lx-tourtereau-noun" to "les tourtereaux",
+                "lx-rudiment-noun" to "les rudiments",
+                "lx-embrun-noun" to "les embruns",
+                "lx-intemperie-noun" to "les intempéries",
+                "lx-abysse-noun" to "les abysses",
+                "wc" to "les WC",
+                "fr-grandes-vacances" to "les grandes vacances",
+                "tp-maths" to "les maths",
+                "lx-tenebres-noun" to "les ténèbres",
+                "lx-annales-noun" to "les annales",
+                "lx-affres-noun" to "les affres",
+                "lx-premices-noun" to "les prémices",
+                "lx-vepres-noun" to "les vêpres",
+                "decombres" to "les décombres",
+                "tp-legislatives" to "les législatives",
+                "tp-droits-de-l-homme" to "les droits de l'homme",
+                "droits-humains" to "les droits humains",
+                "qc-droits-de-la-personne" to "les droits de la personne",
+                "tp-reseaux-sociaux" to "les réseaux sociaux",
+                "arts-plastiques" to "les arts plastiques",
+                "ressources-humaines" to "les ressources humaines",
+                "pompes-funebres" to "les pompes funèbres",
+                "premiers-soins" to "les premiers soins",
+                "fr-premiers-secours" to "les premiers secours",
+                "fetes-de-fin-d-annee" to "les fêtes de fin d'année",
+                "lx-aboutissant-noun" to "les aboutissants",
+                "lx-auspice-noun" to "les auspices",
                 "lx-beaux-arts-noun" to "les beaux-arts",
                 "lx-bercail-noun" to "le bercail",
                 "lx-centuple-noun" to "le centuple",
@@ -727,14 +818,17 @@ class BundledDeckTest {
                 "lx-dam-noun" to "le dam",
                 "lx-depens-noun" to "les dépens",
                 "lx-envi-noun" to "l'envi",
+                "lx-environ-noun" to "les environs",
                 "lx-etouffee-noun" to "l'étouffée",
                 "lx-fisc-noun" to "le fisc",
                 "lx-gent-noun" to "la gent",
                 "lx-haute-noun" to "la haute",
                 "lx-insu-noun" to "l'insu",
                 "lx-jacques-noun" to "le jacques",
+                "lx-limbe-noun" to "les limbes",
                 "lx-marechaussee-noun" to "la maréchaussée",
                 "lx-normale-noun" to "la normale",
+                "lx-parage-noun" to "les parages",
                 "lx-presente-noun" to "la présente",
                 "lx-quadruple-noun" to "le quadruple",
                 "lx-rancart-noun" to "le rancart",
@@ -770,9 +864,54 @@ class BundledDeckTest {
                 "lx-tchetchene-noun" to "le tchétchène",
                 "lx-wu-noun" to "le wu",
                 "lx-xiang-noun" to "le xiang",
+                "lx-creve-noun" to "la crève",
+                "lx-deche-noun" to "la dèche",
+                "truchement" to "le truchement",
+                "lx-casse-pipe-noun" to "le casse-pipe",
+                "qc-joual" to "le joual",
+                "lx-premier-noun" to "le premier / la première",
+                "lx-suivant-noun" to "le suivant / la suivante",
+                "lx-bienvenu-noun" to "le bienvenu / la bienvenue",
             ),
             shown,
         )
+    }
+
+    @Test
+    fun nounsShownWithoutUnExist() {
+        val cards = all.associateBy { it.id }
+        assertEquals(emptySet(), NounsWithoutUn.WITH_DU intersect NounsWithoutUn.WITH_LE)
+        val ids = NounsWithoutUn.WITH_DU + NounsWithoutUn.WITH_LE
+        assertEquals(emptySet(), ids - cards.keys, "no card")
+        for (id in ids) {
+            val card = cards.getValue(id)
+            // One gender and no feminine, or the title and the typed answer have nothing to agree with.
+            assertTrue(Articles.hasGender(card), id)
+            assertTrue(card.feminine.isEmpty(), id)
+            val masculine = card.gender == Gender.Masculine
+            val articles = if (id in NounsWithoutUn.WITH_DU) listOf(if (masculine) "du " else "de la ", "de l'") else listOf(if (masculine) "le " else "la ", "l'")
+            assertTrue(Articles.withArticle(card) in articles.map { it + card.term }, "$id: ${Articles.withArticle(card)}")
+        }
+    }
+
+    @Test
+    fun aNounHasTheArticleItIsMetWith() {
+        val titles = mapOf(
+            "lx-eau-noun" to "de l'eau", "lx-beurre-noun" to "du beurre", "lx-pain-noun" to "du pain",
+            "lx-laine-noun" to "de la laine", "lx-huile-noun" to "de l'huile", "lx-houmous-noun" to "du houmous",
+            "lx-sante-noun" to "la santé", "sida" to "le sida", "lx-informatique-noun" to "l'informatique", "hameconnage" to "l'hameçonnage",
+            "lx-equitation-noun" to "l'équitation", "lx-soleil-noun" to "le soleil", "lx-tennis-noun" to "le tennis",
+            "lx-chimie-noun" to "la chimie", "lx-police-noun" to "la police", "lx-present-noun" to "le présent",
+            "lx-honneur-noun" to "l'honneur", "lx-honte-noun" to "la honte", "lx-haine-noun" to "la haine",
+            // As usual with un or une in the first meaning of their card.
+            "lx-cafe-noun" to "un café", "lx-the-noun" to "un thé", "lx-biere-noun" to "une bière",
+            "lx-fromage-noun" to "un fromage", "lx-soupe-noun" to "une soupe", "lx-maison-noun" to "une maison",
+        )
+        val cards = all.associateBy { it.id }
+        assertEquals(titles, titles.mapValues { (id, _) -> cards[id]?.let(Articles::withArticle) })
+        assertEquals("de l'eau (f.)", Articles.inList(cards.getValue("lx-eau-noun")))
+        assertEquals("du beurre", Articles.inList(cards.getValue("lx-beurre-noun")))
+        assertEquals("l'est", Articles.inList(cards.getValue("lx-est-noun")))
     }
 
     @Test
@@ -782,6 +921,7 @@ class BundledDeckTest {
             "midi", "minuit", "bâbord", "tribord", "cache-cache", "colin-maillard", "internet", "antan", "berne", "cesse", "confesse",
             "conteste", "encombre", "guise", "main-forte", "partance", "passe-passe", "venant", "verse", "vrac",
             "Pâques", "Halloween", "Haïti", "Hanoukka",
+            "amont", "aval", "surnombre", "perpette", "roche-papier-ciseaux", "pierre-feuille-ciseaux",
         )
         val alone = all.filter { Articles.takesNone(it) }
         assertEquals((months + others).sorted(), alone.map { it.term }.sorted())
@@ -796,32 +936,42 @@ class BundledDeckTest {
     fun leOrLaLeavesOutNounsWhoseArticleIsAlwaysElided() {
         fun asked(id: String) = GenderTrainer.asks(all.single { it.id == id }, Region.France, emptySet())
         for (id in listOf("lx-est-noun", "lx-ouest-noun", "lx-anglais-noun", "lx-hebreu-noun")) assertFalse(asked(id), id)
-        for (id in listOf("lx-nord-noun", "lx-portugais-noun", "lx-arbre-noun")) assertTrue(asked(id), id)
+        for (id in listOf("lx-nord-noun", "lx-portugais-noun", "lx-arbre-noun", "lx-police-noun", "lx-lendemain-noun", "lx-eau-noun", "lx-informatique-noun")) assertTrue(asked(id), id)
     }
 
     /** Learners typed « un août » and « un nord » while the cards showed them that way, so those answers stay right. */
     @Test
     fun aNounShownWithoutUnTakesItsAnswerEitherWay() {
         val checker = AnswerChecker(requireArticle = true)
-        for (entry in all.filter { it.feminine.isEmpty() && (Articles.takesNone(it) || Articles.takesDefinite(it)) }) {
+        for (entry in all.filter { it.feminine.isEmpty() && (Articles.takesNone(it) || Articles.takesDefinite(it) || Articles.takesPartitive(it)) }) {
             val articles = when (entry.gender) {
-                Gender.Masculine -> listOf("", "un ", "le ")
-                Gender.Feminine -> listOf("", "une ", "la ")
+                Gender.Masculine -> listOf("", "un ", "le ", "du ")
+                Gender.Feminine -> listOf("", "une ", "la ", "de la ")
                 else -> listOf("", "des ", "les ")
             }
-            for (article in articles + listOf("l'").filter { Articles.hidesGender(entry) }) {
+            for (article in articles + listOf("l'", "de l'").filter { Articles.hidesGender(entry) }) {
                 val typed = article + entry.term
-                assertEquals(Verdict.Correct, checker.checkFrench(typed, entry, Region.France).verdict, typed)
+                // « Lendemain » alone still lacks its article: the card shows le or la to teach it.
+                val wanted = if (article.isEmpty() && Articles.hasGender(entry)) Verdict.MissingArticle else Verdict.Correct
+                assertEquals(wanted, checker.checkFrench(typed, entry, Region.France).verdict, typed)
             }
         }
         val august = all.single { it.id == "lx-aout-noun" }
         assertEquals(Verdict.WrongGender, checker.checkFrench("une août", august, Region.France).verdict)
+        val opposite = mapOf(Gender.Masculine to listOf("une ", "la ", "de la "), Gender.Feminine to listOf("un ", "le ", "du "))
+        for (entry in all.filter { it.id in NounsWithoutUn.WITH_DU || it.id in NounsWithoutUn.WITH_LE }) {
+            for (article in opposite.getValue(entry.gender!!)) {
+                val typed = article + entry.term
+                assertEquals(Verdict.WrongGender, checker.checkFrench(typed, entry, Region.France).verdict, typed)
+            }
+        }
     }
 
     @Test
     fun noWordIsInTwoDecks() {
         // « Le Japon » is the country, « un japon » its porcelain.
-        val byTerm = all.filter { it.type == EntryType.Word && it.id != "lx-japon-noun" }
+        // « Écœurant » is sickening everywhere, and high praise in Québec: a card for each, linked in differences.json.
+        val byTerm = all.filter { it.type == EntryType.Word && it.id != "lx-japon-noun" && it.id != "qc-ecoeurant" }
             .groupBy { "${it.term.lowercase()}|${it.pos}" }.filterValues { it.size > 1 }
         assertTrue(byTerm.isEmpty(), "Same word in several entries: ${byTerm.values.map { g -> g.map { it.id } }}")
     }
@@ -1086,9 +1236,10 @@ class BundledDeckTest {
                 listOf(entry.term, shown, Punctuation.display(shown, region)).distinct().forEach { french(it, bare = true) }
                 withArticle?.let { listOf(it, Punctuation.display(it, region)).distinct().forEach { typed -> french(typed, bare = false) } }
                 for (read in listOfNotNull(shown, withArticle)) {
-                    val typed = Punctuation.spoken(read)
-                    val got = plain.checkHeard(typed, entry, region, emptyList()).verdict
-                    if (got != Verdict.Correct) wrong += "${entry.id} $region heard « $typed »: $got"
+                    for (typed in listOf(Punctuation.said(read), Punctuation.spoken(read)).distinct()) {
+                        val got = plain.checkHeard(typed, entry, region, emptyList()).verdict
+                        if (got != Verdict.Correct) wrong += "${entry.id} $region heard « $typed »: $got"
+                    }
                 }
             }
             for (meaning in entry.en) {

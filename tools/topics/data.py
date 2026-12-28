@@ -184,7 +184,7 @@ TOPICS = [
             lettre colis timbre enveloppe facteur coiffeur réparation #tp-faire-les-courses #magasiner #faire-les-magasins
             jean tee-shirt costume poche culotte maillot pyjama gilet casquette short soutien-gorge blouson foulard
             chemisier pantoufle sweat bermuda anorak tong slip sous-vêtement collier bracelet bague bijou montre tenue
-            chandail espadrilles bonnet capuche lacet minijupe survêtement cuir laine coton tissu fringue habit uniforme
+            chandail espadrilles bonnet capuche lacet minijupe survêtement cuir laine coton tissu fringues habits uniforme
             tuque mitaine gougounes essayage bijouterie librairie poissonnerie pâtisserie quincaillerie parfumerie
             hypermarché pressing nettoyeur laverie achat vente paquet emballage sachet""",
         "entries": [
@@ -277,7 +277,7 @@ TOPICS = [
         "words": """loisir sport football foot tennis natation nager courir course match équipe joueur entraîneur entraînement stade piscine
             gymnase vélo randonnée marcher promenade ski skier patin patiner hockey basket ballon balle but gagner perdre score
             jeu carte musique instrument guitare piano chanter danser lire lecture dessin dessiner peindre photo photographie
-            cinéma soirée fête invité invitation spectacle concert passe-temps vacance camping chasse
+            cinéma soirée fête invité invitation spectacle concert passe-temps vacances camping chasse
             golf baseball bowling boxe yoga surf jogging marathon skate roller rugby handball kayak cyclisme ping-pong
             karaoké puzzle cirque pique-nique barbecue hobby violon accordéon clarinette saxophone violoncelle guitariste
             jazz rock album sieste balançoire cerf-volant poupée jouet tente fan:nom nageur skieur sportif:nom coloriage
@@ -461,7 +461,7 @@ TOPICS = [
             jambe cheville pied orteil hanche cuisse pouls respiration souffle sommeil insomnie fatigue stress dépression anxiété
             traiter souffrir tousser saigner vomir respirer avaler enfler opérer examiner prescrire consulter consultation
             examen analyse échographie remède régime hygiène repos rétablissement guérison accouchement grossesse #enceinte-pregnant
-            dentiste psychologue psychiatre pédiatre spécialiste lunette migraine nausée vertige
+            dentiste psychologue psychiatre pédiatre spécialiste lunettes migraine nausée vertige
             front menton sourcil nombril mollet talon:nom poing crâne fesse lèvre joue pouce aspirine vitamine calorie
             thermomètre bandage pommade sparadrap paracétamol crampe bronchite acné surpoids massage thérapie coma""",
         "entries": [
@@ -567,7 +567,7 @@ TOPICS = [
         "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements.",
         "words": """voyage billet gare aéroport vol valise bagage passeport réservation correspondance quai retard
             douane séjour étranger carte itinéraire embouteillage location annuler #lx-aller-retour-noun #char
-            vacance voyager touriste tourisme excursion visite guide destination aller:nom retour ticket réserver visa frontière avion
+            vacances voyager touriste tourisme excursion visite guide destination aller:nom retour ticket réserver visa frontière avion
             décoller atterrir embarquement pilote hôtesse train wagon métro bus autobus arrêt station taxi voiture conducteur
             permis:nom autoroute route essence parking stationner panne bateau ferry port croisière vélo moto trottoir carrefour
             hôtel auberge camping accueil réception plage montagne mer campagne capitale région départ arrivée direction
@@ -665,13 +665,13 @@ TOPICS = [
             oignon ail haricot riz farine sucre sel poivre huile vinaigre moutarde sauce soupe gâteau tarte chocolat bonbon
             confiture miel café thé jus vin bière boisson bouillir frire griller rôtir mélanger éplucher verser assiette verre tasse
             bol fourchette couteau frigo réfrigérateur congélateur restaurant serveur boucherie supermarché délicieux sucré amer
-            épicé végétarien bio pâte
+            épicé végétarien bio pâtes
             pizza sandwich frite chou champagne whisky vodka crème:nom biscuit cookie noix soda steak saucisse patate
             champignon maïs hamburger céréale crevette nouille pancake muffin sushi spaghetti menthe crêpe limonade épice
             omelette olive ketchup citrouille cornichon pop-corn melon gaufre caramel vanille lasagne cake curry sardine
             pastèque brioche macaroni concombre mayonnaise cappuccino mangue cidre compote laitue tisane fondue
             pamplemousse sorbet gruyère vinaigrette couscous camembert margarine raclette poutine bleuet #qc-creme-glacee
-            breuvage toast purée piment rôti côtelette amande truite noisette bouillon prune cannelle épinard framboise
+            breuvage toast purée piment rôti côtelette amande truite noisette bouillon prune cannelle épinards framboise
             gingembre betterave poivron asperge galette aubergine abricot artichaut courge pistache choucroute levure
             parmesan cacahouète basilic escalope groseille thym endive échalote merguez brunch apéritif tartine myrtille
             cuisson tranche marmite saladier passoire salière nappe couvert:nom bouilloire théière carafe gobelet soucoupe
@@ -756,7 +756,7 @@ TOPICS = [
             maison immeuble:nom agence déménagement couloir escalier rez-de-chaussée cave grenier garage jardin balcon terrasse toit mur
             plafond porte fenêtre volet serrure sonnette meuble:nom lit chaise fauteuil canapé armoire placard lampe tapis rideau
             miroir électricité gaz facture réparer plombier banlieue ménage aspirateur balai poubelle nettoyer ranger:verbe
-            repasser lessive linge toilette
+            repasser lessive linge toilettes
             table salle clé tiroir drap oreiller couverture baignoire lavabo coussin buffet moquette parquet sofa horloge
             ampoule bougie gazon arrosoir matelas seau évier robinet interrupteur tabouret store radiateur couette
             lave-vaisselle lave-linge laveuse sèche-linge sécheuse serpillière vadrouille
@@ -1441,38 +1441,45 @@ TOPICS = [
             W("stp-svp", "stp / svp", "A2", ["please (informal / polite)"], pos="abréviation",
               definition="s'il te plaît / s'il vous plaît",
               ex=[X("Tu peux m'envoyer l'adresse stp ?", "Can you send me the address please?")],
-              notes="« svp » is fine in polite written French, signs, and emails; « stp » is for people you say « tu » to."),
+              notes="Read aloud as « s'il te plaît » and « s'il vous plaît ». « svp » is fine in polite written French, signs, and emails; « stp » is for people you say « tu » to."),
             W("jsp", "jsp", "B1", ["dunno, IDK"], pos="abréviation", definition="je (ne) sais pas",
               ex=[X("jsp à quelle heure il arrive", "dunno what time he's getting here")],
-              register="familier"),
+              register="familier",
+              notes="Read aloud as « je sais pas »."),
             W("tkt", "tkt", "B1", ["don't worry, no worries"], pos="abréviation", definition="t'inquiète (pas)",
               ex=[X("tkt, je m'en occupe", "don't worry, I'll handle it")],
               register="familier",
-              notes="« T'inquiète » is also said aloud, without the « pas »."),
+              notes="Read aloud as « t'inquiète », without the « pas »."),
             W("bcp", "bcp", "A2", ["a lot, lots"], pos="abréviation", definition="beaucoup",
               ex=[X("Merci bcp !", "Thanks a lot!")],
-              notes="Also common in notes and quick emails."),
+              notes="Read aloud as « beaucoup ». Also common in notes and quick emails."),
             W("slt", "slt", "A2", ["hi"], pos="abréviation", definition="salut",
-              ex=[X("slt, ça va ?", "hi, how are you?")], register="familier"),
+              ex=[X("slt, ça va ?", "hi, how are you?")], register="familier",
+              notes="Read aloud as « salut »."),
             W("cc", "cc", "A2", ["hi, hey"], pos="abréviation", definition="coucou",
               ex=[X("cc, t'es dispo ce soir ?", "hey, are you free tonight?")],
               register="familier",
-              notes="In an email header, Cc is read « copie carbone » or « copie conforme » (the OQLF's term): a carbon copy, as in English."),
+              notes="Read aloud as « coucou ». In an email header, Cc is read « copie carbone » or « copie conforme » (the OQLF's term): a carbon copy, as in English."),
             W("dsl", "dsl", "A2", ["sorry, soz"], pos="abréviation", definition="désolé(e)",
-              ex=[X("dsl, je serai en retard", "sorry, I'll be late")], register="familier"),
+              ex=[X("dsl, je serai en retard", "sorry, I'll be late")], register="familier",
+              notes="Read aloud as « désolé » or « désolée »."),
             W("pk", "pk / pq", "A2", ["why"], pos="abréviation", definition="pourquoi",
-              ex=[X("pk tu réponds pas ?", "why aren't you answering?")], register="familier"),
+              ex=[X("pk tu réponds pas ?", "why aren't you answering?")], register="familier",
+              notes="Read aloud as « pourquoi »."),
             W("pcq", "pcq", "A2", ["because"], pos="abréviation", definition="parce que",
-              ex=[X("je viens pas pcq je suis malade", "I'm not coming because I'm ill")], register="familier"),
+              ex=[X("je viens pas pcq je suis malade", "I'm not coming because I'm ill")], register="familier",
+              notes="Read aloud as « parce que »."),
             W("mtn", "mtn", "A2", ["now"], pos="abréviation", definition="maintenant",
-              ex=[X("je pars mtn", "leaving now")], register="familier"),
+              ex=[X("je pars mtn", "leaving now")], register="familier",
+              notes="Read aloud as « maintenant »."),
             W("jpp", "jpp", "B2", ["I can't even, I can't take it any more"], pos="abréviation",
               definition="j'en peux plus",
               ex=[X("encore une réunion jpp", "another meeting, I can't take it any more", "fr")],
               register="familier", region="fr",
-              notes="Used for exhaustion and for laughing too hard."),
+              notes="Read aloud as « j'en peux plus ». Used for exhaustion and for laughing too hard."),
             W("jtm", "jtm", "A2", ["love you"], pos="abréviation", definition="je t'aime",
-              ex=[X("bonne nuit jtm", "night, love you")], register="familier"),
+              ex=[X("bonne nuit jtm", "night, love you")], register="familier",
+              notes="Read aloud as « je t'aime »."),
             W("qqn-qqch", "qqn / qqch", "B1", ["someone / something"], pos="abréviation",
               definition="quelqu'un / quelque chose",
               ex=[X("Tu connais qqn qui a une voiture ?", "Do you know someone with a car?")],
@@ -1482,7 +1489,7 @@ TOPICS = [
               register="familier", region="fr"),
             W("rdv", "RDV", "A2", ["appointment", "meeting, date"], "m", "abréviation", definition="rendez-vous",
               ex=[X("J'ai pris RDV chez le dentiste.", "I've booked a dentist appointment.")],
-              notes="Used well beyond texting: on websites, in emails, and on signs."),
+              notes="Read aloud as « rendez-vous ». Used well beyond texting: on websites, in emails, and on signs."),
             W("bd", "BD", "A2", ["comic, comic book, graphic novel"], "f", "abréviation", definition="bande dessinée",
               ex=[X("Il lit des BD tous les soirs.", "He reads comics every night.")],
               notes="Comics are a major art form in the French-speaking world. Also spelt « bédé »."),

@@ -65,6 +65,7 @@ import app.ouilearn.ui.components.NextKeyHint
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
@@ -199,7 +200,7 @@ fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
             RoundBar(stringResource(Res.string.practice_situations), onClose = onBack, menu = listOfNotNull(report, infoItem(FeatureInfo.Situations)))
         },
     ) { padding ->
-        val d = drill ?: return@PageScaffold
+        val d = drill ?: return@PageScaffold StillReading(padding)
         // Space or Enter shows the answers, and again brings another situation.
         KeyHandler { event -> event.isNextKey().also { if (it) { if (d.revealed) vm.next() else vm.reveal() } } }
         val cueScroll = rememberScrollState()

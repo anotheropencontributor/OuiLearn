@@ -91,6 +91,7 @@ import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeepRound
 import app.ouilearn.ui.components.NotePanel
+import app.ouilearn.ui.components.NotePanelToCome
 import app.ouilearn.ui.components.OptionRow
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.QuestionPage
@@ -714,7 +715,7 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
     val questionCount = if (ready) asks else choices.roundSize
     val totals by appContainer().activityProgress.totals.collectAsStateWithLifecycle()
     val today = studyToday()
-    val phrases = remember(items, level, today) { phrasesOfTheDay(items.orEmpty(), level, today) }
+    val phrases = remember(items, level, today) { items?.let { phrasesOfTheDay(it, level, today) } ?: List(MOST_PHRASES) { null } }
     val every = choices.exercises.size == PhraseChoices.exercisesFor(kind).size
     val questions: @Composable (Dp) -> Unit = { top ->
         if (askable.isNotEmpty()) {
@@ -810,13 +811,21 @@ private const val MOST_PHRASES = 8
 
 private const val DAY_SEED = 1
 
-/** One of the day's phrases under its heading, with the way to its card. */
+/** About how high the panel of a phrase is. */
+private val PHRASE_HEIGHT = 150.dp
+
+/** One of the day's phrases under its heading, with the way to its card, or its place until it is read. */
 @Composable
-private fun PhraseOfTheDay(item: PhraseItem, kind: PhraseKind, another: Boolean, settings: Settings, onOpen: (PhraseItem) -> Unit, top: Dp = Spacing.m) {
+private fun PhraseOfTheDay(item: PhraseItem?, kind: PhraseKind, another: Boolean, settings: Settings, onOpen: (PhraseItem) -> Unit, top: Dp = Spacing.m) {
     val heading = when (kind) {
         PhraseKind.Expressions -> if (another) Res.string.phrase_day_another_expression else Res.string.phrase_day_expression
         PhraseKind.Constructions -> if (another) Res.string.phrase_day_another_construction else Res.string.phrase_day_construction
         PhraseKind.LinkingWords -> if (another) Res.string.phrase_day_another_linking else Res.string.phrase_day_linking
+    }
+    if (item == null) {
+        TrainerHeading(stringResource(heading), stringResource(Res.string.phrase_day_open), top, waiting = true)
+        NotePanelToCome(PHRASE_HEIGHT)
+        return
     }
     TrainerHeading(stringResource(heading), stringResource(Res.string.phrase_day_open), top) { onOpen(item) }
     PhrasePanel(item, settings)

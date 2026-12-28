@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -104,6 +105,7 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchDoor
 import app.ouilearn.ui.components.SearchInBar
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tile
@@ -191,7 +193,7 @@ data class SlippingWord(val id: String, val term: String, val meaning: String)
 /** [hard] as their cards show them. Today lists them the same way. */
 internal suspend fun slippingWords(hard: List<HardWord>, deck: DeckRepository): List<SlippingWord> {
     val entries = deck.getAll(hard.map { it.id })
-    return hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.withArticle(it) ?: it.term } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
+    return hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.inList(it) ?: it.term } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
 }
 
 data class BrowseUi(val counts: WordCounts, val slipping: List<SlippingWord>, val topics: Int, val lookedUp: Boolean = false)
@@ -252,15 +254,16 @@ fun BrowseScreen(
                 Column(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()) { search(typed) }
                 return@PageScaffold
             }
-            // Read together, so nothing on the page moves once it shows.
-            val shown = ui ?: return@PageScaffold
             BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
                 val twoColumns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
                 // A phone on its side is wide too, but has no height for a list.
                 val meanings = LocalWideLayout.current && maxHeight >= LIST_HEIGHT
                 val large = twoColumns && meanings && maxWidth >= LARGE
-                // Counted only for a window that shows them, and before the page does, for the same reason.
-                val topicsUi = if (large) topicsVm.state.collectAsStateWithLifecycle().value ?: return@BoxWithConstraints else null
+                // Counted only for a window that shows them.
+                val topicsUi = if (large) topicsVm.state.collectAsStateWithLifecycle().value else null
+                // Read together, so nothing on the page moves once it shows.
+                val shown = ui
+                if (shown == null || large && topicsUi == null) return@BoxWithConstraints StillReading(PaddingValues())
                 val scroll = rememberScrollState()
                 ScrollToTopOnReselect(scroll)
                 ScrollCueBox(
@@ -295,7 +298,9 @@ fun BrowseScreen(
                                 }
                             } else {
                                 YourWords(shown, onOpen)
-                                Slipping(shown.slipping, meanings, onOpenEntry)
+                                // In a window about as wide as high the whole list would leave no room for what is under it.
+                                val low = this@BoxWithConstraints.maxHeight < WHOLE_LIST_HEIGHT
+                                Slipping(if (meanings && low) shown.slipping.take(SLIPPING_BESIDE) else shown.slipping, meanings, onOpenEntry)
                                 FindBy(places, onOpen)
                             }
                             if (topicsUi != null) {
@@ -318,11 +323,12 @@ private val LARGE = 1160.dp
 private val TOPIC_WIDTH = 180.dp
 private val COLUMN_GAP = 40.dp
 private val LIST_HEIGHT = 480.dp
+private val WHOLE_LIST_HEIGHT = 1000.dp
 
 /** How many slipping words show as buttons; a list has room for all of them. */
 private const val SLIPPING_CHIPS = 6
 
-/** How many are as tall as the columns on their sides. */
+/** How many are as tall as the columns on their sides, or leave room under them in a low window. */
 private const val SLIPPING_BESIDE = 4
 
 /** The learner's words, how many of each kind, and the ways to their notes and to the words they looked up. */

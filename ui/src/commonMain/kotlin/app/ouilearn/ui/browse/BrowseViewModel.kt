@@ -445,6 +445,8 @@ class BrowseViewModel(
         if (read == null) {
             deckReady.first { it }
             deck.finder.wordMarker()
+            // The first results come sooner when what they wait for has the processor to itself.
+            latestIndex.filterNotNull().first().phrases(deck.search)
             emit(deck.search.answers())
         }
     }
@@ -467,11 +469,13 @@ class BrowseViewModel(
         // A search with strict accents waits for the accented texts; the bar shows meanwhile.
         .filter { !(it.accents.strict && it.accents.texts == null && it.filter.searching) }
         // A newer filter or a change of cards drops the search under way rather than waiting for it.
-        .mapLatest { input ->
-            search(input).also {
-                shownFor.value = input.filter
-                shownIndex.value = input.index
-            }
+        .transformLatest { input ->
+            val found = search(input)
+            // « Sèche-cheveux » is found for "blow dryer" only by the other English, so nothing is said to be missing before that is read.
+            if (found.items.isEmpty() && input.answers == null && input.filter.searching) return@transformLatest
+            shownFor.value = input.filter
+            shownIndex.value = input.index
+            emit(found)
         }
         // Thousands of rows are filtered on every keystroke: keep that off the main thread.
         .flowOn(Dispatchers.Default)
@@ -711,6 +715,9 @@ class BrowseViewModel(
                         // The page has all of what was typed, and the others only a word of it. « À b » is « à bientôt » before « au revoir ».
                         byText in PLACE_WORD_START..<PLACE_FAMILY && byForm >= PLACE_WORD_IN_PHRASE && search.isPhraseIn(text) ->
                             Hit(shown, key, PLACE_WORD_IN_PHRASE, if (byText == PLACE_WORD_START) -2 else -1)
+                        // « Menotte » is « menottes » before « menotter »: the card has the plural as its title.
+                        form != null && row.id !in lookup.partial && search.isSingularOf(row.term, strictAccents = hasAccents) ->
+                            Hit(shown, key, PLACE_WORD, if (search.isSingularOf(row.term, strictAccents = true)) 1 else OTHER_ACCENTS)
                         // The words the query is a form of go by how common that reading is.
                         form != null && byForm < byText -> Hit(shown, key, byForm, form)
                         // « pâté » before « pâte » for someone who typed the accent, and a word before
@@ -731,6 +738,8 @@ class BrowseViewModel(
                             Hit(shown, key, byText, 0)
                         }
                         byText == PLACE_OTHER_FORM -> Hit(shown, key, byText, search.formMatch(row.gloss))
+                        // « La côte » is « côte » before « côté ».
+                        byText == PLACE_OTHER_MEANING && search.isExactly(row.term) -> Hit(shown, key, byText, -1)
                         else -> Hit(shown, key, byText, 0)
                     }
                 }

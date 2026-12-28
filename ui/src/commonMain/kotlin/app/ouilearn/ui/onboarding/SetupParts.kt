@@ -11,6 +11,9 @@
 
 package app.ouilearn.ui.onboarding
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
@@ -70,6 +73,7 @@ import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.components.CHOSEN_OUTLINE
+import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.NextKeyHint
@@ -246,6 +250,21 @@ internal fun SetupNews(text: String, wrong: Boolean = false) {
 @Composable
 internal fun SetupLabel(text: String, modifier: Modifier = Modifier) {
     Text(text, style = MaterialTheme.typography.titleSmall, modifier = modifier.padding(bottom = Spacing.s).semantics { heading() })
+}
+
+/**
+ * A page of setup that shows what is read for it. It fades in once that is [there], as it may come while
+ * the page still slides. [coming] stands in its place until then.
+ */
+@Composable
+internal fun OnceThere(there: Boolean, coming: @Composable () -> Unit, page: @Composable () -> Unit) {
+    val motion = MaterialTheme.motionScheme
+    ChangingContent(
+        there,
+        label = "setup page read",
+        change = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) },
+        modifier = Modifier.fillMaxSize(),
+    ) { shown -> if (shown) page() else Box(Modifier.fillMaxSize()) { coming() } }
 }
 
 /** The one filled button of a page. Enter presses it too. */

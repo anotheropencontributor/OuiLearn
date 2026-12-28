@@ -59,6 +59,7 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
@@ -110,9 +111,9 @@ fun FirstWeeksScreen(onClose: () -> Unit) {
         PageColumn(if (columns) WIDEST else ReadableWidth) {
             PageScaffold(topBar = { CloseBar(stringResource(Res.string.routine_new), onClose) }) { padding ->
                 val s = own ?: return@PageScaffold
-                val all = courses ?: return@PageScaffold
-                val course = plan ?: return@PageScaffold
-                val titles = named ?: return@PageScaffold
+                val all = courses ?: return@PageScaffold StillReading(padding)
+                val course = plan ?: return@PageScaffold StillReading(padding)
+                val titles = named ?: return@PageScaffold StillReading(padding)
                 // As it was found, also while the page closes after keeping a new one.
                 val here = remember(course) { all.like(course)?.id }
                 Column(Modifier.padding(padding).fillMaxSize()) {

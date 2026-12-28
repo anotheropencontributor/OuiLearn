@@ -44,6 +44,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
+import org.robolectric.shadows.ShadowLooper
 import org.robolectric.shadows.ShadowTextToSpeech
 
 @RunWith(RobolectricTestRunner::class)
@@ -61,16 +62,24 @@ class AndroidSpeakerTest {
         all.clear()
         said.clear()
         lost.clear()
+        onMain.clear()
         reading = false
+    }
+
+    /** Lets the voice's thread and the main one do what they were given, and what each then gives the other. */
+    private fun idle() = repeat(3) {
+        ShadowLooper.getAllLoopers().filter { it != Looper.getMainLooper() }.forEach { shadowOf(it).idle() }
+        shadowOf(Looper.getMainLooper()).idle()
     }
 
     /** Lets each engine that was started say that it is there, or how it failed, which Android's own does by itself. */
     private fun settle(status: Int = TextToSpeech.SUCCESS) {
+        idle()
         do {
             val before = started.toList()
             started.clear()
             before.forEach { it.onInitListener.onInit(status) }
-            shadowOf(Looper.getMainLooper()).idle()
+            idle()
         } while (started.isNotEmpty())
     }
 
@@ -81,7 +90,7 @@ class AndroidSpeakerTest {
     /** The engine now in use tells how the last text it was given ended. */
     private fun tells(event: UtteranceProgressListener.(id: String) -> Unit) {
         all.last().run { utteranceProgressListener.event(ids.last()) }
-        shadowOf(Looper.getMainLooper()).idle()
+        idle()
     }
 
     private val audio get() = shadowOf(RuntimeEnvironment.getApplication().getSystemService(AudioManager::class.java))
@@ -135,8 +144,23 @@ class AndroidSpeakerTest {
         assertEquals("bonjour", speaker.speaking.value)
         speaker.speak("bonjour", Settings())
         assertNull(speaker.speaking.value)
+        idle()
         assertTrue(all.single().isStopped)
         assertEquals(listOf("bonjour"), said)
+    }
+
+    /** The engine answers late, and the page that asked slides in meanwhile. */
+    @Test
+    fun theEngineIsNeverCalledOnTheMainThread() {
+        speaker.speak("bonjour", Settings())
+        settle()
+        speaker.stop()
+        settle()
+        speaker.shutdown()
+        settle()
+        assertEquals(listOf("bonjour"), said)
+        assertTrue(all.single().isShutdown)
+        assertEquals(emptyList<String>(), onMain)
     }
 
     /** The first word waits for the engine, which takes a second or two to start on a phone. */
@@ -237,6 +261,7 @@ class AndroidSpeakerTest {
         tells { onDone(it) }
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
         speaker.speak("demain", Settings())
+        idle()
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(3))
         assertNull("still low while the second is read", audio.lastAbandonedAudioFocusRequest)
         tells { onDone(it) }
@@ -281,7 +306,7 @@ class AndroidSpeakerTest {
         val end = reading("Un.", "Deux.", turns = turns)
         settle()
         speaker.speak("chat", Settings())
-        shadowOf(Looper.getMainLooper()).idle()
+        idle()
         assertEquals(SpeechEnd.Stopped, end.getCompleted())
         assertEquals("chat", speaker.speaking.value)
         assertEquals(listOf("Un.", "chat"), said)
@@ -295,6 +320,7 @@ class AndroidSpeakerTest {
         settle()
         end.cancel()
         assertNull(speaker.speaking.value)
+        idle()
         assertTrue(all.single().isStopped)
         assertEquals(listOf("Un."), said)
     }
@@ -322,7 +348,7 @@ class AndroidSpeakerTest {
             losesTheSound(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK)
             assertTrue(text.isActive)
             end()
-            shadowOf(Looper.getMainLooper()).idle()
+            idle()
             assertEquals(SpeechEnd.Stopped, text.getCompleted())
             assertNull(speaker.speaking.value)
         }
@@ -349,12 +375,36 @@ class AndroidSpeakerTest {
         val ids = mutableListOf<String>()
 
         init {
+            called("start")
             started += this
             all += this
         }
 
+        private fun called(what: String) {
+            if (Looper.myLooper() == Looper.getMainLooper()) onMain += what
+        }
+
+        @Implementation
+        override fun setLanguage(loc: Locale): Int {
+            called("setLanguage")
+            return super.setLanguage(loc)
+        }
+
+        @Implementation
+        override fun stop(): Int {
+            called("stop")
+            return super.stop()
+        }
+
+        @Implementation
+        override fun shutdown() {
+            called("shutdown")
+            super.shutdown()
+        }
+
         @Implementation
         override fun speak(text: CharSequence, queueMode: Int, params: Bundle?, utteranceId: String?): Int {
+            called("speak")
             if (number in lost || text.length >= TextToSpeech.getMaxSpeechInputLength()) return TextToSpeech.ERROR
             said += text.toString()
             utteranceId?.let { ids += it }
@@ -367,6 +417,9 @@ class AndroidSpeakerTest {
         val started = mutableListOf<Engine>()
         val said = mutableListOf<String>()
         val lost = mutableSetOf<Int>()
+
+        /** The calls an engine had on the main thread. */
+        val onMain = mutableListOf<String>()
 
         /** Every engine that was started, the one in use last. */
         val all = mutableListOf<Engine>()

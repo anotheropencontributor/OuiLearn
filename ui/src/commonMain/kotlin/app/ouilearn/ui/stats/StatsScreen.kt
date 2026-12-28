@@ -73,6 +73,7 @@ import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.StillReading
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.entrance
@@ -126,15 +127,15 @@ class StatsViewModel(
         .map { ids -> deck.getAll(ids).let { found -> ids.mapNotNull(found::get) } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    /** The lessons done and the texts read at each level, out of all there are. */
-    val lessons: StateFlow<List<LevelShare>> = combine(lessonProgress.records, lessonProgress.marks, flow { emit(content.lessons().lessons) }) { records, marks, lessons ->
+    /** The lessons done and the texts read at each level, out of all there are. Null until they are counted, as are the [goals]. */
+    val lessons: StateFlow<List<LevelShare>?> = combine(lessonProgress.records, lessonProgress.marks, flow { emit(content.lessons().lessons) }) { records, marks, lessons ->
         val done = LessonProgress.done(records, marks)
         levelShares(lessons, { it.level }) { it.id in done }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    val texts: StateFlow<List<LevelShare>> = combine(activityProgress.totals, flow { emit(content.reading().texts) }) { totals, texts ->
+    val texts: StateFlow<List<LevelShare>?> = combine(activityProgress.totals, flow { emit(content.reading().texts) }) { totals, texts ->
         levelShares(texts, { it.level }) { it.id in totals.readingsDone }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val lessonRewardsTotals: StateFlow<Pair<Int, Int>> = lessonProgress.records
         .map { records -> records.values.sumOf { it.points } to records.values.sumOf { it.stars } }
@@ -146,9 +147,9 @@ class StatsViewModel(
     val routine: StateFlow<RoutineToday?> = routineTracker.today
 
     /** The routine's long-term goals, with how far each one is. */
-    val goals: StateFlow<List<GoalProgress>> = combine(overview.filterNotNull(), routine.filterNotNull(), lessons, activityProgress.totals) { o, r, lessons, totals ->
+    val goals: StateFlow<List<GoalProgress>?> = combine(overview.filterNotNull(), routine.filterNotNull(), lessons.filterNotNull(), activityProgress.totals) { o, r, lessons, totals ->
         r.routine.goalProgress(goalValues(o, lessons.sumOf { it.done }, totals.readingsDone.size, r.doneDays.size))
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 }
 
 /** How many of a level's lessons or texts are done. */
@@ -191,7 +192,7 @@ fun StatsScreen(
         val arrives = Modifier.entrance(rememberEntrance(1))
         when {
             r == null -> Unit
-            r.routine.enabled -> RoutinePanel(r, o, goals, onOpenStep, onAddStep, onFirstWeeks.takeIf { o.isNew }, onEditRoutine, arrives)
+            r.routine.enabled -> RoutinePanel(r, o, goals.orEmpty(), onOpenStep, onAddStep, onFirstWeeks.takeIf { o.isNew }, onEditRoutine, arrives)
             else -> WeekPanel(o, arrives)
         }
     }
@@ -212,8 +213,8 @@ fun StatsScreen(
                 ).joinToString(" · "),
             )
             RowDivider()
-            val lessonsDone = lessons.sumOf { it.done }
-            val textsRead = texts.sumOf { it.done }
+            val lessonsDone = lessons.orEmpty().sumOf { it.done }
+            val textsRead = texts.orEmpty().sumOf { it.done }
             PageRow(
                 OpenBook,
                 stringResource(Res.string.progress_lessons_reading),
@@ -234,7 +235,7 @@ fun StatsScreen(
         }
     }
     val lessonShares: @Composable () -> Unit = {
-        SharesPanel(stringResource(Res.string.stats_lessons), lessons, onOpen = { onOpenStep(RoutineStep(RoutineKind.Lessons)) }, Modifier.entrance(rememberEntrance(3)))
+        SharesPanel(stringResource(Res.string.stats_lessons), lessons.orEmpty(), onOpen = { onOpenStep(RoutineStep(RoutineKind.Lessons)) }, Modifier.entrance(rememberEntrance(3)))
     }
     val calendar: @Composable (Overview) -> Unit = { o -> CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3))) }
     val lastDays: @Composable (Overview) -> Unit = { o -> LastDaysCard(o, Modifier.entrance(rememberEntrance(4))) }
@@ -253,7 +254,8 @@ fun StatsScreen(
             ) { actions -> TopAppBar(title = { BarTitle(title) }, actions = actions) }
         },
         tab = true,
-        ready = data != null && settings != null,
+        // The goals come last. Each of these stands above something that it would push down.
+        ready = data != null && settings != null && texts != null && goals != null,
         left = { twoColumns ->
             val o = data ?: return@ProgressFrame
             val s = settings ?: return@ProgressFrame
@@ -288,7 +290,7 @@ fun StatsScreen(
             column@{
                 routineOrWeek(data ?: return@column)
                 lessonShares()
-                SharesPanel(stringResource(Res.string.info_reading_title), texts, onOpen = { onOpenStep(RoutineStep(RoutineKind.Readings)) }, Modifier.entrance(rememberEntrance(4)))
+                SharesPanel(stringResource(Res.string.info_reading_title), texts.orEmpty(), onOpen = { onOpenStep(RoutineStep(RoutineKind.Readings)) }, Modifier.entrance(rememberEntrance(4)))
             },
             column@{
                 val o = data ?: return@column
@@ -318,7 +320,7 @@ internal fun ProgressFrame(
     val twoColumns = right != null && LocalWideLayout.current && maxWidth >= TWO_COLUMN_WIDTH
     PageColumn(if (threeColumns != null) LargePageWidth else if (twoColumns) TWO_COLUMN_MAX_WIDTH * readingScale() else ReadableWidth) {
         PageScaffold(topBar = bar) { padding ->
-            if (!ready) return@PageScaffold
+            if (!ready) return@PageScaffold StillReading(padding)
             val scroll = rememberScrollState()
             if (tab) ScrollToTopOnReselect(scroll)
             ScrollCueBox(

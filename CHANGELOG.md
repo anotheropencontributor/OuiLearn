@@ -6,9 +6,14 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 This version makes the word list smoother. Your progress stays as it is.
 
+### Words and expressions
+
+- Expressions with a tu and a vous form now show both in their title, such as « ça te dit ? / ça vous dit ? » and « excusez-moi / excuse-moi ». A tap on either one in a text opens the card.
+
 ### Browse and search
 
 - The word list opens more smoothly, and so does a change between **All**, **Words**, and **Expressions**. The rows come in a few at a time, from the top.
+- The level stands at the same height in every row of the word list.
 
 ## 2.1.0 (versionCode 30)
 

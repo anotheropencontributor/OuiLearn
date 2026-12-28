@@ -26,6 +26,8 @@ import app.ouilearn.core.text.Inflections
 import app.ouilearn.core.text.WordForms
 import app.ouilearn.data.DeckRepository.Companion.CUSTOM_PREFIX
 import app.ouilearn.data.DeckRepository.Companion.QUERY_CHUNK
+import app.ouilearn.data.db.EntryDao
+import app.ouilearn.data.db.EntryEntity
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -121,11 +123,17 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
 
     private fun kindOf(entry: Entry): WordKind? = if (entry.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(entry)
 
+    private suspend fun cards(ids: Collection<String>): List<Entry> = decoded { getAll(ids.toList()) }
+
+    /** The cards that [read] finds, decoded off the main thread, where the answer is opening meanwhile. */
+    private suspend fun decoded(read: suspend EntryDao.() -> List<EntryEntity>): List<Entry> =
+        withContext(Dispatchers.Default) { db.entries().read().map { decodeEntry(it.json) } }
+
     /** The cards whose headword is the answer [typed] but for its accents, with or without its article. */
     private suspend fun cardsOf(typed: String): List<Entry> {
         if (typed.isBlank()) return emptyList()
         val ids = index().idsOf[AnswerChecker.normalize(AnswerChecker.bareWord(typed), accents = false)].orEmpty()
-        return if (ids.isEmpty()) emptyList() else db.entries().getAll(ids).map { decodeEntry(it.json) }.filterNot { it.unlisted }
+        return if (ids.isEmpty()) emptyList() else cards(ids).filterNot { it.unlisted }
     }
 
     /**
@@ -137,7 +145,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         val word = AnswerChecker.bareWord(typed)
         val ids = formsOf()(word)
         if (ids.isEmpty()) return emptyList()
-        return db.entries().getAll(ids).map { decodeEntry(it.json) }.filter { !it.unlisted && it.gender?.plural == true && it.term != word }
+        return cards(ids).filter { !it.unlisted && it.gender?.plural == true && it.term != word }
             .map { card -> card.term to card.copy(term = word, en = card.en.map { it.replace(SINGULAR, "") }) }
     }
 
@@ -175,7 +183,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         val listing = (cardsOf(typed) + inTheSingular(typed).map { it.second }).filter { card ->
             card.id != entry.id && card.term != entry.term && (card.synonyms.any { it.term == entry.term } || mayMean(card, entry))
         }.filter { card -> card.antonyms.none { it.term == entry.term } }.map { it.term }.filter { AnswerChecker.normalize(it, accents = true) !in listed && it !in opposites }
-        val others = db.entries().getAll(differences.mixedUpWith(entry.id).toList()).map { decodeEntry(it.json) }
+        val others = cards(differences.mixedUpWith(entry.id))
         val own = EnglishMeaning.of(entry).mapTo(HashSet()) { it.word }
         val alike = others.filter { other -> other.term in right || EnglishMeaning.of(other).any { it.word in own } }
         return (alike.flatMap { listOf(it.term) + it.feminine } + listing).distinct() - differences.eitherFor(entry.id).toSet()
@@ -185,15 +193,14 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
     suspend fun opposites(entry: Entry): List<Entry> {
         if (entry.antonyms.isEmpty()) return emptyList()
         val terms = entry.antonyms.filter { it.card == null }.map { it.term }
-        return db.entries().withTerms(terms).map { decodeEntry(it.json) }.filter { it.pos == entry.pos } +
-            db.entries().getAll(entry.antonyms.mapNotNull { it.card }).map { decodeEntry(it.json) }
+        return decoded { withTerms(terms) }.filter { it.pos == entry.pos } + cards(entry.antonyms.mapNotNull { it.card })
     }
 
     /** What tells [entry] apart from the words easily mistaken for it, each time with the cards of those words. */
     suspend fun differences(entry: Entry): List<Pair<String, List<Entry>>> {
         val found = content.wordDifferences().about(entry.id)
         if (found.isEmpty()) return emptyList()
-        val cards = db.entries().getAll(found.flatMap { it.words }.distinct() - entry.id).associate { it.id to decodeEntry(it.json) }
+        val cards = cards(found.flatMap { it.words }.distinct() - entry.id).associateBy { it.id }
         return found.map { difference -> difference.text to difference.words.mapNotNull(cards::get) }
     }
 
@@ -221,7 +228,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         if (card.id in ids) return null
         val differences = content.wordDifferences()
         val kind = WordKind.of(card)
-        val entry = db.entries().getAll(ids).map { decodeEntry(it.json) }.filter { !it.unlisted && it.en.isNotEmpty() }
+        val entry = cards(ids).filter { !it.unlisted && it.en.isNotEmpty() }
             .sortedWith(
                 compareBy(
                     { differences.between(card.id, it.id) == null },
@@ -268,7 +275,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         val forms = formsOf()
         val words = AnswerChecker.normalize(typed, accents = true).split(' ').map { it.removePrefix("l'") }.distinct()
         val genders = words.associateWith { word ->
-            val cards = db.entries().getAll((forms(word) + db.entries().withTerms(listOf(word)).map { it.id }).distinct()).map { decodeEntry(it.json) }
+            val cards = cards((forms(word) + db.entries().withTerms(listOf(word)).map { it.id }).distinct())
             cards.mapNotNull { it.gender }.distinct().singleOrNull().takeIf { cards.none { it.pos == PartOfSpeech.Adjective.french } }
         }
         return genders::get
@@ -286,12 +293,12 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
      * Of [entries], the ids of those that another listed card is spelled like: « avoir » the noun
      * beside the verb. Heard alone, the two can't be told apart.
      */
-    suspend fun spelledLikeAnother(entries: Collection<Entry>): Set<String> {
+    suspend fun spelledLikeAnother(entries: Collection<Entry>): Set<String> = withContext(Dispatchers.Default) {
         val idsByTerm = entries.map { it.term }.distinct().chunked(QUERY_CHUNK)
             .flatMap { db.entries().withTerms(it) }
             .filterNot { decodeEntry(it.json).unlisted }
             .groupBy({ it.term }, { it.id })
-        return entries.filter { entry -> idsByTerm[entry.term].orEmpty().any { it != entry.id } }.mapTo(HashSet()) { it.id }
+        entries.filter { entry -> idsByTerm[entry.term].orEmpty().any { it != entry.id } }.mapTo(HashSet()) { it.id }
     }
 
     private companion object {

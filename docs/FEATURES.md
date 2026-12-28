@@ -334,6 +334,7 @@ The line under the translation (`core/text/Inflections.kt`) gives the forms a le
 #### Synonyms, regions, and explicit meanings
 
 - **Synonyms** also has what the other region says, each with its label. The words of the learner's region come first, then those both regions use, then the other region's. **Show region-specific equivalents** in Settings leaves the last ones out.
+- The page waits a moment for the words beside it and the forms of its word, so that nothing on it moves later. They come from lists that take longer the first time, which **Today** has worked out once it has settled (`DeckRepository.prepareWordPage`).
 - A synonym or an opposite opens its card, or the page of a grammar word, when `DeckRepository.namedBeside` finds one that is certain (`core/deck/AlternativeCards.kt`). The arrow beside a word shows that it has one. In any other phrase each word opens its sheet, and so does the French that a note quotes between « ». On a study card they are plain until the card is answered, because a page before that could give the answer away. The card opened from there comes back as it was, with its answer and its grades.
 - A card with explicit meanings (`Entry.explicit`) shows them on a line of their own while **Show explicit meanings** is on. While it is off, a word that learners could embarrass themselves with (`Entry.explicitWarning`) has a notice that it can also have a vulgar or sexual meaning, and names France or Québec when it has it only there. A tap on the notice opens the **Cards and lessons** folder of Settings as a page over this one (`CardSettingsScreen`), scrolled to the switch. In a study session the notice is plain text.
 
@@ -942,8 +943,8 @@ Code: `ui/platform/Speaker.kt`, `speech/Speaker.kt` in the app.
 The screens use the `Speaker` interface. The app's `AndroidSpeaker` is Android text-to-speech with a fr-FR or fr-CA voice, picked from the learner's region unless overridden.
 
 - `speak` reads a word or a line, and the same one again stops it. On Android and iOS other apps' sound is lowered meanwhile. Android keeps it low for a second longer, in case another word follows.
-- Without a French voice nothing is read, since any other would say the French as its own language. `unread` tells the nav host, which says so once each time the app is opened (`StartNotices`). iOS always has a French voice.
 - Android's voice belongs to another app, and starting it for the first word takes a while. `AndroidSpeaker` makes every call to it on a thread of its own, so the page on screen isn't held up.
+- Without a French voice nothing is read, since any other would say the French as its own language. `unread` tells the nav host, which says so once each time the app is opened (`StartNotices`). iOS always has a French voice.
 - `read` reads several paragraphs one after the other, as they are written, and says how that ended (`SpeechEnd`): finished, stopped, no French voice, or failed. It holds other apps' audio back for the whole of it. On Android and iOS a call or headphones pulled out ends it.
 
 ### Reminders

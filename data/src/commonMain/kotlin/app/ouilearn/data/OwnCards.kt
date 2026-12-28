@@ -37,7 +37,7 @@ class OwnCards internal constructor(
     private val kept: KeptLists,
     private val notes: Notes,
 ) {
-    suspend fun all(): List<Entry> = db.entries().custom().map { decodeEntry(it.json) }
+    suspend fun all(): List<Entry> = withContext(Dispatchers.Default) { db.entries().custom().map { decodeEntry(it.json) } }
 
     /** The id of the learner's own card spelled [term], if they made one (from a grammar word, say). */
     suspend fun idForTerm(term: String): String? {

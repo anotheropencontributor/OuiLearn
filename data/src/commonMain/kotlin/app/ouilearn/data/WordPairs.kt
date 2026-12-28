@@ -15,6 +15,8 @@ import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.data.DeckRepository.Companion.QUERY_CHUNK
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.OuiDatabase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Words that a new one is kept apart from, because the learner meets them the same day. [links] has the
@@ -37,10 +39,11 @@ internal class WordPairs(private val db: OuiDatabase) {
         startedToday: Set<String> = emptySet(),
     ): List<CardEntity> = pairsApart(cards, met.ids, met.links + links(cards.map { it.entryId }), asked, starting, startedToday)
 
-    private suspend fun links(ids: Collection<String>): Map<String, Set<String>> =
+    private suspend fun links(ids: Collection<String>): Map<String, Set<String>> = withContext(Dispatchers.Default) {
         ids.distinct().chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }
             .filter { LINK in it.json }
             .associate { row -> row.id to DeckParser.decodeEntry(row.json).let { e -> (e.variants + e.synonyms).mapNotNullTo(HashSet()) { it.card } } }
+    }
 
     private companion object {
         /** In the stored entry of a word that names another word's card. */

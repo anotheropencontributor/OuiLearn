@@ -43,7 +43,10 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.junit.After
@@ -744,6 +747,27 @@ class DeckRepositoryTest {
 
         assertEquals(listOf("zorgler"), decks.answers.sameMeaning(finish))
         slow.close()
+    }
+
+    /** Pages ask on the main thread. With all the threads for longer work taken, a card that comes anyway was decoded there. */
+    @Test
+    fun noCardIsDecodedByTheThreadThatAsks() = runBlocking {
+        val held = CountDownLatch(1)
+        val busy = CountDownLatch(Runtime.getRuntime().availableProcessors().coerceAtLeast(2))
+        val lanes = List(busy.count.toInt()) {
+            launch(Dispatchers.Default) {
+                busy.countDown()
+                held.await(30, TimeUnit.SECONDS)
+            }
+        }
+        busy.await(5, TimeUnit.SECONDS)
+        val asked = listOf(async { deck.get("maison") }, async { deck.getAll(listOf("maison", "none"))["maison"] }, async { deck.observe("maison").first() })
+        delay(300)
+        val early = asked.count { it.isCompleted }
+        held.countDown()
+        lanes.joinAll()
+        assertEquals(List(3) { "house" }, asked.awaitAll().map { it?.en?.single() })
+        assertEquals("cards that came meanwhile", 0, early)
     }
 
     /** Calls [atEnd] once the first query that starts with [sql] has read its last row. */

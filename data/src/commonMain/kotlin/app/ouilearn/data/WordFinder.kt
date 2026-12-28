@@ -154,8 +154,9 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     }
 
     /** Every meaning of the entries with these [ids], by id. */
-    internal suspend fun meanings(ids: Collection<String>): Map<String, List<String>> =
+    internal suspend fun meanings(ids: Collection<String>): Map<String, List<String>> = withContext(Dispatchers.Default) {
         ids.chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }.associate { it.id to decodeEntry(it.json).en }
+    }
 
     private suspend fun uses(list: KeptLists.Kept<WordUses>, sources: suspend () -> List<Source>): WordUses {
         val marker = wordMarker()

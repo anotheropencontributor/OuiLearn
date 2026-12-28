@@ -269,12 +269,13 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     }.shared()
 
     /**
-     * Works out the lists that the pages behind [tiles] start from, for those that aren't kept already.
+     * Works out the lists that a word's page and those behind [tiles] start from, for those that aren't kept already.
      * The first time takes up to a second or two, which the page would otherwise be opened with.
      */
     fun prepare(tiles: List<TodayTile>) {
         data.scope.launch {
             data.deckReady.first { it }
+            data.deck.prepareWordPage()
             val trainers = data.deck.trainers
             val now = settings.first()
             for (tile in tiles) when (tile) {

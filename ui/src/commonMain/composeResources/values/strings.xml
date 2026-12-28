@@ -2122,12 +2122,10 @@
     <string name="voice_steps_android">In the text-to-speech settings, open the settings of your engine, then choose “Install voice data” and French. If there is no engine, install one first, such as eSpeak NG.</string>
     <string name="voice_steps_windows">In Windows’ speech settings, choose “Add voices” under “Manage voices”, then French (France) or French (Canada).</string>
     <string name="voice_steps_mac">In the Mac’s settings, open Accessibility, then “Read &amp; Speak” (“Spoken Content” on older versions). Under “System voice”, download a French voice, such as Thomas or Amélie.</string>
-    <string name="voice_steps_linux">For a natural voice, install the free app Pied (pied.mikeasoft.com) and choose a French one in it. It becomes the voice of the whole computer. eSpeak NG sounds robotic but is quicker to install, usually from the package espeak-ng.</string>
-    <string name="voice_steps_linux_command">For a natural voice, install the free app Pied (pied.mikeasoft.com) and choose a French one in it. It becomes the voice of the whole computer. eSpeak NG sounds robotic but is quicker to install. In a terminal, type: %1$s</string>
-    <string name="voice_steps_flatpak">The Flatpak reads with eSpeak NG, which sounds robotic. OuiLearn’s .deb and .rpm packages can also use a natural voice from the free app Pied (pied.mikeasoft.com).</string>
+    <string name="voice_steps_linux">Install eSpeak NG, usually from the package espeak-ng.</string>
     <string name="listen_no_voice_windows">No French voice on this device. Add one under “Manage voices”.</string>
     <string name="listen_no_voice_mac">No French voice on this device. Add one under “System voice”.</string>
-    <string name="listen_no_voice_linux">No French voice on this device. Install Pied or eSpeak NG to add one.</string>
+    <string name="listen_no_voice_linux">No French voice on this device. Install eSpeak NG to add one.</string>
     <string name="listen_no_voice_help">Then come back here. Everything else works without it.</string>
     <string name="listen_busy">Your device is using its sound for something else, such as a call. Try again afterwards.</string>
     <string name="conj_title">Conjugation</string>
@@ -2741,7 +2739,13 @@
     <string name="about_credit_sqlite">SQLite</string>
     <string name="about_credit_dbus">dbus-java and SLF4J, for reminders on Linux</string>
     <string name="about_credit_openjdk">OpenJDK runtime, bundled with the desktop app</string>
+    <string name="about_credit_siwis">SIWIS French Speech Synthesis Database: recordings behind the French voice on Linux</string>
+    <string name="about_credit_hifi_tts">Hi-Fi Multi-Speaker English TTS Dataset: recordings that voice was first trained on</string>
+    <string name="about_credit_piper">Piper, which reads with that voice</string>
+    <string name="about_credit_onnx">ONNX Runtime, which Piper runs on</string>
     <string name="licence_bsd3" translatable="false">BSD 3-Clause</string>
+    <string name="licence_cc_by" translatable="false">CC BY 4.0</string>
+    <string name="licence_gpl3" translatable="false">GPL 3.0 or later</string>
     <string name="licence_gpl2_ce" translatable="false">GPL 2.0 with Classpath Exception</string>
 
     <!-- The iPhone and iPad app: reminders handed over ahead of time, and what iOS itself shows. -->

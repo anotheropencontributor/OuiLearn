@@ -2180,12 +2180,10 @@
     <string name="voice_steps_android">Dans les réglages de la synthèse vocale, ouvrez ceux de votre moteur, puis choisissez « Installer les données vocales » et le français. S’il n’y a pas de moteur, installez-en d’abord un, comme eSpeak NG.</string>
     <string name="voice_steps_windows">Dans les paramètres vocaux de Windows, choisissez « Ajouter des voix » sous « Gérer les voix », puis le français (France) ou le français (Canada).</string>
     <string name="voice_steps_mac">Dans les réglages du Mac, ouvrez Accessibilité, puis « Lire et énoncer » (« Contenu énoncé » dans les versions plus anciennes). Sous « Voix système », téléchargez une voix française, comme Thomas ou Amélie.</string>
-    <string name="voice_steps_linux">Pour une voix naturelle, installez l’application gratuite Pied (pied.mikeasoft.com) et choisissez-y une voix française. Elle devient la voix de tout l’ordinateur. eSpeak NG a une voix robotique, mais s’installe plus vite, le plus souvent avec le paquet espeak-ng.</string>
-    <string name="voice_steps_linux_command">Pour une voix naturelle, installez l’application gratuite Pied (pied.mikeasoft.com) et choisissez-y une voix française. Elle devient la voix de tout l’ordinateur. eSpeak NG a une voix robotique, mais s’installe plus vite. Dans un terminal, tapez : %1$s</string>
-    <string name="voice_steps_flatpak">Le Flatpak lit avec eSpeak NG, dont la voix est robotique. Les paquets .deb et .rpm de OuiLearn peuvent aussi utiliser une voix naturelle de l’application gratuite Pied (pied.mikeasoft.com).</string>
+    <string name="voice_steps_linux">Installez eSpeak NG, le plus souvent avec le paquet espeak-ng.</string>
     <string name="listen_no_voice_windows">Aucune voix française sur cet appareil. Ajoutez-en une sous « Gérer les voix ».</string>
     <string name="listen_no_voice_mac">Aucune voix française sur cet appareil. Ajoutez-en une sous « Voix système ».</string>
-    <string name="listen_no_voice_linux">Aucune voix française sur cet appareil. Installez Pied ou eSpeak NG pour en ajouter une.</string>
+    <string name="listen_no_voice_linux">Aucune voix française sur cet appareil. Installez eSpeak NG pour en ajouter une.</string>
     <string name="listen_no_voice_help">Revenez ensuite ici. Tout le reste fonctionne sans elle.</string>
     <string name="listen_busy">Votre appareil utilise le son pour autre chose, un appel par exemple. Réessayez ensuite.</string>
     <string name="conj_title">Conjugaison</string>
@@ -2819,6 +2817,10 @@
     <string name="about_credit_sqlite">SQLite</string>
     <string name="about_credit_dbus">dbus-java et SLF4J, pour les rappels sous Linux</string>
     <string name="about_credit_openjdk">Environnement d’exécution OpenJDK, fourni avec l’application de bureau</string>
+    <string name="about_credit_siwis">SIWIS French Speech Synthesis Database : enregistrements à l’origine de la voix française sous Linux</string>
+    <string name="about_credit_hifi_tts">Hi-Fi Multi-Speaker English TTS Dataset : enregistrements qui ont servi au premier entraînement de cette voix</string>
+    <string name="about_credit_piper">Piper, qui lit avec cette voix</string>
+    <string name="about_credit_onnx">ONNX Runtime, sur lequel Piper fonctionne</string>
 
     <!-- The iPhone and iPad app: reminders handed over ahead of time, and what iOS itself shows. -->
     <string name="settings_reminder_help_ahead">Une notification, envoyée seulement si l’objectif n’est pas atteint et que des cartes attendent. Les rappels s’arrêtent après deux semaines sans ouvrir OuiLearn.</string>

@@ -23,6 +23,7 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -162,6 +163,36 @@ class DesktopSpeakerTest {
         assertEquals(listOf("tried", "un", "deux"), log.readLines())
         val alone = DesktopSpeaker({ SpeechEngine.SpeechDispatcher(dispatcher) })
         assertEquals(SpeechEnd.Failed, alone.read(listOf("un"), Settings()) {})
+    }
+
+    /** eSpeak NG also plays where there is no PulseAudio, and Siwis is back as soon as there is sound for it. */
+    @Test
+    fun missingSoundReplacesSiwisForOneTextOnly() = runBlocking {
+        val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
+        val espeak = SpeechEngine.ESpeak(script("echo eSpeak >> \"$log\"").path)
+        // A Speech Dispatcher that doesn't start in between doesn't make the change last either.
+        val computers = SpeechEngine.SpeechDispatcher(script("exit 1").path, espeak)
+        val silent = DesktopSpeaker({ SpeechEngine.Siwis(script("echo Siwis >> \"$log\"; exit 4").path, computers) })
+        assertEquals(SpeechEnd.Finished, silent.read(listOf("un", "deux"), Settings()) {})
+        assertEquals(listOf("Siwis", "eSpeak", "Siwis", "eSpeak"), log.readLines())
+        log.writeText("")
+        val broken = DesktopSpeaker({ SpeechEngine.Siwis(script("echo Siwis >> \"$log\"; exit 1").path, espeak) })
+        assertEquals(SpeechEnd.Finished, broken.read(listOf("un", "deux"), Settings()) {})
+        assertEquals(listOf("Siwis", "eSpeak", "eSpeak"), log.readLines())
+        val alone = DesktopSpeaker({ SpeechEngine.Siwis(script("exit 4").path) })
+        assertEquals(SpeechEnd.Failed, alone.read(listOf("un"), Settings()) {})
+    }
+
+    /** Stopping the program doesn't silence Speech Dispatcher, which reads on until it is told. */
+    @Test
+    fun aVoiceThatStandsInIsSilencedToo() = runBlocking {
+        val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
+        val dispatcher = SpeechEngine.SpeechDispatcher(script("echo \"${'$'}1\" >> \"$log\"; [ \"${'$'}1\" = --cancel ] || exec sleep 20").path)
+        val speaker = DesktopSpeaker({ SpeechEngine.Siwis(script("exit 4").path, dispatcher) })
+        speaker.say("un", Settings())
+        withTimeout(10_000) { while ("--pipe-mode" !in log.readText()) delay(20) }
+        speaker.stop()
+        withTimeout(10_000) { while ("--cancel" !in log.readText()) delay(20) }
     }
 
     /** The learner adds a voice as the page says, comes back, and tries again. */

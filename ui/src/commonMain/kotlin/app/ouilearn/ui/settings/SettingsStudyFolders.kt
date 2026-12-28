@@ -544,10 +544,7 @@ internal fun PronunciationFolder(
     SliderRow(stringResource(Res.string.settings_speech_rate), s.speechRate, 0.5f..1.5f, 9, { oneDecimal(it.toDouble(), french) + "×" }) { v ->
         vm.update { it.copy(speechRate = (v * 10).roundToInt() / 10f) }
     }
-    ActionRow(
-        stringResource(Res.string.settings_test_voice),
-        if (pointsWithMouse() && !system.hasSpeechSettings) stringResource(system.voiceSteps, system.voiceCommand) else null,
-    ) { vm.testVoice() }
+    ActionRow(stringResource(Res.string.settings_test_voice)) { vm.testVoice() }
     if (system.hasSpeechSettings) {
         // A computer has no engine to choose.
         val (title, help) = if (pointsWithMouse()) Res.string.settings_add_voice to system.voiceSteps else Res.string.settings_tts_system to Res.string.settings_tts_system_help

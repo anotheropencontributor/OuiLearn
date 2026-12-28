@@ -1,6 +1,7 @@
 # The Flatpak bundle of the desktop app, built by .github/workflows/desktop.yml from the app image
 # that `./gradlew :desktop:createDistributable` makes (packed as ouilearn-app.tar.gz beside this file).
-# eSpeak NG comes with it, because the sandbox can't reach the system's speech commands.
+# eSpeak NG comes with it for a computer where the app's own French voice doesn't work, because the
+# sandbox can't reach the system's speech commands.
 id: io.github.anotheropencontributor.ouilearn
 runtime: org.freedesktop.Platform
 runtime-version: '25.08'

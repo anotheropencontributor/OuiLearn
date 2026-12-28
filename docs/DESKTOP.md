@@ -119,13 +119,15 @@ On Linux and Windows, clicking a notification opens OuiLearn (on Linux through t
 
 ### Speech
 
-Speech uses the computer's own voices. When there is no French voice, nothing is read. **Listen** on a text and **Settings** say how to add one: on Windows and a Mac a button opens the system's settings, and on Linux the text gives the command for `apt`, `dnf`, `zypper`, or `pacman` (`ComputerSettings`). When a word can't be read, a message says so once each time the app is opened.
+The Linux packages bring a French voice. On Windows and a Mac, speech uses the computer's own voices. When there is no French voice, nothing is read. **Listen** on a text and **Settings** then say how to add one, and a button opens the system's settings (`ComputerSettings`). When a word can't be read, a message says so once each time the app is opened.
 
 | System | Voices |
 | --- | --- |
-| Linux | Speech Dispatcher, or eSpeak NG where Speech Dispatcher isn't installed, doesn't start, or lists no French voice, since it reads nothing then and reports no error. [Pied](https://pied.mikeasoft.com) adds a natural voice from Piper to Speech Dispatcher, for the whole computer. Speech Dispatcher gives that voice its text in Latin-1, so OuiLearn writes œ as oe for it. The Flatpak brings eSpeak NG, which sounds robotic and has no Québec accent, and can't reach the computer's own voices |
+| Linux | Siwis, a natural voice from France, for either accent. A voice that the learner has added to Speech Dispatcher is used instead, unless eSpeak NG, which sounds robotic, is among the programs that have a French one. [Pied](https://pied.mikeasoft.com), for example, adds one to the whole computer. Speech Dispatcher gives such a voice its text in Latin-1, so OuiLearn writes œ as oe for it. If Siwis doesn't work, Speech Dispatcher reads, or eSpeak NG where Speech Dispatcher isn't installed, doesn't start, or lists no French voice. The Flatpak can't reach the computer's own voices, and brings eSpeak NG for that case |
 | macOS | The French voices, such as Thomas for France and Amélie for Québec, when they are installed. One downloaded in a better quality (Premium or Enhanced) comes first. The robotic ones macOS 13 added, such as Eddy and Flo, are used only when there is no other |
 | Windows | The Windows speech voices, once a French one is added. An installer can't bring one: an MSIX package installs only itself, and the MSI asks for no administrator. The Québec voices are in Windows' newer list (OneCore), which the app asks when the older one has none for the accent |
+
+`desktop/packaging/french-voice` makes the Linux voice. `build.sh` builds [Piper](https://github.com/OHF-Voice/piper1-gpl), which reads with Siwis, and `french-voice.cpp`, the program the app calls: `ouilearn-french-voice <speed>`, with the text on its input. It plays through PulseAudio, which PipeWire stands in for on most systems. It exits with 0 once it has read, with 4 when it can't play sound, and with anything else when the voice doesn't work. In both cases the computer's own voice reads, after a 4 only that one text, since eSpeak NG can also play without PulseAudio. The packages keep it in the `french-voice` folder of the app's resources. A build without that folder reads with the computer's own voices.
 
 ### Clock and time zone
 
@@ -178,7 +180,7 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 - the installers
 - the portable Windows zip, which is the app folder from `createDistributable` with a launcher that sets `ouilearn.data` to the `data` folder beside it
 - the Microsoft Store package (see [MICROSOFT_STORE.md](MICROSOFT_STORE.md))
-- the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG built in
+- the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG to fall back on
 
 It runs on every pull request that changes the desktop app or the Gradle build files, on demand, and for each release. For a release, the Release workflow runs it on the release's commit and attaches the files, renamed after the release tag, to the draft.
 
@@ -186,7 +188,7 @@ Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `
 
 The `.rpm` keeps OuiLearn in the applications menu through an update, which takes some work. As jpackage writes it, the package adds the menu entry after installing and removes it before uninstalling, and since an update runs the old version's removal last, the entry would be lost each time. So `linuxPackageFiles` in `desktop/build.gradle.kts` writes the spec from jpackage's own template with two changes: the entry is added once the whole update is done (`%posttrans`), and removed only when the package is uninstalled. The Desktop packages workflow installs the `.rpm`, installs it again over itself, and checks that the entry is still there. The `.deb` runs its scripts the other way round and needs no change.
 
-The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It also has them recommend a voice (Speech Dispatcher or eSpeak NG) and GTK 3.
+The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It also has them recommend the voices to fall back on (Speech Dispatcher or eSpeak NG) and GTK 3.
 
 On Linux the launcher limits Java's heap to 768 MB and has Java and the system's allocator hand back what is free while the app rests (`linuxMemory`). SQLite's library unpacks itself into the temporary folder at each start, and Windows can't delete it while it is in use, so the app deletes there what earlier starts left (`OldLibraries.kt`).
 

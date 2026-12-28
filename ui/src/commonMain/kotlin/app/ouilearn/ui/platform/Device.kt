@@ -41,9 +41,6 @@ interface SystemSettings {
 
     /** Where a French voice comes from on this system, and how to add one. */
     val voiceSteps: StringResource get() = Res.string.voice_steps
-
-    /** The command that installs one, for [voiceSteps] to give. */
-    val voiceCommand: String get() = ""
 }
 
 @Composable

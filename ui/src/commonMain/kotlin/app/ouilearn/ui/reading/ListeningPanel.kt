@@ -274,7 +274,7 @@ private fun NoVoice(listening: Listening, ground: Color) {
                 Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
                     Text(stringResource(Res.string.listen_no_voice), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        stringResource(system.voiceSteps, system.voiceCommand) + "\n" + stringResource(Res.string.listen_no_voice_help),
+                        stringResource(system.voiceSteps) + "\n" + stringResource(Res.string.listen_no_voice_help),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

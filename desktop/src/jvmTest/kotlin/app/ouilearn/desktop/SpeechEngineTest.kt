@@ -118,6 +118,16 @@ class SpeechEngineTest {
         assertNull(SpeechEngine.find("Linux", onPath = { null }))
     }
 
+    @Test
+    fun siwisReadsTheTextFromItsInput() {
+        val siwis = SpeechEngine.find("Linux", onPath = { null }, own = "/app/voice")
+        assertEquals(SpeechEngine.Siwis("/app/voice"), siwis)
+        for (accent in VoiceAccent.entries) assertEquals(listOf("/app/voice", "0.8"), siwis?.command("-chat", accent, 0.8f))
+        assertEquals("-chat", siwis?.input("-chat"))
+        // Only Linux has it.
+        assertEquals(SpeechEngine.WindowsSpeech, SpeechEngine.find("Windows 11", own = "/app/voice"))
+    }
+
     /** Without a French voice it reads nothing and says that all went well. */
     @Test
     fun speechDispatcherIsAskedForItsFrenchVoices() {
@@ -130,10 +140,11 @@ class SpeechEngineTest {
             "generic" to titles,
         )
 
-        fun find(vararg programs: String, espeak: Boolean = false) = SpeechEngine.find(
+        fun find(vararg programs: String, espeak: Boolean = false, own: String? = null) = SpeechEngine.find(
             "Linux",
             onPath = { if (it == "spd-say" || espeak && it == "espeak-ng") "/usr/bin/$it" else null },
             ask = { command -> if ("--list-output-modules" in command) "OUTPUT MODULES\n" + programs.joinToString("\n") else voices[command[2]] },
+            own = own,
         )
         assertEquals(false, find("openjtalk")?.french)
         assertIs<SpeechEngine.ESpeak>(find("openjtalk", espeak = true))
@@ -141,6 +152,16 @@ class SpeechEngineTest {
         for (program in listOf("festival", "rhvoice")) assertEquals(true, find(program)?.french, program)
         // One that doesn't list its voices may have a French one.
         assertEquals(true, find("openjtalk", "generic")?.french)
+
+        // The voice of the packages stands back only for one that the learner has added.
+        val siwis = "/opt/ouilearn/lib/app/resources/french-voice/ouilearn-french-voice"
+        for (programs in listOf(listOf("espeak-ng"), listOf("espeak-ng", "rhvoice"), listOf("openjtalk"), listOf("generic"))) {
+            assertEquals(siwis, assertIs<SpeechEngine.Siwis>(find(*programs.toTypedArray(), own = siwis), "$programs").path)
+        }
+        assertIs<SpeechEngine.Siwis>(assertIs<SpeechEngine.SpeechDispatcher>(find("openjtalk", "rhvoice", own = siwis)).otherwise)
+        assertIs<SpeechEngine.SpeechDispatcher>(find("espeak-ng", espeak = true, own = siwis)?.otherwise)
+        assertIs<SpeechEngine.ESpeak>(find("openjtalk", espeak = true, own = siwis)?.otherwise)
+        assertNull(find("openjtalk", own = siwis)?.otherwise, "it would say that it has read")
 
         fun answers(ask: (List<String>) -> String?) = SpeechEngine.find("Linux", onPath = { if (it == "spd-say") it else null }, ask = ask)?.french
         assertEquals(false, answers { null }, "it doesn't start")

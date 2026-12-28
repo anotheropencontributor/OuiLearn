@@ -24,12 +24,18 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.reading.OwnParagraph
@@ -74,6 +80,7 @@ import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.stats.ProgressPart
+import app.ouilearn.ui.theme.LocalAnimations
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.test.Test
@@ -392,6 +399,24 @@ class WhilePagesLoadTest : RoundTests() {
         runBlocking { container.study.setFlag("lx-voiture-noun", Flag.Mastered, container.settings.current()) }
         play(page(WordsRoute(show = "Known"))) {
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("I know it") and hasContentDescription("Marked by you"), useUnmergedTree = false).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
+    /** The rows of a short list slide when it changes. A letter typed stops that, which isn't another list yet. */
+    @Test
+    fun theWordsStayInPlaceUntilWhatIsTypedIsFound() = play({ CompositionLocalProvider(LocalAnimations provides true) { page(WordsRoute(part = "Expressions", family = "Animals"))() } }) {
+        fun rows() = onAllNodes(hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())).fetchSemanticsNodes()
+            .map { row -> row.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text to row.boundsInRoot.top }
+        waitUntil(timeoutMillis = 30_000) { rows().size > 4 }
+        waitForIdle()
+        onAllNodes(hasScrollToIndexAction()).onLast().performScrollToIndex(60)
+        waitForIdle()
+        val before = rows()
+        mainClock.autoAdvance = false
+        onNode(hasSetTextAction()).performTextInput("a")
+        repeat(5) { frame ->
+            mainClock.advanceTimeByFrame()
+            assertEquals(before, rows(), "frame $frame")
         }
     }
 

@@ -603,7 +603,7 @@ fun WordListScreen(
                                 listState.requestScrollToItem(0)
                             }
                         }
-                        val builtRows = builtInSteps(items.orEmpty(), results?.filter?.takeIf { it.query.isEmpty() && motion == null }, listState)
+                        val builtRows = builtInSteps(items.orEmpty(), results?.filter?.takeIf { it.query.isEmpty() }, listState, slides = motion != null)
                         app.ouilearn.ui.components.LazyScrollCueBox(
                             state = listState,
                             fadeColor = MaterialTheme.colorScheme.background,
@@ -801,15 +801,19 @@ fun WordListScreen(
 /**
  * [rows], with those on screen put in a few on each frame whenever [list] is another one: a screenful at once
  * is more than one frame has time for. The rows of the list before stay under them until their turn comes, so
- * the page is never empty in between. A list that is there from the start, as on coming back to it, or that has
- * no [list] is whole at once.
+ * the page is never empty in between. A list that is there from the start, as on coming back to it, that has no
+ * [list], or whose rows slide into place ([slides]) is whole at once. So is one that doesn't open at its top:
+ * with only its first rows it would lose its place.
  */
 @Composable
-private fun builtInSteps(rows: List<BrowseItem>, list: Any?, state: LazyListState): List<BrowseItem> {
+private fun builtInSteps(rows: List<BrowseItem>, list: Any?, state: LazyListState, slides: Boolean): List<BrowseItem> {
     val last = remember { arrayOf<List<BrowseItem>?>(null) }
     val before = remember(list) {
         val shown = last[0]
-        if (shown == null || list == null) null else Snapshot.withoutReadObservation { state.rowsOnScreen(shown) }
+        if (shown == null || list == null || slides) null else Snapshot.withoutReadObservation {
+            val atTop = state.firstVisibleItemIndex == 0 && state.firstVisibleItemScrollOffset == 0
+            if (atTop) state.rowsOnScreen(shown) else null
+        }
     }
     var built by remember(list) { mutableIntStateOf(if (before == null) Int.MAX_VALUE else ROWS_AT_ONCE) }
     LaunchedEffect(list) {

@@ -63,6 +63,7 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -72,6 +73,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -230,6 +232,7 @@ import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.wordInPane
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -261,11 +264,12 @@ fun WordListScreen(
     wordPane: WordPane? = null,
 ) {
     val vm = appViewModel { BrowseViewModel(it.deck, it.deckReady, it.settings, it.speaker, it.study, if (lookUp != null) BrowseFilter(query = lookUp) else start) }
-    val loaded by vm.results.collectAsStateWithLifecycle()
+    val loaded = vm.results.collectAsStateWithLifecycle()
     // Reading every word takes longer than the page takes to slide in, and the first rows would stop it on the way.
+    // Nothing here may read [loaded] or [busy] until then either, or the page is composed again as the words come.
     val slidIn = slidIn()
-    val made = loaded.takeIf { slidIn }
-    val busy by vm.busy.collectAsStateWithLifecycle()
+    val made = if (slidIn) loaded.value else null
+    val busy = vm.busy.collectAsStateWithLifecycle()
     // Shown only when the list takes a moment, so a quick search doesn't flash a bar.
     var showBusy by remember { mutableStateOf(false) }
     val filter by vm.filter.collectAsStateWithLifecycle()
@@ -293,13 +297,16 @@ fun WordListScreen(
         val results = lists.shown
         val listState = lists.state
         // Once shown, it stays until the list is on the page: gone while the first rows are built, it would leave the page empty.
-        val arriving = loaded != null && results !== loaded
-        LaunchedEffect(busy, arriving) {
-            if (busy) {
-                kotlinx.coroutines.delay(250)
-                showBusy = true
-            } else if (!arriving) {
-                showBusy = false
+        val listed by rememberUpdatedState(results)
+        val arriving = remember { derivedStateOf { loaded.value.let { it != null && it !== listed } } }
+        LaunchedEffect(Unit) {
+            snapshotFlow { busy.value to arriving.value }.collectLatest { (busy, arriving) ->
+                if (busy) {
+                    kotlinx.coroutines.delay(250)
+                    showBusy = true
+                } else if (!arriving) {
+                    showBusy = false
+                }
             }
         }
         // Moving thousands of rows at once costs more than it shows: long lists change without the slide.
@@ -778,7 +785,7 @@ fun WordListScreen(
                                 }
                             }
                             // The first list gets the spinner above; a list being remade keeps its rows, and they stay where they are under a thin bar.
-                            if (showBusy && (busy || arriving) && results != null) {
+                            if (showBusy && results != null && (busy.value || arriving.value)) {
                                 LinearProgressIndicator(
                                     modifier = Modifier
                                         .align(Alignment.TopCenter)

@@ -50,6 +50,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateMapOf
@@ -117,6 +118,7 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PagePlace
 import app.ouilearn.ui.components.PagesPlace
+import app.ouilearn.ui.components.PagesReading
 import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.Swipe
@@ -469,6 +471,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         // the page itself is left alone, which would otherwise be late for a frame just then.
         val same = remember(route) { route }
         val swipe: SwipeFrame = remember(nav, back) { { enabled, content -> SwipeBack(nav, back, enabled, content) } }
+        DisposableEffect(back) {
+            PagesReading.open()
+            onDispose {}
+        }
         GivesFocusBack(pageKeys, wanted = { tabIndex(nav.currentDestination) < 0 }) {
             RouteScreen(same, navigator, tabState.value, swipe)
         }

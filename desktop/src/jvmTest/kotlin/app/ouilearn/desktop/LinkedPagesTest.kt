@@ -333,10 +333,12 @@ class LinkedPagesTest {
                 val other = hasText("facile") and hasClickAction()
                 waitUntil("the opposite opens", timeoutMillis = 30_000) { onAllNodes(other).fetchSemanticsNodes().isNotEmpty() }
                 onAllNodes(other).onFirst().performScrollTo()
+                assertFalse(shows("Back"))
                 mainClock.autoAdvance = false
                 onAllNodes(other).onFirst().performTouchInput { click() }
-                // The other word slides in, with the card still beside it.
-                waitUntil("both pages", timeoutMillis = 30_000) { mainClock.advanceTimeByFrame(); shows(meaning(2)) && shows(GRADE) }
+                // The other word slides in, with the card still beside it. Its bar is there from the start, while its
+                // text is read meanwhile and can come after the slide, which goes by the clock of the test.
+                waitUntil("both pages", timeoutMillis = 30_000) { mainClock.advanceTimeByFrame(); shows("Back") && shows(GRADE) }
                 press(Key.Three)
                 onAllNodes(other).onFirst().performTouchInput { click() }
                 mainClock.advanceTimeByFrame()

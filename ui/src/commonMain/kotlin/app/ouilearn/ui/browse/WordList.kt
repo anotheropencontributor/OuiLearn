@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
@@ -68,6 +69,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
@@ -82,8 +84,10 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
@@ -102,6 +106,7 @@ import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.EntryRow
@@ -259,7 +264,7 @@ fun WordListScreen(
     val loaded by vm.results.collectAsStateWithLifecycle()
     // Reading every word takes longer than the page takes to slide in, and the first rows would stop it on the way.
     val slidIn = slidIn()
-    val results = loaded.takeIf { slidIn }
+    val made = loaded.takeIf { slidIn }
     val busy by vm.busy.collectAsStateWithLifecycle()
     // Shown only when the list takes a moment, so a quick search doesn't flash a bar.
     var showBusy by remember { mutableStateOf(false) }
@@ -277,10 +282,7 @@ fun WordListScreen(
     val settings by vm.settings.collectAsStateWithLifecycle()
     val wordSheet by vm.words.sheet.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
-    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     val loadingLabel = stringResource(Res.string.browse_loading)
-    // Moving thousands of rows at once costs more than it shows: long lists change without the slide.
-    val animate = LocalAnimations.current && (results?.items?.size ?: 0) <= 400
     var showFilters by rememberSaveable { mutableStateOf(false) }
     var showSort by rememberSaveable { mutableStateOf(false) }
 
@@ -295,6 +297,13 @@ fun WordListScreen(
         val listWidth = listWidth(maxWidth, fold)
         val twoPane = wordPane != null && listWidth != null
         val short = maxHeight / LocalDensity.current.fontScale < SHORT_LIST || filter.activeCount > MOST_FIXED
+        val lists = rememberTurns(made, atOnce = short)
+        val results = lists.shown
+        val listState = lists.state
+        // Moving thousands of rows at once costs more than it shows: long lists change without the slide.
+        val animate = LocalAnimations.current && results.slides
+        // What only the expressions have above them comes and goes with them. A moment sooner, it would move the rows that are about to go.
+        val chosen = if (results == null || results.filter.part == filter.part) filter else results.filter
         val pick: (BrowseItem, String) -> Unit = { item, name ->
             wordPane?.lookUp(name)
             selected = name
@@ -399,7 +408,7 @@ fun WordListScreen(
                         }
                         // When all of the cards were searched and none matches, there are no parts to choose between and nothing to sort.
                         // The filters stay, since they can add verb forms: « -erions » is in no card and in thousands of forms.
-                        val nothing = filter.searching && filter.part == ListPart.All && !filter.leavesOut && settings?.strictAccentsSearch != true && results?.items?.isEmpty() == true
+                        val nothing = chosen.searching && chosen.part == ListPart.All && !chosen.leavesOut && settings?.strictAccentsSearch != true && results?.items?.isEmpty() == true
                         // On a phone held sideways, with very large text, or with many filters, the choices scroll away with the words, which would have no room left.
                         val choices: @Composable () -> Unit = {
                             Column {
@@ -412,7 +421,7 @@ fun WordListScreen(
                                 }
                                 if (!nothing) {
                                     ConnectedChoices(
-                                        ListPart.entries.map { part -> ConnectedChoice(stringResource(part.label), part.icon, results?.counts?.of(part)) },
+                                        ListPart.entries.map { part -> ConnectedChoice(stringResource(part.label), part.icon, made?.counts?.of(part)) },
                                         selected = filter.part.ordinal,
                                         onSelect = { vm.part(ListPart.entries[it]) },
                                         padding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp),
@@ -425,13 +434,13 @@ fun WordListScreen(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     itemVerticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    if (filter.part == ListPart.Expressions) {
+                                    if (chosen.part == ListPart.Expressions) {
                                         Box {
                                             var showKinds by rememberSaveable { mutableStateOf(false) }
-                                            val name = kindsLabel(filter.kind)
+                                            val name = kindsLabel(chosen.kind)
                                             val description = stringResource(Res.string.browse_kind_shown, name)
                                             ChoiceChip(
-                                                selected = filter.kind != null,
+                                                selected = chosen.kind != null,
                                                 onClick = { showKinds = true },
                                                 label = { Text(name) },
                                                 trailingIcon = { Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(18.dp)) },
@@ -445,15 +454,15 @@ fun WordListScreen(
                                                 expanded = showKinds,
                                                 onDismissRequest = { showKinds = false },
                                                 options = listOf(null) + BrowseFilter.expressionKinds,
-                                                selected = filter.kind,
+                                                selected = chosen.kind,
                                                 label = { kindsLabel(it) },
                                                 onSelect = vm::kind,
                                                 help = { kind -> kindHelp(kind) },
                                             )
                                         }
                                     }
-                                    if (filter.families.isNotEmpty()) {
-                                        FamilyChip(filter.family, filter.families, results?.takeIf { it.filter.part == filter.part && it.filter.kind == filter.kind }?.families, stringResource(Res.string.family_help_browse), vm::family)
+                                    if (chosen.families.isNotEmpty()) {
+                                        FamilyChip(chosen.family, chosen.families, results?.takeIf { it.filter.part == chosen.part && it.filter.kind == chosen.kind }?.families, stringResource(Res.string.family_help_browse), vm::family)
                                     }
                                     if (!nothing) {
                                         Box {
@@ -570,7 +579,7 @@ fun WordListScreen(
                                             )
                                         }
                                     }
-                                    if (filter.canReset) {
+                                    if (chosen.canReset) {
                                         TextButton(onClick = vm::clearFilters) {
                                             Text(stringResource(Res.string.browse_clear_filters))
                                         }
@@ -579,19 +588,9 @@ fun WordListScreen(
                             }
                         }
                         if (!short) choices()
-                        val items = results?.items
-                        // The first list gets the spinner below; a list being remade keeps its rows under a thin bar.
-                        if (showBusy && items != null) {
-                            LinearProgressIndicator(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 4.dp)
-                                    .semantics { contentDescription = loadingLabel },
-                            )
-                        }
                         // Rows slide into place as a filter or the order changes. While something is typed the list
                         // changes with each letter, and rows still on their way from the last one couldn't be read.
-                        val motion = rememberRowMotion().takeIf { animate && filter.query.isEmpty() && results?.filter?.query.isNullOrEmpty() }
+                        val rowMotion = rememberRowMotion().takeIf { animate && filter.query.isEmpty() && results?.filter?.query.isNullOrEmpty() }
                         app.ouilearn.ui.components.ScrollToTopOnReselect(listState)
                         // A new search, filter or order starts at the top of its list, once that list is shown.
                         val scrolledFor = remember { arrayOf(filter) }
@@ -603,7 +602,6 @@ fun WordListScreen(
                                 listState.requestScrollToItem(0)
                             }
                         }
-                        val builtRows = builtInSteps(items.orEmpty(), results?.filter?.takeIf { it.query.isEmpty() }, listState, slides = motion != null)
                         app.ouilearn.ui.components.LazyScrollCueBox(
                             state = listState,
                             fadeColor = MaterialTheme.colorScheme.background,
@@ -614,155 +612,176 @@ fun WordListScreen(
                             val meaningLines = if (readingScale() >= 1.5f) 3 else 1
                             // French words in the card font, as on their pages.
                             val frenchRowStyle = ExampleStyle.copy(fontFamily = LocalCardFont.current)
-                            LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = tabPageBottom(16.dp))) {
-                                if (short) item(key = "list:choices") { choices() }
-                                if (items == null && showBusy) {
-                                    item(key = "list:loading") {
-                                        Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-                                            CircularProgressIndicator(Modifier.semantics { contentDescription = loadingLabel })
-                                        }
-                                    }
-                                }
-                                // The buttons above count every card; what is left of one part is counted here, beside its trainer.
-                                if (!items.isNullOrEmpty() && filter.part == ListPart.Expressions) {
-                                    item(key = "list:count") {
-                                        Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            Text(
-                                                pluralStringResource(Res.plurals.browse_result_count, items.size, grouped(items.size)),
-                                                style = MaterialTheme.typography.labelMedium,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.weight(1f),
-                                            )
-                                            TextButton(
-                                                onClick = {
-                                                    val family = filter.family?.family
-                                                    val type = filter.kind ?: family?.group?.type
-                                                    onPractise(PhraseKind.entries.firstOrNull { type in it.types } ?: PhraseKind.Expressions, family)
-                                                },
-                                                modifier = Modifier.heightIn(min = 48.dp),
-                                            ) {
-                                                Text(stringResource(Res.string.today_practise))
-                                            }
-                                        }
-                                    }
-                                }
-                                // Read before the cards, they would stand at the top alone, and the count would then come in out of sight above them.
-                                if (items != null && lessons.isNotEmpty()) {
-                                    item(key = "list:lessons") {
-                                        val french = frenchUi()
-                                        RelatedLinks(
-                                            stringResource(Res.string.links_lessons),
-                                            lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) },
-                                            onOpenLink,
-                                            Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
-                                        )
-                                    }
-                                }
-                                if (items != null && items.isEmpty()) {
-                                    item(key = "list:empty") {
-                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                            Text(stringResource(Res.string.browse_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                            val query = filter.query.trim()
-                                            if (filter.leavesOut) {
-                                                OutlinedButton(onClick = { vm.clearFilters(everyLevel = true) }, shapes = pressShapes()) {
-                                                    Text(stringResource(Res.string.browse_clear_filters))
-                                                }
-                                            } else if (query.isNotEmpty() && results.counts.of(ListPart.All) == 0) {
-                                                // Nothing in the decks: offer to make it a card of the learner's own, already filled in.
-                                                OutlinedButton(onClick = { onAdd(query) }, shapes = pressShapes()) {
-                                                    Text(stringResource(Res.string.browse_add_own, query), textAlign = TextAlign.Center)
+                            for (turn in lists.turns) {
+                                key(turn.place) {
+                                    val list = turn.list
+                                    val items = list?.items
+                                    val motion = rowMotion.takeIf { turn.shown }
+                                    // Those of the family listed before stay with it until its words go.
+                                    val ownLessons = remember { arrayOf(emptyList<Lesson>()) }
+                                    if (list == null || list.filter.family == filter.family) ownLessons[0] = lessons
+                                    // scroll-cue: the box around both lists shows the cue of the one in sight.
+                                    LazyColumn(state = turn.state, modifier = Modifier.fillMaxSize().placedIf(turn.shown), contentPadding = PaddingValues(bottom = tabPageBottom(16.dp))) {
+                                        if (short) item(key = "list:choices") { choices() }
+                                        if (items == null && showBusy) {
+                                            item(key = "list:loading") {
+                                                Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
+                                                    CircularProgressIndicator(Modifier.semantics { contentDescription = loadingLabel })
                                                 }
                                             }
                                         }
-                                    }
-                                }
-                                items(builtRows, key = { it.key }) { item ->
-                                    when (item) {
-                                        is BrowseItem.Grammar -> {
-                                            val g = item.word
-                                            Column(moving(motion)) {
-                                                // Laid out like a card's row, and opens a page of its own like a card does.
-                                                ListItem(
-                                                    content = { Text(saidInFrench(fr(g.term)), style = frenchRowStyle) },
-                                                    supportingContent = { Text(en(g.gloss), maxLines = meaningLines, overflow = TextOverflow.Ellipsis) },
-                                                    trailingContent = {
-                                                        Text(g.level.name, style = MaterialTheme.typography.labelMedium)
-                                                    },
-                                                    colors = rowColors(twoPane && item.key == selectedRow),
-                                                    verticalAlignment = Alignment.Top,
-                                                    modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openGrammar(item) },
+                                        // The buttons above count every card; what is left of one part is counted here, beside its trainer.
+                                        if (!items.isNullOrEmpty() && list.filter.part == ListPart.Expressions) {
+                                            item(key = "list:count") {
+                                                Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                                    Text(
+                                                        pluralStringResource(Res.plurals.browse_result_count, items.size, grouped(items.size)),
+                                                        style = MaterialTheme.typography.labelMedium,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        modifier = Modifier.weight(1f),
+                                                    )
+                                                    TextButton(
+                                                        onClick = {
+                                                            val family = list.filter.family?.family
+                                                            val type = list.filter.kind ?: family?.group?.type
+                                                            onPractise(PhraseKind.entries.firstOrNull { type in it.types } ?: PhraseKind.Expressions, family)
+                                                        },
+                                                        modifier = Modifier.heightIn(min = 48.dp),
+                                                    ) {
+                                                        Text(stringResource(Res.string.today_practise))
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        // Read before the cards, they would stand at the top alone, and the count would then come in out of sight above them.
+                                        if (items != null && ownLessons[0].isNotEmpty()) {
+                                            item(key = "list:lessons") {
+                                                val french = frenchUi()
+                                                RelatedLinks(
+                                                    stringResource(Res.string.links_lessons),
+                                                    ownLessons[0].map { AppLink(LinkKind.Lesson, it.id, it.title(french)) },
+                                                    onOpenLink,
+                                                    Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
                                                 )
-                                                HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                                             }
                                         }
-                                        is BrowseItem.VerbForm -> {
-                                            Column(moving(motion)) {
-                                                WordMenu(
-                                                    word = { WordMenuState(item.entryId, item.form, canAdd = false, flag = null) },
-                                                    onOpen = { openEntry(item, item.entryId) },
-                                                ) {
-                                                    ListItem(
-                                                        content = {
-                                                            TermAndTags(fr(item.form), frenchRowStyle) {
-                                                                Tag(
-                                                                    stringResource(Res.string.browse_verb_form),
-                                                                    MaterialTheme.colorScheme.surfaceContainerHighest,
-                                                                    MaterialTheme.colorScheme.onSurfaceVariant,
-                                                                )
-                                                            }
-                                                        },
-                                                        supportingContent = {
-                                                            Text(
-                                                                stringResource(Res.string.browse_verb_form_of, fr(item.infinitive), en(item.gloss)),
-                                                                maxLines = 1,
-                                                                overflow = TextOverflow.Ellipsis,
-                                                            )
-                                                        },
-                                                        // The verb's level and tags: a form of an excluded verb is excluded too.
-                                                        trailingContent = { RowTags(item.row, settings) },
-                                                        colors = rowColors(twoPane && item.key == selectedRow),
-                                                        verticalAlignment = Alignment.Top,
-                                                        modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openEntry(item, item.entryId) },
-                                                    )
+                                        if (items != null && items.isEmpty()) {
+                                            item(key = "list:empty") {
+                                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                                    Text(stringResource(Res.string.browse_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                    val query = filter.query.trim()
+                                                    if (filter.leavesOut) {
+                                                        OutlinedButton(onClick = { vm.clearFilters(everyLevel = true) }, shapes = pressShapes()) {
+                                                            Text(stringResource(Res.string.browse_clear_filters))
+                                                        }
+                                                    } else if (query.isNotEmpty() && list.counts.of(ListPart.All) == 0) {
+                                                        // Nothing in the decks: offer to make it a card of the learner's own, already filled in.
+                                                        OutlinedButton(onClick = { onAdd(query) }, shapes = pressShapes()) {
+                                                            Text(stringResource(Res.string.browse_add_own, query), textAlign = TextAlign.Center)
+                                                        }
+                                                    }
                                                 }
-                                                HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                                             }
                                         }
-                                        is BrowseItem.Entry -> {
-                                            val browseRow = item.browseRow
-                                            val row = browseRow.row
-                                            Column(moving(motion)) {
-                                                WordMenu(word = { row.menuState() }, onOpen = { openEntry(item, row.id) }) {
-                                                    ListItem(
-                                                        content = {
-                                                            TermAndTags(fr(row.term), frenchRowStyle) {
-                                                                // « fin de semaine » and « week-end » have the same meaning beside them.
-                                                                CardTags(region = row.regional() ?: Region.All, gender = Gender.entries.firstOrNull { it.name == row.gender })
-                                                            }
-                                                        },
-                                                        supportingContent = {
-                                                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                                                Text(en(browseRow.gloss), maxLines = meaningLines, overflow = TextOverflow.Ellipsis)
-                                                                browseRow.matchedForm?.let { form ->
+                                        items(turn.rows, key = { it.key }) { item ->
+                                            when (item) {
+                                                is BrowseItem.Grammar -> {
+                                                    val g = item.word
+                                                    Column(moving(motion)) {
+                                                        // Laid out like a card's row, and opens a page of its own like a card does.
+                                                        ListItem(
+                                                            content = { Text(saidInFrench(fr(g.term)), style = frenchRowStyle) },
+                                                            supportingContent = { Text(en(g.gloss), maxLines = meaningLines, overflow = TextOverflow.Ellipsis) },
+                                                            trailingContent = {
+                                                                Text(g.level.name, style = MaterialTheme.typography.labelMedium)
+                                                            },
+                                                            colors = rowColors(twoPane && item.key == selectedRow),
+                                                            verticalAlignment = Alignment.Top,
+                                                            modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openGrammar(item) },
+                                                        )
+                                                        HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                                                    }
+                                                }
+                                                is BrowseItem.VerbForm -> {
+                                                    Column(moving(motion)) {
+                                                        WordMenu(
+                                                            word = { WordMenuState(item.entryId, item.form, canAdd = false, flag = null) },
+                                                            onOpen = { openEntry(item, item.entryId) },
+                                                        ) {
+                                                            ListItem(
+                                                                content = {
+                                                                    TermAndTags(fr(item.form), frenchRowStyle) {
+                                                                        Tag(
+                                                                            stringResource(Res.string.browse_verb_form),
+                                                                            MaterialTheme.colorScheme.surfaceContainerHighest,
+                                                                            MaterialTheme.colorScheme.onSurfaceVariant,
+                                                                        )
+                                                                    }
+                                                                },
+                                                                supportingContent = {
                                                                     Text(
-                                                                        stringResource(Res.string.browse_matched_form, fr(form)),
-                                                                        style = MaterialTheme.typography.labelSmall,
-                                                                        color = MaterialTheme.colorScheme.primary,
+                                                                        stringResource(Res.string.browse_verb_form_of, fr(item.infinitive), en(item.gloss)),
+                                                                        maxLines = 1,
+                                                                        overflow = TextOverflow.Ellipsis,
                                                                     )
-                                                                }
-                                                            }
-                                                        },
-                                                        trailingContent = { RowTags(row, settings) },
-                                                        colors = rowColors(twoPane && item.key == selectedRow),
-                                                        verticalAlignment = Alignment.Top,
-                                                        modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openEntry(item, row.id) },
-                                                    )
+                                                                },
+                                                                // The verb's level and tags: a form of an excluded verb is excluded too.
+                                                                trailingContent = { RowTags(item.row, settings) },
+                                                                colors = rowColors(twoPane && item.key == selectedRow),
+                                                                verticalAlignment = Alignment.Top,
+                                                                modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openEntry(item, item.entryId) },
+                                                            )
+                                                        }
+                                                        HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                                                    }
                                                 }
-                                                HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                                                is BrowseItem.Entry -> {
+                                                    val browseRow = item.browseRow
+                                                    val row = browseRow.row
+                                                    Column(moving(motion)) {
+                                                        WordMenu(word = { row.menuState() }, onOpen = { openEntry(item, row.id) }) {
+                                                            ListItem(
+                                                                content = {
+                                                                    TermAndTags(fr(row.term), frenchRowStyle) {
+                                                                        // « fin de semaine » and « week-end » have the same meaning beside them.
+                                                                        CardTags(region = row.regional() ?: Region.All, gender = Gender.entries.firstOrNull { it.name == row.gender })
+                                                                    }
+                                                                },
+                                                                supportingContent = {
+                                                                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                                                        Text(en(browseRow.gloss), maxLines = meaningLines, overflow = TextOverflow.Ellipsis)
+                                                                        browseRow.matchedForm?.let { form ->
+                                                                            Text(
+                                                                                stringResource(Res.string.browse_matched_form, fr(form)),
+                                                                                style = MaterialTheme.typography.labelSmall,
+                                                                                color = MaterialTheme.colorScheme.primary,
+                                                                            )
+                                                                        }
+                                                                    }
+                                                                },
+                                                                trailingContent = { RowTags(row, settings) },
+                                                                colors = rowColors(twoPane && item.key == selectedRow),
+                                                                verticalAlignment = Alignment.Top,
+                                                                modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, panes.openRow) { openEntry(item, row.id) },
+                                                            )
+                                                        }
+                                                        HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                                                    }
+                                                }
                                             }
                                         }
                                     }
                                 }
+                            }
+                            // The first list gets the spinner above; a list being remade keeps its rows, and they stay where they are under a thin bar.
+                            if (showBusy && results != null) {
+                                LinearProgressIndicator(
+                                    modifier = Modifier
+                                        .align(Alignment.TopCenter)
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 4.dp)
+                                        .semantics { contentDescription = loadingLabel },
+                                )
                             }
                         }
                     }
@@ -801,45 +820,70 @@ fun WordListScreen(
     }
 }
 
-/**
- * [rows], with those on screen put in a few on each frame whenever [list] is another one: a screenful at once
- * is more than one frame has time for. The rows of the list before stay under them until their turn comes, so
- * the page is never empty in between. A list that is there from the start, as on coming back to it, that has no
- * [list], or whose rows slide into place ([slides]) is whole at once. So is one that doesn't open at its top:
- * with only its first rows it would lose its place.
- */
-@Composable
-private fun builtInSteps(rows: List<BrowseItem>, list: Any?, state: LazyListState, slides: Boolean): List<BrowseItem> {
-    val last = remember { arrayOf<List<BrowseItem>?>(null) }
-    val before = remember(list) {
-        val shown = last[0]
-        if (shown == null || list == null || slides) null else Snapshot.withoutReadObservation {
-            val atTop = state.firstVisibleItemIndex == 0 && state.firstVisibleItemScrollOffset == 0
-            if (atTop) state.rowsOnScreen(shown) else null
-        }
-    }
-    var built by remember(list) { mutableIntStateOf(if (before == null) Int.MAX_VALUE else ROWS_AT_ONCE) }
-    LaunchedEffect(list) {
-        while (built < Int.MAX_VALUE) {
-            withFrameNanos {}
-            built = if (built > state.layoutInfo.visibleItemsInfo.size) Int.MAX_VALUE else built + ROWS_AT_ONCE
-        }
-    }
-    val now = if (before == null || built >= rows.size) rows else {
-        val new = rows.subList(0, built)
-        new + before.drop(built).filter { old -> new.none { it.key == old.key } }
-    }
-    last[0] = now
-    return now
+/** A list of words at one of the two [place]s of the page: the one [shown], or the next one, of which a few more [rows] are built on each frame. */
+private class ListTurn(val place: Int, val state: LazyListState, val list: BrowseResults?, val rows: List<BrowseItem>, val shown: Boolean)
+
+private class ListTurns(val turns: List<ListTurn>) {
+    private val now = turns.first { it.shown }
+    val shown: BrowseResults? get() = now.list
+    val state: LazyListState get() = now.state
 }
 
-/** Those of [rows] that are on screen. What stands above the words in their list has places of its own. */
-private fun LazyListState.rowsOnScreen(rows: List<BrowseItem>): List<BrowseItem> {
-    val above = layoutInfo.totalItemsCount - rows.size
-    return layoutInfo.visibleItemsInfo.mapNotNull { rows.getOrNull(it.index - above) }
+/**
+ * Has the list on the page give way to the one just [made] in a single frame. A screenful of rows is more than
+ * one frame has time for, so another list is built out of sight first, a few rows on each, while the one before
+ * stays as it is. The page takes a list at once, in the same place, while something is typed, where short lists
+ * slide their rows, and if the first one doesn't open at its top: with only its first rows it would lose its
+ * place. So it does with [atOnce], for a list that holds the buttons, which have to stay under the finger.
+ */
+@Composable
+private fun rememberTurns(made: BrowseResults?, atOnce: Boolean): ListTurns {
+    val states = listOf(rememberLazyListState(), rememberLazyListState())
+    var place by rememberSaveable { mutableIntStateOf(0) }
+    val shown = remember { arrayOf(made) }
+    val before = shown[0]
+    val waits = when {
+        made == null || atOnce -> false
+        before == null -> Snapshot.withoutReadObservation { states[place].firstVisibleItemIndex == 0 && states[place].firstVisibleItemScrollOffset == 0 }
+        made.filter == before.filter || made.filter.query != before.filter.query -> false
+        else -> made.filter.part != before.filter.part || !(LocalAnimations.current && made.slides && before.slides)
+    }
+    if (made != null && !waits) shown[0] = made
+    val next = made.takeIf { waits }
+    val newest by rememberUpdatedState(next)
+    val other = 1 - place
+    var built by remember(next?.filter) {
+        if (next != null) states[other].requestScrollToItem(0)
+        mutableIntStateOf(ROWS_AT_ONCE)
+    }
+    LaunchedEffect(next?.filter) {
+        while (true) {
+            val rows = newest?.items?.size ?: return@LaunchedEffect
+            withFrameNanos {}
+            if (built >= rows || built > states[other].layoutInfo.visibleItemsInfo.size) break
+            built += ROWS_AT_ONCE
+        }
+        shown[0] = newest ?: return@LaunchedEffect
+        place = other
+    }
+    return ListTurns(
+        listOfNotNull(
+            ListTurn(place, states[place], shown[0], shown[0]?.items.orEmpty(), shown = true),
+            next?.let { ListTurn(other, states[other], it, it.items.take(built), shown = false) },
+        ),
+    )
 }
 
 private const val ROWS_AT_ONCE = 2
+
+/** Whether a list is short enough for its rows to slide as it changes. */
+private val BrowseResults?.slides: Boolean get() = (this?.items?.size ?: 0) <= 400
+
+/** Has what isn't [shown] yet built and measured, but neither drawn nor pressed nor read out. */
+private fun Modifier.placedIf(shown: Boolean): Modifier = (if (shown) this else clearAndSetSemantics {}).layout { measurable, constraints ->
+    val whole = measurable.measure(constraints)
+    layout(whole.width, whole.height) { if (shown) whole.place(0, 0) }
+}
 
 /** A press on a row of the list. [focused] is the row with the keyboard focus, and [stepTo] moves it to the one [open] beside the list. */
 @Composable

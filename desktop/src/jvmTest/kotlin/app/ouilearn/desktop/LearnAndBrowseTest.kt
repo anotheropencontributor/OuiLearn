@@ -235,39 +235,58 @@ class LearnAndBrowseTest {
         }
     }
 
-    /** The rows of another list come in over a few frames, in place of those before: the page is never empty, and it starts at the top. */
+    /**
+     * All, words, and expressions change places in one frame: the rows, the choices for expressions alone, and the
+     * line with their number. Whichever went first would move the others.
+     */
     @Test
-    fun anotherPartOfTheListTakesThePlaceOfTheOneBefore() = withApp { app ->
-        runDesktopComposeUiTest(width = 412, height = 915) {
-            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-            click("Browse")
-            click("Words and expressions")
-            val row = hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())
-            fun rows() = onAllNodes(row).fetchSemanticsNodes().map { it.config.getOrNull(SemanticsProperties.Text)?.joinToString() }
-            fun part(name: String) = onAllNodes(hasContentDescription(name, substring = true) and isSelectable()).onFirst().performClick()
-            waitUntil(timeoutMillis = 30_000) { rows().size > 4 }
-            part("Words")
-            waitForIdle()
-            waitUntil(timeoutMillis = 30_000) { "à bientôt" !in rows().joinToString() }
-            val words = rows()
-            onAllNodes(hasScrollToIndexAction()).onLast().performScrollToIndex(300)
-            waitForIdle()
-            assertTrue(rows().first() != words.first(), "further down")
-            part("Expressions")
-            waitUntil(timeoutMillis = 30_000) { "à bientôt" in rows().joinToString() }
-            waitForIdle()
-            mainClock.autoAdvance = false
-            part("Words")
-            val full = words.size / 2
-            var changing = 0
-            waitUntil(timeoutMillis = 30_000) {
-                mainClock.advanceTimeByFrame()
-                val now = rows()
-                assertTrue(now.size >= full, "$now")
-                if (now.first() == words.first() && now.last() != words.last()) changing++
-                now == words
+    fun anotherPartOfTheListComesInAllAtOnce() {
+        for (animations in listOf(true, false)) withDesktopApp({ pastSetup(it).copy(animations = animations) }) { app ->
+            runDesktopComposeUiTest(width = 412, height = 915) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                click("Browse")
+                val inList = hasAnyAncestor(hasScrollToIndexAction())
+                val seen = hasClickAction() and inList or hasContentDescription("Kind: All kinds") or hasContentDescription("Filters") or hasText("results", substring = true)
+                fun page() = onAllNodes(seen).fetchSemanticsNodes().map { node ->
+                    (node.config.getOrNull(SemanticsProperties.Text) ?: node.config.getOrNull(SemanticsProperties.ContentDescription)).orEmpty().joinToString() to node.boundsInRoot.top
+                }
+                fun has(text: String) = page().any { text in it.first }
+                fun switch(name: String, where: String) {
+                    val before = page()
+                    onAllNodes(hasContentDescription(name, substring = true) and isSelectable()).onFirst().performClick()
+                    waitUntil("$name, $where", 10_000) {
+                        mainClock.advanceTimeByFrame()
+                        page() != before
+                    }
+                    val after = page()
+                    assertEquals(name == "Expressions", has("All kinds"), "$name, $where")
+                    assertEquals(name == "Expressions", has(" results"), "$name, $where")
+                    assertTrue(after.size > 8, "a page of rows: $name, $where, $after")
+                    repeat(30) { frame ->
+                        mainClock.advanceTimeByFrame()
+                        assertEquals(after, page(), "$name, $where, frame $frame")
+                    }
+                }
+                fun everyWay(where: String, names: List<String> = listOf("Words", "Expressions", "All", "Expressions", "Words", "All")) {
+                    waitUntil(where, 30_000) { page().size > 8 }
+                    mainClock.autoAdvance = false
+                    mainClock.advanceTimeBy(1_000)
+                    for (name in names) switch(name, "$where, animations $animations")
+                    mainClock.autoAdvance = true
+                }
+                click("Words and expressions")
+                everyWay("the whole list")
+                onAllNodes(hasScrollToIndexAction()).onLast().performScrollToIndex(300)
+                waitForIdle()
+                everyWay("from further down")
+                search("faire")
+                waitUntil("the search", 30_000) { page().first { it.first != "Filters" }.first.startsWith("faire") }
+                everyWay("a search")
+                click("Back")
+                click("Level")
+                // The most common cards of a level are all words, so the first page of all cards looks like the first page of words.
+                everyWay("a level", listOf("Expressions", "Words", "Expressions", "All"))
             }
-            assertTrue(changing > 0, "the rows come in over some frames")
         }
     }
 

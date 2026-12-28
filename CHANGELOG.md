@@ -12,7 +12,7 @@ This version makes the word list smoother. Your progress stays as it is.
 
 ### Browse and search
 
-- The word list opens more smoothly, and so does a change between **All**, **Words**, and **Expressions**. The rows come in a few at a time, from the top.
+- The word list opens more smoothly, and so does a change between **All**, **Words**, and **Expressions**.
 - The level stands at the same height in every row of the word list.
 
 ## 2.1.0 (versionCode 30)

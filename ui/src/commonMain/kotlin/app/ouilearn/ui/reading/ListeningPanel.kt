@@ -108,6 +108,7 @@ import app.ouilearn.ui.res.listen_slower
 import app.ouilearn.ui.res.listen_speed_help
 import app.ouilearn.ui.res.listen_stop
 import app.ouilearn.ui.res.listen_tap
+import app.ouilearn.ui.res.listen_tap_single
 import app.ouilearn.ui.res.listen_whole
 import app.ouilearn.ui.res.reading_paragraph_of
 import app.ouilearn.ui.res.settings_text_rate
@@ -197,7 +198,7 @@ private fun PlaceAndEnd(at: Int, paragraphs: Int, speed: Float, listening: Liste
 
 @Composable
 private fun HintOrBusy(ui: ListeningUi) {
-    if (ui.busy) Busy() else Text(stringResource(pointerWording(Res.string.listen_tap)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (ui.busy) Busy() else Text(stringResource(pointerWording(if (ui.single) Res.string.listen_tap_single else Res.string.listen_tap)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 /** Why nothing is heard, during a call say. */
@@ -366,9 +367,9 @@ internal fun ListenButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-/** A paragraph while the text is read aloud: the [current] one stands out, and a tap reads on from any of them. */
+/** A paragraph while the text is read aloud: the [current] one stands out, and a tap reads on from any of them, or only it if [single]. */
 @Composable
-internal fun HeardParagraph(french: String, footnote: String?, english: String?, current: Boolean, onClick: () -> Unit) {
+internal fun HeardParagraph(french: String, footnote: String?, english: String?, current: Boolean, single: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
     val ground by animateColorAsState(colors.secondaryContainer.copy(alpha = if (current) 1f else 0f), spec, label = "paragraph ground")
@@ -384,7 +385,7 @@ internal fun HeardParagraph(french: String, footnote: String?, english: String?,
             .clip(shape)
             .background(ground)
             .then(if (current && outline != null) Modifier.border(outline, shape) else Modifier)
-            .clickable(onClickLabel = stringResource(Res.string.listen_from_here), role = Role.Button, onClick = onClick)
+            .clickable(onClickLabel = stringResource(if (single) Res.string.action_listen else Res.string.listen_from_here), role = Role.Button, onClick = onClick)
             .semantics { selected = current }
             .padding(horizontal = HEARD_SIDE, vertical = HEARD_ABOVE),
         verticalArrangement = Arrangement.spacedBy(6.dp),

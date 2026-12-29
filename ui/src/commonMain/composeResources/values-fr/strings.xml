@@ -16,7 +16,6 @@
     <string name="action_done">Terminé</string>
     <string name="action_edit">Modifier</string>
     <string name="action_listen">Écouter</string>
-    <string name="action_stop_audio">Arrêter la lecture</string>
     <string name="action_scroll_down">Défiler vers le bas</string>
     <string name="action_more">Plus d’options</string>
     <string name="action_open_entry">Ouvrir la fiche</string>
@@ -1006,8 +1005,8 @@
     <string name="settings_speech_rate">Vitesse</string>
     <string name="settings_speech_rate_help">Pour les mots, les exemples et les leçons.</string>
     <string name="settings_text_rate">Vitesse des textes</string>
-    <string name="settings_text_rate_help">Pour les textes entiers lus à voix haute avec « Écouter ».</string>
-    <string name="settings_text_rate_level">Pour les textes entiers lus à voix haute avec « Écouter ». Aux niveaux A1 et A2, ils sont plus lents tant que vous n’avez pas choisi de vitesse.</string>
+    <string name="settings_text_rate_help">Pour les textes lus à voix haute, en entier ou un paragraphe à la fois.</string>
+    <string name="settings_text_rate_level">Pour les textes lus à voix haute, en entier ou un paragraphe à la fois. Aux niveaux A1 et A2, ils sont plus lents tant que vous n’avez pas choisi de vitesse.</string>
     <string name="settings_test_voice">Tester la voix</string>
     <string name="settings_add_voice">Ajouter une voix française</string>
     <string name="settings_test_sound">Tester le son</string>
@@ -2203,6 +2202,7 @@
     <string name="listen_to_text">Écouter un texte</string>
     <string name="listen_unfinished">Pas encore terminé</string>
     <string name="listen_tap">Touchez un paragraphe pour écouter à partir de là</string>
+    <string name="listen_tap_single">Touchez un paragraphe pour l’écouter</string>
     <string name="listen_from_here">Écouter à partir d’ici</string>
     <string name="listen_whole">Écouter tout le texte</string>
     <string name="listen_slower">Plus lent</string>
@@ -2817,6 +2817,7 @@
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>
     <string name="note_word_hint_click">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>
     <string name="listen_tap_click">Cliquez sur un paragraphe pour écouter à partir de là</string>
+    <string name="listen_tap_single_click">Cliquez sur un paragraphe pour l’écouter</string>
     <string name="settings_folder_general_click">Langue, votre français et rappels</string>
     <string name="settings_sounds_help_click">Des sons doux pour les bonnes réponses, les leçons terminées et l’objectif du jour</string>
     <string name="settings_reminder_help_open">Une notification, seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>

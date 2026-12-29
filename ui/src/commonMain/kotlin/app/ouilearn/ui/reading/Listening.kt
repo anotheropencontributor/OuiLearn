@@ -34,9 +34,16 @@ import kotlin.time.TimeSource
  * Where a text read aloud is: the paragraph it is [at], counted from 0 over the whole text, and
  * whether it is [playing]. The voice began, or begins again, [char] characters into that paragraph. It
  * is [quiet] when the device has no French voice to read it with, and [busy] when it keeps its sound
- * for something else, such as a call.
+ * for something else, such as a call. With [single] it pauses at the end of the paragraph.
  */
-data class ListeningUi(val at: Int, val playing: Boolean, val char: Int = 0, val quiet: Boolean = false, val busy: Boolean = false) {
+data class ListeningUi(
+    val at: Int,
+    val playing: Boolean,
+    val char: Int = 0,
+    val quiet: Boolean = false,
+    val busy: Boolean = false,
+    val single: Boolean = false,
+) {
     val place: HeardPlace get() = HeardPlace(at, char)
 }
 
@@ -79,12 +86,12 @@ class Listening(
     /** Characters a second at a speed of 1, as the last paragraphs were read. */
     private var pace = USUAL_PACE
 
-    /** Starts listening to [texts], a text's paragraphs, at the one numbered [from]. */
-    fun start(texts: List<String>, from: Int) {
+    /** Starts listening to [texts], a text's paragraphs, at the one numbered [from], and to no other if [single]. */
+    fun start(texts: List<String>, from: Int, single: Boolean = false) {
         if (texts.isEmpty()) return
         text = HeardText(texts.map(Speaker::paragraph))
         heard = false
-        play(from)
+        read(HeardPlace(from.coerceIn(text.paragraphs.indices)), single)
     }
 
     /** Goes to paragraph [at], and reads on from there unless it was paused. */
@@ -93,18 +100,31 @@ class Listening(
     /** Goes to [place], the start of a sentence, and reads on from there unless it was paused. */
     fun moveTo(place: HeardPlace) {
         val now = _state.value ?: return
-        if (now.playing) read(place) else _state.value = ListeningUi(place.paragraph, playing = false, char = place.char)
+        if (now.playing) read(place, now.single)
+        else _state.value = ListeningUi(place.paragraph, playing = false, char = place.char, single = now.single && !ended(now))
     }
 
-    /** Reads on from where it was paused. */
-    fun play() = read(_state.value?.place ?: HeardPlace(0))
+    /** Reads on from where it was paused. After a single paragraph that is the next one, and then all the others. */
+    fun play() {
+        val now = _state.value
+        when {
+            now == null -> read(HeardPlace(0), single = false)
+            !ended(now) -> read(now.place, now.single)
+            now.at < text.paragraphs.lastIndex -> read(HeardPlace(now.at + 1), single = false)
+            // Nothing comes after the last one, and hearing it alone isn't hearing the text to its end.
+            else -> read(HeardPlace(now.at), single = true)
+        }
+    }
 
-    /** Reads from the start of paragraph [from]. */
-    fun play(from: Int) = read(HeardPlace(from.coerceIn(text.paragraphs.indices)))
+    /** Reads from the start of paragraph [from], or only that one while single paragraphs are heard. */
+    fun play(from: Int) = read(HeardPlace(from.coerceIn(text.paragraphs.indices)), _state.value?.single == true)
 
-    private fun read(from: HeardPlace) {
+    /** Whether [now] is at the end of a paragraph heard by itself. */
+    private fun ended(now: ListeningUi) = now.single && !now.playing && now.char >= text.paragraphs[now.at].length
+
+    private fun read(from: HeardPlace, single: Boolean) {
         if (text.paragraphs.isEmpty()) return
-        _state.value = ListeningUi(from.paragraph, playing = true, char = from.char)
+        _state.value = ListeningUi(from.paragraph, playing = true, char = from.char, single = single)
         spoken = null
         val before = run
         run = scope.launch {
@@ -112,7 +132,7 @@ class Listening(
             before?.cancelAndJoin()
             val chosen = settings.current()
             val speed = chosen.textSpeed
-            val texts = text.paragraphs.drop(from.paragraph).mapIndexed { n, it -> if (n == 0) it.drop(from.char) else it }
+            val texts = text.paragraphs.drop(from.paragraph).take(if (single) 1 else Int.MAX_VALUE).mapIndexed { n, it -> if (n == 0) it.drop(from.char) else it }
             val end = speaker.read(texts, chosen.copy(speechRate = speed)) { n ->
                 if (n > 0) {
                     heard = true
@@ -125,8 +145,13 @@ class Listening(
             when (end) {
                 SpeechEnd.Finished -> {
                     learnPace()
-                    _state.value = null
-                    _finished.trySend(Unit)
+                    if (single) {
+                        heard = true
+                        _state.update { it?.copy(playing = false, char = text.paragraphs[it.at].length) }
+                    } else {
+                        _state.value = null
+                        _finished.trySend(Unit)
+                    }
                 }
                 SpeechEnd.Stopped -> hold()
                 SpeechEnd.NoVoice -> _state.update { it?.copy(playing = false, quiet = true) }
@@ -156,7 +181,7 @@ class Listening(
             settings.update { it.copy(textRate = speed) }
             // Started since, it has the new speed already.
             val now = _state.value?.takeIf { playing && it.playing } ?: return@launch
-            read(HeardPlace(now.at, sentence()))
+            read(HeardPlace(now.at, sentence()), now.single)
         }
     }
 

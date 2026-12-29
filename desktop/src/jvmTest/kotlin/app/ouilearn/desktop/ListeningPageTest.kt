@@ -249,7 +249,7 @@ class ListeningPageTest {
         fun waitForVoice(text: String?) = runBlocking { withTimeout(30_000) { voice.speaking.first { it == text } } }
 
         val (old, before) = open(MILKMAID)
-        before.speak("lait")
+        before.words.say("lait")
         waitForVoice("lait")
         val (next, after) = open(NECKLACE)
         after.listening.start(listOf("un"), from = 0)
@@ -260,7 +260,7 @@ class ListeningPageTest {
         waitForVoice(null)
 
         val (alone, word) = open(MILKMAID)
-        word.speak("lait")
+        word.words.say("lait")
         waitForVoice("lait")
         alone.clear()
         waitForVoice(null)
@@ -339,6 +339,33 @@ class ListeningPageTest {
         bar.performSemanticsAction(SemanticsActions.SetProgress) { it(0.01f) }
         waitForIdle()
         assertTrue(voice.reading!!.startsWith("Elle a un pot"))
+    }
+
+    /** The speaker beside a paragraph reads it and waits, and hearing it doesn't count as reading the text. */
+    @Test
+    fun theSpeakerOfAParagraphReadsItAndPauses() = page(MILKMAID) {
+        waitFor("Listen to the whole text")
+        fun speaker(n: Int) = onAllNodes(hasContentDescription("Listen") and hasClickAction())[n]
+        speaker(1).performClick()
+        waitForIdle()
+        assertTrue(shows("Paragraph 2 of 5"))
+        assertTrue(shows("Click any paragraph to hear it") || shows("Tap any paragraph to hear it"))
+        val second = voice.reading!!
+        endsParagraph()
+        assertNull(voice.reading)
+        assertTrue(shows("Paragraph 2 of 5"))
+        // A tap on it says it again, and stops there again.
+        onAllNodes(isSelected() and hasClickAction()).onFirst().performClick()
+        waitForIdle()
+        assertEquals(second, voice.reading)
+        endsParagraph()
+        assertNull(voice.reading)
+        press("Listen")
+        assertTrue(shows("Paragraph 3 of 5"))
+        endsParagraph()
+        assertTrue(shows("Paragraph 4 of 5"))
+        assertTrue(voice.reading != null)
+        assertFalse(read(MILKMAID))
     }
 
     /** A new learner at A1 starts at the slowest. */

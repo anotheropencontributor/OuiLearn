@@ -18,7 +18,6 @@
     <string name="action_done">Done</string>
     <string name="action_edit">Edit</string>
     <string name="action_listen">Listen</string>
-    <string name="action_stop_audio">Stop reading</string>
     <string name="action_scroll_down">Scroll down</string>
     <string name="action_more">More options</string>
     <string name="action_open_entry">Open full entry</string>
@@ -993,8 +992,8 @@
     <string name="settings_speech_rate">Speed</string>
     <string name="settings_speech_rate_help">For words, examples, and lessons.</string>
     <string name="settings_text_rate">Speed for texts</string>
-    <string name="settings_text_rate_help">For whole texts read aloud with Listen.</string>
-    <string name="settings_text_rate_level">For whole texts read aloud with Listen. At A1 and A2 they are slower until you choose a speed.</string>
+    <string name="settings_text_rate_help">For texts read aloud, whole or one paragraph at a time.</string>
+    <string name="settings_text_rate_level">For texts read aloud, whole or one paragraph at a time. At A1 and A2 they are slower until you choose a speed.</string>
     <string name="settings_test_voice">Test the voice</string>
     <string name="settings_add_voice">Add a French voice</string>
     <string name="settings_test_sound">Test sound</string>
@@ -2144,6 +2143,7 @@
     <string name="listen_to_text">Listen to a text</string>
     <string name="listen_unfinished">Not finished yet</string>
     <string name="listen_tap">Tap any paragraph to hear it from there</string>
+    <string name="listen_tap_single">Tap any paragraph to hear it</string>
     <string name="listen_from_here">Listen from here</string>
     <string name="listen_whole">Listen to the whole text</string>
     <string name="listen_slower">Slower</string>
@@ -2735,6 +2735,7 @@
     <string name="reading_tap_hint_click">Click a word for its meaning. Click the speaker to hear a paragraph.</string>
     <string name="note_word_hint_click">Put the cursor on a word to see what it means</string>
     <string name="listen_tap_click">Click any paragraph to hear it from there</string>
+    <string name="listen_tap_single_click">Click any paragraph to hear it</string>
     <string name="settings_folder_general_click">Language, your French, and reminders</string>
     <string name="settings_sounds_help_click">Soft sounds for right answers, finished lessons, and your daily goal</string>
     <string name="settings_reminder_help_open">A notification, only while OuiLearn is open, and only if you haven’t met your goal and cards are waiting</string>

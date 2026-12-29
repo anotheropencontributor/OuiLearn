@@ -40,7 +40,6 @@ import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -199,7 +198,6 @@ import app.ouilearn.ui.platform.rememberIsRecreated
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
-import app.ouilearn.ui.res.action_stop_audio
 import app.ouilearn.ui.res.lesson_next
 import app.ouilearn.ui.res.links_go_further
 import app.ouilearn.ui.res.mistakes_correct
@@ -355,9 +353,6 @@ class ReadingViewModel(
         }
     }
 
-    /** Reads the paragraph [text] aloud. */
-    fun speak(text: String) = words.say(Speaker.paragraph(text))
-
     // A text being listened to stops with viewModelScope. The next text may be playing by now, as this
     // page goes only once the other has slid in.
     override fun onCleared() = words.hush()
@@ -413,7 +408,6 @@ private fun ReadingPage(
     val ui by vm.state.collectAsStateWithLifecycle()
     val marks by vm.words.marks.collectOnceInPlace()
     val sheet by vm.words.sheet.collectAsStateWithLifecycle()
-    val speaking by container.speaker.speaking.collectAsStateWithLifecycle()
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
     val heard by vm.listening.state.collectAsStateWithLifecycle()
     app.ouilearn.ui.platform.KeepScreenOn(settings?.keepScreenOn == true || heard?.playing == true)
@@ -567,12 +561,15 @@ private fun ReadingPage(
         }
         // The list of the page in view, for Page Down and Page Up.
         val pageLists = remember(id) { mutableMapOf<Int, LazyListState>() }
-        fun play(from: Int) {
+        fun play(from: Int, single: Boolean = false) = vm.listening.start(text.paragraphs.map { it.fr }, from, single)
+        // A single paragraph is only a look at the text. Listening on from it is reading.
+        val readsOn = heard?.let { !it.single } == true
+        LaunchedEffect(readsOn) {
+            if (!readsOn) return@LaunchedEffect
             reading = true
             readAgain = true
             finished = false
             kept = ""
-            vm.listening.start(text.paragraphs.map { it.fr }, from)
         }
         LaunchedEffect(id) {
             if (toPlay) play(saved?.let { pages.getOrNull(it.page)?.firstParagraph?.plus(it.paragraph) } ?: 0)
@@ -873,13 +870,12 @@ private fun ReadingPage(
                                         if (at == 0 && paged && i == 0) onPage.title?.let { PartTitle(it) }
                                         if (heard?.quiet == false) {
                                             val n = onPage.firstParagraph + i
-                                            HeardParagraph(p.fr, p.footnote, p.en.takeIf { english && !facing }, current = heard?.at == n) { vm.listening.play(n) }
+                                            HeardParagraph(p.fr, p.footnote, p.en.takeIf { english && !facing }, current = heard?.at == n, single = heard?.single == true) { vm.listening.play(n) }
                                         } else {
                                             ParagraphRow(
                                                 p.fr, p.en, p.footnote, english, marks,
-                                                playing = speaking == Speaker.paragraph(p.fr),
                                                 onWord = vm.words::open,
-                                                onSpeak = { vm.speak(p.fr) },
+                                                onSpeak = { play(onPage.firstParagraph + i, single = true) },
                                                 facing = englishWidth.takeIf { facing },
                                                 gap = foldMargin * 2,
                                                 covered = halfTaken,
@@ -1184,7 +1180,6 @@ private fun ParagraphRow(
     footnote: String?,
     showEnglish: Boolean,
     marks: WordMarks?,
-    playing: Boolean,
     onWord: (MarkWord) -> Unit,
     onSpeak: () -> Unit,
     facing: Dp?,
@@ -1216,11 +1211,7 @@ private fun ParagraphRow(
         },
         button = {
             IconButton(onClick = onSpeak, modifier = Modifier.pastEnd(Spacing.m)) {
-                if (playing) {
-                    Icon(Icons.Outlined.Stop, contentDescription = stringResource(Res.string.action_stop_audio), tint = MaterialTheme.colorScheme.primary)
-                } else {
-                    Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
-                }
+                Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
             }
         },
         gap = gap,

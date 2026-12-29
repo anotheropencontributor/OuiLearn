@@ -122,6 +122,45 @@ class ListeningTest {
         assertEquals(ListeningUi(0, playing = true), listening.state.value)
     }
 
+    @Test
+    fun aSingleParagraphPausesAtItsEndAndPlayReadsAllTheRest() = runBlocking {
+        val finished = async { listening.finished.first() }
+        listening.start(text, from = 0, single = true)
+        voice.says("un")
+        listening.pause()
+        shows { it?.playing == false }
+        // Paused in the middle, it is still the only one.
+        listening.play()
+        voice.begins(2)
+        voice.says("un")
+        voice.ends()
+        shows { it == ListeningUi(0, playing = false, char = 2, single = true) }
+        listening.play()
+        voice.says("deux")
+        voice.ends()
+        voice.says("trois")
+        voice.ends()
+        withTimeout(30_000) { finished.await() }
+        assertNull(listening.state.value)
+    }
+
+    @Test
+    fun theLastParagraphByItselfIsNotTheEndOfTheText() = runBlocking {
+        listening.start(text, from = 2, single = true)
+        voice.says("trois")
+        voice.ends()
+        val end = ListeningUi(2, playing = false, char = 5, single = true)
+        shows { it == end }
+        listening.play()
+        voice.begins(2)
+        voice.says("trois")
+        voice.ends()
+        shows { it == end }
+        // Going elsewhere after it reads on from there as usual.
+        listening.moveTo(0)
+        assertEquals(ListeningUi(0, playing = false), listening.state.value)
+    }
+
     /** Three sentences, which begin at 0, 21, and 42. */
     private val long = "Il pleut sur Québec. Le chat dort au lit. Nous mangeons une tarte."
 

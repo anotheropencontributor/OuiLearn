@@ -487,15 +487,16 @@ jobs:
           New-Item -ItemType Directory portable | Out-Null
           Compress-Archive -Path app/OuiLearn -DestinationPath portable/OuiLearn-portable-with-voice.zip
 
-      # Unzipped in a folder as a French account has it, with accents and spaces in its path. This computer
-      # has no sound card, so the voice writes what it would play. It must not be silence.
-      - name: Hear the voice from a folder with accents
+      # As a French account has its folders, with accents and spaces in the path.
+      - name: Unzip it in a folder with accents
+        shell: pwsh
+        run: Expand-Archive portable/OuiLearn-portable-with-voice.zip (Join-Path $env:RUNNER_TEMP 'Élève Noël\Mes téléchargements')
+
+      # This computer has no sound card, so the voice writes what it would play. It must not be silence.
+      - name: Hear the voice from that folder
         shell: bash
         run: |
-          folder="$RUNNER_TEMP/Élève Noël/Mes téléchargements"
-          mkdir -p "$folder"
-          unzip -q portable/OuiLearn-portable-with-voice.zip -d "$folder"
-          voice="$folder/OuiLearn/app/resources/french-voice"
+          voice="$RUNNER_TEMP/Élève Noël/Mes téléchargements/OuiLearn/app/resources/french-voice"
           for file in siwis.onnx licences/onnxruntime.txt licences/siwis.txt; do
             [ -f "$voice/$file" ] || { echo "::error::$file is missing from the French voice"; exit 1; }
           done

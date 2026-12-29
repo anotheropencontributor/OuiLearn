@@ -212,7 +212,7 @@ class SettingsRepositoryTest {
             .filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) }
             .associate { it.isAccessible = true; it.name to it.get(s) }
         // These stay with the device, so a backup leaves them out.
-        val device = setOf("deckVersions", "autoBackup", "autoBackupFolder", "autoBackupTag", "lastAutoBackup", "lookUpsKept")
+        val device = setOf("deckVersions", "autoBackup", "autoBackupFolder", "autoBackupTag", "lastAutoBackup", "lookUpsKept", "computerVoice")
         val same = fields(defaults).filter { (name, value) -> name !in device && fields(changed)[name] == value }
         assertEquals("Change these settings above as well", emptySet<String>(), same.keys)
 

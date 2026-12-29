@@ -28,6 +28,7 @@ import app.ouilearn.data.openDatabase
 import app.ouilearn.data.settingsStore
 import app.ouilearn.sound.AndroidSounds
 import app.ouilearn.speech.AndroidSpeaker
+import app.ouilearn.ui.platform.AnswerClock
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.StoreListing
 import java.io.File
@@ -53,6 +54,7 @@ class AppContainer private constructor(
 
     override val speaker = AndroidSpeaker(context)
     override val sounds = AndroidSounds(context)
+    override val answerClock = AnswerClock()
 
     init {
         // Sounds load as soon as they are turned on, so even the first one plays on time.

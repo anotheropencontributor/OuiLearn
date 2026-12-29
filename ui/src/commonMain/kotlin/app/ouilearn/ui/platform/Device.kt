@@ -13,6 +13,10 @@ package app.ouilearn.ui.platform
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.window.DialogProperties
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.listen_no_voice
+import app.ouilearn.ui.res.voice_steps
+import org.jetbrains.compose.resources.StringResource
 
 /** The app's version name, as the store lists it ("1.0.0"). */
 @Composable
@@ -31,6 +35,12 @@ interface SystemSettings {
 
     /** The text-to-speech settings, to install or choose a French voice; false when there are none to open. */
     fun openSpeechSettings(): Boolean
+
+    /** What to say where a word can't be read for want of a French voice. */
+    val noVoice: StringResource get() = Res.string.listen_no_voice
+
+    /** Where a French voice comes from on this system, and how to add one. */
+    val voiceSteps: StringResource get() = Res.string.voice_steps
 }
 
 @Composable

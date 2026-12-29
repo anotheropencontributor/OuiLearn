@@ -19,12 +19,18 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -120,6 +126,60 @@ class TabsWithPageTest {
             repeat(3) {
                 mainClock.advanceTimeByFrame()
                 assertTrue(onAllNodes(browse).fetchSemanticsNodes().isEmpty(), "nor below it")
+            }
+        }
+    }
+
+    /**
+     * With a page open inside Browse, a tap on another tab slid whole pages across, and a second tap while they
+     * moved left two halves side by side. Tabs only ever move a tenth of the width.
+     */
+    @Test
+    fun aQuickSecondTabNeverSlidesAWholePageAcross() = withDesktopApp({ pastSetup(it).copy(animations = true, firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            fun tab(name: String) = (hasText(name) or hasContentDescription(name)) and hasClickAction() and isSelectable()
+            val list = hasText("Words and expressions") and hasClickAction()
+            val back = hasContentDescription("Back") and hasClickAction()
+            // One thing on each page that keeps its place across: how far it is from there is how far the page is.
+            val marks = mapOf(
+                "Learn" to hasText("Next lesson"), "Browse" to hasText("Find by"), "Settings" to hasText("Search settings"),
+            )
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(tab("Browse")).fetchSemanticsNodes().isNotEmpty() }
+            val places = marks.mapValues { (name, mark) ->
+                onNode(tab(name)).performClick()
+                waitUntil(name, timeoutMillis = 30_000) { onAllNodes(mark).fetchSemanticsNodes().isNotEmpty() }
+                waitForIdle()
+                onAllNodes(mark).onFirst().getUnclippedBoundsInRoot().left
+            }
+            for (first in listOf("Today", "Learn", "Progress", "Settings")) {
+                for (second in listOf("Today", "Learn", "Browse", "Progress", "Settings") - first) {
+                    onNode(tab("Browse")).performClick()
+                    waitForIdle()
+                    onAllNodes(list).onFirst().performScrollTo().performClick()
+                    waitUntil(timeoutMillis = 30_000) { onAllNodes(back).fetchSemanticsNodes().isNotEmpty() }
+                    waitForIdle()
+                    val backAt = onNode(back).getUnclippedBoundsInRoot().left
+
+                    mainClock.autoAdvance = false
+                    fun follow(frames: Int, now: String) = repeat(frames) { frame ->
+                        mainClock.advanceTimeByFrame()
+                        val seen = marks.mapNotNull { (name, mark) -> onAllNodes(mark).fetchSemanticsNodes().firstOrNull()?.let { Triple(name, it.positionInRoot.x.dp, places.getValue(name)) } } +
+                            onAllNodes(back).fetchSemanticsNodes().map { Triple("the word list", it.positionInRoot.x.dp, backAt) }
+                        for ((name, at, place) in seen) {
+                            assertTrue(abs((at - place).value) <= 42f, "$first, then $second: $name is at $at instead of $place, $frame frames after $now")
+                        }
+                        // Browse's own page must not show by on the way out.
+                        if ("Browse" !in listOf(first, second)) assertTrue(onAllNodes(marks.getValue("Browse")).fetchSemanticsNodes().isEmpty(), "$first shows Browse's own page")
+                    }
+                    onNode(tab(first)).performClick()
+                    follow(5, first)
+                    onNode(tab(second)).performClick()
+                    follow(25, second)
+                    mainClock.autoAdvance = true
+                    waitForIdle()
+                    marks[second]?.let { assertEquals(places.getValue(second), onAllNodes(it).onFirst().getUnclippedBoundsInRoot().left) }
+                }
             }
         }
     }

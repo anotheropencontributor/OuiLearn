@@ -46,6 +46,7 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import app.ouilearn.ui.MainThread
+import app.ouilearn.ui.platform.AnswerClock
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
@@ -56,6 +57,8 @@ import java.nio.file.Files
 import java.time.LocalTime
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -234,6 +237,33 @@ class StudyFlowTest {
         assertEquals(NEW_PER_DAY, seen.toSet().size)
         assertTrue(vm.answer().finished)
         assertTrue(db.cards().touched().all { it.state == CardState.Review })
+    }
+
+    @Test
+    fun theTimeInTheBackgroundIsNoStudyTime() = runBlocking(Dispatchers.Main) {
+        var now = Clock.System.now()
+        try {
+            appClock = object : Clock {
+                override fun now() = now
+            }
+            val clock = AnswerClock()
+            val vm = main.model(StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), clock = clock))
+            vm.settled { !it.loading }
+            now += 4.seconds
+            clock.stop()
+            now += 5.minutes
+            clock.goOn()
+            now += 3.seconds
+            vm.answer()
+            now += 6.seconds
+            vm.answer()
+            val reviews = db.reviews().all().sortedBy { it.reviewedAt }
+            assertEquals(listOf(7_000L, 6_000L), reviews.map { it.durationMs })
+            // The answers themselves are given when they are given.
+            assertEquals(now.toEpochMilliseconds(), reviews.last().reviewedAt)
+        } finally {
+            appClock = Clock.System
+        }
     }
 
     /** A session left open into another day counts that day's answers towards its goal, and not those of the day before. */

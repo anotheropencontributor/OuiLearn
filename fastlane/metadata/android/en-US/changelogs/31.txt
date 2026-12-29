@@ -1,0 +1,5 @@
+Moving around is smoother: pages slide evenly, and the word list and your study session open faster.
+
+All cards are now written the same way. Five cards that held two phrases are now two cards each, and what you knew counts for both.
+
+A right answer no longer shortens a card’s wait by chance. A message says so when the French voice fails, and you can export a backup before you restore one. Study time is no longer counted while the app is in the background.

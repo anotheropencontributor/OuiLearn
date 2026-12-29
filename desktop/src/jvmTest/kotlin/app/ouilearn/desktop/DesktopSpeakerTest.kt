@@ -18,11 +18,15 @@ import java.nio.file.Files
 import java.util.Collections
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assume.assumeTrue
@@ -72,7 +76,9 @@ class DesktopSpeakerTest {
 
     @Test
     fun theSameWordTappedAgainStopsAndACommandThatFailsEndsTheReading() {
-        val speaker = DesktopSpeaker({ SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 60").path) })
+        // Made here: the speaker asks for its voice on another thread, where a computer without /bin/sh can't skip the test.
+        val voice = SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 60").path)
+        val speaker = DesktopSpeaker({ voice })
         speaker.speak("chat", Settings())
         // Even before the command has started.
         speaker.speak("chat", Settings())
@@ -118,6 +124,37 @@ class DesktopSpeakerTest {
         assertEquals(SpeechEnd.Failed, end(SpeechEngine.ESpeak("/nowhere/espeak-ng")))
     }
 
+    /** The page says so, as nothing else shows that a tap on a word came to nothing. */
+    @Test
+    fun aWordThatStaysUnreadSaysWhy() = runBlocking {
+        val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
+        suspend fun why(engine: SpeechEngine?): SpeechEnd {
+            val speaker = DesktopSpeaker({ engine })
+            val heard = async(Dispatchers.Unconfined) { speaker.unread.first() }
+            speaker.speak("chat", Settings())
+            return withTimeout(30_000) { heard.await() }.also { assertNull(speaker.speaking.value) }
+        }
+        assertEquals(SpeechEnd.NoVoice, why(null))
+        assertEquals(SpeechEnd.NoVoice, why(SpeechEngine.Say(france = null, canada = null)))
+        assertEquals(SpeechEnd.NoVoice, why(SpeechEngine.ESpeak(script("exit 3").path)))
+        assertEquals(SpeechEnd.Failed, why(SpeechEngine.ESpeak(script("exit 1").path)))
+        assertEquals(SpeechEnd.Failed, why(SpeechEngine.ESpeak("/nowhere/espeak-ng")))
+
+        // One that is read, or stopped, has nothing to say.
+        val speaker = DesktopSpeaker({ SpeechEngine.ESpeak(script("cat >> \"$log\"; echo >> \"$log\"; exec sleep 0.2").path) })
+        val told = mutableListOf<SpeechEnd>()
+        val listening = launch(Dispatchers.Unconfined) { speaker.unread.collect { told += it } }
+        speaker.speak("chat", Settings())
+        waitFor { speaker.speaking.value == "chat" }
+        waitFor { speaker.speaking.value == null }
+        speaker.speak("chien", Settings())
+        waitFor { speaker.speaking.value == "chien" }
+        speaker.stop()
+        Thread.sleep(300)
+        listening.cancel()
+        assertEquals(emptyList(), told)
+    }
+
     /** Speech Dispatcher is there and its server isn't. */
     @Test
     fun eSpeakReadsWhereSpeechDispatcherCannot() = runBlocking {
@@ -129,6 +166,56 @@ class DesktopSpeakerTest {
         assertEquals(listOf("tried", "un", "deux"), log.readLines())
         val alone = DesktopSpeaker({ SpeechEngine.SpeechDispatcher(dispatcher) })
         assertEquals(SpeechEnd.Failed, alone.read(listOf("un"), Settings()) {})
+    }
+
+    /** eSpeak NG also plays where there is no PulseAudio, and Siwis is back as soon as there is sound for it. */
+    @Test
+    fun missingSoundReplacesSiwisForOneTextOnly() = runBlocking {
+        val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
+        val espeak = SpeechEngine.ESpeak(script("echo eSpeak >> \"$log\"").path)
+        // A Speech Dispatcher that doesn't start in between doesn't make the change last either.
+        val computers = SpeechEngine.SpeechDispatcher(script("exit 1").path, espeak)
+        val silent = DesktopSpeaker({ SpeechEngine.Siwis(script("echo Siwis >> \"$log\"; exit 4").path, computers) })
+        assertEquals(SpeechEnd.Finished, silent.read(listOf("un", "deux"), Settings()) {})
+        assertEquals(listOf("Siwis", "eSpeak", "Siwis", "eSpeak"), log.readLines())
+        log.writeText("")
+        val broken = DesktopSpeaker({ SpeechEngine.Siwis(script("echo Siwis >> \"$log\"; exit 1").path, espeak) })
+        assertEquals(SpeechEnd.Finished, broken.read(listOf("un", "deux"), Settings()) {})
+        assertEquals(listOf("Siwis", "eSpeak", "eSpeak"), log.readLines())
+        val alone = DesktopSpeaker({ SpeechEngine.Siwis(script("exit 4").path) })
+        assertEquals(SpeechEnd.Failed, alone.read(listOf("un"), Settings()) {})
+    }
+
+    /** Stopping the program doesn't silence Speech Dispatcher, which reads on until it is told. */
+    @Test
+    fun aVoiceThatStandsInIsSilencedToo() = runBlocking {
+        val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
+        val dispatcher = SpeechEngine.SpeechDispatcher(script("echo \"${'$'}1\" >> \"$log\"; [ \"${'$'}1\" = --cancel ] || exec sleep 20").path)
+        val speaker = DesktopSpeaker({ SpeechEngine.Siwis(script("exit 4").path, dispatcher) })
+        speaker.say("un", Settings())
+        withTimeout(10_000) { while ("--pipe-mode" !in log.readText()) delay(20) }
+        speaker.stop()
+        withTimeout(10_000) { while ("--cancel" !in log.readText()) delay(20) }
+    }
+
+    @Test
+    fun theVoiceChosenInSettingsReadsFromTheNextWordOn() = runBlocking {
+        val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
+        val siwis = SpeechEngine.Siwis(script("echo Siwis >> \"$log\"").path)
+        var computers = SpeechEngine.ESpeak(script("echo computer >> \"$log\"").path, siwis)
+        val speaker = DesktopSpeaker({ if (it) computers else siwis })
+        suspend fun read(computerVoice: Boolean) =
+            assertEquals(SpeechEnd.Finished, speaker.read(listOf("un"), Settings(computerVoice = computerVoice)) {})
+        for (choice in listOf(false, true, false)) read(choice)
+        // One that fails gives way to Siwis.
+        computers = SpeechEngine.ESpeak(script("exit 1").path, siwis)
+        read(true)
+        assertEquals(listOf("Siwis", "computer", "Siwis", "Siwis"), log.readLines())
+
+        assertTrue(speaker.offersComputerVoice())
+        for (only in listOf(siwis, SpeechEngine.ESpeak("espeak-ng"), SpeechEngine.WindowsSpeech, null)) {
+            assertFalse(DesktopSpeaker({ only }).offersComputerVoice(), "$only")
+        }
     }
 
     /** The learner adds a voice as the page says, comes back, and tries again. */

@@ -151,7 +151,8 @@ data class Entry(
     /**
      * The feminine of a person or animal noun that has no card of its own (amie on ami, autrice then
      * auteure on auteur), most usual first. Such a card has the gender [Gender.Both]: the masculine
-     * term takes le, the feminine la. Written only when there is one, like [unlisted].
+     * term takes le, the feminine la. The card of a language is masculine, and has the feminine of the
+     * adjective it also is (anglaise on anglais). Written only when there is one, like [unlisted].
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val feminine: List<String> = emptyList(),
@@ -203,6 +204,9 @@ data class Entry(
         if (feminine.isEmpty()) return term
         return "$term / ${feminine.first()}" + feminine.drop(1).joinToString("") { " ($it)" }
     }
+
+    /** Whether [feminine] is the adjective's and the noun itself is only masculine, as for a language: « l'anglais », « une amie anglaise ». */
+    val hasFeminineAsAdjective: Boolean get() = feminine.isNotEmpty() && gender == Gender.Masculine
 
     /**
      * The gender [form] of this noun takes: feminine for one of its [feminine] forms, masculine for

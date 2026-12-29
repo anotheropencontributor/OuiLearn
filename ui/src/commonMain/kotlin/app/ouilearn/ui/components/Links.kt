@@ -132,6 +132,10 @@ import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_ui_text_size
 import app.ouilearn.ui.routine.activity
+import app.ouilearn.ui.theme.LARGEST_PAGES
+import app.ouilearn.ui.theme.LARGEST_TEXT
+import app.ouilearn.ui.theme.LocalPageZoom
+import app.ouilearn.ui.theme.SMALLEST_TEXT
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -279,11 +283,11 @@ enum class InfoSlider(
 ) {
     UiTextScale(
         title = Res.string.settings_ui_text_size,
-        range = 0.85f..1.4f,
+        range = SMALLEST_TEXT..LARGEST_TEXT,
         steps = 10,
         format = { percent(it.toDouble()) },
         get = { it.uiTextScale },
-        set = { s, v -> s.copy(uiTextScale = (kotlin.math.round(v * 100) / 100f).coerceIn(0.85f, 1.4f)) },
+        set = { s, v -> s.copy(uiTextScale = (kotlin.math.round(v * 100) / 100f).coerceIn(SMALLEST_TEXT, LARGEST_PAGES)) },
     ),
     SpeechRate(
         title = Res.string.settings_speech_rate,
@@ -437,14 +441,18 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
                         )
                     }
                     info.sliders.forEach { slider ->
-                        val current = slider.get(s).coerceIn(slider.range.start, slider.range.endInclusive)
+                        // A computer's window goes further with the size than a phone does.
+                        val pages = slider == InfoSlider.UiTextScale && LocalPageZoom.current != null
+                        val range = if (pages) SMALLEST_TEXT..LARGEST_PAGES else slider.range
+                        val steps = if (pages) sizeSteps(LARGEST_PAGES) else slider.steps
+                        val current = slider.get(s).coerceIn(range.start, range.endInclusive)
                         var local by androidx.compose.runtime.remember(current) { androidx.compose.runtime.mutableFloatStateOf(current) }
                         Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                             androidx.compose.foundation.layout.Row(
                                 Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
-                                Text(stringResource(slider.title), style = MaterialTheme.typography.bodyLarge)
+                                Text(stringResource(if (pages) appSizeName() else slider.title), style = MaterialTheme.typography.bodyLarge)
                                 Text(
                                     slider.format(local),
                                     style = MaterialTheme.typography.labelLarge,
@@ -453,8 +461,8 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
                             }
                             StepSlider(
                                 value = local,
-                                steps = slider.steps,
-                                range = slider.range,
+                                steps = steps,
+                                range = range,
                                 onValueChange = { local = it },
                                 onValueChangeFinished = { vm.setSlider(slider, local) },
                             )

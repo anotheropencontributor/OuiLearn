@@ -27,6 +27,8 @@ import app.ouilearn.ui.Launch
 import java.util.Locale
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -96,6 +98,29 @@ class ComeBackTest {
         val activity = open().newIntent(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, file))
         waitFor("There are no words in this file.")
         activity.pause().stop().destroy()
+    }
+
+    /** A card can be on screen when the phone is put away, and that isn't study. */
+    @Test
+    fun answersAreNotTimedWhileTheAppIsAway() {
+        val activity = open()
+        val clock = app.container.answerClock
+        fun runs(): Boolean = clock.now().let { before -> Thread.sleep(20); clock.now() > before }
+        // Behind a dialog of the system's or beside another app, the card can still be read.
+        activity.pause()
+        assertTrue(runs())
+        activity.stop()
+        assertFalse(runs())
+        activity.restart().resume()
+        assertTrue(runs())
+        // A second one takes its place, and starts before the first has stopped.
+        val second = build().create().start()
+        activity.pause().stop()
+        assertTrue(runs())
+        second.stop()
+        assertFalse(runs())
+        second.destroy()
+        activity.destroy()
     }
 
     @Test

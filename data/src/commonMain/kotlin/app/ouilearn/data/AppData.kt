@@ -149,6 +149,9 @@ class AppData(
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */
     val ids = IdUpdater(database, settings, progress, triageHistory, lastActivity, readingPositions, lookUps, content::idChanges)
 
+    /** Copies progress from cards that taught two phrases to the card of the second one; see [PairSplitter]. */
+    private val pairs = PairSplitter(database, settings, progress, triageHistory, content::idChanges)
+
     /** Copies progress to words that have had a card of their own since 2.0.0; see [CardSplitter]. */
     private val splitter = CardSplitter(database, settings, progress, content::idChanges)
 
@@ -165,7 +168,7 @@ class AppData(
     fun start(): Job = scope.launch {
         tried("keep the backups of a lost database") { if (!database.entries().hasDecks()) settings.keepBackupsSoFar() }
         try {
-            ids.update()
+            moveProgress()
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             log("Could not move progress to renamed IDs", e)
@@ -191,6 +194,12 @@ class AppData(
             if (e is CancellationException) throw e
             log("Could not refresh the search text of the learner's own cards", e)
         }
+    }
+
+    /** Copies from the cards that taught two phrases first: one of them has a new ID, and once it is moved nothing says what it was. */
+    private suspend fun moveProgress(restored: Boolean = false) {
+        pairs.run(notes = !restored)
+        ids.update()
     }
 
     /**
@@ -220,7 +229,7 @@ class AppData(
             backups.import(source, password, replaced = ::forgetPlaces) {
                 // The backup is in by now, so a step that fails is left to the next start.
                 // A backup from an older version can use IDs that have been renamed since.
-                val moved = tried("move progress to renamed IDs") { ids.update() }
+                val moved = tried("move progress to renamed IDs") { moveProgress(restored = true) }
                 val raised = tried("put the words asked for first") { earlierAsks.run() }
                 // One from before 2.0.0 has two words on one card.
                 val split = tried("copy progress to the cards that were split") { splitter.run() }

@@ -93,6 +93,24 @@ data class LearnerNotes(
         return LearnerNotes(words, free.map { it.withCurrentIds(ids) })
     }
 
+    /**
+     * These notes with those on a card that taught two phrases also on the card of the second one, for
+     * the pairs after the first [done]. They are from before the split, and may be about either phrase.
+     * Call it before [withCurrentIds], after which the old ID of a card is gone.
+     */
+    fun withSecondHalves(ids: IdChanges, done: Int): LearnerNotes = ids.pairsAfter(done).fold(this) { notes, (from, to) ->
+        val note = from.firstNotNullOfOrNull { notes.onWords[it] }
+        LearnerNotes(
+            if (note == null || to in notes.onWords) notes.onWords else notes.onWords + (to to note),
+            notes.free.map { free ->
+                free.copy(
+                    links = (free.links + free.links.filter { it.kind == NoteLinkKind.Entry.name && it.targetId in from }.map { it.copy(targetId = to) }).distinct(),
+                    words = (free.words + free.words.filter { it.entryId in from }.map { it.copy(entryId = to) }).distinctBy { it.entryId },
+                )
+            },
+        )
+    }
+
     private fun BackupNote.withCurrentIds(ids: IdChanges) = copy(
         links = links.map { it.copy(targetId = ids.linkTarget(it.kind, it.targetId)) }.distinct(),
         words = words.map { it.copy(entryId = ids.entries.current(it.entryId)) }.distinctBy { it.entryId },

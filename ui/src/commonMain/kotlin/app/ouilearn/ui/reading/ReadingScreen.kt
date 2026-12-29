@@ -128,6 +128,7 @@ import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.StillReading
+import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.lowWindow
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalFold
@@ -410,7 +411,7 @@ private fun ReadingPage(
     }
     val vm = appViewModel(key = "reading-$id") { ReadingViewModel(it.content, it.deck, it.deckReady, it.settings, it.speaker, it.study, it.texts, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
-    val marks by vm.words.marks.collectAsStateWithLifecycle()
+    val marks by vm.words.marks.collectOnceInPlace()
     val sheet by vm.words.sheet.collectAsStateWithLifecycle()
     val speaking by container.speaker.speaking.collectAsStateWithLifecycle()
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)

@@ -200,7 +200,25 @@ val licenceFiles = tasks.register<Sync>("licenceFiles") {
     from(rootProject.file("LICENSE"), rootProject.file("NOTICE.md"))
     into(layout.buildDirectory.dir("app-resources/common"))
 }
-tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles) }
+
+// The French voice of the Linux packages, once packaging/french-voice/build.sh has made it in
+// build/french-voice. Without it the app builds all the same, and reads with the computer's voices.
+val frenchVoice = tasks.register<Sync>("frenchVoice") {
+    from(layout.buildDirectory.dir("french-voice"))
+    into(layout.buildDirectory.dir("app-resources/linux-x64/french-voice"))
+}
+tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles, frenchVoice) }
+// The Compose plugin doesn't look at these files again once it has made the app folder.
+tasks.withType<AbstractJPackageTask>().configureEach { inputs.files(licenceFiles, frenchVoice) }
+// It also copies them without the permission to run, which the program that reads needs.
+tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetFormat.AppImage }.configureEach {
+    val made = destinationDir
+    doLast {
+        made.get().asFile.walk().filter { it.name == "ouilearn-french-voice" }.forEach {
+            check(it.setExecutable(true, false)) { "$it can't be made a program." }
+        }
+    }
+}
 
 // What jpackage takes in place of its own templates for the .deb and the .rpm, in one folder. The
 // templates are read from the JDK Gradle runs on, which is the one that packages them, and the build
@@ -209,8 +227,11 @@ tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(li
 // The menu entry is the Flatpak's, with its French, its search words, and the name of the window, by
 // which a dock knows that the window belongs to it. jpackage fills in the words for Exec and Icon.
 //
-// Both packages recommend a voice and GTK 3, which shows the desktop's own dialogs for files. They run
-// without either.
+// Both packages recommend PulseAudio's library, which the French voice plays through, another voice for
+// when that one can't be used, and GTK 3, which shows the desktop's own dialogs for files. They run
+// without any of these.
+//
+// The .rpm is packed with zstd as Fedora's own packages are, where Ubuntu's rpm would take gzip.
 //
 // jpackage's .rpm adds OuiLearn to the applications menu once installed and takes it out before
 // uninstalling. An update runs the new package's install scripts first and the old one's uninstall
@@ -249,10 +270,11 @@ val linuxPackageFiles = tasks.register("linuxPackageFiles") {
         entry.change("\nIcon=io.github.anotheropencontributor.ouilearn\n", "\nIcon=APPLICATION_ICON\n")
         val control = template("template.control")
         val depends = "\nDepends: PACKAGE_DEFAULT_DEPENDENCIES PACKAGE_CUSTOM_DEPENDENCIES\n"
-        control.change(depends, "${depends}Recommends: speech-dispatcher | espeak-ng, libgtk-3-0t64 | libgtk-3-0\n")
+        control.change(depends, "${depends}Recommends: libpulse0, speech-dispatcher | espeak-ng, libgtk-3-0t64 | libgtk-3-0\n")
         val spec = template("template.spec")
-        spec.change("\nAutoreq: 0\n", "\nAutoreq: 0\nRecommends: (speech-dispatcher or espeak-ng)\nRecommends: gtk3\n")
+        spec.change("\nAutoreq: 0\n", "\nAutoreq: 0\nRecommends: libpulse-simple.so.0()(64bit)\nRecommends: (/usr/bin/spd-say or espeak-ng)\nRecommends: gtk3\n")
         spec.change("\nDESKTOP_COMMANDS_INSTALL\n", "\n")
+        spec.change("\n%define _build_id_links none\n", "\n%define _build_id_links none\n%define _binary_payload w19.zstdio\n")
         spec.change("\n%pre\n", "\n%posttrans\npackage_type=rpm\nDESKTOP_COMMANDS_INSTALL\n\n%pre\n")
         spec.change("\nDESKTOP_COMMANDS_UNINSTALL\n", "\nif [ \"$1\" = 0 ]; then\n  true; DESKTOP_COMMANDS_UNINSTALL\nfi\n")
         // Named after the launcher, and after the package.

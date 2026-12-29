@@ -165,18 +165,23 @@ private data class TextScaledDensity(private val device: Density, private val sc
 }
 
 @Composable
-fun OuiLearnTheme(settings: Settings, systemDark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+fun OuiLearnTheme(settings: Settings, systemDark: Boolean = isSystemInDarkTheme(), zoom: PageZoom? = null, content: @Composable () -> Unit) {
     val dark = isDark(settings, systemDark)
     val scheme = colorScheme(settings, dark, dynamicColorScheme(dark))
 
     val density = LocalDensity.current
     val animations = settings.animations && systemAnimations()
+    // The size can come from a computer's backup, where it goes further.
+    val textScale = zoom?.text ?: settings.uiTextScale.coerceAtMost(LARGEST_TEXT)
     CompositionLocalProvider(
+        LocalPageZoom provides zoom,
         LocalAnimations provides animations,
         LocalAnimationSpeed provides settings.animationSpeed.factor,
         LocalSwipeGestures provides settings.swipeGestures,
-        LocalDensity provides remember(density, settings.uiTextScale) { density.withTextScale(settings.uiTextScale) },
-        LocalAppTextScale provides settings.uiTextScale,
+        LocalDensity provides remember(density, textScale, zoom) {
+            (if (zoom == null || zoom.zoom == 1f) density else Density(density.density * zoom.zoom, density.fontScale)).withTextScale(textScale)
+        },
+        LocalAppTextScale provides textScale,
         LocalHighContrast provides settings.highContrast,
         LocalAccents provides remember(scheme) { accentsFor(scheme) },
         LocalCardFont provides if (settings.cardFont == CardFont.Serif) literataFamily() else interFamily(),
@@ -270,7 +275,7 @@ val LocalAppTextScale = staticCompositionLocalOf { 1f }
 @Composable
 fun TabsTextSize(follow: Boolean, content: @Composable () -> Unit) {
     val density = LocalDensity.current
-    CompositionLocalProvider(LocalDensity provides Density(density.density, tabsTextScale(follow)), content = content)
+    CompositionLocalProvider(LocalDensity provides Density(density.density / tabsShrink(follow), tabsTextScale(follow)), content = content)
 }
 
 /** The font scale [TabsTextSize] gives the tabs: the theme's, or the device's alone when they don't [follow] the App text size. */
@@ -279,3 +284,7 @@ fun tabsTextScale(follow: Boolean): Float {
     val scale = LocalDensity.current.fontScale
     return if (follow) scale else scale / LocalAppTextScale.current
 }
+
+/** How much smaller than the pages a computer draws the tabs, below 1 for larger, and 1 while they [follow] the App size. */
+@Composable
+fun tabsShrink(follow: Boolean): Float = if (follow) 1f else LocalPageZoom.current?.chosen ?: 1f

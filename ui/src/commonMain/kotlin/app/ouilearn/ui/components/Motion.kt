@@ -57,12 +57,14 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animMs
 import app.ouilearn.ui.theme.animSpring
 import app.ouilearn.ui.theme.screenSpring
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -100,10 +102,46 @@ fun slidIn(): Boolean {
     var done by rememberSaveable { mutableStateOf(false) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(lifecycle) {
-        withTimeoutOrNull(SLIDE_LIMIT_MS) { lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.RESUMED) } }
+        lifecycle.waitUntilInPlace()
         done = true
     }
     return done
+}
+
+/**
+ * This flow as [androidx.lifecycle.compose.collectAsStateWithLifecycle] has it, but what comes while the
+ * page slides waits until the page is in place, since building it would hold the slide up. The wait
+ * starts once the value [shows] something, so what the page comes in with is taken at once.
+ *
+ * A page the learner comes back to has been in place, so what has changed meanwhile, such as an edited
+ * card, shows at once. That is [saved] with the page. Progress and Browse wait again instead: new
+ * numbers there build a third of the page, and the old ones do no harm until then. So does each sentence.
+ */
+@Composable
+fun <T> StateFlow<T>.collectOnceInPlace(saved: Boolean = true, shows: (T) -> Boolean = { true }): State<T> {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val state = remember(this) { mutableStateOf(value) }
+    val inPlace = if (saved) rememberSaveable { mutableStateOf(false) } else remember { mutableStateOf(false) }
+    LaunchedEffect(lifecycle) {
+        lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.RESUMED) }
+        inPlace.value = true
+    }
+    LaunchedEffect(this, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            collect {
+                if (!inPlace.value && shows(state.value)) {
+                    lifecycle.waitUntilInPlace()
+                    inPlace.value = true
+                }
+                state.value = value
+            }
+        }
+    }
+    return state
+}
+
+private suspend fun Lifecycle.waitUntilInPlace() {
+    withTimeoutOrNull(SLIDE_LIMIT_MS) { currentStateFlow.first { it.isAtLeast(Lifecycle.State.RESUMED) } }
 }
 
 private const val SLIDE_LIMIT_MS = 2_000L

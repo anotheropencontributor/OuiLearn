@@ -34,7 +34,7 @@ class SettingsTest {
         assertEquals(1, odd.dailyGoal)
         assertEquals(2, odd.phraseEvery)
         assertEquals(0.9f, odd.desiredRetention)
-        assertEquals(1.4f, odd.uiTextScale)
+        assertEquals(1.75f, odd.uiTextScale)
         assertEquals(23, odd.dayStartHour)
         assertEquals(24 * 60 - 1, odd.reminderMinutes)
         assertEquals(setOf("food"), odd.firstTopics)

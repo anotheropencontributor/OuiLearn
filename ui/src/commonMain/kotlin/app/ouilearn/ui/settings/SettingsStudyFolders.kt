@@ -60,6 +60,7 @@ import app.ouilearn.ui.res.deck_frequency
 import app.ouilearn.ui.res.order_level
 import app.ouilearn.ui.res.order_random
 import app.ouilearn.ui.res.selfcheck_title
+import app.ouilearn.ui.res.settings_add_voice
 import app.ouilearn.ui.res.settings_answer_mode
 import app.ouilearn.ui.res.settings_auto_mark_readings
 import app.ouilearn.ui.res.settings_auto_mark_readings_help
@@ -146,7 +147,6 @@ import app.ouilearn.ui.res.settings_swipe
 import app.ouilearn.ui.res.settings_swipe_help
 import app.ouilearn.ui.res.settings_test_sound
 import app.ouilearn.ui.res.settings_test_voice
-import app.ouilearn.ui.res.settings_test_voice_help
 import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_topics_summary
@@ -156,8 +156,12 @@ import app.ouilearn.ui.res.settings_tts_system_help
 import app.ouilearn.ui.res.settings_types
 import app.ouilearn.ui.res.settings_types_help
 import app.ouilearn.ui.res.settings_voice
+import app.ouilearn.ui.res.settings_voice_source
+import app.ouilearn.ui.res.settings_voice_source_help
 import app.ouilearn.ui.res.today_triage_title
 import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.res.voice_computer
+import app.ouilearn.ui.res.voice_siwis
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 
@@ -525,6 +529,7 @@ internal fun CardsFolder(
 @Composable
 internal fun PronunciationFolder(
     system: SystemSettings,
+    offersComputerVoice: Boolean,
     s: Settings,
     vm: SettingsViewModel,
 ) {
@@ -534,6 +539,15 @@ internal fun PronunciationFolder(
         Autoplay.entries,
         { autoplayLabel(it) },
     ) { a -> vm.update { it.copy(autoplay = a) } }
+    if (offersComputerVoice) {
+        ChoiceRow(
+            stringResource(Res.string.settings_voice_source),
+            s.computerVoice,
+            listOf(false, true),
+            { stringResource(if (it) Res.string.voice_computer else Res.string.voice_siwis) },
+            help = stringResource(Res.string.settings_voice_source_help),
+        ) { v -> vm.update { it.copy(computerVoice = v) } }
+    }
     ChoiceRow(
         stringResource(Res.string.settings_voice),
         s.voiceAccent,
@@ -544,12 +558,11 @@ internal fun PronunciationFolder(
     SliderRow(stringResource(Res.string.settings_speech_rate), s.speechRate, 0.5f..1.5f, 9, { oneDecimal(it.toDouble(), french) + "×" }) { v ->
         vm.update { it.copy(speechRate = (v * 10).roundToInt() / 10f) }
     }
-    ActionRow(
-        stringResource(Res.string.settings_test_voice),
-        if (pointsWithMouse()) stringResource(Res.string.settings_test_voice_help) else null,
-    ) { vm.testVoice() }
+    ActionRow(stringResource(Res.string.settings_test_voice)) { vm.testVoice() }
     if (system.hasSpeechSettings) {
-        ActionRow(stringResource(Res.string.settings_tts_system), stringResource(Res.string.settings_tts_system_help)) {
+        // A computer has no engine to choose.
+        val (title, help) = if (pointsWithMouse()) Res.string.settings_add_voice to system.voiceSteps else Res.string.settings_tts_system to Res.string.settings_tts_system_help
+        ActionRow(stringResource(title), stringResource(help)) {
             if (!system.openSpeechSettings()) vm.showMessage(SettingsMessage.VoiceUnavailable)
         }
     }

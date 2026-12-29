@@ -27,6 +27,7 @@ import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.listedFor
+import app.ouilearn.ui.platform.AnswerClock
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.nowMillis
 import kotlin.random.Random
@@ -62,7 +63,7 @@ internal data class FirstWord(val entry: Entry, val card: CardEntity, val settin
 /** A word of the level check, as its card writes it. */
 internal data class WordToKnow(val word: CheckWord, val shown: String)
 
-internal class SetupViewModel(private val data: DataServices, private val speaker: Speaker) : ViewModel() {
+internal class SetupViewModel(private val data: DataServices, private val speaker: Speaker, private val clock: AnswerClock) : ViewModel() {
     private val _word = MutableStateFlow<FirstWord?>(null)
 
     /** The word to learn; null while the cards are being put in place. */
@@ -141,7 +142,7 @@ internal class SetupViewModel(private val data: DataServices, private val speake
                 withContext(NonCancellable) {
                     data.settings.update { it.setUp(first.settings.startLevel, first.settings.region) }
                     val now = nowMillis()
-                    data.study.grade(first.card, rating, first.settings, durationMs = now - shownAt, now = now)
+                    data.study.grade(first.card, rating, first.settings, durationMs = clock.now() - shownAt, now = now)
                 }
                 answered = true
                 onSaved(first.entry.term, first.intervals.getValue(rating))

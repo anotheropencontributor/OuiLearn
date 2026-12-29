@@ -16,6 +16,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -161,24 +162,24 @@ class WordListPagesTest {
         }
     }
 
-    /** A list that waits in another tab is kept as a draft too, and the page there has it. */
+    /** Another tab ends the page, since Browse then opens on its own. The list stays as a draft, and the page opened again has it. */
     @Test
-    fun aListLeftInAnotherTabIsKept() = withApp { app ->
+    fun aListLeftForAnotherTabIsKept() = withApp { app ->
         runDesktopComposeUiTest(width = 1400, height = 1000) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             openList()
             paste("la gare = station")
             onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(commandKey) { pressKey(Key.Four) } }
             waitFor { !shows("Cards from a list") }
-            assertFalse(shows("Draft kept"))
+            waitFor("Draft kept")
             assertTrue(app.container.forms.saveNow())
             assertTrue("la gare = station" in File(app.folder, "form_drafts.json").readText())
             onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(commandKey) { pressKey(Key.Three) } }
-            waitFor("Cards from a list")
-            assertFalse(shows("Not saved yet"))
-            click("Close")
+            waitFor("Find by")
+            openList()
+            waitFor("Not saved yet")
+            onNode(hasSetTextAction() and hasText("Your list")).assertTextContains("la gare = station")
             click("Discard")
-            waitFor("Add a card")
             waitFor { app.container.forms.saveNow() && "la gare" !in File(app.folder, "form_drafts.json").readText() }
         }
     }

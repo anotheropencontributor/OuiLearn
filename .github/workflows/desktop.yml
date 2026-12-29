@@ -73,17 +73,23 @@ jobs:
         shell: bash
         run: ./gradlew --stacktrace :desktop:runtimeTest
 
+      - name: Build the French voice
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y libpulse-dev
+          desktop/packaging/french-voice/build.sh desktop/build/french-voice
+
       - name: Build the installers
         shell: bash
         run: ./gradlew --stacktrace :desktop:packageDistributionForCurrentOS
 
-      - name: Check the Linux packages carry the licence and notices
+      - name: Check the Linux packages carry the licence, the notices, and the French voice
         if: runner.os == 'Linux'
         run: |
           dpkg-deb -c desktop/build/compose/binaries/main/deb/*.deb > deb-files.txt
           rpm -qlp desktop/build/compose/binaries/main/rpm/*.rpm > rpm-files.txt
           for list in deb-files.txt rpm-files.txt; do
-            for file in LICENSE NOTICE.md; do
+            for file in LICENSE NOTICE.md french-voice/siwis.onnx french-voice/licences/onnxruntime.txt; do
               grep -q "/opt/ouilearn/lib/app/resources/$file$" "$list" || { echo "::error::$file is missing from the package ($list)"; exit 1; }
             done
           done
@@ -104,6 +110,31 @@ jobs:
           entry || { echo "::error::Updating the .rpm took OuiLearn out of the applications menu"; exit 1; }
           sudo rpm -e --nodeps ouilearn
           ! entry || { echo "::error::Uninstalling the .rpm left its menu entry"; exit 1; }
+
+      # The voice has to work from the installed package, with the libraries that apt adds for it. It
+      # plays to a sound card that doesn't exist, and what arrives there must not be silence.
+      - name: Install the .deb and hear its French voice
+        if: runner.os == 'Linux'
+        run: |
+          # Debian has other names for some of PulseAudio's libraries (french-voice.cpp).
+          if dpkg-deb -f desktop/build/compose/binaries/main/deb/*.deb Depends | grep -E 'libpulse|libsndfile|libflac'; then
+            echo "::error::The .deb asks for PulseAudio's libraries, so Debian can't install it"; exit 1
+          fi
+          sudo apt-get install -y ./desktop/build/compose/binaries/main/deb/*.deb pulseaudio pulseaudio-utils
+          pulseaudio -n --daemonize=yes --exit-idle-time=-1 --load="module-null-sink sink_name=test" --load=module-native-protocol-unix
+          parec -d test.monitor --format=s16le --rate=22050 --channels=1 > voice.raw & recorder=$!
+          sleep 1
+          echo 'ma sœur a mal au cœur' | /opt/ouilearn/lib/app/resources/french-voice/ouilearn-french-voice 1
+          sleep 1
+          kill $recorder
+          python3 -c "
+          import array
+          sound = open('voice.raw', 'rb').read()
+          loud = sum(abs(s) > 1000 for s in array.array('h', sound[:len(sound) // 2 * 2]))
+          print(loud, 'samples of speech')
+          raise SystemExit(loud < 5000)" || { echo "::error::The French voice of the .deb is silent"; exit 1; }
+          pulseaudio --kill
+          sudo apt-get remove -y ouilearn
 
       - name: Show the packaging tool's messages
         if: failure()
@@ -258,7 +289,8 @@ jobs:
 
   flatpak:
     name: Flatpak
-    runs-on: ubuntu-latest
+    # The French voice is built here for the runtime, whose C library must not be older than this one's.
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       # The commit the Release workflow names, or else the run's own (what checkout takes by
@@ -274,9 +306,15 @@ jobs:
           gradle-cache: ${{ inputs.fresh && 'false' || 'true' }}
           newest-java: "true"
 
+      - name: Build the French voice
+        run: |
+          sudo apt-get update && sudo apt-get install -y libpulse-dev
+          desktop/packaging/french-voice/build.sh desktop/build/french-voice
+
       - name: Build the app image
         run: |
           ./gradlew --stacktrace :desktop:createDistributable
+          [ -x desktop/build/compose/binaries/main/app/OuiLearn/lib/app/resources/french-voice/ouilearn-french-voice ] || { echo "::error::The French voice is missing"; exit 1; }
           tar -C desktop/build/compose/binaries/main/app -czf desktop/packaging/flatpak/ouilearn-app.tar.gz OuiLearn
 
       - name: Install Flatpak and the runtime
@@ -290,6 +328,12 @@ jobs:
         run: |
           id=io.github.anotheropencontributor.ouilearn
           flatpak-builder --user --force-clean --repo=flatpak-repo flatpak-build "desktop/packaging/flatpak/$id.yml"
+          # Without sound, the French voice exits with 4 once it has made speech. Any other answer says that
+          # it can't run in the Flatpak, which then falls back on eSpeak NG without a word.
+          code=0
+          flatpak-builder --run flatpak-build "desktop/packaging/flatpak/$id.yml" \
+            /app/lib/ouilearn/lib/app/resources/french-voice/ouilearn-french-voice 1 <<< 'ma sœur a mal au cœur' || code=$?
+          [ "$code" = 4 ] || echo "::warning::The French voice answered $code instead of 4 in the Flatpak. Install the bundle and listen to it."
           # With the runtime's repository named in the bundle, installing it also works on a system
           # that hasn't added Flathub yet.
           flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo flatpak-repo OuiLearn.flatpak "$id"

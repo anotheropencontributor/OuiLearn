@@ -50,6 +50,7 @@ import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
+import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.reading.ReadingScreen
 import app.ouilearn.ui.reading.ReadingViewModel
 import app.ouilearn.ui.theme.OuiLearnTheme
@@ -168,6 +169,22 @@ class ListeningPageTest {
     private fun DesktopComposeUiTest.endsParagraph() {
         voice.ends()
         waitForIdle()
+    }
+
+    private val windows = System.getProperty("os.name").orEmpty().startsWith("Windows")
+    private val mac = commandIsMeta()
+
+    /** Without a voice, the panel leads to the speech settings of Windows and of a Mac. Linux has none to open. */
+    private val firstButton = if (windows || mac) "Open settings" else "Try again"
+
+    /** Starts once more from the panel without a voice, and leaves the computer's own settings closed. */
+    private fun DesktopComposeUiTest.triesAgain() {
+        if (windows || mac) {
+            press("Not now")
+            press("Listen to the whole text")
+        } else {
+            press("Try again")
+        }
     }
 
     private fun read(id: String) = id in container.activityProgress.totals.value.readingsDone
@@ -325,8 +342,10 @@ class ListeningPageTest {
         voice.french = false
         page(MILKMAID, listen = true) {
             waitFor("No French voice on this device")
+            assertTrue(shows(if (windows) "Manage voices" else if (mac) "System voice" else "Install eSpeak NG"))
+            assertTrue(shows(firstButton))
             voice.french = true
-            press("Try again")
+            triesAgain()
             waitFor("Paragraph 1 of 5")
             press("Stop listening")
             voice.french = false
@@ -378,12 +397,12 @@ class ListeningPageTest {
         voice.french = false
         page(MILKMAID, listen = true, small = true) {
             waitFor("No French voice on this device")
-            for (button in listOf("Try again", "Not now")) {
+            for (button in listOf(firstButton, "Not now")) {
                 val bounds = onAllNodes(hasText(button) and hasClickAction()).onFirst().fetchSemanticsNode().let { it.boundsInRoot to it.size }
                 assertTrue(bounds.first.bottom <= 568f && bounds.first.height >= 47f && bounds.first.height == bounds.second.height.toFloat(), "$button: $bounds")
             }
             voice.french = true
-            press("Try again")
+            triesAgain()
             waitFor("Paragraph 1 of 5")
             // The place has a line of its own, and Slow is under it.
             fun bounds(text: String) = onAllNodes(hasText(text)).onFirst().fetchSemanticsNode().boundsInRoot

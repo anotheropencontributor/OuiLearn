@@ -39,9 +39,10 @@ class SettingsSearchTest {
 
     @Test
     fun aSettingIsFoundByWhatPeopleCallIt() {
-        finds("font size", "settings_ui_text_size")
-        finds("bigger", "settings_ui_text_size")
-        finds("taille police", "settings_ui_text_size")
+        finds("font size", "settings_ui_text_size", "settings_app_size")
+        finds("bigger", "settings_ui_text_size", "settings_app_size")
+        finds("taille police", "settings_ui_text_size", "settings_app_size")
+        finds("zoom", "settings_app_size")
         finds("langue", "settings_language")
         finds("language", "settings_language")
         finds("mute", "settings_sounds", "settings_sound_volume")

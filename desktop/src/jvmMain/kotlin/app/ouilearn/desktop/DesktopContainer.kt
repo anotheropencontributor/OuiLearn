@@ -26,6 +26,7 @@ import app.ouilearn.data.checkBeforeUpdate
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.OwnDriver
 import app.ouilearn.data.rescue.Rescue
+import app.ouilearn.ui.platform.AnswerClock
 import app.ouilearn.ui.platform.AppServices
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -46,6 +47,7 @@ class DesktopContainer private constructor(
 
     override val speaker = DesktopSpeaker()
     override val sounds = DesktopSounds()
+    override val answerClock = AnswerClock()
 
     val autoBackups = DesktopBackups(this)
 

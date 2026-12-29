@@ -183,7 +183,7 @@ fun StudyScreen(
     whole: Boolean = false,
 ) {
     val vm = appViewModel(key = "study-$topic-${mode.name}-$more-${words.orEmpty()}-$whole") {
-        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty(), whole = whole)
+        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty(), whole = whole, clock = it.answerClock)
     }
     val state by vm.state.collectAsStateWithLifecycle()
     val container = appContainer()

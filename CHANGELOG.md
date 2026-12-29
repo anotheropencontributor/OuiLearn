@@ -2,22 +2,71 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
-## 2.2.0 (versionCode 31)
+## 2.1.1 (versionCode 31)
 
-This version makes the word list smoother. Your progress stays as it is.
+This version makes the word list and the way from page to page smoother, and the cards easier to read, since all of them now follow the same rules. On a computer, the pages now fit a large screen. Your progress stays as it is.
 
 ### Words and expressions
 
 - Expressions with a tu and a vous form now show both in their title, such as « ça te dit ? / ça vous dit ? » and « excusez-moi / excuse-moi ». A tap on either one in a text opens the card.
 - Cards are now written the same way. Labels such as *informal* come first, each sense has a line of its own, and British and American words are marked where they stand side by side. Nouns of several words give their plural, and abbreviations their full form.
 - About 30 phrases that need something after them, such as « faire partie de », moved from the expressions to the constructions.
+- Five cards that held two phrases, such as « avoir chaud / avoir froid » and « brancher / débrancher », are now two cards each. If you knew the old card, you know both new ones, and your notes on it are on both.
+- The cards of languages such as « l'anglais » and « l'espagnol » also show the feminine of the adjective: « anglaise », « espagnole ».
 - More answers count as another way to say it, among them reflexive verbs such as « se précipiter ».
+- The English of about 100 cards is clearer where it could be misread or sounded unnatural.
 - Fixed some inaccuracies in the notes and levels.
+
+### Reviews
+
+- **Hard**, **Good**, or **Easy** could now and then bring a card back sooner than the time before, because a day or more is taken off at random to spread the reviews out. That no longer happens. Cards already scheduled keep their dates.
 
 ### Browse and search
 
 - The word list opens more smoothly, and so does a change between **All**, **Words**, and **Expressions**.
 - The level stands at the same height in every row of the word list.
+- **Browse** opens on its first page when you come back to it from another tab. A card, a text, or a list you were writing stays as a draft.
+- Fixed pages sliding across each other when you left the word list, or another page in **Browse**, for another tab.
+
+### Large windows on a computer
+
+- In a large window everything on the pages is larger, icons and spacing included. Before, a maximised window on a full HD screen had small text and a lot of empty room.
+- **App text size** is now **App size** on a computer. It enlarges the whole page, as zooming does in a browser, and goes up to 175%. If the pages are now larger than you like, Ctrl and − (⌘ on a Mac) makes them smaller. If you had made the text larger, it stays about as large as it was.
+- The practice tiles in **Today** have larger text, with the icon to the right. In a large window, expressions at your level stand under them, where the page was empty.
+
+### Listening
+
+- When the device's French voice fails at a word, a message now says so, where a tap did nothing before. **Test the voice** in Settings no longer says that there is no French voice then.
+- On a Mac without a French voice, a tapped word is no longer read by a voice of another language.
+- Where there is no French voice, OuiLearn now says how to add one on Android, Windows, and Mac. On Windows and Mac a button opens the system's settings.
+- OuiLearn for Linux now comes with a natural French voice, Siwis, in place of the robotic one of most systems. There is nothing to install or set up. It has an accent from France, as no free Québec voice of good quality was found.
+- On Linux, **Voice** in **Settings > Audio and sound** changes to your computer's own voice, for example one you added with the app Pied, which now reads words with œ correctly, such as « sœur » and « cœur ». The Flatpak can't reach that voice, so it always uses Siwis.
+
+### Backups
+
+- The question before a restore in **Settings** has a button to export a backup of your current progress first.
+
+### Progress
+
+- **Minutes in all** no longer counts the time a card stays open while the app is in the background, or its window is minimised. Minutes already counted stay.
+
+### Setup
+
+- The first page keeps still when you pick another interface language.
+
+### Look and speed
+
+- Pages slide in and out more evenly, and one slow moment no longer stops a slide half-way.
+- On a 90 or 120 Hz screen a slide no longer trembles or jumps.
+- What a word, a lesson, or a text adds to its page a little later no longer makes the page stutter as it slides in, and **Progress** and **Browse** come in with what they show. The pages inside **Progress** open faster.
+- A page opened just as the last one finishes sliding now slides in too, instead of being there at once.
+- The first word you open from a topic shows its links to lessons and texts sooner.
+- A study session opens faster.
+- The tour after setup shows each tab at once.
+
+### On a computer
+
+- When Windows or security software blocks a part that OuiLearn needs for its database, a window now says so. The app used to close without a word.
 
 ## 2.1.0 (versionCode 30)
 

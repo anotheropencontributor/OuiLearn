@@ -11,6 +11,8 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.DpSize
 import app.ouilearn.data.FileKeyValueStore
 import java.awt.Dimension
 import java.awt.Insets
@@ -142,5 +144,14 @@ class WindowPlaceTest {
         assertEquals(true, opened.maximizeAgain(maximized = false))
         assertEquals(false, opened.maximizeAgain(maximized = false), "a window made smaller afterwards stays so")
         assertEquals(false, OpenedWindow(WindowPlace.DEFAULT).maximizeAgain(maximized = true))
+    }
+
+    @Test
+    fun thePagesHaveTheScreenInAMaximisedWindowAndTheWindowOtherwise() {
+        val screens = listOf(Rectangle(0, 0, 1920, 1036), Rectangle(1920, 0, 2560, 1400))
+        assertEquals(DpSize(1920.dp, 976.dp), WindowPlace(null, null, 1280, 820, maximized = true).pageRoom(screens))
+        assertEquals(DpSize(2560.dp, 1340.dp), WindowPlace(2000, 100, 1280, 820, maximized = true).pageRoom(screens))
+        assertEquals(DpSize(1280.dp, 760.dp), WindowPlace(2000, 100, 1280, 820, maximized = false).pageRoom(screens))
+        assertEquals(DpSize(1280.dp, 756.dp), WindowPlace(0, 0, 1600, 1020, maximized = false).pageRoom(screens, 1.25f))
     }
 }

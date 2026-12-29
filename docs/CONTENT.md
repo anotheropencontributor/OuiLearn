@@ -237,7 +237,7 @@ The one rule: an `id` that has shipped keeps its meaning for good, and is never 
 
 A card for both regions that you give to one of them goes under `regional` in the same file, so that learners whose card this pauses are told.
 
-For a split, rename to the closer of the two cards and give the other a new ID. Lesson and topic IDs follow the same rule. [DATA.md](DATA.md#ids) has the details and how progress is merged.
+To split a card, leave the old id with the phrase it names, give the other phrase a new card, or the card it already has, and add the two to the end of `pairs` in the same file. The app then copies what a learner knows of the old card to the second one. Lesson and topic IDs follow the same rule. [DATA.md](DATA.md#ids) has the details and how progress is merged.
 
 A new deck file needs one line in `index.json`. If it should be optional, it also needs a toggle in Settings (see the *Card sets* chips in `ContentFolder`, `ui/settings/SettingsStudyFolders.kt`). A new topic only needs an entry in `tools/topics/data.py`, since the Topics screen lists whatever `topics.json` contains. New common mistakes only need an entry in `mistakes.json`, and new gender endings or exceptions an entry in `gender.json`.
 
@@ -337,6 +337,7 @@ Pairs that mean different things stay two cards (*orange*, *patient*, *capital*,
 
 - A person or animal noun gets it from `tools/feminine.tsv`, which is checked by hand: Lexique files *amie* under *ami*, and the deck has one card for both. Such a noun has the gender `mf`. Its term takes *le* and its feminine *la*.
 - An adjective gets the singular forms that `forms.json` files under it (*vieille*, *belle*), or the one `feminine.tsv` gives where it has none.
+- The card of a language that is also an adjective (*l'anglais*, *une amie anglaise*) gets the adjective's in the same way. The noun stays masculine, so the feminine stands under the title when the title has its article.
 - A feminine that has a card of its own (*princesse*, *serveuse*, *chatte*) is not listed.
 
 #### Examples

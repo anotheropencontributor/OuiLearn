@@ -61,6 +61,9 @@ open class OuiLearnApp : Application(), WorkConfiguration.Provider {
     /** The backup chosen in place of a damaged database, until Settings or setup asks about it. */
     val openedBackup = OpenedBackup()
 
+    /** How many of the app's activities are started. At none the app is in the background. */
+    var activitiesOnScreen = 0
+
     val container: AppContainer get() = checkNotNull(opened.value) { "The learner's data isn't open" }
 
     /** The app's page while it is on screen. A reminder then has nothing to say. */

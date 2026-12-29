@@ -3872,6 +3872,9 @@ WARNING_NOTES = {
     "chien": "« Une chienne » is a female dog; said of a woman, it is a vulgar insult.",
     "chatte": "« Un chat » is the usual word for any cat.",
     "handicapé": "« Personne handicapée » is preferred today: the noun on its own can offend.",
+    "infirme": "« Handicapé » is preferred today: this word can offend.",
+    "estropié": "Said of a person, this word can offend. « Handicapé » is preferred today.",
+    "infirmité": "« Handicap » is preferred today: this word can offend.",
     "étage": "In Québec, « le premier étage » is often the ground floor. In France, it is one floor up.",
     "beigne": "« Un beigne » is the pastry, « une beigne » the slap.",
     "garde-robe": "In Québec, a closet is usually masculine: « un garde-robe ».",
@@ -3896,6 +3899,7 @@ WARNING_NOTES = {
 CARD_NOTES = {
     ("das", "nom"): "Short for « débit d'absorption spécifique ».",
     ("bogue", "nom"): "« Un bogue » is a bug in a computer or a program.",
+    ("hébreu", "nom"): "The adjective has no feminine of its own. French uses « hébraïque » instead: la langue hébraïque.",
     ("crêpe", "nom"): "« Le crêpe » is a light fabric with a crinkled surface.",
     ("micro-onde", "nom"): "The oven is « le micro-ondes », also spelt « le micro-onde ».",
     ("poêle", "nom"): "« Une poêle » is the pan, and « un poêle » is the stove.",

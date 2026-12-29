@@ -37,7 +37,7 @@ Each of these goes only where you send, copy, or save it.
 
 ## Reading aloud
 
-OuiLearn gives the French to be read, which can come from your own cards or texts, to the speech voice of your device. The voice belongs to your device or to a speech app you installed, and its own privacy policy applies. Some voices use the internet. You can choose another in your device settings.
+OuiLearn gives the French to be read, which can come from your own cards or texts, to the speech voice of your device. The voice belongs to your device or to a speech app you installed, and its own privacy policy applies. Some voices use the internet. You can choose another in your device settings. On Linux, OuiLearn brings a voice of its own, which works offline.
 
 ## Problem reports and suggestions
 

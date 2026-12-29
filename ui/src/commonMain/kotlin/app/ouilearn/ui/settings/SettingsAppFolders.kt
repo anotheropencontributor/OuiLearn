@@ -57,6 +57,9 @@ import app.ouilearn.ui.platform.rememberShareText
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.platform.today
+import app.ouilearn.ui.components.appSizeName
+import app.ouilearn.ui.components.largestAppSize
+import app.ouilearn.ui.components.sizeSteps
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_summary
 import app.ouilearn.ui.res.about_title
@@ -97,6 +100,7 @@ import app.ouilearn.ui.res.settings_animation_speed
 import app.ouilearn.ui.res.settings_animations
 import app.ouilearn.ui.res.settings_animations_help
 import app.ouilearn.ui.res.settings_app_icon
+import app.ouilearn.ui.res.settings_app_size_help
 import app.ouilearn.ui.res.settings_app_icon_help
 import app.ouilearn.ui.res.settings_app_icon_help_told
 import app.ouilearn.ui.res.settings_card_font
@@ -134,17 +138,20 @@ import app.ouilearn.ui.res.settings_share_message
 import app.ouilearn.ui.res.settings_share_sends
 import app.ouilearn.ui.res.settings_small_tabs
 import app.ouilearn.ui.res.settings_small_tabs_help
+import app.ouilearn.ui.res.settings_tabs_size
+import app.ouilearn.ui.res.settings_tabs_size_help
 import app.ouilearn.ui.res.settings_tabs_text_size
 import app.ouilearn.ui.res.settings_tabs_text_size_help
 import app.ouilearn.ui.res.settings_text_size
 import app.ouilearn.ui.res.settings_theme
-import app.ouilearn.ui.res.settings_ui_text_size
 import app.ouilearn.ui.res.settings_ui_text_size_pinch
 import app.ouilearn.ui.res.settings_whats_new
 import app.ouilearn.ui.res.settings_whats_new_summary
 import app.ouilearn.ui.res.settings_wide_layout
 import app.ouilearn.ui.res.settings_wide_layout_help
 import app.ouilearn.ui.res.store_backup_note
+import app.ouilearn.ui.theme.LocalPageZoom
+import app.ouilearn.ui.theme.SMALLEST_TEXT
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.dynamicColorScheme
 import app.ouilearn.ui.theme.paletteScheme
@@ -196,16 +203,19 @@ internal fun AppearanceFolder(
         tabletScreen() && !screenReaderOn() -> stringResource(Res.string.settings_ui_text_size_pinch)
         else -> null
     }
-    SliderRow(stringResource(Res.string.settings_ui_text_size), s.uiTextScale, 0.85f..1.4f, 10, { percent(it.toDouble()) }, scrollHint) { v ->
+    val largest = largestAppSize()
+    val pages = LocalPageZoom.current != null
+    val sizeHelp = listOfNotNull(if (pages) stringResource(Res.string.settings_app_size_help) else null, scrollHint).joinToString(" ").ifEmpty { null }
+    SliderRow(stringResource(appSizeName()), s.uiTextScale.coerceAtMost(largest), SMALLEST_TEXT..largest, sizeSteps(largest), { percent(it.toDouble()) }, sizeHelp) { v ->
         update { it.copy(uiTextScale = (v * 100).roundToInt() / 100f) }
     }
     // Only for the tabs the app draws down the side: a phone's have a size of their own, and iOS draws its own.
     if (app.ouilearn.ui.components.LocalWideLayout.current && app.ouilearn.ui.components.LocalNativeBar.current == null) {
         SwitchRow(
-            stringResource(Res.string.settings_tabs_text_size),
+            stringResource(if (pages) Res.string.settings_tabs_size else Res.string.settings_tabs_text_size),
             s.tabsFollowTextSize,
             { v -> update { it.copy(tabsFollowTextSize = v) } },
-            stringResource(Res.string.settings_tabs_text_size_help),
+            stringResource(if (pages) Res.string.settings_tabs_size_help else Res.string.settings_tabs_text_size_help),
         )
     }
     SliderRow(stringResource(Res.string.settings_text_size), s.cardTextScale, 0.8f..1.5f, 13, { percent(it.toDouble()) }) { v ->

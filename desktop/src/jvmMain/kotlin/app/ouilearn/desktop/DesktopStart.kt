@@ -46,6 +46,9 @@ sealed interface StartProblem {
     /** SQLite's library can't run from the temporary folder, nor from the data folder. */
     data class Library(val temporary: File) : StartProblem
 
+    /** The computer refused SQLite's library in [folder], as Windows can. Java doesn't try it again until the next start. */
+    data class Blocked(val folder: File) : StartProblem
+
     /** Another copy of the app has the data open. */
     data object AlreadyOpen : StartProblem
 }
@@ -156,6 +159,11 @@ class DesktopStart(
         }
     } catch (_: NewerDatabaseException) {
         fail(StartProblem.Newer)
+    } catch (e: LinkageError) {
+        // Refused as it is loaded, or already as the driver unpacks it.
+        if (e !is UnsatisfiedLinkError && e.cause !is IOException) throw e
+        System.err.println("OuiLearn: ${e.cause ?: e}")
+        fail(StartProblem.Blocked(SqliteLibrary.place() ?: temporary))
     } catch (e: Exception) {
         if (!isStorageFailure(e)) throw e
         // The folder itself can be written to by now, so a file in it can't: one made with sudo, say.
@@ -213,6 +221,9 @@ internal fun runsPrograms(folder: File): Boolean = try {
 internal object SqliteLibrary {
     /** Where the driver looks for its library first, if it is set. */
     private const val PLACE = "androidx.sqlite.driver.bundled.path"
+
+    /** The folder the driver was given for its library, or null where it takes the temporary one. */
+    fun place(): File? = System.getProperty(PLACE)?.let(::File)
 
     /** Unpacks the library into [folder] instead, and has the driver take it from there. False when it can't run there either. */
     fun unpackTo(folder: File): Boolean {

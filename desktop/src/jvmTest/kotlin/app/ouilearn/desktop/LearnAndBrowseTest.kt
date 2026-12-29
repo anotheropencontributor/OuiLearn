@@ -12,6 +12,12 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
+import androidx.compose.runtime.saveable.SaveableStateRegistry
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -37,6 +43,9 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.db.Flag
@@ -414,6 +423,95 @@ class LearnAndBrowseTest {
                 click(tab)
                 waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Save")).fetchSemanticsNodes().isEmpty() }
             }
+        }
+    }
+
+    /** Another tab ends what was open inside Browse. Back from a page over it doesn't. */
+    @Test
+    fun browseOpensOnItsOwnPageAfterAnotherTab() = withApp { app ->
+        for ((width, height) in listOf(412 to 915, 1440 to 900)) {
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                fun inList() = onAllNodes(hasText("Search French or English")).fetchSemanticsNodes().isNotEmpty()
+                for (tab in listOf("Learn", "Today", "Settings")) {
+                    click("Browse")
+                    click("Words and expressions", substring = true)
+                    waitUntil(timeoutMillis = 30_000) { inList() }
+                    click(tab)
+                    waitUntil(timeoutMillis = 30_000) { !inList() }
+                    click("Browse")
+                    waitFor("Find by")
+                    assertTrue(!inList(), "the list is open again after $tab")
+                }
+                click("Words and expressions", substring = true)
+                waitUntil(timeoutMillis = 30_000) { inList() }
+                click("Add a card")
+                waitFor("Save")
+                click("Cancel")
+                waitUntil("the list is still open", timeoutMillis = 30_000) { inList() }
+            }
+        }
+    }
+
+    /** Android closed the app in the background: the open page is made again from what was saved. */
+    @Test
+    fun theListInBrowseIsOpenAgainWhenThePagesAreMadeAnew() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            var shown by mutableStateOf(true)
+            var registry = SaveableStateRegistry(null) { true }
+            setContent {
+                if (shown) {
+                    val owner = remember { object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() } }
+                    CompositionLocalProvider(LocalSaveableStateRegistry provides registry, LocalViewModelStoreOwner provides owner) {
+                        Screens(app, launch = null, onLaunchHandled = {})
+                    }
+                }
+            }
+            click("Learn")
+            click("Browse")
+            click("Words and expressions", substring = true)
+            waitForIdle()
+            val saved = runOnIdle { registry.performSave() }
+            shown = false
+            waitForIdle()
+            registry = SaveableStateRegistry(saved) { true }
+            shown = true
+            waitFor("Search French or English")
+            click("Back")
+            waitFor("Find by")
+        }
+    }
+
+    /** What is written on a page inside Browse is kept when another tab ends that page. */
+    @Test
+    fun aHalfWrittenCardInBrowseStaysAsADraftAfterAnotherTab() = withApp { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Add a card")
+            waitFor("Save")
+            search("dépanneur")
+            click("Learn")
+            waitFor("Draft kept")
+            click("Browse")
+            waitFor("Find by")
+            click("Add a card")
+            waitFor("dépanneur")
+        }
+    }
+
+    /** Only Browse starts again: a lesson left for another tab is still open in Learn. */
+    @Test
+    fun aLessonStaysOpenInLearnBesideTheSidebar() = withApp { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Learn")
+            click("Introduce yourself", substring = true)
+            waitFor("Back")
+            click("Browse")
+            waitFor("Find by")
+            click("Learn")
+            waitFor("Back")
         }
     }
 

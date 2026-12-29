@@ -34,16 +34,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 /** What is said at the foot of a page leaves the page's buttons in reach. */
 @OptIn(ExperimentalTestApi::class)
 class MessageOverButtonsTest {
-    /** A computer with no voice for French. */
-    private class Mute : Speaker {
+    /** A computer with no voice for French, or one that fails. */
+    private class Mute(private val why: SpeechEnd = SpeechEnd.NoVoice) : Speaker {
         override val speaking = MutableStateFlow<String?>(null)
-        override val unread = MutableSharedFlow<Unit>(replay = 1)
+        override val unread = MutableSharedFlow<SpeechEnd>(replay = 1)
 
         override fun say(text: String, settings: Settings) {
-            unread.tryEmit(Unit)
+            unread.tryEmit(why)
         }
 
-        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = why
 
         override fun stop() = Unit
     }
@@ -58,7 +58,7 @@ class MessageOverButtonsTest {
             setContent { AppScreens(mute, launch = Launch.Study, onLaunchHandled = {}) }
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Show answer") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
             voice.say("chien", Settings())
-            val said = hasText("No French voice on this device")
+            val said = hasText("No French voice on this device", substring = true)
             waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
             val show = hasText("Show answer") and hasClickAction()
             // The ratings say more to a screen reader than they show.
@@ -71,6 +71,27 @@ class MessageOverButtonsTest {
                 assertTrue(foot <= edge, "the buttons start at $edge and the message ends at $foot")
                 if (button === show) onNode(show).performClick()
             }
+        }
+    }
+
+    /** Once, or a voice that never works would say so with every card. */
+    @Test
+    fun aVoiceThatFailsIsSaidOnce() = withDesktopApp { app ->
+        val voice = Mute(SpeechEnd.Failed)
+        val mute = object : AppServices by app.container {
+            override val speaker = voice
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { AppScreens(mute, launch = Launch.Study, onLaunchHandled = {}) }
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Show answer") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+            val said = hasText("The French voice on this device didn’t work")
+            voice.say("chien", Settings())
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
+            waitUntil(timeoutMillis = 60_000) { onAllNodes(said).fetchSemanticsNodes().isEmpty() }
+            voice.say("chat", Settings())
+            mainClock.advanceTimeBy(2_000)
+            waitForIdle()
+            onNode(said).assertDoesNotExist()
         }
     }
 
@@ -90,7 +111,7 @@ class MessageOverButtonsTest {
             val learn = hasText("Learn it", substring = true) and hasClickAction()
             waitUntil(timeoutMillis = 30_000) { onAllNodes(learn).fetchSemanticsNodes().isNotEmpty() }
             voice.say("chien", Settings())
-            val said = hasText("No French voice on this device")
+            val said = hasText("No French voice on this device", substring = true)
             waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
             waitForIdle()
             val edge = onNode(learn).fetchSemanticsNode().boundsInRoot.top
@@ -113,7 +134,7 @@ class MessageOverButtonsTest {
             onNode(button("Make cards")).performClick()
             waitUntil(timeoutMillis = 30_000) { onAllNodes(button("Add ")).fetchSemanticsNodes().isNotEmpty() }
             voice.say("chien", Settings())
-            val said = hasText("No French voice on this device")
+            val said = hasText("No French voice on this device", substring = true)
             waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
             for (name in listOf("Add ", "Check the list")) {
                 waitUntil(name, timeoutMillis = 30_000) { onAllNodes(button(name)).fetchSemanticsNodes().isNotEmpty() }

@@ -112,8 +112,9 @@ class FullDiskTest {
         delay(200)
         disk.full = false
         data.finish()
-        assertTrue(answer.isCompleted)
         assertEquals(1, db.reviews().all().size)
+        // Saved, but the answer may not have had its turn on this thread yet.
+        withTimeout(30_000) { answer.join() }
         assertEquals("un accord", db.freeNotes().all().single().text)
     }
 

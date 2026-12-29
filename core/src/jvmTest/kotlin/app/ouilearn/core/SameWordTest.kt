@@ -61,7 +61,7 @@ class SameWordTest {
         }
     }
 
-    /** « avoir chaud / avoir froid » asks for both, so half of it is not the same card. */
+    /** « moi aussi / moi non plus » asks for both, so half of it is not the same card. */
     @Test
     fun halfOfAPairIsNotTheCard() {
         val pair = entries.first { " / " in it.term && it.en.any { en -> " / " in en } }

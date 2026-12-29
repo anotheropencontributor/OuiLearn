@@ -71,7 +71,7 @@ class DesktopAppTest {
                 val english = "Learn French words a few minutes a day. Each one comes back just before you would forget it."
                 waitUntil(timeoutMillis = 30_000) { onAllNodesWithText(english).fetchSemanticsNodes().isNotEmpty() }
                 runOnIdle { app.languages.setLanguage(AppLanguage.French) }
-                val french = "Apprenez des mots français, quelques minutes par jour. Chacun revient juste avant que vous ne l’oubliiez."
+                val french = "Apprenez des mots français en quelques minutes par jour. Chacun revient juste avant d’être oublié."
                 waitUntil(timeoutMillis = 30_000) { onAllNodesWithText(french).fetchSemanticsNodes().isNotEmpty() }
                 assertTrue(onAllNodesWithText(english).fetchSemanticsNodes().isEmpty())
                 // Setup's next page, then back to English: setup stays on that page.

@@ -29,7 +29,7 @@ object AlternativeCards {
     fun keys(term: String): Set<String> = buildSet {
         val plain = tidy(term)
         add(plain)
-        // The branches of « se rendre compte de / que » and « avoir faim / avoir soif ».
+        // The branches of « se rendre compte de / que » and « moi aussi / moi non plus ».
         for (branch in plain.split(" / ")) {
             val bare = bare(branch)
             if (bare.isEmpty()) continue

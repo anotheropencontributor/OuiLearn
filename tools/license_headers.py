@@ -35,7 +35,7 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 
 # Where our code lives, and which files there it covers.
 ROOTS = ["app", "core", "data", "ui", "desktop", "ios", "tools", ".github/scripts", "."]
-SUFFIXES = {".kt", ".kts", ".py", ".swift"}
+SUFFIXES = {".kt", ".kts", ".py", ".swift", ".cpp", ".sh"}
 SKIP_DIRS = {"build", ".gradle", ".git", ".kotlin", ".idea", "__pycache__", "node_modules"}
 # Other people's code, copied unchanged with its own notice: the Material icons from tools/copy_icons.py.
 THIRD_PARTY = ("ui/src/materialIcons/",)
@@ -212,7 +212,7 @@ def split_python(text: str) -> tuple[str, list[str], str]:
 def with_header(path: Path, text: str) -> str:
     """[text], the contents of [path], with the notice that file should have."""
     rel = relative(path)
-    if path.suffix not in {".kt", ".kts", ".swift"}:
+    if path.suffix not in {".kt", ".kts", ".swift", ".cpp"}:
         shebang, extra, rest = split_python(text)
         header = python_header(notice_lines(rel, extra))
         # A table's own comments may follow the notice with no blank line between. They aren't part of it.

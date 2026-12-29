@@ -134,7 +134,7 @@ class ActivityProgressTest {
         assertEquals(setOf("new-text"), activity.totals.value.readingsDone)
         assertEquals(setOf("new-text"), reopen().totals.value.readingsDone)
 
-        progress.replacing { activity.clear() }
+        progress.replacing { activity.clear(pairs = 0) }
         assertEquals(ActivityTotals(), reopen().totals.value)
     }
 

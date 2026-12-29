@@ -12,6 +12,7 @@
 package app.ouilearn.ui
 
 import androidx.compose.animation.AnimatedContentScope
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -49,6 +50,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateMapOf
@@ -116,6 +118,7 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PagePlace
 import app.ouilearn.ui.components.PagesPlace
+import app.ouilearn.ui.components.PagesReading
 import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.Swipe
@@ -139,12 +142,14 @@ import app.ouilearn.ui.platform.rememberSystemBack
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.platform.windowWidthDp
 import app.ouilearn.ui.theme.TabsTextSize
+import app.ouilearn.ui.theme.tabsShrink
 import app.ouilearn.ui.theme.tabsTextScale
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.screenSpring
 import app.ouilearn.ui.tutorial.tourPageAbout
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -217,7 +222,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     // A tablet, or a phone on its side: the tabs go down the side, where a bar would take height.
     val wide = wideOn && windowWidthDp() >= WIDE_SCREEN_DP
     // From about a laptop's width, the rail becomes a sidebar with names, search and today's progress.
-    val sidebar = wide && windowWidthDp() >= SIDEBAR_SCREEN_DP
+    val tabsFollow = layoutSettings?.tabsFollowTextSize != false
+    // In a computer's window the tabs can be drawn smaller than the pages, and then they have more room than those.
+    val shrink = tabsShrink(tabsFollow)
+    val sidebar = wide && windowWidthDp() * shrink >= SIDEBAR_SCREEN_DP
     val hinge = LocalHinge.current
     val window = with(density) { LocalWindowInfo.current.containerSize.toSize().toDpSize() }
     val fold = hinge.fold?.within(window)?.takeIf { layoutSettings?.followFold != false && it.usable(density.fontScale) }
@@ -238,35 +246,51 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var cameForToday by rememberSaveable { mutableStateOf(false) }
     val waiting by container.waitingTexts.current.collectAsStateWithLifecycle()
     val opensWaiting = waiting.isNotEmpty() && !cameForToday
+    // While the tabs slide away, the one the page was opened from stays marked. Below 0 until one was open.
+    var lastTab by remember { mutableIntStateOf(tabNow) }
+    SideEffect { if (tabNow >= 0) lastTab = tabNow }
     fun isOpen(tab: Tab) = runCatching { nav.getBackStackEntry(tab.route) }.isSuccess
-    fun goToTab(tab: Tab) {
-        settingsFolder = null
+    var tabChange by remember { mutableStateOf<TabChange?>(null) }
+    fun AnimatedContentTransitionScope<NavBackStackEntry>.tabStep() = tabStep(tabChange)
+    /** Whether another tab took the page's place. */
+    fun changeTab(tab: Tab): Boolean {
         if (nav.currentDestination?.let(tab.matches) == true) {
             if (tab.route == SettingsRoute) settingsResetTick++
             val i = tabs.indexOf(tab)
             reselectTicks = reselectTicks.mapIndexed { j, n -> if (j == i) n + 1 else n }
-            return
+            return false
         }
         // A page opened from another tab waits there until that tab is opened again. Any other would be
-        // gone. A half-written card or text then stays as a draft, and one under the search comes back into view.
-        val waits = tabs.any { it !== tab && it.route != TodayRoute && isOpen(it) }
-        if (!waits && (nav.popBackStack<EditRoute>(inclusive = false) || nav.popBackStack<OwnTextRoute>(inclusive = false) || nav.popBackStack<WordListRoute>(inclusive = false))) return
+        // gone. Browse keeps none either, since it opens on its own page again. A half-written card or text
+        // then stays as a draft, and one under the search comes back into view.
+        val waits = tabs.any { it !== tab && it.route != TodayRoute && it.route != BrowseRoute && isOpen(it) }
+        if (!waits && (nav.popBackStack<EditRoute>(inclusive = false) || nav.popBackStack<OwnTextRoute>(inclusive = false) || nav.popBackStack<WordListRoute>(inclusive = false))) return false
         if (!waits) leaving.leave()
         haptics.tick()
         if (tab.route == SettingsRoute) settingsResetTick++
         // The tab a page was opened from takes it back to that tab's own page.
-        if (tab.route != TodayRoute && nav.popBackStack(tab.route, inclusive = false)) return
-        // The search, or another page of Browse, opened over a different tab goes now, rather than being
-        // what that tab comes back to.
-        if (!isOpen(tabs[TAB_BROWSE])) {
+        if (tab.route != TodayRoute && nav.popBackStack(tab.route, inclusive = false)) return true
+        if (isOpen(tabs[TAB_BROWSE])) {
+            // What was open inside Browse goes, and only its own page is kept, with the place it was scrolled to.
+            nav.popBackStack(BrowseRoute, inclusive = false)
+        } else {
+            // The search, or another page of Browse, opened over a different tab goes now, rather than being
+            // what that tab comes back to.
             while (nav.currentDestination?.let(::inBrowse) == true) if (!nav.popBackStack()) break
-            if (nav.currentDestination?.let(tab.matches) == true) return
+            if (nav.currentDestination?.let(tab.matches) == true) return true
         }
         nav.navigate(tab.route) {
             popUpTo<TodayRoute> { saveState = true }
             launchSingleTop = true
             restoreState = tab.route != TodayRoute
         }
+        return true
+    }
+    fun goToTab(tab: Tab) {
+        settingsFolder = null
+        val from = nav.currentBackStackEntry
+        val marked = tabShown(from?.destination).takeIf { it >= 0 } ?: lastTab
+        if (changeTab(tab)) tabChange = TabChange(from?.id, nav.currentBackStackEntry?.id, step = if (marked < 0) 0 else tabs.indexOf(tab) - marked)
     }
 
     // On a laptop-wide window the sidebar stays on every screen once setup is done: full on the five
@@ -275,18 +299,17 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val sidebarShown = sidebar && (showBar || !inSetup)
     val sidebarFolded = sidebarShown && !showBar
     // The open sidebar is as much wider as its names are bigger, so they fit beside their shortcuts.
-    val tabsFollow = layoutSettings?.tabsFollowTextSize != false
     val sidebarWidth = SIDEBAR_WIDTH * tabsTextScale(tabsFollow).coerceIn(1f, SIDEBAR_WIDEST)
     // The same while the sidebar opens again, so a page on its way out keeps its place.
     val sidebarPadding = when {
         !sidebarShown -> PaddingValues()
-        railRight -> PaddingValues.Absolute(right = SIDEBAR_FOLDED)
-        else -> PaddingValues.Absolute(left = SIDEBAR_FOLDED)
+        railRight -> PaddingValues.Absolute(right = SIDEBAR_FOLDED / shrink)
+        else -> PaddingValues.Absolute(left = SIDEBAR_FOLDED / shrink)
     }
     val tabBarPadding = with(density) {
         when {
-            sidebar && railRight -> PaddingValues.Absolute(right = sidebarWidth)
-            sidebar -> PaddingValues.Absolute(left = sidebarWidth)
+            sidebar && railRight -> PaddingValues.Absolute(right = sidebarWidth / shrink)
+            sidebar -> PaddingValues.Absolute(left = sidebarWidth / shrink)
             !wide -> PaddingValues()
             railRight -> PaddingValues.Absolute(right = barSize.width.toDp())
             else -> PaddingValues.Absolute(left = barSize.width.toDp())
@@ -322,9 +345,6 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         label = "tabs away",
     )
     val tabsGone by remember { derivedStateOf { tabsAway.value == 1f } }
-    // While the tabs slide away, the one the page was opened from stays marked. Below 0 until one was open.
-    var lastTab by remember { mutableIntStateOf(tabNow) }
-    SideEffect { if (tabNow >= 0) lastTab = tabNow }
     val pillReach = with(density) { (pill.height + PILL_GAP + PILL_BREATHING).toPx() }
     val tabFrame = TabFrame(
         padding = tabBarPadding,
@@ -392,7 +412,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     LaunchedEffect(rootHasFocus) { if (!rootHasFocus) rootTakesFocus() }
 
     fun navigatorFor(back: NavBackStackEntry, here: Any, leave: (() -> Boolean)? = null) = object : Navigator {
-        override fun open(route: Any) = nav.push(back, here, route)
+        override fun open(route: Any) = back.onceSlidIn(pageScope) { nav.push(back, here, route) }
 
         override val linked = back.linked(here)
 
@@ -403,7 +423,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 
         override fun close(): Boolean = leave?.invoke() ?: nav.pop(back)
 
-        override fun replace(route: Any) {
+        override fun replace(route: Any) = back.onceSlidIn(pageScope) {
             if (nav.currentBackStackEntry?.id == back.id) nav.navigate(route) { popUpTo(back.destination.id) { inclusive = true } }
         }
 
@@ -413,7 +433,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             // the one asked for. A half-written card or text stays.
             val writing = runCatching { nav.getBackStackEntry<EditRoute>() }.isSuccess || runCatching { nav.getBackStackEntry<OwnTextRoute>() }.isSuccess ||
                 runCatching { nav.getBackStackEntry<WordListRoute>() }.isSuccess
-            if (!writing) nav.popBackStack(tabs[index].route, inclusive = false)
+            if (!writing && nav.popBackStack(tabs[index].route, inclusive = false)) tabChange = tabChange?.copy(to = nav.currentBackStackEntry?.id)
         }
 
         override fun openSettings(folder: String) {
@@ -431,15 +451,18 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             }
         }
     }
-    // Read when each page composes, so a page sees the latest state.
-    val tabState = {
-        TabState(
-            learnTab = learnTab,
-            onLearnTab = { learnTab = it },
-            settingsResetTick = settingsResetTick,
-            settingsFolder = settingsFolder,
-            searchTicks = searchTicks,
-        )
+    // Read when each page composes, so a page sees the latest state. The same one until something in it
+    // changes, or a page would be composed all over again each time the navigation around it is.
+    val tabState = remember {
+        derivedStateOf {
+            TabState(
+                learnTab = learnTab,
+                onLearnTab = { learnTab = it },
+                settingsResetTick = settingsResetTick,
+                settingsFolder = settingsFolder,
+                searchTicks = searchTicks,
+            )
+        }
     }
     val page: @Composable (Any, NavBackStackEntry) -> Unit = { route, back ->
         // A look-up that opened the app (another app's text menu, a share, the launcher shortcut) goes
@@ -448,8 +471,16 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         val navigator = remember(back) {
             navigatorFor(back, route, leave = closeApp?.let { close -> { if (nav.previousBackStackEntry == null) { close(); true } else nav.pop(back) } })
         }
+        // The navigation composes this again as a slide starts and as it ends. With the same four in hand
+        // the page itself is left alone, which would otherwise be late for a frame just then.
+        val same = remember(route) { route }
+        val swipe: SwipeFrame = remember(nav, back) { { enabled, content -> SwipeBack(nav, back, enabled, content) } }
+        DisposableEffect(back) {
+            PagesReading.open()
+            onDispose {}
+        }
         GivesFocusBack(pageKeys, wanted = { tabIndex(nav.currentDestination) < 0 }) {
-            RouteScreen(route, navigator, tabState(), swipe = { enabled, content -> SwipeBack(nav, back, enabled, content) })
+            RouteScreen(same, navigator, tabState.value, swipe)
         }
     }
 
@@ -818,6 +849,15 @@ private fun GivesFocusBack(keys: PageKeys, wanted: () -> Boolean, content: @Comp
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { if (keys.byKeys && shouldKeep()) kept.keep() else kept.forget() }
     FocusComesBack(kept, keys)
     Box(Modifier.keepsFocus(kept)) { content() }
+}
+
+/**
+ * Runs [navigate] after what was already due to run, if this page's slide may only just have ended. The
+ * navigation tidies up right after a slide, and a page opened before that would be there at once,
+ * without a slide of its own.
+ */
+private fun NavBackStackEntry.onceSlidIn(scope: CoroutineScope, navigate: () -> Unit) {
+    if (lifecycle.currentState == Lifecycle.State.RESUMED) navigate() else scope.launch { navigate() }
 }
 
 /**

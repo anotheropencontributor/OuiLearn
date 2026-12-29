@@ -70,8 +70,8 @@ class AndroidSpeaker(private val context: Context) : Speaker {
     /** The normalized text currently being read aloud, or null when idle. */
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
 
-    private val _unread = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    override val unread: Flow<Unit> = _unread.asSharedFlow()
+    private val _unread = MutableSharedFlow<SpeechEnd>(extraBufferCapacity = 1)
+    override val unread: Flow<SpeechEnd> = _unread.asSharedFlow()
 
     private val audio = context.getSystemService(AudioManager::class.java)
 
@@ -177,7 +177,7 @@ class AndroidSpeaker(private val context: Context) : Speaker {
         // The next word often follows at once, and music would swell between the two.
         main.removeCallbacks(letOthersBack)
         main.postDelayed(letOthersBack, WORDS_APART_MS)
-        if (end != null) end.complete(how) else if (how == SpeechEnd.NoVoice) _unread.tryEmit(Unit)
+        if (end != null) end.complete(how) else if (how == SpeechEnd.NoVoice || how == SpeechEnd.Failed) _unread.tryEmit(how)
     }
 
     override fun stop() {

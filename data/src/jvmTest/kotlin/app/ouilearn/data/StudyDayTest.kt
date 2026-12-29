@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import app.ouilearn.data.db.DayCount
+import kotlin.math.roundToInt
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -83,6 +84,8 @@ class StudyDayTest {
                     for (days in listOf(1, 2, 30)) {
                         val due = study.after(time, days)
                         assertEquals("$name $hour $time $days", study.dayNumber(time) + days, study.dayNumber(due))
+                        // Fsrs reads the last interval back from the two times.
+                        assertEquals("$name $hour $time $days", days, ((due - time) / 86_400_000.0).roundToInt())
                     }
                     time += 1_800_000L
                 }

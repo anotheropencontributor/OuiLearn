@@ -998,11 +998,14 @@
     <string name="autoplay_never">Jamais</string>
     <string name="autoplay_shown">Quand le français s’affiche</string>
     <string name="autoplay_reveal">Après avoir vu la réponse</string>
+    <string name="settings_voice_source">Voix</string>
+    <string name="settings_voice_source_help">La voix Siwis est fournie avec OuiLearn et a un accent de France. Aucune voix québécoise gratuite de bonne qualité n’a été trouvée. La voix de cet ordinateur est la voix française installée sur votre système, qui peut sembler robotique.</string>
+    <string name="voice_computer">La voix de cet ordinateur</string>
     <string name="settings_voice">Accent</string>
     <string name="voice_follow_region">Selon ma région (%1$s)</string>
     <string name="settings_speech_rate">Vitesse</string>
     <string name="settings_test_voice">Tester la voix</string>
-    <string name="settings_test_voice_help">Les voix françaises viennent des réglages de l’ordinateur, ou d’eSpeak NG sous Linux</string>
+    <string name="settings_add_voice">Ajouter une voix française</string>
     <string name="settings_test_sound">Tester le son</string>
     <string name="settings_tts_system">Moteur de synthèse vocale</string>
     <string name="settings_tts_system_help">Installer des voix françaises ou changer de moteur dans les réglages du système</string>
@@ -1128,14 +1131,14 @@
     <string name="selfcheck_current">Niveau actuel : %1$s</string>
     <string name="selfcheck_apply">Passer au niveau %1$s</string>
     <string name="setup_skip">Passer</string>
-    <string name="setup_body">Apprenez des mots français, quelques minutes par jour. Chacun revient juste avant que vous ne l’oubliiez.</string>
+    <string name="setup_body">Apprenez des mots français en quelques minutes par jour. Chacun revient juste avant d’être oublié.</string>
     <string name="setup_progress_here">Vos cartes et votre progression sont toujours là. Il ne reste que vos réglages à refaire.</string>
     <string name="setup_shared">Ce que vous avez partagé s’ouvrira une fois la configuration terminée.</string>
     <string name="setup_backup">J’ai une sauvegarde</string>
     <string name="setup_backup_busy">Restauration de votre sauvegarde</string>
     <string name="setup_france_summary">Vous verrez aussi des mots du Québec</string>
     <string name="setup_quebec_summary">Vous verrez aussi des mots de France</string>
-    <string name="setup_look">Le thème et l’orthographe anglaise suivent l’appareil. Ils se changent dans les réglages, comme les couleurs.</string>
+    <string name="setup_look">Le thème et l’orthographe anglaise suivent l’appareil. Changez-les dans les réglages, comme les couleurs.</string>
     <string name="setup_level">Quel est votre niveau de français ?</string>
     <string name="setup_level_none">Je débute</string>
     <string name="setup_level_none_summary">A1 · commencez par bonjour et merci</string>
@@ -1252,8 +1255,12 @@
     <string name="settings_key_hints">Afficher les touches du clavier</string>
     <string name="settings_key_hints_help">Avec un clavier, les boutons montrent la touche qui fait la même chose, comme 1 à 4 pour choisir une réponse. Les touches marchent aussi quand c’est désactivé.</string>
     <string name="settings_ui_text_size">Taille du texte de l’application</string>
+    <string name="settings_app_size">Taille de l’application</string>
+    <string name="settings_app_size_help">Agrandit ou réduit le texte et tout ce qui l’entoure, comme le zoom d’un navigateur.</string>
     <string name="settings_tabs_text_size">Adapter les onglets à la taille du texte</string>
     <string name="settings_tabs_text_size_help">Les noms des onglets sur le côté grandissent et rétrécissent avec la taille du texte de l’application. Désactivez cette option pour qu’ils restent tels quels quand le texte des pages change.</string>
+    <string name="settings_tabs_size">Adapter les onglets à la taille des pages</string>
+    <string name="settings_tabs_size_help">Les onglets sur le côté grandissent et rétrécissent avec la taille de l’application. Désactivez cette option pour qu’ils restent tels quels quand les pages changent.</string>
     <string name="settings_ui_text_size_pinch">Écartez ou rapprochez deux doigts pour la changer depuis n’importe quelle page.</string>
     <string name="settings_card_font">Police du texte français</string>
     <string name="font_serif">Avec empattements</string>
@@ -2171,7 +2178,16 @@
     <string name="listen_next">Paragraphe suivant</string>
     <string name="listen_stop">Arrêter l’écoute</string>
     <string name="listen_no_voice">Aucune voix française sur cet appareil</string>
-    <string name="listen_no_voice_help">Ajoutez-en une dans les réglages de l’appareil, puis revenez. Tout le reste fonctionne sans elle.</string>
+    <string name="listen_voice_failed">La voix française de cet appareil n’a pas fonctionné</string>
+    <string name="voice_steps">Ajoutez-en une dans les réglages de l’appareil.</string>
+    <string name="voice_steps_android">Dans les réglages de la synthèse vocale, ouvrez ceux de votre moteur, puis choisissez « Installer les données vocales » et le français. S’il n’y a pas de moteur, installez-en d’abord un, comme eSpeak NG.</string>
+    <string name="voice_steps_windows">Dans les paramètres vocaux de Windows, choisissez « Ajouter des voix » sous « Gérer les voix », puis le français (France) ou le français (Canada).</string>
+    <string name="voice_steps_mac">Dans les réglages du Mac, ouvrez Accessibilité, puis « Lire et énoncer » (« Contenu énoncé » dans les versions plus anciennes). Sous « Voix système », téléchargez une voix française, comme Thomas ou Amélie.</string>
+    <string name="voice_steps_linux">Installez eSpeak NG, le plus souvent avec le paquet espeak-ng.</string>
+    <string name="listen_no_voice_windows">Aucune voix française sur cet appareil. Ajoutez-en une sous « Gérer les voix ».</string>
+    <string name="listen_no_voice_mac">Aucune voix française sur cet appareil. Ajoutez-en une sous « Voix système ».</string>
+    <string name="listen_no_voice_linux">Aucune voix française sur cet appareil. Installez eSpeak NG pour en ajouter une.</string>
+    <string name="listen_no_voice_help">Revenez ensuite ici. Tout le reste fonctionne sans elle.</string>
     <string name="listen_busy">Votre appareil utilise le son pour autre chose, un appel par exemple. Réessayez ensuite.</string>
     <string name="conj_title">Conjugaison</string>
     <string name="conj_mode_title">Exercice</string>
@@ -2765,7 +2781,6 @@
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>
     <string name="note_word_hint_click">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>
     <string name="listen_tap_click">Cliquez sur un paragraphe pour écouter à partir de là</string>
-    <string name="listen_no_voice_help_click">Ajoutez-en une dans les réglages de l’ordinateur, ou installez eSpeak NG sous Linux, puis revenez. Tout le reste fonctionne sans elle.</string>
     <string name="settings_folder_general_click">Langue, votre français et rappels</string>
     <string name="settings_sounds_help_click">Des sons doux pour les bonnes réponses, les leçons terminées et l’objectif du jour</string>
     <string name="settings_reminder_help_open">Une notification, seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>
@@ -2805,6 +2820,10 @@
     <string name="about_credit_sqlite">SQLite</string>
     <string name="about_credit_dbus">dbus-java et SLF4J, pour les rappels sous Linux</string>
     <string name="about_credit_openjdk">Environnement d’exécution OpenJDK, fourni avec l’application de bureau</string>
+    <string name="about_credit_siwis">SIWIS French Speech Synthesis Database : enregistrements à l’origine de la voix française sous Linux</string>
+    <string name="about_credit_hifi_tts">Hi-Fi Multi-Speaker English TTS Dataset : enregistrements qui ont servi au premier entraînement de cette voix</string>
+    <string name="about_credit_piper">Piper, qui lit avec cette voix</string>
+    <string name="about_credit_onnx">ONNX Runtime, sur lequel Piper fonctionne</string>
 
     <!-- The iPhone and iPad app: reminders handed over ahead of time, and what iOS itself shows. -->
     <string name="settings_reminder_help_ahead">Une notification, envoyée seulement si l’objectif n’est pas atteint et que des cartes attendent. Les rappels s’arrêtent après deux semaines sans ouvrir OuiLearn.</string>
@@ -2922,6 +2941,8 @@
     <string name="start_library_title">OuiLearn ne peut pas ouvrir sa base de données</string>
     <string name="start_library_body">Une partie de l’application doit s’exécuter depuis %1$s, et cet ordinateur n’y autorise pas les programmes. Rien n’a été supprimé.</string>
     <string name="start_library_advice">Autorisez les programmes dans ce dossier, puis réessayez.</string>
+    <string name="start_blocked_body">Une partie de l’application doit s’exécuter depuis %1$s, et cet ordinateur l’en a empêchée. Rien n’a été supprimé.</string>
+    <string name="start_blocked_advice">Un logiciel de sécurité peut en être la cause. Autorisez OuiLearn dans ses réglages, puis ouvrez de nouveau l’application. Si l’ordinateur appartient à une école ou à un employeur, adressez-vous à la personne qui s’en occupe.</string>
     <string name="settings_small_tabs">Petits onglets</string>
     <string name="settings_small_tabs_help">Les onglets en bas d’un écran de téléphone ne montrent que leurs icônes, dans une barre plus petite. C’est aussi le cas quand le texte est trop grand pour que les noms tiennent.</string>
     <string name="mistake_rule_lesson">Voir la règle et sa leçon</string>

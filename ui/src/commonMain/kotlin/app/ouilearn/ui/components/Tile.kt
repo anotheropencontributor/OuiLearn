@@ -227,6 +227,34 @@ internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l,
     }
 }
 
+/**
+ * [tile] with its icon at the end and larger text beside it, for the wide, low tiles of a computer's window.
+ * Its line can take a second one. Whoever shows it checks that the names fit beside [TILE_END_ICON].
+ */
+@Composable
+internal fun TileWithIconAtEnd(tile: Tile, modifier: Modifier, inset: Dp) {
+    Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
+        Row(
+            Modifier.weight(1f).padding(horizontal = inset, vertical = Spacing.m),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(TILE_END_GAP),
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(tile.name, style = nameBesideIcon(), maxLines = 1)
+                tile.line?.let { TileLine(tile, it, maxLines = 2, style = MaterialTheme.typography.bodyMedium) }
+            }
+            Icon(tile.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(TILE_END_ICON))
+        }
+    }
+}
+
+/** The name of a tile that has its icon at the end. */
+@Composable
+internal fun nameBesideIcon(): TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 18.sp, lineHeight = 24.sp)
+
+internal val TILE_END_ICON = 28.dp
+internal val TILE_END_GAP = Spacing.m
+
 /** [tile] across the whole width, for large text. */
 @Composable
 internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boolean = true) {
@@ -250,10 +278,10 @@ internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boole
 }
 
 @Composable
-private fun TileLine(tile: Tile, line: String, maxLines: Int, minLines: Int = 1) {
+private fun TileLine(tile: Tile, line: String, maxLines: Int, minLines: Int = 1, style: TextStyle = MaterialTheme.typography.bodySmall) {
     Text(
         line,
-        style = MaterialTheme.typography.bodySmall,
+        style = style,
         color = if (tile.chosen != null) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = maxLines,
         minLines = minLines,

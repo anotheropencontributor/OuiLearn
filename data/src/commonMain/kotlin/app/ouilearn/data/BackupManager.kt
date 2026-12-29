@@ -129,7 +129,7 @@ class BackupManager<F>(
             progress.gender.missed().isNotEmpty() ||
             // The days the goal was met come from reviews, which the cards below already answer for, and
             // a rest day is one on which nothing was asked. What was done once to the cards says nothing about the learner.
-            progress.activity.export().copy(goalDays = null, goalDaysThrough = null, restDays = null, restDaysThrough = null, cardsSplit = false, asksRaised = false) != BackupActivity() ||
+            progress.activity.export().copy(goalDays = null, goalDaysThrough = null, restDays = null, restDaysThrough = null, cardsSplit = false, asksRaised = false, pairsSplit = 0) != BackupActivity() ||
             // Nearly every studied card answers the first, cheap question; the second also finds cards only marked.
             db.cards().introducedSince(0, Long.MAX_VALUE) > 0 ||
             db.cards().touched().isNotEmpty() ||
@@ -175,7 +175,8 @@ class BackupManager<F>(
         // Cards, lesson scores and practice counts are replaced in one transaction, so a restore cut
         // short leaves the device's progress as it was.
         val now = nowMillis()
-        val notes = backup.learnerNotes().withCurrentIds(deck.content.idChanges(), backup.notesMadeAt)
+        val ids = deck.content.idChanges()
+        val notes = backup.learnerNotes().withSecondHalves(ids, backup.activity?.pairsSplit ?: 0).withCurrentIds(ids, backup.notesMadeAt)
         val sentences = settings.current().deckVersions[DeckRepository.SENTENCES_DECK]
         val kept = progress.replacing(all = true) {
             allOrNothing {
@@ -264,6 +265,7 @@ class BackupManager<F>(
      */
     suspend fun reset() = withContext(Dispatchers.IO) {
         deckReady.first { it }
+        val pairs = deck.content.idChanges().pairs.size
         progress.replacing(all = true) {
             db.writeTransaction {
                 db.reviews().deleteAll()
@@ -273,7 +275,7 @@ class BackupManager<F>(
                 freshCardsForEveryEntry()
                 progress.lessons.clear()
                 progress.gender.clear()
-                progress.activity.clear()
+                progress.activity.clear(pairs)
             }
         }
         deck.invalidateCaches()

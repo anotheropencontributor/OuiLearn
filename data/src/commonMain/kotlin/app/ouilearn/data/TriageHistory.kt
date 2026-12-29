@@ -55,6 +55,17 @@ class TriageHistory(private val prefs: KeyValueStore) : RenamesIds {
         if (items.any { table.isOld(it.first) }) save(items.map { (id, sort) -> table.current(id) to sort })
     }
 
+    /**
+     * Files [half], which has the second phrase of the card [of] since an update and the same mark, just
+     * before it, so undoing goes on from one to the other.
+     */
+    fun addHalf(of: Set<String>, half: String): Unit = locked(this) {
+        val items = all()
+        val at = items.indexOfLast { it.first in of }
+        if (at < 0 || items.any { it.first == half }) return@locked
+        save((items.take(at) + (half to items[at].second) + items.drop(at)).takeLast(MAX))
+    }
+
     private fun save(items: List<Pair<String, Sort>>) =
         prefs.edit { putString(KEY, items.joinToString("\n") { "${it.first}\t${it.second.name}" }) }
 

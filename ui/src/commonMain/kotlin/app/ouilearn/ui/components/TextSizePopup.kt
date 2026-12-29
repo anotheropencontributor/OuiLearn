@@ -72,21 +72,42 @@ import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.desktop_text_bigger
 import app.ouilearn.ui.res.desktop_text_smaller
+import app.ouilearn.ui.res.settings_app_size
 import app.ouilearn.ui.res.settings_ui_text_size
+import app.ouilearn.ui.theme.LARGEST_PAGES
+import app.ouilearn.ui.theme.LARGEST_TEXT
+import app.ouilearn.ui.theme.LocalPageZoom
+import app.ouilearn.ui.theme.SMALLEST_TEXT
 import app.ouilearn.ui.theme.Spacing
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * The App text size [steps] sizes up from [scale], or down below zero, in the same 5 % steps and
  * within the same limits as the slider in Settings; zero steps is the default size.
  */
-fun steppedTextScale(scale: Float, steps: Int): Float =
-    if (steps == 0) 1f else ((scale * 100).roundToInt() + steps * 5).coerceIn(MIN_PERCENT, MAX_PERCENT) / 100f
+fun steppedTextScale(scale: Float, steps: Int, largest: Float = LARGEST_TEXT): Float {
+    val most = largest.percents()
+    return if (steps == 0) 1f else (scale.percents().coerceAtMost(most) + steps * 5).coerceIn(SMALLEST_TEXT.percents(), most) / 100f
+}
+
+private fun Float.percents() = (this * 100).roundToInt()
+
+/** The largest size there is here: the pages' in a computer's window, and the text's elsewhere. */
+@Composable
+fun largestAppSize(): Float = if (LocalPageZoom.current != null) LARGEST_PAGES else LARGEST_TEXT
+
+/** The stops between the slider's two ends, 5% apart, where it goes up to [largest]. */
+internal fun sizeSteps(largest: Float): Int = (largest.percents() - SMALLEST_TEXT.percents()) / 5 - 1
+
+/** What the size is called: a computer's enlarges more than the text. */
+@Composable
+fun appSizeName(): StringResource = if (LocalPageZoom.current != null) Res.string.settings_app_size else Res.string.settings_ui_text_size
 
 /**
  * What a page's frame takes for the pinch: the [modifier] that listens for it, the count of
@@ -98,7 +119,7 @@ class TextSizePinch(val modifier: Modifier, val changes: Int, val step: (Int) ->
  * Saves steps of the text size with [save]. The first is saved at once. A turn of the wheel brings many
  * more while that one is still being written, and they are then saved together.
  */
-internal class TextSizeSteps(private val scope: CoroutineScope, private val save: suspend (change: (Float) -> Float) -> Unit) {
+internal class TextSizeSteps(private val scope: CoroutineScope, private val largest: Float = LARGEST_TEXT, private val save: suspend (change: (Float) -> Float) -> Unit) {
     private val waiting = mutableListOf<Int>()
     private var saving: Job? = null
 
@@ -110,7 +131,7 @@ internal class TextSizeSteps(private val scope: CoroutineScope, private val save
             while (waiting.isNotEmpty()) {
                 val all = waiting.toList()
                 waiting.clear()
-                save { scale -> all.fold(scale, ::steppedTextScale) }
+                save { scale -> all.fold(scale) { size, steps -> steppedTextScale(size, steps, largest) } }
             }
         }
     }
@@ -121,8 +142,9 @@ internal class TextSizeSteps(private val scope: CoroutineScope, private val save
 fun rememberTextSizeStep(): (Int) -> Unit {
     val container = appContainer()
     val scope = rememberCoroutineScope()
-    return remember(container, scope) {
-        val sizes = TextSizeSteps(scope) { change -> container.settings.update { it.copy(uiTextScale = change(it.uiTextScale)) } }
+    val largest = largestAppSize()
+    return remember(container, scope, largest) {
+        val sizes = TextSizeSteps(scope, largest) { change -> container.settings.update { it.copy(uiTextScale = change(it.uiTextScale)) } }
         sizes::take
     }
 }
@@ -192,7 +214,9 @@ fun BoxScope.TextSizePopup(changes: Int, scale: Float, step: (Int) -> Unit) {
         exit = fadeOut(motion.fastEffectsSpec()),
     ) {
         val colors = MaterialTheme.colorScheme
-        val now = (scale * 100).roundToInt()
+        val least = SMALLEST_TEXT.percents()
+        val most = largestAppSize().percents()
+        val now = scale.percents().coerceAtMost(most)
         // A surface, so a click between its buttons doesn't reach the page under it.
         Surface(
             color = colors.surfaceContainerHighest,
@@ -214,7 +238,7 @@ fun BoxScope.TextSizePopup(changes: Int, scale: Float, step: (Int) -> Unit) {
                 },
         ) {
             Row(Modifier.padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                SizeButton(Icons.Outlined.Remove, stringResource(Res.string.desktop_text_smaller), enabled = now > MIN_PERCENT) { stepHere(-1) }
+                SizeButton(Icons.Outlined.Remove, stringResource(Res.string.desktop_text_smaller), enabled = now > least) { stepHere(-1) }
                 Column(
                     Modifier
                         .widthIn(min = 180.dp)
@@ -225,31 +249,27 @@ fun BoxScope.TextSizePopup(changes: Int, scale: Float, step: (Int) -> Unit) {
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         Text(
-                            stringResource(Res.string.settings_ui_text_size),
+                            stringResource(appSizeName()),
                             style = MaterialTheme.typography.labelLarge,
                             color = colors.onSurfaceVariant,
                             modifier = Modifier.weight(1f),
                         )
-                        Text(percent(scale.toDouble()), style = MaterialTheme.typography.labelLarge, color = colors.primary)
+                        Text(percent(now / 100.0), style = MaterialTheme.typography.labelLarge, color = colors.primary)
                     }
                     LinearProgressIndicator(
                         // From the smallest size the slider in Settings has to the largest.
-                        progress = springProgress((scale * 100 - MIN_PERCENT) / (MAX_PERCENT - MIN_PERCENT)),
+                        progress = springProgress((now - least).toFloat() / (most - least)),
                         modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).clearAndSetSemantics {},
                         trackColor = colors.surfaceContainerLow,
                         gapSize = 0.dp,
                         drawStopIndicator = {},
                     )
                 }
-                SizeButton(Icons.Outlined.Add, stringResource(Res.string.desktop_text_bigger), enabled = now < MAX_PERCENT) { stepHere(1) }
+                SizeButton(Icons.Outlined.Add, stringResource(Res.string.desktop_text_bigger), enabled = now < most) { stepHere(1) }
             }
         }
     }
 }
-
-/** The limits of the slider in Settings, in percent. */
-private const val MIN_PERCENT = 85
-private const val MAX_PERCENT = 140
 
 @Composable
 private fun SizeButton(icon: ImageVector, label: String, enabled: Boolean, onClick: () -> Unit) {

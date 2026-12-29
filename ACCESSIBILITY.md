@@ -15,14 +15,15 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - Light, dark, or following the system, with **Pure black in dark mode** for OLED screens. Colours come from the wallpaper (Android 12 and later) or one of nine built-in colour sets.
 - **Higher contrast** (Settings, Appearance) strengthens the contrast between text, borders, and surfaces. Panels and pale buttons get an outline, the right answer a thick one, and a wrong answer a dashed one. On a computer the scroll bar stays in view.
 - **App text size** (85% to 140%) and **Card text size** (80% to 150%) apply on top of Android's own font size. **Font for French text** is Serif or Sans serif. At the largest sizes a count or a button that stands beside a heading goes under it, and the letters of a page's title, a tile's name, or a colour's name shrink a little, so no word is broken in two.
-- App text size can also be changed from any page:
+- On a computer the setting is **App size** (85% to 175%). It enlarges everything on the pages, icons and buttons included, and in a small window the text alone.
+- The size can also be changed from any page:
   - with a two-finger pinch on a tablet, but not on a phone, and not while TalkBack or VoiceOver is on, since they keep two fingers for scrolling
   - with Ctrl + and Ctrl − in the desktop window (⌘ on a Mac)
   - with Ctrl and scrolling on Android, and in the desktop window on Linux and Windows
   - with a pinch on a trackpad on Android 14 and later
   - on a Mac, with a pinch on the trackpad or with ⌘ and scrolling (Ctrl and scrolling stays the Mac's own zoom)
 - When the size changes, a card at the top names the setting and its value, and a screen reader is told the new value. The card stays while the pointer is over it or the keyboard focus is in it. Its − and + buttons (Smaller text and Bigger text, 48 dp each) change the size from there.
-- On a wide screen, the tabs down the side follow the text size too, and the sidebar widens so their names fit. **Resize the tabs with the text** (Settings, Appearance) turns that off, for someone who wants the tabs to stay as they are while a page is zoomed.
+- On a wide screen, the tabs down the side follow the text size too, and the sidebar widens so their names fit. **Resize the tabs with the text** (Settings, Appearance; **with the pages** on a computer) turns that off, for someone who wants the tabs to stay as they are while a page is zoomed.
 
 ### Motion, vibration, and sound
 

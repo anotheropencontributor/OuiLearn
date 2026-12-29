@@ -461,6 +461,8 @@ private fun FormsLine(entry: Entry, settings: Settings, align: TextAlign, past: 
     val otherSpelling = remember(entry.id) { entry.otherSpelling() }
     val forms = inflection
     val parts = buildList {
+        // « l'anglais » has its article in the headword, and no room there for the adjective's « anglaise ».
+        if (entry.hasFeminineAsAdjective && settings.showArticles) add(stringResource(Res.string.forms_feminine, entry.feminine.joinToString(", ")))
         if (forms != null) {
             // A card with its feminine in the headword (« vieux/vieille ») doesn't repeat it here.
             if (forms.feminine.isNotEmpty() && entry.feminine.isEmpty()) add(stringResource(Res.string.forms_feminine, forms.feminine.joinToString(", ")))

@@ -45,6 +45,7 @@ The tests that enforce this are listed at the end of the page.
 | The study days on which the routine asked for nothing, from 2.1.0 also those of a week off, and the last day they are complete for (`rest_checked`) | `rest_days`, `activity_counts` tables | `activity.restDays`, `activity.restDaysThrough` (from 2.0.0) | Yes, from 2.0.0 |
 | Whether progress has been copied to the cards that were split in 2.0.0 (`cards_split`) | `activity_counts` table | `activity.cardsSplit` (from 2.0.0) | Yes, from 2.0.0 |
 | Whether the words asked for before 2.1.0 come before those of a list (`asks_raised`) | `activity_counts` table | `activity.asksRaised` (from 2.1.0) | Yes, from 2.1.0 |
+| How many cards of two phrases have had their progress copied to the second phrase's card (`pairs_split`) | `activity_counts` table | `activity.pairsSplit` (from 2.1.1) | Yes, from 2.1.1 |
 | When the last restore began (`restored`, from 2.1.0), which tells the next start whether a restore that was cut short had replaced the cards | `activity_counts` table | No | No |
 | Conjugation practice choices: exercise, direction, answer style, tenses, whether the tenses were picked by hand or follow the level (`tenses_picked`), more of the common verbs (`common_verbs`, unset until the learner chooses), the questions in a round (`length`, from 2.0.0: 10, 20, or 0 for no end), whether forms are chosen before they are typed (`choosing`, from 2.1.0: `on`, `off`, or `beginner` for a new learner who hasn't chosen, unset until the first round), and the right answers in each tense, up to 20 (`right_by_tense`, from 2.1.0) | `conjugation_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.11 |
 | Phrase trainer choices, one set per trainer with keys starting `Expressions_`, `Constructions_`, or `LinkingWords_`: questions (`_exercises`), typed gaps (`_type_gaps`), levels (`_levels`), whether the levels were picked by hand (`_levels_picked`), round size (`_round`), and whether the questions and the typed gaps were picked by hand (`_exercises_picked`, `_type_gaps_picked`, from 1.0.0-rc.18; without them, saved questions that differ from the old defaults, or typed gaps turned on, count as picked) | `phrase_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.17 |
@@ -118,7 +119,7 @@ Opening the database needs some free space: about 32 KB for the file SQLite shar
 A first start writes all the decks, which takes about 34 MB. With less than 40 MB free (`FIRST_SPACE_NEEDED_MB`), `openData` opens nothing and the page asks for that much. An update of the decks that runs out of room leaves the old ones whole, and each start tries again.
 
 - On Android, `OuiLearnApp.opened` is null until the data is open. Reminders, automatic backups, and the widget call `openAgain`, which tries once more, and leave their turn to the next one when there is still no room. WorkManager keeps a database of its own, and would stop the app when that can't open, so `OuiLearnApp` gives it a configuration that lets a full device pass. It can also delete that database. The reminders and the backup are scheduled again as soon as the data opens.
-- On computers, SQLite's library is unpacked into the temporary folder first. Java never tries that again after a failure, so `DesktopStart` checks that there is room for it. Where the temporary folder runs no programs, the library goes into the data folder instead. It opens the data once, however often it is asked: a click on **Try again** that also brings the window to the front asks twice. The page warns against uninstalling only in the Microsoft Store copy, where Windows deletes the progress with the app.
+- On computers, SQLite's library is unpacked into the temporary folder first. Java never tries that again after a failure, so `DesktopStart` checks that there is room for it. Where the temporary folder runs no programs, the library goes into the data folder instead. If the computer refuses the library all the same, as Windows can, the page says so and asks to open the app again, without **Try again**. It opens the data once, however often it is asked: a click on **Try again** that also brings the window to the front asks twice. The page warns against uninstalling only in the Microsoft Store copy, where Windows deletes the progress with the app.
 - On iOS, `OuiLearnApp.whenOpen` holds back what needs the data, and `notOpenPage` is the page.
 
 ### When the database is damaged
@@ -235,7 +236,7 @@ Hand-written entries use a slug of the term (`avoir-beau`). The word list uses `
    - `retired`, when nothing replaces it. A learner who studied it keeps the card, since deck updates never delete studied cards; nobody else sees it again.
 3. `tools/known_ids.txt` lists every ID that has ever been in the content, from every release tag and from `main`. After changing decks, lessons, grammar points, topics, or reading passages, run `python3 tools/update_ids.py`: it records the new IDs and lists any that left without an entry in `ids.json`. `IdRegistryTest` fails CI until both are done.
 
-A split (one card becoming two) is a rename to the closer of the two, plus a new ID for the other. The regional cards of 2.0.0 are the exception, [below](#cards-split-by-region). Renaming a deck is possible but costly: the installer treats it as a new deck, so avoid it.
+When one card becomes two, the old ID stays with the phrase it names, and the other phrase gets a new ID, or the card it already has. The two go on the list `pairs`, so that a learner who knew the old card knows both ([below](#cards-of-two-phrases)). Renaming a deck is possible but costly: the installer treats it as a new deck, so avoid it.
 
 ### `ids.json`
 
@@ -252,6 +253,7 @@ A split (one card becoming two) is a rename to the closer of the two, plus a new
  "readings": { "renamed": {}, "retired": [] },
  "points": { "renamed": {}, "retired": [] },
  "split": { "fin-de-semaine": { "fr": "week-end" } },
+ "pairs": [ { "from": "avoir-chaud", "to": "avoir-froid" } ],
  "regional": ["lx-canoe-noun"]
 }
 ```
@@ -285,6 +287,28 @@ Until 2.0.0, a card with a word of one region showed the other region's learners
 - Where two cards showed the same word (*chum* and *blonde* were both *mon copain / ma copine*), the card known best counts, by the rules above, and their notes are joined.
 
 The copy and its mark (`cards_split`) are saved in one transaction, so a stop halfway leaves nothing half done. When a card on the list isn't installed yet, after a deck update that failed on a full disk for example, nothing is copied until a later start. A reset sets the mark, as there is nothing left to copy.
+
+### Cards of two phrases
+
+Until 2.1.1, a few cards taught two phrases at once, such as *avoir chaud / avoir froid*. Each phrase has its own card now. `pairs` in `ids.json` lists the old cards, each with the card of its second phrase:
+
+| Old card | Keeps the old ID | Second phrase |
+| --- | --- | --- |
+| *avoir chaud / avoir froid* | *avoir chaud* (`avoir-chaud`) | `avoir-froid` |
+| *avoir faim / avoir soif* | *avoir faim* (`j-ai-faim`) | `avoir-soif` |
+| *il fait chaud / il fait froid* | *il fait chaud* (`il-fait-chaud`) | `il-fait-froid` |
+| *être de bonne humeur / être de mauvaise humeur* | *être de bonne humeur* (`de-bonne-humeur`) | `de-mauvaise-humeur` |
+| *brancher / débrancher* (`tp-brancher`) | neither: both verbs had a card already, so the old ID is renamed to `lx-brancher-verb` | `lx-debrancher-verb` |
+
+`PairSplitter` in `data` goes through the list before `IdUpdater`, on the start after an update and after the restore of an older backup. By then `tp-brancher` must still have its own ID, since nothing says afterwards which progress was the pair's. It does the following:
+
+- The first phrase keeps everything: schedule, reviews, note, and marks.
+- The second phrase's card gets the same memory state, direction by direction, in the way described [above](#cards-split-by-region): it is first due between a day and two months after the first, and a card still in its first steps isn't copied. Reviews aren't copied either, so the calendar, the streak, and the day's counts stay as they were.
+- A direction the learner has already studied or marked on the second phrase's own card (*débrancher*) stays as it is.
+- The marks and the priority go to both. A word marked on the easier-words screen is in its history twice, so **Undo** takes back one card after the other.
+- The note goes to the second card too, unless that has one or had one that was deleted. Free notes, kept sentences, and links to the old card lead to both, since either phrase may be the one that was meant. A restore does this with the notes of an older backup only. A note written on the device since the split is about one phrase, and stays on its card.
+
+The number of pairs done (`pairs_split`) is saved in the same transaction. A pair added to the end of the list by a later version is then done by itself, and the earlier ones aren't done again. So a pair is never taken off the list or put anywhere but at its end, which `IdRegistryTest` checks. A reset sets the number to the length of the list. When a damaged database has lost it, the copy runs again, and changes only cards that are still new.
 
 ## Notes
 
@@ -392,7 +416,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Setting choices | The names of the enums in `Settings.kt`, such as `FrenchToEnglish` |
 | Tiles on Today (the `today_tiles` setting, backups) | From 2.0.0, the names of `TodayTile`, such as `LinkingWords`, in the learner's order |
 | Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
-| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); `rest_checked` and `cards_split` (from 2.0.0); and `restored` and `asks_raised` (from 2.1.0) |
+| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); `rest_checked` and `cards_split` (from 2.0.0); `restored` and `asks_raised` (from 2.1.0); and `pairs_split` (from 2.1.1) |
 | Codes of shared routines | `OuiLearn-routine:1:` and `:end`, the letter for each `RoutineKind`, and the order of the fields (`RoutineCode`). `RoutineCodeTest` pins them |
 | Routines in weeks (`free_notes.text`, backups, and shared messages) | `OuiLearn-routine:2:` and `:end` around a message, and the words before and between the strokes: `course`, `week`, `every day`, `from`, `Mon` to `Sun`, `again`, `my text`, and the word for each `RoutineKind` (`CourseForm`). It also reads `semaine`, the French names of days, `tous les jours`, and `chaque jour`. `CourseFormTest` pins them |
 | The learner's own texts (`free_notes.text`, backups, and shared messages) | `OuiLearn-text:1:` and `:end` around a message, and the words before the strokes: `title`, `title in English`, `level`, `from`, `fr`, and `en` (`OwnTextForm`). `OwnTextFormTest` pins them |
@@ -480,7 +504,7 @@ A **card** has these fields:
 - `flag`
 - `priority`: 0, or more when the learner asked for the word: 1 when it came with a list, 2 when it was added by itself. Moving up a level also gives 1 to the English to French card of each word started. Before 2.1.0 all of these were 1, and `EarlierAsks` turns those of the words asked for into 2, once
 
-A **review** has `entryId`, `direction`, `reviewedAt`, `rating`, `stateBefore` (the card's state just before it), `intervalMinutes` (the interval it gave), and `durationMs` (how long the answer took).
+A **review** has `entryId`, `direction`, `reviewedAt`, `rating`, `stateBefore` (the card's state just before it), `intervalMinutes` (the interval it gave), and `durationMs` (how long the answer took, up to two minutes, and from 2.1.1 without the time the app was in the background).
 
 A **lesson** has `id`, `correct` and `total` (the best run), `runs`, `lastRun`, and, from 2.0.0, `doneAt`: when the first run good enough to finish it ended.
 
@@ -509,6 +533,7 @@ The **activity** object has these fields:
 - `readingDates`, from 2.0.0: when each passage in `readingsDone` was marked read, where that is known
 - `cardsSplit`, from 2.0.0: true once progress has been copied to the cards that were split by region. A backup without it is from before the split, so the copy runs after the restore.
 - `asksRaised`, from 2.1.0: true once the words asked for have the priority 2. A backup without it has 1 for them, so `EarlierAsks` runs after the restore.
+- `pairsSplit`, from 2.1.1: how many of the cards of two phrases have had their progress copied. A backup without it has 0, so the copy runs after the restore.
 
 `goalDays` and `goalDaysThrough` are left out until the app has gone through its reviews once. A backup without `goalDays` has them worked out from its reviews after the restore, with the restored daily goal, as earlier versions did for every day. Counts below zero are read as zero. A backup made before 1.0.0-rc.11 has no `activity`, and restoring it leaves the counts on the phone as they are; before that version a restore set them to zero.
 
@@ -551,6 +576,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `IdRegistryTest` (core) | Every ID is recorded, every ID that left is renamed or retired, none comes back, renames lead to content that exists |
 | `IdUpdaterTest` (app) | Progress moves from renamed IDs, chains included, and merges as above |
 | `CardSplitTest` (core), `CardSplitterTest` (data) | What was learnt on a card that showed two words is on both cards after the update or the restore of an older backup, once, and nothing the learner had is changed |
+| `PairSplitterTest` (data) | What was learnt, marked, or noted on a card of two phrases is on both cards after the update from 2.1.0 or the restore of its backup, once. No review is added, a second card with progress of its own keeps it, and Undo takes both marks back |
 | `SameWordTest` (core), `JoinedCardsTest` (data), `TwoCardsPagesTest` (desktop) | Only cards that say the same are offered to be joined, joining keeps every review, note, and mark, and Undo brings both back, with what was done since |
 | `PausedCardsTest` (data) | Today asks once about started cards that an update paused, never about those the learner paused, and keeping them leaves their schedule as it was |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |

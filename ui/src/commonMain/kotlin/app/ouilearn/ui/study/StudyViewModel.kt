@@ -40,6 +40,7 @@ import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.platform.AnswerClock
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
@@ -134,6 +135,7 @@ class StudyViewModel(
     private val words: List<String> = emptyList(),
     /** After a break, all of the day's cards rather than as many as the daily goal at a time. */
     private val whole: Boolean = false,
+    private val clock: AnswerClock = AnswerClock(),
     /** Told of each of the topic's words the first time it is answered in free practice, and of one taken back (-1). */
     private val onPractised: (topic: String, words: Int) -> Unit = { _, _ -> },
 ) : ViewModel() {
@@ -391,7 +393,7 @@ class StudyViewModel(
         if (!s.revealed) return
         if (practice) return practiceGrade(rating)
         busy {
-            val (updated, undo) = repo.grade(card, rating, s.settings, nowMillis() - shownAt)
+            val (updated, undo) = repo.grade(card, rating, s.settings, clock.now() - shownAt)
             cards.answered(updated, rating, undo)
             if (rating == Rating.Again) lookOut(s.entry)
             _state.update { it.copy(reviewed = it.reviewed + 1) }
@@ -576,7 +578,7 @@ class StudyViewModel(
         waitJob?.cancel()
         countJob?.cancel()
         val settings = _state.value.settings
-        shownAt = nowMillis()
+        shownAt = clock.now()
         val token = ++cardCounter
         _state.update {
             it.copy(

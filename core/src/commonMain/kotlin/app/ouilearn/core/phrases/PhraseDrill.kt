@@ -342,7 +342,7 @@ class PhraseDrill(
     private fun typedSynonyms(item: PhraseItem, example: PhraseExample): Set<String> {
         val elided = example.elided
         val written = key(if (elided) example.missing.dropLast(1) else example.missing)
-        // A card for two phrases, « il fait chaud / il fait froid », has one of them in the sentence.
+        // A card for two phrases, « moi aussi / moi non plus », has one of them in the sentence.
         val sides = item.term.split(" / ")
         val side = sides.firstOrNull { written == key(bare(it)).let { k -> if (elided) k.dropLast(1) else k } } ?: return emptySet()
         val otherSides = sides.map { key(bare(it)) }.toSet() - key(bare(side))

@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 24,
+ "version": 26,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -8837,7 +8837,7 @@
    "level": "B1",
    "term": "À chacun le sien.",
    "en": [
-    "To each what is theirs."
+    "Everyone gets their own."
    ],
    "tags": [
     "c1-possessive-pronouns"
@@ -8845,6 +8845,7 @@
    "unlisted": true,
    "accept": [
     "Each to their own.",
+    "To each what is theirs.",
     "To each their own."
    ]
   },

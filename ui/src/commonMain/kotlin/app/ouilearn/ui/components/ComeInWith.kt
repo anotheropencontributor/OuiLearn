@@ -18,11 +18,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 
-/** The pages that have been opened and are still reading what they show. The clock of the animations asks. */
+/** The pages that are still reading what they show, and how many have been [opened]. The clock of the animations asks. */
 object PagesReading {
     private var pages = 0
 
     val any: Boolean get() = pages > 0
+
+    /** How many pages have come since the app started, by opening one or by going back to it. */
+    var opened = 0
+        private set
+
+    internal fun open() {
+        opened++
+    }
 
     internal fun started() {
         pages++

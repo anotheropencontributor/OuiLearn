@@ -53,12 +53,18 @@ import app.ouilearn.ui.res.about_content_body
 import app.ouilearn.ui.res.about_content_title
 import app.ouilearn.ui.res.about_credit_compose_desktop
 import app.ouilearn.ui.res.about_credit_dbus
+import app.ouilearn.ui.res.about_credit_hifi_tts
+import app.ouilearn.ui.res.about_credit_onnx
+import app.ouilearn.ui.res.about_credit_piper
+import app.ouilearn.ui.res.about_credit_siwis
 import app.ouilearn.ui.res.about_credit_fsrs
 import app.ouilearn.ui.res.about_credit_openjdk
 import app.ouilearn.ui.res.about_credit_skia
 import app.ouilearn.ui.res.about_credit_sqlite
 import app.ouilearn.ui.res.licence_bsd3
+import app.ouilearn.ui.res.licence_cc_by
 import app.ouilearn.ui.res.licence_gpl2_ce
+import app.ouilearn.ui.res.licence_gpl3
 import app.ouilearn.ui.platform.bundlesSkia
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.about_credit_icons
@@ -143,6 +149,10 @@ private val DESKTOP_CREDITS
     get() = listOf(
         Credit(Res.string.about_credit_dbus, Res.string.licence_mit, "https://github.com/hypfvieh/dbus-java"),
         Credit(Res.string.about_credit_openjdk, Res.string.licence_gpl2_ce, "https://openjdk.org"),
+        Credit(Res.string.about_credit_siwis, Res.string.licence_cc_by, "https://datashare.ed.ac.uk/handle/10283/2353"),
+        Credit(Res.string.about_credit_hifi_tts, Res.string.licence_cc_by, "https://www.openslr.org/109/"),
+        Credit(Res.string.about_credit_piper, Res.string.licence_gpl3, "https://github.com/OHF-Voice/piper1-gpl"),
+        Credit(Res.string.about_credit_onnx, Res.string.licence_mit, "https://onnxruntime.ai"),
     )
 
 private const val AUTHOR = "Adil Amarsi"

@@ -57,6 +57,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -143,6 +144,7 @@ import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.answerStyle
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.collectOnceInPlace
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.familyLinks
@@ -255,18 +257,19 @@ fun LessonScreen(
     onStarted: () -> Unit = {},
 ) {
     val vm = appViewModel(key = "lesson-$id") { LessonViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.lessonProgress, it.scope, it.settings, it.sounds, it.speaker, it.study, id) }
-    val stage = vm.state.collectAsStateWithLifecycle().value.stage
+    val state = vm.state.collectOnceInPlace { it.lesson != null }
+    val stage by remember(state) { derivedStateOf { state.value.stage } }
     KeepRound(vm::saved, vm::restore)
     // The lesson is read with its overview beside it. Its questions come one at a time in the middle
     // of the page, as a trainer's do, with the round in the corner.
     // A panel set aside stays aside for the visit, the questions included.
     val read = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     if (stage == LessonStage.Practise) {
-        CentredOverviewFrame(FocusWidth) { _, _ -> LessonPage(id, vm, false, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote, onStarted) }
+        CentredOverviewFrame(FocusWidth) { _, _ -> LessonPage(id, vm, state, false, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote, onStarted) }
     } else {
         read.SaveableStateProvider("read") {
             OverviewFrame(overview = stage == LessonStage.Learn, paired = true) { beside ->
-                LessonPage(id, vm, beside, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote, onStarted)
+                LessonPage(id, vm, state, beside, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote, onStarted)
             }
         }
     }
@@ -276,6 +279,7 @@ fun LessonScreen(
 private fun LessonPage(
     id: String,
     vm: LessonViewModel,
+    state: State<LessonUi>,
     beside: Boolean,
     onBack: () -> Unit,
     onOpenLesson: (String) -> Unit,
@@ -285,8 +289,8 @@ private fun LessonPage(
     onOpenNote: (Any) -> Unit,
     onStarted: () -> Unit,
 ) {
-    val ui by vm.state.collectAsStateWithLifecycle()
-    val marks by vm.words.marks.collectAsStateWithLifecycle()
+    val ui by state
+    val marks by vm.words.marks.collectOnceInPlace()
     val sheet by vm.words.sheet.collectAsStateWithLifecycle()
     val lesson = ui.lesson
     val french = frenchUi()

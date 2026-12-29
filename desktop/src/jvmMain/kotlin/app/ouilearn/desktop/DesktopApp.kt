@@ -11,6 +11,10 @@
 
 package app.ouilearn.desktop
 
+import app.ouilearn.ui.theme.PageZoom
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.DefaultContextMenuRepresentation
 import androidx.compose.foundation.LocalContextMenuRepresentation
 import androidx.compose.foundation.LocalScrollbarStyle
@@ -58,9 +62,11 @@ import app.ouilearn.ui.theme.OuiLearnTheme
 import app.ouilearn.ui.theme.SystemAnimations
 import app.ouilearn.ui.theme.SystemDarkTheme
 import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -138,7 +144,27 @@ class DesktopApp(
         get() = prefs.boolean(KEY_TOLD_TRAY, false)
         set(value) = prefs.edit { putBoolean(KEY_TOLD_TRAY, value) }
 
+    /** Whether the size of the pages goes with that of the window yet: [keepTextSize]. */
+    val sizeKept: Boolean get() = prefs.boolean(KEY_SIZE_KEPT, false)
+
+    /**
+     * Once, for someone whose size is from before the pages were fitted to a large window: their letters stay
+     * about as large in [room], where they would otherwise be enlarged twice.
+     */
+    suspend fun keepTextSize(room: DpSize) {
+        prefs.edit { putBoolean(KEY_SIZE_KEPT, true) }
+        try {
+            container.settings.update { it.copy(uiTextScale = PageZoom.kept(room, it.uiTextScale)) }
+            // The screens show the saved copy, which comes a moment later.
+            val size = container.settings.current().uiTextScale
+            withTimeoutOrNull(2_000) { container.settingsState.first { it?.uiTextScale == size } }
+        } catch (_: IOException) {
+            // On a full disk the pages come up larger, and the size can still be changed.
+        }
+    }
+
     private companion object {
+        const val KEY_SIZE_KEPT = "size_kept"
         const val KEY_TRAY = "tray"
         const val KEY_CLOSE_TO_TRAY = "close_to_tray"
         const val KEY_TOLD_TRAY = "told_about_tray"
@@ -152,7 +178,7 @@ class DesktopApp(
  * they are; a new English spelling starts them afresh with new view models, as Android does.
  */
 @Composable
-fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0, over: @Composable () -> Unit = {}) {
+fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0, zooms: Boolean = false, over: @Composable () -> Unit = {}) {
     var fresh by remember { mutableIntStateOf(0) }
     DisposableEffect(app.languages) {
         app.languages.onChange = { restart -> if (restart) fresh++ }
@@ -166,7 +192,7 @@ fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textS
         saved.SaveableStateProvider(fresh) {
             CompositionLocalProvider(LocalViewModelStoreOwner provides owner, LocalDesktopLanguage provides app.languages) {
                 InterfaceLanguage(app.languages.shown) {
-                    AppScreens(app.container, launch, onLaunchHandled, textSizeChanges, over)
+                    AppScreens(app.container, launch, onLaunchHandled, textSizeChanges, zooms, over)
                 }
             }
         }
@@ -176,13 +202,14 @@ fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textS
 /**
  * The screens in the app's theme, as the Android activity shows them. Each time [textSizeChanges]
  * goes up, a popup over them names the App text size and its new value, with buttons to change it.
- * [over] stands over both, in the same theme.
+ * [over] stands over both, in the same theme. The app's window [zooms]: its size setting enlarges the
+ * pages and not only their text ([PageZoom]).
  */
 @Composable
-fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0, over: @Composable () -> Unit = {}) {
+fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0, zooms: Boolean = false, over: @Composable () -> Unit = {}) {
     val settings by services.settingsState.collectAsState()
     val s = settings ?: return
-    AppLook(s) {
+    AppLook(s, zooms) {
         CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides services) {
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                 OuiLearnNavHost(onboarded = s.onboarded, hapticsOn = s.haptics, launch = launch, onLaunchHandled = onLaunchHandled)
@@ -195,8 +222,10 @@ fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Un
 
 /** The app's theme for [settings], with right-click menus and scrollbars in its colours, light or dark, instead of Swing's grey. */
 @Composable
-fun AppLook(settings: Settings, content: @Composable () -> Unit) {
-    OuiLearnTheme(settings, deviceInDarkTheme()) {
+fun AppLook(settings: Settings, zooms: Boolean = false, content: @Composable () -> Unit) {
+    val window = LocalWindowInfo.current.containerSize
+    val zoom = if (zooms) with(LocalDensity.current) { PageZoom.of(DpSize(window.width.toDp(), window.height.toDp()), settings.uiTextScale) } else null
+    OuiLearnTheme(settings, deviceInDarkTheme(), zoom) {
         val colors = MaterialTheme.colorScheme
         val menus = remember(colors) {
             DefaultContextMenuRepresentation(

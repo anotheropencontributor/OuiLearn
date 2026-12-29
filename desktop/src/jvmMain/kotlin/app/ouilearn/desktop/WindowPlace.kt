@@ -11,6 +11,8 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import app.ouilearn.data.KeyValueStore
 import java.awt.Dimension
 import java.awt.Insets
@@ -55,6 +57,13 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
         val fromLeft = if (x == null || before == null) right / 2 else x - before.x
         val fromTop = if (y == null || before == null) down / 2 else y - before.y
         return copy(x = now.x + fromLeft.coerceIn(0, right), y = now.y + fromTop.coerceIn(0, down))
+    }
+
+    /** The room for the pages in this window on these [screens], without its title bar and menus, where the app draws itself [scale] times as big. */
+    fun pageRoom(screens: List<Rectangle>, scale: Float = 1f): DpSize {
+        val screen = if (x == null || y == null) screens.firstOrNull() else screens.firstOrNull { it.contains(x + width / 2, y + height / 2) } ?: screens.firstOrNull()
+        val window = if (maximized && screen != null) screen.size else Dimension(width, height)
+        return DpSize((window.width / scale).dp, (window.height / scale).dp - BARS)
     }
 
     private fun centred(width: Int, height: Int, screen: Rectangle?, least: Dimension) = WindowPlace(
@@ -111,6 +120,7 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
         private const val CENTRED_TENTHS = 9
         private const val TITLE_BAR = 32
         private const val GRAB = 48
+        private val BARS = 60.dp
         private const val KEY_X = "window_x"
         private const val KEY_Y = "window_y"
         private const val KEY_WIDTH = "window_width"

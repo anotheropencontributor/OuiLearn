@@ -99,9 +99,9 @@ internal object Interchangeable {
         listOf("être sur le gros nerf", "avoir les nerfs à fleur de peau", "être sur le qui-vive"),
         listOf("être sur le gros nerf", "avoir le trac"),
         listOf("être en colère (contre qqn)", "être en (beau) fusil"),
-        listOf("être de bonne humeur / être de mauvaise humeur", "se lever du pied gauche"),
+        listOf("être de mauvaise humeur", "se lever du pied gauche"),
         // States
-        listOf("avoir faim / avoir soif", "avoir une faim de loup", "avoir la dalle", "avoir un petit creux", "avoir l'estomac dans les talons"),
+        listOf("avoir faim", "avoir une faim de loup", "avoir la dalle", "avoir un petit creux", "avoir l'estomac dans les talons"),
         listOf("être à bout", "être en PLS", "être brûlé", "être au bout du rouleau"),
         listOf("dormir comme un loir", "dormir sur ses deux oreilles"),
         listOf("passer une nuit blanche", "ne pas fermer l'œil (de la nuit)"),

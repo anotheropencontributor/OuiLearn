@@ -40,8 +40,11 @@ interface Speaker {
     /** The normalized text currently being read aloud, or null when idle. */
     val speaking: StateFlow<String?>
 
-    /** Tells each time a word from [speak] or [say] stays unread for want of a French voice, which [read] returns instead. */
-    val unread: Flow<Unit> get() = emptyFlow()
+    /**
+     * Tells each time a word from [speak] or [say] stays unread, and why: [SpeechEnd.NoVoice] or
+     * [SpeechEnd.Failed]. [read] returns that instead.
+     */
+    val unread: Flow<SpeechEnd> get() = emptyFlow()
 
     /** Reads [text], a word or a sentence as a card writes it; the same text again stops it. */
     fun speak(text: String, settings: Settings) = say(speakable(text), settings)
@@ -57,6 +60,9 @@ interface Speaker {
     suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd
 
     fun stop()
+
+    /** Whether the learner can choose the computer's voice ([Settings.computerVoice]) over the one the app brings. */
+    suspend fun offersComputerVoice(): Boolean = false
 
     companion object {
         /** [text] as it is read aloud, which is also what a dictation is checked against. */

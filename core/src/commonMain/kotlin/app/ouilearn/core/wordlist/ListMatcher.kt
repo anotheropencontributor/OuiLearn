@@ -227,6 +227,11 @@ class ListMatcher(private val marker: WordMarker) {
             marker.lookup(french.word, suggestions = false).entries.forEach { if (it.id !in found) found[it.id] = it }
         }
         numberCards(french.text).mapNotNull(marker::word).forEach { found[it.id] = it }
+        // « avoir chaud / avoir froid » on one line has a card for each, and was one card in an earlier export.
+        if (found.isEmpty()) {
+            val sides = french.text.split('/').map { exact[spelling(it.trim())].orEmpty() }
+            if (sides.size > 1 && sides.all { it.isNotEmpty() }) sides.flatten().forEach { found[it.id] = it }
+        }
         return found.values.toList()
     }
 

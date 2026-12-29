@@ -181,9 +181,9 @@ class LinkedPagesTest {
         assertTrue(top("Subjonctif présent") < top("+ subjonctif"), "the point is under the constructions")
     }
 
-    /** A tab keeps its row while another tab is open. */
+    /** The row beside a list goes back to the word it began on. Another tab ends it, since Browse then opens on its own page. */
     @Test
-    fun aRowWaitsInItsTab() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+    fun aRowBesideAListEndsWithItsList() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Browse")
@@ -192,11 +192,6 @@ class LinkedPagesTest {
             // They open beside the list.
             circle(1..4)
             assertTrue(shows(LEAVE))
-            command(Key.Two)
-            waitUntil("Learn", timeoutMillis = 30_000) { !shows(LEAVE) }
-            command(Key.Three)
-            waitFor(meaning(4))
-            waitFor(LEAVE)
             paneBack()
             waitFor(meaning(3))
             clickLast("facile")
@@ -205,6 +200,17 @@ class LinkedPagesTest {
             waitFor(LIST)
             // The word the row began on is still beside its list.
             waitFor(meaning(1))
+            click("Add a note")
+            // The page's field comes before the search's own.
+            onAllNodes(hasSetTextAction()).onFirst().performTextInput("comme difficult")
+            command(Key.Two)
+            waitUntil("Learn", timeoutMillis = 30_000) { !shows(LIST) }
+            command(Key.Three)
+            waitFor("Find by")
+            assertFalse(shows(LIST) || shows(meaning(1)), "the search is open again")
+            waitUntil("the note", timeoutMillis = 30_000) {
+                runBlocking { app.container.deck.notesFor(listOf("lx-difficile-adj")).values.singleOrNull() } == "comme difficult"
+            }
         }
     }
 

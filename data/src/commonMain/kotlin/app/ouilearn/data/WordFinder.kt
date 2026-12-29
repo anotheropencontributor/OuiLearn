@@ -139,10 +139,11 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         content.lessons().lessons.map { l -> Source(l.id, l.examples.map { it.fr }) }
     }
 
-    /** Looks through the texts and lessons ahead of time: right after a start it is most of the wait on the first word's page. */
+    /** Looks through the texts, lessons, and expressions ahead of time: right after a start it is most of the wait on the first word's page. */
     suspend fun prepareUses() {
         textUses()
         lessonUses()
+        expressionWords()
     }
 
     /** The expressions each word is in, and the words of each expression, with the [wordMarker]. */

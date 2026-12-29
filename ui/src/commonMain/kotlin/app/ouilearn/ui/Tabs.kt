@@ -203,8 +203,18 @@ internal fun tabIndex(destination: NavDestination?): Int =
 internal fun tabShown(destination: NavDestination?): Int =
     if (destination != null && inBrowse(destination)) TAB_BROWSE else tabIndex(destination)
 
-/** Positive when moving to a tab further right or from setup to the first one, negative further left, 0 when not between tabs. */
-internal fun AnimatedContentTransitionScope<NavBackStackEntry>.tabStep(): Int {
+/**
+ * A move from one tab to another, by the ids of the page it left and the page it opened. Either can be a
+ * page inside its tab, so the pages alone don't tell it from opening one: [step] is how far the tabs are apart.
+ */
+internal data class TabChange(val from: String?, val to: String?, val step: Int)
+
+/**
+ * Positive when moving to a tab further right or from setup to the first one, negative further left, 0 when not
+ * between tabs. [last] is the latest change of tab.
+ */
+internal fun AnimatedContentTransitionScope<NavBackStackEntry>.tabStep(last: TabChange?): Int {
+    if (last != null && initialState.id == last.from && targetState.id == last.to) return last.step
     val from = tabIndex(initialState.destination)
     val to = tabIndex(targetState.destination)
     if (to >= 0 && initialState.destination.hasRoute<OnboardingRoute>()) return 1

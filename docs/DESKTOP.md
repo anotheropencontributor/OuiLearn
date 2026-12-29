@@ -97,11 +97,13 @@ Java names some keys of a French or a Canadian keyboard by its own rules, so `Wi
 
 ### Text size
 
-On Linux and Windows, Ctrl and scrolling changes the app's text size in the slider's 5% steps, one for each notch of a wheel. Windows sends a pinch on a touchpad the same way.
+The size setting enlarges the whole page here, and a large window starts out with larger pages ([The size of the pages on a computer](FEATURES.md#the-size-of-the-pages-on-a-computer)).
+
+On Linux and Windows, Ctrl and scrolling changes **App size** in the slider's 5% steps, one for each notch of a wheel. Windows sends a pinch on a touchpad the same way.
 
 On a Mac, Ctrl and scrolling is the system's own zoom, and the app leaves it alone. There, ⌘ and scrolling changes the size, one step for each scroll Java reports and at most ten a second (`MacScrollZoom`). The limit is needed because a trackpad and a Magic Mouse send many small scrolls that run on after the fingers lift. A pinch on the trackpad works too, with a tablet's steps (`MagnifySteps`, `PinchSteps`). macOS hands a pinch only to Java's own gesture listeners in `com.apple.eawt.event`, which Compose doesn't use, so `listenForPinch` (`MacGestures.kt`) adds one by name to the window's root pane. A build made on a Mac gives the launcher `--add-exports=java.desktop/com.apple.eawt.event=ALL-UNNAMED` for it. Without that, the pinch does nothing and the rest of the app is unchanged.
 
-Each change, also from the View menu or with Ctrl + and Ctrl − (⌘ on a Mac), shows the new value in a small card at the top of the window (`TextSizePopup`). The card stays while the mouse is over it, and its − and + buttons change the size further. The sidebar's names follow the size, and the sidebar widens to fit them, unless **Resize the tabs with the text** is off in Settings, Appearance.
+Each change, also from the View menu or with Ctrl + and Ctrl − (⌘ on a Mac), shows the new value in a small card at the top of the window (`TextSizePopup`). The card stays while the mouse is over it, and its − and + buttons change the size further. The sidebar's names follow the size, and the sidebar widens to fit them, unless **Resize the tabs with the pages** is off in Settings, Appearance.
 
 ### The tray icon and reminders
 
@@ -117,13 +119,15 @@ On Linux and Windows, clicking a notification opens OuiLearn (on Linux through t
 
 ### Speech
 
-Speech uses the computer's own voices. When there is no French voice, **Listen** on a text says how to add one.
+The Linux packages bring a French voice. On Windows and a Mac, speech uses the computer's own voices. When there is no French voice, nothing is read. **Listen** on a text and **Settings** then say how to add one, and a button opens the system's settings (`ComputerSettings`). When a word can't be read, a message says so once each time the app is opened.
 
 | System | Voices |
 | --- | --- |
-| Linux | Speech Dispatcher, or eSpeak NG where Speech Dispatcher isn't installed or doesn't start. The Flatpak brings eSpeak NG, which sounds robotic and has no Québec accent |
+| Linux | Siwis, a natural voice from France, for either accent. No free Québec voice of good quality was found. **Voice** in **Settings > Audio and sound** changes to the computer's own voice, and is there only where the computer can read French (`Settings.computerVoice`, which stays out of backups). If that voice fails, Siwis reads. The computer's voice is the one Speech Dispatcher picks, or eSpeak NG, which sounds robotic. [Pied](https://pied.mikeasoft.com), for example, adds one to the whole computer. Speech Dispatcher gives such a voice its text in Latin-1, so OuiLearn writes œ as oe for it. If Siwis doesn't work, Speech Dispatcher reads, or eSpeak NG where Speech Dispatcher isn't installed, doesn't start, or lists no French voice. The Flatpak can't reach the computer's own voices, so it has no **Voice** setting, and brings eSpeak NG for when Siwis doesn't work |
 | macOS | The French voices, such as Thomas for France and Amélie for Québec, when they are installed. One downloaded in a better quality (Premium or Enhanced) comes first. The robotic ones macOS 13 added, such as Eddy and Flo, are used only when there is no other |
-| Windows | The Windows speech voices, with a French language pack installed. The Québec voices are in Windows' newer list (OneCore), which the app asks when the older one has none for the accent |
+| Windows | The Windows speech voices, once a French one is added. An installer can't bring one: an MSIX package installs only itself, and the MSI asks for no administrator. The Québec voices are in Windows' newer list (OneCore), which the app asks when the older one has none for the accent |
+
+`desktop/packaging/french-voice` makes the Linux voice. `build.sh` builds [Piper](https://github.com/OHF-Voice/piper1-gpl), which reads with Siwis, and `french-voice.cpp`, the program the app calls: `ouilearn-french-voice <speed>`, with the text on its input. It plays through PulseAudio, which PipeWire stands in for on most systems. It exits with 0 once it has read, with 4 when it can't play sound, and with anything else when the voice doesn't work. In both cases the computer's own voice reads, after a 4 only that one text, since eSpeak NG can also play without PulseAudio. The packages keep it in the `french-voice` folder of the app's resources. A build without that folder reads with the computer's own voices.
 
 ### Clock and time zone
 
@@ -161,7 +165,7 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 | File | What it does |
 | --- | --- |
 | `Main.kt` | Finds the data folder (`DataFolder`), makes sure no other copy has it open (`SingleInstance`), and opens the window |
-| `DesktopStart.kt`, `StartProblemPage.kt` | Opens the learner's data, and shows a window when that can't be done: the disk is full, the database is damaged or from a newer version, the folder can't be used or locked, or the computer runs no programs from the temporary folder and the data folder |
+| `DesktopStart.kt`, `StartProblemPage.kt` | Opens the learner's data, and shows a window when that can't be done: the disk is full, the database is damaged or from a newer version, the folder can't be used or locked, the computer runs no programs from the temporary folder and the data folder, or it refuses SQLite's library |
 | `DesktopContainer.kt` | The desktop's `AppServices`: the database, the settings, and the small `.json` files |
 | `DesktopWindow.kt` | The window with its menu bar, tray icon (`DesktopTray`, and `StatusNotifierTray` on Linux), and saved place (`WindowPlace`) |
 | `DesktopSpeaker.kt`, `DesktopSounds.kt`, `DesktopReminders.kt`, `DesktopBackups.kt` | What Android's own services do on a phone. Reminders go out through `Notifier` |
@@ -176,7 +180,7 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 - the installers
 - the portable Windows zip, which is the app folder from `createDistributable` with a launcher that sets `ouilearn.data` to the `data` folder beside it
 - the Microsoft Store package (see [MICROSOFT_STORE.md](MICROSOFT_STORE.md))
-- the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG built in
+- the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG to fall back on
 
 It runs on every pull request that changes the desktop app or the Gradle build files, on demand, and for each release. For a release, the Release workflow runs it on the release's commit and attaches the files, renamed after the release tag, to the draft.
 
@@ -184,7 +188,7 @@ Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `
 
 The `.rpm` keeps OuiLearn in the applications menu through an update, which takes some work. As jpackage writes it, the package adds the menu entry after installing and removes it before uninstalling, and since an update runs the old version's removal last, the entry would be lost each time. So `linuxPackageFiles` in `desktop/build.gradle.kts` writes the spec from jpackage's own template with two changes: the entry is added once the whole update is done (`%posttrans`), and removed only when the package is uninstalled. The Desktop packages workflow installs the `.rpm`, installs it again over itself, and checks that the entry is still there. The `.deb` runs its scripts the other way round and needs no change.
 
-The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It also has them recommend a voice (Speech Dispatcher or eSpeak NG) and GTK 3.
+The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It packs the `.rpm` with zstd. It also has them recommend PulseAudio's library, which the French voice plays through, the voices to fall back on (Speech Dispatcher or eSpeak NG), and GTK 3.
 
 On Linux the launcher limits Java's heap to 768 MB and has Java and the system's allocator hand back what is free while the app rests (`linuxMemory`). SQLite's library unpacks itself into the temporary folder at each start, and Windows can't delete it while it is in use, so the app deletes there what earlier starts left (`OldLibraries.kt`).
 

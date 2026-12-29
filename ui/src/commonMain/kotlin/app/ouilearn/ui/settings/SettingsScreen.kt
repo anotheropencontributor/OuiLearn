@@ -86,6 +86,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -170,6 +171,7 @@ import app.ouilearn.ui.res.backup_exported
 import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.listen_busy
 import app.ouilearn.ui.res.listen_no_voice
+import app.ouilearn.ui.res.listen_voice_failed
 import app.ouilearn.ui.res.restore_not_saved
 import app.ouilearn.ui.res.backup_failed
 import app.ouilearn.ui.res.backup_imported
@@ -281,6 +283,9 @@ fun SettingsScreen(
     val prompt by vm.prompt.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
     val resetDone by vm.resetDone.collectAsStateWithLifecycle()
+    // Asked each time Settings opens, as a voice can be added while the app runs. The answer takes a moment. It
+    // is read here and not in the row, so that a search which found nothing before it looks again.
+    val offersComputerVoice = produceState(false, vm) { value = vm.offersComputerVoice() }.value
     val snackbar = remember { SnackbarHostState() }
     val languages = rememberLanguageSettings()
     val system = rememberSystemSettings()
@@ -409,7 +414,7 @@ fun SettingsScreen(
         Folder(SettingsFolder.Study, nav) { StudyFolder(s, vm) }
         Folder(SettingsFolder.Content, nav) { ContentFolder(s, vm, onTopics, onTriage, levelCheckDialogState) }
         Folder(SettingsFolder.Cards, nav) { CardsFolder(s, vm) }
-        Folder(SettingsFolder.Pronunciation, nav) { PronunciationFolder(system, s, vm) }
+        Folder(SettingsFolder.Pronunciation, nav) { PronunciationFolder(system, offersComputerVoice, s, vm) }
         Folder(SettingsFolder.Appearance, nav) { AppearanceFolder(s, { vm.update(it) }, showPreview = nav.query.isEmpty()) }
         Folder(SettingsFolder.Effects, nav) { EffectsFolder(s, vm) }
         Folder(SettingsFolder.Data, nav) { DataFolder(s, vm, ankiLauncher, folderLauncher, importLauncher, exportDialogState, resetDialogState) }
@@ -626,7 +631,14 @@ fun SettingsScreen(
             onDismiss = vm::dismissPrompt,
             onConfirm = { vm.confirmPassword(p.uri, it) },
         )
-        is BackupPrompt.ConfirmImport -> ConfirmRestore(onConfirm = { vm.import(p.uri, p.password) }, onCancel = vm::dismissPrompt)
+        is BackupPrompt.ConfirmImport -> ConfirmRestore(
+            onConfirm = { vm.import(p.uri, p.password) },
+            onCancel = vm::dismissPrompt,
+            onBackUpFirst = {
+                vm.dismissPrompt()
+                exportDialog = true
+            },
+        )
         null -> Unit
     }
 }
@@ -907,5 +919,6 @@ internal val SettingsMessage.text: StringResource
         SettingsMessage.AutoBackupKept -> Res.string.auto_backup_kept
         SettingsMessage.VoiceUnavailable -> Res.string.settings_tts_unavailable
         SettingsMessage.NoFrenchVoice -> Res.string.listen_no_voice
+        SettingsMessage.VoiceFailed -> Res.string.listen_voice_failed
         SettingsMessage.SoundInUse -> Res.string.listen_busy
     }

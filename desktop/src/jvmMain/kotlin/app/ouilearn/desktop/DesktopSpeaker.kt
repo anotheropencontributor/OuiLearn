@@ -19,6 +19,7 @@ import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
+import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
@@ -36,27 +37,32 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Reads French aloud with the computer's own voices, through the system's speech command: Speech
- * Dispatcher on Linux (eSpeak NG where it isn't installed, as in the Flatpak), `say` on macOS and
- * the Windows speech API through PowerShell. Each text is one short process, stopped when another
- * starts or the screen asks.
+ * Reads French aloud through a command: `say` on macOS and the Windows speech API through PowerShell,
+ * with the computer's own voices, and on Linux Siwis, the voice that the packages bring. Each text is
+ * one short process, stopped when another starts or the screen asks.
  */
-class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find() }) : Speaker {
+class DesktopSpeaker(private val find: (computerVoice: Boolean) -> SpeechEngine? = { SpeechEngine.find(computerVoice = it) }) : Speaker {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _speaking = MutableStateFlow<String?>(null)
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
-    private val _unread = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    override val unread: Flow<Unit> = _unread.asSharedFlow()
+    private val _unread = MutableSharedFlow<SpeechEnd>(extraBufferCapacity = 1)
+    override val unread: Flow<SpeechEnd> = _unread.asSharedFlow()
     private var process: Process? = null
 
     @Volatile
-    private var engine: SpeechEngine? = null
+    private var found: Found? = null
+
+    /** The one that [process] belongs to: the one [found], or one that stands in for it for a single text. */
+    private var reading: SpeechEngine? = null
 
     /** The text asked for last, from when it is asked for until it has been read or stopped. */
     private var asked: Request? = null
 
     /** The command silencing the speech stopped last, which the next text waits for. */
     private var silencing: Process? = null
+
+    /** The [engine] for one choice of [Settings.computerVoice]. */
+    private class Found(val computerVoice: Boolean, val engine: SpeechEngine?)
 
     /** [end] gets the answer for a text that is part of a longer one being [read]. */
     private class Request(val text: String, val end: CompletableDeferred<SpeechEnd>? = null)
@@ -71,7 +77,7 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
 
     override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd {
         stop()
-        if (withContext(Dispatchers.IO) { voice() }?.french != true) return SpeechEnd.NoVoice
+        if (withContext(Dispatchers.IO) { voice(settings) }?.french != true) return SpeechEnd.NoVoice
         texts.forEachIndexed { i, text ->
             onStart(i)
             val end = CompletableDeferred<SpeechEnd>()
@@ -90,17 +96,23 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
     }
 
     /** The computer's speech command, looked for again until there is one with a French voice, as the learner may have added it since. */
-    private fun voice(): SpeechEngine? = engine?.takeIf { it.french } ?: find().also { engine = it }
+    private fun voice(settings: Settings): SpeechEngine? =
+        found?.takeIf { it.computerVoice == settings.computerVoice }?.engine?.takeIf { it.french }
+            ?: find(settings.computerVoice).also { found = Found(settings.computerVoice, it) }
+
+    override suspend fun offersComputerVoice(): Boolean = withContext(Dispatchers.IO) {
+        // Siwis stands behind the computer's voice only where both are there.
+        find(true).let { it !is SpeechEngine.Siwis && it?.otherwise is SpeechEngine.Siwis }
+    }
 
     @Synchronized
     private fun begin(request: Request, settings: Settings) {
         asked = request
         // Off the screen's thread: finding or starting a command and handing it a long paragraph can take a moment.
         scope.launch {
-            when (val voice = voice()) {
-                null -> finished(request, NO_FRENCH_VOICE)
-                else -> run(request, voice, settings)
-            }
+            val voice = voice(settings)
+            // A Mac without a French voice would read the word with its own language's.
+            if (voice?.french == true) run(request, voice, settings) else finished(request, SpeechEnd.NoVoice)
         }
     }
 
@@ -116,11 +128,10 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
             try {
                 ProcessBuilder(command).redirectErrorStream(true).start()
             } catch (_: Exception) {
-                asked = null
-                request.end?.complete(SpeechEnd.Failed)
-                return
+                return finished(request, SpeechEnd.Failed)
             }.also {
                 process = it
+                reading = voice
                 _speaking.value = request.text
             }
         }
@@ -136,15 +147,25 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
         }
         val exit = started.waitFor()
         val other = voice.otherwise
-        if (exit == 0 || other == null || !replace(request, other)) return finished(request, exit)
+        if (exit == 0 || other == null || !replace(request, voice, other, lasting = exit != NO_SOUND)) {
+            val how = when (exit) {
+                0 -> SpeechEnd.Finished
+                NO_FRENCH_VOICE -> SpeechEnd.NoVoice
+                else -> SpeechEnd.Failed
+            }
+            return finished(request, how)
+        }
         run(request, other, settings)
     }
 
-    /** Goes over to [other] from now on, unless [request] was stopped, which also ends its command early. */
+    /**
+     * Goes over from [voice] to [other], unless [request] was stopped, which also ends its command early. It is
+     * for this text alone where the change isn't [lasting], or where [voice] itself only stands in for another.
+     */
     @Synchronized
-    private fun replace(request: Request, other: SpeechEngine): Boolean {
+    private fun replace(request: Request, voice: SpeechEngine, other: SpeechEngine, lasting: Boolean): Boolean {
         if (asked !== request) return false
-        engine = other
+        found?.let { if (lasting && it.engine === voice) found = Found(it.computerVoice, other) }
         return true
     }
 
@@ -157,27 +178,18 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
         process = null
         _speaking.value = null
         running.destroy()
-        engine?.stopCommand()?.let { command ->
+        reading?.stopCommand()?.let { command ->
             silencing = runCatching { ProcessBuilder(command).start() }.getOrNull()
         }
     }
 
     @Synchronized
-    private fun finished(request: Request, exit: Int) {
+    private fun finished(request: Request, how: SpeechEnd) {
         if (asked !== request) return
         asked = null
         process = null
         _speaking.value = null
-        val how = when (exit) {
-            0 -> SpeechEnd.Finished
-            NO_FRENCH_VOICE -> SpeechEnd.NoVoice
-            else -> SpeechEnd.Failed
-        }
-        if (request.end == null) {
-            if (how == SpeechEnd.NoVoice) _unread.tryEmit(Unit)
-        } else {
-            request.end.complete(how)
-        }
+        if (request.end != null) request.end.complete(how) else if (how != SpeechEnd.Finished) _unread.tryEmit(how)
     }
 
     private fun accent(settings: Settings): VoiceAccent = when (settings.voiceAccent) {
@@ -192,6 +204,12 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
 
 /** What the Windows command exits with when no French voice is installed. */
 private const val NO_FRENCH_VOICE = 3
+
+/**
+ * What the program that reads with Siwis exits with when it can't play sound. It needs PulseAudio, or PipeWire in
+ * its place. The computer's voice can do without, and reads until there is one.
+ */
+private const val NO_SOUND = 4
 
 /** Tells SpVoice that the text isn't XML, also when it begins with « < » (SVSFIsNotXML). */
 private const val PLAIN_TEXT = 16
@@ -215,25 +233,41 @@ sealed class SpeechEngine {
 
     /**
      * Speech Dispatcher, which KDE and GNOME both use; it picks the French voice of its own engine. It can be
-     * installed without starting, and then eSpeak NG reads if it is there ([otherwise]).
+     * installed without starting, and then eSpeak NG reads if it is there ([otherwise]). It can also have no
+     * French voice, and then says that it has read.
      */
-    data class SpeechDispatcher(val path: String, override val otherwise: ESpeak? = null) : SpeechEngine() {
+    data class SpeechDispatcher(val path: String, override val otherwise: SpeechEngine? = null, override val french: Boolean = true) : SpeechEngine() {
         override fun command(text: String, accent: VoiceAccent, rate: Float) =
             listOf(path, "--pipe-mode", "--wait", "--language", "fr", "--rate", (((rate - 1f) * 100).roundToInt().coerceIn(-100, 100)).toString())
 
         // It reads each line on its own, and among arguments a computer without a locale would lose the accents.
         // A line of more than 16 KB would be cut anywhere, also inside a letter, so a very long text gets lines.
-        override fun input(text: String) = text.replace('\n', ' ').replace(LONG_LINE) { it.value.dropLast(1) + "\n" } + "\n"
+        override fun input(text: String) = text.replace('\n', ' ').inLatin1().replace(LONG_LINE) { it.value.dropLast(1) + "\n" } + "\n"
 
         override fun stopCommand() = listOf(path, "--cancel")
 
+        /**
+         * It hands the text to a voice such as Pied's in Latin-1, with a question mark for each letter that isn't
+         * in it: « sœur » was read as « sur ». The voices say oe and œ alike.
+         */
+        private fun String.inLatin1() = replace(NOT_LATIN_1) { INSTEAD.getValue(it.value) }
+
         private companion object {
+            val INSTEAD = mapOf("œ" to "oe", "Œ" to "Oe", "’" to "'", "…" to "...", "–" to "-", "—" to "-", "\u202F" to "\u00A0", "“" to "\"", "”" to "\"")
+            val NOT_LATIN_1 = Regex(INSTEAD.keys.joinToString("", "[", "]"))
             val LONG_LINE = Regex("""[^\n]{4000}[^\n ]{0,1000} """)
         }
     }
 
+    /** Siwis, a natural voice from France, read by the program in `desktop/packaging/french-voice`; [otherwise] is the computer's voice. */
+    data class Siwis(val path: String, override val otherwise: SpeechEngine? = null) : SpeechEngine() {
+        override fun command(text: String, accent: VoiceAccent, rate: Float) = listOf(path, rate.toString())
+
+        override fun input(text: String) = text
+    }
+
     /** eSpeak NG, robotic but available everywhere it is installed; it has no Canadian French voice. */
-    data class ESpeak(val path: String) : SpeechEngine() {
+    data class ESpeak(val path: String, override val otherwise: SpeechEngine? = null) : SpeechEngine() {
         override fun command(text: String, accent: VoiceAccent, rate: Float) =
             listOf(path, "-v", "fr", "-s", (175 * rate).toInt().toString(), "--stdin")
 
@@ -288,19 +322,65 @@ sealed class SpeechEngine {
     }
 
     companion object {
-        /** The speech command this computer has, or null when it has none. */
+        /** The speech command for this computer, or null when it has none; [computerVoice] prefers the computer's voice to Siwis. */
         fun find(
             os: String = System.getProperty("os.name").orEmpty(),
             onPath: (String) -> String? = ::onPath,
+            ask: (List<String>) -> String? = ::printed,
+            own: String? = ownVoice(),
+            computerVoice: Boolean = false,
+            flatpak: Boolean = File("/.flatpak-info").exists(),
             macVoices: () -> String = { runCatching { ProcessBuilder("say", "-v", "?").start().inputStream.bufferedReader().readText() }.getOrDefault("") },
         ): SpeechEngine? = when {
             os.startsWith("Windows") -> WindowsSpeech
             os.startsWith("Mac") -> macVoices().let { list -> Say(voiceFor(list, "fr_FR"), voiceFor(list, "fr_CA")) }
             else -> {
                 val espeak = (onPath("espeak-ng") ?: onPath("espeak"))?.let(::ESpeak)
-                onPath("spd-say")?.let { SpeechDispatcher(it, espeak) } ?: espeak
+                val dispatcher = onPath("spd-say")?.let { SpeechDispatcher(it, espeak, dispatcherSpeaksFrench(it, ask)) }
+                val computers = dispatcher?.takeIf { it.french || espeak == null } ?: espeak
+                when {
+                    own == null -> computers
+                    computers == null || !computers.french -> Siwis(own)
+                    // The Flatpak can't reach the computer's voices, only the eSpeak NG it brings.
+                    !computerVoice || flatpak -> Siwis(own, computers)
+                    computers is SpeechDispatcher -> computers.copy(otherwise = Siwis(own, espeak))
+                    else -> espeak?.copy(otherwise = Siwis(own))
+                }
             }
         }
+
+        /** The program that reads with Siwis, in the app folder of the Linux packages. */
+        private fun ownVoice(): String? = System.getProperty("compose.application.resources.dir")
+            ?.let { File(it, "french-voice/ouilearn-french-voice") }?.takeIf { it.canExecute() }?.path
+
+        /**
+         * Whether one of the programs that Speech Dispatcher reads with has a French voice. It is no when it
+         * doesn't start, as without any such program, and yes when one doesn't list its voices.
+         */
+        private fun dispatcherSpeaksFrench(path: String, ask: (List<String>) -> String?): Boolean = runCatching {
+            // Each list has a line of titles first.
+            fun list(vararg options: String) = ask(listOf(path, *options))?.lines()?.drop(1)?.filter { it.isNotBlank() }
+            val programs = list("--list-output-modules") ?: return false
+            programs.isEmpty() || programs.any { program ->
+                val voices = list("--output-module", program.trim(), "--list-synthesis-voices")
+                voices.isNullOrEmpty() || voices.any { FRENCH_VOICE.containsMatchIn(it) }
+            }
+        }.getOrDefault(true)
+
+        /** French in a voice's name or language, however its program writes it: a wrong no would leave a French voice silent. */
+        private val FRENCH_VOICE = Regex("""(?<![a-z])(fr|fra|fre|french|français)(?![a-z])""", RegexOption.IGNORE_CASE)
+
+        /** What [command] prints, or null when it fails. The list of voices can be longer than a pipe holds, so it is read as it comes. */
+        private fun printed(command: List<String>): String? {
+            val process = ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.DISCARD).start()
+            val late = CompletableFuture.runAsync({ process.destroyForcibly() }, CompletableFuture.delayedExecutor(LIST_WAIT_S, TimeUnit.SECONDS))
+            val text = process.inputStream.bufferedReader().use { it.readText() }
+            val exit = process.waitFor()
+            if (!late.cancel(false)) throw IOException("${command.first()} didn't answer in time")
+            return text.takeIf { exit == 0 }
+        }
+
+        private const val LIST_WAIT_S = 3L
 
         /**
          * The best voice in `say -v ?`'s list for [locale]: one the learner downloaded in a better quality,

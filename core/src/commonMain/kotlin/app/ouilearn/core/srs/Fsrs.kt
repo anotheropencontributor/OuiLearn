@@ -121,7 +121,7 @@ class Fsrs(
                 if (relearningSteps.isEmpty()) graduate(lapsed, now, fuzz, seed)
                 else schedule(lapsed.copy(state = CardState.Relearning, step = 0), relearningSteps[0], now)
             } else {
-                graduate(reviewed, now, fuzz, seed)
+                graduate(reviewed, now, fuzz, seed, last = daysGiven(memory))
             }
         }
     }
@@ -157,10 +157,17 @@ class Fsrs(
         }
     }
 
-    private fun graduate(memory: Memory, now: Long, fuzz: Boolean, seed: Long?): Scheduled {
+    /** [last] is the interval a right answer follows, in days, or 0 after a learning step or a lapse. */
+    private fun graduate(memory: Memory, now: Long, fuzz: Boolean, seed: Long?, last: Int = 0): Scheduled {
         var days = nextIntervalDays(memory.stability)
-        if (fuzz) days = fuzzed(days, seed)
+        if (fuzz) days = fuzzed(days, seed, last)
         return Scheduled(memory.copy(state = CardState.Review, step = 0, due = dueAfter(now, days)), days.days)
+    }
+
+    /** The interval [memory] was last given. Rounded, since a change of the clocks can move the due time by an hour. */
+    private fun daysGiven(memory: Memory): Int {
+        val from = memory.lastReview ?: return 0
+        return ((memory.due.toDouble() - from) / DAY_MS).roundToInt()
     }
 
     /** When a card given [days] days at [now] is due, as [review] would set it. */
@@ -214,12 +221,22 @@ class Fsrs(
         return max(min(longTerm, shortTerm), MIN_STABILITY)
     }
 
-    private fun fuzzed(days: Int, seed: Long?): Int {
+    /**
+     * [days] moved a little at random. As in Anki, that alone never takes back what the card has gained:
+     * an interval longer than the [last] one stays longer, and another isn't shorter than the last if
+     * that is within reach. One further below, as after a change of the retention, is left as it is.
+     */
+    private fun fuzzed(days: Int, seed: Long?, last: Int = 0): Int {
         if (days < 2.5) return days
         var delta = 1.0
         for ((start, end, f) in FUZZ_RANGES) delta += f * max(min(days.toDouble(), end) - start, 0.0)
         val hi = min((days + delta).roundToInt(), maximumInterval)
-        val lo = min(max(2, (days - delta).roundToInt()), hi)
+        val least = when {
+            days > last -> last + 1
+            last <= hi -> last
+            else -> 0
+        }
+        val lo = max(min(max(2, (days - delta).roundToInt()), hi), least)
         // A fraction of the range rather than nextInt, whose remainder can fall at the end of Hard's
         // range and the start of Good's: from one seed, a longer interval stays the longer one.
         val at = (seed?.let { Random(it) } ?: random).nextDouble()

@@ -111,7 +111,7 @@
    "lx-diabetique-noun": "lx-diabetique-adj",
    "lx-dingue-noun": "lx-dingue-adj",
    "lx-dissident-adj": "lx-dissident-noun",
-   "lx-dixieme-adj": "lx-dixieme-noun",
+   "lx-dixieme-noun": "lx-dixieme-adj",
    "lx-double-noun": "lx-double-adj",
    "lx-douzieme-noun": "lx-douzieme-adj",
    "lx-droitier-noun": "lx-droitier-adj",
@@ -343,6 +343,7 @@
    "lx-yoyo-noun": "lx-yo-yo-noun",
    "lx-zen-noun": "lx-zen-adj",
    "tp-bon-appetit": "bon-appetit",
+   "tp-brancher": "lx-brancher-verb",
    "tp-ceci-dit": "cela-dit",
    "tp-en-avoir-marre": "en-avoir-marre",
    "tp-etre-enceinte": "enceinte-pregnant",
@@ -710,6 +711,13 @@
    "fr": "lx-bonnet-noun"
   }
  },
+ "pairs": [
+  {"from": "avoir-chaud", "to": "avoir-froid"},
+  {"from": "j-ai-faim", "to": "avoir-soif"},
+  {"from": "il-fait-chaud", "to": "il-fait-froid"},
+  {"from": "de-bonne-humeur", "to": "de-mauvaise-humeur"},
+  {"from": "tp-brancher", "to": "lx-debrancher-verb"}
+ ],
  "regional": [
   "avoir-la-main-verte",
   "avoir-la-peche",

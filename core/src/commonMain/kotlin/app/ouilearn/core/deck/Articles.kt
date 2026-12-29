@@ -33,7 +33,8 @@ object Articles {
     /**
      * The headword with its indefinite article, or null when it isn't a noun, has no single gender, or
      * [takesNone].
-     * A noun with a [Entry.feminine] has both: « un ami / une amie ».
+     * A noun with a [Entry.feminine] has both: « un ami / une amie ». A language has one gender, and
+     * its feminine is the adjective's: « l'anglais » ([Entry.hasFeminineAsAdjective]).
      * A noun that [takesDefinite] gets le, la, l' or les instead: there is one Sénat and one 49.3, so
      * French says « le Sénat », « l'Assemblée nationale » and « le 49.3 », never « un Sénat ».
      * One that [takesPartitive] gets du, de la or de l': « du beurre », « de l'eau ».
@@ -41,7 +42,7 @@ object Articles {
     fun withArticle(entry: Entry): String? {
         if (!isNoun(entry) || takesNone(entry)) return null
         val term = entry.term
-        if (entry.feminine.isNotEmpty()) {
+        if (entry.feminine.isNotEmpty() && !entry.hasFeminineAsAdjective) {
             // « un ami / une amie », « le président de la République / la présidente de la République »
             val definite = takesDefinite(entry)
             fun form(word: String, gender: Gender) =

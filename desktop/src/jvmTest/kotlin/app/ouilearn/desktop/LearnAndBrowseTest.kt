@@ -233,7 +233,7 @@ class LearnAndBrowseTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Browse")
             click("Expressions")
-            waitFor("à bientôt")
+            waitFor("à base de")
             waitFor("Kind: All kinds")
             onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToIndex(20)
             waitForIdle()

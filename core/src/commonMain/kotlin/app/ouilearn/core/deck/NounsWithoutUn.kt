@@ -22,7 +22,8 @@ package app.ouilearn.core.deck
 internal object NounsWithoutUn {
     /** « De l'eau », « du beurre ». */
     private val FOOD_AND_DRINKS = ids("""
-        barbe-a-papa cassonade creme-fraiche eau-de-vie eau-minerale fr-ble-noir fr-creme-aigre fr-pain-de-mie
+        barbe-a-papa cassonade creme-fraiche eau-de-vie
+        eau-douce eau-minerale fr-ble-noir fr-creme-aigre fr-pain-de-mie
         fr-pain-perdu fr-sucre-glace fr-sucre-roux levure-chimique lx-absinthe-noun lx-ail-noun lx-alcool-noun
         lx-aloyau-noun lx-ambroisie-noun lx-aneth-noun lx-anis-noun lx-avoine-noun lx-babeurre-noun lx-bacon-noun
         lx-barbaque-noun lx-basilic-noun lx-beurre-noun lx-bibine-noun lx-bidoche-noun lx-ble-noun lx-bouffe-noun
@@ -57,7 +58,8 @@ internal object NounsWithoutUn {
 
     /** « De la laine », « de l'or », and what is met as a mass: « du linge », « du gaz ». */
     private val MATERIALS = ids("""
-        alcool-de-bois amiante cristal-de-roche eau-de-javel ecran-solaire epate essence-gaz ethene fil-dentaire
+        alcool-de-bois amiante argent-de-poche cristal-de-roche eau-de-javel
+        ecran-solaire epate essence-gaz ethene fil-dentaire
         film-alimentaire fr-fioul fr-papier-toilette fr-sopalin fr-taf glycerol liquide-vaisselle lx-acajou-noun
         lx-acetate-noun lx-acetone-noun lx-acetylene-noun lx-acier-noun lx-acrylique-noun lx-adenosine-noun
         lx-adrenaline-noun lx-albatre-noun lx-alpaga-noun lx-aluminium-noun lx-ambre-noun lx-amidon-noun
@@ -118,7 +120,8 @@ internal object NounsWithoutUn {
         lx-verrerie-noun lx-vinyle-noun lx-vitriol-noun lx-vomi-noun lx-zinc-noun methanal or-metal
         papier-d-aluminium papier-de-verre papier-hygienique qc-acetaminophene qc-argent-comptant qc-boucane
         qc-huile-de-chauffage qc-papier-de-toilette qc-papier-sable qc-pate-a-dents qc-savon-a-vaisselle
-        qc-soie-dentaire qc-styromousse ruban-adhesif soude-caustique tp-creme-solaire tp-paperasse vernis-a-ongles
+        qc-soie-dentaire qc-styromousse ruban-adhesif soude-caustique
+        temps-libre tp-creme-solaire tp-paperasse vernis-a-ongles
     """)
 
     /** « Le tennis », « l'équitation », with dances, music, and pastimes. */
@@ -147,7 +150,8 @@ internal object NounsWithoutUn {
 
     /** « La chimie », « l'informatique ». */
     private val SUBJECTS = ids("""
-        compta demographie etymologie fr-histoire-geo fr-kinesitherapie geopolitique lx-acoustique-noun
+        compta demographie etymologie fr-histoire-geo
+        fr-kinesitherapie geopolitique langue-des-signes lx-acoustique-noun
         lx-acupuncture-noun lx-aerodynamique-noun lx-aeronautique-noun lx-agriculture-noun lx-alchimie-noun
         lx-algebre-noun lx-anthropologie-noun lx-archeologie-noun lx-architecture-noun lx-arithmetique-noun
         lx-aromatherapie-noun lx-art-noun lx-astrologie-noun lx-astronomie-noun lx-astrophysique-noun
@@ -176,7 +180,8 @@ internal object NounsWithoutUn {
 
     /** « Le sida », « la santé », with the body. */
     private val HEALTH = ids("""
-        deprime ethylisme fr-palu lx-acne-noun lx-agonie-noun lx-agoraphobie-noun lx-alcoolemie-noun
+        chirurgie-esthetique deprime ethylisme fr-palu
+        lx-acne-noun lx-agonie-noun lx-agoraphobie-noun lx-alcoolemie-noun
         lx-alcoolisme-noun lx-allaitement-noun lx-amnesie-noun lx-anatomie-noun lx-anorexie-noun lx-aorte-noun
         lx-apathie-noun lx-aphasie-noun lx-arthrose-noun lx-asthme-noun lx-autisme-noun lx-automutilation-noun
         lx-bien-etre-noun lx-botulisme-noun lx-bouche-a-bouche-noun lx-boulimie-noun lx-calvitie-noun
@@ -226,8 +231,9 @@ internal object NounsWithoutUn {
 
     /** « La police », « le chômage », « l'économie ». */
     private val SOCIETY = ids("""
-        assurance-maladie bilinguisme changement-climatique colonialisme effet-de-serre fiscalite
-        fr-assurance-chomage fr-jt fr-rsa fr-sans-abrisme fr-smic francophonie laicite lx-absenteisme-noun
+        assurance-maladie bilinguisme changement-climatique colonialisme effet-de-serre etat-civil fiscalite
+        fr-assurance-chomage fr-jt fr-rsa fr-sans-abrisme
+        fr-smic francophonie laicite legitime-defense lx-absenteisme-noun
         lx-activisme-noun lx-actu-noun lx-actualite-noun lx-altruisme-noun lx-amateurisme-noun lx-anarchie-noun
         lx-anonymat-noun lx-antisemitisme-noun lx-apartheid-noun lx-aristocratie-noun lx-artillerie-noun
         lx-artisanat-noun lx-atheisme-noun lx-audimat-noun lx-banditisme-noun lx-benevolat-noun lx-bouddhisme-noun
@@ -268,7 +274,8 @@ internal object NounsWithoutUn {
 
     /** « La peur », « le courage », « l'importance ». */
     private val FEELINGS_AND_QUALITIES = ids("""
-        accessibilite anthropophagie apatridie bagou bientraitance cate confiance-en-soi convivialite couardise
+        accessibilite anthropophagie apatridie bagou bientraitance
+        bon-sens cate confiance-en-soi convivialite couardise
         demie-noun desesperance flamboyance gratuite hardiesse heterosexualite impudeur inhospitalite intemperance
         intransigeance intrepidite invulnerabilite lx-abondance-noun lx-abstinence-noun lx-acidite-noun
         lx-acuite-noun lx-adversite-noun lx-affluence-noun lx-agilite-noun lx-agressivite-noun lx-aisance-noun
@@ -363,13 +370,15 @@ internal object NounsWithoutUn {
         lx-verve-noun lx-viabilite-noun lx-videosurveillance-noun lx-vigilance-noun lx-vigueur-noun lx-violence-noun
         lx-virginite-noun lx-virilite-noun lx-visibilite-noun lx-vitalite-noun lx-vitesse-noun lx-vivacite-noun
         lx-volonte-noun lx-volupte-noun lx-vraisemblance-noun lx-vulgarite-noun lx-vulnerabilite-noun lx-zele-noun
-        lx-zizanie-noun natalite orthodoxie precarite promptitude pugnacite qc-itinerance resilience satiete
+        lx-zizanie-noun mal-du-pays natalite orthodoxie precarite promptitude
+        pugnacite qc-itinerance resilience satiete sens-de-l-humour sens-de-l-orientation
         subjectivite tp-anciennete volubilite
     """)
 
     /** « Le recyclage », « la pollution », as such. One time of it can take un or une. */
     private val ACTIONS = ids("""
-        deconfinement desegregation globalisation hameconnage irresolution lx-abattage-noun lx-abnegation-noun
+        compostage deconfinement desegregation globalisation
+        hameconnage irresolution lx-abattage-noun lx-abnegation-noun
         lx-abolition-noun lx-absolution-noun lx-absorption-noun lx-accostage-noun lx-acharnement-noun
         lx-acheminement-noun lx-achevement-noun lx-admiration-noun lx-adoration-noun lx-aeration-noun
         lx-affliction-noun lx-affolement-noun lx-agitation-noun lx-alienation-noun lx-alimentation-noun
@@ -438,7 +447,7 @@ internal object NounsWithoutUn {
         lx-unification-noun lx-usure-noun lx-utilisation-noun lx-vagabondage-noun lx-validation-noun
         lx-veneration-noun lx-ventilation-noun lx-verrouillage-noun lx-vieillissement-noun lx-visualisation-noun
         lx-voisinage-noun lx-zonage-noun phishing qc-achalandage segmentation tp-cohabitation tp-desinformation
-        tp-hebergement tp-integration tp-recyclage
+        tp-hebergement tp-integration tp-recyclage tutoiement vouvoiement
     """)
 
     /** « Le contraire », « la vaisselle », « l'argot ». */
@@ -460,7 +469,8 @@ internal object NounsWithoutUn {
         lx-sellette-noun lx-sex-appeal-noun lx-sort-noun lx-sous-effectif-noun lx-steno-noun lx-succion-noun
         lx-tombee-noun lx-trafic-noun lx-train-train-noun lx-transit-noun lx-trefonds-noun lx-trepas-noun
         lx-triche-noun lx-troc-noun lx-turbin-noun lx-unisson-noun lx-vaisselle-noun lx-vape-noun lx-vecu-noun
-        lx-venue-noun lx-vogue-noun maternelle mode-avion pension-complete qc-fee-des-dents qc-garde-partagee
+        lx-venue-noun lx-vogue-noun marche-arriere maternelle
+        mode-avion pension-complete qc-fee-des-dents qc-garde-partagee
         qu-en-dira-t-on restauration-rapide service-apres-vente toilette-soins tp-interim tp-plat-du-jour tutelle
     """)
 

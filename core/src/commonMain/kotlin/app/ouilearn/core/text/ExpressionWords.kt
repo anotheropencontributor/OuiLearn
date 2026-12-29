@@ -58,6 +58,7 @@ class ExpressionWords(marker: WordMarker, phrases: List<Phrase>) {
         private val FROZEN = setOf(
             "que-ce-soit", "ne-serait-ce-que", "ne-fut-ce-que", "quoi-que-ce-soit", "ce-n-est-pas-que", "fut-ce", "n-etait",
             "il-n-y-a-pas-de-quoi", "il-n-est-que-de", "il-n-est-pas-jusqu-a", "c-est-a-qui", "c-etait-moins-une",
+            "comme-si-de-rien-n-etait",
         )
 
         /**
@@ -136,6 +137,20 @@ class ExpressionWords(marker: WordMarker, phrases: List<Phrase>) {
             "tourner-en-ridicule" to mapOf("lx-ridicule-adj" to "lx-ridicule-noun"),
             "par-manque-de" to mapOf("lx-manquer-verb" to "lx-manque-noun"),
             "se-faire-avoir" to mapOf("lx-avoir-verb" to null),
+            "sens-dessus-dessous" to mapOf("lx-sentir-verb" to null),
+            "a-plat-ventre" to mapOf("lx-plat-noun" to "lx-plat-adj"),
+            "d-affilee" to mapOf("lx-affile-adj" to null),
+            "au-total" to mapOf("lx-total-adj" to null),
+            "par-ecrit" to mapOf("lx-ecrire-verb" to "lx-ecrit-noun"),
+            "tout-haut" to mapOf("lx-haut-noun" to "lx-haut-adv"),
+            "tout-bas" to mapOf("lx-bas-adj" to "lx-bas-adv"),
+            "un-par-un" to mapOf("lx-par-noun" to null),
+            "a-cloche-pied" to mapOf("lx-cloche-noun" to null),
+            "a-l-ancienne" to mapOf("ancien-noun" to null),
+            "a-la-queue-leu-leu" to mapOf("lx-leu-noun" to null),
+            "eclater-de-rire" to mapOf("lx-rire-verb" to "lx-rire-noun"),
+            "dire-au-revoir" to mapOf("lx-revoir-verb" to null),
+            "lacher-prise" to mapOf("lx-prendre-verb" to "lx-prise-noun"),
         )
 
         private val GRAMMAR = Regex("""\s\+.*$""")

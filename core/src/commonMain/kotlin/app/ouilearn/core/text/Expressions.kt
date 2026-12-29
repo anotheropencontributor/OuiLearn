@@ -876,6 +876,19 @@ internal class Expressions(private val words: WordIndex) {
             }
             // « On ne parle jamais de la vie en prison », « il ne se plaint jamais de la vie ».
             "jamais de la vie !" -> !isFormOf(before, ABOUT_LIFE)
+            // « Remets ton pull à l'endroit », but « à l'endroit où il est tombé » and « à l'endroit prévu » are a place.
+            "à l'endroit" -> next == null || next in AFTER_RIGHT_WAY_ROUND
+            // « Il sort à l'instant », but « à l'instant où il sort » and « à l'instant même où il sort » say when.
+            "à l'instant" -> next != "où" && next != "précis" && !(next == "même" && following.getOrNull(1) == "où")
+            // « Un pain à l'ancienne », but « à l'ancienne gare » is the former station.
+            "à l'ancienne" -> next == null || words.candidates(next).firstOrNull()?.isNoun() != true
+            // « Manger à la carte », but « collé à la carte routière » and « à la carte du restaurant ».
+            "à la carte" -> next !in OTHER_CARDS && next !in OF && next != "rouge"
+            // « Un vélo à vendre », « c'est à louer », but « il songe à vendre », « dur à vendre », and « une heure à vendre des fleurs ».
+            "à vendre", "à louer" -> next !in DETERMINERS && next !in OBJECTS && (before == null || before in NEGATIONS || before in STILL || before == "chose" ||
+                isFormOf(before, setOf("être")) || words.candidates(before).firstOrNull()?.isNoun() == true)
+            // « Ne t'en fais pas, ça arrive », « ça arrive à tout le monde », but « ça arrive demain » is on its way.
+            "ça arrive" -> next == null || next in AFTER_IT_HAPPENS
             // « Tu parles ! », « tu parles, il dort ! », « tu parles d'une surprise ! », but « tu parles trop », « de quoi tu parles ? », « tu parles, je t'écoute »,
             // and « je parle, tu parles ».
             "tu parles !" -> (opens || before in CRIES) && !(commaBetween(text, tokens, i + n - 1) && tokens[i + n].text in THE_OTHER_ONE && markAfter(text, last.end) != '!') && tokens.getOrNull(i - 1)?.text != "parle" && markRightAfter(text, last.end) != '?' &&
@@ -1310,9 +1323,12 @@ internal class Expressions(private val words: WordIndex) {
             "ne t'inquiète pas / ne vous inquiétez pas", "t'inquiète", "ça va aller", "c'est ça",
             "au feu !", "à ce soir", "du calme !", "bien entendu", "tu parles !", "prendre un râteau", "c'est du nougat", "à la traîne",
             "mettre un bémol (à)", "avoir l'étoffe de", "prendre une gamelle", "prendre la tangente", "la lanterne rouge", "jamais de la vie !", "être mal barré",
+            "à l'endroit", "à l'instant", "à l'ancienne", "à la carte", "à vendre", "à louer", "ça arrive",
             "c'est tout", "où vas-tu ? / où allez-vous ?",
             "qu'est-ce que tu fais ? / qu'est-ce que vous faites ?", "tous les deux / toutes les deux",
         ) + GREETINGS
+        private val AFTER_RIGHT_WAY_ROUND = setOf("et", "ou", "puis", "pour", "avant", "maintenant", "cette", "comme")
+        private val AFTER_IT_HAPPENS = setOf("à", "au", "aux", "souvent", "parfois", "rarement", "toujours", "tout", "même", "aussi", "plus", "quand", "encore", "et", "mais")
         private val OTHER_CARDS = setOf(
             "bancaire", "bleue", "grise", "postale", "soleil", "vitale", "sim", "mémoire", "cadeau", "opus",
             "routière", "géographique", "géologique", "topographique", "météo", "de", "d",
@@ -1368,6 +1384,32 @@ internal class Expressions(private val words: WordIndex) {
             "à poil" to setOf("gibier", "gibiers", "bête", "bêtes"),
             // « Le navire mouille en rade »: at anchor in the bay.
             "en rade" to setOf("mouille", "mouillent", "mouillait", "mouiller", "mouillé", "mouillés", "ancré", "ancrés", "ancre", "ancrage"),
+            // « J'ai mal de dos », « combien de dos » are the back.
+            "de dos" to setOf("mal", "maux", "combien", "sac", "problème", "problèmes", "douleur", "douleurs"),
+            // « Une photo de profil » is the one on an account, « changer de profil » picks another.
+            "de profil" to setOf("photo", "photos", "image", "changer", "changé", "change", "changement", "nom", "type"),
+            // « L'ordre de préférence » is what one likes best first.
+            "de préférence" to setOf("ordre", "marque", "traitement"),
+            // « Une autre chose » is another thing, « autre chose » something else.
+            "autre chose" to setOf("une", "l", "aucune", "cette", "toute", "chaque", "quelque"),
+            // « Au même pas » is in step.
+            "même pas" to setOf("le", "un", "au", "du", "ce", "de", "d"),
+            // « Elle ressemble à l'ancienne » is like the old one.
+            "à l'ancienne" to setOf("ressemble", "ressemblait", "ressembler", "ressemblera", "ressemblent", "identique", "semblable", "pareille", "préférable", "comparable", "comparée", "supérieure", "rapport", "succède", "retour", "revenir"),
+            // « Un billet de retour », « le vol de retour » are the return.
+            "de retour" to setOf("billet", "billets", "vol", "vols", "voyage", "chemin", "ticket", "trajet", "route", "date", "point", "match", "train", "heure", "jour", "politique", "adresse"),
+            // « Un rite de passage », « un droit de passage ».
+            "de passage" to setOf("avis", "rite", "rites", "cérémonie", "lieu", "lieux", "droit", "droits", "examen", "temps", "voie", "permis", "taux", "point", "points", "couloir", "note", "moyenne"),
+            // « Changer en liquide » turns into one.
+            "en liquide" to setOf("transformer", "transformé", "transforme", "transforment", "changer", "changé", "change", "gaz"),
+            // « Associé au soleil » is linked with the sun.
+            "au soleil" to setOf("associé", "associée", "associés", "associées", "lié", "liée", "liés", "liées"),
+            // « Un proche de la famille » is someone close to it.
+            "proche de" to setOf("un", "une", "des", "mes", "ses", "tes", "leurs", "nos", "vos", "ces"),
+            // « Une demande en mariage » is a proposal.
+            "demander (qqn) en mariage" to setOf("une", "ma", "ta", "sa", "cette", "votre", "notre", "sans"),
+            // « L'un d'entre nous » is one of us.
+            "entre nous" to setOf("d"),
         )
         /** « Ça se passe de commentaires » is « to do without » even so. */
         private val STILL_BEFORE = mapOf(
@@ -1532,8 +1574,8 @@ internal class Expressions(private val words: WordIndex) {
             // « Il a les boules de pétanque », « il a les bleus de son père ».
             "avoir les boules" to setOf("de", "d", "du", "des"),
             "avoir les bleus" to setOf("de", "d", "du", "des"),
-            // « Elle est à croquer », « c'est à mourir de rire » are set phrases.
-            "être à + infinitif" to setOf("croquer", "mourir"),
+            // « Elle est à croquer », « c'est à mourir de rire », « la maison est à vendre » are set phrases.
+            "être à + infinitif" to setOf("croquer", "mourir", "vendre", "louer"),
             // « Je t'aime bien » is only « I like you ».
             "je t'aime" to setOf("bien"),
             // « Vous aussi bien que moi » compares.
@@ -1620,6 +1662,61 @@ internal class Expressions(private val words: WordIndex) {
             "en trombe" to setOf("d", "de", "marine"),
             // « Jamais de la vie privée ».
             "jamais de la vie !" to setOf("privée", "publique", "quotidienne", "politique", "sociale", "éternelle", "active", "professionnelle", "de", "d", "des"),
+            // « De près de cent personnes » is « près de ».
+            "de près" to OF,
+            // « Un travail à temps plein » is a full-time job.
+            "à temps" to setOf("plein", "partiel", "complet", "perdu"),
+            // « Dans tous les sens du terme » is in every sense of the word.
+            "dans tous les sens" to setOf("du", "de", "d"),
+            // « Au dernier moment de sa vie », « sur le moment où il est parti » name a moment.
+            "au dernier moment" to OF + "où",
+            "sur le moment" to OF + setOf("où", "présent"),
+            // « Le plus souvent possible » is as often as possible.
+            "le plus souvent" to setOf("possible"),
+            // « Pour commencer le travail », « pour commencer par le début » start something.
+            "pour commencer" to DETERMINERS + setOf("par", "à"),
+            // « D'un seul coup d'épée », « d'un seul coup de feu ».
+            "d'un seul coup" to OF,
+            // « Avant tout le monde » is before everyone.
+            "avant tout" to setOf("le", "la", "l", "les", "ce", "cet", "cette", "ces", "ça", "cela", "autre"),
+            // « En trop mauvais état », « en trop grand nombre » are « trop ».
+            "en trop" to setOf("bon", "bonne", "bons", "bonnes", "mauvais", "mauvaise", "mauvaises", "grand", "grande", "grands", "grandes", "petit", "petite", "petits", "petites"),
+            // « Une poêle à fond plat » has a flat bottom.
+            "à fond" to setOf("plat", "épais", "blanc", "noir", "bleu", "rouge", "perdu", "de"),
+            // « Du moins cher au plus cher » is the cheapest.
+            "du moins" to setOf("bon", "bonne", "cher", "chère", "bien", "fort", "grand", "grande"),
+            // « En vitesse de croisière », « en vitesse maximale » are how fast.
+            "en vitesse" to OF + setOf("maximale", "maximum", "supérieure", "rapide", "lente"),
+            // « Sans faute d'orthographe », « sans faute de ma part ».
+            "sans faute" to OF,
+            // « Une famille d'accueil » takes a child in.
+            "en famille" to setOf("de", "d", "nombreuse", "monoparentale"),
+            // « Sur le tas de bois » is the pile.
+            "sur le tas" to OF,
+            // « À l'arrêt de bus » is the stop.
+            "à l'arrêt" to OF + setOf("précédent", "suivant"),
+            // « En ordre alphabétique », « en ordre de bataille » say which order.
+            "en ordre" to setOf("de", "d", "alphabétique", "chronologique", "croissant", "décroissant", "dispersé", "serré"),
+            // « Par défaut de paiement » is for want of it.
+            "par défaut" to OF,
+            // « Au final de l'opéra » is its last part.
+            "au final" to OF,
+            // « Classer en espèces menacées » is about species.
+            "en espèces" to setOf("menacées", "protégées", "différentes", "distinctes", "animales", "végétales", "invasives", "et", "de", "d"),
+            // « Mettre en garde à vue » is to hold in custody.
+            "mettre en garde (contre)" to setOf("à"),
+            // « À la retraite de Russie » is an army going back.
+            "à la retraite" to setOf("de", "d", "des"),
+            // « Au soleil couchant » is at sunset.
+            "au soleil" to setOf("couchant", "levant"),
+            // « J'ai rien compris au cours de maths » is the lesson.
+            "au cours de" to setOf(
+                "maths", "math", "mathématiques", "trigo", "physique", "chimie", "biologie", "français", "anglais", "espagnol", "allemand", "italien",
+                "philo", "philosophie", "géo", "géographie", "histoire", "musique", "piano", "guitare", "chant", "dessin", "danse", "yoga", "gym", "sport",
+                "judo", "natation", "tennis", "cuisine", "conduite", "langue", "langues",
+            ),
+            // « En fin de semaine » is at the weekend in Québec.
+            "en fin de" to setOf("semaine"),
         )
 
         /** The cards the rules above speak of. A rule for a term no card has would never apply. */

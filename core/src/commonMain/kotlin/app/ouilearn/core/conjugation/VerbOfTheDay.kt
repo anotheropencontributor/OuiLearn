@@ -25,14 +25,15 @@ enum class VerbSource { Own, Common, Irregular }
 /** The verb Conjugation writes out in full, a different one each day, from the learner's own cards where it can. */
 object VerbOfTheDay {
     /**
-     * The verb for [day] and where it comes from, or null when there is none. Up to B1 it is one of the cards the
-     * learner has [started], or else a [common] one. From B2 it is an irregular verb of their [level] or the one
-     * below, and not one that follows another verb of its own level or an easier one, as « remettre » follows « mettre ». It is from their
-     * own cards once those last a week, and from [every] verb until then.
+     * The verb for [day] and where it comes from, or null when there is none. Up to A2 it is one of the cards the
+     * learner has [started], or else a [common] one. From B1 it is an irregular verb of their [level], from B2 also of
+     * the one below, and not one that follows another verb of its own level or an easier one, as « remettre » follows
+     * « mettre ». It is from their own cards once those last a week, and from [every] verb until then.
      */
     fun choose(every: List<ConjugationVerb>, started: Set<String>, common: List<ConjugationVerb>, level: Level, day: Long): Pair<ConjugationVerb, VerbSource>? {
-        if (level > Level.B1) {
-            val near = setOf(level, Level.entries[level.ordinal - 1])
+        if (level >= Level.B1) {
+            // The irregular verbs of A2 are common ones too, such as « tenir » and « recevoir ».
+            val near = setOf(level, maxOf(Level.B1, Level.entries[level.ordinal - 1]))
             val irregular = every.filter { FrenchConjugator.isIrregular(it.infinitive) }.let { verbs ->
                 verbs.filter { verb ->
                     verb.level in near && isWhole(verb.infinitive) &&

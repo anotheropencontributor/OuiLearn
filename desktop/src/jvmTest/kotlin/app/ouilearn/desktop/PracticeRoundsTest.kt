@@ -594,16 +594,16 @@ class PracticeRoundsTest : RoundTests() {
         play(page, test = test)
     }
 
-    /** The common verbs are for those who still learn them. From B2 the page writes out an irregular verb near the learner's level. */
+    /** The common verbs are for those who still learn them. From B1 the page writes out an irregular verb near the learner's level. */
     @Test
     fun theVerbWrittenOutFollowsTheLevel() = play({ ConjugationScreen(onBack = {}) }) {
         waitUntil(timeoutMillis = 60_000) { shows("A common verb") }
-        runBlocking { container.settings.update { it.copy(startLevel = Level.B2) } }
+        runBlocking { container.settings.update { it.copy(startLevel = Level.B1) } }
         leaveAndComeBack()
         waitUntil(timeoutMillis = 60_000) { shows("An irregular verb") }
         assertFalse(shows("A common verb"))
         val irregular = runBlocking { container.deck.trainers.conjugationVerbs(container.settings.current()) }
-            .filter { it.level in setOf(Level.B1, Level.B2) && FrenchConjugator.isIrregular(it.infinitive) }.map { plain(it.infinitive) }
+            .filter { it.level == Level.B1 && FrenchConjugator.isIrregular(it.infinitive) }.map { plain(it.infinitive) }
         assertTrue(texts().any { it in irregular }, "${texts()}")
     }
 

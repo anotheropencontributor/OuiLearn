@@ -14,7 +14,7 @@ Your progress stays as it is.
 
 ### Conjugation
 
-- From B2, the verb written out on the first page is an irregular one near your level, such as « résoudre » or « acquérir ». It used to be a common one, such as « devoir », until you had verbs among your cards. It comes from your own cards once you've started seven such verbs.
+- From B1, the verb written out on the first page is an irregular one near your level, such as « résoudre » or « craindre ». It used to be a common one, such as « devoir », until you had verbs among your cards. It comes from your own cards once you've started seven such verbs.
 
 ## 2.2.0 (versionCode 32)
 

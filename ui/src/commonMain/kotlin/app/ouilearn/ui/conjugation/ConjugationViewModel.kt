@@ -464,5 +464,5 @@ class ConjugationViewModel(
 /** What the page keeps of a round before the lines of its [ConjugationSession]. */
 private const val SAVED_LINES = 4
 
-/** How many of the most common verbs at the learner's levels the verb of the day is picked from up to B1, while they have none of their own. */
+/** How many of the most common verbs at the learner's levels the verb of the day is picked from up to A2, while they have none of their own. */
 private const val COMMON_VERBS = 60

@@ -45,7 +45,7 @@ class VerbOfTheDayTest {
     }
 
     private val everyVerb = listOf(
-        Level.A1 to "être devoir parler", Level.A2 to "mettre courir", Level.B1 to "résoudre craindre évoquer valoir vaincre remettre coudre", Level.B2 to "acquérir émouvoir percevoir extraire envisager secourir recoudre",
+        Level.A1 to "être devoir parler", Level.A2 to "mettre courir tenir", Level.B1 to "résoudre craindre évoquer valoir vaincre remettre coudre", Level.B2 to "acquérir émouvoir percevoir extraire envisager secourir recoudre",
         Level.C1 to "feindre vêtir accroître équivaloir", Level.C2 to "moudre geindre",
     ).flatMap { (level, verbs) -> verbs.split(' ').map { verb(it).copy(level = level) } }
 
@@ -53,8 +53,8 @@ class VerbOfTheDayTest {
         (0L..60L).mapNotNull { VerbOfTheDay.choose(everyVerb, started, everyVerb.take(3), level, it) }.map { (verb, source) -> verb.infinitive to source }.toSet()
 
     @Test
-    fun upToB1TheVerbIsTheLearnersOwnOrACommonOne() {
-        for (level in listOf(Level.A1, Level.A2, Level.B1)) {
+    fun upToA2TheVerbIsTheLearnersOwnOrACommonOne() {
+        for (level in listOf(Level.A1, Level.A2)) {
             assertEquals(setOf("être", "devoir", "parler").map { it to VerbSource.Common }.toSet(), chosen(level))
             assertEquals(setOf("évoquer" to VerbSource.Own), chosen(level, setOf("évoquer")))
         }
@@ -62,17 +62,18 @@ class VerbOfTheDayTest {
 
     /** « Extraire » has no passé simple, and « évoquer » goes like « parler », « secourir » like « courir », and « recoudre » like « coudre ». */
     @Test
-    fun fromB2TheVerbIsAnIrregularOneNearTheLevel() {
+    fun fromB1TheVerbIsAnIrregularOneNearTheLevel() {
         val b1 = setOf("résoudre", "craindre", "valoir", "vaincre", "coudre")
         val b2 = setOf("acquérir", "émouvoir", "percevoir")
         val c1 = setOf("feindre", "vêtir", "accroître")
+        assertEquals(b1.map { it to VerbSource.Irregular }.toSet(), chosen(Level.B1))
         assertEquals((b1 + b2).map { it to VerbSource.Irregular }.toSet(), chosen(Level.B2))
         assertEquals((b2 + c1).map { it to VerbSource.Irregular }.toSet(), chosen(Level.C1))
         assertEquals((c1 + "moudre" + "geindre").map { it to VerbSource.Irregular }.toSet(), chosen(Level.C2))
     }
 
     @Test
-    fun fromB2TheLearnersOwnVerbsComeFirstOnceTheyLastAWeek() {
+    fun fromB1TheLearnersOwnVerbsComeFirstOnceTheyLastAWeek() {
         val seven = setOf("résoudre", "craindre", "valoir", "vaincre", "acquérir", "émouvoir", "percevoir")
         assertEquals(seven.map { it to VerbSource.Own }.toSet(), chosen(Level.B2, seven + "être" + "évoquer"))
         assertEquals(setOf(VerbSource.Irregular), chosen(Level.B2, seven - "valoir" + "être").map { it.second }.toSet())

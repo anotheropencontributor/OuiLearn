@@ -14,27 +14,22 @@ package app.ouilearn.desktop
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import java.io.File
-import javax.swing.JMenuBar
 import javax.swing.JPanel
 import kotlin.io.path.createTempDirectory
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotEquals
 
 class WindowGroundTest {
     @Test
-    fun allOfTheWindowButItsMenusGetsTheColourOfThePages() {
+    fun allOfTheWindowGetsTheColourOfThePages() {
         val inner = JPanel()
-        val menus = JMenuBar()
         val window = JPanel().apply {
             add(JPanel().apply { add(inner) })
-            add(menus)
         }
         val ground = Color(0xFF101418)
         window.colourAs(ground, opening = true)
         assertEquals(ground.toArgb(), window.background.rgb)
         assertEquals(ground.toArgb(), inner.background.rgb)
-        assertNotEquals(ground.toArgb(), menus.background.rgb)
     }
 
     /** The app starts all the same without the library, or with one that can't be loaded. */

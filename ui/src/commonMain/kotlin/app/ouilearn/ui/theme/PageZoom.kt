@@ -13,6 +13,7 @@ package app.ouilearn.ui.theme
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import kotlin.math.floor
@@ -28,13 +29,14 @@ data class PageZoom(val zoom: Float, val text: Float, val chosen: Float) {
         /**
          * For a [window] at the desktop's own scale and the learner's [size]. A window larger than a
          * laptop's shows its pages larger, not only emptier. Where a size would leave a page less room than
-         * a small phone or a low window has, the zoom stops there, and only the text grows on.
+         * a small phone or a low window has, the zoom stops there, and only the text grows on. A [bar] at the
+         * window's top grows with the pages and leaves them the rest.
          */
-        fun of(window: DpSize, size: Float): PageZoom {
+        fun of(window: DpSize, size: Float, bar: Dp = 0.dp): PageZoom {
             if (window.width <= 0.dp || window.height <= 0.dp) return PageZoom(1f, minOf(size, LARGEST_TEXT), 1f)
-            val fit = fit(window)
+            val fit = fit(DpSize(window.width, window.height - bar))
             val wanted = fit * size
-            val room = minOf(window.width / LEAST.width, window.height / LEAST.height).coerceAtLeast(1f)
+            val room = minOf(window.width / LEAST.width, window.height / (LEAST.height + bar)).coerceAtLeast(1f)
             val zoom = minOf(wanted, room)
             return PageZoom(zoom, (wanted / zoom).coerceAtMost(LARGEST_TEXT), zoom / fit)
         }

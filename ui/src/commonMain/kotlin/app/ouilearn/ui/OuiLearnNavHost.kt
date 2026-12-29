@@ -315,6 +315,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val inSetup = destination == null || destination.hasRoute<OnboardingRoute>() || layoutSettings?.onboarded != true
     val sidebarShown = sidebar && (showBar || !inSetup)
     val sidebarFolded = sidebarShown && !showBar
+    val setTabsBeside = LocalTabsBeside.current
+    if (setTabsBeside != null) SideEffect { setTabsBeside(sidebarShown) }
     // The open sidebar is as much wider as its names are bigger, so they fit beside their shortcuts.
     val sidebarWidth = SIDEBAR_WIDTH * tabsTextScale(tabsFollow).coerceIn(1f, SIDEBAR_WIDEST)
     // The same while the sidebar opens again, so a page on its way out keeps its place.

@@ -15,7 +15,6 @@ import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent as ComposeKeyEvent
 import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.KeyShortcut
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.platform.commandIsMeta
@@ -52,8 +51,8 @@ class ShortcutsTest {
     fun theMenuBarShowsTheFirstKeyThatIsNotEsc() {
         // On Linux and Windows, where the command key is Ctrl and Alt Left goes back.
         assumeFalse(commandIsMeta())
-        assertEquals(KeyShortcut(Key.K, ctrl = true), AppShortcuts[ShortcutAction.Search].menuKey())
-        assertEquals(KeyShortcut(Key.DirectionLeft, alt = true), AppShortcuts[ShortcutAction.Back].menuKey())
+        assertEquals("K" to true, AppShortcuts[ShortcutAction.Search].menuKeys()?.let { it.name to it.command })
+        assertEquals(Key.DirectionLeft to true, AppShortcuts[ShortcutAction.Back].menuKeys()?.let { it.key to it.alt })
     }
 
     @Test

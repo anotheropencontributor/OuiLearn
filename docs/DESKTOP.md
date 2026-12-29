@@ -47,7 +47,7 @@ The first time, OuiLearn opens maximised, with the taskbar or the Dock still in 
 
 The title names the open page, such as "Browse – OuiLearn". On a Mac it leaves out the app's name, which the menu bar has.
 
-The app follows the computer between light and dark while it runs, on Linux through the desktop portal (`SystemColors`). The menu bar takes the app's own colours on Linux and Windows (`MenuLook`), and on Windows its font is the one Windows gives its menus. A Mac draws its title bar and file panels to match the theme in Settings, and a theme picked there reaches them at the next start.
+The app follows the computer between light and dark while it runs, on Linux through the desktop portal (`SystemColors`). A Mac draws its title bar and file panels to match the theme in Settings, and a theme picked there reaches them at the next start.
 
 The window has the colour of its pages from the moment it opens (`AppWindow`). Java would leave it grey, and Skiko has the system leave alone the part it draws on, which on Linux shows black until the first page is drawn. So there `LinuxCanvas` has the system clear that part while the window opens, or comes back from the taskbar or the tray. Once the page is drawn it no longer does, since that would make the window flicker while it is resized. It uses parts of Java that the packages open to it (`linuxCanvas` in `desktop/build.gradle.kts`).
 
@@ -67,7 +67,21 @@ A wide window shows more at once, the same way a tablet does. [Wide screens](FEA
 | Window, on a Mac only | Minimise and Zoom |
 | Help | Keyboard shortcuts, the tour, and About |
 
-Alt and a menu's first letter open that menu. On a Mac, About, Settings, and Quit are in the OuiLearn menu, and the menu of the icon in the Dock has Study now and Search.
+On Linux and Windows the app draws the bar and its menus itself, above the pages (`AppMenuBar.kt`). Java's own menus each open as a small window, which showed white for a moment before it was drawn. The bar has the app's font and colours, grows with **App size**, and has the colour of the sidebar where there is one. The entries are listed once, in `AppMenus.kt`, for this bar and for the Mac's.
+
+| Keys, on Linux and Windows | What they do |
+| --- | --- |
+| Alt and a menu's letter | Open that menu. The letters are underlined while Alt is down, or always if Windows is set to do so |
+| F10 | Open the first menu, or close the open one |
+| Alt pressed and released alone | Mark the first menu without opening it |
+| Left and Right | The menu before or after |
+| Up, Down, Home, and End | Go through the menu |
+| Enter or Space | Choose the marked entry |
+| Esc, Tab, or Alt | Close the menu |
+
+The bar never takes the keyboard focus. It sees each key before the page does and keeps those it uses, so the page has its place, or its text field, as it was once the menu closes. A shortcut with Ctrl or Alt closes the menu and works as usual. While a dialog or a panel is over the page, the bar waits under it, and the shortcuts still work.
+
+On a Mac, About, Settings, and Quit are in the OuiLearn menu, and the menu of the icon in the Dock has Study now and Search.
 
 | Keys | On a Mac | What they do |
 | --- | --- | --- |
@@ -182,7 +196,8 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 | `Main.kt` | Finds the data folder (`DataFolder`), makes sure no other copy has it open (`SingleInstance`), and opens the window |
 | `DesktopStart.kt`, `StartProblemPage.kt` | Opens the learner's data, and shows a window when that can't be done: the disk is full, the database is damaged or from a newer version, the folder can't be used or locked, the computer runs no programs from the temporary folder and the data folder, or it refuses SQLite's library |
 | `DesktopContainer.kt` | The desktop's `AppServices`: the database, the settings, and the small `.json` files |
-| `DesktopWindow.kt` | The window with its menu bar, tray icon (`DesktopTray`, and `StatusNotifierTray` on Linux), and saved place (`WindowPlace`) |
+| `AppMenus.kt`, `AppMenuBar.kt` | What is in the menus, and the bar that Linux and Windows show them in |
+| `DesktopWindow.kt` | The window with its tray icon (`DesktopTray`, and `StatusNotifierTray` on Linux), and saved place (`WindowPlace`) |
 | `SkiaLayers.kt`, `LinuxCanvas.kt`, `ScreenRate.kt` | What Skia draws the pages on: the time its animations run by, its colour while the window opens, and the rate of a Linux screen |
 | `DesktopSpeaker.kt`, `DesktopSounds.kt`, `DesktopReminders.kt`, `DesktopBackups.kt` | What Android's own services do on a phone. Reminders go out through `Notifier` |
 | `Languages.kt` | The interface language and spelling, applied through Java's default locale. It always has a country (`fr-FR`), because Java takes the first day of the week from it |

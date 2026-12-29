@@ -402,6 +402,43 @@ class RoutinePagesTest {
         }
     }
 
+    /** Nothing else moves when the last step goes, and the page says that there is none. */
+    @Test
+    fun theLastStepCanBeTakenOutAndPutBack() = withApp { app ->
+        for ((width, height) in listOf(1440 to 1000, 412 to 1600)) {
+            runBlocking { app.container.settings.update { it.copy(routine = Routine(), dailyGoal = 60) } }
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                fun change() = onNode(hasText("Change") and hasClickAction()).fetchSemanticsNode().boundsInRoot
+                click("Settings")
+                click("Routine")
+                waitFor("Daily goal: 60 reviews")
+                val before = change()
+                click("Flashcards")
+                waitFor("How much")
+                // The step's page still shows for a moment while it closes.
+                mainClock.autoAdvance = false
+                onNode(hasContentDescription("Remove this step") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+                waitFor { app.routine.items.isEmpty() }
+                repeat(20) {
+                    mainClock.advanceTimeByFrame()
+                    assertTrue(!shows("25"))
+                }
+                mainClock.autoAdvance = true
+                waitFor("Step removed")
+                waitFor("No steps yet")
+                waitForIdle()
+                assertEquals(before, change())
+                click("Undo")
+                waitFor("Daily goal: 60 reviews")
+                assertTrue(!shows("No steps yet"))
+                assertEquals(Routine(), app.routine)
+            }
+        }
+        // Closed and opened again, it is still without steps.
+        assertEquals(emptyList(), Routine.decode(Routine(items = emptyList()).encode()).items)
+    }
+
     @Test
     fun aLessonCanWaitForADay() = withApp { app ->
         app.uses(trip)

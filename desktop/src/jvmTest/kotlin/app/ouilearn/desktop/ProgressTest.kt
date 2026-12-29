@@ -51,6 +51,7 @@ import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -173,6 +174,31 @@ class ProgressTest {
             // The same routine on every day from now on: what was a rest day stays one.
             runBlocking { d.settings.update { it.copy(routine = Routine()) } }
             waitForIdle()
+            waitFor("3 days in a row")
+        }
+    }
+
+    @Test
+    fun aRoutineWithoutStepsKeepsItsStreak() = withApp { app ->
+        learn(app)
+        val d = app.container
+        runBlocking {
+            val today = StudyDay(d.settings.current().dayStartHour).dayNumber(nowMillis())
+            // The app looks at the days gone by as it starts, and would write over these.
+            withTimeout(30_000) { while (d.activityProgress.export().restDaysThrough != today - 1) delay(10) }
+            // Done until four days ago, when its last step was taken out.
+            d.activityProgress.replace(d.activityProgress.export().copy(goalDays = emptyList(), routineDays = (4..6).map { today - it }, restDays = (1..3).map { today - it }, restDaysThrough = today - 1))
+            d.activityProgress.load()
+            d.settings.update { it.copy(routine = Routine(items = emptyList()), dailyGoal = 200) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            waitFor("3 days in a row")
+            waitFor("No steps yet")
+            assertTrue(!shows("Rest day.", substring = true))
+            runBlocking { d.settings.update { it.copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.Mistakes)))) } }
+            waitFor("Common mistakes")
             waitFor("3 days in a row")
         }
     }

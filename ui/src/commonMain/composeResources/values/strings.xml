@@ -2313,6 +2313,7 @@
     <string name="routine_cards_daily">Flashcards every day</string>
     <string name="routine_cards_on">Flashcards: %1$s</string>
     <string name="routine_empty">No steps yet</string>
+    <string name="routine_empty_help">Your flashcards are still on Today, and your routine streak carries on.</string>
     <plurals name="routine_steps_progress">
         <item quantity="one">%1$d of %2$d done</item>
         <item quantity="other">%1$d of %2$d done</item>
@@ -2445,6 +2446,7 @@
     <string name="routine_carry_on">Carry on with the rest</string>
     <string name="routine_share">Share this routine</string>
     <string name="routine_share_body">Send it to someone, or to your other device.</string>
+    <string name="routine_share_none">Add a step, and you can share your routine here.</string>
     <string name="routine_share_copy">Copy the message</string>
     <string name="routine_share_copied">Message copied</string>
     <string name="routine_share_privacy">It holds only what you see here, never your progress, goals, or notes.</string>

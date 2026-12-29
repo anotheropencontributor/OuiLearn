@@ -84,7 +84,8 @@ object ReminderSchedule {
     /**
      * What a reminder says when it comes now, or null when there is nothing to remind of: what is left
      * of the routine on its days, otherwise the cards waiting or what is left of the daily goal. A
-     * routine that only named lessons and texts goes on to the cards once those are done.
+     * routine that only named lessons and texts goes on to the cards once those are done, and so does one
+     * without steps.
      */
     fun saysNow(settings: Settings, today: RoutineToday?, progress: TodayProgress): Says? {
         if (settings.routine.enabled) {

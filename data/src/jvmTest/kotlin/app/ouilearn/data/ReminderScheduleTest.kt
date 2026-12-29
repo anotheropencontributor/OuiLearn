@@ -104,6 +104,15 @@ class ReminderScheduleTest {
         assertNull(ReminderSchedule.saysNow(everyDay, today(routine), progress(reviewed = 20, due = 12)))
     }
 
+    @Test
+    fun aRoutineWithoutStepsIsRemindedOfItsCards() {
+        val routine = Routine(items = emptyList())
+        val settings = Settings(routine = routine, dailyGoal = 20)
+        assertEquals(Says.Due(12), ReminderSchedule.saysNow(settings, today(routine), progress(due = 12)))
+        assertNull(ReminderSchedule.saysNow(settings, today(routine), progress(reviewed = 20, due = 12)))
+        assertEquals(Says.Due(40), ReminderSchedule.says(Slot(at("2026-12-17T19:00"), wednesday + 1, today = false), settings, today(routine), progress(), 40))
+    }
+
     /** An iPhone is handed two weeks of reminders at once, so it has to know of the week off before it comes. */
     @Test
     fun aWeekOffIsAsQuietAsARestDay() {

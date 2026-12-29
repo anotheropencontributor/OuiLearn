@@ -69,6 +69,7 @@ import app.ouilearn.ui.res.routine_day_planned
 import app.ouilearn.ui.res.routine_day_rest
 import app.ouilearn.ui.res.routine_day_today
 import app.ouilearn.ui.res.routine_edit
+import app.ouilearn.ui.res.routine_empty
 import app.ouilearn.ui.res.routine_first_weeks_see
 import app.ouilearn.ui.res.routine_goal_reached
 import app.ouilearn.ui.res.routine_more_steps
@@ -152,7 +153,11 @@ internal fun RoutinePanel(
             RoutineWeek(t, days, Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = Spacing.s))
             if (!t.status.routineDay) {
                 Text(
-                    if (t.isWeekOff()) stringResource(Res.string.routine_week_off_streak) else stringResource(Res.string.routine_rest_day, routineDaysText(routine.days)),
+                    when {
+                        t.isWeekOff() -> stringResource(Res.string.routine_week_off_streak)
+                        routine.items.isEmpty() -> stringResource(Res.string.routine_empty)
+                        else -> stringResource(Res.string.routine_rest_day, routineDaysText(routine.days))
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.xs),

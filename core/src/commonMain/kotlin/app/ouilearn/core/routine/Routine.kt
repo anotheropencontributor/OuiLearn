@@ -271,10 +271,9 @@ data class Routine(
 ) {
     /**
      * Whether a step that repeats falls on this day, which makes it count for the streak. Any other
-     * day is a rest day, as is every day of a routine that only names lessons and texts.
+     * day is a rest day, as is every day of a routine that only names lessons and texts, or has no steps.
      */
-    fun isRoutineDay(isoDay: Int): Boolean =
-        if (items.isEmpty()) isoDay in days else items.any { !it.kind.named && isoDay in daysOf(it) }
+    fun isRoutineDay(isoDay: Int): Boolean = items.any { !it.kind.named && isoDay in daysOf(it) }
 
     /** The days [item] falls on, for one that repeats. */
     fun daysOf(item: RoutineItem): Set<Int> = item.days ?: days
@@ -405,7 +404,7 @@ data class Routine(
             // Named steps have no streak to make a day of, so they go by the days of the routine. A day
             // when all that are left still wait is like a rest day.
             reminds = routineDay || (enabled && !off && namedToday) || (enabled && !off && repeating.isEmpty() && isoDay in days && (namedDone || named.any { !isDone(it) && !it.waits(day) } || items.isEmpty())),
-            finished = enabled && namedDone && repeating.isEmpty(),
+            finished = enabled && repeating.isEmpty() && (namedDone || named.isEmpty()),
             namedDone = namedDone,
         )
     }
@@ -496,7 +495,7 @@ data class RoutineStatus(
     val routineDay: Boolean,
     /** A day to remind the learner of [remaining]. */
     val reminds: Boolean = routineDay,
-    /** The routine only named lessons and texts, and all of them are done, so it asks for nothing more. */
+    /** The routine only named lessons and texts, and all of them are done, or it has no steps, so it asks for nothing more. */
     val finished: Boolean = false,
     /** The routine names lessons or texts, and all of them are done, whatever else it asks for. */
     val namedDone: Boolean = false,

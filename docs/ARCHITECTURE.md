@@ -228,7 +228,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | `codeql.yml` | Runs CodeQL, GitHub's code scanner, over the workflows and the actions in `.github/actions` | Pull requests, pushes to `main`, and once a week |
 | `release.yml` | Builds everything, signs the Android files, and saves a draft release | By hand from the Actions tab, or on a pushed tag |
 
-`ci.yml` has two jobs that run side by side, `app` and `desktop`. A third, `build`, passes when both have passed, and is the check that `main` requires. `desktop` runs the `desktop` tests, two JVMs at a time. `app` goes through these steps in order:
+`ci.yml` has two jobs that run side by side, `app` and `desktop`. A third, `build`, passes when both have passed, and is the check that `main` requires. `desktop` runs the `desktop` tests, two JVMs at a time. `desktop.yml` runs them again on the packages' own Java, on each system. `app` goes through these steps in order:
 
 1. The quick checks:
    - the generated Québec, Android, and iOS strings are current (`build_quebec_strings.py --check`, `build_android_strings.py --check`, `build_ios_strings.py --check`)

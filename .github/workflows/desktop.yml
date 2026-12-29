@@ -334,13 +334,16 @@ jobs:
         shell: bash
         run: ./gradlew --stacktrace :desktop:runtimeTest -Pouilearn.testPart=${{ matrix.part }}
 
-  # The finished Mac app, copied out of the .dmg and opened as someone would who installs it: changed or
-  # badly signed files inside it show only then. It has a job of its own, so the installers take no longer.
+  # The finished Mac app, copied out of the .dmg and opened: changed or badly signed files inside it show
+  # only then. The file has no mark of a download from the web, so macOS doesn't ask whether to trust it.
+  # It has a job of its own, so the installers take no longer.
   open-mac:
     name: Open the Mac app
     needs: installers
     runs-on: macos-latest
     timeout-minutes: 15
+    # It reads nothing but the package of this run.
+    permissions: {}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -352,7 +355,8 @@ jobs:
           work=$(mktemp -d)
           hdiutil attach -nobrowse -readonly -mountpoint "$work/dmg" "$(find package -name '*.dmg')"
           cp -R "$work/dmg/OuiLearn.app" "$work"
-          hdiutil detach "$work/dmg"
+          # macOS may still be looking through the new disk, which then can't be ejected. The app is copied by now.
+          hdiutil detach "$work/dmg" || hdiutil detach -force "$work/dmg" || true
           # Java notes each class it loads, and Skiko each frame it draws.
           export JAVA_TOOL_OPTIONS="-Douilearn.data=$work/data -Xlog:class+load:file=$work/classes.txt -Dskiko.fps.enabled=true -Dskiko.fps.longFrames.show=true -Dskiko.fps.longFrames.millis=0.1"
           "$work/OuiLearn.app/Contents/MacOS/OuiLearn" > "$work/app.log" 2>&1 & app=$!
@@ -362,8 +366,9 @@ jobs:
             exit 1
           }
           page() { grep -qs 'app\.ouilearn\.ui\.onboarding\.WelcomePageKt' "$work/classes.txt" && grep -q 'Long frame' "$work/app.log"; }
-          for _ in $(seq 90); do
-            if ! kill -0 $app 2> /dev/null || page; then break; fi
+          # As long as the Windows apps get: a busy runner checks a new app for a while before it opens.
+          for _ in $(seq 180); do
+            if ! kill -0 $app 2> /dev/null || { page && [ -s "$work/data/ouilearn.db" ]; }; then break; fi
             sleep 1
           done
           page || failed "The Mac app didn't draw its first page"

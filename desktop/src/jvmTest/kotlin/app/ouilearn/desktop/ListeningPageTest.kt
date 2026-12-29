@@ -14,6 +14,7 @@ package app.ouilearn.desktop
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
@@ -56,7 +57,9 @@ import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.KeyHandlers
 import app.ouilearn.ui.components.LocalKeyHandlers
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.Speaker
@@ -146,13 +149,15 @@ class ListeningPageTest {
     }
 
     /** A page on a phone, in a [wide] window, or on a [small] phone with text twice the size. */
-    private fun page(id: String, listen: Boolean = false, wide: Boolean = false, small: Boolean = false, test: DesktopComposeUiTest.() -> Unit) =
+    private fun page(id: String, listen: Boolean = false, wide: Boolean = false, small: Boolean = false, animatedKeys: Boolean = false, test: DesktopComposeUiTest.() -> Unit) =
         runDesktopComposeUiTest(width = if (wide) 1280 else if (small) 320 else 412, height = if (small) 568 else 800) {
             val settings = runBlocking { container.settings.current() }
             setContent {
                 val keys = remember { KeyHandlers() }
-                CompositionLocalProvider(LocalAppServices provides services, LocalWideLayout provides wide, LocalKeyHandlers provides keys, LocalDensity provides Density(1f, if (small) 2f else 1f)) {
-                    Box(Modifier.onPreviewKeyEvent(keys::handle)) {
+                val pageKeys = remember { PageKeys() }
+                val scope = rememberCoroutineScope()
+                CompositionLocalProvider(LocalPageKeys provides pageKeys, LocalAppServices provides services, LocalWideLayout provides wide, LocalKeyHandlers provides keys, LocalDensity provides Density(1f, if (small) 2f else 1f)) {
+                    Box(pageKeys.modifier.onPreviewKeyEvent { keys.handle(it) || pageKeys.handle(it, scope, animatedKeys) }) {
                         OuiLearnTheme(settings) { ReadingScreen(id, {}, {}, {}, {}, listen = listen) }
                     }
                 }
@@ -387,6 +392,25 @@ class ListeningPageTest {
         opens.first { "marché" in it.label }.action()
         waitFor("market")
         assertNull(voice.reading)
+    }
+
+    /** The keys scroll too, whether the page glides or, with animations off, jumps. */
+    @Test
+    fun readingOnWithTheKeysCountsWhenThePageJumps() = readsOnWithKeys(animated = false)
+
+    @Test
+    fun readingOnWithTheKeysCountsWhenThePageGlides() = readsOnWithKeys(animated = true)
+
+    private fun readsOnWithKeys(animated: Boolean) = page(MILKMAID, listen = true, small = true, animatedKeys = animated) {
+        waitFor("Paragraph 1 of 5")
+        press("Pause")
+        mainClock.advanceTimeBy(1_000)
+        onNode(hasContentDescription("Place in the text")).requestFocus()
+        repeat(60) {
+            if (!read(MILKMAID)) onNode(hasContentDescription("Place in the text")).performKeyInput { pressKey(Key.PageDown) }
+            waitForIdle()
+        }
+        assertTrue(read(MILKMAID))
     }
 
     /** Someone who hears one paragraph and reads on by themselves has read the text, with the controls still open. */

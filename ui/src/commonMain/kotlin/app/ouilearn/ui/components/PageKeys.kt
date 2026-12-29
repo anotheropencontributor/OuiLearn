@@ -28,6 +28,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusManager
@@ -99,7 +100,7 @@ internal class PageKeyArea(
      * Moves the list. Presses that come faster than the list moves add up, so holding Page Down
      * goes a screen per press rather than a part of one.
      */
-    fun move(move: PageMove, scope: CoroutineScope, animate: Boolean) = go(scope) { carried ->
+    fun move(move: PageMove, scope: CoroutineScope, animate: Boolean) = go(scope, animate) { carried ->
         when (move) {
             PageMove.Down, PageMove.Up -> {
                 val screen = viewport()
@@ -113,13 +114,17 @@ internal class PageKeyArea(
     }
 
     /** Moves the list by [distance], and by what is left of the presses before it. */
-    internal fun scrollBy(distance: Float, scope: CoroutineScope, animate: Boolean) = go(scope) { carried -> stepBy(carried + distance, animate) }
+    internal fun scrollBy(distance: Float, scope: CoroutineScope, animate: Boolean) = go(scope, animate) { carried -> stepBy(carried + distance, animate) }
 
-    private fun go(scope: CoroutineScope, how: suspend (carried: Float) -> Unit) {
+    private fun go(scope: CoroutineScope, animate: Boolean, how: suspend (carried: Float) -> Unit) {
         val carried = if (job?.isActive == true) left else 0f
         job?.cancel()
         left = 0f
-        job = scope.launch { how(carried) }
+        job = scope.launch {
+            how(carried)
+            // A jump is over before anyone sees that the list scrolls, and a text wouldn't know it is being read.
+            if (!animate) state.scroll { withFrameNanos {} }
+        }
     }
 
     private suspend fun stepBy(distance: Float, animate: Boolean) {

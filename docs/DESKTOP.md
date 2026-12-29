@@ -156,7 +156,7 @@ The desktop app is the `desktop` module. It needs the same JDK and Android SDK a
 ```sh
 ./gradlew :desktop:run                               # run it
 ./gradlew :desktop:jvmTest                           # its tests, with -Pouilearn.desktopTestForks=2 in less time and more memory
-./gradlew :desktop:runtimeTest                       # the same tests on the Java runtime the packages bundle
+./gradlew :desktop:runtimeTest                       # the same tests on the Java runtime the packages bundle, or half of them with -Pouilearn.testPart=1/2
 ./gradlew :desktop:packageDistributionForCurrentOS   # .deb and .rpm, .msi or .dmg for this system
 ./gradlew :desktop:createDistributable               # the app folder the Flatpak is built from
 ./gradlew :desktop:msixLayout                        # on Windows, the Microsoft Store package's folder
@@ -187,7 +187,9 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 - the Microsoft Store package (see [MICROSOFT_STORE.md](MICROSOFT_STORE.md))
 - the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG to fall back on
 
-The job **Open the Mac app** then takes the finished app out of the `.dmg`, opens it, and waits for its first page, its database, and SQLite's library from inside the app.
+The desktop tests run beside the packages, on the runtime they bundle, in the **Tests** jobs: two for each system, with half of the test classes each. Packages can therefore be on a run whose tests failed. A release can't be saved from such a run.
+
+The job **Open the Mac app** takes the finished app out of the `.dmg`, opens it, and waits for its first page, its database, and SQLite's library from inside the app.
 
 It runs on every pull request that changes the desktop app or the Gradle build files, on demand, and for each release. For a release, the Release workflow runs it on the release's commit and attaches the files, renamed after the release tag, to the draft.
 
@@ -215,7 +217,7 @@ Each package carries its own Java runtime, with only the modules listed in `runt
 
 - `./gradlew :desktop:suggestRuntimeModules` lists the modules jdeps finds in the app and its libraries. The list adds the ones reached only at run time, such as French locale data and the bridge screen readers use on Windows.
 - Of the locale data in `jdk.localedata`, it keeps English and French in every region (`runtimeLocales`, jlink's `--include-locales`). That is about 25 MB less than all of it. A new interface language goes there too.
-- A missing module fails only when the app reaches it. So the Desktop packages workflow runs `runtimeTest` on each system before packaging: the desktop tests, including `RuntimeModulesTest`, on a runtime linked from the same list. Add a module there when a new library or Java API needs one.
+- A missing module fails only when the app reaches it. So the Desktop packages workflow runs `runtimeTest` on each system: the desktop tests, including `RuntimeModulesTest`, on a runtime linked from the same list. Add a module there when a new library or Java API needs one.
 
 The version is the Android app's. The desktop build reads `versionName` and `versionCode` from `app/build.gradle.kts`, and the About screen shows the same version. Each system has its own rules for version numbers:
 

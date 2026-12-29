@@ -68,11 +68,6 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y rpm xdg-utils
 
-      # The desktop tests on a Java runtime with only the modules the installers bundle, on each system.
-      - name: Test on the bundled runtime
-        shell: bash
-        run: ./gradlew --stacktrace :desktop:runtimeTest
-
       - name: Build the French voice
         if: runner.os == 'Linux'
         run: |
@@ -302,6 +297,42 @@ jobs:
           if-no-files-found: error
           # A release attaches the files to its draft, so its run keeps them for a day.
           retention-days: ${{ inputs.ref && 1 || 5 }}
+
+  # The desktop tests on a Java runtime with only the modules the installers bundle, on each system.
+  # They take far longer than the packages, so they run beside them, in two parts. A failure in
+  # either fails this workflow, and the Release workflow then saves no release.
+  tests:
+    name: Tests (${{ matrix.system }}, part ${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+        part: [1/2, 2/2]
+        include:
+          - os: ubuntu-24.04
+            system: Linux
+          - os: windows-latest
+            system: Windows
+          - os: macos-latest
+            system: macOS
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      # The same commit as the installers.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+
+      # The same Java as the installers, since the tests run on a runtime made from it.
+      - uses: ./.github/actions/android
+        with:
+          gradle-cache: ${{ inputs.fresh && 'false' || 'restore' }}
+          newest-java: "true"
+
+      - name: Test on the bundled runtime
+        shell: bash
+        run: ./gradlew --stacktrace :desktop:runtimeTest -Pouilearn.testPart=${{ matrix.part }}
 
   # The finished Mac app, copied out of the .dmg and opened as someone would who installs it: changed or
   # badly signed files inside it show only then. It has a job of its own, so the installers take no longer.

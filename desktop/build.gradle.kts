@@ -199,6 +199,7 @@ tasks.register<RuntimeTest>("runtimeTest") {
     java = runtimeImage.get().file(if (windows) "bin/java.exe" else "bin/java").asFile.path
     options = listOf("-Xmx$testHeap", "-Douilearn.test.sqlite=${sqliteFolder.get().asFile.path}") + macGestureTests
     classesPerJvm = testClassesPerJvm
+    part = providers.gradleProperty("ouilearn.testPart").orElse("1/1")
     classpath.from(jvmTest.classpath)
     classes.from(jvmTest.testClassesDirs)
 }
@@ -208,6 +209,7 @@ abstract class RuntimeTest : DefaultTask() {
     @get:Input abstract val java: Property<String>
     @get:Input abstract val options: ListProperty<String>
     @get:Input abstract val classesPerJvm: Property<Int>
+    @get:Input abstract val part: Property<String>
     @get:Classpath abstract val classpath: ConfigurableFileCollection
     @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) abstract val classes: ConfigurableFileCollection
     @get:Inject abstract val execOperations: ExecOperations
@@ -219,8 +221,16 @@ abstract class RuntimeTest : DefaultTask() {
                 .map { it.relativeTo(dir).path.removeSuffix(".class").replace(File.separatorChar, '.') }
         }.sorted()
         if (tests.isEmpty()) throw GradleException("No desktop tests found.")
-        // Every group runs, so one log shows all the failures.
-        val failed = tests.chunked(classesPerJvm.get()).filter { group ->
+        val (number, parts) = Regex("([1-9][0-9]?)/([1-9][0-9]?)").matchEntire(part.get())?.destructured
+            ?.let { (number, parts) -> number.toInt() to parts.toInt() }
+            ?.takeIf { (number, parts) -> number <= parts }
+            ?: throw GradleException("ouilearn.testPart is ${part.get()}, not a part such as 1/2.")
+        // Tests of one screen are neighbours and often slow together, so the parts take turns.
+        val groups = tests.chunked(classesPerJvm.get()).filterIndexed { index, _ -> index % parts == number - 1 }
+        if (groups.isEmpty()) throw GradleException("No desktop tests in part ${part.get()}.")
+        logger.lifecycle("Part ${part.get()}: ${groups.sumOf { it.size }} of ${tests.size} test classes.")
+        // Every group of the part runs, so one log shows all its failures.
+        val failed = groups.filter { group ->
             execOperations.exec {
                 executable = java.get()
                 args(options.get() + listOf("-cp", classpath.asPath, "org.junit.runner.JUnitCore") + group)

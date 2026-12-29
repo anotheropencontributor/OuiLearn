@@ -54,8 +54,8 @@ private val FEMININE_ENDINGS = listOf("euse" to "eux", "ive" to "if", "elle" to 
 /** Pairs whose second half is used alone with the same meaning: « D'autre part, … ». */
 private val BOTH_HALVES = setOf("d'une part… d'autre part")
 
-/** « Plus souvent » is only more often, and « un autre jour » another day. */
-private val KEEPS_ITS_ARTICLE = setOf("le plus souvent", "l'autre jour")
+/** « Plus souvent » is only more often, « un autre jour » another day, and « ces jours » no day to come. */
+private val KEEPS_ITS_ARTICLE = setOf("le plus souvent", "l'autre jour", "un de ces jours")
 private val NOTATION = Regex("""[()+/…]|\bqqn\b|\bqqch\b""")
 private val BRACKET = Regex("""\(([^)]*)\)""")
 private val NOT_SPOKEN = Regex("[+,…]")

@@ -105,7 +105,7 @@ Il y en a deux. C’est la même application : seule change la voix qui lit le 
 | Fichier | Voix |
 | --- | --- |
 | `OuiLearn-Windows-portable-vX.Y.Z.zip` | La voix française de Windows, à ajouter une fois dans les paramètres de Windows si vous ne l’avez pas. OuiLearn vous indique comment faire. C’est le téléchargement le plus léger. |
-| `OuiLearn-Windows-portable-with-voice-vX.Y.Z.zip` | Siwis, une voix naturelle de France, est incluse : il n’y a rien à ajouter. **Voix**, dans **Paramètres**, **Audio et son**, permet de passer à la voix française de Windows si vous en avez une. |
+| `OuiLearn-Windows-portable-with-voice-vX.Y.Z.zip` | Siwis, une voix naturelle de France, est incluse : il n’y a rien à ajouter. **Voix**, dans **Réglages**, **Audio et son**, permet de passer à la voix française de Windows si vous en avez une. |
 
 Décompressez le fichier où vous voulez, par exemple sur une clé USB, et ouvrez `OuiLearn.exe` dans le dossier `OuiLearn`. SmartScreen demande une fois confirmation de la même façon. Cette copie garde sa progression dans un dossier `data` à côté de `OuiLearn.exe`, séparé de celui d’une copie installée. Pour la mettre à jour, quittez OuiLearn et copiez le dossier `data` entier dans le nouveau dossier `OuiLearn`. C’est aussi ainsi que l’on passe d’une version portable à l’autre.
 

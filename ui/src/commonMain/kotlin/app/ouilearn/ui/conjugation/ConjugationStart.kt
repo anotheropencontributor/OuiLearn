@@ -64,6 +64,7 @@ import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.conjugation.TenseExample
 import app.ouilearn.core.conjugation.TranslationDirection
 import app.ouilearn.core.conjugation.VerbOfTheDay
+import app.ouilearn.core.conjugation.VerbSource
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.text.ConjugatedLine
@@ -151,6 +152,7 @@ import app.ouilearn.ui.res.conj_tenses_for_level
 import app.ouilearn.ui.res.conj_tenses_help
 import app.ouilearn.ui.res.conj_tenses_title
 import app.ouilearn.ui.res.conj_verb_common
+import app.ouilearn.ui.res.conj_verb_irregular
 import app.ouilearn.ui.res.conj_verb_own
 import app.ouilearn.ui.res.conj_verbs_title
 import app.ouilearn.ui.res.phrase_round_size
@@ -168,7 +170,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Conjugation's first page: what the learner practised last, single tenses to start at once, and a
- * verb from their cards written out in full, another one each day.
+ * verb written out in full, another one each day.
  */
 @Composable
 internal fun ConjugationStart(vm: ConjugationViewModel, verbs: List<ConjugationVerb>?, beginning: Boolean, padding: PaddingValues, settings: Settings, onChange: () -> Unit, onOpenEntry: (String) -> Unit) {
@@ -183,7 +185,7 @@ internal fun ConjugationStart(vm: ConjugationViewModel, verbs: List<ConjugationV
     // What the panel needs on top of its own height to end level with the tenses beside it.
     var spare by remember { mutableIntStateOf(0) }
     val mostSpare = with(LocalDensity.current) { MOST_SPARE.roundToPx() }
-    LaunchedEffect(verbs, day) { if (verbs != null) vm.writeVerb(day) }
+    LaunchedEffect(verbs, level, day) { if (verbs != null) vm.writeVerb(day) }
 
     // A level with one tense so far is named by it.
     val named = choices.tensesPicked || tenses.size == 1
@@ -213,12 +215,18 @@ internal fun ConjugationStart(vm: ConjugationViewModel, verbs: List<ConjugationV
             val verb = written
             if (verb != null) {
                 TrainerHeading(
-                    stringResource(if (verb.own) Res.string.conj_verb_own else Res.string.conj_verb_common),
+                    stringResource(
+                        when (verb.source) {
+                            VerbSource.Own -> Res.string.conj_verb_own
+                            VerbSource.Common -> Res.string.conj_verb_common
+                            VerbSource.Irregular -> Res.string.conj_verb_irregular
+                        },
+                    ),
                     stringResource(Res.string.conj_look_up),
                 ) { lookingUp = true }
                 VerbPanel(verb, VerbOfTheDay.tense(tenses, day), if (columns) VerbOfTheDay.secondTense(tenses, day) else null, settings, if (columns) spare else 0)
             } else if (verbs?.isEmpty() != true) {
-                // Whether it is a verb of the learner's own isn't known yet either.
+                // Where the verb comes from isn't known yet either.
                 Box(Modifier.clearAndSetSemantics {}) { TrainerHeading("") }
                 NotePanelToCome(if (columns) TWO_TENSES_HEIGHT else TENSE_HEIGHT)
             }

@@ -2326,6 +2326,7 @@
     <string name="conj_fewer_tenses">Réduire</string>
     <string name="conj_verb_own">Un verbe de vos cartes</string>
     <string name="conj_verb_common">Un verbe courant</string>
+    <string name="conj_verb_irregular">Un verbe irrégulier</string>
     <string name="conj_look_up">Chercher</string>
     <string name="conj_look_up_field">Un verbe, en français ou en anglais</string>
     <string name="conj_look_up_none">Aucun verbe trouvé</string>
@@ -2372,6 +2373,7 @@
     <string name="routine_cards_daily">Cartes tous les jours</string>
     <string name="routine_cards_on">Cartes : %1$s</string>
     <string name="routine_empty">Aucune étape pour l’instant</string>
+    <string name="routine_empty_help">Vos cartes sont toujours dans Aujourd’hui, et votre série de routine continue.</string>
     <plurals name="routine_steps_progress">
         <item quantity="one">%1$d étape faite sur %2$d</item>
         <item quantity="many">%1$d étapes faites sur %2$d</item>
@@ -2515,6 +2517,7 @@
     <string name="routine_carry_on">Continuer avec le reste</string>
     <string name="routine_share">Partager cette routine</string>
     <string name="routine_share_body">Envoyez-la à quelqu’un ou à votre autre appareil.</string>
+    <string name="routine_share_none">Ajoutez une étape, et vous pourrez partager votre routine ici.</string>
     <string name="routine_share_copy">Copier le message</string>
     <string name="routine_share_copied">Message copié</string>
     <string name="routine_share_privacy">Il ne contient que ce que vous voyez ici, jamais vos progrès, vos objectifs ni vos notes.</string>

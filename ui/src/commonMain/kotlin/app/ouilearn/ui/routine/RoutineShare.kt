@@ -62,6 +62,7 @@ import app.ouilearn.ui.res.routine_share_copied
 import app.ouilearn.ui.res.routine_share_copy
 import app.ouilearn.ui.res.routine_share_how
 import app.ouilearn.ui.res.routine_share_long
+import app.ouilearn.ui.res.routine_share_none
 import app.ouilearn.ui.res.routine_share_privacy
 import app.ouilearn.ui.res.routine_share_texts
 import app.ouilearn.ui.res.routine_share_unnamed
@@ -160,14 +161,15 @@ internal fun SharePage(title: String, body: String, shared: ShareMessage?, onBac
     }
 }
 
-/** The same message beside the routine on a wide page. */
+/** The same message beside the routine on a wide page. It keeps its place when the last step is taken out. */
 @Composable
 internal fun SharePanel(routine: Routine, snackbar: SnackbarHostState, modifier: Modifier = Modifier) {
-    val message = shareMessage(routine)
+    val empty = routine.items.isEmpty()
+    val message = if (empty) null else shareMessage(routine)
     Panel(modifier) {
         Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             GroupHeading(stringResource(Res.string.routine_share))
-            Text(stringResource(Res.string.routine_share_body), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(if (empty) Res.string.routine_share_none else Res.string.routine_share_body), style = MaterialTheme.typography.bodyMedium)
             if (message == null) return@Column
             TextsNotice(message)
             Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxWidth()) {

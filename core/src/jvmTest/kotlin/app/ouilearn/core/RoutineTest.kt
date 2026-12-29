@@ -176,8 +176,8 @@ class RoutineTest {
         assertTrue(r.status(done, isoDay = 1).complete)
         assertFalse(r.status(done, isoDay = 2).complete)
         assertEquals(listOf(RoutineKind.LeOuLa, RoutineKind.NamedText), r.status(done, isoDay = 1).items.map { it.item.kind })
-        // An empty routine is as it was: its days are routine days that are never done.
-        assertTrue(Routine(items = emptyList()).isRoutineDay(3))
+        // Without steps nothing can be missed, so every day is a rest day.
+        assertTrue((1..7).none(Routine(items = emptyList())::isRoutineDay))
     }
 
     @Test

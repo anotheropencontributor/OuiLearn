@@ -137,6 +137,8 @@ import app.ouilearn.ui.res.routine_change_to_unnamed
 import app.ouilearn.ui.res.routine_confetti
 import app.ouilearn.ui.res.routine_days
 import app.ouilearn.ui.res.routine_days_named
+import app.ouilearn.ui.res.routine_empty
+import app.ouilearn.ui.res.routine_empty_help
 import app.ouilearn.ui.res.routine_enabled
 import app.ouilearn.ui.res.routine_enabled_help
 import app.ouilearn.ui.res.routine_full
@@ -231,7 +233,7 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
                             if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
                         }
                     }
-                    if (beside && (shares || step != null)) {
+                    if (beside) {
                         // Each side scrolls by itself, so a step from the end of a long routine opens in sight.
                         Scrolling((if (sides.meetAtFold) Modifier.weight(sides.second) else Modifier.width(SIDE_WIDTH)).fillMaxHeight(), start = 0.dp) {
                             if (step == null) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth())
@@ -287,6 +289,10 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
             PageRow(Icons.Outlined.CalendarMonth, weekTitle(week.week), onClick = { open.course(week.kept.id) }, Modifier.padding(top = Spacing.m), detail = weeksText(week.kept.course))
         }
         GroupHeading(stringResource(Res.string.routine_steps), Modifier.padding(top = Spacing.xl, bottom = Spacing.xs))
+        if (routine.items.isEmpty()) {
+            Text(stringResource(Res.string.routine_empty), style = MaterialTheme.typography.bodyLarge)
+            Quiet(stringResource(Res.string.routine_empty_help), Modifier.padding(top = 2.dp, bottom = Spacing.xs))
+        }
         BoxWithConstraints(Modifier.bleed(PLACE_INSET)) {
             val daysInList = maxWidth >= DAYS_IN_LIST
             Column {

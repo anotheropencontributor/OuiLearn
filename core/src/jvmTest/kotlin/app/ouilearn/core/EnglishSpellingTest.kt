@@ -143,6 +143,14 @@ class EnglishSpellingTest {
     }
 
     @Test
+    fun everythingAroundAChangedWordIsKept() {
+        assertEquals("A gray × color, « le gris grey » GRAY; café (color)", us("A grey × colour, « le gris grey » GREY; café (colour)"))
+        assertEquals("« grey, to the end", us("« grey, to the end"))
+        assertEquals("s'évaporer, œcolour, a", us("s'évaporer, œcolour, a"))
+        assertEquals("Gray anymore at 7:30 p.m., gray", us("Grey any more at 7.30 p.m., grey"))
+    }
+
+    @Test
     fun englishFieldsOfContentAreConverted() {
         val json = """{"title":"Colours","title_fr":"Les couleurs","items":[{"en":"grey","fr":"gris"}],"tip":"« centre » is centre"}"""
         val out = EnglishSpelling.convertJson(json, setOf("title", "en", "tip"), EnglishVariant.US)

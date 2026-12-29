@@ -56,30 +56,43 @@ object EnglishSpelling {
     private val table: Map<String, Spelling> = buildTable()
 
     fun convert(text: String, variant: EnglishVariant): String {
-        if (text.isEmpty()) return text
-        val out = StringBuilder(text.length)
+        val spelled = respell(text, variant)
+        if (variant == EnglishVariant.UK) return spelled
+        // Few texts hold either, and looking for them this way costs far less than the patterns do.
+        val timed = if (".m." in spelled) CLOCK.replace(spelled, "$1:$2") else spelled
+        return if ("ny more" in timed) ANY_LONGER.replace(timed, "$1more") else timed
+    }
+
+    /** [text] with its words in the variant's spelling. Goes through the letters itself, since the whole deck is read this way. */
+    private fun respell(text: String, variant: EnglishVariant): String {
+        var out: StringBuilder? = null
         var last = 0
         var inFrench = false
-        for (match in TOKEN.findAll(text)) {
-            val token = match.value
-            out.append(text, last, match.range.first)
-            last = match.range.last + 1
-            when {
-                token == "«" -> inFrench = true
-                token == "»" -> inFrench = false
-            }
-            if (inFrench || token.length < 2 || !token[0].isLetter()) {
-                out.append(token)
+        var i = 0
+        while (i < text.length) {
+            val c = text[i]
+            if (c == '«') inFrench = true else if (c == '»') inFrench = false
+            if (inFrench || !isWordLetter(c)) {
+                i++
                 continue
             }
+            val start = i
+            while (i < text.length && isWordLetter(text[i])) i++
+            if (i - start < 2) continue
+            val word = text.substring(start, i)
             // Most words have nothing to change, so the look at the words before comes last.
-            val target = table[token.lowercase()]?.targets?.get(variant)
-            out.append(if (target == null || afterFrenchWord(text, match.range.first)) token else matchCase(token, target))
+            val target = table[word.lowercase()]?.targets?.get(variant)
+            if (target == null || afterFrenchWord(text, start)) continue
+            val changed = out ?: StringBuilder(text.length + 8).also { out = it }
+            changed.append(text, last, start).append(matchCase(word, target))
+            last = i
         }
-        out.append(text, last, text.length)
-        if (variant == EnglishVariant.UK) return out.toString()
-        return ANY_LONGER.replace(CLOCK.replace(out, "$1:$2"), "$1more")
+        return out?.append(text, last, text.length)?.toString() ?: text
     }
+
+    /** The letters of a word in [TOKEN]. */
+    private fun isWordLetter(c: Char): Boolean =
+        c in 'a'..'z' || c in 'A'..'Z' || (c in 'À'..'ÿ' && c != '×' && c != '÷') || c == 'œ'
 
     fun convert(entry: Entry, variant: EnglishVariant): Entry = entry.copy(
         en = entry.en.map { convert(it, variant) },

@@ -20,6 +20,8 @@ key. So the simulator is started here, alone, before xcodebuild is, and a test t
 second time on a simulator started anew.
 A test that fails twice fails the step. One that passes the second time leaves a warning on the
 run that names it, so a test that often needs its second run is seen.
+xcodebuild also ends well when a name in SELECTION matches no test, so the step fails when a test
+named in full never started, or when no test did.
 """
 import json
 import re
@@ -53,7 +55,7 @@ def start(udid, look, text_size):
 
 
 def run(udid, selection):
-    """Runs the tests and returns xcodebuild's exit code, the tests that didn't pass and the first errors."""
+    """Runs the tests and returns xcodebuild's exit code, the tests that started, those that didn't pass and the first errors."""
     command = [
         "xcodebuild", "test-without-building", "-project", "ios/OuiLearn.xcodeproj", "-scheme", "OuiLearn",
         "-destination", f"id={udid}", "-derivedDataPath", "build/ios-simulator",
@@ -80,7 +82,16 @@ def run(udid, selection):
         code = process.wait()
     sys.stdout.flush()
     # A test that started and never ended took the test runner down with it.
-    return code, [name for name, result in state.items() if result in ("failed", "started")], errors
+    return code, set(state), [name for name, result in state.items() if result in ("failed", "started")], errors
+
+
+def not_run(selection, ran):
+    """What to say about the tests of [selection] that aren't among those that [ran], or None."""
+    if not ran:
+        return "No test ran"
+    named = [part.removeprefix("-only-testing:") for part in selection if part.startswith("-only-testing:")]
+    missing = [name for name in named if name.count("/") == 2 and name not in ran]
+    return f"No such test ran: {', '.join(missing)}" if missing else None
 
 
 def main():
@@ -100,14 +111,21 @@ def main():
     ).stdout.strip()
 
     first = None
+    ran = set()
     for attempt in (1, 2):
         try:
             start(udid, look, text_size)
-            code, failed, errors = run(udid, selection)
+            code, started, failed, errors = run(udid, selection)
+            ran |= started
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
             code, failed, errors = 1, [], [f"The simulator didn't start: {error}"]
             print(errors[0], flush=True)
         if code == 0:
+            # Against what was asked for: a second run is only of what failed.
+            problem = not_run(args, ran)
+            if problem:
+                print(f"::error title=iOS tests::{problem}. Was a test renamed?")
+                return 1
             if first:
                 what = ", ".join(first[0]) or "The test run"
                 why = " | ".join(first[1]) or "no error line in the log"

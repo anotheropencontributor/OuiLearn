@@ -33,6 +33,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -227,7 +228,10 @@ private fun stepTitle(s: Settings, step: RoutineStep): String =
 private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPanel: Boolean, onPick: () -> Unit) {
     val done by vm.done.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
-    val item = itemOf(s, step)
+    // What was just taken out keeps its numbers and days too, or they would jump back to where they began.
+    val last = remember(step) { arrayOfNulls<Pair<RoutineItem, Set<Int>>>(1) }
+    val there = s.routine.items.any { it.step == step }
+    val (item, days) = last[0]?.takeUnless { there } ?: itemOf(s, step).let { it to s.routine.daysOf(it) }.also { last[0] = it }
     val named = rememberNamed(Routine(items = listOf(item)))
     if (step.kind == RoutineKind.Conjugation || step.kind.needsOf) {
         What(step, named?.get(step), finished = vm.week == null && done?.let { step in it && !item.again } == true, inPanel, onChange = onPick)
@@ -241,7 +245,7 @@ private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPa
                 Amount(amountLabel(step.kind), stringResource(Res.string.routine_each_day).takeIf { !step.kind.linked }, item.target, stepper(step.kind)) { vm.nudge(step, it) }
             }
         }
-        StepDays(s.routine.daysOf(item), onToggle = { vm.toggleDay(step, it) }, onAll = { vm.everyDay(step) })
+        StepDays(days, onToggle = { vm.toggleDay(step, it) }, onAll = { vm.everyDay(step) })
     } else if (vm.week != null) {
         FirstDay(item.days?.singleOrNull(), Res.string.routine_week_first_none) { vm.startOn(step, it) }
         val again = if (step.kind == RoutineKind.NamedLesson) Res.string.routine_week_again_lesson else Res.string.routine_week_again_text

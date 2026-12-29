@@ -1,5 +1,5 @@
-# Tests the iPhone and iPad app on a Mac, in one job: the shared modules' tests on the iOS
-# simulator, then the app's own tests on an iPhone simulator. The layout check and the unsigned
+# Tests the iPhone and iPad app on two Macs at once: the shared modules' tests on the iOS simulator,
+# and the app's own tests on an iPhone simulator. The layout check and the unsigned
 # .ipa have workflows of their own (ios-layout.yml, ios-ipa.yml), which run for fewer changes. The
 # iOS targets are only set up when Gradle gets -Pouilearn.ios=true, so the other workflows, and
 # F-Droid, never download the Kotlin/Native toolchain. See docs/IOS.md.
@@ -47,8 +47,22 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Each job builds the app and runs its share of the tests. GitHub runs five Macs at once, so more
+  # jobs would only wait for each other.
   tests:
-    name: Tests on the simulator
+    name: Tests on the simulator (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: setup and tabs
+            long: only
+          - name: everything else
+            long: skip
+    env:
+      # The two tests that take as long as all the others together. One job runs only these and the other
+      # skips only these, so a new test is run without being named here.
+      LONG_TESTS: OuiLearnScreens/ScreensTests/testSetup OuiLearnScreens/ScreensTests/testTabs
     runs-on: macos-26
     timeout-minutes: 90
     steps:
@@ -56,13 +70,15 @@ jobs:
         with:
           persist-credentials: false
 
-      # The one iOS job that runs on main, so the one that saves Gradle's cache.
+      # On main, the job that builds more saves the caches, for every iOS job.
       - uses: ./.github/actions/ios
         with:
           konan: tests
-          gradle-cache: "true"
+          save-konan: ${{ matrix.long == 'skip' }}
+          gradle-cache: ${{ matrix.long == 'skip' && 'true' || 'restore' }}
 
       - name: Test core and data on the iOS simulator
+        if: matrix.long == 'skip'
         run: |
           set -o pipefail
           ./gradlew --stacktrace -Pouilearn.ios=true :core:iosSimulatorArm64Test :data:iosSimulatorArm64Test 2>&1 | tee build.log
@@ -78,7 +94,12 @@ jobs:
           ./gradlew --stop
 
       - name: Test the app on the iPhone simulator
-        run: python3 .github/scripts/run_ios_tests.py iPhone -skip-testing:OuiLearnScreens/LayoutTests
+        env:
+          LONG: ${{ matrix.long }}
+        run: |
+          selection=(-skip-testing:OuiLearnScreens/LayoutTests)
+          for test in $LONG_TESTS; do selection+=("-$LONG-testing:$test"); done
+          python3 .github/scripts/run_ios_tests.py iPhone "${selection[@]}"
 
       - name: Summarise errors
         if: failure()
@@ -87,7 +108,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: ios-test-reports
+          name: ios-test-reports-${{ matrix.long }}
           path: |
             core/build/reports/
             data/build/reports/

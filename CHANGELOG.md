@@ -12,6 +12,15 @@ Your progress stays as it is.
 - On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold.
 - In **Easier words** with large text, the four choices stay in sight on a phone that is half open.
 
+### Routine
+
+- When you remove the last step of your routine, the page stays as it is and says that there are no steps yet. On a wide window it used to stretch and look as if the routine had been reset.
+- While a routine has no steps, its days are rest days, so your routine streak carries on, and reminders go by your cards. Its days used to count as missed, and no reminder came.
+
+### Conjugation
+
+- From B1, the verb written out on the first page is an irregular one near your level, such as « résoudre » or « craindre ». It used to be a common one, such as « devoir », until you had verbs among your cards. It comes from your own cards once you've started seven such verbs.
+
 ## 2.2.0 (versionCode 32)
 
 This version adds 370 cards for everyday phrases and words, lets you choose how fast texts are read aloud, and keeps a copy of your progress before a backup is restored. On a computer it moves more smoothly, the arrow keys work on every page, and Windows has a version that brings its own French voice. Your progress stays as it is.

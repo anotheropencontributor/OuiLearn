@@ -274,6 +274,8 @@ class ActivityProgress(
         fun next(s: State): State {
             fun rests(day: Long) = !routine.isRoutineDay(Routine.isoDayOf(day)) || (day in weeksOff && day !in s.routineDays)
             var rest = s.restDays + when {
+                // Those days counted before, and a done one kept as a rest day would drop out of the streak.
+                after == null && routine.items.isEmpty() -> emptyList()
                 // The card shows up to six days before today.
                 after == null -> (minOf(s.routineDays.minOrNull() ?: today, today - 6).coerceAtLeast(today - MOST_REST_DAYS) until today).filter(::rests)
                 after < today - 1 -> (maxOf(after + 1, today - MOST_REST_DAYS) until today).filter { it !in s.routineDays && rests(it) }

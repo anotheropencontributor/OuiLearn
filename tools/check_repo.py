@@ -629,9 +629,10 @@ def check_architecture_and_compose(errors: list[tuple[str, str]]) -> None:
         errors.append(("Reproducible build", "app/proguard-rules.pro must keep FlowKt__LimitKt's emitAbort methods, or R8 output differs between runs; see MAINTAINING.md before changing it"))
 
     # 7. The desktop tests on the packages' Java take the classes whose names end in Test, and each job of
-    # the Desktop packages workflow takes one part of them. Anything else would be left out without a word.
+    # the CI and the Desktop packages workflows takes one part of them. Anything else would be left out
+    # without a word.
     sources = {kt: kt.read_text(encoding="utf-8") for kt in sorted((ROOT / "desktop/src/jvmTest").rglob("*.kt"))}
-    declared = re.compile(r"^((?:\w+ )*)class (\w+)", re.MULTILINE)
+    declared = re.compile(r"^((?:@[\w.]+(?:\(.*?\))? +|\w+ )*)class (\w+)", re.MULTILINE)
     shared = [m[2] for text in sources.values() for m in declared.finditer(text) if "abstract" in m[1].split()]
     for kt, text in sources.items():
         classes = list(declared.finditer(text))
@@ -640,12 +641,13 @@ def check_architecture_and_compose(errors: list[tuple[str, str]]) -> None:
                 continue
             body = text[m.start():following.start() if following else len(text)]
             if re.search(r"^\s+@Test\b", body, re.MULTILINE) or any(re.search(rf"[:,]\s*{name}\(", body.split("{")[0]) for name in shared):
-                errors.append(("Desktop tests", f"{kt.relative_to(ROOT)}: name {m[2]} so that it ends in Test, or runtimeTest leaves it out"))
-    workflow = (ROOT / ".github/workflows/desktop.yml").read_text(encoding="utf-8")
-    listed = re.search(r"^ +part: \[(.*)\]$", workflow, re.MULTILINE)
-    parts = listed[1].split(", ") if listed else []
-    if not parts or parts != [f"{n}/{len(parts)}" for n in range(1, len(parts) + 1)]:
-        errors.append(("Desktop tests", f"desktop.yml must run every part of the desktop tests once, such as [1/2, 2/2], not {parts}"))
+                errors.append(("Desktop tests", f"{kt.relative_to(ROOT)}: name {m[2]} so that it ends in Test, or every part leaves it out"))
+    for name in ("ci.yml", "desktop.yml"):
+        workflow = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
+        listed = re.search(r"^ +part: \[(.*)\]$", workflow, re.MULTILINE)
+        parts = listed[1].split(", ") if listed else []
+        if not parts or parts != [f"{n}/{len(parts)}" for n in range(1, len(parts) + 1)]:
+            errors.append(("Desktop tests", f"{name} must run every part of the desktop tests once, such as [1/2, 2/2], not {parts}"))
 
 
 def main() -> int:

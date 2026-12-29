@@ -61,6 +61,19 @@ class RestDaysTest {
         db.close()
     }
 
+    @Test
+    fun aRoutineWithoutStepsLeavesTheStreakAlone() = runBlocking {
+        for (day in monday..monday + 2) open(day, everyDay)
+        val empty = Routine(items = emptyList())
+        for (day in monday + 3..monday + 6) {
+            open(day, empty)
+            assertEquals(3, streak(day, empty))
+        }
+        // With a step again, it goes on from there.
+        open(monday + 7, everyDay)
+        assertEquals(4, streak(monday + 7, everyDay))
+    }
+
     private fun Routine.restsOn(day: Long) = !isRoutineDay(Routine.isoDayOf(day))
 
     private fun streak(today: Long, routine: Routine): Int {
@@ -219,6 +232,24 @@ class RestDaysTest {
         }
     }
 
+    /** The same with a routine whose last step was taken out: its days done count, and the days between them don't become rest days. */
+    @Test
+    fun theUpdateMovesNoStreakOfARoutineWithoutSteps() = runBlocking {
+        val empty = Routine(items = emptyList())
+        val today = monday + 30
+        for (done in listOf((monday + 20 until today).toList(), (monday until today step 3).toList())) {
+            progress.replacing { activity.replace(BackupActivity(routineDays = done)) }
+            activity.catchUpRestDays(today, empty)
+            assertEquals(streakIn120(done.toSet(), today, empty.days), streak(today, empty))
+            // From here on its days are rest days, and the streak goes on with the next step.
+            val before = streak(today, empty)
+            activity.catchUpRestDays(today + 3, empty)
+            assertEquals(before, streak(today + 3, empty))
+            open(today + 4, everyDay)
+            assertEquals(before + 1, streak(today + 4, everyDay))
+        }
+    }
+
     /** The streak as 1.2.0 worked it out. */
     private fun streakIn120(doneDays: Set<Long>, today: Long, days: Set<Int>): Int {
         var cursor = if (today in doneDays) today else today - 1
@@ -260,8 +291,9 @@ class RestDaysTest {
         fun other(): Routine {
             fun days() = (1..7).filter { random.nextInt(2) == 0 }.toSet().ifEmpty { setOf(1, 4) }
             val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a1-cafe")
-            return when (random.nextInt(5)) {
+            return when (random.nextInt(6)) {
                 0 -> everyDay
+                4 -> Routine(items = emptyList())
                 1 -> everyDay.copy(days = days())
                 2 -> Routine(items = listOf(drill.copy(days = days()), RoutineItem(RoutineKind.Topic, 5, "tp-food", days = days()), lesson))
                 3 -> Routine(items = listOf(lesson))

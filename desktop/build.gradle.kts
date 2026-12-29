@@ -159,6 +159,35 @@ val sqliteLibrary = tasks.register<Sync>("sqliteLibrary") {
 val testHeap = "2g"
 val testClassesPerJvm = 5
 
+/** The test classes of these [folders], in the groups of [perJvm] that one Java runs, of the [part] asked for: "1/2" is the first of two. */
+class TestPart(private val folders: FileCollection, private val perJvm: Int, val part: String) : Spec<FileTreeElement> {
+    fun groups(): List<List<String>> {
+        val tests = folders.files.flatMap { dir ->
+            dir.walk().filter { it.name.endsWith("Test.class") && '$' !in it.name }
+                .map { it.relativeTo(dir).path.removeSuffix(".class").replace(File.separatorChar, '.') }
+        }.sorted()
+        if (tests.isEmpty()) throw GradleException("No desktop tests found.")
+        val (number, parts) = Regex("([1-9][0-9]?)/([1-9][0-9]?)").matchEntire(part)?.destructured
+            ?.let { (number, parts) -> number.toInt() to parts.toInt() }
+            ?.takeIf { (number, parts) -> number <= parts }
+            ?: throw GradleException("ouilearn.testPart is $part, not a part such as 1/2.")
+        // Tests of one screen are neighbours and often slow together, so the parts take turns.
+        val groups = tests.chunked(perJvm).filterIndexed { index, _ -> index % parts == number - 1 }
+        if (groups.isEmpty()) throw GradleException("No desktop tests in part $part.")
+        return groups
+    }
+
+    /** Left out of the configuration cache, which is written before the tests are compiled. */
+    @Transient
+    private var classes: Set<String>? = null
+
+    override fun isSatisfiedBy(file: FileTreeElement): Boolean {
+        if (file.isDirectory) return true
+        val mine = classes ?: groups().flatten().toSet().also { classes = it }
+        return file.path.removeSuffix(".class").substringBefore('$').replace('/', '.') in mine
+    }
+}
+
 tasks.withType<Test>().configureEach {
     maxHeapSize = testHeap
     forkEvery = testClassesPerJvm.toLong()
@@ -166,6 +195,10 @@ tasks.withType<Test>().configureEach {
     maxParallelForks = providers.gradleProperty("ouilearn.desktopTestForks").map { it.toInt() }.getOrElse(1)
     jvmArgs(macGestureTests)
     dependsOn(sqliteLibrary)
+    providers.gradleProperty("ouilearn.testPart").orNull?.let { part ->
+        inputs.property("part", part)
+        include(TestPart(testClassesDirs, testClassesPerJvm, part))
+    }
     systemProperty("ouilearn.test.sqlite", sqliteFolder.get().asFile.path)
     systemProperty("ouilearn.test.version", appVersion)
     systemProperty("ouilearn.test.installerVersion", installerVersion)
@@ -216,19 +249,8 @@ abstract class RuntimeTest : DefaultTask() {
 
     @TaskAction
     fun run() {
-        val tests = classes.files.flatMap { dir ->
-            dir.walk().filter { it.name.endsWith("Test.class") && '$' !in it.name }
-                .map { it.relativeTo(dir).path.removeSuffix(".class").replace(File.separatorChar, '.') }
-        }.sorted()
-        if (tests.isEmpty()) throw GradleException("No desktop tests found.")
-        val (number, parts) = Regex("([1-9][0-9]?)/([1-9][0-9]?)").matchEntire(part.get())?.destructured
-            ?.let { (number, parts) -> number.toInt() to parts.toInt() }
-            ?.takeIf { (number, parts) -> number <= parts }
-            ?: throw GradleException("ouilearn.testPart is ${part.get()}, not a part such as 1/2.")
-        // Tests of one screen are neighbours and often slow together, so the parts take turns.
-        val groups = tests.chunked(classesPerJvm.get()).filterIndexed { index, _ -> index % parts == number - 1 }
-        if (groups.isEmpty()) throw GradleException("No desktop tests in part ${part.get()}.")
-        logger.lifecycle("Part ${part.get()}: ${groups.sumOf { it.size }} of ${tests.size} test classes.")
+        val groups = TestPart(classes, classesPerJvm.get(), part.get()).groups()
+        logger.lifecycle("Part ${part.get()}: ${groups.sumOf { it.size }} test classes.")
         // Every group of the part runs, so one log shows all its failures.
         val failed = groups.filter { group ->
             execOperations.exec {

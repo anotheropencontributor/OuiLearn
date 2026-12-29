@@ -108,7 +108,16 @@ object FrenchConjugator {
         val pastParticiple: String,
         val presentParticiple: String,
         val impersonal: Boolean = false,
-    )
+    ) {
+        /** These forms with [prefix] before each. */
+        fun with(prefix: String): RawForms {
+            fun List<String>.prefixed() = map { prefix + it }
+            return RawForms(
+                present.prefixed(), imparfait.prefixed(), futur.prefixed(), conditionnel.prefixed(), subjonctif.prefixed(),
+                passeSimple.prefixed(), imperatif?.prefixed(), prefix + pastParticiple, prefix + presentParticiple, impersonal,
+            )
+        }
+    }
 
     private val SUBJECTS = listOf("je", "tu", "il / elle / on / iel", "nous", "vous", "ils / elles / iels")
     private val SPOKEN_SUBJECTS = listOf("je", "tu", "il", "nous", "vous", "ils")
@@ -271,6 +280,26 @@ object FrenchConjugator {
 
     /** Whether [infinitive] is only used in the third person, such as « advenir » and « résulter ». */
     fun thirdPersonOnly(infinitive: String): Boolean = baseOf(infinitive) in THIRD_PERSON_ONLY
+
+    /**
+     * Whether the forms of [infinitive] follow none of the patterns in -er, -ir (finir), and -re (vendre). A verb
+     * in -er whose spelling alone changes, such as « acheter », isn't irregular. An impersonal one such as
+     * « neiger » counts, as it has a table of its own here.
+     */
+    fun isIrregular(infinitive: String): Boolean = baseOf(infinitive).let { exactIrregular(it) ?: compoundIrregular(it) } != null
+
+    /**
+     * The one of [known] whose forms give those of [infinitive] with a prefix: « mettre » for « remettre », but not
+     * « dire » for « prédire », which has « vous prédisez », nor « voir » for « prévoir », which has « je prévoirai ».
+     */
+    fun modelOf(infinitive: String, known: Collection<String>): String? {
+        val verb = baseOf(infinitive)
+        val forms = conjugateBase(verb) ?: return null
+        return known.firstOrNull { other ->
+            val base = baseOf(other)
+            base != verb && verb.endsWith(base) && conjugateBase(base)?.with(verb.removeSuffix(base)) == forms
+        }
+    }
 
     private fun baseOf(term: String): String = REFLEXIVE.replace(term.trim(), "").trim().lowercase()
 

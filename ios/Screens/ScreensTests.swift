@@ -28,7 +28,7 @@ final class ScreensTests: XCTestCase {
     func testSetup() {
         app.launchArguments = ["-freshStart"]
         app.launch()
-        XCTAssertTrue(appears(button("Continue"), within: 60), "setup shows")
+        XCTAssertTrue(appears(button("Continue"), within: 180), "setup shows")
         sleep(2)
         shoot("setup-welcome")
         // Choosing a language redraws setup in place, and choosing the first one brings it back.
@@ -55,13 +55,25 @@ final class ScreensTests: XCTestCase {
         press("Show answer")
         shoot("setup-word-answer")
         XCTAssertTrue(tap(labelStartingWith: "Good"), "the answer can be given")
-        XCTAssertTrue(button("Go to Today").waitForExistence(timeout: 20), "the pace follows the word")
+        // A stalled simulator can lose the tap. The answer then stays, and is given again.
+        if !button("Go to Today").waitForExistence(timeout: 20) {
+            print("LAYOUTNOTE setup was still on the word after the tap on Good; tapping again")
+            _ = tap(labelStartingWith: "Good")
+        }
+        guard button("Go to Today").waitForExistence(timeout: 20) else {
+            XCTFail("no pace after the word")
+            return
+        }
         shoot("setup-pace")
         press("Go to Today")
 
         for page in 1...8 {
             let done = button("Get started")
-            XCTAssertTrue(done.exists || button("Next").waitForExistence(timeout: 20), "the tour follows setup")
+            // Each page after a missing one would only be waited for in vain.
+            guard done.exists || button("Next").waitForExistence(timeout: 20) else {
+                XCTFail("the tour stopped before page \(page)")
+                return
+            }
             shoot("tour\(page)")
             if done.exists {
                 done.tap()
@@ -73,12 +85,23 @@ final class ScreensTests: XCTestCase {
         shoot("after-setup")
     }
 
-    func testTabs() {
+    /**
+     * Starts the app past setup, on Today with cards to study. Any of these tests can be the first on a new
+     * simulator, where the app installs the deck at its first start.
+     */
+    private func startPastSetup() {
         app.launchArguments = ["-screenshots"]
         app.launch()
-        let tabs = app.tabBars.buttons
-        XCTAssertTrue(appears(tabs.firstMatch, within: 60), "the tab bar shows")
+        XCTAssertTrue(appears(app.tabBars.buttons.firstMatch, within: 180), "the tab bar shows")
+        let study = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Study")).firstMatch
+        XCTAssertTrue(appears(study, within: 180), "Today has cards to study")
         sleep(3)
+    }
+
+    /** Each tab, and the pages a learner opens from them. */
+    func testTabs() {
+        startPastSetup()
+        let tabs = app.tabBars.buttons
         shoot("today")
 
         // A page pushed on Today's stack, then back with the bar's back button.
@@ -204,6 +227,17 @@ final class ScreensTests: XCTestCase {
         } else {
             print("LAYOUTNOTE no search field")
         }
+    }
+
+    /** The keys of a keyboard, the links into the app, and its own look against the device's. */
+    func testKeysAndLinks() {
+        startPastSetup()
+        let tabs = app.tabBars.buttons
+        // From a page that Browse, the last tab, has opened.
+        tabs.element(boundBy: tabs.count - 1).tap()
+        sleep(2)
+        XCTAssertTrue(tap(labelStartingWith: "Words and expressions"), "Browse opens its word list")
+        waitWhileLoading()
 
         // With a keyboard: ⌘4 goes to Progress from wherever the app is, and ⌘/ lists the shortcuts.
         app.typeKey("4", modifierFlags: .command)
@@ -269,8 +303,6 @@ final class ScreensTests: XCTestCase {
         } else {
             XCTFail("the theme choices could not be reached")
         }
-
-        cardFromWordSheet()
     }
 
     /**
@@ -278,11 +310,9 @@ final class ScreensTests: XCTestCase {
      * before the card's page can come up, and nothing else can open while one of them is stuck. The text
      * is all one made-up word, so a tap anywhere in it finds one that has no card yet.
      */
-    private func cardFromWordSheet() {
-        let learn = app.tabBars.buttons.element(boundBy: 1)
-        learn.tap()
-        sleep(1)
-        learn.tap()
+    func testCardFromWordSheet() {
+        startPastSetup()
+        app.tabBars.buttons.element(boundBy: 1).tap()
         sleep(2)
         guard tap(labelStartingWith: "Reading"), tap(labelStartingWith: "Add a text"), tap(labelStartingWith: "The text") else {
             XCTFail("no page to add a text")

@@ -14,13 +14,13 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 - Study French to English, English to French, or both. Flip the card and grade yourself, or type the answer and have its gender and accents checked. Optional listening cards play a word or sentence you've met, and you say what it means or type what you hear.
 - Your region's French comes first. A word that only France or only Québec uses has a card of its own with a label, and you decide whether to study the other region's. French is read aloud in a France or Québec voice where the device has one.
 - Tap a word in any lesson, text, or situation to see its meaning, gender, and formality, and to add it to your cards. On Android you can also look up a word you select or share in another app, such as a browser or an e-book. If the decks don't have it, make a card of your own.
-- A word's page leads to its synonyms and opposites, and to the expressions, common mistakes, lessons, and texts that go with it. The words you looked up stay in a list for a week.
+- A word's page leads to its synonyms and opposites, and to the expressions, common mistakes, lessons, and texts that go with it. The words you looked up stay under **History** in Browse for a week.
 - Some ordinary words also have a vulgar or sexual meaning. It shows only if you turn on **Show explicit meanings** in Settings.
 - Paste the vocabulary for a class, or open it as a file, and turn it into cards. You see what each line gives before anything is added.
 
 ### Reading, lessons, and practice
 
-- There are 150+ texts to read. The early ones are everyday notes and messages, and famous stories retold in simple French, from La Fontaine and Perrault to Québec legends and Verne. From B2 most are originals, by authors such as Molière, Baudelaire, Colette, Proust, and Émile Nelligan, with some philosophy, politics, and law. Each has the English on request, a glossary, a background note, and questions, and can be read aloud. You can add texts of your own.
+- There are 150+ texts to read. The early ones are everyday notes and messages, and famous stories retold in simple French, from La Fontaine and Perrault to Québec legends and Verne. From B2 most are originals, by authors such as Molière, Baudelaire, Colette, Proust, and Émile Nelligan, with some philosophy, politics, and law. Each has the English on request, a glossary, a background note, and questions. It can be read aloud, whole or one paragraph at a time, at a speed you choose. You can add texts of your own.
 - Most of the 150+ lessons teach you to say something: order at a café, talk about last weekend, disagree politely. About 50 teach a point of grammar or how French sounds. Each has key phrases with audio, examples, a short conversation, and exercises with every answer explained. All of them are open from the start, and the app suggests one that fits your level.
 - Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts. One search finds words, lessons, grammar, situations, and texts, in French or English.
 - Conjugation drills the tenses you pick. Other trainers drill expressions, constructions, and linking words. You can practise one family of expressions at a time, such as animals or feelings. **Le or la?** teaches the endings that give away a noun's gender. The 100+ common mistakes English speakers make are each explained and drilled.
@@ -30,16 +30,16 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 ### Your plan and progress
 
 - Setup asks for your level, or suggests one after a quick check of up to 18 words. Above A1, **Easier words** lets you sort the words below your level, so you only learn the ones you don't know.
-- Today shows your cards, about how long they take, and one lesson, text, or exercise to do next. A daily limit keeps reviews manageable, and after a break you start again with a small number of cards.
+- Today shows your cards, about how long they take, and one lesson, text, or exercise to do next. On a wide window your routine stands beside them. A daily limit keeps reviews manageable, and after a break you start again with a small number of cards.
 - Plan flashcards, a tense, a topic, a lesson, or a text for the days you choose, with rest days. If you are new, a ready-made routine adds a little practice to your first two weeks. A routine can last several weeks, and you can send it to someone as a message.
 - See how many words you know at each level, practise the ones you keep forgetting, and set long-term goals. There are streaks, a study calendar, reminders, and a home-screen widget on Android.
 
 ### Your data, and how the app looks
 
-- OuiLearn has no internet permission. Updates never reset your progress. You can export a backup, with a password if you like (AES-256-GCM), or have one saved every day to a folder you choose.
+- OuiLearn has no internet permission. Updates never reset your progress. You can export a backup, with a password if you like (AES-256-GCM), or have one saved every day to a folder you choose. Before a backup is restored, the app keeps a copy of the progress you had.
 - The app itself is in English, French, or Québec French, and its English can use UK, US, or Canadian spelling. There are light, dark, and pure black themes and nine colour sets, or your wallpaper's colours on Android. Text size, font, contrast, and animations can all be changed.
 - Tablets and desktop windows get wide layouts, with an overview beside texts, lessons, and word pages. On a phone that folds, pages split at the fold while it stands half open.
-- The app works with TalkBack, VoiceOver, and NVDA or JAWS on Windows (through the Java Access Bridge), but not with Narrator or Linux screen readers. With a keyboard, every answer has its own key. [ACCESSIBILITY.md](ACCESSIBILITY.md) lists what is supported and the known limits.
+- The app works with TalkBack, VoiceOver, and NVDA or JAWS on Windows (through the Java Access Bridge), but not with Narrator or Linux screen readers. With a keyboard, every answer has its own key, and the arrow keys move around every page. [ACCESSIBILITY.md](ACCESSIBILITY.md) lists what is supported and the known limits.
 
 If you teach French, [Using OuiLearn with a teacher](docs/TEACHERS.md) says what the app can add to a class, how to plan a routine for a whole course, and what to send your students.
 

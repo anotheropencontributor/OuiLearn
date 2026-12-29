@@ -43,6 +43,7 @@ Open Today. Do your flashcards first, then the steps of your routine. Some come 
 - A few minutes every day work better than an hour on Sunday.
 - If you miss some days, carry on from where you are. You don't have to catch up all at once.
 - When you meet a word you don't know in a text, tap it and add it to your cards.
+- **Listen** reads a text aloud. Tap the speed there to make it slower or faster, or the speaker beside a paragraph to hear only that one.
 
 When a new week starts, Today says so. Open your routine there and choose the button to use the new week. If your teacher wants you on another week, open the list of weeks there and choose it.
 

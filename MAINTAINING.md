@@ -46,6 +46,8 @@ Then it waits for CI to pass on that commit. It stops if CI fails there, has no 
 
 From that commit it builds the APK and the Google Play bundle, the desktop packages, and the unsigned iPhone and iPad app, all at the same time. The `sign` job signs the Android files. If anything fails, no draft is saved or changed. Running it again for the same version replaces the draft's files and keeps its notes.
 
+Expect the builds to take 35 to 45 minutes once CI has passed. The longest is the French voice for the portable Windows version: a release always compiles ONNX Runtime for it, about half an hour, and takes nothing from the cache ([docs/DESKTOP.md](docs/DESKTOP.md#speech)). The iPhone and iPad app takes nearly as long.
+
 The draft is titled `OuiLearn v<version>`, and marked as a pre-release when the version has a suffix. It holds:
 
 | File | Name |

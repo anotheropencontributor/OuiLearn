@@ -170,7 +170,7 @@ You can add a text of your own to Reading, and share it with your class.
 
 ![Adding a text on a computer, with the message on the left and the text as students will see it on the right](images/guides/add-a-text-computer.png)
 
-Students can tap its words, hear it read aloud, add words to their cards, and mark it as read. A step of a routine can ask for it. When you share that routine, the text goes with it, so students need to copy the whole message.
+Students can tap its words, hear it read aloud at a speed they choose, add words to their cards, and mark it as read. A step of a routine can ask for it. When you share that routine, the text goes with it, so students need to copy the whole message.
 
 An AI assistant can add an English translation, or write a short text around the words of your unit. Give it [TEXTS.md](TEXTS.md), which explains the form, and paste what it writes into **Add a text**. If a line can't be used, the app says which one and why.
 
@@ -209,7 +209,7 @@ Students can write notes beside a lesson, a text, or a word, and find them all i
 - Text can be made larger in the app, on top of a phone's or tablet's own text size.
 - **Higher contrast** and a dark theme are in Settings, and animations can be turned off.
 - No exercise has a time limit.
-- With a keyboard, every answer to choose from has its own key, and Tab reaches every button and link on a page.
+- With a keyboard, every answer to choose from has its own key. The arrow keys go from one button to the next, and Tab reaches every button and link on a page.
 - The app works with TalkBack on Android. VoiceOver on a Mac reads the pages, and so do NVDA and JAWS on Windows ([how to set them up](../ACCESSIBILITY.md#known-limitations)). On a computer they don't say by themselves whether an answer was right, but the answer is there to read.
 
 ![One lesson on a phone, four times: as it comes, with the largest text, with higher contrast, and in the dark theme](images/guides/lesson-four-ways.png)

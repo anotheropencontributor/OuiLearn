@@ -158,7 +158,8 @@ public:
 };
 
 template <typename Output> static int read_aloud(const std::string &text, float speed) {
-    Output sound;
+    // Left for the system to clean up: Windows may still be reading the samples when a failure ends the program.
+    Output &sound = *new Output;
     const std::filesystem::path folder = own_folder();
     piper_synthesizer *voice = piper_create((folder / "siwis.onnx").string().c_str(), nullptr, (folder / "espeak-ng-data").string().c_str());
     if (!voice) return 1;

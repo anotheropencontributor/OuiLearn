@@ -23,8 +23,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$1"
 out=$(cd "$1" && pwd)
-# The same sources make the same files, byte for byte, so that a release can check kept ones against the list in
-# onnxruntime-windows.sha256. The library holds the path it was built in and would hold the time.
+# The same sources make the same files, byte for byte: those listed in onnxruntime-windows.sha256. The library
+# holds the path it was built in and would hold the time.
 work=/tmp/ouilearn-onnxruntime
 export SOURCE_DATE_EPOCH=0
 rm -rf /tmp/ouilearn-onnxruntime

@@ -137,8 +137,8 @@ The Linux packages bring a French voice, and so does one of the two portable Win
 
 - The program moves to its own folder and opens its files from there by their plain names, so the folder's path can have any letters.
 - ONNX Runtime is built from its source, with the changes MSYS2 makes for MinGW-w64. Microsoft's own build sends events about its use to Microsoft where Windows allows that. Any build made with Visual C++ also needs Microsoft's runtime libraries, which can't be shipped beside a program under the GPL.
-- Building ONNX Runtime takes most of half an hour, so `onnxruntime-windows.sh` does that part by itself and `french-voice.yml` keeps the result in GitHub's cache. It is built again only when that script or `windows.cmake` changes.
-- `onnxruntime-windows.sha256` lists the files that the script makes, which are the same each time. A release takes the kept ones only if they match the list, and otherwise builds its own.
+- Building ONNX Runtime takes most of half an hour, so `onnxruntime-windows.sh` does that part by itself and `french-voice.yml` keeps the result in GitHub's cache. Pull requests build it again only when that script or `windows.cmake` changes. A release never takes the kept files, and builds its own beside the installers.
+- `onnxruntime-windows.sha256` lists the files that the script makes, which are the same each time. The workflow warns when they differ.
 - The script stops if a library is needed that neither comes along nor is part of Windows.
 
 ### Clock and time zone

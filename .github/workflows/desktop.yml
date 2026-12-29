@@ -21,7 +21,7 @@ on:
         type: string
         required: true
       fresh:
-        description: Build without the Gradle cache, as releases do.
+        description: Build without the caches, as releases do.
         type: boolean
         default: false
 

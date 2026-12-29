@@ -119,5 +119,8 @@ cp open_jtalk/src/COPYING "$out/licences/open-jtalk.txt"
 cat onnxruntime/LICENSE onnxruntime/ThirdPartyNotices.txt > "$out/licences/onnxruntime.txt"
 if [ "$target" = windows ]; then
   cp /usr/share/doc/mingw-w64-common/copyright "$out/licences/mingw-w64.txt"
+  # For the changes to ONNX Runtime that onnxruntime-windows.sh takes from there.
+  download "$out/licences/msys2.txt" https://raw.githubusercontent.com/msys2/MINGW-packages/391312e78f0c48be50f8a581944db0ba591fc58d/LICENSE \
+    e08ac31ef517ea449b7f402ab7940c750127c1de0566458d8e80635be9fa4055
 fi
 cat "$here/siwis/README.md" "$here/siwis/MODEL_CARD" "$here/siwis/CC-BY-4.0.txt" > "$out/licences/siwis.txt"

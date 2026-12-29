@@ -180,7 +180,7 @@ The desktop app is the `desktop` module. It needs the same JDK and Android SDK a
 
 ```sh
 ./gradlew :desktop:run                               # run it
-./gradlew :desktop:jvmTest                           # its tests, with -Pouilearn.desktopTestForks=2 in less time and more memory
+./gradlew :desktop:jvmTest                           # its tests, with -Pouilearn.desktopTestForks=2 in less time and more memory, or half of them with -Pouilearn.testPart=1/2
 ./gradlew :desktop:runtimeTest                       # the same tests on the Java runtime the packages bundle, or half of them with -Pouilearn.testPart=1/2
 ./gradlew :desktop:packageDistributionForCurrentOS   # .deb and .rpm, .msi or .dmg for this system
 ./gradlew :desktop:createDistributable               # the app folder the Flatpak is built from

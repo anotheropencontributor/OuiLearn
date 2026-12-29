@@ -133,8 +133,12 @@ jobs:
             ui/build/reports/
           retention-days: 7
 
-  # On a runner of their own: these tests open the whole app, and take as long as all the rest.
+  # On runners of their own, in two parts: these tests open the whole app, and take as long as all the rest.
   desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1/2, 2/2]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -150,7 +154,7 @@ jobs:
       - name: Test the desktop app
         run: |
           set -o pipefail
-          ./gradlew --stacktrace :desktop:jvmTest -Pouilearn.desktopTestForks=2 2>&1 | tee build.log
+          ./gradlew --stacktrace :desktop:jvmTest -Pouilearn.desktopTestForks=2 -Pouilearn.testPart=${{ matrix.part }} 2>&1 | tee build.log
 
       - name: Summarise errors
         if: failure()
@@ -159,7 +163,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: desktop-reports
+          name: desktop-reports-${{ strategy.job-index }}
           path: desktop/build/reports/
           if-no-files-found: ignore
           retention-days: 7

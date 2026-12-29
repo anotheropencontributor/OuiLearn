@@ -187,6 +187,8 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 - the Microsoft Store package (see [MICROSOFT_STORE.md](MICROSOFT_STORE.md))
 - the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG to fall back on
 
+The job **Open the Mac app** then takes the finished app out of the `.dmg`, opens it, and waits for its first page, its database, and SQLite's library from inside the app.
+
 It runs on every pull request that changes the desktop app or the Gradle build files, on demand, and for each release. For a release, the Release workflow runs it on the release's commit and attaches the files, renamed after the release tag, to the draft.
 
 The launcher of each package names it in the `ouilearn.package` property, for About and bug reports (`InstalledFrom.kt` in `ui`). A new package needs a name there, in `InstalledFrom.jvm.kt`, and in the strings.

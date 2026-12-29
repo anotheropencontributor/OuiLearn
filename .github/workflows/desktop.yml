@@ -303,6 +303,46 @@ jobs:
           # A release attaches the files to its draft, so its run keeps them for a day.
           retention-days: ${{ inputs.ref && 1 || 5 }}
 
+  # The finished Mac app, copied out of the .dmg and opened as someone would who installs it: changed or
+  # badly signed files inside it show only then. It has a job of its own, so the installers take no longer.
+  open-mac:
+    name: Open the Mac app
+    needs: installers
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ouilearn-desktop-macOS
+          path: package
+
+      - name: Open the app and check its database and its first page
+        run: |
+          work=$(mktemp -d)
+          hdiutil attach -nobrowse -readonly -mountpoint "$work/dmg" "$(find package -name '*.dmg')"
+          cp -R "$work/dmg/OuiLearn.app" "$work"
+          hdiutil detach "$work/dmg"
+          # Java notes each class it loads, and Skiko each frame it draws.
+          export JAVA_TOOL_OPTIONS="-Douilearn.data=$work/data -Xlog:class+load:file=$work/classes.txt -Dskiko.fps.enabled=true -Dskiko.fps.longFrames.show=true -Dskiko.fps.longFrames.millis=0.1"
+          "$work/OuiLearn.app/Contents/MacOS/OuiLearn" > "$work/app.log" 2>&1 & app=$!
+          failed() {
+            cat "$work/app.log"
+            echo "::error::$1"
+            exit 1
+          }
+          page() { grep -qs 'app\.ouilearn\.ui\.onboarding\.WelcomePageKt' "$work/classes.txt" && grep -q 'Long frame' "$work/app.log"; }
+          for _ in $(seq 90); do
+            if ! kill -0 $app 2> /dev/null || page; then break; fi
+            sleep 1
+          done
+          page || failed "The Mac app didn't draw its first page"
+          sleep 5
+          kill -0 $app || failed "The Mac app closed by itself"
+          [ -s "$work/data/ouilearn.db" ] || failed "The Mac app didn't make its database"
+          lsof -p $app > "$work/files.txt" || true
+          grep -q '/OuiLearn\.app/Contents/app/resources/sqlite/libsqliteJni\.dylib' "$work/files.txt" || { grep -i sqlite "$work/files.txt" || true; failed "The Mac app doesn't use its own copy of SQLite's library"; }
+          kill $app
+
   flatpak:
     name: Flatpak
     # The French voice is built here for the runtime, whose C library must not be older than this one's.

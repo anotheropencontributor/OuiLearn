@@ -993,7 +993,8 @@
     <string name="settings_speech_rate_help">For words, examples, and lessons.</string>
     <string name="settings_text_rate">Speed for texts</string>
     <string name="settings_text_rate_help">For texts read aloud, whole or one paragraph at a time.</string>
-    <string name="settings_text_rate_level">For texts read aloud, whole or one paragraph at a time. At A1 and A2 they are slower until you choose a speed.</string>
+    <string name="settings_text_rate_level">For texts read aloud, whole or one paragraph at a time. Until you choose a speed, they are as fast as words, and slower at A1 and A2.</string>
+    <string name="settings_text_rate_words">For texts read aloud, whole or one paragraph at a time. Until you choose a speed, they are as fast as words.</string>
     <string name="settings_test_voice">Test the voice</string>
     <string name="settings_add_voice">Add a French voice</string>
     <string name="settings_test_sound">Test sound</string>

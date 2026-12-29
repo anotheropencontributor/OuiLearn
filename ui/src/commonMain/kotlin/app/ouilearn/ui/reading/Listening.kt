@@ -76,9 +76,15 @@ class Listening(
     private var heard = false
 
     /** What the voice was given last, from its [start] in the paragraph, when, and at which speed. */
-    private class Spoken(val text: String, val start: HeardPlace, val since: TimeMark, val speed: Float)
+    private class Spoken(val text: String, val start: HeardPlace, val since: TimeMark, val speed: Float) {
+        /** The word the voice told of last, as the speaker forgets it once it reads something else. */
+        var said: Int? = null
+    }
 
     private var spoken: Spoken? = null
+
+    /** The speed this reading has, or null until it has asked for it. */
+    private var readingAt: Float? = null
 
     /** Whether the voice tells which word it is at. Until it has, the place is worked out from its [pace]. */
     private var tells = false
@@ -91,6 +97,7 @@ class Listening(
         if (texts.isEmpty()) return
         text = HeardText(texts.map(Speaker::paragraph))
         heard = false
+        tells = false
         read(HeardPlace(from.coerceIn(text.paragraphs.indices)), single)
     }
 
@@ -126,12 +133,14 @@ class Listening(
         if (text.paragraphs.isEmpty()) return
         _state.value = ListeningUi(from.paragraph, playing = true, char = from.char, single = single)
         spoken = null
+        readingAt = null
         val before = run
         run = scope.launch {
             // The voice has let go of the device's sound before it takes hold of it again.
             before?.cancelAndJoin()
             val chosen = settings.current()
             val speed = chosen.textSpeed
+            readingAt = speed
             val texts = text.paragraphs.drop(from.paragraph).take(if (single) 1 else Int.MAX_VALUE).mapIndexed { n, it -> if (n == 0) it.drop(from.char) else it }
             val end = speaker.read(texts, chosen.copy(speechRate = speed)) { n ->
                 if (n > 0) {
@@ -174,15 +183,19 @@ class Listening(
         _state.update { it?.copy(playing = false, char = at) }
     }
 
-    /** Reads texts at [speed] from now on, this one from the start of the sentence it is in. */
+    /** Reads texts at [speed] from now on, this one too. */
     fun setSpeed(speed: Float) {
-        val playing = _state.value?.playing == true
         scope.launch {
             settings.update { it.copy(textRate = speed) }
-            // Started since, it has the new speed already.
-            val now = _state.value?.takeIf { playing && it.playing } ?: return@launch
-            read(HeardPlace(now.at, sentence()), now.single)
+            followSpeed()
         }
+    }
+
+    /** Takes a new speed from the settings, and reads on with it from the start of the sentence it is in. */
+    suspend fun followSpeed() {
+        val speed = settings.current().textSpeed
+        val now = _state.value?.takeIf { it.playing } ?: return
+        if (readingAt != null && readingAt != speed) read(HeardPlace(now.at, sentence()), now.single)
     }
 
     fun close() {
@@ -204,7 +217,13 @@ class Listening(
         return HeardPlace(now.at, on.start.char + into)
     }
 
-    private fun word(on: Spoken): Int? = speaker.lastSaid.value?.takeIf { it.text == on.text }?.also { tells = true }?.at
+    private fun word(on: Spoken): Int? {
+        speaker.lastSaid.value?.takeIf { it.text == on.text }?.let {
+            tells = true
+            on.said = it.at
+        }
+        return on.said
+    }
 
     private fun guess(on: Spoken): Float = on.since.elapsedNow().inWholeMilliseconds / 1000f * pace * on.speed
 

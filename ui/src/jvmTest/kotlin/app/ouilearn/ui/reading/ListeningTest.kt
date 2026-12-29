@@ -172,7 +172,9 @@ class ListeningTest {
         voice.says(long)
         voice.lastSaid.value = Said(long, 30)
         assertEquals(HeardPlace(0, 30), listening.place())
-        listening.setSpeed(0.6f)
+        listening.followSpeed()
+        assertEquals(1, voice.speeds.value.size, "the speed it has")
+        listening.setSpeed(0.8f)
         voice.begins(2)
         voice.says(long.drop(21))
         assertEquals(HeardPlace(0, 21), listening.place())
@@ -189,8 +191,26 @@ class ListeningTest {
         voice.says("deux")
         assertEquals(ListeningUi(1, playing = true), listening.state.value)
         listening.close()
-        assertEquals(listOf(0.6f, 0.6f, 1.2f), voice.speeds.value, "a beginner's first speed, then theirs")
+        assertEquals(listOf(0.6f, 0.8f, 1.2f), voice.speeds.value, "a beginner's first speed, then theirs")
         assertEquals(1f, settings.current().speechRate)
+    }
+
+    /** Beside a text on a wide window, the speed can also be set from the page's (i). */
+    @Test
+    fun aSpeedSetElsewhereIsTakenFromTheSentenceBeingRead() = runBlocking {
+        listening.start(listOf(long), from = 0)
+        voice.says(long)
+        voice.lastSaid.value = Said(long, 30)
+        listening.place()
+        voice.lastSaid.value = null
+        settings.update { it.copy(textRate = 1.4f) }
+        listening.followSpeed()
+        voice.says(long.drop(21))
+        assertEquals(listOf(0.6f, 1.4f), voice.speeds.value)
+        listening.pause()
+        settings.update { it.copy(textRate = 1f) }
+        listening.followSpeed()
+        assertEquals(ListeningUi(0, playing = false, char = 21), listening.state.value)
     }
 
     /** One that says nothing, as on a computer: the bar goes by the time, and a pause leaves room for a wrong guess. */

@@ -65,11 +65,14 @@ internal fun ListeningBar(ui: ListeningUi, listening: Listening, aimed: HeardPla
     val text = listening.text
     val animate = LocalAnimations.current
     val spring = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-    val shown = remember(listening) { Animatable(text.along(ui.place)) }
-    LaunchedEffect(ui, text, animate) {
-        while (true) {
-            // Without animations it goes from one sentence to the next.
-            val to = text.along(listening.place().let { if (animate) it else text.sentence(it) })
+    val shown = remember(listening) { Animatable(text.along(listening.place())) }
+    LaunchedEffect(ui, text, animate, aimed) {
+        // Let go, the handle goes on from where the finger left it.
+        if (aimed != null) return@LaunchedEffect shown.snapTo(text.along(aimed))
+        // Once the voice is closed, the bar stays as it is while its panel goes.
+        while (listening.state.value != null) {
+            // Without animations it goes from one sentence to the next. A paragraph heard by itself pauses at its end.
+            val to = text.along(listening.place().let { if (animate || !ui.playing) it else text.sentence(it) })
             if (animate && abs(to - shown.value) > LEAP) shown.animateTo(to, spring) else shown.snapTo(to)
             if (!ui.playing) break
             delay(LOOK_AGAIN_MS)
@@ -97,7 +100,7 @@ internal fun ListeningBar(ui: ListeningUi, listening: Listening, aimed: HeardPla
                     val to = if (asked > text.along(ui.place)) {
                         there.takeIf { text.along(it) > text.along(here) } ?: text.next(here)
                     } else {
-                        there.takeIf { text.along(it) < text.along(here) } ?: text.previous(here)
+                        there.takeIf { text.along(it) < text.along(here) } ?: text.previous(listening.place())
                     }
                     to?.let(listening::moveTo)
                     to != null
@@ -119,20 +122,24 @@ internal fun ListeningBar(ui: ListeningUi, listening: Listening, aimed: HeardPla
                     val down = awaitFirstDown()
                     var to = under(down.position.x)
                     aim(to)
-                    val drag = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
-                    val lifted = if (drag == null) {
-                        currentEvent.changes.firstOrNull { it.id == down.id }?.let { !it.pressed && !it.isConsumed } == true
-                    } else {
-                        to = under(drag.position.x)
-                        aim(to)
-                        horizontalDrag(drag.id) {
-                            to = under(it.position.x)
+                    try {
+                        val drag = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
+                        val lifted = if (drag == null) {
+                            currentEvent.changes.firstOrNull { it.id == down.id }?.let { !it.pressed && !it.isConsumed } == true
+                        } else {
+                            to = under(drag.position.x)
                             aim(to)
-                            it.consume()
+                            horizontalDrag(drag.id) {
+                                to = under(it.position.x)
+                                aim(to)
+                                it.consume()
+                            }
                         }
+                        if (lifted) listening.moveTo(to)
+                    } finally {
+                        // Also when the bar goes from under the finger, as it does for a call on a phone on its side.
+                        aim(null)
                     }
-                    if (lifted) listening.moveTo(to)
-                    aim(null)
                 }
             },
     ) {

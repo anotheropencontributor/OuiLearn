@@ -1006,7 +1006,8 @@
     <string name="settings_speech_rate_help">Pour les mots, les exemples et les leçons.</string>
     <string name="settings_text_rate">Vitesse des textes</string>
     <string name="settings_text_rate_help">Pour les textes lus à voix haute, en entier ou un paragraphe à la fois.</string>
-    <string name="settings_text_rate_level">Pour les textes lus à voix haute, en entier ou un paragraphe à la fois. Aux niveaux A1 et A2, ils sont plus lents tant que vous n’avez pas choisi de vitesse.</string>
+    <string name="settings_text_rate_level">Pour les textes lus à voix haute, en entier ou un paragraphe à la fois. Tant que vous n’avez pas choisi de vitesse, ils vont aussi vite que les mots, et moins vite aux niveaux A1 et A2.</string>
+    <string name="settings_text_rate_words">Pour les textes lus à voix haute, en entier ou un paragraphe à la fois. Tant que vous n’avez pas choisi de vitesse, ils vont aussi vite que les mots.</string>
     <string name="settings_test_voice">Tester la voix</string>
     <string name="settings_add_voice">Ajouter une voix française</string>
     <string name="settings_test_sound">Tester le son</string>

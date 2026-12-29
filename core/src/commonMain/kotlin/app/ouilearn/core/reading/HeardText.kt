@@ -45,9 +45,9 @@ class HeardText(val paragraphs: List<String>) {
     fun next(place: HeardPlace): HeardPlace? = sentences[place.paragraph].firstOrNull { it > place.char }?.let { place.copy(char = it) }
         ?: HeardPlace(place.paragraph + 1).takeIf { it.paragraph in paragraphs.indices }
 
-    /** The start of the sentence before the one [place] is in, or null in the first. */
+    /** The start of the sentence before the one [place] is in, or null in the first. At the end of a paragraph, that is its last. */
     fun previous(place: HeardPlace): HeardPlace? {
-        val start = sentence(place).char
+        val start = if (place.char >= paragraphs[place.paragraph].length) place.char else sentence(place).char
         return sentences[place.paragraph].lastOrNull { it < start }?.let { place.copy(char = it) }
             ?: (place.paragraph - 1).takeIf { it >= 0 }?.let { HeardPlace(it, sentences[it].last()) }
     }

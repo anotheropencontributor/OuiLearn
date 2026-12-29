@@ -275,7 +275,7 @@ sealed class SpeechEngine {
         override fun input(text: String) = text
 
         private companion object {
-            /** At its own 175, it reads a fifth faster than Siwis and the voices of phones. */
+            /** At its own 175, it reads a quarter faster than Siwis, and a third faster than the voice of a phone. */
             const val WORDS_A_MINUTE = 145
         }
     }

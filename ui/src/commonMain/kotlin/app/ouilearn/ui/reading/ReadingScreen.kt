@@ -412,6 +412,8 @@ private fun ReadingPage(
     val heard by vm.listening.state.collectAsStateWithLifecycle()
     app.ouilearn.ui.platform.KeepScreenOn(settings?.keepScreenOn == true || heard?.playing == true)
     val textSpeed = settings?.textSpeed ?: 1f
+    // It can also change on this page's (i), which stays within reach on a wide window.
+    LaunchedEffect(textSpeed) { vm.listening.followSpeed() }
     // Opened to be listened to, it starts to play once the text is there.
     var toPlay by rememberSaveable(id) { mutableStateOf(listen) }
     // Neither the end in view nor the first paragraph on screen counts while the voice is what is followed.

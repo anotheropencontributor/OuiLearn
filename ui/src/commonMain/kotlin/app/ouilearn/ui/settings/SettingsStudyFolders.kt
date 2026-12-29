@@ -152,6 +152,7 @@ import app.ouilearn.ui.res.settings_test_voice
 import app.ouilearn.ui.res.settings_text_rate
 import app.ouilearn.ui.res.settings_text_rate_help
 import app.ouilearn.ui.res.settings_text_rate_level
+import app.ouilearn.ui.res.settings_text_rate_words
 import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_topics_summary
@@ -576,7 +577,13 @@ internal fun PronunciationFolder(
         TextSpeeds.ALL.first()..TextSpeeds.ALL.last(),
         TextSpeeds.ALL.size - 2,
         { speedLabel(it, french) },
-        stringResource(if (s.slowerAtFirst && s.textRate == null) Res.string.settings_text_rate_level else Res.string.settings_text_rate_help),
+        stringResource(
+            when {
+                s.textRate != null -> Res.string.settings_text_rate_help
+                s.slowerAtFirst -> Res.string.settings_text_rate_level
+                else -> Res.string.settings_text_rate_words
+            },
+        ),
     ) { v ->
         vm.update { it.copy(textRate = TextSpeeds.nearest(v)) }
     }

@@ -49,5 +49,7 @@ class HeardTextTest {
         assertEquals(HeardPlace(0, 10), text.previous(HeardPlace(1, 4)))
         assertEquals(HeardPlace(0), text.previous(HeardPlace(0, 12)))
         assertNull(text.previous(HeardPlace(0, 4)))
+        assertEquals("a paragraph heard to its end", HeardPlace(0, 10), text.previous(HeardPlace(0, 20)))
+        assertEquals(HeardPlace(1), text.next(HeardPlace(0, 20)))
     }
 }

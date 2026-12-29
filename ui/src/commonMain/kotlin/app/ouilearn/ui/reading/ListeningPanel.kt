@@ -135,10 +135,10 @@ internal fun ListeningPanel(ui: ListeningUi, paragraphs: Int, short: Boolean, sp
                 if (ui.busy) {
                     Busy(Modifier.weight(1f))
                 } else {
-                    // The bar is low, and takes the touches of the words over it too.
-                    Box(Modifier.weight(1f).height(56.dp)) {
-                        Place(aimed?.paragraph ?: ui.at, paragraphs, Modifier.padding(top = Spacing.xs))
-                        ListeningBar(ui, listening, aimed, { aimed = it }, Modifier.bleed(BAR_ENDS, 0.dp).fillMaxSize(), low = true)
+                    // The bar is low, and takes the touches of the words over it too. Large text makes both higher.
+                    Box(Modifier.weight(1f).heightIn(min = 56.dp)) {
+                        Place(aimed?.paragraph ?: ui.at, paragraphs, Modifier.padding(top = Spacing.xs, bottom = 24.dp))
+                        ListeningBar(ui, listening, aimed, { aimed = it }, Modifier.matchParentSize().bleed(BAR_ENDS, 0.dp).fillMaxSize(), low = true)
                     }
                 }
                 Controls(ui, paragraphs, listening, PLAY_LOW)

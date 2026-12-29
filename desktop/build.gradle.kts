@@ -10,6 +10,8 @@
  */
 
 import org.apache.tools.ant.filters.ReplaceTokens
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.kotlin.dsl.support.serviceOf
 import org.gradle.process.ExecOperations
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.compose.desktop.application.tasks.AbstractJLinkTask
@@ -116,6 +118,7 @@ kotlin {
 // of a package it doesn't have, so only a Mac build asks for it. The tests also call the method
 // that macOS calls for a pinch, which isn't public, so they open the package.
 val mac = System.getProperty("os.name").startsWith("Mac")
+val windows = System.getProperty("os.name").startsWith("Windows")
 val macGestures = if (mac) listOf("--add-exports=java.desktop/com.apple.eawt.event=ALL-UNNAMED") else emptyList()
 val macGestureTests = if (mac) listOf("--add-opens=java.desktop/com.apple.eawt.event=ALL-UNNAMED") else emptyList()
 
@@ -124,6 +127,31 @@ val linuxCanvas = if (System.getProperty("os.name").startsWith("Linux")) {
     listOf("--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED", "--add-exports=java.desktop/sun.awt=ALL-UNNAMED")
 } else {
     emptyList()
+}
+
+// SQLite's library as a file of the app, for the system that the packages are built on. The driver has one
+// for each system in its .jar and would unpack it into the temporary folder at every start (SqliteLibrary).
+val sqliteSystem = when {
+    mac -> "osx"
+    windows -> "windows"
+    else -> "linux"
+}
+val arm = System.getProperty("os.arch") == "aarch64"
+val sqliteFolder = layout.buildDirectory.dir("app-resources/${if (mac) "macos" else sqliteSystem}-${if (arm) "arm64" else "x64"}/sqlite")
+val sqliteLibrary = tasks.register<Sync>("sqliteLibrary") {
+    val driver = configurations.named("jvmRuntimeClasspath").map { classpath ->
+        classpath.incoming.artifactView { componentFilter { it is ModuleComponentIdentifier && it.module == "sqlite-bundled-jvm" } }.files
+    }
+    val archives = serviceOf<ArchiveOperations>()
+    from(driver.map { files -> files.map(archives::zipTree) }) {
+        include("natives/${sqliteSystem}_${if (arm) "arm64" else "x64"}/*")
+        eachFile { path = name }
+        includeEmptyDirs = false
+    }
+    val folder = sqliteFolder
+    into(folder)
+    val library = System.mapLibraryName("sqliteJni")
+    doLast { check(folder.get().file(library).asFile.isFile) { "The SQLite driver's .jar has no $library for this system where it used to be." } }
 }
 
 // The app's screens, decks and database in one test JVM, as in the ui module's tests. An app that a
@@ -137,6 +165,8 @@ tasks.withType<Test>().configureEach {
     // Each JVM needs its heap, so there is only one unless the machine has nothing else to do, as in CI.
     maxParallelForks = providers.gradleProperty("ouilearn.desktopTestForks").map { it.toInt() }.getOrElse(1)
     jvmArgs(macGestureTests)
+    dependsOn(sqliteLibrary)
+    systemProperty("ouilearn.test.sqlite", sqliteFolder.get().asFile.path)
     systemProperty("ouilearn.test.version", appVersion)
     systemProperty("ouilearn.test.installerVersion", installerVersion)
     // CI's log is the only place a failure can be read, so it gets the whole cause chain.
@@ -147,7 +177,6 @@ tasks.withType<Test>().configureEach {
     }
 }
 
-val windows = System.getProperty("os.name").startsWith("Windows")
 val runtimeImage = layout.buildDirectory.dir("runtime-test/image")
 val runtimeTestImage = tasks.register<Exec>("runtimeTestImage") {
     description = "Links a Java runtime with only the modules the desktop packages bundle."
@@ -166,9 +195,9 @@ tasks.register<RuntimeTest>("runtimeTest") {
     description = "Runs the desktop tests on the Java runtime the packages bundle, so a module left out fails here."
     group = "verification"
     val jvmTest = tasks.named<Test>("jvmTest").get()
-    dependsOn(runtimeTestImage)
+    dependsOn(runtimeTestImage, sqliteLibrary)
     java = runtimeImage.get().file(if (windows) "bin/java.exe" else "bin/java").asFile.path
-    options = listOf("-Xmx$testHeap") + macGestureTests
+    options = listOf("-Xmx$testHeap", "-Douilearn.test.sqlite=${sqliteFolder.get().asFile.path}") + macGestureTests
     classesPerJvm = testClassesPerJvm
     classpath.from(jvmTest.classpath)
     classes.from(jvmTest.testClassesDirs)
@@ -244,9 +273,9 @@ abstract class ScreenRateLibrary : DefaultTask() {
         link(folder.file("libXrandr.so").get().asFile, source.get().asFile.path, system.path)
     }
 }
-tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles, frenchVoice, screenRate) }
+tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles, frenchVoice, screenRate, sqliteLibrary) }
 // The Compose plugin doesn't look at these files again once it has made the app folder.
-tasks.withType<AbstractJPackageTask>().configureEach { inputs.files(licenceFiles, frenchVoice, screenRate) }
+tasks.withType<AbstractJPackageTask>().configureEach { inputs.files(licenceFiles, frenchVoice, screenRate, sqliteLibrary) }
 // It also copies them without the permission to run, which the program that reads needs.
 tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetFormat.AppImage }.configureEach {
     val made = destinationDir

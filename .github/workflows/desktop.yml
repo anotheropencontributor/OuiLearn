@@ -266,6 +266,8 @@ jobs:
           Start-Process (Join-Path $app 'OuiLearn.exe')
           for ($i = 0; $i -lt 90 -and -not (Test-Path $database); $i++) { Start-Sleep -Seconds 2 }
           if (-not (Test-Path $database)) { throw "The portable app didn't start, or kept no progress in $own" }
+          $libraries = (Get-Process -Name OuiLearn).Modules.FileName -like '*sqliteJni*'
+          if ("$libraries" -notlike '*\resources\sqlite\sqliteJni.dll') { throw "SQLite's library isn't the app's own file: $libraries" }
           Get-Process -Name OuiLearn -ErrorAction SilentlyContinue | Stop-Process -Force
           foreach ($folder in $others) {
             $files = @(Get-ChildItem $folder -Force | ForEach-Object Name)

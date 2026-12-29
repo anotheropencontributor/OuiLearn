@@ -14,10 +14,11 @@ package app.ouilearn.desktop
 import java.io.File
 
 /**
- * SQLite's library unpacks itself into the [temporary] folder at every start and asks Java to delete it at
- * the end. Windows doesn't let go of it while the app still has it open, so a copy of 1.9 MB would stay
- * each time. This deletes those of earlier starts. One in use by another copy of the app can't be deleted,
- * and one just unpacked may not be in use yet, so the newest are left alone.
+ * Up to 2.1.1, SQLite's library unpacked itself into the [temporary] folder at every start, and it still does
+ * where the packaged one can't be used. It asks Java to delete it at the end, but Windows doesn't let go of it
+ * while the app still has it open, so a copy of 1.9 MB stayed each time. This deletes those of earlier starts.
+ * One in use by another copy of the app can't be deleted, and one just unpacked may not be in use yet, so the
+ * newest are left alone.
  */
 internal fun deleteOldLibraries(
     temporary: File = File(System.getProperty("java.io.tmpdir")),

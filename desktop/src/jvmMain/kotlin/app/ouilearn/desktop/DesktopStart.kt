@@ -63,6 +63,7 @@ class DesktopStart(
     val languages: Languages = Languages.stored(folder),
     val storeCopy: Boolean = DataFolder.isStoreCopy(),
     private val temporary: File = File(System.getProperty("java.io.tmpdir")),
+    private val packaged: File? = SqliteLibrary.packaged(),
     private val libraryFits: () -> Boolean = { libraryFits(temporary) },
     private val lock: () -> FileLock? = { SingleInstance.acquire(folder) },
 ) {
@@ -135,8 +136,12 @@ class DesktopStart(
         StartProblem.Folder
     }
 
-    /** The data folder takes the library where the temporary one runs no programs. */
+    /**
+     * The packages have the library as a file of the app. Without one that this computer runs, it is unpacked,
+     * into the data folder where the temporary one runs no programs.
+     */
     private fun findLibrary(): StartProblem? = when {
+        SqliteLibrary.takeFrom(packaged) -> null
         !runsPrograms(temporary) && SqliteLibrary.unpackTo(folder) -> null
         !libraryFits() -> StartProblem.DiskFull
         runsPrograms(temporary) -> null
@@ -186,8 +191,8 @@ class DesktopStart(
 private const val LIBRARY_BYTES = 3_000_000
 
 /**
- * Whether SQLite's library fits in the [temporary] folder, where it is unpacked when the first
- * database opens. Java never tries that again after a failure, so it is found out before. A folder
+ * Whether SQLite's library fits in the [temporary] folder, where the driver unpacks it when the first
+ * database opens, unless the app has it as a file. Java never tries that again after a failure, so it is found out before. A folder
  * that can't be written to at all is another fault ([runsPrograms]).
  */
 internal fun libraryFits(temporary: File): Boolean {
@@ -217,13 +222,36 @@ internal fun runsPrograms(folder: File): Boolean = try {
     false
 }
 
-/** SQLite's library, which the driver unpacks into the temporary folder by itself. */
+/** SQLite's library, which the driver unpacks into the temporary folder by itself unless it is told of a file. */
 internal object SqliteLibrary {
     /** Where the driver looks for its library first, if it is set. */
     private const val PLACE = "androidx.sqlite.driver.bundled.path"
 
     /** The folder the driver was given for its library, or null where it takes the temporary one. */
     fun place(): File? = System.getProperty(PLACE)?.let(::File)
+
+    /** Where the packages have the library (`sqliteLibrary` in build.gradle.kts), or null in a build that isn't packaged. */
+    fun packaged(): File? = System.getProperty("compose.application.resources.dir")?.let { File(it, "sqlite") }
+
+    /**
+     * Has the driver take the library from [folder]. False when there is none that this computer runs. The driver
+     * tries only once, so the library is loaded here first, which leaves the other ways open if that fails.
+     */
+    fun takeFrom(folder: File?): Boolean {
+        val library = File(folder ?: return false, System.mapLibraryName("sqliteJni"))
+        if (!library.isFile) return false
+        return try {
+            System.load(library.canonicalPath)
+            System.setProperty(PLACE, folder.absolutePath)
+            true
+        } catch (e: UnsatisfiedLinkError) {
+            System.err.println("OuiLearn: $e")
+            false
+        } catch (e: IOException) {
+            System.err.println("OuiLearn: $e")
+            false
+        }
+    }
 
     /** Unpacks the library into [folder] instead, and has the driver take it from there. False when it can't run there either. */
     fun unpackTo(folder: File): Boolean {

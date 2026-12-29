@@ -205,7 +205,9 @@ The `.rpm` keeps OuiLearn in the applications menu through an update, which take
 
 The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It packs the `.rpm` with zstd. It also has them recommend PulseAudio's library, which the French voice plays through, the voices to fall back on (Speech Dispatcher or eSpeak NG), and GTK 3.
 
-On Linux the launcher limits Java's heap to 768 MB and has Java and the system's allocator hand back what is free while the app rests (`linuxMemory`). SQLite's library unpacks itself into the temporary folder at each start, and Windows can't delete it while it is in use, so the app deletes there what earlier starts left (`OldLibraries.kt`).
+On Linux the launcher limits Java's heap to 768 MB and has Java and the system's allocator hand back what is free while the app rests (`linuxMemory`).
+
+SQLite's library is a file of its own in each package, in the `sqlite` folder of the app's resources. The Gradle task `sqliteLibrary` takes the one for the system out of the driver's `.jar`, where the driver would unpack it into the temporary folder at each start. If the file is missing or the computer refuses it, the app lets the driver do that after all (`SqliteLibrary` in `DesktopStart.kt`). On Windows, such copies stay behind, also those of 2.1.1 and earlier, and the app deletes them (`OldLibraries.kt`).
 
 Each package carries its own Java runtime, with only the modules listed in `runtimeModules` in `desktop/build.gradle.kts`, not the whole JDK. The Desktop packages workflow builds with the newest Temurin 21 that Adoptium offers, not the runner's own copy, so a package has Java's security fixes up to the day it was built. The workflow fails if the download has no valid Adoptium signature, or while Adoptium's download service is down.
 

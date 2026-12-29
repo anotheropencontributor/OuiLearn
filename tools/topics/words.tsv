@@ -1758,6 +1758,10 @@ law	huissier	# huissier
 law	tutelle	# tutelle
 law	casier-judiciaire	# casier judiciaire
 law	peine-capitale	# peine capitale
+law	legitime-defense	# légitime défense
+law	arme-a-feu	# arme à feu
+law	etat-civil	# état civil
+law	tueur-en-serie	# tueur en série
 tech	lx-appeler-verb	# appeler
 tech	lx-telephoner-verb	# téléphoner
 tech	lx-television-noun	# télévision
@@ -2704,6 +2708,7 @@ news	manif	# manif
 news	migrant	# migrant
 news	represailles	# représailles
 news	infiltrer	# infiltrer
+news	gros-titre	# gros titre
 culture	lx-chanter-verb	# chanter
 culture	lx-danser-verb	# danser
 culture	lx-lire-verb	# lire
@@ -2927,6 +2932,10 @@ food	chausson-aux-pommes	# chausson aux pommes
 food	pate-feuilletee	# pâte feuilletée
 food	pate-sablee	# pâte sablée
 food	jaune-d-oeuf	# jaune d'œuf
+food	jus-de-fruits	# jus de fruits
+food	oeuf-dur	# œuf dur
+food	oeuf-au-plat	# œuf au plat
+food	oeufs-brouilles	# œufs brouillés
 daily	mettre-la-table	# mettre la table
 daily	porte-cles	# porte-clés
 housing	porte-cles	# porte-clés
@@ -2971,6 +2980,13 @@ weather	boule-de-neige	# boule de neige
 animals	poisson-rouge	# poisson rouge
 animals	ours-polaire	# ours polaire
 environment	ours-polaire	# ours polaire
+environment	eau-douce	# eau douce
+environment	prise-de-conscience	# prise de conscience
+environment	trou-noir	# trou noir
+environment	composteur	# composteur
+environment	chataignier	# châtaignier
+environment	platane	# platane
+environment	compostage	# compostage
 animals	etoile-de-mer	# étoile de mer
 animals	raton-laveur	# raton laveur
 leisure	ski-de-fond	# ski de fond
@@ -2978,6 +2994,8 @@ weather	ski-de-fond	# ski de fond
 leisure	marquer-un-but	# marquer un but
 leisure	match-nul	# match nul
 culture	piece-de-theatre	# pièce de théâtre
+culture	chateau-fort	# château fort
+culture	oeuvre-d-art	# œuvre d'art
 leisure	jeu-de-societe	# jeu de société
 leisure	jeu-de-cartes	# jeu de cartes
 leisure	ours-en-peluche	# ours en peluche
@@ -3020,18 +3038,35 @@ daily	prendre-une-douche	# prendre une douche
 daily	se-brosser-les-dents	# se brosser les dents
 health	se-brosser-les-dents	# se brosser les dents
 health	mere-porteuse	# mère porteuse
+health	soins-intensifs	# soins intensifs
+health	chirurgie-esthetique	# chirurgie esthétique
+health	enroue	# enroué
 leisure	faire-la-fete	# faire la fête
 emotions	faire-la-fete	# faire la fête
+emotions	mal-du-pays	# mal du pays
+emotions	fou-rire	# fou rire
+emotions	ame-soeur	# âme sœur
+emotions	etat-d-esprit	# état d'esprit
 leisure	prendre-une-photo	# prendre une photo
 travel	prendre-une-photo	# prendre une photo
 daily	perdre-du-temps	# perdre du temps
 work	perdre-du-temps	# perdre du temps
 money	gagner-de-l-argent	# gagner de l'argent
 work	gagner-de-l-argent	# gagner de l'argent
+work	vue-d-ensemble	# vue d'ensemble
+work	matiere-premiere	# matière première
+work	siege-social	# siège social
+work	garde-du-corps	# garde du corps
+work	perte-de-temps	# perte de temps
+work	femme-au-foyer	# femme au foyer
+work	lieu-de-travail	# lieu de travail
 education	poser-une-question	# poser une question
 tech	laisser-un-message	# laisser un message
 tech	lx-brancher-verb	# brancher
 tech	lx-debrancher-verb	# débrancher
+tech	faute-de-frappe	# faute de frappe
+tech	page-d-accueil	# page d'accueil
+tech	fond-d-ecran	# fond d'écran
 daily	venir-chercher	# venir chercher
 travel	venir-chercher	# venir chercher
 travel	bon-retour	# bon retour !
@@ -3040,26 +3075,59 @@ shopping	c-est-tout	# c'est tout
 people	qui-est-ce	# qui est-ce ?
 people	qu-est-ce-que-tu-fais	# qu'est-ce que tu fais ? / qu'est-ce que vous faites ?
 town	ou-vas-tu	# où vas-tu ? / où allez-vous ?
+town	sortie-de-secours	# sortie de secours
+town	pate-de-maisons	# pâté de maisons
 travel	ou-vas-tu	# où vas-tu ? / où allez-vous ?
 daily	hier-soir	# hier soir
 dates	hier-soir	# hier soir
 daily	en-ce-moment	# en ce moment
 dates	en-ce-moment	# en ce moment
+dates	annee-scolaire	# année scolaire
 daily	faire-la-lessive	# faire la lessive
 housing	faire-la-lessive	# faire la lessive
 education	faire-ses-devoirs	# faire ses devoirs
 education	arts-plastiques	# arts plastiques
 education	cours-magistral	# cours magistral
+education	point-d-interrogation	# point d'interrogation
+education	point-d-exclamation	# point d'exclamation
+education	trait-d-union	# trait d'union
+education	annee-scolaire	# année scolaire
 daily	faire-ses-devoirs	# faire ses devoirs
 daily	faire-son-lit	# faire son lit
 housing	faire-son-lit	# faire son lit
 leisure	faire-un-tour	# faire un tour
+leisure	temps-libre	# temps libre
+leisure	montagnes-russes	# montagnes russes
+leisure	machine-a-coudre	# machine à coudre
+leisure	feu-de-camp	# feu de camp
+leisure	tapis-roulant	# tapis roulant
 daily	sortir-les-poubelles	# sortir les poubelles
+daily	temps-libre	# temps libre
 housing	sortir-les-poubelles	# sortir les poubelles
 housing	chasse-d-eau	# chasse d'eau
 housing	baie-vitree	# baie vitrée
+housing	table-de-nuit	# table de nuit
+housing	courant-d-air	# courant d'air
+housing	machine-a-coudre	# machine à coudre
+housing	maison-de-campagne	# maison de campagne
+housing	chambre-d-amis	# chambre d'amis
+housing	papier-peint	# papier peint
 people	freres-et-soeurs	# frères et sœurs
+people	lune-de-miel	# lune de miel
+people	sens-de-l-humour	# sens de l'humour
+people	point-faible	# point faible
+people	point-fort	# point fort
+people	nom-de-jeune-fille	# nom de jeune fille
+people	arbre-genealogique	# arbre généalogique
+people	langue-des-signes	# langue des signes
+people	bon-sens	# bon sens
+people	femme-au-foyer	# femme au foyer
+people	tutoiement	# tutoiement
+people	vouvoiement	# vouvoiement
 money	compte-en-banque	# compte en banque
+money	piece-de-monnaie	# pièce de monnaie
+money	argent-de-poche	# argent de poche
+money	matiere-premiere	# matière première
 travel	france	# France
 travel	quebec	# Québec
 travel	canada	# Canada
@@ -3097,3 +3165,12 @@ travel	afrique	# Afrique
 travel	asie	# Asie
 travel	amerique	# Amérique
 travel	fuseau-horaire	# fuseau horaire
+travel	lune-de-miel	# lune de miel
+travel	sens-de-l-orientation	# sens de l'orientation
+travel	mal-du-pays	# mal du pays
+travel	marche-arriere	# marche arrière
+travel	sortie-de-secours	# sortie de secours
+travel	gilet-de-sauvetage	# gilet de sauvetage
+travel	tapis-roulant	# tapis roulant
+travel	moyen-de-transport	# moyen de transport
+travel	poids-lourd	# poids lourd

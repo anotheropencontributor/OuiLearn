@@ -1588,6 +1588,7 @@ chut	lx-choir-verb
 chuter	
 chuté	lx-chuter-verb
 châtaignes	lx-chataigne-noun
+châtaigniers	chataignier
 château	
 châtier	
 châtié	lx-chatier-verb
@@ -1812,6 +1813,7 @@ compléter
 compose	lx-composer-verb
 compost	
 composter	
+composteur	
 composé	lx-composer-verb lx-compose-noun
 compote	
 comprenais	lx-comprendre-verb
@@ -3238,6 +3240,7 @@ enrhumer
 enrichi	lx-enrichir-verb
 enroula	lx-enrouler-verb
 enroule	lx-enrouler-verb
+enroué	
 enseignant	lx-enseignant-noun lx-enseigner-verb
 enseignante	lx-enseignant-noun
 enseigne	lx-enseigne-noun lx-enseigner-verb
@@ -9076,6 +9079,7 @@ tulle
 tuque	
 tut	lx-taire-verb
 tutoie	lx-tutoyer-verb
+tutoiement	
 tutoyer	
 tutoyé	lx-tutoyer-verb
 tué	lx-tuer-verb

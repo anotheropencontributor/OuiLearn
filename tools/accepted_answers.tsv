@@ -13,6 +13,9 @@
 # card's own meanings already take when typed (BundledDeckTest fails on those). A sentence card takes
 # another translation of its whole sentence. Keep the rows sorted by id. Apply with
 # tools/apply_accepted_answers.py, and the sentence cards with tools/build_sentences.py.
+a-base-de	based on
+a-base-de	made of
+a-base-de	made with
 a-bientot	talk to you soon
 a-bientot	speak soon
 a-bientot	talk soon
@@ -29,6 +32,10 @@ a-carreaux	tartan
 a-carreaux	with a check pattern
 a-carreaux	checky
 a-carreaux	squared
+a-ce-moment-la	just then
+a-ce-moment-la	at that point
+a-ce-moment-la	back then
+a-ce-moment-la	right then
 a-ce-soir	till tonight
 a-ce-soir	until tonight
 a-ce-soir	till this evening
@@ -41,6 +48,7 @@ a-chaque-jour-suffit-sa-peine	let's take one day at a time
 a-chaque-jour-suffit-sa-peine	take it day by day
 a-chaque-jour-suffit-sa-peine	take one day at a time
 a-chaque-jour-suffit-sa-peine	sufficient unto the day is the evil thereof
+a-cloche-pied	on one foot
 a-condition-de	on condition that
 a-condition-de	on condition of
 a-condition-de	only if
@@ -76,6 +84,7 @@ a-coup-sur	undoubtedly
 a-coup-sur	for certain
 a-coup-sur	without doubt
 a-coups-de	by dint of
+a-court-terme	in the short run
 a-croquer	cute
 a-croquer	gorgeous
 a-defaut-de	in default of
@@ -89,6 +98,12 @@ a-demain	talk to you tomorrow
 a-demain	catch you tomorrow
 a-dessein	deliberately
 a-dessein	by design
+a-deux-pas	just round the corner
+a-deux-pas	just around the corner
+a-deux-pas	a short walk away
+a-deux-pas	very near
+a-deux-pas	very close by
+a-deux-pas	a stone's throw from
 a-droite	on the right-hand side
 a-droite	to the right-hand side
 a-en-croire	going by
@@ -108,6 +123,13 @@ a-en-juger-par	if we go by
 a-en-juger-par	to judge from
 a-en-juger-par	if you go by
 a-fendre-l-ame	heartbreaking
+a-fond	fully
+a-fond	totally
+a-fond	completely
+a-fond	all the way
+a-fond	at full speed
+a-fond	full blast
+a-fond	to the full
 a-force-de	by constantly
 a-force-de	by doing something over and over
 a-gauche	on the left-hand side
@@ -122,6 +144,7 @@ a-grands-coups-de	with large doses of
 a-grands-coups-de	with heavy blows of
 a-grands-coups-de	with a lot of
 a-grands-coups-de	with a great deal of
+a-jamais	eternally
 a-jeun	fasting
 a-jeun	fasted
 a-jeun	having eaten nothing
@@ -133,16 +156,60 @@ a-juste-titre	for good reason
 a-juste-titre	with just cause
 a-juste-titre	quite rightly
 a-juste-titre	quite rightly so
+a-l-abri	under cover
+a-l-abri	in a safe place
+a-l-abri	sheltered from
+a-l-abri	protected from
+a-l-abri	out of danger
 a-l-aide	help me
 a-l-aide	somebody help
 a-l-aide	please help
 a-l-aide	someone help
+a-l-ancienne	old-style
+a-l-ancienne	traditionally
+a-l-ancienne	old-fashioned
+a-l-ancienne	in the traditional way
+a-l-ancienne	traditional-style
+a-l-arret	stopped
+a-l-arret	at a stop
+a-l-arret	switched off
+a-l-arret	standing still
+a-l-arret	idle
+a-l-avance	ahead of time
 a-l-avenir	going forward
+a-l-ecart	to one side
+a-l-ecart	aside
+a-l-ecart	out of the way
+a-l-ecart	at a distance
 a-l-emporte-piece	categorical
 a-l-emporte-piece	cutting
 a-l-emporte-piece	incisive
+a-l-endroit	right side out
+a-l-endroit	right side up
+a-l-envers	the wrong way round
+a-l-envers	the wrong way up
+a-l-envers	the wrong way around
+a-l-envers	the wrong way out
+a-l-envers	in reverse
+a-l-etroit	squeezed in
+a-l-etroit	in cramped conditions
+a-l-etroit	crammed in
+a-l-etroit	cramped for space
+a-l-exception-de	except
+a-l-exception-de	apart from
+a-l-exception-de	other than
+a-l-exception-de	bar
 a-l-exterieur	on the outside
 a-l-exterieur	out of doors
+a-l-heure-actuelle	at the moment
+a-l-heure-actuelle	currently
+a-l-heure-actuelle	right now
+a-l-heure-actuelle	presently
+a-l-heure-actuelle	at this time
+a-l-instant	a moment ago
+a-l-instant	this very moment
+a-l-instant	this instant
+a-l-instant	a second ago
 a-l-insu-de	behind someone's back
 a-l-insu-de	unbeknownst to
 a-l-insu-de	unknown to
@@ -156,12 +223,19 @@ a-l-interieur	on the inside
 a-l-interieur	within
 a-l-inverse	the other way round
 a-l-inverse	the other way around
+a-l-occasion	occasionally
+a-l-occasion	some time
+a-l-occasion	now and then
+a-l-occasion	from time to time
+a-l-oeil-nu	with the unaided eye
 a-la-belle-etoile	to sleep in the open air
 a-la-belle-etoile	to sleep outdoors
 a-la-belle-etoile	to sleep outside
 a-la-belle-etoile	to sleep out
 a-la-belle-etoile	to sleep outdoors under the stars
 a-la-belle-etoile	to sleep under the open sky
+a-la-carte	made to order
+a-la-carte	off the menu
 a-la-fin	eventually
 a-la-fois	at once
 a-la-fois	simultaneously
@@ -169,6 +243,9 @@ a-la-fois	all at once
 a-la-fois	both at once
 a-la-fois	at one and the same time
 a-la-fois	both at the same time
+a-la-hate	in a hurry
+a-la-hate	in a rush
+a-la-hate	hurriedly
 a-la-limite	at a pinch
 a-la-limite	if it comes to it
 a-la-limite	if necessary
@@ -198,6 +275,7 @@ a-la-recherche-de	on the lookout for
 a-la-recherche-de	seeking
 a-la-recherche-de	in quest of
 a-la-recherche-de	on the hunt for
+a-la-retraite	in retirement
 a-la-rigueur	at a push
 a-la-rigueur	if necessary
 a-la-rigueur	if absolutely necessary
@@ -210,6 +288,13 @@ a-la-tienne	your good health
 a-la-traine	trailing behind
 a-la-traine	behind
 a-la-traine	falling behind
+a-la-une	front-page
+a-la-une	making headlines
+a-la-une	front-page news
+a-la-va-vite	hastily
+a-la-va-vite	in a slapdash way
+a-la-va-vite	sloppily
+a-la-va-vite	in a hurry
 a-la-verite	in truth
 a-la-verite	truth be told
 a-la-verite	truthfully
@@ -218,10 +303,21 @@ a-la-verite	as a matter of fact
 a-la-verite	to be honest
 a-la-verite	to be truthful
 a-la-verite	to tell you the truth
+a-long-terme	in the long run
+a-louer	for hire
+a-ma-connaissance	to the best of my knowledge
+a-merveille	marvellously
+a-merveille	beautifully
+a-merveille	like a dream
+a-merveille	wonderfully well
 a-mesure-que	as and when
 a-mesure-que	gradually as
 a-mi-chemin	at the halfway point
 a-mi-chemin	halfway there
+a-moitie	halfway
+a-moitie	half-way
+a-moitie	partly
+a-moitie-prix	for half the price
 a-mon-avis	if you ask me
 a-mon-avis	in my view
 a-mon-avis	to my mind
@@ -241,6 +337,7 @@ a-part	on the side
 a-partir-du-moment-ou	from the time
 a-partir-du-moment-ou	provided that
 a-partir-du-moment-ou	since
+a-perte-de-vue	as far as one can see
 a-peu-pres	approximately
 a-peu-pres	around
 a-peu-pres	nearly
@@ -253,6 +350,9 @@ a-pied	by foot
 a-pied	walking
 a-pied	by walking
 a-plat	run-down
+a-plat-ventre	on one's stomach
+a-plat-ventre	on one's front
+a-plat-ventre	lying on one's stomach
 a-plus-tard	catch you later
 a-plus-tard	later
 a-plus-tard	see ya later
@@ -261,6 +361,10 @@ a-plus-tard	talk to you later
 a-poil	in the buff
 a-poil	in the nude
 a-poil	starkers
+a-portee-de-main	within arm's reach
+a-portee-de-main	to hand
+a-portee-de-main	handy
+a-premiere-vue	on the face of it
 a-priori	at first sight
 a-priori	as far as I know
 a-priori	in theory
@@ -273,6 +377,8 @@ a-propos	on the subject of
 a-propos	incidentally
 a-propos	with regard to
 a-propos	as regards
+a-quatre-pattes	on hands and knees
+a-quatre-pattes	crawling
 a-quelle-heure	at which time
 a-quelle-heure	at what hour
 a-quoi-bon	what good is it to
@@ -281,6 +387,10 @@ a-quoi-bon	why bother
 a-quoi-bon	what's the good of
 a-quoi-bon	what good is
 a-quoi-bon	what's the use in
+a-reculons	walking backwards
+a-reculons	unwillingly
+a-reculons	half-heartedly
+a-reculons	in reverse
 a-savoir	i.e.
 a-savoir	that is
 a-savoir	specifically
@@ -318,6 +428,11 @@ a-tantot	see you shortly
 a-tantot	see you later on
 a-tantot	until later
 a-tantot	catch you later
+a-tatons	gropingly
+a-tatons	by touch
+a-tatons	groping
+a-tatons	groping one's way
+a-tatons	fumbling
 a-tel-point-que	to such a point that
 a-tel-point-que	to the point that
 a-tel-point-que	so much that
@@ -335,6 +450,9 @@ a-tort-et-a-travers	recklessly
 a-tort-et-a-travers	without thinking about it
 a-tort-et-a-travers	at random
 a-tort-et-a-travers	haphazardly
+a-tour-de-role	by turns
+a-tour-de-role	one after the other
+a-tour-de-role	each in turn
 a-tout-a-l-heure	see you in a little while
 a-tout-a-l-heure	see you in a while
 a-tout-a-l-heure	see you shortly
@@ -345,8 +463,24 @@ a-tout-de-suite	see you in a moment
 a-tout-de-suite	see you in a second
 a-tout-de-suite	see you shortly
 a-tout-de-suite	see you in a bit
+a-tout-hasard	by any chance
+a-tout-moment	any time
+a-tout-moment	anytime
 a-tout-prix	at any cost
 a-tout-prix	at any price
+a-toute-allure	flat out
+a-toute-allure	very fast
+a-toute-vitesse	flat out
+a-toute-vitesse	very fast
+a-vie	lifelong
+a-voix-basse	in a whisper
+a-voix-basse	under one's breath
+a-voix-basse	softly
+a-voix-haute	in a loud voice
+a-volonte	at will
+a-volonte	as many as one likes
+a-volonte	as much as you like
+a-volonte	as much as you want
 a-vrai-dire	to be honest
 a-vrai-dire	truth be told
 a-vrai-dire	to be frank
@@ -423,6 +557,7 @@ allons-y	let's get started
 allons-y	off we go
 allons-y	here we go
 alors-que	although
+ame-soeur	kindred spirit
 amerique	Americas
 amuse-toi-bien	have a good time
 amuse-toi-bien	enjoy yourselves
@@ -443,6 +578,7 @@ anguille-sous-roche	I smell a rat
 anguille-sous-roche	there's something suspicious
 anguille-sous-roche	something's up
 anguille-sous-roche	something fishy is going on
+annee-scolaire	academic year
 annonciateur	foreshadowing
 annonciateur	portending
 anthropophagie	anthropophagy
@@ -482,6 +618,7 @@ araignee-au-plafond	to have a loose screw
 araignee-au-plafond	to be off one's rocker
 archives	archive
 archives	records
+argent-de-poche	spending money
 arobase	at symbol
 arome	flavour
 arreter-de	to cease
@@ -548,6 +685,7 @@ au-bout-du-rouleau	to be shattered
 au-cas-ou	in the event that
 au-cas-ou	if by any chance
 au-cas-ou	in the case where
+au-chaud	where it's warm
 au-chomage	jobless
 au-chomage	on the dole
 au-chomage	out of a job
@@ -557,6 +695,9 @@ au-contraire	contrarily
 au-contraire	just the opposite
 au-contraire	far from it
 au-contraire	to the contrary
+au-cours-de	over
+au-cours-de	over the course of
+au-cours-de	throughout
 au-debut	at the start
 au-debut	at the start of
 au-debut	in the beginning
@@ -565,14 +706,29 @@ au-debut	in the beginning of
 au-debut	to start with
 au-debut	at the outset
 au-debut	to begin with
+au-detriment-de	to the disadvantage of
 au-fait	btw
 au-feu	there's a fire
+au-fil-du-temps	with time
+au-fil-du-temps	as time goes on
+au-fil-du-temps	over the years
+au-fil-du-temps	over the course of time
+au-final	ultimately
+au-final	at the end of the day
+au-final	finally
 au-fond	at the end of
 au-fond	in the back
 au-fond	basically
 au-fond	at heart
 au-fond	fundamentally
 au-fond	at bottom
+au-frais	in the cool
+au-frais	somewhere cool
+au-frais	to chill
+au-juste	precisely
+au-juste	just
+au-large	off
+au-large	out to sea
 au-lever-du-jour	at sunrise
 au-lever-du-jour	at the break of day
 au-lever-du-jour	at break of day
@@ -584,6 +740,17 @@ au-loin	far away
 au-loin	in the far distance
 au-loin	afar
 au-loin	off in the distance
+au-maximum	at the most
+au-maximum	a maximum of
+au-maximum	as much as possible
+au-maximum	at the very most
+au-maximum	to the maximum
+au-mieux	in the best case
+au-mieux	for the best
+au-minimum	a minimum of
+au-minimum	as little as possible
+au-minimum	at the very least
+au-minimum	at the least
 au-moment-ou	just when
 au-moment-ou	when
 au-moment-ou	as
@@ -623,13 +790,32 @@ au-point-de	so much so that
 au-point-de	to such an extent that
 au-point-de	to the extent of
 au-point-de	to the point where
+au-point-que	to the extent that
+au-point-que	to the point that
+au-point-que	so much that
 au-prealable	in advance
+au-premier-abord	at first glance
+au-premier-abord	initially
+au-premier-abord	on first meeting
+au-premier-abord	on the face of it
+au-profit-de	to the benefit of
+au-ralenti	slowly
+au-ralenti	at reduced speed
+au-ralenti	ticking over
+au-ralenti	in slow-mo
 au-risque-de	risking
 au-sein-de	inside
 au-sein-de	among
 au-sein-de	amongst
+au-soleil	in the sunshine
+au-sujet-de	on the subject of
+au-sujet-de	regarding
+au-sujet-de	with regard to
 au-telephone	over the phone
 au-telephone	by phone
+au-total	altogether
+au-total	all told
+au-total	overall
 au-voleur	thief
 au-voleur	catch the thief
 aucune-idee	I have no idea
@@ -645,6 +831,8 @@ autant-infinitif	might just as well
 autant-infinitif	you may as well
 autant-infinitif	it's just as well to
 autant-infinitif	one might as well
+autant-que-possible	wherever possible
+autant-que-possible	whenever possible
 autocaravane	camper
 autocaravane	RV
 autocaravane	recreational vehicle
@@ -673,6 +861,10 @@ avant-de-infinitif	prior to
 avant-de-infinitif	before one does
 avant-de-infinitif	before you do
 avant-de-infinitif	prior to doing
+avant-tout	first of all
+avant-tout	primarily
+avant-tout	before anything else
+avant-tout	mainly
 avec-le-recul	in hindsight
 avec-le-recul	in retrospect
 avec-plaisir	gladly
@@ -684,6 +876,7 @@ avec-plaisir	I'd be delighted to
 avine	inebriated
 avoir-a-coeur-de	to be anxious to
 avoir-a-infinitif	to have things to do
+avoir-affaire-a	to deal with
 avoir-beau	however much
 avoir-beau	no matter how hard
 avoir-beau	to do in vain
@@ -706,6 +899,9 @@ avoir-de-la-chance	to have luck
 avoir-de-la-chance	to luck out
 avoir-de-la-chance	to be in good luck
 avoir-de-la-chance	to have good fortune
+avoir-de-la-fievre	to be running a temperature
+avoir-de-la-fievre	to have a high temperature
+avoir-de-la-fievre	to be feverish
 avoir-de-la-peine-a	to have trouble
 avoir-de-la-peine-a	to struggle to
 avoir-de-quoi	to have the means to
@@ -891,6 +1087,9 @@ avoir-le-trac	to have butterflies
 avoir-le-trac	to have nerves
 avoir-le-trac	to feel nervous
 avoir-le-trac	to suffer from stage fright
+avoir-le-vertige	to have vertigo
+avoir-le-vertige	to suffer from vertigo
+avoir-le-vertige	to have a fear of heights
 avoir-les-dents-longues	to be ambitious
 avoir-les-dents-longues	to have great ambitions
 avoir-les-dents-longues	to be hungry for success
@@ -904,6 +1103,9 @@ avoir-les-moyens	to have enough money
 avoir-lieu	to be held
 avoir-lieu	to happen
 avoir-lieu	to occur
+avoir-mal-au-coeur	to be nauseous
+avoir-mal-au-coeur	to feel queasy
+avoir-mal-au-coeur	to feel nauseated
 avoir-mal-aux-cheveux	to be hungover
 avoir-mal-aux-cheveux	to feel hungover
 avoir-peine-a	to find it difficult to
@@ -935,6 +1137,8 @@ avoir-raison-de	to be correct to
 avoir-raison-de	to be right in
 avoir-raison-de	to be correct in
 avoir-raison-de	to be justified in
+avoir-recours-a	to use
+avoir-recours-a	to have recourse to
 avoir-soin-de	to take care of
 avoir-soin-de	to take good care of
 avoir-soin-de	to make sure to
@@ -1141,6 +1345,7 @@ bon-retour	safe trip home
 bon-retour	have a good trip back
 bon-retour	have a safe journey home
 bon-retour	get home safely
+bon-sens	good sense
 bon-voyage	bon voyage
 bon-voyage	enjoy your trip
 bon-voyage	have a good journey
@@ -1209,6 +1414,7 @@ bouvier	drover
 bouvier	herdsman
 bramer	to roar
 bramer	to bellow
+bras-dessus-bras-dessous	with linked arms
 bravo	congratulations
 bravo	good job
 bravo	great job
@@ -1683,8 +1889,13 @@ chaise-haute	baby chair
 chambard	rumpus
 chambard	row
 chambard	din
+chambre-d-amis	guest bedroom
+chambre-d-amis	spare bedroom
 chandeleur	Candlemas Day
 changement-climatique	climatic change
+changer-d-air	to get a change of air
+changer-d-air	to get a change of scenery
+changer-d-air	to have a change of air
 changer-d-avis	to have a change of heart
 changer-d-avis	to change one's opinion
 changer-d-avis	to change opinion
@@ -1702,11 +1913,16 @@ chapeau	nice one
 chapeau	my hat is off to you
 chapeau	great job
 chapeau	I take my hat off to you
+chaque-fois-que	each time
 chasse-d-eau	toilet flush
 chat-dans-la-gorge	to be hoarse
 chat-echaude	once burned, twice shy
 chat-echaude	a burnt child dreads the fire
 chat-echaude	a scalded cat fears cold water
+chataignier	chestnut tree
+chataignier	chestnut
+chateau-fort	medieval castle
+chateau-fort	fortress
 chauffard	dangerous driver
 chauffard	road hog
 chauffard	hit-and-run driver
@@ -1759,6 +1975,7 @@ chiens-de-faience	to stare at each other coldly
 chiens-de-faience	to glare at each other in silence
 chiens-de-faience	to exchange hostile looks
 chiens-de-faience	to give each other dirty looks
+chirurgie-esthetique	aesthetic surgery
 chou-de-bruxelles	sprout
 chou-de-bruxelles	brussel sprout
 chum	mate
@@ -1821,10 +2038,24 @@ combien-ca-coute	how much for that
 combien-de-temps	how much time
 combien-de-temps	for how long
 comedie-musicale	musical comedy
+comme-ca	so
+comme-ca	in this way
+comme-ca	this way
+comme-ca	in that way
+comme-par-hasard	what a coincidence
+comme-par-hasard	surprise surprise
+comme-par-hasard	by coincidence
+comme-par-hasard	just by chance
+comme-prevu	according to plan
+comme-prevu	on schedule
+comme-prevu	as arranged
 comme-si	as if it were
 comme-si	as if it was
 comme-si	just as if
 comme-si	as though it were
+comme-si-de-rien-n-etait	as though nothing had happened
+comme-si-de-rien-n-etait	as if nothing was wrong
+comme-si-de-rien-n-etait	as if nothing were the matter
 comme-tu-veux	as you wish
 comme-tu-veux	whatever you like
 comme-tu-veux	as you please
@@ -1878,6 +2109,12 @@ compagnie-aerienne	airline company
 compagnie-aerienne	air carrier
 compagnon-de-route	travel companion
 componction	compunction
+compostage	ticket stamping
+compostage	ticket validation
+composteur	composter
+composteur	ticket-stamping machine
+composteur	composting bin
+composteur	ticket validator
 compta	books
 compta	accounts department
 compte-minute	timer
@@ -1934,6 +2171,8 @@ copier-coller	copying and pasting
 copieusement	generously
 copieusement	abundantly
 corrigible	correctable
+cote-a-cote	next to each other
+cote-a-cote	alongside each other
 couard-adj	craven
 coucou	hey
 coucou	hiya
@@ -2141,6 +2380,8 @@ coup-sur-coup	in rapid succession
 coup-sur-coup	successively
 coup-sur-coup	in succession
 coup-sur-coup	consecutively
+couper-la-parole	to cut (someone) off
+couper-la-parole	to cut in
 couper-la-poire-en-deux	to find a compromise
 couper-la-poire-en-deux	to meet in the middle
 couper-la-poire-en-deux	to compromise
@@ -2239,6 +2480,11 @@ d-accord	deal
 d-accord	understood
 d-accord	I'm in agreement
 d-accord	got it
+d-affilee	straight
+d-affilee	on end
+d-affilee	running
+d-affilee	non-stop
+d-affilee	at a stretch
 d-ailleurs	by the way
 d-ailleurs	for that matter
 d-ailleurs	moreover
@@ -2257,6 +2503,10 @@ d-autant-plus-que	all the more so given that
 d-autant-plus-que	even more since
 d-autant-plus-que	the more so as
 d-autant-plus-que	even more so since
+d-avance	beforehand
+d-avance	early
+d-avance	upfront
+d-avance	up front
 d-emblee	from the start
 d-emblee	immediately
 d-emblee	straight away
@@ -2281,6 +2531,15 @@ d-ici-a-ce-que	between now and the time
 d-ici-peu	shortly
 d-un-autre-cote	but then
 d-un-autre-cote	but then again
+d-un-jour-a-l-autre	any day
+d-un-jour-a-l-autre	from day to day
+d-un-seul-coup	in one fell swoop
+d-un-seul-coup	all of a sudden
+d-un-seul-coup	at a stroke
+d-une-minute-a-l-autre	any moment now
+d-une-minute-a-l-autre	any minute
+d-une-minute-a-l-autre	any moment
+d-une-minute-a-l-autre	from one minute to the next
 d-une-part-d-autre-part	on one hand… on the other hand
 damer-le-pion	to beat
 damer-le-pion	to outsmart
@@ -2297,6 +2556,10 @@ dans-de-beaux-draps	to be in hot water
 dans-de-beaux-draps	to be in a jam
 dans-l-ensemble	by and large
 dans-l-ensemble	all in all
+dans-l-immediat	for now
+dans-l-immediat	for the moment
+dans-l-immediat	immediately
+dans-l-immediat	in the immediate future
 dans-la-deche	skint
 dans-la-deche	penniless
 dans-la-mesure-ou	inasmuch as
@@ -2327,6 +2590,25 @@ dans-le-cas-ou	in the case that
 dans-le-cas-ou	in the case where
 dans-le-cas-ou	in a case where
 dans-le-cas-ou	should
+dans-le-coin	nearby
+dans-le-coin	round here
+dans-le-coin	in the neighbourhood
+dans-le-coin	near here
+dans-le-doute	if in doubt
+dans-le-doute	in doubt
+dans-le-doute	in case of doubt
+dans-le-pire-des-cas	at worst
+dans-le-pire-des-cas	at the very worst
+dans-le-pire-des-cas	worst case
+dans-le-pire-des-cas	if worst comes to worst
+dans-le-pire-des-cas	in the worst-case scenario
+dans-tous-les-sens	all over the place
+dans-tous-les-sens	in every direction
+dans-tous-les-sens	every way
+dans-un-premier-temps	initially
+dans-un-premier-temps	as a first step
+dans-un-premier-temps	first
+dans-un-premier-temps	in the beginning
 de-bon-coeur	heartily
 de-bon-coeur	wholeheartedly
 de-bon-coeur	with pleasure
@@ -2339,6 +2621,8 @@ de-bon-coeur	with all one's heart
 de-bon-gre	readily
 de-bon-gre	gladly
 de-bon-gre	voluntarily
+de-bonne-foi	honest
+de-bonne-foi	acting in good faith
 de-bonne-heure	at an early hour
 de-bonne-heure	early in the morning
 de-bonne-heure	bright and early
@@ -2354,6 +2638,9 @@ de-charybde-en-scylla	to jump out of the frying pan and into the fire
 de-charybde-en-scylla	to go from bad to worse
 de-charybde-en-scylla	from the frying pan into the fire
 de-coutume	customary
+de-derniere-minute	at the last minute
+de-face	head-on
+de-face	full-face
 de-fil-en-aiguille	little by little
 de-fil-en-aiguille	one thing leads to another
 de-fil-en-aiguille	one thing led to another
@@ -2364,10 +2651,16 @@ de-guerre-lasse	weary of the struggle
 de-guerre-lasse	weary of fighting
 de-guerre-lasse	tired of the struggle
 de-guerre-lasse	having given up the fight
+de-jour-en-jour	by the day
+de-jour-en-jour	with each passing day
+de-jour-en-jour	every day
 de-justesse	barely
 de-justesse	just barely
 de-justesse	by a whisker
 de-justesse	by the skin of one's teeth
+de-l-autre-cote	across
+de-l-autre-cote	to the other side
+de-l-autre-cote	on the opposite side
 de-l-eau-dans-le-gaz	there's trouble in paradise
 de-l-eau-dans-le-gaz	trouble is brewing
 de-l-eau-dans-le-gaz	there's trouble in the air
@@ -2391,6 +2684,7 @@ de-la-part-de-qui	may I ask who's calling
 de-la-part-de-qui	who shall I say is calling
 de-la-part-de-qui	who should I say is calling
 de-la-part-de-qui	who is this
+de-loin	from afar
 de-luxe	luxurious
 de-malheur	damned
 de-malheur	cursed
@@ -2400,6 +2694,9 @@ de-maniere-a	so that
 de-maniere-a	in such a manner as to
 de-maniere-a	in such a way that
 de-maniere-a	in a manner that
+de-mauvaise-foi	dishonest
+de-mauvaise-foi	disingenuous
+de-mauvaise-foi	acting in bad faith
 de-mauvaise-humeur	to be in a foul mood
 de-mauvaise-humeur	to be in a bad temper
 de-meme	in like manner
@@ -2407,12 +2704,15 @@ de-meme	equally
 de-meme	by the same token
 de-meme	in the same vein
 de-meme	in a similar way
+de-nos-jours	today
 de-nouveau	once again
 de-nouveau	once more
 de-nouveau	anew
 de-nouveau	yet again
 de-nouveau	afresh
 de-nouveau	over again
+de-passage	just visiting
+de-passage	on a visit
 de-plus	additionally
 de-plus	besides
 de-plus	furthermore
@@ -2420,9 +2720,19 @@ de-plus	plus
 de-plus	on top of that
 de-plus	further
 de-plus	in addition to that
+de-preference	ideally
+de-preference	for preference
+de-pres	close up
+de-pres	up close
+de-pres	at close range
+de-profil	side-on
+de-profil	side view
 de-propos-delibere	intentionally
 de-renom	famous
 de-renom	well-known
+de-retour	back home
+de-retour	back again
+de-retour	returned
 de-reve	perfect
 de-rien	don't mention it
 de-rien	it's nothing
@@ -2465,6 +2775,10 @@ de-toute-facon	in any event
 de-toute-facon	at any rate
 de-toute-facon	regardless
 de-toute-maniere	either way
+de-travers	askew
+de-travers	at an angle
+de-travers	awry
+de-travers	wrong
 debranchement	disconnecting
 decevoir	to let down
 dechetterie	dump
@@ -2491,6 +2805,8 @@ deloyalement	treacherously
 demailloter	to unswathe
 demander-de	to request to
 demander-de	to request that
+demander-en-mariage	to ask for (someone's) hand in marriage
+demander-en-mariage	to ask (someone) to marry you
 demi-pension	school lunches
 demie-noun	half hour
 demie-noun	semi
@@ -2522,6 +2838,8 @@ depuis-quelque-temps	for some time
 depuis-quelque-temps	for some time past
 depuis-quelque-temps	recently
 depuis-quelque-temps	of late
+depuis-toujours	forever
+depuis-toujours	all one's life
 dernier-ne	youngest
 des-a-present	from now on
 des-croutes-a-manger	to have a lot to learn
@@ -2561,6 +2879,8 @@ des-plus	highly
 des-plus	exceedingly
 des-plus	among the most
 des-plus	one of the most
+des-que-possible	ASAP
+des-que-possible	as soon as one can
 des-tonnes-de	a load of
 desaccoutumance	breaking a habit
 desaccoutumance	breaking of a habit
@@ -2651,6 +2971,9 @@ donner-carte-blanche	to give someone full powers
 donner-carte-blanche	to give a blank cheque
 donner-du-fil-a-retordre	to make things difficult
 donner-du-fil-a-retordre	to give a lot of trouble
+donner-raison	to say (someone) is right
+donner-raison	to back up
+donner-tort	to disagree with
 dormir-comme-un-loir	to sleep like a baby
 dormir-comme-un-loir	to sleep very well
 dormir-comme-un-loir	to sleep like a dormouse
@@ -2707,6 +3030,11 @@ du-fait-que	given that
 du-fait-que	since
 du-jour-au-lendemain	from one day to the next
 du-jour-au-lendemain	suddenly
+du-matin-au-soir	from morning to night
+du-matin-au-soir	all day long
+du-matin-au-soir	from dawn till dusk
+du-moins	or at least
+du-moins	that is
 du-moment-que	so long as
 du-moment-que	provided that
 du-moment-que	given that
@@ -2719,6 +3047,7 @@ eau-de-vie	fruit brandy
 eau-de-vie	spirits
 eau-du-robinet	faucet water
 eau-minerale	bottled water
+eclater-de-rire	to burst into laughter
 ecroulement	downfall
 education-physique	gym
 education-physique	gym class
@@ -2731,12 +3060,16 @@ empecher-de	to keep someone from doing
 emporte-adj	short-tempered
 emporte-adj	fiery
 emporte-adj	hot-tempered
+en-apparence	apparently
+en-apparence	outwardly
+en-apparence	in appearance
 en-attendant	until then
 en-attendant	for the time being
 en-attendant	pending
 en-attendant	for now
 en-attendant	in the interim
 en-attendant	in the meanwhile
+en-avant	ahead
 en-avoir-assez	to be sick of
 en-avoir-le-coeur-net	to know for sure
 en-avoir-le-coeur-net	to be sure
@@ -2782,6 +3115,7 @@ en-avoir-ras-le-bol	to have had it
 en-avoir-ras-le-bol	to be fed up to the back teeth
 en-bas	below
 en-bas	down
+en-bonne-sante	well
 en-cachette	secretly
 en-cachette	on the quiet
 en-cas-de	if there is
@@ -2801,6 +3135,9 @@ en-chair-et-en-os	in person
 en-chair-et-en-os	in flesh and blood
 en-chair-et-en-os	in real life
 en-chair-et-en-os	live and in person
+en-chemin	on one's way
+en-choeur	in unison
+en-choeur	as one
 en-conclusion	to sum up
 en-conclusion	in closing
 en-conclusion	in summary
@@ -2829,6 +3166,8 @@ en-coup-de-vent	in haste
 en-coup-de-vent	very quickly
 en-coup-de-vent	hurriedly
 en-coup-de-vent	for a flying visit
+en-cours	ongoing
+en-cours	current
 en-criant-ciseau	in the blink of an eye
 en-criant-ciseau	very quickly
 en-criant-ciseau	in a jiffy
@@ -2839,6 +3178,7 @@ en-d-autres-termes	to put it another way
 en-d-autres-termes	that is to say
 en-d-autres-termes	put differently
 en-d-autres-termes	to put it differently
+en-debut-de	at the beginning of
 en-decoudre	to have it out with
 en-decoudre	to do battle with
 en-definitive	at the end of the day
@@ -2850,9 +3190,28 @@ en-definitive	in the final analysis
 en-depit-de	notwithstanding
 en-dernier-lieu	last of all
 en-dernier-lieu	in the last place
+en-desordre	messy
+en-desordre	in disorder
+en-dessous-de	beneath
+en-dessous-de	underneath
+en-deuil	mourning
+en-deuil	grieving
 en-direct	in real time
+en-douce	sneakily
+en-douce	secretly
+en-douce	discreetly
+en-douceur	softly
+en-douceur	gradually
+en-echange-de	for
 en-effet	that's true
 en-effet	that's right
+en-entier	entirely
+en-entier	completely
+en-entier	all the way through
+en-entier	whole
+en-entier	from start to finish
+en-especes	cash
+en-especes	with cash
 en-etre-a	to be at the point of
 en-etre-a	to get to the point of
 en-etre-a	to have reached the point of
@@ -2890,6 +3249,13 @@ en-faire-tout-un-plat	to make a big deal of something
 en-faire-tout-un-plat	to make a big deal of it
 en-faire-toute-une-histoire	to make a song and dance about it
 en-faire-un-drame	to make a big deal of it
+en-famille	with the family
+en-famille	with family
+en-feu	burning
+en-feu	ablaze
+en-feu	alight
+en-file-indienne	one behind the other
+en-fin-de	towards the end of
 en-fin-de-compte	at the end of the day
 en-fin-de-compte	when all is said and done
 en-fin-de-compte	finally
@@ -2901,6 +3267,9 @@ en-fleur	blooming
 en-fleur	in blossom
 en-fleur	in full bloom
 en-fleur	in full flower
+en-fonction-de	based on
+en-fonction-de	as a function of
+en-fonction-de	in accordance with
 en-forgeant	it's by forging that one becomes a blacksmith
 en-forgeant	you learn by doing
 en-forgeant	practice makes a master
@@ -2915,6 +3284,7 @@ en-general	as a rule
 en-general	as a general rule
 en-general	by and large
 en-general	in most cases
+en-greve	striking
 en-gros	broadly speaking
 en-gros	more or less
 en-gros	roughly speaking
@@ -2925,10 +3295,23 @@ en-gros	on the whole
 en-haut	on top
 en-haut	above
 en-haut	up
+en-jeu	at risk
+en-jeu	on the line
+en-l-air	up in the air
+en-l-air	into the air
+en-l-air	upwards
 en-l-occurrence	in this instance
 en-l-occurrence	in this particular case
 en-l-occurrence	in this situation
 en-l-occurrence	in the present case
+en-larmes	crying
+en-larmes	tearful
+en-liberte	at large
+en-liberte	at liberty
+en-liberte	running free
+en-liberte	roaming free
+en-liquide	cash
+en-liquide	with cash
 en-masse	lots
 en-masse	a ton
 en-masse	tons
@@ -2936,17 +3319,26 @@ en-masse	a whole lot
 en-masse	lots of
 en-masse	plenty of
 en-masse	a lot of
+en-matiere-de	in terms of
+en-matiere-de	in the field of
+en-matiere-de	with regard to
+en-matiere-de	in matters of
+en-matiere-de	regarding
 en-meme-temps	at once
 en-meme-temps	simultaneously
 en-meme-temps	concurrently
 en-meme-temps	all at the same time
 en-meme-temps	at the same moment
+en-miettes	smashed to pieces
+en-miettes	to pieces
+en-miettes	shattered
 en-outre	additionally
 en-outre	besides
 en-outre	in addition
 en-outre	what's more
 en-outre	on top of that
 en-outre	plus
+en-paix	at peace
 en-participe-present	upon doing
 en-participe-present	on doing
 en-participe-present	when doing
@@ -2955,6 +3347,7 @@ en-particulier	specifically
 en-particulier	notably
 en-particulier	more particularly
 en-particulier	more specifically
+en-partie	partially
 en-plein	in the midst of
 en-plein	right in the middle of
 en-plein	right in the middle
@@ -2995,6 +3388,10 @@ en-profiter-pour	to grab the opportunity to
 en-profiter-pour	to use this opportunity to
 en-profiter-pour	to take this opportunity to
 en-profiter-pour	to make the most of it to
+en-quelque-sorte	as it were
+en-quelque-sorte	sort of
+en-quelque-sorte	kind of
+en-quelque-sorte	in a manner of speaking
 en-raison-de	on account of
 en-raison-de	on the grounds of
 en-raison-de	as a result of
@@ -3017,10 +3414,13 @@ en-resume	summing up
 en-resume	summarising
 en-revanche	by contrast
 en-revanche	in contrast
+en-route	on one's way
 en-rupture-de-stock	sold out
 en-semaine	on a weekday
 en-semaine	in the week
 en-semaine	on weeknights
+en-solde	reduced
+en-solde	at a reduced price
 en-somme	basically
 en-somme	in sum
 en-somme	to sum up
@@ -3031,18 +3431,29 @@ en-somme	in summary
 en-somme	on the whole
 en-somme	in a word
 en-souffrance	overdue
+en-sueur	in a sweat
+en-sueur	sweaty
+en-sueur	dripping with sweat
 en-tant-que	as a
 en-tant-que	in the role of
 en-tant-que	in the capacity of
+en-temps-normal	usually
+en-temps-normal	in normal times
+en-temps-normal	in normal circumstances
+en-temps-normal	ordinarily
 en-tout-cas	anyhow
 en-tout-cas	in any event
 en-tout-cas	regardless
 en-tout-cas	in all events
 en-tout-cas	whatever the case
 en-tout-cas	at all events
+en-travers	crosswise
 en-trombe	at full speed
 en-trombe	in a rush
 en-trombe	at breakneck speed
+en-trop	surplus
+en-trop	in excess
+en-trop	left over
 en-un-clin-d-oeil	in a flash
 en-un-clin-d-oeil	in no time
 en-un-clin-d-oeil	in no time at all
@@ -3079,6 +3490,12 @@ en-venir-a	to resort to
 en-venir-a	to reach the point of
 en-venir-a	to come round to
 en-vie	living
+en-ville	to town
+en-ville	in the city
+en-ville	downtown
+en-vitesse	fast
+en-vitesse	in a rush
+en-vitesse	at speed
 en-voie-de-disparition	threatened with extinction
 en-voie-de-disparition	in danger of extinction
 en-voie-de-disparition	on the way out
@@ -3123,9 +3540,16 @@ encore-faut-il	but one must
 encore-faut-il	you still need to
 encore-faut-il	one still needs to
 encore-faut-il	one must still
+encore-une-fois	once more
+encore-une-fois	again
+encore-une-fois	yet again
 encrasser	to clog
 enerve	angry
 ennemi-adj	hostile
+enroue	husky
+enroue	croaky
+entre-autres	inter alia
+entre-autres	for one
 entre-chien-et-loup	dusk
 entre-chien-et-loup	twilight
 entre-chien-et-loup	at twilight
@@ -3149,6 +3573,10 @@ essayer-de	to try and
 essayer-de	to make an attempt to
 essayer-de	to endeavour to
 essayer-de	to try and do
+et-ainsi-de-suite	and so forth
+et-ainsi-de-suite	and so on and so forth
+et-ainsi-de-suite	etc.
+et-ainsi-de-suite	et cetera
 et-alors	what of it
 et-alors	who cares
 et-alors	what about it
@@ -3174,6 +3602,9 @@ etant-donne-que	seeing as
 etant-donne-que	seeing that
 etant-donne-que	as
 etant-donne-que	seeing how
+etat-d-esprit	mindset
+etat-d-esprit	mentality
+etat-d-esprit	spirit
 etats-unis	USA
 etats-unis	US
 etats-unis	America
@@ -3484,6 +3915,7 @@ experimentation	experiment
 explicable	explainable
 extraterrestre-adj	from outer space
 extrinsequement	externally
+face-a-face	opposite each other
 factionnaire	sentinel
 faillir	to come close to doing
 faim-de-loup	I could eat a horse
@@ -3502,6 +3934,9 @@ faire-amende-honorable	to admit one was wrong
 faire-amende-honorable	to admit one's mistakes
 faire-amende-honorable	to eat humble pie
 faire-amende-honorable	to admit one's wrongs
+faire-appel-a	to appeal to
+faire-appel-a	to turn to
+faire-appel-a	to use the services of
 faire-attention	to be careful of
 faire-attention	to beware
 faire-attention	to look out
@@ -3528,21 +3963,32 @@ faire-confiance	to put one's trust in
 faire-connaissance	to become acquainted
 faire-connaissance	to get acquainted
 faire-connaissance	to make someone's acquaintance
+faire-de-la-peine	to hurt
+faire-de-la-peine	to sadden
+faire-de-la-peine	to hurt (someone's) feelings
+faire-de-la-peine	to grieve
 faire-de-son-mieux	to try one's best
 faire-de-son-mieux	to do the best one can
 faire-de-son-mieux	to do one's utmost
 faire-de-son-mieux	to do as well as one can
 faire-de-son-mieux	to try as hard as one can
 faire-de-son-mieux	to do one's level best
+faire-des-betises	to misbehave
+faire-des-betises	to do silly things
+faire-des-betises	to get into mischief
+faire-des-betises	to play up
 faire-des-pieds-et-des-mains	to bend over backwards
 faire-des-pieds-et-des-mains	to do everything one can
 faire-des-pieds-et-des-mains	to do one's utmost
 faire-des-pieds-et-des-mains	to do everything possible
 faire-des-pieds-et-des-mains	to pull out all the stops
 faire-des-pieds-et-des-mains	to go to great lengths
+faire-des-progres	to get better
 faire-du-boudin	to be in a sulk
 faire-du-boudin	to pout
 faire-du-boudin	to be in a huff
+faire-du-bruit	to make noise
+faire-du-mal	to do harm to
 faire-du-pouce	to hitch a ride
 faire-du-pouce	to thumb a lift
 faire-du-pouce	to thumb a ride
@@ -3606,6 +4052,9 @@ faire-la-baboune	to be sulking
 faire-la-baboune	to have the sulks
 faire-la-baboune	to be in a sulk
 faire-la-baboune	to be sulky
+faire-la-difference	to tell apart
+faire-la-difference	to make a difference
+faire-la-difference	to distinguish between
 faire-la-fete	to have a party
 faire-la-fete	to have fun
 faire-la-fete	to have a good time
@@ -3630,6 +4079,10 @@ faire-la-queue	to wait in a queue
 faire-la-queue	to be in the queue
 faire-la-queue	to be in a queue
 faire-la-queue	to stand in the queue
+faire-la-sieste	to nap
+faire-la-sieste	to have a siesta
+faire-la-sieste	to take a siesta
+faire-la-sieste	to have a snooze
 faire-la-sourde-oreille	to pretend not to hear
 faire-la-sourde-oreille	to refuse to listen
 faire-la-sourde-oreille	to act deaf
@@ -3639,6 +4092,8 @@ faire-la-tete	to be sulking
 faire-la-tete	to pout
 faire-la-tete	to be in a huff
 faire-la-tete	to be sulky
+faire-la-vaisselle	to wash up
+faire-la-vaisselle	to wash the dishes
 faire-le-pont	to have a long weekend
 faire-le-pont	to make a long weekend of it
 faire-le-pont	to take a long weekend
@@ -3705,6 +4160,7 @@ faire-un-tour	to go for a stroll
 faire-un-tour	to go for a spin
 faire-un-tour	to take a walk
 faire-un-tour	to have a wander
+faire-une-pause	to pause
 faire-une-promenade	to go for a stroll
 faire-une-promenade	to go on a walk
 faire-une-promenade	to go walking
@@ -3735,6 +4191,8 @@ faute-de	for want of
 faute-de	lacking
 faute-de	in the absence of
 faute-de	not having
+faute-de-frappe	typing mistake
+faute-de-frappe	misprint
 faute-de-quoi	or else
 faute-de-quoi	if not
 faux-jeton	two-faced
@@ -3746,6 +4204,9 @@ feces	droppings
 felicitations	congrats
 felicitations	well done
 felicitations	way to go
+femme-au-foyer	homemaker
+femme-au-foyer	stay-at-home mum
+femme-au-foyer	stay-at-home mother
 fer-a-repasser	clothes iron
 fer-a-repasser	flat iron
 fermer-les-yeux-sur	to close one's eyes to
@@ -3821,6 +4282,9 @@ flippant	freaky
 flippant	spooky
 flippant	disturbing
 florilege	collection
+fond-d-ecran	screen background
+fond-d-ecran	desktop background
+fond-d-ecran	background
 fontaine-a-eau	water cooler
 force-est-de-constater	it must be noted that
 force-est-de-constater	there's no denying that
@@ -3850,6 +4314,10 @@ fou-de-rage	livid
 fou-de-rage	hopping mad
 fou-de-rage	seething
 fou-de-rage	mad with anger
+fou-rire	giggles
+fou-rire	fit of laughter
+fou-rire	giggling fit
+fou-rire	laughing fit
 fourmis-dans-les-jambes	to have pins and needles
 fourmis-dans-les-jambes	to have ants in one's pants
 fourmis-dans-les-jambes	to have restless legs
@@ -4123,6 +4591,8 @@ gagner-de-l-argent	to win money
 gagner-du-temps	to gain time
 gagner-du-temps	to buy time
 gagner-du-temps	to stall
+gagner-sa-vie	to make a living
+gagner-sa-vie	to earn one's living
 gai-comme-un-pinson	as happy as Larry
 gai-comme-un-pinson	happy as a clam
 gai-comme-un-pinson	very happy
@@ -4141,6 +4611,9 @@ garder-la-tete-froide	to stay cool
 garder-la-tete-froide	to remain calm
 garder-la-tete-froide	to stay cool-headed
 garder-la-tete-froide	to keep a clear head
+garder-le-silence	to stay silent
+garder-le-silence	to keep silent
+garder-le-silence	to say nothing
 gardien-de-but	keeper
 gardien-de-but	goaltender
 gare-routiere	bus terminal
@@ -4156,6 +4629,7 @@ gazouillement	warbling
 geant-noun	giantess
 gelee-blanche	frost
 gene-embarrassment	awkwardness
+gilet-de-sauvetage	life vest
 globule-blanc	white cell
 globule-blanc	leucocyte
 glycerol	glycerin
@@ -4182,6 +4656,7 @@ gros-sur-la-patate	to have a heart that is heavy
 gros-sur-la-patate	to be very sad
 gros-sur-la-patate	to be very upset
 gros-sur-la-patate	to be down
+gros-titre	newspaper headline
 grosso-modo	broadly speaking
 grosso-modo	approximately
 grosso-modo	about
@@ -4247,11 +4722,20 @@ hormis	aside from
 hors-d-haleine	breathless
 hors-d-haleine	winded
 hors-d-haleine	panting
+hors-de-portee	beyond reach
 hors-de-question	out of the question
 hors-de-question	no way
 hors-de-question	there is no question of
 hors-de-question	it is out of the question that
 hors-de-question	not a chance
+hors-du-commun	exceptional
+hors-du-commun	remarkable
+hors-du-commun	unusual
+hors-du-commun	uncommon
+hors-service	not working
+hors-service	out of service
+hors-service	out of use
+hors-service	out of commission
 houseau	legging
 huile-sur-le-feu	to add fuel to the flames
 huile-sur-le-feu	to fan the flames
@@ -4653,6 +5137,13 @@ jeter-son-devolu-sur	to choose
 jeter-son-devolu-sur	to have one's heart set on
 jeter-son-devolu-sur	to set one's cap at
 jeter-son-devolu-sur	to go for
+jeter-un-oeil	to have a quick look
+jeter-un-oeil	to glance at
+jeter-un-oeil	to take a quick look
+jeter-un-oeil	to have a look at
+jeter-un-oeil	to take a look at
+jeu-d-enfant	very easy
+jeu-d-enfant	doddle
 jeu-de-societe	parlour game
 jeu-de-societe	party game
 jeu-de-societe	indoor game
@@ -4666,6 +5157,7 @@ joindre-les-deux-bouts	to keep the wolf from the door
 jouer-avec-le-feu	to be playing with fire
 jouer-avec-le-feu	to flirt with danger
 jouer-avec-le-feu	to court danger
+jouer-un-role	to be a factor
 jour-de-l-an	New Year
 jour-de-l-an	1 January
 jour-ferie	federal holiday
@@ -4792,6 +5284,7 @@ la-pluie-et-le-beau-temps	to be the boss
 la-pluie-et-le-beau-temps	to have a lot of influence
 la-pluie-et-le-beau-temps	to run the show
 la-pluie-et-le-beau-temps	to have complete control
+la-plupart-du-temps	mostly
 la-prochaine-fois	next time around
 la-tete-sur-les-epaules	to be down-to-earth
 la-tete-sur-les-epaules	to have a good head on one's shoulders
@@ -4817,6 +5310,8 @@ lache-pas	keep at it
 lacher-l-affaire	to drop it
 lacher-l-affaire	to let go
 lacher-l-affaire	to throw in the towel
+lacher-prise	to lose one's grip
+lacher-prise	to loosen one's grip
 lacher-son-fou	to go wild
 lacher-son-fou	to have a blast
 lacher-son-fou	to go crazy
@@ -4825,6 +5320,9 @@ lacher-son-fou	to let off steam
 laicite	separation of church and state
 laicite	secularity
 laicite	secular nature
+laisser-a-desirer	to leave something to be desired
+laisser-a-desirer	to leave much to be desired
+laisser-a-desirer	to be not up to standard
 laisser-entendre	to suggest
 laisser-entendre	to insinuate
 laisser-entendre	to give to understand
@@ -4879,6 +5377,10 @@ le-monde-a-l-envers	the world is upside down
 le-monde-a-l-envers	the world's turned upside down
 le-mouton-noir	the black sheep of the family
 le-mouton-noir	the black sheep in the family
+le-plus-souvent	usually
+le-plus-souvent	most of the time
+le-plus-souvent	mostly
+le-plus-souvent	generally
 le-premier-a	to be first to
 le-premier-a	to be the first one to
 le-premier-a	to be the first person to
@@ -4940,6 +5442,10 @@ les-pieds-sur-terre	to have one's feet firmly on the ground
 les-tenants-et-les-aboutissants	the ins and the outs
 les-tenants-et-les-aboutissants	the full details
 les-tenants-et-les-aboutissants	the whys and wherefores
+les-yeux-fermes	with one's eyes shut
+les-yeux-fermes	eyes closed
+les-yeux-fermes	blindfold
+les-yeux-fermes	in one's sleep
 lettre-adj	educated
 lettre-adj	literate
 lettre-adj	cultivated
@@ -4953,6 +5459,7 @@ librairie	book store
 licite	legal
 lieu-commun	cliché
 lieu-commun	truism
+lieu-de-travail	place of work
 limogeage	firing
 liquide-vaisselle	dishwashing liquid
 liquide-vaisselle	dish detergent
@@ -11440,12 +11947,17 @@ maille-a-partir	to be at loggerheads
 maille-a-partir	to be at loggerheads with someone
 maille-a-partir	to be in conflict
 maille-a-partir	to have a disagreement
+main-dans-la-main	holding hands
 mais-enfin	for goodness' sake
 mais-enfin	for God's sake
 mais-enfin	oh come on
 mais-enfin	for crying out loud
 mais-enfin	for Pete's sake
 mais-enfin	good grief
+maison-de-campagne	country house
+maison-de-campagne	holiday home
+maison-de-campagne	country home
+maison-de-campagne	cottage
 maison-de-retraite	nursing home
 maison-de-retraite	old people's home
 maison-individuelle	single-family home
@@ -11534,12 +12046,14 @@ match-nul	drawn match
 match-nul	tied game
 match-nul	tie game
 maternelle	reception
+matiere-premiere	commodity
 mea-culpa	my bad
 mea-culpa	I'm sorry
 mea-culpa	sorry
 mediatheque	library
 mediatheque	multimedia library
 meilleur-ami	best mate
+meilleurs-voeux	season's greetings
 melioratif	favourable
 melioratif	approving
 meme-longueur-d-onde	to be on the same page
@@ -11562,6 +12076,9 @@ menager-la-chevre-et-le-chou	to play both sides
 menager-la-chevre-et-le-chou	to try to please both sides
 menager-la-chevre-et-le-chou	to keep both sides happy
 menager-la-chevre-et-le-chou	to keep everyone happy
+mener-a-bien	to complete successfully
+mener-a-bien	to bring to a successful conclusion
+mener-a-bien	to complete
 mener-en-bateau	to lead someone down the garden path
 mener-en-bateau	to lead someone on
 mener-en-bateau	to pull someone's leg
@@ -11588,14 +12105,27 @@ merci-infiniment	thank you so very much
 merci-infiniment	thank you a million times
 mere-porteuse	surrogate
 mettre-a-l-epreuve	to try
+mettre-a-la-porte	to kick (someone) out
+mettre-a-la-porte	to show (someone) the door
+mettre-a-la-porte	to dismiss
 mettre-a-sac	to loot
 mettre-a-sac	to plunder
+mettre-au-courant	to inform
+mettre-au-courant	to bring (someone) up to date
+mettre-au-courant	to let (someone) know
 mettre-au-jour	to uncover
 mettre-au-jour	to reveal
 mettre-au-jour	to expose
 mettre-au-jour	to dig up
 mettre-au-monde	to have a baby
 mettre-au-monde	to bear
+mettre-au-point	to finalise
+mettre-au-point	to fine-tune
+mettre-au-point	to work out
+mettre-au-point	to adjust
+mettre-au-point	to devise
+mettre-de-cote	to put by
+mettre-de-cote	to save up
 mettre-de-l-argent-de-cote	to put money by
 mettre-de-l-argent-de-cote	to set money aside
 mettre-de-l-argent-de-cote	to save up
@@ -11623,6 +12153,7 @@ mettre-en-evidence	to bring out
 mettre-en-evidence	to underline
 mettre-en-evidence	to emphasise
 mettre-en-evidence	to reveal
+mettre-en-garde	to caution
 mettre-en-ligne	to post online
 mettre-en-ligne	to post
 mettre-en-ligne	to publish online
@@ -11634,6 +12165,9 @@ mettre-en-peril	to put at risk
 mettre-en-peril	to imperil
 mettre-en-peril	to put in danger
 mettre-en-peril	to put in jeopardy
+mettre-en-place	to establish
+mettre-en-place	to introduce
+mettre-en-place	to implement
 mettre-en-relief	to emphasise
 mettre-en-relief	to underline
 mettre-en-relief	to set off
@@ -11641,6 +12175,7 @@ mettre-en-route	to turn on
 mettre-en-route	to switch on
 mettre-en-route	to set in motion
 mettre-en-route	to get going
+mettre-en-scene	to produce
 mettre-en-terre	to inter
 mettre-en-valeur	to emphasise
 mettre-en-valeur	to enhance
@@ -11648,6 +12183,9 @@ mettre-en-valeur	to showcase
 mettre-en-valeur	to accentuate
 mettre-en-valeur	to bring out
 mettre-en-valeur	to make stand out
+mettre-fin-a	to bring to an end
+mettre-fin-a	to terminate
+mettre-fin-a	to stop
 mettre-hors-de-cause	to absolve
 mettre-hors-de-cause	to declare innocent
 mettre-la-charrue-avant-les-boeufs	to get ahead of oneself
@@ -11674,6 +12212,8 @@ mettre-la-puce	to arouse suspicion
 mettre-la-puce	to raise someone's suspicions
 mettre-la-puce	to arouse suspicions
 mettre-la-puce	to give someone a hint
+mettre-le-feu	to set alight
+mettre-le-feu	to start a fire
 mettre-les-pieds-dans-le-plat	to put one's foot in one's mouth
 mettre-les-points-sur-les-i	to get things straight
 mettre-les-points-sur-les-i	to make it crystal clear
@@ -11802,6 +12342,7 @@ mon-petit-doigt	my little finger told me
 mon-petit-doigt	a little bird tells me
 mon-petit-doigt	I heard on the grapevine
 mon-petit-doigt	I heard it on the grapevine
+montagnes-russes	big dipper
 monter-sur-ses-grands-chevaux	to be on one's high horse
 monter-sur-ses-grands-chevaux	to get all high and mighty
 monter-sur-ses-grands-chevaux	to get up on one's high horse
@@ -11810,6 +12351,12 @@ monter-sur-ses-grands-chevaux	to get high and mighty
 monter-sur-ses-grands-chevaux	to mount one's high horse
 montrealais	Montrealer
 montrealais	Montreal
+mot-a-mot	literally
+mot-a-mot	verbatim
+moyen-de-transport	mode of transport
+moyen-de-transport	form of transport
+moyen-de-transport	means of transportation
+moyen-de-transport	way of getting around
 muet-comme-une-carpe	as quiet as a mouse
 muet-comme-une-carpe	silent as the tomb
 muet-comme-une-carpe	tight-lipped
@@ -11841,6 +12388,8 @@ n-avoir-que-faire-de	to have no need for
 n-avoir-que-faire-de	to have no need of
 n-avoir-que-faire-de	to not care for
 n-avoir-que-faire-de	to not give a damn about
+n-avoir-rien-a-voir	to be unrelated to
+n-avoir-rien-a-voir	to be completely different from
 n-en-demeure-pas-moins	nevertheless
 n-en-demeure-pas-moins	it is nonetheless the case that
 n-en-demeure-pas-moins	still
@@ -12000,6 +12549,7 @@ nerfs-a-fleur-de-peau	to have frayed nerves
 nerfs-a-fleur-de-peau	to be very irritable
 nerfs-a-fleur-de-peau	to be very nervous
 neuf-nine	9
+nez-a-nez	nose to nose
 ni-chaud-ni-froid	I don't care
 ni-chaud-ni-froid	it doesn't bother me
 ni-chaud-ni-froid	it makes no difference to me
@@ -12033,6 +12583,7 @@ nom-d-utilisateur	login
 nom-d-utilisateur	user ID
 nom-de-guerre	pseudonym
 nom-de-guerre	code name
+nom-de-jeune-fille	birth name
 non-croyant	unbelieving
 non-pas-mais	rather than
 non-pas-mais	instead of
@@ -12089,6 +12640,11 @@ odoriferant	aromatic
 odoriferant	odoriferous
 oeil-au-beurre-noir	shiner
 oeil-poche	shiner
+oeuf-au-plat	egg sunny side up
+oeuf-au-plat	sunny-side-up egg
+oeufs-brouilles	scrambled egg
+oeuvre-d-art	artwork
+oeuvre-d-art	piece of art
 offensant	hurtful
 oh-la-la	oh my
 oh-la-la	oh my goodness
@@ -12200,6 +12756,9 @@ par-ailleurs	moreover
 par-ailleurs	on top of that
 par-ailleurs	what's more
 par-ailleurs	otherwise
+par-chance	by luck
+par-chance	by good luck
+par-chance	as luck would have it
 par-coeur	by memory
 par-coeur	from memory
 par-coeur	off by heart
@@ -12210,6 +12769,20 @@ par-consequent	as a result
 par-consequent	thus
 par-consequent	hence
 par-consequent	accordingly
+par-defaut	default
+par-defaut	for lack of anything better
+par-dessus-le-marche	on top of it all
+par-dessus-le-marche	to boot
+par-dessus-le-marche	as well
+par-dessus-le-marche	to top it all
+par-dessus-le-marche	to cap it all
+par-dessus-tout	most of all
+par-dessus-tout	above everything
+par-dessus-tout	above all else
+par-ecrit	in written form
+par-erreur	in error
+par-erreur	mistakenly
+par-erreur	accidentally
 par-exemple	e.g.
 par-exemple	say
 par-exemple	as an example
@@ -12220,6 +12793,14 @@ par-hasard	by coincidence
 par-hasard	coincidentally
 par-hasard	by a coincidence
 par-hasard	perchance
+par-ici	over here
+par-ici	near here
+par-ici	round here
+par-la	over there
+par-la	through there
+par-la	near there
+par-la-meme-occasion	in the process
+par-la-meme-occasion	on the same occasion
 par-la-suite	later
 par-la-suite	after that
 par-la-suite	thereafter
@@ -12227,6 +12808,8 @@ par-la-suite	at a later date
 par-manque-de	due to a lack of
 par-manque-de	due to lack of
 par-manque-de	for want of
+par-moments	sometimes
+par-moments	at moments
 par-quatre-chemins	not to beat around the bush
 par-quatre-chemins	to go straight to the point
 par-quatre-chemins	to get to the point
@@ -12234,6 +12817,11 @@ par-quatre-chemins	to be direct
 par-quatre-chemins	to come straight to the point
 par-quatre-chemins	to cut to the chase
 par-quatre-chemins	to be straightforward
+par-rapport-a	compared to
+par-rapport-a	in comparison with
+par-rapport-a	with regard to
+par-rapport-a	with respect to
+par-rapport-a	relative to
 parachever	to perfect
 parachever	to finish off
 pardon	pardon
@@ -12258,6 +12846,8 @@ participatif	participative
 partir-a-point	to leave in good time
 partir-a-point	to start in good time
 partir-a-point	to set out in good time
+partir-en-vacances	to go away on holiday
+partir-en-vacances	to leave on holiday
 partir-en-vrille	to go pear-shaped
 partir-en-vrille	to go wrong
 partir-en-vrille	to get out of hand
@@ -12353,6 +12943,8 @@ pas-question-de	there's no question of
 pas-question-de	no way
 pas-question-de	out of the question
 pas-question-de	it's out of the question that
+pas-si-vite	slow down!
+pas-si-vite	hold on!
 pas-terrible	not very good
 pas-terrible	not that good
 pas-terrible	not up to much
@@ -12371,10 +12963,18 @@ pas-un-chat	there's not a soul to be seen
 passage-pieton	zebra crossing
 passage-pieton	pedestrian crosswalk
 passe-pass	skeleton key
+passer-a-autre-chose	to change the subject
+passer-a-autre-chose	to go on to something else
+passer-a-table	to sit down to a meal
+passer-a-table	to sit down at the table
+passer-a-table	to sit down to dinner
+passer-a-table	to come to the table
 passer-au-peigne-fin	to scour
 passer-au-peigne-fin	to search with a fine-tooth comb
 passer-de-mode	to go out of style
 passer-de-mode	to become unfashionable
+passer-inapercu	to pass unnoticed
+passer-inapercu	to escape notice
 passer-l-aspirateur	to hoover
 passer-l-aspirateur	to do the hoovering
 passer-l-aspirateur	to vacuum the floor
@@ -12401,6 +13001,8 @@ patate-douce	yam
 pate-a-tartiner	spread
 pate-a-tartiner	chocolate hazelnut spread
 pate-a-tartiner	Nutella
+pate-de-maisons	city block
+pate-de-maisons	block of buildings
 pate-sablee	shortbread pastry
 pate-sablee	sweet pastry
 pate-sablee	shortbread crust
@@ -12442,6 +13044,7 @@ perceuse	electric drill
 perceuse	power drill
 perdre-connaissance	to pass out
 perdre-connaissance	to black out
+perdre-de-vue	to drift apart
 perdre-la-tete	to go crazy
 perdre-la-tete	to lose your mind
 perdre-la-tete	to lose one's mind
@@ -12472,6 +13075,8 @@ permettre-de	to make it possible to
 permettre-de	to give permission to
 permis-adj	authorised
 perpette	life imprisonment
+perte-de-temps	time-waster
+perte-de-temps	loss of time
 petanque	bowls
 petanque	French bowls
 peter-les-plombs	to flip out
@@ -12560,6 +13165,7 @@ plaque-de-cuisson	cookie sheet
 plaque-de-cuisson	oven tray
 plat-principal	main
 plat-principal	entrée
+platane	plane
 plectre	guitar pick
 pleuvoir-des-cordes	it's bucketing down
 pleuvoir-des-cordes	it's pouring down
@@ -12579,6 +13185,8 @@ plus-d-un	quite a few
 plus-d-un	not just one
 plus-jamais	never any more
 plus-jamais	never ever again
+plus-ou-moins	roughly
+plus-ou-moins	approximately
 plus-tard	later on
 plus-tard	at a later time
 plus-tard	later in time
@@ -12586,10 +13194,18 @@ plus-tard	at a later date
 plutot-que	as opposed to
 plutot-que	sooner than
 plutot-que	in preference to
+poids-lourd	lorry
+poids-lourd	truck
+poids-lourd	HGV
+poids-lourd	juggernaut
+point-de-depart	point of departure
 point-de-vue	perspective
 point-de-vue	standpoint
 point-du-jour	first light
 point-du-jour	break of day
+point-faible	weak spot
+point-fort	strong suit
+point-fort	forte
 pois-chiche	garbanzo bean
 poisson-d-avril	April Fool
 poisson-d-avril	April Fool's prank
@@ -12619,6 +13235,8 @@ porter-atteinte-a	to infringe upon
 porter-aux-nues	to heap praise on
 porter-aux-nues	to acclaim
 porter-aux-nues	to praise highly
+porter-bonheur	to be lucky
+porter-bonheur	to bring luck
 porter-le-chapeau	to be the fall guy
 porter-le-chapeau	to take the fall
 porter-le-chapeau	to take the rap
@@ -12628,6 +13246,7 @@ porter-le-chapeau	to take the fall for
 porter-le-chapeau	to carry the blame
 porter-le-chapeau	to be the patsy
 porter-le-chapeau	to be made a scapegoat
+porter-malheur	to be unlucky
 poser-un-lapin	to not show up
 poser-une-colle	to ask a tricky question
 poser-une-colle	to ask a difficult question
@@ -12641,6 +13260,9 @@ poule-mouillee	a coward
 poule-mouillee	a wuss
 poule-mouillee	a chicken-heart
 pour-adj-que	no matter how
+pour-ainsi-dire	virtually
+pour-ainsi-dire	as good as
+pour-ainsi-dire	in a manner of speaking
 pour-autant	it doesn't mean that
 pour-autant	not for all that
 pour-autant-que	as long as
@@ -12660,6 +13282,10 @@ pour-ce-qui-est-de	with regard to
 pour-ce-qui-est-de	with respect to
 pour-ce-qui-est-de	in regard to
 pour-ce-qui-est-de	as to
+pour-commencer	first of all
+pour-commencer	for a start
+pour-commencer	for starters
+pour-commencer	first
 pour-conclure	in conclusion
 pour-conclure	to finish
 pour-conclure	to wrap up
@@ -12696,6 +13322,10 @@ pour-l-amour-de	for love of
 pour-l-amour-de	out of love for
 pour-l-amour-de	because of love for
 pour-l-amour-de	through love of
+pour-l-instant	for the time being
+pour-l-instant	at the moment
+pour-le-moment	for the time being
+pour-le-moment	at the moment
 pour-peu-que	so long as
 pour-une-bouchee-de-pain	dirt cheap
 pour-une-bouchee-de-pain	for almost nothing
@@ -12706,6 +13336,8 @@ pour-une-bouchee-de-pain	for very little
 pour-une-bouchee-de-pain	for a pittance
 pour-une-bouchee-de-pain	at a bargain price
 pour-une-bouchee-de-pain	very cheaply
+pour-une-fois	for a change
+pour-une-fois	just this once
 pourquoi-ne-pas	why don't we
 pourquoi-ne-pas	why don't you
 pourquoi-ne-pas	why shouldn't we
@@ -12742,35 +13374,59 @@ prendre-au-depourvu	to catch unawares
 prendre-au-depourvu	to take by surprise
 prendre-au-depourvu	to take unawares
 prendre-au-depourvu	to catch out
+prendre-conscience	to become aware of
+prendre-conscience	to wake up to
 prendre-dans-ses-bras	to embrace
 prendre-dans-ses-bras	to take into one's arms
 prendre-dans-ses-bras	to give a hug to
+prendre-du-poids	to gain weight
 prendre-du-recul	to take a step back
 prendre-du-recul	to take a step back from
 prendre-du-recul	to get some perspective
 prendre-du-recul	to step back from
 prendre-du-recul	to get perspective
+prendre-du-retard	to run late
+prendre-du-retard	to get behind
+prendre-du-retard	to be delayed
+prendre-en-charge	to take charge of
+prendre-en-charge	to take responsibility for
+prendre-en-charge	to pay for
+prendre-en-charge	to take on
 prendre-en-compte	to consider
 prendre-en-compte	to take account of
 prendre-en-compte	to take into consideration
 prendre-en-compte	to factor in
 prendre-en-compte	to allow for
 prendre-en-consideration	to take into account
+prendre-feu	to burst into flames
+prendre-feu	to go up in flames
+prendre-l-air	to get some air
+prendre-l-air	to go out for some air
+prendre-l-air	to take the air
+prendre-l-air	to get a breath of fresh air
+prendre-la-fuite	to take flight
+prendre-la-fuite	to escape
 prendre-la-mouche	to get in a huff
 prendre-la-mouche	to get offended
 prendre-la-mouche	to go off in a huff
 prendre-la-mouche	to take umbrage
 prendre-la-mouche	to fly off the handle
+prendre-la-parole	to start speaking
+prendre-la-parole	to begin to speak
+prendre-la-parole	to speak up
+prendre-la-peine-de	to go to the trouble of
 prendre-le-taureau	to grab the bull by the horns
 prendre-le-temps-de	to take time to
 prendre-le-temps-de	to make the time to
 prendre-le-temps-de	to make time to
 prendre-le-temps-de	to take time for
+prendre-le-volant	to get behind the wheel
 prendre-les-choses-en-main	to take control
 prendre-les-choses-en-main	to take things in hand
 prendre-les-choses-en-main	to take matters in hand
 prendre-part	to participate (in something)
 prendre-sa-retraite	to go into retirement
+prendre-soin-de	to care for
 prendre-son-pied	to get a kick out of it
 prendre-son-pied	to have a blast
 prendre-son-pied	to really enjoy oneself
@@ -12788,6 +13444,9 @@ prendre-une-douche	to shower
 prends-soin-de-toi	look after yourself
 presentement	now
 pretendre	to allege
+prise-de-conscience	awakening
+prise-de-conscience	wake-up call
+proche-de	near to
 produit-de-beaute	cosmetic product
 professionnel-noun	pro
 professionnel-noun	expert
@@ -13396,6 +14055,9 @@ remettre-en-question	to throw into question
 remettre-en-question	to reconsider
 remettre-en-question	to cast doubt on
 remettre-en-question	to rethink
+remonter-le-moral	to raise (someone's) spirits
+remonter-le-moral	to boost morale
+remonter-le-moral	to lift (someone's) spirits
 remuer-ciel-et-terre	to leave no stone unturned
 remuer-ciel-et-terre	to do everything possible
 remuer-ciel-et-terre	to pull out all the stops
@@ -13412,6 +14074,9 @@ rendre-adjectif	to drive
 rendre-adjectif	to cause to be
 rendre-adjectif	to make someone feel
 rendre-adjectif	to cause to become
+rendre-fou	to drive (someone) insane
+rendre-fou	to make (someone) crazy
+rendre-fou	to drive (someone) up the wall
 rendre-service	to be of service
 rendre-service	to do someone a service
 rendre-service	to help
@@ -13424,6 +14089,10 @@ rendre-son-dernier-souffle	to take one's last breath
 rendre-son-tablier	to resign
 rendre-son-tablier	to hang up one's apron
 rendre-son-tablier	to give in one's notice
+rendre-visite	to go and see
+rendre-visite	to call on
+rentrer-dans-l-ordre	to get back to normal
+rentrer-dans-l-ordre	to return to normal
 reorientation	reorientation
 reorientation	redirection
 repartir-share	to allocate
@@ -13601,6 +14270,12 @@ s-en-prendre-a	to lash out at someone
 s-en-prendre-a	to pick on
 s-en-prendre-a	to go after someone
 s-en-prendre-a	to lay into someone
+s-en-sortir	to manage
+s-en-sortir	to get through it
+s-en-sortir	to make it
+s-en-sortir	to survive
+s-en-sortir	to come through it
+s-en-sortir	to get out of it
 s-en-vouloir-de	to be mad at oneself
 s-en-vouloir-de	to feel guilty about
 s-en-vouloir-de	to be angry at oneself for
@@ -13635,6 +14310,7 @@ sabler-le-champagne	to crack open the champagne
 sabler-le-champagne	to drink champagne
 sabler-le-champagne	to break out the champagne
 sac-poubelle	bin liner
+saigner-du-nez	to bleed from the nose
 sain-et-sauf	unharmed
 sain-et-sauf	unscathed
 sain-et-sauf	uninjured
@@ -13710,6 +14386,9 @@ sans-faire-expres	accidentally
 sans-faire-expres	unintentionally
 sans-faire-expres	not on purpose
 sans-faire-expres	inadvertently
+sans-faute	faultless
+sans-faute	flawless
+sans-faute	perfect
 sans-infinitif	without having done
 sans-le-sou	skint
 sans-le-sou	without a penny
@@ -13736,6 +14415,11 @@ sans-plus	and that's all
 sans-plus	and no more
 sans-plus	and nothing more
 sans-plus	okay
+sans-probleme	without a problem
+sans-probleme	easily
+sans-probleme	without any problem
+sans-probleme	without any problems
+sans-probleme	no problem at all
 sans-raison	for no reason at all
 sans-raison	without a reason
 sans-raison	without any reason
@@ -13839,6 +14523,8 @@ se-faire-avoir	to be taken in
 se-faire-avoir	to be tricked
 se-faire-avoir	to be swindled
 se-faire-avoir	to be fooled
+se-faire-couper-les-cheveux	to have one's hair cut
+se-faire-couper-les-cheveux	to get a haircut
 se-faire-fort-de	to claim to be able to
 se-faire-fort-de	to be confident of one's ability to
 se-faire-fort-de	to pledge to
@@ -14022,6 +14708,10 @@ segmentation	splitting
 segmentation	splitting up
 seize	16
 senegalais	from Senegal
+sens-dessus-dessous	topsy-turvy
+sens-dessus-dessous	in a state of chaos
+sens-dessus-dessous	in disarray
+sens-dessus-dessous	all over the place
 sens-interdit	no entry
 sens-interdit	one-way street
 sens-interdit	wrong way
@@ -14040,6 +14730,7 @@ sept-fois-sa-langue	to think long and hard before speaking
 seriner	to drum into
 seriner	to harp on
 seronegatif	seronegative
+serrer-la-main	to shake (someone's) hand
 service-apres-vente	customer service
 service-apres-vente	after-sales department
 service-apres-vente	customer support
@@ -14073,6 +14764,7 @@ si-jamais	if somehow
 si-je-ne-m-abuse	unless I'm mistaken
 si-je-ne-m-abuse	if I'm not wrong
 si-je-ne-m-abuse	correct me if I'm wrong
+si-possible	if it's possible
 si-seulement	if only I
 si-seulement	I wish
 si-seulement	I just wish
@@ -14084,6 +14776,8 @@ si-tant-est-que	if it's true that
 si-tant-est-que	if indeed it's true that
 si-tant-est-que	if in fact
 sideral	stellar
+siege-social	registered office
+siege-social	HQ
 silence-interj	be quiet
 singulier-noun	singular form
 sinon	apart from that
@@ -14098,6 +14792,8 @@ six	6
 ski-de-fond	cross-country ski
 ski-de-fond	cross-country
 soi-disant-adv	so-called
+soins-intensifs	ICU
+soins-intensifs	intensive care unit
 soit-dit-en-passant	by the by
 soit-dit-en-passant	in passing
 soixante	60
@@ -14114,6 +14810,9 @@ son-mal-en-patience	to sit it out
 son-mal-en-patience	to endure patiently
 sorcellerie	magic
 sorcellerie	wizardry
+sortie-de-secours	fire exit
+sortir-avec	to be going out with
+sortir-avec	to be dating
 sortir-les-poubelles	to put the bins out
 sortir-les-poubelles	to take the bins out
 soude-caustique	sodium hydroxide
@@ -14130,6 +14829,9 @@ sous-pretexte-que	pretending that
 sous-pretexte-que	on a pretext that
 sous-pretexte-que	under the guise that
 sous-pretexte-que	alleging that
+sous-reserve-de	conditional on
+sous-reserve-de	depending on
+sous-reserve-de	provided that
 spadassin	hired assassin
 spadassin	assassin
 spadassin	hitman
@@ -14155,6 +14857,10 @@ supputation	calculation
 sur-ce	thereupon
 sur-ce	whereupon
 sur-ces-entrefaites	at that point
+sur-la-pointe-des-pieds	on one's tiptoes
+sur-la-pointe-des-pieds	on tiptoes
+sur-la-pointe-des-pieds	on the tips of one's toes
+sur-la-pointe-des-pieds	tiptoeing
 sur-le-bout-de-la-langue	on the tip of my tongue
 sur-le-bout-de-la-langue	to be on the tip of one's tongue
 sur-le-bout-de-la-langue	it's on the tip of my tongue
@@ -14169,6 +14875,8 @@ sur-le-coup	right then
 sur-le-coup	at that time
 sur-le-coup	in the moment
 sur-le-coup	immediately
+sur-le-moment	at that moment
+sur-le-moment	just then
 sur-le-pouce	to eat on the go
 sur-le-pouce	to eat on the run
 sur-le-pouce	to grab a bite
@@ -14190,9 +14898,15 @@ sur-le-qui-vive	to be watchful
 sur-le-qui-vive	to be constantly on the alert
 sur-le-qui-vive	to be on constant alert
 sur-le-qui-vive	to be wary
+sur-le-tas	by doing
+sur-mesure	custom-made
+sur-mesure	bespoke
+sur-mesure	tailored
+sur-mesure	custom
 sur-place	for here
 sur-place	on site
 sur-place	on the scene
+sur-rendez-vous	by appointment only
 sur-son-trente-et-un	to be dressed to kill
 sur-son-trente-et-un	to be in one's Sunday best
 sur-son-trente-et-un	to be all dressed up
@@ -14208,6 +14922,8 @@ surtout-que	particularly since
 surtout-que	particularly as
 surtout-que	especially because
 table-basse	low table
+table-de-nuit	night table
+table-de-nuit	bedside cabinet
 tacitement	implicitly
 tacitement	automatically
 tailler-le-bout-de-gras	to chatter
@@ -14266,6 +14982,11 @@ taper-dans-l-oeil	to attract someone's attention
 taper-sur-les-nerfs	to annoy someone
 taper-sur-les-nerfs	to irritate someone
 tapis-brosse	mat
+tapis-roulant	travelator
+tapis-roulant	baggage carousel
+tapis-roulant	running machine
+tapis-roulant	moving walk
+tapis-roulant	baggage belt
 tasse-de-the	not my cup of tea
 tasse-de-the	it isn't my thing
 tasse-de-the	it's not for me
@@ -14276,6 +14997,10 @@ tchin-tchin	good health
 tel-pere-tel-fils	the apple doesn't fall far from the tree
 tel-pere-tel-fils	a chip off the old block
 tel-pere-tel-fils	the apple never falls far from the tree
+tel-quel	as it was
+tel-quel	just as it is
+tel-quel	unchanged
+tel-quel	as they are
 telecopier	to send by fax
 telesiege	ski lift
 tellement-que	to such an extent that
@@ -14298,6 +15023,7 @@ temps-de-chien	filthy weather
 temps-de-chien	miserable weather
 temps-de-chien	nasty weather
 temps-de-chien	horrid weather
+temps-libre	leisure time
 tenir-a	to really want to
 tenir-a	to be attached to
 tenir-a	to be fond of
@@ -14319,6 +15045,9 @@ tenir-a-coeur	to matter a great deal
 tenir-a-l-oeil	to watch someone
 tenir-a-l-oeil	to keep a close eye on
 tenir-a-l-oeil	to keep watch on
+tenir-au-courant	to let (someone) know
+tenir-au-courant	to keep (someone) updated
+tenir-au-courant	to keep (someone) up to date
 tenir-bon	to hang in there
 tenir-bon	to hang on
 tenir-bon	to hold on
@@ -14344,6 +15073,7 @@ tenir-le-coup	to bear up
 tenir-le-coup	to hang on in there
 tenir-le-coup	to pull through
 tenir-le-coup	to hold firm
+tenir-parole	to be as good as one's word
 tenir-sa-langue	to bite one's tongue
 tenir-sa-langue	to keep one's mouth shut
 tenir-sa-langue	to keep quiet
@@ -14409,6 +15139,12 @@ tirer-au-clair	to elucidate
 tirer-au-clair	to shed some light on
 tirer-au-clair	to throw light on
 tirer-au-clair	to get something straight
+tirer-au-sort	to pick at random
+tirer-au-sort	to choose by lot
+tirer-au-sort	to draw at random
+tirer-la-langue	to put one's tongue out
+tirer-la-langue	to stick out one's tongue
+tirer-la-langue	to poke one's tongue out
 tirer-la-pipe	to pull the leg of
 tirer-la-pipe	to kid someone
 tirer-la-pipe	to rib someone
@@ -14482,6 +15218,8 @@ tomber-en-panne	to fail
 tomber-en-panne	to pack up
 tomber-en-panne	to stop working
 tomber-en-panne	to conk out
+tomber-enceinte	to become pregnant
+tomber-enceinte	to fall pregnant
 tomber-malade	to be taken ill
 tomber-malade	to become ill
 tomber-malade	to become sick
@@ -14536,6 +15274,8 @@ tourner-autour-du-pot	to not get to the point
 tourner-en-derision	to deride
 tourner-en-derision	to poke fun at
 tourner-en-ridicule	to mock
+tourner-en-rond	to go around in circles
+tourner-en-rond	to make no headway
 tourner-la-page	to put something behind one
 tourner-la-page	to turn the page
 tourner-la-page	to make a fresh start
@@ -14543,6 +15283,8 @@ tourner-la-page	to start afresh
 tourner-la-page	to put it behind one
 tourner-la-page	to let go
 tourner-la-page	to close the chapter
+tourner-le-dos	to turn one's back
+tourner-le-dos	to have one's back to
 tourner-les-coins-ronds	to take shortcuts
 tourner-les-coins-ronds	to do a sloppy job
 tourner-les-coins-ronds	to do things halfway
@@ -14585,6 +15327,12 @@ tout-adj-que	even though
 tout-adj-que	no matter how
 tout-adj-que	however
 tout-adj-que	though
+tout-au-plus	at most
+tout-au-plus	at the most
+tout-au-plus	tops
+tout-bas	under one's breath
+tout-bas	in a low voice
+tout-bas	quietly
 tout-compte-fait	all in all
 tout-compte-fait	when all is said and done
 tout-compte-fait	in the final analysis
@@ -14618,6 +15366,8 @@ tout-le-temps	continually
 tout-le-temps	continuously
 tout-le-temps	the whole time
 tout-le-temps	the entire time
+tout-nu	completely naked
+tout-nu	in the nude
 tout-seul	alone
 tout-seul	all by oneself
 toute-la-journee	the whole day
@@ -15558,14 +16308,21 @@ tu-parles	my foot
 tu-parles	you're kidding
 tu-parles	no way
 tue-l-amour	mood killer
+tuer-le-temps	to pass the time
 tuque	hat
 tutelle	trusteeship
 tutelle	tutelage
+tutoiement	using tu
+tutoiement	addressing someone as tu
+tutoiement	calling someone tu
+tutoiement	use of tu
 tutoriel	how-to video
 ubuesque	ludicrous
 ubuesque	farcical
 un-coup-de-semonce	a shot across the bows
 un-coup-de-semonce	a stern warning
+un-de-ces-jours	some day
+un-de-ces-jours	someday
 un-instant	one moment (please)
 un-instant	a moment, please
 un-instant	just a second
@@ -15586,6 +16343,11 @@ un-max-de	a ton of
 un-max-de	plenty of
 un-max-de	a whole lot of
 un-one	1
+un-par-un	one at a time
+un-petit-peu	a little
+un-petit-peu	a bit
+un-petit-peu	a tiny bit
+un-petit-peu	slightly
 un-travail-de-fourmi	meticulous work
 un-travail-de-fourmi	a painstaking task
 un-travail-de-fourmi	a meticulous job
@@ -15728,6 +16490,10 @@ vouloir-que	to want that
 vous-n-avez-pas-tort	you're not wrong
 vous-n-avez-pas-tort	you're not wrong, but
 vous-pouvez-m-aider	could you help me
+vouvoiement	using vous
+vouvoiement	addressing someone as vous
+vouvoiement	calling someone vous
+vouvoiement	use of vous
 vouvoyer	to use vous
 vouvoyer	to say vous
 vouvoyer	to call someone vous
@@ -15747,6 +16513,10 @@ vu-que	seeing as how
 vu-que	seeing
 vu-que	given the fact that
 vu-que	in light of the fact that
+vue-d-ensemble	general view
+vue-d-ensemble	overall view
+vue-d-ensemble	big picture
+vue-d-ensemble	overall picture
 web	world wide web
 y-compris	included
 y-compris	also including

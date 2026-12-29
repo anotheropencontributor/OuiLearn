@@ -102,6 +102,9 @@ final class ScreensTests: XCTestCase {
     func testTabs() {
         startPastSetup()
         let tabs = app.tabBars.buttons
+        // At the app's first start the tiles come after the cards, once the texts are read.
+        let text = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Short text")).firstMatch
+        XCTAssertTrue(appears(text, within: 180), "Today has its tiles")
         shoot("today")
 
         // A page pushed on Today's stack, then back with the bar's back button.
@@ -278,8 +281,7 @@ final class ScreensTests: XCTestCase {
         // bars iOS draws change with the page, at once and after the app starts anew, and the
         // first choice still names the device's own look.
         let deviceDark = UIScreen.main.traitCollection.userInterfaceStyle == .dark
-        tabs.element(boundBy: 3).tap()
-        sleep(2)
+        openSettings()
         if tap(labelStartingWith: "Appearance"), tap(labelStartingWith: "Theme"), tap(labelStartingWith: deviceDark ? "Light" : "Dark") {
             shoot("theme-other")
             app.terminate()
@@ -287,8 +289,7 @@ final class ScreensTests: XCTestCase {
             XCTAssertTrue(appears(tabs.firstMatch, within: 60), "the tab bar shows after a new start")
             sleep(3)
             shoot("theme-other-start")
-            tabs.element(boundBy: 3).tap()
-            sleep(2)
+            openSettings()
             // The theme is put back whatever the checks say: the tests after this one share its data.
             if tap(labelStartingWith: "Appearance"), tap(labelStartingWith: "Theme") {
                 shoot("theme-choices")
@@ -303,6 +304,18 @@ final class ScreensTests: XCTestCase {
         } else {
             XCTFail("the theme choices could not be reached")
         }
+    }
+
+    /** Opens Settings from its tab. A stalled simulator can lose the tap, which is then given again. */
+    private func openSettings() {
+        let tab = app.tabBars.buttons.element(boundBy: 3)
+        tab.tap()
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Appearance")).firstMatch
+        if !row.waitForExistence(timeout: 10) {
+            print("LAYOUTNOTE Settings didn't open after the tap on its tab; tapping again")
+            tab.tap()
+        }
+        sleep(2)
     }
 
     /**

@@ -8,7 +8,7 @@ Your progress stays as it is.
 
 ### Phones that fold
 
-- The app is ready for iPhone Duo: it fills the open screen, and half open, cards, questions, and texts split at the fold. It hasn't been tried on the phone itself yet.
+- The iPhone app has a layout for iPhone Duo: it fills the open screen, and half open, cards, questions, and texts split at the fold. It hasn't been tried yet, on the phone or in a simulator.
 - On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold.
 - In **Easier words** with large text, the four choices stay in sight on a phone that is half open.
 

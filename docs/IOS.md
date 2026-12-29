@@ -194,6 +194,11 @@ A simulator on a CI runner can't check these, which need an iPhone or an iPad:
 - how much memory a deep stack of pages takes, since each page is a Compose view of its own
 - text sizes above the one the layout check uses
 
+Two more things come from the package having another Xcode than the tests:
+
+- iPhone Duo: its code is only compiled, and no run opens the app on that phone or its simulator
+- a difference that building with Xcode 27 makes on any iPhone or iPad
+
 ## Your progress
 
 Everything is saved on the device, in the app's `Library/Application Support/OuiLearn` folder, with the same file names and formats as on Android (see [DATA.md](DATA.md)). The folder is included in the device's iCloud and computer backups, as the Android app's data is in Android's. Backups move between iOS, Android, and the desktop unchanged. **Export backup** offers the file to the system's export sheet, and **Restore backup** opens the Files picker.

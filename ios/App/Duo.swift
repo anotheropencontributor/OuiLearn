@@ -9,9 +9,9 @@
  * the GPL allows.
  */
 
-// The part of the frame that only iPhone Duo uses. It needs the SDK of iOS 27.1. Swift can't ask for an
-// SDK's version, so this goes by the compiler: Swift 6.4 came with Xcode 27. Built with Xcode 26, the
-// app leaves all of this out.
+// The part of the frame that only iPhone Duo uses. It needs the SDK of iOS 27.1. Swift has no official way
+// to ask for an SDK's version, so this goes by the compiler: Swift 6.4 came with Xcode 27. Built with
+// Xcode 26, the app leaves all of this out.
 #if compiler(>=6.4)
 import OuiLearnKit
 import SwiftUI

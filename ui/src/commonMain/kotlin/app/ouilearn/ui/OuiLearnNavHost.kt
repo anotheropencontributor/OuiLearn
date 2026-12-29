@@ -137,6 +137,7 @@ import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NotReadDialog
 import app.ouilearn.ui.notes.rememberOpenNotes
 import app.ouilearn.ui.platform.hasHardwareKeyboard
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.rememberCloseApp
 import app.ouilearn.ui.platform.rememberSystemBack
 import app.ouilearn.ui.platform.screenReaderOn
@@ -532,6 +533,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 .focusTarget()
                 .holdsPages(pagesPlace),
         ) {
+            // Only on a computer: a phone makes the code of the pages ready as it installs the app.
+            if (touring && tourPage.intValue < FIRST_TOUR_CARDS && pointsWithMouse()) PreparedTabs(tabFrame)
             NavHost(
                 nav,
                 startDestination = start,
@@ -881,6 +884,9 @@ private const val LINKED = "linked"
 /** Pops only while [entry] is still on top, so a double tap on Back or Close can't pop two screens. */
 private fun NavController.pop(entry: NavBackStackEntry): Boolean =
     currentBackStackEntry?.id == entry.id && popBackStack()
+
+/** The tour's cards about Today, before it goes to another tab. */
+private const val FIRST_TOUR_CARDS = 2
 
 /** How much of a phone's tab page must be left below for the floating tabs to slide away. */
 private val TABS_HIDE_ROOM = 240.dp

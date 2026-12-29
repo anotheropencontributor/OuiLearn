@@ -143,6 +143,25 @@ class TourTest {
         }
     }
 
+    /** The tabs are built behind the first cards, where no screen reader, key, or test may find them. */
+    @Test
+    fun theTabsPreparedBehindTheTourStayOutOfReach() = withDesktopApp({ pastSetup(it).copy(tutorialSeen = false, animations = false, firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 1280, height = 900) {
+            setContent { Screens(app, null, onLaunchHandled = {}) }
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Next")).fetchSemanticsNodes().isNotEmpty() }
+            mainClock.autoAdvance = false
+            // Longer than all four take.
+            repeat(40) {
+                mainClock.advanceTimeBy(100)
+                assertTrue(onAllNodes(hasText("Search settings")).fetchSemanticsNodes().isEmpty(), "Settings can't be found")
+                assertTrue(onAllNodes(hasText("1 of $TOUR", substring = true)).fetchSemanticsNodes().isNotEmpty(), "the tour is where it was")
+            }
+            mainClock.autoAdvance = true
+            onNode(hasText("Next")).performClick()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("2 of $TOUR", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
     private companion object {
         const val TOUR = 7
     }

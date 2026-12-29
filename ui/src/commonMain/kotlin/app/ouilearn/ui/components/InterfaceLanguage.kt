@@ -17,6 +17,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.intl.Locale
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.LocalResourceReader
 import org.jetbrains.compose.resources.ResourceReader
@@ -51,5 +53,17 @@ fun InterfaceLanguage(tag: String, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalResourceReader provides reader, LocalInterfaceLanguage provides tag, content = content)
 }
 
+/**
+ * Keeps the files of strings once they are read, 200 KB for a language. [base] would open the app's archive
+ * again for each string, and unpack the file up to where the string is, which adds up on a page of them.
+ */
 @OptIn(ExperimentalResourceApi::class)
-private class LanguageReader(base: ResourceReader) : ResourceReader by base
+private class LanguageReader(private val base: ResourceReader) : ResourceReader by base {
+    private val files = mutableMapOf<String, ByteArray>()
+    private val reading = Mutex()
+
+    override suspend fun readPart(path: String, offset: Long, size: Long): ByteArray {
+        val file = reading.withLock { files.getOrPut(path) { base.read(path) } }
+        return file.copyOfRange(offset.toInt(), (offset + size).toInt())
+    }
+}

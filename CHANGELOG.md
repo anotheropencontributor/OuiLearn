@@ -44,6 +44,7 @@ This version adds 370 cards for everyday phrases and words, lets you choose how 
 - The arrow keys now move from one button, tile, or row to the next on every page, and into the tabs and back. Enter opens the one with the frame. In a lesson or a text, the up and down arrows scroll.
 - The frame around what the keyboard is on is easier to see, also on a blue button. A click takes it away.
 - In a narrow window, a button you reach with Tab or the arrow keys no longer stays hidden behind the tabs.
+- Enter now goes on from the box for a backup's password.
 - Tab now leaves the larger boxes for a note on a study card, a report, and an idea or a bug, instead of writing a tab in them.
 - In the menu bar on Linux and Windows, F10 opens the first menu, and the letters that open a menu are underlined while Alt is down.
 

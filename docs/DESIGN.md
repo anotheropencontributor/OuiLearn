@@ -150,7 +150,7 @@ Conjugation, Le or la, and the three phrase trainers open on the same page, and 
 
 Below the card are single choices to start at once: one tense, one kind of question, or endings only. Le or la has only three, so the one on the card isn't there a second time. A tense shows an example and its meaning above its French name, because *je parlais* says more to a beginner than *imparfait*. Starting one of these leaves the learner's own choice and its last result as they were.
 
-The rest of the page is French worth reading: a verb from the learner's own cards written out in full, an ending with its exceptions, or an expression at their level. It changes every day. A wide window has room for three expressions, and a maximised one for eight. The endings are the ones many nouns have, because a rule that covers a handful of words is not worth a day. What the verb's endings change is in colour, and in a compound tense that is the auxiliary and the agreement.
+The rest of the page is French worth reading: a verb written out in full, an ending with its exceptions, or an expression at their level. It changes every day. Up to B1 the verb is one from the learner's own cards, or a common one while they have none. From B2 it is an irregular verb near their level, such as *résoudre* or *acquérir*. They have met *devoir* for years, and they can work out the forms of a regular verb, or of *remettre* from *mettre*. A wide window has room for three expressions, and a maximised one for eight. The endings are the ones many nouns have, because a rule that covers a handful of words is not worth a day. What the verb's endings change is in colour, and in a compound tense that is the auxiliary and the agreement.
 
 ### Conjugation practice
 

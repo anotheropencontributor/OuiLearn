@@ -2267,6 +2267,7 @@
     <string name="conj_fewer_tenses">Show fewer</string>
     <string name="conj_verb_own">A verb from your cards</string>
     <string name="conj_verb_common">A common verb</string>
+    <string name="conj_verb_irregular">An irregular verb</string>
     <string name="conj_look_up">Look one up</string>
     <string name="conj_look_up_field">A verb, in French or English</string>
     <string name="conj_look_up_none">No verb found</string>

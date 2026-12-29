@@ -2326,6 +2326,7 @@
     <string name="conj_fewer_tenses">Réduire</string>
     <string name="conj_verb_own">Un verbe de vos cartes</string>
     <string name="conj_verb_common">Un verbe courant</string>
+    <string name="conj_verb_irregular">Un verbe irrégulier</string>
     <string name="conj_look_up">Chercher</string>
     <string name="conj_look_up_field">Un verbe, en français ou en anglais</string>
     <string name="conj_look_up_none">Aucun verbe trouvé</string>

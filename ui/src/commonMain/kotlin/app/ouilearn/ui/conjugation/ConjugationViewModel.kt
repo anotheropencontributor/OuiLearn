@@ -23,6 +23,7 @@ import app.ouilearn.core.conjugation.SessionQuestion
 import app.ouilearn.core.conjugation.TranslationDirection
 import app.ouilearn.core.conjugation.VerbMeanings
 import app.ouilearn.core.conjugation.VerbOfTheDay
+import app.ouilearn.core.conjugation.VerbSource
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Example
@@ -62,8 +63,8 @@ data class Answer(val result: ConjugationResult, val right: Boolean, val typed: 
 /** How a round with an end went, and the forms missed the first time. */
 data class ConjugationEnd(val right: Int, val asked: Int, val missed: List<ConjugationQuestion>)
 
-/** A verb written out in full: its [table], an [example] from its card, and whether the learner has that card ([own]). */
-data class WrittenVerb(val verb: ConjugationVerb, val table: VerbConjugation, val example: Example?, val own: Boolean)
+/** A verb written out in full: its [table], an [example] from its card, and where it comes from. */
+data class WrittenVerb(val verb: ConjugationVerb, val table: VerbConjugation, val example: Example?, val source: VerbSource)
 
 /**
  * [keepResult] is told how the learner's own choice went, but not a single tense or a lesson's practice.
@@ -86,6 +87,7 @@ class ConjugationViewModel(
     val verbs: StateFlow<List<ConjugationVerb>?> = _verbs.asStateFlow()
     private var verbsKey: String? = null
     private var loading: Job? = null
+    private var writing: Job? = null
     private var allVerbs: List<ConjugationVerb>? = null
     private var meanings = VerbMeanings.NONE
     private val _ready = MutableStateFlow(false)
@@ -178,17 +180,18 @@ class ConjugationViewModel(
         conjugationSetup.update { change(it.copy(length = now, choosing = choosing)) }
     }
 
-    /** Looks for the verb of [day]: one of the learner's own cards, or else a common one at their level. */
+    /** Looks for the verb of [day], see [VerbOfTheDay.choose]. */
     fun writeVerb(day: Long) {
         val common = _verbs.value ?: return
         val every = allVerbs.orEmpty()
-        viewModelScope.launch {
+        val level = _level.value
+        writing?.cancel()
+        writing = viewModelScope.launch {
             _written.value = withContext(Dispatchers.Default) {
                 val started = deck.startedAmong(every.map { it.id })
-                val own = VerbOfTheDay.pick(every.filter { it.id in started }, day)
-                val verb = own ?: VerbOfTheDay.pick(common.take(COMMON_VERBS), day) ?: return@withContext null
+                val (verb, source) = VerbOfTheDay.choose(every, started, common.take(COMMON_VERBS), level, day) ?: return@withContext null
                 val table = FrenchConjugator.conjugate(verb.infinitive) ?: return@withContext null
-                WrittenVerb(verb, table, deck.get(verb.id)?.examples?.firstOrNull(), own = own != null)
+                WrittenVerb(verb, table, deck.get(verb.id)?.examples?.firstOrNull(), source)
             }
         }
     }
@@ -461,5 +464,5 @@ class ConjugationViewModel(
 /** What the page keeps of a round before the lines of its [ConjugationSession]. */
 private const val SAVED_LINES = 4
 
-/** How many of the most common verbs at the learner's levels the verb of the day is picked from while they have none of their own. */
+/** How many of the most common verbs at the learner's levels the verb of the day is picked from up to B1, while they have none of their own. */
 private const val COMMON_VERBS = 60

@@ -831,10 +831,11 @@ class TodayTest {
                     waitFor("Continue")
                     waitFor("Common mistakes")
                     if (count > 0) waitFor("0 of $count done")
+                    // The kind and the title share a line. The title is read from a file, and comes last.
+                    if (count == 5) waitFor("Lesson: Write a cover letter", substring = true)
                     waitForIdle()
                     assertEquals(0f, scrollRoom(), "$count steps, $width by $height")
                     assertEquals(count < 4, shows("Wednesday", substring = true), "$count steps, $width by $height shows the week")
-                    if (count == 5) assertTrue(shows("Lesson: Write a cover letter", substring = true), "the kind and the title share a line")
                     assertEquals(count == 5, shows("1 more step"), "$count steps, $width by $height")
                 }
             }

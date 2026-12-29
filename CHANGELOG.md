@@ -17,7 +17,8 @@ This version adds 370 cards for everyday phrases and words, lets you choose how 
 
 - On a computer or a large tablet, your routine now stands beside **Study** and **Next for you** as a third card. It shows your week, with a tick on each day you did, and today's steps.
 - There, **Next for you** now follows your routine, so the two no longer ask for two different lessons.
-- Once your routine's lesson is done, **Next for you** suggests a text or some practice instead of another lesson.
+- Once your routine's lesson is done, **Next for you** suggests a text or some practice instead of another lesson, and it no longer suggests a kind of practice that the routine already had that day.
+- **Next for you** now shows a text you haven't finished from where you stopped, not from its beginning.
 - **Today** now fits in the app's usual window without scrolling. The names on the tiles get a little smaller where they need to.
 
 ### Listening

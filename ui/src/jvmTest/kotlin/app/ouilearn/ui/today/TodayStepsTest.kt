@@ -164,6 +164,37 @@ class TodayStepsTest {
     }
 
     @Test
+    fun aDrillTheRoutineHadTodayIsNotSuggestedAgain() {
+        val lessonAndText = setOf(RoutineKind.Lessons, RoutineKind.Readings)
+        val drills = setOf(RoutineKind.LeOuLa, RoutineKind.Conjugation, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords)
+        for (wide in listOf(true, false)) {
+            fun steps(done: Set<RoutineKind>, ui: StepsUi = ui()) = todaySteps(ui, wide, plan = DayPlan(done = done))
+            // The lesson that was finished teaches a tense, so its own drill is the first choice.
+            val finished = ui(done = setOf("past"))
+            assertEquals(RoutineKind.Conjugation, assertIs<Step.ToDrill>(steps(lessonAndText, finished).next).drill.kind)
+            assertEquals(RoutineKind.LeOuLa, assertIs<Step.ToDrill>(steps(lessonAndText + RoutineKind.Conjugation, finished).next).drill.kind)
+            for (last in drills) assertEquals(last, assertIs<Step.ToDrill>(steps(lessonAndText + drills - last).next).drill.kind)
+            val others = steps(setOf(RoutineKind.Conjugation), finished).others
+            assertEquals(RoutineKind.LeOuLa, others.filterIsInstance<Step.ToDrill>().single().drill.kind, "nor under Something else")
+
+            val all = lessonAndText + drills
+            assertIs<Step.ToText>(steps(all).next)
+            assertTrue(steps(all).others.any { it is Step.ToLesson })
+            assertIs<Step.ToLesson>(steps(all, ui().copy(texts = emptyList())).next)
+            assertNotNull(steps(all, ui(done = lessons.mapTo(HashSet()) { it.id }).copy(texts = emptyList())).next, "never empty")
+        }
+    }
+
+    @Test
+    fun aTextLeftHalfwayIsQuotedFromThere() {
+        val text = text("tale").copy(paragraphs = List(6) { ReadingParagraph("Phrase $it.", "", page = "Page $it".takeIf { _ -> it == 3 }) })
+        assertEquals("Phrase 0.\nPhrase 1.\nPhrase 2.\nPhrase 3.\nPhrase 4.\nPhrase 5.", quoteFrom(text, lines = 5))
+        assertEquals("Phrase 4.\nPhrase 5.", quoteFrom(text, lines = 5, at = ReadingPosition(1, 1)))
+        assertEquals("Phrase 4.", quoteFrom(text, lines = 2, at = ReadingPosition(1, 1)))
+        assertEquals("Phrase 3.\nPhrase 4.\nPhrase 5.", quoteFrom(text, lines = 5, at = ReadingPosition(1, 9)), "a paragraph the text no longer has")
+    }
+
+    @Test
     fun aBeginnersTextIsTheOneTheyKnowMostOf() {
         val known = mapOf("tale" to KnownWords(20, 60), "note" to KnownWords(30, 50), "letter" to KnownWords(25, 50))
         // The same one until it is read, on Today as in Reading, with the next best under Something else.

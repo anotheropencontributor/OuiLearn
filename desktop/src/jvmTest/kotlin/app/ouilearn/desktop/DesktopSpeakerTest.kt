@@ -76,7 +76,9 @@ class DesktopSpeakerTest {
 
     @Test
     fun theSameWordTappedAgainStopsAndACommandThatFailsEndsTheReading() {
-        val speaker = DesktopSpeaker({ SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 60").path) })
+        // Made here: the speaker asks for its voice on another thread, where a computer without /bin/sh can't skip the test.
+        val voice = SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 60").path)
+        val speaker = DesktopSpeaker({ voice })
         speaker.speak("chat", Settings())
         // Even before the command has started.
         speaker.speak("chat", Settings())

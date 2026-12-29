@@ -90914,7 +90914,7 @@
      "en": "The burglars left the house upside down."
     }
    ],
-   "notes": "The s of « sens » isn't pronounced here. A person who is sens dessus dessous is very upset.",
+   "notes": "The final s of « sens » isn't pronounced here. A person who is sens dessus dessous is very upset.",
    "tags": [
     "adverb phrases"
    ],
@@ -91068,7 +91068,7 @@
      "en": "They're sitting side by side."
     }
    ],
-   "notes": "The circumflex and the final e matter: à côté means next to.",
+   "notes": "« Côte » has no accent on the e here. À côté, with one, means next to.",
    "tags": [
     "adverb phrases"
    ],
@@ -91600,7 +91600,7 @@
      "en": "The children were running in all directions."
     }
    ],
-   "notes": "The s of « sens » is usually pronounced.",
+   "notes": "The final s of « sens » is usually pronounced.",
    "tags": [
     "adverb phrases"
    ],
@@ -91621,11 +91621,11 @@
    ],
    "examples": [
     {
-     "fr": "Haut les mains, les bras en l'air !",
-     "en": "Hands up, arms in the air!"
+     "fr": "Il a lancé le ballon en l'air.",
+     "en": "He threw the ball up in the air."
     }
    ],
-   "notes": "Des paroles en l'air are words not meant seriously. Foutre en l'air (coarse) is to wreck.",
+   "notes": "Des paroles en l'air are words not meant seriously. Ficher en l'air (informal) is to wreck.",
    "tags": [
     "adverb phrases"
    ],
@@ -92126,8 +92126,7 @@
    ],
    "accept": [
     "by the day",
-    "with each passing day",
-    "every day"
+    "with each passing day"
    ]
   },
   {
@@ -92306,9 +92305,6 @@
    "tags": [
     "number idioms",
     "time phrases"
-   ],
-   "accept": [
-    "at the last minute"
    ]
   },
   {
@@ -92871,6 +92867,7 @@
      "en": "He left just now."
     }
    ],
+   "notes": "In older texts and stories it can also mean 'at once'.",
    "tags": [
     "time phrases"
    ],
@@ -93241,7 +93238,8 @@
    "level": "B1",
    "term": "à volonté",
    "en": [
-    "as much as one likes, unlimited, all you can eat"
+    "as much as one likes, unlimited, all you can eat",
+    "at will"
    ],
    "examples": [
     {
@@ -93254,7 +93252,6 @@
     "adverb phrases"
    ],
    "accept": [
-    "at will",
     "as many as one likes",
     "as much as you like",
     "as much as you want"
@@ -93908,8 +93905,7 @@
     "adverb phrases"
    ],
    "accept": [
-    "in the best case",
-    "for the best"
+    "in the best case"
    ]
   },
   {
@@ -94382,7 +94378,7 @@
      "term": "en liquide"
     }
    ],
-   "notes": "Payer comptant is to pay in full at once.",
+   "notes": "Payer comptant is to pay in full at once, and in Québec also to pay in cash.",
    "tags": [
     "work and money"
    ],
@@ -94536,8 +94532,7 @@
     "food idioms"
    ],
    "accept": [
-    "made to order",
-    "off the menu"
+    "made to order"
    ]
   },
   {
@@ -97434,7 +97429,7 @@
    "level": "B2",
    "term": "donner tort (à qqn)",
    "en": [
-    "to blame, to say (someone) is wrong",
+    "to disagree with, to say (someone) is wrong",
     "to prove (someone) wrong"
    ],
    "examples": [
@@ -97450,9 +97445,6 @@
    ],
    "tags": [
     "talking and lies"
-   ],
-   "accept": [
-    "to disagree with"
    ]
   },
   {

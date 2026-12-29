@@ -42,6 +42,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -322,6 +323,11 @@ class MenuBarState {
                 altAlone = null
                 pressed = event.buttons.isPrimaryPressed || event.changes.firstOrNull()?.type == PointerType.Touch
                 if (menu >= 0) {
+                    // Only marked, perhaps by chance, the bar doesn't keep a click from the page either.
+                    if (!open && name < 0) {
+                        close()
+                        return false
+                    }
                     if (!inPanel && (name < 0 || !pressed || (open && name == menu))) close() else if (name >= 0) show(name)
                     return true
                 }
@@ -340,7 +346,10 @@ class MenuBarState {
                 under = -1
                 return open
             }
-            PointerEventType.Scroll -> return open && !inPanel
+            PointerEventType.Scroll -> {
+                altAlone = null
+                return open && !inPanel
+            }
             else -> {
                 under = if (event.changes.any { it.type == PointerType.Touch }) -1 else name
                 // The menu that has just opened under a pointer at rest leaves the entry to the keys.
@@ -379,6 +388,19 @@ class MenuBarState {
 /** Whether the key writes [letter], or is where a keyboard for another alphabet has it. */
 private fun KeyEvent.isLetter(letter: Char): Boolean =
     utf16CodePoint.toChar().equals(letter, ignoreCase = true) || key == Key(java.awt.event.KeyEvent.getExtendedKeyCodeForChar(letter.uppercaseChar().code))
+
+/**
+ * Whether the window takes [event], which nothing on the pages or in a dialog over them has used. Alt and F10
+ * alone go no further even then: Windows would open the menu of the window's icon, unseen, and keep the next
+ * keys for it. Java's own menu bar took them too.
+ */
+internal fun MenuBarState.onUnusedKey(event: KeyEvent): Boolean {
+    if (event.key == Key.AltLeft || event.key == Key.AltRight) return true
+    if (event.key == Key.F10 && !event.isShiftPressed && !event.isCtrlPressed) return true
+    val entry = menus.entryFor(event) ?: return false
+    entry.onClick()
+    return true
+}
 
 /** The entry whose keys [event] presses. The window asks once no page has used them, as Java's menus did. */
 internal fun List<BarMenu>.entryFor(event: KeyEvent): MenuEntry? {
@@ -434,7 +456,8 @@ internal fun UnderMenuBar(bar: MenuBarState?, besideTabs: Boolean, tabsFollow: B
         if (bar.open) {
             // Over the pages, so that nothing there answers to the pointer.
             Box(Modifier.fillMaxSize().pointerInput(Unit) {}) {
-                TabsTextSize(tabsFollow) { bar.menus.getOrNull(bar.menu)?.let { OpenMenu(bar, bar.menu, it) } }
+                // Each menu starts at its top, wherever the one before was scrolled to.
+                TabsTextSize(tabsFollow) { key(bar.menu) { bar.menus.getOrNull(bar.menu)?.let { OpenMenu(bar, bar.menu, it) } } }
             }
         }
     }
@@ -443,6 +466,7 @@ internal fun UnderMenuBar(bar: MenuBarState?, besideTabs: Boolean, tabsFollow: B
 /** The window's size without the top [height] pixels of it. */
 private class WindowWithout(private val window: WindowInfo, private val height: Int) : WindowInfo by window {
     override val containerSize get() = window.containerSize.let { IntSize(it.width, (it.height - height).coerceAtLeast(0)) }
+    override val containerDpSize get() = window.containerDpSize.let { if (window.containerSize.height == 0) it else it.copy(height = it.height * (containerSize.height / window.containerSize.height.toFloat())) }
 }
 
 @OptIn(ExperimentalComposeUiApi::class)

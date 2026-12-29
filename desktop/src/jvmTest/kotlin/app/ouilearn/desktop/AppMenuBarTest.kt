@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -31,6 +32,7 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -53,6 +55,7 @@ import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import app.ouilearn.data.Settings
@@ -74,6 +77,8 @@ class AppMenuBarTest {
     private val reached = mutableListOf<Key>()
     private val text = TextFieldState()
     private var room by mutableStateOf(IntSize.Zero)
+    private var roomDp by mutableStateOf(DpSize.Zero)
+    private var clicks = 0
 
     private fun entry(name: String, enabled: Boolean = true, checked: Boolean? = null) = MenuEntry(name, null, enabled, checked) { picked += name }
 
@@ -87,9 +92,10 @@ class AppMenuBarTest {
             AppLook(Settings()) {
                 UnderMenuBar(bar, besideTabs = false, tabsFollow = true) {
                     room = LocalWindowInfo.current.containerSize
+                    roomDp = LocalWindowInfo.current.containerDpSize
                     val focus = remember { FocusRequester() }
                     LaunchedEffect(Unit) { focus.requestFocus() }
-                    Box(Modifier.fillMaxSize().onKeyEvent { reached += it.key; false }) {
+                    Box(Modifier.fillMaxSize().onKeyEvent { reached += it.key; false }.pointerInput(Unit) { detectTapGestures { clicks++ } }) {
                         BasicTextField(text, Modifier.size(200.dp).testTag("field").focusRequester(focus))
                     }
                 }
@@ -227,6 +233,45 @@ class AppMenuBarTest {
         assertEquals(2, picked.size)
     }
 
+    /** Alt pressed by chance costs nothing: the first click after it does what it would have done. */
+    @Test
+    fun aClickOnThePageLetsGoOfTheMarkAndReachesThePage() = onPage {
+        press(Key.AltLeft)
+        assertEquals("File" to null, marked())
+        onRoot().performMouseInput { click(Offset(700f, 500f)) }
+        waitForIdle()
+        assertNull(marked())
+        assertEquals(1, clicks)
+        // Alt with the wheel isn't Alt alone.
+        onRoot().performKeyInput { keyDown(Key.AltLeft) }
+        onRoot().performMouseInput { scroll(1f) }
+        onRoot().performKeyInput { keyUp(Key.AltLeft) }
+        waitForIdle()
+        assertNull(marked())
+    }
+
+    /** Windows would go to the menu of the window's icon with them, and keep the next keys. */
+    @Test
+    fun altAndF10AreAlwaysTaken() {
+        for (type in listOf(KeyEventType.KeyDown, KeyEventType.KeyUp)) {
+            for (key in listOf(Key.AltLeft, Key.AltRight, Key.F10)) assertTrue(bar.onUnusedKey(KeyEvent(key, type)), "$key $type")
+            assertFalse(bar.onUnusedKey(KeyEvent(Key.F10, type, isShiftPressed = true)))
+            assertFalse(bar.onUnusedKey(KeyEvent(Key.F4, type, isAltPressed = true)))
+        }
+    }
+
+    @Test
+    fun eachMenuStartsAtItsTopInALowWindow() = onPage(width = 170, height = 90) {
+        alt(Key.F)
+        press(Key.MoveEnd)
+        onNodeWithText("Quit").assertIsDisplayed()
+        // As the pointer does when it goes on to the next name.
+        bar.show(1)
+        waitForIdle()
+        assertEquals("View" to null, marked())
+        onNodeWithText("Bigger").assertIsDisplayed()
+    }
+
     @Test
     fun whatIsGreyedOutStaysUnpickedAndWhatIsOnSaysSo() = onPage {
         alt(Key.F)
@@ -245,6 +290,7 @@ class AppMenuBarTest {
     @Test
     fun thePagesAreToldOfTheWindowWithoutTheBar() = onPage {
         assertEquals(IntSize(800, 570), room)
+        assertEquals(DpSize(800.dp, 570.dp), roomDp)
     }
 
     @Test

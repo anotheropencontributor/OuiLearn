@@ -299,7 +299,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             visible = visible,
             title = title,
             // Once nothing on the pages has used them.
-            onKeyEvent = { event -> bar?.menus?.entryFor(event)?.onClick?.invoke() != null },
+            onKeyEvent = { event -> bar?.onUnusedKey(event) == true },
         ) {
             WindowIcon()
             LaunchedEffect(Unit) { window.minimumSize = WindowPlace.smallest(screens(), LinuxScale.rest) }

@@ -56,6 +56,7 @@ class PageLeftAloneTest {
                 after("Browse", SEARCH)
                 assertEquals(1, after("Situations", "Back"), "in")
                 assertEquals(1, after("Back", SEARCH), "back")
+                assertEquals(1, after("Settings", "Appearance"), "to another tab")
             }
         } finally {
             Composer.setTracer(null)

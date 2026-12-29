@@ -115,6 +115,7 @@ import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReminderTimeDialog
@@ -282,6 +283,7 @@ fun SettingsScreen(
     val vm = settingsViewModel()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val offersRating by vm.offersRating.collectAsStateWithLifecycle()
+    ComeInWith(ready = settings != null && offersRating != null)
     val message by vm.message.collectAsStateWithLifecycle()
     val notesKept by vm.notesKept.collectAsStateWithLifecycle()
     val prompt by vm.prompt.collectAsStateWithLifecycle()
@@ -390,8 +392,6 @@ fun SettingsScreen(
     val folderAt = rememberSaveable(openName) { mutableIntStateOf(0) }
     val trimmedQuery = query.trim()
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
-    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
     val speed = LocalAnimationSpeed.current
 
     val searchField: @Composable () -> Unit = { SettingsSearchField(query) { query = it } }
@@ -438,7 +438,7 @@ fun SettingsScreen(
     // With room for both, the folders stay listed beside the open one, as in a desktop app's preferences.
     val twoPane = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
     // Beside the list, Back returns from a picked folder to the first one, then leaves Settings.
-    BackHandler(enabled = resumed && (trimmedQuery.isNotEmpty() || openFolder != null)) {
+    BackInPlace(enabled = trimmedQuery.isNotEmpty() || openFolder != null) {
         if (trimmedQuery.isNotEmpty()) query = "" else openName = null
     }
     PageColumn(if (twoPane) TWO_PANE_MAX_WIDTH else ReadableWidth) {
@@ -648,6 +648,13 @@ fun SettingsScreen(
         is BackupPrompt.NoCopy -> NoCopyDialog(onConfirm = { vm.restoreWithoutCopy(p.source) }, onCancel = vm::dismissPrompt)
         null -> Unit
     }
+}
+
+/** Back inside a page that is in place. It stands alone, so that the page isn't composed again as its slide ends. */
+@Composable
+private fun BackInPlace(enabled: Boolean, onBack: () -> Unit) {
+    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    BackHandler(enabled && lifecycle.isAtLeast(Lifecycle.State.RESUMED), onBack = onBack)
 }
 
 /**

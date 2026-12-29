@@ -28,6 +28,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
@@ -580,8 +581,31 @@ class LearnAndBrowseTest {
             assertEquals(tile("My notes").right, tile("Not sure").right, 1f)
             click("Topics")
             waitFor("Open one to see its words")
-            onAllNodes(hasText("Arts and culture") and hasClickAction()).onFirst().performScrollTo()
+            onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Arts and culture"))
             assertTrue(width("Arts and culture") > 1.9f * width("Animals"))
+        }
+    }
+
+    /** The page builds only the topics on the screen, and still comes back to where it was left. */
+    @Test
+    fun theTopicsComeBackWhereTheyWereLeft() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Topics")
+            waitFor("Open one to see its words")
+            fun last() = onNode(hasText("Arts and culture") and hasClickAction())
+            // Its first item is the line at the top.
+            onNode(hasScrollToNodeAction()).performScrollToIndex(13)
+            waitForIdle()
+            val top = last().fetchSemanticsNode().boundsInRoot.top
+            last().performClick()
+            waitFor("Count as reviews")
+            click("Back")
+            waitFor("Arts and culture")
+            waitForIdle()
+            assertEquals(top, last().fetchSemanticsNode().boundsInRoot.top)
+            assertTrue(onAllNodes(hasText("Open one to see its words", substring = true)).fetchSemanticsNodes().isEmpty(), "back at the top")
         }
     }
 

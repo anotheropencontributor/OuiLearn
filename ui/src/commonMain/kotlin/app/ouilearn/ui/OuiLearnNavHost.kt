@@ -464,19 +464,6 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             }
         }
     }
-    // Read when each page composes, so a page sees the latest state. The same one until something in it
-    // changes, or a page would be composed all over again each time the navigation around it is.
-    val tabState = remember {
-        derivedStateOf {
-            TabState(
-                learnTab = learnTab,
-                onLearnTab = { learnTab = it },
-                settingsResetTick = settingsResetTick,
-                settingsFolder = settingsFolder,
-                searchTicks = searchTicks,
-            )
-        }
-    }
     val page: @Composable (Any, NavBackStackEntry) -> Unit = { route, back ->
         // A look-up that opened the app (another app's text menu, a share, the launcher shortcut) goes
         // back there on leaving, not to Today. One opened on top of other screens goes back to them.
@@ -487,6 +474,20 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         // The navigation composes this again as a slide starts and as it ends. With the same four in hand
         // the page itself is left alone, which would otherwise be late for a frame just then.
         val same = remember(route) { route }
+        // Each page is given only what it reads, or going to Settings would compose the page being left again.
+        val tabState by remember(route) {
+            derivedStateOf {
+                val learn = route == PhrasebookRoute
+                val settings = route == SettingsRoute
+                TabState(
+                    learnTab = if (learn) learnTab else 0,
+                    onLearnTab = { learnTab = it },
+                    settingsResetTick = if (settings) settingsResetTick else 0,
+                    settingsFolder = if (settings) settingsFolder else null,
+                    searchTicks = if (route == SearchRoute) searchTicks else 0,
+                )
+            }
+        }
         val swipe: SwipeFrame = remember(nav, back) { { enabled, content -> SwipeBack(nav, back, enabled, content) } }
         DisposableEffect(back) {
             PagesReading.open()
@@ -494,7 +495,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
         BackOnceSlidIn(nav, back, enabled = !touring, pageScope)
         GivesFocusBack(pageKeys, wanted = { tabIndex(nav.currentDestination) < 0 }) {
-            RouteScreen(same, navigator, tabState.value, swipe)
+            RouteScreen(same, navigator, tabState, swipe)
         }
     }
 

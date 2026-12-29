@@ -14,7 +14,6 @@ package app.ouilearn.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -78,24 +77,21 @@ data class Tile(
 fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2, nameLines: Int = 1, rows: Int = Int.MAX_VALUE) {
     val there = if (slidIn()) Int.MAX_VALUE else rows
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val fit = tileFit(tiles, columns, nameLines)
+        val fit = tileFit(tiles.map { it.name }, tiles.mapNotNull { it.chosen }, maxWidth, columns, nameLines)
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-            if (fit != null) {
-                tiles.chunked(fit.columns).take(there).forEach { row ->
-                    if (row.size == 1 && fit.columns > 1) {
-                        TileInRow(row.single())
-                        return@forEach
-                    }
-                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-                        val bars = row.any { it.progress != null }
-                        row.forEach { TileInGrid(it, fit, bars, Modifier.weight(1f).fillMaxHeight()) }
-                        repeat(fit.columns - row.size) { Spacer(Modifier.weight(1f)) }
-                    }
-                }
-            } else {
-                tiles.take(there).forEach { TileInRow(it) }
-            }
+            tiles.chunked(fit?.columns ?: 1).take(there).forEach { TileGridRow(it, fit) }
         }
+    }
+}
+
+/** One row of a [TileGrid], for a page that lists the rows itself. Without a [fit] its one tile takes the whole width. */
+@Composable
+internal fun TileGridRow(row: List<Tile>, fit: TileFit?) {
+    if (fit == null || (row.size == 1 && fit.columns > 1)) return TileInRow(row.single())
+    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+        val bars = row.any { it.progress != null }
+        row.forEach { TileInGrid(it, fit, bars, Modifier.weight(1f).fillMaxHeight()) }
+        repeat(fit.columns - row.size) { Spacer(Modifier.weight(1f)) }
     }
 }
 
@@ -146,18 +142,19 @@ private val SMALLEST_EXAMPLE = 18.sp
 
 /** How [TileGrid]'s tiles stand beside each other: the room at their edges and the size of their names. */
 @Immutable
-private class TileFit(val columns: Int, val nameLines: Int, val inset: Dp, val nameSize: TextUnit)
+internal class TileFit(val columns: Int, val nameLines: Int, val inset: Dp, val nameSize: TextUnit)
 
-/** As many columns as the names fit, up to [columns], or null where not even two do. Names that may wrap get a little smaller first. */
+/**
+ * As many columns as the [names] fit across [width], up to [columns], or null where not even two do. Names that may
+ * wrap get a little smaller first. [chosen] is what the chosen tiles say beside their icon.
+ */
 @Composable
-private fun BoxWithConstraintsScope.tileFit(tiles: List<Tile>, columns: Int, nameLines: Int): TileFit? {
+internal fun tileFit(names: List<String>, chosen: List<String>, width: Dp, columns: Int, nameLines: Int): TileFit? {
     val style = MaterialTheme.typography.titleSmall
     val small = MaterialTheme.typography.labelMedium
-    val names = tiles.map { it.name }
-    val chosen = tiles.mapNotNull { it.chosen }
     val inset = if (nameLines == 1) Spacing.l else Spacing.m
-    return tileFits(tiles.size, columns, nameLines, inset, style.fontSize).firstOrNull { fit ->
-        val room = (maxWidth - TILE_GAP * (fit.columns - 1)) / fit.columns - inset * 2
+    return tileFits(names.size, columns, nameLines, inset, style.fontSize).firstOrNull { fit ->
+        val room = (width - TILE_GAP * (fit.columns - 1)) / fit.columns - inset * 2
         labelsFit(names, room, style, min = fit.nameSize, lines = nameLines) &&
             labelsFit(chosen, room - TILE_ICON - Spacing.s, small, min = small.fontSize)
     }

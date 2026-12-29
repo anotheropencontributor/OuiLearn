@@ -217,7 +217,7 @@ class ResizedWindowTest {
             waitForIdle()
             scrolled()
         }
-        // The first time the tiles may still be coming in, so their height isn't final.
+        // The first turn puts the top of a row at the top of the page.
         assertTrue(places.last() > 0f, "back at the top: $places")
         assertEquals(places[1], places.last(), "$places")
     }

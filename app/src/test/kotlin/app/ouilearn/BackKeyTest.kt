@@ -13,6 +13,7 @@ package app.ouilearn
 
 import android.content.Intent
 import android.view.KeyEvent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
@@ -20,6 +21,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
@@ -29,6 +31,7 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.settingsStore
 import java.util.Locale
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
@@ -37,6 +40,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
 
 /** Android's Back comes as a key. One press leaves a page used by touch, wherever the cursor is, and isn't taken for a keyboard's way back to a list. */
 @RunWith(RobolectricTestRunner::class)
@@ -84,6 +88,36 @@ class BackKeyTest {
         waitUntil { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty() }
         repeat(3) { scenario.press(KeyEvent.KEYCODE_ESCAPE) }
         scenario.onActivity { assertFalse(it.isFinishing) }
+    }
+
+    /** A dialog keeps a place for the arrow keys. Back must not stop there on its way out of a field. */
+    @Test
+    fun oneBackClosesADialogFromItsField() = inApp {
+        tap("Settings")
+        tap("Help and about")
+        tap("Report a bug")
+        val field = hasSetTextAction() and hasText("Short summary of the bug")
+        write(field)
+        val dialog = ShadowDialog.getLatestDialog()
+        for (action in listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP)) {
+            compose.runOnUiThread { dialog.dispatchKeyEvent(KeyEvent(action, KeyEvent.KEYCODE_BACK)) }
+            compose.waitForIdle()
+        }
+        assertFalse(dialog.isShowing)
+        compose.onNode(field).assertDoesNotExist()
+    }
+
+    @Test
+    fun arrowsMoveWithAKeyboardAndATouchEndsThat() = inApp { scenario ->
+        waitUntil { compose.onAllNodes(hasText("Conjugation")).fetchSemanticsNodes().isNotEmpty() }
+        fun selected() = compose.onAllNodes(isFocused() and hasClickAction()).fetchSemanticsNodes().size
+        scenario.press(KeyEvent.KEYCODE_DPAD_DOWN)
+        assertEquals(1, selected())
+        compose.onAllNodes(isRoot()).onFirst().performTouchInput { click(Offset(2f, height / 2f)) }
+        compose.waitForIdle()
+        assertEquals(0, selected())
+        scenario.press(KeyEvent.KEYCODE_DPAD_DOWN)
+        assertEquals(1, selected())
     }
 
     private fun inApp(test: (ActivityScenario<OuiLearnActivity>) -> Unit) {

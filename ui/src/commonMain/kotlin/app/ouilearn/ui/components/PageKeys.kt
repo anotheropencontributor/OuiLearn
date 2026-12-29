@@ -185,6 +185,7 @@ class PageKeys {
         set(value) {
             field = value
             clicked = null
+            letGoOf = null
         }
 
     /** The tabs, while they show. */
@@ -199,6 +200,9 @@ class PageKeys {
 
     /** Where the page was last clicked or tapped, in the window, until it is scrolled or left. */
     internal var clicked: Offset? = null
+
+    /** Where the selection was on the page that a click has ended. Tab goes on from there, not from the top. */
+    internal var letGoOf: Rect? = null
 
     /** Whether the first arrow on a page is looking for its place, which isn't a search field: the arrows would write there. */
     internal var begins = false
@@ -304,13 +308,17 @@ class PageKeys {
             awaitPointerEventScope {
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
-                    if (event.type == PointerEventType.Scroll) clicked = null
+                    if (event.type == PointerEventType.Scroll) {
+                        clicked = null
+                        letGoOf = null
+                    }
                     if (event.type != PointerEventType.Press) continue
                     val before = if (byKeys) selected() else null
                     // Before the press lands: what takes the focus from it shows that only with a keyboard in use.
                     if (byKeys) useKeyboard(false)
                     byKeys = false
                     presses++
+                    letGoOf = null
                     val at = event.changes.firstOrNull()?.position ?: continue
                     val inWindow = root?.takeIf { it.isAttached }?.localToWindow(at) ?: continue
                     clicked = inWindow
@@ -318,7 +326,10 @@ class PageKeys {
                     // A click ends the selection, or Enter would still press a button nobody looks at any more.
                     // Not before what was clicked had its turn: a bar that shows while the focus is in it would be gone.
                     awaitPointerEvent(PointerEventPass.Final)
-                    if (before != null && before == selected()) letGo()
+                    if (before != null && before == selected()) {
+                        letGoOf = front?.focused()
+                        letGo()
+                    }
                 }
             }
         }

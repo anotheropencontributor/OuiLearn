@@ -337,6 +337,8 @@ fun WordListScreen(
         // Up and down move through the words. The word beside the list follows, and so does the focus,
         // unless it is in the search field or in the word's page.
         fun step(by: Int): Boolean {
+            // On a filter above the words, or among the tabs, the arrows go from there.
+            if (focused.value == null && keys != null && !keys.idle && keys.writing == 0 && !panes.inPage) return false
             val rows = results?.items.orEmpty().withIndex().map { (i, item) ->
                 when (item) {
                     is BrowseItem.Entry -> IndexedValue(i, item to wordInPane(item.browseRow.row.id))

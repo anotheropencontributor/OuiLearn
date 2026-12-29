@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.MOST_LINES
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.arrowsMove
+import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.components.within
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -78,7 +79,7 @@ fun FeedbackDialog(
                     OutlinedTextField(
                         value = details,
                         onValueChange = { details = it },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().tabLeavesField(),
                         minLines = 3,
                         maxLines = MOST_LINES,
                         label = {

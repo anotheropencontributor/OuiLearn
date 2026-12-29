@@ -53,6 +53,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.arrowsMove
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.res.Res
@@ -102,7 +103,7 @@ fun ReportDialog(
                     }
                     OutlinedTextField(
                         comment, { comment = it },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().tabLeavesField(),
                         label = { Text(stringResource(Res.string.report_comment)) },
                         minLines = 2,
                         maxLines = MOST_LINES,

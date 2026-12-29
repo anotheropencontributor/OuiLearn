@@ -36,10 +36,12 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.InterceptPlatformTextInput
@@ -60,8 +62,8 @@ private val ARROW_STEP = 72.dp
 /** How many things that don't stand in an arrow's direction are passed over. */
 private const val TRIES = 4
 
-/** Where [KeyEvent] points to, for an arrow key pressed by itself. */
-internal fun KeyEvent.arrow(): FocusDirection? = if (!isPlainPress() || isShiftPressed) null else when (key) {
+/** Where [KeyEvent] points to, for an arrow key pressed by itself. The arrows of a keyboard on the screen only move the cursor. */
+internal fun KeyEvent.arrow(): FocusDirection? = if (!isPlainPress() || isShiftPressed || !isFromKeyboard()) null else when (key) {
     Key.DirectionUp, Key.NumPadDirectionUp -> FocusDirection.Up
     Key.DirectionDown, Key.NumPadDirectionDown -> FocusDirection.Down
     Key.DirectionLeft, Key.NumPadDirectionLeft -> FocusDirection.Left
@@ -200,7 +202,9 @@ class ArrowKeys internal constructor(private val keys: PageKeys, private val sco
 
     /** True for every arrow: what is left at the edge of the window goes nowhere, on Android too. */
     fun handle(event: KeyEvent): Boolean {
+        if (event.key == Key.Tab && event.type == KeyEventType.KeyDown) selectAgain()
         val way = event.arrow() ?: return false
+        keys.letGoOf = null
         val page = keys.front
         val tabs = keys.tabs
         when {
@@ -210,6 +214,15 @@ class ArrowKeys internal constructor(private val keys: PageKeys, private val sco
             else -> go(page, way)
         }
         return true
+    }
+
+    /** Before the Tab after a click, which then moves on from what was selected. */
+    private fun selectAgain() {
+        val place = keys.letGoOf ?: return
+        keys.letGoOf = null
+        if (!keys.idle) return
+        keys.useKeyboard(true)
+        val _ = keys.front?.focusOn(place)
     }
 
     private fun move(way: FocusDirection): Boolean = focus?.let { keys.arrowMoves(it, way) } ?: false
@@ -265,7 +278,7 @@ class ArrowKeys internal constructor(private val keys: PageKeys, private val sco
             to = if (page.focusFrom(from.center.x, if (way == FocusDirection.Down) to.bottom else to.top, way)) page.focused() else null
         }
         // A panel that opens a page can have a button standing on it.
-        if (way == FocusDirection.Right && page.focusFrom(from.left, from.center.y, way) && page.focused()?.let(from::holds) == true) return true
+        if (way == FocusDirection.Right && page.focusFrom(from.left, from.center.y, way) && page.focused()?.let { it != from && from.holds(it) } == true) return true
         if (page.focused() != from) page.focusOn(from)
         return false
     }
@@ -378,6 +391,7 @@ fun Modifier.arrowsMove(): Modifier = composed {
     val spot = remember { FocusSpot() }
     var focused by remember { mutableStateOf(false) }
     var atStart by remember { mutableStateOf(false) }
+    var entered by remember { mutableStateOf(false) }
     LaunchedEffect(spot) {
         if (!keys.byKeys && !keyboard) return@LaunchedEffect
         // What has a field or a choice to start from has taken the focus by then.
@@ -387,11 +401,14 @@ fun Modifier.arrowsMove(): Modifier = composed {
     onFocusChanged {
         focused = it.hasFocus
         atStart = it.isFocused
+        if (it.hasFocus && !it.isFocused) entered = true
     }
         .onKeyEvent { event ->
             val way = event.arrow() ?: return@onKeyEvent false
             input.requestInputMode(InputMode.Keyboard) && focus.moveFocus(if (atStart) FocusDirection.Enter else way)
         }
         .focusSpot(spot)
+        // Only a place to start from. Android's Back would stop here on its way out of a field, and leave the dialog open.
+        .focusProperties { canFocus = !entered }
         .focusTarget()
 }

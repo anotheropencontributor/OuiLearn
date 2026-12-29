@@ -96,6 +96,7 @@ import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -166,6 +167,7 @@ import app.ouilearn.ui.components.largerInHalf
 import app.ouilearn.ui.components.registerShown
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.sharedLabelSize
+import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteTooLong
 import app.ouilearn.ui.platform.hasHardwareKeyboard
@@ -250,6 +252,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
     val settings = state.settings
     val haptics = rememberHaptics(settings.haptics)
     val animate = LocalAnimations.current
+    val focus = LocalFocusManager.current
     // With a keyboard, Space or Enter shows the answer and 1 to 4 grade it. While an answer is being
     // typed the keys stay in the field.
     KeyHandler { event ->
@@ -268,6 +271,8 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
         }
         if (state.saving) return@KeyHandler true
         haptics.answer(rating != Rating.Again)
+        // What the arrows or Tab had selected on this card would take the next card's Space and Enter.
+        focus.clearFocus()
         vm.grade(rating)
         true
     }
@@ -588,7 +593,7 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
                         if (it.text != draft) tooLong = longer
                         if (!longer) typed = it
                     },
-                    modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                    modifier = Modifier.fillMaxWidth().focusRequester(focus).tabLeavesField(),
                     supportingText = if (tooLong) ({ NoteTooLong() }) else null,
                     placeholder = { Text(stringResource(Res.string.note_hint)) },
                     minLines = 3,

@@ -41,6 +41,7 @@ import androidx.compose.ui.test.withKeyDown
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.data.RailSide
 import app.ouilearn.ui.Launch
 import kotlin.test.Test
 import kotlin.test.assertContains
@@ -353,7 +354,59 @@ class KeyboardWayTest {
         assertContains(focused(), "Français (France)")
     }
 
-    private fun inApp(launch: Launch? = null, width: Int = 1440, tour: Boolean = false, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour) }, EnglishChoice.UK) { app ->
+    @Test
+    fun tabGoesOnFromWhereAClickEndedTheSelection() = inApp {
+        waitFor("Conjugation")
+        tabTo("Conjugation")
+        clickAt(860f, 360f)
+        assertEquals("", focused())
+        press(Key.Tab)
+        assertContains(focused(), "Le or la?")
+    }
+
+    @Test
+    fun arrowsReachTheTabsOnTheRight() = inApp(tabs = RailSide.Right) {
+        waitFor("Conjugation")
+        press(Key.DirectionDown)
+        repeat(5) { if ("Today" !in focused()) press(Key.DirectionRight) }
+        assertContains(focused(), "Today")
+        press(Key.DirectionDown)
+        assertContains(focused(), "Learn")
+        press(Key.DirectionLeft)
+        waitUntil("the page", timeoutMillis = 30_000) { focused().isNotEmpty() && "Learn" !in focused() }
+    }
+
+    @Test
+    fun arrowsComeBackFromTheFiltersAndTheTabsToTheWords() = inApp(Launch.LookUp("ma")) {
+        waitForRow("maison, ")
+        press(Key.DirectionDown)
+        val first = focused()
+        press(Key.DirectionUp)
+        assertContains(focused(), "Filters")
+        press(Key.DirectionDown)
+        assertEquals(first, focused())
+        press(Key.DirectionLeft)
+        assertContains(focused(), "Today")
+        press(Key.DirectionDown)
+        assertContains(focused(), "Learn")
+    }
+
+    /** Or Space would play the next word's sound, and not show its answer. */
+    @Test
+    fun aGradeEndsTheSelectionOnTheCard() = inApp(Launch.Study) {
+        waitFor("Show answer")
+        press(Key.Spacebar)
+        waitUntil("the grades", timeoutMillis = 30_000) { !shows("Show answer") }
+        press(Key.DirectionDown)
+        assertTrue(focused().isNotEmpty())
+        press(Key.Three)
+        waitFor("Show answer")
+        assertEquals("", focused())
+        press(Key.Spacebar)
+        waitUntil("the grades", timeoutMillis = 30_000) { !shows("Show answer") }
+    }
+
+    private fun inApp(launch: Launch? = null, width: Int = 1440, tour: Boolean = false, tabs: RailSide = RailSide.Left, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour, railSide = tabs) }, EnglishChoice.UK) { app ->
         runDesktopComposeUiTest(width = width, height = 900) {
             setContent {
                 val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher

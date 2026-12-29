@@ -46,6 +46,7 @@ Your progress stays as it is.
 
 - The arrow keys now move from one button, tile, or row to the next on every page, and into the tabs and back. Enter opens the one with the frame. In a lesson or a text, the up and down arrows scroll.
 - The frame around what the keyboard is on is easier to see, also on a blue button. A click takes it away.
+- Tab now leaves the larger boxes for a note on a study card, a report, and an idea or a bug, instead of writing a tab in them.
 
 ## 2.1.1 (versionCode 31)
 

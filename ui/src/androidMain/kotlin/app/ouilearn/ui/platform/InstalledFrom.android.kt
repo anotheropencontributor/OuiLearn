@@ -56,6 +56,8 @@ private val STORES = mapOf(
     "com.android.vending" to InstalledFrom.GooglePlay,
     "org.fdroid.fdroid" to InstalledFrom.FDroid,
     "org.fdroid.basic" to InstalledFrom.FDroid,
+    // Installs for F-Droid on systems that come with it, under its own name.
+    "org.fdroid.fdroid.privileged" to InstalledFrom.FDroid,
 )
 
 /** The part of Android that asks whether to install a file, with Google's apps and without. */

@@ -42,6 +42,7 @@ class InstalledFromTest {
         assertEquals(InstalledFrom.GooglePlay, from("com.android.vending"))
         assertEquals(InstalledFrom.FDroid, from("org.fdroid.fdroid"))
         assertEquals(InstalledFrom.FDroid, from("org.fdroid.basic"))
+        assertEquals(InstalledFrom.FDroid, from("org.fdroid.fdroid.privileged"))
     }
 
     @Test

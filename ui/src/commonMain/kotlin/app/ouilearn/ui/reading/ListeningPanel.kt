@@ -176,7 +176,7 @@ internal fun ListeningHalf(ui: ListeningUi, paragraphs: Int, speed: Float, liste
                 Controls(ui, paragraphs, listening, PLAY_LARGE, Modifier.padding(vertical = Spacing.m))
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     ListeningBar(ui, listening, aimed, { aimed = it }, Modifier.bleed(BAR_ENDS, 0.dp).fillMaxWidth().height(48.dp))
-                    HintOrBusy(ui)
+                    HintOrBusy(ui, Alignment.TopCenter)
                 }
             }
         }
@@ -196,10 +196,10 @@ private fun PlaceAndEnd(at: Int, paragraphs: Int, speed: Float, listening: Liste
 }
 
 @Composable
-private fun HintOrBusy(ui: ListeningUi) {
+private fun HintOrBusy(ui: ListeningUi, align: Alignment = Alignment.TopStart) {
     if (ui.busy) return Busy()
     // Both keep their room, so that the panel stays as high when the voice pauses.
-    Box {
+    Box(contentAlignment = align) {
         for ((hint, shown) in listOf(Res.string.listen_tap to ui.playing, Res.string.listen_tap_word to !ui.playing)) {
             Text(
                 stringResource(pointerWording(hint)),

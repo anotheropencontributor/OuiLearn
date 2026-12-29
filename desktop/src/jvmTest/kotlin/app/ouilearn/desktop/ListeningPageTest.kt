@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalDensity
@@ -24,6 +25,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.MouseInjectionScope
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.click
@@ -37,6 +39,8 @@ import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
@@ -383,6 +387,55 @@ class ListeningPageTest {
         opens.first { "marché" in it.label }.action()
         waitFor("market")
         assertNull(voice.reading)
+    }
+
+    /** Someone who hears one paragraph and reads on by themselves has read the text, with the controls still open. */
+    @Test
+    fun readingOnWhileTheVoiceIsPausedCounts() = page(MILKMAID, small = true) {
+        waitFor("Listen to the whole text")
+        onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasContentDescription("Listen") and hasClickAction())
+        onAllNodes(hasContentDescription("Listen") and hasClickAction()).onFirst().performClick()
+        waitFor("Paragraph 1 of 5")
+        endsParagraph()
+        assertFalse(read(MILKMAID))
+        // Going to the last paragraph is no reading, though the page scrolls there.
+        repeat(4) { press("Next paragraph") }
+        waitFor("Paragraph 5 of 5")
+        mainClock.advanceTimeBy(1_000)
+        assertFalse(read(MILKMAID))
+        repeat(12) {
+            onAllNodes(hasScrollToIndexAction()).onFirst().performTouchInput { swipeUp() }
+            waitForIdle()
+        }
+        waitUntil("the text is read", 10_000) { read(MILKMAID) }
+        assertTrue(shows("Paragraph 5 of 5"))
+    }
+
+    /** One text in the place of another ends the app while it is being selected, so the whole of it has to go. */
+    @Test
+    fun theVoiceCanStartAndStopWhileTextIsSelected() = page(MILKMAID, listen = true, wide = true) {
+        waitFor("Paragraph 1 of 5")
+        press("Pause")
+        waitUntil("the words are buttons", 30_000) { onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).fetchSemanticsNodes().isNotEmpty() }
+        val row = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).fetchSemanticsNodes().first().boundsInRoot
+        fun mouse(does: MouseInjectionScope.() -> Unit) = onAllNodes(isRoot()).onFirst().performMouseInput(does).also { waitForIdle() }
+        fun plays() = onAllNodes(isRoot()).onFirst().performKeyInput { pressKey(Key.L) }.also { waitForIdle() }
+        for (held in listOf(true, false)) {
+            mouse {
+                moveTo(Offset(row.right - 2f, row.bottom - 4f))
+                press()
+                moveTo(Offset(row.left + 60f, row.top + 8f))
+                if (!held) release()
+            }
+            plays()
+            assertTrue(voice.reading != null)
+            mouse {
+                moveTo(Offset(row.left + 120f, row.top + 8f))
+                if (held) release()
+            }
+            plays()
+            assertNull(voice.reading)
+        }
     }
 
     /** The keyboard's place in the text isn't lost as its words turn into buttons and back. */

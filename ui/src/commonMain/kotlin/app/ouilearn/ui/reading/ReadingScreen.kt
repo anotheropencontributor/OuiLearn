@@ -423,7 +423,9 @@ private fun ReadingPage(
     // Opened to be listened to, it starts to play once the text is there.
     var toPlay by rememberSaveable(id) { mutableStateOf(listen) }
     // Neither the end in view nor the first paragraph on screen counts while the voice is what is followed.
-    val following = heard?.quiet == false || toPlay
+    // It no longer is once the learner scrolls on while it is paused, with the words there to tap.
+    var readsAlone by remember(id) { mutableStateOf(false) }
+    val following = heard?.quiet == false && !readsAlone || toPlay
     // The page's own title has scrolled away.
     var titleGone by remember(id) { mutableStateOf(false) }
     var english by rememberSaveable { mutableStateOf(false) }
@@ -570,8 +572,8 @@ private fun ReadingPage(
         // The list of the page in view, for Page Down and Page Up.
         val pageLists = remember(id) { mutableMapOf<Int, LazyListState>() }
         fun play(from: Int, single: Boolean = false) = vm.listening.start(text.paragraphs.map { it.fr }, from, single)
-        // A single paragraph is only a look at the text. Listening on from it is reading.
-        val readsOn = heard?.let { !it.single } == true
+        // A single paragraph is only a look at the text. Listening on from it is reading, and so is going on after a pause.
+        val readsOn = heard?.let { it.playing && !it.single } == true
         LaunchedEffect(readsOn) {
             if (!readsOn) return@LaunchedEffect
             reading = true
@@ -584,7 +586,7 @@ private fun ReadingPage(
             toPlay = false
         }
         // Where the voice is, is the place kept, and the page it is on is the one shown.
-        LaunchedEffect(heard?.at) {
+        LaunchedEffect(heard?.at, readsOn) {
             val at = heard?.takeIf { !it.quiet }?.at ?: return@LaunchedEffect
             val on = pages.indexOfLast { it.firstParagraph <= at }
             val here = ReadingPosition(on, at - pages[on].firstParagraph)
@@ -800,6 +802,7 @@ private fun ReadingPage(
                     }
                     // The paragraph being read stays in view, below the top so the one before it shows too.
                     val above = with(density) { 72.dp.roundToPx() }
+                    var led by remember(cueList) { mutableStateOf(false) }
                     LaunchedEffect(cueList, heard?.at, heard?.quiet) {
                         val n = heard?.takeIf { !it.quiet }?.let { it.at - onPage.firstParagraph } ?: return@LaunchedEffect
                         if (n !in onPage.paragraphs.indices) return@LaunchedEffect
@@ -810,7 +813,20 @@ private fun ReadingPage(
                         val item = cueList.layoutInfo.visibleItemsInfo.firstOrNull { it.index == head + n }
                         val whole = item != null && item.offset >= 0 && item.offset + item.size <= end - above / 2
                         if (whole) return@LaunchedEffect
-                        if (animate) cueList.animateScrollToItem(head + n, -above) else cueList.scrollToItem(head + n, -above)
+                        led = true
+                        try {
+                            if (animate) cueList.animateScrollToItem(head + n, -above) else cueList.scrollToItem(head + n, -above)
+                        } finally {
+                            led = false
+                        }
+                    }
+                    if (at == shownPage) {
+                        LaunchedEffect(cueList, heard?.at, heard?.playing) {
+                            readsAlone = false
+                            if (heard?.playing != false) return@LaunchedEffect
+                            snapshotFlow { cueList.isScrollInProgress && !led }.first { it }
+                            readsAlone = true
+                        }
                     }
                     if (last && toQuestions) {
                         LaunchedEffect(cueList) {
@@ -1202,9 +1218,12 @@ private fun ParagraphRow(
     val style = readerStyle()
     val colors = MaterialTheme.colorScheme
     val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
-    val ink by animateColorAsState(if (current) colors.onSecondaryContainer else colors.onSurface, spec, label = "paragraph ink")
+    val plain = if (current) colors.onSecondaryContainer else colors.onSurface
+    val fading by animateColorAsState(plain, spec, label = "paragraph ink")
     val small = if (current) colors.onSecondaryContainer else colors.onSurfaceVariant
     val reading = onHear != null
+    // Each new colour makes all the words anew while they are buttons, so there it changes at once.
+    val ink = if (reading) fading else plain
     // The words and the paragraph take turns at being buttons. The keyboard's place in one goes to the speaker, which stays.
     val speaker = remember { FocusRequester() }
     // Whether the row has the focus, and whether its speaker has it already.

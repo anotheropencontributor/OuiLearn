@@ -116,6 +116,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.registerLabel
+import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.components.within
@@ -149,6 +150,7 @@ import app.ouilearn.ui.res.gender_masculine
 import app.ouilearn.ui.res.list_make
 import app.ouilearn.ui.res.list_make_line
 import app.ouilearn.ui.theme.Spacing
+import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.StringResource
@@ -548,14 +550,18 @@ private val WRITTEN = listOf(TERM, ENGLISH, EXAMPLE, EXAMPLE_ENGLISH, NOTES)
 
 /** Two parts of a form, side by side in [columns] or one under the other. */
 @Composable
-private fun TwoOrOne(columns: Boolean, modifier: Modifier, parts: @Composable () -> Unit) = Layout(parts, modifier) { (first, second), constraints ->
-    val gap = (if (columns) Spacing.xl else Spacing.m).roundToPx()
-    val width = if (columns) (constraints.maxWidth - gap) / 2 else constraints.maxWidth
-    val left = first.measure(Constraints.fixedWidth(width))
-    val right = second.measure(Constraints.fixedWidth(width))
-    layout(constraints.maxWidth, if (columns) maxOf(left.height, right.height) else left.height + gap + right.height) {
-        left.placeRelative(0, 0)
-        if (columns) right.placeRelative(width + gap, 0) else right.placeRelative(0, left.height + gap)
+private fun TwoOrOne(columns: Boolean, modifier: Modifier, parts: @Composable () -> Unit) {
+    val sides = rememberFoldColumns(Spacing.xl)
+    Layout(parts, modifier.then(sides.modifier)) { (first, second), constraints ->
+        val gap = (if (columns) sides.gap else Spacing.m).roundToPx()
+        val atFold = columns && sides.meetAtFold
+        val width = if (atFold) sides.first.roundToInt() else if (columns) (constraints.maxWidth - gap) / 2 else constraints.maxWidth
+        val left = first.measure(Constraints.fixedWidth(width))
+        val right = second.measure(Constraints.fixedWidth(if (atFold) constraints.maxWidth - gap - width else width))
+        layout(constraints.maxWidth, if (columns) maxOf(left.height, right.height) else left.height + gap + right.height) {
+            left.placeRelative(0, 0)
+            if (columns) right.placeRelative(width + gap, 0) else right.placeRelative(0, left.height + gap)
+        }
     }
 }
 

@@ -120,6 +120,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.labelWidths
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.readWhole
+import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.rememberTabVisitScrollState
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabPageBottom
@@ -293,14 +294,15 @@ fun BrowseScreen(
                             if (large && !learned) {
                                 FindByTiles(places, onOpen)
                             } else if (twoColumns && learned) {
-                                Row(horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP)) {
-                                    val column = Modifier.weight(1f)
-                                    Column(column.readWhole(), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                                val three = large && shown.slipping.isNotEmpty()
+                                val columns = rememberFoldColumns(COLUMN_GAP)
+                                Row(columns.modifier, horizontalArrangement = Arrangement.spacedBy(if (three) COLUMN_GAP else columns.gap)) {
+                                    Column(Modifier.weight(if (three) 1f else columns.first).readWhole(), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
                                         YourWords(shown, onOpen)
                                         if (!large) Slipping(shown.slipping, meanings, onOpenEntry)
                                     }
-                                    if (large && shown.slipping.isNotEmpty()) Column(column.readWhole()) { Slipping(shown.slipping.take(SLIPPING_BESIDE), meanings, onOpenEntry) }
-                                    FindBy(places, onOpen, column.readWhole())
+                                    if (three) Column(Modifier.weight(1f).readWhole()) { Slipping(shown.slipping.take(SLIPPING_BESIDE), meanings, onOpenEntry) }
+                                    FindBy(places, onOpen, Modifier.weight(if (three) 1f else columns.second).readWhole())
                                 }
                             } else {
                                 YourWords(shown, onOpen)

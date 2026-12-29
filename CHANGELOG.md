@@ -2,6 +2,16 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 2.3.0 (versionCode 33)
+
+Your progress stays as it is.
+
+### Phones that fold
+
+- The iPhone app has a layout for iPhone Duo: it fills the open screen, and half open, cards, questions, and texts split at the fold. It hasn't been tried yet, on the phone or in a simulator.
+- On a phone held half open like a book, pages with two columns, such as **Browse** and **Progress**, meet at the fold.
+- In **Easier words** with large text, the four choices stay in sight on a phone that is half open.
+
 ## 2.2.0 (versionCode 32)
 
 This version adds 370 cards for everyday phrases and words, lets you choose how fast texts are read aloud, and keeps a copy of your progress before a backup is restored. On a computer it moves more smoothly, the arrow keys work on every page, and Windows has a version that brings its own French voice. Your progress stays as it is.

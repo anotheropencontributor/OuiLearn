@@ -437,9 +437,12 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
             if (fold != null) {
                 FoldHalves(fold, first = { HalfColumn(rememberScrollState()) { Column(horizontalAlignment = Alignment.CenterHorizontally) { word() } } }) {
                     HalfColumn(rememberScrollState()) {
-                        about(Modifier)
-                        progress(Modifier.fillMaxWidth())
+                        // A half has no foot to keep the choices in sight, so with large text they come first.
+                        if (!large) about(Modifier)
+                        if (!large) progress(Modifier.fillMaxWidth())
                         choices(Modifier)
+                        if (large) progress(Modifier.fillMaxWidth())
+                        if (large) about(Modifier)
                     }
                 }
                 return@Column

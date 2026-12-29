@@ -761,7 +761,7 @@ Code: `ui/components/Haptics.kt`, `ui/platform/Sounds.kt`, `sound/Sounds.kt` in 
 
 ### Wide screens
 
-Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`, `ui/components/Fold.kt`.
+Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`, `ui/components/Fold.kt`, `ui/components/HalfOpen.kt`.
 
 `LocalWideLayout` is true from 600 dp wide (`WIDE_SCREEN_DP`), which takes in a phone turned on its side, while **Wide layout** is on (`Settings.wideLayout`, key `wide_layout`). Every layout below goes by the width, so a tablet and a computer show the same at the same size.
 
@@ -787,16 +787,19 @@ While a phone stands half open, a page splits at its fold: what is read goes on 
 | A typed answer | The field above, the accents and buttons below. With less than 420 dp below the fold the keyboard fills that half, and everything stays above | In Study the card and its field on the left, the accents and buttons on the right. In drills, trainers, and a lesson's questions, the field is on the right too, with its accents and buttons |
 | Drills, trainers, and a lesson's questions | The question above, the choices and the feedback below | Left and right |
 | The end of a session or a round | How it went and what to look at again above, what to do next below | Left and right |
-| Easier words | The word above, the four choices below | Left and right |
 | A text | The word that was tapped, or the listening controls, below | The text on the left, and its overview, the word, or the controls on the right. With the English on, each paragraph faces its translation |
 | A lesson, a situation, a word's page | As on a flat screen | The overview takes the right half |
+| Easier words | The word and its meaning above, the four choices below. With large text the choices come first in their half, and the words left and the switch after them | Left and right |
 | A list with a page beside it | As on a flat screen | The two meet at the fold |
+| Any other page with two columns, such as Browse, Progress, a routine, setup, or a trainer's first page | As on a flat screen | The columns meet at the fold |
 
 - The Android app asks `WindowInfoTracker` for the fold (`hinge` in `PhoneHinge.kt`) and hands it on as `LocalHinge`. On Android 12L it doesn't ask, since that version closes an app that listens when the phone is shut. The pages split only once the phone has stood half open for 400 ms (`HALF_OPEN_MS`), so opening it changes nothing on the way.
+- On iPhone Duo each page finds the fold in its own view ([IOS.md](IOS.md#iphone-duo)), and `HalfOpen` keeps the same wait for all of them. A page opened on a phone that already stands splits from the start.
 - `LocalFold` is the fold a page splits at. It is null on a flat screen, with the switch off, and where a half has less than 216 dp, times the text size (`Fold.usable`).
-- 16 dp on each side of the fold stay empty (`Fold.margin`).
+- 16 dp on each side of the fold stay empty (`Fold.margin`), or half of what iOS keeps clear around it where that is more.
 - A word, or a short meaning, that has its half to itself is 1.25 times as large while it takes no more than a third of that half (`largerInHalf`). Sentences and questions keep their size. At any text size a word gets smaller before it breaks (`keepingWhole`).
-- Today, Progress, Settings, setup, and the lists with a fold across them stay as they are.
+- The fold isn't always in the middle of a page, since a rail or an iPhone's bars can stand at one side of it. So `rememberFoldColumns` gives two columns their widths and the gap between them. Without a fold, or where one of them would have less than 216 dp, they get the shares and the gap the page asks for.
+- Today, Settings, setup's first card, grids of tiles, and the lists with a fold across them stay as they are.
 
 #### The tabs on a phone
 

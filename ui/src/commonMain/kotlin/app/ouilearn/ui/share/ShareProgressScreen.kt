@@ -112,6 +112,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.platform.PictureSharing
 import app.ouilearn.ui.platform.rememberCreateDocument
@@ -201,17 +202,18 @@ fun ShareProgressScreen(onBack: () -> Unit) {
                 snackbarHost = { MessageHost(snackbar) },
                 bottomBar = if (beside || state.empty) null else { { buttons(Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = Spacing.m)) } },
             ) { padding ->
+                val columns = rememberFoldColumns(BESIDE_GAP)
                 Box(Modifier.padding(padding).fillMaxSize()) {
                     when {
                         state.empty -> NothingYet()
                         beside -> BoxWithConstraints(Modifier.fillMaxSize().padding(start = 16.dp, bottom = 16.dp)) {
                             // In a low window the picture is narrower than its share, and the rest has the room it leaves.
                             val width = min((maxWidth - 16.dp - BESIDE_GAP) * PICTURE_SHARE, maxHeight * RATIO)
-                            Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(BESIDE_GAP)) {
-                                Box(Modifier.width(width).fillMaxHeight()) {
-                                    if (picture != null) Preview(picture, words.orEmpty(), shown, width, onChange = { changing = it })
+                            Row(Modifier.fillMaxSize().then(columns.modifier), horizontalArrangement = Arrangement.spacedBy(columns.gap)) {
+                                BoxWithConstraints((if (columns.meetAtFold) Modifier.weight(columns.first) else Modifier.width(width)).fillMaxHeight()) {
+                                    if (picture != null) Preview(picture, words.orEmpty(), shown, min(maxWidth, width), onChange = { changing = it })
                                 }
-                                Column(Modifier.weight(1f).fillMaxHeight()) {
+                                Column(Modifier.weight(if (columns.meetAtFold) columns.second else 1f).fillMaxHeight()) {
                                     Scrolling(Modifier.weight(1f)) {
                                         Period(state, vm)
                                         Text(stringResource(Res.string.share_show), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })

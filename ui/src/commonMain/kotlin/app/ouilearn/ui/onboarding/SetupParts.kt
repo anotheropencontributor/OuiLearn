@@ -86,6 +86,7 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.linesToSize
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.first
 
@@ -123,13 +124,14 @@ internal fun SetupColumns(
 ) {
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         if (LocalWideLayout.current && maxWidth >= TWO_COLUMNS) {
+            val columns = rememberFoldColumns(Spacing.xxl * 2)
             Row(
-                Modifier.widthIn(max = COLUMN * 2 + Spacing.xxl * 4).padding(horizontal = Spacing.xxl, vertical = Spacing.s),
+                Modifier.widthIn(max = COLUMN * 2 + Spacing.xxl * 4).padding(horizontal = Spacing.xxl, vertical = Spacing.s).then(columns.modifier),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.xxl * 2),
+                horizontalArrangement = Arrangement.spacedBy(columns.gap),
             ) {
-                Scrolling(Modifier.weight(1f)) { about(true) }
-                Column(Modifier.weight(1f)) {
+                Scrolling(Modifier.weight(columns.first)) { about(true) }
+                Column(Modifier.weight(columns.second)) {
                     Scrolling(Modifier.weight(1f, fill = false)) { choices(true) }
                     Column(Modifier.padding(top = Spacing.xl)) { foot() }
                 }

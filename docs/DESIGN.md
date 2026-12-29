@@ -330,7 +330,7 @@ A phone that folds can stand on a table half open, or be held like a book. A pag
 
 A word on its own has half of the screen then, and is read from further away than a phone in the hand, so it is drawn larger. A text and a question keep their size, since a larger one would only show fewer lines.
 
-A page is split only where that helps. Today, Settings, and a list are scrolled and tapped all over, so they stay whole. So does every page at a text size that a half has no room for. Folding or opening the phone keeps what was typed, the answer that was open, and the place in a text.
+A page is split only where that helps. Today, Settings, and a list are scrolled and tapped all over, so they stay whole. So does every page at a text size that a half has no room for. A page that has two columns anyway, such as Progress, keeps them, and they meet at the fold. Folding or opening the phone keeps what was typed, the answer that was open, and the place in a text.
 
 #### Titles, text size, and keys
 

@@ -75,6 +75,7 @@ import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.shownAtFirst
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
@@ -143,9 +144,10 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse:
                     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
                         InUseNow(s.routine)
                         if (columns) {
-                            Row(Modifier.padding(top = Spacing.xl), horizontalArrangement = Arrangement.spacedBy(Spacing.xxl)) {
-                                Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, { renamed = it }, Modifier.weight(1f))
-                                Ready(s, weeks, names, columns, onOpen, onFirstWeeks, Modifier.weight(1f))
+                            val sides = rememberFoldColumns(Spacing.xxl)
+                            Row(Modifier.padding(top = Spacing.xl).then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
+                                Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, { renamed = it }, Modifier.weight(sides.first))
+                                Ready(s, weeks, names, columns, onOpen, onFirstWeeks, Modifier.weight(sides.second))
                             }
                         } else {
                             Saved(s, weeks, names, vm, columns, onBack, onOpen, onCourse, onPaste, { renamed = it }, Modifier.padding(top = Spacing.xl))

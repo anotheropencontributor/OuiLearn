@@ -66,6 +66,7 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.reading.CloseBar
 import app.ouilearn.ui.reading.Foot
@@ -123,8 +124,9 @@ fun FirstWeeksScreen(onClose: () -> Unit) {
                         Quiet(stringResource(Res.string.routine_first_weeks_intro, s.startLevel.name), Modifier.padding(top = Spacing.xs))
                         if (here != null) Quiet(stringResource(Res.string.routine_weeks_have), Modifier.padding(top = Spacing.m))
                         if (columns) {
-                            Row(Modifier.padding(top = Spacing.xl), horizontalArrangement = Arrangement.spacedBy(Spacing.xxl)) {
-                                course.weeks.forEach { WeekPlan(it, titles, Modifier.weight(1f)) }
+                            val sides = rememberFoldColumns(Spacing.xxl)
+                            Row(Modifier.padding(top = Spacing.xl).then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(sides.gap)) {
+                                course.weeks.forEachIndexed { i, week -> WeekPlan(week, titles, Modifier.weight(if (i == 0) sides.first else sides.second)) }
                             }
                         } else {
                             course.weeks.forEach { WeekPlan(it, titles, Modifier.padding(top = Spacing.xl)) }

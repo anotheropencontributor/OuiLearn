@@ -121,6 +121,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.rememberNotificationPermission
@@ -223,15 +224,16 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = 
             ) { padding ->
                 val s = settings ?: return@PageScaffold
                 val shares = s.routine.items.isNotEmpty()
-                Row(Modifier.padding(padding).fillMaxSize()) {
-                    Scrolling(Modifier.weight(1f).fillMaxHeight()) {
+                val sides = rememberFoldColumns(0.dp)
+                Row(Modifier.padding(padding).fillMaxSize().then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(if (beside) sides.gap else 0.dp)) {
+                    Scrolling(Modifier.weight(if (beside) sides.first else 1f).fillMaxHeight()) {
                         RoutineBody(s, vm, if (beside) open.copy(step = { key = it.key }) else open, panels = beside, shown = step) {
                             if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
                         }
                     }
                     if (beside && (shares || step != null)) {
                         // Each side scrolls by itself, so a step from the end of a long routine opens in sight.
-                        Scrolling(Modifier.width(SIDE_WIDTH).fillMaxHeight(), start = 0.dp) {
+                        Scrolling((if (sides.meetAtFold) Modifier.weight(sides.second) else Modifier.width(SIDE_WIDTH)).fillMaxHeight(), start = 0.dp) {
                             if (step == null) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth())
                             else key(step.key) { StepPanel(s, step, vm, onPick = { picking = true }, onClose = { key = null }) }
                         }
@@ -517,8 +519,12 @@ private fun Parts(s: Settings, goals: List<GoalProgress>, onOpen: (RoutinePart) 
             else -> Res.string.routine_reminder_every
         },
     )
-    if (panels) {
-        Row(Modifier.padding(bottom = Spacing.l).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
+    if (panels) BoxWithConstraints(Modifier.padding(bottom = Spacing.l)) {
+        // Beside the message, half of a page only just wide enough for both is too narrow for what the goals say.
+        if (maxWidth < TWO_PARTS) Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            PartPanel(Icons.Outlined.Flag, stringResource(Res.string.routine_goals), goalLines, Modifier.fillMaxWidth()) { onOpen(RoutinePart.Goals) }
+            PartPanel(Icons.Outlined.Schedule, reminder, when_, Modifier.fillMaxWidth()) { onOpen(RoutinePart.Reminder) }
+        } else Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
             PartPanel(Icons.Outlined.Flag, stringResource(Res.string.routine_goals), goalLines, Modifier.weight(1f).fillMaxHeight()) { onOpen(RoutinePart.Goals) }
             PartPanel(Icons.Outlined.Schedule, reminder, when_, Modifier.weight(1f).fillMaxHeight()) { onOpen(RoutinePart.Reminder) }
         }
@@ -529,6 +535,9 @@ private fun Parts(s: Settings, goals: List<GoalProgress>, onOpen: (RoutinePart) 
         PageRow(Icons.Outlined.Schedule, reminder, onClick = { onOpen(RoutinePart.Reminder) }, detail = when_)
     }
 }
+
+/** Two panels side by side need this much. An open iPhone Duo leaves them a little less. */
+private val TWO_PARTS = 456.dp
 
 @Composable
 private fun PartPanel(icon: ImageVector, title: String, detail: String, modifier: Modifier, onClick: () -> Unit) = Panel(onClick, modifier) {

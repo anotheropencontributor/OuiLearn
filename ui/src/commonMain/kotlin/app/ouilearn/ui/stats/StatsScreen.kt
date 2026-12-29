@@ -82,6 +82,7 @@ import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberEntrance
+import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.res.Res
@@ -346,9 +347,10 @@ internal fun ProgressFrame(
                             threeColumns.forEach { column -> Column(Modifier.weight(1f).readWhole(), verticalArrangement = Arrangement.spacedBy(16.dp)) { column() } }
                         }
                     } else if (twoColumns) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
-                            Column(Modifier.weight(1f).readWhole(), verticalArrangement = Arrangement.spacedBy(16.dp)) { left(true) }
-                            Column(Modifier.weight(1f).readWhole(), verticalArrangement = Arrangement.spacedBy(16.dp)) { right(true) }
+                        val columns = rememberFoldColumns(16.dp)
+                        Row(columns.modifier, horizontalArrangement = Arrangement.spacedBy(columns.gap), verticalAlignment = Alignment.Top) {
+                            Column(Modifier.weight(columns.first).readWhole(), verticalArrangement = Arrangement.spacedBy(16.dp)) { left(true) }
+                            Column(Modifier.weight(columns.second).readWhole(), verticalArrangement = Arrangement.spacedBy(16.dp)) { right(true) }
                         }
                     } else {
                         left(false)

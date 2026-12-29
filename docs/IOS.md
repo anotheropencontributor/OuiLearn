@@ -19,7 +19,7 @@ The Xcode project's first build phase runs `./gradlew :ios:embedAndSignAppleFram
 
 The version is the Android app's. `:ios:writeVersionConfig` writes `ios/build/Version.xcconfig` from `app/build.gradle.kts`. The App Store version is `versionName` without its suffix (`1.0.0`), the build number is `versionCode`, and About shows the full name (`1.0.0-rc.18`).
 
-On a Mac with Xcode 26 or later and JDK 17 or newer:
+On a Mac with JDK 17 or newer and Xcode 26, or 27.1 or later. Xcode 27.0 doesn't work: it has the compiler that `ios/App/Duo.swift` goes by, but not the SDK.
 
 ```sh
 brew install xcodegen
@@ -52,6 +52,25 @@ A pushed page goes back with the system's button and swipe. Some screens have a 
 The pages under the one in front stay alive, so only the front page listens for Back. For the same reason, a text or a study session keeps the screen awake only while its page shows, and the screen is let go when the last such page stops showing.
 
 The search, Browse, the word list, My notes, and Settings put their search field in the bar with `SearchInBar`. The search opens with the cursor in its field (`NativeBar.focusSearch`, then SwiftUI's `searchFocused`), and its back button stays while you type.
+
+### iPhone Duo
+
+What only this phone uses is in `ios/App/Duo.swift`, with a few calls to it in `ShellView.swift`. It needs the SDK of iOS 27.1, so both stand behind `#if compiler(>=6.4)`, the Swift of Xcode 27. Built with Xcode 26, the app leaves them out and runs in a smaller window on the open phone.
+
+iOS stands the bars at the side on the closed phone and on the open one held wide, which `toolbarVerticalEdge` tells `PageScreen`. The buttons change a little there and nowhere else:
+
+- Each has a name beside its symbol, for the menu iOS moves it to when the bar is short. Each also asks for the bar at the side (`axisBehavior`), since iOS lays a button it doesn't recognise across the top.
+- A word such as Save is a check mark that always stays in the bar, since iOS draws a button without a symbol in a bar of its own across the top.
+- The screen's own menu becomes part of the one iOS keeps there (`ToolbarOverflowMenu`).
+- On a pushed page, its buttons get room before the tabs do.
+
+The tabs stay a tab bar on the open phone, too. A sidebar would take the width that a list and the page beside it share.
+
+While the phone is half open, iOS reports the fold as a reserved region. `FoldingView`, the view each page stands in, counts it from the page's own corner, so the bars and a split screen don't matter, and hands it to `Page.bends`. The region is the window's, and a page that slides in counts from where it will come to rest: the fold doesn't wander over it, and the page is split before it arrives. The keyboard makes a page shorter, so the page also gets the length the fold divides without it. [FEATURES.md](FEATURES.md#a-phone-that-folds-half-open) has what the pages do with it.
+
+A closed phone has no such region. `OverlayWindow` asks once for a hinge instead (`UIHingeInteraction`), and **Follow the fold when half open** then shows in Settings.
+
+Folding and opening the phone resizes the window. The pages keep their views and view models, and with them what was typed. All of this asks for iOS 27.1, and older versions run the code they ran before.
 
 ### Colours
 
@@ -127,13 +146,13 @@ Settings, Appearance has the same choice of app icon as on Android, green or the
 
 ## CI and releases
 
-Three workflows run on macOS runners with the newest Xcode they have, each as one job:
+Three workflows run on macOS runners, each as one job. The first two use the newest Xcode on `macos-26`. The third uses Xcode 27.2 on `xcode-27`, for the SDK that iPhone Duo needs:
 
 - `.github/workflows/ios.yml` (**iOS**) runs the `core` and `data` tests on the simulator, builds the app and its tests, and runs the app's XCTests and UI tests on an iPhone simulator. It runs on pull requests that change the shared modules, `ios`, the decks, or the build files, on a push of such a change to `main`, and on demand.
 - `.github/workflows/ios-layout.yml` (**iOS layout check**) builds the app and its tests once more and runs the layout check below, one step for each of its runs. It runs on a push to `main` that changes `ui`, `ios`, or the libraries' versions, and on demand from the Actions tab on any branch. It doesn't run by itself on pull requests, so a screen change is checked on iOS once it is merged. Adding a `pull_request` trigger with the same paths would check pull requests again.
-- `.github/workflows/ios-ipa.yml` (**iOS package**) builds the app for devices in the Release configuration without signing, and packs it as an `.ipa` that can be downloaded from the run. It runs on a push to `main` that changes `ios`, an `iosMain` folder, or the build files, and on demand. Pull requests leave it out, because linking for devices takes about 20 minutes and the simulator's build compiles the same code. A fault that only the Release configuration shows is therefore found on `main`. The Release workflow calls it and attaches the file as `StoreUpload-OuiLearn-iOS-<tag>.ipa` with its `.sha256`. Unsigned, it installs on no device. It is the build that App Store Connect takes once it is signed with the publisher's certificate.
+- `.github/workflows/ios-ipa.yml` (**iOS package**) builds the app for devices in the Release configuration without signing, and packs it as an `.ipa` that can be downloaded from the run. It runs on a push to `main` that changes `ios`, an `iosMain` folder, or the build files, and on demand. Pull requests leave it out, because linking for devices takes about 20 minutes and the simulator's build compiles nearly the same code. A fault that only the Release configuration shows is therefore found on `main`. So is one in the code for iPhone Duo, which only this workflow compiles, and which no test runs. After a change to `Duo.swift`, start the workflow by hand on the pull request's branch. The Release workflow calls it and attaches the file as `StoreUpload-OuiLearn-iOS-<tag>.ipa` with its `.sha256`. Unsigned, it installs on no device. It is the build that App Store Connect takes once it is signed with the publisher's certificate.
 
-A change to anything else, such as the documents or the desktop app, starts none of them. A push to a pull request's branch stops the runs still going on its earlier commit. The pictures are in a job's log, which can be read once the job has ended. `~/.konan`, where Kotlin/Native keeps its compiler and libraries, is cached between runs. That takes the framework's build from about 12 minutes to 6. On `main`, the iOS workflow's job saves Gradle's downloads and the simulator build's Kotlin/Native cache, and the layout check starts from both. The package starts from the same downloads. Since it builds for devices, it keeps a Kotlin/Native cache of its own, which starts from the simulator build's cache when it has none yet (`.github/actions/ios`).
+A change to anything else, such as the documents or the desktop app, starts none of them. A push to a pull request's branch stops the runs still going on its earlier commit. The pictures are in a job's log, which can be read once the job has ended. `~/.konan`, where Kotlin/Native keeps its compiler and libraries, is cached between runs. That takes the framework's build from about 12 minutes to 6. On `main`, the iOS workflow's job saves Gradle's downloads and the simulator build's Kotlin/Native cache, and the layout check starts from both. The package starts from the same downloads. Since it builds for devices and with another Xcode, it keeps a Kotlin/Native cache of its own (`.github/actions/ios`).
 
 A runner's Mac has three processors and 7 GB of memory, and its speed changes with the hour. A simulator that starts in about a minute at night has taken five to ten minutes in the afternoon (UTC), and XCTest then runs out of time launching the app, reading the screen, or sending a key. So the jobs stop Gradle's daemon after the build, since it otherwise keeps up to 4 GB. They also run every simulator test through `.github/scripts/run_ios_tests.py`. The script shuts down any other simulator, starts the one it needs before xcodebuild does, and runs a test that failed once more on a freshly started simulator. A test that fails twice fails the job. One that passes the second time leaves a warning on the run, with its name and its first error.
 
@@ -174,6 +193,11 @@ A simulator on a CI runner can't check these, which need an iPhone or an iPad:
 - VoiceOver and Switch Control going through a page, speech with the device's voices, and vibration
 - how much memory a deep stack of pages takes, since each page is a Compose view of its own
 - text sizes above the one the layout check uses
+
+Two more things come from the package having another Xcode than the tests:
+
+- iPhone Duo: its code is only compiled, and no run opens the app on that phone or its simulator
+- a difference that building with Xcode 27 makes on any iPhone or iPad
 
 ## Your progress
 

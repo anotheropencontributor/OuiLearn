@@ -42,7 +42,9 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ComposeUIViewController
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelStore
@@ -79,13 +81,20 @@ import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.ArrowKeysPage
 import app.ouilearn.ui.components.BarSearch
+import app.ouilearn.ui.components.Fold
+import app.ouilearn.ui.components.FoldMargin
+import app.ouilearn.ui.components.HalfOpen
+import app.ouilearn.ui.components.Hinge
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.KeyHandlers
+import app.ouilearn.ui.components.LocalFold
+import app.ouilearn.ui.components.LocalHinge
 import app.ouilearn.ui.components.LocalKeyHandlers
 import app.ouilearn.ui.components.LocalNativeAlerts
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalNativeSheets
 import app.ouilearn.ui.components.LocalPageKeys
+import app.ouilearn.ui.components.LocalPagePlace
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.LocalShowShortcuts
 import app.ouilearn.ui.components.LocalTabReselect
@@ -94,10 +103,12 @@ import app.ouilearn.ui.components.NativeBar
 import app.ouilearn.ui.components.NativeBarButton
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageKeys
+import app.ouilearn.ui.components.PagePlace
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.ShortcutSheet
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
+import app.ouilearn.ui.components.isPage
 import app.ouilearn.ui.components.rememberArrowKeys
 import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.textSizePinch
@@ -284,6 +295,24 @@ class Page internal constructor(
     /** The colour, as ARGB, of a panel at the foot of the screen, for the strip under it; 0 when there is none. */
     var footColor = 0
         private set
+
+    /** Where the phone bends in this page's view. It says where, and [Pages.halfOpen] whether it counts. */
+    internal var fold by mutableStateOf<Fold?>(null)
+        private set
+
+    /**
+     * Swift's: the phone bends [across] the page or down it, [at] points from the page's top or its
+     * left edge. [whole] is the length it divides with the keyboard away, and [strip] is how much of
+     * it the system wants clear, half of it on each side.
+     */
+    fun bends(across: Boolean, at: Double, whole: Double, strip: Double) {
+        fold = Fold(across, at.dp, whole.dp, maxOf(FoldMargin, (strip / 2).dp))
+    }
+
+    /** Swift's: nothing bends in this page. */
+    fun liesFlat() {
+        fold = null
+    }
 
     /** Swift's: called after [title], [hasBack], [holdsBack], [buttons], the search field, [backgroundColor] or [footColor] change. */
     var onChange: (() -> Unit)? = null
@@ -488,6 +517,20 @@ class Pages internal constructor(private val services: IosContainer) {
 
     /** The pages whose view controllers exist and haven't been let go. */
     internal val live = mutableSetOf<Page>()
+
+    internal val halfOpen = HalfOpen(scope)
+    private var folds by mutableStateOf(false)
+
+    /** Swift's: the phone has a hinge, whether it is open or closed. Settings then has a switch for it. */
+    fun phoneFolds() {
+        folds = true
+    }
+
+    /** Swift's: the phone stands half open [now], or it doesn't. One that does has a hinge, whether iOS has told of it or not. */
+    fun phoneHalfOpen(now: Boolean) {
+        if (now) folds = true
+        halfOpen.says(now)
+    }
 
     /** Swift's: the layer above the pages needs touches (the tour shows) or lets them through. */
     var onOverlayTouches: ((Boolean) -> Unit)? = null
@@ -865,9 +908,14 @@ class Pages internal constructor(private val services: IosContainer) {
                 val background = MaterialTheme.colorScheme.background
                 SideEffect { page.background(background.toArgb()) }
                 val pinch = textSizePinch()
+                val hinge = Hinge(folds, page.fold?.takeIf { halfOpen.stands })
+                val textScale = LocalDensity.current.fontScale
+                val fold = hinge.fold?.takeIf { settings.followFold && it.usable(textScale) }
+                val place = remember { PagePlace() }
                 BoxWithConstraints(
                     Modifier
                         .fillMaxSize()
+                        .isPage(place)
                         .background(background)
                         // SwiftUI already keeps the page clear of the status bar, the bars and the home
                         // indicator, yet Compose is still told the window's insets: without this a
@@ -891,6 +939,9 @@ class Pages internal constructor(private val services: IosContainer) {
                         LocalNativeAlerts provides page.alerts,
                         LocalTabReselect provides page.reselectTick,
                         LocalWideLayout provides wide,
+                        LocalHinge provides hinge,
+                        LocalFold provides fold,
+                        LocalPagePlace provides place,
                         LocalKeyHandlers provides keyHandlers,
                         LocalPageKeys provides pageKeys,
                         LocalShowShortcuts provides (hasHardwareKeyboard() && settings.keyHints),

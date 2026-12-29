@@ -2,7 +2,7 @@
 # as an .ipa, a download on the run. The Release workflow calls it and attaches the file. It also
 # runs on main when what only this build uses has changed: the Swift app, the iOS-only Kotlin or the
 # build files. A pull request leaves it out: linking for devices takes about twenty minutes, and the
-# simulator's build in ios.yml compiles the same code. See docs/IOS.md.
+# simulator's build in ios.yml compiles the same code but for ios/App/Duo.swift. See docs/IOS.md.
 name: iOS package
 
 on:
@@ -37,7 +37,8 @@ concurrency:
 jobs:
   ipa:
     name: Unsigned .ipa
-    runs-on: macos-26
+    # For the SDK that iPhone Duo needs. The jobs that start a simulator stay on macos-26.
+    runs-on: xcode-27
     timeout-minutes: 60
     steps:
       # The commit the Release workflow names, or else the run's own (what checkout takes by
@@ -49,6 +50,7 @@ jobs:
 
       - uses: ./.github/actions/ios
         with:
+          xcode: "27.2"
           konan: ipa
           fresh: ${{ inputs.fresh }}
 

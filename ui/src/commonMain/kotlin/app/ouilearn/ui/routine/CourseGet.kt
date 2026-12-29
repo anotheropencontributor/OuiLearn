@@ -83,6 +83,7 @@ import app.ouilearn.ui.components.errorButtonsStack
 import app.ouilearn.ui.components.errorsAsText
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.rememberFoldColumns
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.reading.CloseBar
@@ -149,8 +150,10 @@ internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: Routine
                         }
                     }
                 } else {
-                    Row(page) {
-                        Column(Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true }) {
+                    val sides = rememberFoldColumns(0.dp)
+                    val two = !(columns && read.course != null)
+                    Row(page.then(sides.modifier), horizontalArrangement = Arrangement.spacedBy(if (two) sides.gap else 0.dp)) {
+                        Column(Modifier.weight(if (two) sides.first else 1f).fillMaxHeight().semantics { isTraversalGroup = true }) {
                             Scrolling(Modifier.weight(1f).fillMaxWidth()) { MessageLines(message, read.errors.mapNotNullTo(HashSet()) { it.line }) }
                             Foot {
                                 SideBySideOrStacked {
@@ -159,7 +162,7 @@ internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: Routine
                                 }
                             }
                         }
-                        Column(Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true }) {
+                        Column(Modifier.weight(if (two) sides.second else 1f).fillMaxHeight().semantics { isTraversalGroup = true }) {
                             Scrolling(Modifier.weight(1f).fillMaxWidth()) {
                                 ErrorList(errors, read.wrong)
                                 if (!columns) RestNamed(read, vm, Modifier.padding(top = Spacing.xl))
@@ -170,7 +173,7 @@ internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: Routine
                                 FootNote(stringResource(Res.string.routine_errors_send_or))
                             }
                         }
-                        if (columns && read.course != null) {
+                        if (!two && read.course != null) {
                             Scrolling(Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true }) { RestNamed(read, vm) }
                         }
                     }

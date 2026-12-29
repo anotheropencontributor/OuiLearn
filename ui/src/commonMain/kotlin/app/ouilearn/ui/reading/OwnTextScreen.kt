@@ -116,6 +116,8 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.rememberFoldColumns
+import app.ouilearn.ui.components.rememberListFold
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
@@ -450,7 +452,8 @@ internal fun FormPageLayout(
     fields: @Composable ColumnScope.() -> Unit,
 ) {
     val scroll = rememberScrollState()
-    BoxWithConstraints(modifier) {
+    val sides = rememberFoldColumns(Spacing.xl)
+    BoxWithConstraints(modifier.then(sides.modifier)) {
         val stays = !columns && footStays()
         Layout(
             content = {
@@ -482,9 +485,10 @@ internal fun FormPageLayout(
             val height = constraints.maxHeight
             if (columns) {
                 val edge = Spacing.l.roundToPx()
-                val between = Spacing.xl.roundToPx()
-                val left = edge + between + ((width - edge * 2 - between) * share / (share + 1)).roundToInt()
-                val first = form.measure(Constraints.fixed(left - Spacing.s.roundToPx(), height))
+                val between = sides.gap.roundToPx()
+                val left = if (sides.meetAtFold) sides.first.roundToInt() + between else edge + between + ((width - edge * 2 - between) * share / (share + 1)).roundToInt()
+                // The form ends in the scrollbar, which takes the last of the gap but for a little.
+                val first = form.measure(Constraints.fixed(left - between + (Spacing.xl - Spacing.s).roundToPx(), height))
                 val second = other.measure(Constraints.fixed(width - left, height))
                 layout(width, height) {
                     first.placeRelative(0, 0)
@@ -627,10 +631,18 @@ private fun Beside(vm: OwnTextViewModel, id: String?, onDone: (String) -> Unit, 
     }
 }
 
-/** The button of a panel with what is said beside it, or under it where there is no room. */
+/** The button of a panel with what is said beside it, or under it on half of a page, where there is no room. */
 @Composable
 private fun PanelFoot(said: String?, button: @Composable () -> Unit) {
-    Row(Modifier.padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.m, bottom = Spacing.xl), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
+    val around = Modifier.padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.m, bottom = Spacing.xl)
+    if (rememberListFold() != null) {
+        Column(around, verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            button()
+            if (said != null) Quiet(said)
+        }
+        return
+    }
+    Row(around, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
         button()
         if (said != null) Quiet(said, Modifier.weight(1f))
     }

@@ -39,8 +39,8 @@ import kotlinx.coroutines.withContext
 
 /**
  * Reads French aloud through a command: `say` on macOS and the Windows speech API through PowerShell,
- * with the computer's own voices, and on Linux Siwis, the voice that the packages bring. Each text is
- * one short process, stopped when another starts or the screen asks.
+ * with the computer's own voices, and Siwis, the voice that the Linux packages and one of the portable
+ * Windows versions bring. Each text is one short process, stopped when another starts or the screen asks.
  */
 class DesktopSpeaker(private val find: (computerVoice: Boolean) -> SpeechEngine? = { SpeechEngine.find(computerVoice = it) }) : Speaker {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -207,8 +207,8 @@ class DesktopSpeaker(private val find: (computerVoice: Boolean) -> SpeechEngine?
 private const val NO_FRENCH_VOICE = 3
 
 /**
- * What the program that reads with Siwis exits with when it can't play sound. It needs PulseAudio, or PipeWire in
- * its place. The computer's voice can do without, and reads until there is one.
+ * What the program that reads with Siwis exits with when it can't play sound. On Linux it needs PulseAudio, or
+ * PipeWire in its place. The computer's voice can do without, and reads until there is one.
  */
 private const val NO_SOUND = 4
 
@@ -295,9 +295,10 @@ sealed class SpeechEngine {
     /**
      * The Windows speech API, with the first voice for the accent's culture, or any French one. Windows
      * keeps two lists of voices and System.Speech reads only the older, which has none for Québec, so
-     * the newer list (OneCore) is asked where the older one has no voice for the accent.
+     * the newer list (OneCore) is asked where the older one has no voice for the accent. [otherwise] is
+     * there in a copy that brings its own voice.
      */
-    data object WindowsSpeech : SpeechEngine() {
+    data class WindowsSpeech(override val otherwise: SpeechEngine? = null) : SpeechEngine() {
         override fun command(text: String, accent: VoiceAccent, rate: Float): List<String> {
             val (culture, code) = if (accent == VoiceAccent.Quebec) "fr-CA" to "C0C" else "fr-FR" to "40C"
             // Both rates run from -10, a third of the voice's normal speed, to 10, three times it, in even factors.
@@ -321,10 +322,28 @@ sealed class SpeechEngine {
                 if (-not $old) { exit $$NO_FRENCH_VOICE };
                 $s.SelectVoice($old.Name); $s.Rate = $$speed; $s.Speak($text)
             """.trimIndent().replace('\n', ' ')
-            return listOf(windowsProgram("WindowsPowerShell/v1.0/powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script)
+            return powerShell(script)
         }
 
         override fun input(text: String) = text
+
+        companion object {
+            /** Fails when neither of Windows' lists has a French voice. */
+            val HAS_FRENCH = powerShell(
+                $$"""
+                Add-Type -AssemblyName System.Speech;
+                $s = New-Object System.Speech.Synthesis.SpeechSynthesizer;
+                if ($s.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.Name -like 'fr-*' }) { exit 0 };
+                $list = New-Object -ComObject SAPI.SpObjectTokenCategory;
+                $list.SetId('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech_OneCore\Voices', $false);
+                if ($list.EnumerateTokens() | Where-Object { $_.GetAttribute('Language') -like '*0C' }) { exit 0 };
+                exit $$NO_FRENCH_VOICE
+                """.trimIndent().replace('\n', ' '),
+            )
+
+            private fun powerShell(script: String) =
+                listOf(windowsProgram("WindowsPowerShell/v1.0/powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script)
+        }
     }
 
     companion object {
@@ -338,7 +357,13 @@ sealed class SpeechEngine {
             flatpak: Boolean = File("/.flatpak-info").exists(),
             macVoices: () -> String = { runCatching { ProcessBuilder("say", "-v", "?").start().inputStream.bufferedReader().readText() }.getOrDefault("") },
         ): SpeechEngine? = when {
-            os.startsWith("Windows") -> WindowsSpeech
+            os.startsWith("Windows") -> when {
+                own == null -> WindowsSpeech()
+                !computerVoice -> Siwis(own, WindowsSpeech())
+                // Windows can be slow to answer, and then the learner's choice stands.
+                runCatching { ask(WindowsSpeech.HAS_FRENCH) != null }.getOrDefault(true) -> WindowsSpeech(Siwis(own))
+                else -> Siwis(own)
+            }
             os.startsWith("Mac") -> macVoices().let { list -> Say(voiceFor(list, "fr_FR"), voiceFor(list, "fr_CA")) }
             else -> {
                 val espeak = (onPath("espeak-ng") ?: onPath("espeak"))?.let(::ESpeak)
@@ -355,9 +380,10 @@ sealed class SpeechEngine {
             }
         }
 
-        /** The program that reads with Siwis, in the app folder of the Linux packages. */
-        private fun ownVoice(): String? = System.getProperty("compose.application.resources.dir")
-            ?.let { File(it, "french-voice/ouilearn-french-voice") }?.takeIf { it.canExecute() }?.path
+        /** The program that reads with Siwis, in the app folder of the packages that bring it. */
+        internal fun ownVoice(resources: String? = System.getProperty("compose.application.resources.dir")): String? = resources
+            ?.let { folder -> listOf("", ".exe").map { File(folder, "french-voice/ouilearn-french-voice$it") } }
+            ?.firstOrNull { it.canExecute() }?.path
 
         /**
          * Whether one of the programs that Speech Dispatcher reads with has a French voice. It is no when it
@@ -379,6 +405,7 @@ sealed class SpeechEngine {
         /** What [command] prints, or null when it fails. The list of voices can be longer than a pipe holds, so it is read as it comes. */
         private fun printed(command: List<String>): String? {
             val process = ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.DISCARD).start()
+            process.outputStream.close()
             val late = CompletableFuture.runAsync({ process.destroyForcibly() }, CompletableFuture.delayedExecutor(LIST_WAIT_S, TimeUnit.SECONDS))
             val text = process.inputStream.bufferedReader().use { it.readText() }
             val exit = process.waitFor()

@@ -213,7 +213,7 @@ class DesktopSpeakerTest {
         assertEquals(listOf("Siwis", "computer", "Siwis", "Siwis"), log.readLines())
 
         assertTrue(speaker.offersComputerVoice())
-        for (only in listOf(siwis, SpeechEngine.ESpeak("espeak-ng"), SpeechEngine.WindowsSpeech, null)) {
+        for (only in listOf(siwis, SpeechEngine.ESpeak("espeak-ng"), SpeechEngine.WindowsSpeech(), null)) {
             assertFalse(DesktopSpeaker({ only }).offersComputerVoice(), "$only")
         }
     }

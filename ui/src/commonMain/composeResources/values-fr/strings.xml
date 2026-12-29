@@ -1101,6 +1101,7 @@
     <string name="about_from_microsoft_store">Installé depuis le Microsoft Store</string>
     <string name="about_from_msi">Installé avec le programme d’installation pour Windows (.msi)</string>
     <string name="about_from_portable">Version portable (.zip)</string>
+    <string name="about_from_portable_voice">Version portable avec voix (.zip)</string>
     <string name="about_from_dmg">Installé avec l’image disque (.dmg)</string>
     <string name="about_from_flatpak">Installé avec le Flatpak</string>
     <string name="about_from_deb">Installé avec le paquet .deb</string>
@@ -2859,7 +2860,7 @@
     <string name="about_credit_sqlite">SQLite</string>
     <string name="about_credit_dbus">dbus-java et SLF4J, pour les rappels sous Linux</string>
     <string name="about_credit_openjdk">Environnement d’exécution OpenJDK, fourni avec l’application de bureau</string>
-    <string name="about_credit_siwis">SIWIS French Speech Synthesis Database : enregistrements à l’origine de la voix française sous Linux</string>
+    <string name="about_credit_siwis">SIWIS French Speech Synthesis Database : enregistrements à l’origine de Siwis, la voix française fournie avec certaines versions d’OuiLearn</string>
     <string name="about_credit_hifi_tts">Hi-Fi Multi-Speaker English TTS Dataset : enregistrements qui ont servi au premier entraînement de cette voix</string>
     <string name="about_credit_piper">Piper, qui lit avec cette voix</string>
     <string name="about_credit_onnx">ONNX Runtime, sur lequel Piper fonctionne</string>

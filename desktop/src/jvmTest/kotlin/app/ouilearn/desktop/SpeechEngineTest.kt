@@ -12,7 +12,9 @@
 package app.ouilearn.desktop
 
 import app.ouilearn.data.VoiceAccent
+import java.io.File
 import java.io.IOException
+import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -42,7 +44,7 @@ class SpeechEngineTest {
     @Test
     fun aSpeedIsTheNearestOneTheVoiceHas() {
         for ((rate, speed) in listOf(0.5f to -6, 0.6f to -5, 0.8f to -2, 1f to 0, 1.2f to 2, 1.4f to 3, 1.5f to 4)) {
-            assertTrue("\$s.Rate = $speed;" in SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.France, rate).last(), "$rate")
+            assertTrue("\$s.Rate = $speed;" in SpeechEngine.WindowsSpeech().command("chat", VoiceAccent.France, rate).last(), "$rate")
         }
     }
 
@@ -102,11 +104,11 @@ class SpeechEngineTest {
 
     @Test
     fun windowsAsksForTheAccentsCulture() {
-        val script = SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.Quebec, 0.5f).last()
+        val script = SpeechEngine.WindowsSpeech().command("chat", VoiceAccent.Quebec, 0.5f).last()
         assertTrue("'fr-CA'" in script)
         assertTrue("Rate = -6" in script)
         assertTrue("-ne 'C0C'" in script)
-        assertTrue("-ne '40C'" in SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.France, 1f).last())
+        assertTrue("-ne '40C'" in SpeechEngine.WindowsSpeech().command("chat", VoiceAccent.France, 1f).last())
         // It is one line of PowerShell, whose own quotes would end where Java's begin.
         assertTrue('\n' !in script && '"' !in script)
     }
@@ -125,8 +127,41 @@ class SpeechEngineTest {
         assertEquals(SpeechEngine.Siwis("/app/voice"), siwis)
         for (accent in VoiceAccent.entries) assertEquals(listOf("/app/voice", "0.8"), siwis?.command("-chat", accent, 0.8f))
         assertEquals("-chat", siwis?.input("-chat"))
-        // Only Linux has it.
-        assertEquals(SpeechEngine.WindowsSpeech, SpeechEngine.find("Windows 11", own = "/app/voice"))
+    }
+
+    /** One portable Windows version brings Siwis, and the others have only Windows' own voices. */
+    @Test
+    fun siwisComesFirstOnWindowsUntilTheComputersVoiceIsChosen() {
+        val own = """C:\Élève Noël\OuiLearn\app\resources\french-voice\ouilearn-french-voice.exe"""
+
+        fun find(own: String?, computerVoice: Boolean, ask: (List<String>) -> String? = { error("Windows wasn't to be asked") }) =
+            SpeechEngine.find("Windows 11", own = own, computerVoice = computerVoice, ask = ask)
+        for (chosen in listOf(false, true)) assertEquals(SpeechEngine.WindowsSpeech(), find(null, chosen))
+        assertEquals(SpeechEngine.Siwis(own, SpeechEngine.WindowsSpeech()), find(own, computerVoice = false))
+        assertEquals(SpeechEngine.WindowsSpeech(SpeechEngine.Siwis(own)), find(own, computerVoice = true) { "" })
+        assertEquals(SpeechEngine.WindowsSpeech(SpeechEngine.Siwis(own)), find(own, computerVoice = true) { throw IOException("too late") })
+        // Without a French voice in Windows there is none to choose.
+        assertEquals(SpeechEngine.Siwis(own), find(own, computerVoice = true) { null })
+        val question = SpeechEngine.WindowsSpeech.HAS_FRENCH.last()
+        assertTrue('\n' !in question && '"' !in question && "\\Speech_OneCore\\" in question)
+    }
+
+    @Test
+    fun thePackagesOwnVoiceIsFoundUnderEachSystemsName() {
+        val resources = Files.createTempDirectory("ouilearn-voice").toFile()
+        try {
+            assertNull(SpeechEngine.ownVoice(null))
+            assertNull(SpeechEngine.ownVoice(resources.path))
+            for (name in listOf("ouilearn-french-voice.exe", "ouilearn-french-voice")) {
+                val program = File(resources, "french-voice/$name")
+                program.parentFile.mkdirs()
+                program.writeText("")
+                program.setExecutable(true)
+                assertEquals(program.path, SpeechEngine.ownVoice(resources.path))
+            }
+        } finally {
+            resources.deleteRecursively()
+        }
     }
 
     /** The eSpeak NG that the Flatpak brings isn't the computer's voice. */

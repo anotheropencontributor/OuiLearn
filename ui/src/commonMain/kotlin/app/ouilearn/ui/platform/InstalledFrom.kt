@@ -22,6 +22,7 @@ import app.ouilearn.ui.res.about_from_google_play
 import app.ouilearn.ui.res.about_from_microsoft_store
 import app.ouilearn.ui.res.about_from_msi
 import app.ouilearn.ui.res.about_from_portable
+import app.ouilearn.ui.res.about_from_portable_voice
 import app.ouilearn.ui.res.about_from_rpm
 import org.jetbrains.compose.resources.StringResource
 
@@ -36,6 +37,7 @@ enum class InstalledFrom(val label: StringResource, val english: String) {
     MicrosoftStore(Res.string.about_from_microsoft_store, "Microsoft Store"),
     Msi(Res.string.about_from_msi, ".msi"),
     Portable(Res.string.about_from_portable, "portable .zip"),
+    PortableVoice(Res.string.about_from_portable_voice, "portable .zip with a voice"),
     Dmg(Res.string.about_from_dmg, ".dmg"),
     Flatpak(Res.string.about_from_flatpak, "Flatpak"),
     Deb(Res.string.about_from_deb, ".deb"),

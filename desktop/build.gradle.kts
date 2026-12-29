@@ -18,6 +18,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.net.URI
 import java.nio.file.FileSystems
 import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.nio.file.StandardCopyOption
 import javax.inject.Inject
 
 plugins {
@@ -217,6 +219,65 @@ tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetForma
         made.get().asFile.walk().filter { it.name == "ouilearn-french-voice" }.forEach {
             check(it.setExecutable(true, false)) { "$it can't be made a program." }
         }
+    }
+}
+
+// About and a bug report name the package a copy came in, which its launcher says as `ouilearn.package`
+// (InstalledFrom in ui). The app folder is the same for every package of a system, so the .deb, the .rpm,
+// and the .msi are each made from a copy of it with their own mark, and the Store's and the portable copy,
+// and the Flatpak, are marked where they are made. The app folder itself says nothing.
+val markedApps = listOf(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi).associateWith { format ->
+    val name = format.name.lowercase()
+    tasks.register<MarkedApp>("${name}App") {
+        description = "Copies the app folder for the .$name, with a launcher that names the package."
+        enabled = format.isCompatibleWithCurrentOS
+        dependsOn("createDistributable")
+        app = layout.buildDirectory.dir("compose/binaries/main/app")
+        mark = name
+        output = layout.buildDirectory.dir("marked-app/$name")
+    }
+}
+// The Compose plugin sets these up once this file is read, and would undo what is set before.
+afterEvaluate {
+    markedApps.forEach { (format, marked) ->
+        tasks.named<AbstractJPackageTask>("package${format.name}") { appImage.set(marked.flatMap { it.output }) }
+    }
+    // A changed launcher would break the signature of a Mac's app folder. Only the .dmg is made from that
+    // one, so it has the mark from the start.
+    if (mac) {
+        tasks.named<AbstractJPackageTask>("createDistributableImpl") {
+            val option = "-Douilearn.package=dmg"
+            launcherJvmArgs.add(option)
+            val made = destinationDir
+            doLast {
+                val settings = made.get().asFile.walk().single { it.name == "OuiLearn.cfg" }
+                check(option in settings.readText()) { "$settings doesn't name the package." }
+            }
+        }
+    }
+}
+
+@DisableCachingByDefault(because = "It only copies files")
+abstract class MarkedApp : DefaultTask() {
+    @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) abstract val app: DirectoryProperty
+    @get:Input abstract val mark: Property<String>
+    @get:OutputDirectory abstract val output: DirectoryProperty
+    @get:Inject abstract val files: FileSystemOperations
+
+    @TaskAction
+    fun run() {
+        val from = app.get().asFile.toPath()
+        val to = output.get().asFile.toPath()
+        files.delete { delete(to) }
+        // Not Gradle's copy, which gives the files new dates and turns links into files.
+        Files.walk(from).use { paths ->
+            paths.forEach { Files.copy(it, to.resolve(from.relativize(it)), StandardCopyOption.COPY_ATTRIBUTES, LinkOption.NOFOLLOW_LINKS) }
+        }
+        val settings = to.toFile().walk().single { it.name == "OuiLearn.cfg" }
+        val heading = "[JavaOptions]"
+        val text = settings.readText()
+        check(text.split(heading).size == 2) { "The launcher settings have no $heading to name the package under." }
+        settings.writeText(text.replace(heading, "$heading${System.lineSeparator()}java-options=-Douilearn.package=${mark.get()}"))
     }
 }
 

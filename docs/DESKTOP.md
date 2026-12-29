@@ -184,6 +184,16 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 
 It runs on every pull request that changes the desktop app or the Gradle build files, on demand, and for each release. For a release, the Release workflow runs it on the release's commit and attaches the files, renamed after the release tag, to the draft.
 
+The launcher of each package names it in the `ouilearn.package` property, for About and bug reports (`InstalledFrom.kt` in `ui`). A new package needs a name there, in `InstalledFrom.jvm.kt`, and in the strings.
+
+| Package | Name | Set by |
+| --- | --- | --- |
+| `.deb`, `.rpm`, `.msi` | `deb`, `rpm`, `msi` | The tasks `debApp`, `rpmApp`, and `msiApp`, which copy the app folder for the package and mark the copy |
+| `.dmg` | `dmg` | `createDistributableImpl` on a Mac. Changing the launcher later would break the app's signature |
+| Flatpak | `flatpak` | The build commands in `desktop/packaging/flatpak` |
+| Portable Windows zip | `portable` | The Desktop packages workflow |
+| Microsoft Store | `msix` | `msixLayout` |
+
 Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `NOTICE.md`) in the `resources` folder of its app folder. The Flatpak also has them under `/app/share/licenses`.
 
 The `.rpm` keeps OuiLearn in the applications menu through an update, which takes some work. As jpackage writes it, the package adds the menu entry after installing and removes it before uninstalling, and since an update runs the old version's removal last, the entry would be lost each time. So `linuxPackageFiles` in `desktop/build.gradle.kts` writes the spec from jpackage's own template with two changes: the entry is added once the whole update is done (`%posttrans`), and removed only when the package is uninstalled. The Desktop packages workflow installs the `.rpm`, installs it again over itself, and checks that the entry is still there. The `.deb` runs its scripts the other way round and needs no change.

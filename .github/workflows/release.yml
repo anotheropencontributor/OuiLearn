@@ -304,17 +304,18 @@ jobs:
           cp android-release/app-release.aab "StoreUpload-OuiLearn-GooglePlay-${TAG}.aab"
           cp ios-app/OuiLearn.ipa "StoreUpload-OuiLearn-iOS-${TAG}.ipa"
           take() {
-            mapfile -t found < <(find desktop-packages -type f -name "*.$1")
-            if [ "${#found[@]}" -ne 1 ]; then echo "::error::Expected one .$1 file, found ${#found[@]}"; exit 1; fi
+            mapfile -t found < <(find desktop-packages -type f -name "$1")
+            if [ "${#found[@]}" -ne 1 ]; then echo "::error::Expected one $1 file, found ${#found[@]}"; exit 1; fi
             cp "${found[0]}" "$2"
           }
-          take deb "OuiLearn-Linux-${TAG}-amd64.deb"
-          take rpm "OuiLearn-Linux-${TAG}-x86_64.rpm"
-          take flatpak "OuiLearn-Linux-${TAG}.flatpak"
-          take msi "OuiLearn-Windows-${TAG}.msi"
-          take zip "OuiLearn-Windows-portable-${TAG}.zip"
-          take msix "StoreUpload-OuiLearn-MicrosoftStore-${TAG}.msix"
-          take dmg "OuiLearn-macOS-${TAG}-arm64.dmg"
+          take "*.deb" "OuiLearn-Linux-${TAG}-amd64.deb"
+          take "*.rpm" "OuiLearn-Linux-${TAG}-x86_64.rpm"
+          take "*.flatpak" "OuiLearn-Linux-${TAG}.flatpak"
+          take "*.msi" "OuiLearn-Windows-${TAG}.msi"
+          take OuiLearn-portable.zip "OuiLearn-Windows-portable-${TAG}.zip"
+          take OuiLearn-portable-with-voice.zip "OuiLearn-Windows-portable-with-voice-${TAG}.zip"
+          take "*.msix" "StoreUpload-OuiLearn-MicrosoftStore-${TAG}.msix"
+          take "*.dmg" "OuiLearn-macOS-${TAG}-arm64.dmg"
 
       # docs/INSTALL.md and its French version as web pages with their pictures inside, to download
       # with the packages.
@@ -357,7 +358,8 @@ jobs:
           | Linux, any distribution | [OuiLearn-Linux-$TAG.flatpak]($get/OuiLearn-Linux-$TAG.flatpak) |
           | Debian 13, Ubuntu 24.04 or later | [OuiLearn-Linux-$TAG-amd64.deb]($get/OuiLearn-Linux-$TAG-amd64.deb) |
           | Fedora | [OuiLearn-Linux-$TAG-x86_64.rpm]($get/OuiLearn-Linux-$TAG-x86_64.rpm) |
-          | Windows, without installing | [OuiLearn-Windows-portable-$TAG.zip]($get/OuiLearn-Windows-portable-$TAG.zip) |
+          | Windows, without installing | [OuiLearn-Windows-portable-$TAG.zip]($get/OuiLearn-Windows-portable-$TAG.zip), which reads aloud with the French voice you add to Windows |
+          | Windows, without installing, French voice included | [OuiLearn-Windows-portable-with-voice-$TAG.zip]($get/OuiLearn-Windows-portable-with-voice-$TAG.zip), a larger download with a natural voice from France |
 
           The Microsoft Store copy keeps its own progress, apart from a copy installed from the \`.msi\` or run from the portable \`.zip\`.
 
@@ -404,7 +406,8 @@ jobs:
           ipa="StoreUpload-OuiLearn-iOS-${TAG}.ipa"
 
           files=("$apk" "$aab" OuiLearn-Linux-"${TAG}"-amd64.deb OuiLearn-Linux-"${TAG}"-x86_64.rpm OuiLearn-Linux-"${TAG}".flatpak
-            OuiLearn-Windows-"${TAG}".msi OuiLearn-Windows-portable-"${TAG}".zip StoreUpload-OuiLearn-MicrosoftStore-"${TAG}".msix
+            OuiLearn-Windows-"${TAG}".msi OuiLearn-Windows-portable-"${TAG}".zip OuiLearn-Windows-portable-with-voice-"${TAG}".zip
+            StoreUpload-OuiLearn-MicrosoftStore-"${TAG}".msix
             OuiLearn-macOS-"${TAG}"-arm64.dmg "$ipa")
           prerelease=false
           case "$VERSION" in *-*)

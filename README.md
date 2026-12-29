@@ -52,7 +52,7 @@ On Windows, the Microsoft Store is easiest and keeps the app up to date:
 Or download a file from the [latest release](https://github.com/anotheropencontributor/OuiLearn/releases/latest):
 
 - Android: the `.apk`
-- Windows: the `.msi`
+- Windows: the `.msi`, or a portable `.zip` to run without installing. The one with `with-voice` in its name brings a natural French voice, and the smaller one uses the French voice you add to Windows
 - Macs with Apple silicon: the `.dmg`
 - Linux: the `.flatpak`, `.deb`, or `.rpm`
 

@@ -9,7 +9,7 @@ Each release on GitHub has the desktop packages next to the Android APK. They ar
 - a Flatpak for any Linux distribution
 - a `.deb` and an `.rpm` for 64-bit PCs
 - an `.msi` for Windows, which installs without administrator rights
-- a portable Windows `.zip`
+- two portable Windows `.zip`s, one of them with a French voice
 - a `.dmg` for Macs with Apple silicon
 
 The packages are not signed, so Windows and macOS ask once whether to trust them. [INSTALL.md](INSTALL.md) ([in French](INSTALL.fr.md)) has the steps for each system, including those warnings, updating, and uninstalling. Each release also carries the guide as a web page. Test builds of a pull request are on its **Desktop packages** run in the Actions tab, under Artifacts, with the build's own file names.
@@ -123,15 +123,23 @@ On Linux and Windows, clicking a notification opens OuiLearn (on Linux through t
 
 ### Speech
 
-The Linux packages bring a French voice. On Windows and a Mac, speech uses the computer's own voices. When there is no French voice, nothing is read. **Listen** on a text and **Settings** then say how to add one, and a button opens the system's settings (`ComputerSettings`). When a word can't be read, a message says so once each time the app is opened.
+The Linux packages bring a French voice, and so does one of the two portable Windows versions. Otherwise, speech on Windows and a Mac uses the computer's own voices. When there is no French voice, nothing is read. **Listen** on a text and **Settings** then say how to add one, and a button opens the system's settings (`ComputerSettings`). When a word can't be read, a message says so once each time the app is opened.
 
 | System | Voices |
 | --- | --- |
 | Linux | Siwis, a natural voice from France, for either accent. No free Québec voice of good quality was found. **Voice** in **Settings > Audio and sound** changes to the computer's own voice, and is there only where the computer can read French (`Settings.computerVoice`, which stays out of backups). If that voice fails, Siwis reads. The computer's voice is the one Speech Dispatcher picks, or eSpeak NG, which sounds robotic. [Pied](https://pied.mikeasoft.com), for example, adds one to the whole computer. Speech Dispatcher gives such a voice its text in Latin-1, so OuiLearn writes œ as oe for it. If Siwis doesn't work, Speech Dispatcher reads, or eSpeak NG where Speech Dispatcher isn't installed, doesn't start, or lists no French voice. The Flatpak can't reach the computer's own voices, so it has no **Voice** setting, and brings eSpeak NG for when Siwis doesn't work |
 | macOS | The French voices, such as Thomas for France and Amélie for Québec, when they are installed. One downloaded in a better quality (Premium or Enhanced) comes first. The robotic ones macOS 13 added, such as Eddy and Flo, are used only when there is no other |
-| Windows | The Windows speech voices, once a French one is added. An installer can't bring one: an MSIX package installs only itself, and the MSI asks for no administrator. The Québec voices are in Windows' newer list (OneCore), which the app asks when the older one has none for the accent |
+| Windows | The Windows speech voices, once a French one is added. An installer can't bring one: an MSIX package installs only itself, and the MSI asks for no administrator. The Québec voices are in Windows' newer list (OneCore), which the app asks when the older one has none for the accent. In the portable version with a voice, Siwis reads, as on Linux, and **Voice** changes to the Windows voice where there is a French one. If one of the two fails, the other reads |
 
-`desktop/packaging/french-voice` makes the Linux voice. `build.sh` builds [Piper](https://github.com/OHF-Voice/piper1-gpl), which reads with Siwis, and `french-voice.cpp`, the program the app calls: `ouilearn-french-voice <speed>`, with the text on its input. At a speed of 1 it reads a little slower than Siwis was recorded and rests a quarter of a second longer between sentences (`PACE` and `REST`), so a text takes about as long as on an Android phone. Siwis stretches only speech and not its pauses, so `length_scale` makes up for that. eSpeak NG gets 145 words a minute at a speed of 1 for the same reason. It plays through PulseAudio, which PipeWire stands in for on most systems. It exits with 0 once it has read, with 4 when it can't play sound, and with anything else when the voice doesn't work. In both cases the computer's own voice reads, after a 4 only that one text, since eSpeak NG can also play without PulseAudio. The packages keep it in the `french-voice` folder of the app's resources. A build without that folder reads with the computer's own voices.
+`desktop/packaging/french-voice` makes the voice. `build.sh` builds [Piper](https://github.com/OHF-Voice/piper1-gpl), which reads with Siwis, and `french-voice.cpp`, the program the app calls: `ouilearn-french-voice <speed>`, with the text on its input. At a speed of 1 it reads a little slower than Siwis was recorded and rests a quarter of a second longer between sentences (`PACE` and `REST`), so a text takes about as long as on an Android phone. Siwis stretches only speech and not its pauses, so `length_scale` makes up for that. eSpeak NG gets 145 words a minute at a speed of 1 for the same reason. On Linux it plays through PulseAudio, which PipeWire stands in for on most systems. With `raw` after the speed, it writes the sound to its output instead, for checks where there is no sound card. It exits with 0 once it has read, with 4 when it can't play sound, and with anything else when the voice doesn't work. In both cases the computer's own voice reads, after a 4 only that one text, since eSpeak NG can also play without PulseAudio. The packages keep it in the `french-voice` folder of the app's resources. A build without that folder reads with the computer's own voices.
+
+`build.sh <folder> windows` makes the same for Windows, on Linux with MinGW-w64:
+
+- The program moves to its own folder and opens its files from there by their plain names, so the folder's path can have any letters.
+- ONNX Runtime is built from its source, with the changes MSYS2 makes for MinGW-w64. Microsoft's own build sends events about its use to Microsoft where Windows allows that. Any build made with Visual C++ also needs Microsoft's runtime libraries, which can't be shipped beside a program under the GPL.
+- Building ONNX Runtime takes most of half an hour, so `onnxruntime-windows.sh` does that part by itself and `french-voice.yml` keeps the result in GitHub's cache. It is built again only when that script or `windows.cmake` changes.
+- `onnxruntime-windows.sha256` lists the files that the script makes, which are the same each time. A release takes the kept ones only if they match the list, and otherwise builds its own.
+- The script stops if a library is needed that neither comes along nor is part of Windows.
 
 ### Clock and time zone
 
@@ -184,6 +192,7 @@ The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the
 
 - the installers
 - the portable Windows zip, which is the app folder from `createDistributable` with a launcher that sets `ouilearn.data` to the `data` folder beside it
+- the portable Windows zip with a voice, which is that zip with the `french-voice` folder and its own mark added
 - the Microsoft Store package (see [MICROSOFT_STORE.md](MICROSOFT_STORE.md))
 - the Flatpak bundle, from `desktop/packaging/flatpak`, with eSpeak NG to fall back on
 
@@ -201,6 +210,7 @@ The launcher of each package names it in the `ouilearn.package` property, for Ab
 | `.dmg` | `dmg` | `createDistributableImpl` on a Mac. Changing the launcher later would break the app's signature |
 | Flatpak | `flatpak` | The build commands in `desktop/packaging/flatpak` |
 | Portable Windows zip | `portable` | The Desktop packages workflow |
+| Portable Windows zip with a voice | `portable-voice` | The same, when it adds the voice |
 | Microsoft Store | `msix` | `msixLayout` |
 
 Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `NOTICE.md`) in the `resources` folder of its app folder. The Flatpak also has them under `/app/share/licenses`.

@@ -1,6 +1,6 @@
-# Builds the desktop app's installers on each system and the Linux Flatpak bundle, unsigned, as
-# downloads on the run. Runs when the desktop app or the Gradle build changes, on demand, and from
-# the Release workflow, which attaches the files to the release.
+# Builds the desktop app's installers on each system, the portable Windows version with a voice, and
+# the Linux Flatpak bundle, unsigned, as downloads on the run. Runs when the desktop app or the Gradle
+# build changes, on demand, and from the Release workflow, which attaches the files to the release.
 name: Desktop packages
 
 on:
@@ -11,6 +11,7 @@ on:
       - "**/*.gradle.kts"
       - "gradle.properties"
       - ".github/workflows/desktop.yml"
+      - ".github/workflows/french-voice.yml"
       - ".github/actions/android/**"
   workflow_dispatch:
   workflow_call:
@@ -437,6 +438,94 @@ jobs:
         with:
           name: ouilearn-desktop-flatpak
           path: OuiLearn.flatpak
+          if-no-files-found: error
+          # A release attaches the files to its draft, so its run keeps them for a day.
+          retention-days: ${{ inputs.ref && 1 || 5 }}
+
+  # The French voice of the second portable Windows version. It is built on Linux, like the voice of the
+  # Linux packages, and heard on Windows in the job after this one.
+  windows-voice:
+    name: French voice for Windows
+    uses: ./.github/workflows/french-voice.yml
+    with:
+      ref: ${{ inputs.ref || github.sha }}
+      fresh: ${{ inputs.fresh || false }}
+
+  # The portable Windows version with that voice in it, for people who have no good French voice in
+  # Windows. It is the other portable version with the voice added and a name of its own.
+  portable-voice:
+    name: Portable Windows version with a voice
+    needs: [installers, windows-voice]
+    runs-on: windows-latest
+    timeout-minutes: 20
+    # It takes files of its own run only, and needs no access to the repository.
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ouilearn-desktop-Windows
+          path: packages
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ouilearn-windows-voice
+          path: french-voice
+
+      - name: Add the voice to the portable app
+        shell: pwsh
+        run: |
+          $zips = @(Get-ChildItem packages -Recurse -Filter OuiLearn-portable.zip)
+          if ($zips.Count -ne 1) { throw "Expected one portable zip, found $($zips.Count)" }
+          Expand-Archive $zips[0].FullName app
+          Move-Item french-voice app/OuiLearn/app/resources/french-voice
+          # About and bug reports name the package by this line.
+          $cfg = 'app/OuiLearn/app/OuiLearn.cfg'
+          $text = Get-Content $cfg -Raw
+          $named = [regex]'(?m)^java-options=-Douilearn\.package=portable(?=\r?$)'
+          if ($named.Matches($text).Count -ne 1) { throw "$cfg doesn't name the portable version once" }
+          Set-Content $cfg $named.Replace($text, 'java-options=-Douilearn.package=portable-voice') -NoNewline
+          New-Item -ItemType Directory portable | Out-Null
+          Compress-Archive -Path app/OuiLearn -DestinationPath portable/OuiLearn-portable-with-voice.zip
+
+      # Unzipped in a folder as a French account has it, with accents and spaces in its path. This computer
+      # has no sound card, so the voice writes what it would play. It must not be silence.
+      - name: Hear the voice from a folder with accents
+        shell: bash
+        run: |
+          folder="$RUNNER_TEMP/Élève Noël/Mes téléchargements"
+          mkdir -p "$folder"
+          unzip -q portable/OuiLearn-portable-with-voice.zip -d "$folder"
+          voice="$folder/OuiLearn/app/resources/french-voice"
+          for file in siwis.onnx licences/onnxruntime.txt licences/siwis.txt; do
+            [ -f "$voice/$file" ] || { echo "::error::$file is missing from the French voice"; exit 1; }
+          done
+          printf 'ma sœur a mal au cœur' | "$voice/ouilearn-french-voice.exe" 1 raw > voice.raw
+          python -c "
+          import array
+          sound = array.array('h', open('voice.raw', 'rb').read())
+          loud = sum(abs(s) > 1000 for s in sound)
+          print(len(sound) / 22050, 'seconds,', loud, 'samples of speech')
+          raise SystemExit(loud < 5000)" || { echo "::error::The French voice is silent"; exit 1; }
+          # Without a sound card it exits with 4 once it has made speech, and the app then asks Windows' voice.
+          code=0
+          printf 'bonjour' | "$voice/ouilearn-french-voice.exe" 1 || code=$?
+          [ "$code" = 4 ] || [ "$code" = 0 ] || { echo "::error::The French voice answered $code instead of 4"; exit 1; }
+
+      - name: Open the app from that folder
+        shell: pwsh
+        run: |
+          $app = Join-Path $env:RUNNER_TEMP 'Élève Noël\Mes téléchargements\OuiLearn'
+          $beta = (Get-Content "$app/app/OuiLearn.cfg" -Raw) -match 'ouilearn\.version=\S*-beta'
+          $database = Join-Path $app ($beta ? 'data-beta' : 'data') 'ouilearn.db'
+          Start-Process (Join-Path $app 'OuiLearn.exe')
+          for ($i = 0; $i -lt 90 -and -not (Test-Path $database); $i++) { Start-Sleep -Seconds 2 }
+          if (-not (Test-Path $database)) { throw "The app didn't start, or kept no progress in $database" }
+          Get-Process -Name OuiLearn -ErrorAction SilentlyContinue | Stop-Process -Force
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ouilearn-desktop-Windows-voice
+          path: portable/*.zip
           if-no-files-found: error
           # A release attaches the files to its draft, so its run keeps them for a day.
           retention-days: ${{ inputs.ref && 1 || 5 }}

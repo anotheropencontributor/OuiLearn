@@ -10,7 +10,7 @@ This guide is also [in French](INSTALL.fr.md).
 | --- | --- |
 | Android phone or tablet (Android 8.0 or later) | `OuiLearn-Android-vX.Y.Z.apk` (see [Android](#android)) |
 | Windows 10 or 11 | The [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommended because it updates OuiLearn by itself (see [From the Microsoft Store](#from-the-microsoft-store)) |
-| Windows 10 or 11, without the Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` to install it, or `OuiLearn-Windows-portable-vX.Y.Z.zip` to run it without installing (see [From the downloaded file](#from-the-downloaded-file)) |
+| Windows 10 or 11, without the Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` to install it, or a portable `.zip` to run it without installing (see [From the downloaded file](#from-the-downloaded-file) and [The portable versions](#the-portable-versions)) |
 | Mac with Apple silicon (M1 or later) and macOS 11 or later | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (see [macOS](#macos)) |
 | Linux, any distribution with Flatpak | `OuiLearn-Linux-vX.Y.Z.flatpak` |
 | Debian 13, Ubuntu 24.04, Linux Mint 22 or later | `OuiLearn-Linux-vX.Y.Z-amd64.deb` |
@@ -74,7 +74,7 @@ winget install 9NLR0GPDM2P5 --source msstore
 
 The first time, winget asks you to accept the Microsoft Store’s terms.
 
-The Store copy keeps its progress apart from a copy installed from the `.msi` or the portable `.zip`: the two don’t share cards or history. To carry your progress over, export a backup in the copy you used and restore it in the other ([Moving your progress](#moving-your-progress)).
+The Store copy keeps its progress apart from a copy installed from the `.msi` or a portable `.zip`: they don’t share cards or history. To carry your progress over, export a backup in the copy you used and restore it in the other ([Moving your progress](#moving-your-progress)).
 
 #### Where your progress is
 
@@ -96,11 +96,18 @@ When OuiLearn opens for the first time, it starts setup. **I have a backup** bri
 
 If Windows says the app was blocked and offers no **Run anyway**, Smart App Control is on. It blocks every unsigned app and has no exception for one app ([Microsoft’s FAQ](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). You can turn it off in **Windows Security**, **App & browser control**, **Smart App Control settings**. That setting affects every app, so it is your call.
 
-If OuiLearn is installed but doesn’t open, the path of its folder may have letters that Windows’ language for older programs doesn’t cover, such as a Vietnamese or Cyrillic account name on an English Windows. Install it again and choose a folder such as `C:\OuiLearn`, or take the Microsoft Store’s copy. The same goes for the portable version’s folder.
+If OuiLearn is installed but doesn’t open, the path of its folder may have letters that Windows’ language for older programs doesn’t cover, such as a Vietnamese or Cyrillic account name on an English Windows. Install it again and choose a folder such as `C:\OuiLearn`, or take the Microsoft Store’s copy. The same goes for a portable version’s folder.
 
-#### The portable version
+#### The portable versions
 
-Unzip `OuiLearn-Windows-portable-vX.Y.Z.zip` anywhere, such as a USB stick, and open `OuiLearn.exe` in the `OuiLearn` folder. SmartScreen asks once in the same way. This copy keeps its progress in a `data` folder next to `OuiLearn.exe`, separate from an installed copy. To update it, quit OuiLearn and copy the whole `data` folder into the newer `OuiLearn` folder.
+There are two. They are the same app and differ only in what reads French aloud.
+
+| File | Voice |
+| --- | --- |
+| `OuiLearn-Windows-portable-vX.Y.Z.zip` | The French voice of Windows, which you add once in Windows’ settings if you don’t have it. OuiLearn tells you how. This is the smaller download. |
+| `OuiLearn-Windows-portable-with-voice-vX.Y.Z.zip` | Siwis, a natural voice from France, is included, so there is nothing to add. **Voice** in **Settings**, **Audio and sound** changes to the French voice of Windows if you have one. |
+
+Unzip the file anywhere, such as a USB stick, and open `OuiLearn.exe` in the `OuiLearn` folder. SmartScreen asks once in the same way. This copy keeps its progress in a `data` folder next to `OuiLearn.exe`, separate from an installed copy. To update it, quit OuiLearn and copy the whole `data` folder into the newer `OuiLearn` folder. That is also how you change from one portable version to the other.
 
 #### Updating
 

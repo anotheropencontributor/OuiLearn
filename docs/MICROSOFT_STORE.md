@@ -12,7 +12,7 @@ Each GitHub release carries `StoreUpload-OuiLearn-MicrosoftStore-<tag>.msix` wit
 2. MakePri from the Windows SDK indexes the tiles' sizes into `resources.pri`, and MakeAppx packs the folder into the `.msix`.
 3. A copy signed with a certificate made for that run is installed, opened, and uninstalled. This checks that Windows takes the package, that the app starts, and that its progress is kept in the package's own folder and removed with it.
 
-The package itself is unsigned. Windows doesn't install an unsigned package from the file, so it is only for uploading. People on Windows install the `.msi`, the portable `.zip`, or the Store's copy.
+The package itself is unsigned. Windows doesn't install an unsigned package from the file, so it is only for uploading. People on Windows install the `.msi`, a portable `.zip`, or the Store's copy.
 
 ### Version
 

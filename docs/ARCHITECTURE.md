@@ -221,7 +221,8 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | Workflow | What it does | When it runs |
 | --- | --- | --- |
 | `ci.yml` | The checks, tests, and builds below | Pull requests, pushes to `main`, on demand |
-| `desktop.yml` | Builds the unsigned desktop installers on Linux, Windows, and macOS, the Flatpak, and the Microsoft Store package, which it installs and opens once | Pull requests that change `desktop` or the Gradle build files, on demand, and for a release |
+| `desktop.yml` | Builds the unsigned desktop installers on Linux, Windows, and macOS, the portable Windows version with a voice, which it hears, the Flatpak, and the Microsoft Store package, which it installs and opens once | Pull requests that change `desktop` or the Gradle build files, on demand, and for a release |
+| `french-voice.yml` | Builds the French voice for the portable Windows version, and keeps ONNX Runtime for it in the cache | From `desktop.yml`, twice a week, on demand, and pushes to `main` that change how ONNX Runtime is built |
 | `ios.yml` | Runs the `core` and `data` tests on the iOS simulator, then the app's XCTests and UI tests on an iPhone simulator | Pull requests and pushes to `main` that change the shared modules, `ios`, the decks, or the build files, and on demand |
 | `ios-layout.yml` | The iOS layout check: French, Québec French in the dark at a large text size, and an iPad held sideways | Pushes to `main` that change `ui`, `ios`, or the libraries' versions, and on demand |
 | `ios-ipa.yml` | Builds the unsigned `.ipa` | Pushes to `main` that change `ios`, an `iosMain` folder, or the build files, on demand, and for a release |

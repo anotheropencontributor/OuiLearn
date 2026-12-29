@@ -52,7 +52,7 @@ The draft is titled `OuiLearn v<version>`, and marked as a pre-release when the 
 | --- | --- |
 | Android APK | `OuiLearn-Android-<tag>.apk` |
 | Linux packages | `OuiLearn-Linux-<tag>.flatpak`, `-amd64.deb`, and `-x86_64.rpm` |
-| Windows installer and portable copy | `OuiLearn-Windows-<tag>.msi` and `OuiLearn-Windows-portable-<tag>.zip` |
+| Windows installer and portable copies | `OuiLearn-Windows-<tag>.msi`, `OuiLearn-Windows-portable-<tag>.zip`, and `OuiLearn-Windows-portable-with-voice-<tag>.zip` |
 | macOS | `OuiLearn-macOS-<tag>-arm64.dmg` |
 | Google Play, Microsoft Store, and App Store files | `StoreUpload-OuiLearn-GooglePlay-<tag>.aab`, `StoreUpload-OuiLearn-MicrosoftStore-<tag>.msix`, and `StoreUpload-OuiLearn-iOS-<tag>.ipa` |
 | Install guide, in English and French | `OuiLearn-Install-Guide-en-<tag>.html` and `-fr-` |
@@ -72,14 +72,14 @@ A beta, such as 2.0.0-beta.1, is for changes that the last finished version can'
 | Where | What a beta uses | The rule | Its test |
 | --- | --- | --- | --- |
 | Android | An ID ending in `.beta` and the name **OuiLearn beta**, so it installs beside the normal app | `app/build.gradle.kts` | `ManifestTest` |
-| Desktop | A data folder ending in `-beta`, the portable Windows version's too | `DataFolder` | `DataFolderTest` |
+| Desktop | A data folder ending in `-beta`, the portable Windows versions' too | `DataFolder` | `DataFolderTest` |
 | Backup files | Names starting with `ouilearn-beta-`, so both can save to one folder | `backupPrefix` | `DesktopBackupsTest`, `SchedulesTest` |
 | Windows installer | A number between the last version and the next: 2.0.0-beta.1 installs as 1.99.1 | `desktop/build.gradle.kts` | `InstallerVersionTest` |
 
 - On a computer a beta takes the program's place and leaves its data folder alone. Only the Microsoft Store copy has the same folder in every version, and the Store gets no betas.
 - The version without a suffix is the normal app again. It updates the last finished version, and a backup brings over what was done in the beta.
 - Only a beta of a new major version (X.0.0) has an installer number of its own. `InstallerVersionTest` fails for any other pre-release, whose number would be the finished version's.
-- The Store copy and an installed beta have the same name on Windows, and uninstalling the Store copy deletes its progress. So the steps in the changelog send people with the Store copy to the portable version.
+- The Store copy and an installed beta have the same name on Windows, and uninstalling the Store copy deletes its progress. So the steps in the changelog send people with the Store copy to a portable version.
 - Each beta has a higher `versionCode` than the one before, and so does the release that follows. A fix release of the older version made in between needs a higher one too.
 - The changelog entry of a beta says how to try it and how to go back. The entries of all the betas become one for the finished version, which says how to bring a beta's progress over.
 
@@ -139,8 +139,9 @@ Some things Dependabot does not handle well:
 | XcodeGen | `.github/actions/ios/action.yml` | [Its releases](https://github.com/yonaskolb/XcodeGen/releases). Change the version and the checksum together: `shasum -a 256 xcodegen.zip` on the downloaded file. |
 | Linux build system | `ubuntu-24.04` in `.github/workflows/desktop.yml` | The `.deb` asks for the libraries of the Ubuntu it was built on, so it installs on that version or later. When moving it up, change the systems named in `docs/INSTALL.md`, `docs/INSTALL.fr.md`, and the downloads table in `.github/workflows/release.yml`. |
 | Flatpak runtime and eSpeak NG | `desktop/packaging/flatpak/` and the `flatpak install` line in `desktop.yml` | The Freedesktop runtime's version is in both files. eSpeak NG and pcaudiolib are pinned by tag and commit; take the commit from `git ls-remote` when changing a tag. |
-| Piper and ONNX Runtime, for the French voice on Linux | `desktop/packaging/french-voice/build.sh` | [Piper's releases](https://github.com/OHF-Voice/piper1-gpl/releases). Take Piper's commit from `git ls-remote`, and from its `libpiper/CMakeLists.txt` the commits of eSpeak NG and Open JTalk and the version of ONNX Runtime. Download ONNX Runtime and put in its new `sha256sum`. The Desktop packages workflow makes the `.deb` speak, but nothing checks how it sounds: listen to it. |
-| Siwis, the French voice on Linux | `desktop/packaging/french-voice/siwis/` | See [Updating the French voice](#updating-the-french-voice). |
+| Piper and ONNX Runtime, for the French voice | `desktop/packaging/french-voice/build.sh` | [Piper's releases](https://github.com/OHF-Voice/piper1-gpl/releases). Take Piper's commit from `git ls-remote`, and from its `libpiper/CMakeLists.txt` the commits of eSpeak NG and Open JTalk and the version of ONNX Runtime. Download ONNX Runtime and put in its new `sha256sum`. Read its [Privacy.md](https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md) first: Microsoft's build for Linux may be shipped only as long as nothing but the one for Windows reports its use. The Desktop packages workflow makes the `.deb` and the portable Windows version speak, but nothing checks how they sound: listen to them. |
+| ONNX Runtime, for the French voice on Windows | `desktop/packaging/french-voice/onnxruntime-windows.sh` | Built from its source, with the first five patches of MSYS2's [onnxruntime package](https://github.com/msys2/MINGW-packages/tree/master/mingw-w64-onnxruntime). Take a version that package has had, and the commit of the package for that version. Its `cmake/deps.txt` names the version of `protoc`. Put in the new commits and each new `sha256sum`, then copy the list of files from the log of the French voice for Windows workflow into `onnxruntime-windows.sha256`. Without the right list, a release builds ONNX Runtime itself, which takes most of half an hour. Don't use a finished build: Microsoft's reports its use to Microsoft, and any made with Visual C++ needs libraries that can't be shipped beside a program under the GPL. |
+| Siwis, the French voice | `desktop/packaging/french-voice/siwis/` | See [Updating the French voice](#updating-the-french-voice). |
 
 After updating, read the deprecation warnings in the CI log as well as the result.
 

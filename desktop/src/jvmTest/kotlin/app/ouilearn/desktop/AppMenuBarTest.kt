@@ -31,7 +31,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
@@ -95,7 +95,8 @@ class AppMenuBarTest {
                     roomDp = LocalWindowInfo.current.containerDpSize
                     val focus = remember { FocusRequester() }
                     LaunchedEffect(Unit) { focus.requestFocus() }
-                    Box(Modifier.fillMaxSize().onKeyEvent { reached += it.key; false }.pointerInput(Unit) { detectTapGestures { clicks++ } }) {
+                    // Seen before the field, which uses some of them itself, such as Alt and an arrow on a Mac.
+                    Box(Modifier.fillMaxSize().onPreviewKeyEvent { reached += it.key; false }.pointerInput(Unit) { detectTapGestures { clicks++ } }) {
                         BasicTextField(text, Modifier.size(200.dp).testTag("field").focusRequester(focus))
                     }
                 }

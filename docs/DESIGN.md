@@ -531,6 +531,8 @@ Android's own backup and device-to-device transfer also include the database, se
 
 The backup is the one form of progress every platform shares, so its format only grows. New fields come with a default and older versions skip them, and a backup from any version must restore in every later one. [DATA.md](DATA.md) has the format and the rules.
 
+A restore can turn out to be the wrong one: an old file, or someone else's. So the app saves what it replaces by itself, where a request to export a backup first was easy to pass over. It doesn't restore without that copy unless the learner says so, since a full device mustn't keep them from their backup either. A reset gets no copy. It is how someone clears a shared computer, and a copy left behind would undo that. It offers an export instead.
+
 A damaged database is moved aside, never deleted, and only when the learner has chosen to go on without it. Someone may be able to save something from it, and a file that can't be read today may be readable tomorrow, on a drive that was badly connected for example. So the app doesn't start afresh by itself: a new, empty app would look as if everything were gone. The page says what happened and leads on.
 
 Small damage leaves nearly everything readable, while a backup lacks all that was done since. So the page offers both, and says what can still be read, what is missing, and when the last automatic backup was made. The learner chooses, since only they know how old their own backups are. The two aren't joined by themselves: restoring a backup later replaces the cards and joins the notes, as it always does.

@@ -12,7 +12,9 @@
 package app.ouilearn.data
 
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
+import java.io.SyncFailedException
 import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -40,10 +42,35 @@ internal actual fun writeTextFile(path: String, text: String) {
     file.parentFile?.mkdirs()
     val temporary = File(file.parentFile, file.name + ".tmp")
     temporary.writeText(text)
+    temporary.replace(file)
+}
+
+private fun File.replace(file: File) {
     try {
-        Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
+        Files.move(toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
     } catch (_: AtomicMoveNotSupportedException) {
-        Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        Files.move(toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+
+internal actual fun readFile(path: String): ByteArray = File(path).readBytes()
+
+internal actual fun writeFile(path: String, bytes: ByteArray) {
+    val file = File(path)
+    file.parentFile?.mkdirs()
+    val temporary = File(file.parentFile, file.name + ".tmp")
+    try {
+        FileOutputStream(temporary).use { out ->
+            out.write(bytes)
+            try {
+                out.fd.sync()
+            } catch (_: SyncFailedException) {
+                // Some folders on a network can't say. The file is written all the same.
+            }
+        }
+        temporary.replace(file)
+    } finally {
+        temporary.delete()
     }
 }
 

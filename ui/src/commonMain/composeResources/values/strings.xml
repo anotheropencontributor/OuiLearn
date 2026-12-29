@@ -1043,7 +1043,7 @@
     <string name="backup_wrong_password">Wrong password</string>
     <string name="backup_choose_file">Choose file</string>
     <string name="backup_confirm_title">Replace progress on this device?</string>
-    <string name="backup_confirm_body">Your current progress, history, own cards, routines, and settings will be replaced by those in the backup. Your notes and texts stay, and those in the backup are added. Consider exporting a backup first.</string>
+    <string name="backup_confirm_body">Your current progress, history, own cards, routines, and settings will be replaced by those in the backup. Your notes and texts stay, and those in the backup are added. OuiLearn saves a copy of your current progress first, and you can go back to it in Settings.</string>
     <string name="backup_replace">Replace</string>
     <string name="backup_exported">Backup saved</string>
     <string name="backup_incomplete">Backup saved without your latest changes. Your device hasn’t saved them yet, and may be out of space.</string>
@@ -1052,6 +1052,22 @@
         <item quantity="one">Backup restored. %1$s note that wasn’t in it was kept.</item>
         <item quantity="other">Backup restored. %1$s notes that weren’t in it were kept.</item>
     </plurals>
+    <string name="restore_copy_title">Go back to before a restore</string>
+    <string name="restore_copy_last">Last copy: %1$s</string>
+    <string name="restore_copy_body">This brings back the progress, history, own cards, routines, and settings of that time. Your notes and texts stay, and what you have now is saved as a copy first.\n\nOuiLearn saves a copy before each restore and keeps up to %1$d of them on this device.</string>
+    <plurals name="restore_copy_words">
+        <item quantity="one">%1$s word started</item>
+        <item quantity="other">%1$s words started</item>
+    </plurals>
+    <string name="restore_copy_go_back">Bring it back</string>
+    <string name="restore_copy_back">Your earlier progress is back</string>
+    <plurals name="restore_copy_back_notes_kept">
+        <item quantity="one">Your earlier progress is back. %1$s note added since then was kept.</item>
+        <item quantity="other">Your earlier progress is back. %1$s notes added since then were kept.</item>
+    </plurals>
+    <string name="restore_copy_failed_title">Restore without a copy?</string>
+    <string name="restore_copy_failed_body">OuiLearn couldn’t save a copy of your current progress first, so nothing was changed. Your device may be out of space. If you restore without a copy, you can’t go back to what you have now.</string>
+    <string name="restore_copy_failed_confirm">Restore without a copy</string>
     <string name="backup_failed">Couldn’t write the file</string>
     <string name="backup_unreadable">Couldn’t read that file</string>
     <string name="backup_unsupported">That isn’t an OuiLearn backup, or it was made by a newer version</string>
@@ -1500,6 +1516,7 @@
     <string name="reset_summary">Erase all progress and settings, and start again from setup</string>
     <string name="reset_confirm_title">Erase everything?</string>
     <string name="reset_confirm_body">This deletes your progress, review history, streaks, notes, texts, routines, own cards, and settings on this device, then starts setup again. The interface language goes back to your device’s language. It can’t be undone, unless you have a backup.</string>
+    <string name="reset_copies">The copies saved before a restore are deleted too.</string>
     <string name="reset_backup_first">Export a backup first</string>
     <string name="reset_understand">I understand this can’t be undone</string>
     <string name="reset_confirm">Erase everything</string>

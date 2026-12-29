@@ -49,6 +49,15 @@ internal expect fun readTextFile(path: String): String?
  */
 internal expect fun writeTextFile(path: String, text: String)
 
+/** What the file at [path] holds. Throws if it isn't there or can't be read. */
+internal expect fun readFile(path: String): ByteArray
+
+/**
+ * Makes the file at [path] of [bytes], and comes back once they are on the disk itself. The file is there
+ * only when it is whole. Throws if it can't be written.
+ */
+internal expect fun writeFile(path: String, bytes: ByteArray)
+
 /** The size of the file at [path] in bytes, or null if there is none. */
 internal expect fun fileSize(path: String): Long?
 

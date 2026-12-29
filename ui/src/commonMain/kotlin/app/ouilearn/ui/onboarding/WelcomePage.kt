@@ -88,6 +88,7 @@ import app.ouilearn.ui.res.setup_shared
 import app.ouilearn.ui.res.setup_shared_languages
 import app.ouilearn.ui.settings.BackupPrompt
 import app.ouilearn.ui.settings.ConfirmRestore
+import app.ouilearn.ui.settings.NoCopyDialog
 import app.ouilearn.ui.settings.PasswordDialog
 import app.ouilearn.ui.settings.SettingsMessage
 import app.ouilearn.ui.settings.settingsViewModel
@@ -237,6 +238,7 @@ internal fun rememberRestore(progress: Boolean?, onRestored: () -> Unit): Restor
     (prompt as? BackupPrompt.ImportPassword)?.let { asked ->
         PasswordDialog(wrong = asked.wrong, onDismiss = vm::dismissPrompt, onConfirm = { vm.confirmPassword(asked.uri, it) })
     }
+    (prompt as? BackupPrompt.NoCopy)?.let { asked -> NoCopyDialog(onConfirm = { vm.restoreWithoutCopy(asked.source) }, onCancel = vm::dismissPrompt) }
     return Restore(
         pick = {
             vm.messageShown()

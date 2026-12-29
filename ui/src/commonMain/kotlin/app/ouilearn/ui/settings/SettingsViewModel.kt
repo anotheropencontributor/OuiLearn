@@ -16,7 +16,9 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.deck.Level
 import app.ouilearn.data.BackupManager
+import app.ouilearn.data.CopyNotSavedException
 import app.ouilearn.data.HandedOver
+import app.ouilearn.data.RestoreCopy
 import app.ouilearn.data.RestoreNotSavedException
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
@@ -43,6 +45,15 @@ import kotlinx.coroutines.withContext
 sealed interface BackupPrompt {
     data class ImportPassword(val uri: String, val wrong: Boolean = false) : BackupPrompt
     data class ConfirmImport(val uri: String, val password: CharArray?) : BackupPrompt
+
+    /** The progress here couldn't be saved first, so nothing was changed yet. */
+    data class NoCopy(val source: RestoreSource) : BackupPrompt
+}
+
+/** Where progress is restored from. */
+sealed interface RestoreSource {
+    class File(val uri: String, val password: CharArray?) : RestoreSource
+    class Copy(val copy: RestoreCopy) : RestoreSource
 }
 
 /** What the Settings screen tells the learner after a backup, restore or check. The screen picks the words. */
@@ -56,6 +67,9 @@ enum class SettingsMessage {
     /** The line about the app, where the device has no share menu. */
     MessageCopied,
     BackupImported,
+
+    /** The progress from before a restore is back. */
+    WentBack,
     BackupFailed,
     BackupUnreadable,
     BackupUnsupported,
@@ -85,8 +99,8 @@ class SettingsViewModel(
     private val sounds: Sounds,
     /** Writes an automatic backup now. */
     private val autoBackup: suspend () -> AutoBackupResult,
-    /** Restores a backup, and returns how many notes it didn't have, which are kept. */
-    private val restore: suspend (String, CharArray?) -> Int,
+    /** Restores a backup, and returns how many notes it didn't have, which are kept. The last one is whether to go on without a copy. */
+    private val restore: suspend (String, CharArray?, Boolean) -> Int,
     private val resetAll: suspend () -> Unit,
     /** Adds the sentences of every lesson already passed, for when lesson sentences are turned on. */
     private val addPassedLessonSentences: suspend () -> Unit = {},
@@ -101,6 +115,10 @@ class SettingsViewModel(
     /** Brings an export that is written to the place the learner picks for it, where that comes last. */
     private val handOver: suspend (String) -> HandedOver = { HandedOver.Saved },
     offersRating: Flow<Boolean> = flowOf(false),
+    /** The copies of progress made before a restore, the newest first. */
+    val restoreCopies: StateFlow<List<RestoreCopy>> = MutableStateFlow(emptyList()),
+    /** Restores one of them, as [restore] does a backup. */
+    private val goBack: suspend (RestoreCopy, Boolean) -> Int = { _, _ -> 0 },
 ) : ViewModel() {
     val settings: StateFlow<Settings?> = settingsRepo.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -114,7 +132,7 @@ class SettingsViewModel(
 
     private val _notesKept = MutableStateFlow(0)
 
-    /** With [SettingsMessage.BackupImported]: the notes that weren't in the backup and are still here. */
+    /** With [SettingsMessage.BackupImported] and [SettingsMessage.WentBack]: the notes that weren't in the backup and are still here. */
     val notesKept: StateFlow<Int> = _notesKept.asStateFlow()
 
     private val _prompt = MutableStateFlow<BackupPrompt?>(null)
@@ -221,8 +239,16 @@ class SettingsViewModel(
     }
 
     fun dismissPrompt() {
-        (_prompt.value as? BackupPrompt.ConfirmImport)?.password?.fill(' ')
+        forgetPassword()
         _prompt.value = null
+    }
+
+    private fun forgetPassword() {
+        when (val asked = _prompt.value) {
+            is BackupPrompt.ConfirmImport -> asked.password
+            is BackupPrompt.NoCopy -> (asked.source as? RestoreSource.File)?.password
+            else -> null
+        }?.fill(' ')
     }
 
     suspend fun offersComputerVoice(): Boolean = speaker.offersComputerVoice()
@@ -302,16 +328,37 @@ class SettingsViewModel(
         _prompt.value = BackupPrompt.ConfirmImport(uri, password)
     }
 
-    fun import(uri: String, password: CharArray?) {
+    fun import(uri: String, password: CharArray?) = restoreFrom(RestoreSource.File(uri, password))
+
+    fun goBack(copy: RestoreCopy) = restoreFrom(RestoreSource.Copy(copy))
+
+    /** Goes on after [BackupPrompt.NoCopy]. */
+    fun restoreWithoutCopy(source: RestoreSource) = restoreFrom(source, withoutCopy = true)
+
+    private fun restoreFrom(source: RestoreSource, withoutCopy: Boolean = false) {
         _prompt.value = null
+        val password = (source as? RestoreSource.File)?.password
         val started = runBusy {
+            // The restore wipes the password it is given, and it is needed again if the learner goes on without a copy.
+            val again = password?.copyOf()
             _message.value = try {
-                _notesKept.value = restore(uri, password)
-                SettingsMessage.BackupImported
+                when (source) {
+                    is RestoreSource.File -> {
+                        _notesKept.value = restore(source.uri, password, withoutCopy)
+                        SettingsMessage.BackupImported
+                    }
+                    is RestoreSource.Copy -> {
+                        _notesKept.value = goBack(source.copy, withoutCopy)
+                        SettingsMessage.WentBack
+                    }
+                }
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: CopyNotSavedException) {
+                _prompt.value = BackupPrompt.NoCopy(if (source is RestoreSource.File) RestoreSource.File(source.uri, again?.copyOf()) else source)
+                null
             } catch (e: BackupException.WrongPassword) {
-                _prompt.value = BackupPrompt.ImportPassword(uri, wrong = true)
+                if (source is RestoreSource.File) _prompt.value = BackupPrompt.ImportPassword(source.uri, wrong = true)
                 null
             } catch (e: BackupException) {
                 SettingsMessage.BackupUnsupported
@@ -319,6 +366,8 @@ class SettingsViewModel(
                 SettingsMessage.RestoreNotSaved
             } catch (e: Exception) {
                 SettingsMessage.BackupUnreadable
+            } finally {
+                again?.fill(' ')
             }
         }
         // Once started, the restore wipes the password itself.
@@ -368,7 +417,7 @@ class SettingsViewModel(
     override fun onCleared() {
         speaker.stop()
         setExportPassword(null)
-        (_prompt.value as? BackupPrompt.ConfirmImport)?.password?.fill(' ')
+        forgetPassword()
     }
 }
 

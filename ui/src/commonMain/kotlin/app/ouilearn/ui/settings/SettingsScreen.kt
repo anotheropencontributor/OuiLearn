@@ -172,6 +172,8 @@ import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.listen_busy
 import app.ouilearn.ui.res.listen_no_voice
 import app.ouilearn.ui.res.listen_voice_failed
+import app.ouilearn.ui.res.restore_copy_back
+import app.ouilearn.ui.res.restore_copy_back_notes_kept
 import app.ouilearn.ui.res.restore_not_saved
 import app.ouilearn.ui.res.backup_failed
 import app.ouilearn.ui.res.backup_imported
@@ -257,6 +259,8 @@ internal fun settingsViewModel(): SettingsViewModel = appViewModel { c ->
         newLowered = { FewerNew.lowered(c.settings, c.study) },
         handOver = c.files::handOver,
         offersRating = if (c.storeListing == null) flowOf(false) else c.offersRating(),
+        restoreCopies = c.restoreCopies,
+        goBack = c::goBack,
     )
 }
 
@@ -310,11 +314,12 @@ fun SettingsScreen(
     }
 
     val messageText = message?.let {
-        if (it == SettingsMessage.BackupImported && notesKept > 0) {
-            pluralStringResource(Res.plurals.backup_imported_notes_kept, notesKept, grouped(notesKept))
-        } else {
-            stringResource(it.text)
+        val withNotes = when (it) {
+            SettingsMessage.BackupImported -> Res.plurals.backup_imported_notes_kept
+            SettingsMessage.WentBack -> Res.plurals.restore_copy_back_notes_kept
+            else -> null
         }
+        if (withNotes != null && notesKept > 0) pluralStringResource(withNotes, notesKept, grouped(notesKept)) else stringResource(it.text)
     }
     LaunchedEffect(messageText) {
         if (messageText != null) {
@@ -570,6 +575,7 @@ fun SettingsScreen(
 
     if (resetDialog) {
         ResetDialog(
+            copies = vm.restoreCopies.collectAsStateWithLifecycle().value.isNotEmpty(),
             onDismiss = { resetDialog = false },
             onBackUpFirst = {
                 resetDialog = false
@@ -639,6 +645,7 @@ fun SettingsScreen(
                 exportDialog = true
             },
         )
+        is BackupPrompt.NoCopy -> NoCopyDialog(onConfirm = { vm.restoreWithoutCopy(p.source) }, onCancel = vm::dismissPrompt)
         null -> Unit
     }
 }
@@ -911,6 +918,7 @@ internal val SettingsMessage.text: StringResource
         SettingsMessage.AnkiExported -> Res.string.anki_exported
         SettingsMessage.MessageCopied -> Res.string.routine_share_copied
         SettingsMessage.BackupImported -> Res.string.backup_imported
+        SettingsMessage.WentBack -> Res.string.restore_copy_back
         SettingsMessage.BackupFailed -> Res.string.backup_failed
         SettingsMessage.BackupUnreadable -> Res.string.backup_unreadable
         SettingsMessage.BackupUnsupported -> Res.string.backup_unsupported

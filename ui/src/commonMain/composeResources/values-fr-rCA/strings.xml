@@ -17,6 +17,7 @@
     <string name="edit_discard_title">Abandonner les modifications?</string>
     <string name="progress_rule">Quand un mot est-il connu?</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil?</string>
+    <string name="restore_copy_failed_title">Restaurer sans copie?</string>
     <string name="onboarding_region">Quel français voulez-vous parler?</string>
     <string name="onboarding_level_cefr">Les niveaux vont de A1 à C2, l’échelle utilisée par les écoles de langues et les examens en Europe (CECRL). A signifie débutant, B intermédiaire, C avancé. Les leçons couvrent tous les niveaux; le C2 ajoute les mots rares, le français littéraire et les textes les plus difficiles.</string>
     <string name="selfcheck_title">Vous hésitez? Vérifiez votre niveau</string>

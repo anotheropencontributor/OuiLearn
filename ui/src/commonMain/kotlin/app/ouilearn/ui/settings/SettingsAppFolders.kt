@@ -421,6 +421,7 @@ internal fun DataFolder(
     ActionRow(stringResource(Res.string.backup_import), stringResource(Res.string.backup_import_help)) {
         if (!importLauncher.launch(listOf("*/*"))) vm.showMessage(SettingsMessage.BackupFailed)
     }
+    GoBackRow(vm)
     val taking = rememberTakeNotes()
     ActionRow(stringResource(Res.string.notes_take), stringResource(Res.string.notes_take_help), onClick = taking::pick)
     TakenNotice(taking, Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s))

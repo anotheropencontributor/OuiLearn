@@ -14,6 +14,7 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.backup.toByteArray
+import app.ouilearn.core.backup.toNSData
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -68,6 +69,15 @@ internal actual fun writeTextFile(path: String, text: String) {
     check(NSString.create(string = text).writeToFile(path, atomically = true, encoding = NSUTF8StringEncoding, error = null)) {
         "Could not write $path"
     }
+}
+
+internal actual fun readFile(path: String): ByteArray =
+    checkNotNull(NSData.dataWithContentsOfFile(path)) { "Could not read $path" }.toByteArray()
+
+internal actual fun writeFile(path: String, bytes: ByteArray) {
+    val folder = NSString.create(string = path).stringByDeletingLastPathComponent
+    NSFileManager.defaultManager.createDirectoryAtPath(folder, withIntermediateDirectories = true, attributes = null, error = null)
+    check(bytes.toNSData().writeToFile(path, atomically = true)) { "Could not write $path" }
 }
 
 internal actual fun fileSize(path: String): Long? =

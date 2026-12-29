@@ -205,7 +205,7 @@ Il n’y a pas de synchronisation entre appareils, mais une sauvegarde transport
 2. Copiez le fichier sur le nouvel appareil.
 3. Si vous venez d’y installer OuiLearn, choisissez **J’ai une sauvegarde** sur sa première page. Sinon, choisissez **Réglages**, **Sauvegardes et données**, **Restaurer une sauvegarde**.
 
-Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. Il faut sur le nouvel appareil la même version de OuiLearn ou une version plus récente. La restauration remplace la progression de l’appareil sur lequel vous restaurez et garde les notes que la sauvegarde ne contient pas. Pour ne transférer que vos notes, choisissez plutôt **Récupérer les notes d’une sauvegarde**.
+Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. Il faut sur le nouvel appareil la même version de OuiLearn ou une version plus récente. La restauration remplace la progression de l’appareil sur lequel vous restaurez et garde les notes que la sauvegarde ne contient pas. OuiLearn enregistre d’abord une copie de ce qui est remplacé, et **Revenir à la progression d’avant une restauration**, dans **Sauvegardes et données**, permet de la retrouver. Pour ne transférer que vos notes, choisissez plutôt **Récupérer les notes d’une sauvegarde**.
 
 ## Après une mise à jour
 

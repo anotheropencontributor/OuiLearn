@@ -1053,7 +1053,7 @@
     <string name="backup_wrong_password">Mot de passe incorrect</string>
     <string name="backup_choose_file">Choisir un fichier</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil ?</string>
-    <string name="backup_confirm_body">Votre progression, votre historique, vos propres cartes, vos routines et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes et vos textes restent, et ceux de la sauvegarde s’y ajoutent. Pensez à exporter une sauvegarde avant.</string>
+    <string name="backup_confirm_body">Votre progression, votre historique, vos propres cartes, vos routines et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes et vos textes restent, et ceux de la sauvegarde s’y ajoutent. OuiLearn enregistre d’abord une copie de votre progression actuelle, que vous pourrez retrouver dans les réglages.</string>
     <string name="backup_replace">Remplacer</string>
     <string name="backup_exported">Sauvegarde enregistrée</string>
     <string name="backup_incomplete">Sauvegarde enregistrée sans vos derniers changements. Votre appareil ne les a pas encore enregistrés et manque peut-être d’espace.</string>
@@ -1063,6 +1063,24 @@
         <item quantity="many">Sauvegarde restaurée. %1$s notes qui n’y étaient pas ont été conservées.</item>
         <item quantity="other">Sauvegarde restaurée. %1$s notes qui n’y étaient pas ont été conservées.</item>
     </plurals>
+    <string name="restore_copy_title">Revenir à la progression d’avant une restauration</string>
+    <string name="restore_copy_last">Dernière copie : %1$s</string>
+    <string name="restore_copy_body">Vous retrouverez la progression, l’historique, vos propres cartes, les routines et les réglages de ce moment-là. Vos notes et vos textes restent, et une copie de ce que vous avez maintenant est d’abord enregistrée.\n\nOuiLearn enregistre une copie avant chaque restauration et en garde jusqu’à %1$d sur cet appareil.</string>
+    <plurals name="restore_copy_words">
+        <item quantity="one">%1$s mot commencé</item>
+        <item quantity="many">%1$s mots commencés</item>
+        <item quantity="other">%1$s mots commencés</item>
+    </plurals>
+    <string name="restore_copy_go_back">Rétablir</string>
+    <string name="restore_copy_back">Votre progression précédente est de retour</string>
+    <plurals name="restore_copy_back_notes_kept">
+        <item quantity="one">Votre progression précédente est de retour. %1$s note ajoutée depuis a été conservée.</item>
+        <item quantity="many">Votre progression précédente est de retour. %1$s notes ajoutées depuis ont été conservées.</item>
+        <item quantity="other">Votre progression précédente est de retour. %1$s notes ajoutées depuis ont été conservées.</item>
+    </plurals>
+    <string name="restore_copy_failed_title">Restaurer sans copie ?</string>
+    <string name="restore_copy_failed_body">OuiLearn n’a pas pu enregistrer d’abord une copie de votre progression actuelle. Rien n’a donc été modifié. Votre appareil manque peut-être d’espace. Si vous restaurez sans copie, vous ne pourrez pas revenir à ce que vous avez maintenant.</string>
+    <string name="restore_copy_failed_confirm">Restaurer sans copie</string>
     <string name="backup_failed">Impossible d’écrire le fichier</string>
     <string name="backup_unreadable">Impossible de lire ce fichier</string>
     <string name="backup_unsupported">Ce n’est pas une sauvegarde OuiLearn, ou elle vient d’une version plus récente</string>
@@ -1519,6 +1537,7 @@
     <string name="reset_summary">Effacer toute la progression et les réglages, et recommencer depuis la configuration</string>
     <string name="reset_confirm_title">Tout effacer ?</string>
     <string name="reset_confirm_body">Cela supprime votre progression, l’historique des révisions, vos séries, vos notes, vos textes, vos routines, vos propres cartes et vos réglages sur cet appareil, puis relance la configuration. La langue de l’interface redevient celle de l’appareil. C’est irréversible, sauf si vous avez une sauvegarde.</string>
+    <string name="reset_copies">Les copies enregistrées avant une restauration sont supprimées aussi.</string>
     <string name="reset_backup_first">Exporter d’abord une sauvegarde</string>
     <string name="reset_understand">Je comprends que c’est irréversible</string>
     <string name="reset_confirm">Tout effacer</string>

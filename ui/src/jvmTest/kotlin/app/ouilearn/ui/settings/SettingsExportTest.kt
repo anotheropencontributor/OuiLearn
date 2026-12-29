@@ -17,6 +17,7 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.BackupManager
 import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.CopyNotSavedException
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.DocumentFiles
 import app.ouilearn.data.HandedOver
@@ -74,6 +75,9 @@ class SettingsExportTest {
         override fun preview(volume: Float) = Unit
     }
 
+    /** The file before whose restore no copy can be saved. */
+    private var noCopy: String? = null
+
     /** How the voice does when it is tried. */
     private var voice = SpeechEnd.NoVoice
 
@@ -114,7 +118,12 @@ class SettingsExportTest {
             sounds = NoSounds,
             autoBackup = { folderBackup.await() },
             // Opens the file with the password. A whole restore needs the decks, and is tested with the data.
-            restore = { file, password ->
+            restore = { file, password, withoutCopy ->
+                if (file == noCopy && !withoutCopy) {
+                    // As the real one does once it has read the file.
+                    password?.fill(' ')
+                    throw CopyNotSavedException()
+                }
                 if (file == "full") throw RestoreNotSavedException(IllegalStateException())
                 if (file != "any") backups.readNotes(file, password)
                 3
@@ -163,6 +172,34 @@ class SettingsExportTest {
         vm.import("full", null)
         withTimeout(10_000) { while (vm.busy.value || vm.message.value == null) delay(20) }
         assertEquals(SettingsMessage.RestoreNotSaved, vm.message.value)
+    }
+
+    /** The password isn't asked for a second time. */
+    @Test
+    fun aRestoreWithoutACopyIsAskedAboutFirst() = runBlocking(Dispatchers.Main) {
+        suspend fun done() = withTimeout(30_000) { vm.busy.first { !it } }
+        val file = File(folder, "locked.ouilearn").path
+        vm.setExportPassword("bonjour".toCharArray())
+        vm.export(file, expectEncrypted = true)
+        done()
+        vm.messageShown()
+        noCopy = file
+        vm.import(file, "bonjour".toCharArray())
+        done()
+        assertNull(vm.message.value)
+        val asked = vm.prompt.value as BackupPrompt.NoCopy
+        vm.restoreWithoutCopy(asked.source)
+        done()
+        assertEquals(SettingsMessage.BackupImported, vm.message.value)
+        assertNull(vm.prompt.value)
+
+        vm.messageShown()
+        vm.import(file, "bonjour".toCharArray())
+        done()
+        val password = ((vm.prompt.value as BackupPrompt.NoCopy).source as RestoreSource.File).password!!
+        vm.dismissPrompt()
+        assertEquals("       ", password.concatToString())
+        assertNull(vm.prompt.value)
     }
 
     @Test

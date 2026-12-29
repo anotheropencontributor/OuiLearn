@@ -111,7 +111,7 @@ internal fun saysUnread(found: String): Boolean =
  * is noted in [folder] ([suspect]), and the next start then checks the whole file before anything
  * reads it. Otherwise the app would open and fail at the same place each time, with no way out.
  */
-class DatabaseFile(internal val path: String, private val folder: String) {
+class DatabaseFile(internal val path: String, internal val folder: String) {
     private val note = "$folder/damage-seen"
 
     /** Holds the name the files are being moved to, from before the first of them goes until the last has. */

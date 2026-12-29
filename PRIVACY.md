@@ -16,6 +16,8 @@ The words you open to read about them, for example from a search, from Browse, o
 
 What you write on a page and haven't saved yet, such as a card, a text, a list of words, or a pasted routine, is kept on your device as a draft, so you don't lose it if the app closes. It goes when you save it or throw it away, and with a reset. Drafts aren't in the backups OuiLearn makes, in what you share, or in the device backups of Android and iOS.
 
+Before a backup is restored, OuiLearn saves a copy of the progress it replaces on your device, so you can go back to it under **Settings → Backups and data**. A copy holds what a backup holds, and isn't encrypted. OuiLearn keeps up to five, and a reset deletes them. They aren't in the backups OuiLearn makes, in what you share, or in the device backups of Android and iOS.
+
 ## Backups
 
 When you export a backup or turn on automatic backups under **Settings → Backups and data**, OuiLearn writes the file only to the place you choose. A backup holds your progress, settings, own cards, and notes, with any text you pasted into one, and the texts you added to Reading. An export is encrypted with AES-256-GCM if you set a password. Automatic backups, and exports without a password, are not encrypted, so anyone who can open the file can read them.

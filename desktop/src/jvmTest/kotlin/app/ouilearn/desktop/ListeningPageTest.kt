@@ -24,6 +24,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -345,27 +347,55 @@ class ListeningPageTest {
     @Test
     fun theSpeakerOfAParagraphReadsItAndPauses() = page(MILKMAID) {
         waitFor("Listen to the whole text")
-        fun speaker(n: Int) = onAllNodes(hasContentDescription("Listen") and hasClickAction())[n]
-        speaker(1).performClick()
-        waitForIdle()
+        fun speaker(n: Int) = onAllNodes(hasContentDescription("Listen") and hasClickAction())[n].performClick().also { waitForIdle() }
+        speaker(1)
         assertTrue(shows("Paragraph 2 of 5"))
-        assertTrue(shows("Click any paragraph to hear it") || shows("Tap any paragraph to hear it"))
         val second = voice.reading!!
         endsParagraph()
         assertNull(voice.reading)
         assertTrue(shows("Paragraph 2 of 5"))
-        // A tap on it says it again, and stops there again.
-        onAllNodes(isSelected() and hasClickAction()).onFirst().performClick()
-        waitForIdle()
+        speaker(1)
         assertEquals(second, voice.reading)
+        // Another one can be asked for while this one is read.
+        speaker(0)
+        assertTrue(shows("Paragraph 1 of 5"))
         endsParagraph()
         assertNull(voice.reading)
-        press("Listen")
-        assertTrue(shows("Paragraph 3 of 5"))
+        press("Continue listening")
+        assertTrue(shows("Paragraph 2 of 5"))
         endsParagraph()
-        assertTrue(shows("Paragraph 4 of 5"))
+        assertTrue(shows("Paragraph 3 of 5"))
         assertTrue(voice.reading != null)
         assertFalse(read(MILKMAID))
+    }
+
+    /** The words are buttons only while the voice waits, and the lines are the same either way. */
+    @Test
+    fun aWordOpensWhileTheVoiceIsPaused() = page(MILKMAID, listen = true) {
+        waitFor("Paragraph 1 of 5")
+        fun words() = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).fetchSemanticsNodes().size
+        assertEquals(0, words())
+        val panel = onNode(hasContentDescription("Place in the text")).fetchSemanticsNode().boundsInRoot
+        press("Pause")
+        waitUntil("the words are buttons", 30_000) { words() > 0 }
+        assertEquals(panel, onNode(hasContentDescription("Place in the text")).fetchSemanticsNode().boundsInRoot)
+        val opens = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).fetchSemanticsNodes().first().config[SemanticsActions.CustomActions]
+        opens.first { "marché" in it.label }.action()
+        waitFor("market")
+        assertNull(voice.reading)
+    }
+
+    /** The keyboard's place in the text isn't lost as its words turn into buttons and back. */
+    @Test
+    fun theFocusStaysInTheParagraph() = page(MILKMAID, listen = true) {
+        waitFor("Paragraph 1 of 5")
+        onAllNodes(isSelected() and hasClickAction()).onFirst().requestFocus()
+        waitForIdle()
+        endsParagraph()
+        onAllNodes(isRoot()).onFirst().performKeyInput { pressKey(Key.L) }
+        waitForIdle()
+        assertNull(voice.reading)
+        onAllNodes(hasContentDescription("Listen") and hasClickAction()).onFirst().assertIsFocused()
     }
 
     /** A new learner at A1 starts at the slowest. */
@@ -506,7 +536,7 @@ class ListeningPageTest {
         voice.ends(SpeechEnd.Busy)
         waitFor("Your device is using its sound for something else")
         assertTrue(shows("Paragraph 1 of 5"))
-        press("Listen")
+        press("Continue listening")
         assertFalse(shows("Your device is using its sound"))
     }
 }

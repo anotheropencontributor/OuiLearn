@@ -123,8 +123,8 @@ class Listening(
         }
     }
 
-    /** Reads from the start of paragraph [from], or only that one while single paragraphs are heard. */
-    fun play(from: Int) = read(HeardPlace(from.coerceIn(text.paragraphs.indices)), _state.value?.single == true)
+    /** Reads on from the start of paragraph [from]. */
+    fun play(from: Int) = read(HeardPlace(from.coerceIn(text.paragraphs.indices)), single = false)
 
     /** Whether [now] is at the end of a paragraph heard by itself. */
     private fun ended(now: ListeningUi) = now.single && !now.playing && now.char >= text.paragraphs[now.at].length

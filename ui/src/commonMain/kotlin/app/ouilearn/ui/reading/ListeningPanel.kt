@@ -83,13 +83,11 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.bleed
-import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.interfaceLocale
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.speedLabel
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.rememberSystemSettings
@@ -97,6 +95,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.listen_busy
+import app.ouilearn.ui.res.listen_continue
 import app.ouilearn.ui.res.listen_faster
 import app.ouilearn.ui.res.listen_from_here
 import app.ouilearn.ui.res.listen_next
@@ -108,7 +107,7 @@ import app.ouilearn.ui.res.listen_slower
 import app.ouilearn.ui.res.listen_speed_help
 import app.ouilearn.ui.res.listen_stop
 import app.ouilearn.ui.res.listen_tap
-import app.ouilearn.ui.res.listen_tap_single
+import app.ouilearn.ui.res.listen_tap_word
 import app.ouilearn.ui.res.listen_whole
 import app.ouilearn.ui.res.reading_paragraph_of
 import app.ouilearn.ui.res.settings_text_rate
@@ -198,7 +197,18 @@ private fun PlaceAndEnd(at: Int, paragraphs: Int, speed: Float, listening: Liste
 
 @Composable
 private fun HintOrBusy(ui: ListeningUi) {
-    if (ui.busy) Busy() else Text(stringResource(pointerWording(if (ui.single) Res.string.listen_tap_single else Res.string.listen_tap)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (ui.busy) return Busy()
+    // Both keep their room, so that the panel stays as high when the voice pauses.
+    Box {
+        for ((hint, shown) in listOf(Res.string.listen_tap to ui.playing, Res.string.listen_tap_word to !ui.playing)) {
+            Text(
+                stringResource(pointerWording(hint)),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.hiddenIf(!shown),
+            )
+        }
+    }
 }
 
 /** Why nothing is heard, during a call say. */
@@ -295,7 +305,7 @@ private fun Controls(ui: ListeningUi, paragraphs: Int, listening: Listening, pla
         ) {
             Icon(
                 if (ui.playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
-                contentDescription = stringResource(if (ui.playing) Res.string.listen_pause else Res.string.action_listen),
+                contentDescription = stringResource(if (ui.playing) Res.string.listen_pause else Res.string.listen_continue),
                 modifier = Modifier.size(icon),
             )
         }
@@ -367,33 +377,26 @@ internal fun ListenButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-/** A paragraph while the text is read aloud: the [current] one stands out, and a tap reads on from any of them, or only it if [single]. */
+/**
+ * The ground of a paragraph. The [current] one stands out while the text is listened to, and with [onHear], as
+ * the voice reads, a tap reads on from any of them. It reaches past the text, so the lines stay where they are.
+ */
 @Composable
-internal fun HeardParagraph(french: String, footnote: String?, english: String?, current: Boolean, single: Boolean, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
-    val ground by animateColorAsState(colors.secondaryContainer.copy(alpha = if (current) 1f else 0f), spec, label = "paragraph ground")
-    val ink by animateColorAsState(if (current) colors.onSecondaryContainer else colors.onSurface, spec, label = "paragraph ink")
-    val small = if (current) colors.onSecondaryContainer else colors.onSurfaceVariant
+internal fun Modifier.heardGround(current: Boolean, onHear: (() -> Unit)?): Modifier {
+    val color = MaterialTheme.colorScheme.secondaryContainer
+    val ground by animateColorAsState(color.copy(alpha = if (current) 1f else 0f), MaterialTheme.motionScheme.defaultEffectsSpec(), label = "paragraph ground")
     val shape = MaterialTheme.shapes.medium
     val outline = panelOutline()
-    Column(
-        // The panel reaches past the text, so the lines stay where they are as the voice moves on.
-        Modifier
-            .bleed(HEARD_SIDE, HEARD_ABOVE)
-            .fillMaxWidth()
-            .clip(shape)
-            .background(ground)
-            .then(if (current && outline != null) Modifier.border(outline, shape) else Modifier)
-            .clickable(onClickLabel = stringResource(if (single) Res.string.action_listen else Res.string.listen_from_here), role = Role.Button, onClick = onClick)
-            .semantics { selected = current }
-            .padding(horizontal = HEARD_SIDE, vertical = HEARD_ABOVE),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Text(saidInFrench(fr(french)), style = readerStyle(), color = ink)
-        footnote?.let { Text(fr(it), style = footnoteStyle(), color = small) }
-        english?.let { Text(en(it), style = MaterialTheme.typography.bodyMedium, color = small) }
-    }
+    val hear = stringResource(Res.string.listen_from_here)
+    return bleed(HEARD_SIDE, HEARD_ABOVE)
+        .fillMaxWidth()
+        .background(ground, shape)
+        .then(if (current && outline != null) Modifier.border(outline, shape) else Modifier)
+        .then(
+            if (onHear == null) Modifier
+            else Modifier.clip(shape).clickable(onClickLabel = hear, role = Role.Button, onClick = onHear).semantics { selected = current },
+        )
+        .padding(horizontal = HEARD_SIDE, vertical = HEARD_ABOVE)
 }
 
 private val HEARD_SIDE = 12.dp

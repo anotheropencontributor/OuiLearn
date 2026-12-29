@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.reading
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -68,7 +69,11 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -81,6 +86,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
@@ -870,19 +876,18 @@ private fun ReadingPage(
                                     Column {
                                         // A part's title opens its page, so the first page's title shows here.
                                         if (at == 0 && paged && i == 0) onPage.title?.let { PartTitle(it) }
-                                        if (heard?.quiet == false) {
-                                            val n = onPage.firstParagraph + i
-                                            HeardParagraph(p.fr, p.footnote, p.en.takeIf { english && !facing }, current = heard?.at == n, single = heard?.single == true) { vm.listening.play(n) }
-                                        } else {
-                                            ParagraphRow(
-                                                p.fr, p.en, p.footnote, english, marks,
-                                                onWord = vm.words::open,
-                                                onSpeak = { play(onPage.firstParagraph + i, single = true) },
-                                                facing = englishWidth.takeIf { facing },
-                                                gap = foldMargin * 2,
-                                                covered = halfTaken,
-                                            )
-                                        }
+                                        val n = onPage.firstParagraph + i
+                                        val voice = heard?.takeIf { !it.quiet }
+                                        ParagraphRow(
+                                            p.fr, p.en, p.footnote, english, marks,
+                                            onWord = vm.words::open,
+                                            onSpeak = { play(n, single = true) },
+                                            current = voice?.at == n,
+                                            onHear = if (voice?.playing == true) ({ vm.listening.play(n) }) else null,
+                                            facing = englishWidth.takeIf { facing },
+                                            gap = foldMargin * 2,
+                                            covered = halfTaken,
+                                        )
                                     }
                                 }
                                 if (last && text.glossary.isNotEmpty() && !panel) {
@@ -1175,6 +1180,10 @@ internal fun readerStyle(): TextStyle = MaterialTheme.typography.bodyLarge.copy(
 @Composable
 internal fun footnoteStyle(): TextStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current, fontStyle = FontStyle.Italic)
 
+/**
+ * A paragraph with its speaker. A tap on a word opens its meaning, except while the voice reads: the text
+ * moves by itself then, and with [onHear] a tap anywhere on the paragraph takes the voice there.
+ */
 @Composable
 private fun ParagraphRow(
     french: String,
@@ -1184,36 +1193,51 @@ private fun ParagraphRow(
     marks: WordMarks?,
     onWord: (MarkWord) -> Unit,
     onSpeak: () -> Unit,
+    current: Boolean,
+    onHear: (() -> Unit)?,
     facing: Dp?,
     gap: Dp,
     covered: Boolean,
 ) {
     val style = readerStyle()
+    val colors = MaterialTheme.colorScheme
+    val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
+    val ink by animateColorAsState(if (current) colors.onSecondaryContainer else colors.onSurface, spec, label = "paragraph ink")
+    val small = if (current) colors.onSecondaryContainer else colors.onSurfaceVariant
+    val reading = onHear != null
+    // The words and the paragraph take turns at being buttons. The keyboard's place in one goes to the speaker, which stays.
+    val speaker = remember { FocusRequester() }
+    // Whether the row has the focus, and whether its speaker has it already.
+    val focused = remember { booleanArrayOf(false, false) }
+    val goes = remember(reading) { focused[0] && !focused[1] }
+    LaunchedEffect(reading) { if (goes) speaker.requestFocus() }
     FirstLineRow(
+        modifier = Modifier.onFocusChanged { focused[0] = it.hasFocus }.heardGround(current, onHear),
         line = style.lineHeight,
         text = {
-            // A click on a word still opens its meaning; a drag from beside the words selects them to copy.
-            SelectableText(copy = fr(french)) {
+            val lines: @Composable () -> Unit = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    MarkedText(fr(french), marks, style, onWord = onWord)
+                    if (reading) Text(saidInFrench(fr(french)), style = style, color = ink)
+                    else MarkedText(fr(french), marks, style, onWord = onWord, color = ink)
                     // French under a line that isn't French, so it shows with the English hidden too.
                     footnote?.let {
-                        MarkedText(
-                            fr(it), marks,
-                            footnoteStyle(),
-                            onWord = onWord,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        if (reading) Text(saidInFrench(fr(it)), style = footnoteStyle(), color = small)
+                        else MarkedText(fr(it), marks, footnoteStyle(), onWord = onWord, color = small)
                     }
                     if (showEnglish && facing == null && english.isNotEmpty()) {
-                        Text(en(english), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(en(english), style = MaterialTheme.typography.bodyMedium, color = small)
                     }
                 }
             }
+            // A click on a word still opens its meaning; a drag from beside the words selects them to copy.
+            if (reading) lines() else SelectableText(copy = fr(french)) { lines() }
         },
         button = {
-            IconButton(onClick = onSpeak, modifier = Modifier.pastEnd(Spacing.m)) {
-                Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
+            IconButton(
+                onClick = onSpeak,
+                modifier = Modifier.pastEnd(Spacing.m).focusRequester(speaker).onFocusChanged { focused[1] = it.hasFocus }.semantics { if (current) selected = true },
+            ) {
+                Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen), tint = if (current) ink else LocalContentColor.current)
             }
         },
         gap = gap,
@@ -1232,7 +1256,7 @@ private fun ParagraphRow(
 }
 
 /** Out of sight under a panel, at its usual height. */
-private fun Modifier.hiddenIf(covered: Boolean): Modifier = if (covered) alpha(0f).clearAndSetSemantics {} else this
+internal fun Modifier.hiddenIf(covered: Boolean): Modifier = if (covered) alpha(0f).clearAndSetSemantics {} else this
 
 /** [left] on the left page of a book, with [right] level with it on the other side of the fold, a [gap] beyond its own width. */
 @Composable
@@ -1266,8 +1290,8 @@ private fun AboutText(note: String, modifier: Modifier = Modifier) {
  * the other side of the fold, a [gap] beyond the row's own width.
  */
 @Composable
-private fun FirstLineRow(line: TextUnit, text: @Composable () -> Unit, button: @Composable () -> Unit, gap: Dp, facing: (@Composable () -> Unit)? = null) {
-    Layout(content = {
+private fun FirstLineRow(line: TextUnit, text: @Composable () -> Unit, button: @Composable () -> Unit, gap: Dp, modifier: Modifier = Modifier, facing: (@Composable () -> Unit)? = null) {
+    Layout(modifier = modifier, content = {
         Box { text() }
         Box { button() }
         facing?.let { Box { it() } }

@@ -79,6 +79,14 @@ jobs:
           sudo apt-get update && sudo apt-get install -y libpulse-dev
           desktop/packaging/french-voice/build.sh desktop/build/french-voice
 
+      # What the app's classes look like in memory, so that OuiLearn opens in half the time.
+      - name: Make the class archive of the Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          ./gradlew --stacktrace :desktop:createDistributable
+          sudo desktop/packaging/class-archive.sh desktop/build/compose/binaries/main/app/OuiLearn /opt/ouilearn desktop/build/class-archive/classes.jsa
+
       - name: Build the installers
         shell: bash
         run: ./gradlew --stacktrace :desktop:packageDistributionForCurrentOS
@@ -98,7 +106,7 @@ jobs:
       # Installing the .rpm over itself runs them in that order, so the menu entry must still be
       # there afterwards, and gone once the package is erased. Ubuntu's rpm has no Fedora packages
       # in its database, hence --nodeps.
-      - name: Check the .rpm keeps its menu entry through an update
+      - name: Check the .rpm starts and keeps its menu entry through an update
         if: runner.os == 'Linux'
         run: |
           sudo mkdir -p /usr/share/applications /usr/share/desktop-directories
@@ -108,6 +116,7 @@ jobs:
           entry || { echo "::error::Installing the .rpm added no menu entry"; exit 1; }
           # About names the package by this line.
           grep -qx 'java-options=-Douilearn.package=rpm' /opt/ouilearn/lib/app/OuiLearn.cfg || { echo "::error::The .rpm doesn't name itself"; exit 1; }
+          desktop/packaging/check-start.sh /opt/ouilearn/bin/OuiLearn
           sudo rpm -U --replacepkgs --nodeps "$rpm"
           entry || { echo "::error::Updating the .rpm took OuiLearn out of the applications menu"; exit 1; }
           sudo rpm -e --nodeps ouilearn
@@ -115,7 +124,7 @@ jobs:
 
       # The voice has to work from the installed package, with the libraries that apt adds for it. It
       # plays to a sound card that doesn't exist, and what arrives there must not be silence.
-      - name: Install the .deb and hear its French voice
+      - name: Install the .deb, start it, and hear its French voice
         if: runner.os == 'Linux'
         run: |
           # Debian has other names for some of PulseAudio's libraries (french-voice.cpp).
@@ -124,6 +133,7 @@ jobs:
           fi
           sudo apt-get install -y ./desktop/build/compose/binaries/main/deb/*.deb pulseaudio pulseaudio-utils
           grep -qx 'java-options=-Douilearn.package=deb' /opt/ouilearn/lib/app/OuiLearn.cfg || { echo "::error::The .deb doesn't name itself"; exit 1; }
+          desktop/packaging/check-start.sh /opt/ouilearn/bin/OuiLearn
           pulseaudio -n --daemonize=yes --exit-idle-time=-1 --load="module-null-sink sink_name=test" --load=module-native-protocol-unix
           parec -d test.monitor --format=s16le --rate=22050 --channels=1 > voice.raw & recorder=$!
           sleep 1
@@ -322,6 +332,8 @@ jobs:
           ./gradlew --stacktrace :desktop:createDistributable
           [ -x desktop/build/compose/binaries/main/app/OuiLearn/lib/app/resources/french-voice/ouilearn-french-voice ] || { echo "::error::The French voice is missing"; exit 1; }
           tar -C desktop/build/compose/binaries/main/app -czf desktop/packaging/flatpak/ouilearn-app.tar.gz OuiLearn
+          sudo apt-get install -y xvfb
+          sudo desktop/packaging/class-archive.sh desktop/build/compose/binaries/main/app/OuiLearn /app/lib/ouilearn desktop/packaging/flatpak/classes.jsa
 
       - name: Install Flatpak and the runtime
         run: |
@@ -340,6 +352,7 @@ jobs:
           flatpak-builder --run flatpak-build "desktop/packaging/flatpak/$id.yml" \
             /app/lib/ouilearn/lib/app/resources/french-voice/ouilearn-french-voice 1 <<< 'ma sœur a mal au cœur' || code=$?
           [ "$code" = 4 ] || echo "::warning::The French voice answered $code instead of 4 in the Flatpak. Install the bundle and listen to it."
+          flatpak-builder --run flatpak-build "desktop/packaging/flatpak/$id.yml" bash -s /app/bin/ouilearn < desktop/packaging/check-start.sh
           # With the runtime's repository named in the bundle, installing it also works on a system
           # that hasn't added Flathub yet.
           flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo flatpak-repo OuiLearn.flatpak "$id"

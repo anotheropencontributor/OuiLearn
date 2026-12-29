@@ -221,3 +221,12 @@ The version is the Android app's. The desktop build reads `versionName` and `ver
 - macOS doesn't accept a version starting with 0. A Mac app is updated by dragging the new one over it, which compares no versions. So on a Mac the version drops any suffix, and the build number is the Android `versionCode`: 1.0.0-rc.18 showed as 1.0.0 (21), and 1.0.0 as 1.0.0 (22).
 - The Linux packages keep the full version and write a pre-release's suffix after a tilde (1.0.0~rc.18), which sorts it before the release itself.
 - The Microsoft Store takes four numbers, the first not 0 and the last 0, so its package keeps the version's first two numbers and carries the `versionCode` in the third: 1.2.0 is 1.2.25.0, and 2.1.0 is 2.1.30.0.
+
+### The class archive
+
+The `.deb`, the `.rpm`, and the Flatpak have a file `classes.jsa` beside the `.jar` files. It holds the app's classes as Java has them in memory, read and checked (Java calls this class data sharing). With it the first page shows in about half the time, for about 100 MB more on the disk and 21 MB more in the download.
+
+- `desktop/packaging/class-archive.sh` makes it, in less than half a minute. It opens the app folder on a display of its own, notes the classes that are loaded, and has Java write them out. The Desktop packages workflow runs it before it makes the packages. A package made without it only starts more slowly.
+- Java takes the archive only with the same Java and the same `.jar` files, at the path they had when it was made: `/opt/ouilearn`, or `/app/lib/ouilearn` in the Flatpak. Otherwise it starts without. The launcher also has Java check the archive's sums first (`-XX:+VerifySharedSpaces`), which takes less than a tenth of a second, because a damaged archive would crash it.
+- `desktop/packaging/check-start.sh` starts an installed copy, and fails if Java doesn't take the archive or SQLite's library isn't the packaged one. The workflow runs it on all three packages.
+- Windows and the Mac have none. Someone can put the app in any folder there, so an archive made beforehand wouldn't fit.

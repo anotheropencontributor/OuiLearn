@@ -290,6 +290,10 @@ tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetForma
 // (InstalledFrom in ui). The app folder is the same for every package of a system, so the .deb, the .rpm,
 // and the .msi are each made from a copy of it with their own mark, and the Store's and the portable copy,
 // and the Flatpak, are marked where they are made. The app folder itself says nothing.
+//
+// The copies for the .deb and the .rpm also get the class archive, once packaging/class-archive.sh has made
+// it in build/class-archive. Without it they start all the same, only slower.
+val classArchive = layout.buildDirectory.file("class-archive/classes.jsa")
 val markedApps = listOf(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi).associateWith { format ->
     val name = format.name.lowercase()
     tasks.register<MarkedApp>("${name}App") {
@@ -298,6 +302,7 @@ val markedApps = listOf(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi).as
         dependsOn("createDistributable")
         app = layout.buildDirectory.dir("compose/binaries/main/app")
         mark = name
+        if (format != TargetFormat.Msi) archive.from(classArchive)
         output = layout.buildDirectory.dir("marked-app/$name")
     }
 }
@@ -325,6 +330,7 @@ afterEvaluate {
 abstract class MarkedApp : DefaultTask() {
     @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) abstract val app: DirectoryProperty
     @get:Input abstract val mark: Property<String>
+    @get:InputFiles @get:PathSensitive(PathSensitivity.NAME_ONLY) abstract val archive: ConfigurableFileCollection
     @get:OutputDirectory abstract val output: DirectoryProperty
     @get:Inject abstract val files: FileSystemOperations
 
@@ -341,7 +347,14 @@ abstract class MarkedApp : DefaultTask() {
         val heading = "[JavaOptions]"
         val text = settings.readText()
         check(text.split(heading).size == 2) { "The launcher settings have no $heading to name the package under." }
-        settings.writeText(text.replace(heading, "$heading${System.lineSeparator()}java-options=-Douilearn.package=${mark.get()}"))
+        val options = mutableListOf("-Douilearn.package=${mark.get()}")
+        archive.files.singleOrNull { it.exists() }?.let {
+            it.copyTo(File(settings.parentFile, it.name))
+            // Java checks the sums in the archive first, because it would crash on a damaged one. It starts
+            // without an archive that is damaged, missing, or made for another build.
+            options += listOf("-XX:SharedArchiveFile=\$APPDIR/${it.name}", "-XX:+VerifySharedSpaces")
+        }
+        settings.writeText(text.replace(heading, (listOf(heading) + options.map { "java-options=$it" }).joinToString(System.lineSeparator())))
     }
 }
 

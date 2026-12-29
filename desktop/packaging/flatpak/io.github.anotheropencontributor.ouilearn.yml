@@ -54,8 +54,10 @@ modules:
     build-commands:
       - mkdir -p /app/lib/ouilearn /app/bin
       - cp -a OuiLearn/. /app/lib/ouilearn/
-      # The launcher names the package, for About and bug reports.
-      - sed -i 's/^\[JavaOptions\]$/&\njava-options=-Douilearn.package=flatpak/' /app/lib/ouilearn/lib/app/OuiLearn.cfg
+      # The launcher names the package, for About and bug reports, and has Java take the class archive, as
+      # MarkedApp in desktop/build.gradle.kts does for the .deb and the .rpm.
+      - install -Dm644 classes.jsa -t /app/lib/ouilearn/lib/app
+      - sed -i 's|^\[JavaOptions\]$|&\njava-options=-Douilearn.package=flatpak\njava-options=-XX:SharedArchiveFile=$APPDIR/classes.jsa\njava-options=-XX:+VerifySharedSpaces|' /app/lib/ouilearn/lib/app/OuiLearn.cfg
       - grep -qx 'java-options=-Douilearn.package=flatpak' /app/lib/ouilearn/lib/app/OuiLearn.cfg
       - ln -s /app/lib/ouilearn/bin/OuiLearn /app/bin/ouilearn
       - install -Dm644 io.github.anotheropencontributor.ouilearn.desktop -t /app/share/applications
@@ -66,6 +68,8 @@ modules:
       - type: archive
         path: ouilearn-app.tar.gz
         strip-components: 0
+      - type: file
+        path: classes.jsa
       - type: file
         path: io.github.anotheropencontributor.ouilearn.desktop
       - type: file

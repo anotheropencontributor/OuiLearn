@@ -1,6 +1,9 @@
 name: iOS toolchain
-description: The newest Xcode, Kotlin/Native's cache, the JDK, Gradle and the Android SDK, and the Xcode project.
+description: Xcode, Kotlin/Native's cache, the JDK, Gradle and the Android SDK, and the Xcode project.
 inputs:
+  xcode:
+    description: The version of Xcode to use, such as 27.2. Without one, the newest on the runner.
+    default: ""
   konan:
     description: The name of the Kotlin/Native cache entry to use, that of the job whose build it holds.
     required: true
@@ -19,30 +22,40 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Pick the newest Xcode
+    - name: Pick Xcode
+      id: xcode
       shell: bash
+      env:
+        XCODE: ${{ inputs.xcode }}
       run: |
-        newest=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
-        sudo xcode-select -s "$newest"
+        app="/Applications/Xcode_$XCODE.app"
+        if [ -z "$XCODE" ]; then
+          app=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+        elif [ ! -d "$app" ]; then
+          echo "::error::This runner has no Xcode $XCODE. It has:" /Applications/Xcode_*.app
+          exit 1
+        fi
+        sudo xcode-select -s "$app"
         xcodebuild -version
+        echo "version=$(xcodebuild -version | awk '/^Xcode/ { print $2 }')" >> "$GITHUB_OUTPUT"
 
     # The Kotlin/Native compiler, its LLVM and the caches it compiles the libraries into, which
     # every run would otherwise download and rebuild. The tests on the simulator and the app for
     # devices fill it differently, so each has an entry; a job without one yet starts from the
-    # other's, which has the same compiler, but never from another Kotlin version's.
+    # other's, which has the same compiler, but never from another Kotlin or Xcode version's.
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       if: inputs.fresh != 'true' && inputs.save-konan == 'true'
       with:
         path: ~/.konan
-        key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}-${{ inputs.konan }}
-        restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}-
+        key: konan-${{ runner.os }}-${{ runner.arch }}-xcode-${{ steps.xcode.outputs.version }}-${{ hashFiles('gradle/libs.versions.toml') }}-${{ inputs.konan }}
+        restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-xcode-${{ steps.xcode.outputs.version }}-${{ hashFiles('gradle/libs.versions.toml') }}-
 
     - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       if: inputs.fresh != 'true' && inputs.save-konan != 'true'
       with:
         path: ~/.konan
-        key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}-${{ inputs.konan }}
-        restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}-
+        key: konan-${{ runner.os }}-${{ runner.arch }}-xcode-${{ steps.xcode.outputs.version }}-${{ hashFiles('gradle/libs.versions.toml') }}-${{ inputs.konan }}
+        restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-xcode-${{ steps.xcode.outputs.version }}-${{ hashFiles('gradle/libs.versions.toml') }}-
 
     - uses: ./.github/actions/android
       with:

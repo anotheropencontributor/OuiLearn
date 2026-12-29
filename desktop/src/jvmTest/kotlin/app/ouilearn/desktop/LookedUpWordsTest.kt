@@ -84,26 +84,26 @@ class LookedUpWordsTest {
             waitUntil("both again", timeoutMillis = 30_000) { words(app).size == 2 && words(app).last() == "lx-chien-noun" }
 
             // Both are here, so there are no others to go to.
-            assertFalse(shows("All looked-up words"))
+            assertFalse(shows("Full history"))
             // Going back to a word leaves it where it is.
-            search("looked-up")
+            search("history")
             click(TITLE)
             waitFor("Today")
             val before = words(app)
             click("un chien / une chienne")
             waitFor("dog")
             click("Back")
-            waitFor("Keep looked-up words")
+            waitFor("Keep the history of looked-up words")
             assertEquals(before, words(app))
 
-            click("Clear the list")
+            click("Clear the history")
             waitFor("Words you open from a search")
             assertEquals(emptyList(), words(app))
             click("Undo")
             waitUntil("all again", timeoutMillis = 30_000) { words(app) == before }
 
-            click("Keep looked-up words")
-            click("Don’t keep them")
+            click("Keep the history of looked-up words")
+            click("Don’t keep it")
             waitFor("OuiLearn isn’t keeping the words")
             assertEquals(emptyList(), words(app))
             assertEquals(LookUpsKept.None, runBlocking { app.container.settings.current().lookUpsKept })
@@ -128,7 +128,7 @@ class LookedUpWordsTest {
             click("un chat")
             listed(app, "lx-chat-noun", "lx-chien-noun")
 
-            search("looked-up")
+            search("history")
             click(TITLE)
             waitFor("Pick a word in the list to see it here.")
             click("un chien / une chienne")
@@ -223,7 +223,7 @@ class LookedUpWordsTest {
             setContent { Screens(app, launch = Launch.Find, onLaunchHandled = {}) }
             waitFor("un chien / une chienne")
             assertFalse(shows("merde"))
-            click("All looked-up words")
+            click("Full history")
             waitFor("merde")
             click("Back")
             waitFor("un chien / une chienne")
@@ -265,9 +265,9 @@ class LookedUpWordsTest {
             setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f)) { Screens(app, launch = Launch.Find, onLaunchHandled = {}) } }
             waitFor("malheureusement")
             assertWhole("le développement", "malheureusement")
-            search("consultés")
-            click("Mots consultés")
-            waitFor("Garder les mots")
+            search("historique")
+            click("Historique")
+            waitFor("Garder l’historique")
             assertWhole("le développement", "malheureusement")
         }
     }
@@ -326,6 +326,6 @@ class LookedUpWordsTest {
     }
 
     private companion object {
-        const val TITLE = "Looked-up words"
+        const val TITLE = "History"
     }
 }

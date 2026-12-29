@@ -606,7 +606,7 @@
     <string name="entry_flags_help">« Je connais » (avant : Maîtrisée) fait revenir la carte à quelques mois d’intervalle. « À vérifier » (avant : Fragile) la fait revenir d’ici trois jours, puis souvent jusqu’à ce qu’elle soit ancrée. « Ignorée » la retire des révisions.</string>
     <string name="entry_reset">Réinitialiser la progression</string>
     <string name="entry_reset_title">Réinitialiser cette carte ?</string>
-    <string name="entry_reset_body">Toutes les cartes de ce mot redeviennent nouvelles. Votre historique reste dans Progrès.</string>
+    <string name="entry_reset_body">Toutes les cartes de ce mot redeviennent nouvelles. L’historique de vos révisions reste dans Progrès.</string>
     <string name="note_with">Avec %1$s</string>
     <string name="note_saved">enregistrée</string>
     <string name="note_unsaved">pas encore enregistrée</string>
@@ -1040,7 +1040,7 @@
     <string name="settings_folder_motion">Mouvements et confettis</string>
 
     <string name="backup_export">Exporter une sauvegarde</string>
-    <string name="backup_export_help">Progression, historique, notes, vos propres textes et cartes, routines et réglages</string>
+    <string name="backup_export_help">Progression, historique des révisions, notes, vos propres textes et cartes, routines et réglages</string>
     <string name="backup_import">Restaurer une sauvegarde</string>
     <string name="backup_import_help">Remplace la progression sur cet appareil et garde vos notes</string>
     <string name="backup_encrypt">Protéger par un mot de passe</string>
@@ -1053,7 +1053,7 @@
     <string name="backup_wrong_password">Mot de passe incorrect</string>
     <string name="backup_choose_file">Choisir un fichier</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil ?</string>
-    <string name="backup_confirm_body">Votre progression, votre historique, vos propres cartes, vos routines et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes et vos textes restent, et ceux de la sauvegarde s’y ajoutent. OuiLearn enregistre d’abord une copie de votre progression actuelle, que vous pourrez retrouver dans les réglages.</string>
+    <string name="backup_confirm_body">Votre progression, l’historique de vos révisions, vos propres cartes, vos routines et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes et vos textes restent, et ceux de la sauvegarde s’y ajoutent. OuiLearn enregistre d’abord une copie de votre progression actuelle, que vous pourrez retrouver dans les réglages.</string>
     <string name="backup_replace">Remplacer</string>
     <string name="backup_exported">Sauvegarde enregistrée</string>
     <string name="backup_incomplete">Sauvegarde enregistrée sans vos derniers changements. Votre appareil ne les a pas encore enregistrés et manque peut-être d’espace.</string>
@@ -1065,7 +1065,7 @@
     </plurals>
     <string name="restore_copy_title">Revenir à la progression d’avant une restauration</string>
     <string name="restore_copy_last">Dernière copie : %1$s</string>
-    <string name="restore_copy_body">Vous retrouverez la progression, l’historique, vos propres cartes, les routines et les réglages de ce moment-là. Vos notes et vos textes restent, et une copie de ce que vous avez maintenant est d’abord enregistrée.\n\nOuiLearn enregistre une copie avant chaque restauration et en garde jusqu’à %1$d sur cet appareil.</string>
+    <string name="restore_copy_body">Vous retrouverez la progression, l’historique de vos révisions, vos propres cartes, les routines et les réglages de ce moment-là. Vos notes et vos textes restent, et une copie de ce que vous avez maintenant est d’abord enregistrée.\n\nOuiLearn enregistre une copie avant chaque restauration et en garde jusqu’à %1$d sur cet appareil.</string>
     <plurals name="restore_copy_words">
         <item quantity="one">%1$s mot commencé</item>
         <item quantity="many">%1$s mots commencés</item>
@@ -1514,7 +1514,7 @@
     <string name="auto_backup">Sauvegardes automatiques</string>
     <string name="auto_backup_help">Une sauvegarde est enregistrée chaque jour dans le dossier de votre choix, et les %1$d plus récentes sont conservées. Sans mot de passe.</string>
     <string name="compress_backups">Compresser les sauvegardes</string>
-    <string name="compress_backups_help">Les sauvegardes sans mot de passe prennent bien moins de place, environ huit fois moins avec un long historique. Les versions antérieures à la 1.1.0 ne peuvent pas les restaurer : désactivez l’option pour obtenir un fichier texte que toutes les versions peuvent ouvrir.</string>
+    <string name="compress_backups_help">Les sauvegardes sans mot de passe prennent bien moins de place, environ huit fois moins avec un long historique de révisions. Les versions antérieures à la 1.1.0 ne peuvent pas les restaurer : désactivez l’option pour obtenir un fichier texte que toutes les versions peuvent ouvrir.</string>
     <string name="auto_backup_folder">Dossier des sauvegardes</string>
     <string name="auto_backup_last">Dernière sauvegarde : %1$s</string>
     <string name="auto_backup_names">Plusieurs appareils peuvent utiliser le même dossier. Les sauvegardes de cet appareil ont « %1$s » dans leur nom.</string>
@@ -1726,20 +1726,20 @@
     <string name="search_show_all">Tout afficher (%1$d)</string>
     <string name="search_mistake_line">Erreur fréquente · %1$s</string>
     <string name="search_hint">Cherchez un mot en français ou en anglais, une leçon, un point de grammaire, un thème, une situation, un texte ou une page comme Réglages.</string>
-    <string name="looked_up_title">Mots consultés</string>
-    <string name="looked_up_line">Pour y revenir ou les ajouter à vos cartes</string>
-    <string name="looked_up_all">Tous les mots consultés</string>
+    <string name="looked_up_title">Historique</string>
+    <string name="looked_up_line">Les mots consultés récemment</string>
+    <string name="looked_up_all">Tout l’historique</string>
     <string name="looked_up_add">Ajouter «\u00a0%1$s\u00a0» à mes cartes</string>
-    <string name="looked_up_removed">Mot retiré de la liste</string>
-    <string name="looked_up_clear">Vider la liste</string>
-    <string name="looked_up_cleared">Liste vidée</string>
+    <string name="looked_up_removed">Mot retiré de l’historique</string>
+    <string name="looked_up_clear">Effacer l’historique</string>
+    <string name="looked_up_cleared">Historique effacé</string>
     <string name="looked_up_empty">Les mots que vous ouvrez depuis une recherche, depuis Parcourir ou dans un texte s’afficheront ici.</string>
     <string name="looked_up_not_kept">OuiLearn ne garde pas les mots que vous consultez.</string>
-    <string name="looked_up_keep">Garder les mots consultés</string>
-    <string name="looked_up_keep_none">Ne pas les garder</string>
+    <string name="looked_up_keep">Garder l’historique des mots consultés</string>
+    <string name="looked_up_keep_none">Ne pas le garder</string>
     <string name="looked_up_keep_week">Pendant une semaine</string>
-    <string name="looked_up_keep_always">Jusqu’à ce que je vide la liste</string>
-    <string name="looked_up_keep_help">Les mots que vous ouvrez figurent dans Parcourir et dans la recherche. La liste reste sur cet appareil et n’est jamais dans une sauvegarde. Si vous choisissez de ne pas les garder, elle est supprimée. Si vous choisissez une semaine, les mots plus anciens sont supprimés.</string>
+    <string name="looked_up_keep_always">Jusqu’à ce que je l’efface</string>
+    <string name="looked_up_keep_help">Les mots que vous ouvrez figurent sous Historique dans Parcourir et dans la recherche. L’historique reste sur cet appareil et n’est jamais dans une sauvegarde. Si vous choisissez de ne pas le garder, il est supprimé. Si vous choisissez une semaine, les mots plus anciens sont supprimés.</string>
     <string name="search_pick">Choisissez un résultat pour le voir ici.</string>
     <string name="search_none">Aucun résultat pour « %1$s »</string>
     <string name="search_none_help">Vérifiez l’orthographe, ou essayez le mot en anglais ou en français.</string>

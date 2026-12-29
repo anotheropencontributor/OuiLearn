@@ -57,7 +57,7 @@ The format and the build steps are in [CONTENT.md](CONTENT.md).
 2. `DeckRepository.installBundledDecks()` installs or updates the decks. If that fails, on a full disk for example, the cards already there stay in use and the next start tries again.
 3. A restore that was cut short is finished ([DATA.md](DATA.md#restoring-and-taking-only-the-notes)).
 4. `CardSplitter` copies progress to the cards that were split by region, once ([DATA.md](DATA.md#cards-split-by-region)).
-5. Words whose card is gone leave the list of looked-up words.
+5. Words whose card is gone leave the history of looked-up words.
 6. `deckReady` turns true, and the screens that wait for the cards show them.
 7. `OwnCards.refreshSearchTexts()` rewrites the search text of the learner's own cards where an earlier version normalised it another way.
 8. If the sentences deck changed, its new sentences join the cards of the lessons already passed.
@@ -169,7 +169,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [My notes](FEATURES.md#my-notes) | `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt` |
 | [Browse](FEATURES.md#browse) | `ui/browse`, `core/text/BrowseSearch.kt` |
 | [Drafts](FEATURES.md#drafts) | `ui/FormKeeper.kt`, `data/FormDrafts.kt` |
-| [Looked-up words](FEATURES.md#looked-up-words) | `ui/lookedup`, `data/LookUps.kt` |
+| [History of looked-up words](FEATURES.md#history) | `ui/lookedup`, `data/LookUps.kt` |
 | [Search](FEATURES.md#search) | `ui/search`, `core/search` |
 | [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `data/Routines`, `data/Courses`, `ui/routine` |
 | [Streak](FEATURES.md#streak) | `StatsRepository`, `RoutineTracker`, `ActivityProgress` |

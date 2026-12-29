@@ -1030,7 +1030,7 @@
     <string name="settings_folder_motion">Animations and confetti</string>
 
     <string name="backup_export">Export backup</string>
-    <string name="backup_export_help">Progress, history, notes, your own texts and cards, routines, and settings</string>
+    <string name="backup_export_help">Progress, review history, notes, your own texts and cards, routines, and settings</string>
     <string name="backup_import">Restore backup</string>
     <string name="backup_import_help">Replaces the progress on this device, and keeps your notes</string>
     <string name="backup_encrypt">Protect with a password</string>
@@ -1043,7 +1043,7 @@
     <string name="backup_wrong_password">Wrong password</string>
     <string name="backup_choose_file">Choose file</string>
     <string name="backup_confirm_title">Replace progress on this device?</string>
-    <string name="backup_confirm_body">Your current progress, history, own cards, routines, and settings will be replaced by those in the backup. Your notes and texts stay, and those in the backup are added. OuiLearn saves a copy of your current progress first, and you can go back to it in Settings.</string>
+    <string name="backup_confirm_body">Your current progress, review history, own cards, routines, and settings will be replaced by those in the backup. Your notes and texts stay, and those in the backup are added. OuiLearn saves a copy of your current progress first, and you can go back to it in Settings.</string>
     <string name="backup_replace">Replace</string>
     <string name="backup_exported">Backup saved</string>
     <string name="backup_incomplete">Backup saved without your latest changes. Your device hasn’t saved them yet, and may be out of space.</string>
@@ -1054,7 +1054,7 @@
     </plurals>
     <string name="restore_copy_title">Go back to before a restore</string>
     <string name="restore_copy_last">Last copy: %1$s</string>
-    <string name="restore_copy_body">This brings back the progress, history, own cards, routines, and settings of that time. Your notes and texts stay, and what you have now is saved as a copy first.\n\nOuiLearn saves a copy before each restore and keeps up to %1$d of them on this device.</string>
+    <string name="restore_copy_body">This brings back the progress, review history, own cards, routines, and settings of that time. Your notes and texts stay, and what you have now is saved as a copy first.\n\nOuiLearn saves a copy before each restore and keeps up to %1$d of them on this device.</string>
     <plurals name="restore_copy_words">
         <item quantity="one">%1$s word started</item>
         <item quantity="other">%1$s words started</item>
@@ -1494,7 +1494,7 @@
     <string name="auto_backup">Automatic backups</string>
     <string name="auto_backup_help">Once a day, saves a backup to a folder you choose and keeps the last %1$d. Not password-protected.</string>
     <string name="compress_backups">Compress backups</string>
-    <string name="compress_backups_help">Backups without a password take much less space, about an eighth with a long history. Versions before 1.1.0 can’t restore them, so turn this off for a plain text file that any version can open.</string>
+    <string name="compress_backups_help">Backups without a password take much less space, about an eighth with a long review history. Versions before 1.1.0 can’t restore them, so turn this off for a plain text file that any version can open.</string>
     <string name="auto_backup_folder">Backup folder</string>
     <string name="auto_backup_last">Last backup: %1$s</string>
     <string name="auto_backup_names">Several devices can use one folder. This one’s backups have “%1$s” in their names.</string>
@@ -1699,20 +1699,20 @@
     <string name="search_show_all">Show all %1$d</string>
     <string name="search_mistake_line">Common mistake · %1$s</string>
     <string name="search_hint">Find a word in French or English, a lesson, a point of grammar, a topic, a situation, a text, or a page such as Settings.</string>
-    <string name="looked_up_title">Looked-up words</string>
-    <string name="looked_up_line">Go back to them, or add them to your cards</string>
-    <string name="looked_up_all">All looked-up words</string>
+    <string name="looked_up_title">History</string>
+    <string name="looked_up_line">Words you looked up lately</string>
+    <string name="looked_up_all">Full history</string>
     <string name="looked_up_add">Add %1$s to my cards</string>
-    <string name="looked_up_removed">Removed from the list</string>
-    <string name="looked_up_clear">Clear the list</string>
-    <string name="looked_up_cleared">List cleared</string>
+    <string name="looked_up_removed">Removed from the history</string>
+    <string name="looked_up_clear">Clear the history</string>
+    <string name="looked_up_cleared">History cleared</string>
     <string name="looked_up_empty">Words you open from a search, from Browse, or in a text will be listed here.</string>
     <string name="looked_up_not_kept">OuiLearn isn’t keeping the words you look up.</string>
-    <string name="looked_up_keep">Keep looked-up words</string>
-    <string name="looked_up_keep_none">Don’t keep them</string>
+    <string name="looked_up_keep">Keep the history of looked-up words</string>
+    <string name="looked_up_keep_none">Don’t keep it</string>
     <string name="looked_up_keep_week">For one week</string>
-    <string name="looked_up_keep_always">Until I clear them</string>
-    <string name="looked_up_keep_help">The words you open are listed in Browse and in the search. The list stays on this device and is never in a backup. If you choose not to keep them, it is deleted. If you choose one week, older words are deleted.</string>
+    <string name="looked_up_keep_always">Until I clear it</string>
+    <string name="looked_up_keep_help">The words you open are listed under History in Browse and in the search. The history stays on this device and is never in a backup. If you choose not to keep it, it is deleted. If you choose one week, older words are deleted.</string>
     <string name="search_pick">Pick a result to see it here.</string>
     <string name="search_none">Nothing found for “%1$s”</string>
     <string name="search_none_help">Check the spelling, or try the word in English or French.</string>

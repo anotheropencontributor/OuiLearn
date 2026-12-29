@@ -143,6 +143,8 @@ class ConjugationViewModel(
         val key = settings.levels.sorted().joinToString() + "/" + settings.region
         if (key == verbsKey) return
         verbsKey = key
+        // For another region, the meanings come a moment after the verbs, and a round must not start with the old ones.
+        _ready.value = false
         viewModelScope.launch {
             deckReady.first { it }
             allVerbs = deck.trainers.conjugationVerbs(settings, allLevels = true)
@@ -328,6 +330,7 @@ class ConjugationViewModel(
 
     /** Leaves the round. One without an end is over then, so this is where its result is kept. */
     fun stop() {
+        pressed = null
         session?.takeIf { asks?.length == ConjugationChoices.KEEP_GOING }?.let(::keep)
         _started.value = false
         _asked.value = null

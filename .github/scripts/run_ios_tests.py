@@ -119,7 +119,10 @@ def main():
             if failed:
                 selection = [f"-only-testing:{name}" for name in failed]
             print(f"IOSTESTS the run failed ({', '.join(failed) or 'before any test ended'}); running it once more on a simulator started anew", flush=True)
-            simctl("shutdown", udid)
+            try:
+                simctl("shutdown", udid)
+            except subprocess.TimeoutExpired:
+                print("The simulator is taking long to shut down; the second run starts anyway", flush=True)
     return code
 
 

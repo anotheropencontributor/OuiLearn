@@ -16,7 +16,7 @@ an outdated one.
     python3 tools/license_headers.py          # add or update the notices
     python3 tools/license_headers.py --check  # only report
 
-Our own code is every Kotlin, Kotlin script, Swift and Python file under the folders in ROOTS,
+Our own code is every Kotlin, Kotlin script, Swift, C and Python file under the folders in ROOTS,
 except the files in CONTENT, which hold card content or public-domain texts rather than code. Those
 get a notice for CC BY-SA 4.0, the licence of the decks (app/src/main/assets/deck/LICENSE), without
 the text and data mining reservation, since CC BY-SA allows no extra terms. The FSRS scheduler
@@ -35,7 +35,7 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 
 # Where our code lives, and which files there it covers.
 ROOTS = ["app", "core", "data", "ui", "desktop", "ios", "tools", ".github/scripts", "."]
-SUFFIXES = {".kt", ".kts", ".py", ".swift", ".cpp", ".sh"}
+SUFFIXES = {".kt", ".kts", ".py", ".swift", ".c", ".cpp", ".sh"}
 SKIP_DIRS = {"build", ".gradle", ".git", ".kotlin", ".idea", "__pycache__", "node_modules"}
 # Other people's code, copied unchanged with its own notice: the Material icons from tools/copy_icons.py.
 THIRD_PARTY = ("ui/src/materialIcons/",)
@@ -212,7 +212,7 @@ def split_python(text: str) -> tuple[str, list[str], str]:
 def with_header(path: Path, text: str) -> str:
     """[text], the contents of [path], with the notice that file should have."""
     rel = relative(path)
-    if path.suffix not in {".kt", ".kts", ".swift", ".cpp"}:
+    if path.suffix not in {".kt", ".kts", ".swift", ".c", ".cpp"}:
         shebang, extra, rest = split_python(text)
         header = python_header(notice_lines(rel, extra))
         # A table's own comments may follow the notice with no blank line between. They aren't part of it.

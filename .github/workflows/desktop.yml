@@ -83,13 +83,13 @@ jobs:
         shell: bash
         run: ./gradlew --stacktrace :desktop:packageDistributionForCurrentOS
 
-      - name: Check the Linux packages carry the licence, the notices, and the French voice
+      - name: Check the Linux packages carry the licence, the notices, the screen library, and the French voice
         if: runner.os == 'Linux'
         run: |
           dpkg-deb -c desktop/build/compose/binaries/main/deb/*.deb > deb-files.txt
           rpm -qlp desktop/build/compose/binaries/main/rpm/*.rpm > rpm-files.txt
           for list in deb-files.txt rpm-files.txt; do
-            for file in LICENSE NOTICE.md french-voice/siwis.onnx french-voice/licences/onnxruntime.txt; do
+            for file in LICENSE NOTICE.md libXrandr.so french-voice/siwis.onnx french-voice/licences/onnxruntime.txt; do
               grep -q "/opt/ouilearn/lib/app/resources/$file$" "$list" || { echo "::error::$file is missing from the package ($list)"; exit 1; }
             done
           done

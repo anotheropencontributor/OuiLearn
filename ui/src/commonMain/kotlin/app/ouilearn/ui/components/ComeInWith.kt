@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 
 /** The pages that are still reading what they show, and how many have been [opened]. The clock of the animations asks. */
 object PagesReading {
@@ -41,6 +42,9 @@ object PagesReading {
     }
 }
 
+/** Whether the page is only built out of sight, so that nothing waits for it. */
+internal val LocalUnseen = staticCompositionLocalOf { false }
+
 /**
  * Has the page slide in with what it shows, once that is [ready]. If it came while the page was moving,
  * building it would stop the slide half-way. It is only about opening the page: whatever the page reads
@@ -48,6 +52,7 @@ object PagesReading {
  */
 @Composable
 internal fun ComeInWith(ready: Boolean) {
+    if (LocalUnseen.current) return
     var came by rememberSaveable { mutableStateOf(false) }
     DisposableEffect(ready || came) {
         if (ready || came) {

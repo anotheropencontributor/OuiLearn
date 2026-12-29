@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -22,10 +23,14 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runDesktopComposeUiTest
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.components.PagesReading
+import app.ouilearn.ui.platform.LocalOpenedBackup
+import app.ouilearn.ui.platform.OpenedBackup
 import app.ouilearn.ui.tutorial.TutorialDialog
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /** The tabs the tour opens behind its card. */
@@ -143,17 +148,21 @@ class TourTest {
         }
     }
 
-    /** The tabs are built behind the first cards, where no screen reader, key, or test may find them. */
+    /** The tabs are built behind the first cards, where no screen reader, key, or test may find them. They take nothing, and nothing waits for them. */
     @Test
     fun theTabsPreparedBehindTheTourStayOutOfReach() = withDesktopApp({ pastSetup(it).copy(tutorialSeen = false, animations = false, firstDays = false) }) { app ->
         runDesktopComposeUiTest(width = 1280, height = 900) {
-            setContent { Screens(app, null, onLaunchHandled = {}) }
+            val opened = OpenedBackup()
+            setContent { CompositionLocalProvider(LocalOpenedBackup provides opened) { Screens(app, null, onLaunchHandled = {}) } }
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Next")).fetchSemanticsNodes().isNotEmpty() }
             mainClock.autoAdvance = false
+            opened.file = "mine.ouilearn"
             // Longer than all four take.
             repeat(40) {
                 mainClock.advanceTimeBy(100)
                 assertTrue(onAllNodes(hasText("Search settings")).fetchSemanticsNodes().isEmpty(), "Settings can't be found")
+                assertFalse(PagesReading.any, "the animations go on")
+                assertEquals("mine.ouilearn", opened.file, "the backup waits for the learner's own Settings")
                 assertTrue(onAllNodes(hasText("1 of $TOUR", substring = true)).fetchSemanticsNodes().isNotEmpty(), "the tour is where it was")
             }
             mainClock.autoAdvance = true

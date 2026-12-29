@@ -463,10 +463,13 @@ private fun AppWindow(
         visible = visible,
         title = title,
         resizable = resizable,
-        init = { it.colourAs(ground, opening = true) },
+        init = {
+            it.colourAs(ground, opening = true)
+            // Before the first frame, since the time of the animations must not go back.
+            steadyAnimations(it)
+        },
     ) {
         LaunchedEffect(ground) { window.colourAs(ground, opening = false) }
-        LaunchedEffect(Unit) { steadyAnimations(window) }
         if (linuxCanvas != null) {
             // It is empty again each time it comes back, from the taskbar or the tray.
             val shows = visible && !state.isMinimized

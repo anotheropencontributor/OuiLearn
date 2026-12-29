@@ -53,7 +53,7 @@ The window has the colour of its pages from the moment it opens (`AppWindow`). J
 
 Java draws a window on Linux at whole scales only, so at 125, 150, or 175% the app makes up the rest itself (`LinuxScale`). It reads the scale when it starts.
 
-The pages move at the screen's own rate. Skiko asks for it on Linux through `libXrandr.so`, a name that only developers' packages have, and would draw 60 times a second without it. So the Linux packages bring a small library of that name which leads to the system's own (`screenRate` in `desktop/build.gradle.kts`), and `ScreenRate` loads it at the start.
+The pages move at the screen's own rate. Skiko asks for it on Linux through `libXrandr.so`, a name that only developers' packages have, and would draw 60 times a second without it. So the Linux packages bring a small library of that name (`desktop/packaging/screen-rate/screen-rate.c`, built by `screenRate` in `desktop/build.gradle.kts`), and `ScreenRate` loads it at the start. It asks the system's own library and gives Skiko the rate of the fastest screen that is on. While every screen is off, or on a virtual one without a rate, Skiko would work out a rate of 0 and never draw again, so it then gets no answer and takes 60.
 
 A wide window shows more at once, the same way a tablet does. [Wide screens](FEATURES.md#wide-screens) describes the layouts.
 
@@ -151,7 +151,7 @@ Automatic backups go to a folder you pick, once a day while OuiLearn is open. Th
 
 ## Building
 
-The desktop app is the `desktop` module. It needs the same JDK and Android SDK as the Android app, since the shared modules build for both.
+The desktop app is the `desktop` module. It needs the same JDK and Android SDK as the Android app, since the shared modules build for both. On Linux it also needs a C compiler (`cc`).
 
 ```sh
 ./gradlew :desktop:run                               # run it

@@ -24,7 +24,13 @@ import java.lang.reflect.Method
  * Java can only choose this as the window is made, so [clearedWith] and [kept] reach into it. The packages
  * open that part of Java to the app. Without that, or on another Java, Skiko's way stays.
  */
-internal class LinuxCanvas private constructor(private val display: Long, private val background: Method, private val pixmap: Method) {
+internal class LinuxCanvas private constructor(
+    private val display: Long,
+    private val background: Method,
+    private val pixmap: Method,
+    private val lock: Method,
+    private val unlock: Method,
+) {
     /** From now on the system fills what it shows of [window] anew with [ground]. */
     fun clearedWith(window: Container, ground: Color) = each(window) { background.invoke(null, display, it, ground.toArgb().toLong() and 0xFFFFFFFF) }
 
@@ -32,7 +38,14 @@ internal class LinuxCanvas private constructor(private val display: Long, privat
     fun kept(window: Container) = each(window) { pixmap.invoke(null, display, it, 0L) }
 
     private fun each(window: Container, act: (id: Long) -> Unit) {
-        for (layer in skiaLayers(window)) if (layer.isDisplayable) locked { act(layer.contentHandle) }
+        for (layer in skiaLayers(window)) if (layer.isDisplayable) {
+            lock.invoke(null)
+            try {
+                act(layer.contentHandle)
+            } finally {
+                unlock.invoke(null)
+            }
+        }
     }
 
     companion object {
@@ -43,7 +56,13 @@ internal class LinuxCanvas private constructor(private val display: Long, privat
                 val calls = Class.forName("sun.awt.X11.XlibWrapper")
                 fun call(name: String) = calls.getDeclaredMethod(name, Long::class.java, Long::class.java, Long::class.java).apply { isAccessible = true }
                 val display = Class.forName("sun.awt.X11.XToolkit").getMethod("getDisplay").invoke(null) as Long
-                LinuxCanvas(display, call("XSetWindowBackground"), call("XSetWindowBackgroundPixmap")).also {
+                val toolkit = Class.forName("sun.awt.SunToolkit")
+                // Tried once, since a Java that keeps them to itself says so only now.
+                val lock = toolkit.getMethod("awtLock")
+                val unlock = toolkit.getMethod("awtUnlock")
+                lock.invoke(null)
+                unlock.invoke(null)
+                LinuxCanvas(display, call("XSetWindowBackground"), call("XSetWindowBackgroundPixmap"), lock, unlock).also {
                     // The first is what Skiko sets the second by as it loads, which may have been before.
                     System.setProperty("skiko.rendering.noerasebackground", "false")
                     System.setProperty("sun.awt.noerasebackground", "false")
@@ -54,16 +73,6 @@ internal class LinuxCanvas private constructor(private val display: Long, privat
                 null
             } catch (_: LinkageError) {
                 null
-            }
-        }
-
-        private fun locked(act: () -> Unit) {
-            val toolkit = Class.forName("sun.awt.SunToolkit")
-            toolkit.getMethod("awtLock").invoke(null)
-            try {
-                act()
-            } finally {
-                toolkit.getMethod("awtUnlock").invoke(null)
             }
         }
     }

@@ -35,8 +35,12 @@ import app.ouilearn.ui.components.KeyHandlers
 import app.ouilearn.ui.components.LocalKeyHandlers
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalPagesPlace
+import app.ouilearn.ui.components.LocalUnseen
 import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.components.PagesPlace
+import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.platform.LocalOpenedBackup
+import app.ouilearn.ui.platform.OpenedBackup
 import kotlinx.coroutines.delay
 
 /**
@@ -44,7 +48,8 @@ import kotlinx.coroutines.delay
  * first time, while Java loads and learns the code of the page, and the tour opens one after another. So
  * this goes on behind its first cards, which are about Today.
  *
- * What the pages do reaches nothing outside: they have models, keys, and a navigation of their own.
+ * What the pages do reaches nothing outside: they have models, keys, and a navigation of their own. The
+ * animations don't wait for them, and they leave alone the note that is open and a backup that was opened.
  */
 @Composable
 internal fun PreparedTabs(frame: TabFrame) {
@@ -58,7 +63,9 @@ internal fun PreparedTabs(frame: TabFrame) {
         }
         at = TAB_TODAY
     }
-    if (at != TAB_TODAY) key(at) { Unseen { TabBox(frame, 0) { RouteScreen(tabs[at].route, NoNavigator, remember { TabState(learnTab = 0, onLearnTab = {}) }) { _, page -> page() } } } }
+    // The floating tabs hear nothing of how a page scrolls.
+    val still = TabFrame(frame.padding, frame.clearance, scroll = null, drop = frame.drop, room = null)
+    if (at != TAB_TODAY) key(at) { Unseen { TabBox(still, 0) { RouteScreen(tabs[at].route, NoNavigator, remember { TabState(learnTab = 0, onLearnTab = {}) }) { _, page -> page() } } } }
 }
 
 @Composable
@@ -76,6 +83,9 @@ private fun Unseen(content: @Composable () -> Unit) {
         LocalPageKeys provides remember { PageKeys() },
         LocalPagesPlace provides remember { PagesPlace() },
         LocalLeaving provides null,
+        LocalOpenNotes provides null,
+        LocalOpenedBackup provides remember { OpenedBackup() },
+        LocalUnseen provides true,
     ) {
         Box(
             Modifier

@@ -217,29 +217,31 @@ val frenchVoice = tasks.register<Sync>("frenchVoice") {
     into(layout.buildDirectory.dir("app-resources/linux-x64/french-voice"))
 }
 
-// The library through which Skiko finds the rate of a Linux screen (ScreenRate.kt): an empty one with the
-// name that Skiko asks for, which needs the system's libXrandr.so.2. That one's own name is enough to link
-// to it, so the computer that builds this needs no copy.
+// The library through which Skiko finds the rate of a Linux screen (ScreenRate.kt). It has the name that
+// Skiko asks for, and needs the system's libXrandr.so.2. That one's own name is enough to link to it, so
+// the computer that builds this needs no copy.
 val screenRate = tasks.register<ScreenRateLibrary>("screenRate") {
     description = "Links the library that tells Skiko the rate of a Linux screen."
+    source = layout.projectDirectory.file("packaging/screen-rate/screen-rate.c")
     folder = layout.buildDirectory.dir("app-resources/linux")
     enabled = System.getProperty("os.name").startsWith("Linux")
 }
 
 @DisableCachingByDefault(because = "It takes a moment")
 abstract class ScreenRateLibrary : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val source: RegularFileProperty
     @get:OutputDirectory abstract val folder: DirectoryProperty
     @get:Inject abstract val execOperations: ExecOperations
 
     @TaskAction
     fun link() {
-        val nothing = File(temporaryDir, "nothing.c").apply { writeText("") }
-        fun link(library: File, name: String, vararg needs: String) = execOperations.exec {
-            commandLine(listOf("cc", "-shared", "-nostdlib", "-s", "-Wl,-soname,$name", "-Wl,--no-as-needed", "-o", library.path, nothing.path) + needs)
+        fun link(library: File, vararg from: String) = execOperations.exec {
+            commandLine(listOf("cc", "-shared", "-fPIC", "-O2", "-s", "-Wl,-soname,${library.name}", "-Wl,--no-as-needed", "-o", library.path) + from)
         }
+        val nothing = File(temporaryDir, "nothing.c").apply { writeText("") }
         val system = File(temporaryDir, "libXrandr.so.2")
-        link(system, system.name)
-        link(folder.file("libXrandr.so").get().asFile, "libXrandr.so", system.path)
+        link(system, "-nostdlib", nothing.path)
+        link(folder.file("libXrandr.so").get().asFile, source.get().asFile.path, system.path)
     }
 }
 tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles, frenchVoice, screenRate) }

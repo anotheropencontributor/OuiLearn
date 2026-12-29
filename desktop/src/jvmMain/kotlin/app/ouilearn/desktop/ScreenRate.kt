@@ -16,7 +16,7 @@ import java.io.File
 /**
  * Lets Skiko find the rate of a Linux screen. It asks for the library that knows by the name libXrandr.so,
  * which only developers' packages have, and without an answer it draws 60 times a second on any screen.
- * The packages bring a small library of that name, which leads to the system's own (build.gradle.kts).
+ * The packages bring a small library of that name, which asks the system's own (screen-rate.c).
  */
 internal object ScreenRate {
     fun load(folder: String? = System.getProperty("compose.application.resources.dir")) {

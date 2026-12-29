@@ -14,9 +14,9 @@ package app.ouilearn.ui.components
 import kotlin.math.abs
 
 /**
- * The time the animations run by, on Android and on the desktop. A page takes a few late frames to build, and it slides in fastest
- * at the start. By the real time, an animation leaps over what a late frame held up, which here was
- * most of the slide. By this one it goes on from where it was.
+ * The time the animations run by, on Android and on the desktop. A page takes a few late frames to build,
+ * and it slides in fastest at the start. By the real time, an animation leaps over what a late frame held
+ * up, which here was most of the slide. By this one it goes on from where it was.
  *
  * What has just started waits where it is, for up to [STILL], so a page is built before it comes in
  * rather than with its edge showing. Once it has been [going] for [BEGINS], a late frame counts as a usual

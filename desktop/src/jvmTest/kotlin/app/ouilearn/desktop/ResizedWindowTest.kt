@@ -29,12 +29,14 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
@@ -220,6 +222,27 @@ class ResizedWindowTest {
         // The first turn puts the top of a row at the top of the page.
         assertTrue(places.last() > 0f, "back at the top: $places")
         assertEquals(places[1], places.last(), "$places")
+    }
+
+    /** Rows of two and rows of three begin at different topics. Going from one to the other must not lose a row each time. */
+    @Test
+    fun topicsKeepTheirPlaceBetweenTwoAndThreeColumns() = window { _, resize ->
+        resize(412, 600)
+        listOf("Browse", "Topics").forEach { click(it) }
+        waitFor("Open one to see its words")
+        // Below the line at the top and five rows of two, so that the topic at the top begins no row of three.
+        onNode(hasScrollToNodeAction()).performScrollToIndex(6)
+        waitForIdle()
+        val places = List(4) {
+            for (width in listOf(700, 412)) {
+                resize(width, 600)
+                mainClock.advanceTimeBy(500)
+                waitForIdle()
+            }
+            scrolled()
+        }
+        assertTrue(places.last() > 0f, "back at the top: $places")
+        assertEquals(1, places.distinct().size, "$places")
     }
 
     @Test

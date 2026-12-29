@@ -146,7 +146,12 @@ private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, at: MutableIntState, o
         val columns = fit?.columns ?: 1
         // The intro is the first item. In another number of columns, the same place is another row.
         val list = key(columns) { rememberLazyListState(if (at.intValue == 0) 0 else 1 + at.intValue / columns) }
-        LaunchedEffect(list) { snapshotFlow { list.firstVisibleItemIndex }.collect { at.intValue = (it - 1).coerceAtLeast(0) * columns } }
+        LaunchedEffect(list) {
+            snapshotFlow { (list.firstVisibleItemIndex - 1).coerceAtLeast(0) }.collect { row ->
+                // The topic it came with stays while its row is at the top, or each change of columns would go back to the start of a row.
+                if (at.intValue / columns != row) at.intValue = row * columns
+            }
+        }
         ScrollToTopOnReselect(list)
         TabPageList(list, PaddingValues(start = Spacing.l, end = Spacing.l, bottom = tabPageBottom(Spacing.xl)), Arrangement.spacedBy(TILE_GAP)) {
             item { Text(stringResource(Res.string.topics_intro), Modifier.padding(bottom = Spacing.l - TILE_GAP), style = MaterialTheme.typography.bodyMedium) }

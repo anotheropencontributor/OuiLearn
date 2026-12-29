@@ -68,14 +68,15 @@ class BackupManager<F>(
         write(password) { _, bytes -> files.write(target, bytes) }
 
     /**
-     * Saves the progress here in [copies], for a restore that is about to replace it. Null when there is none.
+     * Saves the progress here in [copies], for a restore that is about to replace it. Null when there
+     * is nothing to go back to: once the app is set up, the learner's settings are reason enough.
      *
      * @throws CopyNotSavedException when not all of it could be saved.
      */
     internal suspend fun saveCopy(copies: RestoreCopies): RestoreCopy? {
         var copy: RestoreCopy? = null
         val complete = try {
-            if (!hasProgress()) return null
+            if (!settings.current().onboarded && !hasProgress()) return null
             write(password = null, compress = true) { backup, bytes -> copy = copies.save(backup.cards.filter { it.isStarted }.distinctBy { it.entryId }.size, bytes) }
         } catch (e: Exception) {
             if (e is CancellationException) throw e

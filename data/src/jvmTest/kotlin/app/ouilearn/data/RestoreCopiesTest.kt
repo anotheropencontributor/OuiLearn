@@ -132,13 +132,28 @@ class RestoreCopiesTest {
     }
 
     @Test
-    fun nothingIsCopiedWhereThereIsNoProgress() = runBlocking {
+    fun nothingIsCopiedDuringSetupWithoutProgress() = runBlocking {
         val other = app()
         other.learn("chanter")
         val app = app()
         app.restore(other.backup("other.ouilearn"), null)
         assertEquals(setOf("chanter"), app.terms())
         assertEquals(emptyList<String>(), files())
+    }
+
+    @Test
+    fun settingsAloneCanBeGoneBackTo() = runBlocking {
+        val other = app()
+        other.learn("chanter")
+        val app = app()
+        app.settings.update { it.copy(onboarded = true, dailyGoal = 15) }
+        app.restore(other.backup("other.ouilearn"), null)
+        assertEquals(Settings().dailyGoal, app.settings.current().dailyGoal)
+        val before = app.restoreCopies.value.single()
+        assertEquals(0, before.words)
+        app.goBack(before)
+        assertEquals(15, app.settings.current().dailyGoal)
+        assertEquals(emptySet<String>(), app.terms())
     }
 
     @Test

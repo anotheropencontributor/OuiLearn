@@ -88,6 +88,7 @@ import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -136,6 +137,7 @@ import app.ouilearn.ui.notes.KeepTextDialog
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NotReadDialog
 import app.ouilearn.ui.notes.rememberOpenNotes
+import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.rememberCloseApp
@@ -236,6 +238,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     // Page Up, Page Down, Home and End, for whatever a screen leaves them to.
     val pageKeys = remember { PageKeys() }
     val pageScope = androidx.compose.runtime.rememberCoroutineScope()
+    /** Runs [change], which opens or leaves a page, once the page in front is in place or on its way: see [onceSlidIn]. */
+    fun onceSlidIn(change: () -> Unit) = nav.currentBackStackEntry?.onceSlidIn(pageScope, change) ?: change()
     SideEffect { pageKeys.dispatch = { keyHandlers.handle(it) || pageKeys.handle(it, pageScope, animate) } }
     val rootFocus = remember { FocusRequester() }
     var rootHasFocus by remember { mutableStateOf(false) }
@@ -287,12 +291,13 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
         return true
     }
-    fun goToTab(tab: Tab) {
+    fun goToTabNow(tab: Tab) {
         settingsFolder = null
         val from = nav.currentBackStackEntry
         val marked = tabShown(from?.destination).takeIf { it >= 0 } ?: lastTab
         if (changeTab(tab)) tabChange = TabChange(from?.id, nav.currentBackStackEntry?.id, step = if (marked < 0) 0 else tabs.indexOf(tab) - marked)
     }
+    fun goToTab(tab: Tab) = onceSlidIn { goToTabNow(tab) }
 
     // On a laptop-wide window the sidebar stays on every screen once setup is done: full on the five
     // pages, folded to its icons on the rest. Its widths are fixed, so pages never shift while it moves.
@@ -383,7 +388,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         if (touring) tourPage.intValue = tourPageAbout(index, tourPage.intValue)
         goToTab(tabs[index])
     }
-    fun openSearch() {
+    fun openSearch() = onceSlidIn {
         // Over whatever is open, so that going back returns there.
         if (nav.currentDestination?.hasRoute<SearchRoute>() == true) searchTicks++ else nav.navigate(SearchRoute)
     }
@@ -412,24 +417,31 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     }
     LaunchedEffect(rootHasFocus) { if (!rootHasFocus) rootTakesFocus() }
 
+    /** With [leave] to try first when the page is left, which says whether it did. */
     fun navigatorFor(back: NavBackStackEntry, here: Any, leave: (() -> Boolean)? = null) = object : Navigator {
         override fun open(route: Any) = back.onceSlidIn(pageScope) { nav.push(back, here, route) }
 
         override val linked = back.linked(here)
 
-        override fun leaveLinks() {
-            if (nav.currentBackStackEntry?.id != back.id) return
-            repeat(linked) { nav.popBackStack() }
+        override fun leaveLinks() = back.onceSlidIn(pageScope) {
+            if (nav.currentBackStackEntry?.id == back.id) repeat(linked) { nav.popBackStack() }
         }
 
-        override fun close(): Boolean = leave?.invoke() ?: nav.pop(back)
+        override fun close(): Boolean {
+            if (nav.currentBackStackEntry?.id != back.id) return false
+            // Leaving can wait a turn, and a second tap may come before it.
+            back.onceSlidIn(pageScope) { if (leave?.invoke() != true) nav.pop(back) }
+            return true
+        }
 
         override fun replace(route: Any) = back.onceSlidIn(pageScope) {
             if (nav.currentBackStackEntry?.id == back.id) nav.navigate(route) { popUpTo(back.destination.id) { inclusive = true } }
         }
 
-        override fun showTab(index: Int) {
-            goToTab(tabs[index])
+        override fun showTab(index: Int) = onceSlidIn { showTabNow(index) }
+
+        private fun showTabNow(index: Int) {
+            goToTabNow(tabs[index])
             // A tab comes back with the page it was left on, such as a text in Learn, which would cover
             // the one asked for. A half-written card or text stays.
             val writing = runCatching { nav.getBackStackEntry<EditRoute>() }.isSuccess || runCatching { nav.getBackStackEntry<OwnTextRoute>() }.isSuccess ||
@@ -437,8 +449,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             if (!writing && nav.popBackStack(tabs[index].route, inclusive = false)) tabChange = tabChange?.copy(to = nav.currentBackStackEntry?.id)
         }
 
-        override fun openSettings(folder: String) {
-            showTab(TAB_SETTINGS)
+        override fun openSettings(folder: String) = onceSlidIn {
+            showTabNow(TAB_SETTINGS)
             settingsFolder = folder
         }
 
@@ -470,7 +482,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         // back there on leaving, not to Today. One opened on top of other screens goes back to them.
         val closeApp = if (route is LookUpRoute) rememberCloseApp() else null
         val navigator = remember(back) {
-            navigatorFor(back, route, leave = closeApp?.let { close -> { if (nav.previousBackStackEntry == null) { close(); true } else nav.pop(back) } })
+            navigatorFor(back, route, leave = closeApp?.let { close -> { (nav.previousBackStackEntry == null).also { if (it) close() } } })
         }
         // The navigation composes this again as a slide starts and as it ends. With the same four in hand
         // the page itself is left alone, which would otherwise be late for a frame just then.
@@ -480,6 +492,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             PagesReading.open()
             onDispose {}
         }
+        BackOnceSlidIn(nav, back, enabled = !touring, pageScope)
         GivesFocusBack(pageKeys, wanted = { tabIndex(nav.currentDestination) < 0 }) {
             RouteScreen(same, navigator, tabState.value, swipe)
         }
@@ -665,10 +678,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         scope.launch { container.settings.update { it.copy(tutorialSeen = true) } }
                     },
                     onShowTab = { idx ->
-                        // Asked of the navigation itself, since the state above can be a frame behind: the
-                        // tour must see the tab it has just opened, and never cover what a launch has.
-                        val now = tabIndex(nav.currentDestination)
-                        if (now >= 0 && now != idx) tabs.getOrNull(idx)?.let { goToTab(it) }
+                        onceSlidIn {
+                            // Asked of the navigation itself, since the state above can be a frame behind: the
+                            // tour must see the tab it has just opened, and never cover what a launch has.
+                            val now = tabIndex(nav.currentDestination)
+                            if (now >= 0 && now != idx) tabs.getOrNull(idx)?.let { goToTabNow(it) }
+                        }
                     },
                     tabAt = { if (sidebarShown && !sidebarFolded) sidebarTabs[it] else null },
                     sidebarRight = railRight,
@@ -705,7 +720,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
     }
 
-    fun follow(request: Launch) {
+    fun follow(request: Launch) = onceSlidIn {
         when (request) {
             Launch.Today -> cameForToday = true
             is Launch.LookUp -> nav.navigate(LookUpRoute(request.text)) {
@@ -852,6 +867,18 @@ private fun GivesFocusBack(keys: PageKeys, wanted: () -> Boolean, content: @Comp
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { if (keys.byKeys && shouldKeep()) kept.keep() else kept.forget() }
     FocusComesBack(kept, keys)
     Box(Modifier.keepsFocus(kept)) { content() }
+}
+
+/**
+ * The system's Back, which the navigation would act on at once, waits for [onceSlidIn] as well while [entry] may only
+ * just have come into place. A handler of the page itself comes first, as it does before the navigation's own.
+ */
+@Composable
+private fun BackOnceSlidIn(nav: NavController, entry: NavBackStackEntry, enabled: Boolean, scope: CoroutineScope) {
+    val state by entry.lifecycle.currentStateAsState()
+    // Without a page to go back to, Back leaves the app.
+    val leaves = state != Lifecycle.State.RESUMED && nav.currentBackStackEntry?.id == entry.id && nav.previousBackStackEntry != null
+    BackHandler(enabled = enabled && leaves) { entry.onceSlidIn(scope) { nav.pop(entry) } }
 }
 
 /**

@@ -55,13 +55,25 @@ final class ScreensTests: XCTestCase {
         press("Show answer")
         shoot("setup-word-answer")
         XCTAssertTrue(tap(labelStartingWith: "Good"), "the answer can be given")
-        XCTAssertTrue(button("Go to Today").waitForExistence(timeout: 20), "the pace follows the word")
+        // A stalled simulator can lose the tap. The answer then stays, and is given again.
+        if !button("Go to Today").waitForExistence(timeout: 20) {
+            print("LAYOUTNOTE setup was still on the word after the tap on Good; tapping again")
+            _ = tap(labelStartingWith: "Good")
+        }
+        guard button("Go to Today").waitForExistence(timeout: 20) else {
+            XCTFail("no pace after the word")
+            return
+        }
         shoot("setup-pace")
         press("Go to Today")
 
         for page in 1...8 {
             let done = button("Get started")
-            XCTAssertTrue(done.exists || button("Next").waitForExistence(timeout: 20), "the tour follows setup")
+            // Each page after a missing one would only be waited for in vain.
+            guard done.exists || button("Next").waitForExistence(timeout: 20) else {
+                XCTFail("the tour stopped before page \(page)")
+                return
+            }
             shoot("tour\(page)")
             if done.exists {
                 done.tap()

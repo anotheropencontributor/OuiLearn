@@ -566,7 +566,7 @@ class TodayTest {
             app.container.deck.trainers.expressionsToRead(Level.A1, settings.region, day, 12)
         }
         assertEquals(12, expressions.map { it.id }.toSet().size)
-        for ((width, height, count) in listOf(Triple(1280, 800, 0), Triple(1920, 1000, 8), Triple(1920, 1080, 12))) {
+        for ((width, height, count) in listOf(Triple(1280, 800, 0), Triple(1920, 1000, 10), Triple(1920, 1080, 12))) {
             runDesktopComposeUiTest(width = width, height = height) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitFor("When you have a minute")
@@ -775,7 +775,7 @@ class TodayTest {
         }
     }
 
-    /** With two columns a question keeps its place beside the study panel, and the steps are still listed. */
+    /** A question keeps its place beside the study panel, with the steps in the third card. Then Next for you has the first of them. */
     @Test
     fun onAWideWindowTheStepsAreListedBesideAQuestion() = withApp({
         it.copy(firstDays = false, dailyGoal = 2, newWaitAfterBreak = null, routine = Routine(items = listOf(RoutineItem(RoutineKind.Conjugation, 10))))
@@ -789,13 +789,132 @@ class TodayTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             waitFor("Yes, wait")
             waitFor("0 of 1 done")
-            assertTrue(shows("Start"), "the step is listed with its button")
+            assertTrue(shows("Conjugation"), "the step is listed")
+            assertFalse(shows("Start"), "Next for you has the button")
             assertFalse(shows("0 of 10"), "a step that hasn’t begun shows no count")
             click("Yes, wait")
             waitUntil(timeoutMillis = 30_000) { !shows("Yes, wait") }
-            assertTrue(shows("Start"))
-            assertFalse(shows("Something else"), "the steps take the place of Next for you")
+            waitFor("10 right answers")
+            assertTrue(shows("Something else"))
         }
+    }
+
+    /** Three cards side by side from a window about 1,000 wide, all as high as each other. A narrower one keeps two, with the routine under them. */
+    @Test
+    fun theRoutineIsAThirdCardWhereThreeHaveRoom() = withApp({ it.copy(firstDays = false) }) { app ->
+        for ((width, height, three) in listOf(Triple(1920, 1080, true), Triple(1280, 760, true), Triple(1030, 760, true), Triple(960, 700, false))) {
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Your routine")
+                waitFor("Something else")
+                waitForIdle()
+                fun top(text: String) = onAllNodes(named(text)).onFirst().fetchSemanticsNode().boundsInRoot
+                assertEquals(three, top("Your routine").bottom < top("Something else").top, "$width by $height")
+                assertEquals(three, shows("Wednesday", substring = true), "$width by $height shows the week")
+                assertTrue(shows("Flashcards every day"))
+                assertFalse(shows("0 of 25"), "the study panel has the count already")
+            }
+        }
+    }
+
+    /** The window's size when it isn't maximised, with everything Today can have on it: nothing is cut off at the foot. */
+    @Test
+    fun theUsualWindowHoldsAllOfToday() {
+        val steps = listOf(RoutineItem(RoutineKind.NamedLesson, of = "b2-formal-letter")) + listOf(RoutineKind.Conjugation, RoutineKind.LeOuLa, RoutineKind.Situations, RoutineKind.Mistakes).map { RoutineItem(it) }
+        for (count in listOf(0, 1, 2, 3, 4, 5)) {
+            withApp({ it.copy(firstDays = false, startLevel = Level.B2, routine = if (count == 0) it.routine else Routine(items = steps.takeLast(count))) }) { app ->
+                app.container.readingPositions.save("trois-mousquetaires-simple", ReadingPosition(0, 1), beside = false)
+                for ((width, height) in listOf(1280 to 760, 1920 to 1020)) runDesktopComposeUiTest(width = width, height = height) {
+                    setContent { Screens(app, launch = null, onLaunchHandled = {}, zooms = true) }
+                    waitFor("Continue")
+                    waitFor("Common mistakes")
+                    if (count > 0) waitFor("0 of $count done")
+                    waitForIdle()
+                    assertEquals(0f, scrollRoom(), "$count steps, $width by $height")
+                    assertEquals(count < 4, shows("Wednesday", substring = true), "$count steps, $width by $height shows the week")
+                    if (count == 5) assertTrue(shows("Lesson: Write a cover letter", substring = true), "the kind and the title share a line")
+                    assertEquals(count == 5, shows("1 more step"), "$count steps, $width by $height")
+                }
+            }
+        }
+    }
+
+    /** The words that slip stand under Continue there, as many as the window has room for. */
+    @Test
+    fun theUsualWindowHoldsTheWordsThatSlipToo() {
+        for (count in listOf(1, 2, 4)) withApp({ it.copy(firstDays = false, startLevel = Level.B2) }) { app ->
+            app.container.readingPositions.save("trois-mousquetaires-simple", ReadingPosition(0, 1), beside = false)
+            runBlocking {
+                val study = app.container.study
+                val settings = app.container.settings.current()
+                val start = nowMillis() - 20 * 86_400_000L
+                study.buildQueue(settings).filter { it.direction == Direction.Recognition }.map { it.entryId }.take(count).forEach { id ->
+                    for ((i, rating) in listOf(Rating.Easy, Rating.Again, Rating.Easy, Rating.Again, Rating.Easy).withIndex()) {
+                        study.grade(study.cards(id).first { it.direction == Direction.Recognition }, rating, settings, 1_000, start + i * 86_400_000L)
+                    }
+                    study.setFlag(id, Flag.Shaky, settings)
+                }
+            }
+            for ((width, height) in listOf(1280 to 760, 1920 to 1020)) runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}, zooms = true) }
+                waitFor("Continue")
+                waitFor("Common mistakes")
+                waitFor("Still slipping")
+                waitForIdle()
+                assertEquals(0f, scrollRoom(), "$count words, $width by $height")
+            }
+        }
+    }
+
+    /** A step that is done makes room for the next, and isn't among those said to be left. */
+    @Test
+    fun theStepsThatDoNotFitAreCountedWithoutThoseDone() = withApp({
+        it.copy(firstDays = false, routine = Routine(items = listOf(RoutineKind.Mistakes, RoutineKind.Conjugation, RoutineKind.LeOuLa, RoutineKind.Situations, RoutineKind.LinkingWords).map { kind -> RoutineItem(kind, if (kind == RoutineKind.Mistakes) 1 else 10) }))
+    }) { app ->
+        runDesktopComposeUiTest(width = 1280, height = 800) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("1 more step")
+            app.container.activityProgress.recordMistakeDrill()
+            waitFor("1 of 5 done")
+            waitUntil(timeoutMillis = 30_000) { !shows("1 more step") }
+        }
+    }
+
+    /** Where Next for you isn't there to name a lesson, a step for any lesson leads to all of them. */
+    @Test
+    fun withoutNextForYouAnyLessonOpensTheList() {
+        for ((width, height) in listOf(412 to 851, 960 to 700)) withApp({
+            it.copy(firstDays = false, startLevel = Level.B1, routine = Routine(items = listOf(RoutineItem(RoutineKind.Lessons, 1))))
+        }) { app ->
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("0 of 1 done")
+                waitFor("Practice and notes")
+                click("Start")
+                waitUntil(timeoutMillis = 30_000) { !shows("0 of 1 done") }
+                waitForIdle()
+                assertEquals(null, app.container.lastActivity.leftLesson(), "$width by $height")
+            }
+        }
+    }
+
+    /** The routine and Next for you never ask for two lessons: both lead to the same one. */
+    @Test
+    fun aLessonOfTheRoutineIsTheOneThatComesNext() = withApp({
+        it.copy(firstDays = false, startLevel = Level.B1, routine = Routine(items = listOf(RoutineItem(RoutineKind.Reviews), RoutineItem(RoutineKind.Lessons, 1))))
+    }) { app ->
+        fun opened(button: String): String? {
+            runDesktopComposeUiTest(width = 1280, height = 800) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Start the lesson")
+                waitFor("0 of 1 done")
+                if (button == "Lessons") onAllNodes(hasText(button) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick) else click(button)
+                waitUntil(timeoutMillis = 30_000) { app.container.lastActivity.leftLesson() != null }
+            }
+            return app.container.lastActivity.leftLesson()?.id.also { app.container.lastActivity.clear() }
+        }
+        val next = opened("Start the lesson")
+        assertEquals(next, opened("Lessons"))
     }
 
     /** With only a lesson above them the tiles take the rest of an upright window, and in two columns on a computer they stop at a quarter of its height. */

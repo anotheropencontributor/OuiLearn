@@ -413,7 +413,7 @@ internal fun Overview.firstStudied(): LocalDate? = calendar.firstOrNull { (_, re
  * day's name.
  */
 @Composable
-internal fun WeekRow(today: LocalDate, modifier: Modifier = Modifier, day: @Composable (LocalDate, name: String) -> WeekDay) {
+internal fun WeekRow(today: LocalDate, modifier: Modifier = Modifier, key: Boolean = true, day: @Composable (LocalDate, name: String) -> WeekDay) {
     val start = today.minus((today.dayOfWeek.isoDayNumber - weekStart().isoDayNumber + 7) % 7, DateTimeUnit.DAY)
     val dates = List(7) { start.plus(it, DateTimeUnit.DAY) }
     val names = dates.map { dayName(it.dayOfWeek, DayNameStyle.Short) }
@@ -437,7 +437,7 @@ internal fun WeekRow(today: LocalDate, modifier: Modifier = Modifier, day: @Comp
                 }
             }
             // The tint needs its word only where there is one. A tick says what it means.
-            if (days.any { it.begun }) StudiedKey(Modifier.clearAndSetSemantics {})
+            if (key && days.any { it.begun }) StudiedKey(Modifier.clearAndSetSemantics {})
         }
     }
 }

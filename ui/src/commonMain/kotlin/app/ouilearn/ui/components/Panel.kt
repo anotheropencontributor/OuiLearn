@@ -75,14 +75,14 @@ fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, open: Boolean = fa
 
 /** A row of a [Panel] that opens something when pressed. A [Chevron] in it moves with the press. */
 @Composable
-fun PressRow(onClick: () -> Unit, modifier: Modifier = Modifier, minHeight: Dp = 56.dp, content: @Composable RowScope.() -> Unit) {
+fun PressRow(onClick: () -> Unit, modifier: Modifier = Modifier, minHeight: Dp = 56.dp, above: Dp = 10.dp, side: Dp = Spacing.l, content: @Composable RowScope.() -> Unit) {
     val presses = remember { MutableInteractionSource() }
     Row(
         modifier
             .fillMaxWidth()
             .clickable(presses, LocalIndication.current, role = Role.Button, onClick = onClick)
             .heightIn(min = minHeight)
-            .padding(horizontal = Spacing.l, vertical = 10.dp),
+            .padding(horizontal = side, vertical = above),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {

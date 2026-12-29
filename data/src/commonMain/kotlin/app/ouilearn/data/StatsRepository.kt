@@ -166,6 +166,9 @@ data class Overview(
     }
 }
 
+/** What a week of the routine is drawn from: the [streak] of the daily goal, the days with reviews, those on which the goal was met, and the first of all. */
+data class DaysStudied(val streak: Int, val studied: Set<LocalDate>, val goalDays: Set<LocalDate>, val first: LocalDate?)
+
 /** A word that became known by study on the study day [day]. */
 data class LearnedWord(val id: String, val day: LocalDate)
 
@@ -275,6 +278,17 @@ class StatsRepository(
             study.observeDue(s, from),
             study.observeFreshCount(s, from, limit = s.newPerDay.coerceAtLeast(0), besideReviews = true),
         ) { due, fresh -> due.offered(s.dailyGoal, fresh).cards }
+    }.distinctUntilChanged()
+
+    /** The days for the routine's week on Today, without all else that [overview] counts. */
+    fun daysStudied(): Flow<DaysStudied> = withDay { s, now ->
+        val day = StudyDay(s.dayStartHour)
+        observeGoalHistory().map { history ->
+            fun dates(days: Set<Long>) = days.mapTo(HashSet()) { LocalDate.fromEpochDays(it) }
+            val met = history.met(day, s.dailyGoal)
+            val studied = dates(day.byDay(history.quarters).keys)
+            DaysStudied(streak(met, day.date(now)).current, studied, dates(met), studied.minOrNull())
+        }
     }.distinctUntilChanged()
 
     /** How many study days before today have a review. */

@@ -32,8 +32,11 @@ A pale button beside **Study** starts today's new cards alone (`StudyMode.NewOnl
 3. What the learner was writing when the app closed ([Drafts](#drafts))
 4. What the learner picked that day under **Something else**, until it is done
 5. A lesson or text left unfinished
-6. On the first day back from a break, an unread text of two minutes or less at the learner's level
-7. A lesson or text that fits. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`), but not before three lessons or texts are done at A1 (`NextStep.beginning`). At A1 and A2 the text is the one the learner knows most words of ([The library](#the-library)), and the panel says how many
+6. The first step left of today's routine, apart from flashcards and new words (`DayPlan`)
+7. On the first day back from a break, an unread text of two minutes or less at the learner's level
+8. A lesson or text that fits. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`), but not before three lessons or texts are done at A1 (`NextStep.beginning`). At A1 and A2 the text is the one the learner knows most words of ([The library](#the-library)), and the panel says how many
+
+A step of the routine for any lesson or text is for the one that fits, or the one left unfinished, and its row in the routine's card beside it opens the same one (`TodaySteps.fitting`). The menu under **Something else** then has the routine's step as well, once something else was picked. After the routine's lesson of the day, the lesson that fits is no longer suggested, and after its text no other text is. **Something else** still has them. On a phone and in a narrow window the routine's steps stand in the place of **Next for you**.
 
 On a wide window a draft, or else an unfinished lesson or text, stands under **Continue** instead. Nothing is named twice, and nothing already done counts as unfinished. A text that the routine has waiting for a later day isn't suggested before it.
 
@@ -49,7 +52,7 @@ Two questions come over the page instead, each once: the one about [the plan for
 
 - The tiles are in `Settings.todayTiles` (key `today_tiles`), as names of `TodayTile` in order. While that is empty, `TodayTiles.forLevel` picks them: four on a phone, with My notes as the fourth, and eight on a wide window. It never picks `ShortText`, `Listening`, or `SituationDrill`, which the learner can add. A name that this version doesn't know isn't shown, and is kept for a version that does.
 - `TileBoard` moves the tiles, and saves the order when one is dropped. A screen reader's actions, and a menu for the keyboard and the right mouse button, move a tile one place or take it off. Back, or a tap beside the tiles, ends it. A swipe doesn't change tabs meanwhile.
-- On a wide window and a tablet the tiles take the height the other panels leave (`GrowingColumn`, `growsTo`), up to 320 dp a row. In two columns on a computer, a row takes at most a quarter of the window's height, and never over 220 dp. After the first days, a computer's window that has room for two rows or more under tiles of 98 dp lists expressions there (`TodayViewModel.expressions`), up to ten, and the tiles take only what that leaves. An upright tablet has two columns of tiles instead of four when only a lesson or a question stands above them and nothing below.
+- On a wide window and a tablet the tiles take the height the other panels leave (`GrowingColumn`, `growsTo`), up to 320 dp a row. In two columns on a computer, a row takes at most a quarter of the window's height, and never over 220 dp. After the first days, a computer's window that has room for two rows or more under tiles of 98 dp lists expressions there (`TodayViewModel.expressions`), up to twelve, and the tiles take only what that leaves. An upright tablet has two columns of tiles instead of four when only a lesson or a question stands above them and nothing below.
 - When a tile's name would need a second line, at a large text size, the tiles become rows.
 - Once Today has been left alone for a moment, `TodayViewModel.prepare` works out the lists that the pages behind its tiles start from, such as every phrase of a trainer or the word finder. They are kept (`KeptLists`), so those pages open with them.
 
@@ -530,8 +533,8 @@ Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 #### Where it shows
 
 - A card on Progress and one on Today show the routine, and both open its page, as the **Routine** row in Settings does.
-- `routineState` (`ui/today/RoutinePanel.kt`) decides what the card on Today says. Reviews and new words are no steps there, as the study panel covers them. It lists up to three of today's steps, those still to do first. With them all done it says how many and the routine's streak. On a day without steps it names the next one (`nextStep`), and once every named lesson and text is done it offers to change the routine.
-- While steps are left, **Next for you** gives them its place, unless it holds an offer or a question. The card then takes one line, or lists the steps under it where the page has two columns.
+- `routineState` (`ui/today/RoutinePanel.kt`) decides what the card on Today says. Reviews and new words are no steps there, as the study panel covers them. It lists up to three of today's steps, those still to do first. Where Today is at least 900 dp wide without the tabs, the routine is a third card beside **Study** and **Next for you**. It then has the week as on Progress (`RoutineWeek`, from `StatsRepository.daysStudied`) if that fits in the height of the cards, and a line for the steps that aren't listed. Each step takes one line there (`StepLine`), and with a mouse, which needs lower rows than a finger, four are listed. The button to start is in **Next for you**. With them all done it says how many and the routine's streak. On a day without steps it names the next one (`nextStep`), and once every named lesson and text is done it offers to change the routine.
+- On a phone, an upright tablet, and a window with two columns, **Next for you** gives its place to the steps while any are left, unless it holds an offer or a question. The card then takes one line, or lists the steps under it where the page has two columns.
 - The routine page (`RoutineScreen`) lists the steps, the goals, and the reminder. A step has a page of its own (`RoutineStepScreen`) with what it is about, how much of it, its days, and what counts. On a wide page the step opens beside the routine instead, in the place of the message to share. **Add a step** (`AddStepScreen`) adds it with the usual amount and then opens that page. It leaves out what is in the routine already.
 - **My routines** (`RoutinesScreen`) has the routine in use, up to 20 saved ones, and those that come with the app for the learner's level: [the plan for the first two weeks](#the-first-two-weeks) until it is kept, and three named by what they hold (`ReadyMade`). A tap shows a routine before anything changes. A saved one can be renamed or deleted, and a deleted one put back. With 20 saved, another can't be used or saved until one is deleted, so none is ever dropped.
 - `Routines` changes from one routine to another in one save. Only the name, steps, and days change. The goals, the reminder, the daily goal, new cards a day, and the days already done stay. The routine that was in use goes to `Settings.savedRoutines`, in the place of the one that is used if that was there, and the change can be undone from the message that follows it.
@@ -762,6 +765,7 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`, `ui/components/Overview.kt`, 
 | --- | --- |
 | 600 dp | The tabs move to a rail at the side. Lessons and Reading become grids of columns at least 300 dp wide |
 | 840 dp | A list and the page opened from it stand side by side, Settings shows its folders beside the open one, and Today, Progress, setup, and a trainer's first page have two columns |
+| 900 dp of page | Today has the routine as a third card at the top (`THREE_CARDS`) |
 | 940 dp of page | A page that is read has its overview in a panel beside it (`OverviewPageWidth`) |
 | 1160 dp, and 480 dp high | Browse shows the topics themselves as tiles, in place of the row that leads to them |
 | 1200 dp | The rail becomes the sidebar (`SIDEBAR_SCREEN_DP`) |

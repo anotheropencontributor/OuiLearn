@@ -13,11 +13,14 @@ package app.ouilearn.ui.today
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -49,6 +52,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.RoutineToday
@@ -64,14 +68,17 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.platform.DayNameStyle
 import app.ouilearn.ui.platform.dayName
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_continue
+import app.ouilearn.ui.res.links_conjugation_tenses
 import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_cards_daily
 import app.ouilearn.ui.res.routine_cards_on
 import app.ouilearn.ui.res.routine_cards_today
 import app.ouilearn.ui.res.routine_empty
 import app.ouilearn.ui.res.routine_finished
+import app.ouilearn.ui.res.routine_more_steps
 import app.ouilearn.ui.res.routine_next_on
 import app.ouilearn.ui.res.routine_nothing_today
 import app.ouilearn.ui.res.routine_run
@@ -80,6 +87,8 @@ import app.ouilearn.ui.res.routine_steps_progress
 import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_week_off_now
 import app.ouilearn.ui.res.routine_week_started
+import app.ouilearn.ui.res.share_lesson
+import app.ouilearn.ui.res.share_text
 import app.ouilearn.ui.res.today_add
 import app.ouilearn.ui.res.today_count_of
 import app.ouilearn.ui.res.trainer_change
@@ -100,8 +109,8 @@ internal sealed interface RoutineState {
 
     /** Today's [steps], with at least one still to do. */
     data class StepsLeft(val steps: List<ItemStatus>) : RoutineState {
-        /** The ones to show: those still to do first, up to [MOST_STEPS]. */
-        val shown: List<ItemStatus> get() = steps.sortedBy { it.complete }.take(MOST_STEPS)
+        /** The ones to show: those still to do first, up to [most]. */
+        fun shown(most: Int = MOST_STEPS): List<ItemStatus> = steps.sortedBy { it.complete }.take(most)
     }
 
     data class StepsDone(val count: Int, val streak: Int) : RoutineState
@@ -117,6 +126,10 @@ internal sealed interface RoutineState {
 }
 
 private const val MOST_STEPS = 3
+
+/** As many when each has only a line, which is as low as a mouse needs. */
+private const val MOST_LINES = 4
+private val STEP_LINE = 34.dp
 
 /** The width of the arrow at the end of a row. */
 private val CHEVRON = 24.dp
@@ -137,6 +150,12 @@ internal fun routineState(today: RoutineToday): RoutineState? {
     val next = nextStep(today)
     return RoutineState.NoSteps(status.routineDay && status.items.any { it.item.kind.linked }, next?.first, next?.second)
 }
+
+/** What [today]'s routine has for **Next for you**: only its own steps, since Study has the flashcards and new words. */
+internal fun dayPlan(today: RoutineToday?, state: RoutineState?): DayPlan = DayPlan(
+    left = (state as? RoutineState.StepsLeft)?.steps.orEmpty().filterNot { it.complete },
+    done = if (state == null) emptySet() else today?.status?.items.orEmpty().filter { it.complete }.mapTo(HashSet()) { it.item.kind },
+)
 
 /** The first step of a day to come, within a week, and that day, from 1 for Monday. */
 internal fun nextStep(today: RoutineToday): Pair<RoutineStep, Int>? {
@@ -173,15 +192,16 @@ private fun crowded(width: Dp): Boolean = largeText() && width < maxOf(440.dp, 3
 /**
  * The learner's routine on Today: one line about it, or with [listed] the steps left today, each
  * opening what it asks for, on a card [width] wide. The rest of the routine is on its page, which the card
- * opens, and so is the new week that has [started].
+ * opens, and so is the new week that has [started]. As one of three cards side by side
+ * it has room for the [week], and keeps [inset] at its sides and under its last line. **Next for you** has the button for the first step there.
  */
 @Composable
-internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier, started: Int? = null) {
+internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier, started: Int? = null, week: (@Composable (key: Boolean) -> Unit)? = null, inset: Dp = Spacing.l) {
     val name = routine.name ?: stringResource(Res.string.routine_title)
     val named = rememberStepTitles(routine)
     val titles = named.orEmpty()
     if (listed && state is RoutineState.StepsLeft) {
-        StepsPanel(name, state, named, width, actions, modifier, started)
+        StepsPanel(name, state, named, width, actions, modifier, started, week, inset)
         return
     }
     val line = when (state) {
@@ -211,6 +231,24 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
             { CardButton(stringResource(Res.string.trainer_change), actions.open) }
         }
         else -> null
+    }
+    if (week != null) {
+        val nameless = named == null && (state as? RoutineState.NoSteps)?.next?.kind?.needsOf == true
+        Panel(modifier.fillMaxWidth()) {
+            Column(Modifier.weight(1f)) {
+                Spacer(Modifier.height(Spacing.xs))
+                PressRow(actions.open, minHeight = 48.dp, side = inset) {
+                    CardIcon(if (done) Icons.Outlined.CheckCircle else Icons.Outlined.EventRepeat)
+                    Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f).semantics { heading() })
+                    if (button == null) Chevron() else button()
+                }
+                WeekIfItFits(week)
+                val said = started?.let { stringResource(Res.string.routine_week_started, it) + " · " + line } ?: line
+                HeldPlace(nameless) { Text(fr(said), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = inset)) }
+                Spacer(Modifier.height(inset))
+            }
+        }
+        return
     }
     val under = crowded(width)
     Panel(actions.open, modifier.fillMaxWidth()) {
@@ -245,14 +283,17 @@ private fun weekStarted(week: Int, line: String?, style: TextStyle, room: Dp): S
 }
 
 @Composable
-private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<RoutineStep, String>?, width: Dp, actions: RoutineActions, modifier: Modifier, started: Int?) {
-    val first = state.shown.first()
+private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<RoutineStep, String>?, width: Dp, actions: RoutineActions, modifier: Modifier, started: Int?, week: (@Composable (key: Boolean) -> Unit)?, inset: Dp) {
+    val lines = week != null && pointsWithMouse()
+    val rowHigh = if (lines) STEP_LINE else 48.dp
+    val shown = state.shown(if (lines) MOST_LINES else MOST_STEPS)
+    val first = shown.first()
     val large = crowded(width)
     val row = Modifier.roomyHeight(48.dp, 50.dp, 52.dp)
     Panel(modifier.fillMaxWidth()) {
-        Column {
+        Column(if (week == null) Modifier else Modifier.weight(1f)) {
             Gap(0.dp, Spacing.xs, Spacing.s)
-            PressRow(actions.open, row, minHeight = 48.dp) {
+            PressRow(actions.open, row, minHeight = 48.dp, side = inset) {
                 CardIcon(Icons.Outlined.EventRepeat)
                 EndOrUnder(
                     end = { Text(started?.let { stringResource(Res.string.routine_week_started, it) } ?: progressText(state), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) },
@@ -264,9 +305,15 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
                 }
                 Chevron()
             }
-            state.shown.forEach { step ->
+            if (week != null) WeekIfItFits(week)
+            shown.forEach { step ->
                 val open = { actions.openStep(step.item.step) }
-                if (step == first && !large) {
+                if (week != null) {
+                    PressRow(open, minHeight = rowHigh, above = Spacing.xs, side = inset) {
+                        StepLine(step, titles, Modifier.weight(1f))
+                        Chevron()
+                    }
+                } else if (step == first && !large) {
                     Row(row.padding(start = Spacing.l, end = Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                         StepText(step, titles, Modifier.weight(1f).padding(vertical = Spacing.xs).semantics(mergeDescendants = true) {})
                         CardButton(stringResource(if (step.done > 0) Res.string.action_continue else Res.string.trainer_start), open)
@@ -278,7 +325,57 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
                     }
                 }
             }
-            Gap(0.dp, Spacing.xs, Spacing.s)
+            val more = state.steps.count { !it.complete } - shown.count { !it.complete }
+            if (week != null && more > 0) {
+                Text(
+                    pluralStringResource(Res.plurals.routine_more_steps, more, more),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    // In line with the names of the steps, past their marks.
+                    modifier = Modifier.padding(start = inset + 26.dp + Spacing.m, end = inset, bottom = Spacing.xs),
+                )
+            }
+            // As much under the last mark as the panels beside this one keep under their last line.
+            if (week == null) Gap(0.dp, Spacing.xs, Spacing.s) else Spacer(Modifier.height(if (more > 0) inset - Spacing.xs else (inset - (rowHigh - 26.dp) / 2).coerceAtLeast(Spacing.xs)))
+        }
+    }
+}
+
+/** The [week], in the height that the rest of the card leaves, or nothing where that is too little for it. With more, it has the word for a day begun. */
+@Composable
+private fun ColumnScope.WeekIfItFits(week: @Composable (key: Boolean) -> Unit) =
+    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().noHeightOfItsOwn(), contentAlignment = Alignment.Center) { if (maxHeight >= WEEK_HIGH) week(maxHeight >= WEEK_WITH_KEY) }
+
+/** The names of the days over their circles. */
+private val WEEK_HIGH = 60.dp
+private val WEEK_WITH_KEY = 92.dp
+
+/** The same on one line, "Lesson: " and its title. A title too long for it is cut off, though a screen reader says all of it. */
+@Composable
+private fun StepLine(status: ItemStatus, titles: Map<RoutineStep, String>?, modifier: Modifier) {
+    val kind = status.item.kind
+    val name = stepName(status.item.step, titles.orEmpty())
+    val line = when {
+        name.detail == null -> name.title
+        kind == RoutineKind.NamedLesson -> stringResource(Res.string.share_lesson, name.title)
+        kind == RoutineKind.NamedText -> stringResource(Res.string.share_text, name.title)
+        else -> stringResource(Res.string.links_conjugation_tenses, name.detail)
+    }
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        StepMark(status.complete)
+        Box(Modifier.weight(1f)) {
+            HeldPlace(titles == null && kind.needsOf) {
+                Text(fr(line), style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        if (!kind.named && status.done > 0) {
+            Text(
+                stringResource(Res.string.today_count_of, grouped(minOf(status.done, status.item.target)), grouped(status.item.target)),
+                style = MaterialTheme.typography.bodySmall,
+                color = quiet,
+                maxLines = 1,
+            )
         }
     }
 }

@@ -232,7 +232,7 @@ internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l,
  * Its line can take a second one. Whoever shows it checks that the names fit beside [TILE_END_ICON].
  */
 @Composable
-internal fun TileWithIconAtEnd(tile: Tile, modifier: Modifier, inset: Dp) {
+internal fun TileWithIconAtEnd(tile: Tile, modifier: Modifier, inset: Dp, name: TextStyle) {
     Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
         Row(
             Modifier.weight(1f).padding(horizontal = inset, vertical = Spacing.m),
@@ -240,7 +240,7 @@ internal fun TileWithIconAtEnd(tile: Tile, modifier: Modifier, inset: Dp) {
             horizontalArrangement = Arrangement.spacedBy(TILE_END_GAP),
         ) {
             Column(Modifier.weight(1f)) {
-                Text(tile.name, style = nameBesideIcon(), maxLines = 1)
+                Text(tile.name, style = name, maxLines = 1)
                 tile.line?.let { TileLine(tile, it, maxLines = 2, style = MaterialTheme.typography.bodyMedium) }
             }
             Icon(tile.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(TILE_END_ICON))

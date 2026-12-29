@@ -66,6 +66,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.NextStep
@@ -76,7 +77,9 @@ import app.ouilearn.core.reading.ReadingForm
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.AfterBreak
@@ -96,6 +99,7 @@ import app.ouilearn.ui.OwnTextRoute
 import app.ouilearn.ui.PhraseRoute
 import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.RoutineGetRoute
+import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.WordListRoute
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.Offers
@@ -140,6 +144,7 @@ import app.ouilearn.ui.res.reading_known
 import app.ouilearn.ui.res.reading_known_why
 import app.ouilearn.ui.res.routine_kind_new_words
 import app.ouilearn.ui.res.routine_new
+import app.ouilearn.ui.res.routine_topic
 import app.ouilearn.ui.res.today_ask_back_line
 import app.ouilearn.ui.res.today_ask_back_title
 import app.ouilearn.ui.res.today_ask_back_yes
@@ -170,6 +175,7 @@ import app.ouilearn.ui.res.today_text
 import app.ouilearn.ui.res.today_unfinished
 import app.ouilearn.ui.res.trainer_start
 import app.ouilearn.ui.routine.activity
+import app.ouilearn.ui.routine.amountText
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
@@ -202,7 +208,11 @@ sealed interface Step {
      */
     data class ToText(val text: ReadingText, val at: ReadingPosition? = null, val short: Boolean = false, val known: KnownWords? = null) : Step
 
-    data class ToDrill(val drill: Drill) : Step
+    /** [left] is how much of it the routine still asks for today. */
+    data class ToDrill(val drill: Drill, val left: Int? = null) : Step
+
+    /** A [step] of the routine that no drill stands for: common mistakes, situations, or the words of a [topic]. */
+    data class ToActivity(val step: RoutineStep, val left: Int, val topic: Topic? = null) : Step
 }
 
 /** A trainer, and what to ask in it: [tenses] in Conjugation, or the cards [ids] first in a phrase trainer. */
@@ -232,20 +242,26 @@ data class Drill(val kind: RoutineKind, val tenses: Set<VerbTense> = emptySet(),
     }
 }
 
+/** What the routine asks for today: the steps [left], in its order, and the kinds of those that are [done]. */
+data class DayPlan(val left: List<ItemStatus> = emptyList(), val done: Set<RoutineKind> = emptySet())
+
 /**
  * What Today suggests: the [next] step, something to [resume] beside it on a wide window, and what
- * **Something else** offers instead of the next step.
+ * **Something else** offers instead of the next step. Beside the next step, a step of the routine for any lesson
+ * or text, or for Le or la, leads to the one in [fitting], by its kind, so that both open the same thing.
  */
-data class TodaySteps(val next: Step?, val resume: Step?, val others: List<Step>)
+data class TodaySteps(val next: Step?, val resume: Step?, val others: List<Step>, val fitting: Map<RoutineKind, Step> = emptyMap())
 
 /**
  * Picks the steps: the questions about the reviews and the new words after a break, then an offer, then
  * what was being written when the app closed, then what the learner chose today, then something
- * unfinished, then on the first day [back] a very short text, then the lesson or the text that fits.
+ * unfinished, then the first step left of the routine's [plan], then on the first day [back] a very short
+ * text, then the lesson or the text that fits. A step for any lesson or text is for the one that fits.
+ * After the routine's lesson of the day no other is suggested, and no other text after its text.
  * On a [wide] window what is unfinished stands under Continue, so it is not the next step as well.
  * Nothing done or read is ever unfinished, and nothing is named twice.
  */
-fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySteps {
+fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null, plan: DayPlan = DayPlan()): TodaySteps {
     val lessons = ui.lessons
     val read = ui.totals.readingsDone
     val level = lessons.settings.startLevel
@@ -275,15 +291,32 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySt
 
     val byTurns = listOfNotNull(nextLesson?.let { Step.ToLesson(it) }, text())
         .let { if (NextStep.textDay(level, ui.day, done)) it.asReversed() else it }
-    val short = mostKnown.ifEmpty { daily }.takeIf { back?.firstDay == true }.orEmpty()
+        .filterNot { it is Step.ToLesson && plan.done.any(LESSON_STEPS::contains) || it is Step.ToText && plan.done.any(TEXT_STEPS::contains) }
+    fun textStep(id: String?): Step.ToText? = texts[id]?.let { Step.ToText(it, ui.positions[id].takeIf { _ -> id in started }) }
+    fun planned(status: ItemStatus): Step? {
+        val step = status.item.step
+        return when (step.kind) {
+            RoutineKind.Lessons -> unfinishedLesson.firstOrNull() ?: nextLesson?.let { Step.ToLesson(it) }
+            RoutineKind.Readings -> unfinishedTexts.firstOrNull() ?: text()
+            RoutineKind.NamedLesson -> lessons.lessons.firstOrNull { it.id == step.of }?.let { Step.ToLesson(it) }
+            RoutineKind.NamedText -> textStep(step.of)
+            RoutineKind.Conjugation -> Step.ToDrill(Drill(step.kind, tenses = Practice.tensesOf(step.of)), status.left)
+            RoutineKind.LeOuLa, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Step.ToDrill(Drill(step.kind), status.left)
+            RoutineKind.Mistakes, RoutineKind.Situations -> Step.ToActivity(step, status.left)
+            RoutineKind.Topic -> ui.topics.firstOrNull { it.id == step.of }?.let { Step.ToActivity(step, status.left, it) }
+            RoutineKind.Reviews, RoutineKind.NewWords -> null
+        }
+    }
+    val short = mostKnown.ifEmpty { daily }.takeIf { back?.firstDay == true && plan.done.none(TEXT_STEPS::contains) }.orEmpty()
         .filter { it.level == level && it.minutes <= SHORT_MINUTES && it.id !in read }
         .let { texts -> if (mostKnown.isNotEmpty()) texts.firstOrNull() else texts.getOrNull(ui.day.mod(texts.size.coerceAtLeast(1))) }
-    val suggestion = short?.let { Step.ToText(it, short = true) } ?: byTurns.firstOrNull() ?: Step.ToDrill(drill)
+    val ofRoutine = plan.left.firstNotNullOfOrNull(::planned)
+    val suggestion = ofRoutine ?: short?.let { Step.ToText(it, short = true) } ?: byTurns.firstOrNull() ?: Step.ToDrill(drill)
 
     val chosen = ui.chosen?.let { choice ->
         when (choice.kind) {
             ActivityKind.Lesson -> lessons.lessons.firstOrNull { it.id == choice.targetId && it.id !in lessons.done }?.let { Step.ToLesson(it) }
-            ActivityKind.Reading -> texts[choice.targetId]?.takeIf { it.id !in read || it in daily }?.let { Step.ToText(it, ui.positions[it.id].takeIf { _ -> it.id in started }) }
+            ActivityKind.Reading -> texts[choice.targetId]?.takeIf { it.id !in read || it in daily }?.let { textStep(it.id) }
             ActivityKind.Conjugation -> Step.ToDrill(Drill(RoutineKind.Conjugation, tenses = Practice.tensesOf(choice.targetId)))
             ActivityKind.Gender -> Step.ToDrill(Drill(RoutineKind.LeOuLa))
             ActivityKind.Phrases -> PhraseKind.entries.firstOrNull { it.name == choice.targetId }
@@ -299,23 +332,37 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySt
         else -> null
     }
     val draft = ui.draft?.let { Step.ToDraft(it) }
-    val next = asked ?: ui.offer?.let { Step.Offered(it) } ?: draft.takeIf { !wide } ?: chosen ?: unfinished.firstOrNull().takeIf { !wide } ?: suggestion
+    val next = asked ?: ui.offer?.let { Step.Offered(it) } ?: draft.takeIf { !wide } ?: chosen?.takeIf { it.key != ofRoutine?.key } ?: unfinished.firstOrNull().takeIf { !wide } ?: suggestion
     val resume = (listOfNotNull(draft) + unfinished).firstOrNull { it.key != next.key }.takeIf { wide }
-    val shown = setOf(next.key, resume?.key)
+    // Picking something else can be taken back.
+    val again = ofRoutine?.takeIf { it.key != next.key && it.key != resume?.key }
+    val shown = setOf(next.key, resume?.key, again?.key)
     // What is unfinished comes first here too, so picking something else on a phone doesn't lose it for the day.
     val others = listOfNotNull(
+        again,
         (unfinishedLesson + fitting.map { Step.ToLesson(it) }).firstOrNull { it.key !in shown },
         (unfinishedTexts + listOfNotNull(text(), text(after = 1))).firstOrNull { it.key !in shown },
-        Step.ToDrill(drill).takeIf { it.key !in shown } ?: Step.ToDrill(otherDrill(drill)),
+        Step.ToDrill(drill).takeIf { it.key !in shown } ?: Step.ToDrill(otherDrill(drill)).takeIf { it.key !in shown },
     )
     // The lesson that fits may be the one left halfway, which it says wherever it shows.
     val named = if (next is Step.ToLesson && next.lesson.id == leftLesson?.id) next.copy(unfinished = true) else next
-    return TodaySteps(named, resume, others)
+    val anyOne = plan.left.filter { it.item.kind in setOf(RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.LeOuLa) }.mapNotNull { status ->
+        val same = when (status.item.kind) {
+            RoutineKind.Lessons -> named is Step.ToLesson
+            RoutineKind.Readings -> named is Step.ToText
+            else -> false
+        }
+        (named.takeIf { same } ?: planned(status))?.let { status.item.kind to it }
+    }
+    return TodaySteps(named, resume, others, anyOne.toMap())
 }
 
 /** Whether something the app asks, or a [draft] on a narrow window, goes before all else. Unlike the steps themselves, this is known at once. */
 internal fun asksFirst(back: BackFromBreak?, offer: Offer?, draft: FormDraft?, wide: Boolean): Boolean =
     back?.askSpread != null || back?.askNewWait == true || back?.askNewBack == true || offer != null || draft != null && !wide
+
+private val LESSON_STEPS = setOf(RoutineKind.Lessons, RoutineKind.NamedLesson)
+private val TEXT_STEPS = setOf(RoutineKind.Readings, RoutineKind.NamedText)
 
 /** The longest a text to get back into French takes. */
 private const val SHORT_MINUTES = 2
@@ -336,6 +383,7 @@ private val Step.key: Any
         is Step.ToLesson -> "lesson ${lesson.id}"
         is Step.ToText -> "text ${text.id}"
         is Step.ToDrill -> "drill ${drill.kind}"
+        is Step.ToActivity -> "step $step"
     }
 
 /** How the choice of this step is kept for the day, or null for one that isn't the learner's to choose there. */
@@ -345,6 +393,11 @@ internal val Step.activity: LastActivity?
         is Step.ToLesson -> LastActivity(ActivityKind.Lesson, lesson.id)
         is Step.ToText -> LastActivity(ActivityKind.Reading, text.id)
         is Step.ToDrill -> drill.activity
+        is Step.ToActivity -> when (step.kind) {
+            RoutineKind.Mistakes -> LastActivity(ActivityKind.Mistake)
+            RoutineKind.Topic -> LastActivity(ActivityKind.Topic, step.of)
+            else -> LastActivity(ActivityKind.Situation)
+        }
     }
 
 internal val Step.route: Any?
@@ -359,6 +412,7 @@ internal val Step.route: Any?
         is Step.ToLesson -> LessonRoute(lesson.id)
         is Step.ToText -> ReadingRoute(text.id)
         is Step.ToDrill -> drill.route
+        is Step.ToActivity -> topic?.let { StudyRoute(it.id) } ?: step.kind.activity.place
     }
 
 /** The learner has begun it and not come to its end. */
@@ -461,7 +515,20 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
                 activity.icon ?: Icons.Outlined.School,
                 stringResource(Res.string.today_practice),
                 stringResource(activity.title),
-                drillLine(step.drill),
+                listOfNotNull(
+                    // The routine asks for right answers, however many rounds they take.
+                    drillLine(step.drill).takeIf { step.left == null || step.drill.kind != RoutineKind.LeOuLa },
+                    step.left?.let { amountText(step.drill.kind, it) },
+                ).joinToString(" · ").ifEmpty { null },
+            )
+        }
+        is Step.ToActivity -> {
+            val activity = step.step.kind.activity
+            StepText(
+                activity.icon ?: Icons.Outlined.School,
+                stringResource(if (step.topic == null) Res.string.today_practice else Res.string.routine_topic),
+                step.topic?.let { fr(it.title(french)) } ?: stringResource(activity.title),
+                amountText(step.step.kind, step.left),
             )
         }
     }
@@ -594,7 +661,7 @@ internal fun NextPanel(
                 is Step.ToText ->
                     if (step.at != null) listOf(stringResource(Res.string.today_keep_reading), stringResource(Res.string.action_continue))
                     else listOf(stringResource(Res.string.today_read))
-                is Step.ToDrill -> listOf(stringResource(Res.string.today_practise))
+                is Step.ToDrill, is Step.ToActivity -> listOf(stringResource(Res.string.today_practise))
             }
             val second = when {
                 offer is Offer.KnownWords -> stringResource(Res.string.offer_known_keep)
@@ -814,7 +881,7 @@ private fun wholeWords(quote: String, lines: Int, width: Dp): String {
 private val SENTENCE_ENDS = listOf('.', '!', '?', '…')
 
 /** Asks for no height, so the panel beside it decides how high the two are, and this takes what that leaves. */
-private fun Modifier.noHeightOfItsOwn(): Modifier = this then object : LayoutModifier {
+internal fun Modifier.noHeightOfItsOwn(): Modifier = this then object : LayoutModifier {
     override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
         val placeable = measurable.measure(constraints)
         return layout(placeable.width, placeable.height) { placeable.place(0, 0) }

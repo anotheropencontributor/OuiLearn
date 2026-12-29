@@ -809,6 +809,8 @@ class TodayTest {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitFor("Your routine")
                 waitFor("Something else")
+                // The days studied are read after the rest.
+                if (three) waitFor("Wednesday", substring = true)
                 waitForIdle()
                 fun top(text: String) = onAllNodes(named(text)).onFirst().fetchSemanticsNode().boundsInRoot
                 assertEquals(three, top("Your routine").bottom < top("Something else").top, "$width by $height")
@@ -831,8 +833,10 @@ class TodayTest {
                     waitFor("Continue")
                     waitFor("Common mistakes")
                     if (count > 0) waitFor("0 of $count done")
-                    // The kind and the title share a line. The title is read from a file, and comes last.
+                    // The kind and the title share a line. The title is read from a file, and comes late.
                     if (count == 5) waitFor("Lesson: Write a cover letter", substring = true)
+                    // The days studied, for the week, come late too.
+                    if (count < 4) waitFor("Wednesday", substring = true)
                     waitForIdle()
                     assertEquals(0f, scrollRoom(), "$count steps, $width by $height")
                     assertEquals(count < 4, shows("Wednesday", substring = true), "$count steps, $width by $height shows the week")
@@ -851,12 +855,13 @@ class TodayTest {
             for ((width, height) in listOf(1030 to 760, 1280 to 760)) runDesktopComposeUiTest(width = width, height = height) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitFor("Conjugaison\u00a0: Conditionnel", substring = true)
+                // The days studied are read after the rest.
+                if (count < 3) waitFor("mercredi", substring = true)
                 waitForIdle()
                 val drawn = mutableListOf<TextLayoutResult>()
                 onAllNodes(hasText("Conjugaison\u00a0: Conditionnel", substring = true), useUnmergedTree = true).onFirst().performSemanticsAction(SemanticsActions.GetTextLayoutResult) { val _ = it(drawn) }
                 val lines = drawn.single()
                 if (count < 3) assertFalse(lines.hasVisualOverflow, "$count steps, $width by $height") else assertEquals(1, lines.lineCount)
-                if (count < 3) assertTrue(shows("mercredi", substring = true), "$count steps, $width by $height shows the week")
             }
         }
     }

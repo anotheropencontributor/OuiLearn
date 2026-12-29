@@ -20,6 +20,7 @@ import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.ContentRepository
@@ -44,7 +45,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -147,21 +147,19 @@ class ConjugationCardTest {
         assertEquals(false, vm.started.value)
     }
 
-    /** A change of level while the verbs of the last one are still read. */
+    /** The verbs of the other region have yet to be read, so without a stop they would come after those asked for last. */
     @Test
     fun questionsWaitForTheVerbsAskedForLast() = runBlocking(Dispatchers.Main) {
-        val seen = ArrayList<Set<Level>>()
-        val watching = launch(Dispatchers.Main.immediate) {
-            vm.ready.collect { ready -> if (ready) seen += vm.verbs.value.orEmpty().mapTo(HashSet()) { it.level } }
-        }
         val settings = Settings(startLevel = Level.A1)
-        vm.loadVerbs(settings.copy(levels = setOf(Level.B1)))
-        vm.loadVerbs(settings.copy(levels = setOf(Level.A2)))
+        vm.loadVerbs(settings.copy(levels = setOf(Level.B1), region = Region.Quebec))
+        vm.loadVerbs(settings.copy(levels = setOf(Level.A2), region = Region.France))
         vm.ready.settled { it }
+        assertEquals(setOf(Level.A2), levels())
         delay(300)
-        watching.cancel()
-        assertEquals(listOf(emptySet(), setOf(Level.A2)), seen)
+        assertEquals(setOf(Level.A2), levels())
     }
+
+    private fun levels() = vm.verbs.value.orEmpty().mapTo(HashSet()) { it.level }
 
     @Test
     fun aQuestionThatComesBackIsNotCountedAgain() = runBlocking(Dispatchers.Main) {

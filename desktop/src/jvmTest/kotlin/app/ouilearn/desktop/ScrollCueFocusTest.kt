@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
@@ -145,5 +146,29 @@ class ScrollCueFocusTest {
         waitForIdle()
         assertEquals(listOf(9), pressed)
         assertEquals(0, scroll.value)
+    }
+
+    /** A dialog over a page has fades of its own, and no tabs over it. */
+    @Test
+    fun aBoxInsideAPageKeepsClearOfItsOwnFadesAlone() = runDesktopComposeUiTest(width = 400, height = 500) {
+        val inner = ScrollState(0)
+        setContent {
+            val page = rememberScrollState()
+            ScrollCueBox(page, Color.White, Modifier.fillMaxSize(), bottomInset = 80.dp) {
+                Column(Modifier.fillMaxSize().verticalScroll(page)) {
+                    ScrollCueBox(inner, Color.White, Modifier.fillMaxWidth().height(300.dp)) {
+                        Column(Modifier.fillMaxSize().verticalScroll(inner)) {
+                            repeat(20) { Text("Line $it", Modifier.fillMaxWidth().height(50.dp).clickable {}) }
+                        }
+                    }
+                }
+            }
+        }
+        repeat(5) {
+            onRoot().performKeyInput { pressKey(Key.Tab) }
+            waitForIdle()
+        }
+        onNodeWithText("Line 4").assertIsFocused()
+        assertEquals(0, inner.value)
     }
 }

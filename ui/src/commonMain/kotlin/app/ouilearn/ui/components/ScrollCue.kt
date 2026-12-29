@@ -213,7 +213,7 @@ fun ScrollCueBox(
  * stay where it is: moved from under the finger or the mouse, what was pressed never gets its click.
  */
 @OptIn(ExperimentalFoundationApi::class)
-private class ClearOfFades(private val usual: BringIntoViewSpec, private val above: Float, private val below: Float, var pressed: Boolean) : BringIntoViewSpec {
+private class ClearOfFades(val usual: BringIntoViewSpec, private val above: Float, private val below: Float, var pressed: Boolean) : BringIntoViewSpec {
 
     override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
         // What is as tall as the list has no room to give.
@@ -225,7 +225,8 @@ private class ClearOfFades(private val usual: BringIntoViewSpec, private val abo
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun rememberClearOfFades(bottomInset: Dp, afterKeys: Boolean = false): ClearOfFades {
-    val usual = LocalBringIntoViewSpec.current
+    // A dialog is inside the page it opened from, whose fades and tabs aren't over it.
+    val usual = LocalBringIntoViewSpec.current.let { if (it is ClearOfFades) it.usual else it }
     val density = LocalDensity.current
     return remember(usual, density, bottomInset) {
         with(density) { ClearOfFades(usual, FADE_ROOM.toPx(), (FADE_ROOM + bottomInset).toPx(), pressed = afterKeys) }

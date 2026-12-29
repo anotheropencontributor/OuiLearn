@@ -285,3 +285,6 @@ data class DeckFile(val id: String, val file: String, val version: Int)
 
 @Serializable
 data class DeckIndex(val decks: List<DeckFile>)
+
+/** The entry's own word written another way: « à coup de » on the card « à coups de ». A variant with a card is another word. */
+val List<Alternative>.otherForms: List<String> get() = filter { it.card == null }.map { it.term }

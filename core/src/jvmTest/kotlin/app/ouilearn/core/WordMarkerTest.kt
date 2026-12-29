@@ -14,6 +14,7 @@ package app.ouilearn.core
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.otherForms
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.reading.ReadingKind
@@ -1988,7 +1989,7 @@ class WordMarkerTest {
         val deckDir = deckDir()
         val baseWords = listOf("core.json", "frequency.json").flatMap { name ->
             DeckParser.parse(File(deckDir, name).readText()).entries.map {
-                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All)
+                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All, otherForms = it.variants.otherForms)
             }
         }
         val forms = WordForms.parse(File(deckDir, "forms.json").readText())
@@ -2123,12 +2124,35 @@ class WordMarkerTest {
         val deckDir = deckDir()
         val words = (listOf("core.json", "frequency.json") + if (topics) listOf("topics.json") else emptyList()).flatMap { name ->
             DeckParser.parse(File(deckDir, name).readText()).entries.map {
-                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All, feminine = it.feminine)
+                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All, feminine = it.feminine, otherForms = it.variants.otherForms)
             }
         }
         val forms = WordForms.parse(File(deckDir, "forms.json").readText())
         val grammar = GrammarWords.markWords(GrammarWords.parse(File(deckDir, "grammar.json").readText()))
         return WordMarker(words, forms, grammar, exceptions)
+    }
+
+    /** « À coup de » and « à coups de » are one card, whichever a text has. */
+    @Test
+    fun aPhraseWrittenAnotherWayOpensTheSameCard() {
+        val marker = bundledMarker(topics = true)
+        fun opened(text: String) = marker.tappable(text).mapNotNull { it.word?.id }
+        val sentences = mapOf(
+            "Il a réussi à coup de millions." to "a-coups-de",
+            "Il a cassé le mur à coups de marteau." to "a-coups-de",
+            "De toutes façons, il est trop tard." to "de-toute-facon",
+            "En tous cas, moi, je serai là." to "en-tout-cas",
+            "Il pleure à tous moments." to "a-tout-moment",
+            "Elle a tenu bon contre vent et marée." to "contre-vents-et-marees",
+            "La presse tire à boulet rouge sur le gouvernement." to "tirer-a-boulets-rouges",
+            "Elle est sortie sur la pointe du pied." to "sur-la-pointe-des-pieds",
+            "Elle doit le connaître sur le bout du doigt." to "sur-le-bout-des-doigts",
+            "J'ai perdu mon porte-clé." to "porte-cles",
+            "La salle de bain est libre." to "tp-salle-de-bains",
+        )
+        for ((text, card) in sentences) assertTrue(card in opened(text), "$text: ${opened(text)}")
+        assertTrue("a-coups-de" !in opened("Tout à coup, de gros nuages sont arrivés."))
+        assertTrue("a-coups-de" !in opened("Il a reçu un coup de bâton."))
     }
 
     @Test

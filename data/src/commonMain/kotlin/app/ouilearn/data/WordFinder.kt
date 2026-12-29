@@ -11,9 +11,11 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.otherForms
 import app.ouilearn.core.notes.NoteWords
 import app.ouilearn.core.reading.GlossaryItem
 import app.ouilearn.core.reading.GlossedWords
@@ -33,6 +35,8 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 /** Finds the words of running text, and the texts that use a word. */
 class WordFinder internal constructor(private val db: OuiDatabase, private val content: ContentRepository, kept: KeptLists) {
@@ -58,11 +62,13 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         val kinds = HashMap<String, String>()
         val words = db.entries().markWords().mapNotNull { w ->
             val pos = w.pos?.substringBefore('"')?.let { kinds.getOrPut(it) { it } }
+            val written = w.formsIn?.let { json -> runCatching { FORMS_JSON.decodeFromString<WrittenForms>(json) }.getOrNull() }
             runCatching { Level.valueOf(w.level) }.getOrNull()?.let {
                 MarkWord(
                     w.id, w.term, if (w.id.startsWith(CUSTOM_PREFIX)) w.gloss else Spelling.spell(w.gloss), it, pos,
                     regional = w.region != Region.All.name,
-                    feminine = w.feminineIn?.let(::feminines).orEmpty(),
+                    feminine = written?.feminine.orEmpty(),
+                    otherForms = written?.variants.orEmpty().otherForms,
                 )
             }
         }
@@ -186,14 +192,13 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         /** One word in common is chance. */
         const val FEWEST_WORDS = 2
 
-        /** The feminines in an entry's stored json, e.g. "feminine":["petite amie"]. */
-        private val FEMININE = Regex("\"feminine\"\\s*:\\s*\\[([^\\]]*)\\]")
-        private val QUOTED = Regex("\"([^\"]+)\"")
-
-        private fun feminines(json: String): List<String> =
-            FEMININE.find(json)?.let { list -> QUOTED.findAll(list.groupValues[1]).map { it.groupValues[1] }.toList() }.orEmpty()
+        private val FORMS_JSON = Json { ignoreUnknownKeys = true }
     }
 }
+
+/** What the word finder reads of a stored entry: its feminines, and its variants, which can be the same words written another way. */
+@Serializable
+private class WrittenForms(val feminine: List<String> = emptyList(), val variants: List<Alternative> = emptyList())
 
 /** A [text] to read, with how many of the words just studied it uses. */
 data class SuggestedText(val text: ReadingText, val words: Int)

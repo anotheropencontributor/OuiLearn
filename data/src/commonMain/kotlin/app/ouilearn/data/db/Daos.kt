@@ -55,13 +55,13 @@ interface EntryDao {
     /**
      * Every entry, the learner's own cards included, light: what the app needs to find words in a text.
      * Le or la ending rules made into cards (« -ence ») aren't words, so they are left out. Of the json, only
-     * the part of speech is read, and all of it for the few terms of several words with a feminine: the examples
+     * the part of speech is read, and all of it for the few terms of several words with a feminine or a variant: the examples
      * and the rest are several times the size of what is needed.
      */
     @Query(
         """
         SELECT id, term, gloss, level, region, CASE WHEN instr(json, '"pos":"') > 0 THEN substr(json, instr(json, '"pos":"') + 7, $POS_LENGTH) END AS pos,
-            CASE WHEN instr(term, ' ') > 0 AND instr(json, '"feminine":') > 0 THEN json END AS feminineIn
+            CASE WHEN (instr(term, ' ') > 0 OR instr(term, '-') > 0) AND (instr(json, '"feminine":') > 0 OR instr(json, '"variants":[{') > 0) THEN json END AS formsIn
         FROM entries WHERE NOT (custom = 1 AND term LIKE '-%') AND type != 'Sentence'
         """,
     )

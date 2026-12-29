@@ -74,10 +74,11 @@ class ListMatcher(private val marker: WordMarker) {
     init {
         for (word in marker.deckWords) {
             val forms = dictionaryForms(word.term)
+            val other = word.otherForms.flatMap(::dictionaryForms)
             // A card is also found without its « se » or its article, but then the learner is asked.
             val written = if (word.term in forms) listOf(word.term) else forms + word.term
-            for (key in written.map(::spelling).distinct()) exact.getOrPut(key) { ArrayList(1) } += word
-            for (key in (forms + word.term).map(::looseSpelling).distinct()) loose.getOrPut(key) { ArrayList(1) } += word
+            for (key in (written + other).map(::spelling).distinct()) exact.getOrPut(key) { ArrayList(1) } += word
+            for (key in (forms + word.term + other).map(::looseSpelling).distinct()) loose.getOrPut(key) { ArrayList(1) } += word
         }
     }
 

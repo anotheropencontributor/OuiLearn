@@ -126,11 +126,8 @@ class DesktopSpeaker(private val find: (computerVoice: Boolean) -> SpeechEngine?
         val _ = before?.waitFor(SILENCE_WAIT_MS, TimeUnit.MILLISECONDS)
         val started = synchronized(this) {
             if (asked !== request) return
-            try {
-                ProcessBuilder(command).redirectErrorStream(true).start()
-            } catch (_: Exception) {
-                return finished(request, SpeechEnd.Failed)
-            }.also {
+            // Windows can refuse to start a program, as Defender or a school's rules do. Then the other voice reads.
+            runCatching { ProcessBuilder(command).redirectErrorStream(true).start() }.getOrNull()?.also {
                 process = it
                 reading = voice
                 _speaking.value = request.text
@@ -139,14 +136,14 @@ class DesktopSpeaker(private val find: (computerVoice: Boolean) -> SpeechEngine?
         // The command can stop on its own before it reads its input, and stopping it closes its
         // output, which can land in the middle of this read.
         try {
-            started.outputStream.use { out -> input?.let { out.write(it.toByteArray()) } }
+            started?.outputStream?.use { out -> input?.let { out.write(it.toByteArray()) } }
         } catch (_: IOException) {
         }
         try {
-            started.inputStream.use { it.transferTo(OutputStream.nullOutputStream()) }
+            started?.inputStream?.use { it.transferTo(OutputStream.nullOutputStream()) }
         } catch (_: IOException) {
         }
-        val exit = started.waitFor()
+        val exit = started?.waitFor()
         val other = voice.otherwise
         if (exit == 0 || other == null || !replace(request, voice, other, lasting = exit != NO_SOUND)) {
             val how = when (exit) {

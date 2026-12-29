@@ -39,6 +39,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -234,8 +235,9 @@ class SettingsViewModel(
         _resetDone.value = false
     }
 
-    fun messageShown() {
-        _message.value = null
+    /** Takes the message away once it was [shown]. One that came as the last was leaving has yet to be. */
+    fun messageShown(shown: SettingsMessage? = message.value) {
+        _message.update { if (it == shown) null else it }
     }
 
     fun dismissPrompt() {

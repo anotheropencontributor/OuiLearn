@@ -327,8 +327,9 @@ fun SettingsScreen(
     }
     LaunchedEffect(messageText) {
         if (messageText != null) {
+            val shown = message
             snackbar.showSnackbar(messageText)
-            vm.messageShown()
+            vm.messageShown(shown)
         }
     }
 

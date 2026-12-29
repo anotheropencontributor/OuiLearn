@@ -174,6 +174,17 @@ class SettingsExportTest {
         assertEquals(SettingsMessage.RestoreNotSaved, vm.message.value)
     }
 
+    /** The end of a restore can come in the moment the message before it leaves. */
+    @Test
+    fun aMessageThatLeavesDoesNotTakeTheNextWithIt() = runBlocking(Dispatchers.Main) {
+        vm.showMessage(SettingsMessage.BackupImported)
+        vm.showMessage(SettingsMessage.WentBack)
+        vm.messageShown(SettingsMessage.BackupImported)
+        assertEquals(SettingsMessage.WentBack, vm.message.value)
+        vm.messageShown(SettingsMessage.WentBack)
+        assertNull(vm.message.value)
+    }
+
     /** The password isn't asked for a second time. */
     @Test
     fun aRestoreWithoutACopyIsAskedAboutFirst() = runBlocking(Dispatchers.Main) {

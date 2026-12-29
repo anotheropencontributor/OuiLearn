@@ -21,6 +21,7 @@ import java.io.IOException
 import java.io.OutputStream
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
+import kotlin.math.ln
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -269,9 +270,14 @@ sealed class SpeechEngine {
     /** eSpeak NG, robotic but available everywhere it is installed; it has no Canadian French voice. */
     data class ESpeak(val path: String, override val otherwise: SpeechEngine? = null) : SpeechEngine() {
         override fun command(text: String, accent: VoiceAccent, rate: Float) =
-            listOf(path, "-v", "fr", "-s", (175 * rate).toInt().toString(), "--stdin")
+            listOf(path, "-v", "fr", "-s", (WORDS_A_MINUTE * rate).roundToInt().toString(), "--stdin")
 
         override fun input(text: String) = text
+
+        private companion object {
+            /** At its own 175, it reads a fifth faster than Siwis and the voices of phones. */
+            const val WORDS_A_MINUTE = 145
+        }
     }
 
     /** macOS's own voices: [france] and [canada] are the names `say -v ?` lists for fr_FR and fr_CA. */
@@ -280,7 +286,7 @@ sealed class SpeechEngine {
 
         override fun command(text: String, accent: VoiceAccent, rate: Float): List<String> {
             val voice = (if (accent == VoiceAccent.Quebec) canada ?: france else france ?: canada)
-            return listOfNotNull("say", voice?.let { "-v" }, voice, "-r", (180 * rate).toInt().toString())
+            return listOfNotNull("say", voice?.let { "-v" }, voice, "-r", (180 * rate).roundToInt().toString())
         }
 
         override fun input(text: String) = text
@@ -294,8 +300,8 @@ sealed class SpeechEngine {
     data object WindowsSpeech : SpeechEngine() {
         override fun command(text: String, accent: VoiceAccent, rate: Float): List<String> {
             val (culture, code) = if (accent == VoiceAccent.Quebec) "fr-CA" to "C0C" else "fr-FR" to "40C"
-            // Both rates run from -10 to 10, 0 being normal.
-            val speed = ((rate - 1f) * 10).roundToInt().coerceIn(-10, 10)
+            // Both rates run from -10, a third of the voice's normal speed, to 10, three times it, in even factors.
+            val speed = (10 * ln(rate) / ln(3f)).roundToInt().coerceIn(-10, 10)
             val script = $$"""
                 [Console]::InputEncoding = [Text.Encoding]::UTF8;
                 $text = [Console]::In.ReadToEnd();

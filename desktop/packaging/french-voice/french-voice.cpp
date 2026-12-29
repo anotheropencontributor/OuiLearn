@@ -33,6 +33,18 @@
 // text only, and tries again with the next.
 static const int NO_SOUND = 4;
 
+// Siwis reads faster than Piper's other French voices and the voices of phones, and hardly stops after a
+// sentence. At a speed of 1 it is slowed to 0.88 of its own pace, and rests this many seconds longer there.
+static const float PACE = 0.88f;
+static const float REST = 0.25f;
+
+// The length scale that makes a text 1 / pace times as long. Each sound also takes a part of its time, about
+// a fifth of the whole, that no scale changes (measured on ten texts at five scales).
+static float length_scale(float pace) {
+    const float fixed = 0.196f;
+    return std::max((1 / pace - fixed) / (1 - fixed), 0.1f);
+}
+
 // PulseAudio's library is looked for here instead of being linked. jpackage has the .deb ask for whatever
 // its programs are linked with, down to the libraries of PulseAudio itself, and some of those have other
 // names in Debian than in the Ubuntu that builds the package, so it couldn't be installed there.
@@ -52,10 +64,11 @@ static int read_aloud(const std::string &text, float speed) {
     piper_synthesizer *voice = piper_create((folder / "siwis.onnx").c_str(), nullptr, (folder / "espeak-ng-data").c_str());
     if (!voice) return 1;
     piper_synthesize_options options = piper_default_synthesize_options(voice);
-    options.length_scale /= speed;
+    options.length_scale *= length_scale(PACE * speed);
     if (piper_synthesize_start(voice, text.c_str(), &options) != PIPER_OK) return 1;
 
     pa_simple *sound = nullptr;
+    std::vector<int16_t> samples;
     int status;
     do {
         piper_audio_chunk chunk;
@@ -66,8 +79,11 @@ static int read_aloud(const std::string &text, float speed) {
             const pa_sample_spec spec{PA_SAMPLE_S16NE, static_cast<uint32_t>(chunk.sample_rate), 1};
             sound = open(nullptr, "OuiLearn", PA_STREAM_PLAYBACK, nullptr, "French voice", &spec, nullptr, nullptr, nullptr);
             if (!sound) return NO_SOUND;
+        } else {
+            samples.assign(static_cast<size_t>(chunk.sample_rate * REST / speed), 0);
+            if (play(sound, samples.data(), samples.size() * sizeof(int16_t), nullptr) < 0) return NO_SOUND;
         }
-        std::vector<int16_t> samples(chunk.num_samples);
+        samples.resize(chunk.num_samples);
         std::transform(chunk.samples, chunk.samples + chunk.num_samples, samples.begin(),
                        [](float s) { return static_cast<int16_t>(std::lround(std::clamp(s, -1.0f, 1.0f) * 32767)); });
         if (play(sound, samples.data(), samples.size() * sizeof(int16_t), nullptr) < 0) return NO_SOUND;

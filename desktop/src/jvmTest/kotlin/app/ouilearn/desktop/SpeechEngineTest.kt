@@ -38,10 +38,10 @@ class SpeechEngineTest {
         assertEquals("fr", command[command.indexOf("--language") + 1])
     }
 
-    /** 0.8 as a Float is a little more than it says, and cut off it would be one step too fast. */
+    /** Windows' steps are even factors: 5 down is 0.58 of the normal speed, and 3 up is 1.39. */
     @Test
     fun aSpeedIsTheNearestOneTheVoiceHas() {
-        for ((rate, speed) in listOf(0.5f to -5, 0.6f to -4, 0.8f to -2, 1f to 0, 1.5f to 5)) {
+        for ((rate, speed) in listOf(0.5f to -6, 0.6f to -5, 0.8f to -2, 1f to 0, 1.2f to 2, 1.4f to 3, 1.5f to 4)) {
             assertTrue("\$s.Rate = $speed;" in SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.France, rate).last(), "$rate")
         }
     }
@@ -51,6 +51,7 @@ class SpeechEngineTest {
         val espeak = SpeechEngine.ESpeak("/usr/bin/espeak-ng")
         assertTrue("-ence" !in espeak.command("-ence", VoiceAccent.France, 1f))
         assertEquals("-ence", espeak.input("-ence"))
+        assertEquals(listOf("87", "145", "203"), listOf(0.6f, 1f, 1.4f).map { espeak.command("chat", VoiceAccent.France, it)[4] })
         val say = SpeechEngine.Say("Thomas", "Amélie")
         assertEquals(listOf("say", "-v", "Amélie", "-r", "180"), say.command("chat", VoiceAccent.Quebec, 1f))
         assertEquals("Thomas", say.command("chat", VoiceAccent.France, 1f)[2])
@@ -103,7 +104,7 @@ class SpeechEngineTest {
     fun windowsAsksForTheAccentsCulture() {
         val script = SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.Quebec, 0.5f).last()
         assertTrue("'fr-CA'" in script)
-        assertTrue("Rate = -5" in script)
+        assertTrue("Rate = -6" in script)
         assertTrue("-ne 'C0C'" in script)
         assertTrue("-ne '40C'" in SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.France, 1f).last())
         // It is one line of PowerShell, whose own quotes would end where Java's begin.

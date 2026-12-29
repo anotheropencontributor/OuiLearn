@@ -12,8 +12,10 @@
 package app.ouilearn.ui.reading
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import app.ouilearn.core.reading.HeardPlace
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.ui.platform.Said
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
@@ -22,6 +24,9 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TestTimeSource
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -38,7 +43,8 @@ class ListeningTest {
     private val folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
     private val settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
     private val voice = Voice()
-    private val listening = Listening(voice, settings, scope)
+    private val time = TestTimeSource()
+    private val listening = Listening(voice, settings, scope, time)
     private val text = listOf("un", "deux", "trois")
 
     /** A voice that reads a paragraph until the test says how it ended. */
@@ -46,6 +52,7 @@ class ListeningTest {
         override val speaking = MutableStateFlow<String?>(null)
         /** The speed of each reading that began, oldest first. */
         val speeds = MutableStateFlow(emptyList<Float>())
+        override val lastSaid = MutableStateFlow<Said?>(null)
         private var end = CompletableDeferred<SpeechEnd>()
 
         override fun say(text: String, settings: Settings) = Unit
@@ -57,6 +64,7 @@ class ListeningTest {
             texts.forEachIndexed { i, text ->
                 end = CompletableDeferred()
                 onStart(i)
+                lastSaid.value = null
                 speaking.value = text
                 try {
                     val how = end.await()
@@ -114,22 +122,72 @@ class ListeningTest {
         assertEquals(ListeningUi(0, playing = true), listening.state.value)
     }
 
+    /** Three sentences, which begin at 0, 21, and 42. */
+    private val long = "Il pleut sur Québec. Le chat dort au lit. Nous mangeons une tarte."
+
+    /** A voice that says which word it is at, as on a phone. */
     @Test
-    fun slowIsSlowerThanTheLearnersOwnSpeedAndNeverBelowTheSlowest() = runBlocking {
-        listening.start(text, from = 0)
-        voice.says("un")
-        listening.setSlow(true)
-        shows { it?.slow == true }
+    fun aNewSpeedGoesOnFromTheSentenceBeingReadAndIsKept() = runBlocking {
+        listening.start(listOf(long, "deux"), from = 0)
+        voice.begins(1)
+        voice.says(long)
+        voice.lastSaid.value = Said(long, 30)
+        assertEquals(HeardPlace(0, 30), listening.place())
+        listening.setSpeed(0.6f)
         voice.begins(2)
-        settings.update { it.copy(speechRate = 0.6f) }
-        listening.play(1)
+        voice.says(long.drop(21))
+        assertEquals(HeardPlace(0, 21), listening.place())
+        voice.lastSaid.value = Said(long.drop(21), 24)
+        assertEquals(HeardPlace(0, 45), listening.place())
+        listening.pause()
+        assertEquals(ListeningUi(0, playing = false, char = 42), listening.state.value)
+        listening.setSpeed(1.2f)
+        withTimeout(30_000) { settings.settings.first { it.textRate == 1.2f } }
+        assertEquals(2, voice.speeds.value.size, "paused, it stays so")
+        listening.play()
+        voice.says(long.drop(42))
+        voice.ends()
         voice.says("deux")
-        assertEquals(listOf(1f, 0.7f, 0.5f), voice.speeds.value)
-        // Closed and opened again on the same visit, it is still slow.
+        assertEquals(ListeningUi(1, playing = true), listening.state.value)
         listening.close()
-        listening.start(text, from = 0)
-        shows { it?.slow == true && it.at == 0 }
-        Unit
+        assertEquals(listOf(0.6f, 0.6f, 1.2f), voice.speeds.value, "a beginner's first speed, then theirs")
+        assertEquals(1f, settings.current().speechRate)
+    }
+
+    /** One that says nothing, as on a computer: the bar goes by the time, and a pause leaves room for a wrong guess. */
+    @Test
+    fun withoutWordsThePlaceIsWorkedOutFromTheTime() = runBlocking {
+        settings.update { it.copy(textRate = 1f) }
+        listening.start(listOf(long, long), from = 0)
+        voice.says(long)
+        assertEquals(HeardPlace(0), listening.place())
+        time += 2.seconds
+        assertEquals(HeardPlace(0, 32), listening.place())
+        time += 60.seconds
+        assertEquals(HeardPlace(0, long.length), listening.place(), "it waits at the end")
+        time += (-60).seconds
+        listening.pause()
+        assertEquals(ListeningUi(0, playing = false), listening.state.value, "not sure to be past the first")
+        listening.play()
+        voice.begins(2)
+        withTimeout(30_000) { voice.speaking.first { it == long } }
+        time += 8.seconds
+        voice.ends()
+        shows { it?.at == 1 }
+        time += 2.seconds
+        assertTrue(listening.place().char in 20..27, "it has learned that this voice is slower: ${listening.place()}")
+    }
+
+    @Test
+    fun aPlaceOnTheBarIsReadFromThereToTheEnd() = runBlocking {
+        listening.start(listOf("un", long), from = 0)
+        voice.says("un")
+        listening.moveTo(HeardPlace(1, 21))
+        voice.says(long.drop(21))
+        assertEquals(ListeningUi(1, playing = true, char = 21), listening.state.value)
+        listening.pause()
+        listening.moveTo(HeardPlace(0))
+        assertEquals(ListeningUi(0, playing = false), listening.state.value)
     }
 
     @Test

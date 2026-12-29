@@ -74,6 +74,9 @@ fun oneDecimal(value: Double, french: Boolean): String {
     return "${tenths / 10}${if (french) "," else "."}${tenths % 10}"
 }
 
+/** How fast a voice reads, 1 being normal: "0.8×", « 0,8× ». */
+fun speedLabel(speed: Float, french: Boolean): String = oneDecimal(speed.toDouble(), french) + "×"
+
 /** A count with its thousands set apart, as the interface language writes them: "1,714", « 1 714 ». */
 @Composable
 fun grouped(count: Int): String = grouped(count, interfaceLocale().language == "fr")

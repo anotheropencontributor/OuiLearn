@@ -17,6 +17,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.data.db.Direction
+import kotlin.math.abs
 
 enum class StudyDirections(val directions: List<Direction>) {
     Both(listOf(Direction.Recognition, Direction.Production)),
@@ -176,6 +177,13 @@ data class Settings(
     /** On Linux, reads with this computer's voice instead of the one the app brings. It stays with the device. */
     val computerVoice: Boolean = false,
     val speechRate: Float = 1.0f,
+    /** The learner's own speed for texts read aloud. Unset until they choose one. Read it through [textSpeed]. */
+    val textRate: Float? = null,
+    /**
+     * Texts are read more slowly at A1 and A2 until the learner chooses a speed for them. On for new learners;
+     * off for anyone who studied before it existed, so their texts go on at [speechRate].
+     */
+    val slowerAtFirst: Boolean = true,
     val showExamples: Boolean = true,
     val showRegister: Boolean = true,
     /** Vulgar and sexual meanings of ordinary words, on their cards and in searches. */
@@ -236,6 +244,10 @@ data class Settings(
     val genderAdvancedExceptionsOn: Boolean
         get() = genderAdvancedExceptions ?: (startLevel >= Level.C1)
 
+    /** How fast a whole text is read, which is harder to follow than a word: as chosen, or by the level at first. */
+    val textSpeed: Float
+        get() = textRate ?: if (slowerAtFirst) minOf(speechRate, TextSpeeds.at(startLevel) ?: speechRate) else speechRate
+
     /** How many of the [places] for new cards on the study day numbered [day] easier words can take. */
     fun mostEasier(places: Int, day: Long): Int = minOf(
         easierPerDay,
@@ -289,6 +301,8 @@ data class Settings(
         voiceAccent = DEFAULTS.voiceAccent,
         computerVoice = DEFAULTS.computerVoice,
         speechRate = DEFAULTS.speechRate,
+        textRate = DEFAULTS.textRate,
+        slowerAtFirst = DEFAULTS.slowerAtFirst,
         cardTextScale = DEFAULTS.cardTextScale,
         theme = DEFAULTS.theme,
         dynamicColor = DEFAULTS.dynamicColor,
@@ -356,6 +370,7 @@ data class Settings(
             easierPerDay = easierPerDay.coerceIn(0, 100),
             phraseEvery = phraseEvery.coerceIn(2, 10),
             speechRate = speechRate.clamp(0.5f, 1.5f, d.speechRate),
+            textRate = textRate?.takeUnless { it.isNaN() }?.coerceIn(0.5f, 1.5f),
             soundVolume = soundVolume.clamp(0.1f, 1f, d.soundVolume),
             cardTextScale = cardTextScale.clamp(0.8f, 1.5f, d.cardTextScale),
             uiTextScale = uiTextScale.clamp(0.85f, 1.75f, d.uiTextScale),
@@ -377,4 +392,19 @@ data class Settings(
 
         val DEFAULTS = Settings()
     }
+}
+
+/** The speeds the slider for texts stops at, and where it starts. */
+object TextSpeeds {
+    val ALL = listOf(0.6f, 0.8f, 1f, 1.2f, 1.4f)
+
+    /** The speed texts start at for a beginner at [level], or null from B1, where they are as fast as everything else. */
+    fun at(level: Level): Float? = when (level) {
+        Level.A1 -> 0.6f
+        Level.A2 -> 0.8f
+        else -> null
+    }
+
+    /** The stop nearest to [speed]. */
+    fun nearest(speed: Float): Float = ALL.minBy { abs(it - speed) }
 }

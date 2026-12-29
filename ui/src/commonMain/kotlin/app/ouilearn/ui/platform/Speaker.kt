@@ -14,6 +14,7 @@ package app.ouilearn.ui.platform
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.data.Settings
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emptyFlow
 
@@ -35,10 +36,16 @@ enum class SpeechEnd {
     Busy,
 }
 
+/** That the voice has come to the word [at] this many characters into [text]. */
+data class Said(val text: String, val at: Int)
+
 /** Reads French aloud with the device's text-to-speech voice, one text at a time. */
 interface Speaker {
     /** The normalized text currently being read aloud, or null when idle. */
     val speaking: StateFlow<String?>
+
+    /** The word the voice is at, or was at last, on devices that tell. */
+    val lastSaid: StateFlow<Said?> get() = NOTHING_SAID
 
     /**
      * Tells each time a word from [speak] or [say] stays unread, and why: [SpeechEnd.NoVoice] or
@@ -65,6 +72,8 @@ interface Speaker {
     suspend fun offersComputerVoice(): Boolean = false
 
     companion object {
+        private val NOTHING_SAID = MutableStateFlow<Said?>(null)
+
         /** [text] as it is read aloud, which is also what a dictation is checked against. */
         fun speakable(text: String): String = Punctuation.said(text)
 

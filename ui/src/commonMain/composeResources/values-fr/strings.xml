@@ -1004,6 +1004,10 @@
     <string name="settings_voice">Accent</string>
     <string name="voice_follow_region">Selon ma région (%1$s)</string>
     <string name="settings_speech_rate">Vitesse</string>
+    <string name="settings_speech_rate_help">Pour les mots, les exemples et les leçons.</string>
+    <string name="settings_text_rate">Vitesse des textes</string>
+    <string name="settings_text_rate_help">Pour les textes entiers lus à voix haute avec « Écouter ».</string>
+    <string name="settings_text_rate_level">Pour les textes entiers lus à voix haute avec « Écouter ». Aux niveaux A1 et A2, ils sont plus lents tant que vous n’avez pas choisi de vitesse.</string>
     <string name="settings_test_voice">Tester la voix</string>
     <string name="settings_add_voice">Ajouter une voix française</string>
     <string name="settings_test_sound">Tester le son</string>
@@ -2201,7 +2205,10 @@
     <string name="listen_tap">Touchez un paragraphe pour écouter à partir de là</string>
     <string name="listen_from_here">Écouter à partir d’ici</string>
     <string name="listen_whole">Écouter tout le texte</string>
-    <string name="listen_slow">Lent</string>
+    <string name="listen_slower">Plus lent</string>
+    <string name="listen_faster">Plus rapide</string>
+    <string name="listen_speed_help">Gardée pour tous les textes. Les mots, les exemples et les leçons ont leur propre vitesse dans Réglages.</string>
+    <string name="listen_place">Position dans le texte</string>
     <string name="listen_pause">Pause</string>
     <string name="listen_previous">Paragraphe précédent</string>
     <string name="listen_next">Paragraphe suivant</string>

@@ -21,6 +21,7 @@ import android.speech.tts.UtteranceProgressListener
 import app.ouilearn.core.deck.Region
 import app.ouilearn.data.Settings
 import app.ouilearn.data.VoiceAccent
+import app.ouilearn.ui.platform.Said
 import app.ouilearn.ui.platform.SpeechEnd
 import java.time.Duration
 import java.util.Locale
@@ -201,6 +202,27 @@ class AndroidSpeakerTest {
         assertEquals("demain", speaker.speaking.value)
         tells { onDone(it) }
         assertNull(speaker.speaking.value)
+    }
+
+    /** The bar of a text follows the words, also in a text that is handed over in parts. */
+    @Test
+    fun theWordTheVoiceIsAtIsToldWithinTheWholeText() {
+        reading = true
+        speaker.speak("Il pleut.", Settings())
+        settle()
+        assertNull(speaker.lastSaid.value)
+        tells { onRangeStart(it, 3, 8, 0) }
+        assertEquals(Said("Il pleut.", 3), speaker.lastSaid.value)
+        val first = all.single().ids.last()
+        val most = TextToSpeech.getMaxSpeechInputLength() - 1
+        val long = "a".repeat(most - 1) + ". Il pleut."
+        speaker.say(long, Settings())
+        settle()
+        assertNull(speaker.lastSaid.value)
+        tells { onRangeStart(first, 0, 2, 0) }
+        assertNull("the word before", speaker.lastSaid.value)
+        tells { onRangeStart(it, 3, 8, 0) }
+        assertEquals("pleut.", long.drop(speaker.lastSaid.value!!.at))
     }
 
     @Test

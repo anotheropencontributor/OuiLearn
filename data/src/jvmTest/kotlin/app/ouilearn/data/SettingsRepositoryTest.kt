@@ -178,6 +178,8 @@ class SettingsRepositoryTest {
             autoplay = Autoplay.entries.first { it != defaults.autoplay },
             voiceAccent = VoiceAccent.Quebec,
             speechRate = 0.8f,
+            textRate = 1.2f,
+            slowerAtFirst = false,
             showExamples = false,
             showRegister = false,
             showExplicit = true,
@@ -272,6 +274,29 @@ class SettingsRepositoryTest {
         assertEquals(listOf(false, 9), settings.current().let { listOf(it.easierFollowsPace, it.easierShown) })
         settings.reset()
         assertEquals("a new learner", true, settings.current().easierFollowsPace)
+    }
+
+    /** A beginner hears texts slowly at first. Someone who had the app before, at any level, hears them as fast as they did. */
+    @Test
+    fun textsAreSlowForNewBeginnersOnly() = runBlocking {
+        suspend fun at(level: Level) = settings.update { it.copy(startLevel = level) }.let { settings.current().textSpeed }
+        assertEquals(listOf(0.6f, 0.8f, 1f, 1f), listOf(Level.A1, Level.A2, Level.B1, Level.C2).map { at(it) })
+        assertEquals("words are never slowed", 1f, settings.current().speechRate)
+        at(Level.A2)
+        settings.update { it.copy(speechRate = 0.7f) }
+        assertEquals("no faster than the words", 0.7f, settings.current().textSpeed)
+        settings.update { it.copy(speechRate = 1.3f) }
+        assertEquals(0.8f, settings.current().textSpeed)
+        // Their own choice wins, and the next level leaves it.
+        settings.update { it.copy(textRate = 0.6f) }
+        assertEquals(0.6f, at(Level.B1))
+
+        settings.import(mapOf("start_level" to "A1", "speech_rate" to "0.9"))
+        assertEquals(0.9f, settings.current().textSpeed)
+        assertEquals(false, settings.current().slowerAtFirst)
+        settings.update { it.copy(textRate = 1.4f) }
+        assertEquals(1.4f, settings.current().textSpeed)
+        settings.reset()
     }
 
     @Test

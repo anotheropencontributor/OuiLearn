@@ -991,6 +991,10 @@
     <string name="settings_voice">Accent</string>
     <string name="voice_follow_region">Match my region (%1$s)</string>
     <string name="settings_speech_rate">Speed</string>
+    <string name="settings_speech_rate_help">For words, examples, and lessons.</string>
+    <string name="settings_text_rate">Speed for texts</string>
+    <string name="settings_text_rate_help">For whole texts read aloud with Listen.</string>
+    <string name="settings_text_rate_level">For whole texts read aloud with Listen. At A1 and A2 they are slower until you choose a speed.</string>
     <string name="settings_test_voice">Test the voice</string>
     <string name="settings_add_voice">Add a French voice</string>
     <string name="settings_test_sound">Test sound</string>
@@ -2142,7 +2146,10 @@
     <string name="listen_tap">Tap any paragraph to hear it from there</string>
     <string name="listen_from_here">Listen from here</string>
     <string name="listen_whole">Listen to the whole text</string>
-    <string name="listen_slow">Slow</string>
+    <string name="listen_slower">Slower</string>
+    <string name="listen_faster">Faster</string>
+    <string name="listen_speed_help">Kept for every text. Words, examples, and lessons have their own speed in Settings.</string>
+    <string name="listen_place">Place in the text</string>
     <string name="listen_pause">Pause</string>
     <string name="listen_previous">Previous paragraph</string>
     <string name="listen_next">Next paragraph</string>

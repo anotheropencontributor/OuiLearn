@@ -44,6 +44,13 @@ object SentencePairs {
     private fun whole(sentence: String): Boolean =
         sentence.count { it == '«' || it == '“' } == sentence.count { it == '»' || it == '”' } && sentence.count { it == '"' } % 2 == 0
 
+    /** Where each sentence of [text] starts, for a voice to begin at. The first is always 0. */
+    fun starts(text: String): List<Int> {
+        var from = 0
+        val found = split(text).map { sentence -> text.indexOf(sentence, from).also { from = it + sentence.length } }
+        return (listOf(0) + found.drop(1)).distinct()
+    }
+
     /** [text] cut after each full stop, question or exclamation mark, or ellipsis that a new sentence follows, and at line breaks. */
     internal fun split(text: String): List<String> {
         val out = ArrayList<String>()

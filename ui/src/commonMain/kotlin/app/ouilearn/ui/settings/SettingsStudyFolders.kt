@@ -31,6 +31,7 @@ import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.NewCardOrder
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyDirections
+import app.ouilearn.data.TextSpeeds
 import app.ouilearn.data.VoiceAccent
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
@@ -39,9 +40,9 @@ import app.ouilearn.ui.appLanguageLabel
 import app.ouilearn.ui.components.ReminderTimesRow
 import app.ouilearn.ui.components.interfaceLocale
 import app.ouilearn.ui.components.levelTitle
-import app.ouilearn.ui.components.oneDecimal
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.speedLabel
 import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.englishChoiceLabel
 import app.ouilearn.ui.lookedup.LookUpsKeptRow
@@ -132,6 +133,7 @@ import app.ouilearn.ui.res.settings_sound_volume
 import app.ouilearn.ui.res.settings_sounds
 import app.ouilearn.ui.res.settings_sounds_help
 import app.ouilearn.ui.res.settings_speech_rate
+import app.ouilearn.ui.res.settings_speech_rate_help
 import app.ouilearn.ui.res.settings_stagger
 import app.ouilearn.ui.res.settings_stagger_help
 import app.ouilearn.ui.res.settings_start_level
@@ -147,6 +149,9 @@ import app.ouilearn.ui.res.settings_swipe
 import app.ouilearn.ui.res.settings_swipe_help
 import app.ouilearn.ui.res.settings_test_sound
 import app.ouilearn.ui.res.settings_test_voice
+import app.ouilearn.ui.res.settings_text_rate
+import app.ouilearn.ui.res.settings_text_rate_help
+import app.ouilearn.ui.res.settings_text_rate_level
 import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_topics_summary
@@ -555,8 +560,25 @@ internal fun PronunciationFolder(
         { voiceLabel(it, s.region) },
     ) { a -> vm.update { it.copy(voiceAccent = a) } }
     val french = interfaceLocale().language == "fr"
-    SliderRow(stringResource(Res.string.settings_speech_rate), s.speechRate, 0.5f..1.5f, 9, { oneDecimal(it.toDouble(), french) + "×" }) { v ->
+    SliderRow(
+        stringResource(Res.string.settings_speech_rate),
+        s.speechRate,
+        0.5f..1.5f,
+        9,
+        { speedLabel(it, french) },
+        stringResource(Res.string.settings_speech_rate_help),
+    ) { v ->
         vm.update { it.copy(speechRate = (v * 10).roundToInt() / 10f) }
+    }
+    SliderRow(
+        stringResource(Res.string.settings_text_rate),
+        s.textSpeed,
+        TextSpeeds.ALL.first()..TextSpeeds.ALL.last(),
+        TextSpeeds.ALL.size - 2,
+        { speedLabel(it, french) },
+        stringResource(if (s.slowerAtFirst && s.textRate == null) Res.string.settings_text_rate_level else Res.string.settings_text_rate_help),
+    ) { v ->
+        vm.update { it.copy(textRate = TextSpeeds.nearest(v)) }
     }
     ActionRow(stringResource(Res.string.settings_test_voice)) { vm.testVoice() }
     if (system.hasSpeechSettings) {

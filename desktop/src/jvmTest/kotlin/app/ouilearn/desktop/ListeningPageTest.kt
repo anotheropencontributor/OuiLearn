@@ -18,12 +18,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
@@ -31,6 +35,7 @@ import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
@@ -300,6 +305,55 @@ class ListeningPageTest {
         }
     }
 
+    /** The five paragraphs are 75, 69, 82, 106, and 110 letters or so, and the bar shows them by their length. */
+    @Test
+    fun aTapOrAnArrowKeyOnTheBarGoesToTheSentenceThere() = page(MILKMAID, listen = true) {
+        waitFor("Paragraph 1 of 5")
+        val bar = onNode(hasContentDescription("Place in the text"))
+        assertTrue(bar.fetchSemanticsNode().size.height >= 48)
+        bar.performTouchInput { click(centerRight) }
+        waitForIdle()
+        assertTrue(shows("Paragraph 5 of 5"))
+        val last = voice.reading!!
+        assertTrue(last.first().let { it.isUpperCase() || it == '«' } && !last.dropLast(1).contains(". "), last)
+        // A drag shows where it would go, and goes there once the finger lifts.
+        bar.performTouchInput {
+            down(centerRight)
+            moveTo(center)
+            moveTo(centerLeft)
+        }
+        waitForIdle()
+        assertTrue(shows("Paragraph 1 of 5"))
+        assertEquals(last, voice.reading)
+        bar.performTouchInput { up() }
+        waitForIdle()
+        assertTrue(voice.reading!!.startsWith("Perrette va"))
+        bar.requestFocus()
+        bar.performKeyInput { pressKey(Key.DirectionRight) }
+        waitForIdle()
+        assertEquals("Elle a un pot de lait sur la tête. Elle marche vite.", voice.reading)
+        bar.performKeyInput { pressKey(Key.DirectionLeft) }
+        waitForIdle()
+        assertTrue(voice.reading!!.startsWith("Perrette va"))
+        // A screen reader moves it by a step, which is never lost inside a sentence.
+        bar.performSemanticsAction(SemanticsActions.SetProgress) { it(0.01f) }
+        waitForIdle()
+        assertTrue(voice.reading!!.startsWith("Elle a un pot"))
+    }
+
+    /** A new learner at A1 starts at the slowest. */
+    @Test
+    fun theSliderSetsTheSpeedOfTextsAndLeavesThatOfWords() = page(MILKMAID, listen = true) {
+        waitFor("Paragraph 1 of 5")
+        press("Speed for texts, 0.6×")
+        waitFor("Kept for every text")
+        onNode(hasContentDescription("Speed for texts") and hasProgressBarRangeInfo(ProgressBarRangeInfo(0.6f, 0.6f..1.4f, 3)))
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(0.8f) }
+        waitFor("Speed for texts, 0.8×")
+        val now = runBlocking { container.settings.current() }
+        assertEquals(listOf(0.8f, 1f), listOf(now.textSpeed, now.speechRate))
+    }
+
     @Test
     fun theLKeyStartsAndPauses() = page(MILKMAID, wide = true) {
         waitFor("Listen to the whole text")
@@ -404,9 +458,9 @@ class ListeningPageTest {
             voice.french = true
             triesAgain()
             waitFor("Paragraph 1 of 5")
-            // The place has a line of its own, and Slow is under it.
+            // The place has a line of its own, and the speed is under it.
             fun bounds(text: String) = onAllNodes(hasText(text)).onFirst().fetchSemanticsNode().boundsInRoot
-            assertTrue(bounds("Slow").top >= bounds("Paragraph 1 of 5").bottom - 1f)
+            assertTrue(bounds("0.6×").top >= bounds("Paragraph 1 of 5").bottom - 1f)
         }
     }
 

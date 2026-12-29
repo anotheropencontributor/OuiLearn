@@ -417,6 +417,7 @@ private fun ReadingPage(
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
     val heard by vm.listening.state.collectAsStateWithLifecycle()
     app.ouilearn.ui.platform.KeepScreenOn(settings?.keepScreenOn == true || heard?.playing == true)
+    val textSpeed = settings?.textSpeed ?: 1f
     // Opened to be listened to, it starts to play once the text is there.
     var toPlay by rememberSaveable(id) { mutableStateOf(listen) }
     // Neither the end in view nor the first paragraph on screen counts while the voice is what is followed.
@@ -648,7 +649,7 @@ private fun ReadingPage(
         val line = fold?.let { rememberFoldLine(it) }
         val otherHalf: @Composable () -> Unit = {
             val word = lastWord
-            if (word != null) WordPanel(vm.words, word, onOpenEntry, onMakeOwn, openGrammar) else lastHeard?.let { ListeningHalf(it, text.paragraphs.size, vm.listening) }
+            if (word != null) WordPanel(vm.words, word, onOpenEntry, onMakeOwn, openGrammar) else lastHeard?.let { ListeningHalf(it, text.paragraphs.size, textSpeed, vm.listening) }
         }
         val halfTaken = fold != null && (sheet != null || heard != null)
         // How far down the text it was touched last. A word below the fold comes up from under its own panel.
@@ -947,7 +948,7 @@ private fun ReadingPage(
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         lastHeard?.let {
                             ListeningPanel(
-                                it, text.paragraphs.size, short = lowWindow, vm.listening,
+                                it, text.paragraphs.size, short = lowWindow, textSpeed, vm.listening,
                                 Modifier.widthIn(max = READER_WIDTH * readingScale()).padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp),
                             )
                         }

@@ -16,9 +16,12 @@ package app.ouilearn.ios
 import app.ouilearn.core.deck.Region
 import app.ouilearn.data.Settings
 import app.ouilearn.data.VoiceAccent
+import app.ouilearn.ui.platform.Said
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
+import kotlinx.cinterop.CValue
 import kotlinx.cinterop.ObjCSignatureOverride
+import kotlinx.cinterop.useContents
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,6 +53,7 @@ import platform.AVFAudio.AVSpeechUtteranceMinimumSpeechRate
 import platform.AVFAudio.setActive
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
+import platform.Foundation.NSRange
 import platform.UIKit.UIApplicationWillEnterForegroundNotification
 import platform.darwin.NSObject
 import platform.darwin.dispatch_async
@@ -64,6 +68,8 @@ class IosSpeaker : Speaker {
     private val synthesizer = AVSpeechSynthesizer()
     private val _speaking = MutableStateFlow<String?>(null)
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
+    private val _lastSaid = MutableStateFlow<Said?>(null)
+    override val lastSaid: StateFlow<Said?> = _lastSaid.asStateFlow()
     private var current: AVSpeechUtterance? = null
 
     /** What [current] owes its answer to, when it is part of a text being [read]. */
@@ -83,6 +89,11 @@ class IosSpeaker : Speaker {
         @ObjCSignatureOverride
         override fun speechSynthesizer(synthesizer: AVSpeechSynthesizer, didCancelSpeechUtterance: AVSpeechUtterance) =
             onMain { finished(didCancelSpeechUtterance, SpeechEnd.Stopped) }
+
+        override fun speechSynthesizer(synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString: CValue<NSRange>, utterance: AVSpeechUtterance) {
+            val at = willSpeakRangeOfSpeechString.useContents { location.toInt() }
+            onMain { if (current === utterance) _lastSaid.value = Said(utterance.speechString, at) }
+        }
     }
 
     init {
@@ -136,6 +147,7 @@ class IosSpeaker : Speaker {
         current = utterance
         ending = end
         _speaking.value = spoken
+        _lastSaid.value = null
         synthesizer.speakUtterance(utterance)
     }
 

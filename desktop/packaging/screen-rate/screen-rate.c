@@ -20,7 +20,9 @@
  * answer in place of the system's own: with one screen, the fastest of those that are on, or with
  * nothing, for which Skiko takes 60 Hz.
  *
- * Skiko calls them from one thread. The types are the parts of Xrandr.h that it reads.
+ * Skiko calls them from one thread. The types are the parts of Xrandr.h that it reads. Only the crtcs and
+ * the modes are filled in: SkiaLayer.currentDPI also reads the outputs and would crash, and nothing here
+ * asks for it. After an update of Skiko, look at display.cc again.
  */
 
 typedef unsigned long XID;
@@ -66,6 +68,9 @@ static Resources resources;
 /* Beyond these a rate is made up. */
 static const double SLOWEST = 20, FASTEST = 1000;
 
+/* An interlaced screen shows half the lines at a time, and one that doubles them shows each twice. Skiko knows of neither. */
+enum { INTERLACED = 0x10, DOUBLED = 0x20 };
+
 static double rate(const Mode *of) {
     double dots = (double) of->hTotal * of->vTotal;
     double hertz = dots > 0 ? of->dotClock / dots : 0;
@@ -86,9 +91,13 @@ Resources *XRRGetScreenResourcesCurrent(void *display, XID window) {
         Crtc *one = getCrtc(display, all, all->crtcs[i]);
         if (!one) continue;
         for (int j = 0; j < all->nmode; j++) {
-            if (all->modes[j].id == one->mode && rate(&all->modes[j]) > fastest) {
-                mode = all->modes[j];
-                fastest = rate(&mode);
+            if (all->modes[j].id != one->mode) continue;
+            Mode now = all->modes[j];
+            if (now.modeFlags & INTERLACED) now.dotClock *= 2;
+            if (now.modeFlags & DOUBLED) now.dotClock /= 2;
+            if (rate(&now) > fastest) {
+                mode = now;
+                fastest = rate(&now);
             }
         }
         freeCrtc(one);
